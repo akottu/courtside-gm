@@ -1,0 +1,102 @@
+import type { Category, CategoryId, Player } from "./types";
+
+export const CATEGORIES: Category[] = [
+  {
+    id: "hall-of-fame",
+    name: "Hall of Famers",
+    description: "Enshrined legends of the game, from every era.",
+  },
+  {
+    id: "2010s-stars",
+    name: "2010s Stars",
+    description: "The players who defined basketball's most recent decade.",
+  },
+  {
+    id: "all-decades",
+    name: "All-Decades",
+    description: "The entire player pool — anyone, from any era.",
+  },
+  {
+    id: "nba-75",
+    name: "NBA 75",
+    description: "Members of the official NBA 75th Anniversary Team.",
+  },
+  {
+    id: "modern-day",
+    name: "Modern Day",
+    description: "Today's players, rated at their current ability.",
+  },
+];
+
+const DRAFT_POOL_SIZE = 10; // 5 per side
+const POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;
+const MAX_PER_POSITION = 3;
+
+export function getCategoryPool(categoryId: CategoryId, players: Player[]): Player[] {
+  if (categoryId === "all-decades") return players;
+  return players.filter((p) => p.categories.includes(categoryId));
+}
+
+export function shuffle<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Aims for ~2 players per position (never more than MAX_PER_POSITION) rather
+// than a pure random draw, so a 10-player pool doesn't end up all guards.
+function balancedPositionTargets(): Record<string, number> {
+  const targets: Record<string, number> = Object.fromEntries(POSITIONS.map((p) => [p, 2]));
+  // A couple of random +1/-1 shifts so the split isn't identical every game.
+  const shifts = Math.floor(Math.random() * 3); // 0-2 shifts
+  for (let i = 0; i < shifts; i++) {
+    const donors = POSITIONS.filter((p) => targets[p] > 0);
+    const receivers = POSITIONS.filter((p) => targets[p] < MAX_PER_POSITION);
+    if (donors.length === 0 || receivers.length === 0) break;
+    const donor = donors[Math.floor(Math.random() * donors.length)];
+    const receiverPool = receivers.filter((p) => p !== donor);
+    if (receiverPool.length === 0) continue;
+    const receiver = receiverPool[Math.floor(Math.random() * receiverPool.length)];
+    targets[donor] -= 1;
+    targets[receiver] += 1;
+  }
+  return targets;
+}
+
+export function drawDraftPool(categoryId: CategoryId, players: Player[]): Player[] {
+  const pool = getCategoryPool(categoryId, players);
+  const byPosition: Record<string, Player[]> = Object.fromEntries(
+    POSITIONS.map((p) => [p, shuffle(pool.filter((pl) => pl.positions[0] === p))])
+  );
+
+  const targets = balancedPositionTargets();
+  const result: Player[] = [];
+  const counts: Record<string, number> = Object.fromEntries(POSITIONS.map((p) => [p, 0]));
+
+  for (const pos of POSITIONS) {
+    const take = byPosition[pos].splice(0, targets[pos]);
+    result.push(...take);
+    counts[pos] += take.length;
+  }
+
+  // Backfill if a position came up short (small pool) or targets left a gap,
+  // respecting the max-per-position cap wherever possible.
+  const leftovers = shuffle(POSITIONS.flatMap((pos) => byPosition[pos]));
+  for (const candidate of leftovers) {
+    if (result.length >= DRAFT_POOL_SIZE) break;
+    if (counts[candidate.positions[0]] >= MAX_PER_POSITION) continue;
+    result.push(candidate);
+    counts[candidate.positions[0]] += 1;
+  }
+  // Last-resort fallback for very small category pools: ignore the cap.
+  for (const candidate of leftovers) {
+    if (result.length >= DRAFT_POOL_SIZE) break;
+    if (result.includes(candidate)) continue;
+    result.push(candidate);
+  }
+
+  return shuffle(result).slice(0, DRAFT_POOL_SIZE);
+}

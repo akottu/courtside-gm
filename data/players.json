@@ -1,0 +1,4907 @@
+[
+  {
+    "id": 1,
+    "name": "Michael Jordan",
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 99,
+    "accolades": [
+      "6x Champion",
+      "5x MVP",
+      "6x Finals MVP",
+      "10x Scoring Champ"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "LeBron James",
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "teams": [
+      "Cavaliers",
+      "Heat",
+      "Lakers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "4x MVP",
+      "4x Champion",
+      "All-Time Leading Scorer"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75",
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "teams": [
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "6x MVP",
+      "6x Champion",
+      "Former All-Time Scoring Leader"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Wilt Chamberlain",
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "4x MVP",
+      "100-Point Game",
+      "2x Champion"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Bill Russell",
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "11x Champion",
+      "5x MVP"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Magic Johnson",
+    "positions": [
+      "PG",
+      "SF"
+    ],
+    "era": "1980s",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "5x Champion",
+      "3x MVP",
+      "Rookie Finals MVP"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Larry Bird",
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "3x Champion",
+      "3x MVP"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Nikola Jokic",
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Giannis Antetokounmpo",
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Tim Duncan",
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 95,
+    "accolades": [
+      "5x Champion",
+      "2x MVP",
+      "The Big Fundamental"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Shaquille O'Neal",
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Heat"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x Champion",
+      "MVP",
+      "3x Finals MVP"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Kobe Bryant",
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "5x Champion",
+      "MVP",
+      "2x Finals MVP"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75",
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Hakeem Olajuwon",
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x Champion",
+      "MVP",
+      "2x Defensive POY"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Oscar Robertson",
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "Royals",
+      "Bucks"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Triple-Double Season"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Jerry West",
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "The Logo",
+      "Finals MVP",
+      "14x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Kevin Durant",
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "teams": [
+      "SuperSonics/Thunder",
+      "Warriors",
+      "Suns"
+    ],
+    "rating": 94,
+    "accolades": [
+      "2x Champion",
+      "MVP",
+      "2x Finals MVP"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Stephen Curry",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 93,
+    "accolades": [
+      "4x Champion",
+      "2x MVP",
+      "Greatest Shooter Ever"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Dirk Nowitzki",
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "MVP",
+      "Finals MVP"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75",
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Kevin Garnett",
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "MVP",
+      "Defensive POY"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Dwyane Wade",
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75",
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Charles Barkley",
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "76ers",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "11x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Karl Malone",
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "teams": [
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x MVP",
+      "The Mailman"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "John Stockton",
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Time Assists Leader",
+      "All-Time Steals Leader"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Isiah Thomas",
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Julius Erving",
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "teams": [
+      "Nets",
+      "76ers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Dr. J"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "James Harden",
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Thunder",
+      "Rockets",
+      "76ers",
+      "Clippers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Chris Paul",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "teams": [
+      "Hornets",
+      "Clippers",
+      "Rockets",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Assists Leader",
+      "Steals Leader"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Scottie Pippen",
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 90,
+    "accolades": [
+      "6x Champion",
+      "Defensive POY"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "David Robinson",
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "Defensive POY"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Patrick Ewing",
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "11x All-Star",
+      "Rookie of the Year"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Elgin Baylor",
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "11x All-Star",
+      "Rookie of the Year"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Moses Malone",
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "teams": [
+      "Rockets",
+      "76ers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x MVP",
+      "Champion"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Allen Iverson",
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Steve Nash",
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Suns",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x MVP",
+      "Assists Leader"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Ray Allen",
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Bucks",
+      "SuperSonics",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Time 3PT Leader"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "George Gervin",
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x Scoring Champ",
+      "Iceman"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Clyde Drexler",
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Trail Blazers",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "10x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Dominique Wilkins",
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Scoring Champ",
+      "Human Highlight Film"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Bob Pettit",
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s-1960s",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x MVP",
+      "Champion"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "George Mikan",
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "5x Champion",
+      "Mr. Basketball"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Yao Ming",
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "8x All-Star",
+      "Rookie of the Year"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Kawhi Leonard",
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Spurs",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Luka Doncic",
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Scoring Champ",
+      "5x All-NBA First Team"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Shai Gilgeous-Alexander",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Thunder"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "Scoring Champ"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Joel Embiid",
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "MVP",
+      "Scoring Champ"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Jayson Tatum",
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Anthony Davis",
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Hornets/Pelicans",
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Defensive POY"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Russell Westbrook",
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "teams": [
+      "Thunder",
+      "Wizards",
+      "Lakers",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "MVP",
+      "Triple-Double Machine"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Damian Lillard",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "7x All-Star",
+      "Logo Lillard"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Kyrie Irving",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Cavaliers",
+      "Celtics",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "Iconic Handles"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Manu Ginobili",
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 83,
+    "accolades": [
+      "4x Champion",
+      "Sixth Man of the Year"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Tony Parker",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 82,
+    "accolades": [
+      "4x Champion",
+      "Finals MVP"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Chauncey Billups",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Pistons",
+      "Nuggets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Ben Wallace",
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion",
+      "4x Defensive POY"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Vince Carter",
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Raptors",
+      "Nets",
+      "Suns"
+    ],
+    "rating": 83,
+    "accolades": [
+      "8x All-Star",
+      "Dunk Legend"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Tracy McGrady",
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Magic",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "7x All-Star",
+      "2x Scoring Champ"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Dwight Howard",
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Rockets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "3x Defensive POY"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Reggie Miller",
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "5x All-Star",
+      "Clutch Shooter"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Gary Payton",
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "SuperSonics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Defensive POY",
+      "The Glove"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 60,
+    "name": "Paul Pierce",
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Wizards"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 61,
+    "name": "Chris Bosh",
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x Champion",
+      "11x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 62,
+    "name": "Draymond Green",
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x Champion",
+      "Defensive POY"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "Klay Thompson",
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Warriors",
+      "Mavericks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "4x Champion",
+      "Splash Brother"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 64,
+    "name": "Kyle Lowry",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "teams": [
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion",
+      "6x All-Star"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 65,
+    "name": "Jrue Holiday",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "teams": [
+      "76ers",
+      "Pelicans",
+      "Bucks",
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x Champion",
+      "All-Defense"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 66,
+    "name": "Mike Conley",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "teams": [
+      "Grizzlies",
+      "Jazz",
+      "Timberwolves"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Iron Man",
+      "Sportsmanship Award"
+    ],
+    "categories": []
+  },
+  {
+    "id": 67,
+    "name": "Al Horford",
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion",
+      "5x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 68,
+    "name": "Paul George",
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Pacers",
+      "Thunder",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA First Team",
+      "9x All-Star"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 69,
+    "name": "Blake Griffin",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Clippers",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [
+      "6x All-Star",
+      "Dunk Champion"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 70,
+    "name": "DeMarcus Cousins",
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Kings",
+      "Pelicans"
+    ],
+    "rating": 81,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 71,
+    "name": "Rajon Rondo",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "teams": [
+      "Celtics",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion",
+      "Assists Leader"
+    ],
+    "categories": []
+  },
+  {
+    "id": 72,
+    "name": "Deron Williams",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Jazz",
+      "Nets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "3x All-Star",
+      "Elite Point Guard"
+    ],
+    "categories": []
+  },
+  {
+    "id": 73,
+    "name": "Joe Johnson",
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Suns",
+      "Hawks",
+      "Nets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "7x All-Star",
+      "Iso Joe"
+    ],
+    "categories": []
+  },
+  {
+    "id": 74,
+    "name": "Jason Kidd",
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Nets",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "Assists Leader"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 75,
+    "name": "Grant Hill",
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Pistons",
+      "Magic",
+      "Suns"
+    ],
+    "rating": 83,
+    "accolades": [
+      "7x All-Star",
+      "Rookie of the Year"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 76,
+    "name": "Penny Hardaway",
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Magic",
+      "Suns"
+    ],
+    "rating": 82,
+    "accolades": [
+      "4x All-Star",
+      "All-NBA First Team"
+    ],
+    "categories": []
+  },
+  {
+    "id": 77,
+    "name": "Chris Webber",
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Warriors",
+      "Bullets",
+      "Kings"
+    ],
+    "rating": 83,
+    "accolades": [
+      "5x All-Star",
+      "Rookie of the Year"
+    ],
+    "categories": []
+  },
+  {
+    "id": 78,
+    "name": "Jermaine O'Neal",
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Trail Blazers",
+      "Pacers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "6x All-Star",
+      "Shot Blocker"
+    ],
+    "categories": []
+  },
+  {
+    "id": 79,
+    "name": "Elton Brand",
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Bulls",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "Rookie of the Year"
+    ],
+    "categories": []
+  },
+  {
+    "id": 80,
+    "name": "Antawn Jamison",
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Warriors",
+      "Wizards",
+      "Cavaliers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "6th Man of the Year"
+    ],
+    "categories": []
+  },
+  {
+    "id": 81,
+    "name": "Shawn Marion",
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Suns",
+      "Heat",
+      "Mavericks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "4x All-Star",
+      "The Matrix"
+    ],
+    "categories": []
+  },
+  {
+    "id": 82,
+    "name": "Amar'e Stoudemire",
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "6x All-Star",
+      "Rookie of the Year"
+    ],
+    "categories": []
+  },
+  {
+    "id": 83,
+    "name": "Tim Hardaway",
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Warriors",
+      "Heat"
+    ],
+    "rating": 82,
+    "accolades": [
+      "5x All-Star",
+      "Killer Crossover"
+    ],
+    "categories": []
+  },
+  {
+    "id": 84,
+    "name": "Kevin Johnson",
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 82,
+    "accolades": [
+      "3x All-Star",
+      "Elite Scorer"
+    ],
+    "categories": []
+  },
+  {
+    "id": 85,
+    "name": "Alonzo Mourning",
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Hornets",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "2x Defensive POY"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 86,
+    "name": "Dikembe Mutombo",
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Nuggets",
+      "Hawks",
+      "76ers",
+      "Rockets"
+    ],
+    "rating": 83,
+    "accolades": [
+      "4x Defensive POY",
+      "Finger Wag"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 87,
+    "name": "Rasheed Wallace",
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Trail Blazers",
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion",
+      "4x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 88,
+    "name": "Richard Hamilton",
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Wizards",
+      "Pistons"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 89,
+    "name": "Walt Frazier",
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "Clyde"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 90,
+    "name": "Earl Monroe",
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "Bullets",
+      "Knicks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "Pearl"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 91,
+    "name": "Willis Reed",
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion",
+      "MVP"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 92,
+    "name": "Bob Lanier",
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "teams": [
+      "Pistons",
+      "Bucks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "8x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 93,
+    "name": "Pete Maravich",
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s",
+    "teams": [
+      "Hawks",
+      "Jazz",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x All-Star",
+      "Pistol Pete"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 94,
+    "name": "Rick Barry",
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1980s",
+    "teams": [
+      "Warriors",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 95,
+    "name": "Nate Thurmond",
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "Warriors",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "7x All-Star",
+      "Shot Blocker"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 96,
+    "name": "Artis Gilmore",
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "teams": [
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 82,
+    "accolades": [
+      "11x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 97,
+    "name": "Dan Issel",
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 80,
+    "accolades": [
+      "6x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 98,
+    "name": "Adrian Dantley",
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "teams": [
+      "Jazz",
+      "Nuggets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x Scoring Champ"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 99,
+    "name": "Bernard King",
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Scoring Champ",
+      "Comeback Legend"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 100,
+    "name": "Sidney Moncrief",
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x Defensive POY"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 101,
+    "name": "Alex English",
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "8x All-Star",
+      "Scoring Machine"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 102,
+    "name": "Mitch Richmond",
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Warriors",
+      "Kings",
+      "Wizards"
+    ],
+    "rating": 81,
+    "accolades": [
+      "6x All-Star",
+      "Rookie of the Year"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 103,
+    "name": "Glen Rice",
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "Lakers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 104,
+    "name": "Gilbert Arenas",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Wizards"
+    ],
+    "rating": 82,
+    "accolades": [
+      "3x All-Star",
+      "Agent Zero"
+    ],
+    "categories": []
+  },
+  {
+    "id": 105,
+    "name": "Baron Davis",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Hornets",
+      "Warriors",
+      "Clippers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 106,
+    "name": "Steve Francis",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Rockets",
+      "Magic"
+    ],
+    "rating": 80,
+    "accolades": [
+      "3x All-Star",
+      "Rookie of the Year"
+    ],
+    "categories": []
+  },
+  {
+    "id": 107,
+    "name": "DeMar DeRozan",
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Raptors",
+      "Spurs",
+      "Bulls",
+      "Kings"
+    ],
+    "rating": 84,
+    "accolades": [
+      "6x All-Star"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 108,
+    "name": "Zach LaVine",
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Timberwolves",
+      "Bulls"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x All-Star",
+      "Dunk Champion"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 109,
+    "name": "Domantas Sabonis",
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Pacers",
+      "Kings"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 110,
+    "name": "Khris Middleton",
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 111,
+    "name": "Bruce Bowen",
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 74,
+    "accolades": [
+      "3x Champion",
+      "8x All-Defense"
+    ],
+    "categories": []
+  },
+  {
+    "id": 112,
+    "name": "Robert Horry",
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Rockets",
+      "Lakers",
+      "Spurs"
+    ],
+    "rating": 75,
+    "accolades": [
+      "7x Champion",
+      "Big Shot Bob"
+    ],
+    "categories": []
+  },
+  {
+    "id": 113,
+    "name": "Danny Green",
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Spurs",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x Champion",
+      "3-and-D Wing"
+    ],
+    "categories": []
+  },
+  {
+    "id": 114,
+    "name": "Shane Battier",
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Grizzlies",
+      "Rockets",
+      "Heat"
+    ],
+    "rating": 75,
+    "accolades": [
+      "2x Champion",
+      "Charge Taker"
+    ],
+    "categories": []
+  },
+  {
+    "id": 115,
+    "name": "P.J. Tucker",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Suns",
+      "Rockets",
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion",
+      "Corner 3 Specialist"
+    ],
+    "categories": []
+  },
+  {
+    "id": 116,
+    "name": "Marcus Smart",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Celtics",
+      "Grizzlies"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Defensive POY",
+      "All-Defense"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 117,
+    "name": "Luol Deng",
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Bulls",
+      "Heat",
+      "Lakers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "categories": []
+  },
+  {
+    "id": 118,
+    "name": "Andre Iguodala",
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Warriors",
+      "Heat"
+    ],
+    "rating": 78,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 119,
+    "name": "Nikola Vucevic",
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Magic",
+      "Bulls"
+    ],
+    "rating": 78,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 120,
+    "name": "Zach Randolph",
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Trail Blazers",
+      "Grizzlies"
+    ],
+    "rating": 77,
+    "accolades": [
+      "2x All-Star",
+      "Grit and Grind"
+    ],
+    "categories": []
+  },
+  {
+    "id": 121,
+    "name": "David West",
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Hornets",
+      "Pacers",
+      "Spurs",
+      "Warriors"
+    ],
+    "rating": 76,
+    "accolades": [
+      "2x All-Star",
+      "2x Champion"
+    ],
+    "categories": []
+  },
+  {
+    "id": 122,
+    "name": "Monta Ellis",
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Warriors",
+      "Bucks",
+      "Mavericks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Prolific Scorer"
+    ],
+    "categories": []
+  },
+  {
+    "id": 123,
+    "name": "J.R. Smith",
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Nuggets",
+      "Knicks",
+      "Cavaliers"
+    ],
+    "rating": 75,
+    "accolades": [
+      "2x Champion",
+      "6th Man of the Year"
+    ],
+    "categories": []
+  },
+  {
+    "id": 124,
+    "name": "Lou Williams",
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "teams": [
+      "76ers",
+      "Hawks",
+      "Rockets",
+      "Lakers",
+      "Clippers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x 6th Man of the Year"
+    ],
+    "categories": []
+  },
+  {
+    "id": 125,
+    "name": "Jamal Crawford",
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Hawks",
+      "Clippers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x 6th Man of the Year"
+    ],
+    "categories": []
+  },
+  {
+    "id": 126,
+    "name": "Nate Robinson",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Knicks",
+      "Celtics",
+      "Bulls"
+    ],
+    "rating": 73,
+    "accolades": [
+      "3x Dunk Champion"
+    ],
+    "categories": []
+  },
+  {
+    "id": 127,
+    "name": "Stephon Marbury",
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Timberwolves",
+      "Nets",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 78,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 128,
+    "name": "Antoine Walker",
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Celtics",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 129,
+    "name": "Latrell Sprewell",
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Warriors",
+      "Knicks",
+      "Timberwolves"
+    ],
+    "rating": 78,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 130,
+    "name": "Theo Ratliff",
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Pistons",
+      "76ers",
+      "Trail Blazers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "All-Star",
+      "Shot Blocker"
+    ],
+    "categories": []
+  },
+  {
+    "id": 131,
+    "name": "Marcus Camby",
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Raptors",
+      "Knicks",
+      "Nuggets",
+      "Clippers"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Defensive POY"
+    ],
+    "categories": []
+  },
+  {
+    "id": 132,
+    "name": "Metta World Peace",
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Bulls",
+      "Pacers",
+      "Kings",
+      "Lakers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Champion",
+      "Defensive POY"
+    ],
+    "categories": []
+  },
+  {
+    "id": 133,
+    "name": "Jason Terry",
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Hawks",
+      "Mavericks",
+      "Celtics"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion",
+      "6th Man of the Year"
+    ],
+    "categories": []
+  },
+  {
+    "id": 134,
+    "name": "Ben Gordon",
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Bulls",
+      "Pistons"
+    ],
+    "rating": 76,
+    "accolades": [
+      "6th Man of the Year"
+    ],
+    "categories": []
+  },
+  {
+    "id": 135,
+    "name": "Andre Miller",
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Nuggets",
+      "76ers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Steady Playmaker"
+    ],
+    "categories": []
+  },
+  {
+    "id": 136,
+    "name": "Mike Bibby",
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "teams": [
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 137,
+    "name": "Terry Porter",
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Trail Blazers",
+      "Timberwolves"
+    ],
+    "rating": 76,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 138,
+    "name": "Rolando Blackman",
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 139,
+    "name": "Dale Ellis",
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "SuperSonics",
+      "Bucks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "All-Star",
+      "Sharpshooter"
+    ],
+    "categories": []
+  },
+  {
+    "id": 140,
+    "name": "Dan Majerle",
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Suns",
+      "Heat"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 141,
+    "name": "Mookie Blaylock",
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Nets",
+      "Hawks"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Steals Leader"
+    ],
+    "categories": []
+  },
+  {
+    "id": 142,
+    "name": "Mark Price",
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "4x All-Star",
+      "Elite Shooter"
+    ],
+    "categories": []
+  },
+  {
+    "id": 143,
+    "name": "World B. Free",
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "teams": [
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 75,
+    "accolades": [
+      "All-Star",
+      "All-World"
+    ],
+    "categories": []
+  },
+  {
+    "id": 144,
+    "name": "Paul Westphal",
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "teams": [
+      "Celtics",
+      "Suns"
+    ],
+    "rating": 76,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 145,
+    "name": "Connie Hawkins",
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "Suns",
+      "Lakers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "All-Star",
+      "Playground Legend"
+    ],
+    "categories": []
+  },
+  {
+    "id": 146,
+    "name": "Dave Cowens",
+    "positions": [
+      "C"
+    ],
+    "era": "1970s",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x Champion",
+      "MVP"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 147,
+    "name": "Fred VanVleet",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Raptors",
+      "Rockets"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 148,
+    "name": "Marcus Morris",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Suns",
+      "Pistons",
+      "Clippers"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Solid Wing Scorer"
+    ],
+    "categories": []
+  },
+  {
+    "id": 149,
+    "name": "D'Angelo Russell",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Lakers",
+      "Nets",
+      "Timberwolves"
+    ],
+    "rating": 78,
+    "accolades": [
+      "All-Star"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 150,
+    "name": "Buddy Hield",
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Kings",
+      "76ers",
+      "Pacers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "3PT Specialist"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 151,
+    "name": "CJ McCollum",
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Trail Blazers",
+      "Pelicans"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Most Improved Player"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 152,
+    "name": "Brook Lopez",
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Nets",
+      "Bucks"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 153,
+    "name": "Jonas Valanciunas",
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Raptors",
+      "Grizzlies",
+      "Pelicans"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Rebounding Big"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 154,
+    "name": "Otto Porter Jr.",
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Wizards",
+      "Bulls",
+      "Warriors"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion",
+      "3-and-D"
+    ],
+    "categories": []
+  },
+  {
+    "id": 155,
+    "name": "Harrison Barnes",
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Kings"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 156,
+    "name": "Kentavious Caldwell-Pope",
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Pistons",
+      "Lakers",
+      "Nuggets",
+      "Magic"
+    ],
+    "rating": 76,
+    "accolades": [
+      "2x Champion"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 157,
+    "name": "Kelly Olynyk",
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Celtics",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Versatile Big"
+    ],
+    "categories": []
+  },
+  {
+    "id": 158,
+    "name": "Spencer Dinwiddie",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Sixth Man Scorer"
+    ],
+    "categories": []
+  },
+  {
+    "id": 159,
+    "name": "Jordan Clarkson",
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Lakers",
+      "Jazz"
+    ],
+    "rating": 77,
+    "accolades": [
+      "6th Man of the Year"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 160,
+    "name": "Tyus Jones",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Timberwolves",
+      "Wizards"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Assist-to-Turnover King"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 161,
+    "name": "Dennis Schroder",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Hawks",
+      "Lakers",
+      "Nets"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Steady Starter"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 162,
+    "name": "Victor Wembanyama",
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year",
+      "Unicorn Talent"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 163,
+    "name": "Anthony Edwards",
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star",
+      "Explosive Scorer"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 164,
+    "name": "Ja Morant",
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Grizzlies"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-Star",
+      "Highlight Machine"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 165,
+    "name": "Devin Booker",
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-Star",
+      "Elite Scorer"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 166,
+    "name": "Jaylen Brown",
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 167,
+    "name": "Tyrese Haliburton",
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star",
+      "Elite Passer"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 168,
+    "name": "Paolo Banchero",
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 169,
+    "name": "Zion Williamson",
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star",
+      "Explosive Finisher"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 170,
+    "name": "Trae Young",
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-Star",
+      "Deep Range Shooter"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 171,
+    "name": "LaMelo Ball",
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Hornets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star",
+      "Rookie of the Year"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 172,
+    "name": "Karl-Anthony Towns",
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Timberwolves",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "4x All-Star",
+      "Stretch Big"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 173,
+    "name": "Bam Adebayo",
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star",
+      "Defensive Anchor"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 174,
+    "name": "Jimmy Butler",
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "76ers",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "6x All-Star",
+      "Playoff Riser"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 175,
+    "name": "Rudy Gobert",
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Jazz",
+      "Timberwolves"
+    ],
+    "rating": 86,
+    "accolades": [
+      "4x Defensive POY"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 176,
+    "name": "De'Aaron Fox",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Kings",
+      "Spurs"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star",
+      "Elite Speed"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 177,
+    "name": "Jalen Brunson",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Mavericks",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star",
+      "Clutch Scorer"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 178,
+    "name": "Chet Holmgren",
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Thunder"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Defense",
+      "Rim Protector"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 179,
+    "name": "Franz Wagner",
+    "positions": [
+      "SF"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Rising Star"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 180,
+    "name": "Evan Mobley",
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Defensive POY"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 181,
+    "name": "Kristaps Porzingis",
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Knicks",
+      "Mavericks",
+      "Wizards",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "Unicorn"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 182,
+    "name": "Donovan Mitchell",
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Jazz",
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x All-Star",
+      "Spida"
+    ],
+    "categories": [
+      "2010s-stars",
+      "modern-day"
+    ]
+  },
+  {
+    "id": 183,
+    "name": "Dennis Rodman",
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Pistons",
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [
+      "5x Champion",
+      "2x Defensive POY",
+      "7x Rebounding Champ"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 184,
+    "name": "Bill Walton",
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "teams": [
+      "Trail Blazers",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "6th Man of the Year"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 185,
+    "name": "Pau Gasol",
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Grizzlies",
+      "Lakers",
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "6x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 186,
+    "name": "Marc Gasol",
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "Defensive POY"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 187,
+    "name": "Kevin Love",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Timberwolves",
+      "Cavaliers",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "5x All-Star"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 188,
+    "name": "John Wall",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Wizards",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 81,
+    "accolades": [
+      "5x All-Star"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 189,
+    "name": "Bradley Beal",
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Wizards",
+      "Suns"
+    ],
+    "rating": 83,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 190,
+    "name": "Kemba Walker",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Bobcats/Hornets",
+      "Celtics"
+    ],
+    "rating": 80,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 191,
+    "name": "DeAndre Jordan",
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Clippers",
+      "Mavericks",
+      "Nets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-Star",
+      "Rebounding Leader"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 192,
+    "name": "Serge Ibaka",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Thunder",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion",
+      "Shot Blocker"
+    ],
+    "categories": [
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 193,
+    "name": "Vlade Divac",
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Lakers",
+      "Kings"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "Passing Big"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 194,
+    "name": "Toni Kukoc",
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 80,
+    "accolades": [
+      "3x Champion",
+      "6th Man of the Year"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 195,
+    "name": "Drazen Petrovic",
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Nets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Star",
+      "Sharpshooting Legend"
+    ],
+    "categories": [
+      "hall-of-fame"
+    ]
+  },
+  {
+    "id": 196,
+    "name": "Sam Cassell",
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Rockets",
+      "Bucks",
+      "Timberwolves",
+      "Clippers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 197,
+    "name": "Steve Smith",
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Heat",
+      "Hawks",
+      "Trail Blazers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "All-Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 198,
+    "name": "Larry Johnson",
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Hornets",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "Rookie of the Year"
+    ],
+    "categories": []
+  },
+  {
+    "id": 199,
+    "name": "Jeff Hornacek",
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Suns",
+      "Jazz"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Sharpshooter"
+    ],
+    "categories": []
+  },
+  {
+    "id": 200,
+    "name": "Detlef Schrempf",
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Pacers",
+      "SuperSonics",
+      "Trail Blazers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "3x 6th Man of the Year"
+    ],
+    "categories": []
+  },
+  {
+    "id": 201,
+    "name": "Larry Nance Jr.",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Lakers",
+      "Cavaliers",
+      "Pelicans",
+      "Hawks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Athletic Big"
+    ],
+    "categories": [
+      "modern-day"
+    ]
+  },
+  {
+    "id": 202,
+    "name": "Nikola Mirotic",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "teams": [
+      "Bulls",
+      "Pelicans"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Stretch Four"
+    ],
+    "categories": []
+  },
+  {
+    "id": 203,
+    "name": "Kwame Brown",
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Wizards",
+      "Lakers",
+      "Grizzlies",
+      "Pistons",
+      "Bobcats",
+      "76ers"
+    ],
+    "rating": 52,
+    "accolades": [
+      "#1 Pick, 2001",
+      "Draft Bust"
+    ],
+    "categories": []
+  },
+  {
+    "id": 204,
+    "name": "Anthony Bennett",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Cavaliers",
+      "Timberwolves",
+      "Raptors",
+      "Nets"
+    ],
+    "rating": 45,
+    "accolades": [
+      "#1 Pick, 2013",
+      "Out of NBA by 26"
+    ],
+    "categories": []
+  },
+  {
+    "id": 205,
+    "name": "Darko Milicic",
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Pistons",
+      "Magic",
+      "Grizzlies",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#2 Pick, 2003",
+      "Passed on Wade, Melo & Bosh"
+    ],
+    "categories": []
+  },
+  {
+    "id": 206,
+    "name": "Jan Vesely",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Wizards",
+      "Nuggets"
+    ],
+    "rating": 48,
+    "accolades": [
+      "#6 Pick, 2011",
+      "Infamous Airball Dunk"
+    ],
+    "categories": []
+  },
+  {
+    "id": 207,
+    "name": "Hasheem Thabeet",
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Grizzlies",
+      "Rockets",
+      "Trail Blazers",
+      "Thunder"
+    ],
+    "rating": 47,
+    "accolades": [
+      "#2 Pick, 2009",
+      "Short-Lived Top Pick"
+    ],
+    "categories": []
+  },
+  {
+    "id": 208,
+    "name": "Adam Morrison",
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Bobcats",
+      "Lakers"
+    ],
+    "rating": 46,
+    "accolades": [
+      "#3 Pick, 2006",
+      "2x Champion (Bench)"
+    ],
+    "categories": []
+  },
+  {
+    "id": 209,
+    "name": "Michael Olowokandi",
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Clippers",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#1 Pick, 1998"
+    ],
+    "categories": []
+  },
+  {
+    "id": 210,
+    "name": "Greg Oden",
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Trail Blazers",
+      "Heat"
+    ],
+    "rating": 55,
+    "accolades": [
+      "#1 Pick, 2007",
+      "Injury-Riddled Career"
+    ],
+    "categories": []
+  },
+  {
+    "id": 211,
+    "name": "Sam Bowie",
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Trail Blazers",
+      "Nets",
+      "Lakers"
+    ],
+    "rating": 54,
+    "accolades": [
+      "#2 Pick, 1984, Ahead of MJ"
+    ],
+    "categories": []
+  },
+  {
+    "id": 212,
+    "name": "Nikoloz Tskitishvili",
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Nuggets",
+      "Warriors",
+      "Bobcats"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#5 Pick, 2002"
+    ],
+    "categories": []
+  },
+  {
+    "id": 213,
+    "name": "Robert Swift",
+    "positions": [
+      "C"
+    ],
+    "era": "2000s",
+    "teams": [
+      "SuperSonics"
+    ],
+    "rating": 52,
+    "accolades": [
+      "Lottery Pick, 2004"
+    ],
+    "categories": []
+  },
+  {
+    "id": 214,
+    "name": "Yaroslav Korolev",
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Clippers"
+    ],
+    "rating": 48,
+    "accolades": [
+      "#12 Pick, 2005"
+    ],
+    "categories": []
+  },
+  {
+    "id": 215,
+    "name": "Frederic Weis",
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 45,
+    "accolades": [
+      "#15 Pick, 1999",
+      "Never Played in the NBA"
+    ],
+    "categories": []
+  },
+  {
+    "id": 216,
+    "name": "Marcus Fizer",
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Bulls",
+      "Hawks"
+    ],
+    "rating": 66,
+    "accolades": [
+      "#4 Pick, 2000"
+    ],
+    "categories": []
+  },
+  {
+    "id": 217,
+    "name": "DerMarr Johnson",
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Hawks",
+      "Nuggets",
+      "Bobcats"
+    ],
+    "rating": 67,
+    "accolades": [
+      "#6 Pick, 2000"
+    ],
+    "categories": []
+  },
+  {
+    "id": 218,
+    "name": "Rafael Araujo",
+    "positions": [
+      "C"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Raptors",
+      "Jazz"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#8 Pick, 2004"
+    ],
+    "categories": []
+  },
+  {
+    "id": 219,
+    "name": "Ndudi Ebi",
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 46,
+    "accolades": [
+      "#26 Pick, 2003"
+    ],
+    "categories": []
+  },
+  {
+    "id": 220,
+    "name": "Sean May",
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Bobcats",
+      "Kings"
+    ],
+    "rating": 65,
+    "accolades": [
+      "#13 Pick, 2005"
+    ],
+    "categories": []
+  },
+  {
+    "id": 221,
+    "name": "Joe Alexander",
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#8 Pick, 2008"
+    ],
+    "categories": []
+  },
+  {
+    "id": 222,
+    "name": "Anthony Randolph",
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Warriors",
+      "Timberwolves",
+      "Knicks"
+    ],
+    "rating": 62,
+    "accolades": [
+      "#14 Pick, 2008"
+    ],
+    "categories": []
+  },
+  {
+    "id": 223,
+    "name": "Ekpe Udoh",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Warriors",
+      "Bucks",
+      "Clippers"
+    ],
+    "rating": 63,
+    "accolades": [
+      "#6 Pick, 2010"
+    ],
+    "categories": []
+  },
+  {
+    "id": 224,
+    "name": "Bruno Caboclo",
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Raptors",
+      "Rockets"
+    ],
+    "rating": 45,
+    "accolades": [
+      "#20 Pick, 2014",
+      "\"The Next Durant... in 2 Years\""
+    ],
+    "categories": []
+  },
+  {
+    "id": 225,
+    "name": "Royce White",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Rockets",
+      "76ers"
+    ],
+    "rating": 48,
+    "accolades": [
+      "#16 Pick, 2012",
+      "Never Played a Game for Houston"
+    ],
+    "categories": []
+  },
+  {
+    "id": 226,
+    "name": "Dragan Bender",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Suns",
+      "Bucks"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#4 Pick, 2016"
+    ],
+    "categories": []
+  },
+  {
+    "id": 227,
+    "name": "Wesley Johnson",
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Timberwolves",
+      "Suns",
+      "Lakers",
+      "Clippers"
+    ],
+    "rating": 64,
+    "accolades": [
+      "#4 Pick, 2010"
+    ],
+    "categories": []
+  },
+  {
+    "id": 228,
+    "name": "Derrick Williams",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Timberwolves",
+      "Kings",
+      "Knicks"
+    ],
+    "rating": 65,
+    "accolades": [
+      "#2 Pick, 2011"
+    ],
+    "categories": []
+  },
+  {
+    "id": 229,
+    "name": "Thomas Robinson",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Kings",
+      "Rockets",
+      "Trail Blazers",
+      "76ers"
+    ],
+    "rating": 63,
+    "accolades": [
+      "#5 Pick, 2012"
+    ],
+    "categories": []
+  },
+  {
+    "id": 230,
+    "name": "Shawn Bradley",
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "76ers",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#2 Pick, 1993"
+    ],
+    "categories": []
+  },
+  {
+    "id": 231,
+    "name": "Jonny Flynn",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 45,
+    "accolades": [
+      "#6 Pick, 2009, Ahead of Steph Curry"
+    ],
+    "categories": []
+  },
+  {
+    "id": 232,
+    "name": "Tyrus Thomas",
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Bulls",
+      "Bobcats"
+    ],
+    "rating": 64,
+    "accolades": [
+      "#4 Pick, 2006"
+    ],
+    "categories": []
+  },
+  {
+    "id": 233,
+    "name": "Patrick O'Bryant",
+    "positions": [
+      "C"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Warriors",
+      "Celtics"
+    ],
+    "rating": 48,
+    "accolades": [
+      "#9 Pick, 2006"
+    ],
+    "categories": []
+  },
+  {
+    "id": 234,
+    "name": "Jerome Moiso",
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Celtics",
+      "Mavericks",
+      "Knicks",
+      "Nuggets"
+    ],
+    "rating": 46,
+    "accolades": [
+      "#11 Pick, 2000"
+    ],
+    "categories": []
+  },
+  {
+    "id": 235,
+    "name": "Jay Williams",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#2 Pick, 2002",
+      "Career Cut Short by Motorcycle Accident"
+    ],
+    "categories": []
+  },
+  {
+    "id": 236,
+    "name": "Kirk Haston",
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 46,
+    "accolades": [
+      "#16 Pick, 2001"
+    ],
+    "categories": []
+  },
+  {
+    "id": 237,
+    "name": "Fran Vazquez",
+    "positions": [
+      "C"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 45,
+    "accolades": [
+      "#11 Pick, 2005",
+      "Never Came to the NBA"
+    ],
+    "categories": []
+  },
+  {
+    "id": 238,
+    "name": "Chris Washburn",
+    "positions": [
+      "C"
+    ],
+    "era": "1980s",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#3 Pick, 1986"
+    ],
+    "categories": []
+  },
+  {
+    "id": 239,
+    "name": "William Bedford",
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Suns",
+      "Pistons",
+      "Clippers"
+    ],
+    "rating": 52,
+    "accolades": [
+      "#6 Pick, 1986"
+    ],
+    "categories": []
+  },
+  {
+    "id": 240,
+    "name": "Randy White",
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#20 Pick, 1994"
+    ],
+    "categories": []
+  },
+  {
+    "id": 241,
+    "name": "Todd Fuller",
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Warriors",
+      "Rockets",
+      "Nuggets",
+      "Hawks"
+    ],
+    "rating": 48,
+    "accolades": [
+      "#11 Pick, 1996, Ahead of Kobe & Nash"
+    ],
+    "categories": []
+  },
+  {
+    "id": 242,
+    "name": "Jonathan Bender",
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 68,
+    "accolades": [
+      "#5 Pick, 1999"
+    ],
+    "categories": []
+  },
+  {
+    "id": 243,
+    "name": "Korleone Young",
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 45,
+    "accolades": [
+      "#40 Pick, 1998",
+      "Played 15 Total Minutes"
+    ],
+    "categories": []
+  },
+  {
+    "id": 244,
+    "name": "Leon Smith",
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Mavericks",
+      "Spurs"
+    ],
+    "rating": 46,
+    "accolades": [
+      "1st Round Pick, 1999"
+    ],
+    "categories": []
+  },
+  {
+    "id": 245,
+    "name": "Sebastian Telfair",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Trail Blazers",
+      "Celtics",
+      "Timberwolves",
+      "Clippers",
+      "Suns",
+      "Raptors"
+    ],
+    "rating": 50,
+    "accolades": [
+      "Prep-to-Pro Hype",
+      "#13 Pick, 2004"
+    ],
+    "categories": []
+  },
+  {
+    "id": 246,
+    "name": "Renaldo Balkman",
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Knicks",
+      "Nuggets"
+    ],
+    "rating": 45,
+    "accolades": [
+      "#20 Pick, 2006"
+    ],
+    "categories": []
+  },
+  {
+    "id": 247,
+    "name": "Marcus Banks",
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Celtics",
+      "Timberwolves",
+      "Suns",
+      "Heat"
+    ],
+    "rating": 45,
+    "accolades": [
+      "#13 Pick, 2003"
+    ],
+    "categories": []
+  },
+  {
+    "id": 248,
+    "name": "Trajan Langdon",
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 50,
+    "accolades": [
+      "Late 1st Rounder",
+      "\"Alaskan Assassin\""
+    ],
+    "categories": []
+  },
+  {
+    "id": 249,
+    "name": "Luke Jackson",
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 48,
+    "accolades": [
+      "#10 Pick, 2004"
+    ],
+    "categories": []
+  },
+  {
+    "id": 250,
+    "name": "Josh Selby",
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Grizzlies"
+    ],
+    "rating": 46,
+    "accolades": [
+      "Former #1 High School Recruit",
+      "2nd Round Bust"
+    ],
+    "categories": []
+  },
+  {
+    "id": 251,
+    "name": "Perry Jones III",
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Thunder",
+      "Celtics"
+    ],
+    "rating": 52,
+    "accolades": [
+      "#28 Pick, 2012"
+    ],
+    "categories": []
+  },
+  {
+    "id": 252,
+    "name": "James Michael McAdoo",
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Grizzlies"
+    ],
+    "rating": 50,
+    "accolades": [
+      "2nd Round Pick",
+      "Fringe NBA Career"
+    ],
+    "categories": []
+  }
+]

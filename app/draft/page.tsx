@@ -1,0 +1,213 @@
+"use client";
+
+import { Suspense, useEffect, useRef } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { CATEGORIES } from "@/lib/categories";
+import { bestSlotForPosition, canUserBid, openSlots, type DraftState } from "@/lib/draft";
+import { useGame } from "@/lib/GameContext";
+import Header from "@/components/Header";
+import PlayerCard from "@/components/PlayerCard";
+import RosterSlot from "@/components/RosterSlot";
+import BidInput from "@/components/BidInput";
+import CountdownTimer from "@/components/CountdownTimer";
+import CoinFlipAnimation from "@/components/CoinFlipAnimation";
+
+const PLACEMENT_SECONDS = 7;
+
+export default function DraftPage() {
+  return (
+    <Suspense fallback={null}>
+      <DraftPageInner />
+    </Suspense>
+  );
+}
+
+function DraftPageInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get("category");
+  const { draft, submitUserBid, submitUserPass, advanceReveal, placePick, finishDraftAndSimulate, startDraft } = useGame();
+  const simulatedRef = useRef(false);
+  const initializedRef = useRef(false);
+
+  const validCategory = CATEGORIES.find((c) => c.id === categoryParam);
+
+  // Initialize a fresh draft directly from the URL — don't depend on state
+  // set by whatever page linked here, since navigation can outrace it.
+  useEffect(() => {
+    if (initializedRef.current) return;
+    if (!validCategory) {
+      router.replace("/");
+      return;
+    }
+    initializedRef.current = true;
+    startDraft(validCategory.id);
+  }, [validCategory, router, startDraft]);
+
+  useEffect(() => {
+    if (draft?.phase === "revealing") {
+      // Coin-flip reveals get extra time so the flip animation can play out.
+      const delay = draft.reveal?.coinFlip ? 3200 : 1700;
+      const t = setTimeout(() => advanceReveal(), delay);
+      return () => clearTimeout(t);
+    }
+  }, [draft?.phase, draft?.reveal, advanceReveal]);
+
+  // Once the user's roster is full (or they're out of budget) but the CPU
+  // still has slots to fill, there's nothing left for the user to decide —
+  // auto-pass so the CPU-only remainder of the draft plays itself out
+  // instead of stalling on a control the user can't use.
+  const userEligible = draft ? canUserBid(draft) : true;
+  const currentPlayer = draft?.currentPlayer ?? null;
+  useEffect(() => {
+    if (draft?.phase === "bidding" && currentPlayer && !userEligible) {
+      submitUserPass();
+    }
+  }, [draft?.phase, currentPlayer, userEligible, submitUserPass]);
+
+  // Position-selection keyboard shortcuts: 1-5 map to PG..C (same order as
+  // ROSTER_POSITIONS), placing into that slot if it's open.
+  useEffect(() => {
+    if (draft?.phase !== "placing") return;
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      const num = Number(e.key);
+      if (num >= 1 && num <= 5 && draft?.userRoster[num - 1] === null) {
+        e.preventDefault();
+        placePick(num - 1);
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [draft, placePick]);
+
+  useEffect(() => {
+    if (draft?.phase === "done" && !simulatedRef.current) {
+      simulatedRef.current = true;
+      finishDraftAndSimulate();
+      router.push("/results");
+    }
+  }, [draft?.phase, finishDraftAndSimulate, router]);
+
+  if (!validCategory) return null;
+  if (!draft || draft.category !== validCategory.id) {
+    return (
+      <main className="flex min-h-screen items-center justify-center text-neutral-500">
+        Setting up the draft…
+      </main>
+    );
+  }
+
+  const categoryName = validCategory.name;
+
+  return (
+    <main className="mx-auto flex min-h-screen max-w-4xl flex-col">
+      <Header
+        userBudget={draft.userBudget}
+        cpuBudget={draft.cpuBudget}
+        userSlotsOpen={openSlots(draft.userRoster)}
+        cpuSlotsOpen={openSlots(draft.cpuRoster)}
+        categoryName={categoryName}
+      />
+
+      <div className="flex flex-1 flex-col gap-6 px-4 py-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
+          <div className="order-2 md:order-1">
+            <h2 className="mb-2 text-sm font-semibold text-neutral-400">Your Roster</h2>
+            <div className="flex flex-col gap-2">
+              {draft.userRoster.map((entry, i) => (
+                <RosterSlot key={i} entry={entry} index={i} placeable={draft.phase === "placing"} onPlace={placePick} />
+              ))}
+            </div>
+          </div>
+
+          <div className="order-1 flex flex-col items-center gap-4 md:order-2">
+            {draft.phase === "revealing" && draft.reveal ? (
+              <RevealPanel reveal={draft.reveal} />
+            ) : draft.currentPlayer ? (
+              <PlayerCard player={draft.currentPlayer} />
+            ) : null}
+
+            {draft.phase === "bidding" && (
+              <BidInput
+                key={draft.currentPlayer?.id}
+                budget={draft.userBudget}
+                disabled={!canUserBid(draft)}
+                disabledReason={
+                  openSlots(draft.userRoster) === 0
+                    ? "Your roster is full — the CPU is drafting the rest automatically…"
+                    : "You're out of budget — the CPU is drafting the rest automatically…"
+                }
+                onSubmit={submitUserBid}
+                onPass={submitUserPass}
+              />
+            )}
+
+            {draft.phase === "placing" && draft.pendingEntry && (
+              <div className="flex w-full flex-col items-center gap-3">
+                <CountdownTimer
+                  seconds={PLACEMENT_SECONDS}
+                  label="Time to place"
+                  onExpire={() => placePick(bestSlotForPosition(draft.pendingEntry!.player.positions, draft.userRoster))}
+                />
+                <p className="animate-pop rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-center text-sm font-semibold text-amber-300">
+                  You won {draft.pendingEntry.player.name}! Choose a roster slot (press 1-5).
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div className="order-3">
+            <h2 className="mb-2 text-sm font-semibold text-neutral-400">CPU Roster</h2>
+            <div className="flex flex-col gap-2">
+              {draft.cpuRoster.map((entry, i) => (
+                <RosterSlot key={i} entry={entry} index={i} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function RevealPanel({ reveal }: { reveal: NonNullable<DraftState["reveal"]> }) {
+  const winnerText =
+    reveal.winner === "user"
+      ? "You win the bid!"
+      : reveal.winner === "cpu"
+        ? "CPU wins the bid."
+        : "Tied — back in the pool.";
+
+  return (
+    <div className="animate-pop flex w-full flex-col items-center gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-6 text-center">
+      <p className="text-sm text-neutral-400">{reveal.player.name}</p>
+      <div className="flex items-center gap-6">
+        <div>
+          <p className="text-xs text-neutral-500">You</p>
+          <p className="font-mono text-2xl font-bold text-white">{reveal.userPassed ? "Pass" : `$${reveal.userBid}`}</p>
+        </div>
+        <span className="text-neutral-600">vs</span>
+        <div>
+          <p className="text-xs text-neutral-500">CPU</p>
+          <p className="font-mono text-2xl font-bold text-white">{reveal.cpuPassed ? "Pass" : `$${reveal.cpuBid}`}</p>
+        </div>
+      </div>
+
+      {reveal.coinFlip && reveal.winner ? (
+        <CoinFlipAnimation winner={reveal.winner} />
+      ) : (
+        <>
+          {reveal.tie && <p className="text-xs text-amber-400">No decision — back of the queue.</p>}
+          <p
+            className={`text-lg font-bold ${
+              reveal.winner === "user" ? "text-amber-400" : reveal.winner === "cpu" ? "text-red-400" : "text-neutral-400"
+            }`}
+          >
+            {winnerText}
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
