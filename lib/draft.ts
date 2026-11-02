@@ -318,6 +318,10 @@ function drawNextPlayer(state: DraftState): DraftState {
 export function advanceAfterReveal(state: DraftState): DraftState {
   if (state.phase !== "revealing") return state;
   if (state.reveal?.winner === "user" && state.pendingEntry) {
+    // Only one open slot means there's no choice to make — place him there.
+    if (openSlots(state.userRoster) === 1) {
+      return placeUserPick({ ...state, phase: "placing" }, state.userRoster.findIndex((s) => s === null));
+    }
     return { ...state, phase: "placing" };
   }
   return drawNextPlayer(state);
