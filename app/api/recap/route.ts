@@ -75,7 +75,10 @@ export async function POST(request: Request) {
     const client = new Anthropic({ timeout: 10_000, maxRetries: 1 });
     const message = await client.messages.create({
       model: MODEL,
-      max_tokens: 400,
+      max_tokens: 600,
+      // A short recap doesn't need extended thinking, and thinking tokens
+      // count against max_tokens, which left no room for the recap itself.
+      thinking: { type: "disabled" },
       system: SYSTEM_PROMPT,
       messages: [
         {
