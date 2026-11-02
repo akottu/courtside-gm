@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef } from "react";
+import { Suspense, useCallback, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CATEGORIES } from "@/lib/categories";
 import { bestSlotForPosition, canUserBid, forcedRecipient, openSlots, type DraftState } from "@/lib/draft";
@@ -13,6 +13,7 @@ import CountdownTimer from "@/components/CountdownTimer";
 import CoinFlipAnimation from "@/components/CoinFlipAnimation";
 
 const PLACEMENT_SECONDS = 7;
+const DRAFT_COMPLETE_PAUSE_MS = 4000;
 
 export default function DraftPage() {
   return (
@@ -82,13 +83,20 @@ function DraftPageInner() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [draft, placePick]);
 
+  // Pause on the finished rosters before moving on, so the last pick is
+  // visible instead of flashing past. The button skips the wait.
+  const goToResults = useCallback(() => {
+    if (simulatedRef.current) return;
+    simulatedRef.current = true;
+    finishDraftAndSimulate();
+    router.push("/results");
+  }, [finishDraftAndSimulate, router]);
+
   useEffect(() => {
-    if (draft?.phase === "done" && !simulatedRef.current) {
-      simulatedRef.current = true;
-      finishDraftAndSimulate();
-      router.push("/results");
-    }
-  }, [draft?.phase, finishDraftAndSimulate, router]);
+    if (draft?.phase !== "done") return;
+    const t = setTimeout(goToResults, DRAFT_COMPLETE_PAUSE_MS);
+    return () => clearTimeout(t);
+  }, [draft?.phase, goToResults]);
 
   if (!validCategory) return null;
   if (!draft || draft.category !== validCategory.id) {
@@ -144,6 +152,19 @@ function DraftPageInner() {
                 onSubmit={submitUserBid}
                 onPass={submitUserPass}
               />
+            )}
+
+            {draft.phase === "done" && (
+              <div className="animate-pop flex w-full flex-col items-center gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-6 text-center">
+                <p className="text-lg font-extrabold text-amber-300">Draft complete!</p>
+                <p className="text-sm text-neutral-400">Here are the final rosters. Tipping off the series shortly…</p>
+                <button
+                  onClick={goToResults}
+                  className="mt-1 rounded-xl bg-amber-500 px-5 py-2 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
+                >
+                  Start the series
+                </button>
+              </div>
             )}
 
             {draft.phase === "placing" && draft.pendingEntry && (
