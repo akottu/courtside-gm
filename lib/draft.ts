@@ -22,6 +22,9 @@ export interface RevealInfo {
   // True once this reveal was resolved by a forced coin flip (the second
   // time this player has hit a deadlock — tied bids or a mutual pass).
   coinFlip: boolean;
+  // True when one side's roster was already full, so the player went to the
+  // other side automatically for $0 with no bidding.
+  forced: boolean;
 }
 
 export interface DraftState {
@@ -131,9 +134,46 @@ export function createDraft(category: CategoryId, players: Player[]): DraftState
   };
 }
 
+// Once one side's roster is full, the other side must take every remaining
+// player it needs: no bidding, no passing, $0.
+export function forcedRecipient(state: DraftState): Side | null {
+  const userOpen = openSlots(state.userRoster) > 0;
+  const cpuOpen = openSlots(state.cpuRoster) > 0;
+  if (userOpen && !cpuOpen) return "user";
+  if (cpuOpen && !userOpen) return "cpu";
+  return null;
+}
+
 export function submitUserAction(state: DraftState, action: BidAction): DraftState {
   if (state.phase !== "bidding" || !state.currentPlayer) return state;
   const player = state.currentPlayer;
+
+  const forced = forcedRecipient(state);
+  if (forced) {
+    const reveal: RevealInfo = {
+      player,
+      userBid: 0,
+      cpuBid: 0,
+      userPassed: forced !== "user",
+      cpuPassed: forced !== "cpu",
+      winner: forced,
+      amountPaid: 0,
+      tie: false,
+      coinFlip: false,
+      forced: true,
+    };
+    if (forced === "cpu") {
+      const cpuRoster = [...state.cpuRoster];
+      cpuRoster[bestSlotForPosition(player.positions, cpuRoster)] = { player, paid: 0, userBid: 0, cpuBid: 0 };
+      return { ...state, cpuRoster, phase: "revealing", reveal, pendingEntry: null };
+    }
+    return {
+      ...state,
+      phase: "revealing",
+      reveal,
+      pendingEntry: { player, paid: 0, userBid: 0, cpuBid: 0 },
+    };
+  }
 
   const userEligible = canBid(state.userBudget, state.userRoster);
   const cpuEligible = canBid(state.cpuBudget, state.cpuRoster);
@@ -206,6 +246,7 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
     amountPaid,
     tie,
     coinFlip,
+    forced: false,
   };
 
   if (winner === "cpu") {

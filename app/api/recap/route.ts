@@ -4,6 +4,9 @@ import { buildSeriesFacts, parseRecapRequest } from "@/lib/recap";
 import type { Player } from "@/lib/types";
 
 const PLAYERS = playersData as Player[];
+// Read the key on every request, not at build time.
+export const dynamic = "force-dynamic";
+
 const MODEL = "claude-haiku-5-5";
 const MAX_BODY_BYTES = 4_000;
 const MAX_RECAP_CHARS = 1_200;
@@ -19,9 +22,34 @@ Rules:
 - Reference specific games and scores where they tell the story (a blowout, a close game, a comeback, the clincher).
 - End with the final series result.`;
 
+// Open /api/recap in a browser to check the setup without generating
+// anything. Reports only whether a key is present and looks like an
+// Anthropic key, never the key itself.
+export function GET() {
+  const key = process.env.ANTHROPIC_API_KEY ?? "";
+  return Response.json({
+    configured: key.length > 0,
+    looksLikeAnthropicKey: key.startsWith("sk-ant-"),
+    model: MODEL,
+  });
+}
+
+function failureReason(err: unknown): string {
+  if (err instanceof Anthropic.APIError) {
+    if (err.status === 401) return "invalid_api_key";
+    if (err.status === 403) return "permission_denied";
+    if (err.status === 404) return "model_not_found";
+    if (err.status === 429) return "rate_limited";
+    if (err.status === 400 && /credit/i.test(err.message)) return "no_credits";
+    return `upstream_${err.status ?? "error"}`;
+  }
+  if (err instanceof Anthropic.APIConnectionTimeoutError) return "timeout";
+  return "unknown";
+}
+
 export async function POST(request: Request) {
   if (!process.env.ANTHROPIC_API_KEY) {
-    return Response.json({ error: "AI recap is not configured" }, { status: 503 });
+    return Response.json({ error: "AI recap is not configured", reason: "not_configured" }, { status: 503 });
   }
 
   const raw = await request.text();
@@ -68,7 +96,8 @@ export async function POST(request: Request) {
     }
     return Response.json({ recap });
   } catch (err) {
-    console.error("Recap generation failed:", err);
-    return Response.json({ error: "Recap generation failed" }, { status: 502 });
+    const reason = failureReason(err);
+    console.error(`Recap generation failed (${reason}):`, err);
+    return Response.json({ error: "Recap generation failed", reason }, { status: 502 });
   }
 }

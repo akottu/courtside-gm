@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CATEGORIES } from "@/lib/categories";
-import { bestSlotForPosition, canUserBid, openSlots, type DraftState } from "@/lib/draft";
+import { bestSlotForPosition, canUserBid, forcedRecipient, openSlots, type DraftState } from "@/lib/draft";
 import { useGame } from "@/lib/GameContext";
 import Header from "@/components/Header";
 import PlayerCard from "@/components/PlayerCard";
@@ -53,17 +53,18 @@ function DraftPageInner() {
     }
   }, [draft?.phase, draft?.reveal, advanceReveal]);
 
-  // Once the user's roster is full (or they're out of budget) but the CPU
-  // still has slots to fill, there's nothing left for the user to decide —
-  // auto-pass so the CPU-only remainder of the draft plays itself out
-  // instead of stalling on a control the user can't use.
+  // Nothing for the user to decide when one roster is already full (the
+  // other side must take every remaining player) or when the user can't bid.
+  // Resolve the round automatically instead of stalling on a control the
+  // user can't meaningfully use.
   const userEligible = draft ? canUserBid(draft) : true;
+  const forced = draft ? forcedRecipient(draft) : null;
   const currentPlayer = draft?.currentPlayer ?? null;
   useEffect(() => {
-    if (draft?.phase === "bidding" && currentPlayer && !userEligible) {
+    if (draft?.phase === "bidding" && currentPlayer && (forced || !userEligible)) {
       submitUserPass();
     }
-  }, [draft?.phase, currentPlayer, userEligible, submitUserPass]);
+  }, [draft?.phase, currentPlayer, forced, userEligible, submitUserPass]);
 
   // Position-selection keyboard shortcuts: 1-5 map to PG..C (same order as
   // ROSTER_POSITIONS), placing into that slot if it's open.
@@ -132,11 +133,13 @@ function DraftPageInner() {
               <BidInput
                 key={draft.currentPlayer?.id}
                 budget={draft.userBudget}
-                disabled={!canUserBid(draft)}
+                disabled={!canUserBid(draft) || forced !== null}
                 disabledReason={
-                  openSlots(draft.userRoster) === 0
-                    ? "Your roster is full — the CPU is drafting the rest automatically…"
-                    : "You're out of budget — the CPU is drafting the rest automatically…"
+                  forced === "user"
+                    ? "The CPU's roster is full — the remaining players go to you."
+                    : openSlots(draft.userRoster) === 0
+                      ? "Your roster is full — the CPU is drafting the rest automatically…"
+                      : "You're out of budget — the CPU is drafting the rest automatically…"
                 }
                 onSubmit={submitUserBid}
                 onPass={submitUserPass}
@@ -172,6 +175,21 @@ function DraftPageInner() {
 }
 
 function RevealPanel({ reveal }: { reveal: NonNullable<DraftState["reveal"]> }) {
+  if (reveal.forced) {
+    const toUser = reveal.winner === "user";
+    return (
+      <div className="animate-pop flex w-full flex-col items-center gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-6 text-center">
+        <p className="text-sm text-neutral-400">{reveal.player.name}</p>
+        <p className="text-xs text-neutral-500">
+          {toUser ? "The CPU's roster is full." : "Your roster is full."}
+        </p>
+        <p className={`text-lg font-bold ${toUser ? "text-amber-400" : "text-red-400"}`}>
+          {toUser ? "He's yours for $0." : "He goes to the CPU for $0."}
+        </p>
+      </div>
+    );
+  }
+
   const winnerText =
     reveal.winner === "user"
       ? "You win the bid!"

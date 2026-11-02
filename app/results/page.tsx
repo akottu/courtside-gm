@@ -41,14 +41,20 @@ export default function ResultsPage() {
       body: JSON.stringify(buildRecapRequest(series, draft.userRoster, draft.cpuRoster)),
       signal: controller.signal,
     })
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then(async (res) => {
+        if (res.ok) return res.json();
+        const body = await res.json().catch(() => ({}));
+        throw new Error(`HTTP ${res.status}${body.reason ? ` (${body.reason})` : ""}`);
+      })
       .then((data: { recap?: string }) => {
         if (!data.recap) throw new Error("No recap in response");
         setAiRecap(data.recap);
         setAiStatus("done");
       })
-      .catch(() => {
-        if (!controller.signal.aborted || controller.signal.reason !== "unmount") setAiStatus("failed");
+      .catch((err) => {
+        if (controller.signal.aborted && controller.signal.reason === "unmount") return;
+        console.warn("AI recap unavailable, using the built-in recap:", err);
+        setAiStatus("failed");
       })
       .finally(() => clearTimeout(timer));
 
