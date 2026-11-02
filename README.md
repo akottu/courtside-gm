@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## AI series recap
+
+After each series, the results page asks `/api/recap` for an LLM-written recap (Claude Haiku via the Anthropic SDK). The client sends only player IDs and game scores; the route validates them against `data/players.json`, rebuilds the series, and sends the model a structured set of facts (`lib/recap.ts`). If the key is missing, the call fails, or it takes longer than 12 seconds, the page shows the deterministic template recap from `lib/narrative.ts` instead.
+
+To enable it, set `ANTHROPIC_API_KEY` in `.env.local` for local development and in the Vercel project's environment variables for deploys (see `.env.example`).
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

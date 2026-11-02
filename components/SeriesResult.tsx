@@ -1,11 +1,14 @@
 import type { SeriesResult as SeriesResultType } from "@/lib/simulation";
 
+export type RecapSource = "loading" | "ai" | "template";
+
 interface SeriesResultProps {
   series: SeriesResultType;
   narrative?: string;
+  recapSource?: RecapSource;
 }
 
-export default function SeriesResult({ series, narrative }: SeriesResultProps) {
+export default function SeriesResult({ series, narrative, recapSource = "template" }: SeriesResultProps) {
   const userWonSeries = series.winner === "user";
 
   return (
@@ -44,10 +47,21 @@ export default function SeriesResult({ series, narrative }: SeriesResultProps) {
         </p>
       </div>
 
-      {narrative && (
+      {(recapSource === "loading" || narrative) && (
         <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5">
-          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-400">The Recap</p>
-          <p className="text-sm leading-relaxed text-neutral-300">{narrative}</p>
+          <div className="mb-2 flex items-center gap-2">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">The Recap</p>
+            {recapSource === "ai" && (
+              <span className="rounded-full border border-amber-500/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+                AI
+              </span>
+            )}
+          </div>
+          {recapSource === "loading" ? (
+            <p className="animate-pulse text-sm text-neutral-500">Writing the recap…</p>
+          ) : (
+            <p className="text-sm leading-relaxed text-neutral-300">{narrative}</p>
+          )}
         </div>
       )}
     </div>

@@ -1,0 +1,74 @@
+import Anthropic from "@anthropic-ai/sdk";
+import playersData from "@/data/players.json";
+import { buildSeriesFacts, parseRecapRequest } from "@/lib/recap";
+import type { Player } from "@/lib/types";
+
+const PLAYERS = playersData as Player[];
+const MODEL = "claude-haiku-5-5";
+const MAX_BODY_BYTES = 4_000;
+const MAX_RECAP_CHARS = 1_200;
+
+const SYSTEM_PROMPT = `You write the post-series recap for Courtside GM, a game where the player drafts a five-man lineup of NBA legends and plays a best-of-seven series against a CPU opponent.
+
+Write like a sports columnist recapping a playoff series: vivid and specific, 4 to 6 sentences, one paragraph of plain prose. No markdown, headings, lists, or emoji.
+
+Rules:
+- Use only the facts you are given. Do not invent stats, injuries, quotes, plays, or minutes.
+- Address the player as "you" and "your squad"; call the opponent "the CPU".
+- Name the players who decided the series. If a player has an outOfPositionPenalty of 5 or more, you may point out that playing out of position hurt that team.
+- Reference specific games and scores where they tell the story (a blowout, a close game, a comeback, the clincher).
+- End with the final series result.`;
+
+export async function POST(request: Request) {
+  if (!process.env.ANTHROPIC_API_KEY) {
+    return Response.json({ error: "AI recap is not configured" }, { status: 503 });
+  }
+
+  const raw = await request.text();
+  if (raw.length > MAX_BODY_BYTES) {
+    return Response.json({ error: "Request too large" }, { status: 413 });
+  }
+
+  let body: unknown;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return Response.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+
+  const parsed = parseRecapRequest(body, PLAYERS);
+  if (!parsed) {
+    return Response.json({ error: "Invalid series" }, { status: 400 });
+  }
+
+  const facts = buildSeriesFacts(parsed.series, parsed.userRoster, parsed.cpuRoster);
+
+  try {
+    const client = new Anthropic({ timeout: 10_000, maxRetries: 1 });
+    const message = await client.messages.create({
+      model: MODEL,
+      max_tokens: 400,
+      system: SYSTEM_PROMPT,
+      messages: [
+        {
+          role: "user",
+          content: `Write the recap for this series.\n\n${JSON.stringify(facts, null, 2)}`,
+        },
+      ],
+    });
+
+    const recap = message.content
+      .map((block) => (block.type === "text" ? block.text : ""))
+      .join("")
+      .trim()
+      .slice(0, MAX_RECAP_CHARS);
+
+    if (!recap) {
+      return Response.json({ error: "Empty recap" }, { status: 502 });
+    }
+    return Response.json({ recap });
+  } catch (err) {
+    console.error("Recap generation failed:", err);
+    return Response.json({ error: "Recap generation failed" }, { status: 502 });
+  }
+}

@@ -1,25 +1,65 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useGame } from "@/lib/GameContext";
 import { generateSeriesNarrative } from "@/lib/narrative";
+import { buildRecapRequest } from "@/lib/recap";
 import { teamStrength } from "@/lib/simulation";
 import PlayerCard from "@/components/PlayerCard";
-import SeriesResult from "@/components/SeriesResult";
+import SeriesResult, { type RecapSource } from "@/components/SeriesResult";
+
+// How long to wait for the AI recap before showing the built-in one.
+const AI_RECAP_TIMEOUT_MS = 12_000;
 
 export default function ResultsPage() {
   const router = useRouter();
   const { draft, series, resetGame } = useGame();
+  const [aiRecap, setAiRecap] = useState<string | null>(null);
+  const [aiStatus, setAiStatus] = useState<"loading" | "done" | "failed">("loading");
 
   useEffect(() => {
     if (!draft || !series) router.replace("/");
   }, [draft, series, router]);
 
-  const narrative = useMemo(() => {
+  // Template recap: always available instantly, used as the fallback.
+  const templateNarrative = useMemo(() => {
     if (!draft || !series) return "";
     return generateSeriesNarrative(series, draft.userRoster, draft.cpuRoster);
   }, [draft, series]);
+
+  useEffect(() => {
+    if (!draft || !series) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), AI_RECAP_TIMEOUT_MS);
+    setAiRecap(null);
+    setAiStatus("loading");
+
+    fetch("/api/recap", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(buildRecapRequest(series, draft.userRoster, draft.cpuRoster)),
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((data: { recap?: string }) => {
+        if (!data.recap) throw new Error("No recap in response");
+        setAiRecap(data.recap);
+        setAiStatus("done");
+      })
+      .catch(() => {
+        if (!controller.signal.aborted || controller.signal.reason !== "unmount") setAiStatus("failed");
+      })
+      .finally(() => clearTimeout(timer));
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort("unmount");
+    };
+  }, [draft, series]);
+
+  const recapSource: RecapSource = aiStatus === "loading" ? "loading" : aiRecap ? "ai" : "template";
+  const narrative = recapSource === "ai" ? aiRecap ?? "" : templateNarrative;
 
   if (!draft || !series) return null;
   const category = draft.category;
@@ -87,7 +127,7 @@ export default function ResultsPage() {
 
       <div>
         <h2 className="mb-4 text-center text-2xl font-extrabold text-white">7-Game Series</h2>
-        <SeriesResult series={series} narrative={narrative} />
+        <SeriesResult series={series} narrative={narrative} recapSource={recapSource} />
       </div>
 
       <div className="mx-auto flex w-full max-w-xs gap-3">
