@@ -92,7 +92,12 @@ export async function POST(request: Request) {
       .slice(0, MAX_RECAP_CHARS);
 
     if (!recap) {
-      return Response.json({ error: "Empty recap" }, { status: 502 });
+      const blockTypes = message.content.map((block) => block.type).join(",") || "none";
+      console.error(`Recap generation returned no text (stop_reason=${message.stop_reason}, blocks=${blockTypes})`);
+      return Response.json(
+        { error: "Empty recap", reason: `empty_response:${message.stop_reason}:${blockTypes}` },
+        { status: 502 }
+      );
     }
     return Response.json({ recap });
   } catch (err) {
