@@ -8,6 +8,7 @@ import { penaltyForSlot } from "@/lib/positionPenalty";
 import { useGame } from "@/lib/GameContext";
 import Header from "@/components/Header";
 import PlayerCard from "@/components/PlayerCard";
+import PlayerSilhouette from "@/components/PlayerSilhouette";
 import RosterSlot from "@/components/RosterSlot";
 import BidInput from "@/components/BidInput";
 import CountdownTimer from "@/components/CountdownTimer";
@@ -17,6 +18,10 @@ import CoinFlipAnimation from "@/components/CoinFlipAnimation";
 // slot at all: a longer 7s, since the user also has to weigh the penalties.
 const PLACEMENT_SECONDS_OPTIMAL = 5;
 const PLACEMENT_SECONDS_PENALTY = 7;
+
+// How long each free end-of-draft transfer stays on screen. Long enough to
+// read the name off the card, short enough that five of them don't drag.
+const FREE_AWARD_MS = 1600;
 
 export default function DraftPage() {
   return (
@@ -30,7 +35,7 @@ function DraftPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category");
-  const { draft, submitUserBid, submitUserPass, advanceReveal, placePick, finishDraftAndSimulate, startDraft } = useGame();
+  const { draft, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft } = useGame();
   const simulatedRef = useRef(false);
   const initializedRef = useRef(false);
 
@@ -56,6 +61,15 @@ function DraftPageInner() {
       return () => clearTimeout(t);
     }
   }, [draft?.phase, draft?.reveal, advanceReveal]);
+
+  // Walks the end-of-draft free transfers one at a time. Keyed on autoAward
+  // as well as phase so the timer restarts for each player handed over, and
+  // the last one gets its full time on screen before the draft finishes.
+  useEffect(() => {
+    if (draft?.phase !== "auto-awarding") return;
+    const t = setTimeout(() => advanceFreeAward(), FREE_AWARD_MS);
+    return () => clearTimeout(t);
+  }, [draft?.phase, draft?.autoAward, advanceFreeAward]);
 
   // Once the user is out of budget, there's no bid for them to choose —
   // they automatically bid $0 on every remaining player (and can still win
@@ -141,7 +155,9 @@ function DraftPageInner() {
           </div>
 
           <div className="order-1 flex flex-col items-center gap-4 md:order-2">
-            {draft.phase === "revealing" && draft.reveal ? (
+            {draft.phase === "auto-awarding" && draft.autoAward ? (
+              <FreeAwardPanel autoAward={draft.autoAward} />
+            ) : draft.phase === "revealing" && draft.reveal ? (
               <RevealPanel reveal={draft.reveal} />
             ) : draft.currentPlayer ? (
               <PlayerCard player={draft.currentPlayer} />
@@ -188,6 +204,33 @@ function DraftPageInner() {
   );
 }
 
+// Shown while the remaining pool is handed to whichever side still has
+// roster room, one player at a time.
+function FreeAwardPanel({ autoAward }: { autoAward: NonNullable<DraftState["autoAward"]> }) {
+  const { player, side } = autoAward;
+  const youReceive = side === "user";
+
+  return (
+    <div className="flex w-full flex-col items-center gap-3">
+      {/* Keyed so the card animation replays for each new player. */}
+      <PlayerCard key={player.id} player={player} className="animate-pop" />
+      <p
+        className={`animate-pop rounded-xl border px-4 py-2 text-center text-sm font-semibold ${
+          youReceive
+            ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
+            : "border-neutral-700 bg-neutral-900 text-neutral-400"
+        }`}
+      >
+        {youReceive ? `You receive ${player.name} for free!` : `CPU receives ${player.name} for free!`}
+      </p>
+      <p className="text-xs text-neutral-600">
+        {youReceive ? "The CPU's roster is full" : "Your roster is full"} &mdash; the rest of the pool is being
+        assigned.
+      </p>
+    </div>
+  );
+}
+
 function RevealPanel({ reveal }: { reveal: NonNullable<DraftState["reveal"]> }) {
   const winnerText =
     reveal.winner === "user"
@@ -198,7 +241,15 @@ function RevealPanel({ reveal }: { reveal: NonNullable<DraftState["reveal"]> }) 
 
   return (
     <div className="animate-pop flex w-full flex-col items-center gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-6 text-center">
-      <p className="text-sm text-neutral-400">{reveal.player.name}</p>
+      <div className="flex items-center gap-2.5">
+        <PlayerSilhouette
+          teams={reveal.player.teams}
+          number={reveal.player.number}
+          name={reveal.player.name}
+          className="h-10 w-10"
+        />
+        <p className="text-sm text-neutral-400">{reveal.player.name}</p>
+      </div>
       <div className="flex items-center gap-6">
         <div>
           <p className="text-xs text-neutral-500">You</p>

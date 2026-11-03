@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import playersData from "@/data/players.json";
 import type { CategoryId, Player } from "./types";
-import { advanceAfterReveal, createDraft, placeUserPick, submitUserAction, type DraftState } from "./draft";
+import { advanceAfterReveal, awardNextFreePlayer, createDraft, placeUserPick, submitUserAction, type DraftState } from "./draft";
 import { simulateSeries, type SeriesResult } from "./simulation";
 
 interface GameContextValue {
@@ -15,6 +15,7 @@ interface GameContextValue {
   submitUserBid: (amount: number) => void;
   submitUserPass: () => void;
   advanceReveal: () => void;
+  advanceFreeAward: () => void;
   placePick: (slotIndex: number) => void;
   finishDraftAndSimulate: () => void;
   resetGame: () => void;
@@ -47,6 +48,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setDraft((prev) => (prev ? advanceAfterReveal(prev) : prev));
   }, []);
 
+  const advanceFreeAward = useCallback(() => {
+    setDraft((prev) => (prev ? awardNextFreePlayer(prev) : prev));
+  }, []);
+
   const placePick = useCallback((slotIndex: number) => {
     setDraft((prev) => (prev ? placeUserPick(prev, slotIndex) : prev));
   }, []);
@@ -76,6 +81,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
         submitUserBid,
         submitUserPass,
         advanceReveal,
+        advanceFreeAward,
         placePick,
         finishDraftAndSimulate,
         resetGame,

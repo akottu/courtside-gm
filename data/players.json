@@ -2,6 +2,7 @@
   {
     "id": 1,
     "name": "Michael Jordan",
+    "number": 23,
     "positions": [
       "SG"
     ],
@@ -25,6 +26,7 @@
   {
     "id": 2,
     "name": "LeBron James",
+    "number": 23,
     "positions": [
       "SF",
       "PF",
@@ -52,6 +54,7 @@
   {
     "id": 3,
     "name": "Kareem Abdul-Jabbar",
+    "number": 33,
     "positions": [
       "C"
     ],
@@ -74,6 +77,7 @@
   {
     "id": 4,
     "name": "Wilt Chamberlain",
+    "number": 13,
     "positions": [
       "C"
     ],
@@ -97,6 +101,7 @@
   {
     "id": 5,
     "name": "Bill Russell",
+    "number": 6,
     "positions": [
       "C"
     ],
@@ -117,6 +122,7 @@
   {
     "id": 6,
     "name": "Magic Johnson",
+    "number": 32,
     "positions": [
       "PG",
       "SF"
@@ -139,6 +145,7 @@
   {
     "id": 7,
     "name": "Larry Bird",
+    "number": 33,
     "positions": [
       "SF",
       "PF"
@@ -160,6 +167,7 @@
   {
     "id": 8,
     "name": "Nikola Jokic",
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -180,6 +188,7 @@
   {
     "id": 9,
     "name": "Giannis Antetokounmpo",
+    "number": 34,
     "positions": [
       "PF",
       "SF",
@@ -203,6 +212,7 @@
   {
     "id": 10,
     "name": "Tim Duncan",
+    "number": 21,
     "positions": [
       "PF"
     ],
@@ -224,6 +234,7 @@
   {
     "id": 11,
     "name": "Shaquille O'Neal",
+    "number": 34,
     "positions": [
       "C"
     ],
@@ -247,6 +258,7 @@
   {
     "id": 12,
     "name": "Kobe Bryant",
+    "number": 24,
     "positions": [
       "SG"
     ],
@@ -269,6 +281,7 @@
   {
     "id": 13,
     "name": "Hakeem Olajuwon",
+    "number": 34,
     "positions": [
       "C"
     ],
@@ -290,6 +303,7 @@
   {
     "id": 14,
     "name": "Oscar Robertson",
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -312,6 +326,7 @@
   {
     "id": 15,
     "name": "Jerry West",
+    "number": 44,
     "positions": [
       "SG"
     ],
@@ -333,6 +348,7 @@
   {
     "id": 16,
     "name": "Kevin Durant",
+    "number": 35,
     "positions": [
       "SF",
       "PF"
@@ -357,6 +373,7 @@
   {
     "id": 17,
     "name": "Stephen Curry",
+    "number": 30,
     "positions": [
       "PG"
     ],
@@ -378,6 +395,7 @@
   {
     "id": 18,
     "name": "Dirk Nowitzki",
+    "number": 41,
     "positions": [
       "PF",
       "C"
@@ -401,6 +419,7 @@
   {
     "id": 19,
     "name": "Kevin Garnett",
+    "number": 21,
     "positions": [
       "PF",
       "C"
@@ -424,6 +443,7 @@
   {
     "id": 20,
     "name": "Dwyane Wade",
+    "number": 3,
     "positions": [
       "SG",
       "PG"
@@ -446,6 +466,7 @@
   {
     "id": 21,
     "name": "Charles Barkley",
+    "number": 34,
     "positions": [
       "PF",
       "C"
@@ -469,6 +490,7 @@
   {
     "id": 22,
     "name": "Karl Malone",
+    "number": 32,
     "positions": [
       "PF"
     ],
@@ -490,6 +512,7 @@
   {
     "id": 23,
     "name": "John Stockton",
+    "number": 12,
     "positions": [
       "PG"
     ],
@@ -510,6 +533,7 @@
   {
     "id": 24,
     "name": "Isiah Thomas",
+    "number": 11,
     "positions": [
       "PG"
     ],
@@ -530,6 +554,7 @@
   {
     "id": 25,
     "name": "Julius Erving",
+    "number": 6,
     "positions": [
       "SF"
     ],
@@ -552,6 +577,7 @@
   {
     "id": 26,
     "name": "James Harden",
+    "number": 13,
     "positions": [
       "SG",
       "PG"
@@ -576,6 +602,7 @@
   {
     "id": 27,
     "name": "Chris Paul",
+    "number": 3,
     "positions": [
       "PG"
     ],
@@ -598,6 +625,7 @@
   {
     "id": 28,
     "name": "Scottie Pippen",
+    "number": 33,
     "positions": [
       "SF",
       "PG"
@@ -619,6 +647,7 @@
   {
     "id": 29,
     "name": "David Robinson",
+    "number": 50,
     "positions": [
       "C"
     ],
@@ -640,6 +669,7 @@
   {
     "id": 30,
     "name": "Patrick Ewing",
+    "number": 33,
     "positions": [
       "C"
     ],
@@ -660,6 +690,7 @@
   {
     "id": 31,
     "name": "Elgin Baylor",
+    "number": 22,
     "positions": [
       "SF"
     ],
@@ -680,6 +711,7 @@
   {
     "id": 32,
     "name": "Moses Malone",
+    "number": 2,
     "positions": [
       "C"
     ],
@@ -701,6 +733,7 @@
   {
     "id": 33,
     "name": "Allen Iverson",
+    "number": 3,
     "positions": [
       "PG"
     ],
@@ -721,6 +754,7 @@
   {
     "id": 34,
     "name": "Steve Nash",
+    "number": 13,
     "positions": [
       "PG"
     ],
@@ -742,6 +776,7 @@
   {
     "id": 35,
     "name": "Ray Allen",
+    "number": 34,
     "positions": [
       "SG"
     ],
@@ -765,6 +800,7 @@
   {
     "id": 36,
     "name": "George Gervin",
+    "number": 44,
     "positions": [
       "SG"
     ],
@@ -785,6 +821,7 @@
   {
     "id": 37,
     "name": "Clyde Drexler",
+    "number": 22,
     "positions": [
       "SG"
     ],
@@ -806,6 +843,7 @@
   {
     "id": 38,
     "name": "Dominique Wilkins",
+    "number": 21,
     "positions": [
       "SF"
     ],
@@ -826,6 +864,7 @@
   {
     "id": 39,
     "name": "Bob Pettit",
+    "number": 9,
     "positions": [
       "PF"
     ],
@@ -846,6 +885,7 @@
   {
     "id": 40,
     "name": "George Mikan",
+    "number": 99,
     "positions": [
       "C"
     ],
@@ -866,6 +906,7 @@
   {
     "id": 41,
     "name": "Yao Ming",
+    "number": 11,
     "positions": [
       "C"
     ],
@@ -886,6 +927,7 @@
   {
     "id": 42,
     "name": "Kawhi Leonard",
+    "number": 2,
     "positions": [
       "SF",
       "SG"
@@ -909,6 +951,7 @@
   {
     "id": 43,
     "name": "Luka Doncic",
+    "number": 77,
     "positions": [
       "PG",
       "SG"
@@ -930,6 +973,7 @@
   {
     "id": 44,
     "name": "Shai Gilgeous-Alexander",
+    "number": 2,
     "positions": [
       "PG"
     ],
@@ -949,6 +993,7 @@
   {
     "id": 45,
     "name": "Joel Embiid",
+    "number": 21,
     "positions": [
       "C"
     ],
@@ -969,6 +1014,7 @@
   {
     "id": 46,
     "name": "Jayson Tatum",
+    "number": 0,
     "positions": [
       "SF",
       "PF"
@@ -990,6 +1036,7 @@
   {
     "id": 47,
     "name": "Anthony Davis",
+    "number": 3,
     "positions": [
       "PF",
       "C"
@@ -1011,6 +1058,7 @@
   {
     "id": 48,
     "name": "Russell Westbrook",
+    "number": 0,
     "positions": [
       "PG",
       "SG"
@@ -1034,6 +1082,7 @@
   {
     "id": 49,
     "name": "Damian Lillard",
+    "number": 0,
     "positions": [
       "PG"
     ],
@@ -1055,6 +1104,7 @@
   {
     "id": 50,
     "name": "Kyrie Irving",
+    "number": 11,
     "positions": [
       "PG"
     ],
@@ -1078,6 +1128,7 @@
   {
     "id": 51,
     "name": "Manu Ginobili",
+    "number": 20,
     "positions": [
       "SG"
     ],
@@ -1097,6 +1148,7 @@
   {
     "id": 52,
     "name": "Tony Parker",
+    "number": 9,
     "positions": [
       "PG"
     ],
@@ -1116,6 +1168,7 @@
   {
     "id": 53,
     "name": "Chauncey Billups",
+    "number": 1,
     "positions": [
       "PG"
     ],
@@ -1136,6 +1189,7 @@
   {
     "id": 54,
     "name": "Ben Wallace",
+    "number": 3,
     "positions": [
       "C",
       "PF"
@@ -1156,6 +1210,7 @@
   {
     "id": 55,
     "name": "Vince Carter",
+    "number": 15,
     "positions": [
       "SG"
     ],
@@ -1177,6 +1232,7 @@
   {
     "id": 56,
     "name": "Tracy McGrady",
+    "number": 1,
     "positions": [
       "SG"
     ],
@@ -1197,6 +1253,7 @@
   {
     "id": 57,
     "name": "Dwight Howard",
+    "number": 12,
     "positions": [
       "C"
     ],
@@ -1219,6 +1276,7 @@
   {
     "id": 58,
     "name": "Reggie Miller",
+    "number": 31,
     "positions": [
       "SG"
     ],
@@ -1238,6 +1296,7 @@
   {
     "id": 59,
     "name": "Gary Payton",
+    "number": 20,
     "positions": [
       "PG"
     ],
@@ -1257,6 +1316,7 @@
   {
     "id": 60,
     "name": "Paul Pierce",
+    "number": 34,
     "positions": [
       "SF"
     ],
@@ -1278,6 +1338,7 @@
   {
     "id": 61,
     "name": "Chris Bosh",
+    "number": 1,
     "positions": [
       "PF"
     ],
@@ -1298,6 +1359,7 @@
   {
     "id": 62,
     "name": "Draymond Green",
+    "number": 23,
     "positions": [
       "PF",
       "C"
@@ -1318,6 +1380,7 @@
   {
     "id": 63,
     "name": "Klay Thompson",
+    "number": 11,
     "positions": [
       "SG"
     ],
@@ -1338,6 +1401,7 @@
   {
     "id": 64,
     "name": "Kyle Lowry",
+    "number": 7,
     "positions": [
       "PG"
     ],
@@ -1358,6 +1422,7 @@
   {
     "id": 65,
     "name": "Jrue Holiday",
+    "number": 11,
     "positions": [
       "PG"
     ],
@@ -1380,6 +1445,7 @@
   {
     "id": 66,
     "name": "Mike Conley",
+    "number": 11,
     "positions": [
       "PG"
     ],
@@ -1399,6 +1465,7 @@
   {
     "id": 67,
     "name": "Al Horford",
+    "number": 42,
     "positions": [
       "C"
     ],
@@ -1418,6 +1485,7 @@
   {
     "id": 68,
     "name": "Paul George",
+    "number": 13,
     "positions": [
       "SF",
       "SG"
@@ -1442,6 +1510,7 @@
   {
     "id": 69,
     "name": "Blake Griffin",
+    "number": 32,
     "positions": [
       "PF"
     ],
@@ -1462,6 +1531,7 @@
   {
     "id": 70,
     "name": "DeMarcus Cousins",
+    "number": 0,
     "positions": [
       "C"
     ],
@@ -1481,6 +1551,7 @@
   {
     "id": 71,
     "name": "Rajon Rondo",
+    "number": 9,
     "positions": [
       "PG"
     ],
@@ -1500,6 +1571,7 @@
   {
     "id": 72,
     "name": "Deron Williams",
+    "number": 8,
     "positions": [
       "PG"
     ],
@@ -1518,6 +1590,7 @@
   {
     "id": 73,
     "name": "Joe Johnson",
+    "number": 2,
     "positions": [
       "SG"
     ],
@@ -1537,6 +1610,7 @@
   {
     "id": 74,
     "name": "Jason Kidd",
+    "number": 5,
     "positions": [
       "PG"
     ],
@@ -1559,6 +1633,7 @@
   {
     "id": 75,
     "name": "Grant Hill",
+    "number": 33,
     "positions": [
       "SF"
     ],
@@ -1580,6 +1655,7 @@
   {
     "id": 76,
     "name": "Penny Hardaway",
+    "number": 1,
     "positions": [
       "PG"
     ],
@@ -1598,6 +1674,7 @@
   {
     "id": 77,
     "name": "Chris Webber",
+    "number": 4,
     "positions": [
       "PF",
       "C"
@@ -1618,6 +1695,7 @@
   {
     "id": 78,
     "name": "Jermaine O'Neal",
+    "number": 7,
     "positions": [
       "PF"
     ],
@@ -1636,6 +1714,7 @@
   {
     "id": 79,
     "name": "Elton Brand",
+    "number": 42,
     "positions": [
       "PF"
     ],
@@ -1655,6 +1734,7 @@
   {
     "id": 80,
     "name": "Antawn Jamison",
+    "number": 33,
     "positions": [
       "PF"
     ],
@@ -1674,6 +1754,7 @@
   {
     "id": 81,
     "name": "Shawn Marion",
+    "number": 31,
     "positions": [
       "SF"
     ],
@@ -1694,6 +1775,7 @@
   {
     "id": 82,
     "name": "Amar'e Stoudemire",
+    "number": 1,
     "positions": [
       "PF"
     ],
@@ -1712,6 +1794,7 @@
   {
     "id": 83,
     "name": "Tim Hardaway",
+    "number": 10,
     "positions": [
       "PG"
     ],
@@ -1730,6 +1813,7 @@
   {
     "id": 84,
     "name": "Kevin Johnson",
+    "number": 7,
     "positions": [
       "PG"
     ],
@@ -1747,6 +1831,7 @@
   {
     "id": 85,
     "name": "Alonzo Mourning",
+    "number": 33,
     "positions": [
       "C"
     ],
@@ -1767,6 +1852,7 @@
   {
     "id": 86,
     "name": "Dikembe Mutombo",
+    "number": 55,
     "positions": [
       "C"
     ],
@@ -1789,6 +1875,7 @@
   {
     "id": 87,
     "name": "Rasheed Wallace",
+    "number": 30,
     "positions": [
       "PF"
     ],
@@ -1808,6 +1895,7 @@
   {
     "id": 88,
     "name": "Richard Hamilton",
+    "number": 32,
     "positions": [
       "SG"
     ],
@@ -1826,6 +1914,7 @@
   {
     "id": 89,
     "name": "Walt Frazier",
+    "number": 10,
     "positions": [
       "PG"
     ],
@@ -1845,6 +1934,7 @@
   {
     "id": 90,
     "name": "Earl Monroe",
+    "number": 15,
     "positions": [
       "SG"
     ],
@@ -1865,6 +1955,7 @@
   {
     "id": 91,
     "name": "Willis Reed",
+    "number": 19,
     "positions": [
       "C"
     ],
@@ -1884,6 +1975,7 @@
   {
     "id": 92,
     "name": "Bob Lanier",
+    "number": 16,
     "positions": [
       "C"
     ],
@@ -1903,6 +1995,7 @@
   {
     "id": 93,
     "name": "Pete Maravich",
+    "number": 44,
     "positions": [
       "PG"
     ],
@@ -1924,6 +2017,7 @@
   {
     "id": 94,
     "name": "Rick Barry",
+    "number": 24,
     "positions": [
       "SF"
     ],
@@ -1944,6 +2038,7 @@
   {
     "id": 95,
     "name": "Nate Thurmond",
+    "number": 42,
     "positions": [
       "C"
     ],
@@ -1965,6 +2060,7 @@
   {
     "id": 96,
     "name": "Artis Gilmore",
+    "number": 53,
     "positions": [
       "C"
     ],
@@ -1984,6 +2080,7 @@
   {
     "id": 97,
     "name": "Dan Issel",
+    "number": 44,
     "positions": [
       "C"
     ],
@@ -2000,6 +2097,7 @@
   {
     "id": 98,
     "name": "Adrian Dantley",
+    "number": 4,
     "positions": [
       "SF"
     ],
@@ -2019,6 +2117,7 @@
   {
     "id": 99,
     "name": "Bernard King",
+    "number": 30,
     "positions": [
       "SF"
     ],
@@ -2038,6 +2137,7 @@
   {
     "id": 100,
     "name": "Sidney Moncrief",
+    "number": 4,
     "positions": [
       "SG"
     ],
@@ -2056,6 +2156,7 @@
   {
     "id": 101,
     "name": "Alex English",
+    "number": 2,
     "positions": [
       "SF"
     ],
@@ -2075,6 +2176,7 @@
   {
     "id": 102,
     "name": "Mitch Richmond",
+    "number": 2,
     "positions": [
       "SG"
     ],
@@ -2096,6 +2198,7 @@
   {
     "id": 103,
     "name": "Glen Rice",
+    "number": 41,
     "positions": [
       "SF"
     ],
@@ -2115,6 +2218,7 @@
   {
     "id": 104,
     "name": "Gilbert Arenas",
+    "number": 0,
     "positions": [
       "PG"
     ],
@@ -2132,6 +2236,7 @@
   {
     "id": 105,
     "name": "Baron Davis",
+    "number": 1,
     "positions": [
       "PG"
     ],
@@ -2150,6 +2255,7 @@
   {
     "id": 106,
     "name": "Steve Francis",
+    "number": 3,
     "positions": [
       "PG"
     ],
@@ -2168,6 +2274,7 @@
   {
     "id": 107,
     "name": "DeMar DeRozan",
+    "number": 10,
     "positions": [
       "SG",
       "SF"
@@ -2191,6 +2298,7 @@
   {
     "id": 108,
     "name": "Zach LaVine",
+    "number": 8,
     "positions": [
       "SG"
     ],
@@ -2211,6 +2319,7 @@
   {
     "id": 109,
     "name": "Domantas Sabonis",
+    "number": 11,
     "positions": [
       "PF",
       "C"
@@ -2231,6 +2340,7 @@
   {
     "id": 110,
     "name": "Khris Middleton",
+    "number": 22,
     "positions": [
       "SF"
     ],
@@ -2250,6 +2360,7 @@
   {
     "id": 111,
     "name": "Bruce Bowen",
+    "number": 12,
     "positions": [
       "SF"
     ],
@@ -2267,6 +2378,7 @@
   {
     "id": 112,
     "name": "Robert Horry",
+    "number": 5,
     "positions": [
       "PF"
     ],
@@ -2286,6 +2398,7 @@
   {
     "id": 113,
     "name": "Danny Green",
+    "number": 14,
     "positions": [
       "SG"
     ],
@@ -2305,6 +2418,7 @@
   {
     "id": 114,
     "name": "Shane Battier",
+    "number": 31,
     "positions": [
       "SF"
     ],
@@ -2324,6 +2438,7 @@
   {
     "id": 115,
     "name": "P.J. Tucker",
+    "number": 17,
     "positions": [
       "PF"
     ],
@@ -2344,6 +2459,7 @@
   {
     "id": 116,
     "name": "Marcus Smart",
+    "number": 36,
     "positions": [
       "PG"
     ],
@@ -2364,6 +2480,7 @@
   {
     "id": 117,
     "name": "Luol Deng",
+    "number": 9,
     "positions": [
       "SF"
     ],
@@ -2383,6 +2500,7 @@
   {
     "id": 118,
     "name": "Andre Iguodala",
+    "number": 9,
     "positions": [
       "SF"
     ],
@@ -2405,6 +2523,7 @@
   {
     "id": 119,
     "name": "Nikola Vucevic",
+    "number": 9,
     "positions": [
       "C"
     ],
@@ -2424,6 +2543,7 @@
   {
     "id": 120,
     "name": "Zach Randolph",
+    "number": 50,
     "positions": [
       "PF"
     ],
@@ -2442,6 +2562,7 @@
   {
     "id": 121,
     "name": "David West",
+    "number": 30,
     "positions": [
       "PF"
     ],
@@ -2462,6 +2583,7 @@
   {
     "id": 122,
     "name": "Monta Ellis",
+    "number": 8,
     "positions": [
       "SG"
     ],
@@ -2480,6 +2602,7 @@
   {
     "id": 123,
     "name": "J.R. Smith",
+    "number": 5,
     "positions": [
       "SG"
     ],
@@ -2499,6 +2622,7 @@
   {
     "id": 124,
     "name": "Lou Williams",
+    "number": 23,
     "positions": [
       "SG"
     ],
@@ -2519,6 +2643,7 @@
   {
     "id": 125,
     "name": "Jamal Crawford",
+    "number": 11,
     "positions": [
       "SG"
     ],
@@ -2538,6 +2663,7 @@
   {
     "id": 126,
     "name": "Nate Robinson",
+    "number": 4,
     "positions": [
       "PG"
     ],
@@ -2556,6 +2682,7 @@
   {
     "id": 127,
     "name": "Stephon Marbury",
+    "number": 3,
     "positions": [
       "PG"
     ],
@@ -2575,6 +2702,7 @@
   {
     "id": 128,
     "name": "Antoine Walker",
+    "number": 8,
     "positions": [
       "PF"
     ],
@@ -2594,6 +2722,7 @@
   {
     "id": 129,
     "name": "Latrell Sprewell",
+    "number": 8,
     "positions": [
       "SG"
     ],
@@ -2612,6 +2741,7 @@
   {
     "id": 130,
     "name": "Theo Ratliff",
+    "number": 42,
     "positions": [
       "C"
     ],
@@ -2631,6 +2761,7 @@
   {
     "id": 131,
     "name": "Marcus Camby",
+    "number": 21,
     "positions": [
       "C"
     ],
@@ -2650,6 +2781,7 @@
   {
     "id": 132,
     "name": "Metta World Peace",
+    "number": 37,
     "positions": [
       "SF"
     ],
@@ -2670,6 +2802,7 @@
   {
     "id": 133,
     "name": "Jason Terry",
+    "number": 31,
     "positions": [
       "SG"
     ],
@@ -2689,6 +2822,7 @@
   {
     "id": 134,
     "name": "Ben Gordon",
+    "number": 7,
     "positions": [
       "SG"
     ],
@@ -2706,6 +2840,7 @@
   {
     "id": 135,
     "name": "Andre Miller",
+    "number": 24,
     "positions": [
       "PG"
     ],
@@ -2725,6 +2860,7 @@
   {
     "id": 136,
     "name": "Mike Bibby",
+    "number": 10,
     "positions": [
       "PG"
     ],
@@ -2743,6 +2879,7 @@
   {
     "id": 137,
     "name": "Terry Porter",
+    "number": 30,
     "positions": [
       "PG"
     ],
@@ -2760,6 +2897,7 @@
   {
     "id": 138,
     "name": "Rolando Blackman",
+    "number": 22,
     "positions": [
       "SG"
     ],
@@ -2776,6 +2914,7 @@
   {
     "id": 139,
     "name": "Dale Ellis",
+    "number": 3,
     "positions": [
       "SG"
     ],
@@ -2794,6 +2933,7 @@
   {
     "id": 140,
     "name": "Dan Majerle",
+    "number": 9,
     "positions": [
       "SG"
     ],
@@ -2811,6 +2951,7 @@
   {
     "id": 141,
     "name": "Mookie Blaylock",
+    "number": 10,
     "positions": [
       "PG"
     ],
@@ -2828,6 +2969,7 @@
   {
     "id": 142,
     "name": "Mark Price",
+    "number": 25,
     "positions": [
       "PG"
     ],
@@ -2845,6 +2987,7 @@
   {
     "id": 143,
     "name": "World B. Free",
+    "number": 21,
     "positions": [
       "SG"
     ],
@@ -2864,6 +3007,7 @@
   {
     "id": 144,
     "name": "Paul Westphal",
+    "number": 44,
     "positions": [
       "SG"
     ],
@@ -2881,6 +3025,7 @@
   {
     "id": 145,
     "name": "Connie Hawkins",
+    "number": 42,
     "positions": [
       "SF"
     ],
@@ -2899,6 +3044,7 @@
   {
     "id": 146,
     "name": "Dave Cowens",
+    "number": 18,
     "positions": [
       "C"
     ],
@@ -2918,6 +3064,7 @@
   {
     "id": 147,
     "name": "Fred VanVleet",
+    "number": 23,
     "positions": [
       "PG"
     ],
@@ -2938,6 +3085,7 @@
   {
     "id": 148,
     "name": "Marcus Morris",
+    "number": 13,
     "positions": [
       "PF"
     ],
@@ -2956,6 +3104,7 @@
   {
     "id": 149,
     "name": "D'Angelo Russell",
+    "number": 1,
     "positions": [
       "PG"
     ],
@@ -2976,6 +3125,7 @@
   {
     "id": 150,
     "name": "Buddy Hield",
+    "number": 24,
     "positions": [
       "SG"
     ],
@@ -2996,6 +3146,7 @@
   {
     "id": 151,
     "name": "CJ McCollum",
+    "number": 3,
     "positions": [
       "SG"
     ],
@@ -3016,6 +3167,7 @@
   {
     "id": 152,
     "name": "Brook Lopez",
+    "number": 11,
     "positions": [
       "C"
     ],
@@ -3037,6 +3189,7 @@
   {
     "id": 153,
     "name": "Jonas Valanciunas",
+    "number": 17,
     "positions": [
       "C"
     ],
@@ -3057,6 +3210,7 @@
   {
     "id": 154,
     "name": "Otto Porter Jr.",
+    "number": 22,
     "positions": [
       "SF"
     ],
@@ -3076,6 +3230,7 @@
   {
     "id": 155,
     "name": "Harrison Barnes",
+    "number": 40,
     "positions": [
       "SF"
     ],
@@ -3096,6 +3251,7 @@
   {
     "id": 156,
     "name": "Kentavious Caldwell-Pope",
+    "number": 1,
     "positions": [
       "SG"
     ],
@@ -3117,6 +3273,7 @@
   {
     "id": 157,
     "name": "Kelly Olynyk",
+    "number": 41,
     "positions": [
       "C"
     ],
@@ -3135,6 +3292,7 @@
   {
     "id": 158,
     "name": "Spencer Dinwiddie",
+    "number": 26,
     "positions": [
       "PG"
     ],
@@ -3153,6 +3311,7 @@
   {
     "id": 159,
     "name": "Jordan Clarkson",
+    "number": 0,
     "positions": [
       "SG"
     ],
@@ -3172,6 +3331,7 @@
   {
     "id": 160,
     "name": "Tyus Jones",
+    "number": 1,
     "positions": [
       "PG"
     ],
@@ -3191,6 +3351,7 @@
   {
     "id": 161,
     "name": "Dennis Schroder",
+    "number": 17,
     "positions": [
       "PG"
     ],
@@ -3211,6 +3372,7 @@
   {
     "id": 162,
     "name": "Victor Wembanyama",
+    "number": 1,
     "positions": [
       "C"
     ],
@@ -3230,6 +3392,7 @@
   {
     "id": 163,
     "name": "Anthony Edwards",
+    "number": 5,
     "positions": [
       "SG"
     ],
@@ -3249,6 +3412,7 @@
   {
     "id": 164,
     "name": "Ja Morant",
+    "number": 12,
     "positions": [
       "PG"
     ],
@@ -3268,6 +3432,7 @@
   {
     "id": 165,
     "name": "Devin Booker",
+    "number": 1,
     "positions": [
       "SG"
     ],
@@ -3287,6 +3452,7 @@
   {
     "id": 166,
     "name": "Jaylen Brown",
+    "number": 7,
     "positions": [
       "SG"
     ],
@@ -3307,6 +3473,7 @@
   {
     "id": 167,
     "name": "Tyrese Haliburton",
+    "number": 0,
     "positions": [
       "PG"
     ],
@@ -3326,6 +3493,7 @@
   {
     "id": 168,
     "name": "Paolo Banchero",
+    "number": 5,
     "positions": [
       "PF"
     ],
@@ -3344,6 +3512,7 @@
   {
     "id": 169,
     "name": "Zion Williamson",
+    "number": 1,
     "positions": [
       "PF"
     ],
@@ -3363,6 +3532,7 @@
   {
     "id": 170,
     "name": "Trae Young",
+    "number": 11,
     "positions": [
       "PG"
     ],
@@ -3382,6 +3552,7 @@
   {
     "id": 171,
     "name": "LaMelo Ball",
+    "number": 1,
     "positions": [
       "PG"
     ],
@@ -3401,6 +3572,7 @@
   {
     "id": 172,
     "name": "Karl-Anthony Towns",
+    "number": 32,
     "positions": [
       "C"
     ],
@@ -3422,6 +3594,7 @@
   {
     "id": 173,
     "name": "Bam Adebayo",
+    "number": 13,
     "positions": [
       "C"
     ],
@@ -3441,6 +3614,7 @@
   {
     "id": 174,
     "name": "Jimmy Butler",
+    "number": 22,
     "positions": [
       "SF"
     ],
@@ -3464,6 +3638,7 @@
   {
     "id": 175,
     "name": "Rudy Gobert",
+    "number": 27,
     "positions": [
       "C"
     ],
@@ -3484,6 +3659,7 @@
   {
     "id": 176,
     "name": "De'Aaron Fox",
+    "number": 5,
     "positions": [
       "PG"
     ],
@@ -3504,6 +3680,7 @@
   {
     "id": 177,
     "name": "Jalen Brunson",
+    "number": 11,
     "positions": [
       "PG"
     ],
@@ -3524,6 +3701,7 @@
   {
     "id": 178,
     "name": "Chet Holmgren",
+    "number": 7,
     "positions": [
       "C"
     ],
@@ -3543,6 +3721,7 @@
   {
     "id": 179,
     "name": "Franz Wagner",
+    "number": 22,
     "positions": [
       "SF"
     ],
@@ -3561,6 +3740,7 @@
   {
     "id": 180,
     "name": "Evan Mobley",
+    "number": 4,
     "positions": [
       "PF"
     ],
@@ -3579,6 +3759,7 @@
   {
     "id": 181,
     "name": "Kristaps Porzingis",
+    "number": 6,
     "positions": [
       "PF",
       "C"
@@ -3603,6 +3784,7 @@
   {
     "id": 182,
     "name": "Donovan Mitchell",
+    "number": 45,
     "positions": [
       "SG"
     ],
@@ -3624,6 +3806,7 @@
   {
     "id": 183,
     "name": "Dennis Rodman",
+    "number": 91,
     "positions": [
       "PF"
     ],
@@ -3647,6 +3830,7 @@
   {
     "id": 184,
     "name": "Bill Walton",
+    "number": 32,
     "positions": [
       "C"
     ],
@@ -3668,6 +3852,7 @@
   {
     "id": 185,
     "name": "Pau Gasol",
+    "number": 16,
     "positions": [
       "PF",
       "C"
@@ -3692,6 +3877,7 @@
   {
     "id": 186,
     "name": "Marc Gasol",
+    "number": 33,
     "positions": [
       "C"
     ],
@@ -3713,6 +3899,7 @@
   {
     "id": 187,
     "name": "Kevin Love",
+    "number": 0,
     "positions": [
       "PF"
     ],
@@ -3734,6 +3921,7 @@
   {
     "id": 188,
     "name": "John Wall",
+    "number": 2,
     "positions": [
       "PG"
     ],
@@ -3754,6 +3942,7 @@
   {
     "id": 189,
     "name": "Bradley Beal",
+    "number": 3,
     "positions": [
       "SG"
     ],
@@ -3773,6 +3962,7 @@
   {
     "id": 190,
     "name": "Kemba Walker",
+    "number": 15,
     "positions": [
       "PG"
     ],
@@ -3792,6 +3982,7 @@
   {
     "id": 191,
     "name": "DeAndre Jordan",
+    "number": 6,
     "positions": [
       "C"
     ],
@@ -3813,6 +4004,7 @@
   {
     "id": 192,
     "name": "Serge Ibaka",
+    "number": 9,
     "positions": [
       "PF"
     ],
@@ -3834,6 +4026,7 @@
   {
     "id": 193,
     "name": "Vlade Divac",
+    "number": 21,
     "positions": [
       "C"
     ],
@@ -3854,6 +4047,7 @@
   {
     "id": 194,
     "name": "Toni Kukoc",
+    "number": 7,
     "positions": [
       "SF"
     ],
@@ -3873,6 +4067,7 @@
   {
     "id": 195,
     "name": "Drazen Petrovic",
+    "number": 3,
     "positions": [
       "SG"
     ],
@@ -3892,6 +4087,7 @@
   {
     "id": 196,
     "name": "Sam Cassell",
+    "number": 10,
     "positions": [
       "PG"
     ],
@@ -3912,6 +4108,7 @@
   {
     "id": 197,
     "name": "Steve Smith",
+    "number": 8,
     "positions": [
       "SG"
     ],
@@ -3930,6 +4127,7 @@
   {
     "id": 198,
     "name": "Larry Johnson",
+    "number": 2,
     "positions": [
       "PF"
     ],
@@ -3948,6 +4146,7 @@
   {
     "id": 199,
     "name": "Jeff Hornacek",
+    "number": 14,
     "positions": [
       "SG"
     ],
@@ -3965,6 +4164,7 @@
   {
     "id": 200,
     "name": "Detlef Schrempf",
+    "number": 11,
     "positions": [
       "SF"
     ],
@@ -3983,6 +4183,7 @@
   {
     "id": 201,
     "name": "Larry Nance Jr.",
+    "number": 22,
     "positions": [
       "PF"
     ],
@@ -4004,6 +4205,7 @@
   {
     "id": 202,
     "name": "Nikola Mirotic",
+    "number": 44,
     "positions": [
       "PF"
     ],
@@ -4021,6 +4223,7 @@
   {
     "id": 203,
     "name": "Kwame Brown",
+    "number": 5,
     "positions": [
       "C"
     ],
@@ -4043,6 +4246,7 @@
   {
     "id": 204,
     "name": "Anthony Bennett",
+    "number": 15,
     "positions": [
       "PF"
     ],
@@ -4063,6 +4267,7 @@
   {
     "id": 205,
     "name": "Darko Milicic",
+    "number": 31,
     "positions": [
       "C"
     ],
@@ -4084,6 +4289,7 @@
   {
     "id": 206,
     "name": "Jan Vesely",
+    "number": 24,
     "positions": [
       "PF"
     ],
@@ -4102,6 +4308,7 @@
   {
     "id": 207,
     "name": "Hasheem Thabeet",
+    "number": 34,
     "positions": [
       "C"
     ],
@@ -4122,6 +4329,7 @@
   {
     "id": 208,
     "name": "Adam Morrison",
+    "number": 6,
     "positions": [
       "SF"
     ],
@@ -4140,6 +4348,7 @@
   {
     "id": 209,
     "name": "Michael Olowokandi",
+    "number": 34,
     "positions": [
       "C"
     ],
@@ -4158,6 +4367,7 @@
   {
     "id": 210,
     "name": "Greg Oden",
+    "number": 52,
     "positions": [
       "C"
     ],
@@ -4176,6 +4386,7 @@
   {
     "id": 211,
     "name": "Sam Bowie",
+    "number": 31,
     "positions": [
       "C"
     ],
@@ -4194,6 +4405,7 @@
   {
     "id": 212,
     "name": "Nikoloz Tskitishvili",
+    "number": 5,
     "positions": [
       "PF"
     ],
@@ -4212,6 +4424,7 @@
   {
     "id": 213,
     "name": "Robert Swift",
+    "number": 31,
     "positions": [
       "C"
     ],
@@ -4228,6 +4441,7 @@
   {
     "id": 214,
     "name": "Yaroslav Korolev",
+    "number": 30,
     "positions": [
       "SF"
     ],
@@ -4244,6 +4458,7 @@
   {
     "id": 215,
     "name": "Frederic Weis",
+    "number": 0,
     "positions": [
       "C"
     ],
@@ -4261,6 +4476,7 @@
   {
     "id": 216,
     "name": "Marcus Fizer",
+    "number": 10,
     "positions": [
       "PF"
     ],
@@ -4278,6 +4494,7 @@
   {
     "id": 217,
     "name": "DerMarr Johnson",
+    "number": 4,
     "positions": [
       "SF"
     ],
@@ -4296,6 +4513,7 @@
   {
     "id": 218,
     "name": "Rafael Araujo",
+    "number": 55,
     "positions": [
       "C"
     ],
@@ -4313,6 +4531,7 @@
   {
     "id": 219,
     "name": "Ndudi Ebi",
+    "number": 5,
     "positions": [
       "SF"
     ],
@@ -4329,6 +4548,7 @@
   {
     "id": 220,
     "name": "Sean May",
+    "number": 42,
     "positions": [
       "PF"
     ],
@@ -4346,6 +4566,7 @@
   {
     "id": 221,
     "name": "Joe Alexander",
+    "number": 11,
     "positions": [
       "SF"
     ],
@@ -4362,6 +4583,7 @@
   {
     "id": 222,
     "name": "Anthony Randolph",
+    "number": 4,
     "positions": [
       "PF"
     ],
@@ -4380,6 +4602,7 @@
   {
     "id": 223,
     "name": "Ekpe Udoh",
+    "number": 20,
     "positions": [
       "PF"
     ],
@@ -4398,6 +4621,7 @@
   {
     "id": 224,
     "name": "Bruno Caboclo",
+    "number": 5,
     "positions": [
       "SF"
     ],
@@ -4416,6 +4640,7 @@
   {
     "id": 225,
     "name": "Royce White",
+    "number": 30,
     "positions": [
       "PF"
     ],
@@ -4434,6 +4659,7 @@
   {
     "id": 226,
     "name": "Dragan Bender",
+    "number": 35,
     "positions": [
       "PF"
     ],
@@ -4451,6 +4677,7 @@
   {
     "id": 227,
     "name": "Wesley Johnson",
+    "number": 4,
     "positions": [
       "SF"
     ],
@@ -4470,6 +4697,7 @@
   {
     "id": 228,
     "name": "Derrick Williams",
+    "number": 7,
     "positions": [
       "PF"
     ],
@@ -4488,6 +4716,7 @@
   {
     "id": 229,
     "name": "Thomas Robinson",
+    "number": 0,
     "positions": [
       "PF"
     ],
@@ -4507,6 +4736,7 @@
   {
     "id": 230,
     "name": "Shawn Bradley",
+    "number": 76,
     "positions": [
       "C"
     ],
@@ -4525,6 +4755,7 @@
   {
     "id": 231,
     "name": "Jonny Flynn",
+    "number": 10,
     "positions": [
       "PG"
     ],
@@ -4541,6 +4772,7 @@
   {
     "id": 232,
     "name": "Tyrus Thomas",
+    "number": 24,
     "positions": [
       "PF"
     ],
@@ -4558,6 +4790,7 @@
   {
     "id": 233,
     "name": "Patrick O'Bryant",
+    "number": 13,
     "positions": [
       "C"
     ],
@@ -4575,6 +4808,7 @@
   {
     "id": 234,
     "name": "Jerome Moiso",
+    "number": 5,
     "positions": [
       "PF"
     ],
@@ -4594,6 +4828,7 @@
   {
     "id": 235,
     "name": "Jay Williams",
+    "number": 22,
     "positions": [
       "PG"
     ],
@@ -4611,6 +4846,7 @@
   {
     "id": 236,
     "name": "Kirk Haston",
+    "number": 44,
     "positions": [
       "PF"
     ],
@@ -4627,6 +4863,7 @@
   {
     "id": 237,
     "name": "Fran Vazquez",
+    "number": 7,
     "positions": [
       "C"
     ],
@@ -4644,6 +4881,7 @@
   {
     "id": 238,
     "name": "Chris Washburn",
+    "number": 20,
     "positions": [
       "C"
     ],
@@ -4660,6 +4898,7 @@
   {
     "id": 239,
     "name": "William Bedford",
+    "number": 50,
     "positions": [
       "C"
     ],
@@ -4678,6 +4917,7 @@
   {
     "id": 240,
     "name": "Randy White",
+    "number": 5,
     "positions": [
       "PF"
     ],
@@ -4694,6 +4934,7 @@
   {
     "id": 241,
     "name": "Todd Fuller",
+    "number": 52,
     "positions": [
       "PF"
     ],
@@ -4713,6 +4954,7 @@
   {
     "id": 242,
     "name": "Jonathan Bender",
+    "number": 38,
     "positions": [
       "SF"
     ],
@@ -4729,6 +4971,7 @@
   {
     "id": 243,
     "name": "Korleone Young",
+    "number": 1,
     "positions": [
       "SF"
     ],
@@ -4746,6 +4989,7 @@
   {
     "id": 244,
     "name": "Leon Smith",
+    "number": 22,
     "positions": [
       "PF"
     ],
@@ -4763,6 +5007,7 @@
   {
     "id": 245,
     "name": "Sebastian Telfair",
+    "number": 31,
     "positions": [
       "PG"
     ],
@@ -4785,6 +5030,7 @@
   {
     "id": 246,
     "name": "Renaldo Balkman",
+    "number": 32,
     "positions": [
       "PF"
     ],
@@ -4802,6 +5048,7 @@
   {
     "id": 247,
     "name": "Marcus Banks",
+    "number": 3,
     "positions": [
       "PG"
     ],
@@ -4821,6 +5068,7 @@
   {
     "id": 248,
     "name": "Trajan Langdon",
+    "number": 3,
     "positions": [
       "SG"
     ],
@@ -4838,6 +5086,7 @@
   {
     "id": 249,
     "name": "Luke Jackson",
+    "number": 32,
     "positions": [
       "SG"
     ],
@@ -4854,6 +5103,7 @@
   {
     "id": 250,
     "name": "Josh Selby",
+    "number": 2,
     "positions": [
       "PG"
     ],
@@ -4871,6 +5121,7 @@
   {
     "id": 251,
     "name": "Perry Jones III",
+    "number": 3,
     "positions": [
       "SF"
     ],
@@ -4888,6 +5139,7 @@
   {
     "id": 252,
     "name": "James Michael McAdoo",
+    "number": 20,
     "positions": [
       "PF"
     ],

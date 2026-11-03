@@ -3,7 +3,7 @@ import { getCpuBid } from "./cpu";
 import { penaltyForSlot } from "./positionPenalty";
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
 
-export type DraftPhase = "bidding" | "revealing" | "placing" | "done";
+export type DraftPhase = "bidding" | "revealing" | "placing" | "auto-awarding" | "done";
 
 // A bid submission is either a dollar amount, or an explicit pass. Passing
 // means "I don't want this player at all," which is stronger than bidding
@@ -33,6 +33,14 @@ export interface HistoryEntry extends RevealInfo {
   autoAwarded: boolean;
 }
 
+// The free transfer currently being shown. Once one side's roster fills up,
+// the rest of the pool goes to the other side one player at a time rather
+// than all at once, so the user actually sees each player they're handed.
+export interface AutoAward {
+  player: Player;
+  side: Side;
+}
+
 export interface DraftState {
   category: CategoryId;
   queue: Player[];
@@ -51,6 +59,9 @@ export interface DraftState {
   // Tracks equal-bid ties (including $0/$0) per player id — requeued once,
   // forced to a coin flip the second time it happens on the same player.
   tieCounts: Record<number, number>;
+  // Set only during the "auto-awarding" phase — the player being handed over
+  // right now, and who is receiving them.
+  autoAward: AutoAward | null;
   history: HistoryEntry[];
 }
 
@@ -120,6 +131,7 @@ export function createDraft(category: CategoryId, players: Player[]): DraftState
     pendingEntry: null,
     placementOptions: null,
     tieCounts: {},
+    autoAward: null,
     history: [],
   };
 }

@@ -4,6 +4,7 @@ import { effectiveRating } from "./positionPenalty";
 import type { SeriesResult } from "./simulation";
 import { teamStrength } from "./simulation";
 import { ROSTER_POSITIONS } from "./types";
+import type { RecapSource } from "./useSeriesRecap";
 import type { CategoryId, Roster } from "./types";
 
 // The jsonb shapes stored in public.games. These are snake_case to match the
@@ -18,6 +19,11 @@ export interface SavedRosterSlot {
   position_assigned: string;
   bid_amount: number;
   effective_rating: number;
+  // Carried so a saved lineup can draw its team-colored silhouettes without
+  // looking the player back up — rows saved before these existed render in
+  // the neutral default instead.
+  team: string | null;
+  number: number | null;
 }
 
 export interface SavedDraftRound {
@@ -57,6 +63,9 @@ export interface GameRecord {
   draft_history: SavedDraftRound[];
   series_log: SavedSeriesGame[];
   recap_text: string | null;
+  // Which recap is stored above: the AI-written one, or the local template.
+  // Null on rows written before this column existed.
+  recap_source: RecapSource | null;
   played_at: string;
 }
 
@@ -74,6 +83,8 @@ export function serializeRoster(roster: Roster): SavedRosterSlot[] {
             position_assigned: ROSTER_POSITIONS[slotIndex],
             bid_amount: entry.paid,
             effective_rating: effectiveRating(entry.player.rating, entry.player.positions, slotIndex),
+            team: entry.player.teams[0] ?? null,
+            number: entry.player.number ?? null,
           },
         ]
       : []
@@ -122,8 +133,9 @@ export function buildGameRecord(params: {
   history: HistoryEntry[];
   series: SeriesResult;
   recapText: string;
+  recapSource: RecapSource;
 }): NewGameRecord {
-  const { userId, category, userRoster, cpuRoster, history, series, recapText } = params;
+  const { userId, category, userRoster, cpuRoster, history, series, recapText, recapSource } = params;
   return {
     user_id: userId,
     category,
@@ -138,6 +150,7 @@ export function buildGameRecord(params: {
     draft_history: serializeDraftHistory(history),
     series_log: serializeSeriesLog(series),
     recap_text: recapText || null,
+    recap_source: recapText ? recapSource : null,
   };
 }
 

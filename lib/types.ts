@@ -1,6 +1,8 @@
 export interface Player {
   id: number;
   name: string;
+  // Most iconic jersey number, shown on the player silhouette.
+  number: number;
   // 1-3 eligible positions, most natural first, e.g. ["PG", "SF", "PF"].
   positions: string[];
   era: string;

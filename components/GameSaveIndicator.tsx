@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase";
 import type { HistoryEntry } from "@/lib/draft";
 import type { SeriesResult } from "@/lib/simulation";
 import type { CategoryId, Roster } from "@/lib/types";
+import type { RecapSource } from "@/lib/useSeriesRecap";
 
 interface GameSaveIndicatorProps {
   category: CategoryId;
@@ -16,6 +17,9 @@ interface GameSaveIndicatorProps {
   history: HistoryEntry[];
   series: SeriesResult;
   recapText: string;
+  recapSource: RecapSource;
+  /** Saving holds until the recap is final, so we store what's on screen. */
+  recapSettled: boolean;
 }
 
 type SaveStatus = "idle" | "saving" | "saved" | "error";
@@ -51,6 +55,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         history: payload.history,
         series: payload.series,
         recapText: payload.recapText,
+        recapSource: payload.recapSource,
       })
     );
     if (result.ok) {
@@ -67,10 +72,13 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
 
   useEffect(() => {
     if (!supabase || loading || !user) return;
+    // Hold until the AI recap attempt has resolved — otherwise we'd store the
+    // template recap while the screen goes on to show the AI one.
+    if (!props.recapSettled) return;
     if (savedFor.current === user.id) return;
     savedFor.current = user.id;
     void save(user.id);
-  }, [loading, user, save]);
+  }, [loading, user, save, props.recapSettled]);
 
   const retry = useCallback(() => {
     if (user) void save(user.id);

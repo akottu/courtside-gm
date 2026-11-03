@@ -35,7 +35,9 @@ create table if not exists public.games (
   category text not null,
 
   -- Both rosters: a 5-element array, index 0 = PG ... index 4 = C, of
-  -- { player_id, name, rating, position_assigned, bid_amount, effective_rating }.
+  -- { player_id, name, rating, position_assigned, bid_amount, effective_rating,
+  --   team, number }. team/number drive the player silhouettes when a saved
+  --   lineup is re-rendered, and are null on rows saved before they existed.
   -- effective_rating is rating minus the out-of-position penalty, i.e. what
   -- the player actually contributed in the simulation.
   user_roster jsonb not null,
@@ -59,13 +61,29 @@ create table if not exists public.games (
   -- Game-by-game scores: { game, user_score, cpu_score, user_win, user_home_court }.
   series_log jsonb not null default '[]'::jsonb,
 
-  -- The generated series recap shown on the results screen.
+  -- The series recap shown on the results screen, and which kind it was:
+  -- 'ai' when the Claude API wrote it, 'template' when the local generator
+  -- did. Null source means a row written before recaps were distinguished.
   recap_text text,
+  recap_source text,
 
   played_at timestamptz not null default now(),
 
-  constraint games_series_result_format check (series_result ~ '^[0-9]+-[0-9]+$')
+  constraint games_series_result_format check (series_result ~ '^[0-9]+-[0-9]+$'),
+  constraint games_recap_source_valid check (recap_source is null or recap_source in ('ai', 'template'))
 );
+
+-- Re-running this file against a database created before recap_source existed.
+alter table public.games add column if not exists recap_source text;
+do $$
+begin
+  alter table public.games
+    add constraint games_recap_source_valid
+    check (recap_source is null or recap_source in ('ai', 'template'));
+exception
+  when duplicate_object then null;
+end
+$$;
 
 -- Profile history: "my last 20 games, newest first".
 create index if not exists games_user_played_at_idx

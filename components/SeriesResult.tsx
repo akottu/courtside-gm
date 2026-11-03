@@ -1,11 +1,14 @@
+import RecapBadge from "@/components/RecapBadge";
 import type { SeriesResult as SeriesResultType } from "@/lib/simulation";
+import type { RecapSource } from "@/lib/useSeriesRecap";
 
 interface SeriesResultProps {
   series: SeriesResultType;
   narrative?: string;
+  recapSource?: RecapSource;
 }
 
-export default function SeriesResult({ series, narrative }: SeriesResultProps) {
+export default function SeriesResult({ series, narrative, recapSource }: SeriesResultProps) {
   const userWonSeries = series.winner === "user";
 
   return (
@@ -46,7 +49,10 @@ export default function SeriesResult({ series, narrative }: SeriesResultProps) {
 
       {narrative && (
         <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5">
-          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-400">The Recap</p>
+          <div className="mb-2 flex items-center gap-2">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">The Recap</p>
+            <RecapBadge source={recapSource} />
+          </div>
           <p className="text-sm leading-relaxed text-neutral-300">{narrative}</p>
         </div>
       )}

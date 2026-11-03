@@ -1,15 +1,8 @@
+import PlayerSilhouette from "@/components/PlayerSilhouette";
 import { penaltyForSlot } from "@/lib/positionPenalty";
 import { getTier } from "@/lib/tiers";
 import { ROSTER_POSITIONS } from "@/lib/types";
 import type { Player } from "@/lib/types";
-
-function initials(name: string): string {
-  const parts = name.trim().split(/\s+/);
-  return parts
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase() ?? "")
-    .join("");
-}
 
 interface PlayerCardProps {
   player: Player;
@@ -79,13 +72,12 @@ export default function PlayerCard({
       )}
 
       <div className="flex flex-col items-center text-center gap-3">
-        <div
-          className={`flex items-center justify-center rounded-full bg-gradient-to-br from-neutral-700 to-neutral-900 border border-neutral-600 font-bold text-neutral-300 ${
-            isLg ? "h-24 w-24 text-2xl" : "h-12 w-12 text-sm"
-          }`}
-        >
-          {initials(player.name)}
-        </div>
+        <PlayerSilhouette
+          teams={player.teams}
+          number={player.number}
+          name={player.name}
+          className={isLg ? "h-24 w-24" : "h-12 w-12"}
+        />
 
         <div>
           <h3 className={`font-bold text-white ${isLg ? "text-xl" : "text-sm"}`}>{player.name}</h3>

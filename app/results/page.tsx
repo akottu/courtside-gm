@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useGame } from "@/lib/GameContext";
-import { generateSeriesNarrative } from "@/lib/narrative";
 import { teamStrength } from "@/lib/simulation";
+import { useSeriesRecap } from "@/lib/useSeriesRecap";
 import PlayerCard from "@/components/PlayerCard";
 import SeriesResult from "@/components/SeriesResult";
 import DraftHistory from "@/components/DraftHistory";
@@ -18,10 +18,14 @@ export default function ResultsPage() {
     if (!draft || !series) router.replace("/");
   }, [draft, series, router]);
 
-  const narrative = useMemo(() => {
-    if (!draft || !series) return "";
-    return generateSeriesNarrative(series, draft.userRoster, draft.cpuRoster);
-  }, [draft, series]);
+  // Returns the template recap immediately and upgrades to an AI recap if one
+  // comes back; `settled` gates the save so both agree on what was shown.
+  const recap = useSeriesRecap({
+    category: draft?.category ?? null,
+    userRoster: draft?.userRoster ?? null,
+    cpuRoster: draft?.cpuRoster ?? null,
+    series,
+  });
 
   if (!draft || !series) return null;
   const category = draft.category;
@@ -89,7 +93,7 @@ export default function ResultsPage() {
 
       <div>
         <h2 className="mb-4 text-center text-2xl font-extrabold text-white">7-Game Series</h2>
-        <SeriesResult series={series} narrative={narrative} />
+        <SeriesResult series={series} narrative={recap.text} recapSource={recap.source} />
       </div>
 
       <div>
@@ -102,7 +106,9 @@ export default function ResultsPage() {
         cpuRoster={draft.cpuRoster}
         history={draft.history}
         series={series}
-        recapText={narrative}
+        recapText={recap.text}
+        recapSource={recap.source}
+        recapSettled={recap.settled}
       />
 
       <div className="mx-auto flex w-full max-w-xs gap-3">

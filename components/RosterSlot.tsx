@@ -1,3 +1,4 @@
+import PlayerSilhouette from "@/components/PlayerSilhouette";
 import { ROSTER_POSITIONS } from "@/lib/types";
 import type { RosterEntry } from "@/lib/types";
 
@@ -31,11 +32,19 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, o
     );
   } else {
     slot = (
-      <div className="w-full rounded-xl border-2 border-neutral-800 bg-neutral-900 px-3 py-2.5">
-        <p className="truncate text-sm font-semibold text-white">{entry.player.name}</p>
-        <div className="flex items-center justify-between text-xs text-neutral-400">
-          <span>{entry.player.positions.join("/")}</span>
-          <span className="font-mono text-amber-400">${entry.paid}</span>
+      <div className="flex w-full items-center gap-2.5 rounded-xl border-2 border-neutral-800 bg-neutral-900 px-2.5 py-2">
+        <PlayerSilhouette
+          teams={entry.player.teams}
+          number={entry.player.number}
+          name={entry.player.name}
+          className="h-9 w-9"
+        />
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-semibold text-white">{entry.player.name}</p>
+          <div className="flex items-center justify-between text-xs text-neutral-400">
+            <span>{entry.player.positions.join("/")}</span>
+            <span className="font-mono text-amber-400">${entry.paid}</span>
+          </div>
         </div>
       </div>
     );

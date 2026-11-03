@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import PlayerSilhouette from "@/components/PlayerSilhouette";
+import RecapBadge from "@/components/RecapBadge";
 import type { GameRecord, SavedRosterSlot } from "@/lib/gameRecords";
 import { categoryName } from "@/lib/stats";
 
@@ -22,6 +24,12 @@ function SavedLineup({ title, slots, accent }: { title: string; slots: SavedRost
               key={`${slot.player_id}-${i}`}
               className="flex items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/60 px-2.5 py-1.5"
             >
+              <PlayerSilhouette
+                teams={slot.team ? [slot.team] : undefined}
+                number={slot.number ?? undefined}
+                name={slot.name}
+                className="h-7 w-7"
+              />
               <span className="w-7 shrink-0 rounded bg-black/60 px-1 py-0.5 text-center text-[10px] font-bold text-neutral-300">
                 {slot.position_assigned}
               </span>
@@ -115,7 +123,10 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
 
           {game.recap_text && (
             <div>
-              <h4 className="mb-2 text-xs font-bold uppercase tracking-widest text-neutral-400">Recap</h4>
+              <div className="mb-2 flex items-center gap-2">
+                <h4 className="text-xs font-bold uppercase tracking-widest text-neutral-400">Recap</h4>
+                <RecapBadge source={game.recap_source} />
+              </div>
               <p className="text-xs leading-relaxed text-neutral-400">{game.recap_text}</p>
             </div>
           )}

@@ -38,6 +38,20 @@ project at all — sign-in and saved history simply don't appear. To turn those 
 Stats on `/profile` and the landing-page leaderboard are derived from the
 `games` table — there's no aggregates table to keep in sync.
 
+## AI series recaps (optional)
+
+Set `ANTHROPIC_API_KEY` in `.env.local` and the results screen asks Claude for
+the series recap, marking it with a small "AI Recap" badge. The key is
+server-side only — the call happens in the `/api/recap` route, never in the
+browser.
+
+With no key, or on any failure (rate limit, timeout, exhausted budget, a
+declined request), the screen silently keeps the recap generated locally by
+`lib/narrative.ts`. Failures are logged server-side so a misconfigured key is
+diagnosable rather than invisible. Whichever recap is displayed is the one
+saved to `games.recap_text`, with `games.recap_source` recording which kind it
+was.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
