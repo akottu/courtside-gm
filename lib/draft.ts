@@ -245,6 +245,63 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
   return { ...state, phase: "revealing", reveal, pendingEntry: null, placementOptions: null, tieCounts, history };
 }
 
+function finishDraft(state: DraftState): DraftState {
+  return {
+    ...state,
+    queue: [],
+    phase: "done",
+    currentPlayer: null,
+    reveal: null,
+    pendingEntry: null,
+    placementOptions: null,
+    autoAward: null,
+  };
+}
+
+// Hands the head of the queue to `side` as a free transfer and stops there,
+// staying in the "auto-awarding" phase so the UI can show that one player
+// before the next is called for. The draft finishes once the queue runs dry.
+function awardFreePlayer(state: DraftState, side: Side): DraftState {
+  const [next, ...rest] = state.queue;
+  if (!next) return finishDraft(state);
+
+  const roster = [...(side === "cpu" ? state.cpuRoster : state.userRoster)];
+  const slotIdx = bestSlotForPosition(next.positions, roster);
+  // No room left for them — the pool is sized so this shouldn't happen, but
+  // ending the draft beats writing to a -1 slot index.
+  if (slotIdx < 0) return finishDraft(state);
+  roster[slotIdx] = { player: next, paid: 0, userBid: 0, cpuBid: 0 };
+
+  return {
+    ...state,
+    userRoster: side === "user" ? roster : state.userRoster,
+    cpuRoster: side === "cpu" ? roster : state.cpuRoster,
+    queue: rest,
+    phase: "auto-awarding",
+    currentPlayer: null,
+    reveal: null,
+    pendingEntry: null,
+    placementOptions: null,
+    autoAward: { player: next, side },
+    history: [
+      ...state.history,
+      {
+        player: next,
+        userBid: 0,
+        cpuBid: 0,
+        userPassed: side !== "user",
+        cpuPassed: side !== "cpu",
+        winner: side,
+        amountPaid: 0,
+        tie: false,
+        coinFlip: false,
+        round: state.history.length + 1,
+        autoAwarded: true,
+      },
+    ],
+  };
+}
+
 function drawNextPlayer(state: DraftState): DraftState {
   let queue = state.queue;
   // No winner this round (a tied bid, or a mutual pass) sends the player to
@@ -258,53 +315,21 @@ function drawNextPlayer(state: DraftState): DraftState {
   const cpuOpen = openSlots(state.cpuRoster);
 
   if (userOpen === 0 && cpuOpen === 0) {
-    return { ...state, queue: [], phase: "done", currentPlayer: null, reveal: null, pendingEntry: null, placementOptions: null };
+    return finishDraft(state);
   }
 
   if (userOpen === 0 || cpuOpen === 0) {
     // One roster just filled up. The pool always has exactly enough players
     // for both 5-man rosters, so whatever's left in the queue is exactly
-    // enough to fill the other side's remaining slots — hand them all over
-    // for free instead of running pointless uncontested bidding rounds.
-    const winner: Side = userOpen === 0 ? "cpu" : "user";
-    const roster = [...(winner === "cpu" ? state.cpuRoster : state.userRoster)];
-    let history = state.history;
-    for (const p of queue) {
-      const slotIdx = bestSlotForPosition(p.positions, roster);
-      roster[slotIdx] = { player: p, paid: 0, userBid: 0, cpuBid: 0 };
-      history = [
-        ...history,
-        {
-          player: p,
-          userBid: 0,
-          cpuBid: 0,
-          userPassed: winner !== "user",
-          cpuPassed: winner !== "cpu",
-          winner,
-          amountPaid: 0,
-          tie: false,
-          coinFlip: false,
-          round: history.length + 1,
-          autoAwarded: true,
-        },
-      ];
-    }
-    return {
-      ...state,
-      userRoster: winner === "user" ? roster : state.userRoster,
-      cpuRoster: winner === "cpu" ? roster : state.cpuRoster,
-      queue: [],
-      phase: "done",
-      currentPlayer: null,
-      reveal: null,
-      pendingEntry: null,
-      placementOptions: null,
-      history,
-    };
+    // enough to fill the other side's remaining slots — hand them over for
+    // free instead of running pointless uncontested bidding rounds. They go
+    // one at a time (see awardFreePlayer) so the receiving side's roster is
+    // visibly assembled rather than jumping straight to the results screen.
+    return awardFreePlayer({ ...state, queue }, userOpen === 0 ? "cpu" : "user");
   }
 
   const [next, ...rest] = queue;
-  return { ...state, currentPlayer: next, queue: rest, phase: "bidding", reveal: null, pendingEntry: null, placementOptions: null };
+  return { ...state, currentPlayer: next, queue: rest, phase: "bidding", reveal: null, pendingEntry: null, placementOptions: null, autoAward: null };
 }
 
 // Called once the bid-reveal animation has finished playing.
@@ -314,6 +339,13 @@ export function advanceAfterReveal(state: DraftState): DraftState {
     return { ...state, phase: "placing" };
   }
   return drawNextPlayer(state);
+}
+
+// Called once the current free transfer has been on screen long enough.
+// Awards the next player, or ends the draft if that was the last one.
+export function awardNextFreePlayer(state: DraftState): DraftState {
+  if (state.phase !== "auto-awarding" || !state.autoAward) return state;
+  return awardFreePlayer(state, state.autoAward.side);
 }
 
 export function placeUserPick(state: DraftState, slotIndex: number): DraftState {
