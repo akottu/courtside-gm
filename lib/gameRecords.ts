@@ -1,0 +1,208 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { HistoryEntry } from "./draft";
+import { effectiveRating } from "./positionPenalty";
+import type { SeriesResult } from "./simulation";
+import { teamStrength } from "./simulation";
+import { ROSTER_POSITIONS } from "./types";
+import type { CategoryId, Roster } from "./types";
+
+// The jsonb shapes stored in public.games. These are snake_case to match the
+// SQL columns, and intentionally self-contained: a saved game must stay
+// readable even if data/players.json later changes a rating or drops a
+// player, so nothing here is a foreign key into the live player pool.
+
+export interface SavedRosterSlot {
+  player_id: number;
+  name: string;
+  rating: number;
+  position_assigned: string;
+  bid_amount: number;
+  effective_rating: number;
+}
+
+export interface SavedDraftRound {
+  round: number;
+  player_id: number;
+  player_name: string;
+  user_bid: number;
+  cpu_bid: number;
+  user_passed: boolean;
+  cpu_passed: boolean;
+  winner: "user" | "cpu" | null;
+  amount_paid: number;
+  tie: boolean;
+  coin_flip: boolean;
+  auto_awarded: boolean;
+}
+
+export interface SavedSeriesGame {
+  game: number;
+  user_score: number;
+  cpu_score: number;
+  user_win: boolean;
+  user_home_court: boolean;
+}
+
+/** A row of public.games as it comes back from PostgREST. */
+export interface GameRecord {
+  id: string;
+  user_id: string;
+  category: CategoryId;
+  user_roster: SavedRosterSlot[];
+  cpu_roster: SavedRosterSlot[];
+  user_avg_rating: number;
+  cpu_avg_rating: number;
+  series_result: string;
+  user_won: boolean;
+  draft_history: SavedDraftRound[];
+  series_log: SavedSeriesGame[];
+  recap_text: string | null;
+  played_at: string;
+}
+
+/** The same row minus the columns the database fills in itself. */
+export type NewGameRecord = Omit<GameRecord, "id" | "played_at">;
+
+export function serializeRoster(roster: Roster): SavedRosterSlot[] {
+  return roster.flatMap((entry, slotIndex) =>
+    entry
+      ? [
+          {
+            player_id: entry.player.id,
+            name: entry.player.name,
+            rating: entry.player.rating,
+            position_assigned: ROSTER_POSITIONS[slotIndex],
+            bid_amount: entry.paid,
+            effective_rating: effectiveRating(entry.player.rating, entry.player.positions, slotIndex),
+          },
+        ]
+      : []
+  );
+}
+
+export function serializeDraftHistory(history: HistoryEntry[]): SavedDraftRound[] {
+  return history.map((entry) => ({
+    round: entry.round,
+    player_id: entry.player.id,
+    player_name: entry.player.name,
+    user_bid: entry.userBid,
+    cpu_bid: entry.cpuBid,
+    user_passed: entry.userPassed,
+    cpu_passed: entry.cpuPassed,
+    winner: entry.winner,
+    amount_paid: entry.amountPaid,
+    tie: entry.tie,
+    coin_flip: entry.coinFlip,
+    auto_awarded: entry.autoAwarded,
+  }));
+}
+
+export function serializeSeriesLog(series: SeriesResult): SavedSeriesGame[] {
+  return series.games.map((g) => ({
+    game: g.game,
+    user_score: g.userScore,
+    cpu_score: g.cpuScore,
+    user_win: g.userWin,
+    user_home_court: g.userHomeCourt,
+  }));
+}
+
+/** Series score written winner-first, e.g. "4-2" whoever took it. */
+export function formatSeriesResult(series: SeriesResult): string {
+  const hi = Math.max(series.userWins, series.cpuWins);
+  const lo = Math.min(series.userWins, series.cpuWins);
+  return `${hi}-${lo}`;
+}
+
+export function buildGameRecord(params: {
+  userId: string;
+  category: CategoryId;
+  userRoster: Roster;
+  cpuRoster: Roster;
+  history: HistoryEntry[];
+  series: SeriesResult;
+  recapText: string;
+}): NewGameRecord {
+  const { userId, category, userRoster, cpuRoster, history, series, recapText } = params;
+  return {
+    user_id: userId,
+    category,
+    user_roster: serializeRoster(userRoster),
+    cpu_roster: serializeRoster(cpuRoster),
+    // numeric(5,2) in the database — round here so what we send matches what
+    // comes back, and client-side averages agree with SQL aggregates.
+    user_avg_rating: Number(teamStrength(userRoster).toFixed(2)),
+    cpu_avg_rating: Number(teamStrength(cpuRoster).toFixed(2)),
+    series_result: formatSeriesResult(series),
+    user_won: series.winner === "user",
+    draft_history: serializeDraftHistory(history),
+    series_log: serializeSeriesLog(series),
+    recap_text: recapText || null,
+  };
+}
+
+export async function saveGameRecord(
+  client: SupabaseClient,
+  record: NewGameRecord
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const { error } = await client.from("games").insert(record);
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
+
+// Stats on the profile page are computed from the full history rather than a
+// separate aggregates table, so there is nothing to keep in sync. The cap is
+// a safety valve on payload size — well beyond any realistic play count for
+// now, and the point at which we'd move these aggregates into SQL.
+export const GAME_HISTORY_FETCH_LIMIT = 500;
+
+export async function fetchUserGames(
+  client: SupabaseClient,
+  userId: string
+): Promise<{ ok: true; games: GameRecord[] } | { ok: false; error: string }> {
+  const { data, error } = await client
+    .from("games")
+    .select("*")
+    .eq("user_id", userId)
+    .order("played_at", { ascending: false })
+    .limit(GAME_HISTORY_FETCH_LIMIT);
+
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, games: (data ?? []) as GameRecord[] };
+}
+
+export interface LeaderboardRow {
+  user_id: string;
+  display_name: string;
+  avatar_url: string | null;
+  games_played: number;
+  wins: number;
+  losses: number;
+  win_pct: number;
+  avg_team_rating: number;
+}
+
+export const LEADERBOARD_MIN_GAMES = 5;
+export const LEADERBOARD_SIZE = 10;
+
+export async function fetchLeaderboard(
+  client: SupabaseClient
+): Promise<{ ok: true; rows: LeaderboardRow[] } | { ok: false; error: string }> {
+  const { data, error } = await client.rpc("get_leaderboard", {
+    p_min_games: LEADERBOARD_MIN_GAMES,
+    p_limit: LEADERBOARD_SIZE,
+  });
+
+  if (error) return { ok: false, error: error.message };
+  // numeric columns can arrive as strings depending on the PostgREST version;
+  // normalise so callers can format without re-checking the type.
+  const rows = ((data ?? []) as LeaderboardRow[]).map((row) => ({
+    ...row,
+    games_played: Number(row.games_played),
+    wins: Number(row.wins),
+    losses: Number(row.losses),
+    win_pct: Number(row.win_pct),
+    avg_team_rating: Number(row.avg_team_rating),
+  }));
+  return { ok: true, rows };
+}

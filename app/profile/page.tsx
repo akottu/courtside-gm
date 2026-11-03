@@ -1,0 +1,181 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import Avatar from "@/components/Avatar";
+import SavedGameCard from "@/components/SavedGameCard";
+import SiteHeader from "@/components/SiteHeader";
+import { useAuth } from "@/lib/AuthContext";
+import { fetchUserGames, type GameRecord } from "@/lib/gameRecords";
+import { computeProfileStats } from "@/lib/stats";
+import { supabase } from "@/lib/supabase";
+
+const HISTORY_SIZE = 20;
+
+function StatTile({ label, value, sub }: { label: string; value: string; sub?: string }) {
+  return (
+    <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-3">
+      <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-500">{label}</p>
+      <p className="mt-1 font-mono text-2xl font-extrabold text-amber-400">{value}</p>
+      {sub && <p className="text-[11px] text-neutral-500">{sub}</p>}
+    </div>
+  );
+}
+
+export default function ProfilePage() {
+  const { enabled, loading: authLoading, user, displayName, avatarUrl, signInWithGoogle } = useAuth();
+  const [games, setGames] = useState<GameRecord[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async (userId: string) => {
+    if (!supabase) return;
+    setError(null);
+    const result = await fetchUserGames(supabase, userId);
+    if (result.ok) setGames(result.games);
+    else setError(result.error);
+  }, []);
+
+  useEffect(() => {
+    if (!supabase || authLoading) return;
+    if (!user) {
+      setGames(null);
+      return;
+    }
+    void load(user.id);
+  }, [authLoading, user, load]);
+
+  const stats = useMemo(() => computeProfileStats(games ?? []), [games]);
+
+  if (!enabled) {
+    return (
+      <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
+        <h1 className="text-2xl font-extrabold text-white">Profiles are unavailable</h1>
+        <p className="text-sm text-neutral-400">
+          This build has no Supabase credentials configured, so games aren&rsquo;t being saved. The game against the
+          CPU still works.
+        </p>
+        <Link href="/" className="font-semibold text-amber-400 hover:text-amber-300">
+          Back to the game
+        </Link>
+      </main>
+    );
+  }
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-4 py-8">
+        {authLoading ? (
+          <p className="py-20 text-center text-sm text-neutral-500">Loading your profile&hellip;</p>
+        ) : !user ? (
+          <div className="flex flex-col items-center gap-4 py-20 text-center">
+            <h1 className="text-2xl font-extrabold text-white">Sign in to see your profile</h1>
+            <p className="max-w-sm text-sm text-neutral-400">
+              Your record, best rosters and full game history are saved to your account once you sign in.
+            </p>
+            <button
+              onClick={() => void signInWithGoogle()}
+              className="rounded-xl bg-amber-500 px-5 py-2.5 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
+            >
+              Sign in with Google
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="flex items-center gap-4">
+              <Avatar name={displayName} url={avatarUrl} size={56} />
+              <div className="min-w-0">
+                <h1 className="truncate text-2xl font-extrabold text-white">{displayName}</h1>
+                <p className="text-sm text-neutral-500">
+                  {stats.gamesPlayed === 1 ? "1 game played" : `${stats.gamesPlayed} games played`}
+                </p>
+              </div>
+            </div>
+
+            {error && (
+              <div className="rounded-xl border border-red-500/40 bg-red-500/5 px-4 py-3 text-sm text-red-300">
+                Couldn&rsquo;t load your games: {error}
+                <button
+                  onClick={() => user && void load(user.id)}
+                  className="ml-2 font-semibold underline underline-offset-2"
+                >
+                  Retry
+                </button>
+              </div>
+            )}
+
+            {games === null && !error ? (
+              <p className="py-10 text-center text-sm text-neutral-500">Loading your games&hellip;</p>
+            ) : stats.gamesPlayed === 0 ? (
+              <div className="flex flex-col items-center gap-4 rounded-2xl border border-neutral-800 bg-neutral-900/40 py-14 text-center">
+                <p className="text-lg font-bold text-white">No games yet</p>
+                <p className="max-w-xs text-sm text-neutral-500">
+                  Finish a 7-game series and it&rsquo;ll show up here automatically.
+                </p>
+                <Link
+                  href="/"
+                  className="rounded-xl bg-amber-500 px-5 py-2.5 font-bold text-black transition hover:bg-amber-400"
+                >
+                  Draft a squad
+                </Link>
+              </div>
+            ) : (
+              <>
+                <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <StatTile label="Record" value={`${stats.wins}-${stats.losses}`} sub={`${stats.winPct}% wins`} />
+                  <StatTile
+                    label="Current Streak"
+                    value={`${stats.streak.type === "win" ? "W" : "L"}${stats.streak.count}`}
+                    sub={stats.streak.type === "win" ? "wins in a row" : "losses in a row"}
+                  />
+                  <StatTile label="Avg Team Rating" value={stats.avgTeamRating.toFixed(1)} sub="across all games" />
+                  <StatTile
+                    label="Best Team"
+                    value={stats.bestTeam ? stats.bestTeam.avgRating.toFixed(1) : "—"}
+                    sub={stats.bestTeam ? stats.bestTeam.categoryName : undefined}
+                  />
+                </section>
+
+                <section>
+                  <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">By Category</h2>
+                  <ul className="flex flex-col gap-2">
+                    {stats.byCategory.map((rec) => (
+                      <li
+                        key={rec.category}
+                        className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5"
+                      >
+                        <span className="text-sm font-semibold text-white">{rec.name}</span>
+                        <span className="font-mono text-sm text-neutral-300">
+                          {rec.wins}-{rec.losses}
+                          <span className="ml-2 text-neutral-500">{rec.winPct}%</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">
+                    Recent Games
+                    <span className="ml-2 font-normal normal-case tracking-normal text-neutral-600">
+                      tap to see the lineups
+                    </span>
+                  </h2>
+                  <ul className="flex flex-col gap-2">
+                    {(games ?? []).slice(0, HISTORY_SIZE).map((game) => (
+                      <SavedGameCard key={game.id} game={game} />
+                    ))}
+                  </ul>
+                </section>
+              </>
+            )}
+
+            <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 transition hover:text-amber-400">
+              &larr; Back to the game
+            </Link>
+          </>
+        )}
+      </main>
+    </>
+  );
+}

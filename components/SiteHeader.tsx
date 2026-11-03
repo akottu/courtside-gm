@@ -1,0 +1,86 @@
+"use client";
+
+import Link from "next/link";
+import { useAuth } from "@/lib/AuthContext";
+import Avatar from "./Avatar";
+
+function GoogleMark() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
+      <path
+        fill="#4285F4"
+        d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84a10.13 10.13 0 0 1-4.4 6.65v5.52h7.11c4.16-3.83 6.57-9.47 6.57-16.18Z"
+      />
+      <path
+        fill="#34A853"
+        d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7A22 22 0 0 0 24 46Z"
+      />
+      <path fill="#FBBC05" d="M11.69 28.18A13.2 13.2 0 0 1 11 24c0-1.45.25-2.86.69-4.18v-5.7H4.34A22 22 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7Z" />
+      <path
+        fill="#EA4335"
+        d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07Z"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Slim top bar carrying the auth cluster and the profile link. Renders
+ * nothing at all when Supabase isn't configured — the CPU game is fully
+ * playable without it, so there's no sign-in affordance to show.
+ */
+export default function SiteHeader() {
+  const { enabled, loading, user, displayName, avatarUrl, signInWithGoogle, signOut, error } = useAuth();
+
+  if (!enabled) return null;
+
+  return (
+    <header className="sticky top-0 z-20 border-b border-neutral-900 bg-[#0a0a0a]/85 backdrop-blur">
+      <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-2.5">
+        <Link href="/" className="text-sm font-bold tracking-wide text-neutral-400 transition hover:text-amber-400">
+          Courtside GM
+        </Link>
+
+        <div className="flex items-center gap-2 sm:gap-3">
+          {loading ? (
+            <span className="h-8 w-24 animate-pulse rounded-full bg-neutral-900" />
+          ) : user ? (
+            <>
+              <Link
+                href="/profile"
+                className="rounded-full border border-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-300 transition hover:border-amber-500 hover:text-amber-400"
+              >
+                Profile
+              </Link>
+              <Link href="/profile" className="flex items-center gap-2" title={displayName ?? undefined}>
+                <Avatar name={displayName} url={avatarUrl} size={28} />
+                <span className="hidden max-w-[12ch] truncate text-xs font-semibold text-neutral-200 sm:inline">
+                  {displayName}
+                </span>
+              </Link>
+              <button
+                onClick={() => void signOut()}
+                className="rounded-full px-2.5 py-1.5 text-xs font-semibold text-neutral-500 transition hover:text-neutral-200"
+              >
+                Sign out
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={() => void signInWithGoogle()}
+              className="flex items-center gap-2 rounded-full border border-neutral-700 bg-white px-3.5 py-1.5 text-xs font-bold text-neutral-900 transition hover:bg-neutral-200 active:scale-[0.98]"
+            >
+              <GoogleMark />
+              Sign in with Google
+            </button>
+          )}
+        </div>
+      </div>
+      {error && (
+        <p className="mx-auto max-w-4xl px-4 pb-2 text-[11px] text-red-400" role="status">
+          {error}
+        </p>
+      )}
+    </header>
+  );
+}

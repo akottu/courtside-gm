@@ -3,7 +3,8 @@
 import { Suspense, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CATEGORIES } from "@/lib/categories";
-import { bestSlotForPosition, canUserBid, openSlots, type DraftState } from "@/lib/draft";
+import { canUserBid, openSlots, pickSlotFromOptions, type DraftState } from "@/lib/draft";
+import { penaltyForSlot } from "@/lib/positionPenalty";
 import { useGame } from "@/lib/GameContext";
 import Header from "@/components/Header";
 import PlayerCard from "@/components/PlayerCard";
@@ -12,7 +13,10 @@ import BidInput from "@/components/BidInput";
 import CountdownTimer from "@/components/CountdownTimer";
 import CoinFlipAnimation from "@/components/CoinFlipAnimation";
 
-const PLACEMENT_SECONDS = 7;
+// Multiple zero-penalty slots to choose from: 5s, per spec. No zero-penalty
+// slot at all: a longer 7s, since the user also has to weigh the penalties.
+const PLACEMENT_SECONDS_OPTIMAL = 5;
+const PLACEMENT_SECONDS_PENALTY = 7;
 
 export default function DraftPage() {
   return (
@@ -53,26 +57,25 @@ function DraftPageInner() {
     }
   }, [draft?.phase, draft?.reveal, advanceReveal]);
 
-  // Once the user's roster is full (or they're out of budget) but the CPU
-  // still has slots to fill, there's nothing left for the user to decide —
-  // auto-pass so the CPU-only remainder of the draft plays itself out
-  // instead of stalling on a control the user can't use.
+  // Once the user is out of budget, there's no bid for them to choose —
+  // they automatically bid $0 on every remaining player (and can still win
+  // it for free if the CPU doesn't outbid them).
   const userEligible = draft ? canUserBid(draft) : true;
   const currentPlayer = draft?.currentPlayer ?? null;
   useEffect(() => {
     if (draft?.phase === "bidding" && currentPlayer && !userEligible) {
-      submitUserPass();
+      submitUserBid(0);
     }
-  }, [draft?.phase, currentPlayer, userEligible, submitUserPass]);
+  }, [draft?.phase, currentPlayer, userEligible, submitUserBid]);
 
   // Position-selection keyboard shortcuts: 1-5 map to PG..C (same order as
-  // ROSTER_POSITIONS), placing into that slot if it's open.
+  // ROSTER_POSITIONS), placing into that slot if it's currently offered.
   useEffect(() => {
     if (draft?.phase !== "placing") return;
     function handleKeyDown(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       const num = Number(e.key);
-      if (num >= 1 && num <= 5 && draft?.userRoster[num - 1] === null) {
+      if (num >= 1 && num <= 5 && draft?.placementOptions?.includes(num - 1)) {
         e.preventDefault();
         placePick(num - 1);
       }
@@ -100,6 +103,13 @@ function DraftPageInner() {
 
   const categoryName = validCategory.name;
 
+  // Case B (2-3 zero-penalty slots to choose from) offers only those slots
+  // and a 5s timer. Case C (no zero-penalty slot at all) offers every open
+  // slot, with each one's penalty shown, and a longer 7s timer. Case A (one
+  // slot, or one zero-penalty slot) never reaches "placing" at all — it's
+  // auto-placed instantly.
+  const isPenaltyMode = draft.placementOptions !== null && draft.placementOptions.length === openSlots(draft.userRoster);
+
   return (
     <main className="mx-auto flex min-h-screen max-w-4xl flex-col">
       <Header
@@ -116,7 +126,16 @@ function DraftPageInner() {
             <h2 className="mb-2 text-sm font-semibold text-neutral-400">Your Roster</h2>
             <div className="flex flex-col gap-2">
               {draft.userRoster.map((entry, i) => (
-                <RosterSlot key={i} entry={entry} index={i} placeable={draft.phase === "placing"} onPlace={placePick} />
+                <RosterSlot
+                  key={i}
+                  entry={entry}
+                  index={i}
+                  placeable={draft.phase === "placing" && (draft.placementOptions?.includes(i) ?? false)}
+                  penalty={
+                    isPenaltyMode && draft.pendingEntry ? penaltyForSlot(draft.pendingEntry.player.positions, i) : undefined
+                  }
+                  onPlace={placePick}
+                />
               ))}
             </div>
           </div>
@@ -133,25 +152,23 @@ function DraftPageInner() {
                 key={draft.currentPlayer?.id}
                 budget={draft.userBudget}
                 disabled={!canUserBid(draft)}
-                disabledReason={
-                  openSlots(draft.userRoster) === 0
-                    ? "Your roster is full — the CPU is drafting the rest automatically…"
-                    : "You're out of budget — the CPU is drafting the rest automatically…"
-                }
+                disabledReason="You're out of budget — you'll automatically bid $0 on the rest (still winning any that go uncontested)."
                 onSubmit={submitUserBid}
                 onPass={submitUserPass}
               />
             )}
 
-            {draft.phase === "placing" && draft.pendingEntry && (
+            {draft.phase === "placing" && draft.pendingEntry && draft.placementOptions && (
               <div className="flex w-full flex-col items-center gap-3">
                 <CountdownTimer
-                  seconds={PLACEMENT_SECONDS}
+                  seconds={isPenaltyMode ? PLACEMENT_SECONDS_PENALTY : PLACEMENT_SECONDS_OPTIMAL}
                   label="Time to place"
-                  onExpire={() => placePick(bestSlotForPosition(draft.pendingEntry!.player.positions, draft.userRoster))}
+                  onExpire={() => placePick(pickSlotFromOptions(draft.pendingEntry!.player.positions, draft.placementOptions!))}
                 />
                 <p className="animate-pop rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-center text-sm font-semibold text-amber-300">
-                  You won {draft.pendingEntry.player.name}! Choose a roster slot (press 1-5).
+                  {isPenaltyMode
+                    ? `You won ${draft.pendingEntry.player.name}! No open slot is a natural fit — pick one (penalty shown, press 1-5).`
+                    : `You won ${draft.pendingEntry.player.name}! Choose a roster slot (press 1-5).`}
                 </p>
               </div>
             )}

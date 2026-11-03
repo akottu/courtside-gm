@@ -18,7 +18,9 @@ export interface CpuDecision {
 const VALUE_MULTIPLIER = (STARTING_BUDGET / ROSTER_SIZE) * 1.667;
 
 export function getCpuBid({ player, budget, slotsRemaining }: CpuBidParams): CpuDecision {
-  if (slotsRemaining <= 0 || budget <= 0) return { passed: true, amount: 0 };
+  if (slotsRemaining <= 0) return { passed: true, amount: 0 };
+  // Broke isn't a pass — the CPU still auto-bids $0 and can win for free.
+  if (budget <= 0) return { passed: false, amount: 0 };
 
   const picksMade = ROSTER_SIZE - slotsRemaining;
   const perSlot = budget / slotsRemaining; // "target spend per remaining slot"

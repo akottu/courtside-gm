@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { AuthProvider } from "@/lib/AuthContext";
 import { GameProvider } from "@/lib/GameContext";
 
 const geistSans = localFont({
@@ -29,7 +30,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0a] text-white`}
       >
-        <GameProvider>{children}</GameProvider>
+        <AuthProvider>
+          <GameProvider>{children}</GameProvider>
+        </AuthProvider>
       </body>
     </html>
   );

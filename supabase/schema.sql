@@ -1,0 +1,199 @@
+-- Courtside GM — database schema
+--
+-- Run this once against your Supabase project (SQL Editor, or
+-- `supabase db execute --file supabase/schema.sql`). It is written to be
+-- re-runnable: every statement either uses IF NOT EXISTS or drops first.
+--
+-- Shape of the data: all game logic runs client-side, so the database only
+-- ever stores the RESULT of a completed 7-game series. Rosters, the draft log
+-- and the series log are denormalised into jsonb — a finished game is an
+-- immutable historical record, and we want it to stay readable even if the
+-- player pool in data/players.json later changes a rating or drops a player.
+
+-- ---------------------------------------------------------------------------
+-- profiles — one row per signed-in user, mirroring auth.users
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.profiles (
+  id uuid primary key references auth.users (id) on delete cascade,
+  display_name text not null default 'GM',
+  avatar_url text,
+  created_at timestamptz not null default now()
+);
+
+-- ---------------------------------------------------------------------------
+-- games — one row per completed game
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.games (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles (id) on delete cascade,
+
+  -- Category id as used by the client: 'hall-of-fame', '2010s-stars',
+  -- 'all-decades', 'nba-75', 'modern-day'. Deliberately plain text rather
+  -- than an enum so adding a category needs no migration.
+  category text not null,
+
+  -- Both rosters: a 5-element array, index 0 = PG ... index 4 = C, of
+  -- { player_id, name, rating, position_assigned, bid_amount, effective_rating }.
+  -- effective_rating is rating minus the out-of-position penalty, i.e. what
+  -- the player actually contributed in the simulation.
+  user_roster jsonb not null,
+  cpu_roster jsonb not null,
+
+  -- Average effective rating across the five slots — the team strength the
+  -- series was simulated from. Stored rather than recomputed so leaderboard
+  -- and "best team ever" queries stay pure SQL.
+  user_avg_rating numeric(5, 2) not null,
+  cpu_avg_rating numeric(5, 2) not null,
+
+  -- Series score written winner-first: '4-0', '4-1', '4-2' or '4-3'.
+  -- user_won says which side that was.
+  series_result text not null,
+  user_won boolean not null,
+
+  -- One entry per resolved draft round: bids, who won, ties/coin flips, and
+  -- the free end-of-draft transfers once a roster filled up.
+  draft_history jsonb not null default '[]'::jsonb,
+
+  -- Game-by-game scores: { game, user_score, cpu_score, user_win, user_home_court }.
+  series_log jsonb not null default '[]'::jsonb,
+
+  -- The generated series recap shown on the results screen.
+  recap_text text,
+
+  played_at timestamptz not null default now(),
+
+  constraint games_series_result_format check (series_result ~ '^[0-9]+-[0-9]+$')
+);
+
+-- Profile history: "my last 20 games, newest first".
+create index if not exists games_user_played_at_idx
+  on public.games (user_id, played_at desc);
+
+-- Per-category record on the profile page.
+create index if not exists games_user_category_idx
+  on public.games (user_id, category);
+
+-- ---------------------------------------------------------------------------
+-- Row Level Security — a user can only ever see and write their own rows
+-- ---------------------------------------------------------------------------
+
+alter table public.profiles enable row level security;
+alter table public.games enable row level security;
+
+drop policy if exists "Users can read own profile" on public.profiles;
+create policy "Users can read own profile"
+  on public.profiles for select
+  using (auth.uid() = id);
+
+drop policy if exists "Users can insert own profile" on public.profiles;
+create policy "Users can insert own profile"
+  on public.profiles for insert
+  with check (auth.uid() = id);
+
+drop policy if exists "Users can update own profile" on public.profiles;
+create policy "Users can update own profile"
+  on public.profiles for update
+  using (auth.uid() = id)
+  with check (auth.uid() = id);
+
+drop policy if exists "Users can read own games" on public.games;
+create policy "Users can read own games"
+  on public.games for select
+  using (auth.uid() = user_id);
+
+drop policy if exists "Users can insert own games" on public.games;
+create policy "Users can insert own games"
+  on public.games for insert
+  with check (auth.uid() = user_id);
+
+drop policy if exists "Users can delete own games" on public.games;
+create policy "Users can delete own games"
+  on public.games for delete
+  using (auth.uid() = user_id);
+
+-- No update policy: a completed game is an immutable record.
+
+-- ---------------------------------------------------------------------------
+-- Profile bootstrap — create a profile row whenever a user signs up
+-- ---------------------------------------------------------------------------
+
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.profiles (id, display_name, avatar_url)
+  values (
+    new.id,
+    coalesce(
+      nullif(new.raw_user_meta_data ->> 'full_name', ''),
+      nullif(new.raw_user_meta_data ->> 'name', ''),
+      nullif(split_part(coalesce(new.email, ''), '@', 1), ''),
+      'GM'
+    ),
+    nullif(new.raw_user_meta_data ->> 'avatar_url', '')
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- ---------------------------------------------------------------------------
+-- Public leaderboard — top players by win percentage
+-- ---------------------------------------------------------------------------
+--
+-- RLS hides other users' games, so the leaderboard is exposed as a SECURITY
+-- DEFINER function instead: it aggregates across every user's games but
+-- returns only totals plus a display name and avatar — never another user's
+-- individual games. Anyone may call it, signed in or not.
+
+create or replace function public.get_leaderboard(
+  p_min_games integer default 5,
+  p_limit integer default 10
+)
+returns table (
+  user_id uuid,
+  display_name text,
+  avatar_url text,
+  games_played bigint,
+  wins bigint,
+  losses bigint,
+  win_pct numeric,
+  avg_team_rating numeric
+)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select *
+  from (
+    select
+      p.id as user_id,
+      p.display_name,
+      p.avatar_url,
+      count(g.id) as games_played,
+      count(*) filter (where g.user_won) as wins,
+      count(*) filter (where not g.user_won) as losses,
+      round(100.0 * count(*) filter (where g.user_won) / count(g.id), 1) as win_pct,
+      round(avg(g.user_avg_rating), 1) as avg_team_rating
+    from public.profiles p
+      join public.games g on g.user_id = p.id
+    group by p.id, p.display_name, p.avatar_url
+    having count(g.id) >= greatest(coalesce(p_min_games, 5), 1)
+  ) s
+  order by s.win_pct desc, s.games_played desc, s.display_name asc
+  limit least(greatest(coalesce(p_limit, 10), 1), 100);
+$$;
+
+revoke all on function public.get_leaderboard(integer, integer) from public;
+grant execute on function public.get_leaderboard(integer, integer) to anon, authenticated;

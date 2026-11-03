@@ -1,7 +1,7 @@
 import { drawDraftPool } from "./categories";
 import { getCpuBid } from "./cpu";
 import { penaltyForSlot } from "./positionPenalty";
-import { CategoryId, Player, ROSTER_POSITIONS, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
+import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
 
 export type DraftPhase = "bidding" | "revealing" | "placing" | "done";
 
@@ -24,6 +24,15 @@ export interface RevealInfo {
   coinFlip: boolean;
 }
 
+// A single resolved event in the draft's chronological log: either a bidding
+// round (won outright, tied, or a coin flip) or an automatic free transfer
+// once one side's roster already filled up. Rendered as "Draft History" on
+// the results screen.
+export interface HistoryEntry extends RevealInfo {
+  round: number;
+  autoAwarded: boolean;
+}
+
 export interface DraftState {
   category: CategoryId;
   queue: Player[];
@@ -35,82 +44,64 @@ export interface DraftState {
   phase: DraftPhase;
   reveal: RevealInfo | null;
   pendingEntry: RosterEntry | null;
+  // Which roster slots the user may currently choose among while "placing" —
+  // either the zero-penalty options (2-3 of them), or every open slot when
+  // none are zero-penalty. Null outside of the "placing" phase.
+  placementOptions: number[] | null;
   // Tracks equal-bid ties (including $0/$0) per player id — requeued once,
   // forced to a coin flip the second time it happens on the same player.
   tieCounts: Record<number, number>;
+  history: HistoryEntry[];
 }
 
 export function openSlots(roster: Roster): number {
   return roster.filter((s) => s === null).length;
 }
 
-// Picks the open slot that costs this player the least position penalty,
-// rather than just the nearest index — a genuine (if myopic, since future
-// players aren't known yet) penalty-minimizing placement. Eligible for 0
-// penalty at any of the player's listed positions. Also used to auto-place
-// a user pick when the placement timer runs out.
-export function bestSlotForPosition(positions: string[], roster: Roster): number {
-  let best = -1;
-  let bestPenalty = Infinity;
-  roster.forEach((slot, idx) => {
-    if (slot !== null) return;
-    const penalty = penaltyForSlot(positions, idx);
-    if (penalty < bestPenalty) {
-      bestPenalty = penalty;
-      best = idx;
-    }
+function openSlotIndexes(roster: Roster): number[] {
+  const idx: number[] = [];
+  roster.forEach((s, i) => {
+    if (s === null) idx.push(i);
   });
-  return best === -1 ? roster.findIndex((s) => s === null) : best;
+  return idx;
 }
 
-function canBid(budget: number, roster: Roster): boolean {
-  return openSlots(roster) > 0 && budget >= 1;
+// Picks the least-penalty slot among a set of candidate indexes, breaking
+// ties randomly. Shared by CPU auto-placement, free end-of-draft transfers,
+// and the user's placement countdown running out.
+function pickBestSlot(positions: string[], candidates: number[]): number {
+  let bestPenalty = Infinity;
+  for (const idx of candidates) {
+    const penalty = penaltyForSlot(positions, idx);
+    if (penalty < bestPenalty) bestPenalty = penalty;
+  }
+  const tied = candidates.filter((idx) => penaltyForSlot(positions, idx) === bestPenalty);
+  return tied[Math.floor(Math.random() * tied.length)];
+}
+
+// Picks the open slot that costs this player the least position penalty,
+// random among ties. Used to auto-place CPU picks and free transfers.
+export function bestSlotForPosition(positions: string[], roster: Roster): number {
+  const open = openSlotIndexes(roster);
+  return open.length === 0 ? -1 : pickBestSlot(positions, open);
+}
+
+// Same "least penalty, random among ties" rule, restricted to a specific set
+// of slots — used when the user's placement countdown expires.
+export function pickSlotFromOptions(positions: string[], options: number[]): number {
+  return pickBestSlot(positions, options);
+}
+
+// The zero-penalty ("optimal") open slots for a player's eligible positions.
+function optimalOpenSlots(positions: string[], roster: Roster): number[] {
+  return openSlotIndexes(roster).filter((idx) => penaltyForSlot(positions, idx) === 0);
 }
 
 export function canUserBid(state: DraftState): boolean {
-  return state.phase === "bidding" && canBid(state.userBudget, state.userRoster);
-}
-
-// Generated to fill a specific slot, so filler players never incur a
-// meaningless random position penalty — they're always "natural" for the spot.
-// Fixed at a flat rating below the real player floor (45) so it's always
-// unambiguously the worst player on the board, in the lowest (Emerald) tier.
-const REPLACEMENT_RATING = 40;
-
-function generateReplacementPlayer(position: string): Player {
-  return {
-    id: 9000 + Math.floor(Math.random() * 1_000_000),
-    name: "Replacement Player",
-    positions: [position],
-    era: "N/A",
-    teams: ["Free Agent"],
-    rating: REPLACEMENT_RATING,
-    accolades: ["Replacement Level"],
-    categories: [],
-  };
-}
-
-function fillWithReplacements(roster: Roster): Roster {
-  return roster.map(
-    (slot, idx) =>
-      slot ?? {
-        player: generateReplacementPlayer(ROSTER_POSITIONS[idx]),
-        paid: 0,
-        userBid: 0,
-        cpuBid: 0,
-        replacement: true,
-      }
-  );
-}
-
-// A side that's out of money can never win another bid, so its remaining
-// slots are backfilled immediately rather than leaving the draft stuck.
-function backfillBrokeSides(state: DraftState): DraftState {
-  let userRoster = state.userRoster;
-  let cpuRoster = state.cpuRoster;
-  if (state.userBudget < 1 && openSlots(userRoster) > 0) userRoster = fillWithReplacements(userRoster);
-  if (state.cpuBudget < 1 && openSlots(cpuRoster) > 0) cpuRoster = fillWithReplacements(cpuRoster);
-  return { ...state, userRoster, cpuRoster };
+  // Both rosters always have an open slot while bidding is in progress (see
+  // drawNextPlayer) — the only reason the user can't act is being broke,
+  // in which case they auto-bid $0 rather than choosing anything.
+  return state.phase === "bidding" && state.userBudget >= 1;
 }
 
 export function createDraft(category: CategoryId, players: Player[]): DraftState {
@@ -127,7 +118,9 @@ export function createDraft(category: CategoryId, players: Player[]): DraftState
     phase: "bidding",
     reveal: null,
     pendingEntry: null,
+    placementOptions: null,
     tieCounts: {},
+    history: [],
   };
 }
 
@@ -135,17 +128,13 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
   if (state.phase !== "bidding" || !state.currentPlayer) return state;
   const player = state.currentPlayer;
 
-  const userEligible = canBid(state.userBudget, state.userRoster);
-  const cpuEligible = canBid(state.cpuBudget, state.cpuRoster);
+  // A broke side can't choose to pass — they automatically bid $0 on every
+  // remaining player, and can still win it for free if uncontested.
+  const userBroke = state.userBudget <= 0;
+  const userPassed = userBroke ? false : action.passed;
+  const userBid = userBroke ? 0 : action.passed ? 0 : Math.max(0, Math.min(Math.round(action.amount), state.userBudget));
 
-  // A side that can't bid at all (broke or roster full) is treated as
-  // having passed — it has nothing to contribute to this round either way.
-  const userPassed = userEligible ? action.passed : true;
-  const userBid = userEligible && !action.passed ? Math.max(0, Math.min(Math.round(action.amount), state.userBudget)) : 0;
-
-  const cpuDecision = cpuEligible
-    ? getCpuBid({ player, budget: state.cpuBudget, slotsRemaining: openSlots(state.cpuRoster) })
-    : { passed: true, amount: 0 };
+  const cpuDecision = getCpuBid({ player, budget: state.cpuBudget, slotsRemaining: openSlots(state.cpuRoster) });
   const cpuPassed = cpuDecision.passed;
   const cpuBid = cpuDecision.passed ? 0 : cpuDecision.amount;
 
@@ -181,8 +170,6 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
     tie = true;
     const timesTied = (tieCounts[player.id] ?? 0) + 1;
     tieCounts = { ...tieCounts, [player.id]: timesTied };
-    // First tie on this player: nobody wins yet, they go to the back of the
-    // queue. Second tie on the same player: a coin flip breaks it now.
     if (timesTied >= 2) {
       coinFlip = true;
       winner = Math.random() < 0.5 ? "user" : "cpu";
@@ -196,17 +183,8 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
     amountPaid = cpuBid;
   }
 
-  const reveal: RevealInfo = {
-    player,
-    userBid,
-    cpuBid,
-    userPassed,
-    cpuPassed,
-    winner,
-    amountPaid,
-    tie,
-    coinFlip,
-  };
+  const reveal: RevealInfo = { player, userBid, cpuBid, userPassed, cpuPassed, winner, amountPaid, tie, coinFlip };
+  const history = [...state.history, { ...reveal, round: state.history.length + 1, autoAwarded: false }];
 
   if (winner === "cpu") {
     const cpuRoster = [...state.cpuRoster];
@@ -219,58 +197,114 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
       phase: "revealing",
       reveal,
       pendingEntry: null,
+      placementOptions: null,
       tieCounts,
+      history,
     };
   }
 
   if (winner === "user") {
+    const optimal = optimalOpenSlots(player.positions, state.userRoster);
+    const openIdx = openSlotIndexes(state.userRoster);
+    const entry: RosterEntry = { player, paid: amountPaid, userBid, cpuBid };
+
+    // Nothing to actually decide: either this is the only open slot left, or
+    // exactly one slot is a zero-penalty fit — place immediately, no prompt.
+    if (openIdx.length === 1 || optimal.length === 1) {
+      const userRoster = [...state.userRoster];
+      userRoster[openIdx.length === 1 ? openIdx[0] : optimal[0]] = entry;
+      return {
+        ...state,
+        userRoster,
+        userBudget: state.userBudget - amountPaid,
+        phase: "revealing",
+        reveal,
+        pendingEntry: null,
+        placementOptions: null,
+        tieCounts,
+        history,
+      };
+    }
+
+    // Multiple zero-penalty slots: let the user pick among just those. Zero
+    // zero-penalty slots: let them pick among every open slot instead, with
+    // the penalty for each shown so the choice is informed.
+    const placementOptions = optimal.length >= 2 ? optimal : openIdx;
     return {
       ...state,
       userBudget: state.userBudget - amountPaid,
       phase: "revealing",
       reveal,
-      pendingEntry: { player, paid: amountPaid, userBid, cpuBid },
+      pendingEntry: entry,
+      placementOptions,
       tieCounts,
+      history,
     };
   }
 
-  return { ...state, phase: "revealing", reveal, pendingEntry: null, tieCounts };
+  return { ...state, phase: "revealing", reveal, pendingEntry: null, placementOptions: null, tieCounts, history };
 }
 
 function drawNextPlayer(state: DraftState): DraftState {
-  const settled = backfillBrokeSides(state);
-
-  let queue = settled.queue;
+  let queue = state.queue;
   // No winner this round (a tied bid, or a mutual pass) sends the player to
   // the back of the queue — nobody is ever discarded from the pool; a
   // resolution is only ever forced via the second-tie coin flip above.
-  if (settled.reveal?.winner === null && settled.currentPlayer) {
-    queue = [...queue, settled.currentPlayer];
+  if (state.reveal?.winner === null && state.currentPlayer) {
+    queue = [...queue, state.currentPlayer];
   }
 
-  const userDone = openSlots(settled.userRoster) === 0;
-  const cpuDone = openSlots(settled.cpuRoster) === 0;
+  const userOpen = openSlots(state.userRoster);
+  const cpuOpen = openSlots(state.cpuRoster);
 
-  if (userDone && cpuDone) {
-    return { ...settled, phase: "done", currentPlayer: null, reveal: null, pendingEntry: null };
+  if (userOpen === 0 && cpuOpen === 0) {
+    return { ...state, queue: [], phase: "done", currentPlayer: null, reveal: null, pendingEntry: null, placementOptions: null };
   }
 
-  if (queue.length === 0) {
-    const userRoster = fillWithReplacements(settled.userRoster);
-    const cpuRoster = fillWithReplacements(settled.cpuRoster);
+  if (userOpen === 0 || cpuOpen === 0) {
+    // One roster just filled up. The pool always has exactly enough players
+    // for both 5-man rosters, so whatever's left in the queue is exactly
+    // enough to fill the other side's remaining slots — hand them all over
+    // for free instead of running pointless uncontested bidding rounds.
+    const winner: Side = userOpen === 0 ? "cpu" : "user";
+    const roster = [...(winner === "cpu" ? state.cpuRoster : state.userRoster)];
+    let history = state.history;
+    for (const p of queue) {
+      const slotIdx = bestSlotForPosition(p.positions, roster);
+      roster[slotIdx] = { player: p, paid: 0, userBid: 0, cpuBid: 0 };
+      history = [
+        ...history,
+        {
+          player: p,
+          userBid: 0,
+          cpuBid: 0,
+          userPassed: winner !== "user",
+          cpuPassed: winner !== "cpu",
+          winner,
+          amountPaid: 0,
+          tie: false,
+          coinFlip: false,
+          round: history.length + 1,
+          autoAwarded: true,
+        },
+      ];
+    }
     return {
-      ...settled,
-      userRoster,
-      cpuRoster,
+      ...state,
+      userRoster: winner === "user" ? roster : state.userRoster,
+      cpuRoster: winner === "cpu" ? roster : state.cpuRoster,
+      queue: [],
       phase: "done",
       currentPlayer: null,
       reveal: null,
       pendingEntry: null,
+      placementOptions: null,
+      history,
     };
   }
 
   const [next, ...rest] = queue;
-  return { ...settled, currentPlayer: next, queue: rest, phase: "bidding", reveal: null, pendingEntry: null };
+  return { ...state, currentPlayer: next, queue: rest, phase: "bidding", reveal: null, pendingEntry: null, placementOptions: null };
 }
 
 // Called once the bid-reveal animation has finished playing.
@@ -284,12 +318,12 @@ export function advanceAfterReveal(state: DraftState): DraftState {
 
 export function placeUserPick(state: DraftState, slotIndex: number): DraftState {
   if (state.phase !== "placing" || !state.pendingEntry) return state;
-  if (slotIndex < 0 || slotIndex >= state.userRoster.length) return state;
+  if (!state.placementOptions?.includes(slotIndex)) return state;
   if (state.userRoster[slotIndex] !== null) return state;
 
   const userRoster = [...state.userRoster];
   userRoster[slotIndex] = state.pendingEntry;
-  return drawNextPlayer({ ...state, userRoster, pendingEntry: null });
+  return drawNextPlayer({ ...state, userRoster, pendingEntry: null, placementOptions: null });
 }
 
 export function isDraftComplete(state: DraftState): boolean {

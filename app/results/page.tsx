@@ -7,6 +7,8 @@ import { generateSeriesNarrative } from "@/lib/narrative";
 import { teamStrength } from "@/lib/simulation";
 import PlayerCard from "@/components/PlayerCard";
 import SeriesResult from "@/components/SeriesResult";
+import DraftHistory from "@/components/DraftHistory";
+import GameSaveIndicator from "@/components/GameSaveIndicator";
 
 export default function ResultsPage() {
   const router = useRouter();
@@ -89,6 +91,19 @@ export default function ResultsPage() {
         <h2 className="mb-4 text-center text-2xl font-extrabold text-white">7-Game Series</h2>
         <SeriesResult series={series} narrative={narrative} />
       </div>
+
+      <div>
+        <DraftHistory history={draft.history} />
+      </div>
+
+      <GameSaveIndicator
+        category={category}
+        userRoster={draft.userRoster}
+        cpuRoster={draft.cpuRoster}
+        history={draft.history}
+        series={series}
+        recapText={narrative}
+      />
 
       <div className="mx-auto flex w-full max-w-xs gap-3">
         <button

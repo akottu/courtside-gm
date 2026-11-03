@@ -5,10 +5,11 @@ interface RosterSlotProps {
   entry: RosterEntry | null;
   index: number;
   placeable?: boolean;
+  penalty?: number;
   onPlace?: (index: number) => void;
 }
 
-export default function RosterSlot({ entry, index, placeable = false, onPlace }: RosterSlotProps) {
+export default function RosterSlot({ entry, index, placeable = false, penalty, onPlace }: RosterSlotProps) {
   const positionLabel = ROSTER_POSITIONS[index];
 
   let slot;
@@ -21,7 +22,7 @@ export default function RosterSlot({ entry, index, placeable = false, onPlace }:
         <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-amber-400/60 bg-black/40 text-[10px] font-bold">
           {index + 1}
         </span>
-        Place here
+        {penalty ? `Place here (-${penalty})` : "Place here"}
       </button>
     ) : (
       <div className="w-full rounded-xl border-2 border-dashed border-neutral-800 px-3 py-3 text-sm text-neutral-600">
@@ -34,7 +35,7 @@ export default function RosterSlot({ entry, index, placeable = false, onPlace }:
         <p className="truncate text-sm font-semibold text-white">{entry.player.name}</p>
         <div className="flex items-center justify-between text-xs text-neutral-400">
           <span>{entry.player.positions.join("/")}</span>
-          <span className="font-mono text-amber-400">{entry.replacement ? "Replacement" : `$${entry.paid}`}</span>
+          <span className="font-mono text-amber-400">${entry.paid}</span>
         </div>
       </div>
     );

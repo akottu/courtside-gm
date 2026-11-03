@@ -18,6 +18,26 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Supabase setup (optional)
+
+The game against the CPU runs entirely client-side and works with no Supabase
+project at all — sign-in and saved history simply don't appear. To turn those on:
+
+1. **Credentials.** Copy `.env.local.example` to `.env.local` and fill in
+   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from
+   Project Settings → API.
+2. **Schema.** Run `supabase/schema.sql` in the SQL Editor. It creates the
+   `profiles` and `games` tables, their RLS policies, the signup trigger that
+   backfills a profile row, and the public `get_leaderboard()` function. It is
+   safe to re-run.
+3. **Google OAuth.** Enable the Google provider under Authentication →
+   Providers, and set Authentication → URL Configuration → Site URL to the
+   origin you're running on (e.g. `http://localhost:3000`). Sign-in redirects
+   back to the site root, so no per-path redirect entries are needed.
+
+Stats on `/profile` and the landing-page leaderboard are derived from the
+`games` table — there's no aggregates table to keep in sync.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

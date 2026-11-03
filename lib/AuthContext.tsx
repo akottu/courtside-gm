@@ -1,0 +1,171 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import type { Session, User } from "@supabase/supabase-js";
+import { isSupabaseConfigured, supabase } from "./supabase";
+
+export interface Profile {
+  id: string;
+  display_name: string;
+  avatar_url: string | null;
+  created_at: string;
+}
+
+interface AuthContextValue {
+  /** False when Supabase isn't configured — every auth affordance hides. */
+  enabled: boolean;
+  /** True until the initial session lookup settles. */
+  loading: boolean;
+  user: User | null;
+  profile: Profile | null;
+  /** Best available name/avatar: the profile row, else Google metadata. */
+  displayName: string | null;
+  avatarUrl: string | null;
+  signInWithGoogle: () => Promise<void>;
+  signOut: () => Promise<void>;
+  error: string | null;
+}
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+function nameFromUser(user: User): string {
+  const meta = user.user_metadata ?? {};
+  const candidates = [meta.full_name, meta.name, meta.user_name, user.email?.split("@")[0]];
+  for (const candidate of candidates) {
+    if (typeof candidate === "string" && candidate.trim()) return candidate.trim();
+  }
+  return "GM";
+}
+
+function avatarFromUser(user: User): string | null {
+  const meta = user.user_metadata ?? {};
+  const candidate = meta.avatar_url ?? meta.picture;
+  return typeof candidate === "string" && candidate ? candidate : null;
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [loading, setLoading] = useState(isSupabaseConfigured);
+  const [user, setUser] = useState<User | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  // Profiles are normally created by the on_auth_user_created trigger; this
+  // guard keeps the client-side backfill below to one attempt per user.
+  const backfilledFor = useRef<string | null>(null);
+
+  const loadProfile = useCallback(async (current: User) => {
+    if (!supabase) return;
+
+    const { data, error: selectError } = await supabase
+      .from("profiles")
+      .select("*")
+      .eq("id", current.id)
+      .maybeSingle();
+
+    if (data) {
+      setProfile(data as Profile);
+      return;
+    }
+    if (selectError) {
+      setError(selectError.message);
+      return;
+    }
+
+    // No profile row: the signup trigger either hasn't been installed or
+    // didn't run. Insert it from the OAuth metadata so saving games (which
+    // references profiles) still works.
+    if (backfilledFor.current === current.id) return;
+    backfilledFor.current = current.id;
+
+    const { data: inserted, error: insertError } = await supabase
+      .from("profiles")
+      .insert({
+        id: current.id,
+        display_name: nameFromUser(current),
+        avatar_url: avatarFromUser(current),
+      })
+      .select()
+      .maybeSingle();
+
+    if (inserted) setProfile(inserted as Profile);
+    else if (insertError) setError(insertError.message);
+  }, []);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+
+    const applySession = (session: Session | null) => {
+      if (!active) return;
+      const nextUser = session?.user ?? null;
+      setUser(nextUser);
+      setLoading(false);
+      if (nextUser) {
+        void loadProfile(nextUser);
+      } else {
+        setProfile(null);
+        backfilledFor.current = null;
+      }
+    };
+
+    supabase.auth
+      .getSession()
+      .then(({ data }) => applySession(data.session))
+      .catch((e: unknown) => {
+        if (!active) return;
+        setError(e instanceof Error ? e.message : "Could not reach Supabase.");
+        setLoading(false);
+      });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => applySession(session));
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, [loadProfile]);
+
+  const signInWithGoogle = useCallback(async () => {
+    if (!supabase) return;
+    setError(null);
+    const { error: signInError } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      // Back to the site root: Supabase only needs the project's Site URL in
+      // its redirect allowlist, with no per-path entries to configure.
+      options: { redirectTo: window.location.origin },
+    });
+    if (signInError) setError(signInError.message);
+  }, []);
+
+  const signOut = useCallback(async () => {
+    if (!supabase) return;
+    setError(null);
+    const { error: signOutError } = await supabase.auth.signOut();
+    if (signOutError) setError(signOutError.message);
+  }, []);
+
+  return (
+    <AuthContext.Provider
+      value={{
+        enabled: isSupabaseConfigured,
+        loading,
+        user,
+        profile,
+        displayName: profile?.display_name ?? (user ? nameFromUser(user) : null),
+        avatarUrl: profile?.avatar_url ?? (user ? avatarFromUser(user) : null),
+        signInWithGoogle,
+        signOut,
+        error,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth() {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error("useAuth must be used within an AuthProvider");
+  return ctx;
+}

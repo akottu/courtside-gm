@@ -30,7 +30,6 @@ export interface RosterEntry {
   paid: number; // amount the winning side actually spent
   userBid: number; // both sides' bids from the resolving round, for the results reveal
   cpuBid: number;
-  replacement?: boolean;
 }
 
 export type Roster = (RosterEntry | null)[];
