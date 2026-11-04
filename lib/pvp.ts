@@ -12,10 +12,24 @@ import type { CategoryId, Side } from "./types";
 
 export type MatchStatus = "waiting" | "active" | "done" | "forfeit" | "cancelled";
 
+/**
+ * sealed: each player submits bids on the whole pool in one turn; the draft
+ * then resolves top to bottom in pool order. rounds: one player at a time.
+ */
+export type MatchFormat = "sealed" | "rounds";
+
+/** One line of a sealed list. */
+export interface SealedBid {
+  player_id: number;
+  passed: boolean;
+  amount: number;
+}
+
 export interface MatchRow {
   id: string;
   code: string;
   category: CategoryId;
+  format: MatchFormat;
   /** Attached by the server from match_secrets; never readable by players. */
   seed?: string;
   host_id: string;
@@ -126,4 +140,9 @@ export function makeJoinCode(rand: () => number = Math.random): string {
   let code = "";
   for (let i = 0; i < 6; i++) code += CODE_ALPHABET[Math.floor(rand() * CODE_ALPHABET.length)];
   return code;
+}
+
+/** The pool in the order a sealed list resolves (current player first). */
+export function sealedPoolOf(state: DraftState) {
+  return state.currentPlayer ? [state.currentPlayer, ...state.queue] : [...state.queue];
 }

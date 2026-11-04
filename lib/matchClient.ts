@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { MatchRow } from "./pvp";
+import type { MatchRow, SealedBid } from "./pvp";
 import { supabase } from "./supabase";
 
 export type MatchActionBody =
-  | { op: "create"; category: string }
+  | { op: "create"; category: string; format?: "sealed" | "rounds" }
+  | { op: "list"; id: string; bids: { player_id: number; passed: boolean; amount: number }[] }
   | { op: "join"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
   | { op: "place"; id: string; slot: number }
@@ -43,7 +44,7 @@ const POLL_MS = 15_000;
  */
 export function useMatch(id: string | null, userId: string | null) {
   const [match, setMatch] = useState<MatchRow | null>(null);
-  const [myBid, setMyBid] = useState<{ passed: boolean; amount: number } | null>(null);
+  const [myBid, setMyBid] = useState<{ passed: boolean; amount: number; list: SealedBid[] | null } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -61,12 +62,12 @@ export function useMatch(id: string | null, userId: string | null) {
     if (row && row.status === "active") {
       const { data: bid } = await supabase
         .from("match_bids")
-        .select("passed, amount")
+        .select("passed, amount, list")
         .eq("match_id", row.id)
         .eq("turn", row.turn)
         .eq("user_id", userId)
         .maybeSingle();
-      setMyBid((bid as { passed: boolean; amount: number } | null) ?? null);
+      setMyBid((bid as { passed: boolean; amount: number; list: SealedBid[] | null } | null) ?? null);
     } else setMyBid(null);
   }, [id, userId]);
 

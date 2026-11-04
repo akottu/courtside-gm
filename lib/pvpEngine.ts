@@ -2,11 +2,11 @@ import playersData from "@/data/players.json";
 import { createDraft, placeUserPick, resolveRound, settle, type BidAction, type DraftState } from "./draft";
 import { buildGameRecord, type NewGameRecord } from "./gameRecords";
 import { generateSeriesNarrative } from "./narrative";
-import { eloChange, flipSeries, personalizeRecap, sideOf, type MatchRow } from "./pvp";
+import { eloChange, flipSeries, personalizeRecap, sealedPoolOf, sideOf, type MatchRow, type SealedBid } from "./pvp";
 import { flipPerspective } from "./draft";
 import { setSeed } from "./rng";
 import { simulateSeries, type SeriesResult } from "./simulation";
-import type { Player, Side } from "./types";
+import { STARTING_BUDGET, type Player, type Side } from "./types";
 
 /**
  * The server's match rules as pure functions: given the current match row
@@ -53,6 +53,7 @@ export function joinPatch(match: MatchRow, userId: string, displayName: string):
 }
 
 export function validateBid(match: MatchRow, userId: string, action: BidAction): Side {
+  if (match.format === "sealed") throw new MatchRuleError("This match uses sealed lists.");
   const side = sideOf(match, userId);
   if (!side) throw new MatchRuleError("You're not in this match.");
   if (match.status !== "active" || !match.state) throw new MatchRuleError("This match isn't in progress.");
@@ -175,4 +176,88 @@ export function finishWrites(
     guestRatingChange,
     games: [row(match.host_id, final, series, guestName), row(match.guest_id, guestView, guestSeries, hostName)],
   };
+}
+
+// ---------------------------------------------------------------------------
+// Sealed lists
+// ---------------------------------------------------------------------------
+
+/** The pool in the order it will resolve: what each list is written against. */
+export const sealedPool = (state: DraftState): Player[] => sealedPoolOf(state);
+
+/** Checks a submitted list and returns it in pool order. */
+export function validateList(match: MatchRow, userId: string, list: unknown): { side: Side; list: SealedBid[] } {
+  const side = sideOf(match, userId);
+  if (!side) throw new MatchRuleError("You're not in this match.");
+  if (match.format !== "sealed") throw new MatchRuleError("This match is played round by round.");
+  if (match.status !== "active" || !match.state || match.state.phase !== "bidding") {
+    throw new MatchRuleError("This match isn't taking lists.");
+  }
+  if (side === "user" ? match.host_bid_in : match.guest_bid_in) throw new MatchRuleError("You've already submitted your list.");
+  if (!Array.isArray(list)) throw new MatchRuleError("Bad list.");
+
+  const pool = sealedPool(match.state);
+  const byId = new Map<number, SealedBid>();
+  for (const raw of list as Record<string, unknown>[]) {
+    const id = Number(raw?.player_id);
+    const passed = raw?.passed === true;
+    const amount = passed ? 0 : Number(raw?.amount);
+    if (!pool.some((p) => p.id === id)) throw new MatchRuleError("Your list has a player who isn't in this pool.");
+    if (byId.has(id)) throw new MatchRuleError("Your list has a player twice.");
+    if (!passed && (!Number.isInteger(amount) || amount < 0 || amount > STARTING_BUDGET)) {
+      throw new MatchRuleError(`Each bid must be a whole number from $0 to $${STARTING_BUDGET}.`);
+    }
+    byId.set(id, { player_id: id, passed, amount });
+  }
+  if (byId.size !== pool.length) throw new MatchRuleError("Bid or pass on every player in the pool.");
+  return { side, list: pool.map((p) => byId.get(p.id) as SealedBid) };
+}
+
+/**
+ * Plays the whole draft from two sealed lists. Players come up in pool order
+ * and each side's listed bid is used; a bid that's more than that side has
+ * left by then is dropped (it counts as a pass, and the history says so).
+ * A tie or mutual pass sends the player to the back, and the second deadlock
+ * on the same player is a coin flip, exactly as in round-by-round play. When
+ * one roster fills, the rest of the pool goes to the other side free.
+ */
+export function resolveSealed(state: DraftState, hostList: SealedBid[], guestList: SealedBid[]): DraftState {
+  const actionFor = (list: SealedBid[], playerId: number, budget: number): { action: BidAction; dropped?: number } => {
+    const line = list.find((b) => b.player_id === playerId);
+    if (!line || line.passed) return { action: { passed: true } };
+    if (budget > 0 && line.amount > budget) return { action: { passed: true }, dropped: line.amount };
+    return { action: { passed: false, amount: line.amount } };
+  };
+
+  let s = state;
+  for (let guard = 0; guard < 100 && s.phase === "bidding" && s.currentPlayer; guard++) {
+    const id = s.currentPlayer.id;
+    const host = actionFor(hostList, id, s.userBudget);
+    const guest = actionFor(guestList, id, s.cpuBudget);
+    const before = s.history.length;
+    s = settle(resolveRound(s, host.action, guest.action));
+    if (host.dropped !== undefined || guest.dropped !== undefined) {
+      const history = [...s.history];
+      history[before] = {
+        ...history[before],
+        ...(host.dropped !== undefined ? { userDropped: host.dropped } : {}),
+        ...(guest.dropped !== undefined ? { cpuDropped: guest.dropped } : {}),
+      };
+      s = { ...s, history };
+    }
+  }
+  return s;
+}
+
+/** After a list lands: resolve the draft once both are in, else mark this side in. */
+export function afterListPatch(match: MatchRow, hostList: SealedBid[] | null, guestList: SealedBid[] | null): MatchPatch {
+  if (!match.state) throw new MatchRuleError("This match isn't in progress.");
+  if (!hostList || !guestList) return { host_bid_in: hostList !== null, guest_bid_in: guestList !== null };
+  const state = match.state;
+  return withSeed(seedOf(match), () => ({
+    ...progressPatch(match, resolveSealed(state, hostList, guestList)),
+    turn: match.turn + 1,
+    host_bid_in: true,
+    guest_bid_in: true,
+  }));
 }

@@ -48,16 +48,15 @@ export default function ProfilePage() {
   const cpuGames = useMemo(() => (games ?? []).filter((g) => !g.mode || g.mode === "cpu"), [games]);
   const pvpGames = useMemo(() => (games ?? []).filter((g) => g.mode === "pvp_async" || g.mode === "pvp_live"), [games]);
   const stats = useMemo(() => computeProfileStats(cpuGames), [cpuGames]);
-  const [pvpRating, setPvpRating] = useState<number | null>(null);
+  const [pvpRatings, setPvpRatings] = useState<{ format: string; rating: number; wins: number; losses: number }[]>([]);
 
   useEffect(() => {
     if (!supabase || !user) return;
     void supabase
-      .from("profiles")
-      .select("pvp_rating")
-      .eq("id", user.id)
-      .maybeSingle()
-      .then(({ data }) => setPvpRating((data?.pvp_rating as number | undefined) ?? null));
+      .from("ratings")
+      .select("format, rating, wins, losses")
+      .eq("user_id", user.id)
+      .then(({ data }) => setPvpRatings((data ?? []) as { format: string; rating: number; wins: number; losses: number }[]));
   }, [user]);
 
   const headToHead = useMemo(() => {
@@ -193,10 +192,19 @@ export default function ProfilePage() {
                   <section>
                     <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">
                       Head-to-Head
-                      {pvpRating !== null && (
-                        <span className="ml-2 font-mono normal-case tracking-normal text-neutral-400">rating {pvpRating}</span>
-                      )}
                     </h2>
+                    {pvpRatings.length > 0 && (
+                      <div className="mb-3 grid grid-cols-2 gap-3">
+                        {pvpRatings.map((r) => (
+                          <StatTile
+                            key={r.format}
+                            label={r.format === "sealed" ? "Sealed list rating" : r.format === "rounds" ? "Round-by-round rating" : `${r.format} rating`}
+                            value={String(r.rating)}
+                            sub={`${r.wins}-${r.losses}`}
+                          />
+                        ))}
+                      </div>
+                    )}
                     <ul className="flex flex-col gap-2">
                       {headToHead.map((rec) => (
                         <li

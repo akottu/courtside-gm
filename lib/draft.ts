@@ -23,6 +23,10 @@ export interface RevealInfo {
   // True once this reveal was resolved by a forced coin flip (the second
   // time this player has hit a deadlock — tied bids or a mutual pass).
   coinFlip: boolean;
+  // Sealed lists only: a bid this side had listed but could no longer
+  // afford when the player came up, so it counted as a pass.
+  userDropped?: number;
+  cpuDropped?: number;
 }
 
 // A single resolved event in the draft's chronological log: either a bidding
@@ -447,6 +451,10 @@ export function flipPerspective(state: DraftState): DraftState {
     userPassed: r.cpuPassed,
     cpuPassed: r.userPassed,
     winner: side(r.winner),
+    // Only present on sealed-list rounds that dropped a bid.
+    ...(r.cpuDropped !== undefined || r.userDropped !== undefined
+      ? { userDropped: r.cpuDropped, cpuDropped: r.userDropped }
+      : {}),
   });
   return {
     ...state,

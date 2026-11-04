@@ -15,10 +15,12 @@ interface PvpLeaderRow {
   user_id: string;
   display_name: string;
   avatar_url: string | null;
-  pvp_rating: number;
-  pvp_wins: number;
-  pvp_losses: number;
+  rating: number;
+  wins: number;
+  losses: number;
 }
+
+const FORMAT_LABEL = { sealed: "Sealed list", rounds: "Round by round" } as const;
 
 function statusLine(match: MatchRow, userId: string): { text: string; urgent: boolean } {
   const opp = viewFor(match, userId).opponentName;
@@ -42,24 +44,27 @@ export default function PvpPanel() {
   const { enabled, loading, user, signInWithGoogle } = useAuth();
   const { matches, failed } = useMyMatches(user?.id ?? null);
   const [category, setCategory] = useState<string>(CATEGORIES[0].id);
+  const [format, setFormat] = useState<"sealed" | "rounds">("sealed");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [board, setBoard] = useState<PvpLeaderRow[] | null>(null);
+  const [boardFormat, setBoardFormat] = useState<"sealed" | "rounds">("sealed");
 
   useEffect(() => {
     if (!supabase) return;
-    void supabase.rpc("get_pvp_leaderboard", { p_limit: 10 }).then(({ data, error: err }) => {
+    setBoard(null);
+    void supabase.rpc("get_pvp_leaderboard", { p_format: boardFormat, p_limit: 10 }).then(({ data, error: err }) => {
       if (!err) setBoard((data ?? []) as PvpLeaderRow[]);
     });
-  }, [user]);
+  }, [user, boardFormat]);
 
   if (!enabled || !isSupabaseConfigured) return null;
 
   async function create() {
     setBusy(true);
     setError(null);
-    const result = await matchAction({ op: "create", category });
+    const result = await matchAction({ op: "create", category, format });
     setBusy(false);
     if (result.ok) router.push(`/match/${result.data.id as string}`);
     else setError(result.error);
@@ -124,6 +129,25 @@ export default function PvpPanel() {
                 </button>
               ))}
             </div>
+            <div className="mt-3 grid grid-cols-2 gap-1.5">
+              {(
+                [
+                  ["sealed", "Sealed list", "One turn each: bid on the whole pool at once"],
+                  ["rounds", "Round by round", "Bid on one player at a time"],
+                ] as const
+              ).map(([value, label, hint]) => (
+                <button
+                  key={value}
+                  onClick={() => setFormat(value)}
+                  className={`rounded-xl border px-3 py-2 text-left transition ${
+                    format === value ? "border-amber-500 bg-amber-500/10" : "border-neutral-800 hover:border-neutral-700"
+                  }`}
+                >
+                  <span className={`block text-xs font-bold ${format === value ? "text-amber-300" : "text-neutral-300"}`}>{label}</span>
+                  <span className="block text-[11px] leading-snug text-neutral-500">{hint}</span>
+                </button>
+              ))}
+            </div>
             <div className="mt-3 flex flex-col gap-2 sm:flex-row">
               <button
                 onClick={() => void create()}
@@ -182,9 +206,29 @@ export default function PvpPanel() {
         </div>
       )}
 
-      {board && board.length > 0 && (
+      {board && (
         <div className="mt-5">
-          <h3 className="mb-2 text-xs font-bold uppercase tracking-widest text-neutral-500">Head-to-head rankings</h3>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-500">Head-to-head rankings</h3>
+            <div className="flex gap-1">
+              {(["sealed", "rounds"] as const).map((f) => (
+                <button
+                  key={f}
+                  onClick={() => setBoardFormat(f)}
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
+                    boardFormat === f ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
+                  }`}
+                >
+                  {FORMAT_LABEL[f]}
+                </button>
+              ))}
+            </div>
+          </div>
+          {board.length === 0 && (
+            <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-4 text-center text-xs text-neutral-500">
+              No {FORMAT_LABEL[boardFormat].toLowerCase()} matches finished yet.
+            </p>
+          )}
           <ol className="flex flex-col gap-1.5">
             {board.map((row, i) => (
               <li
@@ -197,9 +241,9 @@ export default function PvpPanel() {
                 <Avatar name={row.display_name} url={row.avatar_url} size={26} />
                 <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{row.display_name}</span>
                 <span className="font-mono text-xs text-neutral-500">
-                  {row.pvp_wins}-{row.pvp_losses}
+                  {row.wins}-{row.losses}
                 </span>
-                <span className="w-12 text-right font-mono text-sm font-bold text-amber-400">{row.pvp_rating}</span>
+                <span className="w-12 text-right font-mono text-sm font-bold text-amber-400">{row.rating}</span>
               </li>
             ))}
           </ol>

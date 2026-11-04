@@ -3,7 +3,8 @@ import { test } from "node:test";
 import { execSync } from "node:child_process";
 import type { BidAction } from "../lib/draft";
 import { flipPerspective } from "../lib/draft";
-import { afterBidPatch, finishWrites, joinPatch, MatchRuleError, placePatch, validateBid } from "../lib/pvpEngine";
+import { afterBidPatch, afterListPatch, finishWrites, joinPatch, MatchRuleError, placePatch, sealedPool, validateBid, validateList } from "../lib/pvpEngine";
+import type { SealedBid } from "../lib/pvp";
 import { canClaimForfeit, eloChange, isMyMove, sidesOwing, viewFor, type MatchRow } from "../lib/pvp";
 import { CATEGORIES } from "../lib/categories";
 import { STARTING_BUDGET } from "../lib/types";
@@ -11,9 +12,9 @@ import { STARTING_BUDGET } from "../lib/types";
 const HOST = "host-1";
 const GUEST = "guest-2";
 
-function newMatch(seed: string, category = "hall-of-fame"): MatchRow {
+function newMatch(seed: string, category = "hall-of-fame", format: "rounds" | "sealed" = "rounds"): MatchRow {
   return {
-    id: "m1", code: "ABCDEF", category: category as any, seed, host_id: HOST, guest_id: null,
+    id: "m1", code: "ABCDEF", category: category as any, format, seed, host_id: HOST, guest_id: null,
     host_name: "Anish", guest_name: null, status: "waiting", state: null, turn: 0,
     host_bid_in: false, guest_bid_in: false, series: null, winner_id: null,
     host_rating_change: null, guest_rating_change: null, version: 0,
@@ -196,4 +197,88 @@ test("whose move it is, and forfeit eligibility", () => {
   assert.ok(canClaimForfeit(stale, HOST), "host waited 72h on the guest");
   assert.ok(!canClaimForfeit(stale, GUEST), "the one who owes the move can't claim");
   assert.ok(!canClaimForfeit(m, HOST), "not before 72 hours");
+});
+
+// --- Sealed lists -----------------------------------------------------------
+
+function sealedMatch(seed: string, category = "hall-of-fame") {
+  const m0 = newMatch(seed, category, "sealed");
+  return apply(m0, joinPatch(m0, GUEST, "Sam"));
+}
+const listOf = (m: MatchRow, f: (rating: number, i: number) => SealedBid["amount"] | "pass"): SealedBid[] =>
+  sealedPool(m.state!).map((p, i) => {
+    const v = f(p.rating, i);
+    return v === "pass" ? { player_id: p.id, passed: true, amount: 0 } : { player_id: p.id, passed: false, amount: v };
+  });
+
+test("sealed: the whole draft resolves once both lists are in", () => {
+  for (const cat of CATEGORIES) {
+    for (let i = 0; i < 25; i++) {
+      let m = sealedMatch(`sealed-${cat.id}-${i}`, cat.id);
+      const host = validateList(m, HOST, listOf(m, (r, j) => ((r + j + i) % 4 === 0 ? "pass" : Math.floor(r / 10) - (j % 4)))).list;
+      const p1 = afterListPatch(m, host, null);
+      assert.deepEqual(Object.keys(p1).sort(), ["guest_bid_in", "host_bid_in"], "a lone list reveals nothing");
+      m = apply(m, p1);
+      assert.throws(() => validateList(m, HOST, host), MatchRuleError, "can't resubmit");
+      const guest = validateList(m, GUEST, listOf(m, (r, j) => (j % 3 === 0 ? 9 : Math.floor(r / 20)))).list;
+      m = apply(m, afterListPatch(m, host, guest));
+      assert.equal(m.status, "done");
+      const s = m.state!;
+      assert.ok(s.userRoster.every(Boolean) && s.cpuRoster.every(Boolean));
+      assert.ok(s.userBudget >= 0 && s.cpuBudget >= 0);
+      assert.equal(new Set([...s.userRoster, ...s.cpuRoster].map((e) => e!.player.id)).size, 10);
+      assert.equal(s.userRoster.reduce((t, e) => t + e!.paid, 0) + s.userBudget, STARTING_BUDGET);
+      assert.equal(s.cpuRoster.reduce((t, e) => t + e!.paid, 0) + s.cpuBudget, STARTING_BUDGET);
+    }
+  }
+});
+
+test("sealed: 9, 9, 9 wins the first two and the third is dropped", () => {
+  let m = sealedMatch("nines");
+  // Host bids $9 on the first three players and passes the rest; guest passes everything.
+  const host = listOf(m, (_r, i) => (i < 3 ? 9 : "pass"));
+  const guest = listOf(m, () => "pass");
+  const pool = sealedPool(m.state!);
+  m = apply(m, afterListPatch(m, host, guest));
+  const h = m.state!.history;
+  const first = h.find((e) => e.player.id === pool[0].id && !e.autoAwarded)!;
+  const second = h.find((e) => e.player.id === pool[1].id && !e.autoAwarded)!;
+  const third = h.find((e) => e.player.id === pool[2].id && !e.autoAwarded)!;
+  assert.equal(first.winner, "user");
+  assert.equal(first.amountPaid, 9);
+  assert.equal(second.winner, "user");
+  assert.equal(third.userDropped, 9, "only $7 left, so the $9 bid is dropped");
+  assert.equal(third.userPassed, true);
+  const paid = m.state!.userRoster.reduce((t, e) => t + e!.paid, 0);
+  assert.equal(paid, 18);
+});
+
+test("sealed: tied bids go to the back, then a coin flip", () => {
+  let m = sealedMatch("sealed-ties");
+  const pool = sealedPool(m.state!);
+  const same = listOf(m, (_r, i) => (i === 0 ? 3 : "pass"));
+  m = apply(m, afterListPatch(m, same, same));
+  const rounds = m.state!.history.filter((e) => e.player.id === pool[0].id);
+  assert.equal(rounds[0].tie, true);
+  assert.equal(rounds[0].winner, null);
+  assert.equal(rounds[1].coinFlip, true);
+  assert.notEqual(rounds[1].winner, null);
+  assert.equal(rounds[1].amountPaid, 3);
+});
+
+test("sealed: lists are validated and resolution is reproducible", () => {
+  const m = sealedMatch("sealed-v");
+  const good = listOf(m, () => 2);
+  assert.throws(() => validateList(m, HOST, good.slice(1)), MatchRuleError, "must cover the whole pool");
+  assert.throws(() => validateList(m, HOST, [...good.slice(1), good[1]]), MatchRuleError, "no duplicates");
+  assert.throws(() => validateList(m, HOST, good.map((b, i) => (i === 0 ? { ...b, amount: 26 } : b))), MatchRuleError);
+  assert.throws(() => validateList(m, HOST, good.map((b, i) => (i === 0 ? { ...b, player_id: -5 } : b))), MatchRuleError);
+  assert.throws(() => validateBid(m, HOST, { passed: true }), MatchRuleError, "no round bids in a sealed match");
+  assert.throws(() => validateList(newMatch("x"), HOST, good), MatchRuleError);
+  const a = apply(m, afterListPatch(m, good, listOf(m, () => 2)));
+  const b = apply(m, afterListPatch(m, good, listOf(m, () => 2)));
+  assert.deepEqual(a.state, b.state);
+  assert.deepEqual(a.series, b.series);
+  const w = finishWrites(a, a.state!, a.series!, { host: 1000, guest: 1000 });
+  assert.equal(w.games[0].user_won, !w.games[1].user_won);
 });

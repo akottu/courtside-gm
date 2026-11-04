@@ -16,8 +16,18 @@ function describe(entry: HistoryEntry, opp: string): string {
     return `Round ${entry.round}: ${entry.player.name} — ${fullSide} roster is full → ${receiver} them for free`;
   }
 
-  const userPart = entry.userPassed ? "You passed" : `You bid $${entry.userBid}`;
-  const cpuPart = entry.cpuPassed ? `${opp} passed` : `${opp} bid $${entry.cpuBid}`;
+  const userPart =
+    entry.userDropped !== undefined
+      ? `Your $${entry.userDropped} bid dropped (couldn't afford it)`
+      : entry.userPassed
+        ? "You passed"
+        : `You bid $${entry.userBid}`;
+  const cpuPart =
+    entry.cpuDropped !== undefined
+      ? `${opp}'s $${entry.cpuDropped} bid dropped`
+      : entry.cpuPassed
+        ? `${opp} passed`
+        : `${opp} bid $${entry.cpuBid}`;
 
   let outcome: string;
   if (entry.coinFlip && entry.winner) {

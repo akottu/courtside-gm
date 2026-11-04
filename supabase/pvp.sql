@@ -8,11 +8,6 @@
 -- match state clients can read never contains a bid for the round in play.
 -- ===========================================================================
 
--- PvP rating lives on the profile: one Elo rating across all game types.
-alter table public.profiles add column if not exists pvp_rating integer not null default 1000;
-alter table public.profiles add column if not exists pvp_wins integer not null default 0;
-alter table public.profiles add column if not exists pvp_losses integer not null default 0;
-
 -- Opponent's display name on a PvP game row, so history reads "vs Sam".
 alter table public.games add column if not exists opponent_name text;
 
@@ -21,6 +16,9 @@ create table if not exists public.matches (
   -- Short join code shown alongside the link, e.g. 'K7PQ2M'.
   code text not null unique,
   category text not null,
+  -- 'sealed': each player submits bids on the whole pool in one turn.
+  -- 'rounds': one player at a time, both bidding on each.
+  format text not null default 'sealed',
   host_id uuid not null references public.profiles (id) on delete cascade,
   guest_id uuid references public.profiles (id) on delete cascade,
   host_name text not null,
@@ -64,9 +62,22 @@ create table if not exists public.match_bids (
   user_id uuid not null references public.profiles (id) on delete cascade,
   passed boolean not null,
   amount integer not null default 0,
+  -- Sealed format: the whole list, [{ player_id, passed, amount }] in pool order.
+  list jsonb,
   created_at timestamptz not null default now(),
   primary key (match_id, turn, user_id)
 );
+
+-- Re-running against tables created before sealed lists existed.
+alter table public.matches add column if not exists format text not null default 'sealed';
+alter table public.match_bids add column if not exists list jsonb;
+do $$
+begin
+  alter table public.matches
+    add constraint matches_format_valid check (format in ('sealed', 'rounds'));
+exception
+  when duplicate_object then null;
+end $$;
 
 alter table public.matches enable row level security;
 alter table public.match_bids enable row level security;
@@ -88,6 +99,28 @@ create policy "Players read own bids"
   to authenticated
   using (auth.uid() = user_id);
 
+-- One Elo rating per player per FORMAT ('sealed', 'rounds', and later
+-- multiplayer or live). Player pools are not rated: they rotate and are
+-- tracked as stats. Public to read; written only by the server route.
+create table if not exists public.ratings (
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  format text not null,
+  rating integer not null default 1000,
+  wins integer not null default 0,
+  losses integer not null default 0,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, format)
+);
+
+alter table public.ratings enable row level security;
+
+drop policy if exists "Ratings are public" on public.ratings;
+create policy "Ratings are public"
+  on public.ratings for select
+  using (true);
+
+create index if not exists ratings_format_rating_idx on public.ratings (format, rating desc);
+
 -- Live updates: clients subscribe to their match row.
 do $$
 begin
@@ -97,29 +130,31 @@ exception
   when undefined_object then null;
 end $$;
 
--- PvP leaderboard: public, like the CPU one.
-create or replace function public.get_pvp_leaderboard(p_limit integer default 10)
+-- PvP leaderboard for one format: public, like the CPU one.
+drop function if exists public.get_pvp_leaderboard(integer);
+create or replace function public.get_pvp_leaderboard(p_format text, p_limit integer default 10)
 returns table (
   user_id uuid,
   display_name text,
   avatar_url text,
-  pvp_rating integer,
-  pvp_wins integer,
-  pvp_losses integer
+  rating integer,
+  wins integer,
+  losses integer
 )
 language sql
 stable
 security definer
 set search_path = ''
 as $$
-  select p.id, p.display_name, p.avatar_url, p.pvp_rating, p.pvp_wins, p.pvp_losses
-  from public.profiles p
-  where p.pvp_wins + p.pvp_losses > 0
-  order by p.pvp_rating desc, p.pvp_wins desc, p.display_name asc
+  select p.id, p.display_name, p.avatar_url, r.rating, r.wins, r.losses
+  from public.ratings r
+    join public.profiles p on p.id = r.user_id
+  where r.format = p_format and r.wins + r.losses > 0
+  order by r.rating desc, r.wins desc, p.display_name asc
   limit least(greatest(coalesce(p_limit, 10), 1), 100);
 $$;
 
-revoke all on function public.get_pvp_leaderboard(integer) from public;
-grant execute on function public.get_pvp_leaderboard(integer) to anon, authenticated;
+revoke all on function public.get_pvp_leaderboard(text, integer) from public;
+grant execute on function public.get_pvp_leaderboard(text, integer) to anon, authenticated;
 
 notify pgrst, 'reload schema';

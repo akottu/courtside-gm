@@ -3,7 +3,18 @@ import { NextResponse } from "next/server";
 import { CATEGORIES } from "@/lib/categories";
 import type { BidAction } from "@/lib/draft";
 import { canClaimForfeit, eloChange, ELO_START, makeJoinCode, sideOf, type MatchRow } from "@/lib/pvp";
-import { afterBidPatch, finishWrites, joinPatch, MatchRuleError, placePatch, validateBid, type MatchPatch } from "@/lib/pvpEngine";
+import {
+  afterBidPatch,
+  afterListPatch,
+  finishWrites,
+  joinPatch,
+  MatchRuleError,
+  placePatch,
+  validateBid,
+  validateList,
+  type MatchPatch,
+} from "@/lib/pvpEngine";
+import type { SealedBid } from "@/lib/pvp";
 import { getAdminClient } from "@/lib/supabaseAdmin";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -20,7 +31,8 @@ const MAX_OPEN_MATCHES = 20;
 const MAX_RETRIES = 5;
 
 type Body =
-  | { op: "create"; category: string }
+  | { op: "create"; category: string; format?: string }
+  | { op: "list"; id: string; bids: unknown }
   | { op: "join"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
   | { op: "place"; id: string; slot: number }
@@ -68,37 +80,49 @@ async function writeMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatch
   return (data ?? []).length === 1;
 }
 
+// Ratings are per format: a sealed-list win moves only the sealed rating.
 async function applyRatings(
   db: SupabaseClient,
   match: MatchRow,
   hostWon: boolean,
   changes: { host: number; guest: number }
 ) {
-  for (const [id, change, won] of [
-    [match.host_id, changes.host, hostWon],
-    [match.guest_id as string, changes.guest, !hostWon],
-  ] as const) {
-    const { data } = await db.from("profiles").select("pvp_rating, pvp_wins, pvp_losses").eq("id", id).maybeSingle();
-    const cur = { pvp_rating: ELO_START, pvp_wins: 0, pvp_losses: 0, ...(data ?? {}) };
-    await db
-      .from("profiles")
-      .update({
-        pvp_rating: cur.pvp_rating + change,
-        pvp_wins: cur.pvp_wins + (won ? 1 : 0),
-        pvp_losses: cur.pvp_losses + (won ? 0 : 1),
-      })
-      .eq("id", id);
-  }
+  const current = await ratingRows(db, match);
+  const rows = [
+    { user_id: match.host_id, change: changes.host, won: hostWon },
+    { user_id: match.guest_id as string, change: changes.guest, won: !hostWon },
+  ].map(({ user_id, change, won }) => {
+    const cur = current.find((r) => r.user_id === user_id) ?? { rating: ELO_START, wins: 0, losses: 0 };
+    return {
+      user_id,
+      format: match.format,
+      rating: cur.rating + change,
+      wins: cur.wins + (won ? 1 : 0),
+      losses: cur.losses + (won ? 0 : 1),
+      updated_at: new Date().toISOString(),
+    };
+  });
+  const { error } = await db.from("ratings").upsert(rows, { onConflict: "user_id,format" });
+  if (error) console.warn("[match] couldn't update ratings:", error.message);
   await db
     .from("matches")
     .update({ host_rating_change: changes.host, guest_rating_change: changes.guest })
     .eq("id", match.id);
 }
 
+async function ratingRows(db: SupabaseClient, match: MatchRow) {
+  const { data } = await db
+    .from("ratings")
+    .select("user_id, rating, wins, losses")
+    .eq("format", match.format)
+    .in("user_id", [match.host_id, match.guest_id]);
+  return (data ?? []) as { user_id: string; rating: number; wins: number; losses: number }[];
+}
+
 async function ratingsOf(db: SupabaseClient, match: MatchRow) {
-  const { data } = await db.from("profiles").select("id, pvp_rating").in("id", [match.host_id, match.guest_id]);
-  const r = (id: string | null) => (data ?? []).find((p) => p.id === id)?.pvp_rating ?? ELO_START;
-  return { host: r(match.host_id) as number, guest: r(match.guest_id) as number };
+  const rows = await ratingRows(db, match);
+  const r = (id: string | null) => rows.find((x) => x.user_id === id)?.rating ?? ELO_START;
+  return { host: r(match.host_id), guest: r(match.guest_id) };
 }
 
 // Runs once, by whichever request made the version-checked move that ended
@@ -124,9 +148,10 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       if ((count ?? 0) >= MAX_OPEN_MATCHES) throw new HttpError(400, `You have ${MAX_OPEN_MATCHES} open matches. Finish some first.`);
       const name = await displayName(db, userId);
       for (let attempt = 0; attempt < 4; attempt++) {
+        const format = body.format === "rounds" ? "rounds" : "sealed";
         const { data, error } = await db
           .from("matches")
-          .insert({ code: makeJoinCode(), category: body.category, host_id: userId, host_name: name })
+          .insert({ code: makeJoinCode(), category: body.category, format, host_id: userId, host_name: name })
           .select("id, code")
           .single();
         if (error?.code === "23505") continue; // join code collision: try another
@@ -181,6 +206,35 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         }
       }
       // The bid is stored either way; the other player's request resolves it.
+      return { ok: true };
+    }
+
+    case "list": {
+      const match = await loadMatch(db, body.id);
+      const { list } = validateList(match, userId, body.bids);
+      const turn = match.turn;
+      const ins = await db.from("match_bids").insert({
+        match_id: match.id,
+        turn,
+        user_id: userId,
+        passed: false,
+        amount: 0,
+        list,
+      });
+      if (ins.error?.code === "23505") throw new HttpError(409, "You've already submitted your list.");
+      if (ins.error) throw new HttpError(500, ins.error.message);
+
+      for (let i = 0; i < MAX_RETRIES; i++) {
+        const current = await loadMatch(db, body.id);
+        if (current.turn !== turn || current.status !== "active") return { ok: true };
+        const { data: rows } = await db.from("match_bids").select("user_id, list").eq("match_id", current.id).eq("turn", turn);
+        const listOf = (id: string | null) => ((rows ?? []).find((r) => r.user_id === id)?.list as SealedBid[] | undefined) ?? null;
+        const patch = afterListPatch(current, listOf(current.host_id), listOf(current.guest_id));
+        if (await writeMatch(db, current, patch)) {
+          await finishMatch(db, current, patch);
+          return { ok: true };
+        }
+      }
       return { ok: true };
     }
 

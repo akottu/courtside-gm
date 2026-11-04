@@ -8,6 +8,7 @@ import DraftHistory from "@/components/DraftHistory";
 import Header from "@/components/Header";
 import PlayerCard from "@/components/PlayerCard";
 import RosterSlot from "@/components/RosterSlot";
+import SealedListForm from "@/components/SealedListForm";
 import SeriesResult from "@/components/SeriesResult";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
@@ -16,6 +17,7 @@ import { matchAction, useMatch } from "@/lib/matchClient";
 import { generateSeriesNarrative } from "@/lib/narrative";
 import { penaltyForSlot } from "@/lib/positionPenalty";
 import { canClaimForfeit, personalizeRecap, viewFor, type MatchRow } from "@/lib/pvp";
+import { sealedPoolOf } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -135,8 +137,9 @@ export default function MatchPage({ params }: { params: { id: string } }) {
         <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Head-to-head &middot; {cat}</p>
         <h1 className="text-2xl font-extrabold text-white">{match.host_name} challenged you</h1>
         <p className="text-sm text-neutral-400">
-          Blind-bid draft, $25 each. Take your turns whenever you like &mdash; the board updates live when you&rsquo;re
-          both on.
+          {match.format === "sealed"
+            ? "Sealed list: you each bid on the whole pool in one turn, and the draft plays out once both lists are in."
+            : "Round by round: bid on one player at a time, whenever you like. The board updates live when you're both on."}
         </p>
         <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "join", id: match.id })}>
           {busy ? "Joining…" : "Join the draft"}
@@ -159,7 +162,47 @@ export default function MatchPage({ params }: { params: { id: string } }) {
   const opp = view.opponentName;
 
   if (match.status === "done" || match.status === "forfeit") {
-    return <FinishedMatch match={match} userId={user.id} onRematch={() => void act({ op: "create", category: match.category }, (d) => router.push(`/match/${d.id}`))} busy={busy} errorLine={errorLine} />;
+    return <FinishedMatch match={match} userId={user.id} onRematch={() => void act({ op: "create", category: match.category, format: match.format }, (d) => router.push(`/match/${d.id}`))} busy={busy} errorLine={errorLine} />;
+  }
+
+  if (match.format === "sealed") {
+    return (
+      <>
+        <SiteHeader />
+        <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-4 px-4 py-8">
+          <div className="text-center">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+              Sealed list &middot; {cat}
+            </p>
+            <h1 className="mt-1 text-2xl font-extrabold text-white">You vs {opp}</h1>
+            <p className="mt-1 text-xs text-neutral-500">
+              {view.opponentBidIn ? `✓ ${opp} has locked in their list` : `${opp} hasn't submitted yet`}
+            </p>
+          </div>
+          <SealedListForm
+            key={match.turn}
+            pool={sealedPoolOf(s)}
+            opponent={opp}
+            busy={busy}
+            submitted={view.myBidIn ? (myBid?.list ?? []) : null}
+            onSubmit={(list) => void act({ op: "list", id: match.id, bids: list })}
+          />
+          {errorLine}
+          {canClaimForfeit(match, user.id) && (
+            <button
+              className="text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-amber-400"
+              disabled={busy}
+              onClick={() => void act({ op: "forfeit", id: match.id })}
+            >
+              {opp} hasn&rsquo;t submitted in 3 days &mdash; claim the win
+            </button>
+          )}
+          <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">
+            &larr; Home
+          </Link>
+        </main>
+      </>
+    );
   }
 
   const myPlacement = s.phase === "placing" && s.pendingSide === "user" && s.pendingEntry && s.placementOptions;
