@@ -1,0 +1,125 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import type { MatchRow } from "./pvp";
+import { supabase } from "./supabase";
+
+export type MatchActionBody =
+  | { op: "create"; category: string }
+  | { op: "join"; id: string }
+  | { op: "bid"; id: string; passed: boolean; amount?: number }
+  | { op: "place"; id: string; slot: number }
+  | { op: "forfeit"; id: string }
+  | { op: "cancel"; id: string };
+
+/** Sends a move to the server route, signed with the current session. */
+export async function matchAction(
+  body: MatchActionBody
+): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; error: string }> {
+  if (!supabase) return { ok: false, error: "Accounts aren't set up on this site." };
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) return { ok: false, error: "Sign in to play head-to-head." };
+  try {
+    const res = await fetch("/api/match", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+    });
+    const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    if (!res.ok) return { ok: false, error: (json.error as string) || `Request failed (${res.status}).` };
+    return { ok: true, data: json };
+  } catch {
+    return { ok: false, error: "Couldn't reach the server. Check your connection." };
+  }
+}
+
+const POLL_MS = 15_000;
+
+/**
+ * One match row, kept current: Supabase Realtime pushes a refresh the moment
+ * the server writes a move, with a slow poll as a fallback. Also loads the
+ * viewer's own bid for the turn in play (readable only by them).
+ */
+export function useMatch(id: string | null, userId: string | null) {
+  const [match, setMatch] = useState<MatchRow | null>(null);
+  const [myBid, setMyBid] = useState<{ passed: boolean; amount: number } | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const refresh = useCallback(async () => {
+    if (!supabase || !id || !userId) return;
+    const { data, error: err } = await supabase.from("matches").select("*").eq("id", id).maybeSingle();
+    setLoading(false);
+    if (err) {
+      setError(err.message);
+      return;
+    }
+    setError(data ? null : "not_found");
+    const row = (data as MatchRow | null) ?? null;
+    setMatch(row);
+    if (row && row.status === "active") {
+      const { data: bid } = await supabase
+        .from("match_bids")
+        .select("passed, amount")
+        .eq("match_id", row.id)
+        .eq("turn", row.turn)
+        .eq("user_id", userId)
+        .maybeSingle();
+      setMyBid((bid as { passed: boolean; amount: number } | null) ?? null);
+    } else setMyBid(null);
+  }, [id, userId]);
+
+  useEffect(() => {
+    if (!supabase || !id || !userId) return;
+    const client = supabase;
+    void refresh();
+    const channel = client
+      .channel(`match-${id}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "matches", filter: `id=eq.${id}` }, () => {
+        void refresh();
+      })
+      .subscribe();
+    const poll = setInterval(() => void refresh(), POLL_MS);
+    return () => {
+      clearInterval(poll);
+      void client.removeChannel(channel);
+    };
+  }, [id, userId, refresh]);
+
+  return { match, myBid, loading, error, refresh };
+}
+
+/** The viewer's open and recent matches, for the home page. */
+export function useMyMatches(userId: string | null) {
+  const [matches, setMatches] = useState<MatchRow[] | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  const refresh = useCallback(async () => {
+    if (!supabase || !userId) return;
+    const { data, error } = await supabase
+      .from("matches")
+      .select("*")
+      .or(`host_id.eq.${userId},guest_id.eq.${userId}`)
+      .in("status", ["waiting", "active", "done", "forfeit"])
+      .order("last_move_at", { ascending: false })
+      .limit(30);
+    if (error) setFailed(true);
+    else {
+      setFailed(false);
+      setMatches((data ?? []) as MatchRow[]);
+    }
+  }, [userId]);
+
+  useEffect(() => {
+    if (!userId) {
+      setMatches(null);
+      return;
+    }
+    void refresh();
+    const t = setInterval(() => void refresh(), 30_000);
+    return () => clearInterval(t);
+  }, [userId, refresh]);
+
+  return { matches, failed, refresh };
+}

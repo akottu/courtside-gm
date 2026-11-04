@@ -64,6 +64,13 @@ export interface DraftState {
   // right now, and who is receiving them.
   autoAward: AutoAward | null;
   history: HistoryEntry[];
+  // Which sides are people. A people side chooses where a won player goes
+  // (when there's a real choice); a CPU side is auto-placed. "user" alone is
+  // the CPU game; both sides is head-to-head, where "user" is the match host
+  // and "cpu" is the guest — see flipPerspective for showing the guest's view.
+  humans: Side[];
+  // The side currently choosing a slot during "placing" (whose pendingEntry it is).
+  pendingSide: Side | null;
 }
 
 export function openSlots(roster: Roster): number {
@@ -116,7 +123,7 @@ export function canUserBid(state: DraftState): boolean {
   return state.phase === "bidding" && state.userBudget >= 1;
 }
 
-export function createDraft(category: CategoryId, players: Player[]): DraftState {
+export function createDraft(category: CategoryId, players: Player[], humans: Side[] = ["user"]): DraftState {
   const queue = drawDraftPool(category, players);
   const [currentPlayer = null, ...rest] = queue;
   return {
@@ -134,22 +141,44 @@ export function createDraft(category: CategoryId, players: Player[]): DraftState
     tieCounts: {},
     autoAward: null,
     history: [],
+    humans,
+    pendingSide: null,
   };
 }
 
+// A broke side can't choose to pass — it automatically bids $0 on every
+// remaining player, and can still win one for free if uncontested.
+function normalizeAction(action: BidAction, budget: number): { passed: boolean; bid: number } {
+  if (budget <= 0) return { passed: false, bid: 0 };
+  if (action.passed) return { passed: true, bid: 0 };
+  return { passed: false, bid: Math.max(0, Math.min(Math.round(action.amount), budget)) };
+}
+
+// The CPU game: the user's action against the CPU bidder.
 export function submitUserAction(state: DraftState, action: BidAction): DraftState {
+  if (state.phase !== "bidding" || !state.currentPlayer) return state;
+  const cpuDecision = getCpuBid({
+    player: state.currentPlayer,
+    budget: state.cpuBudget,
+    slotsRemaining: openSlots(state.cpuRoster),
+  });
+  const cpuAction: BidAction = cpuDecision.passed ? { passed: true } : { passed: false, amount: cpuDecision.amount };
+  return resolveRound(state, action, cpuAction);
+}
+
+// Resolves one blind round from both sides' actions. Head-to-head calls this
+// directly (on the server, once both bids are in); the CPU game calls it
+// through submitUserAction.
+export function resolveRound(state: DraftState, userAction: BidAction, cpuAction: BidAction): DraftState {
   if (state.phase !== "bidding" || !state.currentPlayer) return state;
   const player = state.currentPlayer;
 
-  // A broke side can't choose to pass — they automatically bid $0 on every
-  // remaining player, and can still win it for free if uncontested.
-  const userBroke = state.userBudget <= 0;
-  const userPassed = userBroke ? false : action.passed;
-  const userBid = userBroke ? 0 : action.passed ? 0 : Math.max(0, Math.min(Math.round(action.amount), state.userBudget));
-
-  const cpuDecision = getCpuBid({ player, budget: state.cpuBudget, slotsRemaining: openSlots(state.cpuRoster) });
-  const cpuPassed = cpuDecision.passed;
-  const cpuBid = cpuDecision.passed ? 0 : cpuDecision.amount;
+  const u = normalizeAction(userAction, state.userBudget);
+  const c = normalizeAction(cpuAction, state.cpuBudget);
+  const userPassed = u.passed;
+  const userBid = u.bid;
+  const cpuPassed = c.passed;
+  const cpuBid = c.bid;
 
   let winner: Side | null = null;
   let tie = false;
@@ -199,57 +228,67 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
   const reveal: RevealInfo = { player, userBid, cpuBid, userPassed, cpuPassed, winner, amountPaid, tie, coinFlip };
   const history = [...state.history, { ...reveal, round: state.history.length + 1, autoAwarded: false }];
 
-  if (winner === "cpu") {
-    const cpuRoster = [...state.cpuRoster];
-    const slotIdx = bestSlotForPosition(player.positions, cpuRoster);
-    cpuRoster[slotIdx] = { player, paid: amountPaid, userBid, cpuBid };
-    return {
-      ...state,
-      cpuRoster,
-      cpuBudget: state.cpuBudget - amountPaid,
-      phase: "revealing",
-      reveal,
-      pendingEntry: null,
-      placementOptions: null,
-      tieCounts,
-      history,
-    };
-  }
-
-  if (winner === "user") {
-    const optimal = optimalOpenSlots(player.positions, state.userRoster);
-    const openIdx = openSlotIndexes(state.userRoster);
+  if (winner !== null) {
+    const isUser = winner === "user";
+    const roster = isUser ? state.userRoster : state.cpuRoster;
     const entry: RosterEntry = { player, paid: amountPaid, userBid, cpuBid };
+    const budgets = isUser
+      ? { userBudget: state.userBudget - amountPaid }
+      : { cpuBudget: state.cpuBudget - amountPaid };
+    const withRoster = (next: Roster) => (isUser ? { userRoster: next } : { cpuRoster: next });
 
-    // Nothing to actually decide: either this is the only open slot left, or
-    // exactly one slot is a zero-penalty fit — place immediately, no prompt.
-    if (openIdx.length === 1 || optimal.length === 1) {
-      const userRoster = [...state.userRoster];
-      userRoster[openIdx.length === 1 ? openIdx[0] : optimal[0]] = entry;
+    // A CPU side is auto-placed in its least-penalty slot.
+    if (!state.humans.includes(winner)) {
+      const next = [...roster];
+      next[bestSlotForPosition(player.positions, next)] = entry;
       return {
         ...state,
-        userRoster,
-        userBudget: state.userBudget - amountPaid,
+        ...withRoster(next),
+        ...budgets,
         phase: "revealing",
         reveal,
         pendingEntry: null,
         placementOptions: null,
+        pendingSide: null,
         tieCounts,
         history,
       };
     }
 
-    // Multiple zero-penalty slots: let the user pick among just those. Zero
-    // zero-penalty slots: let them pick among every open slot instead, with
-    // the penalty for each shown so the choice is informed.
+    const optimal = optimalOpenSlots(player.positions, roster);
+    const openIdx = openSlotIndexes(roster);
+
+    // Nothing to actually decide: either this is the only open slot left, or
+    // exactly one slot is a zero-penalty fit — place immediately, no prompt.
+    if (openIdx.length === 1 || optimal.length === 1) {
+      const next = [...roster];
+      next[openIdx.length === 1 ? openIdx[0] : optimal[0]] = entry;
+      return {
+        ...state,
+        ...withRoster(next),
+        ...budgets,
+        phase: "revealing",
+        reveal,
+        pendingEntry: null,
+        placementOptions: null,
+        pendingSide: null,
+        tieCounts,
+        history,
+      };
+    }
+
+    // Multiple zero-penalty slots: choose among just those. Zero zero-penalty
+    // slots: choose among every open slot instead, with the penalty for each
+    // shown so the choice is informed.
     const placementOptions = optimal.length >= 2 ? optimal : openIdx;
     return {
       ...state,
-      userBudget: state.userBudget - amountPaid,
+      ...budgets,
       phase: "revealing",
       reveal,
       pendingEntry: entry,
       placementOptions,
+      pendingSide: winner,
       tieCounts,
       history,
     };
@@ -348,7 +387,7 @@ function drawNextPlayer(state: DraftState): DraftState {
 // Called once the bid-reveal animation has finished playing.
 export function advanceAfterReveal(state: DraftState): DraftState {
   if (state.phase !== "revealing") return state;
-  if (state.reveal?.winner === "user" && state.pendingEntry) {
+  if (state.pendingEntry && state.pendingSide) {
     return { ...state, phase: "placing" };
   }
   return drawNextPlayer(state);
@@ -361,14 +400,67 @@ export function awardNextFreePlayer(state: DraftState): DraftState {
   return awardFreePlayer(state, state.autoAward.side);
 }
 
+// Places the pending player for whichever side is choosing (pendingSide).
 export function placeUserPick(state: DraftState, slotIndex: number): DraftState {
-  if (state.phase !== "placing" || !state.pendingEntry) return state;
+  if (state.phase !== "placing" || !state.pendingEntry || !state.pendingSide) return state;
   if (!state.placementOptions?.includes(slotIndex)) return state;
-  if (state.userRoster[slotIndex] !== null) return state;
+  const isUser = state.pendingSide === "user";
+  const roster = isUser ? state.userRoster : state.cpuRoster;
+  if (roster[slotIndex] !== null) return state;
 
-  const userRoster = [...state.userRoster];
-  userRoster[slotIndex] = state.pendingEntry;
-  return drawNextPlayer({ ...state, userRoster, pendingEntry: null, placementOptions: null });
+  const next = [...roster];
+  next[slotIndex] = state.pendingEntry;
+  return drawNextPlayer({
+    ...state,
+    ...(isUser ? { userRoster: next } : { cpuRoster: next }),
+    pendingEntry: null,
+    placementOptions: null,
+    pendingSide: null,
+  });
+}
+
+/**
+ * Settles everything that needs no decision: plays through the reveal and any
+ * free end-of-draft transfers, stopping at the next point a person has to act
+ * (a bid or a placement) or at the end of the draft. The server uses this;
+ * the CPU game steps through these phases one at a time for its animations.
+ */
+export function settle(state: DraftState): DraftState {
+  let s = state;
+  for (let guard = 0; guard < 50; guard++) {
+    if (s.phase === "revealing") s = advanceAfterReveal(s);
+    else if (s.phase === "auto-awarding") s = awardNextFreePlayer(s);
+    else break;
+  }
+  return s;
+}
+
+/** Same draft, seen from the other side: "user" and "cpu" swap everywhere. */
+export function flipPerspective(state: DraftState): DraftState {
+  const side = (x: Side | null): Side | null => (x === null ? null : x === "user" ? "cpu" : "user");
+  const entry = (e: RosterEntry | null): RosterEntry | null =>
+    e ? { ...e, userBid: e.cpuBid, cpuBid: e.userBid } : null;
+  const reveal = <T extends RevealInfo>(r: T): T => ({
+    ...r,
+    userBid: r.cpuBid,
+    cpuBid: r.userBid,
+    userPassed: r.cpuPassed,
+    cpuPassed: r.userPassed,
+    winner: side(r.winner),
+  });
+  return {
+    ...state,
+    userBudget: state.cpuBudget,
+    cpuBudget: state.userBudget,
+    userRoster: state.cpuRoster.map(entry),
+    cpuRoster: state.userRoster.map(entry),
+    reveal: state.reveal ? reveal(state.reveal) : null,
+    pendingEntry: entry(state.pendingEntry),
+    pendingSide: side(state.pendingSide),
+    autoAward: state.autoAward ? { ...state.autoAward, side: side(state.autoAward.side) as Side } : null,
+    history: state.history.map(reveal),
+    humans: state.humans.map((h) => side(h) as Side),
+  };
 }
 
 export function isDraftComplete(state: DraftState): boolean {

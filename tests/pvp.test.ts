@@ -1,0 +1,187 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { execSync } from "node:child_process";
+import type { BidAction } from "../lib/draft";
+import { flipPerspective } from "../lib/draft";
+import { afterBidPatch, finishWrites, joinPatch, MatchRuleError, placePatch, validateBid } from "../lib/pvpEngine";
+import { canClaimForfeit, eloChange, isMyMove, sidesOwing, viewFor, type MatchRow } from "../lib/pvp";
+import { CATEGORIES } from "../lib/categories";
+import { STARTING_BUDGET } from "../lib/types";
+
+const HOST = "host-1";
+const GUEST = "guest-2";
+
+function newMatch(seed: string, category = "hall-of-fame"): MatchRow {
+  return {
+    id: "m1", code: "ABCDEF", category: category as any, seed, host_id: HOST, guest_id: null,
+    host_name: "Anish", guest_name: null, status: "waiting", state: null, turn: 0,
+    host_bid_in: false, guest_bid_in: false, series: null, winner_id: null,
+    host_rating_change: null, guest_rating_change: null, version: 0,
+    last_move_at: new Date().toISOString(), created_at: new Date().toISOString(),
+  };
+}
+const apply = (m: MatchRow, patch: object): MatchRow => ({ ...m, ...patch, version: m.version + 1 });
+
+type Policy = (budget: number, rating: number, turn: number) => BidAction;
+const aggressive: Policy = (b, r, t) => ({ passed: false, amount: Math.min(b, Math.max(0, Math.floor(r / 12) - (t % 3))) });
+const thrifty: Policy = (b, r, t) => (t % 4 === 0 && b > 0 ? { passed: true } : { passed: false, amount: Math.min(b, Math.floor(r / 25)) });
+
+/** Plays a whole match the way the route would, bid order alternating. */
+function playMatch(seed: string, category: string, hostP: Policy, guestP: Policy) {
+  let m = apply(newMatch(seed, category), joinPatch(newMatch(seed, category), GUEST, "Sam"));
+  for (let guard = 0; guard < 200 && m.status === "active"; guard++) {
+    const s = m.state!;
+    if (s.phase === "bidding") {
+      const hostBid = hostP(s.userBudget, s.currentPlayer!.rating, m.turn);
+      const guestBid = guestP(s.cpuBudget, s.currentPlayer!.rating, m.turn);
+      const firstIsHost = m.turn % 2 === 0;
+      const [firstId, firstBid] = firstIsHost ? [HOST, hostBid] : [GUEST, guestBid];
+      const firstBroke = (firstIsHost ? s.userBudget : s.cpuBudget) <= 0;
+      const secondBroke = (firstIsHost ? s.cpuBudget : s.userBudget) <= 0;
+      if (firstBroke || secondBroke) {
+        // A broke side never bids; the other side's lone bid resolves the round.
+        const actorIsHost = firstBroke ? !firstIsHost : firstIsHost;
+        if (firstBroke && secondBroke) assert.fail("both broke should have auto-played");
+        const actorId = actorIsHost ? HOST : GUEST;
+        assert.throws(() => validateBid(m, actorIsHost ? GUEST : HOST, { passed: false, amount: 0 }), MatchRuleError);
+        const bid = actorIsHost ? hostBid : guestBid;
+        validateBid(m, actorId, bid);
+        m = apply(m, afterBidPatch(m, actorIsHost ? bid : null, actorIsHost ? null : bid));
+        continue;
+      }
+      validateBid(m, firstId, firstBid);
+      const p1 = afterBidPatch(m, firstIsHost ? hostBid : null, firstIsHost ? null : guestBid);
+      // Secrecy: a lone bid writes only the "bid is in" flags, never state.
+      assert.deepEqual(Object.keys(p1).sort(), ["guest_bid_in", "host_bid_in"]);
+      m = apply(m, p1);
+      assert.throws(() => validateBid(m, firstId, firstBid), MatchRuleError, "double bid rejected");
+      validateBid(m, firstIsHost ? GUEST : HOST, firstIsHost ? guestBid : hostBid);
+      m = apply(m, afterBidPatch(m, hostBid, guestBid));
+    } else if (s.phase === "placing") {
+      const placer = s.pendingSide === "user" ? HOST : GUEST;
+      const other = placer === HOST ? GUEST : HOST;
+      assert.throws(() => placePatch(m, other, s.placementOptions![0]), MatchRuleError);
+      assert.throws(() => placePatch(m, placer, 99), MatchRuleError);
+      m = apply(m, placePatch(m, placer, s.placementOptions![s.placementOptions!.length - 1]));
+    } else {
+      assert.fail(`stuck in phase ${s.phase}`);
+    }
+  }
+  return m;
+}
+
+test("CPU games are unchanged by the two-sided engine (golden digest)", () => {
+  const out = execSync("npx tsx tests/golden.ts", { encoding: "utf8" }).trim();
+  assert.equal(out, "300 games digest 8a1293fbff644b864552a850c3192dafd54933afd1ee4cf403500d855f4c41dd");
+});
+
+test("full matches finish with legal rosters and budgets, in every game type", () => {
+  let hostWins = 0;
+  for (const cat of CATEGORIES) {
+    for (let i = 0; i < 25; i++) {
+      const m = playMatch(`seed-${cat.id}-${i}`, cat.id, i % 2 ? aggressive : thrifty, i % 2 ? thrifty : aggressive);
+      assert.equal(m.status, "done", `${cat.id} ${i} finished`);
+      const s = m.state!;
+      assert.equal(s.phase, "done");
+      assert.ok(s.userRoster.every(Boolean) && s.cpuRoster.every(Boolean), "both rosters full");
+      assert.ok(s.userBudget >= 0 && s.cpuBudget >= 0, "no negative budgets");
+      const spentHost = s.userRoster.reduce((t, e) => t + e!.paid, 0);
+      const spentGuest = s.cpuRoster.reduce((t, e) => t + e!.paid, 0);
+      assert.equal(spentHost + s.userBudget, STARTING_BUDGET);
+      assert.equal(spentGuest + s.cpuBudget, STARTING_BUDGET);
+      const ids = [...s.userRoster, ...s.cpuRoster].map((e) => e!.player.id);
+      assert.equal(new Set(ids).size, 10, "no player drafted twice");
+      assert.ok(m.series && (m.series.userWins === 4 || m.series.cpuWins === 4));
+      assert.equal(m.winner_id, m.series!.winner === "user" ? HOST : GUEST);
+      if (m.winner_id === HOST) hostWins++;
+    }
+  }
+  assert.ok(hostWins > 0 && hostWins < 125, "both sides can win");
+});
+
+test("a match replays identically from its seed", () => {
+  const a = playMatch("replay", "nba-75", aggressive, thrifty);
+  const b = playMatch("replay", "nba-75", aggressive, thrifty);
+  assert.deepEqual(a.state, b.state);
+  assert.deepEqual(a.series, b.series);
+});
+
+test("big spenders run out of money and the match still finishes", () => {
+  const allIn: Policy = (b) => ({ passed: false, amount: b });
+  for (let i = 0; i < 40; i++) {
+    const m = playMatch(`broke-${i}`, "all-decades", allIn, i % 2 ? allIn : thrifty);
+    assert.equal(m.status, "done");
+    assert.ok(m.state!.userRoster.every(Boolean) && m.state!.cpuRoster.every(Boolean));
+  }
+});
+
+test("tied bids requeue, and a second tie on the same player is a coin flip", () => {
+  const same: Policy = (b) => ({ passed: false, amount: Math.min(b, 2) });
+  let m = apply(newMatch("ties"), joinPatch(newMatch("ties"), GUEST, "Sam"));
+  const first = m.state!.currentPlayer!.id;
+  m = apply(m, afterBidPatch(m, same(25, 0, 0), same(25, 0, 0)));
+  const h1 = m.state!.history.at(-1)!;
+  assert.equal(h1.tie, true);
+  assert.equal(h1.winner, null);
+  assert.equal(m.state!.queue.at(-1)!.id, first, "tied player goes to the back");
+  // Bring the tied player straight back up (as the queue eventually would).
+  const st = m.state!;
+  const back = st.queue.at(-1)!;
+  m = { ...m, state: { ...st, queue: [st.currentPlayer!, ...st.queue.slice(0, -1)], currentPlayer: back } };
+  assert.equal(m.state!.currentPlayer?.id, first);
+  m = apply(m, afterBidPatch(m, same(m.state!.userBudget, 0, 0), same(m.state!.cpuBudget, 0, 0)));
+  const h2 = m.state!.history.filter((h) => h.player.id === first).at(-1)!;
+  assert.equal(h2.coinFlip, true);
+  assert.notEqual(h2.winner, null);
+});
+
+test("bids are validated against the bidder's own budget", () => {
+  const m = apply(newMatch("v"), joinPatch(newMatch("v"), GUEST, "Sam"));
+  assert.throws(() => validateBid(m, HOST, { passed: false, amount: 26 }), MatchRuleError);
+  assert.throws(() => validateBid(m, HOST, { passed: false, amount: 2.5 }), MatchRuleError);
+  assert.throws(() => validateBid(m, HOST, { passed: false, amount: -1 }), MatchRuleError);
+  assert.throws(() => validateBid(m, "stranger", { passed: true }), MatchRuleError);
+  assert.equal(validateBid(m, GUEST, { passed: false, amount: 25 }), "cpu");
+  assert.throws(() => joinPatch({ ...m }, "x", "x"), MatchRuleError, "can't join an active match");
+  assert.throws(() => joinPatch(newMatch("v"), HOST, "Anish"), MatchRuleError, "can't join your own");
+});
+
+test("each player sees the match from their own side", () => {
+  const m = playMatch("views", "modern-day", aggressive, thrifty);
+  const host = viewFor(m, HOST);
+  const guest = viewFor(m, GUEST);
+  assert.deepEqual(guest.state!.userRoster.map((e) => e!.player.id), m.state!.cpuRoster.map((e) => e!.player.id));
+  assert.equal(guest.state!.userBudget, m.state!.cpuBudget);
+  assert.equal(host.series!.winner === "user", guest.series!.winner === "cpu");
+  assert.equal(guest.opponentName, "Anish");
+  assert.equal(host.opponentName, "Sam");
+  assert.deepEqual(flipPerspective(flipPerspective(m.state!)), m.state, "flipping twice is the identity");
+});
+
+test("finishing writes opposite results and zero-sum ratings", () => {
+  const m = playMatch("finish", "2010s-stars", aggressive, thrifty);
+  const w = finishWrites(m, m.state!, m.series!, { host: 1000, guest: 1000 });
+  const [hostRow, guestRow] = w.games;
+  assert.equal(hostRow.user_won, !guestRow.user_won);
+  assert.equal(hostRow.series_result, guestRow.series_result);
+  assert.equal(hostRow.mode, "pvp_async");
+  assert.equal(hostRow.opponent_name, "Sam");
+  assert.equal(guestRow.opponent_name, "Anish");
+  assert.equal(hostRow.user_avg_rating, guestRow.cpu_avg_rating);
+  assert.equal(w.hostRatingChange, -w.guestRatingChange);
+  assert.equal(Math.abs(w.hostRatingChange), 16, "even match moves 16 at K=32");
+  assert.ok(!/CPU/.test(hostRow.recap_text ?? ""), "recap names the opponent, not the CPU");
+  assert.equal(eloChange(1200, 1000, 1), 8);
+});
+
+test("whose move it is, and forfeit eligibility", () => {
+  let m = apply(newMatch("turns"), joinPatch(newMatch("turns"), GUEST, "Sam"));
+  assert.deepEqual(sidesOwing(m), ["user", "cpu"]);
+  assert.ok(isMyMove(m, HOST) && isMyMove(m, GUEST));
+  m = apply(m, afterBidPatch(m, { passed: false, amount: 3 }, null));
+  assert.ok(!isMyMove(m, HOST) && isMyMove(m, GUEST));
+  const stale = { ...m, last_move_at: new Date(Date.now() - 73 * 3600 * 1000).toISOString() };
+  assert.ok(canClaimForfeit(stale, HOST), "host waited 72h on the guest");
+  assert.ok(!canClaimForfeit(stale, GUEST), "the one who owes the move can't claim");
+  assert.ok(!canClaimForfeit(m, HOST), "not before 72 hours");
+});

@@ -1,0 +1,368 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import BidInput from "@/components/BidInput";
+import DraftHistory from "@/components/DraftHistory";
+import Header from "@/components/Header";
+import PlayerCard from "@/components/PlayerCard";
+import RosterSlot from "@/components/RosterSlot";
+import SeriesResult from "@/components/SeriesResult";
+import SiteHeader from "@/components/SiteHeader";
+import { useAuth } from "@/lib/AuthContext";
+import { openSlots, type HistoryEntry } from "@/lib/draft";
+import { matchAction, useMatch } from "@/lib/matchClient";
+import { generateSeriesNarrative } from "@/lib/narrative";
+import { penaltyForSlot } from "@/lib/positionPenalty";
+import { canClaimForfeit, personalizeRecap, viewFor, type MatchRow } from "@/lib/pvp";
+import { categoryName } from "@/lib/stats";
+
+function Shell({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center gap-4 px-6 py-12 text-center">
+        {children}
+      </main>
+    </>
+  );
+}
+
+const primaryBtn =
+  "rounded-xl bg-amber-500 px-5 py-2.5 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98] disabled:opacity-50";
+const secondaryBtn =
+  "rounded-xl border border-neutral-700 bg-neutral-800 px-5 py-2.5 font-bold text-neutral-300 transition hover:bg-neutral-700 disabled:opacity-50";
+
+function lastResolved(history: HistoryEntry[]): HistoryEntry | null {
+  for (let i = history.length - 1; i >= 0; i--) if (!history[i].autoAwarded) return history[i];
+  return null;
+}
+
+export default function MatchPage({ params }: { params: { id: string } }) {
+  const router = useRouter();
+  const { enabled, loading: authLoading, user, signInWithGoogle } = useAuth();
+  const { match, myBid, loading, error, refresh } = useMatch(params.id, user?.id ?? null);
+  const [busy, setBusy] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  async function act(body: Parameters<typeof matchAction>[0], after?: (data: Record<string, unknown>) => void) {
+    setBusy(true);
+    setActionError(null);
+    const result = await matchAction(body);
+    setBusy(false);
+    if (!result.ok) setActionError(result.error);
+    else after?.(result.data);
+    void refresh();
+  }
+
+  if (!enabled) return <Shell><p className="text-neutral-400">Head-to-head needs accounts, which aren&rsquo;t set up here.</p></Shell>;
+  if (authLoading) return <Shell><p className="text-neutral-500">Checking your account&hellip;</p></Shell>;
+  if (!user) {
+    return (
+      <Shell>
+        <h1 className="text-2xl font-extrabold text-white">You&rsquo;ve been challenged</h1>
+        <p className="text-sm text-neutral-400">Sign in to see the match and join the draft.</p>
+        <button onClick={() => void signInWithGoogle()} className={primaryBtn}>
+          Sign in with Google
+        </button>
+      </Shell>
+    );
+  }
+  if (loading && !match) return <Shell><p className="text-neutral-500">Loading the match&hellip;</p></Shell>;
+  if (!match) {
+    return (
+      <Shell>
+        <h1 className="text-2xl font-extrabold text-white">Match not found</h1>
+        <p className="text-sm text-neutral-400">
+          {error && error !== "not_found" ? error : "It may have been cancelled, or it's between two other players."}
+        </p>
+        <Link href="/" className="font-semibold text-amber-400">Back home</Link>
+      </Shell>
+    );
+  }
+
+  const cat = categoryName(match.category);
+  const isHost = match.host_id === user.id;
+  const errorLine = actionError && <p className="text-sm text-red-400">{actionError}</p>;
+
+  if (match.status === "cancelled") {
+    return (
+      <Shell>
+        <h1 className="text-2xl font-extrabold text-white">Match cancelled</h1>
+        <Link href="/" className="font-semibold text-amber-400">Back home</Link>
+      </Shell>
+    );
+  }
+
+  if (match.status === "waiting") {
+    if (isHost) {
+      const link = typeof window !== "undefined" ? window.location.href : "";
+      return (
+        <Shell>
+          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Head-to-head &middot; {cat}</p>
+          <h1 className="text-2xl font-extrabold text-white">Waiting for an opponent</h1>
+          <p className="text-sm text-neutral-400">Send this link to a friend. The draft starts as soon as they join.</p>
+          <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 p-4">
+            <p className="break-all font-mono text-xs text-neutral-300">{link}</p>
+            <p className="mt-2 text-xs text-neutral-500">
+              or join code <span className="font-mono text-base font-bold tracking-widest text-amber-400">{match.code}</span>
+            </p>
+          </div>
+          <div className="flex gap-3">
+            <button
+              className={primaryBtn}
+              onClick={() => {
+                void navigator.clipboard?.writeText(link).then(() => {
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 2000);
+                });
+              }}
+            >
+              {copied ? "Copied!" : "Copy link"}
+            </button>
+            <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "cancel", id: match.id })}>
+              Cancel
+            </button>
+          </div>
+          {errorLine}
+        </Shell>
+      );
+    }
+    return (
+      <Shell>
+        <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Head-to-head &middot; {cat}</p>
+        <h1 className="text-2xl font-extrabold text-white">{match.host_name} challenged you</h1>
+        <p className="text-sm text-neutral-400">
+          Blind-bid draft, $25 each. Take your turns whenever you like &mdash; the board updates live when you&rsquo;re
+          both on.
+        </p>
+        <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "join", id: match.id })}>
+          {busy ? "Joining…" : "Join the draft"}
+        </button>
+        {errorLine}
+      </Shell>
+    );
+  }
+
+  const view = viewFor(match, user.id);
+  if (!view.side || !view.state) {
+    return (
+      <Shell>
+        <h1 className="text-2xl font-extrabold text-white">This match is between other players</h1>
+        <Link href="/" className="font-semibold text-amber-400">Back home</Link>
+      </Shell>
+    );
+  }
+  const s = view.state;
+  const opp = view.opponentName;
+
+  if (match.status === "done" || match.status === "forfeit") {
+    return <FinishedMatch match={match} userId={user.id} onRematch={() => void act({ op: "create", category: match.category }, (d) => router.push(`/match/${d.id}`))} busy={busy} errorLine={errorLine} />;
+  }
+
+  const myPlacement = s.phase === "placing" && s.pendingSide === "user" && s.pendingEntry && s.placementOptions;
+  const penaltyMode = myPlacement && s.placementOptions!.length === openSlots(s.userRoster);
+  const last = lastResolved(s.history);
+
+  return (
+    <main className="mx-auto flex min-h-screen max-w-4xl flex-col">
+      <Header
+        userBudget={s.userBudget}
+        cpuBudget={s.cpuBudget}
+        userSlotsOpen={openSlots(s.userRoster)}
+        cpuSlotsOpen={openSlots(s.cpuRoster)}
+        categoryName={`vs ${opp} · ${cat}`}
+        opponent={opp}
+      />
+      <div className="flex flex-1 flex-col gap-6 px-4 py-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
+          <div className="order-2 md:order-1">
+            <h2 className="mb-2 text-sm font-semibold text-neutral-400">Your Roster</h2>
+            <div className="flex flex-col gap-2">
+              {s.userRoster.map((entry, i) => (
+                <RosterSlot
+                  key={i}
+                  entry={entry}
+                  index={i}
+                  placeable={Boolean(myPlacement) && (s.placementOptions?.includes(i) ?? false) && !busy}
+                  penalty={penaltyMode && s.pendingEntry ? penaltyForSlot(s.pendingEntry.player.positions, i) : undefined}
+                  onPlace={(slot) => void act({ op: "place", id: match.id, slot })}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="order-1 flex flex-col items-center gap-4 md:order-2">
+            {last && (
+              <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-center text-xs text-neutral-400">
+                Last round: <span className="font-semibold text-neutral-200">{last.player.name}</span> &mdash; you{" "}
+                {last.userPassed ? "passed" : `$${last.userBid}`}, {opp} {last.cpuPassed ? "passed" : `$${last.cpuBid}`}
+                {" → "}
+                <span className={last.winner === "user" ? "font-bold text-amber-400" : "font-bold text-neutral-300"}>
+                  {last.winner === "user" ? "you won" : last.winner === "cpu" ? `${opp} won` : "tie, back in the pool"}
+                  {last.coinFlip ? " (coin flip)" : ""}
+                </span>
+              </p>
+            )}
+
+            {s.phase === "bidding" && s.currentPlayer && (
+              <>
+                <PlayerCard key={s.currentPlayer.id} player={s.currentPlayer} />
+                {s.userBudget < 1 ? (
+                  <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
+                    You&rsquo;re out of budget, so you bid $0 automatically &mdash; you still get anyone {opp} passes on.
+                  </p>
+                ) : view.myBidIn ? (
+                  <div className="w-full rounded-xl border border-amber-500/40 bg-amber-500/5 px-4 py-3 text-center">
+                    <p className="text-sm font-semibold text-amber-300">
+                      Locked in: {myBid ? (myBid.passed ? "pass" : `$${myBid.amount}`) : "your bid"}
+                    </p>
+                    <p className="mt-1 text-xs text-neutral-500">
+                      Waiting for {opp}. You can close this page &mdash; the match will be here when you come back.
+                    </p>
+                  </div>
+                ) : (
+                  <BidInput
+                    key={`${match.turn}-${s.currentPlayer.id}`}
+                    budget={s.userBudget}
+                    disabled={busy}
+                    disabledReason="Sending your bid…"
+                    timed={false}
+                    onSubmit={(amount) => void act({ op: "bid", id: match.id, passed: false, amount })}
+                    onPass={() => void act({ op: "bid", id: match.id, passed: true })}
+                  />
+                )}
+                <p className="text-xs text-neutral-500">
+                  {view.opponentBidIn ? `✓ ${opp} has bid` : `${opp} hasn't bid yet`}
+                </p>
+              </>
+            )}
+
+            {s.phase === "placing" && s.pendingEntry && (
+              myPlacement ? (
+                <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-center text-sm font-semibold text-amber-300">
+                  {penaltyMode
+                    ? `You won ${s.pendingEntry.player.name}! No open slot is a natural fit — pick one (penalty shown).`
+                    : `You won ${s.pendingEntry.player.name}! Choose a roster slot.`}
+                </p>
+              ) : (
+                <p className="rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
+                  {opp} won {s.pendingEntry.player.name} and is choosing a slot&hellip;
+                </p>
+              )
+            )}
+
+            {errorLine}
+
+            {canClaimForfeit(match, user.id) && (
+              <button
+                className="text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-amber-400"
+                disabled={busy}
+                onClick={() => void act({ op: "forfeit", id: match.id })}
+              >
+                {opp} hasn&rsquo;t moved in 3 days &mdash; claim the win
+              </button>
+            )}
+          </div>
+
+          <div className="order-3">
+            <h2 className="mb-2 truncate text-sm font-semibold text-neutral-400">{opp}&rsquo;s Roster</h2>
+            <div className="flex flex-col gap-2">
+              {s.cpuRoster.map((entry, i) => (
+                <RosterSlot key={i} entry={entry} index={i} />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {s.history.length > 0 && <DraftHistory history={s.history} opponent={opp} />}
+        <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">
+          &larr; Home
+        </Link>
+      </div>
+    </main>
+  );
+}
+
+function FinishedMatch({
+  match,
+  userId,
+  onRematch,
+  busy,
+  errorLine,
+}: {
+  match: MatchRow;
+  userId: string;
+  onRematch: () => void;
+  busy: boolean;
+  errorLine: React.ReactNode;
+}) {
+  const view = viewFor(match, userId);
+  const s = view.state!;
+  const opp = view.opponentName;
+  const change = view.myRatingChange;
+  const won = match.winner_id === userId;
+  const recap =
+    view.series && match.status === "done"
+      ? personalizeRecap(generateSeriesNarrative(view.series, s.userRoster, s.cpuRoster), opp)
+      : undefined;
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-4 py-10">
+        <div className="text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+            Head-to-head &middot; {categoryName(match.category)}
+          </p>
+          <h1 className="mt-1 text-2xl font-extrabold text-white">
+            {match.status === "forfeit" ? (won ? `${opp} forfeited — you win` : `You forfeited to ${opp}`) : `You vs ${opp}`}
+          </h1>
+          {change !== null && (
+            <p className={`mt-1 font-mono text-sm font-bold ${change >= 0 ? "text-emerald-400" : "text-red-400"}`}>
+              Rating {change >= 0 ? "+" : ""}
+              {change}
+            </p>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+          {[
+            { title: "Your Squad", roster: s.userRoster },
+            { title: `${opp}'s Squad`, roster: s.cpuRoster },
+          ].map(({ title, roster }) => (
+            <div key={title}>
+              <h2 className="mb-3 text-center text-sm font-semibold uppercase tracking-wide text-neutral-400">{title}</h2>
+              <div className="flex flex-col gap-2">
+                {roster.map((entry, i) => (
+                  <RosterSlot key={i} entry={entry} index={i} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {view.series && match.status === "done" && (
+          <div>
+            <h2 className="mb-4 text-center text-2xl font-extrabold text-white">7-Game Series</h2>
+            <SeriesResult series={view.series} narrative={recap} recapSource="template" opponent={opp} />
+          </div>
+        )}
+
+        {s.history.length > 0 && <DraftHistory history={s.history} opponent={opp} />}
+        {errorLine}
+
+        <div className="mx-auto flex w-full max-w-xs gap-3">
+          <Link href="/" className={`${secondaryBtn} w-1/3 text-center`}>
+            Home
+          </Link>
+          <button className={`${primaryBtn} w-2/3`} disabled={busy} onClick={onRematch}>
+            New match
+          </button>
+        </div>
+      </main>
+    </>
+  );
+}

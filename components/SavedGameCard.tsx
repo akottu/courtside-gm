@@ -72,7 +72,10 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
         </span>
 
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-bold text-white">{categoryName(game.category)}</span>
+          <span className="block truncate text-sm font-bold text-white">
+            {categoryName(game.category)}
+            {game.opponent_name && <span className="font-semibold text-neutral-400"> &middot; vs {game.opponent_name}</span>}
+          </span>
           <span className="block text-[11px] text-neutral-500">{formatDate(game.played_at)}</span>
         </span>
 

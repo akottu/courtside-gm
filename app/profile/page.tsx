@@ -44,7 +44,33 @@ export default function ProfilePage() {
     void load(user.id);
   }, [authLoading, user, load]);
 
-  const stats = useMemo(() => computeProfileStats(games ?? []), [games]);
+  // CPU records only: head-to-head games have their own rating and section.
+  const cpuGames = useMemo(() => (games ?? []).filter((g) => !g.mode || g.mode === "cpu"), [games]);
+  const pvpGames = useMemo(() => (games ?? []).filter((g) => g.mode === "pvp_async" || g.mode === "pvp_live"), [games]);
+  const stats = useMemo(() => computeProfileStats(cpuGames), [cpuGames]);
+  const [pvpRating, setPvpRating] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!supabase || !user) return;
+    void supabase
+      .from("profiles")
+      .select("pvp_rating")
+      .eq("id", user.id)
+      .maybeSingle()
+      .then(({ data }) => setPvpRating((data?.pvp_rating as number | undefined) ?? null));
+  }, [user]);
+
+  const headToHead = useMemo(() => {
+    const byOpp = new Map<string, { name: string; wins: number; losses: number }>();
+    for (const g of pvpGames) {
+      const name = g.opponent_name || "Opponent";
+      const rec = byOpp.get(name) ?? { name, wins: 0, losses: 0 };
+      if (g.user_won) rec.wins++;
+      else rec.losses++;
+      byOpp.set(name, rec);
+    }
+    return Array.from(byOpp.values()).sort((a, b) => b.wins + b.losses - (a.wins + a.losses));
+  }, [pvpGames]);
 
   if (!enabled) {
     return (
@@ -87,7 +113,8 @@ export default function ProfilePage() {
               <div className="min-w-0">
                 <h1 className="truncate text-2xl font-extrabold text-white">{displayName}</h1>
                 <p className="text-sm text-neutral-500">
-                  {stats.gamesPlayed === 1 ? "1 game played" : `${stats.gamesPlayed} games played`}
+                  {stats.gamesPlayed === 1 ? "1 game vs CPU" : `${stats.gamesPlayed} games vs CPU`}
+                  {pvpGames.length > 0 && ` · ${pvpGames.length} head-to-head`}
                 </p>
               </div>
             </div>
@@ -106,7 +133,7 @@ export default function ProfilePage() {
 
             {games === null && !error ? (
               <p className="py-10 text-center text-sm text-neutral-500">Loading your games&hellip;</p>
-            ) : stats.gamesPlayed === 0 ? (
+            ) : (games ?? []).length === 0 ? (
               <div className="flex flex-col items-center gap-4 rounded-2xl border border-neutral-800 bg-neutral-900/40 py-14 text-center">
                 <p className="text-lg font-bold text-white">No games yet</p>
                 <p className="max-w-xs text-sm text-neutral-500">
@@ -161,6 +188,30 @@ export default function ProfilePage() {
                     ))}
                   </ul>
                 </section>
+
+                {pvpGames.length > 0 && (
+                  <section>
+                    <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">
+                      Head-to-Head
+                      {pvpRating !== null && (
+                        <span className="ml-2 font-mono normal-case tracking-normal text-neutral-400">rating {pvpRating}</span>
+                      )}
+                    </h2>
+                    <ul className="flex flex-col gap-2">
+                      {headToHead.map((rec) => (
+                        <li
+                          key={rec.name}
+                          className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5"
+                        >
+                          <span className="text-sm font-semibold text-white">vs {rec.name}</span>
+                          <span className="font-mono text-sm text-neutral-300">
+                            {rec.wins}-{rec.losses}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
 
                 <section>
                   <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">

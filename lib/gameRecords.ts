@@ -71,6 +71,10 @@ export interface GameRecord {
    * normal game. Every try is kept; each player's best try is what ranks.
    */
   challenge_week?: string | null;
+  /** 'cpu', 'pvp_async' or 'pvp_live'. Absent on rows from before modes. */
+  mode?: string;
+  /** For head-to-head games: who the opponent was. */
+  opponent_name?: string | null;
   played_at: string;
 }
 

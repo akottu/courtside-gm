@@ -2,6 +2,7 @@ import Link from "next/link";
 import Leaderboard from "@/components/Leaderboard";
 import SiteHeader from "@/components/SiteHeader";
 import WeeklyChallenge from "@/components/WeeklyChallenge";
+import PvpPanel from "@/components/PvpPanel";
 import { CATEGORIES } from "@/lib/categories";
 
 function ComingSoonCard({ title, description }: { title: string; description: string }) {
@@ -52,9 +53,10 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="grid w-full gap-3 sm:grid-cols-2">
-          <ComingSoonCard title="Play vs Human" description="Draft head-to-head against another GM." />
-          <ComingSoonCard title="Live Match" description="Watch the series play out in real time." />
+        <PvpPanel />
+
+        <section className="w-full">
+          <ComingSoonCard title="Live Match" description="Draft head-to-head in real time, with a shot clock on every bid." />
         </section>
 
         <Leaderboard />

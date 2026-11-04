@@ -1,0 +1,129 @@
+import type { DraftState } from "./draft";
+import { flipPerspective } from "./draft";
+import type { SeriesResult } from "./simulation";
+import type { CategoryId, Side } from "./types";
+
+/**
+ * Head-to-head match types and pure helpers, shared by the server route and
+ * the match screen. In a match's stored state the host plays the "user" side
+ * and the guest the "cpu" side; the guest's screen flips it so every view
+ * reads as "you vs opponent".
+ */
+
+export type MatchStatus = "waiting" | "active" | "done" | "forfeit" | "cancelled";
+
+export interface MatchRow {
+  id: string;
+  code: string;
+  category: CategoryId;
+  /** Attached by the server from match_secrets; never readable by players. */
+  seed?: string;
+  host_id: string;
+  guest_id: string | null;
+  host_name: string;
+  guest_name: string | null;
+  status: MatchStatus;
+  state: DraftState | null;
+  turn: number;
+  host_bid_in: boolean;
+  guest_bid_in: boolean;
+  series: SeriesResult | null;
+  winner_id: string | null;
+  host_rating_change: number | null;
+  guest_rating_change: number | null;
+  version: number;
+  last_move_at: string;
+  created_at: string;
+}
+
+/** Abandoned after this long without a move, the waiting player may claim the win. */
+export const FORFEIT_AFTER_MS = 72 * 60 * 60 * 1000;
+export const ELO_K = 32;
+export const ELO_START = 1000;
+
+export function sideOf(match: Pick<MatchRow, "host_id" | "guest_id">, userId: string): Side | null {
+  if (userId === match.host_id) return "user";
+  if (userId === match.guest_id) return "cpu";
+  return null;
+}
+
+/** Which sides still owe a move right now. */
+export function sidesOwing(match: Pick<MatchRow, "status" | "state" | "host_bid_in" | "guest_bid_in">): Side[] {
+  if (match.status !== "active" || !match.state) return [];
+  if (match.state.phase === "bidding") {
+    // A side with no money left bids $0 automatically, so it never owes a bid.
+    const owing: Side[] = [];
+    if (!match.host_bid_in && match.state.userBudget > 0) owing.push("user");
+    if (!match.guest_bid_in && match.state.cpuBudget > 0) owing.push("cpu");
+    return owing;
+  }
+  if (match.state.phase === "placing" && match.state.pendingSide) return [match.state.pendingSide];
+  return [];
+}
+
+export function isMyMove(match: MatchRow, userId: string): boolean {
+  const side = sideOf(match, userId);
+  return side !== null && sidesOwing(match).includes(side);
+}
+
+export function canClaimForfeit(match: MatchRow, userId: string, now = Date.now()): boolean {
+  const side = sideOf(match, userId);
+  if (!side || match.status !== "active") return false;
+  const owing = sidesOwing(match);
+  const opponent: Side = side === "user" ? "cpu" : "user";
+  return owing.includes(opponent) && !owing.includes(side) && now - new Date(match.last_move_at).getTime() >= FORFEIT_AFTER_MS;
+}
+
+/** Elo change for the first player, given scoreA = 1 (A won) or 0 (A lost). */
+export function eloChange(ratingA: number, ratingB: number, scoreA: 0 | 1, k = ELO_K): number {
+  const expectedA = 1 / (1 + Math.pow(10, (ratingB - ratingA) / 400));
+  return Math.round(k * (scoreA - expectedA));
+}
+
+export function flipSeries(series: SeriesResult): SeriesResult {
+  return {
+    games: series.games.map((g) => ({
+      game: g.game,
+      userScore: g.cpuScore,
+      cpuScore: g.userScore,
+      userWin: !g.userWin,
+      userHomeCourt: !g.userHomeCourt,
+    })),
+    userWins: series.cpuWins,
+    cpuWins: series.userWins,
+    winner: series.winner === "user" ? "cpu" : "user",
+  };
+}
+
+/** The match from one player's seat: their state and series read as "you". */
+export function viewFor(match: MatchRow, userId: string) {
+  const side = sideOf(match, userId);
+  const flip = side === "cpu";
+  return {
+    side,
+    opponentName: (flip ? match.host_name : match.guest_name) ?? "Opponent",
+    state: match.state ? (flip ? flipPerspective(match.state) : match.state) : null,
+    series: match.series ? (flip ? flipSeries(match.series) : match.series) : null,
+    myBidIn: flip ? match.guest_bid_in : match.host_bid_in,
+    opponentBidIn: flip ? match.host_bid_in : match.guest_bid_in,
+    myRatingChange: flip ? match.guest_rating_change : match.host_rating_change,
+  };
+}
+
+/** The template recap says "the CPU"; in a match it should say who you played. */
+export function personalizeRecap(text: string, opponentName: string): string {
+  return text
+    .replace(/\bThe CPU's\b/g, `${opponentName}'s`)
+    .replace(/\bthe CPU's\b/g, `${opponentName}'s`)
+    .replace(/\bThe CPU\b/g, opponentName)
+    .replace(/\bthe CPU\b/g, opponentName)
+    .replace(/\bCPU\b/g, opponentName);
+}
+
+// Unambiguous characters only (no 0/O, 1/I/L).
+const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+export function makeJoinCode(rand: () => number = Math.random): string {
+  let code = "";
+  for (let i = 0; i < 6; i++) code += CODE_ALPHABET[Math.floor(rand() * CODE_ALPHABET.length)];
+  return code;
+}

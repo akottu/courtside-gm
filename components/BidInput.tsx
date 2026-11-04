@@ -9,11 +9,13 @@ interface BidInputProps {
   disabledReason?: string;
   onSubmit: (amount: number) => void;
   onPass: () => void;
+  /** The CPU game's shot clock. Off for head-to-head, where turns have no time limit. */
+  timed?: boolean;
 }
 
 const BID_SECONDS = 10;
 
-export default function BidInput({ budget, disabled = false, disabledReason, onSubmit, onPass }: BidInputProps) {
+export default function BidInput({ budget, disabled = false, disabledReason, onSubmit, onPass, timed = true }: BidInputProps) {
   const [amount, setAmount] = useState(0);
   const max = Math.max(0, budget);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -68,9 +70,11 @@ export default function BidInput({ budget, disabled = false, disabledReason, onS
 
   return (
     <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-6">
-      <div className="mb-4 flex justify-center">
-        <CountdownTimer seconds={BID_SECONDS} label="Time to bid" onExpire={() => onSubmitRef.current(amountRef.current)} />
-      </div>
+      {timed && (
+        <div className="mb-4 flex justify-center">
+          <CountdownTimer seconds={BID_SECONDS} label="Time to bid" onExpire={() => onSubmitRef.current(amountRef.current)} />
+        </div>
+      )}
 
       <div className="mb-4 flex items-baseline justify-between">
         <span className="text-sm text-neutral-400">Your bid</span>

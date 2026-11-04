@@ -1,0 +1,240 @@
+import { randomUUID } from "crypto";
+import { NextResponse } from "next/server";
+import { CATEGORIES } from "@/lib/categories";
+import type { BidAction } from "@/lib/draft";
+import { canClaimForfeit, eloChange, ELO_START, makeJoinCode, sideOf, type MatchRow } from "@/lib/pvp";
+import { afterBidPatch, finishWrites, joinPatch, MatchRuleError, placePatch, validateBid, type MatchPatch } from "@/lib/pvpEngine";
+import { getAdminClient } from "@/lib/supabaseAdmin";
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+// Head-to-head moves. Every write to a match happens here, with the service
+// role, after checking who the caller is and that the move is legal. Bids are
+// stored where only their owner can read them, and a round is resolved only
+// once both are in, so neither player's browser ever sees the other's bid
+// early. Writes are version-checked so two near-simultaneous bids can't
+// resolve the same round twice.
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const MAX_OPEN_MATCHES = 20;
+const MAX_RETRIES = 5;
+
+type Body =
+  | { op: "create"; category: string }
+  | { op: "join"; id: string }
+  | { op: "bid"; id: string; passed: boolean; amount?: number }
+  | { op: "place"; id: string; slot: number }
+  | { op: "forfeit"; id: string }
+  | { op: "cancel"; id: string };
+
+class HttpError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
+
+async function authedUser(db: SupabaseClient, request: Request) {
+  const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
+  if (!token) throw new HttpError(401, "Sign in to play head-to-head.");
+  const { data, error } = await db.auth.getUser(token);
+  if (error || !data.user) throw new HttpError(401, "Your session expired. Sign in again.");
+  return data.user;
+}
+
+async function displayName(db: SupabaseClient, userId: string): Promise<string> {
+  const { data } = await db.from("profiles").select("display_name").eq("id", userId).maybeSingle();
+  return (data?.display_name as string | undefined) || "GM";
+}
+
+async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
+  if (typeof id !== "string" || id.length > 64) throw new HttpError(400, "Bad match id.");
+  const { data, error } = await db.from("matches").select("*").eq("id", id).maybeSingle();
+  if (error) throw new HttpError(500, error.message);
+  if (!data) throw new HttpError(404, "Match not found.");
+  const { data: secret } = await db.from("match_secrets").select("seed").eq("match_id", id).maybeSingle();
+  if (!secret) throw new HttpError(500, "Match is missing its seed.");
+  return { ...(data as MatchRow), seed: secret.seed as string };
+}
+
+/** Version-checked write. Returns false if someone else moved first. */
+async function writeMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatch): Promise<boolean> {
+  const { data, error } = await db
+    .from("matches")
+    .update({ ...patch, version: match.version + 1, last_move_at: new Date().toISOString() })
+    .eq("id", match.id)
+    .eq("version", match.version)
+    .select("id");
+  if (error) throw new HttpError(500, error.message);
+  return (data ?? []).length === 1;
+}
+
+async function applyRatings(
+  db: SupabaseClient,
+  match: MatchRow,
+  hostWon: boolean,
+  changes: { host: number; guest: number }
+) {
+  for (const [id, change, won] of [
+    [match.host_id, changes.host, hostWon],
+    [match.guest_id as string, changes.guest, !hostWon],
+  ] as const) {
+    const { data } = await db.from("profiles").select("pvp_rating, pvp_wins, pvp_losses").eq("id", id).maybeSingle();
+    const cur = { pvp_rating: ELO_START, pvp_wins: 0, pvp_losses: 0, ...(data ?? {}) };
+    await db
+      .from("profiles")
+      .update({
+        pvp_rating: cur.pvp_rating + change,
+        pvp_wins: cur.pvp_wins + (won ? 1 : 0),
+        pvp_losses: cur.pvp_losses + (won ? 0 : 1),
+      })
+      .eq("id", id);
+  }
+  await db
+    .from("matches")
+    .update({ host_rating_change: changes.host, guest_rating_change: changes.guest })
+    .eq("id", match.id);
+}
+
+async function ratingsOf(db: SupabaseClient, match: MatchRow) {
+  const { data } = await db.from("profiles").select("id, pvp_rating").in("id", [match.host_id, match.guest_id]);
+  const r = (id: string | null) => (data ?? []).find((p) => p.id === id)?.pvp_rating ?? ELO_START;
+  return { host: r(match.host_id) as number, guest: r(match.guest_id) as number };
+}
+
+// Runs once, by whichever request made the version-checked move that ended
+// the draft — nobody else can win that write, so this can't double-count.
+async function finishMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatch) {
+  if (patch.status !== "done" || !patch.state || !patch.series) return;
+  const ratings = await ratingsOf(db, match);
+  const w = finishWrites(match, patch.state, patch.series, ratings);
+  await applyRatings(db, match, patch.series.winner === "user", { host: w.hostRatingChange, guest: w.guestRatingChange });
+  const { error } = await db.from("games").insert(w.games);
+  if (error) console.warn("[match] couldn't save game rows:", error.message);
+}
+
+async function handle(db: SupabaseClient, userId: string, body: Body): Promise<Record<string, unknown>> {
+  switch (body.op) {
+    case "create": {
+      if (!CATEGORIES.some((c) => c.id === body.category)) throw new HttpError(400, "Unknown game type.");
+      const { count } = await db
+        .from("matches")
+        .select("id", { count: "exact", head: true })
+        .or(`host_id.eq.${userId},guest_id.eq.${userId}`)
+        .in("status", ["waiting", "active"]);
+      if ((count ?? 0) >= MAX_OPEN_MATCHES) throw new HttpError(400, `You have ${MAX_OPEN_MATCHES} open matches. Finish some first.`);
+      const name = await displayName(db, userId);
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const { data, error } = await db
+          .from("matches")
+          .insert({ code: makeJoinCode(), category: body.category, host_id: userId, host_name: name })
+          .select("id, code")
+          .single();
+        if (error?.code === "23505") continue; // join code collision: try another
+        if (error || !data) throw new HttpError(500, error?.message ?? "Couldn't create the match.");
+        const secret = await db.from("match_secrets").insert({ match_id: data.id, seed: randomUUID() });
+        if (secret.error) {
+          await db.from("matches").delete().eq("id", data.id);
+          throw new HttpError(500, secret.error.message);
+        }
+        return { id: data.id, code: data.code };
+      }
+      throw new HttpError(500, "Couldn't create the match. Try again.");
+    }
+
+    case "join": {
+      for (let i = 0; i < MAX_RETRIES; i++) {
+        const match = await loadMatch(db, body.id);
+        if (match.guest_id === userId) return { id: match.id };
+        const patch = joinPatch(match, userId, await displayName(db, userId));
+        if (await writeMatch(db, match, patch)) return { id: match.id };
+      }
+      throw new HttpError(409, "Someone else just joined this match.");
+    }
+
+    case "bid": {
+      const action: BidAction = body.passed ? { passed: true } : { passed: false, amount: Number(body.amount) };
+      const match = await loadMatch(db, body.id);
+      validateBid(match, userId, action);
+      const turn = match.turn;
+      const ins = await db.from("match_bids").insert({
+        match_id: match.id,
+        turn,
+        user_id: userId,
+        passed: action.passed,
+        amount: action.passed ? 0 : action.amount,
+      });
+      if (ins.error?.code === "23505") throw new HttpError(409, "You've already bid this round.");
+      if (ins.error) throw new HttpError(500, ins.error.message);
+
+      for (let i = 0; i < MAX_RETRIES; i++) {
+        const current = await loadMatch(db, body.id);
+        if (current.turn !== turn || current.status !== "active") return { ok: true }; // already resolved
+        const { data: bids } = await db.from("match_bids").select("user_id, passed, amount").eq("match_id", current.id).eq("turn", turn);
+        const toAction = (id: string | null): BidAction | null => {
+          const b = (bids ?? []).find((x) => x.user_id === id);
+          return b ? (b.passed ? { passed: true } : { passed: false, amount: b.amount as number }) : null;
+        };
+        const patch = afterBidPatch(current, toAction(current.host_id), toAction(current.guest_id));
+        if (await writeMatch(db, current, patch)) {
+          await finishMatch(db, current, patch);
+          return { ok: true };
+        }
+      }
+      // The bid is stored either way; the other player's request resolves it.
+      return { ok: true };
+    }
+
+    case "place": {
+      for (let i = 0; i < MAX_RETRIES; i++) {
+        const match = await loadMatch(db, body.id);
+        const patch = placePatch(match, userId, Number(body.slot));
+        if (await writeMatch(db, match, patch)) {
+          await finishMatch(db, match, patch);
+          return { ok: true };
+        }
+      }
+      throw new HttpError(409, "The match changed. Refresh and try again.");
+    }
+
+    case "forfeit": {
+      const match = await loadMatch(db, body.id);
+      if (!canClaimForfeit(match, userId)) throw new HttpError(400, "You can claim a win only after 72 hours with no move from your opponent.");
+      const claimerIsHost = sideOf(match, userId) === "user";
+      if (!(await writeMatch(db, match, { status: "forfeit", winner_id: userId }))) {
+        throw new HttpError(409, "The match changed. Refresh and try again.");
+      }
+      const ratings = await ratingsOf(db, match);
+      const host = eloChange(ratings.host, ratings.guest, claimerIsHost ? 1 : 0);
+      await applyRatings(db, match, claimerIsHost, { host, guest: -host });
+      return { ok: true };
+    }
+
+    case "cancel": {
+      const match = await loadMatch(db, body.id);
+      if (match.host_id !== userId || match.status !== "waiting") throw new HttpError(400, "Only an unjoined match can be cancelled, by its host.");
+      if (!(await writeMatch(db, match, { status: "cancelled" }))) throw new HttpError(409, "Someone just joined.");
+      return { ok: true };
+    }
+
+    default:
+      throw new HttpError(400, "Unknown action.");
+  }
+}
+
+export async function POST(request: Request) {
+  const db = getAdminClient();
+  if (!db) return NextResponse.json({ error: "Head-to-head isn't set up on this server yet." }, { status: 503 });
+  try {
+    const user = await authedUser(db, request);
+    const body = (await request.json().catch(() => null)) as Body | null;
+    if (!body || typeof body !== "object" || typeof (body as { op?: unknown }).op !== "string") {
+      throw new HttpError(400, "Bad request.");
+    }
+    return NextResponse.json(await handle(db, user.id, body));
+  } catch (err) {
+    if (err instanceof HttpError) return NextResponse.json({ error: err.message }, { status: err.status });
+    if (err instanceof MatchRuleError) return NextResponse.json({ error: err.message }, { status: 400 });
+    console.error("[match] unexpected error:", err);
+    return NextResponse.json({ error: "Something went wrong. Try again." }, { status: 500 });
+  }
+}

@@ -5,27 +5,29 @@ import type { HistoryEntry } from "@/lib/draft";
 
 interface DraftHistoryProps {
   history: HistoryEntry[];
+  /** Who the other side is; "CPU" unless this is a head-to-head match. */
+  opponent?: string;
 }
 
-function describe(entry: HistoryEntry): string {
+function describe(entry: HistoryEntry, opp: string): string {
   if (entry.autoAwarded) {
-    const fullSide = entry.winner === "user" ? "CPU's" : "Your";
-    const receiver = entry.winner === "user" ? "You receive" : "CPU receives";
+    const fullSide = entry.winner === "user" ? `${opp}'s` : "Your";
+    const receiver = entry.winner === "user" ? "You receive" : `${opp} receives`;
     return `Round ${entry.round}: ${entry.player.name} — ${fullSide} roster is full → ${receiver} them for free`;
   }
 
   const userPart = entry.userPassed ? "You passed" : `You bid $${entry.userBid}`;
-  const cpuPart = entry.cpuPassed ? "CPU passed" : `CPU bid $${entry.cpuBid}`;
+  const cpuPart = entry.cpuPassed ? `${opp} passed` : `${opp} bid $${entry.cpuBid}`;
 
   let outcome: string;
   if (entry.coinFlip && entry.winner) {
-    outcome = entry.winner === "user" ? "TIE → COIN FLIP → YOU WIN" : "TIE → COIN FLIP → CPU WINS";
+    outcome = entry.winner === "user" ? "TIE → COIN FLIP → YOU WIN" : `TIE → COIN FLIP → ${opp.toUpperCase()} WINS`;
   } else if (entry.tie) {
     outcome = "TIE (back to queue)";
   } else if (entry.winner === "user") {
     outcome = "YOU WIN";
   } else if (entry.winner === "cpu") {
-    outcome = "CPU WINS";
+    outcome = `${opp.toUpperCase()} WINS`;
   } else {
     outcome = "—";
   }
@@ -33,7 +35,7 @@ function describe(entry: HistoryEntry): string {
   return `Round ${entry.round}: ${entry.player.name} — ${userPart}, ${cpuPart} → ${outcome}`;
 }
 
-export default function DraftHistory({ history }: DraftHistoryProps) {
+export default function DraftHistory({ history, opponent = "CPU" }: DraftHistoryProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -50,7 +52,7 @@ export default function DraftHistory({ history }: DraftHistoryProps) {
         <ul className="flex flex-col gap-1.5 border-t border-neutral-800 px-5 py-4">
           {history.map((entry, i) => (
             <li key={i} className="font-mono text-xs leading-relaxed text-neutral-300 sm:text-sm">
-              {describe(entry)}
+              {describe(entry, opponent)}
             </li>
           ))}
         </ul>

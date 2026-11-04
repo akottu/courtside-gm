@@ -6,9 +6,11 @@ interface SeriesResultProps {
   series: SeriesResultType;
   narrative?: string;
   recapSource?: RecapSource;
+  /** Who the other side is; "CPU" unless this is a head-to-head match. */
+  opponent?: string;
 }
 
-export default function SeriesResult({ series, narrative, recapSource }: SeriesResultProps) {
+export default function SeriesResult({ series, narrative, recapSource, opponent = "CPU" }: SeriesResultProps) {
   const userWonSeries = series.winner === "user";
 
   return (
@@ -24,7 +26,7 @@ export default function SeriesResult({ series, narrative, recapSource }: SeriesR
           >
             <span className="text-sm font-medium text-neutral-400">Game {g.game}</span>
             <span className="font-mono text-sm text-white">
-              Your Squad <strong className="text-base">{g.userScore}</strong> — CPU Squad{" "}
+              Your Squad <strong className="text-base">{g.userScore}</strong> — {opponent === "CPU" ? "CPU Squad" : opponent}{" "}
               <strong className="text-base">{g.cpuScore}</strong>
             </span>
             <span className={`text-lg font-bold ${g.userWin ? "text-emerald-400" : "text-red-500"}`}>
