@@ -2,6 +2,7 @@ import { drawDraftPool } from "./categories";
 import { getCpuBid } from "./cpu";
 import { penaltyForSlot } from "./positionPenalty";
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
+import { random } from "./rng";
 
 export type DraftPhase = "bidding" | "revealing" | "placing" | "auto-awarding" | "done";
 
@@ -87,7 +88,7 @@ function pickBestSlot(positions: string[], candidates: number[]): number {
     if (penalty < bestPenalty) bestPenalty = penalty;
   }
   const tied = candidates.filter((idx) => penaltyForSlot(positions, idx) === bestPenalty);
-  return tied[Math.floor(Math.random() * tied.length)];
+  return tied[Math.floor(random(`slot:${positions.join("/")}`) * tied.length)];
 }
 
 // Picks the open slot that costs this player the least position penalty,
@@ -166,7 +167,7 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
     tieCounts = { ...tieCounts, [player.id]: timesTied };
     if (timesTied >= 2) {
       coinFlip = true;
-      winner = Math.random() < 0.5 ? "user" : "cpu";
+      winner = random(`flip:${player.id}`) < 0.5 ? "user" : "cpu";
     }
   } else if (userPassed) {
     // Only the CPU is bidding, so it wins at whatever it bid (no auction
@@ -184,7 +185,7 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
     tieCounts = { ...tieCounts, [player.id]: timesTied };
     if (timesTied >= 2) {
       coinFlip = true;
-      winner = Math.random() < 0.5 ? "user" : "cpu";
+      winner = random(`flip:${player.id}`) < 0.5 ? "user" : "cpu";
       amountPaid = winner === "user" ? userBid : cpuBid;
     }
   } else if (userBid > cpuBid) {

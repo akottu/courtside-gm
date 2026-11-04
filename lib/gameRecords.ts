@@ -66,6 +66,11 @@ export interface GameRecord {
   // Which recap is stored above: the AI-written one, or the local template.
   // Null on rows written before this column existed.
   recap_source: RecapSource | null;
+  /**
+   * The weekly challenge this run was played in ("2026-W45"), or null for a
+   * normal game. Every try is kept; each player's best try is what ranks.
+   */
+  challenge_week?: string | null;
   played_at: string;
 }
 
@@ -134,9 +139,13 @@ export function buildGameRecord(params: {
   series: SeriesResult;
   recapText: string;
   recapSource: RecapSource;
+  challengeWeek?: string | null;
 }): NewGameRecord {
-  const { userId, category, userRoster, cpuRoster, history, series, recapText, recapSource } = params;
+  const { userId, category, userRoster, cpuRoster, history, series, recapText, recapSource, challengeWeek } = params;
   return {
+    // Left off entirely for normal games, so they save even on a database
+    // that hasn't added the challenge column yet.
+    ...(challengeWeek ? { challenge_week: challengeWeek } : {}),
     user_id: userId,
     category,
     user_roster: serializeRoster(userRoster),
@@ -154,10 +163,9 @@ export function buildGameRecord(params: {
   };
 }
 
-export async function saveGameRecord(
-  client: SupabaseClient,
-  record: NewGameRecord
-): Promise<{ ok: true } | { ok: false; error: string }> {
+export type SaveResult = { ok: true } | { ok: false; error: string };
+
+export async function saveGameRecord(client: SupabaseClient, record: NewGameRecord): Promise<SaveResult> {
   const { error } = await client.from("games").insert(record);
   if (error) return { ok: false, error: error.message };
   return { ok: true };
@@ -216,6 +224,41 @@ export async function fetchLeaderboard(
     losses: Number(row.losses),
     win_pct: Number(row.win_pct),
     avg_team_rating: Number(row.avg_team_rating),
+  }));
+  return { ok: true, rows };
+}
+
+export interface ChallengeStandingRow {
+  user_id: string;
+  display_name: string;
+  avatar_url: string | null;
+  series_result: string;
+  user_won: boolean;
+  margin: number;
+  team_rating: number;
+  attempts: number;
+  /** Which try produced the best run: the tiebreaker after team rating. */
+  tries_to_best: number;
+  played_at: string;
+}
+
+export const CHALLENGE_STANDINGS_SIZE = 50;
+
+export async function fetchChallengeStandings(
+  client: SupabaseClient,
+  week: string
+): Promise<{ ok: true; rows: ChallengeStandingRow[] } | { ok: false; error: string }> {
+  const { data, error } = await client.rpc("get_challenge_leaderboard", {
+    p_week: week,
+    p_limit: CHALLENGE_STANDINGS_SIZE,
+  });
+  if (error) return { ok: false, error: error.message };
+  const rows = ((data ?? []) as ChallengeStandingRow[]).map((row) => ({
+    ...row,
+    margin: Number(row.margin),
+    team_rating: Number(row.team_rating),
+    attempts: Number(row.attempts),
+    tries_to_best: Number(row.tries_to_best),
   }));
   return { ok: true, rows };
 }

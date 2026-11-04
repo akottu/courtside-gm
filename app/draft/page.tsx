@@ -13,6 +13,8 @@ import RosterSlot from "@/components/RosterSlot";
 import BidInput from "@/components/BidInput";
 import CountdownTimer from "@/components/CountdownTimer";
 import CoinFlipAnimation from "@/components/CoinFlipAnimation";
+import { useAuth } from "@/lib/AuthContext";
+import { currentChallenge } from "@/lib/challenge";
 
 // Multiple zero-penalty slots to choose from: 5s, per spec. No zero-penalty
 // slot at all: a longer 7s, since the user also has to weigh the penalties.
@@ -34,7 +36,13 @@ export default function DraftPage() {
 function DraftPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const categoryParam = searchParams.get("category");
+  const challengeParam = searchParams.get("challenge");
+  // A challenge link must be for the week that's open right now, and needs a
+  // signed-in player so the run can go on the standings.
+  const challenge = challengeParam ? currentChallenge() : null;
+  const challengeValid = !challengeParam || challenge?.week === challengeParam;
+  const categoryParam = challenge ? challenge.category : searchParams.get("category");
+  const { loading: authLoading, user } = useAuth();
   const { draft, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft } = useGame();
   const simulatedRef = useRef(false);
   const initializedRef = useRef(false);
@@ -45,13 +53,20 @@ function DraftPageInner() {
   // set by whatever page linked here, since navigation can outrace it.
   useEffect(() => {
     if (initializedRef.current) return;
-    if (!validCategory) {
+    if (!validCategory || !challengeValid) {
       router.replace("/");
       return;
     }
+    if (challenge) {
+      if (authLoading) return;
+      if (!user) {
+        router.replace("/");
+        return;
+      }
+    }
     initializedRef.current = true;
-    startDraft(validCategory.id);
-  }, [validCategory, router, startDraft]);
+    startDraft(validCategory.id, challenge?.week ?? null);
+  }, [validCategory, challengeValid, challenge, authLoading, user, router, startDraft]);
 
   useEffect(() => {
     if (draft?.phase === "revealing") {
@@ -131,7 +146,7 @@ function DraftPageInner() {
         cpuBudget={draft.cpuBudget}
         userSlotsOpen={openSlots(draft.userRoster)}
         cpuSlotsOpen={openSlots(draft.cpuRoster)}
-        categoryName={categoryName}
+        categoryName={challenge ? `Weekly Challenge · ${categoryName}` : categoryName}
       />
 
       <div className="flex flex-1 flex-col gap-6 px-4 py-6">

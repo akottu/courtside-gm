@@ -1,0 +1,134 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import ChallengeStandings from "@/components/ChallengeStandings";
+import { useAuth } from "@/lib/AuthContext";
+import { currentChallenge, timeLeft } from "@/lib/challenge";
+import { fetchChallengeStandings, type ChallengeStandingRow } from "@/lib/gameRecords";
+import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+
+// Standings are live: everyone can see where they stand and keep trying.
+const REFRESH_MS = 20_000;
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+type Tab = "this" | "last";
+
+/**
+ * The weekly challenge card on the home page: this week's game type, time
+ * left, a play button (sign-in required), and live standings. "Last week"
+ * shows the final standings of the week that just closed.
+ */
+export default function WeeklyChallenge() {
+  const { enabled, loading, user, signInWithGoogle } = useAuth();
+  const [tab, setTab] = useState<Tab>("this");
+  const [rows, setRows] = useState<ChallengeStandingRow[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [now, setNow] = useState(() => new Date());
+
+  const thisWeek = useMemo(() => currentChallenge(now), [now]);
+  const lastWeek = useMemo(() => currentChallenge(new Date(now.getTime() - WEEK_MS)), [now]);
+  const shownWeek = tab === "this" ? thisWeek : lastWeek;
+
+  // Ticks the countdown, and rolls the card over to the new week on Monday.
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+
+  useEffect(() => {
+    if (!supabase) return;
+    const client = supabase;
+    let active = true;
+    setRows(null);
+    const load = () =>
+      void fetchChallengeStandings(client, shownWeek.week).then((result) => {
+        if (!active) return;
+        if (result.ok) {
+          setRows(result.rows);
+          setFailed(false);
+        } else setFailed(true);
+      });
+    load();
+    // A closed week can't change, so only this week's standings poll.
+    const t = tab === "this" ? setInterval(load, REFRESH_MS) : null;
+    return () => {
+      active = false;
+      if (t) clearInterval(t);
+    };
+  }, [shownWeek.week, tab, user]);
+
+  if (!enabled || !isSupabaseConfigured) return null;
+
+  const myRank = user && rows ? rows.findIndex((r) => r.user_id === user.id) + 1 : 0;
+  const mine = myRank > 0 && rows ? rows[myRank - 1] : null;
+
+  return (
+    <section className="w-full rounded-2xl border border-amber-500/40 bg-gradient-to-b from-amber-500/10 to-transparent p-5 text-left">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h2 className="text-sm font-bold uppercase tracking-widest text-amber-400">Weekly Challenge</h2>
+          <p className="mt-1 text-xl font-extrabold text-white">{thisWeek.categoryName}</p>
+          <p className="text-xs text-neutral-500">
+            Same draft for everyone &middot; best try counts &middot; {timeLeft(thisWeek.endsAt, now)}
+          </p>
+        </div>
+        {loading ? null : user ? (
+          <Link
+            href={`/draft?challenge=${thisWeek.week}`}
+            className="shrink-0 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
+          >
+            {mine ? "Try again" : "Play"}
+          </Link>
+        ) : (
+          <button
+            onClick={() => void signInWithGoogle()}
+            className="shrink-0 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
+          >
+            Sign in to play
+          </button>
+        )}
+      </div>
+
+      {mine && tab === "this" && (
+        <p className="mt-3 text-sm text-neutral-300">
+          You&rsquo;re <span className="font-bold text-amber-400">#{myRank}</span> of {rows?.length} &middot; best{" "}
+          {mine.user_won ? "win" : "loss"} {mine.series_result}, team {mine.team_rating.toFixed(1)}
+        </p>
+      )}
+
+      <div className="mt-4 mb-2 flex gap-1 text-xs font-semibold">
+        {(["this", "last"] as const).map((t) => (
+          <button
+            key={t}
+            onClick={() => setTab(t)}
+            className={`rounded-full px-3 py-1 transition ${
+              tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
+            }`}
+          >
+            {t === "this" ? "This week" : `Last week · ${lastWeek.categoryName}`}
+          </button>
+        ))}
+      </div>
+      <p className="mb-2 text-[11px] text-neutral-600">
+        {tab === "this" ? "Live standings" : "Final standings"} &middot; ranked by series result, then team rating, then fewest tries
+      </p>
+
+      {failed ? (
+        <p className="text-xs text-neutral-600">Standings are unavailable right now.</p>
+      ) : rows === null ? (
+        <div className="flex flex-col gap-2">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="h-11 animate-pulse rounded-xl bg-neutral-900/70" />
+          ))}
+        </div>
+      ) : rows.length === 0 ? (
+        <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500">
+          {tab === "this" ? "No entries yet. Be the first on the board." : "Nobody played last week's challenge."}
+        </p>
+      ) : (
+        <ChallengeStandings rows={rows} meId={user?.id ?? null} />
+      )}
+    </section>
+  );
+}

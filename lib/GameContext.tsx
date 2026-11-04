@@ -5,13 +5,17 @@ import playersData from "@/data/players.json";
 import type { CategoryId, Player } from "./types";
 import { advanceAfterReveal, awardNextFreePlayer, createDraft, placeUserPick, submitUserAction, type DraftState } from "./draft";
 import { simulateSeries, type SeriesResult } from "./simulation";
+import { setSeed } from "./rng";
+import { challengeSeed } from "./challenge";
 
 interface GameContextValue {
   players: Player[];
   category: CategoryId | null;
   draft: DraftState | null;
   series: SeriesResult | null;
-  startDraft: (category: CategoryId) => void;
+  /** The weekly challenge this game belongs to, or null for a normal game. */
+  challengeWeek: string | null;
+  startDraft: (category: CategoryId, challengeWeek?: string | null) => void;
   submitUserBid: (amount: number) => void;
   submitUserPass: () => void;
   advanceReveal: () => void;
@@ -29,8 +33,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [category, setCategory] = useState<CategoryId | null>(null);
   const [draft, setDraft] = useState<DraftState | null>(null);
   const [series, setSeries] = useState<SeriesResult | null>(null);
+  const [challengeWeek, setChallengeWeek] = useState<string | null>(null);
 
-  const startDraft = useCallback((cat: CategoryId) => {
+  const startDraft = useCallback((cat: CategoryId, week: string | null = null) => {
+    // Seed before anything draws: the pool is drawn inside createDraft.
+    setSeed(week ? challengeSeed(week) : null);
+    setChallengeWeek(week);
     setCategory(cat);
     setSeries(null);
     setDraft(createDraft(cat, PLAYERS));
@@ -65,6 +73,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const resetGame = useCallback(() => {
+    setSeed(null);
+    setChallengeWeek(null);
     setCategory(null);
     setDraft(null);
     setSeries(null);
@@ -77,6 +87,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
         category,
         draft,
         series,
+        challengeWeek,
         startDraft,
         submitUserBid,
         submitUserPass,

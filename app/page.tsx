@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Leaderboard from "@/components/Leaderboard";
 import SiteHeader from "@/components/SiteHeader";
+import WeeklyChallenge from "@/components/WeeklyChallenge";
 import { CATEGORIES } from "@/lib/categories";
 
 function ComingSoonCard({ title, description }: { title: string; description: string }) {
@@ -31,6 +32,8 @@ export default function LandingPage() {
           </h1>
           <p className="mt-3 text-lg text-neutral-400">Draft your squad. Outsmart the market.</p>
         </div>
+
+        <WeeklyChallenge />
 
         <section className="w-full">
           <h2 className="mb-1 text-sm font-bold uppercase tracking-widest text-amber-400">Play vs CPU</h2>

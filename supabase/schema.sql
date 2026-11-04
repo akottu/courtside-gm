@@ -38,6 +38,10 @@ create table if not exists public.games (
   -- reserved for head-to-head modes so they never mix into CPU records.
   mode text not null default 'cpu',
 
+  -- The weekly challenge this run was played in, e.g. '2026-W45', or null
+  -- for a normal game. Every try is kept; standings use each player's best.
+  challenge_week text,
+
   -- Both rosters: a 5-element array, index 0 = PG ... index 4 = C, of
   -- { player_id, name, rating, position_assigned, bid_amount, effective_rating,
   --   team, number }. team/number drive the player silhouettes when a saved
@@ -83,6 +87,7 @@ create table if not exists public.games (
 alter table public.games add column if not exists recap_text text;
 alter table public.games add column if not exists recap_source text;
 alter table public.games add column if not exists mode text not null default 'cpu';
+alter table public.games add column if not exists challenge_week text;
 do $$
 begin
   alter table public.games
@@ -106,6 +111,10 @@ create index if not exists games_user_played_at_idx
   on public.games (user_id, played_at desc);
 
 -- Per-category record on the profile page.
+create index if not exists games_challenge_week_idx
+  on public.games (challenge_week, user_id)
+  where challenge_week is not null;
+
 create index if not exists games_mode_user_idx
   on public.games (mode, user_id);
 
@@ -236,6 +245,74 @@ $$;
 
 revoke all on function public.get_leaderboard(integer, integer) from public;
 grant execute on function public.get_leaderboard(integer, integer) to anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Weekly challenge standings — each player's best try that week
+-- ---------------------------------------------------------------------------
+-- Ranked by series margin (a 4-0 sweep is +4, a 3-4 loss is -1), then by team
+-- rating, then by how few tries it took to reach that best run, then by who
+-- got there first. The draft is identical for everyone, so equal lineups tie
+-- exactly; solving it in fewer tries is what separates them. SECURITY DEFINER like get_leaderboard,
+-- because RLS only lets a user read their own games.
+
+create or replace function public.get_challenge_leaderboard(
+  p_week text,
+  p_limit integer default 50
+)
+returns table (
+  user_id uuid,
+  display_name text,
+  avatar_url text,
+  series_result text,
+  user_won boolean,
+  margin integer,
+  team_rating numeric,
+  attempts bigint,
+  tries_to_best bigint,
+  played_at timestamptz
+)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  with runs as (
+    select
+      g.user_id,
+      g.series_result,
+      g.user_won,
+      (split_part(g.series_result, '-', 1)::integer - split_part(g.series_result, '-', 2)::integer)
+        * case when g.user_won then 1 else -1 end as margin,
+      g.user_avg_rating as team_rating,
+      g.played_at
+    from public.games g
+    where g.challenge_week = p_week
+  ),
+  best as (
+    select distinct on (r.user_id) r.*
+    from runs r
+    order by r.user_id, r.margin desc, r.team_rating desc, r.played_at asc
+  ),
+  counts as (
+    select
+      b.user_id,
+      count(*) as attempts,
+      count(*) filter (where r.played_at <= b.played_at) as tries_to_best
+    from best b
+      join runs r on r.user_id = b.user_id
+    group by b.user_id
+  )
+  select b.user_id, p.display_name, p.avatar_url, b.series_result, b.user_won,
+         b.margin, b.team_rating, c.attempts, c.tries_to_best, b.played_at
+  from best b
+    join counts c on c.user_id = b.user_id
+    join public.profiles p on p.id = b.user_id
+  order by b.margin desc, b.team_rating desc, c.tries_to_best asc, b.played_at asc
+  limit least(greatest(coalesce(p_limit, 50), 1), 200);
+$$;
+
+revoke all on function public.get_challenge_leaderboard(text, integer) from public;
+grant execute on function public.get_challenge_leaderboard(text, integer) to anon, authenticated;
 
 -- Refresh the API's schema cache so new columns are visible immediately.
 notify pgrst, 'reload schema';

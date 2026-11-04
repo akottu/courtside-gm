@@ -12,7 +12,7 @@ import GameSaveIndicator from "@/components/GameSaveIndicator";
 
 export default function ResultsPage() {
   const router = useRouter();
-  const { draft, series, resetGame } = useGame();
+  const { draft, series, challengeWeek, resetGame } = useGame();
 
   useEffect(() => {
     if (!draft || !series) router.replace("/");
@@ -32,7 +32,7 @@ export default function ResultsPage() {
 
   function handlePlayAgain() {
     resetGame();
-    router.push(`/draft?category=${category}`);
+    router.push(challengeWeek ? `/draft?challenge=${challengeWeek}` : `/draft?category=${category}`);
   }
 
   function handleHome() {
@@ -109,6 +109,7 @@ export default function ResultsPage() {
         recapText={recap.text}
         recapSource={recap.source}
         recapSettled={recap.settled}
+        challengeWeek={challengeWeek}
       />
 
       <div className="mx-auto flex w-full max-w-xs gap-3">
@@ -122,7 +123,7 @@ export default function ResultsPage() {
           onClick={handlePlayAgain}
           className="w-2/3 rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
         >
-          Play Again
+          {challengeWeek ? "Try Again" : "Play Again"}
         </button>
       </div>
     </main>

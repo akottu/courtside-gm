@@ -1,4 +1,5 @@
 import type { Category, CategoryId, Player } from "./types";
+import { random } from "./rng";
 
 export const CATEGORIES: Category[] = [
   {
@@ -37,10 +38,10 @@ export function getCategoryPool(categoryId: CategoryId, players: Player[]): Play
   return players.filter((p) => p.categories.includes(categoryId));
 }
 
-export function shuffle<T>(arr: T[]): T[] {
+export function shuffle<T>(arr: T[], stream = "pool"): T[] {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(random(stream) * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
@@ -51,15 +52,15 @@ export function shuffle<T>(arr: T[]): T[] {
 function balancedPositionTargets(): Record<string, number> {
   const targets: Record<string, number> = Object.fromEntries(POSITIONS.map((p) => [p, 2]));
   // A couple of random +1/-1 shifts so the split isn't identical every game.
-  const shifts = Math.floor(Math.random() * 3); // 0-2 shifts
+  const shifts = Math.floor(random("pool") * 3); // 0-2 shifts
   for (let i = 0; i < shifts; i++) {
     const donors = POSITIONS.filter((p) => targets[p] > 0);
     const receivers = POSITIONS.filter((p) => targets[p] < MAX_PER_POSITION);
     if (donors.length === 0 || receivers.length === 0) break;
-    const donor = donors[Math.floor(Math.random() * donors.length)];
+    const donor = donors[Math.floor(random("pool") * donors.length)];
     const receiverPool = receivers.filter((p) => p !== donor);
     if (receiverPool.length === 0) continue;
-    const receiver = receiverPool[Math.floor(Math.random() * receiverPool.length)];
+    const receiver = receiverPool[Math.floor(random("pool") * receiverPool.length)];
     targets[donor] -= 1;
     targets[receiver] += 1;
   }

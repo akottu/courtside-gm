@@ -1,0 +1,67 @@
+"use client";
+
+import Avatar from "@/components/Avatar";
+import type { ChallengeStandingRow } from "@/lib/gameRecords";
+
+function formatResult(row: ChallengeStandingRow): string {
+  // series_result is winner-first; show it from this player's side.
+  const [hi, lo] = row.series_result.split("-");
+  return row.user_won ? `W ${hi}-${lo}` : `L ${lo}-${hi}`;
+}
+
+interface ChallengeStandingsProps {
+  rows: ChallengeStandingRow[];
+  meId: string | null;
+  /** Show at most this many rows, plus the viewer's own row if it falls below. */
+  limit?: number;
+}
+
+export default function ChallengeStandings({ rows, meId, limit = 10 }: ChallengeStandingsProps) {
+  const myIndex = meId ? rows.findIndex((r) => r.user_id === meId) : -1;
+  const shown = rows.slice(0, limit);
+  const showMeBelow = myIndex >= limit;
+
+  const renderRow = (row: ChallengeStandingRow, rank: number) => {
+    const isMe = row.user_id === meId;
+    return (
+      <li
+        key={row.user_id}
+        className={`flex items-center gap-3 rounded-xl border px-3 py-2 ${
+          isMe ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+        }`}
+      >
+        <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
+        <Avatar name={row.display_name} url={row.avatar_url} size={26} />
+        <span className="min-w-0 flex-1 truncate text-left text-sm font-semibold text-white">
+          {row.display_name}
+          {isMe && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}
+        </span>
+        <span className="hidden shrink-0 text-[11px] text-neutral-600 sm:inline">
+          best on try {row.tries_to_best}
+        </span>
+        <span
+          className={`w-14 shrink-0 text-right font-mono text-xs font-bold ${
+            row.user_won ? "text-emerald-400" : "text-red-400"
+          }`}
+        >
+          {formatResult(row)}
+        </span>
+        <span className="w-12 shrink-0 text-right font-mono text-sm font-bold text-amber-400">
+          {row.team_rating.toFixed(1)}
+        </span>
+      </li>
+    );
+  };
+
+  return (
+    <ol className="flex flex-col gap-1.5">
+      {shown.map((row, i) => renderRow(row, i + 1))}
+      {showMeBelow && (
+        <>
+          <li className="text-center text-xs text-neutral-700">&middot; &middot; &middot;</li>
+          {renderRow(rows[myIndex], myIndex + 1)}
+        </>
+      )}
+    </ol>
+  );
+}

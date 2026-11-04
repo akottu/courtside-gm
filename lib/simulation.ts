@@ -1,5 +1,6 @@
 import { effectiveRating } from "./positionPenalty";
 import type { Roster } from "./types";
+import { random } from "./rng";
 
 export interface GameResult {
   game: number;
@@ -35,19 +36,19 @@ function projectedScore(strength: number): number {
   return SCORE_BASE + strength * SCORE_STRENGTH_FACTOR;
 }
 
-function randomSpread(): number {
+function randomSpread(game: number): number {
   // -11 to +11. Tight enough that a 5-point rating edge wins the series
   // ~70-80% of the time, loose enough that upsets still happen.
-  return Math.random() * 22 - 11;
+  return random(`sim:${game}`) * 22 - 11;
 }
 
 export function simulateGame(userStrength: number, cpuStrength: number, game: number): GameResult {
   const userHomeCourt = USER_HOME_GAMES.has(game);
-  let userScore = Math.round(projectedScore(userStrength) + randomSpread() + (userHomeCourt ? HOME_COURT_BONUS : 0));
-  let cpuScore = Math.round(projectedScore(cpuStrength) + randomSpread() + (!userHomeCourt ? HOME_COURT_BONUS : 0));
+  let userScore = Math.round(projectedScore(userStrength) + randomSpread(game) + (userHomeCourt ? HOME_COURT_BONUS : 0));
+  let cpuScore = Math.round(projectedScore(cpuStrength) + randomSpread(game) + (!userHomeCourt ? HOME_COURT_BONUS : 0));
   if (userScore === cpuScore) {
     // No ties in basketball — coin flip breaks it.
-    if (Math.random() < 0.5) userScore++;
+    if (random(`sim:${game}`) < 0.5) userScore++;
     else cpuScore++;
   }
   return {

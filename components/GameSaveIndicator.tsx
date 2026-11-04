@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
-import { buildGameRecord, saveGameRecord } from "@/lib/gameRecords";
+import { buildGameRecord, fetchChallengeStandings, saveGameRecord, type ChallengeStandingRow } from "@/lib/gameRecords";
 import { supabase } from "@/lib/supabase";
 import type { HistoryEntry } from "@/lib/draft";
 import type { SeriesResult } from "@/lib/simulation";
@@ -20,6 +20,8 @@ interface GameSaveIndicatorProps {
   recapSource: RecapSource;
   /** Saving holds until the recap is final, so we store what's on screen. */
   recapSettled: boolean;
+  /** Set for a weekly challenge run, which also shows the player's standing. */
+  challengeWeek?: string | null;
 }
 
 type SaveStatus = "idle" | "saving" | "saved" | "error";
@@ -33,6 +35,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
   const { enabled, loading, user, signInWithGoogle } = useAuth();
   const [status, setStatus] = useState<SaveStatus>("idle");
   const [message, setMessage] = useState<string | null>(null);
+  const [standing, setStanding] = useState<{ rank: number; of: number; row: ChallengeStandingRow } | null>(null);
 
   // The payload is stable for the life of this screen but isn't referentially
   // stable across renders, so it's read through a ref to keep it out of the
@@ -56,10 +59,18 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         series: payload.series,
         recapText: payload.recapText,
         recapSource: payload.recapSource,
+        challengeWeek: payload.challengeWeek ?? null,
       })
     );
     if (result.ok) {
       setStatus("saved");
+      if (payload.challengeWeek) {
+        const standings = await fetchChallengeStandings(supabase, payload.challengeWeek);
+        if (standings.ok) {
+          const rank = standings.rows.findIndex((r) => r.user_id === userId) + 1;
+          if (rank > 0) setStanding({ rank, of: standings.rows.length, row: standings.rows[rank - 1] });
+        }
+      }
     } else {
       setStatus("error");
       setMessage(result.error);
@@ -120,6 +131,31 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         >
           Retry
         </button>
+      </div>
+    );
+  }
+
+  if (props.challengeWeek) {
+    return (
+      <div className="mx-auto flex w-full max-w-md flex-col items-center gap-1 rounded-2xl border border-amber-500/40 bg-amber-500/5 px-5 py-4 text-center">
+        <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Weekly Challenge</p>
+        {standing ? (
+          <>
+            <p className="text-2xl font-extrabold text-white">
+              #{standing.rank} <span className="text-base font-semibold text-neutral-500">of {standing.of}</span>
+            </p>
+            <p className="text-xs text-neutral-400">
+              Your best: {standing.row.user_won ? "win" : "loss"} {standing.row.series_result}, team{" "}
+              {standing.row.team_rating.toFixed(1)} on try {standing.row.tries_to_best} &middot;{" "}
+              {standing.row.attempts} {standing.row.attempts === 1 ? "try" : "tries"} total
+            </p>
+          </>
+        ) : (
+          <p className="text-sm text-emerald-400">&#10003; Run saved</p>
+        )}
+        <Link href="/" className="mt-1 text-xs font-semibold text-neutral-400 underline-offset-2 hover:text-amber-400 hover:underline">
+          See standings
+        </Link>
       </div>
     );
   }
