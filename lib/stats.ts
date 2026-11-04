@@ -3,6 +3,8 @@ import type { GameRecord } from "./gameRecords";
 import type { CategoryId } from "./types";
 
 export interface CategoryRecord {
+  /** Highest average team rating drafted in this game type. */
+  bestRating: number;
   category: CategoryId;
   name: string;
   games: number;
@@ -61,8 +63,10 @@ export function computeProfileStats(games: GameRecord[]): ProfileStats {
       wins: 0,
       losses: 0,
       winPct: 0,
+      bestRating: 0,
     };
     existing.games += 1;
+    existing.bestRating = Math.max(existing.bestRating, Number(game.user_avg_rating));
     if (game.user_won) existing.wins += 1;
     else existing.losses += 1;
     byCategoryMap.set(game.category, existing);

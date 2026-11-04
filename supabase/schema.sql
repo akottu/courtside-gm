@@ -34,6 +34,10 @@ create table if not exists public.games (
   -- than an enum so adding a category needs no migration.
   category text not null,
 
+  -- How the series was played: 'cpu' today. 'pvp_async' and 'pvp_live' are
+  -- reserved for head-to-head modes so they never mix into CPU records.
+  mode text not null default 'cpu',
+
   -- Both rosters: a 5-element array, index 0 = PG ... index 4 = C, of
   -- { player_id, name, rating, position_assigned, bid_amount, effective_rating,
   --   team, number }. team/number drive the player silhouettes when a saved
@@ -69,12 +73,24 @@ create table if not exists public.games (
 
   played_at timestamptz not null default now(),
 
+  constraint games_mode_valid check (mode in ('cpu', 'pvp_async', 'pvp_live')),
   constraint games_series_result_format check (series_result ~ '^[0-9]+-[0-9]+$'),
   constraint games_recap_source_valid check (recap_source is null or recap_source in ('ai', 'template'))
 );
 
--- Re-running this file against a database created before recap_source existed.
+-- Re-running this file against a database created before recap_source or
+-- mode existed. Existing rows were all CPU games, so the default is correct.
+alter table public.games add column if not exists recap_text text;
 alter table public.games add column if not exists recap_source text;
+alter table public.games add column if not exists mode text not null default 'cpu';
+do $$
+begin
+  alter table public.games
+    add constraint games_mode_valid
+    check (mode in ('cpu', 'pvp_async', 'pvp_live'));
+exception
+  when duplicate_object then null;
+end $$;
 do $$
 begin
   alter table public.games
@@ -90,6 +106,9 @@ create index if not exists games_user_played_at_idx
   on public.games (user_id, played_at desc);
 
 -- Per-category record on the profile page.
+create index if not exists games_mode_user_idx
+  on public.games (mode, user_id);
+
 create index if not exists games_user_category_idx
   on public.games (user_id, category);
 
@@ -205,7 +224,9 @@ as $$
       round(100.0 * count(*) filter (where g.user_won) / count(g.id), 1) as win_pct,
       round(avg(g.user_avg_rating), 1) as avg_team_rating
     from public.profiles p
-      join public.games g on g.user_id = p.id
+      -- The board ranks CPU records only; head-to-head play will get its
+      -- own rating rather than sharing this win percentage.
+      join public.games g on g.user_id = p.id and g.mode = 'cpu'
     group by p.id, p.display_name, p.avatar_url
     having count(g.id) >= greatest(coalesce(p_min_games, 5), 1)
   ) s
@@ -215,3 +236,6 @@ $$;
 
 revoke all on function public.get_leaderboard(integer, integer) from public;
 grant execute on function public.get_leaderboard(integer, integer) to anon, authenticated;
+
+-- Refresh the API's schema cache so new columns are visible immediately.
+notify pgrst, 'reload schema';

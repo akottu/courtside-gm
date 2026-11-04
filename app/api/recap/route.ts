@@ -6,32 +6,42 @@ import { NextResponse } from "next/server";
 // isn't client-side — the game logic itself is untouched.
 export const runtime = "nodejs";
 
-const MODEL = "claude-opus-5";
-// A recap is a handful of sentences; adaptive thinking still needs headroom
-// under this ceiling, so it's set well above the visible output length.
-const MAX_TOKENS = 4000;
+// A one-paragraph recap from structured data doesn't need the top model; the
+// mid tier writes it just as well for a fraction of the cost per game.
+const MODEL = "claude-sonnet-5-5";
+// A recap is a handful of sentences; this leaves headroom for brief thinking
+// while capping the worst-case cost of any single call.
+const MAX_TOKENS = 1500;
 // The results screen shows the template recap immediately and swaps in the AI
 // one if it arrives, so a slow call costs nothing but a missed upgrade.
 const REQUEST_TIMEOUT_MS = 15_000;
 
 // This route spends money and is publicly reachable, so the payload is
 // validated to a fixed shape and callers are capped to a burst per minute.
-const RATE_LIMIT_PER_MINUTE = 10;
+// A real series takes minutes to draft and play, so a handful per minute and
+// a few dozen per day is generous for a person and a hard ceiling for a script.
+// These counters live in one serverless instance's memory, so they are a
+// brake, not a guarantee: the account-level spend limit in the Anthropic
+// Console is the real backstop.
+const RATE_LIMIT_PER_MINUTE = 4;
+const RATE_LIMIT_PER_DAY = 40;
 const RATE_WINDOW_MS = 60_000;
+const DAY_MS = 24 * 60 * 60 * 1000;
 const hits = new Map<string, number[]>();
 
 function rateLimited(key: string): boolean {
   const now = Date.now();
-  const recent = (hits.get(key) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  const recent = (hits.get(key) ?? []).filter((t) => now - t < DAY_MS);
   recent.push(now);
   hits.set(key, recent);
   if (hits.size > 5000) {
-    // Bound the map: drop keys with nothing left inside the window.
+    // Bound the map: drop keys with nothing left inside the day.
     for (const [k, v] of Array.from(hits.entries())) {
-      if (v.every((t) => now - t >= RATE_WINDOW_MS)) hits.delete(k);
+      if (v.every((t) => now - t >= DAY_MS)) hits.delete(k);
     }
   }
-  return recent.length > RATE_LIMIT_PER_MINUTE;
+  const lastMinute = recent.filter((t) => now - t < RATE_WINDOW_MS).length;
+  return lastMinute > RATE_LIMIT_PER_MINUTE || recent.length > RATE_LIMIT_PER_DAY;
 }
 
 interface RecapPlayer {

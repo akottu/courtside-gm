@@ -137,7 +137,10 @@ export default function ProfilePage() {
                 </section>
 
                 <section>
-                  <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">By Category</h2>
+                  <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">
+                    By Game Type
+                    <span className="ml-2 font-normal normal-case tracking-normal text-neutral-600">vs CPU</span>
+                  </h2>
                   <ul className="flex flex-col gap-2">
                     {stats.byCategory.map((rec) => (
                       <li
@@ -145,9 +148,14 @@ export default function ProfilePage() {
                         className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5"
                       >
                         <span className="text-sm font-semibold text-white">{rec.name}</span>
-                        <span className="font-mono text-sm text-neutral-300">
-                          {rec.wins}-{rec.losses}
-                          <span className="ml-2 text-neutral-500">{rec.winPct}%</span>
+                        <span className="flex items-center gap-4 font-mono text-sm text-neutral-300">
+                          <span className="hidden text-xs text-neutral-500 sm:inline">
+                            best team {rec.bestRating.toFixed(1)}
+                          </span>
+                          <span>
+                            {rec.wins}-{rec.losses}
+                            <span className="ml-2 text-neutral-500">{rec.winPct}%</span>
+                          </span>
                         </span>
                       </li>
                     ))}
