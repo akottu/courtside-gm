@@ -141,7 +141,7 @@ function place(seat: GroupSeat, player: Player, paid: number): GroupSeat {
 
 /** Plays the whole group draft from everyone's sealed list (by seat). */
 export function resolveGroupDraft(state: GroupState, lists: GroupLine[][]): GroupState {
-  let seats = state.seats.map((s) => ({ ...s, roster: [...s.roster] }));
+  const seats = state.seats.map((s) => ({ ...s, roster: [...s.roster] }));
   let priority = [...state.priority];
   const history: GroupHistoryEntry[] = [];
   const queue = [...state.pool];
