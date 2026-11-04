@@ -269,4 +269,143 @@ exception
   when undefined_object then null;
 end $$;
 
+-- ===========================================================================
+-- Online play and live mode
+-- ===========================================================================
+
+-- private: invite link or code only · public: listed in the Online lobby
+alter table public.matches add column if not exists visibility text not null default 'private';
+alter table public.group_matches add column if not exists visibility text not null default 'private';
+
+-- Live 1v1 ('live' format): when the current round's shot clock runs out.
+alter table public.matches add column if not exists round_deadline timestamptz;
+-- Group pace: 'async' (take your time) or 'live' (lists due on a clock).
+alter table public.group_matches add column if not exists pace text not null default 'async';
+alter table public.group_matches add column if not exists list_deadline timestamptz;
+
+do $$
+begin
+  alter table public.matches drop constraint if exists matches_format_valid;
+  alter table public.matches add constraint matches_format_valid check (format in ('sealed', 'rounds', 'live'));
+  alter table public.matches add constraint matches_visibility_valid check (visibility in ('private', 'public'));
+exception
+  when duplicate_object then null;
+end $$;
+
+do $$
+begin
+  alter table public.group_matches add constraint group_matches_visibility_valid check (visibility in ('private', 'public'));
+  alter table public.group_matches add constraint group_matches_pace_valid check (pace in ('async', 'live'));
+exception
+  when duplicate_object then null;
+end $$;
+
+create index if not exists matches_open_idx on public.matches (visibility, status, created_at desc);
+create index if not exists group_matches_open_idx on public.group_matches (visibility, status, created_at desc);
+
+-- Only PUBLIC waiting matches are listable now. A private invite is opened
+-- through the peek functions below, which need the unguessable id or code.
+drop policy if exists "Players read own matches" on public.matches;
+create policy "Players read own matches"
+  on public.matches for select
+  to authenticated
+  using (auth.uid() = host_id or auth.uid() = guest_id or (status = 'waiting' and visibility = 'public'));
+
+drop policy if exists "Members read their group matches" on public.group_matches;
+create policy "Members read their group matches"
+  on public.group_matches for select
+  to authenticated
+  using ((status = 'waiting' and visibility = 'public') or public.is_group_member(id));
+
+drop policy if exists "Members read the member list" on public.group_members;
+create policy "Members read the member list"
+  on public.group_members for select
+  to authenticated
+  using (
+    public.is_group_member(match_id)
+    or exists (
+      select 1 from public.group_matches g
+      where g.id = match_id and g.status = 'waiting' and g.visibility = 'public'
+    )
+  );
+
+-- An invite link: the waiting match behind an id, public or private.
+create or replace function public.peek_match(p_id uuid)
+returns setof public.matches
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select * from public.matches where id = p_id and status = 'waiting';
+$$;
+
+-- A group invite link: the waiting lobby and who's in it.
+create or replace function public.peek_group(p_id uuid)
+returns table (match jsonb, members jsonb)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select to_jsonb(g), coalesce(
+    (select jsonb_agg(jsonb_build_object('user_id', m.user_id, 'name', m.name, 'submitted', m.submitted,
+                                         'place', m.place, 'rating_change', m.rating_change, 'joined_at', m.joined_at)
+                      order by m.joined_at)
+     from public.group_members m where m.match_id = g.id),
+    '[]'::jsonb)
+  from public.group_matches g
+  where g.id = p_id and g.status = 'waiting';
+$$;
+
+-- A join code typed on the home page: which kind of match, and its id.
+create or replace function public.find_by_code(p_code text)
+returns table (kind text, id uuid)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select 'group', g.id from public.group_matches g where g.code = upper(p_code) and g.status = 'waiting'
+  union all
+  select 'duel', m.id from public.matches m where m.code = upper(p_code) and m.status = 'waiting'
+  limit 1;
+$$;
+
+revoke all on function public.peek_match(uuid) from public;
+revoke all on function public.peek_group(uuid) from public;
+revoke all on function public.find_by_code(text) from public;
+grant execute on function public.peek_match(uuid) to authenticated;
+grant execute on function public.peek_group(uuid) to authenticated;
+grant execute on function public.find_by_code(text) to authenticated;
+
+-- New players show up as first name + last initial ("Anish K."), not their
+-- full Google name; anyone can change it on their profile.
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  full_name text := coalesce(
+    nullif(new.raw_user_meta_data ->> 'full_name', ''),
+    nullif(new.raw_user_meta_data ->> 'name', ''),
+    nullif(split_part(coalesce(new.email, ''), '@', 1), ''),
+    'GM'
+  );
+  first_part text := split_part(full_name, ' ', 1);
+  last_part text := nullif(regexp_replace(full_name, '^\S+\s*', ''), '');
+begin
+  insert into public.profiles (id, display_name, avatar_url)
+  values (
+    new.id,
+    case when last_part is null then first_part else first_part || ' ' || upper(left(last_part, 1)) || '.' end,
+    nullif(new.raw_user_meta_data ->> 'avatar_url', '')
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
 notify pgrst, 'reload schema';

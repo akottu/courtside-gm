@@ -23,7 +23,16 @@ interface AuthContextValue {
   avatarUrl: string | null;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
+  /** Renames the signed-in player (their GM name). Resolves to an error message, or null. */
+  setDisplayName: (name: string) => Promise<string | null>;
   error: string | null;
+}
+
+/** "Anish Kottu" -> "Anish K." — the default GM name, so strangers don't see full names. */
+export function shortName(full: string): string {
+  const parts = full.trim().split(/\s+/).filter(Boolean);
+  if (parts.length <= 1) return parts[0] ?? "GM";
+  return `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.`;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -80,7 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .from("profiles")
       .insert({
         id: current.id,
-        display_name: nameFromUser(current),
+        display_name: shortName(nameFromUser(current)),
         avatar_url: avatarFromUser(current),
       })
       .select()
@@ -138,6 +147,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (signInError) setError(signInError.message);
   }, []);
 
+  const setDisplayName = useCallback(
+    async (name: string): Promise<string | null> => {
+      if (!supabase || !user) return "Sign in first.";
+      const clean = name.trim().replace(/\s+/g, " ");
+      if (clean.length < 2 || clean.length > 24) return "Pick a name between 2 and 24 characters.";
+      const { data, error: updateError } = await supabase
+        .from("profiles")
+        .update({ display_name: clean })
+        .eq("id", user.id)
+        .select()
+        .maybeSingle();
+      if (updateError) return updateError.message;
+      if (data) setProfile(data as Profile);
+      return null;
+    },
+    [user]
+  );
+
   const signOut = useCallback(async () => {
     if (!supabase) return;
     setError(null);
@@ -156,6 +183,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         avatarUrl: profile?.avatar_url ?? (user ? avatarFromUser(user) : null),
         signInWithGoogle,
         signOut,
+        setDisplayName,
         error,
       }}
     >

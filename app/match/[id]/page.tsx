@@ -8,6 +8,7 @@ import DraftHistory from "@/components/DraftHistory";
 import Header from "@/components/Header";
 import PlayerCard from "@/components/PlayerCard";
 import RosterSlot from "@/components/RosterSlot";
+import LiveClock from "@/components/play/LiveClock";
 import SealedListForm from "@/components/SealedListForm";
 import SeriesResult from "@/components/SeriesResult";
 import SiteHeader from "@/components/SiteHeader";
@@ -19,6 +20,7 @@ import { penaltyForSlot } from "@/lib/positionPenalty";
 import { canClaimForfeit, personalizeRecap, viewFor, type MatchRow } from "@/lib/pvp";
 import { sealedPoolOf } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
+import { usePresence } from "@/lib/usePresence";
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -48,6 +50,8 @@ export default function MatchPage({ params }: { params: { id: string } }) {
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  // Who has this match open: shown in live games so you know they're there.
+  const here = usePresence(params.id, user?.id ?? null);
 
   async function act(body: Parameters<typeof matchAction>[0], after?: (data: Record<string, unknown>) => void) {
     setBusy(true);
@@ -105,7 +109,13 @@ export default function MatchPage({ params }: { params: { id: string } }) {
         <Shell>
           <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Head-to-head &middot; {cat}</p>
           <h1 className="text-2xl font-extrabold text-white">Waiting for an opponent</h1>
-          <p className="text-sm text-neutral-400">Send this link to a friend. The draft starts as soon as they join.</p>
+          <p className="text-sm text-neutral-400">
+            {match.format === "live"
+              ? "Live match: stay on this page. The draft starts the moment they join, with a 20-second clock on every player."
+              : match.visibility === "public"
+                ? "Your game is listed in Online for anyone to join. You can also send the link."
+                : "Send this link to a friend. The draft starts as soon as they join."}
+          </p>
           <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 p-4">
             <p className="break-all font-mono text-xs text-neutral-300">{link}</p>
             <p className="mt-2 text-xs text-neutral-500">
@@ -135,14 +145,18 @@ export default function MatchPage({ params }: { params: { id: string } }) {
     return (
       <Shell>
         <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Head-to-head &middot; {cat}</p>
-        <h1 className="text-2xl font-extrabold text-white">{match.host_name} challenged you</h1>
+        <h1 className="text-2xl font-extrabold text-white">
+          {match.visibility === "public" ? `${match.host_name}'s open game` : `${match.host_name} challenged you`}
+        </h1>
         <p className="text-sm text-neutral-400">
           {match.format === "sealed"
             ? "Sealed list: you each bid on the whole pool in one turn, and the draft plays out once both lists are in."
-            : "Round by round: bid on one player at a time, whenever you like. The board updates live when you're both on."}
+            : match.format === "live"
+              ? "Live: you're both on now, bidding one player at a time with a 20-second clock. Run out of time and you pass."
+              : "Round by round: bid on one player at a time, whenever you like. The board updates live when you're both on."}
         </p>
         <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "join", id: match.id })}>
-          {busy ? "Joining…" : "Join the draft"}
+          {busy ? "Joining…" : match.format === "live" ? "Join the live draft" : "Join the draft"}
         </button>
         {errorLine}
       </Shell>
@@ -216,7 +230,7 @@ export default function MatchPage({ params }: { params: { id: string } }) {
         cpuBudget={s.cpuBudget}
         userSlotsOpen={openSlots(s.userRoster)}
         cpuSlotsOpen={openSlots(s.cpuRoster)}
-        categoryName={`vs ${opp} · ${cat}`}
+        categoryName={`vs ${opp} · ${cat}${match.format === "live" ? " · Live" : ""}`}
         opponent={opp}
       />
       <div className="flex flex-1 flex-col gap-6 px-4 py-6">
@@ -252,6 +266,13 @@ export default function MatchPage({ params }: { params: { id: string } }) {
 
             {s.phase === "bidding" && s.currentPlayer && (
               <>
+                {match.format === "live" && (
+                  <LiveClock
+                    key={match.round_deadline ?? "none"}
+                    deadline={match.round_deadline}
+                    onExpire={() => void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())}
+                  />
+                )}
                 <PlayerCard key={s.currentPlayer.id} player={s.currentPlayer} />
                 {s.userBudget < 1 ? (
                   <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
@@ -263,7 +284,9 @@ export default function MatchPage({ params }: { params: { id: string } }) {
                       Locked in: {myBid ? (myBid.passed ? "pass" : `$${myBid.amount}`) : "your bid"}
                     </p>
                     <p className="mt-1 text-xs text-neutral-500">
-                      Waiting for {opp}. You can close this page &mdash; the match will be here when you come back.
+                      {match.format === "live"
+                        ? `Waiting for ${opp}, or the clock.`
+                        : `Waiting for ${opp}. You can close this page — the match will be here when you come back.`}
                     </p>
                   </div>
                 ) : (
@@ -279,7 +302,19 @@ export default function MatchPage({ params }: { params: { id: string } }) {
                 )}
                 <p className="text-xs text-neutral-500">
                   {view.opponentBidIn ? `✓ ${opp} has bid` : `${opp} hasn't bid yet`}
+                  {match.format === "live" && (
+                    <span className="ml-2">
+                      {here.size > 1 ? (
+                        <span className="text-emerald-400">● {opp} is here</span>
+                      ) : (
+                        <span className="text-neutral-600">○ {opp} isn&rsquo;t on the page</span>
+                      )}
+                    </span>
+                  )}
                 </p>
+                {match.format === "live" && !view.myBidIn && (
+                  <p className="-mt-2 text-[11px] text-neutral-600">If the clock runs out before you bid, you pass.</p>
+                )}
               </>
             )}
 

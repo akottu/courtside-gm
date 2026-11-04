@@ -5,6 +5,7 @@ import Link from "next/link";
 import Avatar from "@/components/Avatar";
 import SavedGameCard from "@/components/SavedGameCard";
 import SiteHeader from "@/components/SiteHeader";
+import GmName from "@/components/play/GmName";
 import { useAuth } from "@/lib/AuthContext";
 import { fetchUserGames, type GameRecord } from "@/lib/gameRecords";
 import { computeProfileStats } from "@/lib/stats";
@@ -116,6 +117,9 @@ export default function ProfilePage() {
                   {pvpGames.length > 0 && ` · ${pvpGames.length} head-to-head`}
                 </p>
               </div>
+            </div>
+            <div className="-mt-4 text-left [&>div]:text-left">
+              <GmName prompt="Your GM name is" />
             </div>
 
             {error && (

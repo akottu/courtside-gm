@@ -2,7 +2,17 @@ import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { CATEGORIES } from "@/lib/categories";
 import type { BidAction } from "@/lib/draft";
-import { canClaimForfeit, eloChange, ELO_START, makeJoinCode, sideOf, type MatchRow } from "@/lib/pvp";
+import {
+  ASYNC_LOBBY_MS,
+  canClaimForfeit,
+  eloChange,
+  ELO_START,
+  LIVE_BID_SECONDS,
+  LIVE_LOBBY_MS,
+  makeJoinCode,
+  sideOf,
+  type MatchRow,
+} from "@/lib/pvp";
 import {
   afterBidPatch,
   afterListPatch,
@@ -32,7 +42,9 @@ const MAX_OPEN_MATCHES = 20;
 const MAX_RETRIES = 5;
 
 type Body =
-  | { op: "create"; category: string; format?: string }
+  | { op: "create"; category: string; format?: string; visibility?: string }
+  | { op: "quick"; category?: string | null; format?: string }
+  | { op: "timeout"; id: string }
   | { op: "list"; id: string; bids: unknown }
   | { op: "join"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
@@ -50,11 +62,21 @@ async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
   return { ...(data as MatchRow), seed: secret.seed as string };
 }
 
+/**
+ * Live matches: whenever a write opens a new bidding round, the shot clock
+ * restarts. The server owns the deadline; clients only display it.
+ */
+function withClock(match: MatchRow, patch: MatchPatch): Record<string, unknown> {
+  if (match.format !== "live" || !patch.state) return patch;
+  const open = (patch.status ?? match.status) === "active" && patch.state.phase === "bidding";
+  return { ...patch, round_deadline: open ? new Date(Date.now() + LIVE_BID_SECONDS * 1000).toISOString() : null };
+}
+
 /** Version-checked write. Returns false if someone else moved first. */
 async function writeMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatch): Promise<boolean> {
   const { data, error } = await db
     .from("matches")
-    .update({ ...patch, version: match.version + 1, last_move_at: new Date().toISOString() })
+    .update({ ...withClock(match, patch), version: match.version + 1, last_move_at: new Date().toISOString() })
     .eq("id", match.id)
     .eq("version", match.version)
     .select("id");
@@ -130,10 +152,11 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       if ((count ?? 0) >= MAX_OPEN_MATCHES) throw new HttpError(400, `You have ${MAX_OPEN_MATCHES} open matches. Finish some first.`);
       const name = await displayName(db, userId);
       for (let attempt = 0; attempt < 4; attempt++) {
-        const format = body.format === "rounds" ? "rounds" : "sealed";
+        const format = body.format === "rounds" || body.format === "live" ? body.format : "sealed";
+        const visibility = body.visibility === "public" ? "public" : "private";
         const { data, error } = await db
           .from("matches")
-          .insert({ code: makeJoinCode(), category: body.category, format, host_id: userId, host_name: name })
+          .insert({ code: makeJoinCode(), category: body.category, format, visibility, host_id: userId, host_name: name })
           .select("id, code")
           .single();
         if (error?.code === "23505") continue; // join code collision: try another
@@ -146,6 +169,64 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         return { id: data.id, code: data.code };
       }
       throw new HttpError(500, "Couldn't create the match. Try again.");
+    }
+
+    case "quick": {
+      // Join the oldest open public game that fits; otherwise open one.
+      const format = body.format === "rounds" || body.format === "live" ? body.format : "sealed";
+      if (body.category && !CATEGORIES.some((c) => c.id === body.category)) throw new HttpError(400, "Unknown game type.");
+      const since = new Date(Date.now() - (format === "live" ? LIVE_LOBBY_MS : ASYNC_LOBBY_MS)).toISOString();
+      let q = db
+        .from("matches")
+        .select("id")
+        .eq("status", "waiting")
+        .eq("visibility", "public")
+        .eq("format", format)
+        .neq("host_id", userId)
+        .gte("created_at", since)
+        .order("created_at", { ascending: true })
+        .limit(5);
+      if (body.category) q = q.eq("category", body.category);
+      const { data: open } = await q;
+      for (const row of open ?? []) {
+        try {
+          const joined = await handle(db, userId, { op: "join", id: row.id as string });
+          return { ...joined, joined: true };
+        } catch {
+          // Someone else got it first; try the next one.
+        }
+      }
+      const category = body.category ?? CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)].id;
+      const created = await handle(db, userId, { op: "create", category, format, visibility: "public" });
+      return { ...created, joined: false };
+    }
+
+    case "timeout": {
+      // Live only: once the shot clock has run out, anyone in the match can
+      // ask the server to close the round; whoever hasn't bid passes.
+      for (let i = 0; i < MAX_RETRIES; i++) {
+        const match = await loadMatch(db, body.id);
+        if (match.format !== "live" || match.status !== "active" || match.state?.phase !== "bidding") return { ok: true };
+        if (!sideOf(match, userId)) throw new HttpError(403, "You're not in this match.");
+        if (!match.round_deadline || Date.now() < new Date(match.round_deadline).getTime()) {
+          throw new HttpError(400, "The clock hasn't run out yet.");
+        }
+        const { data: bids } = await db
+          .from("match_bids")
+          .select("user_id, passed, amount")
+          .eq("match_id", match.id)
+          .eq("turn", match.turn);
+        const actionOf = (id: string | null): BidAction => {
+          const b = (bids ?? []).find((x) => x.user_id === id);
+          return b ? (b.passed ? { passed: true } : { passed: false, amount: b.amount as number }) : { passed: true };
+        };
+        const patch = afterBidPatch(match, actionOf(match.host_id), actionOf(match.guest_id));
+        if (await writeMatch(db, match, patch)) {
+          await finishMatch(db, match, patch);
+          return { ok: true };
+        }
+      }
+      return { ok: true };
     }
 
     case "join": {

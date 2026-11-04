@@ -5,7 +5,9 @@ import type { MatchRow, SealedBid } from "./pvp";
 import { supabase } from "./supabase";
 
 export type MatchActionBody =
-  | { op: "create"; category: string; format?: "sealed" | "rounds" }
+  | { op: "create"; category: string; format?: "sealed" | "rounds" | "live"; visibility?: "private" | "public" }
+  | { op: "quick"; category?: string | null; format?: "sealed" | "rounds" | "live" }
+  | { op: "timeout"; id: string }
   | { op: "list"; id: string; bids: { player_id: number; passed: boolean; amount: number }[] }
   | { op: "join"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
@@ -50,7 +52,14 @@ export function useMatch(id: string | null, userId: string | null) {
 
   const refresh = useCallback(async () => {
     if (!supabase || !id || !userId) return;
-    const { data, error: err } = await supabase.from("matches").select("*").eq("id", id).maybeSingle();
+    const res = await supabase.from("matches").select("*").eq("id", id).maybeSingle();
+    const err = res.error;
+    let data = res.data;
+    // A private invite isn't readable until you're in it: look it up by id.
+    if (!data && !err) {
+      const peek = await supabase.rpc("peek_match", { p_id: id });
+      data = ((peek.data as MatchRow[] | null) ?? [])[0] ?? null;
+    }
     setLoading(false);
     if (err) {
       setError(err.message);

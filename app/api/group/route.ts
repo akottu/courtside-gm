@@ -16,7 +16,7 @@ import {
   type GroupLine,
   type GroupState,
 } from "@/lib/groupDraft";
-import { ELO_START, FORFEIT_AFTER_MS, makeJoinCode } from "@/lib/pvp";
+import { ASYNC_LOBBY_MS, ELO_START, FORFEIT_AFTER_MS, LIVE_LIST_MINUTES, LIVE_LOBBY_MS, makeJoinCode } from "@/lib/pvp";
 import { withSeed } from "@/lib/pvpEngine";
 import { getAdminClient } from "@/lib/supabaseAdmin";
 import type { CategoryId, Player } from "@/lib/types";
@@ -34,7 +34,8 @@ const MAX_RETRIES = 5;
 const RATING_FORMAT = "group";
 
 type Body =
-  | { op: "create"; category: string; size: number }
+  | { op: "create"; category: string; size: number; visibility?: string; pace?: string }
+  | { op: "quick"; category?: string | null; size: number; pace?: string }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
   | { op: "start"; id: string }
@@ -49,6 +50,8 @@ interface GroupRow {
   size: number;
   host_id: string;
   status: "waiting" | "active" | "done" | "cancelled";
+  pace: "async" | "live";
+  list_deadline: string | null;
   state: GroupState | null;
   version: number;
   last_move_at: string;
@@ -96,7 +99,9 @@ async function start(db: SupabaseClient, match: GroupRow, members: MemberRow[]):
   const state = withSeed(seed, () =>
     createGroupDraft(match.category, PLAYERS, members.map((m) => ({ userId: m.user_id, name: m.name })))
   );
-  return write(db, match, { status: "active", state, size: members.length });
+  // Live groups get a clock on the lists; async groups take their time.
+  const list_deadline = match.pace === "live" ? new Date(Date.now() + LIVE_LIST_MINUTES * 60_000).toISOString() : null;
+  return write(db, match, { status: "active", state, size: members.length, list_deadline });
 }
 
 /** Plays the draft and the bracket once every list is in (or forced), then rates it. */
@@ -158,10 +163,12 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         throw new HttpError(400, `${category.name} supports ${GROUP_MIN} to ${cap} GMs.`);
       }
       const name = await displayName(db, userId);
+      const visibility = body.visibility === "public" ? "public" : "private";
+      const pace = body.pace === "live" ? "live" : "async";
       for (let attempt = 0; attempt < 4; attempt++) {
         const { data, error } = await db
           .from("group_matches")
-          .insert({ code: makeJoinCode(), category: category.id, size, host_id: userId, host_name: name })
+          .insert({ code: makeJoinCode(), category: category.id, size, visibility, pace, host_id: userId, host_name: name })
           .select("id, code")
           .single();
         if (error?.code === "23505") continue;
@@ -175,6 +182,38 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         return { id: data.id, code: data.code };
       }
       throw new HttpError(500, "Couldn't create the match. Try again.");
+    }
+
+    case "quick": {
+      const pace = body.pace === "live" ? "live" : "async";
+      const size = Number(body.size);
+      if (body.category && !CATEGORIES.some((c) => c.id === body.category)) throw new HttpError(400, "Unknown game type.");
+      const since = new Date(Date.now() - (pace === "live" ? LIVE_LOBBY_MS : ASYNC_LOBBY_MS)).toISOString();
+      let q = db
+        .from("group_matches")
+        .select("id")
+        .eq("status", "waiting")
+        .eq("visibility", "public")
+        .eq("pace", pace)
+        .eq("size", size)
+        .neq("host_id", userId)
+        .gte("created_at", since)
+        .order("created_at", { ascending: true })
+        .limit(5);
+      if (body.category) q = q.eq("category", body.category);
+      const { data: open } = await q;
+      for (const row of open ?? []) {
+        try {
+          const joined = await handle(db, userId, { op: "join", id: row.id as string });
+          return { ...joined, joined: true };
+        } catch {
+          // Full or started by now; try the next one.
+        }
+      }
+      const fits = CATEGORIES.filter((c) => maxGroupSize(c.id, PLAYERS) >= size);
+      const category = body.category ?? fits[Math.floor(Math.random() * fits.length)].id;
+      const created = await handle(db, userId, { op: "create", category, size, visibility: "public", pace });
+      return { ...created, joined: false };
     }
 
     case "join": {
@@ -265,10 +304,18 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     case "force": {
       const { match, members } = await load(db, body.id);
       const me = members.find((m) => m.user_id === userId);
-      if (!me?.submitted) throw new HttpError(403, "Submit your own list first.");
+      if (!me) throw new HttpError(403, "You're not in this match.");
       if (match.status !== "active") throw new HttpError(400, "This match isn't in progress.");
-      if (Date.now() - new Date(match.last_move_at).getTime() < FORFEIT_AFTER_MS) {
-        throw new HttpError(400, "You can play it out without the missing lists 72 hours after the last submission.");
+      if (match.pace === "live") {
+        // Live: once the list clock runs out, anyone in the match can call it.
+        if (!match.list_deadline || Date.now() < new Date(match.list_deadline).getTime()) {
+          throw new HttpError(400, "The clock hasn't run out yet.");
+        }
+      } else {
+        if (!me.submitted) throw new HttpError(403, "Submit your own list first.");
+        if (Date.now() - new Date(match.last_move_at).getTime() < FORFEIT_AFTER_MS) {
+          throw new HttpError(400, "You can play it out without the missing lists 72 hours after the last submission.");
+        }
       }
       await resolve(db, match, members, true);
       return { ok: true };

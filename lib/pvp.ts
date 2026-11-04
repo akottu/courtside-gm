@@ -16,7 +16,17 @@ export type MatchStatus = "waiting" | "active" | "done" | "forfeit" | "cancelled
  * sealed: each player submits bids on the whole pool in one turn; the draft
  * then resolves top to bottom in pool order. rounds: one player at a time.
  */
-export type MatchFormat = "sealed" | "rounds";
+export type MatchFormat = "sealed" | "rounds" | "live";
+export type Visibility = "private" | "public";
+
+/** Live 1v1: seconds on the shot clock for each round. */
+export const LIVE_BID_SECONDS = 20;
+/** Live group: minutes everyone has to lock in their list once it starts. */
+export const LIVE_LIST_MINUTES = 3;
+/** Open live games older than this drop off the Online lobby (the host has likely left). */
+export const LIVE_LOBBY_MS = 15 * 60 * 1000;
+/** Open async games stay listed this long. */
+export const ASYNC_LOBBY_MS = 14 * 24 * 60 * 60 * 1000;
 
 /** One line of a sealed list. */
 export interface SealedBid {
@@ -30,6 +40,9 @@ export interface MatchRow {
   code: string;
   category: CategoryId;
   format: MatchFormat;
+  visibility: Visibility;
+  /** Live format: when the current round's shot clock runs out. */
+  round_deadline: string | null;
   /** Attached by the server from match_secrets; never readable by players. */
   seed?: string;
   host_id: string;

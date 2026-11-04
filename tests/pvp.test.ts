@@ -14,7 +14,7 @@ const GUEST = "guest-2";
 
 function newMatch(seed: string, category = "hall-of-fame", format: "rounds" | "sealed" = "rounds"): MatchRow {
   return {
-    id: "m1", code: "ABCDEF", category: category as any, format, seed, host_id: HOST, guest_id: null,
+    id: "m1", code: "ABCDEF", category: category as any, format, visibility: "private", round_deadline: null, seed, host_id: HOST, guest_id: null,
     host_name: "Anish", guest_name: null, status: "waiting", state: null, turn: 0,
     host_bid_in: false, guest_bid_in: false, series: null, winner_id: null,
     host_rating_change: null, guest_rating_change: null, version: 0,
@@ -282,4 +282,30 @@ test("sealed: lists are validated and resolution is reproducible", () => {
   assert.deepEqual(a.series, b.series);
   const w = finishWrites(a, a.state!, a.series!, { host: 1000, guest: 1000 });
   assert.equal(w.games[0].user_won, !w.games[1].user_won);
+});
+
+// --- Live format ------------------------------------------------------------
+
+test("live: round-by-round bidding rules, and a timed-out round counts as passes", () => {
+  const m0 = newMatch("live-1", "hall-of-fame", "rounds");
+  const live0 = { ...m0, format: "live" as const };
+  let m = apply(live0, joinPatch(live0, GUEST, "Sam"));
+  assert.equal(validateBid(m, HOST, { passed: false, amount: 3 }), "user", "live takes round bids");
+  assert.throws(() => validateList(m, HOST, []), MatchRuleError, "live has no sealed lists");
+  // Host bid, guest timed out: the server fills the guest in as a pass.
+  m = apply(m, afterBidPatch(m, { passed: false, amount: 3 }, { passed: true }));
+  const last = m.state!.history.at(-1)!;
+  assert.equal(last.winner, "user");
+  assert.equal(last.amountPaid, 3);
+  // Both timed out: a mutual pass, which goes to the back like any deadlock.
+  const before = m.state!.currentPlayer!.id;
+  m = apply(m, afterBidPatch(m, { passed: true }, { passed: true }));
+  assert.equal(m.state!.history.at(-1)!.tie, true);
+  assert.equal(m.state!.queue.at(-1)!.id, before);
+  // A whole live match where the guest never bids still finishes.
+  for (let g = 0; g < 80 && m.status === "active"; g++) {
+    const s = m.state!;
+    m = apply(m, afterBidPatch(m, s.userBudget > 0 ? { passed: false, amount: Math.min(s.userBudget, 2) } : null, { passed: true }));
+  }
+  assert.equal(m.status, "done");
 });

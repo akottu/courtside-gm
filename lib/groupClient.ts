@@ -13,6 +13,9 @@ export interface GroupMatchRow {
   host_id: string;
   host_name: string;
   status: "waiting" | "active" | "done" | "cancelled";
+  visibility: "private" | "public";
+  pace: "async" | "live";
+  list_deadline: string | null;
   state: GroupState | null;
   results: GroupResults | null;
   version: number;
@@ -30,7 +33,8 @@ export interface GroupMemberRow {
 }
 
 export type GroupActionBody =
-  | { op: "create"; category: string; size: number }
+  | { op: "create"; category: string; size: number; visibility?: "private" | "public"; pace?: "async" | "live" }
+  | { op: "quick"; category?: string | null; size: number; pace?: "async" | "live" }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
   | { op: "start"; id: string }
@@ -70,6 +74,17 @@ export function useGroup(id: string | null, userId: string | null) {
   const refresh = useCallback(async () => {
     if (!supabase || !id || !userId) return;
     const { data, error: err } = await supabase.from("group_matches").select("*").eq("id", id).maybeSingle();
+    if (!data && !err) {
+      // A private lobby isn't readable until you've joined: peek by id.
+      const peek = await supabase.rpc("peek_group", { p_id: id });
+      const row = ((peek.data as { match: GroupMatchRow; members: GroupMemberRow[] }[] | null) ?? [])[0];
+      setLoading(false);
+      setError(row ? null : "not_found");
+      setMatch(row?.match ?? null);
+      setMembers(row?.members ?? []);
+      setMyList(null);
+      return;
+    }
     setLoading(false);
     if (err) {
       setError(err.message);

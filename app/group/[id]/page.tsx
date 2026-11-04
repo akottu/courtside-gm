@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import LiveClock from "@/components/play/LiveClock";
 import RosterSlot from "@/components/RosterSlot";
 import SealedListForm from "@/components/SealedListForm";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { groupAction, useGroup, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
 import type { BracketSeries, GroupHistoryEntry, GroupResults, GroupState } from "@/lib/groupDraft";
-import { FORFEIT_AFTER_MS } from "@/lib/pvp";
+import { FORFEIT_AFTER_MS, LIVE_LIST_MINUTES } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 
 const primaryBtn =
@@ -86,6 +87,9 @@ export default function GroupPage({ params }: { params: { id: string } }) {
           <p className="mt-1 text-sm text-neutral-400">
             One shared pool of {match.size * 5}. Everyone submits a sealed list, then the teams play a seeded playoff
             bracket.
+            {match.pace === "live" &&
+              ` Live: once it starts, everyone has ${LIVE_LIST_MINUTES} minutes to lock in, so stay on this page.`}
+            {match.visibility === "public" && " This lobby is listed in Online."}
           </p>
         </div>
 
@@ -174,7 +178,8 @@ export default function GroupPage({ params }: { params: { id: string } }) {
 
   const me = members.find((m) => m.user_id === user.id);
   const waitingOn = members.filter((m) => !m.submitted);
-  const canForce = Boolean(me?.submitted) && Date.now() - new Date(match.last_move_at).getTime() >= FORFEIT_AFTER_MS;
+  const live = match.pace === "live";
+  const canForce = !live && Boolean(me?.submitted) && Date.now() - new Date(match.last_move_at).getTime() >= FORFEIT_AFTER_MS;
 
   return (
     <Shell>
@@ -184,6 +189,18 @@ export default function GroupPage({ params }: { params: { id: string } }) {
         </p>
         <h1 className="mt-1 text-2xl font-extrabold text-white">Submit your sealed list</h1>
       </div>
+      {live && (
+        <div className="-mt-1 flex flex-col items-center gap-1">
+          <LiveClock
+            key={match.list_deadline ?? "none"}
+            label="Lists due in"
+            warnAt={20}
+            deadline={match.list_deadline}
+            onExpire={() => void groupAction({ op: "force", id: match.id }).then(() => void refresh())}
+          />
+          <p className="text-[11px] text-neutral-600">When time&rsquo;s up, anyone without a list passes on everyone.</p>
+        </div>
+      )}
 
       <div className="flex flex-wrap justify-center gap-1.5">
         {members.map((m) => (
