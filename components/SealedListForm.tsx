@@ -14,6 +14,8 @@ interface SealedListFormProps {
   /** Set once submitted: the form shows this read-only. */
   submitted: SealedBid[] | null;
   onSubmit: (list: SealedBid[]) => void;
+  /** How ties are settled, in one sentence; defaults to the 1v1 rule. */
+  tieRule?: string;
 }
 
 /**
@@ -23,7 +25,14 @@ interface SealedListFormProps {
  * dropped. The list is all one turn, so the draft resolves as soon as the
  * other side's list is in.
  */
-export default function SealedListForm({ pool, opponent, busy, submitted, onSubmit }: SealedListFormProps) {
+export default function SealedListForm({
+  pool,
+  opponent,
+  busy,
+  submitted,
+  onSubmit,
+  tieRule = "Ties go to the back of the line, then a coin flip.",
+}: SealedListFormProps) {
   const [lines, setLines] = useState<Record<number, Line>>(() =>
     Object.fromEntries(pool.map((p) => [p.id, { passed: false, amount: 0 }]))
   );
@@ -51,13 +60,13 @@ export default function SealedListForm({ pool, opponent, busy, submitted, onSubm
         {locked ? (
           <>
             <span className="font-semibold text-amber-300">Your list is locked in.</span> The draft plays out the moment{" "}
-            {opponent} submits theirs.
+            {opponent} {opponent.startsWith("everyone") ? "has submitted" : "submits theirs"}.
           </>
         ) : (
           <>
             Bid on every player at once. They come up <span className="font-semibold text-neutral-200">top to bottom</span>
             ; higher bid wins and pays their bid. If a player comes up and you can&rsquo;t afford what you listed, that
-            bid is dropped. Ties go to the back of the line, then a coin flip. You need 5 players and have ${STARTING_BUDGET}.
+            bid is dropped. {tieRule} You need 5 players and have ${STARTING_BUDGET}.
           </>
         )}
       </div>

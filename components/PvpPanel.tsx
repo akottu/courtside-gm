@@ -7,6 +7,7 @@ import Avatar from "@/components/Avatar";
 import { useAuth } from "@/lib/AuthContext";
 import { CATEGORIES } from "@/lib/categories";
 import { matchAction, useMyMatches } from "@/lib/matchClient";
+import { groupAction, useMyGroups, type GroupMatchRow } from "@/lib/groupClient";
 import { isMyMove, viewFor, type MatchRow } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
@@ -20,7 +21,21 @@ interface PvpLeaderRow {
   losses: number;
 }
 
-const FORMAT_LABEL = { sealed: "Sealed list", rounds: "Round by round" } as const;
+const FORMAT_LABEL = { sealed: "Sealed list", rounds: "Round by round", group: "Group" } as const;
+type BoardFormat = keyof typeof FORMAT_LABEL;
+
+function groupLine(g: GroupMatchRow & { mySubmitted: boolean }, userId: string): { text: string; urgent: boolean } {
+  const n = g.state?.seats.length ?? g.size;
+  if (g.status === "waiting") return { text: `Group lobby · ${g.size} seats`, urgent: false };
+  if (g.status === "active") {
+    return g.mySubmitted ? { text: `Group of ${n} · waiting on lists`, urgent: false } : { text: `Group of ${n} · your list is due`, urgent: true };
+  }
+  const seat = g.state?.seats.findIndex((s) => s.userId === userId) ?? -1;
+  const place = seat >= 0 ? g.results?.place[seat] : undefined;
+  if (place === 1) return { text: `Won the group of ${n}`, urgent: false };
+  const champ = g.results && g.state ? g.state.seats[g.results.champion].name : "someone";
+  return { text: `Group of ${n} · ${champ} won${place ? `, you were ${place === 2 ? "2nd" : place === 3 ? "3rd" : `${place}th`}` : ""}`, urgent: false };
+}
 
 function statusLine(match: MatchRow, userId: string): { text: string; urgent: boolean } {
   const opp = viewFor(match, userId).opponentName;
@@ -43,13 +58,16 @@ export default function PvpPanel() {
   const router = useRouter();
   const { enabled, loading, user, signInWithGoogle } = useAuth();
   const { matches, failed } = useMyMatches(user?.id ?? null);
+  const { groups } = useMyGroups(user?.id ?? null);
+  const [mode, setMode] = useState<"duel" | "group">("duel");
+  const [groupSize, setGroupSize] = useState(4);
   const [category, setCategory] = useState<string>(CATEGORIES[0].id);
   const [format, setFormat] = useState<"sealed" | "rounds">("sealed");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [board, setBoard] = useState<PvpLeaderRow[] | null>(null);
-  const [boardFormat, setBoardFormat] = useState<"sealed" | "rounds">("sealed");
+  const [boardFormat, setBoardFormat] = useState<BoardFormat>("sealed");
 
   useEffect(() => {
     if (!supabase) return;
@@ -64,6 +82,13 @@ export default function PvpPanel() {
   async function create() {
     setBusy(true);
     setError(null);
+    if (mode === "group") {
+      const result = await groupAction({ op: "create", category, size: groupSize });
+      setBusy(false);
+      if (result.ok) router.push(`/group/${result.data.id as string}`);
+      else setError(result.error);
+      return;
+    }
     const result = await matchAction({ op: "create", category, format });
     setBusy(false);
     if (result.ok) router.push(`/match/${result.data.id as string}`);
@@ -79,6 +104,12 @@ export default function PvpPanel() {
     }
     setBusy(true);
     setError(null);
+    const { data: group } = await supabase.from("group_matches").select("id").eq("code", clean).maybeSingle();
+    if (group) {
+      setBusy(false);
+      router.push(`/group/${group.id as string}`);
+      return;
+    }
     const { data } = await supabase.from("matches").select("id, status").eq("code", clean).maybeSingle();
     setBusy(false);
     if (!data) setError("No open match with that code.");
@@ -87,19 +118,24 @@ export default function PvpPanel() {
 
   const open = (matches ?? []).filter((m) => m.status === "waiting" || m.status === "active");
   const recent = (matches ?? []).filter((m) => m.status === "done" || m.status === "forfeit").slice(0, 3);
-  const myTurnCount = user ? open.filter((m) => isMyMove(m, user.id) || (m.status === "waiting" && m.host_id !== user.id)).length : 0;
+  const openGroups = (groups ?? []).filter((g) => g.status === "waiting" || g.status === "active");
+  const recentGroups = (groups ?? []).filter((g) => g.status === "done").slice(0, 3);
+  const myTurnCount = user
+    ? open.filter((m) => isMyMove(m, user.id) || (m.status === "waiting" && m.host_id !== user.id)).length +
+      openGroups.filter((g) => g.status === "active" && !g.mySubmitted).length
+    : 0;
 
   return (
     <section className="w-full text-left">
       <h2 className="mb-1 text-center text-sm font-bold uppercase tracking-widest text-amber-400">
-        Play vs a Friend
+        Play vs Friends
         {myTurnCount > 0 && (
           <span className="ml-2 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-black">
             {myTurnCount} your move
           </span>
         )}
       </h2>
-      <p className="mb-3 text-center text-xs text-neutral-600">Same blind-bid draft, against a real GM. Take turns whenever you like.</p>
+      <p className="mb-3 text-center text-xs text-neutral-600">Same blind-bid draft, against your friends. Take turns whenever you like.</p>
 
       {loading ? null : !user ? (
         <div className="rounded-2xl border border-neutral-800 bg-neutral-900/40 px-5 py-5 text-center">
@@ -114,6 +150,24 @@ export default function PvpPanel() {
       ) : (
         <div className="flex flex-col gap-3">
           <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4">
+            <div className="mb-3 grid grid-cols-2 gap-1 rounded-xl bg-neutral-950 p-1">
+              {(
+                [
+                  ["duel", "1 vs 1"],
+                  ["group", "Group (3-8)"],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  onClick={() => setMode(value)}
+                  className={`rounded-lg py-1.5 text-xs font-bold transition ${
+                    mode === value ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-1.5">
               {CATEGORIES.map((c) => (
                 <button
@@ -129,6 +183,28 @@ export default function PvpPanel() {
                 </button>
               ))}
             </div>
+            {mode === "group" ? (
+              <div className="mt-3">
+                <p className="mb-1.5 text-[11px] text-neutral-500">
+                  How many GMs? Pool of {groupSize * 5}, sealed lists, then a seeded playoff bracket.
+                </p>
+                <div className="flex gap-1.5">
+                  {[3, 4, 5, 6, 7, 8].map((n) => (
+                    <button
+                      key={n}
+                      onClick={() => setGroupSize(n)}
+                      className={`h-9 flex-1 rounded-lg border font-mono text-sm font-bold transition ${
+                        groupSize === n
+                          ? "border-amber-500 bg-amber-500/10 text-amber-300"
+                          : "border-neutral-800 text-neutral-500 hover:text-neutral-300"
+                      }`}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
             <div className="mt-3 grid grid-cols-2 gap-1.5">
               {(
                 [
@@ -148,13 +224,14 @@ export default function PvpPanel() {
                 </button>
               ))}
             </div>
+            )}
             <div className="mt-3 flex flex-col gap-2 sm:flex-row">
               <button
                 onClick={() => void create()}
                 disabled={busy}
                 className="rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 disabled:opacity-50 sm:flex-1"
               >
-                Create match &amp; get link
+                {mode === "group" ? `Create ${groupSize}-GM draft & get link` : "Create match & get link"}
               </button>
               <div className="flex gap-2 sm:flex-1">
                 <input
@@ -180,8 +257,24 @@ export default function PvpPanel() {
           {failed ? (
             <p className="text-xs text-neutral-600">Your matches are unavailable right now.</p>
           ) : (
-            [...open, ...recent].length > 0 && (
+            [...open, ...recent, ...openGroups, ...recentGroups].length > 0 && (
               <ul className="flex flex-col gap-1.5">
+                {openGroups.map((g) => {
+                  const line = groupLine(g, user.id);
+                  return (
+                    <li key={g.id}>
+                      <Link
+                        href={`/group/${g.id}`}
+                        className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5 transition hover:border-amber-500 ${
+                          line.urgent ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+                        }`}
+                      >
+                        <span className={`truncate text-sm font-semibold ${line.urgent ? "text-amber-300" : "text-neutral-300"}`}>{line.text}</span>
+                        <span className="shrink-0 text-xs text-neutral-600">{categoryName(g.category)}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
                 {[...open, ...recent].map((m) => {
                   const line = statusLine(m, user.id);
                   return (
@@ -200,6 +293,17 @@ export default function PvpPanel() {
                     </li>
                   );
                 })}
+                {recentGroups.map((g) => (
+                  <li key={g.id}>
+                    <Link
+                      href={`/group/${g.id}`}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5 transition hover:border-amber-500"
+                    >
+                      <span className="truncate text-sm font-semibold text-neutral-300">{groupLine(g, user.id).text}</span>
+                      <span className="shrink-0 text-xs text-neutral-600">{categoryName(g.category)}</span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             )
           )}
@@ -211,7 +315,7 @@ export default function PvpPanel() {
           <div className="mb-2 flex items-center justify-between gap-2">
             <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-500">Head-to-head rankings</h3>
             <div className="flex gap-1">
-              {(["sealed", "rounds"] as const).map((f) => (
+              {(["sealed", "rounds", "group"] as const).map((f) => (
                 <button
                   key={f}
                   onClick={() => setBoardFormat(f)}

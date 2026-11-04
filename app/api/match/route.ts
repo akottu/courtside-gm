@@ -15,6 +15,7 @@ import {
   type MatchPatch,
 } from "@/lib/pvpEngine";
 import type { SealedBid } from "@/lib/pvp";
+import { authedUser, displayName, HttpError } from "@/lib/apiServer";
 import { getAdminClient } from "@/lib/supabaseAdmin";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -38,25 +39,6 @@ type Body =
   | { op: "place"; id: string; slot: number }
   | { op: "forfeit"; id: string }
   | { op: "cancel"; id: string };
-
-class HttpError extends Error {
-  constructor(public status: number, message: string) {
-    super(message);
-  }
-}
-
-async function authedUser(db: SupabaseClient, request: Request) {
-  const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (!token) throw new HttpError(401, "Sign in to play head-to-head.");
-  const { data, error } = await db.auth.getUser(token);
-  if (error || !data.user) throw new HttpError(401, "Your session expired. Sign in again.");
-  return data.user;
-}
-
-async function displayName(db: SupabaseClient, userId: string): Promise<string> {
-  const { data } = await db.from("profiles").select("display_name").eq("id", userId).maybeSingle();
-  return (data?.display_name as string | undefined) || "GM";
-}
 
 async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
   if (typeof id !== "string" || id.length > 64) throw new HttpError(400, "Bad match id.");

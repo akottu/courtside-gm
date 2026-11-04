@@ -157,4 +157,116 @@ $$;
 revoke all on function public.get_pvp_leaderboard(text, integer) from public;
 grant execute on function public.get_pvp_leaderboard(text, integer) to anon, authenticated;
 
+-- ===========================================================================
+-- Group matches: 3-8 GMs, one shared pool, sealed lists, playoff bracket
+-- Same secrecy model: members read the match and who has submitted; each
+-- member reads only their own list; all writes go through /api/group.
+-- ===========================================================================
+
+create table if not exists public.group_matches (
+  id uuid primary key default gen_random_uuid(),
+  code text not null unique,
+  category text not null,
+  -- How many GMs the host invited for; the draft starts when it fills, or
+  -- earlier if the host starts it with at least 3.
+  size integer not null,
+  host_id uuid not null references public.profiles (id) on delete cascade,
+  host_name text not null,
+  status text not null default 'waiting',
+  -- GroupState (lib/groupDraft.ts): pool, seats, priority, history.
+  state jsonb,
+  -- GroupResults: seeds, bracket rounds, champion, places.
+  results jsonb,
+  version integer not null default 0,
+  last_move_at timestamptz not null default now(),
+  created_at timestamptz not null default now(),
+  constraint group_matches_size_valid check (size between 3 and 8),
+  constraint group_matches_status_valid check (status in ('waiting', 'active', 'done', 'cancelled'))
+);
+
+create table if not exists public.group_members (
+  match_id uuid not null references public.group_matches (id) on delete cascade,
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  name text not null,
+  submitted boolean not null default false,
+  place integer,
+  rating_change integer,
+  joined_at timestamptz not null default now(),
+  primary key (match_id, user_id)
+);
+
+create table if not exists public.group_lists (
+  match_id uuid not null references public.group_matches (id) on delete cascade,
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  list jsonb not null,
+  created_at timestamptz not null default now(),
+  primary key (match_id, user_id)
+);
+
+create table if not exists public.group_secrets (
+  match_id uuid primary key references public.group_matches (id) on delete cascade,
+  seed text not null
+);
+
+create index if not exists group_members_user_idx on public.group_members (user_id, joined_at desc);
+
+alter table public.group_matches enable row level security;
+alter table public.group_members enable row level security;
+alter table public.group_lists enable row level security;
+alter table public.group_secrets enable row level security;
+
+-- Membership check that policies can use without recursing into
+-- group_members' own policy.
+create or replace function public.is_group_member(p_match uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.group_members m where m.match_id = p_match and m.user_id = auth.uid()
+  );
+$$;
+
+revoke all on function public.is_group_member(uuid) from public;
+grant execute on function public.is_group_member(uuid) to authenticated;
+
+drop policy if exists "Members read their group matches" on public.group_matches;
+create policy "Members read their group matches"
+  on public.group_matches for select
+  to authenticated
+  using (status = 'waiting' or public.is_group_member(id));
+
+drop policy if exists "Members read the member list" on public.group_members;
+create policy "Members read the member list"
+  on public.group_members for select
+  to authenticated
+  using (
+    public.is_group_member(match_id)
+    or exists (select 1 from public.group_matches g where g.id = match_id and g.status = 'waiting')
+  );
+
+drop policy if exists "Members read their own list" on public.group_lists;
+create policy "Members read their own list"
+  on public.group_lists for select
+  to authenticated
+  using (auth.uid() = user_id);
+
+do $$
+begin
+  alter publication supabase_realtime add table public.group_matches;
+exception
+  when duplicate_object then null;
+  when undefined_object then null;
+end $$;
+
+do $$
+begin
+  alter publication supabase_realtime add table public.group_members;
+exception
+  when duplicate_object then null;
+  when undefined_object then null;
+end $$;
+
 notify pgrst, 'reload schema';

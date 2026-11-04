@@ -29,7 +29,7 @@ export class MatchRuleError extends Error {}
 // rng.ts keeps its seed in module state, so seeded work must run start to
 // finish with no await in between: the route's other requests interleave
 // only at awaits.
-function withSeed<T>(seed: string, fn: () => T): T {
+export function withSeed<T>(seed: string, fn: () => T): T {
   setSeed(seed);
   try {
     return fn();
