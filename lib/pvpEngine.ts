@@ -46,7 +46,9 @@ function seedOf(match: MatchRow): string {
 export function joinPatch(match: MatchRow, userId: string, displayName: string): MatchPatch {
   if (match.status !== "waiting") throw new MatchRuleError("This match has already started.");
   if (match.host_id === userId) throw new MatchRuleError("You can't join your own match.");
-  const state = withSeed(seedOf(match), () => createDraft(match.category, PLAYERS, ["user", "cpu"]));
+  // No side places by hand: in an async match a placement would be one more
+  // turn to wait on, so every won player goes straight to their best slot.
+  const state = withSeed(seedOf(match), () => createDraft(match.category, PLAYERS, []));
   return { status: "active", guest_id: userId, guest_name: displayName, state, turn: 0, host_bid_in: false, guest_bid_in: false };
 }
 

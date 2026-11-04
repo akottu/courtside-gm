@@ -99,6 +99,18 @@ test("full matches finish with legal rosters and budgets, in every game type", (
   assert.ok(hostWins > 0 && hostWins < 125, "both sides can win");
 });
 
+test("placement is automatic: a match never waits on a slot choice", () => {
+  for (let i = 0; i < 30; i++) {
+    let m = apply(newMatch(`auto-${i}`), joinPatch(newMatch(`auto-${i}`), GUEST, "Sam"));
+    for (let g = 0; g < 60 && m.status === "active"; g++) {
+      assert.notEqual(m.state!.phase, "placing");
+      const s = m.state!;
+      m = apply(m, afterBidPatch(m, s.userBudget > 0 ? { passed: false, amount: Math.min(s.userBudget, (g * 7) % 6) } : null, s.cpuBudget > 0 ? { passed: false, amount: Math.min(s.cpuBudget, (g * 5) % 6) } : null));
+    }
+    assert.equal(m.status, "done");
+  }
+});
+
 test("a match replays identically from its seed", () => {
   const a = playMatch("replay", "nba-75", aggressive, thrifty);
   const b = playMatch("replay", "nba-75", aggressive, thrifty);
