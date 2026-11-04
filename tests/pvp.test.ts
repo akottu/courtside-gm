@@ -71,9 +71,10 @@ function playMatch(seed: string, category: string, hostP: Policy, guestP: Policy
   return m;
 }
 
+// Baseline re-recorded when the NBA 75 pool was completed (data change only).
 test("CPU games are unchanged by the two-sided engine (golden digest)", () => {
   const out = execSync("npx tsx tests/golden.ts", { encoding: "utf8" }).trim();
-  assert.equal(out, "300 games digest 8a1293fbff644b864552a850c3192dafd54933afd1ee4cf403500d855f4c41dd");
+  assert.equal(out, "300 games digest ff2949a380b2c08a526d1357b9fbfdbf881ef19406e7e4d8670ac86fb7cccfe8");
 });
 
 test("full matches finish with legal rosters and budgets, in every game type", () => {

@@ -206,7 +206,8 @@
     ],
     "categories": [
       "2010s-stars",
-      "modern-day"
+      "modern-day",
+      "nba-75"
     ]
   },
   {
@@ -367,7 +368,8 @@
     ],
     "categories": [
       "2010s-stars",
-      "modern-day"
+      "modern-day",
+      "nba-75"
     ]
   },
   {
@@ -389,7 +391,8 @@
     ],
     "categories": [
       "2010s-stars",
-      "modern-day"
+      "modern-day",
+      "nba-75"
     ]
   },
   {
@@ -596,7 +599,8 @@
     ],
     "categories": [
       "2010s-stars",
-      "modern-day"
+      "modern-day",
+      "nba-75"
     ]
   },
   {
@@ -619,7 +623,8 @@
       "Steals Leader"
     ],
     "categories": [
-      "2010s-stars"
+      "2010s-stars",
+      "nba-75"
     ]
   },
   {
@@ -920,8 +925,7 @@
       "Rookie of the Year"
     ],
     "categories": [
-      "hall-of-fame",
-      "nba-75"
+      "hall-of-fame"
     ]
   },
   {
@@ -945,7 +949,8 @@
     ],
     "categories": [
       "2010s-stars",
-      "modern-day"
+      "modern-day",
+      "nba-75"
     ]
   },
   {
@@ -1052,7 +1057,8 @@
       "Defensive POY"
     ],
     "categories": [
-      "2010s-stars"
+      "2010s-stars",
+      "nba-75"
     ]
   },
   {
@@ -1076,7 +1082,8 @@
       "Triple-Double Machine"
     ],
     "categories": [
-      "2010s-stars"
+      "2010s-stars",
+      "nba-75"
     ]
   },
   {
@@ -1098,7 +1105,8 @@
     ],
     "categories": [
       "2010s-stars",
-      "modern-day"
+      "modern-day",
+      "nba-75"
     ]
   },
   {
@@ -1290,7 +1298,8 @@
       "Clutch Shooter"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "nba-75"
     ]
   },
   {
@@ -1310,7 +1319,8 @@
       "The Glove"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "nba-75"
     ]
   },
   {
@@ -1332,7 +1342,8 @@
       "Finals MVP"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "nba-75"
     ]
   },
   {
@@ -1627,7 +1638,8 @@
       "Assists Leader"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "nba-75"
     ]
   },
   {
@@ -1928,7 +1940,8 @@
       "Clyde"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "nba-75"
     ]
   },
   {
@@ -1949,7 +1962,8 @@
       "Pearl"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "nba-75"
     ]
   },
   {
@@ -1969,7 +1983,8 @@
       "MVP"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "nba-75"
     ]
   },
   {
@@ -2011,7 +2026,8 @@
       "Pistol Pete"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "nba-75"
     ]
   },
   {
@@ -2032,7 +2048,8 @@
       "Finals MVP"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "nba-75"
     ]
   },
   {
@@ -2054,7 +2071,8 @@
       "Shot Blocker"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "nba-75"
     ]
   },
   {
@@ -3058,7 +3076,8 @@
       "MVP"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "nba-75"
     ]
   },
   {
@@ -3846,7 +3865,8 @@
       "6th Man of the Year"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "nba-75"
     ]
   },
   {
@@ -5155,5 +5175,456 @@
       "Fringe NBA Career"
     ],
     "categories": []
+  },
+  {
+    "id": 253,
+    "name": "Carmelo Anthony",
+    "number": 15,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "teams": [
+      "Nuggets",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "10x All-Star",
+      "Scoring Champ",
+      "3x Olympic Gold"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75",
+      "2010s-stars"
+    ]
+  },
+  {
+    "id": 254,
+    "name": "Nate Archibald",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "teams": [
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "Led NBA in Points & Assists"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 255,
+    "name": "Paul Arizin",
+    "number": 11,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 256,
+    "name": "Dave Bing",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "Pistons",
+      "Bullets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "7x All-Star",
+      "Rookie of the Year"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "6x Champion",
+      "MVP",
+      "8x Assists Leader"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 258,
+    "name": "Billy Cunningham",
+    "number": 32,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "4x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 259,
+    "name": "Dave DeBusschere",
+    "number": 22,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "Pistons",
+      "Knicks"
+    ],
+    "rating": 81,
+    "accolades": [
+      "2x Champion",
+      "6x All-Defensive"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 260,
+    "name": "Hal Greer",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "10x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 261,
+    "name": "John Havlicek",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "8x Champion",
+      "Finals MVP",
+      "13x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 262,
+    "name": "Elvin Hayes",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1980s",
+    "teams": [
+      "Rockets",
+      "Bullets"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "12x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 263,
+    "name": "Sam Jones",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "10x Champion",
+      "5x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 264,
+    "name": "Jerry Lucas",
+    "number": 16,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "Royals",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "Rookie of the Year"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 265,
+    "name": "Bob McAdoo",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "teams": [
+      "Braves",
+      "Knicks",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ",
+      "2x Champion"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 266,
+    "name": "Kevin McHale",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "2x Sixth Man of the Year"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 267,
+    "name": "Robert Parish",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "teams": [
+      "Celtics",
+      "Warriors"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x Champion",
+      "9x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "teams": [
+      "Nationals"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "12x All-Star"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 269,
+    "name": "Bill Sharman",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [
+      "4x Champion",
+      "7x Free-Throw Leader"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 270,
+    "name": "Wes Unseld",
+    "number": 41,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "teams": [
+      "Bullets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 271,
+    "name": "Lenny Wilkens",
+    "number": 19,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "teams": [
+      "Hawks",
+      "SuperSonics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "9x All-Star",
+      "Hall of Fame Coach"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
+  },
+  {
+    "id": 272,
+    "name": "James Worthy",
+    "number": 42,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "Big Game James"
+    ],
+    "categories": [
+      "hall-of-fame",
+      "nba-75"
+    ]
   }
 ]
