@@ -46,8 +46,11 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
         >
           {formatResult(row)}
         </span>
-        <span className="w-12 shrink-0 text-right font-mono text-sm font-bold text-amber-400">
-          {row.team_rating.toFixed(1)}
+        <span className="flex w-14 shrink-0 flex-col items-end leading-tight" title="Your team rating vs the CPU team you faced">
+          <span className="font-mono text-sm font-bold text-amber-400">{Number(row.team_rating).toFixed(1)}</span>
+          {row.cpu_rating != null && (
+            <span className="font-mono text-[10px] text-neutral-500">vs {Number(row.cpu_rating).toFixed(1)}</span>
+          )}
         </span>
       </li>
     );

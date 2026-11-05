@@ -1,20 +1,10 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
+import { buildPrompt as buildSeriesPrompt, SYSTEM_VS_CPU, writeRecap, type RecapPlayer } from "@/lib/recapAI";
 
 // The Anthropic SDK needs Node APIs, and the key must never reach the browser,
 // so this stays a server-side Node route. It is the one piece of the game that
 // isn't client-side — the game logic itself is untouched.
 export const runtime = "nodejs";
-
-// A one-paragraph recap from structured data doesn't need the top model; the
-// mid tier writes it just as well for a fraction of the cost per game.
-const MODEL = "claude-sonnet-5-5";
-// A recap is a handful of sentences; this leaves headroom for brief thinking
-// while capping the worst-case cost of any single call.
-const MAX_TOKENS = 1500;
-// The results screen shows the template recap immediately and swaps in the AI
-// one if it arrives, so a slow call costs nothing but a missed upgrade.
-const REQUEST_TIMEOUT_MS = 15_000;
 
 // This route spends money and is publicly reachable, so the payload is
 // validated to a fixed shape and callers are capped to a burst per minute.
@@ -42,15 +32,6 @@ function rateLimited(key: string): boolean {
   }
   const lastMinute = recent.filter((t) => now - t < RATE_WINDOW_MS).length;
   return lastMinute > RATE_LIMIT_PER_MINUTE || recent.length > RATE_LIMIT_PER_DAY;
-}
-
-interface RecapPlayer {
-  name: string;
-  positionAssigned: string;
-  positions: string;
-  rating: number;
-  effectiveRating: number;
-  paid: number;
 }
 
 interface RecapGame {
@@ -138,49 +119,16 @@ function parseRequest(v: unknown): RecapRequest | null {
   return { category, userRoster, cpuRoster, games, userWins, cpuWins, userAvg, cpuAvg };
 }
 
-function rosterLines(roster: RecapPlayer[]): string {
-  return roster
-    .map((p) => {
-      const penalty = p.rating - p.effectiveRating;
-      const outOfPosition =
-        penalty > 0 ? ` — natural ${p.positions}, so playing ${p.positionAssigned} costs him ${penalty} (${p.effectiveRating} effective)` : "";
-      return `- ${p.positionAssigned}: ${p.name}, rated ${p.rating}, bought for $${p.paid}${outOfPosition}`;
-    })
-    .join("\n");
-}
-
 function buildPrompt(req: RecapRequest): string {
-  const winner = req.userWins > req.cpuWins ? "the user" : "the CPU";
-  return [
-    `Category: ${req.category}. Each side drafted five players with a $25 budget in a blind-bid auction, then played a best-of-seven series.`,
-    "",
-    `USER ROSTER (average effective rating ${req.userAvg.toFixed(1)}):`,
-    rosterLines(req.userRoster),
-    "",
-    `CPU ROSTER (average effective rating ${req.cpuAvg.toFixed(1)}):`,
-    rosterLines(req.cpuRoster),
-    "",
-    "SERIES:",
-    ...req.games.map((g) => `- Game ${g.game}: user ${g.userScore}, CPU ${g.cpuScore}`),
-    "",
-    `${winner} won the series ${Math.max(req.userWins, req.cpuWins)}-${Math.min(req.userWins, req.cpuWins)}.`,
-    "",
-    "Write the recap.",
-  ].join("\n");
+  return buildSeriesPrompt({
+    category: req.category,
+    a: { label: "user", roster: req.userRoster, avg: req.userAvg },
+    b: { label: "CPU", roster: req.cpuRoster, avg: req.cpuAvg },
+    games: req.games.map((g) => ({ game: g.game, a: g.userScore, b: g.cpuScore })),
+    aWins: req.userWins,
+    bWins: req.cpuWins,
+  });
 }
-
-const SYSTEM_PROMPT = [
-  "You write short recaps of simulated basketball series for a drafting game.",
-  "",
-  "Rules:",
-  "- 4 to 6 sentences, one paragraph, no headings, no bullet points, no preamble.",
-  "- Address the player as 'you' and their opponent as 'the CPU'.",
-  "- Explain WHY the series went the way it did: name the players who decided it, and call out any",
-  "  player who was played out of position and what it cost.",
-  "- Use the real scorelines and game numbers given. Never invent a statistic, award, or event that",
-  "  isn't in the data — no made-up point totals, rebounds, or injuries.",
-  "- Confident sportswriter voice. No emoji. Output only the recap text.",
-].join("\n");
 
 export async function POST(request: Request) {
   // Validated before anything else so the endpoint behaves the same way
@@ -195,51 +143,13 @@ export async function POST(request: Request) {
   const parsed = parseRequest(body);
   if (!parsed) return NextResponse.json({ recap: null }, { status: 400 });
 
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  // No key configured is the normal case, not an error — the client falls back
-  // to its own template recap and the player sees nothing unusual.
-  if (!apiKey) return NextResponse.json({ recap: null });
+  // No key configured is the normal case: writeRecap returns null and the
+  // client keeps its template recap.
+  if (!process.env.ANTHROPIC_API_KEY) return NextResponse.json({ recap: null });
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (rateLimited(ip)) return NextResponse.json({ recap: null });
 
-  try {
-    const client = new Anthropic({ apiKey, timeout: REQUEST_TIMEOUT_MS, maxRetries: 1 });
-    const response = await client.beta.messages.create({
-      model: MODEL,
-      max_tokens: MAX_TOKENS,
-      // A few sentences from structured data — low effort keeps it quick and
-      // cheap. Thinking is left at the model default rather than disabled.
-      output_config: { effort: "low" },
-      // If a safety classifier declines, the API retries on another model in
-      // the same call instead of returning nothing.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      system: SYSTEM_PROMPT,
-      messages: [{ role: "user", content: buildPrompt(parsed) }],
-    });
-
-    if (response.stop_reason === "refusal") {
-      console.warn("[recap] model declined the request:", response.stop_details);
-      return NextResponse.json({ recap: null });
-    }
-
-    const recap = response.content
-      .filter((block): block is Anthropic.Beta.BetaTextBlock => block.type === "text")
-      .map((block) => block.text)
-      .join("")
-      .trim();
-
-    if (!recap) {
-      console.warn("[recap] model returned no text; stop_reason:", response.stop_reason);
-      return NextResponse.json({ recap: null });
-    }
-    return NextResponse.json({ recap });
-  } catch (error) {
-    // Rate limits, timeouts, exhausted credit, a bad key — all of it degrades
-    // to the template recap. Logged here because the user never sees it, and a
-    // silently-never-working AI path would otherwise be invisible.
-    console.warn("[recap] generation failed, falling back to template:", error instanceof Error ? error.message : error);
-    return NextResponse.json({ recap: null });
-  }
+  const recap = await writeRecap(SYSTEM_VS_CPU, buildPrompt(parsed), "recap");
+  return NextResponse.json({ recap });
 }

@@ -93,6 +93,7 @@ export default function WeeklyChallenge() {
         <p className="mt-3 text-sm text-neutral-300">
           You&rsquo;re <span className="font-bold text-amber-400">#{myRank}</span> of {rows?.length} &middot; best{" "}
           {mine.user_won ? "win" : "loss"} {mine.series_result}, team {mine.team_rating.toFixed(1)}
+          {mine.cpu_rating != null && <> vs CPU {Number(mine.cpu_rating).toFixed(1)}</>}
         </p>
       )}
 

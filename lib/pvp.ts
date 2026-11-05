@@ -62,7 +62,8 @@ export interface MatchRow {
   /** Live only: each player has tapped Ready; the clock starts once both have. */
   host_ready: boolean;
   guest_ready: boolean;
-  series: SeriesResult | null;
+  /** Host's point of view. `recap` is the one shared AI recap, once written. */
+  series: (SeriesResult & { recap?: MatchRecap }) | null;
   winner_id: string | null;
   host_rating_change: number | null;
   guest_rating_change: number | null;
@@ -128,6 +129,18 @@ export function eloChange(ratingA: number, ratingB: number, scoreA: 0 | 1, k = E
   const expectedA = 1 / (1 + Math.pow(10, (ratingB - ratingA) / 400));
   return Math.round(k * (scoreA - expectedA));
 }
+
+/** The AI recap of a finished match: written once, read by both players. */
+export interface MatchRecap {
+  text?: string;
+  /** Someone is writing it (so the other device doesn't ask too). */
+  pendingSince?: string;
+  /** The model call failed; the template recap stands. */
+  failed?: true;
+}
+
+/** How long a "writing the recap" claim holds before another device may retry. */
+export const RECAP_CLAIM_MS = 60_000;
 
 export function flipSeries(series: SeriesResult): SeriesResult {
   return {

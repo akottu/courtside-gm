@@ -5,6 +5,7 @@ import type { BidAction } from "@/lib/draft";
 import {
   ASYNC_LOBBY_MS,
   ASYNC_MOVE_MS,
+  RECAP_CLAIM_MS,
   canCallTime,
   canClaimForfeit,
   eloChange,
@@ -32,6 +33,9 @@ import {
 import type { SealedBid } from "@/lib/pvp";
 import { authedUser, displayName, HttpError } from "@/lib/apiServer";
 import { getAdminClient } from "@/lib/supabaseAdmin";
+import { buildPrompt as buildRecapPrompt, recapPlayers, SYSTEM_HEAD_TO_HEAD, writeRecap } from "@/lib/recapAI";
+import { teamStrength } from "@/lib/simulation";
+import { categoryName } from "@/lib/stats";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 // Head-to-head moves. Every write to a match happens here, with the service
@@ -41,6 +45,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 // early. Writes are version-checked so two near-simultaneous bids can't
 // resolve the same round twice.
 export const runtime = "nodejs";
+// The recap op waits on the model (up to ~15s); everything else is quick.
+export const maxDuration = 30;
 export const dynamic = "force-dynamic";
 
 const MAX_OPEN_MATCHES = 20;
@@ -56,7 +62,8 @@ type Body =
   | { op: "place"; id: string; slot: number }
   | { op: "forfeit"; id: string }
   | { op: "cancel"; id: string }
-  | { op: "ready"; id: string };
+  | { op: "ready"; id: string }
+  | { op: "recap"; id: string };
 
 async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
   if (typeof id !== "string" || id.length > 64) throw new HttpError(400, "Bad match id.");
@@ -345,6 +352,42 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const ratings = await ratingsOf(db, match);
       const host = eloChange(ratings.host, ratings.guest, claimerIsHost ? 1 : 0);
       await applyRatings(db, match, claimerIsHost, { host, guest: -host });
+      return { ok: true };
+    }
+
+    case "recap": {
+      // Writes the one shared AI recap for a finished match. Either player's
+      // device asks; a version-checked claim means the model is called once.
+      const match = await loadMatch(db, body.id);
+      if (!sideOf(match, userId)) throw new HttpError(403, "You're not in this match.");
+      const series = match.series;
+      if (match.status !== "done" || !series || !match.state || !match.guest_name) return { ok: true };
+      const r = series.recap;
+      if (r?.text || r?.failed) return { ok: true };
+      if (r?.pendingSince && Date.now() - new Date(r.pendingSince).getTime() < RECAP_CLAIM_MS) return { ok: true };
+      if (!process.env.ANTHROPIC_API_KEY) return { ok: true };
+      const claimed: MatchRow = { ...match, series: { ...series, recap: { pendingSince: new Date().toISOString() } } };
+      if (!(await writeMatch(db, match, { series: claimed.series }))) return { ok: true }; // the other device has it
+      const a = recapPlayers(match.state.userRoster);
+      const b = recapPlayers(match.state.cpuRoster);
+      const text = await writeRecap(
+        SYSTEM_HEAD_TO_HEAD,
+        buildRecapPrompt({
+          category: categoryName(match.category),
+          a: { label: match.host_name, roster: a, avg: teamStrength(match.state.userRoster) },
+          b: { label: match.guest_name, roster: b, avg: teamStrength(match.state.cpuRoster) },
+          games: series.games.map((g) => ({ game: g.game, a: g.userScore, b: g.cpuScore })),
+          aWins: series.userWins,
+          bWins: series.cpuWins,
+        }),
+        "match-recap"
+      );
+      for (let i = 0; i < MAX_RETRIES; i++) {
+        const fresh = await loadMatch(db, body.id);
+        if (!fresh.series) break;
+        const recap = text ? { text } : { failed: true as const };
+        if (await writeMatch(db, fresh, { series: { ...fresh.series, recap } })) break;
+      }
       return { ok: true };
     }
 

@@ -255,7 +255,9 @@ grant execute on function public.get_leaderboard(integer, integer) to anon, auth
 -- exactly; solving it in fewer tries is what separates them. SECURITY DEFINER like get_leaderboard,
 -- because RLS only lets a user read their own games.
 
-create or replace function public.get_challenge_leaderboard(
+-- Dropped first because the returned columns changed (cpu_rating added).
+drop function if exists public.get_challenge_leaderboard(text, integer);
+create function public.get_challenge_leaderboard(
   p_week text,
   p_limit integer default 50
 )
@@ -267,6 +269,7 @@ returns table (
   user_won boolean,
   margin integer,
   team_rating numeric,
+  cpu_rating numeric,
   attempts bigint,
   tries_to_best bigint,
   played_at timestamptz
@@ -284,6 +287,7 @@ as $$
       (split_part(g.series_result, '-', 1)::integer - split_part(g.series_result, '-', 2)::integer)
         * case when g.user_won then 1 else -1 end as margin,
       g.user_avg_rating as team_rating,
+      g.cpu_avg_rating as cpu_rating,
       g.played_at
     from public.games g
     where g.challenge_week = p_week
@@ -303,7 +307,7 @@ as $$
     group by b.user_id
   )
   select b.user_id, p.display_name, p.avatar_url, b.series_result, b.user_won,
-         b.margin, b.team_rating, c.attempts, c.tries_to_best, b.played_at
+         b.margin, b.team_rating, b.cpu_rating, c.attempts, c.tries_to_best, b.played_at
   from best b
     join counts c on c.user_id = b.user_id
     join public.profiles p on p.id = b.user_id

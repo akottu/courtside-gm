@@ -14,7 +14,8 @@ export type MatchActionBody =
   | { op: "place"; id: string; slot: number }
   | { op: "forfeit"; id: string }
   | { op: "cancel"; id: string }
-  | { op: "ready"; id: string };
+  | { op: "ready"; id: string }
+  | { op: "recap"; id: string };
 
 /** Sends a move to the server route, signed with the current session. */
 export async function matchAction(

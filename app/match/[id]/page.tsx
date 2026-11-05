@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import BidInput from "@/components/BidInput";
@@ -455,10 +455,21 @@ function FinishedMatch({
   const opp = view.opponentName;
   const change = view.myRatingChange;
   const won = match.winner_id === userId;
+  // One AI recap per match, written by the server and shared by both
+  // players; the template recap shows until it arrives (or if it can't).
+  const aiRecap = match.series?.recap?.text;
   const recap =
     view.series && match.status === "done"
-      ? personalizeRecap(generateSeriesNarrative(view.series, s.userRoster, s.cpuRoster), opp)
+      ? (aiRecap ?? personalizeRecap(generateSeriesNarrative(view.series, s.userRoster, s.cpuRoster), opp))
       : undefined;
+  const asked = useRef(false);
+  useEffect(() => {
+    if (asked.current || match.status !== "done" || !match.series) return;
+    const r = match.series.recap;
+    if (r?.text || r?.failed) return;
+    asked.current = true;
+    void matchAction({ op: "recap", id: match.id });
+  }, [match.id, match.status, match.series]);
 
   return (
     <>
@@ -515,7 +526,7 @@ function FinishedMatch({
         {view.series && match.status === "done" && (
           <div>
             <h2 className="mb-4 text-center text-2xl font-extrabold text-white">7-Game Series</h2>
-            <SeriesResult series={view.series} narrative={recap} recapSource="template" opponent={opp} />
+            <SeriesResult series={view.series} narrative={recap} recapSource={aiRecap ? "ai" : "template"} opponent={opp} />
           </div>
         )}
 

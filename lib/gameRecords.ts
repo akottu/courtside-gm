@@ -240,6 +240,8 @@ export interface ChallengeStandingRow {
   user_won: boolean;
   margin: number;
   team_rating: number;
+  /** The CPU team this run faced. Missing until the leaderboard SQL is updated. */
+  cpu_rating?: number | null;
   attempts: number;
   /** Which try produced the best run: the tiebreaker after team rating. */
   tries_to_best: number;
