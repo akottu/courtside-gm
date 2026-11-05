@@ -1,6 +1,7 @@
 import { positionDistance, positionPenalty } from "./positionPenalty";
 import { teamStrength } from "./simulation";
 import type { GameResult, SeriesResult } from "./simulation";
+import * as T from "./recapTemplates";
 import { ROSTER_POSITIONS } from "./types";
 import type { Player, Roster, Side } from "./types";
 
@@ -77,14 +78,44 @@ function findMismatches(roster: Roster): Mismatch[] {
   return out.sort((a, b) => b.penalty - a.penalty);
 }
 
-function mismatchSentence(side: Side, m: Mismatch): string {
-  const cost = side === "cpu" ? "cost them dearly" : "cost you dearly";
-  return `${squadLabel(side, true)} decision to slot ${m.player.name} (${m.player.positions.join("/")}) at ${
-    ROSTER_POSITIONS[m.idx]
-  } ${cost}, reducing his effectiveness significantly.`;
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven"];
+
+/**
+ * A small PRNG seeded from the series itself, so the same series always reads
+ * the same way (and it never touches the game's own random streams).
+ */
+function recapRandom(series: SeriesResult, userRoster: Roster, cpuRoster: Roster): () => number {
+  const key = [
+    series.games.map((g) => `${g.userScore}-${g.cpuScore}`).join(","),
+    userRoster.map((e) => e?.player.id ?? 0).join("."),
+    cpuRoster.map((e) => e?.player.id ?? 0).join("."),
+  ].join("|");
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
+  let a = h >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
+function fill(template: string, vars: Record<string, string>): string {
+  return template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? vars[k] : m));
+}
+
+const label = (p: Player) => `${p.name} (${p.positions.join("/")})`;
+
+// A winner's player is a "bargain" if he's a real star who went for almost nothing.
+const BARGAIN_MIN_RATING = 85;
+const BARGAIN_MAX_PAID = 3;
+
 export function generateSeriesNarrative(series: SeriesResult, userRoster: Roster, cpuRoster: Roster): string {
+  const rand = recapRandom(series, userRoster, cpuRoster);
+  const pick = (bank: string[]) => bank[Math.floor(rand() * bank.length)];
+
   const winner = series.winner;
   const loser: Side = winner === "user" ? "cpu" : "user";
   const winnerRoster = winner === "user" ? userRoster : cpuRoster;
@@ -92,94 +123,78 @@ export function generateSeriesNarrative(series: SeriesResult, userRoster: Roster
 
   const winnerStars = topPlayers(winnerRoster, 2);
   const loserStar = topPlayers(loserRoster, 1)[0];
+  const isSweep = Math.min(series.userWins, series.cpuWins) === 0;
+  const finalGame = series.games[series.games.length - 1];
 
-  const sweep = series.userWins === 4 && series.cpuWins === 0;
-  const gettingSwept = series.cpuWins === 4 && series.userWins === 0;
-  const isSweep = sweep || gettingSwept;
+  const vars: Record<string, string> = {
+    W: squadLabel(winner),
+    L: squadLabel(loser),
+    Wp: squadLabel(winner, true),
+    Lp: squadLabel(loser, true),
+    tally: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
+    games: NUMBER_WORDS[series.games.length] ?? String(series.games.length),
+  };
+  if (winnerStars[0]) Object.assign(vars, { s1: label(winnerStars[0]), n1: winnerStars[0].name });
+  if (winnerStars[1]) Object.assign(vars, { s2: label(winnerStars[1]), n2: winnerStars[1].name, unit: unitLabel(winnerStars) });
+  if (loserStar) Object.assign(vars, { star: label(loserStar), starN: loserStar.name });
+  const say = (bank: string[], extra: Record<string, string> = {}) => fill(pick(bank), { ...vars, ...extra });
 
   const sentences: string[] = [];
 
   // 1. Opening: who carried the winner, by name and position.
-  if (winnerStars.length >= 2) {
-    const unit = unitLabel(winnerStars);
-    sentences.push(
-      `${squadLabel(winner, true)} ${unit} of ${winnerStars[0].name} (${winnerStars[0].positions.join("/")}) and ${
-        winnerStars[1].name
-      } (${winnerStars[1].positions.join("/")}) ${isSweep ? "dominated from start to finish" : "set the tone all series"}.`
-    );
-  } else if (winnerStars[0]) {
-    sentences.push(
-      `${winnerStars[0].name} (${winnerStars[0].positions.join("/")}) was the difference-maker for ${squadLabel(winner)}.`
-    );
-  }
+  if (winnerStars.length >= 2) sentences.push(say(isSweep && rand() < 0.6 ? T.OPEN_DUO_SWEEP : T.OPEN_DUO));
+  else if (winnerStars[0]) sentences.push(say(T.OPEN_SOLO));
 
-  // 2. The primary game-flow explanation for the outcome.
+  // 2. The main game-flow explanation for the outcome.
   const strengthGap = teamStrength(winnerRoster) - teamStrength(loserRoster);
   const g1 = series.games[0];
   const g2 = series.games[1];
   const earlyLeader: Side | null = g1 && g2 && g1.userWin === g2.userWin ? (g1.userWin ? "user" : "cpu") : null;
+  if (isSweep) sentences.push(say(T.FLOW_SWEEP));
+  else if (wasComeback(series.games, winner)) sentences.push(say(T.FLOW_COMEBACK));
+  else if (series.games.length === 7) sentences.push(say(T.FLOW_SEVEN));
+  else if (earlyLeader === winner) sentences.push(say(T.FLOW_WIRE));
+  else if (strengthGap >= 8) sentences.push(say(T.FLOW_TALENT));
+  else if (strengthGap <= 3) sentences.push(say(T.FLOW_EVEN));
+  else sentences.push(say(T.FLOW_TRADED));
 
-  if (isSweep) {
-    sentences.push(`${capitalize(squadLabel(winner))} swept the series, never trailing after Game 1.`);
-  } else if (wasComeback(series.games, winner)) {
-    sentences.push(
-      `${squadLabel(loser, true)} squad grabbed an early lead, but ${squadLabel(winner)} clawed back to flip the series.`
-    );
-  } else if (earlyLeader === winner) {
-    sentences.push(`${capitalize(squadLabel(winner))} raced out to a 2-0 lead and controlled the series from there.`);
-  } else if (strengthGap >= 8) {
-    sentences.push(`${capitalize(squadLabel(winner))} simply had more talent up and down the roster.`);
-  } else if (strengthGap <= 3) {
-    sentences.push("These two rosters were close to even on paper, so it came down to execution in the games themselves.");
-  }
+  // 3. Positional mismatch callout: a concrete cause worth naming on its own.
+  const m = findMismatches(loserRoster)[0];
+  if (m) sentences.push(say(T.MISMATCH, { mp: m.player.name, mpos: m.player.positions.join("/"), slot: ROSTER_POSITIONS[m.idx] }));
 
-  // 3. Positional mismatch callout — a dedicated beat, independent of #2,
-  // since it's a concrete cause worth naming on its own.
-  const loserMismatches = findMismatches(loserRoster);
-  if (loserMismatches.length > 0) {
-    sentences.push(mismatchSentence(loser, loserMismatches[0]));
-  }
-
-  // 4. A notable blowout elsewhere in the series, if there was one.
-  const finalGame = series.games[series.games.length - 1];
+  // 4. A notable blowout earlier in the series, if there was one.
   const earlierBlowout = series.games
     .slice(0, -1)
     .filter((g) => Math.abs(g.userScore - g.cpuScore) >= BLOWOUT_MARGIN)
     .sort((a, b) => Math.abs(b.userScore - b.cpuScore) - Math.abs(a.userScore - a.cpuScore))[0];
   if (earlierBlowout) {
-    const blowoutSide: Side = earlierBlowout.userWin ? "user" : "cpu";
     sentences.push(
-      `${capitalize(squadLabel(blowoutSide))} blew the doors off in Game ${earlierBlowout.game}, winning ${scoreline(
-        earlierBlowout
-      )}.`
+      say(T.BLOWOUT, { B: squadLabel(earlierBlowout.userWin ? "user" : "cpu"), g: String(earlierBlowout.game), score: scoreline(earlierBlowout) })
     );
   }
 
   // 5. How it actually ended.
   const finalMargin = Math.abs(finalGame.userScore - finalGame.cpuScore);
-  if (finalMargin <= CLOSE_GAME_MARGIN) {
-    sentences.push(`A tight Game ${finalGame.game} (${scoreline(finalGame)}) sealed it for ${squadLabel(winner)}.`);
-  } else if (finalMargin >= BLOWOUT_MARGIN) {
-    sentences.push(
-      `${capitalize(squadLabel(winner))} closed it out in blowout fashion, winning Game ${finalGame.game} ${scoreline(
-        finalGame
-      )}.`
-    );
-  } else {
-    sentences.push(`${capitalize(squadLabel(winner))} wrapped up the series with a ${scoreline(finalGame)} win in Game ${finalGame.game}.`);
-  }
+  const finalVars = { g: String(finalGame.game), score: scoreline(finalGame) };
+  if (finalMargin <= CLOSE_GAME_MARGIN) sentences.push(say(T.FINAL_CLOSE, finalVars));
+  else if (finalMargin >= BLOWOUT_MARGIN) sentences.push(say(T.FINAL_BLOWOUT, finalVars));
+  else sentences.push(say(T.FINAL_NORMAL, finalVars));
 
-  // 6. Closing: the losing side's best player, and the final tally.
-  if (loserStar) {
-    sentences.push(
-      `${loserStar.name} (${loserStar.positions.join("/")}) kept ${squadLabel(loser)} competitive, but it wasn't enough as ${squadLabel(
-        winner
-      )} closed out the series ${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}.`
-    );
-  }
+  // 6. The steal of the draft, if the winner had one.
+  const bargain = winnerRoster
+    .filter((e): e is NonNullable<typeof e> => e !== null)
+    .filter((e) => e.player.rating >= BARGAIN_MIN_RATING && e.paid <= BARGAIN_MAX_PAID && !e.auto)
+    // Skip the top star the opener already named.
+    .filter((e) => e.player.id !== winnerStars[0]?.id)
+    .sort((a, b) => b.player.rating - a.player.rating)[0];
+  if (bargain && sentences.length < 6) sentences.push(say(T.BARGAIN, { bp: label(bargain.player), bpaid: String(bargain.paid) }));
 
+  // 7. Closing: the losing side's best player, and the final tally.
+  if (loserStar) sentences.push(say(isSweep && rand() < 0.5 ? T.CLOSING_SWEEP : T.CLOSING));
+
+  // Capitalize sentence starts, including ones inside a line ("... {W} wins").
   return sentences
-    .slice(0, 6)
     .map(capitalize)
-    .join(" ");
+    .join(" ")
+    .replace(/([.!?]\s+)([a-z])/g, (_, gap: string, c: string) => gap + c.toUpperCase());
 }
