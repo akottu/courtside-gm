@@ -326,7 +326,7 @@ function awardFreePlayer(state: DraftState, side: Side): DraftState {
   // No room left for them — the pool is sized so this shouldn't happen, but
   // ending the draft beats writing to a -1 slot index.
   if (slotIdx < 0) return finishDraft(state);
-  roster[slotIdx] = { player: next, paid: 0, userBid: 0, cpuBid: 0 };
+  roster[slotIdx] = { player: next, paid: 0, userBid: 0, cpuBid: 0, auto: true };
 
   return {
     ...state,

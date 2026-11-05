@@ -36,6 +36,9 @@ export interface RosterEntry {
   paid: number; // amount the winning side actually spent
   userBid: number; // both sides' bids from the resolving round, for the results reveal
   cpuBid: number;
+  // Handed over for free because the other roster was already full — nobody
+  // bid, so the results show "–" rather than $0.
+  auto?: true;
 }
 
 export type Roster = (RosterEntry | null)[];

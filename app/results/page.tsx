@@ -62,6 +62,7 @@ export default function ResultsPage() {
                     showRating
                     yourBid={entry.userBid}
                     opponentBid={entry.cpuBid}
+                    autoAssigned={entry.auto}
                     slotIndex={i}
                     size="md"
                   />
@@ -82,6 +83,7 @@ export default function ResultsPage() {
                     showRating
                     yourBid={entry.userBid}
                     opponentBid={entry.cpuBid}
+                    autoAssigned={entry.auto}
                     slotIndex={i}
                     size="md"
                   />

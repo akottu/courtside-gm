@@ -9,6 +9,8 @@ interface PlayerCardProps {
   showRating?: boolean;
   yourBid?: number;
   opponentBid?: number;
+  // Free end-of-draft transfer: nobody bid, so both chips read "–".
+  autoAssigned?: boolean;
   slotIndex?: number;
   size?: "lg" | "md";
   className?: string;
@@ -19,6 +21,7 @@ export default function PlayerCard({
   showRating = false,
   yourBid,
   opponentBid,
+  autoAssigned = false,
   slotIndex,
   size = "lg",
   className = "",
@@ -104,15 +107,15 @@ export default function PlayerCard({
       {hasBids && (
         <div className="flex items-center justify-between gap-1.5">
           {yourBid !== undefined ? (
-            <span className={`${chip} border-emerald-400/40 text-emerald-400`} title="Your bid">
-              ${yourBid}
+            <span className={`${chip} border-emerald-400/40 text-emerald-400`} title={autoAssigned ? "Assigned automatically — no bids" : "Your bid"}>
+              {autoAssigned ? "–" : `$${yourBid}`}
             </span>
           ) : (
             <span />
           )}
           {opponentBid !== undefined && (
-            <span className={`${chip} border-sky-400/40 text-sky-400`} title="Opponent's bid">
-              ${opponentBid}
+            <span className={`${chip} border-sky-400/40 text-sky-400`} title={autoAssigned ? "Assigned automatically — no bids" : "Opponent's bid"}>
+              {autoAssigned ? "–" : `$${opponentBid}`}
             </span>
           )}
         </div>
