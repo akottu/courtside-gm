@@ -1,6 +1,6 @@
 import { effectiveRating } from "./positionPenalty";
 import type { Roster } from "./types";
-import { random } from "./rng";
+import { random, restartStreams } from "./rng";
 
 export interface GameResult {
   game: number;
@@ -61,6 +61,9 @@ export function simulateGame(userStrength: number, cpuStrength: number, game: nu
 }
 
 export function simulateSeries(userRoster: Roster, cpuRoster: Roster): SeriesResult {
+  // Every series under the same seed gets the same game-by-game swings, so a
+  // result depends only on the two lineups, never on what ran before it.
+  restartStreams("sim:");
   const userStrength = teamStrength(userRoster);
   const cpuStrength = teamStrength(cpuRoster);
 

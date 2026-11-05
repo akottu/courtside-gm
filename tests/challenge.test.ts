@@ -44,3 +44,26 @@ test("weeks are back to back with unique ids for two years", () => {
     prev = next;
   }
 });
+
+import playersData from "../data/players.json";
+import { challengeSeed } from "../lib/challenge";
+import { setSeed } from "../lib/rng";
+import { simulateSeries } from "../lib/simulation";
+import type { Player, Roster } from "../lib/types";
+
+test("in a weekly challenge, the same two lineups always play the exact same series", () => {
+  const P = playersData as Player[];
+  const roster = (ids: number[]): Roster => ids.map((i) => ({ player: P[i], paid: 0, userBid: 0, cpuBid: 0 }));
+  const you = roster([0, 1, 2, 3, 4]);
+  const cpu = roster([10, 11, 12, 13, 14]);
+  setSeed(challengeSeed("2026-W45"));
+  const first = JSON.stringify(simulateSeries(you, cpu));
+  // Other series in between (another try, a bracket) must not shift it.
+  simulateSeries(roster([20, 21, 22, 23, 24]), roster([30, 31, 32, 33, 34]));
+  assert.equal(JSON.stringify(simulateSeries(you, cpu)), first);
+  // A fresh session (another player's device) gets it too.
+  setSeed(null);
+  setSeed(challengeSeed("2026-W45"));
+  assert.equal(JSON.stringify(simulateSeries(you, cpu)), first);
+  setSeed(null);
+});

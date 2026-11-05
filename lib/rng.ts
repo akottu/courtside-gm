@@ -22,6 +22,15 @@ export function setSeed(next: string | null): void {
   streams.clear();
 }
 
+/**
+ * Restarts every stream whose name starts with `prefix`, so the next draws
+ * repeat from the beginning. The series uses this so the same two lineups
+ * always play the same series, however many series were simulated before.
+ */
+export function restartStreams(prefix: string): void {
+  for (const key of Array.from(streams.keys())) if (key.startsWith(prefix)) streams.delete(key);
+}
+
 export function currentSeed(): string | null {
   return seed;
 }

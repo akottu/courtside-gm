@@ -220,5 +220,5 @@ test("a GM whose clock runs out passes, and the draft still finishes legally", (
 test("sealed group drafts are unchanged by the round-by-round refactor (golden digest)", () => {
   const { execSync } = require("node:child_process") as typeof import("node:child_process");
   const out = execSync("npx tsx tests/groupGolden.ts", { encoding: "utf8" }).trim();
-  assert.equal(out, "120 group drafts digest 446813bc567af08a2d04cc9ad38636fc5a6aa54c82a2171e64652d9849d2cf4f");
+  assert.equal(out, "120 group drafts digest 603fcf65190e1bb64854cb861e9e400932acc4ab4d8204f78e31b191e53460ec");
 });
