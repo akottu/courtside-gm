@@ -1,3 +1,6 @@
+import PlayerSilhouette from "@/components/PlayerSilhouette";
+import { jerseyAvatarPlayer, NO_AVATAR } from "@/lib/jerseyAvatar";
+
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return "GM";
@@ -15,7 +18,7 @@ interface AvatarProps {
 }
 
 /**
- * Profile picture with an initials fallback. Uses a plain <img> rather than
+ * Profile picture: a legend's jersey ("jersey:<id>"), a photo URL, or initials. Uses a plain <img> rather than
  * next/image because avatar URLs come from whichever OAuth provider the user
  * signed in with, and so can't be pinned to a known remote pattern.
  */
@@ -23,7 +26,16 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
   const label = name ?? "GM";
   const dimension = { width: size, height: size };
 
-  if (url) {
+  const legend = jerseyAvatarPlayer(url);
+  if (legend) {
+    return (
+      <span style={dimension} className={`inline-block shrink-0 ${className}`} title={`${label} · ${legend.name} #${legend.number}`}>
+        <PlayerSilhouette teams={legend.teams} number={legend.number} name={legend.name} className="h-full w-full" />
+      </span>
+    );
+  }
+
+  if (url && url !== NO_AVATAR) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img

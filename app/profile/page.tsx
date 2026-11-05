@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
+import AvatarPicker from "@/components/AvatarPicker";
 import SavedGameCard from "@/components/SavedGameCard";
 import SiteHeader from "@/components/SiteHeader";
 import GmName from "@/components/play/GmName";
@@ -118,8 +119,9 @@ export default function ProfilePage() {
                 </p>
               </div>
             </div>
-            <div className="-mt-4 text-left [&>div]:text-left">
+            <div className="-mt-4 flex flex-col items-start gap-2 text-left [&>div]:text-left">
               <GmName prompt="Your GM name is" />
+              <AvatarPicker />
             </div>
 
             {error && (

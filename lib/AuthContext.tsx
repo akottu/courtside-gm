@@ -25,6 +25,10 @@ interface AuthContextValue {
   signOut: () => Promise<void>;
   /** Renames the signed-in player (their GM name). Resolves to an error message, or null. */
   setDisplayName: (name: string) => Promise<string | null>;
+  /** Sets the profile picture: "jersey:<id>", a photo URL, or "none". Resolves to an error, or null. */
+  setAvatar: (value: string) => Promise<string | null>;
+  /** The photo from the sign-in provider, to switch back to. */
+  providerAvatarUrl: string | null;
   error: string | null;
 }
 
@@ -165,6 +169,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [user]
   );
 
+  const setAvatar = useCallback(
+    async (value: string): Promise<string | null> => {
+      if (!supabase || !user) return "Sign in first.";
+      if (value.length > 500) return "That picture link is too long.";
+      const { data, error: updateError } = await supabase
+        .from("profiles")
+        .update({ avatar_url: value })
+        .eq("id", user.id)
+        .select()
+        .maybeSingle();
+      if (updateError) return updateError.message;
+      if (data) setProfile(data as Profile);
+      return null;
+    },
+    [user]
+  );
+
   const signOut = useCallback(async () => {
     if (!supabase) return;
     setError(null);
@@ -184,6 +205,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         signInWithGoogle,
         signOut,
         setDisplayName,
+        setAvatar,
+        providerAvatarUrl: user ? avatarFromUser(user) : null,
         error,
       }}
     >
