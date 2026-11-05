@@ -33,9 +33,19 @@ const DRAFT_POOL_SIZE = 10; // 5 per side
 const POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;
 const MAX_PER_POSITION = 3;
 
+/**
+ * A player as they appear in a given pool. Modern Day is "today's players,"
+ * so they wear this season's jersey; every other pool shows their iconic one.
+ */
+export function asInPool(player: Player, categoryId: CategoryId | string): Player {
+  if (categoryId !== "modern-day" || !player.current) return player;
+  const { team, number } = player.current;
+  return { ...player, number, teams: [team, ...player.teams.filter((t) => t !== team)] };
+}
+
 export function getCategoryPool(categoryId: CategoryId, players: Player[]): Player[] {
   if (categoryId === "all-decades") return players;
-  return players.filter((p) => p.categories.includes(categoryId));
+  return players.filter((p) => p.categories.includes(categoryId)).map((p) => asInPool(p, categoryId));
 }
 
 export function shuffle<T>(arr: T[], stream = "pool"): T[] {

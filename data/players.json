@@ -49,7 +49,11 @@
       "nba-75",
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "76ers",
+      "number": 23
+    }
   },
   {
     "id": 3,
@@ -60,8 +64,8 @@
     ],
     "era": "1970s-1980s",
     "teams": [
-      "Bucks",
-      "Lakers"
+      "Lakers",
+      "Bucks"
     ],
     "rating": 97,
     "accolades": [
@@ -183,7 +187,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Nuggets",
+      "number": 15
+    }
   },
   {
     "id": 9,
@@ -208,7 +216,11 @@
       "2010s-stars",
       "modern-day",
       "nba-75"
-    ]
+    ],
+    "current": {
+      "team": "Heat",
+      "number": 7
+    }
   },
   {
     "id": 10,
@@ -241,8 +253,8 @@
     ],
     "era": "1990s-2000s",
     "teams": [
-      "Magic",
       "Lakers",
+      "Magic",
       "Heat"
     ],
     "rating": 95,
@@ -370,7 +382,11 @@
       "2010s-stars",
       "modern-day",
       "nba-75"
-    ]
+    ],
+    "current": {
+      "team": "Rockets",
+      "number": 7
+    }
   },
   {
     "id": 17,
@@ -393,7 +409,11 @@
       "2010s-stars",
       "modern-day",
       "nba-75"
-    ]
+    ],
+    "current": {
+      "team": "Warriors",
+      "number": 30
+    }
   },
   {
     "id": 18,
@@ -563,8 +583,8 @@
     ],
     "era": "1970s-1980s",
     "teams": [
-      "Nets",
-      "76ers"
+      "76ers",
+      "Nets"
     ],
     "rating": 92,
     "accolades": [
@@ -587,8 +607,8 @@
     ],
     "era": "2010s-2020s",
     "teams": [
-      "Thunder",
       "Rockets",
+      "Thunder",
       "76ers",
       "Clippers"
     ],
@@ -601,7 +621,11 @@
       "2010s-stars",
       "modern-day",
       "nba-75"
-    ]
+    ],
+    "current": {
+      "team": "Cavaliers",
+      "number": 1
+    }
   },
   {
     "id": 27,
@@ -722,8 +746,8 @@
     ],
     "era": "1970s-1980s",
     "teams": [
-      "Rockets",
-      "76ers"
+      "76ers",
+      "Rockets"
     ],
     "rating": 90,
     "accolades": [
@@ -951,7 +975,11 @@
       "2010s-stars",
       "modern-day",
       "nba-75"
-    ]
+    ],
+    "current": {
+      "team": "Raptors",
+      "number": 2
+    }
   },
   {
     "id": 43,
@@ -973,7 +1001,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Lakers",
+      "number": 77
+    }
   },
   {
     "id": 44,
@@ -993,7 +1025,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Thunder",
+      "number": 2
+    }
   },
   {
     "id": 45,
@@ -1014,7 +1050,11 @@
     "categories": [
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "76ers",
+      "number": 21
+    }
   },
   {
     "id": 46,
@@ -1036,7 +1076,11 @@
     "categories": [
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Celtics",
+      "number": 0
+    }
   },
   {
     "id": 47,
@@ -1048,8 +1092,8 @@
     ],
     "era": "2010s-2020s",
     "teams": [
-      "Hornets/Pelicans",
-      "Lakers"
+      "Lakers",
+      "Hornets/Pelicans"
     ],
     "rating": 90,
     "accolades": [
@@ -1107,7 +1151,11 @@
       "2010s-stars",
       "modern-day",
       "nba-75"
-    ]
+    ],
+    "current": {
+      "team": "Trail Blazers",
+      "number": 0
+    }
   },
   {
     "id": 50,
@@ -1118,10 +1166,10 @@
     ],
     "era": "2010s-2020s",
     "teams": [
+      "Mavericks",
       "Cavaliers",
       "Celtics",
-      "Nets",
-      "Mavericks"
+      "Nets"
     ],
     "rating": 89,
     "accolades": [
@@ -1131,7 +1179,11 @@
     "categories": [
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Mavericks",
+      "number": 11
+    }
   },
   {
     "id": 51,
@@ -1516,7 +1568,11 @@
     "categories": [
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Celtics",
+      "number": 13
+    }
   },
   {
     "id": 69,
@@ -1627,9 +1683,9 @@
     ],
     "era": "1990s-2010s",
     "teams": [
+      "Nets",
       "Mavericks",
       "Suns",
-      "Nets",
       "Knicks"
     ],
     "rating": 85,
@@ -1913,8 +1969,8 @@
     ],
     "era": "1990s-2010s",
     "teams": [
-      "Wizards",
-      "Pistons"
+      "Pistons",
+      "Wizards"
     ],
     "rating": 80,
     "accolades": [
@@ -1953,8 +2009,8 @@
     ],
     "era": "1960s-1970s",
     "teams": [
-      "Bullets",
-      "Knicks"
+      "Knicks",
+      "Bullets"
     ],
     "rating": 83,
     "accolades": [
@@ -2311,7 +2367,11 @@
     "categories": [
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Nuggets",
+      "number": 10
+    }
   },
   {
     "id": 108,
@@ -2332,7 +2392,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Kings",
+      "number": 8
+    }
   },
   {
     "id": 109,
@@ -2353,7 +2417,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Kings",
+      "number": 10
+    }
   },
   {
     "id": 110,
@@ -2493,7 +2561,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Rockets",
+      "number": 36
+    }
   },
   {
     "id": 117,
@@ -2556,7 +2628,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Magic",
+      "number": 9
+    }
   },
   {
     "id": 120,
@@ -3099,7 +3175,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Rockets",
+      "number": 5
+    }
   },
   {
     "id": 148,
@@ -3139,7 +3219,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Grizzlies",
+      "number": 5
+    }
   },
   {
     "id": 150,
@@ -3160,7 +3244,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Bulls",
+      "number": 24
+    }
   },
   {
     "id": 151,
@@ -3181,7 +3269,11 @@
     "categories": [
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Hawks",
+      "number": 3
+    }
   },
   {
     "id": 152,
@@ -3203,7 +3295,11 @@
     "categories": [
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Clippers",
+      "number": 11
+    }
   },
   {
     "id": 153,
@@ -3224,7 +3320,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Nuggets",
+      "number": 17
+    }
   },
   {
     "id": 154,
@@ -3265,7 +3365,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Spurs",
+      "number": 40
+    }
   },
   {
     "id": 156,
@@ -3287,7 +3391,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "76ers",
+      "number": 1
+    }
   },
   {
     "id": 157,
@@ -3345,7 +3453,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Knicks",
+      "number": 0
+    }
   },
   {
     "id": 160,
@@ -3365,7 +3477,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Nuggets",
+      "number": 5
+    }
   },
   {
     "id": 161,
@@ -3386,7 +3502,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Hornets",
+      "number": 17
+    }
   },
   {
     "id": 162,
@@ -3406,7 +3526,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Spurs",
+      "number": 1
+    }
   },
   {
     "id": 163,
@@ -3426,7 +3550,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Timberwolves",
+      "number": 5
+    }
   },
   {
     "id": 164,
@@ -3446,7 +3574,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Trail Blazers",
+      "number": 1
+    }
   },
   {
     "id": 165,
@@ -3466,7 +3598,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Suns",
+      "number": 1
+    }
   },
   {
     "id": 166,
@@ -3487,7 +3623,11 @@
     "categories": [
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "76ers",
+      "number": 7
+    }
   },
   {
     "id": 167,
@@ -3507,7 +3647,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Pacers",
+      "number": 0
+    }
   },
   {
     "id": 168,
@@ -3526,7 +3670,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Magic",
+      "number": 5
+    }
   },
   {
     "id": 169,
@@ -3546,7 +3694,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Pelicans",
+      "number": 1
+    }
   },
   {
     "id": 170,
@@ -3566,7 +3718,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Wizards",
+      "number": 3
+    }
   },
   {
     "id": 171,
@@ -3586,7 +3742,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Timberwolves",
+      "number": 1
+    }
   },
   {
     "id": 172,
@@ -3608,7 +3768,11 @@
     "categories": [
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Knicks",
+      "number": 32
+    }
   },
   {
     "id": 173,
@@ -3628,7 +3792,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Heat",
+      "number": 13
+    }
   },
   {
     "id": 174,
@@ -3639,10 +3807,10 @@
     ],
     "era": "2010s-2020s",
     "teams": [
+      "Heat",
       "Bulls",
       "Timberwolves",
-      "76ers",
-      "Heat"
+      "76ers"
     ],
     "rating": 89,
     "accolades": [
@@ -3652,7 +3820,11 @@
     "categories": [
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Warriors",
+      "number": 10
+    }
   },
   {
     "id": 175,
@@ -3673,7 +3845,11 @@
     "categories": [
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Timberwolves",
+      "number": 27
+    }
   },
   {
     "id": 176,
@@ -3694,7 +3870,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Spurs",
+      "number": 4
+    }
   },
   {
     "id": 177,
@@ -3705,8 +3885,8 @@
     ],
     "era": "2010s-2020s",
     "teams": [
-      "Mavericks",
-      "Knicks"
+      "Knicks",
+      "Mavericks"
     ],
     "rating": 88,
     "accolades": [
@@ -3715,7 +3895,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Knicks",
+      "number": 11
+    }
   },
   {
     "id": 178,
@@ -3735,7 +3919,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Thunder",
+      "number": 7
+    }
   },
   {
     "id": 179,
@@ -3754,7 +3942,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Magic",
+      "number": 22
+    }
   },
   {
     "id": 180,
@@ -3773,7 +3965,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Cavaliers",
+      "number": 4
+    }
   },
   {
     "id": 181,
@@ -3798,7 +3994,11 @@
     "categories": [
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Warriors",
+      "number": 7
+    }
   },
   {
     "id": 182,
@@ -3820,7 +4020,11 @@
     "categories": [
       "2010s-stars",
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Cavaliers",
+      "number": 45
+    }
   },
   {
     "id": 183,
@@ -3831,8 +4035,8 @@
     ],
     "era": "1980s-1990s",
     "teams": [
-      "Pistons",
       "Bulls",
+      "Pistons",
       "Spurs"
     ],
     "rating": 86,
@@ -3879,8 +4083,8 @@
     ],
     "era": "2000s-2010s",
     "teams": [
-      "Grizzlies",
       "Lakers",
+      "Grizzlies",
       "Bulls",
       "Spurs"
     ],
@@ -3925,8 +4129,8 @@
     ],
     "era": "2010s-2020s",
     "teams": [
-      "Timberwolves",
       "Cavaliers",
+      "Timberwolves",
       "Heat"
     ],
     "rating": 83,
@@ -4220,7 +4424,11 @@
     ],
     "categories": [
       "modern-day"
-    ]
+    ],
+    "current": {
+      "team": "Pacers",
+      "number": 22
+    }
   },
   {
     "id": 202,
@@ -5322,8 +5530,8 @@
     ],
     "era": "1960s-1970s",
     "teams": [
-      "Pistons",
-      "Knicks"
+      "Knicks",
+      "Pistons"
     ],
     "rating": 81,
     "accolades": [

@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { ImageResponse } from "next/og";
 import playersData from "@/data/players.json";
-import { CATEGORIES } from "@/lib/categories";
+import { asInPool, CATEGORIES } from "@/lib/categories";
 import { JERSEY_PATH, jerseyColors } from "@/lib/jerseyColors";
 import type { Player } from "@/lib/types";
 
@@ -87,8 +87,8 @@ function Jersey({
   );
 }
 
-function Lineup({ ids, size = 150 }: { ids: number[]; size?: number }) {
-  const players = ids.map((id) => PLAYERS.find((p) => p.id === id)).filter(Boolean) as Player[];
+function Lineup({ ids, size = 150, category = "" }: { ids: number[]; size?: number; category?: string }) {
+  const players = (ids.map((id) => PLAYERS.find((p) => p.id === id)).filter(Boolean) as Player[]).map((p) => asInPool(p, category));
   return (
     <div style={{ display: "flex", gap: 4, marginLeft: -22 }}>
       {players.slice(0, 5).map((p) => (
@@ -198,7 +198,7 @@ function Card(d: CardData) {
           <Label>Head-to-head · {catName(d.category)}</Label>
           <Big size={84}>{`${d.winner} beat ${d.loser} ${d.score}`}</Big>
           <div style={{ display: "flex", marginTop: 10 }}>
-            <Lineup ids={d.lineup} size={190} />
+            <Lineup ids={d.lineup} category={d.category} size={190} />
           </div>
           <Cta>Run it back</Cta>
         </Frame>
@@ -209,7 +209,7 @@ function Card(d: CardData) {
           <Label>{catName(d.category)} · vs {d.opponent}</Label>
           <Big size={110}>{`${d.won ? "Won" : "Lost"} ${d.score}`}</Big>
           <div style={{ display: "flex", marginTop: 6 }}>
-            <Lineup ids={d.lineup} size={190} />
+            <Lineup ids={d.lineup} category={d.category} size={190} />
           </div>
           <Cta>Beat my lineup</Cta>
         </Frame>
@@ -221,7 +221,7 @@ function Card(d: CardData) {
           <Big size={104}>{`#${d.rank} of ${d.of} this week`}</Big>
           <Sub>{`${d.score} · team rating ${d.rating} · same draft for everyone`}</Sub>
           <div style={{ display: "flex", marginTop: 0 }}>
-            <Lineup ids={d.lineup} size={160} />
+            <Lineup ids={d.lineup} category={d.category} size={160} />
           </div>
           <Cta>Beat me</Cta>
         </Frame>
@@ -235,7 +235,7 @@ function Card(d: CardData) {
           </Big>
           {d.place !== 1 && d.champion ? <Sub>{`${d.champion} took the title`}</Sub> : null}
           <div style={{ display: "flex", marginTop: d.place !== 1 && d.champion ? 0 : 10 }}>
-            <Lineup ids={d.lineup} size={d.place !== 1 && d.champion ? 160 : 190} />
+            <Lineup ids={d.lineup} category={d.category} size={d.place !== 1 && d.champion ? 160 : 190} />
           </div>
           <Cta>Get in the next one</Cta>
         </Frame>

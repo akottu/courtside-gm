@@ -6,10 +6,14 @@ export interface Player {
   // 1-3 eligible positions, most natural first, e.g. ["PG", "SF", "PF"].
   positions: string[];
   era: string;
+  // The jersey team comes first (the player's iconic team, Shaq = Lakers);
+  // the rest follow in career order.
   teams: string[];
   rating: number;
   accolades: string[];
   categories: string[];
+  /** Active players: this season's team and number, worn in the Modern Day pool. */
+  current?: { team: string; number: number };
 }
 
 export type CategoryId =
