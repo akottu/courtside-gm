@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { AchievementsProvider } from "@/lib/AchievementsContext";
 import { AuthProvider } from "@/lib/AuthContext";
 import { GameProvider } from "@/lib/GameContext";
 
@@ -50,7 +51,9 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0a] text-white`}
       >
         <AuthProvider>
-          <GameProvider>{children}</GameProvider>
+          <AchievementsProvider>
+            <GameProvider>{children}</GameProvider>
+          </AchievementsProvider>
         </AuthProvider>
       </body>
     </html>

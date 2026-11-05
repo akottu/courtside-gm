@@ -1,6 +1,7 @@
 "use client";
 
 import Avatar from "@/components/Avatar";
+import GmLabel from "@/components/GmLabel";
 import type { ChallengeStandingRow } from "@/lib/gameRecords";
 
 function formatResult(row: ChallengeStandingRow): string {
@@ -32,8 +33,8 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
       >
         <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
         <Avatar name={row.display_name} url={row.avatar_url} size={26} />
-        <span className="min-w-0 flex-1 truncate text-left text-sm font-semibold text-white">
-          {row.display_name}
+        <span className="flex min-w-0 flex-1 items-center text-left text-sm font-semibold text-white">
+          <GmLabel name={row.display_name} style={row.avatar_url} showTitle />
           {isMe && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}
         </span>
         <span className="hidden shrink-0 text-[11px] text-neutral-600 sm:inline">

@@ -1,4 +1,5 @@
 import PlayerSilhouette from "@/components/PlayerSilhouette";
+import { parseStyle, RINGS } from "@/lib/cosmetics";
 import { jerseyAvatarPlayer, NO_AVATAR } from "@/lib/jerseyAvatar";
 
 function initials(name: string): string {
@@ -18,11 +19,30 @@ interface AvatarProps {
 }
 
 /**
- * Profile picture: a legend's jersey ("jersey:<id>"), a photo URL, or initials. Uses a plain <img> rather than
+ * Profile picture: a legend's jersey ("jersey:<id>"), a photo URL, or
+ * initials, with an unlocked ring around it if one is equipped (see
+ * lib/cosmetics.ts for how that's stored). Uses a plain <img> rather than
  * next/image because avatar URLs come from whichever OAuth provider the user
  * signed in with, and so can't be pinned to a known remote pattern.
  */
 export default function Avatar({ name, url, size = 32, className = "" }: AvatarProps) {
+  const style = parseStyle(url);
+  const ring = style.ring ? RINGS[style.ring] : undefined;
+  if (!ring) return <Picture name={name} url={style.avatar} size={size} className={className} />;
+  // A ring: the picture sits inside a thin circle of the ring's gradient.
+  const pad = Math.max(2, Math.round(size * 0.09));
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center justify-center rounded-full ${className}`}
+      style={{ width: size, height: size, background: ring.css, padding: pad }}
+      title={`${ring.label} ring`}
+    >
+      <Picture name={name} url={style.avatar} size={size - pad * 2} />
+    </span>
+  );
+}
+
+function Picture({ name, url, size, className = "" }: { name: string | null; url: string | null; size: number; className?: string }) {
   const label = name ?? "GM";
   const dimension = { width: size, height: size };
 

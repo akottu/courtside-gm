@@ -1,0 +1,397 @@
+import playersData from "@/data/players.json";
+import { FRANCHISES, franchiseOf } from "./cosmetics";
+import type { GameRecord, SavedRosterSlot } from "./gameRecords";
+import { AVATAR_PLAYERS } from "./jerseyAvatar";
+import { STARTING_BUDGET, type Player } from "./types";
+
+/**
+ * 250 achievements, all worked out from games already saved (so they unlock
+ * retroactively). Events are replayed oldest first; an achievement unlocks
+ * at the first event where its test passes. Some unlock a cosmetic.
+ */
+
+export type Reward = { kind: "jersey"; playerId: number } | { kind: "color"; id: string } | { kind: "ring"; id: string };
+
+export type AchievementCategory =
+  | "Legends"
+  | "Franchises"
+  | "Milestones"
+  | "Series drama"
+  | "Auction craft"
+  | "Roster building"
+  | "Upsets"
+  | "Head-to-head"
+  | "Groups"
+  | "Weekly challenge";
+
+export const CATEGORY_ORDER: AchievementCategory[] = [
+  "Milestones",
+  "Series drama",
+  "Auction craft",
+  "Roster building",
+  "Upsets",
+  "Head-to-head",
+  "Groups",
+  "Weekly challenge",
+  "Franchises",
+  "Legends",
+];
+
+/** A finished series (vs CPU or head-to-head), or a finished group draft. */
+export type AchievementEvent =
+  | { kind: "game"; at: string; game: GameRecord }
+  | { kind: "group"; at: string; id: string; size: number; place: number; seed: number };
+
+/** Running totals across everything replayed so far (this event included). */
+export interface Totals {
+  played: number;
+  won: number;
+  wonByPool: Record<string, number>;
+  sweeps: number;
+  streak: number;
+  lowerRatedWins: number;
+  h2hPlayed: number;
+  h2hWon: number;
+  h2hStreak: number;
+  beaten: Record<string, number>;
+  groupsPlayed: number;
+  groupsWon: number;
+  challengeWeeks: Set<string>;
+}
+
+interface Achievement {
+  id: string;
+  name: string;
+  description: string;
+  category: AchievementCategory;
+  reward?: Reward;
+  test: (e: AchievementEvent, t: Totals) => boolean;
+}
+
+export type AchievementInfo = Omit<Achievement, "test">;
+
+const PLAYERS = new Map((playersData as Player[]).map((p) => [p.id, p]));
+
+// --- helpers on one saved game -----------------------------------------------
+
+const isGame = (e: AchievementEvent): e is Extract<AchievementEvent, { kind: "game" }> => e.kind === "game";
+const isH2H = (g: GameRecord) => Boolean(g.mode?.startsWith("pvp"));
+const won = (e: AchievementEvent) => isGame(e) && e.game.user_won;
+const roster = (g: GameRecord): SavedRosterSlot[] => g.user_roster ?? [];
+const spent = (g: GameRecord) => roster(g).reduce((n, s) => n + (s.bid_amount ?? 0), 0);
+const players = (g: GameRecord) => roster(g).map((s) => PLAYERS.get(s.player_id)).filter((p): p is Player => Boolean(p));
+const log = (g: GameRecord) => g.series_log ?? [];
+const margins = (g: GameRecord) => log(g).map((x) => x.user_score - x.cpu_score);
+const myWins = (g: GameRecord) => log(g).filter((x) => x.user_win).length;
+const myLosses = (g: GameRecord) => log(g).length - myWins(g);
+const history = (g: GameRecord) => g.draft_history ?? [];
+const decade = (era: string) => era.slice(0, 4);
+const isGuard = (p: Player) => p.positions[0] === "PG" || p.positions[0] === "SG";
+const isBig = (p: Player) => p.positions[0] === "C" || p.positions[0] === "PF";
+
+function wasAt(g: GameRecord, wins: number, losses: number): boolean {
+  let w = 0;
+  let l = 0;
+  for (const x of log(g)) {
+    if (x.user_win) w++;
+    else l++;
+    if (w === wins && l === losses) return true;
+  }
+  return false;
+}
+
+/** The pool's players, best first, as seen in the draft history. */
+function poolRanked(g: GameRecord): number[] {
+  const ids = Array.from(new Set(history(g).map((h) => h.player_id)));
+  return ids.sort((a, b) => (PLAYERS.get(b)?.rating ?? 0) - (PLAYERS.get(a)?.rating ?? 0));
+}
+const mine = (g: GameRecord) => new Set(roster(g).map((s) => s.player_id));
+
+const g = (test: (game: GameRecord, t: Totals, e: AchievementEvent) => boolean) => (e: AchievementEvent, t: Totals) =>
+  isGame(e) && test(e.game, t, e);
+const gw = (test: (game: GameRecord, t: Totals) => boolean) => g((game, t) => game.user_won && test(game, t));
+
+// --- the list ------------------------------------------------------------------
+
+const A: Achievement[] = [];
+const add = (category: AchievementCategory, id: string, name: string, description: string, test: Achievement["test"], reward?: Reward) =>
+  A.push({ id, name, description, category, test, ...(reward ? { reward } : {}) });
+
+// Milestones (25)
+const RING_AT: Record<number, string> = { 10: "bronze", 50: "silver", 100: "gold", 250: "diamond" };
+for (const n of [1, 5, 10, 25, 50, 100, 250]) {
+  add("Milestones", `played-${n}`, n === 1 ? "Tip-Off" : `${n} Series`, `Play ${n === 1 ? "your first series" : `${n} series`}.`, (e, t) => isGame(e) && t.played >= n);
+}
+for (const n of [1, 5, 10, 25, 50, 100, 250]) {
+  const ring = RING_AT[n];
+  add(
+    "Milestones",
+    `won-${n}`,
+    n === 1 ? "First Banner" : `${n} Wins`,
+    `Win ${n === 1 ? "your first series" : `${n} series`}.${ring ? ` Unlocks the ${ring} ring.` : ""}`,
+    (e, t) => won(e) && t.won >= n,
+    ring ? { kind: "ring", id: ring } : undefined
+  );
+}
+const POOLS: [string, string][] = [
+  ["hall-of-fame", "Hall of Famers"],
+  ["2010s-stars", "2010s Stars"],
+  ["all-decades", "All Decades"],
+  ["nba-75", "NBA 75"],
+  ["modern-day", "Modern Day"],
+];
+for (const [pool, label] of POOLS) {
+  for (const n of [10, 50]) {
+    add("Milestones", `pool-${pool}-${n}`, `${label} ${n === 10 ? "Regular" : "Lifer"}`, `Win ${n} series in ${label}.`, (e, t) =>
+      won(e) && isGame(e) && e.game.category === pool && (t.wonByPool[pool] ?? 0) >= n
+    );
+  }
+}
+add("Milestones", "grand-tour", "Grand Tour", "Win a series in every player pool. Unlocks the Prism name color.", (e, t) =>
+  won(e) && POOLS.every(([p]) => (t.wonByPool[p] ?? 0) > 0), { kind: "color", id: "PRISM" });
+
+// Series drama (20)
+add("Series drama", "sweep", "Clean Sweep", "Win a series 4-0.", gw((x) => myLosses(x) === 0));
+add("Series drama", "sweep-10", "Broom Closet", "Sweep 10 series. Unlocks the ice ring.", (e, t) => won(e) && isGame(e) && myLosses(e.game) === 0 && t.sweeps >= 10, { kind: "ring", id: "ice" });
+add("Series drama", "game-7", "Game 7 Hero", "Win a series in seven games.", gw((x) => log(x).length === 7));
+add("Series drama", "down-0-2", "Down Two", "Win a series after trailing 0-2.", gw((x) => wasAt(x, 0, 2)));
+add("Series drama", "down-1-3", "Down 3-1", "Win a series after trailing 1-3. Unlocks the flame ring.", gw((x) => wasAt(x, 1, 3)), { kind: "ring", id: "flame" });
+add("Series drama", "lose-g1", "Shake It Off", "Lose Game 1 and win the series.", gw((x) => log(x)[0]?.user_win === false));
+add("Series drama", "statement", "Statement Series", "Win a series with every win by 10 or more.", gw((x) => margins(x).filter((m) => m > 0).every((m) => m >= 10)));
+add("Series drama", "by-one", "By a Hair", "Win a game by a single point.", g((x) => margins(x).some((m) => m === 1)));
+add("Series drama", "by-thirty", "Thirty-Point Statement", "Win a game by 30 or more.", g((x) => margins(x).some((m) => m >= 30)));
+add("Series drama", "score-140", "Fireworks", "Score 140 or more in a game.", g((x) => log(x).some((s) => s.user_score >= 140)));
+add("Series drama", "under-90", "Lockdown", "Hold your opponent under 90 in a game.", g((x) => log(x).some((s) => s.cpu_score < 90)));
+add("Series drama", "force-7", "Force Seven", "Trail 2-3 and win Game 7.", gw((x) => wasAt(x, 2, 3) && log(x).length === 7));
+add("Series drama", "lose-7", "So Close", "Lose a series in seven games.", g((x) => !x.user_won && log(x).length === 7));
+add("Series drama", "swept", "Character Building", "Get swept. It happens to everyone.", g((x) => !x.user_won && myWins(x) === 0));
+add("Series drama", "streak-3", "Hat Trick", "Win 3 series in a row.", (e, t) => won(e) && t.streak >= 3);
+add("Series drama", "streak-10", "Dynasty", "Win 10 series in a row.", (e, t) => won(e) && t.streak >= 10);
+add("Series drama", "nail-biters", "Nail-Biters", "Play a series where every game is decided by 5 or fewer.", g((x) => log(x).length >= 4 && margins(x).every((m) => Math.abs(m) <= 5)));
+add("Series drama", "closer", "Closer", "Win the clinching game by 20 or more.", gw((x) => (margins(x).at(-1) ?? 0) >= 20));
+add("Series drama", "two-two", "Even Steven", "Win a series that was tied 2-2.", gw((x) => wasAt(x, 2, 2)));
+add("Series drama", "photo-finish", "Photo Finish", "Win a series by under 10 total points.", gw((x) => margins(x).reduce((a, b) => a + b, 0) < 10));
+
+// Auction craft (25)
+const userWonRounds = (x: GameRecord) => history(x).filter((h) => h.winner === "user");
+add("Auction craft", "every-penny", "Every Penny", `Spend exactly $${STARTING_BUDGET} on a full roster.`, g((x) => roster(x).length === 5 && spent(x) === STARTING_BUDGET));
+add("Auction craft", "left-5", "Change Left Over", "Win a series with $5 or more unspent.", gw((x) => STARTING_BUDGET - spent(x) >= 5));
+add("Auction craft", "left-10", "Money in the Bank", "Win a series with $10 or more unspent.", gw((x) => STARTING_BUDGET - spent(x) >= 10));
+add("Auction craft", "spent-8", "Penny Pincher", "Win a series spending $8 or less.", gw((x) => spent(x) <= 8));
+add("Auction craft", "free-90", "Highway Robbery", "Land a 90+ player for $0.", g((x) => roster(x).some((s) => s.rating >= 90 && s.bid_amount === 0)));
+add("Auction craft", "cheap-95", "Steal of the Century", "Land a 95+ player for $3 or less.", g((x) => roster(x).some((s) => s.rating >= 95 && s.bid_amount <= 3)));
+add("Auction craft", "pay-15", "Big Spender", "Pay $15 or more for one player.", g((x) => roster(x).some((s) => s.bid_amount >= 15)));
+add("Auction craft", "pay-20", "All In", "Pay $20 or more for one player and win the series.", gw((x) => roster(x).some((s) => s.bid_amount >= 20)));
+add("Auction craft", "bargain-bin", "Bargain Bin", "Win a series with every player costing $5 or less.", gw((x) => roster(x).length === 5 && roster(x).every((s) => s.bid_amount <= 5)));
+add("Auction craft", "coin-1", "Heads!", "Win a coin flip.", g((x) => history(x).some((h) => h.coin_flip && h.winner === "user")));
+add("Auction craft", "coin-3", "Lucky Streak", "Win 3 coin flips in one draft.", g((x) => history(x).filter((h) => h.coin_flip && h.winner === "user").length >= 3));
+const byOne = (x: GameRecord) => userWonRounds(x).filter((h) => !h.user_passed && !h.cpu_passed && h.user_bid === h.cpu_bid + 1).length;
+add("Auction craft", "by-dollar", "By a Dollar", "Win a player by bidding exactly $1 more.", g((x) => byOne(x) >= 1));
+add("Auction craft", "dollar-store", "Dollar Store", "Win 3 players by exactly $1 in one draft.", g((x) => byOne(x) >= 3));
+add("Auction craft", "freebie", "Freebie", "Get a player free after the other roster filled.", g((x) => userWonRounds(x).some((h) => h.auto_awarded)));
+add("Auction craft", "hand-me-downs", "Hand-Me-Downs", "Get 3 free players in one draft.", g((x) => userWonRounds(x).filter((h) => h.auto_awarded).length >= 3));
+add("Auction craft", "never-pass", "No Fear", "Go a whole draft without passing.", g((x) => history(x).length > 0 && history(x).every((h) => h.auto_awarded || !h.user_passed)));
+add("Auction craft", "patience", "Patience", "Pass 10 or more times and still win the series.", gw((x) => history(x).filter((h) => h.user_passed && !h.auto_awarded).length >= 10));
+add("Auction craft", "even-split", "Even Split", "Pay exactly $5 for all five players.", g((x) => roster(x).length === 5 && roster(x).every((s) => s.bid_amount === 5)));
+add("Auction craft", "zero-hero", "Zero Hero", "Win a player with a $0 bid.", g((x) => userWonRounds(x).some((h) => !h.auto_awarded && !h.user_passed && h.user_bid === 0)));
+add("Auction craft", "bidding-wars", "Bidding Wars", "Lose 5 bidding wars in one draft and still win the series.", gw((x) => history(x).filter((h) => h.winner === "cpu" && !h.user_passed && !h.auto_awarded).length >= 5));
+add("Auction craft", "no-two-alike", "No Two Alike", "Pay a different price for every player.", g((x) => roster(x).length === 5 && new Set(roster(x).map((s) => s.bid_amount)).size === 5));
+add("Auction craft", "top-dog", "Top Dog", "Land the best player in the pool.", g((x) => mine(x).has(poolRanked(x)[0])));
+add("Auction craft", "big-three", "Big Three", "Land the three best players in the pool.", g((x) => poolRanked(x).slice(0, 3).every((id) => mine(x).has(id)) && poolRanked(x).length >= 3));
+add("Auction craft", "without-best", "Plan B", "Win a series without the pool's best player.", gw((x) => poolRanked(x).length > 0 && !mine(x).has(poolRanked(x)[0])));
+add("Auction craft", "outbid-10", "Outbid", "Win a player over an opponent's bid of $10 or more.", g((x) => userWonRounds(x).some((h) => !h.cpu_passed && h.cpu_bid >= 10)));
+
+// Roster building (15)
+const penalty = (x: GameRecord) => roster(x).reduce((n, s) => n + (s.rating - s.effective_rating), 0);
+add("Roster building", "by-the-book", "By the Book", "Field a lineup with everyone at a natural position.", g((x) => roster(x).length === 5 && penalty(x) === 0));
+for (const [n, name] of [[88, "Contender"], [90, "Juggernaut"], [92, "Superteam"]] as const) {
+  add("Roster building", `team-${n}`, name, `Field a team rated ${n} or higher.`, g((x) => x.user_avg_rating >= n));
+}
+add("Roster building", "team-94", "Dream Team", "Field a team rated 94 or higher. Unlocks the Championship gold name color.", g((x) => x.user_avg_rating >= 94), { kind: "color", id: "GOLD" });
+add("Roster building", "point-center", "Point Center", "Win a series with a big man playing point guard.", gw((x) => roster(x).some((s) => s.position_assigned === "PG" && isBig(PLAYERS.get(s.player_id) ?? ({ positions: [] } as unknown as Player)))));
+add("Roster building", "role-players", "Role Players", "Win a series with nobody rated over 85.", gw((x) => roster(x).length === 5 && roster(x).every((s) => s.rating <= 85)));
+add("Roster building", "all-90", "All-Star Team", "Win a series with every player rated 90+.", gw((x) => roster(x).length === 5 && roster(x).every((s) => s.rating >= 90)));
+add("Roster building", "positionless", "Positionless", "Win a series with 10 or more points of position penalties.", gw((x) => penalty(x) >= 10));
+add("Roster building", "twin-towers", "Twin Towers", "Roster two true centers.", g((x) => players(x).filter((p) => p.positions[0] === "C").length >= 2));
+add("Roster building", "through-the-ages", "Through the Ages", "Roster five players from five different decades.", g((x) => new Set(players(x).map((p) => decade(p.era))).size === 5));
+add("Roster building", "time-capsule", "Time Capsule", "Roster five players who all started in the same decade.", g((x) => players(x).length === 5 && new Set(players(x).map((p) => decade(p.era))).size === 1));
+add("Roster building", "doppelganger", "Doppelgänger", "Roster two players who wore the same number.", g((x) => {
+  const nums = roster(x).map((s) => s.number).filter((n): n is number => n !== null && n !== undefined);
+  return new Set(nums).size < nums.length;
+}));
+add("Roster building", "guard-play", "Guard Play", "Win a series with three or more natural guards.", gw((x) => players(x).filter(isGuard).length >= 3));
+add("Roster building", "melting-pot", "Melting Pot", "Win a series with players from five different franchises.", gw((x) => new Set(roster(x).map((s) => franchiseOf(s.team))).size === 5));
+
+// Upsets (6)
+const gap = (x: GameRecord) => x.cpu_avg_rating - x.user_avg_rating;
+add("Upsets", "upset-2", "Upset", "Beat a team rated 2+ points higher.", gw((x) => gap(x) >= 2));
+add("Upsets", "upset-5", "Stunner", "Beat a team rated 5+ points higher.", gw((x) => gap(x) >= 5));
+add("Upsets", "upset-8", "Miracle", "Beat a team rated 8+ points higher.", gw((x) => gap(x) >= 8));
+add("Upsets", "giant-killer", "Giant Killer", "Win 5 series with the lower-rated team.", (e, t) => won(e) && isGame(e) && gap(e.game) > 0 && t.lowerRatedWins >= 5);
+add("Upsets", "paper-tiger", "Paper Tiger", "Lose a series while rated 5+ points higher.", g((x) => !x.user_won && gap(x) <= -5));
+add("Upsets", "shock-sweep", "Shock Sweep", "Sweep a higher-rated team.", gw((x) => gap(x) > 0 && myLosses(x) === 0));
+
+// Head-to-head (15)
+const h2h = (test: (x: GameRecord, t: Totals) => boolean) => g((x, t) => isH2H(x) && test(x, t));
+add("Head-to-head", "h2h-1", "Challenger", "Play a head-to-head series.", h2h(() => true));
+add("Head-to-head", "h2h-win", "Bragging Rights", "Win a head-to-head series.", h2h((x) => x.user_won));
+for (const n of [5, 10, 25, 50, 100]) {
+  add("Head-to-head", `h2h-win-${n}`, `${n} Head-to-Head Wins`, `Win ${n} head-to-head series.`, h2h((x, t) => x.user_won && t.h2hWon >= n));
+}
+add("Head-to-head", "h2h-opp-3", "Making Rounds", "Beat 3 different opponents.", h2h((x, t) => x.user_won && Object.keys(t.beaten).length >= 3));
+add("Head-to-head", "h2h-opp-10", "Gatekeeper", "Beat 10 different opponents.", h2h((x, t) => x.user_won && Object.keys(t.beaten).length >= 10));
+add("Head-to-head", "h2h-rival", "Rivalry", "Beat the same opponent 5 times.", h2h((x, t) => x.user_won && Object.values(t.beaten).some((n) => n >= 5)));
+add("Head-to-head", "h2h-streak-3", "On a Heater", "Win 3 head-to-head series in a row.", h2h((x, t) => x.user_won && t.h2hStreak >= 3));
+add("Head-to-head", "h2h-streak-5", "Untouchable", "Win 5 head-to-head series in a row.", h2h((x, t) => x.user_won && t.h2hStreak >= 5));
+add("Head-to-head", "h2h-sweep", "Friendly Fire", "Sweep a friend.", h2h((x) => x.user_won && myLosses(x) === 0));
+add("Head-to-head", "h2h-comeback", "Rally", "Beat a friend after trailing 0-2.", h2h((x) => x.user_won && wasAt(x, 0, 2)));
+add("Head-to-head", "h2h-seven", "Instant Classic", "Win a head-to-head series in seven.", h2h((x) => x.user_won && log(x).length === 7));
+
+// Groups (10)
+const grp = (test: (e: Extract<AchievementEvent, { kind: "group" }>, t: Totals) => boolean) => (e: AchievementEvent, t: Totals) =>
+  e.kind === "group" && test(e, t);
+add("Groups", "group-1", "Party Starter", "Finish a group draft.", grp(() => true));
+add("Groups", "group-win", "Last One Standing", "Win a group draft.", grp((e) => e.place === 1));
+for (const n of [3, 4, 5, 6, 7, 8]) {
+  add(
+    "Groups",
+    `group-win-${n}`,
+    `Best of ${n}`,
+    `Win a group draft of ${n}.${n === 8 ? " Unlocks the crown ring." : ""}`,
+    grp((e) => e.place === 1 && e.size === n),
+    n === 8 ? { kind: "ring", id: "crown" } : undefined
+  );
+}
+add("Groups", "group-runner-up", "Silver Lining", "Finish second in a group draft.", grp((e) => e.place === 2));
+add("Groups", "group-cinderella", "Cinderella", "Win a group draft as the lowest seed.", grp((e) => e.place === 1 && e.seed === e.size));
+
+// Weekly challenge (5)
+const ch = (x: GameRecord) => Boolean(x.challenge_week);
+add("Weekly challenge", "ch-play", "Weekly Regular", "Play a weekly challenge.", g((x) => ch(x)));
+add("Weekly challenge", "ch-win", "Puzzle Solved", "Win a weekly challenge series.", g((x) => ch(x) && x.user_won));
+add("Weekly challenge", "ch-first-try", "First Try", "Win a weekly challenge on your first try. Unlocks the lightning ring.", (e) => e.kind === "game" && firstTryWin.has(e.game.id), { kind: "ring", id: "lightning" });
+add("Weekly challenge", "ch-weeks-4", "Habit", "Play the weekly challenge in 4 different weeks.", (e, t) => isGame(e) && ch(e.game) && t.challengeWeeks.size >= 4);
+add("Weekly challenge", "ch-weeks-10", "Devotee", "Play the weekly challenge in 10 different weeks.", (e, t) => isGame(e) && ch(e.game) && t.challengeWeeks.size >= 10);
+
+// Franchises (30): win with a few players from one franchise. Unlocks its color.
+const FRANCHISE_NAMES: Record<string, string> = {
+  ATL: "Highlight Factory", BOS: "Banner Night", BKN: "Brooklyn's Finest", CHA: "Buzz City", CHI: "Windy City",
+  CLE: "The Land", DAL: "Mavs Movement", DEN: "Mile High", DET: "Bad Boys", GSW: "Dub Nation",
+  HOU: "Clutch City", IND: "Hoosier Hysteria", LAC: "Lob City", LAL: "Showtime", MEM: "Grit and Grind",
+  MIA: "Heat Culture", MIL: "Fear the Deer", MIN: "Timberwolves Pack", NOP: "Bird Is the Word", NYK: "Garden Party",
+  OKC: "Thunder Up", ORL: "Magic Kingdom", PHI: "The Process", PHX: "Seven Seconds", POR: "Rip City",
+  SAC: "Light the Beam", SAS: "Spurs Way", TOR: "We the North", UTA: "Jazz Hands", WAS: "District Ball",
+};
+const franchiseCount = (() => {
+  const c: Record<string, number> = {};
+  for (const p of Array.from(PLAYERS.values())) {
+    const ids = new Set([franchiseOf(p.teams[0]), franchiseOf((p as Player & { current?: { team: string } }).current?.team)]);
+    for (const id of Array.from(ids)) if (id) c[id] = (c[id] ?? 0) + 1;
+  }
+  return c;
+})();
+for (const f of FRANCHISES) {
+  // Three of a kind for franchises with plenty of players in the game; fewer where that's not realistic.
+  const need = Math.max(1, Math.min(franchiseCount[f.id] ?? 1, (franchiseCount[f.id] ?? 0) >= 8 ? 3 : 2));
+  add(
+    "Franchises",
+    `franchise-${f.id}`,
+    FRANCHISE_NAMES[f.id],
+    `Win a series with ${need === 1 ? "a" : need} ${f.team} player${need === 1 ? "" : "s"}. Unlocks the ${f.team} name color.`,
+    gw((x) => roster(x).filter((s) => franchiseOf(s.team) === f.id).length >= need),
+    { kind: "color", id: f.id }
+  );
+}
+
+// Legends (99): win with a legend to wear his jersey.
+for (const p of AVATAR_PLAYERS) {
+  add("Legends", `legend-${p.id}`, p.name, `Win a series with ${p.name} on your roster. Unlocks his jersey.`, gw((x) => mine(x).has(p.id)), {
+    kind: "jersey",
+    playerId: p.id,
+  });
+}
+
+export const ACHIEVEMENTS: AchievementInfo[] = A.map(({ test: _test, ...info }) => {
+  void _test;
+  return info;
+});
+export const ACHIEVEMENT_COUNT = A.length;
+export const achievementById = new Map(ACHIEVEMENTS.map((a) => [a.id, a]));
+
+// Weekly challenge first tries are found in a pre-pass over all games.
+let firstTryWin = new Set<string>();
+
+/** Replays everything, oldest first. Returns each unlocked achievement's unlock time. */
+export function evaluateAchievements(events: AchievementEvent[]): Map<string, string> {
+  const sorted = [...events].sort((a, b) => a.at.localeCompare(b.at));
+  const firstOfWeek = new Map<string, GameRecord>();
+  for (const e of sorted) if (isGame(e) && e.game.challenge_week && !firstOfWeek.has(e.game.challenge_week)) firstOfWeek.set(e.game.challenge_week, e.game);
+  firstTryWin = new Set(Array.from(firstOfWeek.values()).filter((x) => x.user_won).map((x) => x.id));
+
+  const t: Totals = {
+    played: 0,
+    won: 0,
+    wonByPool: {},
+    sweeps: 0,
+    streak: 0,
+    lowerRatedWins: 0,
+    h2hPlayed: 0,
+    h2hWon: 0,
+    h2hStreak: 0,
+    beaten: {},
+    groupsPlayed: 0,
+    groupsWon: 0,
+    challengeWeeks: new Set(),
+  };
+  const unlocked = new Map<string, string>();
+  for (const e of sorted) {
+    if (isGame(e)) {
+      const x = e.game;
+      t.played++;
+      if (x.challenge_week) t.challengeWeeks.add(x.challenge_week);
+      if (x.user_won) {
+        t.won++;
+        t.wonByPool[x.category] = (t.wonByPool[x.category] ?? 0) + 1;
+        t.streak++;
+        if (myLosses(x) === 0) t.sweeps++;
+        if (gap(x) > 0) t.lowerRatedWins++;
+      } else t.streak = 0;
+      if (isH2H(x)) {
+        t.h2hPlayed++;
+        if (x.user_won) {
+          t.h2hWon++;
+          t.h2hStreak++;
+          const opp = x.opponent_name ?? "?";
+          t.beaten[opp] = (t.beaten[opp] ?? 0) + 1;
+        } else t.h2hStreak = 0;
+      }
+    } else {
+      t.groupsPlayed++;
+      if (e.place === 1) t.groupsWon++;
+    }
+    for (const a of A) {
+      if (unlocked.has(a.id)) continue;
+      try {
+        if (a.test(e, t)) unlocked.set(a.id, e.at);
+      } catch {
+        // A malformed old row shouldn't stop the rest from being checked.
+      }
+    }
+  }
+  return unlocked;
+}
+
+/** Everything a set of unlocks lets a GM wear. */
+export function unlockedRewards(unlocked: Map<string, string> | Set<string>) {
+  const ids = unlocked instanceof Map ? Array.from(unlocked.keys()) : Array.from(unlocked);
+  const jerseys = new Set<number>();
+  const colors = new Set<string>();
+  const rings = new Set<string>();
+  for (const id of ids) {
+    const r = achievementById.get(id)?.reward;
+    if (r?.kind === "jersey") jerseys.add(r.playerId);
+    else if (r?.kind === "color") colors.add(r.id);
+    else if (r?.kind === "ring") rings.add(r.id);
+  }
+  return { jerseys, colors, rings };
+}

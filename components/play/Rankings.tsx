@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Avatar from "@/components/Avatar";
+import GmLabel from "@/components/GmLabel";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
 
@@ -66,7 +67,9 @@ export default function Rankings({ initial = "sealed", showAvatars = true }: { i
             >
               <span className="w-5 text-center font-mono text-xs font-bold text-neutral-500">{i + 1}</span>
               {showAvatars && <Avatar name={row.display_name} url={row.avatar_url} size={26} />}
-              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{row.display_name}</span>
+              <span className="flex min-w-0 flex-1 text-sm font-semibold text-white">
+                <GmLabel name={row.display_name} style={row.avatar_url} showTitle={showAvatars} />
+              </span>
               <span className="font-mono text-xs text-neutral-500">
                 {row.wins}-{row.losses}
               </span>

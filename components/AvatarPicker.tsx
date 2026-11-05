@@ -3,99 +3,219 @@
 import { useMemo, useState } from "react";
 import Avatar from "@/components/Avatar";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
+import { ACHIEVEMENTS, achievementById } from "@/lib/achievements";
+import { useAchievements } from "@/lib/AchievementsContext";
 import { useAuth } from "@/lib/AuthContext";
-import { AVATAR_PLAYERS, jerseyAvatarPlayer, jerseyAvatarValue, NO_AVATAR } from "@/lib/jerseyAvatar";
+import { buildStyle, nameStyle, NAME_COLORS, NO_AVATAR, RINGS, type ProfileStyle } from "@/lib/cosmetics";
+import { AVATAR_PLAYERS, jerseyAvatarPlayer, jerseyAvatarValue } from "@/lib/jerseyAvatar";
 
-/** "Change picture": wear a legend's jersey, or go back to your photo or initials. */
+type Tab = "picture" | "color" | "ring" | "title";
+
+/** The locker: jerseys, name colors, rings and titles, each earned through achievements. */
 export default function AvatarPicker() {
-  const { user, displayName, avatarUrl, providerAvatarUrl, setAvatar } = useAuth();
+  const { user, displayName, providerAvatarUrl } = useAuth();
+  const { unlocked, rewards, style, equip } = useAchievements();
   const [open, setOpen] = useState(false);
+  const [tab, setTab] = useState<Tab>("picture");
   const [query, setQuery] = useState("");
-  const [saving, setSaving] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const shown = useMemo(() => {
+  // Which achievement unlocks each reward, for the locked tiles' hints.
+  const unlockerOf = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const a of ACHIEVEMENTS) if (a.reward) m.set(`${a.reward.kind}:${a.reward.kind === "jersey" ? a.reward.playerId : a.reward.id}`, a.description);
+    return m;
+  }, []);
+
+  const jerseys = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return AVATAR_PLAYERS;
-    return AVATAR_PLAYERS.filter((p) => p.name.toLowerCase().includes(q) || p.teams[0]?.toLowerCase().includes(q));
-  }, [query]);
+    const list = q ? AVATAR_PLAYERS.filter((p) => p.name.toLowerCase().includes(q) || p.teams[0]?.toLowerCase().includes(q)) : AVATAR_PLAYERS;
+    // Earned first, then the rest.
+    return [...list].sort((a, b) => Number(rewards.jerseys.has(b.id)) - Number(rewards.jerseys.has(a.id)));
+  }, [query, rewards.jerseys]);
 
   if (!user) return null;
-  const current = jerseyAvatarPlayer(avatarUrl);
+  const current = jerseyAvatarPlayer(style.avatar);
 
-  async function choose(value: string) {
-    setSaving(value);
-    const err = await setAvatar(value);
-    setSaving(null);
-    setError(err);
+  async function wear(patch: Partial<ProfileStyle>) {
+    setSaving(true);
+    setError(await equip(patch));
+    setSaving(false);
   }
 
   if (!open) {
     return (
       <button onClick={() => setOpen(true)} className="text-xs font-semibold text-amber-400 hover:text-amber-300">
-        Change picture
+        Customize your look
       </button>
     );
   }
 
-  const tile = (selected: boolean) =>
-    `flex flex-col items-center gap-1 rounded-xl border p-1.5 transition disabled:opacity-50 ${
-      selected ? "border-amber-500 bg-amber-500/10" : "border-neutral-800 bg-neutral-900/60 hover:border-neutral-600"
+  const tile = (selected: boolean, locked = false) =>
+    `flex flex-col items-center gap-1 rounded-xl border p-1.5 transition ${
+      selected
+        ? "border-amber-500 bg-amber-500/10"
+        : locked
+          ? "border-neutral-900 bg-neutral-950 opacity-40"
+          : "border-neutral-800 bg-neutral-900/60 hover:border-neutral-600"
     }`;
+  const preview = (patch: Partial<ProfileStyle>) => buildStyle({ ...style, ...patch });
+  const titles = ACHIEVEMENTS.filter((a) => unlocked?.has(a.id));
 
   return (
     <section className="w-full rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-amber-400">Pick your jersey</h2>
+        <div className="flex min-w-0 items-center gap-3">
+          <Avatar name={displayName} url={buildStyle(style)} size={44} />
+          <div className="min-w-0">
+            <p className="truncate text-sm font-bold" style={nameStyle(style.color)}>
+              {displayName}
+            </p>
+            {style.title && <p className="truncate text-[10px] font-semibold uppercase tracking-wide text-neutral-500">{achievementById.get(style.title)?.name}</p>}
+          </div>
+        </div>
         <button onClick={() => setOpen(false)} className="text-xs font-semibold text-neutral-500 hover:text-neutral-300">
           Done
         </button>
       </div>
-      <p className="mt-1 text-xs text-neutral-500">Wear a Hall of Famer&rsquo;s iconic jersey. It shows next to your name everywhere.</p>
 
-      <div className="mt-3 flex flex-wrap gap-2">
-        {providerAvatarUrl && (
+      <div className="mt-3 flex gap-1 text-xs font-semibold">
+        {(
+          [
+            ["picture", `Jersey ${rewards.jerseys.size}/${AVATAR_PLAYERS.length}`],
+            ["color", `Name color ${rewards.colors.size}`],
+            ["ring", `Ring ${rewards.rings.size}`],
+            ["title", `Title ${titles.length}`],
+          ] as [Tab, string][]
+        ).map(([t, label]) => (
           <button
-            className={`${tile(avatarUrl === providerAvatarUrl)} flex-row px-3`}
-            disabled={saving !== null}
-            onClick={() => void choose(providerAvatarUrl)}
+            key={t}
+            onClick={() => setTab(t)}
+            className={`rounded-lg px-2.5 py-1.5 ${tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"}`}
           >
-            <Avatar name={displayName} url={providerAvatarUrl} size={24} />
-            <span className="text-xs text-neutral-300">My photo</span>
+            {label}
           </button>
-        )}
-        <button className={`${tile(avatarUrl === NO_AVATAR)} flex-row px-3`} disabled={saving !== null} onClick={() => void choose(NO_AVATAR)}>
-          <Avatar name={displayName} url={NO_AVATAR} size={24} />
-          <span className="text-xs text-neutral-300">Initials</span>
-        </button>
+        ))}
       </div>
-
-      <input
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search players or teams"
-        className="mt-3 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-sm text-white placeholder:text-neutral-600 focus:border-amber-500 focus:outline-none"
-      />
       {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {unlocked === null && <p className="mt-3 text-xs text-neutral-600">Checking your games&hellip;</p>}
 
-      <div className="mt-3 grid max-h-80 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6">
-        {shown.map((p) => {
-          const value = jerseyAvatarValue(p);
-          return (
-            <button
-              key={p.id}
-              className={tile(current?.id === p.id)}
-              disabled={saving !== null}
-              onClick={() => void choose(value)}
-              title={`${p.name} · ${p.teams[0]} #${p.number}`}
-            >
-              <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-12 w-12" />
-              <span className="w-full truncate text-center text-[10px] text-neutral-400">{p.name.split(" ").slice(-1)[0]}</span>
+      {tab === "picture" && (
+        <>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {providerAvatarUrl && (
+              <button className={`${tile(style.avatar === providerAvatarUrl)} flex-row px-3`} disabled={saving} onClick={() => void wear({ avatar: providerAvatarUrl })}>
+                <Avatar name={displayName} url={providerAvatarUrl} size={24} />
+                <span className="text-xs text-neutral-300">My photo</span>
+              </button>
+            )}
+            <button className={`${tile(style.avatar === NO_AVATAR)} flex-row px-3`} disabled={saving} onClick={() => void wear({ avatar: NO_AVATAR })}>
+              <Avatar name={displayName} url={NO_AVATAR} size={24} />
+              <span className="text-xs text-neutral-300">Initials</span>
             </button>
-          );
-        })}
-        {shown.length === 0 && <p className="col-span-full py-4 text-center text-xs text-neutral-600">No legends match that.</p>}
-      </div>
+          </div>
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search players or teams"
+            className="mt-3 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-sm text-white placeholder:text-neutral-600 focus:border-amber-500 focus:outline-none"
+          />
+          <p className="mt-2 text-[11px] text-neutral-600">Win a series with a legend to earn his jersey.</p>
+          <div className="mt-2 grid max-h-80 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6">
+            {jerseys.map((p) => {
+              const owned = rewards.jerseys.has(p.id) || current?.id === p.id;
+              return (
+                <button
+                  key={p.id}
+                  className={tile(current?.id === p.id, !owned)}
+                  disabled={saving || !owned}
+                  onClick={() => void wear({ avatar: jerseyAvatarValue(p) })}
+                  title={owned ? `${p.name} · ${p.teams[0]} #${p.number}` : `Locked: win a series with ${p.name}`}
+                >
+                  <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-12 w-12" />
+                  <span className="w-full truncate text-center text-[10px] text-neutral-400">
+                    {owned ? "" : "🔒 "}
+                    {p.name.split(" ").slice(-1)[0]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+
+      {tab === "color" && (
+        <div className="mt-3 grid max-h-80 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3">
+          <button className={`${tile(!style.color)} items-start px-3 py-2`} disabled={saving} onClick={() => void wear({ color: undefined })}>
+            <span className="text-sm font-bold text-white">{displayName}</span>
+            <span className="text-[10px] text-neutral-500">Plain white</span>
+          </button>
+          {Object.entries(NAME_COLORS).map(([id, c]) => {
+            const owned = rewards.colors.has(id);
+            return (
+              <button
+                key={id}
+                className={`${tile(style.color === id, !owned)} items-start px-3 py-2`}
+                disabled={saving || !owned}
+                onClick={() => void wear({ color: id })}
+                title={owned ? c.label : `Locked: ${unlockerOf.get(`color:${id}`) ?? ""}`}
+              >
+                <span className="max-w-full truncate text-sm font-bold" style={nameStyle(id)}>
+                  {displayName}
+                </span>
+                <span className="text-[10px] text-neutral-500">
+                  {owned ? "" : "🔒 "}
+                  {c.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {tab === "ring" && (
+        <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5">
+          <button className={tile(!style.ring)} disabled={saving} onClick={() => void wear({ ring: undefined })}>
+            <Avatar name={displayName} url={preview({ ring: undefined })} size={44} />
+            <span className="text-[10px] text-neutral-500">No ring</span>
+          </button>
+          {Object.entries(RINGS).map(([id, r]) => {
+            const owned = rewards.rings.has(id);
+            return (
+              <button
+                key={id}
+                className={tile(style.ring === id, !owned)}
+                disabled={saving || !owned}
+                onClick={() => void wear({ ring: id })}
+                title={owned ? r.label : `Locked: ${unlockerOf.get(`ring:${id}`) ?? ""}`}
+              >
+                <Avatar name={displayName} url={preview({ ring: id })} size={44} />
+                <span className="text-[10px] text-neutral-500">
+                  {owned ? "" : "🔒 "}
+                  {r.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {tab === "title" && (
+        <div className="mt-3 flex max-h-80 flex-col gap-1.5 overflow-y-auto pr-1">
+          <p className="text-[11px] text-neutral-600">Any achievement you&rsquo;ve unlocked can be worn as a title under your name.</p>
+          <button className={`${tile(!style.title)} items-start px-3 py-2`} disabled={saving} onClick={() => void wear({ title: undefined })}>
+            <span className="text-xs text-neutral-300">No title</span>
+          </button>
+          {titles.length === 0 && <p className="py-3 text-center text-xs text-neutral-600">Unlock an achievement to earn your first title.</p>}
+          {titles.map((a) => (
+            <button key={a.id} className={`${tile(style.title === a.id)} items-start px-3 py-2 text-left`} disabled={saving} onClick={() => void wear({ title: a.id })}>
+              <span className="text-xs font-bold uppercase tracking-wide text-neutral-200">{a.name}</span>
+              <span className="text-[10px] text-neutral-500">{a.description}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

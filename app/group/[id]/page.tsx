@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import LiveClock from "@/components/play/LiveClock";
 import RosterSlot from "@/components/RosterSlot";
 import SealedListForm from "@/components/SealedListForm";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
+import { announcePlayed } from "@/lib/AchievementsContext";
 import { groupAction, groupTurn, useGroup, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
 import type { BracketSeries, GroupResults, GroupState } from "@/lib/groupDraft";
 import { FORFEIT_AFTER_MS, LIVE_BID_SECONDS, LIVE_LIST_MINUTES } from "@/lib/pvp";
@@ -316,6 +317,11 @@ function GroupResultsView({
   members: GroupMemberRow[];
   userId: string;
 }) {
+  // Finished group drafts count toward achievements.
+  useEffect(() => {
+    announcePlayed();
+  }, [match.id]);
+
   const me = state.seats.findIndex((s) => s.userId === userId);
   const [showLog, setShowLog] = useState(false);
   const champ = state.seats[results.champion];

@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
+import AchievementsPanel from "@/components/AchievementsPanel";
 import AvatarPicker from "@/components/AvatarPicker";
+import GmLabel from "@/components/GmLabel";
 import SavedGameCard from "@/components/SavedGameCard";
 import SiteHeader from "@/components/SiteHeader";
 import GmName from "@/components/play/GmName";
@@ -112,7 +114,9 @@ export default function ProfilePage() {
             <div className="flex items-center gap-4">
               <Avatar name={displayName} url={avatarUrl} size={56} />
               <div className="min-w-0">
-                <h1 className="truncate text-2xl font-extrabold text-white">{displayName}</h1>
+                <h1 className="flex text-2xl font-extrabold text-white">
+                  <GmLabel name={displayName ?? "GM"} style={avatarUrl} showTitle />
+                </h1>
                 <p className="text-sm text-neutral-500">
                   {stats.gamesPlayed === 1 ? "1 game vs CPU" : `${stats.gamesPlayed} games vs CPU`}
                   {pvpGames.length > 0 && ` · ${pvpGames.length} head-to-head`}
@@ -123,6 +127,8 @@ export default function ProfilePage() {
               <GmName prompt="Your GM name is" />
               <AvatarPicker />
             </div>
+
+            <AchievementsPanel />
 
             {error && (
               <div className="rounded-xl border border-red-500/40 bg-red-500/5 px-4 py-3 text-sm text-red-300">

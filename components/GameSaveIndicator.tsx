@@ -1,4 +1,5 @@
 "use client";
+import { announcePlayed } from "@/lib/AchievementsContext";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -65,6 +66,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
     );
     if (result.ok) {
       setStatus("saved");
+      announcePlayed(); // new achievements show up as a toast
       if (payload.challengeWeek) {
         const standings = await fetchChallengeStandings(supabase, payload.challengeWeek);
         if (standings.ok) {

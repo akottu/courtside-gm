@@ -32,6 +32,7 @@ import { sealedPoolOf } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 import { usePresence } from "@/lib/usePresence";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
+import { announcePlayed } from "@/lib/AchievementsContext";
 import { teamStrength } from "@/lib/simulation";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 
@@ -477,6 +478,10 @@ function FinishedMatch({
       ? (aiRecap ?? personalizeRecap(generateSeriesNarrative(view.series, s.userRoster, s.cpuRoster), opp))
       : undefined;
   const asked = useRef(false);
+  // The server saved this match to both players' histories: check for unlocks.
+  useEffect(() => {
+    if (match.status === "done") announcePlayed();
+  }, [match.id, match.status]);
   useEffect(() => {
     if (asked.current || match.status !== "done" || !match.series) return;
     const r = match.series.recap;
