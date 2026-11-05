@@ -53,10 +53,72 @@ export const JERSEY_PATH =
   "M31 12 L41 12 Q50 27 59 12 L69 12 Q69 29 80 33 L80 88 Q50 92 20 88 L20 33 Q31 29 31 12 Z";
 
 
-/** Body and trim/number colors for a player's jersey. */
-// teams[0] is the jersey team (see Player.teams); `name` is accepted for callers' convenience.
-export function jerseyColors(teams: string[] | undefined, name?: string): { body: string; trim: string } {
+export interface JerseyLook {
+  body: string;
+  /** Outline color. */
+  trim: string;
+  /** Number color (defaults to the trim). */
+  number: string;
+  /** Optional second piping color, drawn inside the outline. */
+  inner?: string;
+}
+
+/**
+ * Three-color jersey looks per team: the body, the outline, and an inner
+ * piping stripe (also used for the side panels), plus the number color.
+ * Built from each team's real jersey rather than an automatic rule, so the
+ * Sixers get red piping on blue, the Heat and Bulls black-and-white piping
+ * on two different reds, and so on. Teams not listed fall back to the rule.
+ */
+const JERSEY_LOOKS: Record<string, JerseyLook> = {
+  Hawks: { body: "#E03A3E", trim: "#FFFFFF", inner: "#C1D32F", number: "#FFFFFF" },
+  Celtics: { body: "#007A33", trim: "#FFFFFF", inner: "#BA9653", number: "#FFFFFF" },
+  Nets: { body: "#232323", trim: "#FFFFFF", inner: "#8A8D8F", number: "#FFFFFF" },
+  Hornets: { body: "#00788C", trim: "#FFFFFF", inner: "#1D1160", number: "#FFFFFF" },
+  Bulls: { body: "#CE1141", trim: "#FFFFFF", inner: "#0A0A0A", number: "#FFFFFF" },
+  Cavaliers: { body: "#860038", trim: "#FDBB30", inner: "#041E42", number: "#FDBB30" },
+  Mavericks: { body: "#00538C", trim: "#B8C4CA", inner: "#002B5E", number: "#FFFFFF" },
+  Nuggets: { body: "#0E2240", trim: "#FEC524", inner: "#8B2131", number: "#FEC524" },
+  Pistons: { body: "#1D42BA", trim: "#C8102E", inner: "#FFFFFF", number: "#FFFFFF" },
+  Warriors: { body: "#1D428A", trim: "#FFC72C", inner: "#FFFFFF", number: "#FFC72C" },
+  Rockets: { body: "#CE1141", trim: "#C4CED4", inner: "#0A0A0A", number: "#FFFFFF" },
+  Pacers: { body: "#002D62", trim: "#FDBB30", inner: "#BEC0C2", number: "#FDBB30" },
+  Clippers: { body: "#C8102E", trim: "#FFFFFF", inner: "#1D428A", number: "#FFFFFF" },
+  Lakers: { body: "#552583", trim: "#FDB927", inner: "#FFFFFF", number: "#FDB927" },
+  Grizzlies: { body: "#5D76A9", trim: "#F5B112", inner: "#12173F", number: "#FFFFFF" },
+  Heat: { body: "#98002E", trim: "#FFFFFF", inner: "#0A0A0A", number: "#FFFFFF" },
+  Bucks: { body: "#00471B", trim: "#EEE1C6", inner: "#0077C0", number: "#EEE1C6" },
+  Timberwolves: { body: "#0C2340", trim: "#78BE20", inner: "#236192", number: "#FFFFFF" },
+  Pelicans: { body: "#0C2340", trim: "#B4975A", inner: "#C8102E", number: "#FFFFFF" },
+  Knicks: { body: "#006BB6", trim: "#F58426", inner: "#FFFFFF", number: "#FFFFFF" },
+  Thunder: { body: "#007AC1", trim: "#EF3B24", inner: "#FDBB30", number: "#FFFFFF" },
+  Magic: { body: "#0077C0", trim: "#C4CED4", inner: "#0A0A0A", number: "#FFFFFF" },
+  "76ers": { body: "#006BB6", trim: "#ED174C", inner: "#FFFFFF", number: "#FFFFFF" },
+  Suns: { body: "#1D1160", trim: "#E56020", inner: "#F9AD1B", number: "#FFFFFF" },
+  "Trail Blazers": { body: "#E03A3E", trim: "#FFFFFF", inner: "#0A0A0A", number: "#FFFFFF" },
+  Kings: { body: "#5A2D81", trim: "#A2AAAD", inner: "#0A0A0A", number: "#FFFFFF" },
+  Spurs: { body: "#C4CED4", trim: "#FFFFFF", inner: "#0A0A0A", number: "#0A0A0A" },
+  Raptors: { body: "#CE1141", trim: "#B4975A", inner: "#0A0A0A", number: "#FFFFFF" },
+  Jazz: { body: "#4D2A82", trim: "#00A9B7", inner: "#C77E3A", number: "#FFFFFF" },
+  Wizards: { body: "#002B5C", trim: "#E31837", inner: "#FFFFFF", number: "#FFFFFF" },
+  SuperSonics: { body: "#006B3C", trim: "#FFC200", inner: "#FFFFFF", number: "#FFC200" },
+  Bullets: { body: "#CE1141", trim: "#FFFFFF", inner: "#002B5C", number: "#FFFFFF" },
+  Royals: { body: "#003DA5", trim: "#FFFFFF", inner: "#C8102E", number: "#FFFFFF" },
+  Braves: { body: "#002B5C", trim: "#F58426", inner: "#FFFFFF", number: "#FFFFFF" },
+  Nationals: { body: "#003DA5", trim: "#FFFFFF", inner: "#C8102E", number: "#FFFFFF" },
+  Bobcats: { body: "#F9423A", trim: "#FFFFFF", inner: "#008CA8", number: "#FFFFFF" },
+};
+
+/** Colors for a player's jersey. teams[0] is the jersey team (see Player.teams). */
+export function jerseyColors(teams: string[] | undefined, name?: string): JerseyLook {
   void name;
+  // "SuperSonics/Thunder" style entries use the first name, like colorsForTeam.
+  const team = teams?.[0]?.split("/")[0].trim();
+  const tuned = team ? JERSEY_LOOKS[team] : undefined;
+  if (tuned) return tuned;
   const colors = colorsForPlayer(teams);
-  return { body: bodyColor(colors), trim: trimColor(colors) };
+  const trim = trimColor(colors);
+  // Third color for untuned teams: white piping, unless the outline already is.
+  const inner = trim.toUpperCase() === "#FFFFFF" ? colors.secondary : "#FFFFFF";
+  return { body: bodyColor(colors), trim, number: trim, inner };
 }

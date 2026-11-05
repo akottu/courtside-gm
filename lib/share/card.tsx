@@ -70,13 +70,16 @@ function Jersey({
   mystery?: boolean;
   shadow?: boolean;
 }) {
-  const { body, trim } = mystery ? { body: "#262626", trim: "#737373" } : jerseyColors(teams, name);
+  const { body, trim, number: numberColor, inner } = mystery
+    ? { body: "#262626", trim: "#737373", number: "#737373", inner: undefined }
+    : jerseyColors(teams, name);
   return (
     <div style={{ display: "flex", position: "relative", width: size, height: size }}>
       <svg width={size} height={size} viewBox="0 0 100 100" style={{ position: "absolute", top: 0, left: 0 }}>
         {shadow && <path d={JERSEY_PATH} fill="#000" opacity={0.55} transform="translate(3 5)" />}
-        <path d={JERSEY_PATH} fill={body} stroke={trim} strokeWidth={3.5} strokeLinejoin="round" />
-        <path d="M24 46 L24 86 M76 46 L76 86" stroke={trim} strokeWidth={2} opacity={0.6} />
+        <path d={JERSEY_PATH} fill={body} stroke={trim} strokeWidth={inner ? 5 : 3.5} strokeLinejoin="round" />
+        {inner && <path d={JERSEY_PATH} fill="none" stroke={inner} strokeWidth={1.8} strokeLinejoin="round" />}
+        <path d="M24 46 L24 86 M76 46 L76 86" stroke={inner ?? trim} strokeWidth={2} opacity={0.6} />
       </svg>
       <div
         style={{
@@ -88,7 +91,7 @@ function Jersey({
           justifyContent: "center",
           fontSize: size * (number.length > 1 ? 0.3 : 0.34),
           fontWeight: 900,
-          color: trim,
+          color: numberColor,
           lineHeight: 1,
         }}
       >
