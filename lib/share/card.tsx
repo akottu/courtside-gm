@@ -12,7 +12,7 @@ import type { Player } from "@/lib/types";
  */
 
 export type CardData =
-  | { kind: "default" }
+  | { kind: "default"; trio?: number[] }
   | { kind: "invite"; host: string; category: string; format: string; size?: number; filled?: number; live?: boolean }
   | { kind: "duel-final"; winner: string; loser: string; score: string; category: string; lineup: number[] }
   | { kind: "result"; won: boolean; score: string; opponent: string; category: string; lineup: number[] }
@@ -25,13 +25,42 @@ const catName = (id: string) => CATEGORIES.find((c) => c.id === id)?.name ?? "Co
 const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
 const formatName = (f: string) => (f === "live" ? "Live" : f === "rounds" ? "Round by round" : "Sealed list");
 
+// What a basketball fan would call them: usually the last name, a first
+// initial when two players share it (K. Malone, M. Malone), or the nickname.
+const KNOWN_AS: Record<string, string> = { "Magic Johnson": "Magic", "Shaquille O'Neal": "Shaq", "Julius Erving": "Dr. J" };
+const surname = (name: string) => name.split(" ").slice(1).join(" ") || name;
+// Only stars count as a clash: Jordan is Michael even with DeAndre in the game.
+const STAR = 85;
+const SHARED = new Set(
+  Object.entries(
+    PLAYERS.filter((p) => p.rating >= STAR).reduce<Record<string, number>>(
+      (acc, p) => ({ ...acc, [surname(p.name)]: (acc[surname(p.name)] ?? 0) + 1 }),
+      {}
+    )
+  )
+    .filter(([, n]) => n > 1)
+    .map(([s]) => s)
+);
 function lastName(name: string) {
-  const parts = name.split(" ");
-  return parts.length > 1 ? parts.slice(1).join(" ") : name;
+  if (KNOWN_AS[name]) return KNOWN_AS[name];
+  const last = surname(name);
+  return SHARED.has(last) ? `${name[0]}. ${last}` : last;
 }
 
-function Jersey({ teams, number, size, mystery = false }: { teams?: string[]; number: string; size: number; mystery?: boolean }) {
-  const { body, trim } = mystery ? { body: "#262626", trim: "#737373" } : jerseyColors(teams);
+function Jersey({
+  teams,
+  name,
+  number,
+  size,
+  mystery = false,
+}: {
+  teams?: string[];
+  name?: string;
+  number: string;
+  size: number;
+  mystery?: boolean;
+}) {
+  const { body, trim } = mystery ? { body: "#262626", trim: "#737373" } : jerseyColors(teams, name);
   return (
     <div style={{ display: "flex", position: "relative", width: size, height: size }}>
       <svg width={size} height={size} viewBox="0 0 100 100" style={{ position: "absolute", top: 0, left: 0 }}>
@@ -64,7 +93,7 @@ function Lineup({ ids, size = 150 }: { ids: number[]; size?: number }) {
     <div style={{ display: "flex", gap: 4, marginLeft: -22 }}>
       {players.slice(0, 5).map((p) => (
         <div key={p.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", width: size + 16 }}>
-          <Jersey teams={p.teams} number={String(p.number)} size={size} />
+          <Jersey teams={p.teams} name={p.name} number={String(p.number)} size={size} />
           <div style={{ display: "flex", marginTop: -size * 0.06, fontSize: 30, fontWeight: 800, color: "#e5e5e5" }}>{lastName(p.name)}</div>
         </div>
       ))}
@@ -116,27 +145,33 @@ const Cta = ({ children }: { children: React.ReactNode }) => (
 
 function Card(d: CardData) {
   switch (d.kind) {
-    case "default":
+    case "default": {
+      const trio = d.trio?.length ? d.trio : [1, 7, 6];
+      const players = trio.map((id) => PLAYERS.find((p) => p.id === id)).filter(Boolean) as Player[];
       return (
         <Frame>
           <div style={{ display: "flex", flex: 1, alignItems: "center" }}>
-            <div style={{ display: "flex", flexDirection: "column", width: 640, marginTop: -40 }}>
+            <div style={{ display: "flex", flexDirection: "column", width: 520, marginTop: -40 }}>
               <Label>Courtside GM</Label>
-              <Big size={78}>$25. Five legends. Outbid your friends.</Big>
+              <Big size={74}>$25. Five legends. Outbid your friends.</Big>
               <Sub>A blind-bid NBA draft</Sub>
             </div>
-            <div style={{ display: "flex", position: "relative", width: 460, height: 360, marginLeft: 20 }}>
-              <div style={{ display: "flex", position: "absolute", left: 0, top: 70 }}>
-                <Jersey teams={["Celtics"]} number="33" size={260} />
-              </div>
-              <div style={{ display: "flex", position: "absolute", left: 190, top: 20 }}>
-                <Jersey teams={["Bulls"]} number="23" size={300} />
-              </div>
+            <div style={{ display: "flex", alignItems: "flex-end", marginLeft: 10, marginTop: -30 }}>
+              {players.map((p, i) => (
+                <div
+                  key={p.id}
+                  style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 200, marginTop: i === 1 ? 0 : 40 }}
+                >
+                  <Jersey teams={p.teams} name={p.name} number={String(p.number)} size={i === 1 ? 210 : 180} />
+                  <div style={{ display: "flex", marginTop: -10, fontSize: 30, fontWeight: 800, color: "#e5e5e5" }}>{lastName(p.name)}</div>
+                </div>
+              ))}
             </div>
           </div>
           <Cta>Play free</Cta>
         </Frame>
       );
+    }
     case "invite": {
       const group = Boolean(d.size);
       return (
@@ -262,4 +297,16 @@ export function cardFromParams(q: URLSearchParams): CardData {
     default:
       return { kind: "default" };
   }
+}
+
+/** Three different legends for the default card, so every share looks a little different. */
+export function randomTrio(): number[] {
+  const legends = PLAYERS.filter((p) => p.rating >= 90 && p.categories.includes("hall-of-fame"));
+  const picked: Player[] = [];
+  while (picked.length < 3 && picked.length < legends.length) {
+    const p = legends[Math.floor(Math.random() * legends.length)];
+    // Distinct players, and no two jerseys of the same team side by side.
+    if (!picked.some((q) => q.id === p.id || jerseyColors(q.teams, q.name).body === jerseyColors(p.teams, p.name).body)) picked.push(p);
+  }
+  return picked.map((p) => p.id);
 }

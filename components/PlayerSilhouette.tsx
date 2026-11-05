@@ -14,7 +14,7 @@ interface PlayerSilhouetteProps {
  * to 96px on the draft card.
  */
 export default function PlayerSilhouette({ teams, number, name, className = "" }: PlayerSilhouetteProps) {
-  const { body, trim } = jerseyColors(teams);
+  const { body, trim } = jerseyColors(teams, name);
   const label = number === undefined ? "" : String(number);
 
   return (
