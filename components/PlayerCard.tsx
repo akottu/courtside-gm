@@ -34,44 +34,39 @@ export default function PlayerCard({
     ? { borderColor: tier.color, boxShadow: `0 0 20px -4px ${tier.color}80` }
     : undefined;
 
+  const chip = "rounded-full bg-black/70 px-2.5 py-1 text-xs font-bold border whitespace-nowrap";
+  const hasTop = Boolean(assignedPosition) || showRating;
+  const hasBids = yourBid !== undefined || opponentBid !== undefined;
+
+  // Badges and bids sit in their own rows (not pinned to the corners), so on a
+  // narrow phone card they never overlap the jersey, name or era.
   return (
     <div
-      className={`relative rounded-2xl border-2 bg-gradient-to-b from-neutral-900 to-neutral-950 ${
+      className={`relative flex flex-col gap-2 rounded-2xl border-2 bg-gradient-to-b from-neutral-900 to-neutral-950 ${
         showRating ? "" : "border-neutral-800"
-      } ${isLg ? "p-6" : "p-3"} ${showRating ? "pt-8 pb-8" : ""} ${className}`}
+      } ${isLg ? "p-6" : "p-3"} ${className}`}
       style={borderStyle}
     >
-      {assignedPosition && (
-        <div className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-bold text-white border border-neutral-500/40">
-          {assignedPosition}
+      {hasTop && (
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
+          {assignedPosition ? (
+            <span className={`${chip} border-neutral-500/40 text-white`}>{assignedPosition}</span>
+          ) : (
+            <span />
+          )}
+          {showRating && (
+            <span
+              className={`${chip} ${
+                penalty > 0 ? "border-red-400/40 px-2 text-[11px] text-red-400" : "border-amber-400/40 text-amber-400"
+              }`}
+            >
+              {penalty > 0 ? `${player.rating} → ${effectiveRating} (-${penalty})` : player.rating}
+            </span>
+          )}
         </div>
       )}
 
-      {showRating && (
-        <div
-          className={`absolute right-3 top-3 whitespace-nowrap rounded-full bg-black/70 font-bold border ${
-            penalty > 0
-              ? "px-2 py-1 text-[10px] text-red-400 border-red-400/40"
-              : "px-2.5 py-1 text-xs text-amber-400 border-amber-400/40"
-          }`}
-        >
-          {penalty > 0 ? `${player.rating} → ${effectiveRating} (-${penalty})` : player.rating}
-        </div>
-      )}
-
-      {yourBid !== undefined && (
-        <div className="absolute left-3 bottom-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-bold text-emerald-400 border border-emerald-400/40">
-          ${yourBid}
-        </div>
-      )}
-
-      {opponentBid !== undefined && (
-        <div className="absolute right-3 bottom-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-bold text-sky-400 border border-sky-400/40">
-          ${opponentBid}
-        </div>
-      )}
-
-      <div className="flex flex-col items-center text-center gap-3">
+      <div className="flex flex-col items-center gap-3 text-center">
         <PlayerSilhouette
           teams={player.teams}
           number={player.number}
@@ -79,9 +74,9 @@ export default function PlayerCard({
           className={isLg ? "h-24 w-24" : "h-12 w-12"}
         />
 
-        <div>
-          <h3 className={`font-bold text-white ${isLg ? "text-xl" : "text-sm"}`}>{player.name}</h3>
-          <p className={`text-neutral-400 ${isLg ? "text-sm" : "text-xs"}`}>
+        <div className="min-w-0 max-w-full">
+          <h3 className={`font-bold text-white ${isLg ? "text-xl" : "text-sm leading-tight"}`}>{player.name}</h3>
+          <p className={`text-neutral-400 ${isLg ? "text-sm" : "text-[11px] leading-snug"}`}>
             {player.positions.join("/")} &middot; {player.era}
           </p>
         </div>
@@ -105,6 +100,23 @@ export default function PlayerCard({
           </p>
         )}
       </div>
+
+      {hasBids && (
+        <div className="flex items-center justify-between gap-1.5">
+          {yourBid !== undefined ? (
+            <span className={`${chip} border-emerald-400/40 text-emerald-400`} title="Your bid">
+              ${yourBid}
+            </span>
+          ) : (
+            <span />
+          )}
+          {opponentBid !== undefined && (
+            <span className={`${chip} border-sky-400/40 text-sky-400`} title="Opponent's bid">
+              ${opponentBid}
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }
