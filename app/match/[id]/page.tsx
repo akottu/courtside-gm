@@ -21,6 +21,7 @@ import { canClaimForfeit, personalizeRecap, viewFor, type MatchRow } from "@/lib
 import { sealedPoolOf } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 import { usePresence } from "@/lib/usePresence";
+import ShareButton, { lineupIds } from "@/components/ShareButton";
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -429,6 +430,21 @@ function FinishedMatch({
           </div>
         )}
 
+        {view.series && match.status === "done" && (
+          <div className="flex justify-center">
+            <ShareButton
+              params={{
+                k: "result",
+                w: won ? 1 : 0,
+                s: `${view.series.userWins}-${view.series.cpuWins}`,
+                o: opp,
+                c: match.category,
+                p: lineupIds(s.userRoster),
+              }}
+              text={`${won ? "Beat" : "Lost to"} ${opp} ${Math.max(view.series.userWins, view.series.cpuWins)}-${Math.min(view.series.userWins, view.series.cpuWins)} on Courtside GM. Think you can do better?`}
+            />
+          </div>
+        )}
         {s.history.length > 0 && <DraftHistory history={s.history} opponent={opp} />}
         {errorLine}
 

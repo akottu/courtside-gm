@@ -9,6 +9,7 @@ import PlayerCard from "@/components/PlayerCard";
 import SeriesResult from "@/components/SeriesResult";
 import DraftHistory from "@/components/DraftHistory";
 import GameSaveIndicator from "@/components/GameSaveIndicator";
+import ShareButton, { lineupIds } from "@/components/ShareButton";
 
 export default function ResultsPage() {
   const router = useRouter();
@@ -94,6 +95,21 @@ export default function ResultsPage() {
       <div>
         <h2 className="mb-4 text-center text-2xl font-extrabold text-white">7-Game Series</h2>
         <SeriesResult series={series} narrative={recap.text} recapSource={recap.source} />
+        {!challengeWeek && (
+          <div className="mt-4 flex justify-center">
+            <ShareButton
+              params={{
+                k: "result",
+                w: series.winner === "user" ? 1 : 0,
+                s: `${series.userWins}-${series.cpuWins}`,
+                o: "CPU",
+                c: category,
+                p: lineupIds(draft.userRoster),
+              }}
+              text={`${series.winner === "user" ? "Won" : "Lost"} ${series.userWins}-${series.cpuWins} on Courtside GM. Beat my lineup:`}
+            />
+          </div>
+        )}
       </div>
 
       <div>

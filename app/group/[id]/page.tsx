@@ -11,6 +11,7 @@ import { groupAction, useGroup, type GroupMatchRow, type GroupMemberRow } from "
 import type { BracketSeries, GroupHistoryEntry, GroupResults, GroupState } from "@/lib/groupDraft";
 import { FORFEIT_AFTER_MS, LIVE_LIST_MINUTES } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
+import ShareButton, { lineupIds } from "@/components/ShareButton";
 
 const primaryBtn =
   "rounded-xl bg-amber-500 px-5 py-2.5 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98] disabled:opacity-50";
@@ -308,6 +309,26 @@ function GroupResultsView({
           )}
         </div>
       </div>
+
+      {me >= 0 && (
+        <div className="-mt-2 flex justify-center">
+          <ShareButton
+            params={{
+              k: "group",
+              r: results.place[me],
+              n: state.seats.length,
+              c: match.category,
+              o: results.champion === me ? "" : champ.name,
+              p: lineupIds(state.seats[me].roster),
+            }}
+            text={
+              results.champion === me
+                ? `Won a ${state.seats.length}-GM draft on Courtside GM. Who's next?`
+                : `Finished ${ordinal(results.place[me])} of ${state.seats.length} in a Courtside GM draft. Get in the next one:`
+            }
+          />
+        </div>
+      )}
 
       <section>
         <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-amber-400">Bracket</h2>
