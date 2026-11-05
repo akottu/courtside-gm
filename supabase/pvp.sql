@@ -408,6 +408,12 @@ begin
 end;
 $$;
 
+-- Live 1v1 ready check: the shot clock waits until both players tap Ready.
+alter table public.matches add column if not exists host_ready boolean not null default false;
+alter table public.matches add column if not exists guest_ready boolean not null default false;
+-- Matches already underway (or over) count as ready so nothing stalls.
+update public.matches set host_ready = true, guest_ready = true where status <> 'waiting' and not (host_ready and guest_ready);
+
 notify pgrst, 'reload schema';
 
 -- ===========================================================================
@@ -447,5 +453,11 @@ create policy "Members read their own round bids"
   on public.group_round_bids for select
   to authenticated
   using (auth.uid() = user_id);
+
+-- Live 1v1 ready check: the shot clock waits until both players tap Ready.
+alter table public.matches add column if not exists host_ready boolean not null default false;
+alter table public.matches add column if not exists guest_ready boolean not null default false;
+-- Matches already underway (or over) count as ready so nothing stalls.
+update public.matches set host_ready = true, guest_ready = true where status <> 'waiting' and not (host_ready and guest_ready);
 
 notify pgrst, 'reload schema';

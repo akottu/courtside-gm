@@ -21,6 +21,8 @@ export type Visibility = "private" | "public";
 
 /** Live 1v1: seconds on the shot clock for each round. */
 export const LIVE_BID_SECONDS = 20;
+/** Live 1v1: seconds to pick a roster slot for a player you won. */
+export const LIVE_PLACE_SECONDS = 10;
 /** Live group: minutes everyone has to lock in their list once it starts. */
 export const LIVE_LIST_MINUTES = 3;
 /** Async games (1v1 and group): how long each player has to make a move. */
@@ -57,6 +59,9 @@ export interface MatchRow {
   turn: number;
   host_bid_in: boolean;
   guest_bid_in: boolean;
+  /** Live only: each player has tapped Ready; the clock starts once both have. */
+  host_ready: boolean;
+  guest_ready: boolean;
   series: SeriesResult | null;
   winner_id: string | null;
   host_rating_change: number | null;
@@ -151,6 +156,8 @@ export function viewFor(match: MatchRow, userId: string) {
     myBidIn: flip ? match.guest_bid_in : match.host_bid_in,
     opponentBidIn: flip ? match.host_bid_in : match.guest_bid_in,
     myRatingChange: flip ? match.guest_rating_change : match.host_rating_change,
+    myReady: flip ? match.guest_ready : match.host_ready,
+    opponentReady: flip ? match.host_ready : match.guest_ready,
   };
 }
 

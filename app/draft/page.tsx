@@ -15,6 +15,7 @@ import CountdownTimer from "@/components/CountdownTimer";
 import CoinFlipAnimation from "@/components/CoinFlipAnimation";
 import { useAuth } from "@/lib/AuthContext";
 import { currentChallenge } from "@/lib/challenge";
+import { useScrollIntoView } from "@/lib/useScrollIntoView";
 
 // Multiple zero-penalty slots to choose from: 5s, per spec. No zero-penalty
 // slot at all: a longer 7s, since the user also has to weigh the penalties.
@@ -121,6 +122,9 @@ function DraftPageInner() {
     }
   }, [draft?.phase, finishDraftAndSimulate, router]);
 
+  // After a bid resolves, keep the result (and the slot prompt) on screen.
+  const centerRef = useScrollIntoView<HTMLDivElement>(draft ? `${draft.phase}-${draft.history.length}` : null);
+
   if (!validCategory) return null;
   if (!draft || draft.category !== validCategory.id) {
     return (
@@ -169,11 +173,15 @@ function DraftPageInner() {
             </div>
           </div>
 
-          <div className="order-1 flex flex-col items-center gap-4 md:order-2">
+          <div ref={centerRef} className="order-1 flex flex-col items-center gap-4 md:order-2">
             {draft.phase === "auto-awarding" && draft.autoAward ? (
               <FreeAwardPanel autoAward={draft.autoAward} />
             ) : draft.phase === "revealing" && draft.reveal ? (
               <RevealPanel reveal={draft.reveal} />
+            ) : draft.phase === "placing" && draft.reveal ? (
+              // Keep the bids in view while you pick a slot, compact so the
+              // roster sits right underneath on a phone.
+              <RevealPanel reveal={draft.reveal} compact />
             ) : draft.currentPlayer ? (
               <PlayerCard player={draft.currentPlayer} />
             ) : null}
@@ -246,7 +254,7 @@ function FreeAwardPanel({ autoAward }: { autoAward: NonNullable<DraftState["auto
   );
 }
 
-function RevealPanel({ reveal }: { reveal: NonNullable<DraftState["reveal"]> }) {
+function RevealPanel({ reveal, compact = false }: { reveal: NonNullable<DraftState["reveal"]>; compact?: boolean }) {
   const winnerText =
     reveal.winner === "user"
       ? "You win the bid!"
@@ -255,7 +263,11 @@ function RevealPanel({ reveal }: { reveal: NonNullable<DraftState["reveal"]> }) 
         : "Tied — back in the pool.";
 
   return (
-    <div className="animate-pop flex w-full flex-col items-center gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-6 text-center">
+    <div
+      className={`flex w-full flex-col items-center rounded-2xl border border-neutral-800 bg-neutral-900 text-center ${
+        compact ? "gap-1.5 p-3" : "animate-pop gap-3 p-6"
+      }`}
+    >
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={reveal.player.teams}
@@ -277,7 +289,12 @@ function RevealPanel({ reveal }: { reveal: NonNullable<DraftState["reveal"]> }) 
         </div>
       </div>
 
-      {reveal.coinFlip && reveal.winner ? (
+      {compact ? (
+        <p className={`text-sm font-bold ${reveal.winner === "user" ? "text-amber-400" : "text-red-400"}`}>
+          {winnerText}
+          {reveal.coinFlip ? " (coin flip)" : ""}
+        </p>
+      ) : reveal.coinFlip && reveal.winner ? (
         <CoinFlipAnimation winner={reveal.winner} />
       ) : (
         <>

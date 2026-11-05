@@ -235,7 +235,14 @@ export function resolveRound(state: DraftState, userAction: BidAction, cpuAction
   if (winner !== null) {
     const isUser = winner === "user";
     const roster = isUser ? state.userRoster : state.cpuRoster;
-    const entry: RosterEntry = { player, paid: amountPaid, userBid, cpuBid };
+    const entry: RosterEntry = {
+      player,
+      paid: amountPaid,
+      userBid,
+      cpuBid,
+      ...(userPassed ? { userPassed: true as const } : {}),
+      ...(cpuPassed ? { cpuPassed: true as const } : {}),
+    };
     const budgets = isUser
       ? { userBudget: state.userBudget - amountPaid }
       : { cpuBudget: state.cpuBudget - amountPaid };
@@ -442,8 +449,17 @@ export function settle(state: DraftState): DraftState {
 /** Same draft, seen from the other side: "user" and "cpu" swap everywhere. */
 export function flipPerspective(state: DraftState): DraftState {
   const side = (x: Side | null): Side | null => (x === null ? null : x === "user" ? "cpu" : "user");
-  const entry = (e: RosterEntry | null): RosterEntry | null =>
-    e ? { ...e, userBid: e.cpuBid, cpuBid: e.userBid } : null;
+  const entry = (e: RosterEntry | null): RosterEntry | null => {
+    if (!e) return null;
+    const { userPassed, cpuPassed, ...rest } = e;
+    return {
+      ...rest,
+      userBid: e.cpuBid,
+      cpuBid: e.userBid,
+      ...(cpuPassed ? { userPassed: true as const } : {}),
+      ...(userPassed ? { cpuPassed: true as const } : {}),
+    };
+  };
   const reveal = <T extends RevealInfo>(r: T): T => ({
     ...r,
     userBid: r.cpuBid,

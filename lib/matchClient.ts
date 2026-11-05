@@ -13,7 +13,8 @@ export type MatchActionBody =
   | { op: "bid"; id: string; passed: boolean; amount?: number }
   | { op: "place"; id: string; slot: number }
   | { op: "forfeit"; id: string }
-  | { op: "cancel"; id: string };
+  | { op: "cancel"; id: string }
+  | { op: "ready"; id: string };
 
 /** Sends a move to the server route, signed with the current session. */
 export async function matchAction(

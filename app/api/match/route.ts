@@ -11,6 +11,7 @@ import {
   ELO_START,
   LIVE_BID_SECONDS,
   LIVE_LOBBY_MS,
+  LIVE_PLACE_SECONDS,
   makeJoinCode,
   sideOf,
   type MatchRow,
@@ -18,6 +19,7 @@ import {
 import {
   afterBidPatch,
   afterListPatch,
+  autoPlacePatch,
   finishWrites,
   joinPatch,
   MatchRuleError,
@@ -53,7 +55,8 @@ type Body =
   | { op: "bid"; id: string; passed: boolean; amount?: number }
   | { op: "place"; id: string; slot: number }
   | { op: "forfeit"; id: string }
-  | { op: "cancel"; id: string };
+  | { op: "cancel"; id: string }
+  | { op: "ready"; id: string };
 
 async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
   if (typeof id !== "string" || id.length > 64) throw new HttpError(400, "Bad match id.");
@@ -72,9 +75,12 @@ async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
  */
 function withClock(match: MatchRow, patch: MatchPatch): Record<string, unknown> {
   if (!patch.state) return patch;
-  const open = (patch.status ?? match.status) === "active" && patch.state.phase === "bidding";
-  const ms = match.format === "live" ? LIVE_BID_SECONDS * 1000 : ASYNC_MOVE_MS;
-  return { ...patch, round_deadline: open ? new Date(Date.now() + ms).toISOString() : null };
+  const phase = patch.state.phase;
+  const open = (patch.status ?? match.status) === "active" && (phase === "bidding" || phase === "placing");
+  // A live match doesn't start its clock until both players say they're ready.
+  const ready = match.format !== "live" || ((patch.host_ready ?? match.host_ready) && (patch.guest_ready ?? match.guest_ready));
+  const ms = match.format !== "live" ? ASYNC_MOVE_MS : phase === "placing" ? LIVE_PLACE_SECONDS * 1000 : LIVE_BID_SECONDS * 1000;
+  return { ...patch, round_deadline: open && ready ? new Date(Date.now() + ms).toISOString() : null };
 }
 
 /** Version-checked write. Returns false if someone else moved first. */
@@ -213,13 +219,16 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       // is waiting (the late player can still move until then).
       for (let i = 0; i < MAX_RETRIES; i++) {
         const match = await loadMatch(db, body.id);
-        if (match.status !== "active" || match.state?.phase !== "bidding") return { ok: true };
+        const phase = match.state?.phase;
+        if (match.status !== "active" || (phase !== "bidding" && phase !== "placing")) return { ok: true };
         if (!sideOf(match, userId)) throw new HttpError(403, "You're not in this match.");
         if (!canCallTime(match, userId)) throw new HttpError(400, "The clock hasn't run out yet.");
         let patch: MatchPatch;
-        if (match.format === "sealed") {
+        if (phase === "placing") {
+          patch = autoPlacePatch(match);
+        } else if (match.format === "sealed") {
           const { data: rows } = await db.from("match_bids").select("user_id, list").eq("match_id", match.id).eq("turn", match.turn);
-          const allPass = sealedPool(match.state).map((p) => ({ player_id: p.id, passed: true, amount: 0 }));
+          const allPass = sealedPool(match.state!).map((p) => ({ player_id: p.id, passed: true, amount: 0 }));
           const listOf = (id: string | null) => ((rows ?? []).find((r) => r.user_id === id)?.list as SealedBid[] | undefined) ?? allPass;
           patch = afterListPatch(match, listOf(match.host_id), listOf(match.guest_id));
         } else {
@@ -337,6 +346,20 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const host = eloChange(ratings.host, ratings.guest, claimerIsHost ? 1 : 0);
       await applyRatings(db, match, claimerIsHost, { host, guest: -host });
       return { ok: true };
+    }
+
+    case "ready": {
+      // Live only: the shot clock starts once both players have tapped Ready.
+      for (let i = 0; i < MAX_RETRIES; i++) {
+        const match = await loadMatch(db, body.id);
+        const side = sideOf(match, userId);
+        if (!side) throw new HttpError(403, "You're not in this match.");
+        if (match.format !== "live" || match.status !== "active") return { ok: true };
+        const patch: MatchPatch = side === "user" ? { host_ready: true } : { guest_ready: true };
+        // Include the state so the clock is (re)computed once both are in.
+        if (await writeMatch(db, match, { ...patch, state: match.state })) return { ok: true };
+      }
+      throw new HttpError(409, "The match changed. Try again.");
     }
 
     case "cancel": {

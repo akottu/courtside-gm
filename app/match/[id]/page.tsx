@@ -17,10 +17,12 @@ import { openSlots, type HistoryEntry } from "@/lib/draft";
 import { matchAction, useMatch } from "@/lib/matchClient";
 import { generateSeriesNarrative } from "@/lib/narrative";
 import { penaltyForSlot } from "@/lib/positionPenalty";
-import { canCallTime, canClaimForfeit, personalizeRecap, viewFor, type MatchRow } from "@/lib/pvp";
+import { canCallTime, canClaimForfeit, LIVE_BID_SECONDS, personalizeRecap, viewFor, type MatchRow } from "@/lib/pvp";
 import { sealedPoolOf } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 import { usePresence } from "@/lib/usePresence";
+import { useScrollIntoView } from "@/lib/useScrollIntoView";
+import { teamStrength } from "@/lib/simulation";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -53,6 +55,10 @@ export default function MatchPage({ params }: { params: { id: string } }) {
   const [copied, setCopied] = useState(false);
   // Who has this match open: shown in live games so you know they're there.
   const here = usePresence(params.id, user?.id ?? null);
+  // After a round resolves, keep the result and any slot prompt on screen.
+  const centerRef = useScrollIntoView<HTMLDivElement>(
+    match?.state ? `${match.turn}-${match.state.phase}-${match.state.history.length}` : null
+  );
 
   async function act(body: Parameters<typeof matchAction>[0], after?: (data: Record<string, unknown>) => void) {
     setBusy(true);
@@ -221,6 +227,46 @@ export default function MatchPage({ params }: { params: { id: string } }) {
     );
   }
 
+  if (match.format === "live" && !(match.host_ready && match.guest_ready)) {
+    const oppHere = here.size > 1;
+    return (
+      <Shell>
+        <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Live &middot; {cat}</p>
+        <h1 className="text-2xl font-extrabold text-white">You vs {opp}</h1>
+        <p className="text-sm text-neutral-400">
+          The {LIVE_BID_SECONDS}-second shot clock starts once you&rsquo;re both ready. Stay on this page.
+        </p>
+        <div className="flex w-full flex-col gap-2">
+          {[
+            { who: "You", ready: view.myReady, present: true },
+            { who: opp, ready: view.opponentReady, present: oppHere },
+          ].map((p) => (
+            <div
+              key={p.who}
+              className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm"
+            >
+              <span className="font-semibold text-white">
+                <span className={p.present ? "text-emerald-400" : "text-neutral-600"}>{p.present ? "●" : "○"}</span> {p.who}
+              </span>
+              <span className={p.ready ? "font-bold text-emerald-400" : "text-neutral-500"}>
+                {p.ready ? "✓ Ready" : p.present ? "Not ready" : "Not on the page"}
+              </span>
+            </div>
+          ))}
+        </div>
+        {view.myReady ? (
+          <p className="text-sm text-neutral-400">Waiting for {opp}&hellip;</p>
+        ) : (
+          <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "ready", id: match.id })}>
+            I&rsquo;m ready
+          </button>
+        )}
+        {errorLine}
+        <Link href="/" className="text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
+      </Shell>
+    );
+  }
+
   const myPlacement = s.phase === "placing" && s.pendingSide === "user" && s.pendingEntry && s.placementOptions;
   const penaltyMode = myPlacement && s.placementOptions!.length === openSlots(s.userRoster);
   const last = lastResolved(s.history);
@@ -253,9 +299,16 @@ export default function MatchPage({ params }: { params: { id: string } }) {
             </div>
           </div>
 
-          <div className="order-1 flex flex-col items-center gap-4 md:order-2">
+          <div ref={centerRef} className="order-1 flex flex-col items-center gap-4 md:order-2">
             {last && (
-              <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-center text-xs text-neutral-400">
+              <p
+                key={s.history.length}
+                className={`animate-pop w-full rounded-xl border px-3 py-2 text-center ${
+                  s.phase === "placing"
+                    ? "border-amber-500/40 bg-amber-500/5 text-sm text-neutral-300"
+                    : "border-neutral-800 bg-neutral-900/60 text-xs text-neutral-400"
+                }`}
+              >
                 Last round: <span className="font-semibold text-neutral-200">{last.player.name}</span> &mdash; you{" "}
                 {last.userPassed ? "passed" : `$${last.userBid}`}, {opp} {last.cpuPassed ? "passed" : `$${last.cpuBid}`}
                 {" → "}
@@ -326,6 +379,18 @@ export default function MatchPage({ params }: { params: { id: string } }) {
               </>
             )}
 
+            {s.phase === "placing" && s.pendingEntry && match.round_deadline && (
+              match.format === "live" ? (
+                <LiveClock
+                  key={match.round_deadline}
+                  label={myPlacement ? "Time to place" : `${opp} is placing`}
+                  deadline={match.round_deadline}
+                  onExpire={() => void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())}
+                />
+              ) : (
+                <AsyncClock match={match} userId={user.id} label={myPlacement ? "Time to place" : `${opp} is placing`} onTimeout={refresh} />
+              )
+            )}
             {s.phase === "placing" && s.pendingEntry && (
               myPlacement ? (
                 <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-center text-sm font-semibold text-amber-300">
@@ -416,15 +481,32 @@ function FinishedMatch({
 
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
           {[
-            { title: "Your Squad", roster: s.userRoster },
-            { title: `${opp}'s Squad`, roster: s.cpuRoster },
-          ].map(({ title, roster }) => (
+            { title: "Your Squad", roster: s.userRoster, mine: true },
+            { title: `${opp}'s Squad`, roster: s.cpuRoster, mine: false },
+          ].map(({ title, roster, mine }) => (
             <div key={title}>
-              <h2 className="mb-3 text-center text-sm font-semibold uppercase tracking-wide text-neutral-400">{title}</h2>
-              <div className="flex flex-col gap-2">
-                {roster.map((entry, i) => (
-                  <RosterSlot key={i} entry={entry} index={i} />
-                ))}
+              <h2
+                className={`mb-3 text-center text-sm font-semibold uppercase tracking-wide ${mine ? "text-amber-400" : "text-neutral-400"}`}
+              >
+                {title} &mdash; Avg: {teamStrength(roster).toFixed(1)}
+              </h2>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-1">
+                {roster.map((entry, i) =>
+                  entry ? (
+                    <PlayerCard
+                      key={i}
+                      player={entry.player}
+                      showRating
+                      yourBid={entry.userBid}
+                      opponentBid={entry.cpuBid}
+                      autoAssigned={entry.auto}
+                    youPassed={entry.userPassed}
+                    opponentPassed={entry.cpuPassed}
+                      slotIndex={i}
+                      size="md"
+                    />
+                  ) : null
+                )}
               </div>
             </div>
           ))}

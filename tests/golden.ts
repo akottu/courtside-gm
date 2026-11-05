@@ -27,7 +27,12 @@ export function playCpuGame(seed: string, cat: string, policy: number) {
   setSeed(null);
   // `auto` is a display-only label on free transfers; leave it out so the
   // digest tracks gameplay alone.
-  const strip = (k: string, v: unknown) => (k === "auto" ? undefined : v);
+  // Same for the "passed" labels on roster entries (history keeps its own).
+  const strip = function (this: Record<string, unknown>, k: string, v: unknown) {
+    if (k === "auto") return undefined;
+    if ((k === "userPassed" || k === "cpuPassed") && "paid" in this) return undefined;
+    return v;
+  };
   return JSON.stringify({ u: s.userRoster, c: s.cpuRoster, h: s.history, b: [s.userBudget, s.cpuBudget], series }, strip);
 }
 

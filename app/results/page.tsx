@@ -63,6 +63,8 @@ export default function ResultsPage() {
                     yourBid={entry.userBid}
                     opponentBid={entry.cpuBid}
                     autoAssigned={entry.auto}
+                    youPassed={entry.userPassed}
+                    opponentPassed={entry.cpuPassed}
                     slotIndex={i}
                     size="md"
                   />
@@ -84,6 +86,8 @@ export default function ResultsPage() {
                     yourBid={entry.userBid}
                     opponentBid={entry.cpuBid}
                     autoAssigned={entry.auto}
+                    youPassed={entry.userPassed}
+                    opponentPassed={entry.cpuPassed}
                     slotIndex={i}
                     size="md"
                   />

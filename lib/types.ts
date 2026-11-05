@@ -39,6 +39,9 @@ export interface RosterEntry {
   // Handed over for free because the other roster was already full — nobody
   // bid, so the results show "–" rather than $0.
   auto?: true;
+  // Who passed in the resolving round, so the results say "Pass", not $0.
+  userPassed?: true;
+  cpuPassed?: true;
 }
 
 export type Roster = (RosterEntry | null)[];

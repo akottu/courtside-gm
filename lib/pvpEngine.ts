@@ -1,5 +1,5 @@
 import playersData from "@/data/players.json";
-import { createDraft, placeUserPick, resolveRound, settle, type BidAction, type DraftState } from "./draft";
+import { createDraft, pickSlotFromOptions, placeUserPick, resolveRound, settle, type BidAction, type DraftState } from "./draft";
 import { buildGameRecord, type NewGameRecord } from "./gameRecords";
 import { generateSeriesNarrative } from "./narrative";
 import { eloChange, flipSeries, personalizeRecap, sealedPoolOf, sideOf, type MatchRow, type SealedBid } from "./pvp";
@@ -20,7 +20,17 @@ const PLAYERS = playersData as Player[];
 export type MatchPatch = Partial<
   Pick<
     MatchRow,
-    "status" | "state" | "turn" | "host_bid_in" | "guest_bid_in" | "series" | "winner_id" | "guest_id" | "guest_name"
+    | "status"
+    | "state"
+    | "turn"
+    | "host_bid_in"
+    | "guest_bid_in"
+    | "series"
+    | "winner_id"
+    | "guest_id"
+    | "guest_name"
+    | "host_ready"
+    | "guest_ready"
   >
 >;
 
@@ -46,9 +56,11 @@ function seedOf(match: MatchRow): string {
 export function joinPatch(match: MatchRow, userId: string, displayName: string): MatchPatch {
   if (match.status !== "waiting") throw new MatchRuleError("This match has already started.");
   if (match.host_id === userId) throw new MatchRuleError("You can't join your own match.");
-  // No side places by hand: in an async match a placement would be one more
-  // turn to wait on, so every won player goes straight to their best slot.
-  const state = withSeed(seedOf(match), () => createDraft(match.category, PLAYERS, []));
+  // Round by round and live: each player picks the slot for anyone they win
+  // (when there's a real choice), like the CPU game. Sealed lists resolve in
+  // one go, so there every won player goes straight to their best slot.
+  const humans: Side[] = match.format === "sealed" ? [] : ["user", "cpu"];
+  const state = withSeed(seedOf(match), () => createDraft(match.category, PLAYERS, humans));
   return { status: "active", guest_id: userId, guest_name: displayName, state, turn: 0, host_bid_in: false, guest_bid_in: false };
 }
 
@@ -103,6 +115,19 @@ export function placePatch(match: MatchRow, userId: string, slot: number): Match
   if (state.pendingSide !== side) throw new MatchRuleError("It's your opponent's pick to place.");
   if (!Number.isInteger(slot) || !state.placementOptions?.includes(slot)) throw new MatchRuleError("That slot isn't an option.");
   return withSeed(seedOf(match), () => progressPatch(match, settle(placeUserPick(state, slot))));
+}
+
+/** Out of time to place: the player goes to their best open slot, as the CPU would pick. */
+export function autoPlacePatch(match: MatchRow): MatchPatch {
+  const state = match.state;
+  if (!state || state.phase !== "placing" || !state.pendingEntry || !state.placementOptions) {
+    throw new MatchRuleError("Nothing to place right now.");
+  }
+  const entry = state.pendingEntry;
+  const options = state.placementOptions;
+  return withSeed(seedOf(match), () =>
+    progressPatch(match, settle(placeUserPick(state, pickSlotFromOptions(entry.player.positions, options))))
+  );
 }
 
 const ZERO_BID: BidAction = { passed: false, amount: 0 };

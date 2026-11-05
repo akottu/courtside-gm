@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { execSync } from "node:child_process";
 import type { BidAction } from "../lib/draft";
 import { flipPerspective } from "../lib/draft";
-import { afterBidPatch, afterListPatch, finishWrites, joinPatch, MatchRuleError, placePatch, sealedPool, validateBid, validateList } from "../lib/pvpEngine";
+import { afterBidPatch, afterListPatch, autoPlacePatch, finishWrites, joinPatch, MatchRuleError, placePatch, sealedPool, validateBid, validateList } from "../lib/pvpEngine";
 import type { SealedBid } from "../lib/pvp";
 import { canClaimForfeit, eloChange, isMyMove, sidesOwing, viewFor, type MatchRow } from "../lib/pvp";
 import { CATEGORIES } from "../lib/categories";
@@ -16,7 +16,7 @@ function newMatch(seed: string, category = "hall-of-fame", format: "rounds" | "s
   return {
     id: "m1", code: "ABCDEF", category: category as any, format, visibility: "private", round_deadline: null, seed, host_id: HOST, guest_id: null,
     host_name: "Anish", guest_name: null, status: "waiting", state: null, turn: 0,
-    host_bid_in: false, guest_bid_in: false, series: null, winner_id: null,
+    host_bid_in: false, guest_bid_in: false, host_ready: false, guest_ready: false, series: null, winner_id: null,
     host_rating_change: null, guest_rating_change: null, version: 0,
     last_move_at: new Date().toISOString(), created_at: new Date().toISOString(),
   };
@@ -102,16 +102,36 @@ test("full matches finish with legal rosters and budgets, in every game type", (
   assert.ok(hostWins > 0 && hostWins < 125, "both sides can win");
 });
 
-test("placement is automatic: a match never waits on a slot choice", () => {
+test("round by round, winners pick their slot, and running out of time auto-places", () => {
+  let sawPlacing = 0;
   for (let i = 0; i < 30; i++) {
-    let m = apply(newMatch(`auto-${i}`), joinPatch(newMatch(`auto-${i}`), GUEST, "Sam"));
-    for (let g = 0; g < 60 && m.status === "active"; g++) {
-      assert.notEqual(m.state!.phase, "placing");
+    let m = apply(newMatch(`place-${i}`), joinPatch(newMatch(`place-${i}`), GUEST, "Sam"));
+    for (let g = 0; g < 80 && m.status === "active"; g++) {
       const s = m.state!;
+      if (s.phase === "placing") {
+        sawPlacing++;
+        assert.deepEqual(sidesOwing(m), [s.pendingSide], "only the winner owes a move while placing");
+        const options = s.placementOptions!;
+        const before = (s.pendingSide === "user" ? s.userRoster : s.cpuRoster).filter(Boolean).length;
+        m = apply(m, autoPlacePatch(m));
+        const placed = m.state!.history.length >= s.history.length;
+        assert.ok(placed);
+        const side = s.pendingSide === "user" ? m.state!.userRoster : m.state!.cpuRoster;
+        assert.equal(side.filter(Boolean).length, before + 1);
+        assert.ok(options.some((o) => side[o]?.player.id === s.pendingEntry!.player.id), "auto-placed into one of the offered slots");
+        continue;
+      }
       m = apply(m, afterBidPatch(m, s.userBudget > 0 ? { passed: false, amount: Math.min(s.userBudget, (g * 7) % 6) } : null, s.cpuBudget > 0 ? { passed: false, amount: Math.min(s.cpuBudget, (g * 5) % 6) } : null));
     }
     assert.equal(m.status, "done");
   }
+  assert.ok(sawPlacing > 10, "slot choices actually come up");
+});
+
+test("sealed lists never wait on a slot choice", () => {
+  const m0 = newMatch("sealed-auto", "hall-of-fame", "sealed");
+  const m = apply(m0, joinPatch(m0, GUEST, "Sam"));
+  assert.deepEqual(m.state!.humans, []);
 });
 
 test("a match replays identically from its seed", () => {
@@ -306,6 +326,10 @@ test("live: round-by-round bidding rules, and a timed-out round counts as passes
   // A whole live match where the guest never bids still finishes.
   for (let g = 0; g < 80 && m.status === "active"; g++) {
     const s = m.state!;
+    if (s.phase === "placing") {
+      m = apply(m, autoPlacePatch(m)); // the placer's clock ran out too
+      continue;
+    }
     m = apply(m, afterBidPatch(m, s.userBudget > 0 ? { passed: false, amount: Math.min(s.userBudget, 2) } : null, { passed: true }));
   }
   assert.equal(m.status, "done");
