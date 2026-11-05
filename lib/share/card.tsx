@@ -53,17 +53,20 @@ function Jersey({
   number,
   size,
   mystery = false,
+  shadow = false,
 }: {
   teams?: string[];
   name?: string;
   number: string;
   size: number;
   mystery?: boolean;
+  shadow?: boolean;
 }) {
   const { body, trim } = mystery ? { body: "#262626", trim: "#737373" } : jerseyColors(teams, name);
   return (
     <div style={{ display: "flex", position: "relative", width: size, height: size }}>
       <svg width={size} height={size} viewBox="0 0 100 100" style={{ position: "absolute", top: 0, left: 0 }}>
+        {shadow && <path d={JERSEY_PATH} fill="#000" opacity={0.55} transform="translate(3 5)" />}
         <path d={JERSEY_PATH} fill={body} stroke={trim} strokeWidth={3.5} strokeLinejoin="round" />
         <path d="M24 46 L24 86 M76 46 L76 86" stroke={trim} strokeWidth={2} opacity={0.6} />
       </svg>
@@ -148,24 +151,72 @@ function Card(d: CardData) {
     case "default": {
       const trio = d.trio?.length ? d.trio : [1, 7, 6];
       const players = trio.map((id) => PLAYERS.find((p) => p.id === id)).filter(Boolean) as Player[];
+      // Fanned like a hand of cards: the middle jersey biggest and in front,
+      // the outer two smaller, tilted out and tucked behind it.
+      const fan = [
+        { size: 230, rotate: -14, left: 0, top: 96 },
+        { size: 290, rotate: 0, left: 150, top: 22 },
+        { size: 220, rotate: 13, left: 362, top: 104 },
+      ];
+      // Painted back to front (the renderer ignores z-index): outer two first,
+      // the middle jersey last so it and its name sit on top.
+      const order = [0, 2, 1].filter((i) => i < players.length);
       return (
         <Frame>
+          {/* A soft courtside spotlight behind the jerseys. */}
+          <div
+            style={{
+              position: "absolute",
+              right: -80,
+              top: -40,
+              width: 760,
+              height: 700,
+              display: "flex",
+              backgroundImage: "radial-gradient(closest-side, rgba(245,158,11,0.16), rgba(245,158,11,0))",
+            }}
+          />
           <div style={{ display: "flex", flex: 1, alignItems: "center" }}>
             <div style={{ display: "flex", flexDirection: "column", width: 520, marginTop: -40 }}>
               <Label>Courtside GM</Label>
               <Big size={74}>$25. Five legends. Outbid your friends.</Big>
               <Sub>A blind-bid NBA draft</Sub>
             </div>
-            <div style={{ display: "flex", alignItems: "flex-end", marginLeft: 10, marginTop: -30 }}>
-              {players.map((p, i) => (
-                <div
-                  key={p.id}
-                  style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 200, marginTop: i === 1 ? 0 : 40 }}
-                >
-                  <Jersey teams={p.teams} name={p.name} number={String(p.number)} size={i === 1 ? 210 : 180} />
-                  <div style={{ display: "flex", marginTop: -10, fontSize: 30, fontWeight: 800, color: "#e5e5e5" }}>{lastName(p.name)}</div>
-                </div>
-              ))}
+            <div style={{ display: "flex", position: "relative", width: 580, height: 460, marginLeft: -10 }}>
+              {order.map((i) => {
+                const p = players[i];
+                const f = fan[i];
+                return (
+                  <div
+                    key={p.id}
+                    style={{
+                      position: "absolute",
+                      left: f.left,
+                      top: f.top,
+                      width: f.size,
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      transform: `rotate(${f.rotate}deg)`,
+                    }}
+                  >
+                    <Jersey teams={p.teams} name={p.name} number={String(p.number)} size={f.size} shadow />
+                    <div
+                      style={{
+                        display: "flex",
+                        marginTop: -f.size * 0.08,
+                        padding: "4px 14px",
+                        borderRadius: 999,
+                        background: "rgba(10,10,10,0.85)",
+                        fontSize: i === 1 ? 32 : 26,
+                        fontWeight: 800,
+                        color: "#f5f5f5",
+                      }}
+                    >
+                      {lastName(p.name)}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
           <Cta>Play free</Cta>
