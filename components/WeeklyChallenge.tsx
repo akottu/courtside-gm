@@ -4,13 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import ChallengeStandings from "@/components/ChallengeStandings";
 import { useAuth } from "@/lib/AuthContext";
-import { currentChallenge, timeLeft } from "@/lib/challenge";
+import { currentChallenge, previousChallenge, timeLeft } from "@/lib/challenge";
 import { fetchChallengeStandings, type ChallengeStandingRow } from "@/lib/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
 // Standings are live: everyone can see where they stand and keep trying.
 const REFRESH_MS = 20_000;
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 type Tab = "this" | "last";
 
@@ -27,10 +26,10 @@ export default function WeeklyChallenge() {
   const [now, setNow] = useState(() => new Date());
 
   const thisWeek = useMemo(() => currentChallenge(now), [now]);
-  const lastWeek = useMemo(() => currentChallenge(new Date(now.getTime() - WEEK_MS)), [now]);
+  const lastWeek = useMemo(() => previousChallenge(now), [now]);
   const shownWeek = tab === "this" ? thisWeek : lastWeek;
 
-  // Ticks the countdown, and rolls the card over to the new week on Monday.
+  // Ticks the countdown, and rolls the card over to the new week on Sunday.
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(t);
