@@ -4,7 +4,8 @@ import { simulateSeries, teamStrength, type SeriesResult } from "./simulation";
 import { ROSTER_SIZE, STARTING_BUDGET, type CategoryId, type Player, type Roster } from "./types";
 
 /**
- * Group draft: 3-8 GMs, one shared pool of (players x 5), sealed lists.
+ * Group draft: 3-8 GMs, one shared pool of (players x 5), played from
+ * sealed lists or one player at a time.
  *
  * Players come up in pool order. Everyone with an open roster slot is in on
  * each one; the highest bid wins and pays it. A tie at the top goes to the
@@ -45,6 +46,8 @@ export interface GroupBid {
   amount: number;
   /** Listed but unaffordable when the player came up. */
   dropped?: number;
+  /** Round by round: their clock ran out, so they passed. */
+  timedOut?: true;
 }
 
 export interface GroupHistoryEntry {
@@ -67,6 +70,10 @@ export interface GroupState {
   priority: number[];
   history: GroupHistoryEntry[];
   done: boolean;
+  /** Round by round only: players still to come up, current one first. */
+  queue?: Player[];
+  /** Round by round only: player ids everyone has passed on once already. */
+  passedOnce?: number[];
 }
 
 export interface BracketSeries {
@@ -139,67 +146,169 @@ function place(seat: GroupSeat, player: Player, paid: number): GroupSeat {
   return { ...seat, roster, budget: seat.budget - paid };
 }
 
-/** Plays the whole group draft from everyone's sealed list (by seat). */
-export function resolveGroupDraft(state: GroupState, lists: GroupLine[][]): GroupState {
-  const seats = state.seats.map((s) => ({ ...s, roster: [...s.roster] }));
-  let priority = [...state.priority];
-  const history: GroupHistoryEntry[] = [];
-  const queue = [...state.pool];
-  const passedOnce = new Set<number>();
-  const log = (e: Omit<GroupHistoryEntry, "round">) => history.push({ ...e, round: history.length + 1 });
-  const dropToBottom = (seat: number) => {
-    priority = [...priority.filter((s) => s !== seat), seat];
-  };
+// ---------------------------------------------------------------------------
+// One player at a time. Sealed lists and round-by-round play share these
+// steps, so a tie, a double pass or a free transfer works the same either way.
+// ---------------------------------------------------------------------------
 
-  for (let guard = 0; guard < 500 && queue.length > 0; guard++) {
-    const active = seats.map((s, i) => i).filter((i) => openSlots(seats[i].roster) > 0);
-    if (active.length === 0) break;
+interface Ctx {
+  seats: GroupSeat[];
+  priority: number[];
+  queue: Player[];
+  passedOnce: Set<number>;
+  history: GroupHistoryEntry[];
+}
 
-    // Only one GM still needs players: the rest of the pool is theirs, free.
-    if (active.length === 1) {
-      const seat = active[0];
-      while (queue.length > 0 && openSlots(seats[seat].roster) > 0) {
-        const player = queue.shift() as Player;
-        seats[seat] = place(seats[seat], player, 0);
-        log({ player, bids: [], winner: seat, amountPaid: 0, how: "free" });
-      }
-      break;
+/** What a seat does on the player up now, given what it has left. */
+type BidFor = (seat: number, player: Player, budget: number) => GroupBid;
+
+const activeSeats = (ctx: Pick<Ctx, "seats">) => ctx.seats.map((_, i) => i).filter((i) => openSlots(ctx.seats[i].roster) > 0);
+
+function log(ctx: Ctx, e: Omit<GroupHistoryEntry, "round">) {
+  ctx.history.push({ ...e, round: ctx.history.length + 1 });
+}
+
+function dropToBottom(ctx: Ctx, seat: number) {
+  ctx.priority = [...ctx.priority.filter((s) => s !== seat), seat];
+}
+
+/**
+ * Hands out whatever needs no bidding. Returns true when the draft is over:
+ * the pool is empty, every roster is full, or only one GM still needed
+ * players (they get the rest of the pool free).
+ */
+function settleFree(ctx: Ctx): boolean {
+  const active = activeSeats(ctx);
+  if (active.length === 0 || ctx.queue.length === 0) return true;
+  if (active.length > 1) return false;
+  const seat = active[0];
+  while (ctx.queue.length > 0 && openSlots(ctx.seats[seat].roster) > 0) {
+    const player = ctx.queue.shift() as Player;
+    ctx.seats[seat] = place(ctx.seats[seat], player, 0);
+    log(ctx, { player, bids: [], winner: seat, amountPaid: 0, how: "free" });
+  }
+  return true;
+}
+
+/** Resolves the player at the head of the queue among the GMs still drafting. */
+function bidOnce(ctx: Ctx, bidFor: BidFor) {
+  const active = activeSeats(ctx);
+  const player = ctx.queue.shift() as Player;
+  const bids: GroupBid[] = active.map((seat) => {
+    const budget = ctx.seats[seat].budget;
+    // A GM with $0 left bids $0 on everything: they can't choose anything else.
+    if (budget <= 0) return { seat, passed: false, amount: 0 };
+    return bidFor(seat, player, budget);
+  });
+  const live = bids.filter((b) => !b.passed);
+
+  if (live.length === 0) {
+    if (!ctx.passedOnce.has(player.id)) {
+      ctx.passedOnce.add(player.id);
+      ctx.queue.push(player);
+      log(ctx, { player, bids, winner: null, amountPaid: 0, how: "requeued" });
+      return;
     }
-
-    const player = queue.shift() as Player;
-    const bids: GroupBid[] = active.map((seat) => {
-      const budget = seats[seat].budget;
-      if (budget <= 0) return { seat, passed: false, amount: 0 };
-      const line = lists[seat]?.find((l) => l.player_id === player.id);
-      if (!line || line.passed) return { seat, passed: true, amount: 0 };
-      if (line.amount > budget) return { seat, passed: true, amount: 0, dropped: line.amount };
-      return { seat, passed: false, amount: Math.max(0, Math.round(line.amount)) };
-    });
-    const live = bids.filter((b) => !b.passed);
-
-    if (live.length === 0) {
-      if (!passedOnce.has(player.id)) {
-        passedOnce.add(player.id);
-        queue.push(player);
-        log({ player, bids, winner: null, amountPaid: 0, how: "requeued" });
-        continue;
-      }
-      const seat = priority.find((s) => active.includes(s)) as number;
-      seats[seat] = place(seats[seat], player, 0);
-      dropToBottom(seat);
-      log({ player, bids, winner: seat, amountPaid: 0, how: "priority" });
-      continue;
-    }
-
-    const top = Math.max(...live.map((b) => b.amount));
-    const tied = live.filter((b) => b.amount === top).map((b) => b.seat);
-    const winner = tied.length === 1 ? tied[0] : (priority.find((s) => tied.includes(s)) as number);
-    seats[winner] = place(seats[winner], player, top);
-    if (tied.length > 1) dropToBottom(winner);
-    log({ player, bids, winner, amountPaid: top, how: tied.length > 1 ? "priority" : "bid" });
+    const seat = ctx.priority.find((s) => active.includes(s)) as number;
+    ctx.seats[seat] = place(ctx.seats[seat], player, 0);
+    dropToBottom(ctx, seat);
+    log(ctx, { player, bids, winner: seat, amountPaid: 0, how: "priority" });
+    return;
   }
 
-  return { ...state, seats, priority, history, done: true };
+  const top = Math.max(...live.map((b) => b.amount));
+  const tied = live.filter((b) => b.amount === top).map((b) => b.seat);
+  const winner = tied.length === 1 ? tied[0] : (ctx.priority.find((s) => tied.includes(s)) as number);
+  ctx.seats[winner] = place(ctx.seats[winner], player, top);
+  if (tied.length > 1) dropToBottom(ctx, winner);
+  log(ctx, { player, bids, winner, amountPaid: top, how: tied.length > 1 ? "priority" : "bid" });
+}
+
+function ctxOf(state: GroupState, queue: Player[], passedOnce: number[]): Ctx {
+  return {
+    seats: state.seats.map((s) => ({ ...s, roster: [...s.roster] })),
+    priority: [...state.priority],
+    queue: [...queue],
+    passedOnce: new Set(passedOnce),
+    history: [...state.history],
+  };
+}
+
+/** Plays the whole group draft from everyone's sealed list (by seat). */
+export function resolveGroupDraft(state: GroupState, lists: GroupLine[][]): GroupState {
+  const ctx = ctxOf({ ...state, history: [] }, state.pool, []);
+  const fromList: BidFor = (seat, player, budget) => {
+    const line = lists[seat]?.find((l) => l.player_id === player.id);
+    if (!line || line.passed) return { seat, passed: true, amount: 0 };
+    if (line.amount > budget) return { seat, passed: true, amount: 0, dropped: line.amount };
+    return { seat, passed: false, amount: Math.max(0, Math.round(line.amount)) };
+  };
+  for (let guard = 0; guard < 500 && !settleFree(ctx); guard++) bidOnce(ctx, fromList);
+  return { ...state, seats: ctx.seats, priority: ctx.priority, history: ctx.history, done: true };
+}
+
+// ---------------------------------------------------------------------------
+// Round by round (async with a daily clock, or live with a shot clock)
+// ---------------------------------------------------------------------------
+
+/** One GM's move on the player up now. */
+export interface GroupAction {
+  passed: boolean;
+  amount: number;
+}
+
+/** The player up for bids right now, in a round-by-round draft. */
+export function groupCurrentPlayer(state: GroupState): Player | null {
+  return state.done ? null : (state.queue?.[0] ?? null);
+}
+
+/** Seats bidding on the current player (open roster spot). */
+export function groupBidders(state: GroupState): number[] {
+  return state.done ? [] : activeSeats(state);
+}
+
+/** Seats that owe a bid on the current player: still drafting and not broke. */
+export function groupOwing(state: GroupState): number[] {
+  return groupBidders(state).filter((seat) => state.seats[seat].budget > 0);
+}
+
+/** Rounds nobody can act in (every bidder is broke) play themselves at $0. */
+function finishRound(state: GroupState, ctx: Ctx): GroupState {
+  let done = settleFree(ctx);
+  for (let guard = 0; guard < 100 && !done && activeSeats(ctx).every((s) => ctx.seats[s].budget <= 0); guard++) {
+    bidOnce(ctx, (seat) => ({ seat, passed: false, amount: 0 }));
+    done = settleFree(ctx);
+  }
+  return {
+    ...state,
+    seats: ctx.seats,
+    priority: ctx.priority,
+    history: ctx.history,
+    queue: done ? [] : ctx.queue,
+    passedOnce: Array.from(ctx.passedOnce),
+    done,
+  };
+}
+
+/** Sets a fresh draft up to be played one player at a time. */
+export function startGroupRounds(state: GroupState): GroupState {
+  return finishRound(state, ctxOf(state, state.pool, []));
+}
+
+/**
+ * Resolves the current player from everyone's bids (by seat). A GM with no
+ * bid in, because their clock ran out, passes.
+ */
+export function resolveGroupRound(state: GroupState, actions: Record<number, GroupAction | undefined>): GroupState {
+  if (state.done || !state.queue?.length) throw new Error("This draft isn't taking bids.");
+  const ctx = ctxOf(state, state.queue, state.passedOnce ?? []);
+  bidOnce(ctx, (seat, _player, budget) => {
+    const a = actions[seat];
+    if (!a) return { seat, passed: true, amount: 0, timedOut: true };
+    if (a.passed) return { seat, passed: true, amount: 0 };
+    return { seat, passed: false, amount: Math.min(budget, Math.max(0, Math.round(a.amount))) };
+  });
+  return finishRound(state, ctx);
 }
 
 /**

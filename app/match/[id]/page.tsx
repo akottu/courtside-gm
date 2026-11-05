@@ -17,7 +17,7 @@ import { openSlots, type HistoryEntry } from "@/lib/draft";
 import { matchAction, useMatch } from "@/lib/matchClient";
 import { generateSeriesNarrative } from "@/lib/narrative";
 import { penaltyForSlot } from "@/lib/positionPenalty";
-import { canClaimForfeit, personalizeRecap, viewFor, type MatchRow } from "@/lib/pvp";
+import { canCallTime, canClaimForfeit, personalizeRecap, viewFor, type MatchRow } from "@/lib/pvp";
 import { sealedPoolOf } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 import { usePresence } from "@/lib/usePresence";
@@ -154,7 +154,7 @@ export default function MatchPage({ params }: { params: { id: string } }) {
             ? "Sealed list: you each bid on the whole pool in one turn, and the draft plays out once both lists are in."
             : match.format === "live"
               ? "Live: you're both on now, bidding one player at a time with a 20-second clock. Run out of time and you pass."
-              : "Round by round: bid on one player at a time, whenever you like. The board updates live when you're both on."}
+              : "Round by round: bid on one player at a time, with a day per bid. The board updates live when you're both on."}
         </p>
         <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "join", id: match.id })}>
           {busy ? "Joining…" : match.format === "live" ? "Join the live draft" : "Join the draft"}
@@ -194,6 +194,7 @@ export default function MatchPage({ params }: { params: { id: string } }) {
               {view.opponentBidIn ? `✓ ${opp} has locked in their list` : `${opp} hasn't submitted yet`}
             </p>
           </div>
+          <AsyncClock match={match} userId={user.id} label="Lists due in" onTimeout={refresh} />
           <SealedListForm
             key={match.turn}
             pool={sealedPoolOf(s)}
@@ -267,12 +268,14 @@ export default function MatchPage({ params }: { params: { id: string } }) {
 
             {s.phase === "bidding" && s.currentPlayer && (
               <>
-                {match.format === "live" && (
+                {match.format === "live" ? (
                   <LiveClock
                     key={match.round_deadline ?? "none"}
                     deadline={match.round_deadline}
                     onExpire={() => void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())}
                   />
+                ) : (
+                  <AsyncClock match={match} userId={user.id} label="Time to bid" onTimeout={refresh} />
                 )}
                 <PlayerCard key={s.currentPlayer.id} player={s.currentPlayer} />
                 {s.userBudget < 1 ? (
@@ -313,8 +316,12 @@ export default function MatchPage({ params }: { params: { id: string } }) {
                     </span>
                   )}
                 </p>
-                {match.format === "live" && !view.myBidIn && (
-                  <p className="-mt-2 text-[11px] text-neutral-600">If the clock runs out before you bid, you pass.</p>
+                {!view.myBidIn && (
+                  <p className="-mt-2 text-[11px] text-neutral-600">
+                    {match.format === "live"
+                      ? "If the clock runs out before you bid, you pass."
+                      : `You have a day per bid. Run out and ${opp} can call time, which counts as a pass.`}
+                  </p>
                 )}
               </>
             )}
@@ -458,5 +465,28 @@ function FinishedMatch({
         </div>
       </main>
     </>
+  );
+}
+
+/**
+ * The day-long clock on an async move. When it runs out, the player who is
+ * waiting calls time automatically (the late player passes); the late player
+ * can still move until then.
+ */
+function AsyncClock({ match, userId, label, onTimeout }: { match: MatchRow; userId: string; label: string; onTimeout: () => Promise<void> | void }) {
+  if (!match.round_deadline) return null;
+  return (
+    <div className="-mt-1 flex justify-center">
+      <LiveClock
+        key={match.round_deadline}
+        small
+        label={label}
+        warnAt={3600}
+        deadline={match.round_deadline}
+        onExpire={() => {
+          if (canCallTime(match, userId)) void matchAction({ op: "timeout", id: match.id }).then(() => void onTimeout());
+        }}
+      />
+    </div>
   );
 }

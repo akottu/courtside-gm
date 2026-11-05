@@ -9,6 +9,10 @@ import {
   maxGroupSize,
   playBracket,
   resolveGroupDraft,
+  resolveGroupRound,
+  startGroupRounds,
+  groupCurrentPlayer,
+  groupOwing,
   validateGroupList,
   type GroupLine,
   type GroupState,
@@ -136,4 +140,67 @@ test("lists are validated against the pool", () => {
   assert.throws(() => validateGroupList(start, [...good.slice(1), good[0], good[0]]));
   assert.throws(() => validateGroupList(start, good.map((b, i) => (i ? b : { ...b, amount: 99 }))));
   assert.equal(allPassList(start).every((l) => l.passed), true);
+});
+
+// Plays the same lists one player at a time, the way the server does for a
+// round-by-round group: each round, only GMs who owe a bid send one.
+function playRounds(start: GroupState, lists: GroupLine[][], skip: (seat: number, round: number) => boolean = () => false) {
+  let s = startGroupRounds(start);
+  for (let guard = 0; guard < 500 && !s.done; guard++) {
+    const player = groupCurrentPlayer(s)!;
+    const actions: Record<number, { passed: boolean; amount: number } | undefined> = {};
+    for (const seat of groupOwing(s)) {
+      if (skip(seat, s.history.length)) continue;
+      const line = lists[seat].find((l) => l.player_id === player.id)!;
+      actions[seat] = line.passed || line.amount > s.seats[seat].budget ? { passed: true, amount: 0 } : { passed: false, amount: line.amount };
+    }
+    s = resolveGroupRound(s, actions);
+  }
+  return s;
+}
+
+const strip = (k: string, v: unknown) => (k === "dropped" || k === "timedOut" ? undefined : v);
+
+test("round-by-round groups resolve exactly like the same bids as sealed lists", () => {
+  for (const c of CATEGORIES) {
+    for (let n = 3; n <= 8; n++) {
+      for (let k = 0; k < styles.length; k++) {
+        // Same seed for both, so slot tie-breaks draw the same random numbers.
+        const run = (how: "sealed" | "rounds") =>
+          seeded(`r-${c.id}-${n}-${k}`, () => {
+            const start = createGroupDraft(c.id, P, members(n));
+            const lists = start.seats.map((_, seat) => listFor(start, seat, styles[k](seat)));
+            return how === "sealed" ? resolveGroupDraft(start, lists) : playRounds(start, lists);
+          });
+        const sealed = run("sealed");
+        const rounds = run("rounds");
+        assert.ok(rounds.done);
+        assert.equal(JSON.stringify(rounds.seats), JSON.stringify(sealed.seats));
+        assert.equal(JSON.stringify(rounds.priority), JSON.stringify(sealed.priority));
+        assert.equal(JSON.stringify(rounds.history, strip), JSON.stringify(sealed.history, strip));
+      }
+    }
+  }
+});
+
+test("a GM whose clock runs out passes, and the draft still finishes legally", () => {
+  seeded("timeouts", () => {
+    const start = createGroupDraft("modern-day" as any, P, members(5));
+    const lists = start.seats.map((_, seat) => listFor(start, seat, styles[0](seat)));
+    // Seat 2 never shows up; seat 4 misses every third round.
+    const end = playRounds(start, lists, (seat, round) => seat === 2 || (seat === 4 && round % 3 === 0));
+    assert.ok(end.done);
+    assert.equal(groupCurrentPlayer(end), null);
+    const ids = end.seats.flatMap((s) => s.roster.map((e) => e!.player.id));
+    assert.equal(new Set(ids).size, 25);
+    const missed = end.history.flatMap((h) => h.bids.filter((b) => b.timedOut));
+    assert.ok(missed.some((b) => b.seat === 2) && missed.every((b) => b.passed));
+    assert.equal(end.seats[2].budget, STARTING_BUDGET, "a GM who never bid never paid");
+  });
+});
+
+test("sealed group drafts are unchanged by the round-by-round refactor (golden digest)", () => {
+  const { execSync } = require("node:child_process") as typeof import("node:child_process");
+  const out = execSync("npx tsx tests/groupGolden.ts", { encoding: "utf8" }).trim();
+  assert.equal(out, "120 group drafts digest 446813bc567af08a2d04cc9ad38636fc5a6aa54c82a2171e64652d9849d2cf4f");
 });

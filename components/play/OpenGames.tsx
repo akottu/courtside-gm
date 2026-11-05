@@ -51,7 +51,7 @@ export default function OpenGames() {
         .limit(40),
       supabase
         .from("group_matches")
-        .select("id, host_id, host_name, category, size, pace, created_at")
+        .select("id, host_id, host_name, category, size, pace, format, created_at")
         .eq("status", "waiting")
         .eq("visibility", "public")
         .gte("created_at", since)
@@ -85,7 +85,7 @@ export default function OpenGames() {
           host: g.host_name as string,
           category: g.category as string,
           live: g.pace === "live",
-          label: `Group of ${g.size}${g.pace === "live" ? " · Live" : ""}`,
+          label: `Group of ${g.size} · ${g.format === "live" ? "Live" : g.format === "rounds" ? "Round by round" : g.pace === "live" ? "Live sealed" : "Sealed list"}`,
           seats: `${counts.get(g.id as string) ?? 1}/${g.size}`,
           created: g.created_at as string,
         })),

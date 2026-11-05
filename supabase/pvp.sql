@@ -409,3 +409,43 @@ end;
 $$;
 
 notify pgrst, 'reload schema';
+
+-- ===========================================================================
+-- Group formats and daily clocks
+-- Groups get the same three formats as 1v1: sealed lists, round by round
+-- (async, one day per move) and live (round by round on a shot clock).
+-- ===========================================================================
+
+alter table public.group_matches add column if not exists format text not null default 'sealed';
+-- Round-by-round groups: when the current player's bidding closes.
+alter table public.group_matches add column if not exists round_deadline timestamptz;
+-- Which round (draft history length) this member last bid in, so everyone
+-- can see who's in without seeing the bid itself.
+alter table public.group_members add column if not exists bid_turn integer;
+
+do $$
+begin
+  alter table public.group_matches add constraint group_matches_format_valid check (format in ('sealed', 'rounds', 'live'));
+exception
+  when duplicate_object then null;
+end $$;
+
+-- One bid per member per round. Readable only by its owner, like lists.
+create table if not exists public.group_round_bids (
+  match_id uuid not null references public.group_matches (id) on delete cascade,
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  turn integer not null,
+  passed boolean not null,
+  amount integer not null default 0,
+  created_at timestamptz not null default now(),
+  primary key (match_id, user_id, turn)
+);
+alter table public.group_round_bids enable row level security;
+
+drop policy if exists "Members read their own round bids" on public.group_round_bids;
+create policy "Members read their own round bids"
+  on public.group_round_bids for select
+  to authenticated
+  using (auth.uid() = user_id);
+
+notify pgrst, 'reload schema';

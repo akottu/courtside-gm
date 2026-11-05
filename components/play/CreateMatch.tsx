@@ -6,7 +6,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { CATEGORIES } from "@/lib/categories";
 import { groupAction } from "@/lib/groupClient";
 import { matchAction } from "@/lib/matchClient";
-import { LIVE_BID_SECONDS, LIVE_LIST_MINUTES } from "@/lib/pvp";
+import { LIVE_BID_SECONDS } from "@/lib/pvp";
 
 type Size = "duel" | "group";
 type Pace = "async" | "live";
@@ -54,7 +54,7 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
   const [size, setSize] = useState<Size>("duel");
   const [groupSize, setGroupSize] = useState(4);
   const [pace, setPace] = useState<Pace>("async");
-  const [listStyle, setListStyle] = useState<"sealed" | "rounds">("sealed");
+  const [listStyle, setListStyle] = useState<"sealed" | "rounds">("rounds");
   const [category, setCategory] = useState<string>(audience === "online" ? "any" : CATEGORIES[0].id);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -87,8 +87,8 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
     const result =
       size === "group"
         ? kind === "quick"
-          ? await groupAction({ op: "quick", category: pool, size: groupSize, pace })
-          : await groupAction({ op: "create", category: chosen, size: groupSize, visibility, pace })
+          ? await groupAction({ op: "quick", category: pool, size: groupSize, format })
+          : await groupAction({ op: "create", category: chosen, size: groupSize, visibility, format })
         : kind === "quick"
           ? await matchAction({ op: "quick", category: pool, format })
           : await matchAction({ op: "create", category: chosen, format, visibility });
@@ -100,16 +100,10 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
     router.push(`/${size === "group" ? "group" : "match"}/${result.data.id as string}`);
   }
 
-  const paceHints =
-    size === "group"
-      ? ([
-          ["async", "Async", "Lists due whenever. Great for group chats"],
-          ["live", "Live", `Everyone's here; ${LIVE_LIST_MINUTES} minutes to lock in`],
-        ] as const)
-      : ([
-          ["async", "Async", "Take your turn whenever you like"],
-          ["live", "Live", `Both on now; ${LIVE_BID_SECONDS}s shot clock per player`],
-        ] as const);
+  const paceHints = [
+    ["async", "Async", `A day per move, like Words with Friends. Great for group chats`],
+    ["live", "Live", `${size === "group" ? "Everyone" : "Both"} on now; ${LIVE_BID_SECONDS}s shot clock per player`],
+  ] as const;
 
   return (
     <div className="flex w-full flex-col gap-4 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 text-left">
@@ -146,14 +140,14 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
 
       <Choice label="Pace" value={pace} onChange={setPace} options={paceHints} />
 
-      {size === "duel" && pace === "async" && (
+      {pace === "async" && (
         <Choice
           label="Bidding"
           value={listStyle}
           onChange={setListStyle}
           options={[
-            ["sealed", "Sealed list", "Bid on the whole pool in one turn"],
-            ["rounds", "Round by round", "One player at a time"],
+            ["rounds", "Round by round", "One player at a time; each is a surprise"],
+            ["sealed", "Sealed list", "Bid on the whole pool in one turn; see every player up front"],
           ]}
         />
       )}

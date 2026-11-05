@@ -8,24 +8,41 @@ import {
   createGroupDraft,
   GROUP_MAX,
   GROUP_MIN,
+  groupOwing,
   groupRatingChanges,
   maxGroupSize,
   playBracket,
   resolveGroupDraft,
+  resolveGroupRound,
+  startGroupRounds,
   validateGroupList,
+  type GroupAction,
   type GroupLine,
+  type GroupResults,
   type GroupState,
 } from "@/lib/groupDraft";
-import { ASYNC_LOBBY_MS, ELO_START, FORFEIT_AFTER_MS, LIVE_LIST_MINUTES, LIVE_LOBBY_MS, makeJoinCode } from "@/lib/pvp";
+import {
+  ASYNC_LOBBY_MS,
+  ASYNC_MOVE_MS,
+  ELO_START,
+  FORFEIT_AFTER_MS,
+  LIVE_BID_SECONDS,
+  LIVE_LIST_MINUTES,
+  LIVE_LOBBY_MS,
+  makeJoinCode,
+  type MatchFormat,
+} from "@/lib/pvp";
 import { withSeed } from "@/lib/pvpEngine";
 import { getAdminClient } from "@/lib/supabaseAdmin";
 import type { CategoryId, Player } from "@/lib/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 // Group matches. Same model as /api/match: every write is checked and made
-// here with the service role, lists are readable only by their owner, and
-// the draft resolves only once every list is in (or the host forces it after
-// 72 hours, treating anyone missing as passing on everyone).
+// here with the service role, and lists and bids are readable only by their
+// owner. Sealed: the draft resolves once every list is in, or once the clock
+// runs out (anyone missing passes on everyone). Round by round (async or
+// live): each player resolves once every GM who owes a bid has bid, or once
+// the clock runs out (anyone missing passes on that player).
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -34,14 +51,22 @@ const MAX_RETRIES = 5;
 const RATING_FORMAT = "group";
 
 type Body =
-  | { op: "create"; category: string; size: number; visibility?: string; pace?: string }
-  | { op: "quick"; category?: string | null; size: number; pace?: string }
+  | { op: "create"; category: string; size: number; visibility?: string; format?: string; pace?: string }
+  | { op: "quick"; category?: string | null; size: number; format?: string; pace?: string }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
   | { op: "start"; id: string }
   | { op: "cancel"; id: string }
   | { op: "list"; id: string; bids: unknown }
-  | { op: "force"; id: string };
+  | { op: "force"; id: string }
+  | { op: "bid"; id: string; passed: boolean; amount?: number }
+  | { op: "timeout"; id: string };
+
+// Older clients send only a pace; "live" then meant live sealed lists.
+function formatOf(body: { format?: string; pace?: string }): MatchFormat {
+  if (body.format === "sealed" || body.format === "rounds" || body.format === "live") return body.format;
+  return "sealed";
+}
 
 interface GroupRow {
   id: string;
@@ -51,7 +76,9 @@ interface GroupRow {
   host_id: string;
   status: "waiting" | "active" | "done" | "cancelled";
   pace: "async" | "live";
+  format: MatchFormat;
   list_deadline: string | null;
+  round_deadline: string | null;
   state: GroupState | null;
   version: number;
   last_move_at: string;
@@ -60,6 +87,7 @@ interface MemberRow {
   user_id: string;
   name: string;
   submitted: boolean;
+  bid_turn: number | null;
   joined_at: string;
 }
 
@@ -70,7 +98,7 @@ async function load(db: SupabaseClient, id: string) {
   if (!data) throw new HttpError(404, "Match not found.");
   const { data: members } = await db
     .from("group_members")
-    .select("user_id, name, submitted, joined_at")
+    .select("user_id, name, submitted, bid_turn, joined_at")
     .eq("match_id", id)
     .order("joined_at", { ascending: true });
   return { match: data as GroupRow, members: (members ?? []) as MemberRow[] };
@@ -93,33 +121,25 @@ async function write(db: SupabaseClient, match: GroupRow, patch: Record<string, 
   return (data ?? []).length === 1;
 }
 
+const roundClock = (match: Pick<GroupRow, "format">) =>
+  new Date(Date.now() + (match.format === "live" ? LIVE_BID_SECONDS * 1000 : ASYNC_MOVE_MS)).toISOString();
+
 /** Starts the draft with whoever has joined, in join order. */
 async function start(db: SupabaseClient, match: GroupRow, members: MemberRow[]): Promise<boolean> {
   const seed = await seedOf(db, match.id);
-  const state = withSeed(seed, () =>
-    createGroupDraft(match.category, PLAYERS, members.map((m) => ({ userId: m.user_id, name: m.name })))
-  );
-  // Live groups get a clock on the lists; async groups take their time.
-  const list_deadline = match.pace === "live" ? new Date(Date.now() + LIVE_LIST_MINUTES * 60_000).toISOString() : null;
-  return write(db, match, { status: "active", state, size: members.length, list_deadline });
+  const rounds = match.format !== "sealed";
+  const state = withSeed(seed, () => {
+    const draft = createGroupDraft(match.category, PLAYERS, members.map((m) => ({ userId: m.user_id, name: m.name })));
+    return rounds ? startGroupRounds(draft) : draft;
+  });
+  if (rounds) return write(db, match, { status: "active", state, size: members.length, round_deadline: roundClock(match) });
+  // Sealed: a day to get lists in (minutes, for the old live sealed groups).
+  const ms = match.pace === "live" ? LIVE_LIST_MINUTES * 60_000 : ASYNC_MOVE_MS;
+  return write(db, match, { status: "active", state, size: members.length, list_deadline: new Date(Date.now() + ms).toISOString() });
 }
 
-/** Plays the draft and the bracket once every list is in (or forced), then rates it. */
-async function resolve(db: SupabaseClient, match: GroupRow, members: MemberRow[], force: boolean): Promise<void> {
-  const state = match.state;
-  if (match.status !== "active" || !state) return;
-  if (!force && !members.every((m) => m.submitted)) return;
-  const { data: rows } = await db.from("group_lists").select("user_id, list").eq("match_id", match.id);
-  const lists: GroupLine[][] = state.seats.map(
-    (seat) => ((rows ?? []).find((r) => r.user_id === seat.userId)?.list as GroupLine[] | undefined) ?? allPassList(state)
-  );
-  const seed = await seedOf(db, match.id);
-  const { final, results } = withSeed(seed, () => {
-    const final = resolveGroupDraft(state, lists);
-    return { final, results: playBracket(final) };
-  });
-  if (!(await write(db, match, { status: "done", state: final, results }))) return; // someone else resolved it
-
+/** Rates a finished group and records everyone's place. Runs once, by whoever won the final write. */
+async function rateGroup(db: SupabaseClient, match: GroupRow, final: GroupState, results: GroupResults): Promise<void> {
   const ids = final.seats.map((s) => s.userId);
   const { data: current } = await db
     .from("ratings")
@@ -152,6 +172,61 @@ async function resolve(db: SupabaseClient, match: GroupRow, members: MemberRow[]
   }
 }
 
+/**
+ * Round by round: resolves the current player once every GM who owes a bid
+ * has one in (or, with `timeUp`, with whatever is in). Retries on a lost
+ * version race; a no-op if someone else already resolved this round.
+ */
+async function resolveRoundIfReady(db: SupabaseClient, id: string, turn: number, timeUp: boolean): Promise<void> {
+  for (let i = 0; i < MAX_RETRIES; i++) {
+    const { match } = await load(db, id);
+    const state = match.state;
+    if (match.status !== "active" || !state || state.done || state.history.length !== turn) return;
+    const { data: rows } = await db
+      .from("group_round_bids")
+      .select("user_id, passed, amount")
+      .eq("match_id", id)
+      .eq("turn", turn);
+    const actions: Record<number, GroupAction | undefined> = {};
+    for (const seat of groupOwing(state)) {
+      const b = (rows ?? []).find((r) => r.user_id === state.seats[seat].userId);
+      if (b) actions[seat] = { passed: b.passed as boolean, amount: b.amount as number };
+    }
+    if (!timeUp && groupOwing(state).some((seat) => !actions[seat])) return;
+    const seed = await seedOf(db, id);
+    const { next, results } = withSeed(seed, () => {
+      const next = resolveGroupRound(state, actions);
+      return { next, results: next.done ? playBracket(next) : null };
+    });
+    if (results) {
+      if (await write(db, match, { status: "done", state: next, results, round_deadline: null })) {
+        await rateGroup(db, match, next, results);
+        return;
+      }
+    } else if (await write(db, match, { state: next, round_deadline: roundClock(match) })) {
+      return;
+    }
+  }
+}
+
+/** Plays the draft and the bracket once every list is in (or forced), then rates it. */
+async function resolve(db: SupabaseClient, match: GroupRow, members: MemberRow[], force: boolean): Promise<void> {
+  const state = match.state;
+  if (match.status !== "active" || !state) return;
+  if (!force && !members.every((m) => m.submitted)) return;
+  const { data: rows } = await db.from("group_lists").select("user_id, list").eq("match_id", match.id);
+  const lists: GroupLine[][] = state.seats.map(
+    (seat) => ((rows ?? []).find((r) => r.user_id === seat.userId)?.list as GroupLine[] | undefined) ?? allPassList(state)
+  );
+  const seed = await seedOf(db, match.id);
+  const { final, results } = withSeed(seed, () => {
+    const final = resolveGroupDraft(state, lists);
+    return { final, results: playBracket(final) };
+  });
+  if (!(await write(db, match, { status: "done", state: final, results }))) return; // someone else resolved it
+  await rateGroup(db, match, final, results);
+}
+
 async function handle(db: SupabaseClient, userId: string, body: Body): Promise<Record<string, unknown>> {
   switch (body.op) {
     case "create": {
@@ -164,11 +239,12 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       }
       const name = await displayName(db, userId);
       const visibility = body.visibility === "public" ? "public" : "private";
-      const pace = body.pace === "live" ? "live" : "async";
+      const format = formatOf(body);
+      const pace = format === "live" ? "live" : "async";
       for (let attempt = 0; attempt < 4; attempt++) {
         const { data, error } = await db
           .from("group_matches")
-          .insert({ code: makeJoinCode(), category: category.id, size, visibility, pace, host_id: userId, host_name: name })
+          .insert({ code: makeJoinCode(), category: category.id, size, visibility, pace, format, host_id: userId, host_name: name })
           .select("id, code")
           .single();
         if (error?.code === "23505") continue;
@@ -185,7 +261,8 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     }
 
     case "quick": {
-      const pace = body.pace === "live" ? "live" : "async";
+      const format = formatOf(body);
+      const pace = format === "live" ? "live" : "async";
       const size = Number(body.size);
       if (body.category && !CATEGORIES.some((c) => c.id === body.category)) throw new HttpError(400, "Unknown game type.");
       const since = new Date(Date.now() - (pace === "live" ? LIVE_LOBBY_MS : ASYNC_LOBBY_MS)).toISOString();
@@ -194,7 +271,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         .select("id")
         .eq("status", "waiting")
         .eq("visibility", "public")
-        .eq("pace", pace)
+        .eq("format", format)
         .eq("size", size)
         .neq("host_id", userId)
         .gte("created_at", since)
@@ -212,7 +289,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       }
       const fits = CATEGORIES.filter((c) => maxGroupSize(c.id, PLAYERS) >= size);
       const category = body.category ?? fits[Math.floor(Math.random() * fits.length)].id;
-      const created = await handle(db, userId, { op: "create", category, size, visibility: "public", pace });
+      const created = await handle(db, userId, { op: "create", category, size, visibility: "public", format });
       return { ...created, joined: false };
     }
 
@@ -277,6 +354,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const me = members.find((m) => m.user_id === userId);
       if (!me) throw new HttpError(403, "You're not in this match.");
       if (match.status !== "active" || !match.state) throw new HttpError(400, "This match isn't taking lists.");
+      if (match.format !== "sealed") throw new HttpError(400, "This draft is played round by round.");
       if (me.submitted) throw new HttpError(409, "You've already submitted your list.");
       let list: GroupLine[];
       try {
@@ -306,18 +384,66 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const me = members.find((m) => m.user_id === userId);
       if (!me) throw new HttpError(403, "You're not in this match.");
       if (match.status !== "active") throw new HttpError(400, "This match isn't in progress.");
-      if (match.pace === "live") {
-        // Live: once the list clock runs out, anyone in the match can call it.
-        if (!match.list_deadline || Date.now() < new Date(match.list_deadline).getTime()) {
-          throw new HttpError(400, "The clock hasn't run out yet.");
-        }
+      if (match.format !== "sealed") throw new HttpError(400, "This draft is played round by round.");
+      if (match.list_deadline) {
+        // Once the list clock runs out: anyone in a live group, anyone who
+        // has submitted in an async one (so the late GM can still submit
+        // until someone calls it).
+        if (Date.now() < new Date(match.list_deadline).getTime()) throw new HttpError(400, "The clock hasn't run out yet.");
+        if (match.pace !== "live" && !me.submitted) throw new HttpError(403, "Submit your own list first.");
       } else {
+        // Groups started before lists had a clock.
         if (!me.submitted) throw new HttpError(403, "Submit your own list first.");
         if (Date.now() - new Date(match.last_move_at).getTime() < FORFEIT_AFTER_MS) {
           throw new HttpError(400, "You can play it out without the missing lists 72 hours after the last submission.");
         }
       }
       await resolve(db, match, members, true);
+      return { ok: true };
+    }
+
+    case "bid": {
+      const { match, members } = await load(db, body.id);
+      const me = members.find((m) => m.user_id === userId);
+      if (!me) throw new HttpError(403, "You're not in this match.");
+      const state = match.state;
+      if (match.format === "sealed") throw new HttpError(400, "This draft uses sealed lists.");
+      if (match.status !== "active" || !state || state.done) throw new HttpError(400, "This draft isn't taking bids.");
+      const seat = state.seats.findIndex((s) => s.userId === userId);
+      const turn = state.history.length;
+      if (!groupOwing(state).includes(seat)) {
+        throw new HttpError(400, state.seats[seat].budget <= 0 ? "You're out of budget, so you bid $0 automatically." : "Your roster is full.");
+      }
+      if (me.bid_turn === turn) throw new HttpError(409, "You've already bid on this player.");
+      const budget = state.seats[seat].budget;
+      const amount = body.passed ? 0 : Number(body.amount);
+      if (!body.passed && (!Number.isInteger(amount) || amount < 0 || amount > budget)) {
+        throw new HttpError(400, `Bid must be a whole number from $0 to $${budget}.`);
+      }
+      const ins = await db.from("group_round_bids").insert({ match_id: match.id, user_id: userId, turn, passed: Boolean(body.passed), amount });
+      if (ins.error?.code === "23505") throw new HttpError(409, "You've already bid on this player.");
+      if (ins.error) throw new HttpError(500, ins.error.message);
+      await db.from("group_members").update({ bid_turn: turn }).eq("match_id", match.id).eq("user_id", userId);
+      await resolveRoundIfReady(db, match.id, turn, false);
+      return { ok: true };
+    }
+
+    case "timeout": {
+      const { match, members } = await load(db, body.id);
+      const me = members.find((m) => m.user_id === userId);
+      if (!me) throw new HttpError(403, "You're not in this match.");
+      const state = match.state;
+      if (match.format === "sealed" || match.status !== "active" || !state || state.done) return { ok: true };
+      if (!match.round_deadline || Date.now() < new Date(match.round_deadline).getTime()) {
+        throw new HttpError(400, "The clock hasn't run out yet.");
+      }
+      const turn = state.history.length;
+      if (match.format !== "live") {
+        // Async: the GMs who are late can still bid until someone else calls it.
+        const seat = state.seats.findIndex((s) => s.userId === userId);
+        if (groupOwing(state).includes(seat) && me.bid_turn !== turn) throw new HttpError(403, "Make your own bid first.");
+      }
+      await resolveRoundIfReady(db, match.id, turn, true);
       return { ok: true };
     }
 

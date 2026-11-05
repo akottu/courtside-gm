@@ -4,6 +4,8 @@ import { CATEGORIES } from "@/lib/categories";
 import type { BidAction } from "@/lib/draft";
 import {
   ASYNC_LOBBY_MS,
+  ASYNC_MOVE_MS,
+  canCallTime,
   canClaimForfeit,
   eloChange,
   ELO_START,
@@ -20,6 +22,7 @@ import {
   joinPatch,
   MatchRuleError,
   placePatch,
+  sealedPool,
   validateBid,
   validateList,
   type MatchPatch,
@@ -63,13 +66,15 @@ async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
 }
 
 /**
- * Live matches: whenever a write opens a new bidding round, the shot clock
- * restarts. The server owns the deadline; clients only display it.
+ * Whenever a write opens a new move (a bidding round, or the sealed lists),
+ * the clock restarts: the shot clock in live matches, a day in async ones.
+ * The server owns the deadline; clients only display it.
  */
 function withClock(match: MatchRow, patch: MatchPatch): Record<string, unknown> {
-  if (match.format !== "live" || !patch.state) return patch;
+  if (!patch.state) return patch;
   const open = (patch.status ?? match.status) === "active" && patch.state.phase === "bidding";
-  return { ...patch, round_deadline: open ? new Date(Date.now() + LIVE_BID_SECONDS * 1000).toISOString() : null };
+  const ms = match.format === "live" ? LIVE_BID_SECONDS * 1000 : ASYNC_MOVE_MS;
+  return { ...patch, round_deadline: open ? new Date(Date.now() + ms).toISOString() : null };
 }
 
 /** Version-checked write. Returns false if someone else moved first. */
@@ -202,25 +207,33 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     }
 
     case "timeout": {
-      // Live only: once the shot clock has run out, anyone in the match can
-      // ask the server to close the round; whoever hasn't bid passes.
+      // Once the clock runs out, whoever hasn't moved passes: on this player
+      // in a round-by-round or live match, on everyone in a sealed one. In a
+      // live match anyone can call it; in an async one, only the player who
+      // is waiting (the late player can still move until then).
       for (let i = 0; i < MAX_RETRIES; i++) {
         const match = await loadMatch(db, body.id);
-        if (match.format !== "live" || match.status !== "active" || match.state?.phase !== "bidding") return { ok: true };
+        if (match.status !== "active" || match.state?.phase !== "bidding") return { ok: true };
         if (!sideOf(match, userId)) throw new HttpError(403, "You're not in this match.");
-        if (!match.round_deadline || Date.now() < new Date(match.round_deadline).getTime()) {
-          throw new HttpError(400, "The clock hasn't run out yet.");
+        if (!canCallTime(match, userId)) throw new HttpError(400, "The clock hasn't run out yet.");
+        let patch: MatchPatch;
+        if (match.format === "sealed") {
+          const { data: rows } = await db.from("match_bids").select("user_id, list").eq("match_id", match.id).eq("turn", match.turn);
+          const allPass = sealedPool(match.state).map((p) => ({ player_id: p.id, passed: true, amount: 0 }));
+          const listOf = (id: string | null) => ((rows ?? []).find((r) => r.user_id === id)?.list as SealedBid[] | undefined) ?? allPass;
+          patch = afterListPatch(match, listOf(match.host_id), listOf(match.guest_id));
+        } else {
+          const { data: bids } = await db
+            .from("match_bids")
+            .select("user_id, passed, amount")
+            .eq("match_id", match.id)
+            .eq("turn", match.turn);
+          const actionOf = (id: string | null): BidAction => {
+            const b = (bids ?? []).find((x) => x.user_id === id);
+            return b ? (b.passed ? { passed: true } : { passed: false, amount: b.amount as number }) : { passed: true };
+          };
+          patch = afterBidPatch(match, actionOf(match.host_id), actionOf(match.guest_id));
         }
-        const { data: bids } = await db
-          .from("match_bids")
-          .select("user_id, passed, amount")
-          .eq("match_id", match.id)
-          .eq("turn", match.turn);
-        const actionOf = (id: string | null): BidAction => {
-          const b = (bids ?? []).find((x) => x.user_id === id);
-          return b ? (b.passed ? { passed: true } : { passed: false, amount: b.amount as number }) : { passed: true };
-        };
-        const patch = afterBidPatch(match, actionOf(match.host_id), actionOf(match.guest_id));
         if (await writeMatch(db, match, patch)) {
           await finishMatch(db, match, patch);
           return { ok: true };

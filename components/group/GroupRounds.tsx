@@ -1,0 +1,222 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import BidInput from "@/components/BidInput";
+import PlayerCard from "@/components/PlayerCard";
+import RosterSlot from "@/components/RosterSlot";
+import SiteHeader from "@/components/SiteHeader";
+import LiveClock from "@/components/play/LiveClock";
+import { owesMove, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
+import { groupBidders, groupCurrentPlayer, groupOwing, type GroupState } from "@/lib/groupDraft";
+import { ASYNC_MOVE_HOURS } from "@/lib/pvp";
+import { categoryName } from "@/lib/stats";
+import { describeRound } from "./describeRound";
+
+function Shell({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto flex min-h-[70vh] max-w-4xl flex-col gap-5 px-4 py-10">{children}</main>
+    </>
+  );
+}
+
+/** A round-by-round group draft in progress: one player up at a time. */
+export default function GroupRounds({
+  match,
+  state,
+  members,
+  userId,
+  myBid,
+  busy,
+  errorLine,
+  onBid,
+  onTimeout,
+}: {
+  match: GroupMatchRow;
+  state: GroupState;
+  members: GroupMemberRow[];
+  userId: string;
+  myBid: { passed: boolean; amount: number } | null;
+  busy: boolean;
+  errorLine: React.ReactNode;
+  onBid: (passed: boolean, amount?: number) => void;
+  onTimeout: () => void;
+}) {
+  const [showLog, setShowLog] = useState(false);
+  const live = match.format === "live";
+  const me = state.seats.findIndex((s) => s.userId === userId);
+  const mine = state.seats[me];
+  const player = groupCurrentPlayer(state);
+  const bidders = groupBidders(state);
+  const owing = groupOwing(state);
+  const memberOf = (seat: number) => members.find((m) => m.user_id === state.seats[seat].userId);
+  const myMember = members.find((m) => m.user_id === userId);
+  const iOwe = myMember ? owesMove(match, myMember) : false;
+  const waitingOn = owing.filter((seat) => {
+    const m = memberOf(seat);
+    return m ? owesMove(match, m) : true;
+  });
+  const lastBid = [...state.history].reverse().find((h) => h.how !== "free");
+  const filled = (seat: number) => state.seats[seat].roster.filter(Boolean).length;
+  const name = (seat: number) => (seat === me ? "You" : state.seats[seat].name);
+
+  return (
+    <Shell>
+      <div className="text-center">
+        <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+          Group draft &middot; {categoryName(match.category)} &middot; {state.seats.length} GMs &middot;{" "}
+          {live ? "Live" : "Round by round"}
+        </p>
+        <h1 className="mt-1 text-2xl font-extrabold text-white">
+          {player ? `Player ${state.history.filter((h) => h.how !== "requeued").length + 1} of ${state.pool.length}` : "Wrapping up…"}
+        </h1>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
+        <div className="order-2 md:order-1">
+          <h2 className="mb-2 text-sm font-semibold text-neutral-400">
+            Your roster <span className="text-neutral-600">&middot; ${mine?.budget ?? 0} left</span>
+          </h2>
+          <div className="flex flex-col gap-2">
+            {mine?.roster.map((entry, i) => <RosterSlot key={i} entry={entry} index={i} />)}
+          </div>
+          <p className="mt-2 text-[11px] text-neutral-600">Players you win go to their best open slot.</p>
+        </div>
+
+        <div className="order-1 flex flex-col items-center gap-4 md:order-2">
+          {lastBid && (
+            <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-center text-xs text-neutral-400">
+              Last: {describeRound(lastBid, state, me)}
+            </p>
+          )}
+          {player && (
+            <>
+              {match.round_deadline &&
+                (live ? (
+                  <LiveClock key={match.round_deadline} deadline={match.round_deadline} onExpire={onTimeout} />
+                ) : (
+                  <LiveClock
+                    key={match.round_deadline}
+                    small
+                    label="Time to bid"
+                    warnAt={3600}
+                    deadline={match.round_deadline}
+                    onExpire={() => {
+                      // The late GMs can still bid until someone else calls time.
+                      if (!iOwe) onTimeout();
+                    }}
+                  />
+                ))}
+              <PlayerCard key={player.id} player={player} />
+              {!bidders.includes(me) ? (
+                <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
+                  Your roster is full. Sit back and watch the rest go.
+                </p>
+              ) : mine.budget <= 0 ? (
+                <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
+                  You&rsquo;re out of budget, so you bid $0 automatically.
+                </p>
+              ) : !iOwe ? (
+                <div className="w-full rounded-xl border border-amber-500/40 bg-amber-500/5 px-4 py-3 text-center">
+                  <p className="text-sm font-semibold text-amber-300">
+                    Locked in: {myBid ? (myBid.passed ? "pass" : `$${myBid.amount}`) : "your bid"}
+                  </p>
+                  <p className="mt-1 text-xs text-neutral-500">
+                    {live
+                      ? "Waiting for the others, or the clock."
+                      : "Waiting for the others. You can close this page; it'll be here when you come back."}
+                  </p>
+                </div>
+              ) : (
+                <BidInput
+                  key={`${state.history.length}-${player.id}`}
+                  budget={mine.budget}
+                  disabled={busy}
+                  disabledReason="Sending your bid…"
+                  timed={false}
+                  onSubmit={(amount) => onBid(false, amount)}
+                  onPass={() => onBid(true)}
+                />
+              )}
+              <p className="text-center text-[11px] text-neutral-600">
+                {iOwe
+                  ? live
+                    ? "If the clock runs out before you bid, you pass."
+                    : `You have ${ASYNC_MOVE_HOURS} hours per player. Run out and the others can call time, which counts as a pass.`
+                  : waitingOn.length
+                    ? `Waiting on ${waitingOn.map(name).join(", ")}`
+                    : ""}
+              </p>
+            </>
+          )}
+          {errorLine}
+        </div>
+
+        <div className="order-3">
+          <h2 className="mb-2 text-sm font-semibold text-neutral-400">The table</h2>
+          <ul className="flex flex-col gap-1.5">
+            {state.seats.map((seat, i) => {
+              const m = memberOf(i);
+              const bidding = bidders.includes(i);
+              const owes = m ? owesMove(match, m) : false;
+              const status = !bidding ? "full" : seat.budget <= 0 ? "$0 auto" : owes ? "thinking…" : "✓ in";
+              return (
+                <li
+                  key={seat.userId}
+                  className={`rounded-xl border px-3 py-2 ${i === me ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"}`}
+                >
+                  <div className="flex items-center justify-between gap-2 text-sm">
+                    <span className="min-w-0 truncate font-semibold text-white">{name(i)}</span>
+                    <span
+                      className={`shrink-0 text-[11px] font-semibold ${
+                        status === "✓ in" ? "text-emerald-400" : status === "thinking…" ? "text-neutral-400" : "text-neutral-600"
+                      }`}
+                    >
+                      {status}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 font-mono text-[11px] text-neutral-500">
+                    ${seat.budget} left &middot; {filled(i)}/5
+                    {seat.roster.some(Boolean) && (
+                      <span className="font-sans">
+                        {" · "}
+                        {seat.roster
+                          .filter(Boolean)
+                          .map((e) => e!.player.name.split(" ").slice(-1)[0])
+                          .join(", ")}
+                      </span>
+                    )}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-2 text-[11px] text-neutral-600">
+            Tie priority: {state.priority.map((seat, i) => `${i + 1}. ${name(seat)}`).join(" · ")}
+          </p>
+        </div>
+      </div>
+
+      {state.history.length > 0 && (
+        <section className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
+          <button onClick={() => setShowLog((v) => !v)} className="flex w-full items-center justify-between px-5 py-4 text-left">
+            <span className="text-sm font-bold uppercase tracking-widest text-amber-400">Draft so far</span>
+            <span className="text-neutral-500">{showLog ? "▲" : "▼"}</span>
+          </button>
+          {showLog && (
+            <ol className="flex flex-col gap-1 px-5 pb-5 text-xs text-neutral-400">
+              {[...state.history].reverse().map((h) => (
+                <li key={h.round}>
+                  <span className="font-mono text-neutral-600">{h.round}.</span> {describeRound(h, state, me)}
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      )}
+      <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
+    </Shell>
+  );
+}

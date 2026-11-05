@@ -7,11 +7,13 @@ import RosterSlot from "@/components/RosterSlot";
 import SealedListForm from "@/components/SealedListForm";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
-import { groupAction, useGroup, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
-import type { BracketSeries, GroupHistoryEntry, GroupResults, GroupState } from "@/lib/groupDraft";
-import { FORFEIT_AFTER_MS, LIVE_LIST_MINUTES } from "@/lib/pvp";
+import { groupAction, groupTurn, useGroup, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
+import type { BracketSeries, GroupResults, GroupState } from "@/lib/groupDraft";
+import { FORFEIT_AFTER_MS, LIVE_BID_SECONDS, LIVE_LIST_MINUTES } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
+import GroupRounds from "@/components/group/GroupRounds";
+import { describeRound } from "@/components/group/describeRound";
 
 const primaryBtn =
   "rounded-xl bg-amber-500 px-5 py-2.5 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98] disabled:opacity-50";
@@ -31,7 +33,7 @@ const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3
 
 export default function GroupPage({ params }: { params: { id: string } }) {
   const { enabled, loading: authLoading, user, signInWithGoogle } = useAuth();
-  const { match, members, myList, loading, error, refresh } = useGroup(params.id, user?.id ?? null);
+  const { match, members, myList, myBid, loading, error, refresh } = useGroup(params.id, user?.id ?? null);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -86,10 +88,15 @@ export default function GroupPage({ params }: { params: { id: string } }) {
             {members.length} of {match.size} GMs in
           </h1>
           <p className="mt-1 text-sm text-neutral-400">
-            One shared pool of {match.size * 5}. Everyone submits a sealed list, then the teams play a seeded playoff
-            bracket.
-            {match.pace === "live" &&
-              ` Live: once it starts, everyone has ${LIVE_LIST_MINUTES} minutes to lock in, so stay on this page.`}
+            One shared pool of {match.size * 5}.{" "}
+            {match.format === "sealed"
+              ? match.pace === "live"
+                ? `Everyone submits a sealed list, with ${LIVE_LIST_MINUTES} minutes to lock in once it starts, so stay on this page.`
+                : `Everyone submits a sealed list on the whole pool, with a day to get it in.`
+              : match.format === "live"
+                ? `Players come up one at a time, with a ${LIVE_BID_SECONDS}-second clock on each, so stay on this page.`
+                : `Players come up one at a time, with a day for everyone to bid on each. Come back whenever.`}{" "}
+            Then the teams play a seeded playoff bracket.
             {match.visibility === "public" && " This lobby is listed in Online."}
           </p>
         </div>
@@ -177,10 +184,32 @@ export default function GroupPage({ params }: { params: { id: string } }) {
     return <GroupResultsView match={match} state={match.state} results={match.results} members={members} userId={user.id} />;
   }
 
+  if (match.format !== "sealed") {
+    return (
+      <GroupRounds
+        match={match}
+        state={match.state}
+        members={members}
+        userId={user.id}
+        myBid={myBid && myBid.turn === groupTurn(match) ? myBid : null}
+        busy={busy}
+        errorLine={errorLine}
+        onBid={(passed, amount) => void act({ op: "bid", id: match.id, passed, amount })}
+        onTimeout={() => void groupAction({ op: "timeout", id: match.id }).then(() => void refresh())}
+      />
+    );
+  }
+
   const me = members.find((m) => m.user_id === user.id);
   const waitingOn = members.filter((m) => !m.submitted);
   const live = match.pace === "live";
-  const canForce = !live && Boolean(me?.submitted) && Date.now() - new Date(match.last_move_at).getTime() >= FORFEIT_AFTER_MS;
+  // Lists have a day (a few minutes, live); past that, whoever has submitted
+  // can play it out. Groups from before the clock use the old 3-day rule.
+  const timeUp = match.list_deadline ? Date.now() >= new Date(match.list_deadline).getTime() : false;
+  const canForce =
+    !live &&
+    Boolean(me?.submitted) &&
+    (match.list_deadline ? timeUp : Date.now() - new Date(match.last_move_at).getTime() >= FORFEIT_AFTER_MS);
 
   return (
     <Shell>
@@ -190,6 +219,20 @@ export default function GroupPage({ params }: { params: { id: string } }) {
         </p>
         <h1 className="mt-1 text-2xl font-extrabold text-white">Submit your sealed list</h1>
       </div>
+      {!live && match.list_deadline && (
+        <div className="-mt-1 flex justify-center">
+          <LiveClock
+            key={match.list_deadline}
+            small
+            label="Lists due in"
+            warnAt={3600}
+            deadline={match.list_deadline}
+            onExpire={() => {
+              if (me?.submitted) void groupAction({ op: "force", id: match.id }).then(() => void refresh());
+            }}
+          />
+        </div>
+      )}
       {live && (
         <div className="-mt-1 flex flex-col items-center gap-1">
           <LiveClock
@@ -236,7 +279,8 @@ export default function GroupPage({ params }: { params: { id: string } }) {
           disabled={busy}
           onClick={() => void act({ op: "force", id: match.id })}
         >
-          It&rsquo;s been 3 days &mdash; play it out without {waitingOn.map((m) => m.name).join(", ")} (they pass on everyone)
+          {match.list_deadline ? "Time's up" : "It's been 3 days"} &mdash; play it out without{" "}
+          {waitingOn.map((m) => m.name).join(", ")} (they pass on everyone)
         </button>
       )}
       <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
@@ -256,18 +300,6 @@ function seriesLine(s: BracketSeries, state: GroupState, results: GroupResults) 
     detail: `${name(w)} wins ${Math.max(aWins, bWins)}-${Math.min(aWins, bWins)}`,
     games: s.series!.games.map((g) => `${g.userScore}-${g.cpuScore}`).join(" · "),
   };
-}
-
-function describeRound(h: GroupHistoryEntry, state: GroupState, me: number): string {
-  const n = (seat: number) => (seat === me ? "You" : state.seats[seat].name);
-  if (h.how === "free") return `${h.player.name} → ${n(h.winner!)} (free, last open roster)`;
-  if (h.how === "requeued") return `${h.player.name} — everyone passed, back of the line`;
-  const bids = h.bids
-    .filter((b) => !b.passed || b.dropped !== undefined)
-    .map((b) => (b.dropped !== undefined ? `${n(b.seat)} $${b.dropped} dropped` : `${n(b.seat)} $${b.amount}`))
-    .join(", ");
-  const how = h.how === "priority" ? (h.amountPaid === 0 && !bids ? " (everyone passed twice → priority)" : " (tie → priority)") : "";
-  return `${h.player.name} → ${n(h.winner!)} for $${h.amountPaid}${how}${bids ? ` · ${bids}` : ""}`;
 }
 
 function GroupResultsView({
@@ -423,3 +455,4 @@ function GroupResultsView({
     </Shell>
   );
 }
+

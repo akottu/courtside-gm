@@ -30,16 +30,17 @@ function duelItem(m: MatchRow, userId: string): Item {
     : { ...base, text: `Waiting on ${opp}`, urgent: false, active: true };
 }
 
-function groupItem(g: GroupMatchRow & { mySubmitted: boolean }, userId: string): Item {
+function groupItem(g: GroupMatchRow & { myMove: boolean }, userId: string): Item {
   const n = g.state?.seats.length ?? g.size;
   const live = g.pace === "live";
-  const sub = `${categoryName(g.category)} · ${live ? "Live group" : "Group"} of ${n}`;
+  const style = g.format === "sealed" ? (live ? "Live sealed" : "Sealed list") : live ? "Live" : "Round by round";
+  const sub = `${categoryName(g.category)} · ${style} · group of ${n}`;
   const base = { key: g.id, href: `/group/${g.id}`, sub, live, at: g.last_move_at };
   if (g.status === "waiting") return { ...base, text: "Lobby filling up", urgent: false, active: true };
   if (g.status === "active") {
-    return g.mySubmitted
-      ? { ...base, text: "Waiting on the others' lists", urgent: false, active: true }
-      : { ...base, text: "Your list is due", urgent: true, active: true };
+    const sealed = g.format === "sealed";
+    if (g.myMove) return { ...base, text: sealed ? "Your list is due" : live ? "Live now" : "Your bid is due", urgent: true, active: true };
+    return { ...base, text: sealed ? "Waiting on the others' lists" : "Waiting on the others' bids", urgent: false, active: true };
   }
   const seat = g.state?.seats.findIndex((s) => s.userId === userId) ?? -1;
   const place = seat >= 0 ? g.results?.place[seat] : undefined;

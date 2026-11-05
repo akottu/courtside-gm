@@ -23,6 +23,9 @@ export type Visibility = "private" | "public";
 export const LIVE_BID_SECONDS = 20;
 /** Live group: minutes everyone has to lock in their list once it starts. */
 export const LIVE_LIST_MINUTES = 3;
+/** Async games (1v1 and group): how long each player has to make a move. */
+export const ASYNC_MOVE_HOURS = 24;
+export const ASYNC_MOVE_MS = ASYNC_MOVE_HOURS * 60 * 60 * 1000;
 /** Open live games older than this drop off the Online lobby (the host has likely left). */
 export const LIVE_LOBBY_MS = 15 * 60 * 1000;
 /** Open async games stay listed this long. */
@@ -41,7 +44,7 @@ export interface MatchRow {
   category: CategoryId;
   format: MatchFormat;
   visibility: Visibility;
-  /** Live format: when the current round's shot clock runs out. */
+  /** When the current move is due: the shot clock (live) or the daily clock (async). */
   round_deadline: string | null;
   /** Attached by the server from match_secrets; never readable by players. */
   seed?: string;
@@ -91,6 +94,20 @@ export function sidesOwing(match: Pick<MatchRow, "status" | "state" | "host_bid_
 export function isMyMove(match: MatchRow, userId: string): boolean {
   const side = sideOf(match, userId);
   return side !== null && sidesOwing(match).includes(side);
+}
+
+/**
+ * Whether this player may call time on the current move. Live: anyone, once
+ * the shot clock is out. Async: only someone who isn't the one late, so a
+ * player who's late can still move until the other side calls it.
+ */
+export function canCallTime(match: MatchRow, userId: string, now = Date.now()): boolean {
+  const side = sideOf(match, userId);
+  if (!side || match.status !== "active" || !match.round_deadline) return false;
+  if (now < new Date(match.round_deadline).getTime()) return false;
+  const owing = sidesOwing(match);
+  if (owing.length === 0) return false;
+  return match.format === "live" || !owing.includes(side);
 }
 
 export function canClaimForfeit(match: MatchRow, userId: string, now = Date.now()): boolean {

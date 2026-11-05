@@ -13,11 +13,14 @@ export default function LiveClock({
   onExpire,
   label = "Shot clock",
   warnAt = 5,
+  small = false,
 }: {
   deadline: string | null;
   onExpire: () => void;
   label?: string;
   warnAt?: number;
+  /** A quieter pill for the day-long async clock. */
+  small?: boolean;
 }) {
   const [now, setNow] = useState(() => Date.now());
   const fired = useRef<{ deadline: string | null; at: number }>({ deadline: null, at: 0 });
@@ -44,14 +47,19 @@ export default function LiveClock({
 
   if (left === null) return null;
   const secs = left / 1000;
-  const text = secs >= 60 ? `${Math.floor(secs / 60)}:${String(Math.floor(secs % 60)).padStart(2, "0")}` : `${secs.toFixed(1)}s`;
+  const text =
+    secs >= 3600
+      ? `${Math.floor(secs / 3600)}h ${String(Math.floor((secs % 3600) / 60)).padStart(2, "0")}m`
+      : secs >= 60
+        ? `${Math.floor(secs / 60)}:${String(Math.floor(secs % 60)).padStart(2, "0")}`
+        : `${secs.toFixed(1)}s`;
   const warn = secs <= warnAt;
 
   return (
     <div className="flex flex-col items-center">
       <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-500">{label}</span>
       <span
-        className={`mt-1 rounded-full border px-4 py-1 font-mono text-xl font-bold ${
+        className={`mt-1 rounded-full border font-mono font-bold ${small ? "px-3 py-0.5 text-sm" : "px-4 py-1 text-xl"} ${
           warn ? "animate-pulse border-red-500/60 bg-red-500/10 text-red-300" : "border-amber-500/50 bg-amber-500/10 text-amber-300"
         }`}
       >

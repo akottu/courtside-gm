@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { GroupLine, GroupResults, GroupState } from "./groupDraft";
+import { groupOwing, type GroupLine, type GroupResults, type GroupState } from "./groupDraft";
+import type { MatchFormat } from "./pvp";
 import { supabase } from "./supabase";
 import type { CategoryId } from "./types";
 
@@ -15,7 +16,11 @@ export interface GroupMatchRow {
   status: "waiting" | "active" | "done" | "cancelled";
   visibility: "private" | "public";
   pace: "async" | "live";
+  /** Rows from before group formats read as sealed (the column default). */
+  format: MatchFormat;
   list_deadline: string | null;
+  /** Round by round: when bidding on the current player closes. */
+  round_deadline: string | null;
   state: GroupState | null;
   results: GroupResults | null;
   version: number;
@@ -27,20 +32,35 @@ export interface GroupMemberRow {
   user_id: string;
   name: string;
   submitted: boolean;
+  /** Round by round: the round this member last bid in. */
+  bid_turn: number | null;
   place: number | null;
   rating_change: number | null;
   joined_at: string;
 }
 
 export type GroupActionBody =
-  | { op: "create"; category: string; size: number; visibility?: "private" | "public"; pace?: "async" | "live" }
-  | { op: "quick"; category?: string | null; size: number; pace?: "async" | "live" }
+  | { op: "create"; category: string; size: number; visibility?: "private" | "public"; format: MatchFormat }
+  | { op: "quick"; category?: string | null; size: number; format: MatchFormat }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
   | { op: "start"; id: string }
   | { op: "cancel"; id: string }
   | { op: "list"; id: string; bids: GroupLine[] }
-  | { op: "force"; id: string };
+  | { op: "force"; id: string }
+  | { op: "bid"; id: string; passed: boolean; amount?: number }
+  | { op: "timeout"; id: string };
+
+/** The round in play in a round-by-round group (its draft history length). */
+export const groupTurn = (g: Pick<GroupMatchRow, "state">) => g.state?.history.length ?? 0;
+
+/** Whether this member still owes a move: a list (sealed) or a bid on the current player. */
+export function owesMove(g: GroupMatchRow, member: Pick<GroupMemberRow, "user_id" | "submitted" | "bid_turn">): boolean {
+  if (g.status !== "active" || !g.state) return false;
+  if (g.format === "sealed") return !member.submitted;
+  const seat = g.state.seats.findIndex((s) => s.userId === member.user_id);
+  return groupOwing(g.state).includes(seat) && member.bid_turn !== groupTurn(g);
+}
 
 export async function groupAction(
   body: GroupActionBody
@@ -68,6 +88,7 @@ export function useGroup(id: string | null, userId: string | null) {
   const [match, setMatch] = useState<GroupMatchRow | null>(null);
   const [members, setMembers] = useState<GroupMemberRow[]>([]);
   const [myList, setMyList] = useState<GroupLine[] | null>(null);
+  const [myBid, setMyBid] = useState<{ turn: number; passed: boolean; amount: number } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -95,10 +116,23 @@ export function useGroup(id: string | null, userId: string | null) {
     if (!data) return;
     const { data: m } = await supabase
       .from("group_members")
-      .select("user_id, name, submitted, place, rating_change, joined_at")
+      .select("user_id, name, submitted, bid_turn, place, rating_change, joined_at")
       .eq("match_id", id)
       .order("joined_at", { ascending: true });
     setMembers((m ?? []) as GroupMemberRow[]);
+    const row = data as GroupMatchRow;
+    if (row.format !== "sealed") {
+      const turn = groupTurn(row);
+      const { data: bid } = await supabase
+        .from("group_round_bids")
+        .select("passed, amount")
+        .eq("match_id", id)
+        .eq("user_id", userId)
+        .eq("turn", turn)
+        .maybeSingle();
+      setMyBid(bid ? { turn, passed: bid.passed as boolean, amount: bid.amount as number } : null);
+      return;
+    }
     const { data: list } = await supabase
       .from("group_lists")
       .select("list")
@@ -124,18 +158,18 @@ export function useGroup(id: string | null, userId: string | null) {
     };
   }, [id, userId, refresh]);
 
-  return { match, members, myList, loading, error, refresh };
+  return { match, members, myList, myBid, loading, error, refresh };
 }
 
 /** The viewer's group matches (via their memberships), newest activity first. */
 export function useMyGroups(userId: string | null) {
-  const [groups, setGroups] = useState<(GroupMatchRow & { mySubmitted: boolean })[] | null>(null);
+  const [groups, setGroups] = useState<(GroupMatchRow & { myMove: boolean })[] | null>(null);
 
   const refresh = useCallback(async () => {
     if (!supabase || !userId) return;
     const { data: mine } = await supabase
       .from("group_members")
-      .select("match_id, submitted")
+      .select("match_id, user_id, submitted, bid_turn")
       .eq("user_id", userId)
       .order("joined_at", { ascending: false })
       .limit(30);
@@ -151,10 +185,10 @@ export function useMyGroups(userId: string | null) {
       .neq("status", "cancelled")
       .order("last_move_at", { ascending: false });
     setGroups(
-      ((data ?? []) as GroupMatchRow[]).map((g) => ({
-        ...g,
-        mySubmitted: Boolean((mine ?? []).find((m) => m.match_id === g.id)?.submitted),
-      }))
+      ((data ?? []) as GroupMatchRow[]).map((g) => {
+        const me = (mine ?? []).find((m) => m.match_id === g.id);
+        return { ...g, myMove: me ? owesMove(g, me as Pick<GroupMemberRow, "user_id" | "submitted" | "bid_turn">) : false };
+      })
     );
   }, [userId]);
 
