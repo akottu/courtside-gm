@@ -1,7 +1,7 @@
 import { getCategoryPool, shuffle } from "./categories";
-import { bestSlotForPosition } from "./draft";
+import { bestSlotForPosition, openSlotIndexes, optimalOpenSlots, pickSlotFromOptions } from "./draft";
 import { simulateSeries, teamStrength, type SeriesResult } from "./simulation";
-import { ROSTER_SIZE, STARTING_BUDGET, type CategoryId, type Player, type Roster } from "./types";
+import { ROSTER_SIZE, STARTING_BUDGET, type CategoryId, type Player, type Roster, type RosterEntry } from "./types";
 
 /**
  * Group draft: 3-8 GMs, one shared pool of (players x 5), played from
@@ -32,6 +32,12 @@ export interface GroupSeat {
   name: string;
   budget: number;
   roster: Roster;
+  /**
+   * Round by round only: players this GM has won but not slotted yet, oldest
+   * first. The draft doesn't wait on them; the GM places them before their
+   * next bid, and anything left at the end goes to its best slot.
+   */
+  pending?: RosterEntry[];
 }
 
 export interface GroupLine {
@@ -139,11 +145,52 @@ export function createGroupDraft(
 }
 
 const openSlots = (r: Roster) => r.filter((s) => s === null).length;
+/** Roster spots a GM still needs to fill: open slots minus players waiting to be placed. */
+const seatOpen = (seat: GroupSeat) => openSlots(seat.roster) - (seat.pending?.length ?? 0);
+
+const entryOf = (player: Player, paid: number): RosterEntry => ({ player, paid, userBid: paid, cpuBid: 0 });
 
 function place(seat: GroupSeat, player: Player, paid: number): GroupSeat {
   const roster = [...seat.roster];
-  roster[bestSlotForPosition(player.positions, roster)] = { player, paid, userBid: paid, cpuBid: 0 };
+  roster[bestSlotForPosition(player.positions, roster)] = entryOf(player, paid);
   return { ...seat, roster, budget: seat.budget - paid };
+}
+
+/**
+ * The slots a player may go in, the same rule as the CPU game: every
+ * zero-penalty open slot, or every open slot (penalties shown) if none fits.
+ */
+function optionsFor(player: Player, roster: Roster): number[] {
+  const open = openSlotIndexes(roster);
+  if (open.length <= 1) return open;
+  const optimal = optimalOpenSlots(player.positions, roster);
+  return optimal.length >= 1 ? optimal : open;
+}
+
+/** Places pending players for which there's only one sensible slot. */
+function placeObvious(seat: GroupSeat): GroupSeat {
+  let s = seat;
+  while (s.pending?.length) {
+    const [first, ...rest] = s.pending;
+    const options = optionsFor(first.player, s.roster);
+    if (options.length !== 1) break;
+    const roster = [...s.roster];
+    roster[options[0]] = first;
+    s = { ...s, roster, pending: rest };
+  }
+  return s;
+}
+
+/** End of the draft: whatever is still unplaced goes to its best slot. */
+function placeAllPending(seat: GroupSeat): GroupSeat {
+  let s = seat;
+  while (s.pending?.length) {
+    const [first, ...rest] = s.pending;
+    const roster = [...s.roster];
+    roster[pickSlotFromOptions(first.player.positions, optionsFor(first.player, roster))] = first;
+    s = { ...s, roster, pending: rest };
+  }
+  return s;
 }
 
 // ---------------------------------------------------------------------------
@@ -152,6 +199,8 @@ function place(seat: GroupSeat, player: Player, paid: number): GroupSeat {
 // ---------------------------------------------------------------------------
 
 interface Ctx {
+  /** Round by round: winners place players themselves, later. */
+  defer: boolean;
   seats: GroupSeat[];
   priority: number[];
   queue: Player[];
@@ -162,7 +211,17 @@ interface Ctx {
 /** What a seat does on the player up now, given what it has left. */
 type BidFor = (seat: number, player: Player, budget: number) => GroupBid;
 
-const activeSeats = (ctx: Pick<Ctx, "seats">) => ctx.seats.map((_, i) => i).filter((i) => openSlots(ctx.seats[i].roster) > 0);
+const activeSeats = (ctx: Pick<Ctx, "seats">) => ctx.seats.map((_, i) => i).filter((i) => seatOpen(ctx.seats[i]) > 0);
+
+/** Gives a won player to a seat: straight into a slot (sealed), or to their to-place list. */
+function award(ctx: Ctx, seat: number, player: Player, paid: number) {
+  if (!ctx.defer) {
+    ctx.seats[seat] = place(ctx.seats[seat], player, paid);
+    return;
+  }
+  const s = ctx.seats[seat];
+  ctx.seats[seat] = placeObvious({ ...s, budget: s.budget - paid, pending: [...(s.pending ?? []), entryOf(player, paid)] });
+}
 
 function log(ctx: Ctx, e: Omit<GroupHistoryEntry, "round">) {
   ctx.history.push({ ...e, round: ctx.history.length + 1 });
@@ -182,9 +241,9 @@ function settleFree(ctx: Ctx): boolean {
   if (active.length === 0 || ctx.queue.length === 0) return true;
   if (active.length > 1) return false;
   const seat = active[0];
-  while (ctx.queue.length > 0 && openSlots(ctx.seats[seat].roster) > 0) {
+  while (ctx.queue.length > 0 && seatOpen(ctx.seats[seat]) > 0) {
     const player = ctx.queue.shift() as Player;
-    ctx.seats[seat] = place(ctx.seats[seat], player, 0);
+    award(ctx, seat, player, 0);
     log(ctx, { player, bids: [], winner: seat, amountPaid: 0, how: "free" });
   }
   return true;
@@ -210,7 +269,7 @@ function bidOnce(ctx: Ctx, bidFor: BidFor) {
       return;
     }
     const seat = ctx.priority.find((s) => active.includes(s)) as number;
-    ctx.seats[seat] = place(ctx.seats[seat], player, 0);
+    award(ctx, seat, player, 0);
     dropToBottom(ctx, seat);
     log(ctx, { player, bids, winner: seat, amountPaid: 0, how: "priority" });
     return;
@@ -219,14 +278,15 @@ function bidOnce(ctx: Ctx, bidFor: BidFor) {
   const top = Math.max(...live.map((b) => b.amount));
   const tied = live.filter((b) => b.amount === top).map((b) => b.seat);
   const winner = tied.length === 1 ? tied[0] : (ctx.priority.find((s) => tied.includes(s)) as number);
-  ctx.seats[winner] = place(ctx.seats[winner], player, top);
+  award(ctx, winner, player, top);
   if (tied.length > 1) dropToBottom(ctx, winner);
   log(ctx, { player, bids, winner, amountPaid: top, how: tied.length > 1 ? "priority" : "bid" });
 }
 
-function ctxOf(state: GroupState, queue: Player[], passedOnce: number[]): Ctx {
+function ctxOf(state: GroupState, queue: Player[], passedOnce: number[], defer = false): Ctx {
   return {
-    seats: state.seats.map((s) => ({ ...s, roster: [...s.roster] })),
+    defer,
+    seats: state.seats.map((s) => ({ ...s, roster: [...s.roster], ...(s.pending ? { pending: [...s.pending] } : {}) })),
     priority: [...state.priority],
     queue: [...queue],
     passedOnce: new Set(passedOnce),
@@ -279,6 +339,7 @@ function finishRound(state: GroupState, ctx: Ctx): GroupState {
     bidOnce(ctx, (seat) => ({ seat, passed: false, amount: 0 }));
     done = settleFree(ctx);
   }
+  if (done) ctx.seats = ctx.seats.map(placeAllPending);
   return {
     ...state,
     seats: ctx.seats,
@@ -292,7 +353,7 @@ function finishRound(state: GroupState, ctx: Ctx): GroupState {
 
 /** Sets a fresh draft up to be played one player at a time. */
 export function startGroupRounds(state: GroupState): GroupState {
-  return finishRound(state, ctxOf(state, state.pool, []));
+  return finishRound(state, ctxOf(state, state.pool, [], true));
 }
 
 /**
@@ -301,7 +362,7 @@ export function startGroupRounds(state: GroupState): GroupState {
  */
 export function resolveGroupRound(state: GroupState, actions: Record<number, GroupAction | undefined>): GroupState {
   if (state.done || !state.queue?.length) throw new Error("This draft isn't taking bids.");
-  const ctx = ctxOf(state, state.queue, state.passedOnce ?? []);
+  const ctx = ctxOf(state, state.queue, state.passedOnce ?? [], true);
   bidOnce(ctx, (seat, _player, budget) => {
     const a = actions[seat];
     if (!a) return { seat, passed: true, amount: 0, timedOut: true };
@@ -309,6 +370,30 @@ export function resolveGroupRound(state: GroupState, actions: Record<number, Gro
     return { seat, passed: false, amount: Math.min(budget, Math.max(0, Math.round(a.amount))) };
   });
   return finishRound(state, ctx);
+}
+
+/** The player this GM has to slot before they can bid again, if any. */
+export function groupToPlace(state: GroupState, seat: number): RosterEntry | null {
+  return state.seats[seat]?.pending?.[0] ?? null;
+}
+
+/** Slots this GM may put their next pending player in (empty if none pending). */
+export function groupPlacementOptions(state: GroupState, seat: number): number[] {
+  const entry = groupToPlace(state, seat);
+  return entry ? optionsFor(entry.player, state.seats[seat].roster) : [];
+}
+
+/** Puts this GM's oldest pending player in a slot (then any obvious ones after it). */
+export function placeGroupPick(state: GroupState, seat: number, slot: number): GroupState {
+  const entry = groupToPlace(state, seat);
+  if (!entry) throw new Error("You have no one to place.");
+  if (!groupPlacementOptions(state, seat).includes(slot)) throw new Error("That slot isn't an option.");
+  const s = state.seats[seat];
+  const roster = [...s.roster];
+  roster[slot] = entry;
+  const seats = [...state.seats];
+  seats[seat] = placeObvious({ ...s, roster, pending: (s.pending ?? []).slice(1) });
+  return { ...state, seats };
 }
 
 /**

@@ -49,7 +49,8 @@ export type GroupActionBody =
   | { op: "list"; id: string; bids: GroupLine[] }
   | { op: "force"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
-  | { op: "timeout"; id: string };
+  | { op: "timeout"; id: string }
+  | { op: "place"; id: string; slot: number };
 
 /** The round in play in a round-by-round group (its draft history length). */
 export const groupTurn = (g: Pick<GroupMatchRow, "state">) => g.state?.history.length ?? 0;

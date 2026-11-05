@@ -196,6 +196,7 @@ export default function GroupPage({ params }: { params: { id: string } }) {
         errorLine={errorLine}
         onBid={(passed, amount) => void act({ op: "bid", id: match.id, passed, amount })}
         onTimeout={() => void groupAction({ op: "timeout", id: match.id }).then(() => void refresh())}
+        onPlace={(slot) => void act({ op: "place", id: match.id, slot })}
       />
     );
   }

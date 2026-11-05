@@ -81,7 +81,7 @@ export function openSlots(roster: Roster): number {
   return roster.filter((s) => s === null).length;
 }
 
-function openSlotIndexes(roster: Roster): number[] {
+export function openSlotIndexes(roster: Roster): number[] {
   const idx: number[] = [];
   roster.forEach((s, i) => {
     if (s === null) idx.push(i);
@@ -116,7 +116,7 @@ export function pickSlotFromOptions(positions: string[], options: number[]): num
 }
 
 // The zero-penalty ("optimal") open slots for a player's eligible positions.
-function optimalOpenSlots(positions: string[], roster: Roster): number[] {
+export function optimalOpenSlots(positions: string[], roster: Roster): number[] {
   return openSlotIndexes(roster).filter((idx) => penaltyForSlot(positions, idx) === 0);
 }
 

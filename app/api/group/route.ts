@@ -10,6 +10,8 @@ import {
   GROUP_MIN,
   groupOwing,
   groupRatingChanges,
+  groupToPlace,
+  placeGroupPick,
   maxGroupSize,
   playBracket,
   resolveGroupDraft,
@@ -60,7 +62,8 @@ type Body =
   | { op: "list"; id: string; bids: unknown }
   | { op: "force"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
-  | { op: "timeout"; id: string };
+  | { op: "timeout"; id: string }
+  | { op: "place"; id: string; slot: number };
 
 // Older clients send only a pace; "live" then meant live sealed lists.
 function formatOf(body: { format?: string; pace?: string }): MatchFormat {
@@ -415,6 +418,8 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         throw new HttpError(400, state.seats[seat].budget <= 0 ? "You're out of budget, so you bid $0 automatically." : "Your roster is full.");
       }
       if (me.bid_turn === turn) throw new HttpError(409, "You've already bid on this player.");
+      const toPlace = groupToPlace(state, seat);
+      if (toPlace) throw new HttpError(400, `Put ${toPlace.player.name} in a roster slot first.`);
       const budget = state.seats[seat].budget;
       const amount = body.passed ? 0 : Number(body.amount);
       if (!body.passed && (!Number.isInteger(amount) || amount < 0 || amount > budget)) {
@@ -426,6 +431,27 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       await db.from("group_members").update({ bid_turn: turn }).eq("match_id", match.id).eq("user_id", userId);
       await resolveRoundIfReady(db, match.id, turn, false);
       return { ok: true };
+    }
+
+    case "place": {
+      // Round by round: slot a player you won. Nobody else waits on this.
+      for (let i = 0; i < MAX_RETRIES; i++) {
+        const { match, members } = await load(db, body.id);
+        if (!members.some((m) => m.user_id === userId)) throw new HttpError(403, "You're not in this match.");
+        const state = match.state;
+        if (match.format === "sealed" || match.status !== "active" || !state || state.done) {
+          throw new HttpError(400, "Nothing to place right now.");
+        }
+        const seat = state.seats.findIndex((s) => s.userId === userId);
+        let next: GroupState;
+        try {
+          next = placeGroupPick(state, seat, Number(body.slot));
+        } catch (err) {
+          throw new HttpError(400, (err as Error).message);
+        }
+        if (await write(db, match, { state: next })) return { ok: true };
+      }
+      throw new HttpError(409, "The draft changed. Try again.");
     }
 
     case "timeout": {

@@ -13,6 +13,9 @@ import {
   startGroupRounds,
   groupCurrentPlayer,
   groupOwing,
+  groupPlacementOptions,
+  groupToPlace,
+  placeGroupPick,
   validateGroupList,
   type GroupLine,
   type GroupState,
@@ -147,6 +150,14 @@ test("lists are validated against the pool", () => {
 function playRounds(start: GroupState, lists: GroupLine[][], skip: (seat: number, round: number) => boolean = () => false) {
   let s = startGroupRounds(start);
   for (let guard = 0; guard < 500 && !s.done; guard++) {
+    // Winners slot their players before they bid again (last option offered).
+    for (let seat = 0; seat < s.seats.length; seat++) {
+      while (groupToPlace(s, seat) && !skip(seat, s.history.length)) {
+        const options = groupPlacementOptions(s, seat);
+        assert.ok(options.length >= 2, "obvious placements happen automatically");
+        s = placeGroupPick(s, seat, options[options.length - 1]);
+      }
+    }
     const player = groupCurrentPlayer(s)!;
     const actions: Record<number, { passed: boolean; amount: number } | undefined> = {};
     for (const seat of groupOwing(s)) {
@@ -175,7 +186,14 @@ test("round-by-round groups resolve exactly like the same bids as sealed lists",
         const sealed = run("sealed");
         const rounds = run("rounds");
         assert.ok(rounds.done);
-        assert.equal(JSON.stringify(rounds.seats), JSON.stringify(sealed.seats));
+        // Same players, prices and budgets; slots can differ (people pick them).
+        const teams = (st: GroupState) =>
+          st.seats.map((seat) => ({
+            budget: seat.budget,
+            pending: seat.pending?.length ?? 0,
+            players: seat.roster.map((e) => `${e!.player.id}:${e!.paid}`).sort(),
+          }));
+        assert.deepEqual(teams(rounds), teams(sealed));
         assert.equal(JSON.stringify(rounds.priority), JSON.stringify(sealed.priority));
         assert.equal(JSON.stringify(rounds.history, strip), JSON.stringify(sealed.history, strip));
       }

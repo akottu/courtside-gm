@@ -8,7 +8,16 @@ import RosterSlot from "@/components/RosterSlot";
 import SiteHeader from "@/components/SiteHeader";
 import LiveClock from "@/components/play/LiveClock";
 import { owesMove, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
-import { groupBidders, groupCurrentPlayer, groupOwing, type GroupState } from "@/lib/groupDraft";
+import {
+  groupBidders,
+  groupCurrentPlayer,
+  groupOwing,
+  groupPlacementOptions,
+  groupToPlace,
+  type GroupState,
+} from "@/lib/groupDraft";
+import { penaltyForSlot } from "@/lib/positionPenalty";
+import { useScrollIntoView } from "@/lib/useScrollIntoView";
 import { ASYNC_MOVE_HOURS } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 import { describeRound } from "./describeRound";
@@ -33,6 +42,7 @@ export default function GroupRounds({
   errorLine,
   onBid,
   onTimeout,
+  onPlace,
 }: {
   match: GroupMatchRow;
   state: GroupState;
@@ -43,8 +53,11 @@ export default function GroupRounds({
   errorLine: React.ReactNode;
   onBid: (passed: boolean, amount?: number) => void;
   onTimeout: () => void;
+  onPlace: (slot: number) => void;
 }) {
   const [showLog, setShowLog] = useState(false);
+  // On phones, bring the latest result back into view after each round.
+  const centerRef = useScrollIntoView<HTMLDivElement>(state.history.length);
   const live = match.format === "live";
   const me = state.seats.findIndex((s) => s.userId === userId);
   const mine = state.seats[me];
@@ -59,7 +72,12 @@ export default function GroupRounds({
     return m ? owesMove(match, m) : true;
   });
   const lastBid = [...state.history].reverse().find((h) => h.how !== "free");
-  const filled = (seat: number) => state.seats[seat].roster.filter(Boolean).length;
+  const filled = (seat: number) => state.seats[seat].roster.filter(Boolean).length + (state.seats[seat].pending?.length ?? 0);
+  const toPlace = me >= 0 ? groupToPlace(state, me) : null;
+  const options = me >= 0 ? groupPlacementOptions(state, me) : [];
+  const openCount = mine ? mine.roster.filter((e) => e === null).length : 0;
+  // No zero-penalty fit: every open slot is offered, each with its penalty.
+  const penaltyMode = Boolean(toPlace) && options.length === openCount;
   const name = (seat: number) => (seat === me ? "You" : state.seats[seat].name);
 
   return (
@@ -80,15 +98,37 @@ export default function GroupRounds({
             Your roster <span className="text-neutral-600">&middot; ${mine?.budget ?? 0} left</span>
           </h2>
           <div className="flex flex-col gap-2">
-            {mine?.roster.map((entry, i) => <RosterSlot key={i} entry={entry} index={i} />)}
+            {mine?.roster.map((entry, i) => (
+              <RosterSlot
+                key={i}
+                entry={entry}
+                index={i}
+                placeable={Boolean(toPlace) && options.includes(i) && !busy}
+                penalty={penaltyMode && toPlace ? penaltyForSlot(toPlace.player.positions, i) : undefined}
+                onPlace={onPlace}
+              />
+            ))}
           </div>
-          <p className="mt-2 text-[11px] text-neutral-600">Players you win go to their best open slot.</p>
+          <p className="mt-2 text-[11px] text-neutral-600">
+            When only one slot makes sense, your player goes there on their own.
+          </p>
         </div>
 
-        <div className="order-1 flex flex-col items-center gap-4 md:order-2">
+        <div ref={centerRef} className="order-1 flex flex-col items-center gap-4 md:order-2">
           {lastBid && (
             <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-center text-xs text-neutral-400">
               Last: {describeRound(lastBid, state, me)}
+            </p>
+          )}
+          {toPlace && (
+            <p className="animate-pop w-full rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-center text-sm font-semibold text-amber-300">
+              You won {toPlace.player.name} for ${toPlace.paid}!{" "}
+              {penaltyMode ? "No open slot is a natural fit, so pick one (penalty shown)" : "Pick his roster slot"}
+              <span className="md:hidden"> below</span>
+              {player && bidders.includes(me) && mine.budget > 0 ? ", then bid on the next player." : "."}
+              {(mine.pending?.length ?? 0) > 1 && (
+                <span className="block text-xs font-normal text-amber-200/70">{mine.pending!.length - 1} more to place after this one</span>
+              )}
             </p>
           )}
           {player && (
@@ -117,6 +157,10 @@ export default function GroupRounds({
               ) : mine.budget <= 0 ? (
                 <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
                   You&rsquo;re out of budget, so you bid $0 automatically.
+                </p>
+              ) : iOwe && toPlace ? (
+                <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
+                  Place {toPlace.player.name} to unlock your bid.
                 </p>
               ) : !iOwe ? (
                 <div className="w-full rounded-xl border border-amber-500/40 bg-amber-500/5 px-4 py-3 text-center">
@@ -179,6 +223,7 @@ export default function GroupRounds({
                   </div>
                   <p className="mt-0.5 font-mono text-[11px] text-neutral-500">
                     ${seat.budget} left &middot; {filled(i)}/5
+                    {seat.pending?.length ? <span className="font-sans text-amber-400/80"> &middot; {seat.pending.length} to place</span> : null}
                     {seat.roster.some(Boolean) && (
                       <span className="font-sans">
                         {" · "}
