@@ -27,7 +27,15 @@ const formatName = (f: string) => (f === "live" ? "Live" : f === "rounds" ? "Rou
 
 // What a basketball fan would call them: usually the last name, a first
 // initial when two players share it (K. Malone, M. Malone), or the nickname.
-const KNOWN_AS: Record<string, string> = { "Magic Johnson": "Magic", "Shaquille O'Neal": "Shaq", "Julius Erving": "Dr. J" };
+const KNOWN_AS: Record<string, string> = {
+  "Magic Johnson": "Magic",
+  "Shaquille O'Neal": "Shaq",
+  "Julius Erving": "Dr. J",
+  "Kareem Abdul-Jabbar": "Kareem",
+  "Giannis Antetokounmpo": "Giannis",
+  "Hakeem Olajuwon": "Hakeem",
+  "Wilt Chamberlain": "Wilt",
+};
 const surname = (name: string) => name.split(" ").slice(1).join(" ") || name;
 // Only stars count as a clash: Jordan is Michael even with DeAndre in the game.
 const STAR = 85;
@@ -154,9 +162,9 @@ function Card(d: CardData) {
       // Fanned like a hand of cards: the middle jersey biggest and in front,
       // the outer two smaller, tilted out and tucked behind it.
       const fan = [
-        { size: 230, rotate: -14, left: 0, top: 96 },
-        { size: 290, rotate: 0, left: 150, top: 22 },
-        { size: 220, rotate: 13, left: 362, top: 104 },
+        { size: 215, rotate: -24, left: 10, top: 128 },
+        { size: 330, rotate: -3, left: 140, top: 0 },
+        { size: 205, rotate: 22, left: 378, top: 138 },
       ];
       // Painted back to front (the renderer ignores z-index): outer two first,
       // the middle jersey last so it and its name sit on top.
@@ -207,7 +215,8 @@ function Card(d: CardData) {
                         padding: "4px 14px",
                         borderRadius: 999,
                         background: "rgba(10,10,10,0.85)",
-                        fontSize: i === 1 ? 32 : 26,
+                        // Side tags shrink for long names so they clear the middle jersey.
+                        fontSize: i === 1 ? 34 : lastName(p.name).length > 7 ? 21 : 26,
                         fontWeight: 800,
                         color: "#f5f5f5",
                       }}
