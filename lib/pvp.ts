@@ -62,6 +62,12 @@ export interface MatchRow {
   /** Live only: each player has tapped Ready; the clock starts once both have. */
   host_ready: boolean;
   guest_ready: boolean;
+  /** Missed move clocks in a row; the CPU takes over a seat at MISSES_TO_TAKEOVER. */
+  host_misses: number;
+  guest_misses: number;
+  /** The CPU is playing this seat until its owner makes a move again. */
+  host_cpu: boolean;
+  guest_cpu: boolean;
   /** Host's point of view. `recap` is the one shared AI recap, once written. */
   series: (SeriesResult & { recap?: MatchRecap }) | null;
   winner_id: string | null;
@@ -128,6 +134,35 @@ export function canClaimForfeit(match: MatchRow, userId: string, now = Date.now(
 export function eloChange(ratingA: number, ratingB: number, scoreA: 0 | 1, k = ELO_K): number {
   const expectedA = 1 / (1 + Math.pow(10, (ratingB - ratingA) / 400));
   return Math.round(k * (scoreA - expectedA));
+}
+
+/** Missed clocks in a row before the CPU plays a seat: a day each async, seconds live. */
+export function missesToTakeover(format: MatchFormat): number {
+  return format === "live" ? 3 : 2;
+}
+
+/** Sides the CPU is currently playing for. */
+export function cpuSides(match: Pick<MatchRow, "host_cpu" | "guest_cpu">): Side[] {
+  return [...(match.host_cpu ? (["user"] as Side[]) : []), ...(match.guest_cpu ? (["cpu"] as Side[]) : [])];
+}
+
+/**
+ * Whether this player can call the match off with no rating change: their
+ * opponent is the one holding it up and has gone quiet (missed a clock, is
+ * being played by the CPU, or, for matches from before clocks, a day idle).
+ */
+export function canCallOff(match: MatchRow, userId: string, now = Date.now()): boolean {
+  const side = sideOf(match, userId);
+  if (!side || match.status !== "active") return false;
+  const owing = sidesOwing(match);
+  const opp: Side = side === "user" ? "cpu" : "user";
+  if (owing.includes(side) || !owing.includes(opp)) return false;
+  const oppMisses = opp === "user" ? match.host_misses : match.guest_misses;
+  const oppCpu = opp === "user" ? match.host_cpu : match.guest_cpu;
+  if ((oppMisses ?? 0) > 0 || oppCpu) return true;
+  const idleSince = new Date(match.last_move_at).getTime();
+  if (!match.round_deadline) return now - idleSince >= ASYNC_MOVE_MS;
+  return match.format !== "live" && now >= new Date(match.round_deadline).getTime();
 }
 
 /** The AI recap of a finished match: written once, read by both players. */

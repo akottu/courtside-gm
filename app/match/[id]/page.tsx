@@ -17,7 +17,17 @@ import { openSlots, type HistoryEntry } from "@/lib/draft";
 import { matchAction, useMatch } from "@/lib/matchClient";
 import { generateSeriesNarrative } from "@/lib/narrative";
 import { penaltyForSlot } from "@/lib/positionPenalty";
-import { canCallTime, canClaimForfeit, LIVE_BID_SECONDS, personalizeRecap, viewFor, type MatchRow } from "@/lib/pvp";
+import {
+  canCallOff,
+  canCallTime,
+  canClaimForfeit,
+  LIVE_BID_SECONDS,
+  missesToTakeover,
+  personalizeRecap,
+  sideOf,
+  viewFor,
+  type MatchRow,
+} from "@/lib/pvp";
 import { sealedPoolOf } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 import { usePresence } from "@/lib/usePresence";
@@ -201,6 +211,7 @@ export default function MatchPage({ params }: { params: { id: string } }) {
             </p>
           </div>
           <AsyncClock match={match} userId={user.id} label="Lists due in" onTimeout={refresh} />
+          <SeatNotice match={match} userId={user.id} opp={opp} />
           <SealedListForm
             key={match.turn}
             pool={sealedPoolOf(s)}
@@ -219,6 +230,7 @@ export default function MatchPage({ params }: { params: { id: string } }) {
               {opp} hasn&rsquo;t submitted in 3 days &mdash; claim the win
             </button>
           )}
+          <MatchExits match={match} userId={user.id} opp={opp} busy={busy} act={act} />
           <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">
             &larr; Home
           </Link>
@@ -300,6 +312,7 @@ export default function MatchPage({ params }: { params: { id: string } }) {
           </div>
 
           <div ref={centerRef} className="order-1 flex flex-col items-center gap-4 md:order-2">
+            <SeatNotice match={match} userId={user.id} opp={opp} />
             {last && (
               <p
                 key={s.history.length}
@@ -416,6 +429,7 @@ export default function MatchPage({ params }: { params: { id: string } }) {
                 {opp} hasn&rsquo;t moved in 3 days &mdash; claim the win
               </button>
             )}
+            <MatchExits match={match} userId={user.id} opp={opp} busy={busy} act={act} />
           </div>
 
           <div className="order-3">
@@ -580,6 +594,83 @@ function AsyncClock({ match, userId, label, onTimeout }: { match: MatchRow; user
           if (canCallTime(match, userId)) void matchAction({ op: "timeout", id: match.id }).then(() => void onTimeout());
         }}
       />
+    </div>
+  );
+}
+
+/** Who the CPU is playing for, and how close a no-show is to that. */
+function SeatNotice({ match, userId, opp }: { match: MatchRow; userId: string; opp: string }) {
+  const side = sideOf(match, userId);
+  if (!side) return null;
+  const host = side === "user";
+  const meCpu = host ? match.host_cpu : match.guest_cpu;
+  const oppCpu = host ? match.guest_cpu : match.host_cpu;
+  const myMisses = (host ? match.host_misses : match.guest_misses) ?? 0;
+  const limit = missesToTakeover(match.format);
+  const box = "w-full rounded-xl border px-4 py-2.5 text-center text-xs";
+  if (meCpu) {
+    return (
+      <p className={`${box} border-sky-500/40 bg-sky-500/10 text-sky-200`}>
+        You missed {limit} moves in a row, so the CPU has been playing for you. Make a move to take your seat back.
+      </p>
+    );
+  }
+  if (oppCpu) {
+    return (
+      <p className={`${box} border-sky-500/40 bg-sky-500/10 text-sky-200`}>
+        {opp} went quiet, so the CPU is playing for them now. If {opp}&rsquo;s side wins, the match is unrated.
+      </p>
+    );
+  }
+  if (myMisses > 0) {
+    return (
+      <p className={`${box} border-amber-500/40 bg-amber-500/10 text-amber-200`}>
+        You ran out of time {myMisses === 1 ? "once" : `${myMisses} times`} in a row. Miss {limit - myMisses} more and the CPU plays for you.
+      </p>
+    );
+  }
+  return null;
+}
+
+/** Ways out of a match in progress: call it off when the other side went quiet, or resign. */
+function MatchExits({
+  match,
+  userId,
+  opp,
+  busy,
+  act,
+}: {
+  match: MatchRow;
+  userId: string;
+  opp: string;
+  busy: boolean;
+  act: (body: { op: "calloff" | "resign"; id: string }) => Promise<void> | void;
+}) {
+  const [confirmResign, setConfirmResign] = useState(false);
+  if (match.status !== "active") return null;
+  const link = "text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-amber-400 disabled:opacity-50";
+  return (
+    <div className="mt-2 flex flex-col items-center gap-2">
+      {canCallOff(match, userId) && (
+        <button className={link} disabled={busy} onClick={() => void act({ op: "calloff", id: match.id })}>
+          {opp} went quiet &mdash; call it off (no rating change)
+        </button>
+      )}
+      {confirmResign ? (
+        <span className="flex items-center gap-3 text-xs text-neutral-400">
+          Resign? It counts as a loss.
+          <button className="font-bold text-red-400 hover:text-red-300" disabled={busy} onClick={() => void act({ op: "resign", id: match.id })}>
+            Resign
+          </button>
+          <button className="font-semibold text-neutral-500 hover:text-neutral-300" onClick={() => setConfirmResign(false)}>
+            Keep playing
+          </button>
+        </span>
+      ) : (
+        <button className={link} onClick={() => setConfirmResign(true)}>
+          Resign
+        </button>
+      )}
     </div>
   );
 }

@@ -372,6 +372,11 @@ export function resolveGroupRound(state: GroupState, actions: Record<number, Gro
   return finishRound(state, ctx);
 }
 
+/** Roster spots this GM still needs (open slots minus players waiting to be placed). */
+export function groupOpenSlots(state: GroupState, seat: number): number {
+  return seatOpen(state.seats[seat]);
+}
+
 /** The player this GM has to slot before they can bid again, if any. */
 export function groupToPlace(state: GroupState, seat: number): RosterEntry | null {
   return state.seats[seat]?.pending?.[0] ?? null;

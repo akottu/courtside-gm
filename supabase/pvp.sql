@@ -461,3 +461,18 @@ alter table public.matches add column if not exists guest_ready boolean not null
 update public.matches set host_ready = true, guest_ready = true where status <> 'waiting' and not (host_ready and guest_ready);
 
 notify pgrst, 'reload schema';
+
+-- ===========================================================================
+-- No-shows: missed clocks and CPU takeover
+-- After enough missed move clocks in a row (2 async, 3 live), the CPU plays a
+-- seat until its owner moves again.
+-- ===========================================================================
+
+alter table public.matches add column if not exists host_misses integer not null default 0;
+alter table public.matches add column if not exists guest_misses integer not null default 0;
+alter table public.matches add column if not exists host_cpu boolean not null default false;
+alter table public.matches add column if not exists guest_cpu boolean not null default false;
+alter table public.group_members add column if not exists misses integer not null default 0;
+alter table public.group_members add column if not exists cpu boolean not null default false;
+
+notify pgrst, 'reload schema';

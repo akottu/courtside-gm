@@ -3,9 +3,9 @@ import { test } from "node:test";
 import { execSync } from "node:child_process";
 import type { BidAction } from "../lib/draft";
 import { flipPerspective } from "../lib/draft";
-import { afterBidPatch, afterListPatch, autoPlacePatch, finishWrites, joinPatch, MatchRuleError, placePatch, sealedPool, validateBid, validateList } from "../lib/pvpEngine";
+import { afterBidPatch, afterListPatch, autoPlacePatch, cpuActionFor, cpuListFor, finishWrites, joinPatch, MatchRuleError, placePatch, sealedPool, validateBid, validateList } from "../lib/pvpEngine";
 import type { SealedBid } from "../lib/pvp";
-import { canClaimForfeit, eloChange, isMyMove, sidesOwing, viewFor, type MatchRow } from "../lib/pvp";
+import { canCallOff, canClaimForfeit, eloChange, isMyMove, missesToTakeover, sidesOwing, viewFor, type MatchRow } from "../lib/pvp";
 import { CATEGORIES } from "../lib/categories";
 import { STARTING_BUDGET } from "../lib/types";
 
@@ -16,7 +16,7 @@ function newMatch(seed: string, category = "hall-of-fame", format: "rounds" | "s
   return {
     id: "m1", code: "ABCDEF", category: category as any, format, visibility: "private", round_deadline: null, seed, host_id: HOST, guest_id: null,
     host_name: "Anish", guest_name: null, status: "waiting", state: null, turn: 0,
-    host_bid_in: false, guest_bid_in: false, host_ready: false, guest_ready: false, series: null, winner_id: null,
+    host_bid_in: false, guest_bid_in: false, host_ready: false, guest_ready: false, host_misses: 0, guest_misses: 0, host_cpu: false, guest_cpu: false, series: null, winner_id: null,
     host_rating_change: null, guest_rating_change: null, version: 0,
     last_move_at: new Date().toISOString(), created_at: new Date().toISOString(),
   };
@@ -333,4 +333,45 @@ test("live: round-by-round bidding rules, and a timed-out round counts as passes
     m = apply(m, afterBidPatch(m, s.userBudget > 0 ? { passed: false, amount: Math.min(s.userBudget, 2) } : null, { passed: true }));
   }
   assert.equal(m.status, "done");
+});
+
+test("the CPU can play either seat to the end of a match with legal moves", () => {
+  for (let i = 0; i < 25; i++) {
+    let m = apply(newMatch(`cpu-${i}`), joinPatch(newMatch(`cpu-${i}`), GUEST, "Sam"));
+    // The guest went quiet; the CPU plays their seat, the host plays normally.
+    m = { ...m, guest_cpu: true };
+    for (let g = 0; g < 80 && m.status === "active"; g++) {
+      const s = m.state!;
+      if (s.phase === "placing") {
+        m = apply(m, autoPlacePatch(m));
+        continue;
+      }
+      const cpu = cpuActionFor(m, "cpu");
+      if (!cpu.passed) assert.ok(cpu.amount >= 0 && cpu.amount <= s.cpuBudget, "CPU bid within budget");
+      m = apply(m, afterBidPatch(m, s.userBudget > 0 ? { passed: false, amount: Math.min(s.userBudget, g % 4) } : null, s.cpuBudget > 0 ? cpu : null));
+    }
+    assert.equal(m.status, "done");
+  }
+  const sealed0 = newMatch("cpu-sealed", "hall-of-fame", "sealed");
+  const sealed = apply(sealed0, joinPatch(sealed0, GUEST, "Sam"));
+  const list = cpuListFor(sealed, "user");
+  assert.equal(list.length, sealedPool(sealed.state!).length);
+  assert.ok(list.every((l) => l.passed || (l.amount >= 0 && l.amount <= STARTING_BUDGET)));
+});
+
+test("calling it off: only when the other side is the one holding it up and has gone quiet", () => {
+  assert.equal(missesToTakeover("rounds"), 2);
+  assert.equal(missesToTakeover("live"), 3);
+  const base = apply(newMatch("calloff"), joinPatch(newMatch("calloff"), GUEST, "Sam"));
+  // Host has bid; guest owes.
+  const m = { ...base, host_bid_in: true, round_deadline: new Date(Date.now() + 3600e3).toISOString(), last_move_at: new Date().toISOString() };
+  assert.equal(canCallOff(m, HOST), false, "guest still has time");
+  assert.equal(canCallOff({ ...m, guest_misses: 1 }, HOST), true, "guest already missed a clock");
+  assert.equal(canCallOff({ ...m, guest_cpu: true }, HOST), true, "CPU is playing for the guest");
+  assert.equal(canCallOff({ ...m, guest_misses: 1 }, GUEST), false, "the late player can't call it off");
+  assert.equal(canCallOff({ ...m, round_deadline: new Date(Date.now() - 1000).toISOString() }, HOST), true, "guest's clock ran out");
+  // Matches from before clocks: a day of silence.
+  const old = { ...m, round_deadline: null, last_move_at: new Date(Date.now() - 25 * 3600e3).toISOString() };
+  assert.equal(canCallOff(old, HOST), true);
+  assert.equal(canCallOff({ ...old, last_move_at: new Date().toISOString() }, HOST), false);
 });

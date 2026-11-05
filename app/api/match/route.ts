@@ -6,21 +6,28 @@ import {
   ASYNC_LOBBY_MS,
   ASYNC_MOVE_MS,
   RECAP_CLAIM_MS,
+  canCallOff,
   canCallTime,
   canClaimForfeit,
+  cpuSides,
   eloChange,
   ELO_START,
   LIVE_BID_SECONDS,
   LIVE_LOBBY_MS,
   LIVE_PLACE_SECONDS,
   makeJoinCode,
+  missesToTakeover,
   sideOf,
+  sidesOwing,
   type MatchRow,
 } from "@/lib/pvp";
+import type { Side } from "@/lib/types";
 import {
   afterBidPatch,
   afterListPatch,
   autoPlacePatch,
+  cpuActionFor,
+  cpuListFor,
   finishWrites,
   joinPatch,
   MatchRuleError,
@@ -63,7 +70,9 @@ type Body =
   | { op: "forfeit"; id: string }
   | { op: "cancel"; id: string }
   | { op: "ready"; id: string }
-  | { op: "recap"; id: string };
+  | { op: "recap"; id: string }
+  | { op: "calloff"; id: string }
+  | { op: "resign"; id: string };
 
 async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
   if (typeof id !== "string" || id.length > 64) throw new HttpError(400, "Bad match id.");
@@ -81,7 +90,14 @@ async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
  * The server owns the deadline; clients only display it.
  */
 function withClock(match: MatchRow, patch: MatchPatch): Record<string, unknown> {
-  if (!patch.state) return patch;
+  if (!patch.state) {
+    // Matches from before move clocks: the first move made starts one.
+    const status = patch.status ?? match.status;
+    if (status === "active" && !match.round_deadline && match.format !== "live") {
+      return { ...patch, round_deadline: new Date(Date.now() + ASYNC_MOVE_MS).toISOString() };
+    }
+    return patch;
+  }
   const phase = patch.state.phase;
   const open = (patch.status ?? match.status) === "active" && (phase === "bidding" || phase === "placing");
   // A live match doesn't start its clock until both players say they're ready.
@@ -153,9 +169,105 @@ async function finishMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatc
   if (patch.status !== "done" || !patch.state || !patch.series) return;
   const ratings = await ratingsOf(db, match);
   const w = finishWrites(match, patch.state, patch.series, ratings);
-  await applyRatings(db, match, patch.series.winner === "user", { host: w.hostRatingChange, guest: w.guestRatingChange });
+  // A seat the CPU finished for its absent owner can lose rating but never
+  // gain it: if that seat won, the match goes unrated.
+  const winnerCpu = patch.series.winner === "user" ? (patch.host_cpu ?? match.host_cpu) : (patch.guest_cpu ?? match.guest_cpu);
+  if (!winnerCpu) {
+    await applyRatings(db, match, patch.series.winner === "user", { host: w.hostRatingChange, guest: w.guestRatingChange });
+  }
   const { error } = await db.from("games").insert(w.games);
   if (error) console.warn("[match] couldn't save game rows:", error.message);
+}
+
+type SeatFields = { misses: "host_misses" | "guest_misses"; cpu: "host_cpu" | "guest_cpu"; id: "host_id" | "guest_id" };
+const seat = (side: Side): SeatFields =>
+  side === "user" ? { misses: "host_misses", cpu: "host_cpu", id: "host_id" } : { misses: "guest_misses", cpu: "guest_cpu", id: "guest_id" };
+
+/** Resolves a bidding round once both bids for `turn` are in (or records the one that is). */
+async function resolveBids(db: SupabaseClient, id: string, turn: number): Promise<void> {
+  for (let i = 0; i < MAX_RETRIES; i++) {
+    const current = await loadMatch(db, id);
+    if (current.turn !== turn || current.status !== "active") return; // already resolved
+    const { data: bids } = await db.from("match_bids").select("user_id, passed, amount").eq("match_id", current.id).eq("turn", turn);
+    const toAction = (uid: string | null): BidAction | null => {
+      const b = (bids ?? []).find((x) => x.user_id === uid);
+      return b ? (b.passed ? { passed: true } : { passed: false, amount: b.amount as number }) : null;
+    };
+    const patch = afterBidPatch(current, toAction(current.host_id), toAction(current.guest_id));
+    if (await writeMatch(db, current, patch)) {
+      await finishMatch(db, current, patch);
+      return;
+    }
+  }
+  // The bid is stored either way; the other player's request resolves it.
+}
+
+/** Resolves the sealed lists once both are in (or records the one that is). */
+async function resolveLists(db: SupabaseClient, id: string, turn: number): Promise<void> {
+  for (let i = 0; i < MAX_RETRIES; i++) {
+    const current = await loadMatch(db, id);
+    if (current.turn !== turn || current.status !== "active") return;
+    const { data: rows } = await db.from("match_bids").select("user_id, list").eq("match_id", current.id).eq("turn", turn);
+    const listOf = (uid: string | null) => ((rows ?? []).find((r) => r.user_id === uid)?.list as SealedBid[] | undefined) ?? null;
+    const patch = afterListPatch(current, listOf(current.host_id), listOf(current.guest_id));
+    if (await writeMatch(db, current, patch)) {
+      await finishMatch(db, current, patch);
+      return;
+    }
+  }
+}
+
+/**
+ * Makes every move owed by a seat the CPU is playing, so nobody waits on an
+ * absent player. If the CPU would be playing both seats, nobody is left, and
+ * the match is called off.
+ */
+async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
+  for (let step = 0; step < 12; step++) {
+    const m = await loadMatch(db, id);
+    if (m.status !== "active" || !m.state) return;
+    const cpu = cpuSides(m);
+    if (cpu.length === 0) return;
+    if (cpu.length === 2) {
+      await writeMatch(db, m, { status: "cancelled" });
+      return;
+    }
+    const s = m.state;
+    if (s.phase === "placing") {
+      if (!s.pendingSide || !cpu.includes(s.pendingSide)) return;
+      const patch = autoPlacePatch(m);
+      if (await writeMatch(db, m, patch)) await finishMatch(db, m, patch);
+      continue;
+    }
+    const owed = sidesOwing(m).filter((side) => cpu.includes(side));
+    if (s.phase !== "bidding" || owed.length === 0) return;
+    for (const side of owed) {
+      const uid = m[seat(side).id];
+      const row =
+        m.format === "sealed"
+          ? { match_id: m.id, turn: m.turn, user_id: uid, passed: false, amount: 0, list: cpuListFor(m, side) }
+          : (() => {
+              const a = cpuActionFor(m, side);
+              return { match_id: m.id, turn: m.turn, user_id: uid, passed: a.passed, amount: a.passed ? 0 : a.amount };
+            })();
+      const ins = await db.from("match_bids").insert(row);
+      if (ins.error && ins.error.code !== "23505") throw new HttpError(500, ins.error.message);
+    }
+    if (m.format === "sealed") await resolveLists(db, id, m.turn);
+    else await resolveBids(db, id, m.turn);
+  }
+}
+
+/** A player moved: they're back in charge of their seat and their miss count clears. */
+async function backInControl(db: SupabaseClient, id: string, userId: string): Promise<void> {
+  for (let i = 0; i < MAX_RETRIES; i++) {
+    const m = await loadMatch(db, id);
+    const side = sideOf(m, userId);
+    if (!side) return;
+    const f = seat(side);
+    if (!m[f.cpu] && !m[f.misses]) return;
+    if (await writeMatch(db, m, { [f.cpu]: false, [f.misses]: 0 } as MatchPatch)) return;
+  }
 }
 
 async function handle(db: SupabaseClient, userId: string, body: Body): Promise<Record<string, unknown>> {
@@ -250,8 +362,16 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
           };
           patch = afterBidPatch(match, actionOf(match.host_id), actionOf(match.guest_id));
         }
+        // Count the miss against whoever ran out of time; enough in a row
+        // and the CPU plays their seat until they come back.
+        for (const side of sidesOwing(match)) {
+          const f = seat(side);
+          const misses = (match[f.misses] ?? 0) + 1;
+          patch = { ...patch, [f.misses]: misses, ...(misses >= missesToTakeover(match.format) ? { [f.cpu]: true } : {}) };
+        }
         if (await writeMatch(db, match, patch)) {
           await finishMatch(db, match, patch);
+          await playCpuSeats(db, match.id);
           return { ok: true };
         }
       }
@@ -280,24 +400,15 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         passed: action.passed,
         amount: action.passed ? 0 : action.amount,
       });
-      if (ins.error?.code === "23505") throw new HttpError(409, "You've already bid this round.");
+      if (ins.error?.code === "23505") {
+        await backInControl(db, match.id, userId);
+        throw new HttpError(409, "You've already bid this round (or the CPU did for you). You're back in control from the next one.");
+      }
       if (ins.error) throw new HttpError(500, ins.error.message);
 
-      for (let i = 0; i < MAX_RETRIES; i++) {
-        const current = await loadMatch(db, body.id);
-        if (current.turn !== turn || current.status !== "active") return { ok: true }; // already resolved
-        const { data: bids } = await db.from("match_bids").select("user_id, passed, amount").eq("match_id", current.id).eq("turn", turn);
-        const toAction = (id: string | null): BidAction | null => {
-          const b = (bids ?? []).find((x) => x.user_id === id);
-          return b ? (b.passed ? { passed: true } : { passed: false, amount: b.amount as number }) : null;
-        };
-        const patch = afterBidPatch(current, toAction(current.host_id), toAction(current.guest_id));
-        if (await writeMatch(db, current, patch)) {
-          await finishMatch(db, current, patch);
-          return { ok: true };
-        }
-      }
-      // The bid is stored either way; the other player's request resolves it.
+      await backInControl(db, match.id, userId);
+      await resolveBids(db, match.id, turn);
+      await playCpuSeats(db, match.id);
       return { ok: true };
     }
 
@@ -313,29 +424,23 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         amount: 0,
         list,
       });
-      if (ins.error?.code === "23505") throw new HttpError(409, "You've already submitted your list.");
+      if (ins.error?.code === "23505") throw new HttpError(409, "You've already submitted your list (or the CPU did for you).");
       if (ins.error) throw new HttpError(500, ins.error.message);
 
-      for (let i = 0; i < MAX_RETRIES; i++) {
-        const current = await loadMatch(db, body.id);
-        if (current.turn !== turn || current.status !== "active") return { ok: true };
-        const { data: rows } = await db.from("match_bids").select("user_id, list").eq("match_id", current.id).eq("turn", turn);
-        const listOf = (id: string | null) => ((rows ?? []).find((r) => r.user_id === id)?.list as SealedBid[] | undefined) ?? null;
-        const patch = afterListPatch(current, listOf(current.host_id), listOf(current.guest_id));
-        if (await writeMatch(db, current, patch)) {
-          await finishMatch(db, current, patch);
-          return { ok: true };
-        }
-      }
+      await backInControl(db, match.id, userId);
+      await resolveLists(db, match.id, turn);
       return { ok: true };
     }
 
     case "place": {
       for (let i = 0; i < MAX_RETRIES; i++) {
         const match = await loadMatch(db, body.id);
-        const patch = placePatch(match, userId, Number(body.slot));
+        const side = sideOf(match, userId);
+        const f = side ? seat(side) : null;
+        const patch: MatchPatch = { ...placePatch(match, userId, Number(body.slot)), ...(f ? { [f.cpu]: false, [f.misses]: 0 } : {}) };
         if (await writeMatch(db, match, patch)) {
           await finishMatch(db, match, patch);
+          await playCpuSeats(db, match.id);
           return { ok: true };
         }
       }
@@ -352,6 +457,33 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const ratings = await ratingsOf(db, match);
       const host = eloChange(ratings.host, ratings.guest, claimerIsHost ? 1 : 0);
       await applyRatings(db, match, claimerIsHost, { host, guest: -host });
+      return { ok: true };
+    }
+
+    case "calloff": {
+      // No rating change for anyone: the opponent is the one who went quiet.
+      const match = await loadMatch(db, body.id);
+      if (!canCallOff(match, userId)) {
+        throw new HttpError(400, "You can call it off once your opponent has sat on their move past the clock.");
+      }
+      if (!(await writeMatch(db, match, { status: "cancelled" }))) throw new HttpError(409, "The match changed. Refresh and try again.");
+      return { ok: true };
+    }
+
+    case "resign": {
+      // Counts as a loss, like a forfeit.
+      const match = await loadMatch(db, body.id);
+      const side = sideOf(match, userId);
+      if (!side) throw new HttpError(403, "You're not in this match.");
+      if (match.status !== "active") throw new HttpError(400, "This match isn't in progress.");
+      const winnerId = side === "user" ? match.guest_id : match.host_id;
+      if (!(await writeMatch(db, match, { status: "forfeit", winner_id: winnerId }))) {
+        throw new HttpError(409, "The match changed. Refresh and try again.");
+      }
+      const ratings = await ratingsOf(db, match);
+      const hostWon = side !== "user";
+      const host = eloChange(ratings.host, ratings.guest, hostWon ? 1 : 0);
+      await applyRatings(db, match, hostWon, { host, guest: -host });
       return { ok: true };
     }
 

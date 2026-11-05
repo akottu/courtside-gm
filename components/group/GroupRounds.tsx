@@ -18,7 +18,7 @@ import {
 } from "@/lib/groupDraft";
 import { penaltyForSlot } from "@/lib/positionPenalty";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
-import { ASYNC_MOVE_HOURS } from "@/lib/pvp";
+import { ASYNC_MOVE_HOURS, missesToTakeover } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 import { describeRound } from "./describeRound";
 
@@ -66,7 +66,8 @@ export default function GroupRounds({
   const owing = groupOwing(state);
   const memberOf = (seat: number) => members.find((m) => m.user_id === state.seats[seat].userId);
   const myMember = members.find((m) => m.user_id === userId);
-  const iOwe = myMember ? owesMove(match, myMember) : false;
+  // While the CPU bids for you, you can still bid yourself to take the seat back.
+  const iOwe = myMember ? owesMove(match, { ...myMember, cpu: false }) : false;
   const waitingOn = owing.filter((seat) => {
     const m = memberOf(seat);
     return m ? owesMove(match, m) : true;
@@ -120,6 +121,16 @@ export default function GroupRounds({
               Last: {describeRound(lastBid, state, me)}
             </p>
           )}
+          {myMember?.cpu ? (
+            <p className="w-full rounded-xl border border-sky-500/40 bg-sky-500/10 px-4 py-2.5 text-center text-xs text-sky-200">
+              You missed {missesToTakeover(match.format)} bids in a row, so the CPU has been bidding for you. Bid to take your seat back.
+            </p>
+          ) : (myMember?.misses ?? 0) > 0 ? (
+            <p className="w-full rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-center text-xs text-amber-200">
+              You ran out of time {myMember!.misses === 1 ? "once" : `${myMember!.misses} times`} in a row. Miss{" "}
+              {missesToTakeover(match.format) - myMember!.misses} more and the CPU bids for you.
+            </p>
+          ) : null}
           {toPlace && (
             <p className="animate-pop w-full rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-center text-sm font-semibold text-amber-300">
               You won {toPlace.player.name} for ${toPlace.paid}!{" "}
@@ -205,7 +216,7 @@ export default function GroupRounds({
               const m = memberOf(i);
               const bidding = bidders.includes(i);
               const owes = m ? owesMove(match, m) : false;
-              const status = !bidding ? "full" : seat.budget <= 0 ? "$0 auto" : owes ? "thinking…" : "✓ in";
+              const status = !bidding ? "full" : m?.cpu ? "CPU playing" : seat.budget <= 0 ? "$0 auto" : owes ? "thinking…" : "✓ in";
               return (
                 <li
                   key={seat.userId}
@@ -215,7 +226,13 @@ export default function GroupRounds({
                     <span className="min-w-0 truncate font-semibold text-white">{name(i)}</span>
                     <span
                       className={`shrink-0 text-[11px] font-semibold ${
-                        status === "✓ in" ? "text-emerald-400" : status === "thinking…" ? "text-neutral-400" : "text-neutral-600"
+                        status === "✓ in"
+                          ? "text-emerald-400"
+                          : status === "CPU playing"
+                            ? "text-sky-400"
+                            : status === "thinking…"
+                              ? "text-neutral-400"
+                              : "text-neutral-600"
                       }`}
                     >
                       {status}

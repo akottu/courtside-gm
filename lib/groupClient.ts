@@ -34,6 +34,9 @@ export interface GroupMemberRow {
   submitted: boolean;
   /** Round by round: the round this member last bid in. */
   bid_turn: number | null;
+  /** Missed bid clocks in a row, and whether the CPU is bidding for them now. */
+  misses: number;
+  cpu: boolean;
   place: number | null;
   rating_change: number | null;
   joined_at: string;
@@ -56,8 +59,9 @@ export type GroupActionBody =
 export const groupTurn = (g: Pick<GroupMatchRow, "state">) => g.state?.history.length ?? 0;
 
 /** Whether this member still owes a move: a list (sealed) or a bid on the current player. */
-export function owesMove(g: GroupMatchRow, member: Pick<GroupMemberRow, "user_id" | "submitted" | "bid_turn">): boolean {
+export function owesMove(g: GroupMatchRow, member: Pick<GroupMemberRow, "user_id" | "submitted" | "bid_turn"> & { cpu?: boolean }): boolean {
   if (g.status !== "active" || !g.state) return false;
+  if (member.cpu) return false; // the CPU bids for them
   if (g.format === "sealed") return !member.submitted;
   const seat = g.state.seats.findIndex((s) => s.userId === member.user_id);
   return groupOwing(g.state).includes(seat) && member.bid_turn !== groupTurn(g);
@@ -117,7 +121,7 @@ export function useGroup(id: string | null, userId: string | null) {
     if (!data) return;
     const { data: m } = await supabase
       .from("group_members")
-      .select("user_id, name, submitted, bid_turn, place, rating_change, joined_at")
+      .select("user_id, name, submitted, bid_turn, misses, cpu, place, rating_change, joined_at")
       .eq("match_id", id)
       .order("joined_at", { ascending: true });
     setMembers((m ?? []) as GroupMemberRow[]);
@@ -170,7 +174,7 @@ export function useMyGroups(userId: string | null) {
     if (!supabase || !userId) return;
     const { data: mine } = await supabase
       .from("group_members")
-      .select("match_id, user_id, submitted, bid_turn")
+      .select("match_id, user_id, submitted, bid_turn, cpu")
       .eq("user_id", userId)
       .order("joined_at", { ascending: false })
       .limit(30);

@@ -8,6 +8,8 @@ import {
   createGroupDraft,
   GROUP_MAX,
   GROUP_MIN,
+  groupCurrentPlayer,
+  groupOpenSlots,
   groupOwing,
   groupRatingChanges,
   groupToPlace,
@@ -32,8 +34,10 @@ import {
   LIVE_LIST_MINUTES,
   LIVE_LOBBY_MS,
   makeJoinCode,
+  missesToTakeover,
   type MatchFormat,
 } from "@/lib/pvp";
+import { getCpuBid } from "@/lib/cpu";
 import { withSeed } from "@/lib/pvpEngine";
 import { getAdminClient } from "@/lib/supabaseAdmin";
 import type { CategoryId, Player } from "@/lib/types";
@@ -91,6 +95,10 @@ interface MemberRow {
   name: string;
   submitted: boolean;
   bid_turn: number | null;
+  /** Missed bid clocks in a row; the CPU plays the seat at MISSES_TO_TAKEOVER. */
+  misses: number;
+  /** The CPU is bidding for this GM until they bid again. */
+  cpu: boolean;
   joined_at: string;
 }
 
@@ -101,7 +109,7 @@ async function load(db: SupabaseClient, id: string) {
   if (!data) throw new HttpError(404, "Match not found.");
   const { data: members } = await db
     .from("group_members")
-    .select("user_id, name, submitted, bid_turn, joined_at")
+    .select("user_id, name, submitted, bid_turn, misses, cpu, joined_at")
     .eq("match_id", id)
     .order("joined_at", { ascending: true });
   return { match: data as GroupRow, members: (members ?? []) as MemberRow[] };
@@ -142,7 +150,13 @@ async function start(db: SupabaseClient, match: GroupRow, members: MemberRow[]):
 }
 
 /** Rates a finished group and records everyone's place. Runs once, by whoever won the final write. */
-async function rateGroup(db: SupabaseClient, match: GroupRow, final: GroupState, results: GroupResults): Promise<void> {
+async function rateGroup(
+  db: SupabaseClient,
+  match: GroupRow,
+  final: GroupState,
+  results: GroupResults,
+  cpuIds: Set<string> = new Set()
+): Promise<void> {
   const ids = final.seats.map((s) => s.userId);
   const { data: current } = await db
     .from("ratings")
@@ -151,7 +165,10 @@ async function rateGroup(db: SupabaseClient, match: GroupRow, final: GroupState,
     .in("user_id", ids);
   const cur = (id: string) =>
     (current ?? []).find((r) => r.user_id === id) ?? { rating: ELO_START, wins: 0, losses: 0 };
-  const changes = groupRatingChanges(results, (seat) => cur(ids[seat]).rating as number);
+  // A seat the CPU was playing at the end can lose rating but never gain it.
+  const changes = groupRatingChanges(results, (seat) => cur(ids[seat]).rating as number).map((c, seat) =>
+    cpuIds.has(ids[seat]) ? Math.min(0, c) : c
+  );
   const upserts = ids.map((id, seat) => {
     const c = cur(id);
     const won = results.champion === seat;
@@ -180,22 +197,37 @@ async function rateGroup(db: SupabaseClient, match: GroupRow, final: GroupState,
  * has one in (or, with `timeUp`, with whatever is in). Retries on a lost
  * version race; a no-op if someone else already resolved this round.
  */
-async function resolveRoundIfReady(db: SupabaseClient, id: string, turn: number, timeUp: boolean): Promise<void> {
-  for (let i = 0; i < MAX_RETRIES; i++) {
-    const { match } = await load(db, id);
+async function resolveRoundIfReady(db: SupabaseClient, id: string, firstTurn: number, timeUp: boolean): Promise<void> {
+  let turn = firstTurn;
+  let late = timeUp;
+  for (let i = 0; i < MAX_RETRIES + 40; i++) {
+    const { match, members } = await load(db, id);
     const state = match.state;
     if (match.status !== "active" || !state || state.done || state.history.length !== turn) return;
+    const cpuIds = new Set(members.filter((m) => m.cpu).map((m) => m.user_id));
+    if (cpuIds.size === members.length) {
+      // Nobody is left at the table: call it off rather than let the CPU play itself.
+      await write(db, match, { status: "cancelled", round_deadline: null });
+      return;
+    }
     const { data: rows } = await db
       .from("group_round_bids")
       .select("user_id, passed, amount")
       .eq("match_id", id)
       .eq("turn", turn);
+    const player = groupCurrentPlayer(state);
     const actions: Record<number, GroupAction | undefined> = {};
     for (const seat of groupOwing(state)) {
-      const b = (rows ?? []).find((r) => r.user_id === state.seats[seat].userId);
+      const s = state.seats[seat];
+      const b = (rows ?? []).find((r) => r.user_id === s.userId);
       if (b) actions[seat] = { passed: b.passed as boolean, amount: b.amount as number };
+      else if (cpuIds.has(s.userId) && player) {
+        // The CPU bids for a GM who went quiet, with the vs CPU game's logic.
+        const d = getCpuBid({ player, budget: s.budget, slotsRemaining: groupOpenSlots(state, seat) });
+        actions[seat] = { passed: d.passed, amount: d.passed ? 0 : Math.min(s.budget, Math.max(0, Math.round(d.amount))) };
+      }
     }
-    if (!timeUp && groupOwing(state).some((seat) => !actions[seat])) return;
+    if (!late && groupOwing(state).some((seat) => !actions[seat])) return;
     const seed = await seedOf(db, id);
     const { next, results } = withSeed(seed, () => {
       const next = resolveGroupRound(state, actions);
@@ -203,12 +235,17 @@ async function resolveRoundIfReady(db: SupabaseClient, id: string, turn: number,
     });
     if (results) {
       if (await write(db, match, { status: "done", state: next, results, round_deadline: null })) {
-        await rateGroup(db, match, next, results);
+        await rateGroup(db, match, next, results, cpuIds);
         return;
       }
-    } else if (await write(db, match, { state: next, round_deadline: roundClock(match) })) {
-      return;
+      continue;
     }
+    if (!(await write(db, match, { state: next, round_deadline: roundClock(match) }))) continue; // lost a race: retry
+    // If only CPU-played seats owe the next player, play it straight away.
+    const owingNext = groupOwing(next);
+    if (owingNext.length === 0 || !owingNext.every((seat) => cpuIds.has(next.seats[seat].userId))) return;
+    turn = next.history.length;
+    late = false;
   }
 }
 
@@ -428,7 +465,8 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const ins = await db.from("group_round_bids").insert({ match_id: match.id, user_id: userId, turn, passed: Boolean(body.passed), amount });
       if (ins.error?.code === "23505") throw new HttpError(409, "You've already bid on this player.");
       if (ins.error) throw new HttpError(500, ins.error.message);
-      await db.from("group_members").update({ bid_turn: turn }).eq("match_id", match.id).eq("user_id", userId);
+      // Bidding puts a GM back in charge of their seat and clears their misses.
+      await db.from("group_members").update({ bid_turn: turn, misses: 0, cpu: false }).eq("match_id", match.id).eq("user_id", userId);
       await resolveRoundIfReady(db, match.id, turn, false);
       return { ok: true };
     }
@@ -449,7 +487,10 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         } catch (err) {
           throw new HttpError(400, (err as Error).message);
         }
-        if (await write(db, match, { state: next })) return { ok: true };
+        if (await write(db, match, { state: next })) {
+          await db.from("group_members").update({ misses: 0, cpu: false }).eq("match_id", match.id).eq("user_id", userId);
+          return { ok: true };
+        }
       }
       throw new HttpError(409, "The draft changed. Try again.");
     }
@@ -468,6 +509,21 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         // Async: the GMs who are late can still bid until someone else calls it.
         const seat = state.seats.findIndex((s) => s.userId === userId);
         if (groupOwing(state).includes(seat) && me.bid_turn !== turn) throw new HttpError(403, "Make your own bid first.");
+      }
+      // Count a miss against every GM who owed a bid and didn't make one; enough
+      // in a row and the CPU bids for them until they come back. (A rare double
+      // count if two GMs call time at once is harmless.)
+      const late = groupOwing(state)
+        .map((s) => members.find((m) => m.user_id === state.seats[s].userId))
+        .filter((m): m is MemberRow => Boolean(m) && m!.bid_turn !== turn && !m!.cpu);
+      const limit = missesToTakeover(match.format);
+      for (const m of late) {
+        const misses = (m.misses ?? 0) + 1;
+        await db
+          .from("group_members")
+          .update({ misses, ...(misses >= limit ? { cpu: true } : {}) })
+          .eq("match_id", match.id)
+          .eq("user_id", m.user_id);
       }
       await resolveRoundIfReady(db, match.id, turn, true);
       return { ok: true };

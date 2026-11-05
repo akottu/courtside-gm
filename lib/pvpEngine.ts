@@ -1,12 +1,13 @@
 import playersData from "@/data/players.json";
 import { createDraft, pickSlotFromOptions, placeUserPick, resolveRound, settle, type BidAction, type DraftState } from "./draft";
 import { buildGameRecord, type NewGameRecord } from "./gameRecords";
+import { getCpuBid } from "./cpu";
 import { generateSeriesNarrative } from "./narrative";
 import { eloChange, flipSeries, personalizeRecap, sealedPoolOf, sideOf, type MatchRow, type SealedBid } from "./pvp";
 import { flipPerspective } from "./draft";
 import { setSeed } from "./rng";
 import { simulateSeries, type SeriesResult } from "./simulation";
-import { STARTING_BUDGET, type Player, type Side } from "./types";
+import { ROSTER_SIZE, STARTING_BUDGET, type Player, type Side } from "./types";
 
 /**
  * The server's match rules as pure functions: given the current match row
@@ -31,6 +32,10 @@ export type MatchPatch = Partial<
     | "guest_name"
     | "host_ready"
     | "guest_ready"
+    | "host_misses"
+    | "guest_misses"
+    | "host_cpu"
+    | "guest_cpu"
   >
 >;
 
@@ -115,6 +120,27 @@ export function placePatch(match: MatchRow, userId: string, slot: number): Match
   if (state.pendingSide !== side) throw new MatchRuleError("It's your opponent's pick to place.");
   if (!Number.isInteger(slot) || !state.placementOptions?.includes(slot)) throw new MatchRuleError("That slot isn't an option.");
   return withSeed(seedOf(match), () => progressPatch(match, settle(placeUserPick(state, slot))));
+}
+
+/** What the CPU bids for a seat it's playing (the same logic as the vs CPU game). */
+export function cpuActionFor(match: MatchRow, side: Side): BidAction {
+  const s = match.state;
+  if (!s?.currentPlayer) return { passed: true };
+  const budget = side === "user" ? s.userBudget : s.cpuBudget;
+  const roster = side === "user" ? s.userRoster : s.cpuRoster;
+  const d = getCpuBid({ player: s.currentPlayer, budget, slotsRemaining: roster.filter((e) => e === null).length });
+  return d.passed ? { passed: true } : { passed: false, amount: Math.min(budget, Math.max(0, Math.round(d.amount))) };
+}
+
+/** A sealed list for a seat the CPU is playing: its bid on every player, full budget. */
+export function cpuListFor(match: MatchRow, side: Side): SealedBid[] {
+  const s = match.state;
+  if (!s) return [];
+  const budget = side === "user" ? s.userBudget : s.cpuBudget;
+  return sealedPoolOf(s).map((player) => {
+    const d = getCpuBid({ player, budget, slotsRemaining: ROSTER_SIZE });
+    return { player_id: player.id, passed: d.passed, amount: d.passed ? 0 : Math.min(budget, Math.max(0, Math.round(d.amount))) };
+  });
 }
 
 /** Out of time to place: the player goes to their best open slot, as the CPU would pick. */
