@@ -140,8 +140,12 @@ function DraftPageInner() {
   // After a bid resolves, keep the result (and the slot prompt) on screen.
   const centerRef = useScrollIntoView<HTMLDivElement>(draft ? `${draft.phase}-${draft.history.length}` : null);
 
-  if (!validCategory) return null;
-  if (!draft || draft.category !== validCategory.id) {
+  // Daily themed draft: get the theme name from the dailyTheme lookup
+  const dailyInfo = dailyParam ? dailyTheme() : null;
+  const isDailyDraft = Boolean(dailyParam && dailyInfo);
+
+  if (!validCategory && !isDailyDraft) return null;
+  if (!draft) {
     return (
       <main className="flex min-h-screen items-center justify-center text-neutral-500">
         Setting up the draft…
@@ -149,7 +153,9 @@ function DraftPageInner() {
     );
   }
 
-  const categoryName = validCategory.name;
+  const categoryName = isDailyDraft
+    ? `${dailyInfo!.theme.emoji} ${dailyInfo!.theme.name}`
+    : validCategory!.name;
 
   // Case B (2-3 zero-penalty slots to choose from) offers only those slots
   // and a 5s timer. Case C (no zero-penalty slot at all) offers every open
