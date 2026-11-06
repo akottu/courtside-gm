@@ -77,7 +77,11 @@ export function useChat({ matchId, groupId, userId, displayName }: UseChatOption
             const msg = payload.new as ChatMessage;
             setMessages((prev) => {
               if (prev.some((m) => m.id === msg.id)) return prev;
-              return [...prev, msg];
+              // Replace the optimistic temp message from the same user with same body
+              const withoutTemp = prev.filter(
+                (m) => !(m.id.startsWith("temp-") && m.user_id === msg.user_id && m.body === msg.body)
+              );
+              return [...withoutTemp, msg];
             });
           }
         )
