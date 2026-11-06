@@ -9,11 +9,12 @@ import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { announcePlayed } from "@/lib/AchievementsContext";
 import { groupAction, groupTurn, useGroup, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
-import type { BracketSeries, GroupResults, GroupState } from "@/lib/groupDraft";
+import type { GroupResults, GroupState } from "@/lib/groupDraft";
 import { FORFEIT_AFTER_MS, LIVE_BID_SECONDS, LIVE_LIST_MINUTES } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 import GroupRounds from "@/components/group/GroupRounds";
+import VisualBracket from "@/components/group/VisualBracket";
 import { describeRound } from "@/components/group/describeRound";
 
 const primaryBtn =
@@ -290,20 +291,6 @@ export default function GroupPage({ params }: { params: { id: string } }) {
   );
 }
 
-function seriesLine(s: BracketSeries, state: GroupState, results: GroupResults) {
-  const name = (seat: number) => state.seats[seat].name;
-  const seed = (seat: number) => results.seeds.indexOf(seat) + 1;
-  if (s.b === null) return { title: `#${seed(s.a)} ${name(s.a)}`, detail: "bye" };
-  const aWins = s.series!.userWins;
-  const bWins = s.series!.cpuWins;
-  const w = s.winner;
-  return {
-    title: `#${seed(s.a)} ${name(s.a)} vs #${seed(s.b)} ${name(s.b)}`,
-    detail: `${name(w)} wins ${Math.max(aWins, bWins)}-${Math.min(aWins, bWins)}`,
-    games: s.series!.games.map((g) => `${g.userScore}-${g.cpuScore}`).join(" · "),
-  };
-}
-
 function GroupResultsView({
   match,
   state,
@@ -328,10 +315,6 @@ function GroupResultsView({
   const standings = state.seats
     .map((s, seat) => ({ seat, ...s, place: results.place[seat], rating: results.teamRatings[seat] }))
     .sort((a, b) => a.place - b.place || results.seeds.indexOf(a.seat) - results.seeds.indexOf(b.seat));
-  const roundNames = (count: number, i: number) => {
-    const fromEnd = count - i;
-    return fromEnd === 1 ? "Final" : fromEnd === 2 ? "Semifinals" : "Quarterfinals";
-  };
   const changeOf = (u: string) => members.find((m) => m.user_id === u)?.rating_change ?? null;
 
   return (
@@ -371,29 +354,7 @@ function GroupResultsView({
 
       <section>
         <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-amber-400">Bracket</h2>
-        <div className="grid gap-4 md:grid-flow-col md:auto-cols-fr">
-          {results.rounds.map((round, i) => (
-            <div key={i} className="flex flex-col gap-2">
-              <p className="text-center text-[11px] font-bold uppercase tracking-widest text-neutral-500">
-                {roundNames(results.rounds.length, i)}
-              </p>
-              {round.map((s, j) => {
-                const line = seriesLine(s, state, results);
-                const mine = s.a === me || s.b === me;
-                return (
-                  <div
-                    key={j}
-                    className={`rounded-xl border px-3 py-2.5 ${mine ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/50"}`}
-                  >
-                    <p className="text-sm font-semibold text-white">{line.title}</p>
-                    <p className={`text-xs ${s.b === null ? "text-neutral-600" : "font-bold text-amber-300"}`}>{line.detail}</p>
-                    {line.games && <p className="mt-0.5 font-mono text-[10px] text-neutral-600">{line.games}</p>}
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </div>
+        <VisualBracket results={results} state={state} mySeat={me} />
       </section>
 
       <section>
@@ -434,7 +395,7 @@ function GroupResultsView({
               </p>
               <div className="flex flex-col gap-1.5">
                 {s.roster.map((entry, i) => (
-                  <RosterSlot key={i} entry={entry} index={i} />
+                  <RosterSlot key={i} entry={entry} index={i} showRating />
                 ))}
               </div>
             </div>

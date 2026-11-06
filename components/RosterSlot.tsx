@@ -1,4 +1,5 @@
 import PlayerSilhouette from "@/components/PlayerSilhouette";
+import { penaltyForSlot } from "@/lib/positionPenalty";
 import { ROSTER_POSITIONS } from "@/lib/types";
 import type { RosterEntry } from "@/lib/types";
 
@@ -7,10 +8,12 @@ interface RosterSlotProps {
   index: number;
   placeable?: boolean;
   penalty?: number;
+  /** Show the player's rating and any position penalty on the results screen. */
+  showRating?: boolean;
   onPlace?: (index: number) => void;
 }
 
-export default function RosterSlot({ entry, index, placeable = false, penalty, onPlace }: RosterSlotProps) {
+export default function RosterSlot({ entry, index, placeable = false, penalty, showRating = false, onPlace }: RosterSlotProps) {
   const positionLabel = ROSTER_POSITIONS[index];
 
   let slot;
@@ -31,6 +34,9 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, o
       </div>
     );
   } else {
+    const slotPenalty = showRating ? penaltyForSlot(entry.player.positions, index) : 0;
+    const effectiveRating = entry.player.rating - slotPenalty;
+
     slot = (
       <div className="flex w-full items-center gap-2.5 rounded-xl border-2 border-neutral-800 bg-neutral-900 px-2.5 py-2">
         <PlayerSilhouette
@@ -46,6 +52,19 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, o
             <span className="font-mono text-amber-400">${entry.paid}</span>
           </div>
         </div>
+        {showRating && (
+          <span
+            className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${
+              slotPenalty > 0
+                ? "bg-red-900/30 text-red-400"
+                : "bg-neutral-800 text-neutral-300"
+            }`}
+          >
+            {slotPenalty > 0
+              ? `${entry.player.rating}→${effectiveRating}`
+              : entry.player.rating}
+          </span>
+        )}
       </div>
     );
   }
