@@ -214,12 +214,15 @@ function Toasts({
   const [busy, setBusy] = useState<string | null>(null);
   const [done, setDone] = useState<Set<string>>(new Set());
 
-  // Auto-dismiss the first toast after 8s so they don't pile up forever.
+  // Auto-dismiss the first toast after 10s so they don't pile up forever.
+  // Use the toast ID as the key so the timer doesn't restart on unrelated re-renders.
+  const firstToastId = toasts[0]?.id;
   useEffect(() => {
-    if (!toasts.length) return;
-    const t = setTimeout(() => onDismiss(toasts[0].id), 8000);
+    if (!firstToastId) return;
+    const t = setTimeout(() => onDismiss(firstToastId), 10000);
     return () => clearTimeout(t);
-  }, [toasts, onDismiss]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [firstToastId]);
 
   if (!toasts.length && summary === null) return null;
   // Show only 1 toast at a time to avoid covering the whole screen.
@@ -234,7 +237,7 @@ function Toasts({
   }
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex flex-col items-center gap-2 px-4">
+    <div className="fixed inset-x-0 bottom-4 z-[9999] flex flex-col items-center gap-2 px-4" style={{ pointerEvents: "none" }}>
       {summary !== null && (
         <div className="pointer-events-auto w-full max-w-sm animate-pop rounded-2xl border border-amber-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur">
           <p className="text-[11px] font-bold uppercase tracking-widest text-amber-400">Achievements are here</p>
@@ -275,7 +278,7 @@ function Toasts({
                   <button
                     disabled={busy !== null || worn}
                     onClick={() => void wear(a.id, equipPatch(a.reward!))}
-                    className="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-black disabled:opacity-60"
+                    className="relative z-10 cursor-pointer rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-black disabled:opacity-60"
                   >
                     {worn ? "Equipped ✓" : `Equip ${a.reward.kind === "jersey" ? "jersey" : a.reward.kind === "color" ? "color" : "ring"}`}
                   </button>
@@ -283,11 +286,11 @@ function Toasts({
                 <button
                   disabled={busy !== null || titleWorn}
                   onClick={() => void wear(`${a.id}:title`, { title: a.id })}
-                  className="rounded-lg border border-neutral-700 px-3 py-1.5 text-xs font-semibold text-neutral-200 disabled:opacity-60"
+                  className="relative z-10 cursor-pointer rounded-lg border border-neutral-700 px-3 py-1.5 text-xs font-semibold text-neutral-200 disabled:opacity-60"
                 >
                   {titleWorn ? "Title on ✓" : "Wear as title"}
                 </button>
-                <button onClick={() => onDismiss(a.id)} className="ml-auto text-xs font-semibold text-neutral-500">
+                <button onClick={() => onDismiss(a.id)} className="relative z-10 ml-auto cursor-pointer text-xs font-semibold text-neutral-500">
                   Close
                 </button>
               </div>

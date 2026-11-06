@@ -11,7 +11,7 @@ import { fetchChallenge, type Challenge } from "@/lib/challenges";
 
 export default function ChallengePage({ params }: { params: { id: string } }) {
   const router = useRouter();
-  const { loading: authLoading, user, signInWithGoogle } = useAuth();
+  const { user, signInWithGoogle } = useAuth();
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -154,22 +154,22 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
             <p className="text-sm text-neutral-500">This is your own challenge. Share the link!</p>
             <CopyLinkButton id={params.id} />
           </div>
-        ) : authLoading ? null : user ? (
-          <button
-            onClick={() => router.push(`/draft?beatMyLineup=${params.id}`)}
-            className="w-full max-w-xs rounded-xl bg-amber-500 py-3.5 text-lg font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
-          >
-            Accept Challenge
-          </button>
         ) : (
           <div className="flex flex-col items-center gap-3">
             <button
-              onClick={() => void signInWithGoogle()}
+              onClick={() => router.push(`/draft?beatMyLineup=${params.id}`)}
               className="w-full max-w-xs rounded-xl bg-amber-500 py-3.5 text-lg font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
             >
-              Sign in to accept
+              Accept Challenge
             </button>
-            <p className="text-xs text-neutral-600">Sign in so your result counts</p>
+            {!user && (
+              <p className="text-xs text-neutral-500">
+                <button onClick={() => void signInWithGoogle()} className="text-amber-400 hover:text-amber-300 underline underline-offset-2">
+                  Sign in
+                </button>
+                {" "}to save your result to the leaderboard
+              </p>
+            )}
           </div>
         )}
 
