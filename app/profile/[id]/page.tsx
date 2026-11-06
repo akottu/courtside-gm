@@ -11,7 +11,7 @@ import { fetchUserGames, type GameRecord } from "@/lib/gameRecords";
 import { computeProfileStats } from "@/lib/stats";
 import { supabase } from "@/lib/supabase";
 
-const HISTORY_SIZE = 20;
+const LIST_CAP = 5;
 
 function StatTile({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
@@ -78,6 +78,7 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
   const pvpGames = useMemo(() => (games ?? []).filter((g) => g.mode === "pvp_async" || g.mode === "pvp_live"), [games]);
   const stats = useMemo(() => computeProfileStats(cpuGames), [cpuGames]);
   const [pvpRatings, setPvpRatings] = useState<{ format: string; rating: number; wins: number; losses: number }[]>([]);
+  const [showAllGames, setShowAllGames] = useState(false);
 
   useEffect(() => {
     if (!supabase || !profile) return;
@@ -175,10 +176,15 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
             <section>
               <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">Recent Games</h2>
               <ul className="flex flex-col gap-2">
-                {(games ?? []).slice(0, HISTORY_SIZE).map((game) => (
+                {(games ?? []).slice(0, showAllGames ? undefined : LIST_CAP).map((game) => (
                   <SavedGameCard key={game.id} game={game} />
                 ))}
               </ul>
+              {(games ?? []).length > LIST_CAP && (
+                <button onClick={() => setShowAllGames((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
+                  {showAllGames ? "Show less" : `Show all ${(games ?? []).length}`}
+                </button>
+              )}
             </section>
           </>
         )}

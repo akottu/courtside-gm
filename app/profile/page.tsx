@@ -14,7 +14,7 @@ import { fetchUserGames, type GameRecord } from "@/lib/gameRecords";
 import { computeProfileStats } from "@/lib/stats";
 import { supabase } from "@/lib/supabase";
 
-const HISTORY_SIZE = 20;
+const LIST_CAP = 5;
 
 function StatTile({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
@@ -53,6 +53,9 @@ export default function ProfilePage() {
   const pvpGames = useMemo(() => (games ?? []).filter((g) => g.mode === "pvp_async" || g.mode === "pvp_live"), [games]);
   const stats = useMemo(() => computeProfileStats(cpuGames), [cpuGames]);
   const [pvpRatings, setPvpRatings] = useState<{ format: string; rating: number; wins: number; losses: number }[]>([]);
+  const [showAllCategories, setShowAllCategories] = useState(false);
+  const [showAllH2H, setShowAllH2H] = useState(false);
+  const [showAllGames, setShowAllGames] = useState(false);
 
   useEffect(() => {
     if (!supabase || !user) return;
@@ -180,7 +183,7 @@ export default function ProfilePage() {
                     <span className="ml-2 font-normal normal-case tracking-normal text-neutral-600">vs CPU</span>
                   </h2>
                   <ul className="flex flex-col gap-2">
-                    {stats.byCategory.map((rec) => (
+                    {(showAllCategories ? stats.byCategory : stats.byCategory.slice(0, LIST_CAP)).map((rec) => (
                       <li
                         key={rec.category}
                         className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5"
@@ -198,6 +201,11 @@ export default function ProfilePage() {
                       </li>
                     ))}
                   </ul>
+                  {stats.byCategory.length > LIST_CAP && (
+                    <button onClick={() => setShowAllCategories((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
+                      {showAllCategories ? "Show less" : `Show all ${stats.byCategory.length}`}
+                    </button>
+                  )}
                 </section>
 
                 {(pvpGames.length > 0 || pvpRatings.length > 0) && (
@@ -218,7 +226,7 @@ export default function ProfilePage() {
                       </div>
                     )}
                     <ul className="flex flex-col gap-2">
-                      {headToHead.map((rec) => (
+                      {(showAllH2H ? headToHead : headToHead.slice(0, LIST_CAP)).map((rec) => (
                         <li
                           key={rec.name}
                           className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5"
@@ -230,6 +238,11 @@ export default function ProfilePage() {
                         </li>
                       ))}
                     </ul>
+                    {headToHead.length > LIST_CAP && (
+                      <button onClick={() => setShowAllH2H((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
+                        {showAllH2H ? "Show less" : `Show all ${headToHead.length}`}
+                      </button>
+                    )}
                   </section>
                 )}
 
@@ -241,10 +254,15 @@ export default function ProfilePage() {
                     </span>
                   </h2>
                   <ul className="flex flex-col gap-2">
-                    {(games ?? []).slice(0, HISTORY_SIZE).map((game) => (
+                    {(games ?? []).slice(0, showAllGames ? undefined : LIST_CAP).map((game) => (
                       <SavedGameCard key={game.id} game={game} />
                     ))}
                   </ul>
+                  {(games ?? []).length > LIST_CAP && (
+                    <button onClick={() => setShowAllGames((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
+                      {showAllGames ? "Show less" : `Show all ${(games ?? []).length}`}
+                    </button>
+                  )}
                 </section>
               </>
             )}
