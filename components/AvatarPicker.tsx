@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Avatar from "@/components/Avatar";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
+import Tooltip from "@/components/Tooltip";
 import { ACHIEVEMENTS, achievementById } from "@/lib/achievements";
 import { useAchievements } from "@/lib/AchievementsContext";
 import { useAuth } from "@/lib/AuthContext";
@@ -125,13 +126,12 @@ export default function AvatarPicker() {
           <div className="mt-2 grid max-h-80 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6">
             {jerseys.map((p) => {
               const owned = rewards.jerseys.has(p.id) || current?.id === p.id;
-              return (
+              const btn = (
                 <button
                   key={p.id}
                   className={tile(current?.id === p.id, !owned)}
                   disabled={saving || !owned}
                   onClick={() => void wear({ avatar: jerseyAvatarValue(p) })}
-                  title={owned ? `${p.name} · ${p.teams[0]} #${p.number}` : `Locked: win a series with ${p.name}`}
                 >
                   <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-12 w-12" />
                   <span className="w-full truncate text-center text-[10px] text-neutral-400">
@@ -140,6 +140,7 @@ export default function AvatarPicker() {
                   </span>
                 </button>
               );
+              return owned ? btn : <Tooltip key={p.id} text={`Win a series with ${p.name}`}>{btn}</Tooltip>;
             })}
           </div>
         </>
@@ -153,13 +154,12 @@ export default function AvatarPicker() {
           </button>
           {Object.entries(NAME_COLORS).map(([id, c]) => {
             const owned = rewards.colors.has(id);
-            return (
+            const btn = (
               <button
                 key={id}
                 className={`${tile(style.color === id, !owned)} items-start px-3 py-2`}
                 disabled={saving || !owned}
                 onClick={() => void wear({ color: id })}
-                title={owned ? c.label : `Locked: ${unlockerOf.get(`color:${id}`) ?? ""}`}
               >
                 <span className="max-w-full truncate text-sm font-bold" style={nameStyle(id)}>
                   {displayName}
@@ -170,6 +170,7 @@ export default function AvatarPicker() {
                 </span>
               </button>
             );
+            return owned ? btn : <Tooltip key={id} text={unlockerOf.get(`color:${id}`) ?? `Locked`}>{btn}</Tooltip>;
           })}
         </div>
       )}
@@ -182,13 +183,12 @@ export default function AvatarPicker() {
           </button>
           {Object.entries(RINGS).map(([id, r]) => {
             const owned = rewards.rings.has(id);
-            return (
+            const btn = (
               <button
                 key={id}
                 className={tile(style.ring === id, !owned)}
                 disabled={saving || !owned}
                 onClick={() => void wear({ ring: id })}
-                title={owned ? r.label : `Locked: ${unlockerOf.get(`ring:${id}`) ?? ""}`}
               >
                 <Avatar name={displayName} url={preview({ ring: id })} size={44} />
                 <span className="text-[10px] text-neutral-500">
@@ -197,6 +197,7 @@ export default function AvatarPicker() {
                 </span>
               </button>
             );
+            return owned ? btn : <Tooltip key={id} text={unlockerOf.get(`ring:${id}`) ?? `Locked`}>{btn}</Tooltip>;
           })}
         </div>
       )}
