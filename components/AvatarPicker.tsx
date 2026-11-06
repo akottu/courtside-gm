@@ -22,12 +22,19 @@ export default function AvatarPicker() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Which achievement unlocks each reward, for the locked tiles' hints.
+  // Which achievement unlocks each reward — stores both name and description.
   const unlockerOf = useMemo(() => {
-    const m = new Map<string, string>();
-    for (const a of ACHIEVEMENTS) if (a.reward) m.set(`${a.reward.kind}:${a.reward.kind === "jersey" ? a.reward.playerId : a.reward.id}`, a.description);
+    const m = new Map<string, { name: string; description: string }>();
+    for (const a of ACHIEVEMENTS) if (a.reward) m.set(`${a.reward.kind}:${a.reward.kind === "jersey" ? a.reward.playerId : a.reward.id}`, { name: a.name, description: a.description });
     return m;
   }, []);
+
+  /** Tooltip text for a cosmetic item — different for locked vs unlocked. */
+  function tipFor(key: string, isOwned: boolean): string {
+    const info = unlockerOf.get(key);
+    if (!info) return "";
+    return isOwned ? `✓ ${info.name}` : info.description;
+  }
 
   const jerseys = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -126,21 +133,22 @@ export default function AvatarPicker() {
           <div className="mt-2 grid max-h-80 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6">
             {jerseys.map((p) => {
               const owned = rewards.jerseys.has(p.id) || current?.id === p.id;
-              const btn = (
-                <button
-                  key={p.id}
-                  className={tile(current?.id === p.id, !owned)}
-                  disabled={saving || !owned}
-                  onClick={() => void wear({ avatar: jerseyAvatarValue(p) })}
-                >
-                  <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-12 w-12" />
-                  <span className="w-full truncate text-center text-[10px] text-neutral-400">
-                    {owned ? "" : "🔒 "}
-                    {p.name.split(" ").slice(-1)[0]}
-                  </span>
-                </button>
+              const tip = tipFor(`jersey:${p.id}`, owned) || (owned ? "" : `Win a series with ${p.name}`);
+              return (
+                <Tooltip key={p.id} text={tip}>
+                  <button
+                    className={tile(current?.id === p.id, !owned)}
+                    disabled={saving || !owned}
+                    onClick={() => void wear({ avatar: jerseyAvatarValue(p) })}
+                  >
+                    <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-12 w-12" />
+                    <span className="w-full truncate text-center text-[10px] text-neutral-400">
+                      {owned ? "" : "🔒 "}
+                      {p.name.split(" ").slice(-1)[0]}
+                    </span>
+                  </button>
+                </Tooltip>
               );
-              return owned ? btn : <Tooltip key={p.id} text={`Win a series with ${p.name}`}>{btn}</Tooltip>;
             })}
           </div>
         </>
@@ -154,23 +162,24 @@ export default function AvatarPicker() {
           </button>
           {Object.entries(NAME_COLORS).map(([id, c]) => {
             const owned = rewards.colors.has(id);
-            const btn = (
-              <button
-                key={id}
-                className={`${tile(style.color === id, !owned)} items-start px-3 py-2`}
-                disabled={saving || !owned}
-                onClick={() => void wear({ color: id })}
-              >
-                <span className="max-w-full truncate text-sm font-bold" style={nameStyle(id)}>
-                  {displayName}
-                </span>
-                <span className="text-[10px] text-neutral-500">
-                  {owned ? "" : "🔒 "}
-                  {c.label}
-                </span>
-              </button>
+            const tip = tipFor(`color:${id}`, owned);
+            return (
+              <Tooltip key={id} text={tip}>
+                <button
+                  className={`${tile(style.color === id, !owned)} items-start px-3 py-2`}
+                  disabled={saving || !owned}
+                  onClick={() => void wear({ color: id })}
+                >
+                  <span className="max-w-full truncate text-sm font-bold" style={nameStyle(id)}>
+                    {displayName}
+                  </span>
+                  <span className="text-[10px] text-neutral-500">
+                    {owned ? "" : "🔒 "}
+                    {c.label}
+                  </span>
+                </button>
+              </Tooltip>
             );
-            return owned ? btn : <Tooltip key={id} text={unlockerOf.get(`color:${id}`) ?? `Locked`}>{btn}</Tooltip>;
           })}
         </div>
       )}
@@ -183,21 +192,22 @@ export default function AvatarPicker() {
           </button>
           {Object.entries(RINGS).map(([id, r]) => {
             const owned = rewards.rings.has(id);
-            const btn = (
-              <button
-                key={id}
-                className={tile(style.ring === id, !owned)}
-                disabled={saving || !owned}
-                onClick={() => void wear({ ring: id })}
-              >
-                <Avatar name={displayName} url={preview({ ring: id })} size={44} />
-                <span className="text-[10px] text-neutral-500">
-                  {owned ? "" : "🔒 "}
-                  {r.label}
-                </span>
-              </button>
+            const tip = tipFor(`ring:${id}`, owned);
+            return (
+              <Tooltip key={id} text={tip}>
+                <button
+                  className={tile(style.ring === id, !owned)}
+                  disabled={saving || !owned}
+                  onClick={() => void wear({ ring: id })}
+                >
+                  <Avatar name={displayName} url={preview({ ring: id })} size={44} />
+                  <span className="text-[10px] text-neutral-500">
+                    {owned ? "" : "🔒 "}
+                    {r.label}
+                  </span>
+                </button>
+              </Tooltip>
             );
-            return owned ? btn : <Tooltip key={id} text={unlockerOf.get(`ring:${id}`) ?? `Locked`}>{btn}</Tooltip>;
           })}
         </div>
       )}
