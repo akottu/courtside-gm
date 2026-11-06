@@ -151,15 +151,20 @@ export function useGroup(id: string | null, userId: string | null) {
     if (!supabase || !id || !userId) return;
     const client = supabase;
     void refresh();
-    const channel = client
-      .channel(`group-${id}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "group_matches", filter: `id=eq.${id}` }, () => void refresh())
-      .on("postgres_changes", { event: "*", schema: "public", table: "group_members", filter: `match_id=eq.${id}` }, () => void refresh())
-      .subscribe();
+    let channel: ReturnType<typeof client.channel> | null = null;
+    try {
+      channel = client
+        .channel(`group-${id}-${Date.now()}`)
+        .on("postgres_changes", { event: "*", schema: "public", table: "group_matches", filter: `id=eq.${id}` }, () => void refresh())
+        .on("postgres_changes", { event: "*", schema: "public", table: "group_members", filter: `match_id=eq.${id}` }, () => void refresh())
+        .subscribe();
+    } catch {
+      // Realtime failed — polling still works
+    }
     const poll = setInterval(() => void refresh(), 15_000);
     return () => {
       clearInterval(poll);
-      void client.removeChannel(channel);
+      if (channel) void client.removeChannel(channel);
     };
   }, [id, userId, refresh]);
 

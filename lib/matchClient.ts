@@ -88,16 +88,21 @@ export function useMatch(id: string | null, userId: string | null) {
     if (!supabase || !id || !userId) return;
     const client = supabase;
     void refresh();
-    const channel = client
-      .channel(`match-${id}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "matches", filter: `id=eq.${id}` }, () => {
-        void refresh();
-      })
-      .subscribe();
+    let channel: ReturnType<typeof client.channel> | null = null;
+    try {
+      channel = client
+        .channel(`match-${id}-${Date.now()}`)
+        .on("postgres_changes", { event: "*", schema: "public", table: "matches", filter: `id=eq.${id}` }, () => {
+          void refresh();
+        })
+        .subscribe();
+    } catch {
+      // Realtime subscription failed — polling will still work
+    }
     const poll = setInterval(() => void refresh(), POLL_MS);
     return () => {
       clearInterval(poll);
-      void client.removeChannel(channel);
+      if (channel) void client.removeChannel(channel);
     };
   }, [id, userId, refresh]);
 
