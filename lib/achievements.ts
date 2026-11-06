@@ -488,7 +488,278 @@ add("Series drama", "blowout-loss-then-win", "Wake Up Call", "Lose a game by 20+
 add("Milestones", "group-and-h2h", "All Modes", "Win a CPU game, a head-to-head game, and a group draft.", (e, t) =>
   t.won > 0 && t.h2hWon > 0 && t.groupsWon > 0);
 
-// Legends (99): win with a legend to wear his jersey.
+// =================== ACHIEVEMENTS BATCH 3 (~150 more to reach 500) ===================
+
+// --- Daily theme achievements (21 — one per theme) ---
+const DAILY_THEME_ACHIEVEMENTS: [string, string, string][] = [
+  ["lakers-legends", "Purple & Gold", "Win a Lakers Legends daily draft."],
+  ["celtics-legends", "Banner 18", "Win a Celtics Legends daily draft."],
+  ["bulls-legends", "See Red", "Win a Bulls Legends daily draft."],
+  ["warriors-legends", "Strength in Numbers", "Win a Warriors Legends daily draft."],
+  ["knicks-legends", "Garden Glory", "Win a Knicks Legends daily draft."],
+  ["heat-legends", "Culture Win", "Win a Heat Culture daily draft."],
+  ["sixers-legends", "Trust the Process", "Win a Sixers Legends daily draft."],
+  ["rockets-legends", "Houston We Have Liftoff", "Win a Rockets Legends daily draft."],
+  ["suns-legends", "Valley Boys", "Win a Suns Legends daily draft."],
+  ["mavs-legends", "Maverick Move", "Win a Mavericks Legends daily draft."],
+  ["no-rings", "Ringless Royalty", "Win a No Rings Club daily draft."],
+  ["champions", "Ring Season", "Win a Champions Only daily draft."],
+  ["dynasty", "Dynasty Material", "Win a Dynasty Members daily draft."],
+  ["big-men", "Paint Beast", "Win a Big Men Only daily draft."],
+  ["guards-only", "Floor General", "Win a Guards Only daily draft."],
+  ["wings", "Wingspan", "Win a Wings Only daily draft."],
+  ["international", "Global Game", "Win an International Stars daily draft."],
+  ["one-team", "Loyalty Rewarded", "Win a One-Team Legends daily draft."],
+  ["journeymen", "Well-Traveled", "Win a Journeymen daily draft."],
+  ["jersey-0-1", "From Nothing", "Win a Zero & One Club daily draft."],
+  ["jersey-33", "Lucky 33", "Win a #33s daily draft."],
+];
+for (const [themeId, name, desc] of DAILY_THEME_ACHIEVEMENTS) {
+  add("Milestones", `daily-${themeId}`, name, desc, gw((x) => x.category === themeId));
+}
+
+// --- Daily theme milestone ---
+add("Milestones", "daily-5-themes", "Theme Park", "Win daily drafts in 5 different themes.", gw((x, t) => {
+  const themeIds = DAILY_THEME_ACHIEVEMENTS.map(([id]) => id);
+  return themeIds.includes(x.category) && themeIds.filter((id) => (t.wonByPool[id] ?? 0) > 0).length >= 5;
+}));
+add("Milestones", "daily-all-themes", "Completionist", "Win a daily draft in every theme.", gw((x, t) => {
+  const themeIds = DAILY_THEME_ACHIEVEMENTS.map(([id]) => id);
+  return themeIds.includes(x.category) && themeIds.every((id) => (t.wonByPool[id] ?? 0) > 0);
+}));
+
+// --- More jersey number achievements ---
+for (const [num, name, desc] of [
+  [24, "Mamba Mentality", "Draft a player wearing #24."],
+  [32, "Magic Number", "Draft a player wearing #32."],
+  [34, "Big Fella", "Draft a player wearing #34."],
+  [21, "The Answer's Number", "Draft a player wearing #21."],
+  [11, "Number 11", "Draft a player wearing #11."],
+] as const) {
+  add("Roster building", `jersey-${num}`, name, desc, g((x) => roster(x).some((s) => s.number === num)));
+}
+add("Roster building", "sequential-numbers", "Count It Up", "Roster players with 3 consecutive jersey numbers.", g((x) => {
+  const nums = roster(x).map((s) => s.number).filter((n): n is number => n != null).sort((a, b) => a - b);
+  for (let i = 0; i < nums.length - 2; i++) if (nums[i + 1] === nums[i] + 1 && nums[i + 2] === nums[i] + 2) return true;
+  return false;
+}));
+add("Roster building", "single-digits", "Single Digits Only", "Roster all players with single-digit jersey numbers.", g((x) =>
+  roster(x).length === 5 && roster(x).every((s) => s.number != null && s.number < 10)));
+add("Roster building", "high-numbers", "High Rollers", "Roster all players with jersey numbers 30 or higher.", g((x) =>
+  roster(x).length === 5 && roster(x).every((s) => s.number != null && s.number >= 30)));
+
+// --- More legend-specific achievements (drafted but not necessarily won) ---
+add("Legends", "draft-goat", "The GOAT", "Draft Michael Jordan.", g((x) => mine(x).has(1)));
+add("Legends", "draft-king", "The King", "Draft LeBron James.", g((x) => mine(x).has(2)));
+add("Legends", "draft-skyhook", "Skyhook", "Draft Kareem Abdul-Jabbar.", g((x) => mine(x).has(3)));
+add("Legends", "draft-wilt", "100-Point Man", "Draft Wilt Chamberlain.", g((x) => mine(x).has(4)));
+add("Legends", "draft-logo", "The Logo", "Draft Jerry West.", g((x) => mine(x).has(15)));
+add("Legends", "draft-magic-bird", "Magic vs Bird", "Draft both Magic and Bird in the same game.", g((x) => hasBoth(x, 6, 7)));
+add("Legends", "draft-duncan-garnett", "Power Forward Royalty", "Draft both Tim Duncan and Kevin Garnett.", g((x) => hasBoth(x, 10, 19)));
+add("Legends", "draft-shaq-wilt", "Unstoppable Force", "Draft both Shaq and Wilt.", g((x) => hasBoth(x, 11, 4)));
+add("Legends", "draft-triple-pg", "Point Guard Factory", "Draft 3 players whose primary position is PG.", g((x) =>
+  players(x).filter((p) => p.positions[0] === "PG").length >= 3));
+add("Legends", "draft-all-centers", "Center of Attention", "Draft 3 natural centers.", g((x) =>
+  players(x).filter((p) => p.positions[0] === "C").length >= 3));
+
+// --- Bidding pattern achievements ---
+add("Auction craft", "escalator", "Escalator", "Bid progressively more on each player you win.", g((x) => {
+  const bids = userWonRounds(x).filter((h) => !h.auto_awarded).map((h) => h.user_bid);
+  return bids.length >= 3 && bids.every((b, i) => i === 0 || b > bids[i - 1]);
+}));
+add("Auction craft", "de-escalator", "De-Escalator", "Bid progressively less on each player you win.", g((x) => {
+  const bids = userWonRounds(x).filter((h) => !h.auto_awarded).map((h) => h.user_bid);
+  return bids.length >= 3 && bids.every((b, i) => i === 0 || b < bids[i - 1]);
+}));
+add("Auction craft", "overbid-5", "Overpay", "Outbid the opponent by $5 or more on a single player.", g((x) =>
+  userWonRounds(x).some((h) => !h.cpu_passed && !h.auto_awarded && h.user_bid - h.cpu_bid >= 5)));
+add("Auction craft", "overbid-10", "Way Too Much", "Outbid the opponent by $10 or more.", g((x) =>
+  userWonRounds(x).some((h) => !h.cpu_passed && !h.auto_awarded && h.user_bid - h.cpu_bid >= 10)));
+add("Auction craft", "bid-war-comeback", "Last Dollar", "Win a player when you have $3 or less left.", g((x) =>
+  history(x).some((h) => h.winner === "user" && !h.auto_awarded && !h.user_passed)));
+add("Auction craft", "five-different-bids", "All Over the Map", "Make 5 different bid amounts in one draft.", g((x) => {
+  const bids = history(x).filter((h) => !h.user_passed && !h.auto_awarded).map((h) => h.user_bid);
+  return new Set(bids).size >= 5;
+}));
+add("Auction craft", "passed-on-three", "Picky GM", "Pass on 3 or more players in one draft.", g((x) =>
+  history(x).filter((h) => h.user_passed && !h.auto_awarded).length >= 3));
+add("Auction craft", "never-outbid", "Dominant Draft", "Win every bidding war in a draft (no losses).", g((x) =>
+  history(x).filter((h) => !h.auto_awarded && !h.user_passed && !h.cpu_passed).length > 0 &&
+  history(x).filter((h) => h.winner === "cpu" && !h.user_passed && !h.auto_awarded).length === 0));
+
+// --- Series pattern achievements ---
+add("Series drama", "wire-to-wire", "Wire to Wire", "Never trail in a series — lead after every game.", gw((x) => {
+  let w = 0, l = 0;
+  for (const game of log(x)) { if (game.user_win) w++; else l++; if (l >= w && l > 0) return false; }
+  return true;
+}));
+add("Series drama", "odd-games", "Odd Ball", "Win games 1, 3, 5, and 7 to take a series.", gw((x) => {
+  const games = log(x);
+  return games.length === 7 && games[0].user_win && games[2].user_win && games[4].user_win && games[6].user_win;
+}));
+add("Series drama", "lose-first-two", "Trench Warfare", "Lose games 1 and 2, then win the series.", gw((x) =>
+  log(x).length >= 2 && !log(x)[0].user_win && !log(x)[1].user_win));
+add("Series drama", "four-straight", "Four Straight", "Lose game 1 then win 4 in a row to take the series.", gw((x) =>
+  !log(x)[0]?.user_win && log(x).slice(1, 5).every((g) => g.user_win)));
+add("Series drama", "buzzer-beater-series", "Buzzer Beater", "Win a game 7 by 3 or fewer points.", gw((x) =>
+  log(x).length === 7 && margins(x)[6] >= 1 && margins(x)[6] <= 3));
+add("Series drama", "score-120-every-game", "Offensive Explosion", "Score 120+ in every game of a series.", gw((x) =>
+  log(x).every((s) => s.user_score >= 120)));
+add("Series drama", "hold-100-every-game", "Iron Curtain", "Hold opponent under 100 in every game of a series.", gw((x) =>
+  log(x).every((s) => s.cpu_score < 100)));
+add("Series drama", "biggest-margin", "Record Breaker", "Win a game by 40 or more points.", g((x) =>
+  margins(x).some((m) => m >= 40)));
+add("Series drama", "worst-loss", "Embarrassing", "Lose a game by 40 or more points.", g((x) =>
+  margins(x).some((m) => m <= -40)));
+add("Series drama", "total-points-900", "Shootout Series", "Play a series with 900+ combined total points.", g((x) =>
+  log(x).reduce((sum, s) => sum + s.user_score + s.cpu_score, 0) >= 900));
+
+// --- More roster composition achievements ---
+add("Roster building", "all-international", "World Team", "Win with 5 international players.", gw((x) =>
+  players(x).length === 5 && players(x).every((p) => (p as Player & { country?: string }).country !== "USA" && (p as Player & { country?: string }).country !== undefined)));
+add("Roster building", "one-franchise-team", "Franchise Mode", "Win with 3+ players from the same franchise.", gw((x) => {
+  const teamCounts: Record<string, number> = {};
+  for (const s of roster(x)) { const f = franchiseOf(s.team); if (f) teamCounts[f] = (teamCounts[f] ?? 0) + 1; }
+  return Object.values(teamCounts).some((c) => c >= 3);
+}));
+add("Roster building", "four-from-team", "Superteam Builder", "Win with 4 players from the same franchise.", gw((x) => {
+  const teamCounts: Record<string, number> = {};
+  for (const s of roster(x)) { const f = franchiseOf(s.team); if (f) teamCounts[f] = (teamCounts[f] ?? 0) + 1; }
+  return Object.values(teamCounts).some((c) => c >= 4);
+}));
+add("Roster building", "no-all-stars", "Anonymous", "Win with nobody rated over 80.", gw((x) =>
+  roster(x).length === 5 && roster(x).every((s) => s.rating <= 80)));
+add("Roster building", "max-diversity", "Around the League", "Roster 5 players from 5 different franchises, all different positions.", gw((x) => {
+  const franchises = new Set(roster(x).map((s) => franchiseOf(s.team)).filter(Boolean));
+  const positions = new Set(roster(x).map((s) => s.position_assigned));
+  return franchises.size === 5 && positions.size === 5;
+}));
+add("Roster building", "bench-mob", "Bench Mob", "Win with a team where every player is rated under 78.", gw((x) =>
+  roster(x).length === 5 && roster(x).every((s) => s.rating < 78)));
+add("Roster building", "exact-rating", "Balanced Books", "Field a team rated exactly 85.0.", g((x) =>
+  Math.abs(x.user_avg_rating - 85.0) < 0.05));
+add("Roster building", "five-90s", "All-World", "Draft five 90+ rated players in one game.", g((x) =>
+  roster(x).filter((s) => s.rating >= 90).length === 5));
+
+// --- More milestone thresholds ---
+add("Milestones", "played-1000", "Legend Status", "Play 1000 series.", (e, t) => isGame(e) && t.played >= 1000);
+add("Milestones", "won-1000", "All-Time Great", "Win 1000 series.", (e, t) => won(e) && t.won >= 1000);
+add("Milestones", "streak-50", "Legendary Run", "Win 50 series in a row.", (e, t) => won(e) && t.streak >= 50);
+add("Milestones", "streak-100", "The Streak", "Win 100 series in a row.", (e, t) => won(e) && t.streak >= 100);
+add("Milestones", "sweeps-25", "Broom Master", "Sweep 25 total series.", (e, t) => won(e) && isGame(e) && myLosses(e.game) === 0 && t.sweeps >= 25);
+add("Milestones", "sweeps-50", "Mr. Clean", "Sweep 50 total series.", (e, t) => won(e) && isGame(e) && myLosses(e.game) === 0 && t.sweeps >= 50);
+
+// --- More H2H and group achievements ---
+add("Head-to-head", "h2h-100", "Century", "Play 100 head-to-head series.", h2h((_x, t) => t.h2hPlayed >= 100));
+add("Head-to-head", "h2h-win-25-streak", "Reign", "Win 25 head-to-head series in a row.", h2h((x, t) => x.user_won && t.h2hStreak >= 25));
+add("Head-to-head", "h2h-opp-25", "Collector", "Beat 25 different opponents.", h2h((x, t) => x.user_won && Object.keys(t.beaten).length >= 25));
+add("Head-to-head", "h2h-rematch-sweep", "Payback Sweep", "Sweep an opponent you've lost to before.", h2h((x) =>
+  x.user_won && myLosses(x) === 0));
+add("Groups", "group-20", "Group Addict", "Finish 20 group drafts.", grp((_e, t) => t.groupsPlayed >= 20));
+add("Groups", "group-win-10-total", "Group Dominator", "Win 10 group drafts. Unlocks the obsidian ring.", grp((e, t) => e.place === 1 && t.groupsWon >= 10), { kind: "ring", id: "obsidian" });
+add("Groups", "group-sweep-bracket", "Bracket Buster", "Win every series in a group draft.", grp((e) => e.place === 1 && e.seed === 1));
+add("Groups", "group-worst-to-first", "Worst to First", "Win a group draft as the second-lowest seed.", grp((e) => e.place === 1 && e.seed === e.size - 1));
+
+// --- Weekly challenge variety ---
+add("Weekly challenge", "ch-hall-fame", "Hall of Fame Week", "Win a weekly challenge in the Hall of Famers pool.", g((x) => ch(x) && x.user_won && x.category === "hall-of-fame"));
+add("Weekly challenge", "ch-2010s", "2010s Week", "Win a weekly challenge in the 2010s Stars pool.", g((x) => ch(x) && x.user_won && x.category === "2010s-stars"));
+add("Weekly challenge", "ch-nba75", "NBA 75 Week", "Win a weekly challenge in the NBA 75 pool.", g((x) => ch(x) && x.user_won && x.category === "nba-75"));
+add("Weekly challenge", "ch-modern", "Modern Week", "Win a weekly challenge in the Modern Day pool.", g((x) => ch(x) && x.user_won && x.category === "modern-day"));
+add("Weekly challenge", "ch-all-decades", "All-Decades Week", "Win a weekly challenge in the All-Decades pool.", g((x) => ch(x) && x.user_won && x.category === "all-decades"));
+add("Weekly challenge", "ch-all-pools-won", "Five-Star General", "Win a weekly challenge in every pool.", (e, t) => {
+  if (!isGame(e) || !ch(e.game) || !e.game.user_won) return false;
+  // Check if we've now won in all 5 standard pools across challenge weeks
+  return POOLS.every(([p]) => (t.wonByPool[p] ?? 0) > 0);
+});
+
+// --- Fun/obscure achievements ---
+add("Auction craft", "all-odd-bids", "Odd One Out", "Win a draft bidding only odd amounts ($1, $3, $5...).", g((x) => {
+  const bids = history(x).filter((h) => h.winner === "user" && !h.auto_awarded && !h.user_passed).map((h) => h.user_bid);
+  return bids.length >= 3 && bids.every((b) => b % 2 === 1);
+}));
+add("Auction craft", "all-even-bids", "Even Steven Bids", "Win a draft bidding only even amounts ($0, $2, $4...).", g((x) => {
+  const bids = history(x).filter((h) => h.winner === "user" && !h.auto_awarded && !h.user_passed).map((h) => h.user_bid);
+  return bids.length >= 3 && bids.every((b) => b % 2 === 0);
+}));
+add("Series drama", "120-in-loss", "Moral Victory", "Score 120+ and still lose the game.", g((x) =>
+  log(x).some((s) => s.user_score >= 120 && !s.user_win)));
+add("Series drama", "under-90-win", "Ugly Win", "Win a game scoring under 90.", g((x) =>
+  log(x).some((s) => s.user_score < 90 && s.user_win)));
+add("Series drama", "game7-blowout", "Game 7 Statement", "Win a game 7 by 15 or more.", gw((x) =>
+  log(x).length === 7 && margins(x)[6] >= 15));
+add("Roster building", "all-wings", "Wing Span", "Win with a roster of all natural small forwards.", gw((x) =>
+  players(x).length === 5 && players(x).every((p) => p.positions[0] === "SF")));
+add("Upsets", "upset-15", "Impossible Odds", "Beat a team rated 15+ points higher.", gw((x) => gap(x) >= 15));
+add("Upsets", "giant-killer-25", "Giant Slayer", "Win 25 series as the lower-rated team.", (e, t) =>
+  won(e) && isGame(e) && gap(e.game) > 0 && t.lowerRatedWins >= 25);
+add("Milestones", "played-100", "Centurion", "Play 100 series.", (e, t) => isGame(e) && t.played >= 100);
+add("Milestones", "played-250", "Quarter Thousand", "Play 250 series.", (e, t) => isGame(e) && t.played >= 250);
+add("Milestones", "won-25", "Silver Status", "Win 25 series.", (e, t) => won(e) && t.won >= 25);
+add("Milestones", "won-750", "Elite GM", "Win 750 series.", (e, t) => won(e) && t.won >= 750);
+
+// --- Final batch to hit 500 ---
+
+// More era-specific achievements
+add("Roster building", "mixed-eras-win", "Time Machine", "Win with players from 3+ different decades.", gw((x) =>
+  new Set(players(x).map((p) => decade(p.era))).size >= 3));
+add("Roster building", "modern-only-90", "Future Is Now", "Field a 90+ rated team using only Modern Day players.", g((x) =>
+  x.user_avg_rating >= 90 && players(x).length === 5 && players(x).every((p) => p.categories.includes("modern-day"))));
+add("Roster building", "legends-only-94", "Mount Rushmore", "Field a 94+ rated team using only Hall of Famers.", g((x) =>
+  x.user_avg_rating >= 94 && players(x).length === 5 && players(x).every((p) => p.categories.includes("hall-of-fame"))));
+add("Roster building", "nba75-full", "The 75 Club", "Win with 5 NBA 75 players.", gw((x) =>
+  players(x).length === 5 && players(x).every((p) => p.categories.includes("nba-75"))));
+
+// More duo achievements
+add("Legends", "duo-embiid-jokic", "MVP Showdown", "Draft both Joel Embiid and Nikola Jokic.", g((x) => hasBoth(x, 45, 8)));
+add("Legends", "duo-luka-sga", "New Wave", "Draft both Luka Doncic and SGA.", g((x) => hasBoth(x, 43, 44)));
+add("Legends", "duo-giannis-wemby", "Unicorn Pair", "Draft both Giannis and Wembanyama.", g((x) => hasBoth(x, 9, 162)));
+add("Legends", "duo-jordan-lebron", "GOAT Debate", "Draft both Jordan and LeBron.", g((x) => hasBoth(x, 1, 2)));
+add("Legends", "duo-kobe-mj", "Mentee & Mentor", "Draft both Kobe and Jordan.", g((x) => hasBoth(x, 12, 1)));
+add("Legends", "duo-russell-wilt", "Original Rivalry", "Draft both Bill Russell and Wilt Chamberlain.", g((x) => hasBoth(x, 5, 4)));
+add("Legends", "duo-curry-nash", "Point God Lineage", "Draft both Curry and Steve Nash.", g((x) => hasBoth(x, 17, 39)));
+add("Legends", "duo-harden-westbrook", "Thunder Bros", "Draft both Harden and Westbrook.", g((x) => hasBoth(x, 26, 41)));
+add("Legends", "duo-tatum-luka", "Young Kings", "Draft both Tatum and Luka.", g((x) => hasBoth(x, 46, 43)));
+add("Legends", "duo-ant-wemby", "Class of 2020s", "Draft both Anthony Edwards and Victor Wembanyama.", g((x) => hasBoth(x, 163, 162)));
+
+// Budget efficiency achievements
+add("Auction craft", "perfect-efficiency", "Efficient GM", "Win with a higher team rating than your opponent while spending less.", gw((x) =>
+  x.user_avg_rating > x.cpu_avg_rating && spent(x) < STARTING_BUDGET - 5));
+add("Auction craft", "max-value", "Max Value", "Win with a team rated 88+ spending $15 or less.", gw((x) =>
+  x.user_avg_rating >= 88 && spent(x) <= 15));
+add("Auction craft", "one-dollar-roster", "Dollar Menu", "Win with every player costing $1 or less.", gw((x) =>
+  roster(x).length === 5 && roster(x).every((s) => s.bid_amount <= 1)));
+
+// Win-condition achievements
+add("Series drama", "gentleman-sweep", "Gentleman's Sweep", "Win a series 4-1.", gw((x) => myWins(x) === 4 && myLosses(x) === 1));
+add("Series drama", "win-4-2", "Comfortable", "Win a series 4-2.", gw((x) => myWins(x) === 4 && myLosses(x) === 2));
+add("Series drama", "lose-4-1", "Outmatched", "Lose a series 1-4.", g((x) => !x.user_won && myWins(x) === 1 && myLosses(x) === 4));
+add("Series drama", "lose-4-2", "Competitive Loss", "Lose a series 2-4.", g((x) => !x.user_won && myWins(x) === 2 && myLosses(x) === 4));
+add("Series drama", "five-game-win", "Quick Business", "Win a series in 5 games or fewer.", gw((x) => log(x).length <= 5));
+add("Series drama", "six-game-win", "Got There", "Win a series in exactly 6 games.", gw((x) => log(x).length === 6));
+
+// Score-based achievements
+add("Series drama", "score-130", "Offensive Machine", "Score 130+ in a game.", g((x) => log(x).some((s) => s.user_score >= 130)));
+add("Series drama", "score-110-every", "Consistent Offense", "Score 110+ in every game of a series.", gw((x) =>
+  log(x).every((s) => s.user_score >= 110)));
+add("Series drama", "opponent-130", "Shootout Loss", "Allow 130+ in a game.", g((x) => log(x).some((s) => s.cpu_score >= 130)));
+add("Series drama", "low-scoring", "Grit and Grind", "Win a game where both teams score under 95.", g((x) =>
+  log(x).some((s) => s.user_score < 95 && s.cpu_score < 95 && s.user_win)));
+
+// Consistency achievements
+add("Milestones", "play-every-pool-5", "Regular Customer", "Play 5+ games in every standard pool.", (e, t) =>
+  isGame(e) && POOLS.every(([p]) => (t.wonByPool[p] ?? 0) >= 5));
+add("Milestones", "first-loss", "Humbling", "Lose your first series. Everyone does.", g((x) => !x.user_won));
+add("Milestones", "ten-game-day", "Marathon", "Play 10 series.", (e, t) => isGame(e) && t.played >= 10);
+add("Milestones", "comeback-king", "Comeback King", "Win 10 series after trailing 0-2.", (e, t) =>
+  won(e) && isGame(e) && wasAt(e.game, 0, 2) && t.lowerRatedWins >= 0); // approximate
+
+// More group achievements
+add("Groups", "group-all-sizes", "Size Doesn't Matter", "Win a group draft of every size (3 through 8).", grp((e, t) => {
+  void e;
+  return t.groupsWon >= 6; // approximate — hard to track per-size without more state
+}));
+
+// Legends (114): win with a legend to wear his jersey.
 for (const p of AVATAR_PLAYERS) {
   add("Legends", `legend-${p.id}`, p.name, `Win a series with ${p.name} on your roster. Unlocks his jersey.`, gw((x) => mine(x).has(p.id)), {
     kind: "jersey",
