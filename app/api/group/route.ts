@@ -57,11 +57,12 @@ const MAX_RETRIES = 5;
 const RATING_FORMAT = "group";
 
 type Body =
-  | { op: "create"; category: string; size: number; visibility?: string; format?: string; pace?: string }
+  | { op: "create"; category: string; size: number; visibility?: string; format?: string; pace?: string; hostPlays?: boolean }
   | { op: "quick"; category?: string | null; size: number; format?: string; pace?: string }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
-  | { op: "start"; id: string }
+  | { op: "kick"; id: string; userId: string }
+  | { op: "start"; id: string; deadline?: string }
   | { op: "cancel"; id: string }
   | { op: "list"; id: string; bids: unknown }
   | { op: "force"; id: string }
@@ -81,6 +82,8 @@ interface GroupRow {
   category: CategoryId;
   size: number;
   host_id: string;
+  /** False when the host only runs the draft and doesn't take a seat (sealed lists only). */
+  host_plays: boolean;
   status: "waiting" | "active" | "done" | "cancelled";
   pace: "async" | "live";
   format: MatchFormat;
@@ -135,8 +138,22 @@ async function write(db: SupabaseClient, match: GroupRow, patch: Record<string, 
 const roundClock = (match: Pick<GroupRow, "format">) =>
   new Date(Date.now() + (match.format === "live" ? LIVE_BID_SECONDS * 1000 : ASYNC_MOVE_MS)).toISOString();
 
+/** A host-picked sealed-list deadline: at least 5 minutes out, at most 7 days. */
+const MIN_CUSTOM_DEADLINE_MS = 5 * 60_000;
+const MAX_CUSTOM_DEADLINE_MS = 7 * 24 * 60 * 60_000;
+
+function customDeadline(value: unknown): Date | null {
+  if (value === undefined || value === null || value === "") return null;
+  const at = typeof value === "string" ? new Date(value) : null;
+  if (!at || Number.isNaN(at.getTime())) throw new HttpError(400, "That deadline isn't a valid date.");
+  const ahead = at.getTime() - Date.now();
+  if (ahead < MIN_CUSTOM_DEADLINE_MS) throw new HttpError(400, "Set the deadline at least 5 minutes from now.");
+  if (ahead > MAX_CUSTOM_DEADLINE_MS) throw new HttpError(400, "Set the deadline within the next 7 days.");
+  return at;
+}
+
 /** Starts the draft with whoever has joined, in join order. */
-async function start(db: SupabaseClient, match: GroupRow, members: MemberRow[]): Promise<boolean> {
+async function start(db: SupabaseClient, match: GroupRow, members: MemberRow[], deadline: Date | null = null): Promise<boolean> {
   const seed = await seedOf(db, match.id);
   const rounds = match.format !== "sealed";
   const state = withSeed(seed, () => {
@@ -144,9 +161,11 @@ async function start(db: SupabaseClient, match: GroupRow, members: MemberRow[]):
     return rounds ? startGroupRounds(draft) : draft;
   });
   if (rounds) return write(db, match, { status: "active", state, size: members.length, round_deadline: roundClock(match) });
-  // Sealed: a day to get lists in (minutes, for the old live sealed groups).
+  // Sealed: a day to get lists in (minutes, for the old live sealed groups),
+  // unless the host picked the deadline.
   const ms = match.pace === "live" ? LIVE_LIST_MINUTES * 60_000 : ASYNC_MOVE_MS;
-  return write(db, match, { status: "active", state, size: members.length, list_deadline: new Date(Date.now() + ms).toISOString() });
+  const due = deadline ?? new Date(Date.now() + ms);
+  return write(db, match, { status: "active", state, size: members.length, list_deadline: due.toISOString() });
 }
 
 /** Rates a finished group and records everyone's place. Runs once, by whoever won the final write. */
@@ -281,16 +300,35 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const visibility = body.visibility === "public" ? "public" : "private";
       const format = formatOf(body);
       const pace = format === "live" ? "live" : "async";
+      // A host who only runs the draft: private async sealed lists only, so
+      // nobody is waiting on them for a bid and they never need a roster.
+      const hostPlays = body.hostPlays !== false;
+      if (!hostPlays && (format !== "sealed" || visibility !== "private")) {
+        throw new HttpError(400, "Hosting without playing works for private sealed-list drafts.");
+      }
       for (let attempt = 0; attempt < 4; attempt++) {
         const { data, error } = await db
           .from("group_matches")
-          .insert({ code: makeJoinCode(), category: category.id, size, visibility, pace, format, host_id: userId, host_name: name })
+          .insert({
+            code: makeJoinCode(),
+            category: category.id,
+            size,
+            visibility,
+            pace,
+            format,
+            host_id: userId,
+            host_name: name,
+            // Only sent when it's off, so regular groups work before the host-only migration runs.
+            ...(hostPlays ? {} : { host_plays: false }),
+          })
           .select("id, code")
           .single();
         if (error?.code === "23505") continue;
         if (error || !data) throw new HttpError(500, error?.message ?? "Couldn't create the match.");
         const secret = await db.from("group_secrets").insert({ match_id: data.id, seed: randomUUID() });
-        const member = await db.from("group_members").insert({ match_id: data.id, user_id: userId, name });
+        const member = hostPlays
+          ? await db.from("group_members").insert({ match_id: data.id, user_id: userId, name })
+          : { error: null };
         if (secret.error || member.error) {
           await db.from("group_matches").delete().eq("id", data.id);
           throw new HttpError(500, (secret.error ?? member.error)!.message);
@@ -340,7 +378,8 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       if (members.length >= match.size) throw new HttpError(400, "This match is full.");
       const ins = await db.from("group_members").insert({ match_id: match.id, user_id: userId, name: await displayName(db, userId) });
       if (ins.error && ins.error.code !== "23505") throw new HttpError(500, ins.error.message);
-      // Bump the version so everyone's lobby refreshes, and start once full.
+      // Bump the version so everyone's lobby refreshes, and start once full
+      // (unless the host is only running it: then they start it, on their schedule).
       for (let i = 0; i < MAX_RETRIES; i++) {
         const fresh = await load(db, body.id);
         if (fresh.match.status !== "waiting") break;
@@ -350,7 +389,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
           throw new HttpError(400, "This match just filled up.");
         }
         const ok =
-          fresh.members.length === fresh.match.size
+          fresh.members.length === fresh.match.size && fresh.match.host_plays !== false
             ? await start(db, fresh.match, fresh.members)
             : await write(db, fresh.match, {});
         if (ok) break;
@@ -373,12 +412,28 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       return { ok: true };
     }
 
+    case "kick": {
+      // The host takes someone out of the lobby before the draft starts.
+      const { match, members } = await load(db, body.id);
+      if (match.host_id !== userId) throw new HttpError(403, "Only the host can remove a GM.");
+      if (match.status !== "waiting") throw new HttpError(400, "You can only remove GMs before the draft starts.");
+      if (body.userId === userId) throw new HttpError(400, "You can't remove yourself. Cancel the match instead.");
+      if (!members.some((m) => m.user_id === body.userId)) throw new HttpError(404, "That GM isn't in this lobby.");
+      await db.from("group_members").delete().eq("match_id", match.id).eq("user_id", body.userId);
+      await write(db, match, {});
+      return { ok: true };
+    }
+
     case "start": {
       const { match, members } = await load(db, body.id);
       if (match.host_id !== userId) throw new HttpError(403, "Only the host can start the draft.");
       if (match.status !== "waiting") throw new HttpError(400, "This draft has already started.");
       if (members.length < GROUP_MIN) throw new HttpError(400, `You need at least ${GROUP_MIN} GMs to start.`);
-      if (!(await start(db, match, members))) throw new HttpError(409, "Someone just joined. Try again.");
+      const deadline = customDeadline(body.deadline);
+      if (deadline && (match.format !== "sealed" || match.pace === "live")) {
+        throw new HttpError(400, "A custom deadline works for async sealed-list drafts.");
+      }
+      if (!(await start(db, match, members, deadline))) throw new HttpError(409, "Someone just joined. Try again.");
       return { ok: true };
     }
 
@@ -422,16 +477,19 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     case "force": {
       const { match, members } = await load(db, body.id);
       const me = members.find((m) => m.user_id === userId);
-      if (!me) throw new HttpError(403, "You're not in this match.");
+      // A host who isn't playing can still call time once the clock runs out.
+      const hostOnly = !me && match.host_id === userId && match.host_plays === false;
+      if (!me && !hostOnly) throw new HttpError(403, "You're not in this match.");
       if (match.status !== "active") throw new HttpError(400, "This match isn't in progress.");
       if (match.format !== "sealed") throw new HttpError(400, "This draft is played round by round.");
       if (match.list_deadline) {
         // Once the list clock runs out: anyone in a live group, anyone who
         // has submitted in an async one (so the late GM can still submit
-        // until someone calls it).
+        // until someone calls it), and a host who isn't playing.
         if (Date.now() < new Date(match.list_deadline).getTime()) throw new HttpError(400, "The clock hasn't run out yet.");
-        if (match.pace !== "live" && !me.submitted) throw new HttpError(403, "Submit your own list first.");
+        if (match.pace !== "live" && me && !me.submitted) throw new HttpError(403, "Submit your own list first.");
       } else {
+        if (!me) throw new HttpError(403, "You're not in this match.");
         // Groups started before lists had a clock.
         if (!me.submitted) throw new HttpError(403, "Submit your own list first.");
         if (Date.now() - new Date(match.last_move_at).getTime() < FORFEIT_AFTER_MS) {

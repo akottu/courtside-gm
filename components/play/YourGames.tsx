@@ -35,7 +35,8 @@ function groupItem(g: GroupMatchRow & { myMove: boolean }, userId: string): Item
   const n = g.state?.seats.length ?? g.size;
   const live = g.pace === "live";
   const style = g.format === "sealed" ? (live ? "Live sealed" : "Sealed list") : live ? "Live" : "Round by round";
-  const sub = `${categoryName(g.category)} · ${style} · group of ${n}`;
+  const hosting = g.host_plays === false && g.host_id === userId;
+  const sub = `${categoryName(g.category)} · ${style} · group of ${n}${hosting ? " · you're hosting" : ""}`;
   const base = { key: g.id, href: `/group/${g.id}`, sub, live, at: g.last_move_at };
   if (g.status === "waiting") return { ...base, text: "Lobby filling up", urgent: false, active: true };
   if (g.status === "active") {

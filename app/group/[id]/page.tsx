@@ -59,6 +59,8 @@ function GroupPageInner({ params }: { params: { id: string } }) {
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  // Host's optional sealed-list deadline, as a datetime-local value ("" = a day from start).
+  const [deadline, setDeadline] = useState("");
 
   async function act(body: Parameters<typeof groupAction>[0]) {
     setBusy(true);
@@ -98,10 +100,16 @@ function GroupPageInner({ params }: { params: { id: string } }) {
   const cat = categoryName(match.category);
   const isMember = members.some((m) => m.user_id === user.id);
   const isHost = match.host_id === user.id;
+  const hostOnly = match.host_plays === false;
   const errorLine = actionError && <p className="text-center text-sm text-red-400">{actionError}</p>;
 
   if (match.status === "waiting") {
     const link = typeof window !== "undefined" ? window.location.href : "";
+    const canPickDeadline = isHost && match.format === "sealed" && match.pace !== "live";
+    // A seated host's lobby starts itself when full; a host-only lobby waits for the host.
+    const canStart = isHost && members.length >= 3 && (hostOnly || members.length < match.size);
+    const startDeadline = deadline ? new Date(deadline) : null;
+    const startLabel = members.length === match.size ? "Start the draft" : `Start with ${members.length}`;
     return (
       <Shell>
         <div className="text-center">
@@ -114,13 +122,20 @@ function GroupPageInner({ params }: { params: { id: string } }) {
             {match.format === "sealed"
               ? match.pace === "live"
                 ? `Everyone submits a sealed list, with ${LIVE_LIST_MINUTES} minutes to lock in once it starts, so stay on this page.`
-                : `Everyone submits a sealed list on the whole pool, with a day to get it in.`
+                : hostOnly
+                  ? `Everyone submits a sealed list on the whole pool by the deadline ${match.host_name} sets.`
+                  : `Everyone submits a sealed list on the whole pool, with a day to get it in.`
               : match.format === "live"
                 ? `Players come up one at a time, with a ${LIVE_BID_SECONDS}-second clock on each, so stay on this page.`
                 : `Players come up one at a time, with a day for everyone to bid on each. Come back whenever.`}{" "}
             Then the teams play a seeded playoff bracket.
             {match.visibility === "public" && " This lobby is listed in Online."}
           </p>
+          {hostOnly && (
+            <p className="mt-1 text-xs text-neutral-500">
+              Hosted by {isHost ? "you" : match.host_name}, who isn&rsquo;t playing.
+            </p>
+          )}
         </div>
 
         <ul className="flex flex-col gap-1.5">
@@ -138,6 +153,17 @@ function GroupPageInner({ params }: { params: { id: string } }) {
                   {m?.user_id === user.id && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}
                 </span>
                 {m?.user_id === match.host_id && <span className="text-[11px] text-neutral-500">host</span>}
+                {m && isHost && m.user_id !== user.id && (
+                  <button
+                    className="text-[11px] font-semibold text-neutral-500 underline-offset-2 hover:text-red-400 hover:underline disabled:opacity-50"
+                    disabled={busy}
+                    onClick={() => {
+                      if (window.confirm(`Remove ${m.name} from this draft?`)) void act({ op: "kick", id: match.id, userId: m.user_id });
+                    }}
+                  >
+                    Remove
+                  </button>
+                )}
               </li>
             );
           })}
@@ -150,8 +176,25 @@ function GroupPageInner({ params }: { params: { id: string } }) {
           </p>
         </div>
 
+        {canPickDeadline && (
+          <label className="flex flex-col gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-4">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-500">Lists due</span>
+            <input
+              type="datetime-local"
+              value={deadline}
+              onChange={(e) => setDeadline(e.target.value)}
+              className="rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-sm text-white [color-scheme:dark]"
+            />
+            <span className="text-[11px] text-neutral-500">
+              {startDeadline
+                ? `Lists lock ${startDeadline.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} your time. Anyone without one passes on everyone.`
+                : "Leave it blank for a day from when you start. Set it once you're ready to start."}
+            </span>
+          </label>
+        )}
+
         <div className="flex flex-wrap justify-center gap-3">
-          {!isMember ? (
+          {!isMember && !(isHost && hostOnly) ? (
             <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "join", id: match.id })}>
               {busy ? "Joining…" : "Take a seat"}
             </button>
@@ -168,9 +211,15 @@ function GroupPageInner({ params }: { params: { id: string } }) {
               {copied ? "Copied!" : "Copy invite link"}
             </button>
           )}
-          {isHost && members.length >= 3 && members.length < match.size && (
-            <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "start", id: match.id })}>
-              Start with {members.length}
+          {canStart && (
+            <button
+              className={secondaryBtn}
+              disabled={busy}
+              onClick={() =>
+                void act({ op: "start", id: match.id, ...(startDeadline ? { deadline: startDeadline.toISOString() } : {}) })
+              }
+            >
+              {startLabel}
             </button>
           )}
           {isHost ? (
@@ -185,13 +234,70 @@ function GroupPageInner({ params }: { params: { id: string } }) {
             )
           )}
         </div>
-        <p className="text-center text-xs text-neutral-600">The draft starts automatically when every seat is filled.</p>
+        <p className="text-center text-xs text-neutral-600">
+          {hostOnly
+            ? `${isHost ? "You start" : `${match.host_name} starts`} the draft once everyone's in.`
+            : "The draft starts automatically when every seat is filled."}
+        </p>
         {errorLine}
       </Shell>
     );
   }
 
-  if (!isMember || !match.state) {
+  // A host who isn't playing watches the lists come in and calls time.
+  if (!isMember && isHost && hostOnly && match.state && match.status === "active") {
+    const timeUp = match.list_deadline ? Date.now() >= new Date(match.list_deadline).getTime() : false;
+    const waitingOn = members.filter((m) => !m.submitted);
+    return (
+      <Shell>
+        <div className="text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+            Group draft &middot; {cat} &middot; {match.size} GMs &middot; you&rsquo;re hosting
+          </p>
+          <h1 className="mt-1 text-2xl font-extrabold text-white">
+            {waitingOn.length === 0 ? "Every list is in" : `${members.length - waitingOn.length} of ${members.length} lists in`}
+          </h1>
+        </div>
+        {match.list_deadline && (
+          <div className="-mt-1 flex justify-center">
+            <LiveClock
+              key={match.list_deadline}
+              small
+              label="Lists due in"
+              warnAt={3600}
+              deadline={match.list_deadline}
+              onExpire={() => void refresh()}
+            />
+          </div>
+        )}
+        <div className="flex flex-wrap justify-center gap-1.5">
+          {members.map((m) => (
+            <span
+              key={m.user_id}
+              className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                m.submitted ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" : "border-neutral-800 text-neutral-500"
+              }`}
+            >
+              {m.submitted ? "✓ " : ""}
+              {m.name}
+            </span>
+          ))}
+        </div>
+        <p className="text-center text-xs text-neutral-500">
+          The draft plays out by itself once every list is in. You can&rsquo;t see anyone&rsquo;s bids.
+        </p>
+        {timeUp && waitingOn.length > 0 && (
+          <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "force", id: match.id })}>
+            Time&rsquo;s up &mdash; play it out ({waitingOn.map((m) => m.name).join(", ")} pass on everyone)
+          </button>
+        )}
+        {errorLine}
+        <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
+      </Shell>
+    );
+  }
+
+  if ((!isMember && !(isHost && hostOnly && match.status === "done")) || !match.state) {
     return (
       <Shell>
         <div className="flex flex-col items-center gap-3 py-16 text-center">

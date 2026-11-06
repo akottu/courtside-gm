@@ -56,6 +56,7 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
   const [pace, setPace] = useState<Pace>("async");
   const [listStyle, setListStyle] = useState<"sealed" | "rounds">("rounds");
   const [category, setCategory] = useState<string>(audience === "online" ? "any" : CATEGORIES[0].id);
+  const [hostOnly, setHostOnly] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -78,6 +79,8 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
 
   const format = pace === "live" ? "live" : listStyle;
   const pool = category === "any" ? null : category;
+  // Running a draft without playing in it: private sealed-list groups only.
+  const canHostOnly = audience === "friends" && size === "group" && format === "sealed";
 
   async function run(kind: "create" | "quick") {
     setBusy(true);
@@ -88,7 +91,14 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
       size === "group"
         ? kind === "quick"
           ? await groupAction({ op: "quick", category: pool, size: groupSize, format })
-          : await groupAction({ op: "create", category: chosen, size: groupSize, visibility, format })
+          : await groupAction({
+              op: "create",
+              category: chosen,
+              size: groupSize,
+              visibility,
+              format,
+              ...(canHostOnly && hostOnly ? { hostPlays: false } : {}),
+            })
         : kind === "quick"
           ? await matchAction({ op: "quick", category: pool, format })
           : await matchAction({ op: "create", category: chosen, format, visibility });
@@ -168,6 +178,23 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
           ))}
         </div>
       </div>
+
+      {canHostOnly && (
+        <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-neutral-800 px-3 py-2.5">
+          <input
+            type="checkbox"
+            checked={hostOnly}
+            onChange={(e) => setHostOnly(e.target.checked)}
+            className="mt-0.5 h-4 w-4 accent-amber-500"
+          />
+          <span>
+            <span className="block text-sm font-bold text-neutral-200">I&rsquo;m just hosting</span>
+            <span className="block text-[11px] leading-snug text-neutral-500">
+              Don&rsquo;t take a seat. You can remove GMs from the lobby, start it when you&rsquo;re ready, and set the deadline.
+            </span>
+          </span>
+        </label>
+      )}
 
       {audience === "online" ? (
         <div className="flex flex-col gap-2 sm:flex-row">

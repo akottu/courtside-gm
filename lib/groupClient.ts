@@ -13,6 +13,8 @@ export interface GroupMatchRow {
   size: number;
   host_id: string;
   host_name: string;
+  /** False when the host runs the draft without a seat. Missing before the host-only migration. */
+  host_plays?: boolean;
   status: "waiting" | "active" | "done" | "cancelled";
   visibility: "private" | "public";
   pace: "async" | "live";
@@ -43,11 +45,12 @@ export interface GroupMemberRow {
 }
 
 export type GroupActionBody =
-  | { op: "create"; category: string; size: number; visibility?: "private" | "public"; format: MatchFormat }
+  | { op: "create"; category: string; size: number; visibility?: "private" | "public"; format: MatchFormat; hostPlays?: boolean }
   | { op: "quick"; category?: string | null; size: number; format: MatchFormat }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
-  | { op: "start"; id: string }
+  | { op: "kick"; id: string; userId: string }
+  | { op: "start"; id: string; deadline?: string }
   | { op: "cancel"; id: string }
   | { op: "list"; id: string; bids: GroupLine[] }
   | { op: "force"; id: string }
@@ -166,7 +169,7 @@ export function useGroup(id: string | null, userId: string | null) {
   return { match, members, myList, myBid, loading, error, refresh };
 }
 
-/** The viewer's group matches (via their memberships), newest activity first. */
+/** The viewer's group matches (via their memberships, plus any they host without a seat), newest activity first. */
 export function useMyGroups(userId: string | null) {
   const [groups, setGroups] = useState<(GroupMatchRow & { myMove: boolean })[] | null>(null);
 
@@ -178,7 +181,15 @@ export function useMyGroups(userId: string | null) {
       .eq("user_id", userId)
       .order("joined_at", { ascending: false })
       .limit(30);
-    const ids = (mine ?? []).map((m) => m.match_id as string);
+    const { data: hosting } = await supabase
+      .from("group_matches")
+      .select("id")
+      .eq("host_id", userId)
+      .eq("host_plays", false)
+      .neq("status", "cancelled")
+      .order("last_move_at", { ascending: false })
+      .limit(10);
+    const ids = Array.from(new Set([...(mine ?? []).map((m) => m.match_id as string), ...(hosting ?? []).map((h) => h.id as string)]));
     if (ids.length === 0) {
       setGroups([]);
       return;
