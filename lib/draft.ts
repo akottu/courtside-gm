@@ -48,6 +48,8 @@ export interface AutoAward {
 
 export interface DraftState {
   category: CategoryId;
+  /** The full 10-player pool in presentation order (for challenge links). */
+  pool: Player[];
   queue: Player[];
   currentPlayer: Player | null;
   userBudget: number;
@@ -132,6 +134,7 @@ export function createDraft(category: CategoryId, players: Player[], humans: Sid
   const [currentPlayer = null, ...rest] = queue;
   return {
     category,
+    pool: queue,
     queue: rest,
     currentPlayer,
     userBudget: STARTING_BUDGET,
@@ -156,6 +159,7 @@ export function createDraftFromPool(category: CategoryId, pool: Player[], humans
   const [currentPlayer = null, ...rest] = queue;
   return {
     category,
+    pool: queue,
     queue: rest,
     currentPlayer,
     userBudget: STARTING_BUDGET,

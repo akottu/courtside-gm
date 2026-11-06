@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useGame } from "@/lib/GameContext";
+import { useAuth } from "@/lib/AuthContext";
 import { teamStrength } from "@/lib/simulation";
 import { useSeriesRecap } from "@/lib/useSeriesRecap";
+import { createChallenge, completeChallenge } from "@/lib/challenges";
 import PlayerCard from "@/components/PlayerCard";
 import SeriesResult from "@/components/SeriesResult";
 import DraftHistory from "@/components/DraftHistory";
@@ -14,7 +16,11 @@ import ShareButton, { lineupIds } from "@/components/ShareButton";
 
 export default function ResultsPage() {
   const router = useRouter();
-  const { draft, series, challengeWeek, dailyDate, resetGame } = useGame();
+  const { user, displayName, avatarUrl } = useAuth();
+  const { draft, series, challengeWeek, dailyDate, beatMyLineupId, draftPool, resetGame } = useGame();
+  const [challengeUrl, setChallengeUrl] = useState<string | null>(null);
+  const [challengeCreating, setChallengeCreating] = useState(false);
+  const [challengeSubmitted, setChallengeSubmitted] = useState(false);
 
   useEffect(() => {
     if (!draft || !series) router.replace("/");
@@ -29,8 +35,42 @@ export default function ResultsPage() {
     series,
   });
 
+  // If this was a "Beat my lineup" challenge, submit the result
+  useEffect(() => {
+    if (!beatMyLineupId || !draft || !series || !user || challengeSubmitted) return;
+    setChallengeSubmitted(true);
+    void completeChallenge(
+      beatMyLineupId,
+      user.id,
+      displayName ?? "Challenger",
+      avatarUrl,
+      draft.userRoster,
+      series
+    );
+  }, [beatMyLineupId, draft, series, user, displayName, avatarUrl, challengeSubmitted]);
+
   if (!draft || !series) return null;
   const category = draft.category;
+
+  async function handleCreateChallenge() {
+    if (!user || !draft || !series || !draftPool) return;
+    setChallengeCreating(true);
+    const result = await createChallenge(
+      user.id,
+      displayName ?? "GM",
+      avatarUrl,
+      category,
+      draftPool,
+      draft.userRoster,
+      series
+    );
+    if (result.ok) {
+      const url = `${window.location.origin}/challenge/${result.id}`;
+      setChallengeUrl(url);
+      void navigator.clipboard.writeText(url);
+    }
+    setChallengeCreating(false);
+  }
 
   function handlePlayAgain() {
     // Don't resetGame() here — that nulls draft/series immediately, which
@@ -126,6 +166,32 @@ export default function ResultsPage() {
               }}
               text={`${series.winner === "user" ? "Won" : "Lost"} ${series.userWins}-${series.cpuWins} on Courtside GM. Beat my lineup:`}
             />
+          )}
+          {user && draftPool && !challengeWeek && !beatMyLineupId && (
+            challengeUrl ? (
+              <button
+                onClick={() => { void navigator.clipboard.writeText(challengeUrl); }}
+                className="rounded-xl border border-emerald-500/50 bg-emerald-500/10 px-4 py-2.5 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/20"
+              >
+                Link copied! Tap to copy again
+              </button>
+            ) : (
+              <button
+                onClick={() => void handleCreateChallenge()}
+                disabled={challengeCreating}
+                className="rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/20 disabled:opacity-50"
+              >
+                {challengeCreating ? "Creating…" : "🔗 Challenge a friend"}
+              </button>
+            )
+          )}
+          {beatMyLineupId && (
+            <a
+              href={`/challenge/${beatMyLineupId}`}
+              className="rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/20"
+            >
+              See challenge results →
+            </a>
           )}
         </div>
       </div>

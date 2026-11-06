@@ -14,8 +14,11 @@ import BidInput from "@/components/BidInput";
 import CoinFlipAnimation from "@/components/CoinFlipAnimation";
 import { useAuth } from "@/lib/AuthContext";
 import { currentChallenge } from "@/lib/challenge";
+import { fetchChallenge } from "@/lib/challenges";
 import { dailyTheme } from "@/lib/dailyThemes";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
+import playersData from "@/data/players.json";
+import type { Player } from "@/lib/types";
 
 // How long each free end-of-draft transfer stays on screen. Long enough to
 // read the name off the card, short enough that five of them don't drag.
@@ -34,17 +37,18 @@ function DraftPageInner() {
   const searchParams = useSearchParams();
   const challengeParam = searchParams.get("challenge");
   const dailyParam = searchParams.get("daily");
+  const beatMyLineupParam = searchParams.get("beatMyLineup");
   // A challenge link must be for the week that's open right now, and needs a
   // signed-in player so the run can go on the standings.
   const challenge = challengeParam ? currentChallenge() : null;
   const challengeValid = !challengeParam || challenge?.week === challengeParam;
   const categoryParam = challenge ? challenge.category : searchParams.get("category");
   const { loading: authLoading, user } = useAuth();
-  const { draft, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft, startDailyDraft } = useGame();
+  const { draft, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft, startDailyDraft, startChallengeDraft } = useGame();
   const simulatedRef = useRef(false);
   const initializedRef = useRef(false);
 
-  const validCategory = !dailyParam ? CATEGORIES.find((c) => c.id === categoryParam) : undefined;
+  const validCategory = (!dailyParam && !beatMyLineupParam) ? CATEGORIES.find((c) => c.id === categoryParam) : undefined;
 
   // Reset refs when search params change (e.g. Play Again with &t= bust).
   const paramsKey = searchParams.toString();
@@ -57,6 +61,20 @@ function DraftPageInner() {
   // set by whatever page linked here, since navigation can outrace it.
   useEffect(() => {
     if (initializedRef.current) return;
+
+    // "Beat my lineup" challenge draft
+    if (beatMyLineupParam) {
+      initializedRef.current = true;
+      void fetchChallenge(beatMyLineupParam).then((r) => {
+        if (!r.ok) { router.replace("/"); return; }
+        const allPlayers = playersData as Player[];
+        const playerMap = new Map(allPlayers.map((p) => [p.id, p]));
+        const pool = (r.challenge.pool as number[]).map((id) => playerMap.get(id)).filter(Boolean) as Player[];
+        if (pool.length < 10) { router.replace("/"); return; }
+        startChallengeDraft(beatMyLineupParam, r.challenge.category, pool);
+      });
+      return;
+    }
 
     // Daily themed draft
     if (dailyParam) {
@@ -145,7 +163,8 @@ function DraftPageInner() {
   const dailyInfo = dailyParam ? dailyTheme() : null;
   const isDailyDraft = Boolean(dailyParam && dailyInfo);
 
-  if (!validCategory && !isDailyDraft) return null;
+  const isBeatMyLineup = Boolean(beatMyLineupParam);
+  if (!validCategory && !isDailyDraft && !isBeatMyLineup) return null;
   if (!draft) {
     return (
       <main className="flex min-h-screen items-center justify-center text-neutral-500">
@@ -156,7 +175,9 @@ function DraftPageInner() {
 
   const categoryName = isDailyDraft
     ? `${dailyInfo!.theme.emoji} ${dailyInfo!.theme.name}`
-    : validCategory!.name;
+    : isBeatMyLineup
+      ? "Beat My Lineup"
+      : validCategory!.name;
 
   // Case B (2-3 zero-penalty slots to choose from) offers only those slots
   // and a 5s timer. Case C (no zero-penalty slot at all) offers every open
