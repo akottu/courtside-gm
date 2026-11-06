@@ -9,40 +9,35 @@ interface DraftHistoryProps {
   opponent?: string;
 }
 
-function describe(entry: HistoryEntry, opp: string): string {
+function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boolean; dropped?: number }) {
+  if (dropped !== undefined)
+    return <span className="rounded-full bg-red-900/40 px-2 py-0.5 text-xs text-red-400">dropped ${dropped}</span>;
+  if (passed) return <span className="rounded-full bg-neutral-700/60 px-2 py-0.5 text-xs text-neutral-400">pass</span>;
+  if (amount === 0)
+    return <span className="rounded-full bg-neutral-700/60 px-2 py-0.5 text-xs text-neutral-300">$0</span>;
+  return (
+    <span className="rounded-full bg-amber-900/40 px-2 py-0.5 text-xs font-semibold text-amber-300">${amount}</span>
+  );
+}
+
+function OutcomeBadge({ entry, opp }: { entry: HistoryEntry; opp: string }) {
   if (entry.autoAwarded) {
-    const fullSide = entry.winner === "user" ? `${opp}'s` : "Your";
-    const receiver = entry.winner === "user" ? "You receive" : `${opp} receives`;
-    return `Round ${entry.round}: ${entry.player.name} — ${fullSide} roster is full → ${receiver} them for free`;
+    const receiver = entry.winner === "user" ? "You" : opp;
+    return <span className="text-xs text-neutral-500">Free → {receiver}</span>;
   }
-
-  const userPart =
-    entry.userDropped !== undefined
-      ? `Your $${entry.userDropped} bid dropped (couldn't afford it)`
-      : entry.userPassed
-        ? "You passed"
-        : `You bid $${entry.userBid}`;
-  const cpuPart =
-    entry.cpuDropped !== undefined
-      ? `${opp}'s $${entry.cpuDropped} bid dropped`
-      : entry.cpuPassed
-        ? `${opp} passed`
-        : `${opp} bid $${entry.cpuBid}`;
-
-  let outcome: string;
   if (entry.coinFlip && entry.winner) {
-    outcome = entry.winner === "user" ? "TIE → COIN FLIP → YOU WIN" : `TIE → COIN FLIP → ${opp.toUpperCase()} WINS`;
-  } else if (entry.tie) {
-    outcome = "TIE (back to queue)";
-  } else if (entry.winner === "user") {
-    outcome = "YOU WIN";
-  } else if (entry.winner === "cpu") {
-    outcome = `${opp.toUpperCase()} WINS`;
-  } else {
-    outcome = "—";
+    const won = entry.winner === "user";
+    return (
+      <span className={`text-xs font-semibold ${won ? "text-green-400" : "text-red-400"}`}>
+        🪙 Coin flip → {won ? "You" : opp}
+      </span>
+    );
   }
-
-  return `Round ${entry.round}: ${entry.player.name} — ${userPart}, ${cpuPart} → ${outcome}`;
+  if (entry.tie) return <span className="text-xs text-yellow-500">Tie → re-queue</span>;
+  if (entry.winner === "user") return <span className="text-xs font-semibold text-green-400">✓ You win</span>;
+  if (entry.winner === "cpu")
+    return <span className="text-xs font-semibold text-red-400">✗ {opp} wins</span>;
+  return <span className="text-xs text-neutral-500">—</span>;
 }
 
 export default function DraftHistory({ history, opponent = "CPU" }: DraftHistoryProps) {
@@ -59,13 +54,56 @@ export default function DraftHistory({ history, opponent = "CPU" }: DraftHistory
         <span className="text-neutral-500">{open ? "▲" : "▼"}</span>
       </button>
       {open && (
-        <ul className="flex flex-col gap-1.5 border-t border-neutral-800 px-5 py-4">
-          {history.map((entry, i) => (
-            <li key={i} className="font-mono text-xs leading-relaxed text-neutral-300 sm:text-sm">
-              {describe(entry, opponent)}
-            </li>
-          ))}
-        </ul>
+        <div className="border-t border-neutral-800 px-4 py-3">
+          <div className="flex flex-col gap-2">
+            {history.map((entry, i) => (
+              <div
+                key={i}
+                className={`flex items-center gap-3 rounded-xl px-4 py-2.5 ${
+                  entry.autoAwarded
+                    ? "bg-neutral-800/30"
+                    : entry.winner === "user"
+                      ? "bg-green-950/20 border border-green-900/30"
+                      : entry.winner === "cpu"
+                        ? "bg-red-950/20 border border-red-900/30"
+                        : entry.tie
+                          ? "bg-yellow-950/20 border border-yellow-900/30"
+                          : "bg-neutral-800/30"
+                }`}
+              >
+                {/* Round number */}
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-neutral-700/60 text-xs font-bold text-neutral-300">
+                  {entry.round}
+                </span>
+
+                {/* Player name */}
+                <span className="min-w-0 flex-1 truncate text-sm font-medium text-neutral-100">
+                  {entry.player.name}
+                </span>
+
+                {/* Bids — only show for non-auto-awarded */}
+                {!entry.autoAwarded && (
+                  <div className="flex items-center gap-2">
+                    <BidBadge
+                      amount={entry.userBid}
+                      passed={entry.userPassed}
+                      dropped={entry.userDropped}
+                    />
+                    <span className="text-xs text-neutral-600">vs</span>
+                    <BidBadge
+                      amount={entry.cpuBid}
+                      passed={entry.cpuPassed}
+                      dropped={entry.cpuDropped}
+                    />
+                  </div>
+                )}
+
+                {/* Outcome */}
+                <OutcomeBadge entry={entry} opp={opponent} />
+              </div>
+            ))}
+          </div>
+        </div>
       )}
     </div>
   );
