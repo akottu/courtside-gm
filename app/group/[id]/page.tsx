@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import ChatPanel from "@/components/ChatPanel";
 import LiveClock from "@/components/play/LiveClock";
 import RosterSlot from "@/components/RosterSlot";
 import SealedListForm from "@/components/SealedListForm";
@@ -34,6 +35,25 @@ function Shell({ children, wide = false }: { children: React.ReactNode; wide?: b
 const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
 
 export default function GroupPage({ params }: { params: { id: string } }) {
+  const { user: chatUser, displayName: chatName } = useAuth();
+  const { match: chatMatch } = useGroup(params.id, chatUser?.id ?? null);
+  const showChat = Boolean(chatMatch && chatUser);
+  return (
+    <>
+      <GroupPageInner params={params} />
+      {showChat && (
+        <ChatPanel
+          groupId={params.id}
+          userId={chatUser!.id}
+          displayName={chatName}
+          isPublic={chatMatch!.visibility === "public"}
+        />
+      )}
+    </>
+  );
+}
+
+function GroupPageInner({ params }: { params: { id: string } }) {
   const { enabled, loading: authLoading, user, signInWithGoogle } = useAuth();
   const { match, members, myList, myBid, loading, error, refresh } = useGroup(params.id, user?.id ?? null);
   const [busy, setBusy] = useState(false);
