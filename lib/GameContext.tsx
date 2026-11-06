@@ -7,7 +7,6 @@ import { advanceAfterReveal, awardNextFreePlayer, createDraft, createDraftFromPo
 import { simulateSeries, type SeriesResult } from "./simulation";
 import { setSeed } from "./rng";
 import { challengeSeed } from "./challenge";
-import { dailyThemeSeed } from "./dailyThemes";
 
 interface GameContextValue {
   players: Player[];

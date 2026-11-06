@@ -71,6 +71,7 @@ export default function YourGames({
   const { matches } = useMyMatches(user?.id ?? null);
   const { groups } = useMyGroups(user?.id ?? null);
   const [tab, setTab] = useState<"active" | "completed">("active");
+  const [showAll, setShowAll] = useState(false);
 
   if (!user || matches === null || groups === null) return null;
 
@@ -95,7 +96,7 @@ export default function YourGames({
       </h2>
       <div className="mb-2 flex gap-1">
         <button
-          onClick={() => setTab("active")}
+          onClick={() => { setTab("active"); setShowAll(false); }}
           className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
             tab === "active" ? "bg-amber-500/20 text-amber-300" : "text-neutral-500 hover:text-neutral-300"
           }`}
@@ -103,7 +104,7 @@ export default function YourGames({
           Active{active.length > 0 ? ` (${active.length})` : ""}
         </button>
         <button
-          onClick={() => setTab("completed")}
+          onClick={() => { setTab("completed"); setShowAll(false); }}
           className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
             tab === "completed" ? "bg-amber-500/20 text-amber-300" : "text-neutral-500 hover:text-neutral-300"
           }`}
@@ -117,7 +118,7 @@ export default function YourGames({
         </p>
       ) : (
         <ul className="flex flex-col gap-1.5">
-          {shown.map((i) => (
+          {(showAll ? shown : shown.slice(0, 5)).map((i) => (
             <li key={i.key}>
               <Link
                 href={i.href}
@@ -137,6 +138,14 @@ export default function YourGames({
             </li>
           ))}
         </ul>
+      )}
+      {shown.length > 5 && (
+        <button
+          onClick={() => setShowAll((v) => !v)}
+          className="mt-1.5 w-full text-center text-xs font-semibold text-neutral-500 hover:text-amber-400 transition"
+        >
+          {showAll ? "Show less" : `Show all ${shown.length}`}
+        </button>
       )}
     </section>
   );

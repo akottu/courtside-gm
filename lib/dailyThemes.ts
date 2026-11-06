@@ -39,7 +39,7 @@ export const THEMES: DailyTheme[] = [
   { id: "dynasty", name: "Dynasty Members", emoji: "👑", description: "Three or more rings. The elite of the elite.", filter: (p) => (p.rings ?? 0) >= 3 },
 
   // Position-based
-  { id: "big-men", name: "Big Men Only", emoji: "🏔️", description: "Centers and power forwards — the paint is packed tonight.", filter: (p) => p.positions[0] === "C" || p.positions[0] === "PF" },
+  { id: "big-men", name: "Big Men Only", emoji: "🦍", description: "Centers and power forwards — the paint is packed tonight.", filter: (p) => p.positions[0] === "C" || p.positions[0] === "PF" },
   { id: "guards-only", name: "Guards Only", emoji: "⚡", description: "Point guards and shooting guards — all handles, all shooting.", filter: (p) => p.positions[0] === "PG" || p.positions[0] === "SG" },
   { id: "wings", name: "Wings Only", emoji: "🦅", description: "Small forwards and shooting guards — the versatile two-way players.", filter: (p) => p.positions.includes("SF") },
 

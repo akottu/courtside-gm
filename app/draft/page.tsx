@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CATEGORIES } from "@/lib/categories";
-import { canUserBid, openSlots, pickSlotFromOptions, type DraftState } from "@/lib/draft";
+import { canUserBid, openSlots, type DraftState } from "@/lib/draft";
 import { penaltyForSlot } from "@/lib/positionPenalty";
 import { useGame } from "@/lib/GameContext";
 import Header from "@/components/Header";
@@ -11,17 +11,11 @@ import PlayerCard from "@/components/PlayerCard";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import RosterSlot from "@/components/RosterSlot";
 import BidInput from "@/components/BidInput";
-import CountdownTimer from "@/components/CountdownTimer";
 import CoinFlipAnimation from "@/components/CoinFlipAnimation";
 import { useAuth } from "@/lib/AuthContext";
 import { currentChallenge } from "@/lib/challenge";
 import { dailyTheme } from "@/lib/dailyThemes";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
-
-// Multiple zero-penalty slots to choose from: 5s, per spec. No zero-penalty
-// slot at all: a longer 7s, since the user also has to weigh the penalties.
-const PLACEMENT_SECONDS_OPTIMAL = 5;
-const PLACEMENT_SECONDS_PENALTY = 7;
 
 // How long each free end-of-draft transfer stays on screen. Long enough to
 // read the name off the card, short enough that five of them don't drag.
@@ -215,16 +209,12 @@ function DraftPageInner() {
                 disabledReason="You're out of budget — you'll automatically bid $0 on the rest (still winning any that go uncontested)."
                 onSubmit={submitUserBid}
                 onPass={submitUserPass}
+                timed={false}
               />
             )}
 
             {draft.phase === "placing" && draft.pendingEntry && draft.placementOptions && (
               <div className="flex w-full flex-col items-center gap-3">
-                <CountdownTimer
-                  seconds={isPenaltyMode ? PLACEMENT_SECONDS_PENALTY : PLACEMENT_SECONDS_OPTIMAL}
-                  label="Time to place"
-                  onExpire={() => placePick(pickSlotFromOptions(draft.pendingEntry!.player.positions, draft.placementOptions!))}
-                />
                 <p className="animate-pop rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-center text-sm font-semibold text-amber-300">
                   {isPenaltyMode
                     ? `You won ${draft.pendingEntry.player.name}! No open slot is a natural fit — pick one (penalty shown, press 1-5).`
