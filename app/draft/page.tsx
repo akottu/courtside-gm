@@ -44,7 +44,7 @@ function DraftPageInner() {
   const challengeValid = !challengeParam || challenge?.week === challengeParam;
   const categoryParam = challenge ? challenge.category : searchParams.get("category");
   const { loading: authLoading, user } = useAuth();
-  const { draft, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft, startDailyDraft, startChallengeDraft } = useGame();
+  const { draft, series, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft, startDailyDraft, startChallengeDraft } = useGame();
   const simulatedRef = useRef(false);
   const initializedRef = useRef(false);
 
@@ -148,13 +148,19 @@ function DraftPageInner() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [draft, placePick]);
 
+  // Two-step transition: first simulate, then navigate once series is ready.
   useEffect(() => {
     if (draft?.phase === "done" && !simulatedRef.current) {
       simulatedRef.current = true;
       finishDraftAndSimulate();
+    }
+  }, [draft?.phase, finishDraftAndSimulate]);
+
+  useEffect(() => {
+    if (simulatedRef.current && series) {
       router.push("/results");
     }
-  }, [draft?.phase, finishDraftAndSimulate, router]);
+  }, [series, router]);
 
   // After a bid resolves, keep the result (and the slot prompt) on screen.
   const centerRef = useScrollIntoView<HTMLDivElement>(draft ? `${draft.phase}-${draft.history.length}` : null);
