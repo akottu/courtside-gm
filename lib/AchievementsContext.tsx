@@ -180,7 +180,7 @@ export function rewardLabel(reward: Reward): string {
 export function RewardPreview({ reward, size = 40 }: { reward: Reward; size?: number }) {
   if (reward.kind === "jersey") {
     const p = PLAYERS.get(reward.playerId);
-    return p ? <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="" /> : null;
+    return p ? <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-10 w-10" /> : null;
   }
   if (reward.kind === "ring") {
     return (
@@ -263,7 +263,7 @@ function Toasts({
             className="pointer-events-auto flex w-full max-w-sm animate-pop items-start gap-3 rounded-2xl border border-amber-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur"
           >
             {a.reward ? (
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center [&>div]:h-12 [&>div]:w-12">
+              <span className="pointer-events-none flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden">
                 <RewardPreview reward={a.reward} size={44} />
               </span>
             ) : (
