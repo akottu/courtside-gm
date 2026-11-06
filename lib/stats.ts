@@ -5,7 +5,7 @@ import type { CategoryId } from "./types";
 export interface CategoryRecord {
   /** Highest average team rating drafted in this game type. */
   bestRating: number;
-  category: CategoryId;
+  category: CategoryId | string;
   name: string;
   games: number;
   wins: number;
@@ -16,7 +16,7 @@ export interface CategoryRecord {
 export interface BestTeam {
   gameId: string;
   avgRating: number;
-  category: CategoryId;
+  category: CategoryId | string;
   categoryName: string;
   playedAt: string;
   userWon: boolean;
