@@ -189,6 +189,8 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
     player: state.currentPlayer,
     budget: state.cpuBudget,
     slotsRemaining: openSlots(state.cpuRoster),
+    opponentSlotsRemaining: openSlots(state.userRoster),
+    opponentBudget: state.userBudget,
   });
   const cpuAction: BidAction = cpuDecision.passed ? { passed: true } : { passed: false, amount: cpuDecision.amount };
   return resolveRound(state, action, cpuAction);

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { BracketSeries, GroupResults, GroupState } from "@/lib/groupDraft";
 
 interface VisualBracketProps {
@@ -15,6 +16,7 @@ function roundLabel(totalRounds: number, roundIndex: number): string {
 }
 
 function TeamRow({
+  userId,
   seed,
   name,
   score,
@@ -22,6 +24,7 @@ function TeamRow({
   isBye,
   isMe,
 }: {
+  userId: string;
   seed: number;
   name: string;
   score: number | null;
@@ -38,8 +41,9 @@ function TeamRow({
       <span className="w-5 text-center font-mono text-[10px] font-bold text-neutral-600">
         {seed}
       </span>
-      <span
-        className={`min-w-0 flex-1 truncate text-sm font-semibold ${
+      <Link
+        href={`/profile/${userId}`}
+        className={`min-w-0 flex-1 truncate text-sm font-semibold transition hover:text-amber-300 ${
           isMe
             ? "text-amber-300"
             : !isBye && won
@@ -48,7 +52,7 @@ function TeamRow({
         }`}
       >
         {name}
-      </span>
+      </Link>
       {score !== null && (
         <span
           className={`font-mono text-sm font-bold ${
@@ -91,6 +95,7 @@ function MatchupCard({
       } bg-neutral-900/70`}
     >
       <TeamRow
+        userId={state.seats[series.a].userId}
         seed={seed(series.a)}
         name={name(series.a)}
         score={aScore}
@@ -105,6 +110,7 @@ function MatchupCard({
         </div>
       ) : (
         <TeamRow
+          userId={state.seats[series.b!].userId}
           seed={seed(series.b!)}
           name={name(series.b!)}
           score={bScore}

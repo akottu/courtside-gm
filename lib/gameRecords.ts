@@ -53,7 +53,7 @@ export interface SavedSeriesGame {
 export interface GameRecord {
   id: string;
   user_id: string;
-  category: CategoryId;
+  category: CategoryId | string;
   user_roster: SavedRosterSlot[];
   cpu_roster: SavedRosterSlot[];
   user_avg_rating: number;
@@ -136,7 +136,7 @@ export function formatSeriesResult(series: SeriesResult): string {
 
 export function buildGameRecord(params: {
   userId: string;
-  category: CategoryId;
+  category: CategoryId | string;
   userRoster: Roster;
   cpuRoster: Roster;
   history: HistoryEntry[];

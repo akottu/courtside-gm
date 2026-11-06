@@ -8,13 +8,13 @@ import { buildGameRecord, fetchChallengeStandings, saveGameRecord, type Challeng
 import { supabase } from "@/lib/supabase";
 import type { HistoryEntry } from "@/lib/draft";
 import type { SeriesResult } from "@/lib/simulation";
-import type { CategoryId, Roster } from "@/lib/types";
+import type { Roster } from "@/lib/types";
 import type { RecapSource } from "@/lib/useSeriesRecap";
 import CopyScoreBlock from "@/components/CopyScoreBlock";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 
 interface GameSaveIndicatorProps {
-  category: CategoryId;
+  category: string;
   userRoster: Roster;
   cpuRoster: Roster;
   history: HistoryEntry[];
