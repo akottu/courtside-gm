@@ -51,7 +51,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const startDailyDraft = useCallback((dateLabel: string, themeId: string, pool: Player[]) => {
-    setSeed(dailyThemeSeed(dateLabel));
+    setSeed(null); // random each play — no leaderboard to compare against
     setChallengeWeek(null);
     setDailyDate(dateLabel);
     setCategory(themeId as CategoryId);
