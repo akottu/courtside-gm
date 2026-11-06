@@ -14,7 +14,7 @@ import ShareButton, { lineupIds } from "@/components/ShareButton";
 
 export default function ResultsPage() {
   const router = useRouter();
-  const { draft, series, challengeWeek, resetGame } = useGame();
+  const { draft, series, challengeWeek, dailyDate, resetGame } = useGame();
 
   useEffect(() => {
     if (!draft || !series) router.replace("/");
@@ -34,7 +34,9 @@ export default function ResultsPage() {
 
   function handlePlayAgain() {
     resetGame();
-    router.push(challengeWeek ? `/draft?challenge=${challengeWeek}` : `/draft?category=${category}`);
+    if (challengeWeek) router.push(`/draft?challenge=${challengeWeek}`);
+    else if (dailyDate) router.push(`/draft?daily=${dailyDate}`);
+    else router.push(`/draft?category=${category}`);
   }
 
   function handleHome() {
