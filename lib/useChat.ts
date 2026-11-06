@@ -47,7 +47,7 @@ export function useChat({ matchId, groupId, userId, displayName }: UseChatOption
     if (!supabase || !roomId) return;
     const client = supabase;
 
-    // Fetch existing messages
+    // Fetch existing messages (silently skip if table doesn't exist)
     const col = roomType === "match" ? "match_id" : "group_id";
     void client
       .from("chat_messages")
@@ -55,36 +55,40 @@ export function useChat({ matchId, groupId, userId, displayName }: UseChatOption
       .eq(col, roomId)
       .order("created_at", { ascending: true })
       .limit(200)
-      .then(({ data }) => {
-        if (data) setMessages(data as ChatMessage[]);
+      .then(({ data, error: fetchErr }) => {
+        if (!fetchErr && data) setMessages(data as ChatMessage[]);
       });
 
-    // Subscribe to new messages
-    const channel = client
-      .channel(`chat-${roomId}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "chat_messages",
-          filter: `${col}=eq.${roomId}`,
-        },
-        (payload) => {
-          const msg = payload.new as ChatMessage;
-          setMessages((prev) => {
-            // Deduplicate (optimistic insert may already have it)
-            if (prev.some((m) => m.id === msg.id)) return prev;
-            return [...prev, msg];
-          });
-        }
-      )
-      .subscribe();
-
-    channelRef.current = channel;
+    // Subscribe to new messages. Use a unique channel name to avoid
+    // collisions with other realtime subscriptions on the same entity.
+    let channel: ReturnType<typeof client.channel> | null = null;
+    try {
+      channel = client
+        .channel(`chat-${roomType}-${roomId}-${Date.now()}`)
+        .on(
+          "postgres_changes",
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "chat_messages",
+            filter: `${col}=eq.${roomId}`,
+          },
+          (payload) => {
+            const msg = payload.new as ChatMessage;
+            setMessages((prev) => {
+              if (prev.some((m) => m.id === msg.id)) return prev;
+              return [...prev, msg];
+            });
+          }
+        )
+        .subscribe();
+      channelRef.current = channel;
+    } catch {
+      // chat_messages table may not exist yet — page still works without chat
+    }
 
     return () => {
-      void client.removeChannel(channel);
+      if (channel) void client.removeChannel(channel);
       channelRef.current = null;
     };
   }, [roomId, roomType]);
