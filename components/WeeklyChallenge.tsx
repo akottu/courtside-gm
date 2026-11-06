@@ -127,7 +127,7 @@ export default function WeeklyChallenge() {
           {tab === "this" ? "No entries yet. Be the first on the board." : "Nobody played last week's challenge."}
         </p>
       ) : (
-        <ChallengeStandings rows={rows} meId={user?.id ?? null} />
+        <ChallengeStandings rows={rows} meId={user?.id ?? null} limit={5} />
       )}
     </section>
   );
