@@ -17,7 +17,8 @@ export type CardData =
   | { kind: "duel-final"; winner: string; loser: string; score: string; category: string; lineup: number[] }
   | { kind: "result"; won: boolean; score: string; opponent: string; category: string; lineup: number[] }
   | { kind: "challenge"; rank: number; of: number; score: string; rating: string; category: string; lineup: number[] }
-  | { kind: "group-final"; place: number; size: number; category: string; lineup: number[]; champion?: string; who?: string };
+  | { kind: "group-final"; place: number; size: number; category: string; lineup: number[]; champion?: string; who?: string }
+  | { kind: "beat-my-lineup"; creator: string; won: boolean; score: string; rating: string; category: string; lineup: number[] };
 
 const PLAYERS = playersData as Player[];
 const AMBER = "#f59e0b";
@@ -301,6 +302,18 @@ function Card(d: CardData) {
             <Lineup ids={d.lineup} category={d.category} size={d.place !== 1 && d.champion ? 160 : 190} />
           </div>
           <Cta>Get in the next one</Cta>
+        </Frame>
+      );
+    case "beat-my-lineup":
+      return (
+        <Frame>
+          <Label>{catName(d.category)} · Challenge</Label>
+          <Big size={84}>{`${d.creator} ${d.won ? "won" : "lost"} ${d.score} — beat their lineup?`}</Big>
+          <Sub>Team rating {d.rating} · same player pool for you</Sub>
+          <div style={{ display: "flex", marginTop: 6 }}>
+            <Lineup ids={d.lineup} category={d.category} size={160} />
+          </div>
+          <Cta>Accept challenge</Cta>
         </Frame>
       );
   }
