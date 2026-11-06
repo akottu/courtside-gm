@@ -582,6 +582,7 @@ function FinishedMatch({
             <ShareButton
               params={{
                 k: "result",
+                m: match.id,
                 w: won ? 1 : 0,
                 s: `${view.series.userWins}-${view.series.cpuWins}`,
                 o: opp,

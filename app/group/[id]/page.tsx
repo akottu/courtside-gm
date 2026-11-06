@@ -357,6 +357,7 @@ function GroupResultsView({
           <ShareButton
             params={{
               k: "group",
+              g: match.id,
               r: results.place[me],
               n: state.seats.length,
               c: match.category,
