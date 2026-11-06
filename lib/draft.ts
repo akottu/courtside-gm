@@ -1,4 +1,4 @@
-import { drawDraftPool } from "./categories";
+import { drawDraftPool, drawFromPool } from "./categories";
 import { getCpuBid } from "./cpu";
 import { penaltyForSlot } from "./positionPenalty";
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
@@ -129,6 +129,30 @@ export function canUserBid(state: DraftState): boolean {
 
 export function createDraft(category: CategoryId, players: Player[], humans: Side[] = ["user"]): DraftState {
   const queue = drawDraftPool(category, players);
+  const [currentPlayer = null, ...rest] = queue;
+  return {
+    category,
+    queue: rest,
+    currentPlayer,
+    userBudget: STARTING_BUDGET,
+    cpuBudget: STARTING_BUDGET,
+    userRoster: Array(ROSTER_SIZE).fill(null),
+    cpuRoster: Array(ROSTER_SIZE).fill(null),
+    phase: "bidding",
+    reveal: null,
+    pendingEntry: null,
+    placementOptions: null,
+    tieCounts: {},
+    autoAward: null,
+    history: [],
+    humans,
+    pendingSide: null,
+  };
+}
+
+/** Create a draft from a pre-filtered player pool (e.g. daily themed drafts). */
+export function createDraftFromPool(category: CategoryId, pool: Player[], humans: Side[] = ["user"]): DraftState {
+  const queue = drawFromPool(pool);
   const [currentPlayer = null, ...rest] = queue;
   return {
     category,

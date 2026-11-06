@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DailyThemeCard from "@/components/DailyThemeCard";
 import SiteHeader from "@/components/SiteHeader";
 import WeeklyChallenge from "@/components/WeeklyChallenge";
 import YourGames from "@/components/play/YourGames";
@@ -24,6 +25,8 @@ export default function LandingPage() {
         <YourGames scope="all" hideWhenEmpty />
 
         <WeeklyChallenge />
+
+        <DailyThemeCard />
 
         <section className="grid w-full gap-3">
           {DOORS.map((d) => (

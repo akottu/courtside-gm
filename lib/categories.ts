@@ -84,8 +84,7 @@ function balancedPositionTargets(): Record<string, number> {
   return targets;
 }
 
-export function drawDraftPool(categoryId: CategoryId, players: Player[]): Player[] {
-  const pool = getCategoryPool(categoryId, players);
+function drawBalanced(pool: Player[]): Player[] {
   const byPosition: Record<string, Player[]> = Object.fromEntries(
     POSITIONS.map((p) => [p, shuffle(pool.filter((pl) => pl.positions[0] === p))])
   );
@@ -117,4 +116,14 @@ export function drawDraftPool(categoryId: CategoryId, players: Player[]): Player
   }
 
   return shuffle(result).slice(0, DRAFT_POOL_SIZE);
+}
+
+/** Draw 10 players from a pre-filtered pool, with position balancing. */
+export function drawFromPool(pool: Player[]): Player[] {
+  return drawBalanced(pool);
+}
+
+export function drawDraftPool(categoryId: CategoryId, players: Player[]): Player[] {
+  const pool = getCategoryPool(categoryId, players);
+  return drawBalanced(pool);
 }

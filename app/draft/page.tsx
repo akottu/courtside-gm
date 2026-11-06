@@ -15,6 +15,7 @@ import CountdownTimer from "@/components/CountdownTimer";
 import CoinFlipAnimation from "@/components/CoinFlipAnimation";
 import { useAuth } from "@/lib/AuthContext";
 import { currentChallenge } from "@/lib/challenge";
+import { dailyTheme } from "@/lib/dailyThemes";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
 
 // Multiple zero-penalty slots to choose from: 5s, per spec. No zero-penalty
@@ -38,22 +39,36 @@ function DraftPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const challengeParam = searchParams.get("challenge");
+  const dailyParam = searchParams.get("daily");
   // A challenge link must be for the week that's open right now, and needs a
   // signed-in player so the run can go on the standings.
   const challenge = challengeParam ? currentChallenge() : null;
   const challengeValid = !challengeParam || challenge?.week === challengeParam;
   const categoryParam = challenge ? challenge.category : searchParams.get("category");
   const { loading: authLoading, user } = useAuth();
-  const { draft, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft } = useGame();
+  const { draft, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft, startDailyDraft } = useGame();
   const simulatedRef = useRef(false);
   const initializedRef = useRef(false);
 
-  const validCategory = CATEGORIES.find((c) => c.id === categoryParam);
+  const validCategory = !dailyParam ? CATEGORIES.find((c) => c.id === categoryParam) : undefined;
 
   // Initialize a fresh draft directly from the URL — don't depend on state
   // set by whatever page linked here, since navigation can outrace it.
   useEffect(() => {
     if (initializedRef.current) return;
+
+    // Daily themed draft
+    if (dailyParam) {
+      const daily = dailyTheme();
+      if (daily.dateLabel !== dailyParam || daily.pool.length < 10) {
+        router.replace("/");
+        return;
+      }
+      initializedRef.current = true;
+      startDailyDraft(daily.dateLabel, daily.theme.id, daily.pool);
+      return;
+    }
+
     if (!validCategory || !challengeValid) {
       router.replace("/");
       return;
@@ -67,7 +82,7 @@ function DraftPageInner() {
     }
     initializedRef.current = true;
     startDraft(validCategory.id, challenge?.week ?? null);
-  }, [validCategory, challengeValid, challenge, authLoading, user, router, startDraft]);
+  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft]);
 
   useEffect(() => {
     if (draft?.phase === "revealing") {
