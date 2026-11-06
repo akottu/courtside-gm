@@ -189,12 +189,17 @@ function normalizeAction(action: BidAction, budget: number): { passed: boolean; 
 // The CPU game: the user's action against the CPU bidder.
 export function submitUserAction(state: DraftState, action: BidAction): DraftState {
   if (state.phase !== "bidding" || !state.currentPlayer) return state;
+  // Pool average helps the CPU judge how good this player is relative to what's left
+  const poolAvgRating = state.pool.length > 0
+    ? state.pool.reduce((sum, p) => sum + p.rating, 0) / state.pool.length
+    : undefined;
   const cpuDecision = getCpuBid({
     player: state.currentPlayer,
     budget: state.cpuBudget,
     slotsRemaining: openSlots(state.cpuRoster),
     opponentSlotsRemaining: openSlots(state.userRoster),
     opponentBudget: state.userBudget,
+    poolAvgRating,
   });
   const cpuAction: BidAction = cpuDecision.passed ? { passed: true } : { passed: false, amount: cpuDecision.amount };
   return resolveRound(state, action, cpuAction);

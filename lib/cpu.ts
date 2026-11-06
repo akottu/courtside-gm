@@ -9,95 +9,119 @@ interface CpuBidParams {
   opponentSlotsRemaining?: number;
   /** Opponent's remaining budget — lets the CPU gauge competition level. */
   opponentBudget?: number;
+  /** Average rating of remaining players in the pool (if known). */
+  poolAvgRating?: number;
 }
 
 export interface CpuDecision {
-  // True passing means the CPU doesn't want this player at all, even for
-  // free — distinct from a genuine $0 bid, which still wins if uncontested.
   passed: boolean;
   amount: number;
 }
 
-// A 100-rated player is worth ~1.67x the average per-slot budget — this
-// keeps the CPU's aggressiveness consistent regardless of STARTING_BUDGET.
 const VALUE_MULTIPLIER = (STARTING_BUDGET / ROSTER_SIZE) * 1.667;
 
-export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaining, opponentBudget }: CpuBidParams): CpuDecision {
+export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaining, opponentBudget, poolAvgRating }: CpuBidParams): CpuDecision {
   if (slotsRemaining <= 0) return { passed: true, amount: 0 };
-  // Broke isn't a pass — the CPU still auto-bids $0 and can win for free.
   if (budget <= 0) return { passed: false, amount: 0 };
 
-  // One stream per player: in a challenge, the CPU sizes up each player the
-  // same way for everyone, whatever order the rounds happen to go in.
   const r = () => random(`cpu:${player.id}`);
 
   const picksMade = ROSTER_SIZE - slotsRemaining;
-  const perSlot = budget / slotsRemaining; // "target spend per remaining slot"
+  const perSlot = budget / slotsRemaining;
 
-  // --- Opponent awareness ---
-  // If the opponent has fewer open slots, there are fewer contested picks
-  // remaining, so the CPU can afford to bid lower. If the opponent is broke,
-  // the CPU barely needs to bid at all.
-  const oppSlots = opponentSlotsRemaining ?? slotsRemaining;
-  const oppBudget = opponentBudget ?? budget;
-  // How many future picks are likely to be contested (both sides need a player)?
-  const contestedPicks = Math.min(slotsRemaining, oppSlots);
-  // If opponent is nearly full or broke, discount bids significantly
-  const competitionFactor = oppSlots <= 0 ? 0.15 // opponent full: bid minimum to save budget
-    : oppBudget <= 0 ? 0.25 // opponent broke: don't overbid against $0
-    : Math.min(1, 0.5 + (contestedPicks / ROSTER_SIZE) * 0.5); // scale with competition
+  // --- Minimum bid floors ---
+  // The CPU should NEVER let a good player go for free. These floors
+  // prevent the "$0 on everything" exploit.
+  const minBid = player.rating >= 92 ? 3
+    : player.rating >= 87 ? 2
+    : player.rating >= 80 ? 1
+    : 0;
 
-  // Strategic pass: more likely on lower-rated players, and more likely
-  // still when budget is tight and the CPU would rather save for later picks.
-  let passChance = player.rating < 80 ? 0.2 + r() * 0.1 : 0.05 + r() * 0.05;
-  if (perSlot < 1.5) passChance += 0.15;
-  // Less likely to pass on a great player even if budget is tight
-  if (player.rating >= 90) passChance *= 0.3;
+  // --- Strategic pass ---
+  // Only pass on genuinely bad players, and rarely.
+  // Never pass on anyone rated 80+.
+  let passChance = 0;
+  if (player.rating < 72) {
+    passChance = 0.35 + r() * 0.1;
+  } else if (player.rating < 78) {
+    passChance = 0.12 + r() * 0.08;
+    if (perSlot < 1) passChance += 0.1; // tight budget, more likely to pass on mediocre
+  }
+  // Never pass if we have a minimum bid floor for this player
+  if (minBid > 0) passChance = 0;
+  // Never pass on the last slot — take whoever you can get
+  if (slotsRemaining === 1) passChance = 0;
   if (r() < passChance) return { passed: true, amount: 0 };
 
+  // --- Base bid from player value ---
   const trueValue = (player.rating / 100) * VALUE_MULTIPLIER;
-  const variance = 1 + (r() * 0.9 - 0.35); // roughly 0.65x - 1.55x
+  const variance = 1 + (r() * 0.7 - 0.25); // 0.75x - 1.45x
   let bid = trueValue * variance;
 
-  // Apply competition factor — bid less when opponent isn't competing hard
-  bid *= competitionFactor;
-
-  // Occasionally the CPU gets emotionally invested and overpays for someone
-  // it likes, or gets cold feet and lowballs a player it should know is good.
-  let isOverpayImpulse = false;
-  if (r() < 0.08) { // reduced from 0.12 — less frequent overpays
-    bid *= 1.15 + r() * 0.35; // reduced multiplier range
-    isOverpayImpulse = true;
-  } else if (r() < 0.15) { // slightly more frequent lowballs
-    bid *= 0.4 + r() * 0.3;
+  // --- Pool awareness ---
+  // If this player is above the pool average, bid more aggressively.
+  // If below, bid conservatively.
+  if (poolAvgRating) {
+    const aboveAvg = (player.rating - poolAvgRating) / 10; // e.g., +1.0 for 10 pts above avg
+    bid *= 1 + aboveAvg * 0.15; // ±15% per 10 rating points above/below average
   }
 
-  // Early-draft discipline: the first couple of picks hold back so there's
-  // still real money left to build out the rest of the roster.
-  if (picksMade < 2) {
-    bid *= 0.55 + r() * 0.15; // roughly 0.55x-0.7x
+  // --- Opponent awareness ---
+  // Softer competition discount: the CPU should still bid meaningfully
+  // even when the opponent isn't threatening.
+  const oppSlots = opponentSlotsRemaining ?? slotsRemaining;
+  const oppBudget = opponentBudget ?? budget;
+  if (oppSlots <= 0) {
+    // Opponent full: still bid to "buy" good players, just less
+    bid *= 0.5;
+  } else if (oppBudget <= 0) {
+    // Opponent broke: they can only bid $0, so $1 wins. But don't
+    // always bid $1 — that's predictable and feels robotic.
+    bid *= 0.4 + r() * 0.2; // 40-60% of normal bid
+  } else {
+    // Both active: slight discount if opponent has fewer needs
+    const contestRatio = Math.min(oppSlots, slotsRemaining) / slotsRemaining;
+    bid *= 0.7 + contestRatio * 0.3;
   }
 
-  // Budget pressure: get conservative when there's little cushion per remaining slot.
+  // --- Emotional variance ---
+  // Occasionally overpays (exciting player) or lowballs (cold feet).
+  let isOverpay = false;
+  if (r() < 0.06 && player.rating >= 85) {
+    bid *= 1.2 + r() * 0.3;
+    isOverpay = true;
+  } else if (r() < 0.12 && player.rating < 82) {
+    bid *= 0.5 + r() * 0.25;
+  }
+
+  // --- Early-draft pacing ---
+  // Hold back slightly on the first pick so the CPU doesn't blow its
+  // whole budget on pick 1, but not so much that it loses every opener.
+  if (picksMade === 0) {
+    bid *= 0.7 + r() * 0.15;
+  }
+
+  // --- Budget management ---
   if (perSlot < 2) {
-    bid *= perSlot / 2;
+    bid *= 0.7 + (perSlot / 2) * 0.3;
   }
 
-  // Soft cap: rarely spend more than 2x the target per-slot amount — except
-  // on the rare overpay impulse, which is allowed to blow past it.
-  if (!isOverpayImpulse) {
-    bid = Math.min(bid, perSlot * 2);
+  // Soft cap: don't spend more than 2.5x per-slot average (except overpay)
+  if (!isOverpay) {
+    bid = Math.min(bid, perSlot * 2.5);
   }
 
-  // Hard cap: never spend more than 35% of remaining budget on one player
-  // (reduced from 40%) — unless this is the last slot.
+  // Hard cap: never more than 40% of remaining budget unless last slot
   if (slotsRemaining > 1) {
-    bid = Math.min(bid, budget * 0.35);
+    bid = Math.min(bid, budget * 0.4);
   }
 
-  // Roster need: always keep at least $1 in reserve for every other open slot.
-  const maxAffordable = budget - (slotsRemaining - 1) * 1;
+  // Keep $1 reserve per remaining slot
+  const maxAffordable = budget - (slotsRemaining - 1);
   bid = Math.min(bid, maxAffordable);
+
+  // Apply minimum bid floor — this is the key anti-exploit measure
+  bid = Math.max(bid, Math.min(minBid, budget));
 
   bid = Math.max(0, Math.min(bid, budget));
   return { passed: false, amount: Math.round(bid) };

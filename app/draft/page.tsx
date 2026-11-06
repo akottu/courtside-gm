@@ -38,6 +38,7 @@ function DraftPageInner() {
   const challengeParam = searchParams.get("challenge");
   const dailyParam = searchParams.get("daily");
   const beatMyLineupParam = searchParams.get("beatMyLineup");
+  const starsOnly = searchParams.get("stars") === "1";
   // A challenge link must be for the week that's open right now, and needs a
   // signed-in player so the run can go on the standings.
   const challenge = challengeParam ? currentChallenge() : null;
@@ -100,8 +101,8 @@ function DraftPageInner() {
       }
     }
     initializedRef.current = true;
-    startDraft(validCategory.id, challenge?.week ?? null);
-  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft]);
+    startDraft(validCategory.id, challenge?.week ?? null, starsOnly);
+  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly]);
 
   useEffect(() => {
     if (draft?.phase === "revealing") {

@@ -21,7 +21,7 @@ interface GameContextValue {
   beatMyLineupId: string | null;
   /** The pool of players used in this draft (for challenge link creation). */
   draftPool: Player[] | null;
-  startDraft: (category: CategoryId, challengeWeek?: string | null) => void;
+  startDraft: (category: CategoryId, challengeWeek?: string | null, starsOnly?: boolean) => void;
   startDailyDraft: (dateLabel: string, themeId: string, pool: Player[]) => void;
   startChallengeDraft: (challengeId: string, category: string, pool: Player[]) => void;
   submitUserBid: (amount: number) => void;
@@ -46,14 +46,15 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [beatMyLineupId, setBeatMyLineupId] = useState<string | null>(null);
   const [draftPool, setDraftPool] = useState<Player[] | null>(null);
 
-  const startDraft = useCallback((cat: CategoryId, week: string | null = null) => {
+  const startDraft = useCallback((cat: CategoryId, week: string | null = null, starsOnly = false) => {
     setSeed(week ? challengeSeed(week) : null);
     setChallengeWeek(week);
     setDailyDate(null);
     setBeatMyLineupId(null);
     setCategory(cat);
     setSeries(null);
-    const d = createDraft(cat, PLAYERS);
+    const pool = starsOnly ? PLAYERS.filter((p) => p.rating >= 80) : PLAYERS;
+    const d = createDraft(cat, pool);
     setDraftPool(d.pool);
     setDraft(d);
   }, []);

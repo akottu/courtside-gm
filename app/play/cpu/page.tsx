@@ -1,20 +1,54 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import Leaderboard from "@/components/Leaderboard";
 import PageHeading from "@/components/play/PageHeading";
 import SiteHeader from "@/components/SiteHeader";
 import { CATEGORIES } from "@/lib/categories";
 
+type Difficulty = "all" | "stars";
+
 export default function CpuPage() {
+  const [difficulty, setDifficulty] = useState<Difficulty>("all");
+
   return (
     <>
       <SiteHeader />
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-8 px-5 py-10">
         <PageHeading title="vs CPU" subtitle="Pick a player pool and start bidding. No sign-in needed." />
+
+        <div className="flex w-full items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
+          <div>
+            <p className="text-sm font-semibold text-white">Player pool</p>
+            <p className="text-[11px] text-neutral-500">
+              {difficulty === "stars"
+                ? "Only well-known players rated 80+"
+                : "All players including deep cuts"}
+            </p>
+          </div>
+          <div className="flex gap-1 rounded-lg bg-neutral-800 p-0.5">
+            {([["all", "All"], ["stars", "Stars Only"]] as [Difficulty, string][]).map(([val, label]) => (
+              <button
+                key={val}
+                onClick={() => setDifficulty(val)}
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                  difficulty === val
+                    ? "bg-amber-500 text-black"
+                    : "text-neutral-400 hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="grid w-full gap-3">
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.id}
-              href={`/draft?category=${cat.id}`}
+              href={`/draft?category=${cat.id}${difficulty === "stars" ? "&stars=1" : ""}`}
               className="group flex w-full flex-col items-start rounded-2xl border border-neutral-800 bg-neutral-900/60 px-5 py-4 text-left transition hover:border-amber-500 hover:bg-neutral-900"
             >
               <span className="text-lg font-bold text-white group-hover:text-amber-400">{cat.name}</span>
