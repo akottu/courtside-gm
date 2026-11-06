@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import BidInput from "@/components/BidInput";
+import ChatPanel from "@/components/ChatPanel";
 import CopyScoreBlock from "@/components/CopyScoreBlock";
 import DraftHistory from "@/components/DraftHistory";
 import Header from "@/components/Header";
@@ -59,6 +60,26 @@ function lastResolved(history: HistoryEntry[]): HistoryEntry | null {
 }
 
 export default function MatchPage({ params }: { params: { id: string } }) {
+  const { user, displayName } = useAuth();
+  const { match } = useMatch(params.id, user?.id ?? null);
+  // Chat is fixed-positioned and rendered for all match states once loaded
+  const showChat = Boolean(match && user);
+  return (
+    <>
+      <MatchPageInner params={params} />
+      {showChat && (
+        <ChatPanel
+          matchId={params.id}
+          userId={user!.id}
+          displayName={displayName}
+          isPublic={match!.visibility === "public"}
+        />
+      )}
+    </>
+  );
+}
+
+function MatchPageInner({ params }: { params: { id: string } }) {
   const router = useRouter();
   const { enabled, loading: authLoading, user, signInWithGoogle } = useAuth();
   const { match, myBid, loading, error, refresh } = useMatch(params.id, user?.id ?? null);
