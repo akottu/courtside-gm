@@ -1,4 +1,5 @@
 import { CATEGORIES } from "./categories";
+import { THEMES } from "./dailyThemes";
 import type { GameRecord } from "./gameRecords";
 import type { CategoryId } from "./types";
 
@@ -39,7 +40,13 @@ export interface ProfileStats {
 }
 
 export function categoryName(id: CategoryId | string): string {
-  return CATEGORIES.find((c) => c.id === id)?.name ?? String(id);
+  const cat = CATEGORIES.find((c) => c.id === id);
+  if (cat) return cat.name;
+  // Check daily themes for friendly names
+  const theme = THEMES.find((t) => t.id === id);
+  if (theme) return theme.name;
+  // Fallback: convert kebab-case to Title Case
+  return id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 function pct(wins: number, games: number): number {
