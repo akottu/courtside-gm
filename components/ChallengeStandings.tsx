@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Avatar from "@/components/Avatar";
 import GmLabel from "@/components/GmLabel";
 import type { ChallengeStandingRow } from "@/lib/gameRecords";
@@ -33,10 +34,13 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
       >
         <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
         <Avatar name={row.display_name} url={row.avatar_url} size={26} />
-        <span className="flex min-w-0 flex-1 items-center text-left text-sm font-semibold text-white">
+        <Link
+          href={`/profile/${row.user_id}`}
+          className="flex min-w-0 flex-1 items-center text-left text-sm font-semibold text-white hover:text-amber-300 transition"
+        >
           <GmLabel name={row.display_name} style={row.avatar_url} showTitle />
           {isMe && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}
-        </span>
+        </Link>
         <span className="hidden shrink-0 text-[11px] text-neutral-600 sm:inline">
           best on try {row.tries_to_best}
         </span>

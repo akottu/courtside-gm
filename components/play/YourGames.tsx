@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 import { useMyGroups, type GroupMatchRow } from "@/lib/groupClient";
@@ -69,6 +70,8 @@ export default function YourGames({
   const { user } = useAuth();
   const { matches } = useMyMatches(user?.id ?? null);
   const { groups } = useMyGroups(user?.id ?? null);
+  const [tab, setTab] = useState<"active" | "completed">("active");
+
   if (!user || matches === null || groups === null) return null;
 
   const inScope = (v: string | undefined) => scope === "all" || (scope === "online" ? v === "public" : v !== "public");
@@ -77,10 +80,10 @@ export default function YourGames({
     ...groups.filter((g) => inScope(g.visibility)).map((g) => groupItem(g, user.id)),
   ];
   const active = items.filter((i) => i.active).sort((a, b) => Number(b.urgent) - Number(a.urgent) || b.at.localeCompare(a.at));
-  const recent = items.filter((i) => !i.active).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 3);
-  const list = [...active, ...recent];
-  if (list.length === 0 && hideWhenEmpty) return null;
+  const completed = items.filter((i) => !i.active).sort((a, b) => b.at.localeCompare(a.at));
+  if (active.length === 0 && completed.length === 0 && hideWhenEmpty) return null;
   const due = active.filter((i) => i.urgent).length;
+  const shown = tab === "active" ? active : completed;
 
   return (
     <section className="w-full text-left">
@@ -90,13 +93,31 @@ export default function YourGames({
           <span className="ml-2 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-black">{due} your move</span>
         )}
       </h2>
-      {list.length === 0 ? (
+      <div className="mb-2 flex gap-1">
+        <button
+          onClick={() => setTab("active")}
+          className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
+            tab === "active" ? "bg-amber-500/20 text-amber-300" : "text-neutral-500 hover:text-neutral-300"
+          }`}
+        >
+          Active{active.length > 0 ? ` (${active.length})` : ""}
+        </button>
+        <button
+          onClick={() => setTab("completed")}
+          className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
+            tab === "completed" ? "bg-amber-500/20 text-amber-300" : "text-neutral-500 hover:text-neutral-300"
+          }`}
+        >
+          Completed{completed.length > 0 ? ` (${completed.length})` : ""}
+        </button>
+      </div>
+      {shown.length === 0 ? (
         <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-4 text-center text-xs text-neutral-500">
-          No games yet.
+          {tab === "active" ? "No active games." : "No completed games yet."}
         </p>
       ) : (
         <ul className="flex flex-col gap-1.5">
-          {list.map((i) => (
+          {shown.map((i) => (
             <li key={i.key}>
               <Link
                 href={i.href}

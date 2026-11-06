@@ -368,10 +368,10 @@ function GroupResultsView({
                 className={`flex items-center gap-3 rounded-xl border px-4 py-2.5 ${s.seat === me ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"}`}
               >
                 <span className="w-9 font-mono text-xs font-bold text-neutral-500">{ordinal(s.place)}</span>
-                <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
+                <Link href={`/profile/${s.userId}`} className="min-w-0 flex-1 truncate text-sm font-semibold text-white hover:text-amber-300 transition">
                   {s.name}
                   <span className="ml-2 text-[11px] font-normal text-neutral-500">#{results.seeds.indexOf(s.seat) + 1} seed</span>
-                </span>
+                </Link>
                 <span className="font-mono text-xs text-neutral-400">team {s.rating.toFixed(1)}</span>
                 {change !== null && (
                   <span className={`w-10 text-right font-mono text-xs font-bold ${change >= 0 ? "text-emerald-400" : "text-red-400"}`}>
