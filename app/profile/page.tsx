@@ -6,6 +6,7 @@ import Avatar from "@/components/Avatar";
 import AchievementsPanel from "@/components/AchievementsPanel";
 import AvatarPicker from "@/components/AvatarPicker";
 import GmLabel from "@/components/GmLabel";
+import NotificationPrefs from "@/components/NotificationPrefs";
 import SavedGameCard from "@/components/SavedGameCard";
 import SiteHeader from "@/components/SiteHeader";
 import GmName from "@/components/play/GmName";
@@ -130,6 +131,8 @@ export default function ProfilePage() {
               <GmName prompt="Your GM name is" />
               <AvatarPicker />
             </div>
+
+            <NotificationPrefs />
 
             <AchievementsPanel />
 
