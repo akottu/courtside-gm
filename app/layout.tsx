@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { AchievementsProvider } from "@/lib/AchievementsContext";
 import { AuthProvider } from "@/lib/AuthContext";
@@ -55,6 +56,7 @@ export default function RootLayout({
             <GameProvider>{children}</GameProvider>
           </AchievementsProvider>
         </AuthProvider>
+        <Analytics />
       </body>
     </html>
   );
