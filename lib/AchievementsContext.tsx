@@ -143,8 +143,6 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
       <Toasts
         toasts={toasts}
         summary={summary}
-        style={style}
-        onEquip={equip}
         onDismiss={(id) => setToasts((t) => t.filter((a) => a.id !== id))}
         onDismissAll={() => {
           setToasts([]);
@@ -199,23 +197,15 @@ export function RewardPreview({ reward, size = 40 }: { reward: Reward; size?: nu
 function Toasts({
   toasts,
   summary,
-  style,
-  onEquip,
   onDismiss,
   onDismissAll,
 }: {
   toasts: AchievementInfo[];
   summary: number | null;
-  style: ProfileStyle;
-  onEquip: (patch: Partial<ProfileStyle>) => Promise<string | null>;
   onDismiss: (id: string) => void;
   onDismissAll: () => void;
 }) {
-  const [busy, setBusy] = useState<string | null>(null);
-  const [done, setDone] = useState<Set<string>>(new Set());
-
   // Auto-dismiss the first toast after 10s so they don't pile up forever.
-  // Use the toast ID as the key so the timer doesn't restart on unrelated re-renders.
   const firstToastId = toasts[0]?.id;
   useEffect(() => {
     if (!firstToastId) return;
@@ -225,16 +215,8 @@ function Toasts({
   }, [firstToastId]);
 
   if (!toasts.length && summary === null) return null;
-  // Show only 1 toast at a time to avoid covering the whole screen.
   const shown = toasts.slice(0, 1);
   const more = toasts.length - shown.length;
-
-  async function wear(id: string, patch: Partial<ProfileStyle>) {
-    setBusy(id);
-    const err = await onEquip(patch);
-    setBusy(null);
-    if (!err) setDone((d) => new Set(d).add(id));
-  }
 
   return (
     <div className="fixed inset-x-0 bottom-4 z-[9999] flex flex-col items-center gap-2 px-4" style={{ pointerEvents: "none" }}>
@@ -254,50 +236,27 @@ function Toasts({
           </div>
         </div>
       )}
-      {shown.map((a) => {
-        const worn = done.has(a.id);
-        const titleWorn = style.title === a.id || done.has(`${a.id}:title`);
-        return (
-          <div
-            key={a.id}
-            className="pointer-events-auto flex w-full max-w-sm animate-pop items-start gap-3 rounded-2xl border border-amber-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur"
-          >
-            {a.reward ? (
-              <span className="pointer-events-none flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden">
-                <RewardPreview reward={a.reward} size={44} />
-              </span>
-            ) : (
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-2xl">🏆</span>
-            )}
-            <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-amber-400">Unlocked</p>
-              <p className="text-sm font-bold text-white">{a.name}</p>
-              <p className="text-xs text-neutral-400">{a.description}</p>
-              <div className="mt-2 flex flex-wrap items-center gap-2">
-                {a.reward && (
-                  <button
-                    disabled={busy !== null || worn}
-                    onClick={() => void wear(a.id, equipPatch(a.reward!))}
-                    className="relative z-10 cursor-pointer rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-black disabled:opacity-60"
-                  >
-                    {worn ? "Equipped ✓" : `Equip ${a.reward.kind === "jersey" ? "jersey" : a.reward.kind === "color" ? "color" : "ring"}`}
-                  </button>
-                )}
-                <button
-                  disabled={busy !== null || titleWorn}
-                  onClick={() => void wear(`${a.id}:title`, { title: a.id })}
-                  className="relative z-10 cursor-pointer rounded-lg border border-neutral-700 px-3 py-1.5 text-xs font-semibold text-neutral-200 disabled:opacity-60"
-                >
-                  {titleWorn ? "Title on ✓" : "Wear as title"}
-                </button>
-                <button onClick={() => onDismiss(a.id)} className="relative z-10 ml-auto cursor-pointer text-xs font-semibold text-neutral-500">
-                  Close
-                </button>
-              </div>
-            </div>
+      {shown.map((a) => (
+        <Link
+          key={a.id}
+          href="/profile#achievements"
+          onClick={() => onDismiss(a.id)}
+          className="pointer-events-auto flex w-full max-w-sm animate-pop items-center gap-3 rounded-2xl border border-amber-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur transition hover:border-amber-500"
+        >
+          {a.reward ? (
+            <span className="pointer-events-none flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden">
+              <RewardPreview reward={a.reward} size={36} />
+            </span>
+          ) : (
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-xl">🏆</span>
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-amber-400">Unlocked</p>
+            <p className="text-sm font-bold text-white">{a.name}</p>
           </div>
-        );
-      })}
+          <span className="shrink-0 text-xs text-neutral-500">Tap to equip →</span>
+        </Link>
+      ))}
       {more > 0 && (
         <Link
           href="/profile#achievements"
