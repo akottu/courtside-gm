@@ -10,6 +10,8 @@ export interface Player {
   // the rest follow in career order.
   teams: string[];
   rating: number;
+  /** Per-pool rating overrides, e.g. { "modern-day": 90 }. Falls back to `rating`. */
+  poolRatings?: Partial<Record<string, number>>;
   accolades: string[];
   categories: string[];
   /** Active players: this season's team and number, worn in the Modern Day pool. */

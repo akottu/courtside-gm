@@ -53,6 +53,10 @@
     "current": {
       "team": "76ers",
       "number": 23
+    },
+    "poolRatings": {
+      "modern-day": 91,
+      "2010s-stars": 99
     }
   },
   {
@@ -386,6 +390,10 @@
     "current": {
       "team": "Rockets",
       "number": 7
+    },
+    "poolRatings": {
+      "modern-day": 91,
+      "2010s-stars": 96
     }
   },
   {
@@ -413,6 +421,10 @@
     "current": {
       "team": "Warriors",
       "number": 30
+    },
+    "poolRatings": {
+      "modern-day": 90,
+      "2010s-stars": 95
     }
   },
   {
@@ -625,6 +637,10 @@
     "current": {
       "team": "Cavaliers",
       "number": 1
+    },
+    "poolRatings": {
+      "modern-day": 85,
+      "2010s-stars": 94
     }
   },
   {
@@ -649,7 +665,11 @@
     "categories": [
       "2010s-stars",
       "nba-75"
-    ]
+    ],
+    "poolRatings": {
+      "modern-day": 74,
+      "2010s-stars": 91
+    }
   },
   {
     "id": 28,
@@ -979,6 +999,10 @@
     "current": {
       "team": "Raptors",
       "number": 2
+    },
+    "poolRatings": {
+      "modern-day": 87,
+      "2010s-stars": 94
     }
   },
   {
@@ -1054,6 +1078,10 @@
     "current": {
       "team": "76ers",
       "number": 21
+    },
+    "poolRatings": {
+      "modern-day": 89,
+      "2010s-stars": 93
     }
   },
   {
@@ -1103,7 +1131,10 @@
     "categories": [
       "2010s-stars",
       "nba-75"
-    ]
+    ],
+    "poolRatings": {
+      "2010s-stars": 93
+    }
   },
   {
     "id": 48,
@@ -1128,7 +1159,11 @@
     "categories": [
       "2010s-stars",
       "nba-75"
-    ]
+    ],
+    "poolRatings": {
+      "modern-day": 75,
+      "2010s-stars": 93
+    }
   },
   {
     "id": 49,
@@ -1155,6 +1190,10 @@
     "current": {
       "team": "Trail Blazers",
       "number": 0
+    },
+    "poolRatings": {
+      "modern-day": 86,
+      "2010s-stars": 91
     }
   },
   {
@@ -1183,6 +1222,10 @@
     "current": {
       "team": "Mavericks",
       "number": 11
+    },
+    "poolRatings": {
+      "modern-day": 86,
+      "2010s-stars": 90
     }
   },
   {
@@ -1331,7 +1374,10 @@
     "categories": [
       "hall-of-fame",
       "2010s-stars"
-    ]
+    ],
+    "poolRatings": {
+      "2010s-stars": 88
+    }
   },
   {
     "id": 58,
@@ -1572,6 +1618,10 @@
     "current": {
       "team": "Celtics",
       "number": 13
+    },
+    "poolRatings": {
+      "modern-day": 82,
+      "2010s-stars": 89
     }
   },
   {
@@ -2371,6 +2421,10 @@
     "current": {
       "team": "Nuggets",
       "number": 10
+    },
+    "poolRatings": {
+      "modern-day": 82,
+      "2010s-stars": 86
     }
   },
   {
@@ -2396,6 +2450,9 @@
     "current": {
       "team": "Kings",
       "number": 8
+    },
+    "poolRatings": {
+      "modern-day": 80
     }
   },
   {
@@ -2565,6 +2622,9 @@
     "current": {
       "team": "Rockets",
       "number": 36
+    },
+    "poolRatings": {
+      "modern-day": 74
     }
   },
   {
@@ -2632,6 +2692,9 @@
     "current": {
       "team": "Magic",
       "number": 9
+    },
+    "poolRatings": {
+      "modern-day": 76
     }
   },
   {
@@ -3179,6 +3242,9 @@
     "current": {
       "team": "Rockets",
       "number": 5
+    },
+    "poolRatings": {
+      "modern-day": 77
     }
   },
   {
@@ -3223,6 +3289,9 @@
     "current": {
       "team": "Grizzlies",
       "number": 5
+    },
+    "poolRatings": {
+      "modern-day": 76
     }
   },
   {
@@ -3248,6 +3317,9 @@
     "current": {
       "team": "Bulls",
       "number": 24
+    },
+    "poolRatings": {
+      "modern-day": 75
     }
   },
   {
@@ -3273,6 +3345,9 @@
     "current": {
       "team": "Hawks",
       "number": 3
+    },
+    "poolRatings": {
+      "modern-day": 77
     }
   },
   {
@@ -3299,6 +3374,9 @@
     "current": {
       "team": "Clippers",
       "number": 11
+    },
+    "poolRatings": {
+      "modern-day": 75
     }
   },
   {
@@ -3324,6 +3402,9 @@
     "current": {
       "team": "Nuggets",
       "number": 17
+    },
+    "poolRatings": {
+      "modern-day": 74
     }
   },
   {
@@ -3369,6 +3450,9 @@
     "current": {
       "team": "Spurs",
       "number": 40
+    },
+    "poolRatings": {
+      "modern-day": 74
     }
   },
   {
@@ -3395,6 +3479,9 @@
     "current": {
       "team": "76ers",
       "number": 1
+    },
+    "poolRatings": {
+      "modern-day": 75
     }
   },
   {
@@ -3457,6 +3544,9 @@
     "current": {
       "team": "Knicks",
       "number": 0
+    },
+    "poolRatings": {
+      "modern-day": 75
     }
   },
   {
@@ -3481,6 +3571,9 @@
     "current": {
       "team": "Nuggets",
       "number": 5
+    },
+    "poolRatings": {
+      "modern-day": 74
     }
   },
   {
@@ -3506,6 +3599,9 @@
     "current": {
       "team": "Hornets",
       "number": 17
+    },
+    "poolRatings": {
+      "modern-day": 74
     }
   },
   {
@@ -3519,7 +3615,7 @@
     "teams": [
       "Spurs"
     ],
-    "rating": 86,
+    "rating": 90,
     "accolades": [
       "Rookie of the Year",
       "Unicorn Talent"
@@ -3530,6 +3626,9 @@
     "current": {
       "team": "Spurs",
       "number": 1
+    },
+    "poolRatings": {
+      "modern-day": 93
     }
   },
   {
@@ -3554,6 +3653,9 @@
     "current": {
       "team": "Timberwolves",
       "number": 5
+    },
+    "poolRatings": {
+      "modern-day": 92
     }
   },
   {
@@ -3578,6 +3680,9 @@
     "current": {
       "team": "Trail Blazers",
       "number": 1
+    },
+    "poolRatings": {
+      "modern-day": 88
     }
   },
   {
@@ -3674,6 +3779,9 @@
     "current": {
       "team": "Magic",
       "number": 5
+    },
+    "poolRatings": {
+      "modern-day": 86
     }
   },
   {
@@ -3722,6 +3830,9 @@
     "current": {
       "team": "Wizards",
       "number": 3
+    },
+    "poolRatings": {
+      "modern-day": 87
     }
   },
   {
@@ -3746,6 +3857,9 @@
     "current": {
       "team": "Timberwolves",
       "number": 1
+    },
+    "poolRatings": {
+      "modern-day": 83
     }
   },
   {
@@ -3824,6 +3938,10 @@
     "current": {
       "team": "Warriors",
       "number": 10
+    },
+    "poolRatings": {
+      "modern-day": 85,
+      "2010s-stars": 90
     }
   },
   {
@@ -3849,6 +3967,9 @@
     "current": {
       "team": "Timberwolves",
       "number": 27
+    },
+    "poolRatings": {
+      "modern-day": 84
     }
   },
   {
@@ -3874,6 +3995,9 @@
     "current": {
       "team": "Spurs",
       "number": 4
+    },
+    "poolRatings": {
+      "modern-day": 88
     }
   },
   {
@@ -3899,6 +4023,9 @@
     "current": {
       "team": "Knicks",
       "number": 11
+    },
+    "poolRatings": {
+      "modern-day": 89
     }
   },
   {
@@ -3923,6 +4050,9 @@
     "current": {
       "team": "Thunder",
       "number": 7
+    },
+    "poolRatings": {
+      "modern-day": 85
     }
   },
   {
@@ -3946,6 +4076,9 @@
     "current": {
       "team": "Magic",
       "number": 22
+    },
+    "poolRatings": {
+      "modern-day": 85
     }
   },
   {
@@ -3969,6 +4102,9 @@
     "current": {
       "team": "Cavaliers",
       "number": 4
+    },
+    "poolRatings": {
+      "modern-day": 86
     }
   },
   {
@@ -4024,6 +4160,10 @@
     "current": {
       "team": "Cavaliers",
       "number": 45
+    },
+    "poolRatings": {
+      "modern-day": 89,
+      "2010s-stars": 88
     }
   },
   {
@@ -4096,7 +4236,10 @@
     "categories": [
       "hall-of-fame",
       "2010s-stars"
-    ]
+    ],
+    "poolRatings": {
+      "2010s-stars": 88
+    }
   },
   {
     "id": 186,
@@ -4428,6 +4571,9 @@
     "current": {
       "team": "Pacers",
       "number": 22
+    },
+    "poolRatings": {
+      "modern-day": 73
     }
   },
   {
@@ -5407,7 +5553,10 @@
       "hall-of-fame",
       "nba-75",
       "2010s-stars"
-    ]
+    ],
+    "poolRatings": {
+      "2010s-stars": 89
+    }
   },
   {
     "id": 254,

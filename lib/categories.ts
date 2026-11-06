@@ -36,11 +36,18 @@ const MAX_PER_POSITION = 3;
 /**
  * A player as they appear in a given pool. Modern Day is "today's players,"
  * so they wear this season's jersey; every other pool shows their iconic one.
+ * Per-pool rating overrides (poolRatings) are applied for any category.
  */
 export function asInPool(player: Player, categoryId: CategoryId | string): Player {
-  if (categoryId !== "modern-day" || !player.current) return player;
-  const { team, number } = player.current;
-  return { ...player, number, teams: [team, ...player.teams.filter((t) => t !== team)] };
+  const poolRating = player.poolRatings?.[categoryId];
+  const ratingOverride = poolRating !== undefined ? { rating: poolRating } : {};
+
+  if (categoryId === "modern-day" && player.current) {
+    const { team, number } = player.current;
+    return { ...player, ...ratingOverride, number, teams: [team, ...player.teams.filter((t) => t !== team)] };
+  }
+  if (poolRating !== undefined) return { ...player, ...ratingOverride };
+  return player;
 }
 
 export function getCategoryPool(categoryId: CategoryId, players: Player[]): Player[] {
