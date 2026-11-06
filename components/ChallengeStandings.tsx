@@ -36,7 +36,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
         <Avatar name={row.display_name} url={row.avatar_url} size={26} />
         <Link
           href={`/profile/${row.user_id}`}
-          className="flex min-w-0 flex-1 items-center text-left text-sm font-semibold text-white hover:text-amber-300 transition"
+          className="flex min-w-0 flex-1 cursor-pointer items-center text-left text-sm font-semibold text-white underline-offset-2 transition hover:text-amber-300 hover:underline"
         >
           <GmLabel name={row.display_name} style={row.avatar_url} showTitle />
           {isMe && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}

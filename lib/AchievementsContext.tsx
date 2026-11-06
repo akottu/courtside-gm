@@ -213,8 +213,17 @@ function Toasts({
 }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [done, setDone] = useState<Set<string>>(new Set());
+
+  // Auto-dismiss the first toast after 8s so they don't pile up forever.
+  useEffect(() => {
+    if (!toasts.length) return;
+    const t = setTimeout(() => onDismiss(toasts[0].id), 8000);
+    return () => clearTimeout(t);
+  }, [toasts, onDismiss]);
+
   if (!toasts.length && summary === null) return null;
-  const shown = toasts.slice(0, 3);
+  // Show only 1 toast at a time to avoid covering the whole screen.
+  const shown = toasts.slice(0, 1);
   const more = toasts.length - shown.length;
 
   async function wear(id: string, patch: Partial<ProfileStyle>) {

@@ -33,10 +33,13 @@ export default function ResultsPage() {
   const category = draft.category;
 
   function handlePlayAgain() {
-    resetGame();
-    if (challengeWeek) router.push(`/draft?challenge=${challengeWeek}`);
-    else if (dailyDate) router.push(`/draft?daily=${dailyDate}`);
-    else router.push(`/draft?category=${category}`);
+    // Don't resetGame() here — that nulls draft/series immediately, which
+    // triggers the guard useEffect to redirect to "/" before our push fires.
+    // The draft page's startDraft call handles the reset itself.
+    const t = Date.now();
+    if (challengeWeek) router.push(`/draft?challenge=${challengeWeek}&t=${t}`);
+    else if (dailyDate) router.push(`/draft?daily=${dailyDate}&t=${t}`);
+    else router.push(`/draft?category=${category}&t=${t}`);
   }
 
   function handleHome() {

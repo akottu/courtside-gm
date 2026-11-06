@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import Avatar from "@/components/Avatar";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
-import Tooltip from "@/components/Tooltip";
 import { ACHIEVEMENTS, achievementById } from "@/lib/achievements";
 import { useAchievements } from "@/lib/AchievementsContext";
 import { useAuth } from "@/lib/AuthContext";
@@ -135,19 +134,19 @@ export default function AvatarPicker() {
               const owned = rewards.jerseys.has(p.id) || current?.id === p.id;
               const tip = tipFor(`jersey:${p.id}`, owned) || (owned ? "" : `Win a series with ${p.name}`);
               return (
-                <Tooltip key={p.id} text={tip}>
-                  <button
-                    className={tile(current?.id === p.id, !owned)}
-                    disabled={saving || !owned}
-                    onClick={() => void wear({ avatar: jerseyAvatarValue(p) })}
-                  >
-                    <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-12 w-12" />
-                    <span className="w-full truncate text-center text-[10px] text-neutral-400">
-                      {owned ? "" : "🔒 "}
-                      {p.name.split(" ").slice(-1)[0]}
-                    </span>
-                  </button>
-                </Tooltip>
+                <button
+                  key={p.id}
+                  title={tip}
+                  className={tile(current?.id === p.id, !owned)}
+                  disabled={saving || !owned}
+                  onClick={() => void wear({ avatar: jerseyAvatarValue(p) })}
+                >
+                  <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-12 w-12" />
+                  <span className="w-full truncate text-center text-[10px] text-neutral-400">
+                    {owned ? "" : "🔒 "}
+                    {p.name.split(" ").slice(-1)[0]}
+                  </span>
+                </button>
               );
             })}
           </div>
@@ -164,21 +163,21 @@ export default function AvatarPicker() {
             const owned = rewards.colors.has(id);
             const tip = tipFor(`color:${id}`, owned);
             return (
-              <Tooltip key={id} text={tip}>
-                <button
-                  className={`${tile(style.color === id, !owned)} items-start px-3 py-2`}
-                  disabled={saving || !owned}
-                  onClick={() => void wear({ color: id })}
-                >
-                  <span className="max-w-full truncate text-sm font-bold" style={nameStyle(id)}>
-                    {displayName}
-                  </span>
-                  <span className="text-[10px] text-neutral-500">
-                    {owned ? "" : "🔒 "}
-                    {c.label}
-                  </span>
-                </button>
-              </Tooltip>
+              <button
+                key={id}
+                title={tip}
+                className={`${tile(style.color === id, !owned)} items-start px-3 py-2`}
+                disabled={saving || !owned}
+                onClick={() => void wear({ color: id })}
+              >
+                <span className="max-w-full truncate text-sm font-bold" style={nameStyle(id)}>
+                  {displayName}
+                </span>
+                <span className="text-[10px] text-neutral-500">
+                  {owned ? "" : "🔒 "}
+                  {c.label}
+                </span>
+              </button>
             );
           })}
         </div>
@@ -194,19 +193,19 @@ export default function AvatarPicker() {
             const owned = rewards.rings.has(id);
             const tip = tipFor(`ring:${id}`, owned);
             return (
-              <Tooltip key={id} text={tip}>
-                <button
-                  className={tile(style.ring === id, !owned)}
-                  disabled={saving || !owned}
-                  onClick={() => void wear({ ring: id })}
-                >
-                  <Avatar name={displayName} url={preview({ ring: id })} size={44} />
-                  <span className="text-[10px] text-neutral-500">
-                    {owned ? "" : "🔒 "}
-                    {r.label}
-                  </span>
-                </button>
-              </Tooltip>
+              <button
+                key={id}
+                title={tip}
+                className={tile(style.ring === id, !owned)}
+                disabled={saving || !owned}
+                onClick={() => void wear({ ring: id })}
+              >
+                <Avatar name={displayName} url={preview({ ring: id })} size={44} />
+                <span className="text-[10px] text-neutral-500">
+                  {owned ? "" : "🔒 "}
+                  {r.label}
+                </span>
+              </button>
             );
           })}
         </div>

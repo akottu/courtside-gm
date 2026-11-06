@@ -46,6 +46,13 @@ function DraftPageInner() {
 
   const validCategory = !dailyParam ? CATEGORIES.find((c) => c.id === categoryParam) : undefined;
 
+  // Reset refs when search params change (e.g. Play Again with &t= bust).
+  const paramsKey = searchParams.toString();
+  useEffect(() => {
+    initializedRef.current = false;
+    simulatedRef.current = false;
+  }, [paramsKey]);
+
   // Initialize a fresh draft directly from the URL — don't depend on state
   // set by whatever page linked here, since navigation can outrace it.
   useEffect(() => {
