@@ -145,6 +145,9 @@ export const NAME_COLORS: Record<string, NameColor> = {
   ...Object.fromEntries(FRANCHISES.map((f) => [f.id, { label: f.team, css: teamGradient(f.team), gradient: true }])),
   GOLD: { label: "Championship gold", css: "linear-gradient(90deg,#F5D06F,#FFF1B8,#E0A526)", gradient: true },
   PRISM: { label: "Prism", css: "linear-gradient(90deg,#F87171,#FBBF24,#34D399,#60A5FA,#C084FC)", gradient: true },
+  HOTRED: { label: "Hot Hand", css: "#EF4444" },
+  COMEBACK: { label: "Comeback Orange", css: "linear-gradient(90deg,#F97316,#FDBA74,#EA580C)", gradient: true },
+  DEVOTION: { label: "Devotion Pink", css: "#F472B6" },
 };
 
 /** Inline style for a GM's name in their chosen color (empty if none). */
@@ -174,4 +177,10 @@ export const RINGS: Record<string, Ring> = {
   ice: { label: "Ice", css: "linear-gradient(135deg,#7DD3FC,#E0F2FE,#38BDF8)" },
   crown: { label: "Crown", css: "conic-gradient(#FACC15,#A855F7,#FACC15,#A855F7,#FACC15)" },
   lightning: { label: "Lightning", css: "linear-gradient(135deg,#FDE047,#FFFFFF,#60A5FA)" },
+  platinum: { label: "Platinum", css: "linear-gradient(135deg,#E5E7EB,#FFFFFF,#9CA3AF,#E5E7EB)" },
+  emerald: { label: "Emerald", css: "linear-gradient(135deg,#059669,#34D399,#065F46)" },
+  obsidian: { label: "Obsidian", css: "linear-gradient(135deg,#1F2937,#4B5563,#111827)" },
+  rainbow: { label: "Rainbow", css: "conic-gradient(#EF4444,#F59E0B,#22C55E,#3B82F6,#A855F7,#EF4444)" },
+  ruby: { label: "Ruby", css: "linear-gradient(135deg,#DC2626,#FCA5A5,#991B1B)" },
+  neon: { label: "Neon", css: "conic-gradient(#22D3EE,#A3E635,#F472B6,#22D3EE,#818CF8,#22D3EE)" },
 };

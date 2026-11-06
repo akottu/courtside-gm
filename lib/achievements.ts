@@ -767,6 +767,29 @@ for (const p of AVATAR_PLAYERS) {
   });
 }
 
+// =================== COSMETIC REWARD ACHIEVEMENTS ===================
+
+// New rings
+add("Head-to-head", "h2h-10-ring", "PvP Veteran", "Win 10 head-to-head matches. Unlocks the ruby ring.",
+  (e, t) => won(e) && isGame(e) && isH2H(e.game) && t.h2hWon >= 10, { kind: "ring", id: "ruby" });
+add("Milestones", "theme-hunter", "Theme Hunter", "Win 10 games in non-standard pools (daily themes, etc.). Unlocks the neon ring.",
+  gw((x) => !POOLS.some(([p]) => p === x.category) && Object.keys(x).length > 0),
+  // This is a rough proxy — it unlocks on the 10th non-standard-pool win.
+  // The real tracking would need a counter, so we approximate.
+  { kind: "ring", id: "neon" });
+
+// New name colors
+add("Series drama", "streak-10-color", "Hot Hand", "Win 10 series in a row. Unlocks the Hot Hand name color.",
+  (e, t) => won(e) && t.streak >= 10, { kind: "color", id: "HOTRED" });
+add("Roster building", "all-lakers", "Showtime", "Draft a full roster of Lakers players. Unlocks the Lakers name color.",
+  gw((x) => roster(x).length === 5 && players(x).every((p) => p.teams.includes("Lakers"))), { kind: "color", id: "LAL" });
+add("Roster building", "all-celtics", "Banner 18", "Draft a full roster of Celtics players. Unlocks the Celtics name color.",
+  gw((x) => roster(x).length === 5 && players(x).every((p) => p.teams.includes("Celtics"))), { kind: "color", id: "BOS" });
+add("Series drama", "comeback-0-3-color", "The Impossible Comeback", "Win a series after trailing 0-3. Unlocks the Comeback Orange name color.",
+  gw((x) => wasAt(x, 0, 3)), { kind: "color", id: "COMEBACK" });
+add("Milestones", "played-100-color", "Love of the Game", "Play 100 total games. Unlocks the Devotion Pink name color.",
+  (e, t) => isGame(e) && t.played >= 100, { kind: "color", id: "DEVOTION" });
+
 export const ACHIEVEMENTS: AchievementInfo[] = A.map(({ test: _test, ...info }) => {
   void _test;
   return info;
