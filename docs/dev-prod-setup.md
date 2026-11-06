@@ -1,0 +1,110 @@
+# Dev / Prod Environment Setup
+
+Courtside GM uses **Vercel** for hosting and **Supabase** for database + auth.
+This guide sets up separate dev and prod environments so you can test changes
+without touching live user data.
+
+## Architecture
+
+```
+main branch  ──push──▸  Vercel Production  ──▸  courtsidegm.com
+                         └── prod Supabase project (live users)
+
+dev branch   ──push──▸  Vercel Preview     ──▸  courtside-gm-game-git-dev-*.vercel.app
+                         └── dev Supabase project (test data)
+```
+
+Every push to `main` deploys to production. Every push to `dev` (or any
+non-main branch) deploys to a Vercel Preview URL. Each environment reads its
+own Supabase credentials from Vercel's per-environment env vars.
+
+## Step 1: Create a Dev Supabase Project
+
+1. Go to [supabase.com/dashboard](https://supabase.com/dashboard)
+2. Click **New Project** → name it `courtside-gm-dev`
+3. Copy the **Project URL** and **anon public** key from Settings → API
+4. Run all the SQL migrations against the dev project:
+   - `supabase/schema.sql` (if it exists) or recreate tables manually
+   - `supabase/public-profiles.sql`
+   - `supabase/chat.sql`
+   - Any RLS policies and realtime subscriptions
+
+## Step 2: Configure Vercel Environment Variables
+
+In your Vercel project dashboard → **Settings → Environment Variables**:
+
+| Variable | Production | Preview |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://xxx.supabase.co` (prod) | `https://yyy.supabase.co` (dev) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | prod anon key | dev anon key |
+| `ANTHROPIC_API_KEY` | your API key | your API key (or omit) |
+
+**How to set per-environment:**
+1. Add the variable
+2. Uncheck "Production" — set the **dev** value, check only "Preview"
+3. Add the same variable again — set the **prod** value, check only "Production"
+
+This way `main` deployments get prod Supabase and preview deployments get dev
+Supabase automatically.
+
+## Step 3: Set Up Google OAuth for Dev
+
+The dev Supabase project needs its own Google OAuth credentials:
+
+1. In the **dev** Supabase dashboard → Authentication → Providers → Google
+2. Use the same Google Cloud OAuth client, but add the Vercel preview URL to
+   the **Authorized redirect URIs** in Google Cloud Console:
+   ```
+   https://yyy.supabase.co/auth/v1/callback
+   ```
+   (where `yyy` is your dev Supabase project ref)
+3. The app uses `window.location.origin` for the OAuth redirect, so it
+   automatically works on any domain — no code changes needed.
+
+## Step 4: Create the Dev Branch
+
+```bash
+git checkout -b dev
+git push -u origin dev
+```
+
+Vercel will auto-deploy this as a Preview deployment. Any future push to
+`dev` triggers a new preview build.
+
+## Workflow
+
+```
+# Daily development
+git checkout dev
+# ... make changes ...
+git add -A && git commit -m "feat: whatever"
+git push                    # deploys to preview URL
+
+# Test on the preview URL, then merge to prod
+git checkout main
+git merge dev
+git push                    # deploys to courtsidegm.com
+```
+
+**Or** use pull requests: push to `dev`, open a PR from `dev` → `main`,
+merge when ready. Vercel gives each PR its own preview URL.
+
+## Local Development
+
+For local dev, copy the example env file:
+
+```bash
+cp .env.local.example .env.local
+```
+
+Fill in the **dev** Supabase credentials. This keeps your local environment
+isolated from prod data.
+
+## Notes
+
+- The game works without Supabase — CPU drafts play fine with no credentials.
+  Only sign-in, saved games, leaderboards and chat need Supabase.
+- The dev Supabase project won't have any player data or game history. You'll
+  need to play some games to populate it.
+- Both environments share the same `players.json` and game logic — only the
+  database and auth are separated.
