@@ -10,6 +10,7 @@ import type { HistoryEntry } from "@/lib/draft";
 import type { SeriesResult } from "@/lib/simulation";
 import type { CategoryId, Roster } from "@/lib/types";
 import type { RecapSource } from "@/lib/useSeriesRecap";
+import CopyScoreBlock from "@/components/CopyScoreBlock";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 
 interface GameSaveIndicatorProps {
@@ -157,21 +158,30 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
           <p className="text-sm text-emerald-400">&#10003; Run saved</p>
         )}
         {standing && (
-          <ShareButton
-            className="mt-2"
-            label="Share my spot"
-            params={{
-              k: "challenge",
-              r: standing.rank,
-              n: standing.of,
-              s: `${standing.row.user_won ? "W" : "L"} ${standing.row.series_result}`,
-              t: standing.row.team_rating.toFixed(1),
-              c: props.category,
-              // This run's lineup, but only if this run is the best one on the board.
-              p: standing.row.tries_to_best === standing.row.attempts ? lineupIds(props.userRoster) : "",
-            }}
-            text={`#${standing.rank} of ${standing.of} in this week's Courtside GM challenge. Same draft for everyone. Beat me:`}
-          />
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+            <CopyScoreBlock
+              series={props.series}
+              userRoster={props.userRoster}
+              category={props.category}
+              challengeWeek={props.challengeWeek}
+              challengeRank={standing.rank}
+              challengeTotal={standing.of}
+            />
+            <ShareButton
+              label="Share my spot"
+              params={{
+                k: "challenge",
+                r: standing.rank,
+                n: standing.of,
+                s: `${standing.row.user_won ? "W" : "L"} ${standing.row.series_result}`,
+                t: standing.row.team_rating.toFixed(1),
+                c: props.category,
+                // This run's lineup, but only if this run is the best one on the board.
+                p: standing.row.tries_to_best === standing.row.attempts ? lineupIds(props.userRoster) : "",
+              }}
+              text={`#${standing.rank} of ${standing.of} in this week's Courtside GM challenge. Same draft for everyone. Beat me:`}
+            />
+          </div>
         )}
         <Link href="/" className="mt-1 text-xs font-semibold text-neutral-400 underline-offset-2 hover:text-amber-400 hover:underline">
           See standings

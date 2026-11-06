@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import BidInput from "@/components/BidInput";
+import CopyScoreBlock from "@/components/CopyScoreBlock";
 import DraftHistory from "@/components/DraftHistory";
 import Header from "@/components/Header";
 import PlayerCard from "@/components/PlayerCard";
@@ -550,7 +551,13 @@ function FinishedMatch({
         )}
 
         {view.series && match.status === "done" && (
-          <div className="flex justify-center">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <CopyScoreBlock
+              series={view.series}
+              userRoster={s.userRoster}
+              category={match.category}
+              opponent={opp}
+            />
             <ShareButton
               params={{
                 k: "result",
