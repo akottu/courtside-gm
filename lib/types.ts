@@ -12,6 +12,8 @@ export interface Player {
   rating: number;
   /** Per-pool rating overrides, e.g. { "modern-day": 90 }. Falls back to `rating`. */
   poolRatings?: Partial<Record<string, number>>;
+  /** Per-pool jersey overrides, e.g. { "2010s-stars": { team: "Thunder", number: 35 } }. */
+  poolJerseys?: Partial<Record<string, { team: string; number: number }>>;
   accolades: string[];
   categories: string[];
   /** Active players: this season's team and number, worn in the Modern Day pool. */

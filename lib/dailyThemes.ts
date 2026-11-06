@@ -1,4 +1,5 @@
 import playersData from "@/data/players.json";
+import { asInPool } from "./categories";
 import type { Player } from "./types";
 
 const PLAYERS = playersData as (Player & {
@@ -84,7 +85,8 @@ export function dailyTheme(now: Date = new Date()): { theme: DailyTheme; dateLab
   const daysSinceEpoch = Math.floor(Date.UTC(y, m, d) / (24 * 60 * 60 * 1000));
   const theme = viable[daysSinceEpoch % viable.length];
 
-  const pool = PLAYERS.filter(theme.filter) as Player[];
+  // Apply per-pool jersey and rating overrides for this theme
+  const pool = PLAYERS.filter(theme.filter).map((p) => asInPool(p as Player, theme.id));
 
   return { theme, dateLabel, pool };
 }

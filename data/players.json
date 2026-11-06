@@ -448,7 +448,13 @@
     },
     "country": "USA",
     "rings": 2,
-    "draftYear": 2007
+    "draftYear": 2007,
+    "poolJerseys": {
+      "2010s-stars": {
+        "team": "Thunder",
+        "number": 35
+      }
+    }
   },
   {
     "id": 17,
@@ -1283,7 +1289,13 @@
     },
     "country": "USA",
     "rings": 1,
-    "draftYear": 2012
+    "draftYear": 2012,
+    "poolJerseys": {
+      "2010s-stars": {
+        "team": "Pelicans",
+        "number": 23
+      }
+    }
   },
   {
     "id": 48,
@@ -1384,7 +1396,13 @@
     },
     "country": "USA",
     "rings": 1,
-    "draftYear": 2011
+    "draftYear": 2011,
+    "poolJerseys": {
+      "2010s-stars": {
+        "team": "Cavaliers",
+        "number": 2
+      }
+    }
   },
   {
     "id": 51,
@@ -1545,7 +1563,13 @@
       "2010s-stars": 88
     },
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "2010s-stars": {
+        "team": "Magic",
+        "number": 12
+      }
+    }
   },
   {
     "id": 58,
@@ -1731,7 +1755,13 @@
       "2010s-stars"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "2010s-stars": {
+        "team": "Pelicans",
+        "number": 11
+      }
+    }
   },
   {
     "id": 66,
@@ -1783,7 +1813,13 @@
     "poolRatings": {
       "2010s-stars": 85
     },
-    "country": "USA"
+    "country": "USA",
+    "poolJerseys": {
+      "2010s-stars": {
+        "team": "Hawks",
+        "number": 15
+      }
+    }
   },
   {
     "id": 68,
@@ -2932,7 +2968,13 @@
       "2010s-stars"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "2010s-stars": {
+        "team": "Warriors",
+        "number": 9
+      }
+    }
   },
   {
     "id": 119,
@@ -4624,7 +4666,13 @@
       "2010s-stars": 88
     },
     "country": "Spain",
-    "rings": 2
+    "rings": 2,
+    "poolJerseys": {
+      "2010s-stars": {
+        "team": "Lakers",
+        "number": 16
+      }
+    }
   },
   {
     "id": 186,

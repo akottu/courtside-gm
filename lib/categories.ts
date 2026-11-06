@@ -34,18 +34,53 @@ const POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;
 const MAX_PER_POSITION = 3;
 
 /**
- * A player as they appear in a given pool. Modern Day is "today's players,"
- * so they wear this season's jersey; every other pool shows their iconic one.
- * Per-pool rating overrides (poolRatings) are applied for any category.
+ * Known team names used by team-legend daily themes. When a pool's ID matches
+ * one of these patterns, every player who played for that team wears its jersey.
+ */
+const TEAM_THEME_MAP: Record<string, string> = {
+  "lakers-legends": "Lakers",
+  "celtics-legends": "Celtics",
+  "bulls-legends": "Bulls",
+  "warriors-legends": "Warriors",
+  "knicks-legends": "Knicks",
+  "heat-legends": "Heat",
+  "sixers-legends": "76ers",
+  "rockets-legends": "Rockets",
+  "suns-legends": "Suns",
+  "mavs-legends": "Mavericks",
+};
+
+/**
+ * A player as they appear in a given pool:
+ *   1. Explicit poolJerseys override (e.g. KD → Thunder for 2010s Stars)
+ *   2. Modern Day → current season jersey
+ *   3. Team-legend daily themes → that team's jersey
+ *   4. Default iconic jersey
+ * Per-pool rating overrides (poolRatings) are always applied.
  */
 export function asInPool(player: Player, categoryId: CategoryId | string): Player {
   const poolRating = player.poolRatings?.[categoryId];
   const ratingOverride = poolRating !== undefined ? { rating: poolRating } : {};
 
+  // 1. Explicit per-pool jersey override
+  const poolJersey = player.poolJerseys?.[categoryId];
+  if (poolJersey) {
+    const { team, number } = poolJersey;
+    return { ...player, ...ratingOverride, number, teams: [team, ...player.teams.filter((t) => t !== team)] };
+  }
+
+  // 2. Modern Day → current season jersey
   if (categoryId === "modern-day" && player.current) {
     const { team, number } = player.current;
     return { ...player, ...ratingOverride, number, teams: [team, ...player.teams.filter((t) => t !== team)] };
   }
+
+  // 3. Team-legend daily themes → wear that team's jersey
+  const themeTeam = TEAM_THEME_MAP[categoryId];
+  if (themeTeam && player.teams.includes(themeTeam)) {
+    return { ...player, ...ratingOverride, teams: [themeTeam, ...player.teams.filter((t) => t !== themeTeam)] };
+  }
+
   if (poolRating !== undefined) return { ...player, ...ratingOverride };
   return player;
 }
