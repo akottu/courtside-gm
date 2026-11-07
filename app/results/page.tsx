@@ -23,6 +23,13 @@ export default function ResultsPage() {
   const [challengeSubmitted, setChallengeSubmitted] = useState(false);
   const [savedGameId, setSavedGameId] = useState<string | null>(null);
 
+  // Once the game is saved, silently update the URL so refresh loads /game/<id>
+  useEffect(() => {
+    if (savedGameId) {
+      window.history.replaceState(null, "", `/game/${savedGameId}`);
+    }
+  }, [savedGameId]);
+
   useEffect(() => {
     if (!draft || !series) router.replace("/");
   }, [draft, series, router]);
