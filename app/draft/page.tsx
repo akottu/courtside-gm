@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CATEGORIES } from "@/lib/categories";
 import { canUserBid, openSlots, type DraftState } from "@/lib/draft";
@@ -47,7 +47,7 @@ function DraftPageInner() {
   const categoryParam = challenge ? challenge.category : searchParams.get("category");
   const { loading: authLoading, user } = useAuth();
   const { draft, series, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft, startDailyDraft, startChallengeDraft } = useGame();
-  const simulatedRef = useRef(false);
+  const [simulated, setSimulated] = useState(false);
   const initializedRef = useRef(false);
 
   const validCategory = (!dailyParam && !beatMyLineupParam) ? CATEGORIES.find((c) => c.id === categoryParam) : undefined;
@@ -56,7 +56,7 @@ function DraftPageInner() {
   const paramsKey = searchParams.toString();
   useEffect(() => {
     initializedRef.current = false;
-    simulatedRef.current = false;
+    setSimulated(false);
   }, [paramsKey]);
 
   // Initialize a fresh draft directly from the URL — don't depend on state
@@ -152,17 +152,17 @@ function DraftPageInner() {
 
   // Two-step transition: first simulate, then navigate once series is ready.
   useEffect(() => {
-    if (draft?.phase === "done" && !simulatedRef.current) {
-      simulatedRef.current = true;
+    if (draft?.phase === "done" && !simulated) {
+      setSimulated(true);
       finishDraftAndSimulate();
     }
-  }, [draft?.phase, finishDraftAndSimulate]);
+  }, [draft?.phase, simulated, finishDraftAndSimulate]);
 
   useEffect(() => {
-    if (simulatedRef.current && series) {
+    if (simulated && series) {
       router.push("/results");
     }
-  }, [series, router]);
+  }, [simulated, series, router]);
 
   // After a bid resolves, keep the result (and the slot prompt) on screen.
   const centerRef = useScrollIntoView<HTMLDivElement>(draft ? `${draft.phase}-${draft.history.length}` : null);
