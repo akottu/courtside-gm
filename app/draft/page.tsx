@@ -12,6 +12,7 @@ import PlayerSilhouette from "@/components/PlayerSilhouette";
 import RosterSlot from "@/components/RosterSlot";
 import BidInput from "@/components/BidInput";
 import CoinFlipAnimation from "@/components/CoinFlipAnimation";
+import DraftTutorial from "@/components/DraftTutorial";
 import { useAuth } from "@/lib/AuthContext";
 import { currentChallenge } from "@/lib/challenge";
 import { fetchChallenge } from "@/lib/challenges";
@@ -195,6 +196,7 @@ function DraftPageInner() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-4xl flex-col">
+      <DraftTutorial />
       <Header
         userBudget={draft.userBudget}
         cpuBudget={draft.cpuBudget}
