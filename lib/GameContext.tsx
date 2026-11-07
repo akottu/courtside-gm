@@ -78,7 +78,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setCategory(category as CategoryId);
     setSeries(null);
     setDraftPool(pool);
-    setDraft(createDraftFromPool(category as CategoryId, pool));
+    setDraft(createDraftFromPool(category as CategoryId, pool, ["user"], true));
   }, []);
 
   const submitUserBid = useCallback((amount: number) => {
