@@ -1,5 +1,6 @@
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import { penaltyForSlot } from "@/lib/positionPenalty";
+import { teamAbbrev } from "@/lib/chemistry";
 import { ROSTER_POSITIONS } from "@/lib/types";
 import type { RosterEntry } from "@/lib/types";
 
@@ -10,10 +11,14 @@ interface RosterSlotProps {
   penalty?: number;
   /** Show the player's rating and any position penalty on the results screen. */
   showRating?: boolean;
+  /** Set of slot indexes that share a team with this slot (chemistry highlight). */
+  chemistrySlots?: Set<number>;
+  /** The chemistry bonus this slot receives (e.g. 1.0 or 1.5). */
+  chemistryBonus?: number;
   onPlace?: (index: number) => void;
 }
 
-export default function RosterSlot({ entry, index, placeable = false, penalty, showRating = false, onPlace }: RosterSlotProps) {
+export default function RosterSlot({ entry, index, placeable = false, penalty, showRating = false, chemistrySlots, chemistryBonus, onPlace }: RosterSlotProps) {
   const positionLabel = ROSTER_POSITIONS[index];
 
   let slot;
@@ -36,9 +41,15 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
   } else {
     const slotPenalty = showRating ? penaltyForSlot(entry.player.positions, index) : 0;
     const effectiveRating = entry.player.rating - slotPenalty;
+    const hasChemistry = chemistrySlots?.has(index) ?? false;
+    const teamAbr = entry.player.teams[0] ? teamAbbrev(entry.player.teams[0]) : null;
 
     slot = (
-      <div className="flex w-full items-center gap-2.5 rounded-xl border-2 border-neutral-800 bg-neutral-900 px-2.5 py-2">
+      <div className={`flex w-full items-center gap-2.5 rounded-xl border-2 px-2.5 py-2 ${
+        hasChemistry
+          ? "border-emerald-500/40 bg-emerald-500/5"
+          : "border-neutral-800 bg-neutral-900"
+      }`}>
         <PlayerSilhouette
           teams={entry.player.teams}
           number={entry.player.number}
@@ -46,12 +57,28 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
           className="h-9 w-9"
         />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-white">{entry.player.name}</p>
+          <div className="flex items-center gap-1.5">
+            <p className="truncate text-sm font-semibold text-white">{entry.player.name}</p>
+            {teamAbr && (
+              <span className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold leading-none ${
+                hasChemistry
+                  ? "bg-emerald-500/20 text-emerald-400"
+                  : "bg-neutral-800 text-neutral-500"
+              }`}>
+                {teamAbr}
+              </span>
+            )}
+          </div>
           <div className="flex items-center justify-between text-xs text-neutral-400">
             <span>{entry.player.positions.join("/")}</span>
             <span className="font-mono text-amber-400">${entry.paid}</span>
           </div>
         </div>
+        {hasChemistry && chemistryBonus ? (
+          <span className="shrink-0 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-400">
+            +{chemistryBonus}
+          </span>
+        ) : null}
         {showRating && (
           <span
             className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${

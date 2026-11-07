@@ -1,3 +1,4 @@
+import { chemistryBoost } from "./chemistry";
 import { effectiveRating } from "./positionPenalty";
 import type { Roster } from "./types";
 import { random, restartStreams } from "./rng";
@@ -64,8 +65,8 @@ export function simulateSeries(userRoster: Roster, cpuRoster: Roster): SeriesRes
   // Every series under the same seed gets the same game-by-game swings, so a
   // result depends only on the two lineups, never on what ran before it.
   restartStreams("sim:");
-  const userStrength = teamStrength(userRoster);
-  const cpuStrength = teamStrength(cpuRoster);
+  const userStrength = teamStrength(userRoster) + chemistryBoost(userRoster);
+  const cpuStrength = teamStrength(cpuRoster) + chemistryBoost(cpuRoster);
 
   const games: GameResult[] = [];
   let userWins = 0;

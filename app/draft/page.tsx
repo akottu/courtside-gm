@@ -14,6 +14,7 @@ import BidInput from "@/components/BidInput";
 import CoinFlipAnimation from "@/components/CoinFlipAnimation";
 import DraftTutorial from "@/components/DraftTutorial";
 import { useAuth } from "@/lib/AuthContext";
+import { chemistryBonuses, teammatePairs } from "@/lib/chemistry";
 import { currentChallenge } from "@/lib/challenge";
 import { fetchChallenge } from "@/lib/challenges";
 import { dailyTheme } from "@/lib/dailyThemes";
@@ -194,6 +195,21 @@ function DraftPageInner() {
   // auto-placed instantly.
   const isPenaltyMode = draft.placementOptions !== null && draft.placementOptions.length === openSlots(draft.userRoster);
 
+  // Chemistry: find which slots share a team jersey
+  const userChemBonuses = chemistryBonuses(draft.userRoster);
+  const userChemPairs = teammatePairs(draft.userRoster);
+  const userChemSlots = new Set<number>();
+  userChemPairs.forEach((info) => {
+    for (const s of info.slots) userChemSlots.add(s);
+  });
+
+  const cpuChemBonuses = chemistryBonuses(draft.cpuRoster);
+  const cpuChemPairs = teammatePairs(draft.cpuRoster);
+  const cpuChemSlots = new Set<number>();
+  cpuChemPairs.forEach((info) => {
+    for (const s of info.slots) cpuChemSlots.add(s);
+  });
+
   return (
     <main className="mx-auto flex min-h-screen max-w-4xl flex-col">
       <DraftTutorial />
@@ -219,6 +235,8 @@ function DraftPageInner() {
                   penalty={
                     isPenaltyMode && draft.pendingEntry ? penaltyForSlot(draft.pendingEntry.player.positions, i) : undefined
                   }
+                  chemistrySlots={userChemSlots}
+                  chemistryBonus={userChemBonuses[i]}
                   onPlace={placePick}
                 />
               ))}
@@ -265,7 +283,13 @@ function DraftPageInner() {
             <h2 className="mb-2 text-sm font-semibold text-neutral-400">CPU Roster</h2>
             <div className="flex flex-col gap-2">
               {draft.cpuRoster.map((entry, i) => (
-                <RosterSlot key={i} entry={entry} index={i} />
+                <RosterSlot
+                  key={i}
+                  entry={entry}
+                  index={i}
+                  chemistrySlots={cpuChemSlots}
+                  chemistryBonus={cpuChemBonuses[i]}
+                />
               ))}
             </div>
           </div>

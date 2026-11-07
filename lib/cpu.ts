@@ -1,4 +1,5 @@
-import { ROSTER_SIZE, STARTING_BUDGET, type Player } from "./types";
+import { ROSTER_SIZE, STARTING_BUDGET, type Player, type Roster } from "./types";
+import { wouldCreateChemistry } from "./chemistry";
 import { random } from "./rng";
 
 interface CpuBidParams {
@@ -11,6 +12,8 @@ interface CpuBidParams {
   opponentBudget?: number;
   /** Average rating of remaining players in the pool (if known). */
   poolAvgRating?: number;
+  /** CPU's current roster — lets it check for team chemistry. */
+  cpuRoster?: Roster;
 }
 
 export interface CpuDecision {
@@ -20,7 +23,7 @@ export interface CpuDecision {
 
 const VALUE_MULTIPLIER = (STARTING_BUDGET / ROSTER_SIZE) * 1.667;
 
-export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaining, opponentBudget, poolAvgRating }: CpuBidParams): CpuDecision {
+export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaining, opponentBudget, poolAvgRating, cpuRoster }: CpuBidParams): CpuDecision {
   if (slotsRemaining <= 0) return { passed: true, amount: 0 };
   if (budget <= 0) return { passed: false, amount: 0 };
 
@@ -64,6 +67,17 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
   if (poolAvgRating) {
     const aboveAvg = (player.rating - poolAvgRating) / 10; // e.g., +1.0 for 10 pts above avg
     bid *= 1 + aboveAvg * 0.15; // ±15% per 10 rating points above/below average
+  }
+
+  // --- Chemistry awareness ---
+  // If this player shares a team jersey with someone already on the roster,
+  // the CPU values them higher — the synergy boost is worth overpaying for.
+  if (cpuRoster) {
+    const { hasTeammate, teammateCount } = wouldCreateChemistry(player, cpuRoster);
+    if (hasTeammate) {
+      // +15% for forming a pair, +25% for forming a trio
+      bid *= teammateCount >= 2 ? 1.25 : 1.15;
+    }
   }
 
   // --- Opponent awareness ---

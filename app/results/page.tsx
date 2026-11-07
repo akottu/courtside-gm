@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useGame } from "@/lib/GameContext";
 import { useAuth } from "@/lib/AuthContext";
 import { teamStrength } from "@/lib/simulation";
+import { chemistryBoost } from "@/lib/chemistry";
 import { useSeriesRecap } from "@/lib/useSeriesRecap";
 import { createChallenge, completeChallenge } from "@/lib/challenges";
 import PlayerCard from "@/components/PlayerCard";
@@ -97,6 +98,8 @@ export default function ResultsPage() {
 
   const userAvg = teamStrength(draft.userRoster);
   const cpuAvg = teamStrength(draft.cpuRoster);
+  const userChem = chemistryBoost(draft.userRoster);
+  const cpuChem = chemistryBoost(draft.cpuRoster);
 
   return (
     <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-10 px-4 py-10">
@@ -106,6 +109,9 @@ export default function ResultsPage() {
           <div>
             <h2 className="mb-3 text-center text-sm font-semibold uppercase tracking-wide text-amber-400">
               Your Squad &mdash; Avg: {userAvg.toFixed(1)}
+              {userChem > 0 && (
+                <span className="ml-1 text-emerald-400">(+{userChem.toFixed(1)} chem)</span>
+              )}
             </h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-1">
               {draft.userRoster.map((entry, i) =>
@@ -129,6 +135,9 @@ export default function ResultsPage() {
           <div>
             <h2 className="mb-3 text-center text-sm font-semibold uppercase tracking-wide text-neutral-400">
               CPU Squad &mdash; Avg: {cpuAvg.toFixed(1)}
+              {cpuChem > 0 && (
+                <span className="ml-1 text-emerald-400">(+{cpuChem.toFixed(1)} chem)</span>
+              )}
             </h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-1">
               {draft.cpuRoster.map((entry, i) =>
