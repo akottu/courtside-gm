@@ -59,6 +59,7 @@ export default function RootLayout({
           </AchievementsProvider>
         </AuthProvider>
         <Analytics />
+        {/* GA4 — measurement ID from NEXT_PUBLIC_GA_ID env var */}
         {process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         )}
