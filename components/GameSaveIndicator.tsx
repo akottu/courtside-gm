@@ -25,13 +25,11 @@ interface GameSaveIndicatorProps {
   recapSettled: boolean;
   /** Set for a weekly challenge run, which also shows the player's standing. */
   challengeWeek?: string | null;
+  /** Called with the saved game ID once the game is persisted. */
+  onSaved?: (gameId: string) => void;
 }
 
 type SaveStatus = "idle" | "saving" | "saved" | "error";
-
-/** The saved game ID, set after a successful save. Used for share links. */
-let lastSavedGameId: string | null = null;
-export function getLastSavedGameId(): string | null { return lastSavedGameId; }
 
 /**
  * Saves the completed game as soon as the results screen mounts, for signed-in
@@ -70,7 +68,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
       })
     );
     if (result.ok) {
-      lastSavedGameId = result.id;
+      payloadRef.current.onSaved?.(result.id);
       setStatus("saved");
       announcePlayed(); // new achievements show up as a toast
       if (payload.challengeWeek) {

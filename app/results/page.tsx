@@ -10,7 +10,7 @@ import { createChallenge, completeChallenge } from "@/lib/challenges";
 import PlayerCard from "@/components/PlayerCard";
 import SeriesResult from "@/components/SeriesResult";
 import DraftHistory from "@/components/DraftHistory";
-import GameSaveIndicator, { getLastSavedGameId } from "@/components/GameSaveIndicator";
+import GameSaveIndicator from "@/components/GameSaveIndicator";
 import CopyScoreBlock from "@/components/CopyScoreBlock";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 
@@ -21,6 +21,7 @@ export default function ResultsPage() {
   const [challengeUrl, setChallengeUrl] = useState<string | null>(null);
   const [challengeCreating, setChallengeCreating] = useState(false);
   const [challengeSubmitted, setChallengeSubmitted] = useState(false);
+  const [savedGameId, setSavedGameId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!draft || !series) router.replace("/");
@@ -156,7 +157,7 @@ export default function ResultsPage() {
           />
           {!challengeWeek && (
             <ShareButton
-              gameId={getLastSavedGameId()}
+              gameId={savedGameId}
               params={{
                 k: "result",
                 w: series.winner === "user" ? 1 : 0,
@@ -211,6 +212,7 @@ export default function ResultsPage() {
         recapSource={recap.source}
         recapSettled={recap.settled}
         challengeWeek={challengeWeek}
+        onSaved={setSavedGameId}
       />
 
       <div className="mx-auto flex w-full max-w-xs gap-3">
