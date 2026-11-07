@@ -1,6 +1,7 @@
-import { drawDraftPool, drawFromPool } from "./categories";
+import { drawFromPool } from "./categories";
 import { getCpuBid } from "./cpu";
 import { penaltyForSlot } from "./positionPenalty";
+import { drawPool } from "./pools";
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
 import { random } from "./rng";
 
@@ -47,7 +48,7 @@ export interface AutoAward {
 }
 
 export interface DraftState {
-  category: CategoryId;
+  category: CategoryId | string;
   /** The full 10-player pool in presentation order (for challenge links). */
   pool: Player[];
   queue: Player[];
@@ -129,8 +130,10 @@ export function canUserBid(state: DraftState): boolean {
   return state.phase === "bidding" && state.userBudget >= 1;
 }
 
-export function createDraft(category: CategoryId, players: Player[], humans: Side[] = ["user"]): DraftState {
-  const queue = drawDraftPool(category, players);
+export function createDraft(category: CategoryId | string, players: Player[], humans: Side[] = ["user"]): DraftState {
+  // Use the unified pool resolver so both standard categories and daily
+  // theme IDs work (multiplayer matches can use either).
+  const queue = drawPool(category);
   const [currentPlayer = null, ...rest] = queue;
   return {
     category,

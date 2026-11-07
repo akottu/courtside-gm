@@ -8,14 +8,14 @@ export const CATEGORIES: Category[] = [
     description: "Enshrined legends of the game, from every era.",
   },
   {
-    id: "2010s-stars",
-    name: "2010s Stars",
-    description: "The players who defined basketball's most recent decade.",
+    id: "all-stars",
+    name: "All-Stars",
+    description: "Every player who made an All-Star team — the broadest talent pool.",
   },
   {
-    id: "all-decades",
-    name: "All-Decades",
-    description: "The entire player pool — anyone, from any era.",
+    id: "champions",
+    name: "Champions",
+    description: "Ring bearers only. Every player here has at least one title.",
   },
   {
     id: "nba-75",
@@ -26,6 +26,16 @@ export const CATEGORIES: Category[] = [
     id: "modern-day",
     name: "Modern Day",
     description: "Today's players, rated at their current ability.",
+  },
+  {
+    id: "all-decades",
+    name: "All-Decades",
+    description: "The entire player pool — anyone, from any era.",
+  },
+  {
+    id: "2010s-stars",
+    name: "2010s Stars",
+    description: "The players who defined basketball's most recent decade.",
   },
 ];
 

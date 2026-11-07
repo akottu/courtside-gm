@@ -6,7 +6,9 @@ import type { Roster } from "./types";
  * boost to their effective ratings during the series simulation.
  *
  * - 2 players from the same team: +1.0 each
- * - 3+ players from the same team: +1.5 each
+ * - 3 players from the same team: +1.5 each
+ * - 4 players from the same team: +2.0 each
+ * - 5 players from the same team: +3.0 each
  *
  * The boost is small enough that raw talent still wins, but big enough to
  * matter in a close series and to reward intentional team-building.
@@ -29,7 +31,10 @@ export function chemistryBonuses(roster: Roster): number[] {
 
   teamCounts.forEach((slots) => {
     if (slots.length < 2) return;
-    const bonus = slots.length >= 3 ? 1.5 : 1.0;
+    const bonus =
+      slots.length >= 5 ? 3.0 :
+      slots.length >= 4 ? 2.0 :
+      slots.length >= 3 ? 1.5 : 1.0;
     for (const idx of slots) {
       bonuses[idx] = bonus;
     }

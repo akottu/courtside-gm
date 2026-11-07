@@ -22,6 +22,8 @@ export interface Player {
 
 export type CategoryId =
   | "hall-of-fame"
+  | "all-stars"
+  | "champions"
   | "2010s-stars"
   | "all-decades"
   | "nba-75"

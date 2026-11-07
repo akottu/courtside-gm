@@ -1,4 +1,5 @@
-import { getCategoryPool, shuffle } from "./categories";
+import { shuffle } from "./categories";
+import { getPool } from "./pools";
 import { bestSlotForPosition, openSlotIndexes, optimalOpenSlots, pickSlotFromOptions } from "./draft";
 import { simulateSeries, teamStrength, type SeriesResult } from "./simulation";
 import { ROSTER_SIZE, STARTING_BUDGET, type CategoryId, type Player, type Roster, type RosterEntry } from "./types";
@@ -105,14 +106,15 @@ export interface GroupResults {
 const POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;
 
 /** Largest group a game type can host (5 players each). */
-export function maxGroupSize(category: CategoryId, players: Player[]): number {
-  return Math.min(GROUP_MAX, Math.floor(getCategoryPool(category, players).length / ROSTER_SIZE));
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function maxGroupSize(category: CategoryId | string, _players?: Player[]): number {
+  return Math.min(GROUP_MAX, Math.floor(getPool(category).length / ROSTER_SIZE));
 }
 
 /** Draws players x 5 with positions as even as the category allows. */
-export function drawGroupPool(category: CategoryId, players: Player[], seats: number): Player[] {
+export function drawGroupPool(category: CategoryId | string, _players: Player[], seats: number): Player[] {
   const size = seats * ROSTER_SIZE;
-  const pool = getCategoryPool(category, players);
+  const pool = getPool(category);
   if (pool.length < size) throw new Error(`Not enough players in this game type for ${seats} GMs.`);
   const byPos = Object.fromEntries(POSITIONS.map((p) => [p, shuffle(pool.filter((x) => x.positions[0] === p))]));
   const picked: Player[] = [];

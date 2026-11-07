@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
 import { CATEGORIES } from "@/lib/categories";
+import { dailyTheme } from "@/lib/dailyThemes";
 import { groupAction } from "@/lib/groupClient";
 import { matchAction } from "@/lib/matchClient";
 import { LIVE_BID_SECONDS } from "@/lib/pvp";
@@ -79,11 +80,15 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
   const format = pace === "live" ? "live" : listStyle;
   const pool = category === "any" ? null : category;
 
+  // All possible pools for "Any pool" randomization: 5 standard + today's daily
+  const daily = dailyTheme();
+  const allPoolIds = [...CATEGORIES.map((c) => c.id), daily.theme.id];
+
   async function run(kind: "create" | "quick") {
     setBusy(true);
     setError(null);
     const visibility = audience === "online" ? "public" : "private";
-    const chosen = pool ?? CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)].id;
+    const chosen = pool ?? allPoolIds[Math.floor(Math.random() * allPoolIds.length)];
     const result =
       size === "group"
         ? kind === "quick"
@@ -155,7 +160,11 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
       <div>
         <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Player pool</p>
         <div className="flex flex-wrap gap-1.5">
-          {[...(audience === "online" ? [{ id: "any", name: "Any pool" }] : []), ...CATEGORIES].map((c) => (
+          {[
+            ...(audience === "online" ? [{ id: "any", name: "Any pool" }] : []),
+            ...CATEGORIES,
+            { id: daily.theme.id, name: `${daily.theme.emoji} ${daily.theme.name}` },
+          ].map((c) => (
             <button
               key={c.id}
               onClick={() => setCategory(c.id)}

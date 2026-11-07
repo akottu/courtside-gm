@@ -1,6 +1,6 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
-import { CATEGORIES } from "@/lib/categories";
+import { allPoolIds, isValidPoolId } from "@/lib/pools";
 import type { BidAction } from "@/lib/draft";
 import {
   ASYNC_LOBBY_MS,
@@ -273,7 +273,7 @@ async function backInControl(db: SupabaseClient, id: string, userId: string): Pr
 async function handle(db: SupabaseClient, userId: string, body: Body): Promise<Record<string, unknown>> {
   switch (body.op) {
     case "create": {
-      if (!CATEGORIES.some((c) => c.id === body.category)) throw new HttpError(400, "Unknown game type.");
+      if (!isValidPoolId(body.category)) throw new HttpError(400, "Unknown game type.");
       const { count } = await db
         .from("matches")
         .select("id", { count: "exact", head: true })
@@ -304,7 +304,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     case "quick": {
       // Join the oldest open public game that fits; otherwise open one.
       const format = body.format === "rounds" || body.format === "live" ? body.format : "sealed";
-      if (body.category && !CATEGORIES.some((c) => c.id === body.category)) throw new HttpError(400, "Unknown game type.");
+      if (body.category && !isValidPoolId(body.category)) throw new HttpError(400, "Unknown game type.");
       const since = new Date(Date.now() - (format === "live" ? LIVE_LOBBY_MS : ASYNC_LOBBY_MS)).toISOString();
       let q = db
         .from("matches")
@@ -326,7 +326,8 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
           // Someone else got it first; try the next one.
         }
       }
-      const category = body.category ?? CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)].id;
+      const pools = allPoolIds();
+      const category = body.category ?? pools[Math.floor(Math.random() * pools.length)];
       const created = await handle(db, userId, { op: "create", category, format, visibility: "public" });
       return { ...created, joined: false };
     }

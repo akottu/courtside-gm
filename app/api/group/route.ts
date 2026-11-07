@@ -2,7 +2,7 @@ import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import playersData from "@/data/players.json";
 import { authedUser, displayName, HttpError } from "@/lib/apiServer";
-import { CATEGORIES } from "@/lib/categories";
+import { allPoolIds, isValidPoolId, getPool } from "@/lib/pools";
 import {
   allPassList,
   createGroupDraft,
@@ -14,7 +14,6 @@ import {
   groupRatingChanges,
   groupToPlace,
   placeGroupPick,
-  maxGroupSize,
   playBracket,
   resolveGroupDraft,
   resolveGroupRound,
@@ -40,7 +39,7 @@ import {
 import { getCpuBid } from "@/lib/cpu";
 import { withSeed } from "@/lib/pvpEngine";
 import { getAdminClient } from "@/lib/supabaseAdmin";
-import type { CategoryId, Player } from "@/lib/types";
+import { ROSTER_SIZE, type CategoryId, type Player } from "@/lib/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 // Group matches. Same model as /api/match: every write is checked and made
@@ -270,12 +269,12 @@ async function resolve(db: SupabaseClient, match: GroupRow, members: MemberRow[]
 async function handle(db: SupabaseClient, userId: string, body: Body): Promise<Record<string, unknown>> {
   switch (body.op) {
     case "create": {
-      const category = CATEGORIES.find((c) => c.id === body.category);
-      if (!category) throw new HttpError(400, "Unknown game type.");
+      if (!isValidPoolId(body.category)) throw new HttpError(400, "Unknown game type.");
       const size = Number(body.size);
-      const cap = maxGroupSize(category.id, PLAYERS);
-      if (!Number.isInteger(size) || size < GROUP_MIN || size > Math.min(GROUP_MAX, cap)) {
-        throw new HttpError(400, `${category.name} supports ${GROUP_MIN} to ${cap} GMs.`);
+      const poolPlayers = getPool(body.category);
+      const cap = Math.min(GROUP_MAX, Math.floor(poolPlayers.length / ROSTER_SIZE));
+      if (!Number.isInteger(size) || size < GROUP_MIN || size > cap) {
+        throw new HttpError(400, `This pool supports ${GROUP_MIN} to ${cap} GMs.`);
       }
       const name = await displayName(db, userId);
       const visibility = body.visibility === "public" ? "public" : "private";
@@ -284,7 +283,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       for (let attempt = 0; attempt < 4; attempt++) {
         const { data, error } = await db
           .from("group_matches")
-          .insert({ code: makeJoinCode(), category: category.id, size, visibility, pace, format, host_id: userId, host_name: name })
+          .insert({ code: makeJoinCode(), category: body.category, size, visibility, pace, format, host_id: userId, host_name: name })
           .select("id, code")
           .single();
         if (error?.code === "23505") continue;
@@ -304,7 +303,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const format = formatOf(body);
       const pace = format === "live" ? "live" : "async";
       const size = Number(body.size);
-      if (body.category && !CATEGORIES.some((c) => c.id === body.category)) throw new HttpError(400, "Unknown game type.");
+      if (body.category && !isValidPoolId(body.category)) throw new HttpError(400, "Unknown game type.");
       const since = new Date(Date.now() - (pace === "live" ? LIVE_LOBBY_MS : ASYNC_LOBBY_MS)).toISOString();
       let q = db
         .from("group_matches")
@@ -327,8 +326,11 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
           // Full or started by now; try the next one.
         }
       }
-      const fits = CATEGORIES.filter((c) => maxGroupSize(c.id, PLAYERS) >= size);
-      const category = body.category ?? fits[Math.floor(Math.random() * fits.length)].id;
+      const pools = allPoolIds().filter((id) => {
+        const p = getPool(id);
+        return Math.floor(p.length / ROSTER_SIZE) >= size;
+      });
+      const category = body.category ?? pools[Math.floor(Math.random() * pools.length)];
       const created = await handle(db, userId, { op: "create", category, size, visibility: "public", format });
       return { ...created, joined: false };
     }

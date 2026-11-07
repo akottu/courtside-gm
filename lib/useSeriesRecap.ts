@@ -26,7 +26,7 @@ export interface SeriesRecap {
 const CLIENT_TIMEOUT_MS = 18_000;
 
 interface RecapInputs {
-  category: CategoryId | null;
+  category: CategoryId | string | null;
   userRoster: Roster | null;
   cpuRoster: Roster | null;
   series: SeriesResult | null;
