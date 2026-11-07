@@ -167,12 +167,19 @@ export function buildGameRecord(params: {
   };
 }
 
-export type SaveResult = { ok: true } | { ok: false; error: string };
+export type SaveResult = { ok: true; id: string } | { ok: false; error: string };
 
 export async function saveGameRecord(client: SupabaseClient, record: NewGameRecord): Promise<SaveResult> {
-  const { error } = await client.from("games").insert(record);
-  if (error) return { ok: false, error: error.message };
-  return { ok: true };
+  const { data, error } = await client.from("games").insert(record).select("id").single();
+  if (error || !data) return { ok: false, error: error?.message ?? "No data returned" };
+  return { ok: true, id: data.id };
+}
+
+/** Fetch a single game by ID (for share pages). */
+export async function fetchGameById(client: SupabaseClient, id: string): Promise<GameRecord | null> {
+  const { data, error } = await client.from("games").select("*").eq("id", id).single();
+  if (error || !data) return null;
+  return data as GameRecord;
 }
 
 // Stats on the profile page are computed from the full history rather than a

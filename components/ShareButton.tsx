@@ -13,14 +13,19 @@ export default function ShareButton({
   text,
   label = "Share result",
   className = "",
+  gameId,
 }: {
   params: Record<string, string | number>;
   text: string;
   label?: string;
   className?: string;
+  gameId?: string | null;
 }) {
   const [copied, setCopied] = useState(false);
-  const url = `${SITE}/share?${new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)])).toString()}`;
+  // If we have a game ID, use the game share page; otherwise fall back to param-based share
+  const url = gameId
+    ? `${SITE}/game/${gameId}`
+    : `${SITE}/share?${new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)])).toString()}`;
 
   async function share() {
     const nav = typeof navigator !== "undefined" ? navigator : null;

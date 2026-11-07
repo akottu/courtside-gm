@@ -29,6 +29,10 @@ interface GameSaveIndicatorProps {
 
 type SaveStatus = "idle" | "saving" | "saved" | "error";
 
+/** The saved game ID, set after a successful save. Used for share links. */
+let lastSavedGameId: string | null = null;
+export function getLastSavedGameId(): string | null { return lastSavedGameId; }
+
 /**
  * Saves the completed game as soon as the results screen mounts, for signed-in
  * users only, and reports what happened. There's no save button by design —
@@ -66,6 +70,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
       })
     );
     if (result.ok) {
+      lastSavedGameId = result.id;
       setStatus("saved");
       announcePlayed(); // new achievements show up as a toast
       if (payload.challengeWeek) {

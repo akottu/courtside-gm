@@ -10,7 +10,7 @@ import { createChallenge, completeChallenge } from "@/lib/challenges";
 import PlayerCard from "@/components/PlayerCard";
 import SeriesResult from "@/components/SeriesResult";
 import DraftHistory from "@/components/DraftHistory";
-import GameSaveIndicator from "@/components/GameSaveIndicator";
+import GameSaveIndicator, { getLastSavedGameId } from "@/components/GameSaveIndicator";
 import CopyScoreBlock from "@/components/CopyScoreBlock";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 
@@ -156,6 +156,7 @@ export default function ResultsPage() {
           />
           {!challengeWeek && (
             <ShareButton
+              gameId={getLastSavedGameId()}
               params={{
                 k: "result",
                 w: series.winner === "user" ? 1 : 0,
