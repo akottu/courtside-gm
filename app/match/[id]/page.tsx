@@ -178,6 +178,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               Cancel
             </button>
           </div>
+          <Link href="/" className="text-sm font-semibold text-neutral-500 hover:text-amber-400 transition">
+            ← Back to home
+          </Link>
           {errorLine}
         </Shell>
       );
