@@ -10,7 +10,7 @@ import { supabase } from "@/lib/supabase";
  */
 export default function NotificationPrefs() {
   const { user } = useAuth();
-  const [enabled, setEnabled] = useState(false);
+  const [enabled, setEnabled] = useState(true);
   const [loaded, setLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
 

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import DailyThemeCard from "@/components/DailyThemeCard";
-import NotificationPrefs from "@/components/NotificationPrefs";
 import SiteHeader from "@/components/SiteHeader";
 import WeeklyChallenge from "@/components/WeeklyChallenge";
 import YourGames from "@/components/play/YourGames";
@@ -24,8 +23,6 @@ export default function LandingPage() {
         </div>
 
         <YourGames scope="all" hideWhenEmpty />
-
-        <NotificationPrefs />
 
         <WeeklyChallenge />
 
