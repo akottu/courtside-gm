@@ -80,7 +80,7 @@ export default function WeeklyChallenge() {
         </div>
         {loading ? null : user ? (
           <Link
-            href={`/draft?challenge=${thisWeek.week}&stars=1`}
+            href={`/draft?challenge=${thisWeek.week}`}
             className="shrink-0 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
           >
             {mine ? "Try again" : "Play"}
