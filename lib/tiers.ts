@@ -10,7 +10,7 @@ export const TIERS: Tier[] = [
   { name: "Elite", min: 95, max: 99, color: "#FFD700" },
   { name: "Star", min: 88, max: 94, color: "#C0C0C0" },
   { name: "Starter", min: 78, max: 87, color: "#CD7F32" },
-  { name: "Role Player", min: -Infinity, max: 77, color: "#555555" },
+  { name: "Role Player", min: -Infinity, max: 77, color: "#5B9BD5" },
 ];
 
 export function getTier(rating: number): Tier {
