@@ -1,5 +1,6 @@
 import Link from "next/link";
 import DailyThemeCard from "@/components/DailyThemeCard";
+import NotificationPrefs from "@/components/NotificationPrefs";
 import SiteHeader from "@/components/SiteHeader";
 import WeeklyChallenge from "@/components/WeeklyChallenge";
 import YourGames from "@/components/play/YourGames";
@@ -43,6 +44,8 @@ export default function LandingPage() {
             </Link>
           ))}
         </section>
+
+        <NotificationPrefs />
 
         <p className="text-xs text-neutral-600">
           $25 budget &middot; 5 roster slots &middot; blind bids &middot; 7-game series
