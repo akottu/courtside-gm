@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
-import GmLabel from "@/components/GmLabel";
 import type { ChallengeStandingRow } from "@/lib/gameRecords";
 
 function formatResult(row: ChallengeStandingRow): string {
@@ -36,10 +35,15 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
         <Avatar name={row.display_name} url={row.avatar_url} size={26} />
         <Link
           href={`/profile/${row.user_id}`}
-          className="flex min-w-0 flex-1 cursor-pointer items-center text-left text-sm font-semibold text-white underline-offset-2 transition hover:text-amber-300 hover:underline"
+          className="flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
         >
-          <GmLabel name={row.display_name} style={row.avatar_url} showTitle />
-          {isMe && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}
+          <span className="flex items-center gap-1.5">
+            <span className="text-sm font-semibold text-white hover:text-amber-300">{row.display_name}</span>
+            {isMe && <span className="text-[10px] font-bold uppercase text-amber-400">you</span>}
+          </span>
+          {row.gm_title && (
+            <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
+          )}
         </Link>
         <span className="hidden shrink-0 text-[11px] text-neutral-600 sm:inline">
           best on try {row.tries_to_best}

@@ -213,6 +213,7 @@ export interface LeaderboardRow {
   win_pct: number;
   avg_team_rating: number;
   net_wins: number;
+  gm_title: string | null;
 }
 
 export const LEADERBOARD_MIN_GAMES = 5;
@@ -255,6 +256,7 @@ export interface ChallengeStandingRow {
   /** Which try produced the best run: the tiebreaker after team rating. */
   tries_to_best: number;
   played_at: string;
+  gm_title: string | null;
 }
 
 export const CHALLENGE_STANDINGS_SIZE = 50;

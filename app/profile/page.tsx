@@ -31,6 +31,7 @@ export default function ProfilePage() {
   const { enabled, loading: authLoading, user, displayName, avatarUrl, signInWithGoogle } = useAuth();
   const [games, setGames] = useState<GameRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [gmTitle, setGmTitle] = useState<string | null>(null);
 
   const load = useCallback(async (userId: string) => {
     if (!supabase) return;
@@ -38,6 +39,9 @@ export default function ProfilePage() {
     const result = await fetchUserGames(supabase, userId);
     if (result.ok) setGames(result.games);
     else setError(result.error);
+    // Fetch gm_title
+    const { data: profile } = await supabase.from("profiles").select("gm_title").eq("id", userId).single();
+    if (profile?.gm_title) setGmTitle(profile.gm_title);
   }, []);
 
   useEffect(() => {
@@ -118,9 +122,12 @@ export default function ProfilePage() {
             <div className="flex items-center gap-4">
               <Avatar name={displayName} url={avatarUrl} size={56} />
               <div className="min-w-0">
-                <h1 className="flex text-2xl font-extrabold text-white">
-                  <GmLabel name={displayName ?? "GM"} style={avatarUrl} showTitle />
+                <h1 className="text-2xl font-extrabold text-white">
+                  <GmLabel name={displayName ?? "GM"} style={avatarUrl} />
                 </h1>
+                {gmTitle && (
+                  <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">{gmTitle}</p>
+                )}
                 <p className="text-sm text-neutral-500">
                   {stats.gamesPlayed === 1 ? "1 game vs CPU" : `${stats.gamesPlayed} games vs CPU`}
                   {pvpGames.length > 0 && ` · ${pvpGames.length} head-to-head`}

@@ -93,7 +93,6 @@ export default function AvatarPicker() {
             ["picture", `Jersey ${rewards.jerseys.size}/${AVATAR_PLAYERS.length}`],
             ["color", `Name color ${rewards.colors.size}`],
             ["ring", `Ring ${rewards.rings.size}`],
-            ["title", `Title ${titles.length}`],
           ] as [Tab, string][]
         ).map(([t, label]) => (
           <button

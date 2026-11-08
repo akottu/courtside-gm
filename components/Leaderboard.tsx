@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Avatar from "@/components/Avatar";
-import GmLabel from "@/components/GmLabel";
 import { useAuth } from "@/lib/AuthContext";
 import { fetchLeaderboard, LEADERBOARD_MIN_GAMES, type LeaderboardRow as LBRow } from "@/lib/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
@@ -24,9 +23,14 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
     >
       <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
       <Avatar name={row.display_name} url={row.avatar_url} size={26} />
-      <span className="flex min-w-0 flex-1 items-center text-left text-sm font-semibold text-white">
-        <GmLabel name={row.display_name} style={row.avatar_url} showTitle />
-        {isMe && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}
+      <span className="flex min-w-0 flex-1 flex-col text-left">
+        <span className="flex items-center gap-1.5">
+          <span className="text-sm font-semibold text-white">{row.display_name}</span>
+          {isMe && <span className="text-[10px] font-bold uppercase text-amber-400">you</span>}
+        </span>
+        {row.gm_title && (
+          <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
+        )}
       </span>
       <span className="shrink-0 font-mono text-xs text-neutral-500">
         {row.wins}-{row.losses}
