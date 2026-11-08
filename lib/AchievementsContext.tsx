@@ -237,9 +237,8 @@ function Toasts({
         </div>
       )}
       {shown.map((a) => (
-        <Link
+        <button
           key={a.id}
-          href="/profile#achievements"
           onClick={() => onDismiss(a.id)}
           className="pointer-events-auto flex w-full max-w-sm animate-pop items-center gap-3 rounded-2xl border border-amber-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur transition hover:border-amber-500"
         >
@@ -250,21 +249,20 @@ function Toasts({
           ) : (
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-xl">🏆</span>
           )}
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 text-left">
             <p className="text-[11px] font-bold uppercase tracking-widest text-amber-400">Unlocked</p>
             <p className="text-sm font-bold text-white">{a.name}</p>
           </div>
-          <span className="shrink-0 text-xs text-neutral-500">Tap to equip →</span>
-        </Link>
+          <span className="shrink-0 text-xs text-neutral-500">✕</span>
+        </button>
       ))}
-      {more > 0 && (
-        <Link
-          href="/profile#achievements"
+      {(more > 0 || shown.length > 0) && (
+        <button
           onClick={onDismissAll}
-          className="pointer-events-auto rounded-full bg-neutral-900 px-4 py-1.5 text-xs font-semibold text-amber-400"
+          className="pointer-events-auto rounded-full bg-neutral-900 px-4 py-1.5 text-xs font-semibold text-neutral-400 transition hover:text-amber-400"
         >
-          +{more} more unlocked &rarr; see all
-        </Link>
+          {more > 0 ? `Dismiss all (+${more} more)` : "Dismiss"}
+        </button>
       )}
     </div>
   );

@@ -6,6 +6,7 @@ import Leaderboard from "@/components/Leaderboard";
 import PageHeading from "@/components/play/PageHeading";
 import SiteHeader from "@/components/SiteHeader";
 import { CATEGORIES } from "@/lib/categories";
+import { THEMES } from "@/lib/dailyThemes";
 
 type Difficulty = "all" | "stars";
 
@@ -55,6 +56,22 @@ export default function CpuPage() {
               <span className="text-sm text-neutral-500">{cat.description}</span>
             </Link>
           ))}
+        </div>
+
+        <div className="w-full">
+          <h2 className="mb-3 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">By Decade</h2>
+          <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
+            {THEMES.filter((t) => t.id.endsWith("-stars") && t.id.match(/^\d/)).map((theme) => (
+              <Link
+                key={theme.id}
+                href={`/draft?category=${theme.id}${difficulty === "stars" ? "&stars=1" : ""}`}
+                className="group flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3 text-center transition hover:border-amber-500 hover:bg-neutral-900"
+              >
+                <span className="text-xl">{theme.emoji}</span>
+                <span className="text-sm font-bold text-white group-hover:text-amber-400">{theme.name}</span>
+              </Link>
+            ))}
+          </div>
         </div>
         <Leaderboard />
       </main>

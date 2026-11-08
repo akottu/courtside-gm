@@ -57,13 +57,18 @@ export const THEMES: DailyTheme[] = [
   { id: "jersey-3", name: "The #3s", emoji: "3️⃣", description: "Wade, AI, CP3 — the best to wear number 3.", filter: (p) => p.number === 3 },
   { id: "jersey-33", name: "The #33s", emoji: "🏀", description: "Bird, Kareem, Pippen, Ewing — a legendary number.", filter: (p) => p.number === 33 },
 
-  // Era mashups
+  // Era / Decade pools
   { id: "pre-merger", name: "Pre-Merger Legends", emoji: "📺", description: "The pioneers — players from before the ABA-NBA merger.", filter: (p) => {
     const eraStart = parseInt(p.era);
     return !isNaN(eraStart) && eraStart < 1976;
   }},
-  { id: "90s-kids", name: "90s Basketball", emoji: "📼", description: "The golden era. Physical, dramatic, iconic.", filter: (p) => p.era.includes("1990") || p.era.includes("1980s-2000") },
-  { id: "2000s-era", name: "2000s Hoops", emoji: "💿", description: "The post-Jordan era — AI, Kobe, Duncan, Shaq.", filter: (p) => p.era.includes("2000") && !p.era.includes("2020") },
+  { id: "1960s-stars", name: "1960s Stars", emoji: "🏛️", description: "Russell, Wilt, Oscar — the originals.", filter: (p) => p.era.includes("196") },
+  { id: "1970s-stars", name: "1970s Stars", emoji: "🕺", description: "Kareem, Dr. J, the ABA merger era.", filter: (p) => p.era.includes("197") },
+  { id: "1980s-stars", name: "1980s Stars", emoji: "🎸", description: "Magic vs Bird. Showtime. The Celtics dynasty.", filter: (p) => p.era.includes("198") },
+  { id: "1990s-stars", name: "1990s Stars", emoji: "📼", description: "The golden era. Physical, dramatic, iconic.", filter: (p) => p.era.includes("199") },
+  { id: "2000s-stars", name: "2000s Stars", emoji: "💿", description: "The post-Jordan era — AI, Kobe, Duncan, Shaq.", filter: (p) => p.era.includes("200") && !p.era.includes("2020") },
+  { id: "2010s-stars", name: "2010s Stars", emoji: "📱", description: "The players who defined the social media era.", filter: (p) => p.era.includes("201") },
+  { id: "2020s-stars", name: "2020s Stars", emoji: "🔥", description: "Today's game. Jokic, Giannis, Wemby, and the next wave.", filter: (p) => p.era.includes("202") },
 ];
 
 /**

@@ -10,7 +10,7 @@ import { challengeSeed } from "./challenge";
 
 interface GameContextValue {
   players: Player[];
-  category: CategoryId | null;
+  category: CategoryId | string | null;
   draft: DraftState | null;
   series: SeriesResult | null;
   /** The weekly challenge this game belongs to, or null for a normal game. */
@@ -21,7 +21,7 @@ interface GameContextValue {
   beatMyLineupId: string | null;
   /** The pool of players used in this draft (for challenge link creation). */
   draftPool: Player[] | null;
-  startDraft: (category: CategoryId, challengeWeek?: string | null, starsOnly?: boolean) => void;
+  startDraft: (category: CategoryId | string, challengeWeek?: string | null, starsOnly?: boolean) => void;
   startDailyDraft: (dateLabel: string, themeId: string, pool: Player[]) => void;
   startChallengeDraft: (challengeId: string, category: string, pool: Player[]) => void;
   submitUserBid: (amount: number) => void;
@@ -38,7 +38,7 @@ const GameContext = createContext<GameContextValue | null>(null);
 const PLAYERS = playersData as Player[];
 
 export function GameProvider({ children }: { children: ReactNode }) {
-  const [category, setCategory] = useState<CategoryId | null>(null);
+  const [category, setCategory] = useState<CategoryId | string | null>(null);
   const [draft, setDraft] = useState<DraftState | null>(null);
   const [series, setSeries] = useState<SeriesResult | null>(null);
   const [challengeWeek, setChallengeWeek] = useState<string | null>(null);
@@ -46,7 +46,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [beatMyLineupId, setBeatMyLineupId] = useState<string | null>(null);
   const [draftPool, setDraftPool] = useState<Player[] | null>(null);
 
-  const startDraft = useCallback((cat: CategoryId, week: string | null = null, starsOnly = false) => {
+  const startDraft = useCallback((cat: CategoryId | string, week: string | null = null, starsOnly = false) => {
     setSeed(week ? challengeSeed(week) : null);
     setChallengeWeek(week);
     setDailyDate(null);
@@ -64,7 +64,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setChallengeWeek(null);
     setDailyDate(dateLabel);
     setBeatMyLineupId(null);
-    setCategory(themeId as CategoryId);
+    setCategory(themeId);
     setSeries(null);
     setDraftPool(pool);
     setDraft(createDraftFromPool(themeId as CategoryId, pool));

@@ -24,9 +24,9 @@ export type CategoryId =
   | "hall-of-fame"
   | "all-stars"
   | "champions"
-  | "2010s-stars"
-  | "all-decades"
   | "nba-75"
+  | "international"
+  | "all-decades"
   | "modern-day";
 
 export interface Category {

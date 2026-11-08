@@ -219,7 +219,8 @@
     ],
     "categories": [
       "modern-day",
-      "champions"
+      "champions",
+      "international"
     ],
     "current": {
       "team": "Nuggets",
@@ -252,7 +253,8 @@
       "2010s-stars",
       "modern-day",
       "nba-75",
-      "champions"
+      "champions",
+      "international"
     ],
     "current": {
       "team": "Heat",
@@ -285,7 +287,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "international"
     ],
     "country": "U.S. Virgin Islands",
     "rings": 5,
@@ -370,7 +373,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "international"
     ],
     "country": "Nigeria",
     "rings": 2,
@@ -530,7 +534,8 @@
       "hall-of-fame",
       "nba-75",
       "2010s-stars",
-      "champions"
+      "champions",
+      "international"
     ],
     "country": "Germany",
     "rings": 1,
@@ -862,7 +867,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "all-stars"
+      "all-stars",
+      "international"
     ],
     "country": "Jamaica",
     "rings": 0,
@@ -961,7 +967,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "nba-75"
+      "nba-75",
+      "international"
     ],
     "country": "Canada",
     "rings": 0,
@@ -1134,7 +1141,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "international"
     ],
     "country": "China",
     "height": 90
@@ -1195,7 +1203,8 @@
       "5x All-NBA First Team"
     ],
     "categories": [
-      "modern-day"
+      "modern-day",
+      "international"
     ],
     "current": {
       "team": "Lakers",
@@ -1222,7 +1231,8 @@
       "Scoring Champ"
     ],
     "categories": [
-      "modern-day"
+      "modern-day",
+      "international"
     ],
     "current": {
       "team": "Thunder",
@@ -1462,7 +1472,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "champions"
+      "champions",
+      "international"
     ],
     "country": "Argentina",
     "rings": 4
@@ -1485,7 +1496,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "champions"
+      "champions",
+      "international"
     ],
     "country": "France",
     "rings": 4
@@ -2868,7 +2880,8 @@
     ],
     "categories": [
       "modern-day",
-      "all-stars"
+      "all-stars",
+      "international"
     ],
     "current": {
       "team": "Kings",
@@ -3107,7 +3120,8 @@
     ],
     "categories": [
       "modern-day",
-      "all-stars"
+      "all-stars",
+      "international"
     ],
     "current": {
       "team": "Magic",
@@ -3893,7 +3907,8 @@
       "Rebounding Big"
     ],
     "categories": [
-      "modern-day"
+      "modern-day",
+      "international"
     ],
     "current": {
       "team": "Nuggets",
@@ -4099,7 +4114,8 @@
       "Steady Starter"
     ],
     "categories": [
-      "modern-day"
+      "modern-day",
+      "international"
     ],
     "current": {
       "team": "Hornets",
@@ -4128,7 +4144,8 @@
       "Unicorn Talent"
     ],
     "categories": [
-      "modern-day"
+      "modern-day",
+      "international"
     ],
     "current": {
       "team": "Spurs",
@@ -4522,7 +4539,8 @@
     ],
     "categories": [
       "2010s-stars",
-      "modern-day"
+      "modern-day",
+      "international"
     ],
     "current": {
       "team": "Timberwolves",
@@ -4702,7 +4720,8 @@
     ],
     "categories": [
       "2010s-stars",
-      "modern-day"
+      "modern-day",
+      "international"
     ],
     "current": {
       "team": "Warriors",
@@ -4825,7 +4844,8 @@
       "hall-of-fame",
       "2010s-stars",
       "all-stars",
-      "champions"
+      "champions",
+      "international"
     ],
     "poolRatings": {
       "2010s-stars": 88
@@ -4859,7 +4879,8 @@
     ],
     "categories": [
       "2010s-stars",
-      "champions"
+      "champions",
+      "international"
     ],
     "country": "Spain",
     "rings": 1
@@ -4998,7 +5019,8 @@
       "Shot Blocker"
     ],
     "categories": [
-      "2010s-stars"
+      "2010s-stars",
+      "international"
     ],
     "country": "Congo"
   },
@@ -6809,7 +6831,8 @@
     ],
     "categories": [
       "modern-day",
-      "all-stars"
+      "all-stars",
+      "international"
     ],
     "current": {
       "team": "Rockets",
@@ -6967,7 +6990,8 @@
     ],
     "categories": [
       "modern-day",
-      "all-stars"
+      "all-stars",
+      "international"
     ],
     "current": {
       "team": "Jazz",
@@ -7049,7 +7073,8 @@
     ],
     "categories": [
       "modern-day",
-      "all-stars"
+      "all-stars",
+      "international"
     ],
     "current": {
       "team": "Warriors",
@@ -7128,7 +7153,8 @@
     "rating": 79,
     "accolades": [],
     "categories": [
-      "modern-day"
+      "modern-day",
+      "international"
     ],
     "current": {
       "team": "Raptors",
@@ -7289,7 +7315,8 @@
     "categories": [
       "modern-day",
       "2010s-stars",
-      "all-stars"
+      "all-stars",
+      "international"
     ],
     "current": {
       "team": "Pacers",
@@ -7317,7 +7344,8 @@
     "rating": 75,
     "accolades": [],
     "categories": [
-      "modern-day"
+      "modern-day",
+      "international"
     ],
     "current": {
       "team": "Bulls",
@@ -7444,7 +7472,8 @@
     "rating": 77,
     "accolades": [],
     "categories": [
-      "modern-day"
+      "modern-day",
+      "international"
     ],
     "current": {
       "team": "Clippers",
@@ -7572,7 +7601,8 @@
       "Champion"
     ],
     "categories": [
-      "modern-day"
+      "modern-day",
+      "international"
     ],
     "current": {
       "team": "Nuggets",
@@ -8803,7 +8833,8 @@
       "Euroleague MVP"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "international"
     ],
     "country": "Lithuania",
     "id": 357
@@ -9541,7 +9572,8 @@
     ],
     "categories": [
       "all-stars",
-      "champions"
+      "champions",
+      "international"
     ],
     "rings": 1,
     "country": "Turkey"
@@ -9821,7 +9853,8 @@
       "DPOY candidate"
     ],
     "categories": [
-      "all-stars"
+      "all-stars",
+      "international"
     ],
     "current": {
       "team": "Nets",
@@ -9879,7 +9912,9 @@
       "Primo Pasta",
       "Never rebounded"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "rings": 0,
     "country": "Italy"
   },
@@ -10069,7 +10104,8 @@
       "Point-center"
     ],
     "categories": [
-      "champions"
+      "champions",
+      "international"
     ],
     "rings": 1,
     "country": "France"
@@ -10120,7 +10156,9 @@
       "Fan favorite",
       "John Wick actor"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "rings": 0,
     "country": "Serbia"
   },
@@ -10142,7 +10180,9 @@
       "Tacko Tuesday",
       "G League legend"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "rings": 0,
     "country": "Senegal"
   },
@@ -10221,7 +10261,9 @@
       "Kiwi big man",
       "Iron screen setter"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "current": {
       "team": "Rockets",
       "number": 12
@@ -10861,7 +10903,9 @@
       "Lob finisher",
       "Mavs lifer"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "rings": 0,
     "country": "Canada"
   },
@@ -10887,7 +10931,9 @@
       "Name change",
       "Controversial"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "rings": 0,
     "country": "Turkey"
   },
@@ -10912,7 +10958,9 @@
       "Spanish flair",
       "FIBA World Cup MVP"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "rings": 0,
     "country": "Spain"
   },
@@ -10941,7 +10989,8 @@
       "The Dragon"
     ],
     "categories": [
-      "all-stars"
+      "all-stars",
+      "international"
     ],
     "rings": 0,
     "country": "Slovenia"
@@ -11254,7 +11303,9 @@
       "Clutch shooter",
       "Serbian sniper"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "current": {
       "team": "Hawks",
       "number": 13
@@ -11284,7 +11335,9 @@
       "20+ PPG scorer",
       "Croatian sharpshooter"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "current": {
       "team": "Knicks",
       "number": 44
@@ -11312,7 +11365,9 @@
       "3-point specialist",
       "Latvian Laser"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "rings": 0,
     "country": "Latvia"
   },
@@ -11337,7 +11392,9 @@
       "Trash talker",
       "Aussie sniper"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "rings": 0,
     "country": "Australia"
   },
@@ -11539,7 +11596,9 @@
       "3-point shooting center",
       "Humanitarian"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "rings": 0,
     "country": "Sudan"
   },
@@ -11561,7 +11620,9 @@
       "MIP",
       "My Giant actor"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "rings": 0,
     "country": "Romania"
   },
@@ -11747,7 +11808,8 @@
       "Jordan's center"
     ],
     "categories": [
-      "champions"
+      "champions",
+      "international"
     ],
     "rings": 3,
     "country": "Australia"
@@ -12573,7 +12635,8 @@
     ],
     "categories": [
       "all-stars",
-      "champions"
+      "champions",
+      "international"
     ],
     "rings": 1,
     "country": "Serbia"
@@ -12653,7 +12716,8 @@
       "5x5 games"
     ],
     "categories": [
-      "all-stars"
+      "all-stars",
+      "international"
     ],
     "rings": 0,
     "country": "Russia"
@@ -12820,7 +12884,9 @@
       "Trash talker",
       "Physical defender"
     ],
-    "categories": [],
+    "categories": [
+      "international"
+    ],
     "current": {
       "team": "Rockets",
       "number": 9

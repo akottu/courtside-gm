@@ -135,9 +135,11 @@ for (const n of [1, 5, 10, 25, 50, 100, 250]) {
 }
 const POOLS: [string, string][] = [
   ["hall-of-fame", "Hall of Famers"],
-  ["2010s-stars", "2010s Stars"],
-  ["all-decades", "All Decades"],
+  ["all-stars", "All-Stars"],
+  ["champions", "Champions"],
   ["nba-75", "NBA 75"],
+  ["international", "International Stars"],
+  ["all-decades", "All Decades"],
   ["modern-day", "Modern Day"],
 ];
 for (const [pool, label] of POOLS) {
@@ -662,7 +664,7 @@ add("Groups", "group-worst-to-first", "Worst to First", "Win a group draft as th
 
 // --- Weekly challenge variety ---
 add("Weekly challenge", "ch-hall-fame", "Hall of Fame Week", "Win a weekly challenge in the Hall of Famers pool.", g((x) => ch(x) && x.user_won && x.category === "hall-of-fame"));
-add("Weekly challenge", "ch-2010s", "2010s Week", "Win a weekly challenge in the 2010s Stars pool.", g((x) => ch(x) && x.user_won && x.category === "2010s-stars"));
+add("Weekly challenge", "ch-all-stars", "All-Stars Week", "Win a weekly challenge in the All-Stars pool.", g((x) => ch(x) && x.user_won && x.category === "all-stars"));
 add("Weekly challenge", "ch-nba75", "NBA 75 Week", "Win a weekly challenge in the NBA 75 pool.", g((x) => ch(x) && x.user_won && x.category === "nba-75"));
 add("Weekly challenge", "ch-modern", "Modern Week", "Win a weekly challenge in the Modern Day pool.", g((x) => ch(x) && x.user_won && x.category === "modern-day"));
 add("Weekly challenge", "ch-all-decades", "All-Decades Week", "Win a weekly challenge in the All-Decades pool.", g((x) => ch(x) && x.user_won && x.category === "all-decades"));
@@ -757,6 +759,34 @@ add("Milestones", "comeback-king", "Comeback King", "Win 10 series after trailin
 add("Groups", "group-all-sizes", "Size Doesn't Matter", "Win a group draft of every size (3 through 8).", grp((e, t) => {
   void e;
   return t.groupsWon >= 6; // approximate — hard to track per-size without more state
+}));
+
+// --- Chemistry achievements ---
+add("Roster building", "chem-pair", "Chemistry 101", "Win a series with a same-team pair on your roster.", gw((x) => {
+  const teamCounts: Record<string, number> = {};
+  for (const s of roster(x)) if (s.team) teamCounts[s.team] = (teamCounts[s.team] ?? 0) + 1;
+  return Object.values(teamCounts).some((c) => c >= 2);
+}));
+add("Roster building", "chem-trio", "Big Three", "Win a series with 3 players from the same team.", gw((x) => {
+  const teamCounts: Record<string, number> = {};
+  for (const s of roster(x)) if (s.team) teamCounts[s.team] = (teamCounts[s.team] ?? 0) + 1;
+  return Object.values(teamCounts).some((c) => c >= 3);
+}));
+add("Roster building", "chem-quad", "Core Four", "Win a series with 4 players from the same team.", gw((x) => {
+  const teamCounts: Record<string, number> = {};
+  for (const s of roster(x)) if (s.team) teamCounts[s.team] = (teamCounts[s.team] ?? 0) + 1;
+  return Object.values(teamCounts).some((c) => c >= 4);
+}));
+add("Roster building", "chem-full", "Franchise Mode", "Win a series with all 5 players from the same team. Unlocks the team spirit ring.", gw((x) => {
+  const teamCounts: Record<string, number> = {};
+  for (const s of roster(x)) if (s.team) teamCounts[s.team] = (teamCounts[s.team] ?? 0) + 1;
+  return Object.values(teamCounts).some((c) => c >= 5);
+}), { kind: "ring", id: "spirit" });
+add("Roster building", "chem-underdog-win", "Chemistry Over Talent", "Beat a higher-rated team using a chemistry pair.", gw((x) => {
+  if (gap(x) <= 0) return false;
+  const teamCounts: Record<string, number> = {};
+  for (const s of roster(x)) if (s.team) teamCounts[s.team] = (teamCounts[s.team] ?? 0) + 1;
+  return Object.values(teamCounts).some((c) => c >= 2);
 }));
 
 // Legends (114): win with a legend to wear his jersey.

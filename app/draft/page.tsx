@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { CATEGORIES } from "@/lib/categories";
+import { poolName } from "@/lib/pools";
 import { canUserBid, openSlots, type DraftState } from "@/lib/draft";
 import { penaltyForSlot } from "@/lib/positionPenalty";
 import { useGame } from "@/lib/GameContext";
@@ -17,6 +17,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { chemistryBonuses, teammatePairs } from "@/lib/chemistry";
 import { currentChallenge } from "@/lib/challenge";
 import { fetchChallenge } from "@/lib/challenges";
+import { isValidPoolId } from "@/lib/pools";
 import { dailyTheme } from "@/lib/dailyThemes";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
 import playersData from "@/data/players.json";
@@ -51,7 +52,7 @@ function DraftPageInner() {
   const [simulated, setSimulated] = useState(false);
   const initializedRef = useRef(false);
 
-  const validCategory = (!dailyParam && !beatMyLineupParam) ? CATEGORIES.find((c) => c.id === categoryParam) : undefined;
+  const validCategory = (!dailyParam && !beatMyLineupParam && categoryParam && isValidPoolId(categoryParam)) ? categoryParam : undefined;
 
   // Reset refs when search params change (e.g. Play Again with &t= bust).
   const paramsKey = searchParams.toString();
@@ -103,7 +104,7 @@ function DraftPageInner() {
       }
     }
     initializedRef.current = true;
-    startDraft(validCategory.id, challenge?.week ?? null, starsOnly);
+    startDraft(validCategory, challenge?.week ?? null, starsOnly);
   }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly]);
 
   useEffect(() => {
@@ -182,11 +183,11 @@ function DraftPageInner() {
     );
   }
 
-  const categoryName = isDailyDraft
+  const catName = isDailyDraft
     ? `${dailyInfo!.theme.emoji} ${dailyInfo!.theme.name}`
     : isBeatMyLineup
       ? "Beat My Lineup"
-      : validCategory!.name;
+      : poolName(validCategory!);
 
   // Case B (2-3 zero-penalty slots to choose from) offers only those slots
   // and a 5s timer. Case C (no zero-penalty slot at all) offers every open
@@ -218,7 +219,7 @@ function DraftPageInner() {
         cpuBudget={draft.cpuBudget}
         userSlotsOpen={openSlots(draft.userRoster)}
         cpuSlotsOpen={openSlots(draft.cpuRoster)}
-        categoryName={challenge ? `Weekly Challenge · ${categoryName}` : categoryName}
+        categoryName={challenge ? `Weekly Challenge · ${catName}` : catName}
       />
 
       <div className="flex flex-1 flex-col gap-6 px-4 py-6">

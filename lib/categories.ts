@@ -23,9 +23,9 @@ export const CATEGORIES: Category[] = [
     description: "Members of the official NBA 75th Anniversary Team.",
   },
   {
-    id: "modern-day",
-    name: "Modern Day",
-    description: "Today's players, rated at their current ability.",
+    id: "international",
+    name: "International Stars",
+    description: "The best from outside the USA — the game is global.",
   },
   {
     id: "all-decades",
@@ -33,9 +33,9 @@ export const CATEGORIES: Category[] = [
     description: "The entire player pool — anyone, from any era.",
   },
   {
-    id: "2010s-stars",
-    name: "2010s Stars",
-    description: "The players who defined basketball's most recent decade.",
+    id: "modern-day",
+    name: "Modern Day",
+    description: "Today's players, rated at their current ability.",
   },
 ];
 
