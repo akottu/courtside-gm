@@ -21,7 +21,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 6,
@@ -53,7 +54,8 @@
       "nba-75",
       "2010s-stars",
       "modern-day",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "current": {
       "team": "76ers",
@@ -88,7 +90,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 6,
@@ -116,7 +119,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 2,
@@ -147,7 +151,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 11,
@@ -174,7 +179,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 5,
@@ -200,7 +206,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 3,
@@ -294,7 +301,8 @@
       "hall-of-fame",
       "nba-75",
       "champions",
-      "international"
+      "international",
+      "retired-jerseys"
     ],
     "country": "U.S. Virgin Islands",
     "rings": 5,
@@ -322,7 +330,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 4,
@@ -350,7 +359,8 @@
       "hall-of-fame",
       "nba-75",
       "2010s-stars",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 5,
@@ -380,7 +390,8 @@
       "hall-of-fame",
       "nba-75",
       "champions",
-      "international"
+      "international",
+      "retired-jerseys"
     ],
     "country": "Nigeria",
     "rings": 2,
@@ -408,7 +419,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1,
@@ -440,7 +452,8 @@
       "hall-of-fame",
       "nba-75",
       "all-stars",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1
@@ -551,7 +564,8 @@
       "nba-75",
       "2010s-stars",
       "champions",
-      "international"
+      "international",
+      "retired-jerseys"
     ],
     "country": "Germany",
     "rings": 1,
@@ -582,7 +596,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1,
@@ -615,7 +630,8 @@
       "hall-of-fame",
       "nba-75",
       "2010s-stars",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 3,
@@ -646,7 +662,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 0,
@@ -671,7 +688,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "nba-75"
+      "nba-75",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 0
@@ -694,7 +712,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "nba-75"
+      "nba-75",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 0
@@ -718,7 +737,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 2,
@@ -745,7 +765,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1
@@ -839,7 +860,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 6
@@ -864,7 +886,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 2,
@@ -890,7 +913,8 @@
       "hall-of-fame",
       "nba-75",
       "all-stars",
-      "international"
+      "international",
+      "retired-jerseys"
     ],
     "country": "Jamaica",
     "rings": 0,
@@ -915,7 +939,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 0
@@ -940,7 +965,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1
@@ -963,7 +989,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "nba-75"
+      "nba-75",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 0,
@@ -990,7 +1017,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "international"
+      "international",
+      "retired-jerseys"
     ],
     "country": "Canada",
     "rings": 0,
@@ -1048,7 +1076,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "nba-75"
+      "nba-75",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 0
@@ -1074,7 +1103,8 @@
       "hall-of-fame",
       "nba-75",
       "all-stars",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1,
@@ -1103,7 +1133,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "nba-75"
+      "nba-75",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 0
@@ -1127,7 +1158,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1
@@ -1151,7 +1183,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 5,
@@ -1176,7 +1209,8 @@
     "categories": [
       "hall-of-fame",
       "all-stars",
-      "international"
+      "international",
+      "retired-jerseys"
     ],
     "country": "China",
     "height": 90
@@ -1517,7 +1551,8 @@
     "categories": [
       "hall-of-fame",
       "champions",
-      "international"
+      "international",
+      "retired-jerseys"
     ],
     "country": "Argentina",
     "rings": 4
@@ -1541,7 +1576,8 @@
     "categories": [
       "hall-of-fame",
       "champions",
-      "international"
+      "international",
+      "retired-jerseys"
     ],
     "country": "France",
     "rings": 4
@@ -1564,7 +1600,8 @@
       "Finals MVP"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -1586,7 +1623,8 @@
       "4x Defensive POY"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -1610,7 +1648,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -1695,7 +1734,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 0
@@ -1719,7 +1759,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1,
@@ -1751,7 +1792,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1
@@ -2121,7 +2163,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1,
@@ -2377,7 +2420,8 @@
       "2x Defensive POY"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -2401,7 +2445,8 @@
       "Finger Wag"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -2446,7 +2491,8 @@
       "3x All-Star"
     ],
     "categories": [
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -2469,7 +2515,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 2
@@ -2494,7 +2541,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1
@@ -2518,7 +2566,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 2
@@ -2541,7 +2590,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -2566,7 +2616,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 0
@@ -2591,7 +2642,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1
@@ -2617,7 +2669,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 0
@@ -2660,7 +2713,8 @@
       "6x All-Star"
     ],
     "categories": [
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -2722,7 +2776,8 @@
       "2x Defensive POY"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -2744,7 +2799,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -2768,7 +2824,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -3736,7 +3793,8 @@
       "4x All-Star"
     ],
     "categories": [
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -3758,7 +3816,8 @@
       "Playground Legend"
     ],
     "categories": [
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -3781,7 +3840,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 2
@@ -4863,7 +4923,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 5
@@ -4889,7 +4950,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 2
@@ -4919,7 +4981,8 @@
       "2010s-stars",
       "all-stars",
       "champions",
-      "international"
+      "international",
+      "retired-jerseys"
     ],
     "poolRatings": {
       "2010s-stars": 88
@@ -5123,7 +5186,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -5166,7 +5230,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -6364,7 +6429,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1,
@@ -6396,7 +6462,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1
@@ -6447,7 +6514,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 6,
@@ -6474,7 +6542,8 @@
       "hall-of-fame",
       "nba-75",
       "all-stars",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1
@@ -6500,7 +6569,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 2
@@ -6525,7 +6595,8 @@
       "hall-of-fame",
       "nba-75",
       "all-stars",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1
@@ -6552,7 +6623,8 @@
       "hall-of-fame",
       "nba-75",
       "all-stars",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 8
@@ -6579,7 +6651,8 @@
       "hall-of-fame",
       "nba-75",
       "all-stars",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1,
@@ -6610,7 +6683,8 @@
       "hall-of-fame",
       "nba-75",
       "all-stars",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 10
@@ -6637,7 +6711,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1,
@@ -6671,7 +6746,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 2,
@@ -6702,7 +6778,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 3
@@ -6728,7 +6805,8 @@
       "hall-of-fame",
       "nba-75",
       "all-stars",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 4,
@@ -6755,7 +6833,8 @@
       "hall-of-fame",
       "nba-75",
       "all-stars",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1
@@ -6779,7 +6858,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 4
@@ -6805,7 +6885,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 1
@@ -6857,7 +6938,8 @@
     "categories": [
       "hall-of-fame",
       "nba-75",
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "country": "USA",
     "rings": 3
@@ -8066,7 +8148,8 @@
       "Finals MVP"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -8115,7 +8198,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -8137,7 +8221,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -8161,7 +8246,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -8184,7 +8270,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -8228,7 +8315,8 @@
       "8x Champion"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -8295,7 +8383,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -8343,7 +8432,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "country": "USA"
   },
@@ -8494,7 +8584,8 @@
     ],
     "categories": [
       "2010s-stars",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "poolRatings": {
       "2010s-stars": 90
@@ -8661,7 +8752,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "id": 344
   },
@@ -8682,7 +8774,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "id": 345
   },
@@ -8704,7 +8797,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "id": 346
   },
@@ -8769,7 +8863,8 @@
       "Olympic Gold"
     ],
     "categories": [
-      "hall-of-fame"
+      "hall-of-fame",
+      "retired-jerseys"
     ],
     "id": 349
   },
@@ -8792,7 +8887,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "id": 350
   },
@@ -8923,7 +9019,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "id": 356
   },
@@ -8967,7 +9064,8 @@
     ],
     "categories": [
       "hall-of-fame",
-      "all-stars"
+      "all-stars",
+      "retired-jerseys"
     ],
     "id": 358
   },
@@ -10174,7 +10272,8 @@
       "Clutch"
     ],
     "categories": [
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "rings": 5
   },
@@ -10198,7 +10297,8 @@
       "20 NBA seasons"
     ],
     "categories": [
-      "champions"
+      "champions",
+      "retired-jerseys"
     ],
     "rings": 3
   },

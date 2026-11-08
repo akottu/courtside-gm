@@ -26,6 +26,7 @@ export type CategoryId =
   | "champions"
   | "nba-75"
   | "international"
+  | "retired-jerseys"
   | "all-decades"
   | "modern-day";
 

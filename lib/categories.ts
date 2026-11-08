@@ -28,14 +28,19 @@ export const CATEGORIES: Category[] = [
     description: "The best from outside the USA — the game is global.",
   },
   {
-    id: "all-decades",
-    name: "All-Decades",
-    description: "The entire player pool — anyone, from any era.",
+    id: "retired-jerseys",
+    name: "Retired Jerseys",
+    description: "Players whose numbers hang in the rafters.",
   },
   {
     id: "modern-day",
     name: "Modern Day",
     description: "Today's players, rated at their current ability.",
+  },
+  {
+    id: "all-decades",
+    name: "All-Decades",
+    description: "The entire player pool — anyone, from any era.",
   },
 ];
 

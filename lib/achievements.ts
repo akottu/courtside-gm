@@ -139,8 +139,9 @@ const POOLS: [string, string][] = [
   ["champions", "Champions"],
   ["nba-75", "NBA 75"],
   ["international", "International Stars"],
-  ["all-decades", "All Decades"],
+  ["retired-jerseys", "Retired Jerseys"],
   ["modern-day", "Modern Day"],
+  ["all-decades", "All Decades"],
 ];
 for (const [pool, label] of POOLS) {
   for (const n of [10, 50]) {

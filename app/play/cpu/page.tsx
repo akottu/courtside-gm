@@ -10,8 +10,11 @@ import { THEMES } from "@/lib/dailyThemes";
 
 type Difficulty = "all" | "stars";
 
+const LEGEND_POOLS = ["hall-of-fame", "all-stars", "champions", "nba-75", "international", "retired-jerseys"];
+
 export default function CpuPage() {
   const [difficulty, setDifficulty] = useState<Difficulty>("all");
+  const starsParam = difficulty === "stars" ? "&stars=1" : "";
 
   return (
     <>
@@ -45,13 +48,23 @@ export default function CpuPage() {
           </div>
         </div>
 
+        {/* Modern Day — featured at top */}
+        <Link
+          href={`/draft?category=modern-day${starsParam}`}
+          className="group flex w-full flex-col items-center rounded-2xl border border-amber-500/30 bg-amber-500/5 px-5 py-4 text-center transition hover:border-amber-500 hover:bg-amber-500/10"
+        >
+          <span className="text-lg font-bold text-amber-400 group-hover:text-amber-300">Modern Day</span>
+          <span className="text-sm text-neutral-500">Today&rsquo;s players, rated at their current ability</span>
+        </Link>
+
+        {/* Legends section */}
         <div className="w-full">
-          <h2 className="mb-3 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">Player Pool</h2>
+          <h2 className="mb-3 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">Legends</h2>
           <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
-            {CATEGORIES.filter((c) => c.id !== "all-decades").map((cat) => (
+            {CATEGORIES.filter((c) => LEGEND_POOLS.includes(c.id)).map((cat) => (
               <Link
                 key={cat.id}
-                href={`/draft?category=${cat.id}${difficulty === "stars" ? "&stars=1" : ""}`}
+                href={`/draft?category=${cat.id}${starsParam}`}
                 className="group flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
               >
                 <span className="text-sm font-bold text-white group-hover:text-amber-400">{cat.name}</span>
@@ -60,11 +73,12 @@ export default function CpuPage() {
           </div>
         </div>
 
+        {/* By Decade section */}
         <div className="w-full">
           <h2 className="mb-3 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">By Decade</h2>
           <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
             <Link
-              href={`/draft?category=all-decades${difficulty === "stars" ? "&stars=1" : ""}`}
+              href={`/draft?category=all-decades${starsParam}`}
               className="group col-span-2 flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3 text-center transition hover:border-amber-500 hover:bg-neutral-900 sm:col-span-3"
             >
               <span className="text-sm font-bold text-white group-hover:text-amber-400">All-Decades</span>
@@ -73,7 +87,7 @@ export default function CpuPage() {
             {THEMES.filter((t) => t.id.endsWith("-stars") && t.id.match(/^\d/) && t.id !== "1960s-stars").map((theme) => (
               <Link
                 key={theme.id}
-                href={`/draft?category=${theme.id}${difficulty === "stars" ? "&stars=1" : ""}`}
+                href={`/draft?category=${theme.id}${starsParam}`}
                 className="group flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3 text-center transition hover:border-amber-500 hover:bg-neutral-900"
               >
                 <span className="text-xl">{theme.emoji}</span>
