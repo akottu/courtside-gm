@@ -236,7 +236,7 @@ export async function fetchLeaderboard(
     losses: Number(row.losses),
     win_pct: Number(row.win_pct),
     avg_team_rating: Number(row.avg_team_rating),
-    net_wins: Number((row as Record<string, unknown>).net_wins ?? (Number(row.wins) - Number(row.losses))),
+    net_wins: Number((row as unknown as Record<string, unknown>).net_wins ?? (Number(row.wins) - Number(row.losses))),
   }));
   return { ok: true, rows };
 }
