@@ -13,7 +13,9 @@ const PLAYERS = playersData as Player[];
 
 /** Players whose jerseys you can unlock: Hall of Famers, NBA 75, and retired jerseys. */
 export const AVATAR_PLAYERS: Player[] = PLAYERS.filter((p) =>
-  (p as Player & { categories?: string[] }).categories?.some((c) => c === "hall-of-fame" || c === "nba-75" || c === "retired-jerseys" || c === "champions" || c === "all-stars")
+  (p as Player & { categories?: string[] }).categories?.some((c) => c === "hall-of-fame" || c === "nba-75" || c === "retired-jerseys" || c === "champions" || c === "all-stars" || c === "modern-day") &&
+  // Modern Day players need 90+ rating to be unlockable; legends are all in
+  ((p as Player & { categories?: string[] }).categories!.some((c) => c !== "modern-day") || p.rating >= 90)
 ).sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name));
 
 const byId = new Map(PLAYERS.map((p) => [p.id, p]));
