@@ -850,6 +850,38 @@ add("Series drama", "comeback-0-3-color", "The Impossible Comeback", "Win a seri
 add("Milestones", "played-100-color", "Love of the Game", "Play 100 total games. Unlocks the Devotion Pink name color.",
   (e, t) => isGame(e) && t.played >= 100, { kind: "color", id: "DEVOTION" });
 
+// --- More rings ---
+add("Milestones", "won-25-ring", "Silver Anniversary", "Win 25 series. Unlocks the sapphire ring.",
+  (e, t) => won(e) && t.won >= 25, { kind: "ring", id: "sapphire" });
+add("Milestones", "won-75-ring", "Legend Status", "Win 75 series. Unlocks the amethyst ring.",
+  (e, t) => won(e) && t.won >= 75, { kind: "ring", id: "amethyst" });
+add("Series drama", "sweep-25", "Clean Sweep", "Sweep 25 series. Unlocks the solar ring.",
+  (e, t) => won(e) && isGame(e) && myLosses(e.game) === 0 && t.sweeps >= 25, { kind: "ring", id: "solar" });
+add("Series drama", "streak-15-ring", "Unstoppable", "Win 15 series in a row. Unlocks the void ring.",
+  (e, t) => won(e) && t.streak >= 15, { kind: "ring", id: "void" });
+add("Roster building", "underdog-10", "Giant Slayer", "Beat a higher-rated CPU team 10 times. Unlocks the toxic ring.",
+  (e, t) => won(e) && isGame(e) && gap(e.game) > 0 && t.lowerRatedWins >= 10, { kind: "ring", id: "toxic" });
+add("Milestones", "played-200-ring", "Lifer", "Play 200 total games. Unlocks the sunset ring.",
+  (e, t) => isGame(e) && t.played >= 200, { kind: "ring", id: "sunset" });
+
+// --- More name colors ---
+add("Series drama", "sweep-5-color", "Frostbite", "Sweep 5 series. Unlocks the Frost Blue name color.",
+  (e, t) => won(e) && isGame(e) && myLosses(e.game) === 0 && t.sweeps >= 5, { kind: "color", id: "FROST" });
+add("Roster building", "underdog-5-color", "Venom", "Beat a higher-rated CPU team 5 times. Unlocks the Toxic Green name color.",
+  (e, t) => won(e) && isGame(e) && gap(e.game) > 0 && t.lowerRatedWins >= 5, { kind: "color", id: "TOXIC" });
+add("Milestones", "won-50-color", "Royalty", "Win 50 series. Unlocks the Royal Purple name color.",
+  (e, t) => won(e) && t.won >= 50, { kind: "color", id: "ROYAL" });
+add("Series drama", "streak-5-color", "Midnight Run", "Win 5 series in a row. Unlocks the Midnight name color.",
+  (e, t) => won(e) && t.streak >= 5, { kind: "color", id: "MIDNIGHT" });
+add("Milestones", "played-50-color", "Sunset Grind", "Play 50 total games. Unlocks the Sunset name color.",
+  (e, t) => isGame(e) && t.played >= 50, { kind: "color", id: "SUNSET" });
+add("Weekly challenge", "ch-win-5", "Challenge Veteran", "Win 5 different weekly challenges. Unlocks the Blaze name color.",
+  (e, t) => {
+    if (!isGame(e) || !ch(e.game) || !e.game.user_won) return false;
+    const weeks = Array.from(t.challengeWeeks);
+    return weeks.length >= 5;
+  }, { kind: "color", id: "BLAZE" });
+
 export const ACHIEVEMENTS: AchievementInfo[] = A.map(({ test: _test, ...info }) => {
   void _test;
   return info;

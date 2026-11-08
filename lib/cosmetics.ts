@@ -148,6 +148,12 @@ export const NAME_COLORS: Record<string, NameColor> = {
   HOTRED: { label: "Hot Hand", css: "#EF4444" },
   COMEBACK: { label: "Comeback Orange", css: "linear-gradient(90deg,#F97316,#FDBA74,#EA580C)", gradient: true },
   DEVOTION: { label: "Devotion Pink", css: "#F472B6" },
+  FROST: { label: "Frost Blue", css: "linear-gradient(90deg,#7DD3FC,#E0F2FE,#38BDF8)", gradient: true },
+  TOXIC: { label: "Toxic Green", css: "#4ADE80" },
+  ROYAL: { label: "Royal Purple", css: "linear-gradient(90deg,#A855F7,#E9D5FF,#7C3AED)", gradient: true },
+  MIDNIGHT: { label: "Midnight", css: "linear-gradient(90deg,#1E3A5F,#60A5FA,#1E3A5F)", gradient: true },
+  SUNSET: { label: "Sunset", css: "linear-gradient(90deg,#F97316,#EC4899,#8B5CF6)", gradient: true },
+  BLAZE: { label: "Blaze", css: "linear-gradient(90deg,#EF4444,#F59E0B,#EF4444)", gradient: true },
 };
 
 /** Inline style for a GM's name in their chosen color (empty if none). */
@@ -183,4 +189,10 @@ export const RINGS: Record<string, Ring> = {
   rainbow: { label: "Rainbow", css: "conic-gradient(#EF4444,#F59E0B,#22C55E,#3B82F6,#A855F7,#EF4444)" },
   ruby: { label: "Ruby", css: "linear-gradient(135deg,#DC2626,#FCA5A5,#991B1B)" },
   neon: { label: "Neon", css: "conic-gradient(#22D3EE,#A3E635,#F472B6,#22D3EE,#818CF8,#22D3EE)" },
+  sapphire: { label: "Sapphire", css: "linear-gradient(135deg,#1D4ED8,#93C5FD,#1E3A8A)" },
+  amethyst: { label: "Amethyst", css: "linear-gradient(135deg,#7C3AED,#DDD6FE,#5B21B6)" },
+  solar: { label: "Solar", css: "conic-gradient(#FACC15,#F97316,#EF4444,#FACC15,#FDE047,#FACC15)" },
+  void: { label: "Void", css: "conic-gradient(#0F172A,#6366F1,#0F172A,#8B5CF6,#0F172A)" },
+  toxic: { label: "Toxic", css: "conic-gradient(#22C55E,#86EFAC,#14532D,#22C55E,#4ADE80,#22C55E)" },
+  sunset: { label: "Sunset", css: "linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)" },
 };
