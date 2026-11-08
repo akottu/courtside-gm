@@ -45,23 +45,25 @@ export default function CpuPage() {
           </div>
         </div>
 
-        <div className="grid w-full gap-3">
-          {CATEGORIES.map((cat) => (
-            <Link
-              key={cat.id}
-              href={`/draft?category=${cat.id}${difficulty === "stars" ? "&stars=1" : ""}`}
-              className="group flex w-full flex-col items-start rounded-2xl border border-neutral-800 bg-neutral-900/60 px-5 py-4 text-left transition hover:border-amber-500 hover:bg-neutral-900"
-            >
-              <span className="text-lg font-bold text-white group-hover:text-amber-400">{cat.name}</span>
-              <span className="text-sm text-neutral-500">{cat.description}</span>
-            </Link>
-          ))}
+        <div className="w-full">
+          <h2 className="mb-3 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">Player Pool</h2>
+          <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
+            {CATEGORIES.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/draft?category=${cat.id}${difficulty === "stars" ? "&stars=1" : ""}`}
+                className="group flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
+              >
+                <span className="text-sm font-bold text-white group-hover:text-amber-400">{cat.name}</span>
+              </Link>
+            ))}
+          </div>
         </div>
 
         <div className="w-full">
           <h2 className="mb-3 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">By Decade</h2>
           <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
-            {THEMES.filter((t) => t.id.endsWith("-stars") && t.id.match(/^\d/)).map((theme) => (
+            {THEMES.filter((t) => t.id.endsWith("-stars") && t.id.match(/^\d/) && t.id !== "1960s-stars").map((theme) => (
               <Link
                 key={theme.id}
                 href={`/draft?category=${theme.id}${difficulty === "stars" ? "&stars=1" : ""}`}
