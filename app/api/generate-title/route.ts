@@ -7,36 +7,47 @@ export const runtime = "nodejs";
 // The Creator's account — never regenerate their title.
 const CREATOR_ID = "2cf5de8c-443a-4074-9270-f2be934cd6a4";
 
+// Only regenerate every N games, or on the very first game.
+const REGEN_EVERY = 5;
+
 const SYSTEM = [
-  "You generate short GM titles for players of a basketball drafting game called Courtside GM.",
-  "A title is 1-3 words that captures their playstyle, personality, or reputation based on their stats.",
+  "You generate unique GM nicknames for players of a basketball drafting game called Courtside GM.",
+  "A nickname is 1-3 words that captures their playstyle, reputation, or vibe based on their stats.",
   "",
   "Rules:",
-  "- Output ONLY the title text, nothing else. No quotes, no explanation.",
-  "- 1-3 words maximum. Can start with 'The' or not.",
-  "- Make it sound like a basketball nickname or scouting report label.",
-  "- Be creative and unique. Avoid generic titles like 'Winner' or 'Player'.",
-  "- The title should reflect their actual play pattern, not just their record.",
-  "- Examples of good titles: 'The Ironman', 'Heartbreak Kid', 'Ice Veins', 'Budget Assassin',",
-  "  'The Architect', 'Cold Blooded', 'Dynasty Builder', 'The Economist', 'Underdog King'.",
+  "- Output ONLY the nickname, nothing else. No quotes, no explanation, no period.",
+  "- 1-3 words. Be creative with the format — don't always use 'The ___'.",
+  "- Mix it up: use styles like 'Ice Veins', 'Heartbreak Kid', 'Cold Blooded',",
+  "  'Budget Assassin', 'Walking Bucket', 'Roster Surgeon', 'Cap Space King',",
+  "  'Auction Shark', 'Draft Whisperer', 'Comeback Machine', 'Sweep City',",
+  "  'Franchise Savant', 'Bargain Hunter', 'Stat Sheet Stuffer'.",
+  "- Think basketball culture: scouting reports, 2K badges, playground nicknames, GM reputations.",
+  "- The nickname MUST be different from every name in the TAKEN list below.",
+  "- The nickname should feel earned — rooted in what the stats actually show.",
+  "- If their current nickname still fits their stats well, you may return it unchanged.",
 ].join("\n");
 
-function buildTitlePrompt(stats: {
-  display_name: string;
-  games: number;
-  wins: number;
-  losses: number;
-  avg_rating: number;
-  sweeps: number;
-  comebacks: number;
-  heartbreakers: number;
-  fav_pool: string;
-  best_team: number;
-  worst_winning_team: number | null;
-}): string {
+function buildTitlePrompt(
+  stats: {
+    display_name: string;
+    games: number;
+    wins: number;
+    losses: number;
+    avg_rating: number;
+    sweeps: number;
+    comebacks: number;
+    heartbreakers: number;
+    fav_pool: string;
+    best_team: number;
+    worst_winning_team: number | null;
+  },
+  currentTitle: string | null,
+  takenTitles: string[]
+): string {
   const winPct = stats.games > 0 ? ((stats.wins / stats.games) * 100).toFixed(0) : "0";
   return [
     `GM: ${stats.display_name}`,
+    currentTitle ? `Current nickname: ${currentTitle}` : "",
     `Record: ${stats.wins}-${stats.losses} (${stats.games} games, ${winPct}% win rate)`,
     `Average team rating: ${stats.avg_rating}`,
     `Sweeps (4-0 wins): ${stats.sweeps}`,
@@ -46,7 +57,9 @@ function buildTitlePrompt(stats: {
     `Best team ever: ${stats.best_team}`,
     stats.worst_winning_team ? `Worst team they still won with: ${stats.worst_winning_team}` : "",
     "",
-    "Generate their GM title.",
+    `TAKEN (do not use any of these): ${takenTitles.length > 0 ? takenTitles.join(", ") : "none"}`,
+    "",
+    "Generate their GM nickname.",
   ]
     .filter(Boolean)
     .join("\n");
@@ -89,23 +102,70 @@ export async function POST(request: Request) {
     return NextResponse.json({ title: null });
   }
 
-  const stats = statsRows[0];
+  const stats = statsRows[0] as Record<string, unknown>;
+  const games = Number(stats.games ?? 0);
 
-  // Need at least 1 game to get a title
-  if (!stats.games || stats.games === 0) {
+  if (games === 0) {
     return NextResponse.json({ title: null });
   }
 
-  const prompt = buildTitlePrompt(stats);
+  // Only regenerate on first game or every REGEN_EVERY games
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("gm_title")
+    .eq("id", userId)
+    .single();
+
+  const currentTitle = (profile?.gm_title as string) ?? null;
+
+  // Skip if they already have a title and haven't hit a regen milestone
+  if (currentTitle && games > 1 && games % REGEN_EVERY !== 0) {
+    return NextResponse.json({ title: currentTitle });
+  }
+
+  // Get all taken titles (excluding this user's current one)
+  const { data: allProfiles } = await supabase
+    .from("profiles")
+    .select("gm_title")
+    .not("gm_title", "is", null)
+    .neq("id", userId);
+
+  const takenTitles = (allProfiles ?? [])
+    .map((p) => p.gm_title as string)
+    .filter(Boolean);
+
+  const prompt = buildTitlePrompt(
+    {
+      display_name: String(stats.display_name),
+      games,
+      wins: Number(stats.wins ?? 0),
+      losses: Number(stats.losses ?? 0),
+      avg_rating: Number(stats.avg_rating ?? 0),
+      sweeps: Number(stats.sweeps ?? 0),
+      comebacks: Number(stats.comebacks ?? 0),
+      heartbreakers: Number(stats.heartbreakers ?? 0),
+      fav_pool: String(stats.fav_pool ?? "unknown"),
+      best_team: Number(stats.best_team ?? 0),
+      worst_winning_team: stats.worst_winning_team ? Number(stats.worst_winning_team) : null,
+    },
+    currentTitle,
+    takenTitles
+  );
+
   const title = await writeRecap(SYSTEM, prompt, "gm-title");
 
   if (title) {
-    // Save to profile
-    await supabase
-      .from("profiles")
-      .update({ gm_title: title })
-      .eq("id", userId);
+    // Clean up: trim whitespace, remove quotes/periods the model might add
+    const cleaned = title.replace(/^["']|["'.]$/g, "").trim();
+    if (cleaned && !takenTitles.includes(cleaned)) {
+      await supabase
+        .from("profiles")
+        .update({ gm_title: cleaned })
+        .eq("id", userId);
+      return NextResponse.json({ title: cleaned });
+    }
   }
 
-  return NextResponse.json({ title });
+  // If generation failed or produced a duplicate, keep the current title
+  return NextResponse.json({ title: currentTitle });
 }
