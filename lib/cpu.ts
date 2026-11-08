@@ -116,22 +116,62 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
     }
   }
 
-  // --- Opponent awareness ---
-  // Softer competition discount: the CPU should still bid meaningfully
-  // even when the opponent isn't threatening.
+  // --- Opponent awareness + Budget dominance ---
   const oppSlots = opponentSlotsRemaining ?? slotsRemaining;
   const oppBudget = opponentBudget ?? budget;
+  const cpuPerSlot = slotsRemaining > 0 ? budget / slotsRemaining : 0;
+  const oppPerSlot = oppSlots > 0 ? oppBudget / oppSlots : 0;
+
   if (oppSlots <= 0) {
     // Opponent full: still bid to "buy" good players, just less
     bid *= 0.5;
   } else if (oppBudget <= 0) {
-    // Opponent broke: they can only bid $0, so $1 wins. But don't
-    // always bid $1 — that's predictable and feels robotic.
-    bid *= 0.4 + r() * 0.2; // 40-60% of normal bid
+    // Opponent broke: bid just enough to secure the player
+    // $1 wins but vary it so it's not robotic
+    bid = Math.max(1, Math.round(1 + r() * 2));
+  } else if (cpuPerSlot > oppPerSlot * 1.8) {
+    // --- BUDGET BULLY ---
+    // CPU has dominant budget advantage (e.g. $10 vs $4 with 2 slots each).
+    // Strategy: bid just above what the opponent can afford per slot.
+    // This guarantees winning this player AND having enough to outbid
+    // on remaining players too.
+    const bullyBid = Math.ceil(oppPerSlot) + 1 + Math.round(r() * 2);
+    // Take the higher of normal bid and bully bid — don't underbid on
+    // elite players just because the bully threshold is low
+    bid = Math.max(bid, bullyBid);
+    // But don't exceed what we'd need to still dominate the rest
+    const reservePerRemainingSlot = Math.ceil(oppPerSlot) + 1;
+    const maxBully = budget - (slotsRemaining - 1) * reservePerRemainingSlot;
+    if (maxBully > bullyBid && player.rating >= 85) {
+      // Can afford to splurge on a good player and still dominate
+      bid = Math.max(bid, Math.min(bid * 1.15, maxBully));
+    }
+  } else if (oppPerSlot > cpuPerSlot * 1.8) {
+    // --- BUDGET UNDERDOG ---
+    // Opponent has the budget advantage. Be scrappy: bid lower on
+    // contested players (save money), bid aggressively on players
+    // the opponent might pass on (lower rated, bad position fit).
+    if (player.rating >= 88) {
+      bid *= 0.75; // Don't get into bidding wars you'll lose
+    } else {
+      bid *= 1.1; // Pick up the value players the opponent might skip
+    }
   } else {
-    // Both active: slight discount if opponent has fewer needs
+    // Even budgets: slight discount if opponent has fewer needs
     const contestRatio = Math.min(oppSlots, slotsRemaining) / slotsRemaining;
     bid *= 0.7 + contestRatio * 0.3;
+  }
+
+  // --- Game stage awareness ---
+  if (picksMade <= 1) {
+    // EARLY GAME: conservative, don't blow budget on pick 1-2
+    // (existing early-draft pacing below handles this too)
+  } else if (picksMade >= 3) {
+    // LATE GAME: more aggressive, especially on good players.
+    // Remaining picks are precious — don't let value slip away.
+    if (player.rating >= 85) {
+      bid *= 1.1 + (picksMade - 3) * 0.05; // escalates for final picks
+    }
   }
 
   // --- Emotional variance ---
