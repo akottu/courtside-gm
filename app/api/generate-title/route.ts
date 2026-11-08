@@ -165,7 +165,9 @@ export async function POST(request: Request) {
     // Parse: first line is the title, second line (if any) is the reason
     const lines = title.split("\n").map((l) => l.trim()).filter(Boolean);
     const rawTitle = (lines[0] ?? "").replace(/^["']|["'.]$/g, "").trim();
-    const reason = lines.length > 1 ? lines.slice(1).join(" ").trim() : null;
+    const rawReason = lines.length > 1 ? lines.slice(1).join(" ").trim() : null;
+    // Strip "Still fits:" prefix the AI sometimes adds
+    const reason = rawReason?.replace(/^still fits:\s*/i, "").trim() || null;
 
     if (rawTitle && !takenTitles.includes(rawTitle)) {
       const update: Record<string, unknown> = { gm_title: rawTitle };
