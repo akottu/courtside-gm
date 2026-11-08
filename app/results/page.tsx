@@ -15,6 +15,21 @@ import GameSaveIndicator from "@/components/GameSaveIndicator";
 import CopyScoreBlock from "@/components/CopyScoreBlock";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 
+function SignInNudge() {
+  const { signInWithGoogle } = useAuth();
+  return (
+    <div className="mx-auto w-full max-w-sm rounded-xl border border-amber-500/30 bg-amber-500/5 px-5 py-4 text-center">
+      <p className="text-sm font-semibold text-amber-300">Sign in to save your stats and compete in the weekly challenge</p>
+      <button
+        onClick={() => void signInWithGoogle()}
+        className="mt-3 rounded-lg bg-amber-500 px-4 py-2 text-sm font-bold text-black transition hover:bg-amber-400"
+      >
+        Sign in with Google
+      </button>
+    </div>
+  );
+}
+
 export default function ResultsPage() {
   const router = useRouter();
   const { user, displayName, avatarUrl } = useAuth();
@@ -234,6 +249,10 @@ export default function ResultsPage() {
         challengeWeek={challengeWeek}
         onSaved={setSavedGameId}
       />
+
+      {!user && (
+        <SignInNudge />
+      )}
 
       <div className="mx-auto flex w-full max-w-xs gap-3">
         <button
