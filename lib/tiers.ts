@@ -10,7 +10,8 @@ export const TIERS: Tier[] = [
   { name: "Platinum", min: 95, max: 99, color: "#5B9BD5" },
   { name: "Gold", min: 88, max: 94, color: "#FFD700" },
   { name: "Silver", min: 78, max: 87, color: "#C0C0C0" },
-  { name: "Bronze", min: -Infinity, max: 77, color: "#CD7F32" },
+  { name: "Bronze", min: 70, max: 77, color: "#CD7F32" },
+  { name: "White", min: -Infinity, max: 69, color: "#FFFFFF" },
 ];
 
 export function getTier(rating: number): Tier {
