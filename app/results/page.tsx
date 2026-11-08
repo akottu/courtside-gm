@@ -101,7 +101,7 @@ export default function ResultsPage() {
     // to /game/<id> puts the Next.js router out of sync — a client push from
     // a replaceState'd URL fails silently on the first click.
     const t = Date.now();
-    if (challengeWeek) window.location.href = `/draft?challenge=${challengeWeek}&t=${t}`;
+    if (challengeWeek) window.location.href = `/draft?challenge=${challengeWeek}&stars=1&t=${t}`;
     else if (dailyDate) window.location.href = `/draft?daily=${dailyDate}&t=${t}`;
     else window.location.href = `/draft?category=${category}&t=${t}`;
   }
