@@ -48,13 +48,11 @@ export default function CpuPage() {
         <div className="w-full">
           <h2 className="mb-3 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">Player Pool</h2>
           <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
-            {CATEGORIES.map((cat, i) => (
+            {CATEGORIES.filter((c) => c.id !== "all-decades").map((cat) => (
               <Link
                 key={cat.id}
                 href={`/draft?category=${cat.id}${difficulty === "stars" ? "&stars=1" : ""}`}
-                className={`group flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900 ${
-                  i === CATEGORIES.length - 1 ? "col-span-2 sm:col-span-3" : ""
-                }`}
+                className="group flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
               >
                 <span className="text-sm font-bold text-white group-hover:text-amber-400">{cat.name}</span>
               </Link>
@@ -65,6 +63,13 @@ export default function CpuPage() {
         <div className="w-full">
           <h2 className="mb-3 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">By Decade</h2>
           <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
+            <Link
+              href={`/draft?category=all-decades${difficulty === "stars" ? "&stars=1" : ""}`}
+              className="group col-span-2 flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3 text-center transition hover:border-amber-500 hover:bg-neutral-900 sm:col-span-3"
+            >
+              <span className="text-sm font-bold text-white group-hover:text-amber-400">All-Decades</span>
+              <span className="text-[11px] text-neutral-500">The entire player pool — anyone, from any era</span>
+            </Link>
             {THEMES.filter((t) => t.id.endsWith("-stars") && t.id.match(/^\d/) && t.id !== "1960s-stars").map((theme) => (
               <Link
                 key={theme.id}

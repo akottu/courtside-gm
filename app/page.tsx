@@ -5,7 +5,7 @@ import WeeklyChallenge from "@/components/WeeklyChallenge";
 import YourGames from "@/components/play/YourGames";
 
 const DOORS = [
-  { href: "/play/cpu", title: "vs CPU", body: "Draft against the computer. Seven player pools, no sign-in needed." },
+  { href: "/play/cpu", title: "vs CPU", body: "Draft against the computer. Multiple player pools, no sign-in needed." },
   { href: "/play/friends", title: "vs Friends", body: "1v1 or a group of up to 8. Send a link; play async or live." },
   { href: "/play/online", title: "Online", body: "Jump into an open game with other GMs, or start one." },
 ];
