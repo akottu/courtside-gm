@@ -13,6 +13,12 @@ import type { RecapSource } from "@/lib/useSeriesRecap";
 import CopyScoreBlock from "@/components/CopyScoreBlock";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 
+function ordinal(n: number): string {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+
 interface GameSaveIndicatorProps {
   category: string;
   userRoster: Roster;
@@ -149,7 +155,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         {standing ? (
           <>
             <p className="text-2xl font-extrabold text-white">
-              #{standing.rank} <span className="text-base font-semibold text-neutral-500">of {standing.of}</span>
+              {ordinal(standing.rank)}
             </p>
             <p className="text-xs text-neutral-400">
               Your best: {standing.row.user_won ? "win" : "loss"} {standing.row.series_result}, team{" "}
@@ -168,21 +174,19 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
               category={props.category}
               challengeWeek={props.challengeWeek}
               challengeRank={standing.rank}
-              challengeTotal={standing.of}
             />
             <ShareButton
               label="Share my spot"
               params={{
                 k: "challenge",
                 r: standing.rank,
-                n: standing.of,
                 s: `${standing.row.user_won ? "W" : "L"} ${standing.row.series_result}`,
                 t: standing.row.team_rating.toFixed(1),
                 c: props.category,
                 // This run's lineup, but only if this run is the best one on the board.
                 p: standing.row.tries_to_best === standing.row.attempts ? lineupIds(props.userRoster) : "",
               }}
-              text={`#${standing.rank} of ${standing.of} in this week's Courtside GM challenge. Same draft for everyone. Beat me:`}
+              text={`${ordinal(standing.rank)} in this week's Courtside GM challenge. Same draft for everyone. Beat me:`}
             />
           </div>
         )}

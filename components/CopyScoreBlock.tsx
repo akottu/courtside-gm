@@ -6,13 +6,18 @@ import type { Roster } from "@/lib/types";
 import { teamStrength } from "@/lib/simulation";
 import { categoryName } from "@/lib/stats";
 
+function ordinal(n: number): string {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+
 interface CopyScoreBlockProps {
   series: SeriesResult;
   userRoster: Roster;
   category: string;
-  /** For weekly challenge: rank and total players. */
+  /** For weekly challenge: rank position. */
   challengeRank?: number;
-  challengeTotal?: number;
   /** For weekly challenge: the week id like "2026-W45". */
   challengeWeek?: string | null;
   /** For PvP: opponent name. */
@@ -44,7 +49,6 @@ export function buildScoreBlock({
   userRoster,
   category,
   challengeRank,
-  challengeTotal,
   challengeWeek,
   opponent,
 }: CopyScoreBlockProps): string {
@@ -64,8 +68,8 @@ export function buildScoreBlock({
   lines.push(`${ratingStars(avg)} ${avg.toFixed(1)} team rating`);
   lines.push(`${won ? "🏆" : "💀"} ${won ? "Won" : "Lost"} ${series.userWins}-${series.cpuWins}`);
 
-  if (challengeRank && challengeTotal) {
-    lines.push(`📍 #${challengeRank} of ${challengeTotal}`);
+  if (challengeRank) {
+    lines.push(`📍 ${ordinal(challengeRank)}`);
   }
 
   lines.push("");
