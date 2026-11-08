@@ -202,6 +202,7 @@ const MP_POOLS = [
   { id: "any", name: "Any pool" },
   { id: "modern-day", name: "Modern Day" },
   { id: "legends", name: "Legends" },
+  { id: "all-decades", name: "All" },
 ];
 
 function PoolPicker({ category, setCategory }: {
