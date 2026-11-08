@@ -1,5 +1,6 @@
 import { ROSTER_SIZE, STARTING_BUDGET, type Player, type Roster } from "./types";
 import { wouldCreateChemistry } from "./chemistry";
+import { penaltyForSlot } from "./positionPenalty";
 import { random } from "./rng";
 
 interface CpuBidParams {
@@ -79,6 +80,39 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
     if (hasTeammate) {
       // +15% for forming a pair, +25% for forming a trio
       bid *= teammateCount >= 2 ? 1.25 : 1.15;
+    }
+  }
+
+  // --- Position awareness ---
+  // Check how well this player fits the remaining open slots on the roster.
+  // If the best open slot still carries a penalty, reduce the bid.
+  // If the player perfectly fits a needed position, slightly boost.
+  if (cpuRoster) {
+    const openSlotIndexes: number[] = [];
+    for (let i = 0; i < cpuRoster.length; i++) {
+      if (!cpuRoster[i]) openSlotIndexes.push(i);
+    }
+    if (openSlotIndexes.length > 0) {
+      // Find the best (lowest penalty) open slot for this player
+      let bestPenalty = Infinity;
+      for (const idx of openSlotIndexes) {
+        const pen = penaltyForSlot(player.positions, idx);
+        if (pen < bestPenalty) bestPenalty = pen;
+      }
+      if (bestPenalty === 0) {
+        // Perfect fit — slight boost for filling a needed position
+        bid *= 1.08;
+      } else if (bestPenalty <= 2) {
+        // Adjacent position, minor discount
+        bid *= 0.92;
+      } else if (bestPenalty <= 5) {
+        // Poor fit — significant discount
+        bid *= 0.7;
+      } else {
+        // Terrible fit — heavily discount, this player will lose
+        // a lot of effective rating from the penalty
+        bid *= 0.45;
+      }
     }
   }
 

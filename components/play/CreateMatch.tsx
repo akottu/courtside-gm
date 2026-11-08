@@ -157,26 +157,12 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
         />
       )}
 
-      <div>
-        <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Player pool</p>
-        <div className="flex flex-wrap gap-1.5">
-          {[
-            ...(audience === "online" ? [{ id: "any", name: "Any pool" }] : []),
-            ...CATEGORIES,
-            { id: daily.theme.id, name: `${daily.theme.emoji} ${daily.theme.name}` },
-          ].map((c) => (
-            <button
-              key={c.id}
-              onClick={() => setCategory(c.id)}
-              className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
-                category === c.id ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-neutral-800 text-neutral-500 hover:text-neutral-300"
-              }`}
-            >
-              {c.name}
-            </button>
-          ))}
-        </div>
-      </div>
+      <PoolPicker
+        audience={audience}
+        category={category}
+        setCategory={setCategory}
+        dailyThemeOption={{ id: daily.theme.id, name: `${daily.theme.emoji} ${daily.theme.name}` }}
+      />
 
       {audience === "online" ? (
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -210,6 +196,88 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
         </p>
       )}
       {error && <p className="text-xs text-red-400">{error}</p>}
+    </div>
+  );
+}
+
+// --- Pool Picker ---
+// Online: trimmed to core pools + daily featured
+// Friends: all pools with "More pools" expander
+
+const ONLINE_POOLS = ["hall-of-fame", "all-stars", "champions", "modern-day"];
+
+function PoolPill({ name, active, onClick }: { id?: string; name: string; active: boolean; onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+        active ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-neutral-800 text-neutral-500 hover:text-neutral-300"
+      }`}
+    >
+      {name}
+    </button>
+  );
+}
+
+function PoolPicker({ audience, category, setCategory, dailyThemeOption }: {
+  audience: "online" | "friends";
+  category: string;
+  setCategory: (c: string) => void;
+  dailyThemeOption: { id: string; name: string };
+}) {
+  const [showMore, setShowMore] = useState(false);
+
+  if (audience === "online") {
+    const pools = [
+      { id: "any", name: "Any pool" },
+      ...CATEGORIES.filter((c) => ONLINE_POOLS.includes(c.id)),
+      dailyThemeOption,
+    ];
+    return (
+      <div>
+        <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Player pool</p>
+        <div className="flex flex-wrap gap-1.5">
+          {pools.map((c) => (
+            <PoolPill key={c.id} id={c.id} name={c.name} active={category === c.id} onClick={() => setCategory(c.id)} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Friends: daily at top, core pools, then "More pools" expander for the rest
+  const primaryPools = CATEGORIES.filter((c) => ONLINE_POOLS.includes(c.id));
+  const morePools = CATEGORIES.filter((c) => !ONLINE_POOLS.includes(c.id));
+
+  return (
+    <div>
+      <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Player pool</p>
+      <div className="flex flex-wrap gap-1.5">
+        <PoolPill id={dailyThemeOption.id} name={dailyThemeOption.name} active={category === dailyThemeOption.id} onClick={() => setCategory(dailyThemeOption.id)} />
+        {primaryPools.map((c) => (
+          <PoolPill key={c.id} id={c.id} name={c.name} active={category === c.id} onClick={() => setCategory(c.id)} />
+        ))}
+        {showMore ? (
+          <>
+            {morePools.map((c) => (
+              <PoolPill key={c.id} id={c.id} name={c.name} active={category === c.id} onClick={() => setCategory(c.id)} />
+            ))}
+            <button
+              onClick={() => setShowMore(false)}
+              className="rounded-full border border-neutral-800 px-3 py-1 text-xs font-semibold text-neutral-600 transition hover:text-neutral-400"
+            >
+              Less
+            </button>
+          </>
+        ) : (
+          <button
+            onClick={() => setShowMore(true)}
+            className="rounded-full border border-neutral-800 px-3 py-1 text-xs font-semibold text-neutral-600 transition hover:text-neutral-400"
+          >
+            More pools…
+          </button>
+        )}
+      </div>
     </div>
   );
 }

@@ -15,6 +15,8 @@ export interface DailyTheme {
   description: string;
   emoji: string;
   filter: (p: typeof PLAYERS[number]) => boolean;
+  /** If true, this theme only appears in the daily rotation, not as a decade pool on the CPU page. */
+  dailyOnly?: boolean;
 }
 
 /**
@@ -83,8 +85,13 @@ export function dailyTheme(now: Date = new Date()): { theme: DailyTheme; dateLab
   const d = eastern.getDate();
   const dateLabel = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
-  // Filter to themes with 10+ matching players
-  const viable = THEMES.filter((t) => PLAYERS.filter(t.filter).length >= 10);
+  // Filter to daily-eligible themes: exclude decade pools (always available on CPU page)
+  // and themes that duplicate standard categories (international, champions).
+  const DECADE_IDS = new Set(["1960s-stars", "1970s-stars", "1980s-stars", "1990s-stars", "2000s-stars", "2010s-stars", "2020s-stars", "pre-merger"]);
+  const STANDARD_IDS = new Set(["international", "champions"]);
+  const viable = THEMES.filter((t) =>
+    !DECADE_IDS.has(t.id) && !STANDARD_IDS.has(t.id) && PLAYERS.filter(t.filter).length >= 10
+  );
 
   // Rotate by day number (days since epoch, stable across time zones since we use Eastern date)
   const daysSinceEpoch = Math.floor(Date.UTC(y, m, d) / (24 * 60 * 60 * 1000));
