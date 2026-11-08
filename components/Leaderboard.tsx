@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import Avatar from "@/components/Avatar";
 import { useAuth } from "@/lib/AuthContext";
 import { fetchLeaderboard, LEADERBOARD_MIN_GAMES, type LeaderboardRow as LBRow } from "@/lib/gameRecords";
@@ -16,28 +17,31 @@ const LIST_CAP = 5;
 
 function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: boolean }) {
   return (
-    <li
-      className={`flex items-center gap-3 rounded-xl border px-3 py-2 ${
-        isMe ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
-      }`}
-    >
-      <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
-      <Avatar name={row.display_name} url={row.avatar_url} size={26} />
-      <span className="flex min-w-0 flex-1 flex-col text-left">
-        <span className="flex items-center gap-1.5">
-          <span className="text-sm font-semibold text-white">{row.display_name}</span>
-          {isMe && <span className="text-[10px] font-bold uppercase text-amber-400">you</span>}
+    <li>
+      <Link
+        href={`/profile/${row.user_id}`}
+        className={`flex items-center gap-3 rounded-xl border px-3 py-2 transition hover:border-amber-500/50 ${
+          isMe ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+        }`}
+      >
+        <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
+        <Avatar name={row.display_name} url={row.avatar_url} size={26} />
+        <span className="flex min-w-0 flex-1 flex-col text-left">
+          <span className="flex items-center gap-1.5">
+            <span className="text-sm font-semibold text-white">{row.display_name}</span>
+            {isMe && <span className="text-[10px] font-bold uppercase text-amber-400">you</span>}
+          </span>
+          {row.gm_title && (
+            <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
+          )}
         </span>
-        {row.gm_title && (
-          <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
-        )}
-      </span>
-      <span className="shrink-0 font-mono text-xs text-neutral-500">
-        {row.wins}-{row.losses}
-      </span>
-      <span className={`w-12 shrink-0 text-right font-mono text-sm font-bold ${row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}>
-        {row.net_wins > 0 ? "+" : ""}{row.net_wins}
-      </span>
+        <span className="shrink-0 font-mono text-xs text-neutral-500">
+          {row.wins}-{row.losses}
+        </span>
+        <span className={`w-12 shrink-0 text-right font-mono text-sm font-bold ${row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}>
+          {row.net_wins > 0 ? "+" : ""}{row.net_wins}
+        </span>
+      </Link>
     </li>
   );
 }

@@ -27,6 +27,11 @@ const SYSTEM = [
   "- IMPORTANT: If they already have a nickname and it still fits, KEEP IT. Only change it when their",
   "  playstyle has clearly evolved — e.g. they went from losing to dominant, or developed a new pattern.",
   "  A good nickname that still fits is better than a new one for the sake of change.",
+  "- After the nickname, on a NEW LINE, write a single short sentence (under 15 words) explaining why.",
+  "  Format: NICKNAME\\nBecause they...",
+  "  Example output:",
+  "  Heartbreak Kid",
+  "  Half their losses come in game 7 — always in it, never finishing.",
 ].join("\n");
 
 function buildTitlePrompt(
@@ -157,14 +162,16 @@ export async function POST(request: Request) {
   const title = await writeRecap(SYSTEM, prompt, "gm-title");
 
   if (title) {
-    // Clean up: trim whitespace, remove quotes/periods the model might add
-    const cleaned = title.replace(/^["']|["'.]$/g, "").trim();
-    if (cleaned && !takenTitles.includes(cleaned)) {
-      await supabase
-        .from("profiles")
-        .update({ gm_title: cleaned })
-        .eq("id", userId);
-      return NextResponse.json({ title: cleaned });
+    // Parse: first line is the title, second line (if any) is the reason
+    const lines = title.split("\n").map((l) => l.trim()).filter(Boolean);
+    const rawTitle = (lines[0] ?? "").replace(/^["']|["'.]$/g, "").trim();
+    const reason = lines.length > 1 ? lines.slice(1).join(" ").trim() : null;
+
+    if (rawTitle && !takenTitles.includes(rawTitle)) {
+      const update: Record<string, unknown> = { gm_title: rawTitle };
+      if (reason) update.gm_title_reason = reason;
+      await supabase.from("profiles").update(update).eq("id", userId);
+      return NextResponse.json({ title: rawTitle, reason });
     }
   }
 

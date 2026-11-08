@@ -27,6 +27,8 @@ interface ProfileData {
   id: string;
   display_name: string;
   avatar_url: string | null;
+  gm_title: string | null;
+  gm_title_reason: string | null;
 }
 
 export default function PublicProfilePage({ params }: { params: { id: string } }) {
@@ -52,7 +54,7 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
       // Fetch profile
       const { data: profileData, error: profileError } = await supabase!
         .from("profiles")
-        .select("id, display_name, avatar_url")
+        .select("id, display_name, avatar_url, gm_title, gm_title_reason")
         .eq("id", params.id)
         .maybeSingle();
 
@@ -121,9 +123,17 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
         <div className="flex items-center gap-4">
           <Avatar name={profile.display_name} url={profile.avatar_url} size={56} />
           <div className="min-w-0">
-            <h1 className="flex text-2xl font-extrabold text-white">
-              <GmLabel name={profile.display_name} style={profile.avatar_url} showTitle />
+            <h1 className="text-2xl font-extrabold text-white">
+              <GmLabel name={profile.display_name} style={profile.avatar_url} />
             </h1>
+            {profile.gm_title && (
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">{profile.gm_title}</p>
+                {profile.gm_title_reason && (
+                  <p className="text-[11px] italic text-neutral-600">{profile.gm_title_reason}</p>
+                )}
+              </div>
+            )}
             <p className="text-sm text-neutral-500">
               {stats.gamesPlayed === 1 ? "1 game vs CPU" : `${stats.gamesPlayed} games vs CPU`}
               {pvpGames.length > 0 && ` · ${pvpGames.length} head-to-head`}
