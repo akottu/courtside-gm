@@ -14,6 +14,8 @@ interface CpuBidParams {
   poolAvgRating?: number;
   /** CPU's current roster — lets it check for team chemistry. */
   cpuRoster?: Roster;
+  /** Pool category — enables country chemistry in international pool. */
+  category?: string;
 }
 
 export interface CpuDecision {
@@ -23,7 +25,7 @@ export interface CpuDecision {
 
 const VALUE_MULTIPLIER = (STARTING_BUDGET / ROSTER_SIZE) * 1.667;
 
-export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaining, opponentBudget, poolAvgRating, cpuRoster }: CpuBidParams): CpuDecision {
+export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaining, opponentBudget, poolAvgRating, cpuRoster, category }: CpuBidParams): CpuDecision {
   if (slotsRemaining <= 0) return { passed: true, amount: 0 };
   if (budget <= 0) return { passed: false, amount: 0 };
 
@@ -73,7 +75,7 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
   // If this player shares a team jersey with someone already on the roster,
   // the CPU values them higher — the synergy boost is worth overpaying for.
   if (cpuRoster) {
-    const { hasTeammate, teammateCount } = wouldCreateChemistry(player, cpuRoster);
+    const { hasTeammate, teammateCount } = wouldCreateChemistry(player, cpuRoster, category);
     if (hasTeammate) {
       // +15% for forming a pair, +25% for forming a trio
       bid *= teammateCount >= 2 ? 1.25 : 1.15;

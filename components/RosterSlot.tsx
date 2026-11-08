@@ -1,8 +1,8 @@
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import { penaltyForSlot } from "@/lib/positionPenalty";
-import { teamAbbrev } from "@/lib/chemistry";
+import { teamAbbrev, countryCode } from "@/lib/chemistry";
 import { ROSTER_POSITIONS } from "@/lib/types";
-import type { RosterEntry } from "@/lib/types";
+import type { Player, RosterEntry } from "@/lib/types";
 
 interface RosterSlotProps {
   entry: RosterEntry | null;
@@ -15,10 +15,12 @@ interface RosterSlotProps {
   chemistrySlots?: Set<number>;
   /** The chemistry bonus this slot receives (e.g. 1.0 or 1.5). */
   chemistryBonus?: number;
+  /** Pool category — shows country code instead of team in international pool. */
+  category?: string;
   onPlace?: (index: number) => void;
 }
 
-export default function RosterSlot({ entry, index, placeable = false, penalty, showRating = false, chemistrySlots, chemistryBonus, onPlace }: RosterSlotProps) {
+export default function RosterSlot({ entry, index, placeable = false, penalty, showRating = false, chemistrySlots, chemistryBonus, category, onPlace }: RosterSlotProps) {
   const positionLabel = ROSTER_POSITIONS[index];
 
   let slot;
@@ -42,7 +44,10 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
     const slotPenalty = showRating ? penaltyForSlot(entry.player.positions, index) : 0;
     const effectiveRating = entry.player.rating - slotPenalty;
     const hasChemistry = chemistrySlots?.has(index) ?? false;
-    const teamAbr = entry.player.teams[0] ? teamAbbrev(entry.player.teams[0]) : null;
+    const playerCountry = (entry.player as Player & { country?: string }).country;
+    const badge = category === "international" && playerCountry
+      ? countryCode(playerCountry)
+      : entry.player.teams[0] ? teamAbbrev(entry.player.teams[0]) : null;
 
     slot = (
       <div className={`flex w-full items-center gap-2.5 rounded-xl border-2 px-2.5 py-2 ${
@@ -59,13 +64,13 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <p className="truncate text-sm font-semibold text-white">{entry.player.name}</p>
-            {teamAbr && (
+            {badge && (
               <span className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold leading-none ${
                 hasChemistry
                   ? "bg-emerald-500/20 text-emerald-400"
                   : "bg-neutral-800 text-neutral-500"
               }`}>
-                {teamAbr}
+                {badge}
               </span>
             )}
           </div>

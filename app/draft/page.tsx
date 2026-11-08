@@ -197,15 +197,15 @@ function DraftPageInner() {
   const isPenaltyMode = draft.placementOptions !== null && draft.placementOptions.length === openSlots(draft.userRoster);
 
   // Chemistry: find which slots share a team jersey
-  const userChemBonuses = chemistryBonuses(draft.userRoster);
-  const userChemPairs = teammatePairs(draft.userRoster);
+  const userChemBonuses = chemistryBonuses(draft.userRoster, draft.category);
+  const userChemPairs = teammatePairs(draft.userRoster, draft.category);
   const userChemSlots = new Set<number>();
   userChemPairs.forEach((info) => {
     for (const s of info.slots) userChemSlots.add(s);
   });
 
-  const cpuChemBonuses = chemistryBonuses(draft.cpuRoster);
-  const cpuChemPairs = teammatePairs(draft.cpuRoster);
+  const cpuChemBonuses = chemistryBonuses(draft.cpuRoster, draft.category);
+  const cpuChemPairs = teammatePairs(draft.cpuRoster, draft.category);
   const cpuChemSlots = new Set<number>();
   cpuChemPairs.forEach((info) => {
     for (const s of info.slots) cpuChemSlots.add(s);
@@ -238,6 +238,7 @@ function DraftPageInner() {
                   }
                   chemistrySlots={userChemSlots}
                   chemistryBonus={userChemBonuses[i]}
+                  category={draft.category}
                   onPlace={placePick}
                 />
               ))}
@@ -290,6 +291,7 @@ function DraftPageInner() {
                   index={i}
                   chemistrySlots={cpuChemSlots}
                   chemistryBonus={cpuChemBonuses[i]}
+                  category={draft.category}
                 />
               ))}
             </div>

@@ -61,12 +61,12 @@ export function simulateGame(userStrength: number, cpuStrength: number, game: nu
   };
 }
 
-export function simulateSeries(userRoster: Roster, cpuRoster: Roster): SeriesResult {
+export function simulateSeries(userRoster: Roster, cpuRoster: Roster, category?: string): SeriesResult {
   // Every series under the same seed gets the same game-by-game swings, so a
   // result depends only on the two lineups, never on what ran before it.
   restartStreams("sim:");
-  const userStrength = teamStrength(userRoster) + chemistryBoost(userRoster);
-  const cpuStrength = teamStrength(cpuRoster) + chemistryBoost(cpuRoster);
+  const userStrength = teamStrength(userRoster) + chemistryBoost(userRoster, category);
+  const cpuStrength = teamStrength(cpuRoster) + chemistryBoost(cpuRoster, category);
 
   const games: GameResult[] = [];
   let userWins = 0;

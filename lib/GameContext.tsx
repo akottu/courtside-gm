@@ -104,7 +104,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const finishDraftAndSimulate = useCallback(() => {
     setDraft((prev) => {
       if (!prev) return prev;
-      setSeries(simulateSeries(prev.userRoster, prev.cpuRoster));
+      setSeries(simulateSeries(prev.userRoster, prev.cpuRoster, prev.category));
       return prev;
     });
   }, []);

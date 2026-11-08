@@ -1,78 +1,110 @@
-import type { Roster } from "./types";
+import type { Player, Roster } from "./types";
 
 /**
- * Team chemistry bonuses. When multiple players on a roster wear the same
- * team's jersey (teams[0] — the pool-specific jersey), they get a synergy
- * boost to their effective ratings during the series simulation.
+ * Chemistry bonuses. Same-team players get a synergy boost during simulation.
+ * In the International Stars pool, same-country also triggers chemistry.
+ * When both apply, the higher bonus wins (no stacking).
  *
- * - 2 players from the same team: +1.0 each
- * - 3 players from the same team: +1.5 each
- * - 4 players from the same team: +2.0 each
- * - 5 players from the same team: +3.0 each
- *
- * The boost is small enough that raw talent still wins, but big enough to
- * matter in a close series and to reward intentional team-building.
+ * - 2 matching: +1.0 each
+ * - 3 matching: +1.5 each
+ * - 4 matching: +2.0 each
+ * - 5 matching: +3.0 each
  */
 
-/** Per-player chemistry bonus, keyed by roster slot index. */
-export function chemistryBonuses(roster: Roster): number[] {
-  const bonuses = new Array(roster.length).fill(0);
+function bonusForCount(count: number): number {
+  if (count >= 5) return 3.0;
+  if (count >= 4) return 2.0;
+  if (count >= 3) return 1.5;
+  if (count >= 2) return 1.0;
+  return 0;
+}
 
-  // Count how many players share each team jersey
-  const teamCounts = new Map<string, number[]>(); // team → slot indexes
+function groupBonuses(roster: Roster, keyFn: (p: Player) => string | undefined): number[] {
+  const bonuses = new Array(roster.length).fill(0);
+  const groups = new Map<string, number[]>();
   roster.forEach((entry, i) => {
     if (!entry) return;
-    const team = entry.player.teams[0];
-    if (!team) return;
-    const slots = teamCounts.get(team) ?? [];
+    const key = keyFn(entry.player);
+    if (!key) return;
+    const slots = groups.get(key) ?? [];
     slots.push(i);
-    teamCounts.set(team, slots);
+    groups.set(key, slots);
   });
-
-  teamCounts.forEach((slots) => {
+  groups.forEach((slots) => {
     if (slots.length < 2) return;
-    const bonus =
-      slots.length >= 5 ? 3.0 :
-      slots.length >= 4 ? 2.0 :
-      slots.length >= 3 ? 1.5 : 1.0;
+    const bonus = bonusForCount(slots.length);
     for (const idx of slots) {
-      bonuses[idx] = bonus;
+      bonuses[idx] = Math.max(bonuses[idx], bonus);
     }
   });
-
   return bonuses;
 }
 
+/** Per-player chemistry bonus, keyed by roster slot index. */
+export function chemistryBonuses(roster: Roster, category?: string): number[] {
+  // Team chemistry (always active)
+  const teamBonuses = groupBonuses(roster, (p) => p.teams[0]);
+
+  // Country chemistry (active in international pool)
+  if (category === "international") {
+    const countryBonuses = groupBonuses(roster, (p) =>
+      (p as Player & { country?: string }).country
+    );
+    // Take the max of team and country per slot
+    return teamBonuses.map((tb, i) => Math.max(tb, countryBonuses[i]));
+  }
+
+  return teamBonuses;
+}
+
 /** Total chemistry-adjusted team strength (average effective rating + chemistry). */
-export function chemistryBoost(roster: Roster): number {
-  const bonuses = chemistryBonuses(roster);
+export function chemistryBoost(roster: Roster, category?: string): number {
+  const bonuses = chemistryBonuses(roster, category);
   const total = bonuses.reduce((sum, b) => sum + b, 0);
   return total / roster.length;
 }
 
 /**
- * Finds teammate connections for a roster. Returns a map of team → player
- * names for any team with 2+ players. Used by the UI to highlight synergies.
+ * Finds connections for a roster. Returns a map of group label → slot info
+ * for any group with 2+ players. Includes both team and country (for intl pool).
  */
-export function teammatePairs(roster: Roster): Map<string, { team: string; count: number; slots: number[] }> {
-  const teamCounts = new Map<string, { team: string; count: number; slots: number[] }>();
+export function teammatePairs(roster: Roster, category?: string): Map<string, { team: string; count: number; slots: number[] }> {
+  const result = new Map<string, { team: string; count: number; slots: number[] }>();
 
+  // Team connections
   roster.forEach((entry, i) => {
     if (!entry) return;
     const team = entry.player.teams[0];
     if (!team) return;
-    const existing = teamCounts.get(team) ?? { team, count: 0, slots: [] };
+    const existing = result.get(team) ?? { team, count: 0, slots: [] };
     existing.count++;
     existing.slots.push(i);
-    teamCounts.set(team, existing);
+    result.set(team, existing);
   });
 
-  // Only return teams with 2+ players
-  Array.from(teamCounts.keys()).forEach((key) => {
-    if (teamCounts.get(key)!.count < 2) teamCounts.delete(key);
+  // Country connections (international pool)
+  if (category === "international") {
+    roster.forEach((entry, i) => {
+      if (!entry) return;
+      const country = (entry.player as Player & { country?: string }).country;
+      if (!country) return;
+      const key = `country:${country}`;
+      const existing = result.get(key) ?? { team: country, count: 0, slots: [] };
+      // Don't double-count slots already highlighted by team chemistry
+      if (!existing.slots.includes(i)) {
+        existing.count++;
+        existing.slots.push(i);
+      }
+      result.set(key, existing);
+    });
+  }
+
+  // Only return groups with 2+ players
+  Array.from(result.keys()).forEach((key) => {
+    if (result.get(key)!.count < 2) result.delete(key);
   });
 
-  return teamCounts;
+  return result;
 }
 
 /** Short team abbreviation for display (e.g. "Lakers" → "LAL"). */
@@ -123,16 +155,41 @@ export function teamAbbrev(teamName: string): string {
   return TEAM_ABBREVS[teamName] ?? teamName.slice(0, 3).toUpperCase();
 }
 
+/** Country code for display in the International pool. */
+const COUNTRY_CODES: Record<string, string> = {
+  Canada: "CAN", Serbia: "SRB", France: "FRA", Australia: "AUS",
+  Lithuania: "LTU", Spain: "ESP", Turkey: "TUR", Germany: "GER",
+  Slovenia: "SVN", Latvia: "LAT", Croatia: "CRO", Greece: "GRE",
+  Nigeria: "NGA", Jamaica: "JAM", China: "CHN", Argentina: "ARG",
+  Montenegro: "MNE", Congo: "COG", Finland: "FIN", Cameroon: "CMR",
+  Italy: "ITA", Senegal: "SEN", "New Zealand": "NZL", Sudan: "SDN",
+  Romania: "ROU", Russia: "RUS", "U.S. Virgin Islands": "VIR",
+};
+export function countryCode(country: string): string {
+  return COUNTRY_CODES[country] ?? country.slice(0, 3).toUpperCase();
+}
+
 /**
  * Check if adding a player to a roster would create chemistry.
  * Used by CPU bidding to value same-team players higher.
  */
-export function wouldCreateChemistry(player: { teams: string[] }, roster: Roster): { hasTeammate: boolean; teammateCount: number } {
+export function wouldCreateChemistry(player: { teams: string[]; country?: string }, roster: Roster, category?: string): { hasTeammate: boolean; teammateCount: number } {
   const team = player.teams[0];
-  if (!team) return { hasTeammate: false, teammateCount: 0 };
-  let count = 0;
-  for (const entry of roster) {
-    if (entry && entry.player.teams[0] === team) count++;
+  let teamCount = 0;
+  if (team) {
+    for (const entry of roster) {
+      if (entry && entry.player.teams[0] === team) teamCount++;
+    }
   }
-  return { hasTeammate: count > 0, teammateCount: count };
+
+  // Also check country in international pool
+  let countryCount = 0;
+  if (category === "international" && player.country) {
+    for (const entry of roster) {
+      if (entry && (entry.player as Player & { country?: string }).country === player.country) countryCount++;
+    }
+  }
+
+  const best = Math.max(teamCount, countryCount);
+  return { hasTeammate: best > 0, teammateCount: best };
 }

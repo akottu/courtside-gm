@@ -98,8 +98,8 @@ export default function ResultsPage() {
 
   const userAvg = teamStrength(draft.userRoster);
   const cpuAvg = teamStrength(draft.cpuRoster);
-  const userChem = chemistryBoost(draft.userRoster);
-  const cpuChem = chemistryBoost(draft.cpuRoster);
+  const userChem = chemistryBoost(draft.userRoster, category);
+  const cpuChem = chemistryBoost(draft.cpuRoster, category);
 
   return (
     <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-10 px-4 py-10">
