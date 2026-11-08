@@ -11,9 +11,9 @@ export const NO_AVATAR = "none";
 
 const PLAYERS = playersData as Player[];
 
-/** Hall of Famers and NBA 75 players, best first: the jerseys you can wear. */
+/** Players whose jerseys you can unlock: Hall of Famers, NBA 75, and retired jerseys. */
 export const AVATAR_PLAYERS: Player[] = PLAYERS.filter((p) =>
-  (p as Player & { categories?: string[] }).categories?.some((c) => c === "hall-of-fame" || c === "nba-75")
+  (p as Player & { categories?: string[] }).categories?.some((c) => c === "hall-of-fame" || c === "nba-75" || c === "retired-jerseys")
 ).sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name));
 
 const byId = new Map(PLAYERS.map((p) => [p.id, p]));
