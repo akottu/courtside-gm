@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Avatar from "@/components/Avatar";
 import GmLabel from "@/components/GmLabel";
 import { useAuth } from "@/lib/AuthContext";
-import { fetchLeaderboard, LEADERBOARD_MIN_GAMES, LEADERBOARD_SIZE, type LeaderboardRow } from "@/lib/gameRecords";
+import { fetchLeaderboard, LEADERBOARD_MIN_GAMES, LEADERBOARD_SIZE, type LeaderboardRow as LBRow } from "@/lib/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
 /**
@@ -15,11 +15,54 @@ import { isSupabaseConfigured, supabase } from "@/lib/supabase";
  */
 const LIST_CAP = 5;
 
+function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: boolean }) {
+  return (
+    <li
+      className={`flex items-center gap-3 rounded-xl border px-3 py-2 ${
+        isMe ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+      }`}
+    >
+      <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
+      <Avatar name={row.display_name} url={row.avatar_url} size={26} />
+      <span className="flex min-w-0 flex-1 items-center text-left text-sm font-semibold text-white">
+        <GmLabel name={row.display_name} style={row.avatar_url} showTitle />
+        {isMe && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}
+      </span>
+      <span className="shrink-0 font-mono text-xs text-neutral-500">
+        {row.wins}-{row.losses}
+      </span>
+      <span className={`w-12 shrink-0 text-right font-mono text-sm font-bold ${row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}>
+        {row.net_wins > 0 ? "+" : ""}{row.net_wins}
+      </span>
+    </li>
+  );
+}
+
+function LeaderboardList({ rows, userId }: { rows: LBRow[]; userId: string | null }) {
+  const top5 = rows.slice(0, LIST_CAP);
+  const meInTop5 = userId ? top5.some((r) => r.user_id === userId) : true;
+  const meRow = !meInTop5 && userId ? rows.find((r) => r.user_id === userId) : null;
+  const meRank = meRow ? rows.indexOf(meRow) + 1 : -1;
+
+  return (
+    <ol className="flex flex-col gap-1.5">
+      {top5.map((row, i) => (
+        <LeaderboardRow key={row.user_id} row={row} rank={i + 1} isMe={userId === row.user_id} />
+      ))}
+      {meRow && (
+        <>
+          <li className="text-center text-xs text-neutral-600">&middot;&middot;&middot;</li>
+          <LeaderboardRow row={meRow} rank={meRank} isMe />
+        </>
+      )}
+    </ol>
+  );
+}
+
 export default function Leaderboard() {
   const { user } = useAuth();
-  const [rows, setRows] = useState<LeaderboardRow[] | null>(null);
+  const [rows, setRows] = useState<LBRow[] | null>(null);
   const [failed, setFailed] = useState(false);
-  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     if (!supabase) return;
@@ -56,39 +99,7 @@ export default function Leaderboard() {
           Nobody has {LEADERBOARD_MIN_GAMES} games yet. Play {LEADERBOARD_MIN_GAMES} and you&rsquo;re on the board.
         </p>
       ) : (
-        <>
-          <ol className="flex flex-col gap-1.5">
-            {(showAll ? rows : rows.slice(0, LIST_CAP)).map((row, i) => {
-              const isMe = user?.id === row.user_id;
-              return (
-                <li
-                  key={row.user_id}
-                  className={`flex items-center gap-3 rounded-xl border px-3 py-2 ${
-                    isMe ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
-                  }`}
-                >
-                  <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{i + 1}</span>
-                  <Avatar name={row.display_name} url={row.avatar_url} size={26} />
-                  <span className="flex min-w-0 flex-1 items-center text-left text-sm font-semibold text-white">
-                    <GmLabel name={row.display_name} style={row.avatar_url} showTitle />
-                    {isMe && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}
-                  </span>
-                  <span className="shrink-0 font-mono text-xs text-neutral-500">
-                    {row.wins}-{row.losses}
-                  </span>
-                  <span className={`w-12 shrink-0 text-right font-mono text-sm font-bold ${row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}>
-                    {row.net_wins > 0 ? "+" : ""}{row.net_wins}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-          {rows.length > LIST_CAP && (
-            <button onClick={() => setShowAll((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
-              {showAll ? "Show less" : `Show all ${rows.length}`}
-            </button>
-          )}
-        </>
+        <LeaderboardList rows={rows} userId={user?.id ?? null} />
       )}
     </section>
   );
