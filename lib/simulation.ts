@@ -26,7 +26,7 @@ const USER_HOME_GAMES = new Set([1, 2, 5, 7]);
 // typical drafted roster (~65-85 effective rating) lands around 105-115
 // points per game before variance; elite rosters push into the 120s.
 const SCORE_BASE = 70;
-const SCORE_STRENGTH_FACTOR = 0.55;
+const SCORE_STRENGTH_FACTOR = 0.7;
 
 export function teamStrength(roster: Roster): number {
   const ratings = roster.map((slot, i) => (slot ? effectiveRating(slot.player.rating, slot.player.positions, i) : 0));
@@ -37,16 +37,13 @@ function projectedScore(strength: number): number {
   return SCORE_BASE + strength * SCORE_STRENGTH_FACTOR;
 }
 
-function randomSpread(game: number): number {
-  // -11 to +11. Tight enough that a 5-point rating edge wins the series
-  // ~70-80% of the time, loose enough that upsets still happen.
-  return random(`sim:${game}`) * 22 - 11;
-}
-
 export function simulateGame(userStrength: number, cpuStrength: number, game: number): GameResult {
   const userHomeCourt = USER_HOME_GAMES.has(game);
-  let userScore = Math.round(projectedScore(userStrength) + randomSpread(game) + (userHomeCourt ? HOME_COURT_BONUS : 0));
-  let cpuScore = Math.round(projectedScore(cpuStrength) + randomSpread(game) + (!userHomeCourt ? HOME_COURT_BONUS : 0));
+  // Each team gets independent variance so blowouts can happen naturally
+  const userVariance = random(`sim:user:${game}`) * 22 - 11;
+  const cpuVariance = random(`sim:cpu:${game}`) * 22 - 11;
+  let userScore = Math.round(projectedScore(userStrength) + userVariance + (userHomeCourt ? HOME_COURT_BONUS : 0));
+  let cpuScore = Math.round(projectedScore(cpuStrength) + cpuVariance + (!userHomeCourt ? HOME_COURT_BONUS : 0));
   if (userScore === cpuScore) {
     // No ties in basketball — coin flip breaks it.
     if (random(`sim:${game}`) < 0.5) userScore++;
