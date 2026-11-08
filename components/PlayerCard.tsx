@@ -15,6 +15,8 @@ interface PlayerCardProps {
   youPassed?: boolean;
   opponentPassed?: boolean;
   slotIndex?: number;
+  /** Chemistry bonus this player receives (e.g. 1.0, 1.5). */
+  chemistryBonus?: number;
   size?: "lg" | "md";
   className?: string;
 }
@@ -28,6 +30,7 @@ export default function PlayerCard({
   youPassed = false,
   opponentPassed = false,
   slotIndex,
+  chemistryBonus,
   size = "lg",
   className = "",
 }: PlayerCardProps) {
@@ -62,15 +65,20 @@ export default function PlayerCard({
           ) : (
             <span />
           )}
-          {showRating && (
-            <span
-              className={`${chip} ${
-                penalty > 0 ? "border-red-400/40 px-2 text-[11px] text-red-400" : "border-amber-400/40 text-amber-400"
-              }`}
-            >
-              {penalty > 0 ? `${player.rating} → ${effectiveRating} (-${penalty})` : player.rating}
-            </span>
-          )}
+          <div className="flex items-center gap-1">
+            {showRating && chemistryBonus ? (
+              <span className={`${chip} border-emerald-400/40 text-emerald-400`}>+{chemistryBonus}</span>
+            ) : null}
+            {showRating && (
+              <span
+                className={`${chip} ${
+                  penalty > 0 ? "border-red-400/40 px-2 text-[11px] text-red-400" : "border-amber-400/40 text-amber-400"
+                }`}
+              >
+                {penalty > 0 ? `${player.rating} → ${effectiveRating} (-${penalty})` : player.rating}
+              </span>
+            )}
+          </div>
         </div>
       )}
 

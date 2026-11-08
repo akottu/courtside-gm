@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useGame } from "@/lib/GameContext";
 import { useAuth } from "@/lib/AuthContext";
 import { teamStrength } from "@/lib/simulation";
-import { chemistryBoost } from "@/lib/chemistry";
+import { chemistryBoost, chemistryBonuses } from "@/lib/chemistry";
 import { useSeriesRecap } from "@/lib/useSeriesRecap";
 import { createChallenge, completeChallenge } from "@/lib/challenges";
 import PlayerCard from "@/components/PlayerCard";
@@ -100,6 +100,8 @@ export default function ResultsPage() {
   const cpuAvg = teamStrength(draft.cpuRoster);
   const userChem = chemistryBoost(draft.userRoster, category);
   const cpuChem = chemistryBoost(draft.cpuRoster, category);
+  const userChemBonuses = chemistryBonuses(draft.userRoster, category);
+  const cpuChemBonuses = chemistryBonuses(draft.cpuRoster, category);
 
   return (
     <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-10 px-4 py-10">
@@ -126,6 +128,7 @@ export default function ResultsPage() {
                     youPassed={entry.userPassed}
                     opponentPassed={entry.cpuPassed}
                     slotIndex={i}
+                    chemistryBonus={userChemBonuses[i] || undefined}
                     size="md"
                   />
                 ) : null
@@ -152,6 +155,7 @@ export default function ResultsPage() {
                     youPassed={entry.userPassed}
                     opponentPassed={entry.cpuPassed}
                     slotIndex={i}
+                    chemistryBonus={cpuChemBonuses[i] || undefined}
                     size="md"
                   />
                 ) : null
