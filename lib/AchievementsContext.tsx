@@ -160,8 +160,11 @@ export function useAchievements(): AchievementsValue {
 }
 
 /** What equipping a reward changes on the GM's style. */
-export function equipPatch(reward: Reward): Partial<ProfileStyle> {
-  if (reward.kind === "jersey") return { avatar: jerseyAvatarValue(PLAYERS.get(reward.playerId)!) };
+export function equipPatch(reward: Reward, team?: string): Partial<ProfileStyle> {
+  if (reward.kind === "jersey") {
+    const p = PLAYERS.get(reward.playerId);
+    return { avatar: p ? jerseyAvatarValue(p, team ?? reward.team) : "none" };
+  }
   if (reward.kind === "color") return { color: reward.id };
   return { ring: reward.id };
 }
@@ -169,7 +172,8 @@ export function equipPatch(reward: Reward): Partial<ProfileStyle> {
 export function rewardLabel(reward: Reward): string {
   if (reward.kind === "jersey") {
     const p = PLAYERS.get(reward.playerId);
-    return p ? `${p.name}'s ${p.teams[0]} #${p.number} jersey` : "A jersey";
+    const team = reward.team ?? p?.teams[0];
+    return p ? `${p.name}'s ${team} #${p.number} jersey` : "A jersey";
   }
   if (reward.kind === "color") return `${NAME_COLORS[reward.id]?.label ?? reward.id} name color`;
   return `${RINGS[reward.id]?.label ?? reward.id} ring`;

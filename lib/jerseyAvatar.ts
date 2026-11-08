@@ -3,8 +3,8 @@ import type { Player } from "./types";
 
 /**
  * Profile pictures can be a legend's jersey instead of a photo. The choice is
- * stored in profiles.avatar_url as "jersey:<player id>" (or "none" for
- * initials), so it needs no new columns and shows everywhere an avatar does.
+ * stored in profiles.avatar_url as "jersey:<id>:<team>" (or the legacy
+ * "jersey:<id>" which defaults to teams[0]). "none" = initials only.
  */
 export const JERSEY_AVATAR_PREFIX = "jersey:";
 export const NO_AVATAR = "none";
@@ -18,10 +18,32 @@ export const AVATAR_PLAYERS: Player[] = PLAYERS.filter((p) =>
 
 const byId = new Map(PLAYERS.map((p) => [p.id, p]));
 
-/** The legend whose jersey this avatar value shows, if it's a jersey avatar. */
+/** Parse a jersey avatar value into player + team override. */
 export function jerseyAvatarPlayer(url: string | null | undefined): Player | null {
   if (!url?.startsWith(JERSEY_AVATAR_PREFIX)) return null;
-  return byId.get(Number(url.slice(JERSEY_AVATAR_PREFIX.length))) ?? null;
+  const rest = url.slice(JERSEY_AVATAR_PREFIX.length);
+  const colonIdx = rest.indexOf(":");
+  const id = colonIdx >= 0 ? Number(rest.slice(0, colonIdx)) : Number(rest);
+  const team = colonIdx >= 0 ? rest.slice(colonIdx + 1) : null;
+  const player = byId.get(id) ?? null;
+  if (!player) return null;
+  // If a team override is present, reorder teams so that team is first
+  if (team && player.teams.includes(team)) {
+    return { ...player, teams: [team, ...player.teams.filter((t) => t !== team)] };
+  }
+  return player;
 }
 
-export const jerseyAvatarValue = (player: Player) => `${JERSEY_AVATAR_PREFIX}${player.id}`;
+/** Build avatar value: jersey:<id>:<team> */
+export function jerseyAvatarValue(player: Player, team?: string): string {
+  const t = team ?? player.teams[0];
+  return `${JERSEY_AVATAR_PREFIX}${player.id}:${t}`;
+}
+
+/** Extract just the player ID from a jersey avatar value. */
+export function jerseyAvatarId(url: string): number | null {
+  if (!url.startsWith(JERSEY_AVATAR_PREFIX)) return null;
+  const rest = url.slice(JERSEY_AVATAR_PREFIX.length);
+  const colonIdx = rest.indexOf(":");
+  return Number(colonIdx >= 0 ? rest.slice(0, colonIdx) : rest);
+}
