@@ -85,7 +85,7 @@ export default function Leaderboard() {
     <section className="w-full">
       <h2 className="mb-1 text-sm font-bold uppercase tracking-widest text-amber-400">Leaderboard</h2>
       <p className="mb-3 text-xs text-neutral-600">
-        Top {LEADERBOARD_SIZE} by net wins vs CPU &middot; minimum {LEADERBOARD_MIN_GAMES} games
+        Top 5 by net wins vs CPU &middot; minimum {LEADERBOARD_MIN_GAMES} games
       </p>
 
       {rows === null ? (
