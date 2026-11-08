@@ -4,7 +4,7 @@ import CreateMatch from "@/components/play/CreateMatch";
 import GmName from "@/components/play/GmName";
 import JoinByCode from "@/components/play/JoinByCode";
 import PageHeading from "@/components/play/PageHeading";
-import Rankings from "@/components/play/Rankings";
+// import Rankings from "@/components/play/Rankings";
 import YourGames from "@/components/play/YourGames";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -18,7 +18,7 @@ export default function FriendsPage() {
         <CreateMatch audience="friends" />
         <JoinByCode />
         <GmName />
-        <Rankings />
+        {/* <Rankings /> — hidden until more online play */}
       </main>
     </>
   );
