@@ -61,6 +61,13 @@ export default function CpuPage() {
         <div className="w-full">
           <h2 className="mb-3 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">Legends</h2>
           <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
+            <Link
+              href={`/draft?category=legends${starsParam}`}
+              className="group col-span-2 flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3 text-center transition hover:border-amber-500 hover:bg-neutral-900 sm:col-span-3"
+            >
+              <span className="text-sm font-bold text-white group-hover:text-amber-400">All Legends</span>
+              <span className="text-[11px] text-neutral-500">Every legends pool combined — the biggest talent pool</span>
+            </Link>
             {CATEGORIES.filter((c) => LEGEND_POOLS.includes(c.id)).map((cat) => (
               <Link
                 key={cat.id}

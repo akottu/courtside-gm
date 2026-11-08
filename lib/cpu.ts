@@ -176,8 +176,13 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
 
   // --- Emotional variance ---
   // Occasionally overpays (exciting player) or lowballs (cold feet).
+  // Higher chance on elite players — the CPU has favorites too.
   let isOverpay = false;
-  if (r() < 0.06 && player.rating >= 85) {
+  if (player.rating >= 93 && r() < 0.15) {
+    // Superstar splurge — CPU goes all-in
+    bid *= 1.4 + r() * 0.4;
+    isOverpay = true;
+  } else if (r() < 0.08 && player.rating >= 85) {
     bid *= 1.2 + r() * 0.3;
     isOverpay = true;
   } else if (r() < 0.12 && player.rating < 82) {
@@ -185,30 +190,41 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
   }
 
   // --- Early-draft pacing ---
-  // Hold back slightly on the first pick so the CPU doesn't blow its
-  // whole budget on pick 1, but not so much that it loses every opener.
-  if (picksMade === 0) {
-    bid *= 0.7 + r() * 0.15;
+  // Slight restraint on pick 1, but if a superstar shows up, go for it.
+  if (picksMade === 0 && player.rating < 93) {
+    bid *= 0.75 + r() * 0.15;
   }
 
   // --- Budget management ---
-  if (perSlot < 2) {
+  // Going broke isn't catastrophic — both sides always end up with 5 players
+  // via free auto-assignment. The CPU should be willing to spend big on stars
+  // and take its chances with free pickups at the end, just like a human would.
+  if (perSlot < 2 && player.rating < 85) {
+    // Only tighten up on mediocre players when budget is low
     bid *= 0.7 + (perSlot / 2) * 0.3;
   }
 
-  // Soft cap: don't spend more than 2.5x per-slot average (except overpay)
+  // Soft cap: higher ceiling for elite players, they're worth going all-in for
   if (!isOverpay) {
-    bid = Math.min(bid, perSlot * 2.5);
+    if (player.rating >= 93) {
+      bid = Math.min(bid, perSlot * 4.5); // willing to spend big on superstars
+    } else if (player.rating >= 88) {
+      bid = Math.min(bid, perSlot * 3.5);
+    } else {
+      bid = Math.min(bid, perSlot * 2.5);
+    }
   }
 
-  // Hard cap: never more than 40% of remaining budget unless last slot
+  // Hard cap: allow up to 65% of budget on one player (was 40%)
+  // On elite players, allow up to 80% — go for it
   if (slotsRemaining > 1) {
-    bid = Math.min(bid, budget * 0.4);
+    const hardCapPct = player.rating >= 93 ? 0.8 : player.rating >= 88 ? 0.65 : 0.5;
+    bid = Math.min(bid, budget * hardCapPct);
   }
 
-  // Keep $1 reserve per remaining slot
-  const maxAffordable = budget - (slotsRemaining - 1);
-  bid = Math.min(bid, maxAffordable);
+  // No reserve requirement — CPU is willing to go broke and take free pickups
+  // Just can't spend more than it has
+  bid = Math.min(bid, budget);
 
   // Apply minimum bid floor — this is the key anti-exploit measure
   bid = Math.max(bid, Math.min(minBid, budget));
