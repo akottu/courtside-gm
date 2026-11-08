@@ -120,7 +120,13 @@
     ],
     "country": "USA",
     "rings": 2,
-    "height": 85
+    "height": 85,
+    "poolJerseys": {
+      "champions": {
+        "team": "Lakers",
+        "number": 13
+      }
+    }
   },
   {
     "id": 5,
@@ -405,7 +411,13 @@
       "champions"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Bucks",
+        "number": 1
+      }
+    }
   },
   {
     "id": 15,
@@ -473,6 +485,10 @@
     "poolJerseys": {
       "2010s-stars": {
         "team": "Thunder",
+        "number": 35
+      },
+      "champions": {
+        "team": "Warriors",
         "number": 35
       }
     }
@@ -570,7 +586,13 @@
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": 1995
+    "draftYear": 1995,
+    "poolJerseys": {
+      "champions": {
+        "team": "Celtics",
+        "number": 5
+      }
+    }
   },
   {
     "id": 20,
@@ -1000,7 +1022,13 @@
     ],
     "country": "USA",
     "rings": 2,
-    "draftYear": 1996
+    "draftYear": 1996,
+    "poolJerseys": {
+      "champions": {
+        "team": "Celtics",
+        "number": 20
+      }
+    }
   },
   {
     "id": 36,
@@ -1049,7 +1077,13 @@
       "champions"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Rockets",
+        "number": 22
+      }
+    }
   },
   {
     "id": 38,
@@ -1182,7 +1216,13 @@
     },
     "country": "USA",
     "rings": 2,
-    "draftYear": 2011
+    "draftYear": 2011,
+    "poolJerseys": {
+      "champions": {
+        "team": "Raptors",
+        "number": 2
+      }
+    }
   },
   {
     "id": 43,
@@ -1451,6 +1491,10 @@
       "2010s-stars": {
         "team": "Cavaliers",
         "number": 2
+      },
+      "champions": {
+        "team": "Cavaliers",
+        "number": 2
       }
     }
   },
@@ -1625,6 +1669,10 @@
       "2010s-stars": {
         "team": "Magic",
         "number": 12
+      },
+      "champions": {
+        "team": "Lakers",
+        "number": 39
       }
     }
   },
@@ -1674,7 +1722,13 @@
       "champions"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Heat",
+        "number": 20
+      }
+    }
   },
   {
     "id": 60,
@@ -1825,6 +1879,10 @@
       "2010s-stars": {
         "team": "Pelicans",
         "number": 11
+      },
+      "champions": {
+        "team": "Bucks",
+        "number": 21
       }
     }
   },
@@ -2066,7 +2124,13 @@
       "champions"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Mavericks",
+        "number": 2
+      }
+    }
   },
   {
     "id": 75,
@@ -3099,6 +3163,10 @@
       "2010s-stars": {
         "team": "Warriors",
         "number": 9
+      },
+      "champions": {
+        "team": "Warriors",
+        "number": 9
       }
     }
   },
@@ -3887,7 +3955,13 @@
     },
     "country": "USA",
     "rings": 1,
-    "height": 84
+    "height": 84,
+    "poolJerseys": {
+      "champions": {
+        "team": "Bucks",
+        "number": 11
+      }
+    }
   },
   {
     "id": 153,
@@ -4883,7 +4957,13 @@
       "international"
     ],
     "country": "Spain",
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Raptors",
+        "number": 33
+      }
+    }
   },
   {
     "id": 187,
@@ -6288,7 +6368,13 @@
     ],
     "country": "USA",
     "rings": 1,
-    "height": 73
+    "height": 73,
+    "poolJerseys": {
+      "champions": {
+        "team": "Celtics",
+        "number": 7
+      }
+    }
   },
   {
     "id": 255,
@@ -6496,7 +6582,13 @@
       "champions"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Bullets",
+        "number": 11
+      }
+    }
   },
   {
     "id": 263,
@@ -6548,7 +6640,13 @@
       "champions"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Knicks",
+        "number": 32
+      }
+    }
   },
   {
     "id": 265,
@@ -6576,7 +6674,13 @@
       "champions"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 2,
+    "poolJerseys": {
+      "champions": {
+        "team": "Lakers",
+        "number": 11
+      }
+    }
   },
   {
     "id": 266,
@@ -7051,7 +7155,13 @@
       "number": 9
     },
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Celtics",
+        "number": 9
+      }
+    }
   },
   {
     "id": 284,
@@ -9236,7 +9346,13 @@
       "all-stars",
       "champions"
     ],
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Heat",
+        "number": 5
+      }
+    }
   },
   {
     "id": 375,
@@ -9316,7 +9432,13 @@
       "all-stars",
       "champions"
     ],
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Mavericks",
+        "number": 4
+      }
+    }
   },
   {
     "id": 378,
@@ -9342,7 +9464,13 @@
     "categories": [
       "champions"
     ],
-    "rings": 2
+    "rings": 2,
+    "poolJerseys": {
+      "champions": {
+        "team": "Lakers",
+        "number": 7
+      }
+    }
   },
   {
     "id": 379,
@@ -9371,7 +9499,13 @@
     "categories": [
       "champions"
     ],
-    "rings": 2
+    "rings": 2,
+    "poolJerseys": {
+      "champions": {
+        "team": "Heat",
+        "number": 13
+      }
+    }
   },
   {
     "id": 380,
@@ -9400,7 +9534,13 @@
       "all-stars",
       "champions"
     ],
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Mavericks",
+        "number": 6
+      }
+    }
   },
   {
     "id": 381,
@@ -9630,7 +9770,13 @@
     "categories": [
       "champions"
     ],
-    "rings": 2
+    "rings": 2,
+    "poolJerseys": {
+      "champions": {
+        "team": "Cavaliers",
+        "number": 5
+      }
+    }
   },
   {
     "id": 390,
@@ -9684,7 +9830,13 @@
     "categories": [
       "champions"
     ],
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Warriors",
+        "number": 6
+      }
+    }
   },
   {
     "id": 392,
@@ -9993,7 +10145,13 @@
     "categories": [
       "champions"
     ],
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Celtics",
+        "number": 44
+      }
+    }
   },
   {
     "id": 403,
@@ -10077,6 +10235,12 @@
     "rings": 1,
     "poolRatings": {
       "modern-day": 68
+    },
+    "poolJerseys": {
+      "champions": {
+        "team": "Bucks",
+        "number": 17
+      }
     }
   },
   {
@@ -10108,7 +10272,13 @@
       "international"
     ],
     "rings": 1,
-    "country": "France"
+    "country": "France",
+    "poolJerseys": {
+      "champions": {
+        "team": "Spurs",
+        "number": 33
+      }
+    }
   },
   {
     "id": 407,
@@ -10132,7 +10302,13 @@
     "categories": [
       "champions"
     ],
-    "rings": 2
+    "rings": 2,
+    "poolJerseys": {
+      "champions": {
+        "team": "Spurs",
+        "number": 15
+      }
+    }
   },
   {
     "id": 408,
@@ -10214,7 +10390,13 @@
       "team": "Bucks",
       "number": 9
     },
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Bucks",
+        "number": 9
+      }
+    }
   },
   {
     "id": 411,
@@ -10590,7 +10772,13 @@
       "all-stars",
       "champions"
     ],
-    "rings": 2
+    "rings": 2,
+    "poolJerseys": {
+      "champions": {
+        "team": "Pistons",
+        "number": 23
+      }
+    }
   },
   {
     "id": 426,
@@ -10673,7 +10861,13 @@
       "all-stars",
       "champions"
     ],
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Rockets",
+        "number": 33
+      }
+    }
   },
   {
     "id": 429,
@@ -11103,7 +11297,13 @@
       "team": "Clippers",
       "number": 24
     },
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Raptors",
+        "number": 24
+      }
+    }
   },
   {
     "id": 445,
@@ -11812,7 +12012,13 @@
       "international"
     ],
     "rings": 3,
-    "country": "Australia"
+    "country": "Australia",
+    "poolJerseys": {
+      "champions": {
+        "team": "Bulls",
+        "number": 13
+      }
+    }
   },
   {
     "id": 472,
@@ -11836,7 +12042,13 @@
     "categories": [
       "champions"
     ],
-    "rings": 2
+    "rings": 2,
+    "poolJerseys": {
+      "champions": {
+        "team": "Pistons",
+        "number": 15
+      }
+    }
   },
   {
     "id": 473,
@@ -11862,7 +12074,13 @@
     "categories": [
       "champions"
     ],
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Pistons",
+        "number": 44
+      }
+    }
   },
   {
     "id": 474,
@@ -12191,7 +12409,13 @@
       "all-stars",
       "champions"
     ],
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Spurs",
+        "number": 42
+      }
+    }
   },
   {
     "id": 487,
@@ -12243,7 +12467,13 @@
     "categories": [
       "champions"
     ],
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Celtics",
+        "number": 93
+      }
+    }
   },
   {
     "id": 489,
@@ -12348,7 +12578,13 @@
     "categories": [
       "champions"
     ],
-    "rings": 2
+    "rings": 2,
+    "poolJerseys": {
+      "champions": {
+        "team": "Spurs",
+        "number": 17
+      }
+    }
   },
   {
     "id": 493,
@@ -12378,7 +12614,13 @@
       "all-stars",
       "champions"
     ],
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Heat",
+        "number": 13
+      }
+    }
   },
   {
     "id": 494,
@@ -12581,7 +12823,13 @@
       "all-stars",
       "champions"
     ],
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Heat",
+        "number": 9
+      }
+    }
   },
   {
     "id": 502,
@@ -12608,7 +12856,13 @@
       "all-stars",
       "champions"
     ],
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Spurs",
+        "number": 4
+      }
+    }
   },
   {
     "id": 503,
@@ -12639,7 +12893,13 @@
       "international"
     ],
     "rings": 1,
-    "country": "Serbia"
+    "country": "Serbia",
+    "poolJerseys": {
+      "champions": {
+        "team": "Mavericks",
+        "number": 16
+      }
+    }
   },
   {
     "id": 504,
@@ -12749,7 +13009,13 @@
     "categories": [
       "champions"
     ],
-    "rings": 3
+    "rings": 3,
+    "poolJerseys": {
+      "champions": {
+        "team": "Warriors",
+        "number": 1
+      }
+    }
   },
   {
     "id": 508,
@@ -12779,7 +13045,13 @@
     "categories": [
       "champions"
     ],
-    "rings": 1
+    "rings": 1,
+    "poolJerseys": {
+      "champions": {
+        "team": "Bucks",
+        "number": 42
+      }
+    }
   },
   {
     "id": 509,
