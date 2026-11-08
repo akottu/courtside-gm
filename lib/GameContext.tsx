@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import playersData from "@/data/players.json";
 import type { CategoryId, Player } from "./types";
 import { advanceAfterReveal, awardNextFreePlayer, createDraft, createDraftFromPool, placeUserPick, submitUserAction, type DraftState } from "./draft";
@@ -39,7 +39,15 @@ const PLAYERS = playersData as Player[];
 
 export function GameProvider({ children }: { children: ReactNode }) {
   const [category, setCategory] = useState<CategoryId | string | null>(null);
-  const [draft, setDraft] = useState<DraftState | null>(null);
+  const [draft, setDraftRaw] = useState<DraftState | null>(null);
+  const draftRef = useRef<DraftState | null>(null);
+  const setDraft = useCallback((v: DraftState | null | ((prev: DraftState | null) => DraftState | null)) => {
+    setDraftRaw((prev) => {
+      const next = typeof v === "function" ? v(prev) : v;
+      draftRef.current = next;
+      return next;
+    });
+  }, []);
   const [series, setSeries] = useState<SeriesResult | null>(null);
   const [challengeWeek, setChallengeWeek] = useState<string | null>(null);
   const [dailyDate, setDailyDate] = useState<string | null>(null);
@@ -102,11 +110,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const finishDraftAndSimulate = useCallback(() => {
-    setDraft((prev) => {
-      if (!prev) return prev;
-      setSeries(simulateSeries(prev.userRoster, prev.cpuRoster, prev.category));
-      return prev;
-    });
+    // Read draft from ref to avoid calling setSeries inside setDraft's updater,
+    // which can cause batching issues in React 18.
+    const d = draftRef.current;
+    if (!d) return;
+    setSeries(simulateSeries(d.userRoster, d.cpuRoster, d.category));
   }, []);
 
   const resetGame = useCallback(() => {
