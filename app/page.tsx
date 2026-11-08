@@ -25,6 +25,8 @@ export default function LandingPage() {
 
         <YourGames scope="all" hideWhenEmpty />
 
+        <NotificationPrefs />
+
         <WeeklyChallenge />
 
         <DailyThemeCard />
@@ -44,8 +46,6 @@ export default function LandingPage() {
             </Link>
           ))}
         </section>
-
-        <NotificationPrefs />
 
         <p className="text-xs text-neutral-600">
           $25 budget &middot; 5 roster slots &middot; blind bids &middot; 7-game series
