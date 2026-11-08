@@ -215,7 +215,7 @@ function Toasts({
   }, [firstToastId]);
 
   if (!toasts.length && summary === null) return null;
-  const shown = toasts.slice(0, 1);
+  const shown = toasts.slice(0, 3);
   const more = toasts.length - shown.length;
 
   return (

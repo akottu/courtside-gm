@@ -67,7 +67,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setCategory(themeId);
     setSeries(null);
     setDraftPool(pool);
-    setDraft(createDraftFromPool(themeId as CategoryId, pool));
+    setDraft(createDraftFromPool(themeId, pool));
   }, []);
 
   const startChallengeDraft = useCallback((challengeId: string, category: string, pool: Player[]) => {
@@ -75,10 +75,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setChallengeWeek(null);
     setDailyDate(null);
     setBeatMyLineupId(challengeId);
-    setCategory(category as CategoryId);
+    setCategory(category);
     setSeries(null);
     setDraftPool(pool);
-    setDraft(createDraftFromPool(category as CategoryId, pool, ["user"], true));
+    setDraft(createDraftFromPool(category, pool, ["user"], true));
   }, []);
 
   const submitUserBid = useCallback((amount: number) => {

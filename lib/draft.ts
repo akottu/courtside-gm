@@ -158,7 +158,7 @@ export function createDraft(category: CategoryId | string, players: Player[], hu
 
 /** Create a draft from a pre-filtered player pool (e.g. daily themed drafts).
  *  When preserveOrder is true, the pool is used as-is (for challenge links). */
-export function createDraftFromPool(category: CategoryId, pool: Player[], humans: Side[] = ["user"], preserveOrder = false): DraftState {
+export function createDraftFromPool(category: CategoryId | string, pool: Player[], humans: Side[] = ["user"], preserveOrder = false): DraftState {
   const queue = preserveOrder ? pool.slice(0, 10) : drawFromPool(pool);
   const [currentPlayer = null, ...rest] = queue;
   return {
