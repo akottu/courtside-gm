@@ -48,7 +48,7 @@ function DraftPageInner() {
   const challengeValid = !challengeParam || challenge?.week === challengeParam;
   const categoryParam = challenge ? challenge.category : searchParams.get("category");
   const { loading: authLoading, user } = useAuth();
-  const { draft, series, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft, startDailyDraft, startChallengeDraft } = useGame();
+  const { draft, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft, startDailyDraft, startChallengeDraft } = useGame();
   const [simulated, setSimulated] = useState(false);
   const initializedRef = useRef(false);
 
@@ -152,19 +152,16 @@ function DraftPageInner() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [draft, placePick]);
 
-  // Two-step transition: first simulate, then navigate once series is ready.
+  // When the draft finishes, simulate the series and navigate to results.
   useEffect(() => {
     if (draft?.phase === "done" && !simulated) {
       setSimulated(true);
-      finishDraftAndSimulate();
+      const result = finishDraftAndSimulate();
+      if (result) {
+        router.push("/results");
+      }
     }
-  }, [draft?.phase, simulated, finishDraftAndSimulate]);
-
-  useEffect(() => {
-    if (simulated && series) {
-      router.push("/results");
-    }
-  }, [simulated, series, router]);
+  }, [draft?.phase, simulated, finishDraftAndSimulate, router]);
 
   // After a bid resolves, keep the result (and the slot prompt) on screen.
   const centerRef = useScrollIntoView<HTMLDivElement>(draft ? `${draft.phase}-${draft.history.length}` : null);

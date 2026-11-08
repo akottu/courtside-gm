@@ -29,7 +29,7 @@ interface GameContextValue {
   advanceReveal: () => void;
   advanceFreeAward: () => void;
   placePick: (slotIndex: number) => void;
-  finishDraftAndSimulate: () => void;
+  finishDraftAndSimulate: () => SeriesResult | null;
   resetGame: () => void;
 }
 
@@ -109,12 +109,13 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setDraft((prev) => (prev ? placeUserPick(prev, slotIndex) : prev));
   }, []);
 
-  const finishDraftAndSimulate = useCallback(() => {
-    // Read draft from ref to avoid calling setSeries inside setDraft's updater,
-    // which can cause batching issues in React 18.
+  const finishDraftAndSimulate = useCallback((): SeriesResult | null => {
+    // Read draft from ref to avoid calling setSeries inside setDraft's updater.
     const d = draftRef.current;
-    if (!d) return;
-    setSeries(simulateSeries(d.userRoster, d.cpuRoster, d.category));
+    if (!d) return null;
+    const result = simulateSeries(d.userRoster, d.cpuRoster, d.category);
+    setSeries(result);
+    return result;
   }, []);
 
   const resetGame = useCallback(() => {
