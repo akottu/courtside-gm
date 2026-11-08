@@ -153,15 +153,16 @@ function DraftPageInner() {
   }, [draft, placePick]);
 
   // When the draft finishes, simulate the series and navigate to results.
+  // Pass the draft directly so there's no ref/state timing issue.
   useEffect(() => {
     if (draft?.phase === "done" && !simulated) {
       setSimulated(true);
-      const result = finishDraftAndSimulate();
+      const result = finishDraftAndSimulate(draft);
       if (result) {
         router.push("/results");
       }
     }
-  }, [draft?.phase, simulated, finishDraftAndSimulate, router]);
+  }, [draft, simulated, finishDraftAndSimulate, router]);
 
   // After a bid resolves, keep the result (and the slot prompt) on screen.
   const centerRef = useScrollIntoView<HTMLDivElement>(draft ? `${draft.phase}-${draft.history.length}` : null);
