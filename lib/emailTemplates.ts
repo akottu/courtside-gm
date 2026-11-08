@@ -7,6 +7,7 @@ interface DailyEmailData {
   themeDescription: string;
   challengeName: string;
   challengeTimeLeft: string;
+  challengeRank?: number | null;
   siteUrl: string;
 }
 
@@ -15,9 +16,13 @@ interface DailyEmailData {
  * Email clients strip <style> and <link>, so everything is inline.
  */
 export function dailyThemeEmail(data: DailyEmailData): { subject: string; html: string } {
-  const { displayName, themeName, themeEmoji, themeDescription, challengeName, challengeTimeLeft, siteUrl } = data;
+  const { displayName, themeName, themeEmoji, themeDescription, challengeName, challengeTimeLeft, challengeRank, siteUrl } = data;
 
-  const subject = `${themeEmoji} Today's draft: ${themeName} — Courtside GM`;
+  const subject = `${themeEmoji} ${themeDescription}`;
+
+  const rankLine = challengeRank
+    ? `<p style="margin:4px 0 0;font-size:13px;color:#f59e0b;font-weight:700;">You're currently ${ordinal(challengeRank)}</p>`
+    : `<p style="margin:4px 0 0;font-size:13px;color:#a3a3a3;">You haven't played this week yet</p>`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -32,6 +37,13 @@ export function dailyThemeEmail(data: DailyEmailData): { subject: string; html: 
           <span style="font-size:24px;font-weight:800;color:#f59e0b;letter-spacing:-0.5px;">Courtside GM</span>
         </td></tr>
 
+        <!-- Greeting -->
+        <tr><td style="padding-bottom:20px;text-align:center;">
+          <p style="margin:0;font-size:16px;color:#ffffff;font-weight:600;">
+            Hey ${displayName} 👋
+          </p>
+        </td></tr>
+
         <!-- Daily Theme Card -->
         <tr><td style="background:#171717;border:1px solid #262626;border-radius:16px;padding:24px;">
           <p style="margin:0 0 4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#f59e0b;">
@@ -43,7 +55,7 @@ export function dailyThemeEmail(data: DailyEmailData): { subject: string; html: 
           <p style="margin:0 0 20px;font-size:14px;color:#a3a3a3;line-height:1.5;">
             ${themeDescription}
           </p>
-          <a href="${siteUrl}" style="display:inline-block;background:#f59e0b;color:#000000;font-size:14px;font-weight:700;text-decoration:none;padding:12px 28px;border-radius:12px;">
+          <a href="${siteUrl}/draft?category=${encodeURIComponent(themeName.toLowerCase().replace(/\s+/g, "-"))}&daily=1" style="display:inline-block;background:#f59e0b;color:#000000;font-size:14px;font-weight:700;text-decoration:none;padding:12px 28px;border-radius:12px;">
             Draft now
           </a>
         </td></tr>
@@ -61,15 +73,12 @@ export function dailyThemeEmail(data: DailyEmailData): { subject: string; html: 
               <p style="margin:0;font-size:12px;color:#737373;">
                 ${challengeTimeLeft}
               </p>
+              ${rankLine}
+              <a href="${siteUrl}/#weekly" style="display:inline-block;margin-top:12px;background:transparent;color:#f59e0b;font-size:13px;font-weight:700;text-decoration:none;padding:8px 20px;border-radius:10px;border:1px solid #f59e0b;">
+                Play the challenge
+              </a>
             </td></tr>
           </table>
-        </td></tr>
-
-        <!-- Greeting -->
-        <tr><td style="padding-top:20px;text-align:center;">
-          <p style="margin:0;font-size:13px;color:#525252;">
-            Hey ${displayName} — a fresh themed draft pool is waiting for you.
-          </p>
         </td></tr>
 
         <!-- Footer -->
@@ -88,4 +97,10 @@ export function dailyThemeEmail(data: DailyEmailData): { subject: string; html: 
 </html>`;
 
   return { subject, html };
+}
+
+function ordinal(n: number): string {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }

@@ -51,6 +51,18 @@ export async function GET(request: Request) {
     return NextResponse.json({ sent: 0, message: "No opted-in users." });
   }
 
+  // --- Fetch challenge standings for rank info ---
+
+  const { data: standings } = await supabase.rpc("get_challenge_leaderboard", {
+    p_week: challenge.week,
+  });
+  const rankByUser = new Map<string, number>();
+  if (standings) {
+    (standings as { user_id: string }[]).forEach((row, i) => {
+      rankByUser.set(row.user_id, i + 1);
+    });
+  }
+
   // --- Send emails ---
 
   const resend = new Resend(resendKey);
@@ -67,6 +79,7 @@ export async function GET(request: Request) {
       themeDescription: daily.theme.description,
       challengeName: challenge.categoryName,
       challengeTimeLeft: remaining,
+      challengeRank: rankByUser.get(user.id as string) ?? null,
       siteUrl,
     });
 
