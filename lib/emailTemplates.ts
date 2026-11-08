@@ -104,3 +104,164 @@ function ordinal(n: number): string {
   const v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
+
+// ---------------------------------------------------------------------------
+// Shared email wrapper
+// ---------------------------------------------------------------------------
+
+function emailWrap(displayName: string, siteUrl: string, body: string): string {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#0a0a0a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0a0a0a;">
+    <tr><td align="center" style="padding:32px 16px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;width:100%;">
+        <tr><td style="padding-bottom:24px;text-align:center;">
+          <span style="font-size:24px;font-weight:800;color:#f59e0b;letter-spacing:-0.5px;">Courtside GM</span>
+        </td></tr>
+        <tr><td style="padding-bottom:20px;text-align:center;">
+          <p style="margin:0;font-size:16px;color:#ffffff;font-weight:600;">Hey ${displayName} 👋</p>
+        </td></tr>
+        ${body}
+        <tr><td style="padding-top:32px;text-align:center;border-top:1px solid #1f1f1f;">
+          <p style="margin:16px 0 0;font-size:11px;color:#404040;line-height:1.6;">
+            You're receiving this because you enabled daily emails on
+            <a href="${siteUrl}/profile" style="color:#737373;">your profile</a>.
+            Turn them off any time from your profile settings.
+          </p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+}
+
+function amberButton(href: string, label: string): string {
+  return `<a href="${href}" style="display:inline-block;background:#f59e0b;color:#000000;font-size:14px;font-weight:700;text-decoration:none;padding:12px 28px;border-radius:12px;">${label}</a>`;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function outlineButton(href: string, label: string): string {
+  return `<a href="${href}" style="display:inline-block;margin-top:12px;background:transparent;color:#f59e0b;font-size:13px;font-weight:700;text-decoration:none;padding:8px 20px;border-radius:10px;border:1px solid #f59e0b;">${label}</a>`;
+}
+
+// ---------------------------------------------------------------------------
+// PvP Turn Notification
+// ---------------------------------------------------------------------------
+
+interface PvpTurnData {
+  displayName: string;
+  opponentName: string;
+  matchId: string;
+  matchType: "match" | "group";
+  poolName: string;
+  siteUrl: string;
+}
+
+export function pvpTurnEmail(data: PvpTurnData): { subject: string; html: string } {
+  const { displayName, opponentName, matchId, matchType, poolName, siteUrl } = data;
+
+  const subject = `🏀 It's your turn against ${opponentName}`;
+
+  const body = `
+    <tr><td style="background:#171717;border:1px solid #262626;border-radius:16px;padding:24px;">
+      <p style="margin:0 0 4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#f59e0b;">
+        Your Move
+      </p>
+      <p style="margin:0 0 8px;font-size:18px;font-weight:800;color:#ffffff;">
+        ${opponentName} made their bid
+      </p>
+      <p style="margin:0 0 4px;font-size:14px;color:#a3a3a3;">
+        ${poolName} draft
+      </p>
+      <p style="margin:0 0 20px;font-size:14px;color:#a3a3a3;">
+        A player is on the board — lock in your bid before they grab the next one.
+      </p>
+      ${amberButton(`${siteUrl}/${matchType}/${matchId}`, "Make your bid")}
+    </td></tr>`;
+
+  return { subject, html: emailWrap(displayName, siteUrl, body) };
+}
+
+// ---------------------------------------------------------------------------
+// Weekly Challenge Leaderboard Alert
+// ---------------------------------------------------------------------------
+
+interface ChallengeAlertData {
+  displayName: string;
+  challengeName: string;
+  previousRank: number;
+  currentRank: number | null; // null = fell off
+  siteUrl: string;
+}
+
+export function challengeLeaderboardEmail(data: ChallengeAlertData): { subject: string; html: string } {
+  const { displayName, challengeName, previousRank, currentRank, siteUrl } = data;
+
+  const dropped = currentRank === null;
+  const subject = dropped
+    ? `📉 You fell off the weekly leaderboard`
+    : `📉 You dropped to ${ordinal(currentRank)} in the weekly challenge`;
+
+  const message = dropped
+    ? `You were ${ordinal(previousRank)} but got bumped off the leaderboard. Time to reclaim your spot.`
+    : `Someone just passed you — you went from ${ordinal(previousRank)} to ${ordinal(currentRank)}.`;
+
+  const body = `
+    <tr><td style="background:#171717;border:1px solid #262626;border-radius:16px;padding:24px;">
+      <p style="margin:0 0 4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#f59e0b;">
+        Weekly Challenge
+      </p>
+      <p style="margin:0 0 8px;font-size:18px;font-weight:800;color:#ffffff;">
+        ${challengeName}
+      </p>
+      <p style="margin:0 0 20px;font-size:14px;color:#a3a3a3;line-height:1.5;">
+        ${message}
+      </p>
+      ${amberButton(`${siteUrl}/#weekly`, "Play again")}
+    </td></tr>`;
+
+  return { subject, html: emailWrap(displayName, siteUrl, body) };
+}
+
+// ---------------------------------------------------------------------------
+// CPU Leaderboard Drop Alert
+// ---------------------------------------------------------------------------
+
+interface LeaderboardAlertData {
+  displayName: string;
+  previousRank: number;
+  currentRank: number | null; // null = fell off
+  siteUrl: string;
+}
+
+export function cpuLeaderboardEmail(data: LeaderboardAlertData): { subject: string; html: string } {
+  const { displayName, previousRank, currentRank, siteUrl } = data;
+
+  const dropped = currentRank === null;
+  const subject = dropped
+    ? `📉 You fell off the CPU leaderboard`
+    : `📉 You dropped to ${ordinal(currentRank)} on the leaderboard`;
+
+  const message = dropped
+    ? `You were ${ordinal(previousRank)} on the all-time leaderboard but got bumped off. Get back in there.`
+    : `Someone passed you — you went from ${ordinal(previousRank)} to ${ordinal(currentRank)} on the all-time leaderboard.`;
+
+  const body = `
+    <tr><td style="background:#171717;border:1px solid #262626;border-radius:16px;padding:24px;">
+      <p style="margin:0 0 4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#f59e0b;">
+        Leaderboard
+      </p>
+      <p style="margin:0 0 8px;font-size:18px;font-weight:800;color:#ffffff;">
+        Your ranking changed
+      </p>
+      <p style="margin:0 0 20px;font-size:14px;color:#a3a3a3;line-height:1.5;">
+        ${message}
+      </p>
+      ${amberButton(`${siteUrl}/play/cpu`, "Play now")}
+    </td></tr>`;
+
+  return { subject, html: emailWrap(displayName, siteUrl, body) };
+}

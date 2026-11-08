@@ -83,6 +83,12 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId }),
       }).catch(() => {});
+      // Fire-and-forget: check if any leaderboard positions changed.
+      void fetch("/api/leaderboard-alert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId }),
+      }).catch(() => {});
       if (payload.challengeWeek) {
         const standings = await fetchChallengeStandings(supabase, payload.challengeWeek);
         if (standings.ok) {

@@ -1,6 +1,8 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
-import { allPoolIds, isValidPoolId } from "@/lib/pools";
+import { allPoolIds, isValidPoolId, poolName } from "@/lib/pools";
+import { sendEmailToUser } from "@/lib/sendEmail";
+import { pvpTurnEmail } from "@/lib/emailTemplates";
 import type { BidAction } from "@/lib/draft";
 import {
   ASYNC_LOBBY_MS,
@@ -418,6 +420,15 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       }
       if (ins.error) throw new HttpError(500, ins.error.message);
 
+      // Notify the opponent it's their turn (fire-and-forget, async only)
+      if (match.format !== "live") {
+        const opponentId = userId === match.host_id ? match.guest_id : match.host_id;
+        const myName = userId === match.host_id ? (match.host_name ?? "Your opponent") : (match.guest_name ?? "Your opponent");
+        if (opponentId && !(userId === match.host_id ? match.guest_cpu : match.host_cpu)) {
+          void notifyTurn(opponentId, myName, match.id, match.category ?? "unknown").catch(() => {});
+        }
+      }
+
       await backInControl(db, match.id, userId);
       await resolveBids(db, match.id, turn);
       await playCpuSeats(db, match.id);
@@ -559,6 +570,21 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     default:
       throw new HttpError(400, "Unknown action.");
   }
+}
+
+/** Fire-and-forget email to notify a player it's their turn */
+async function notifyTurn(opponentId: string, myName: string, matchId: string, category: string): Promise<void> {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com";
+  await sendEmailToUser(opponentId, ({ displayName }) =>
+    pvpTurnEmail({
+      displayName,
+      opponentName: myName,
+      matchId,
+      matchType: "match",
+      poolName: poolName(category) ?? category,
+      siteUrl,
+    })
+  );
 }
 
 export async function POST(request: Request) {
