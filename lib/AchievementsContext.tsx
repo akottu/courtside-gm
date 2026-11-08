@@ -219,7 +219,7 @@ function Toasts({
   const more = toasts.length - shown.length;
 
   return (
-    <div className="fixed inset-x-0 bottom-4 z-[9999] flex flex-col items-center gap-2 px-4" style={{ pointerEvents: "none" }}>
+    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[9999] flex flex-col items-center gap-2 px-4">
       {summary !== null && (
         <div className="pointer-events-auto w-full max-w-sm animate-pop rounded-2xl border border-amber-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur">
           <p className="text-[11px] font-bold uppercase tracking-widest text-amber-400">Achievements are here</p>
@@ -239,8 +239,8 @@ function Toasts({
       {shown.map((a) => (
         <button
           key={a.id}
-          onClick={() => onDismiss(a.id)}
-          className="pointer-events-auto flex w-full max-w-sm animate-pop items-center gap-3 rounded-2xl border border-amber-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur transition hover:border-amber-500"
+          onClick={(e) => { e.stopPropagation(); onDismiss(a.id); }}
+          className="pointer-events-auto relative z-[10000] flex w-full max-w-sm animate-pop items-center gap-3 rounded-2xl border border-amber-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur transition active:scale-[0.98] hover:border-amber-500"
         >
           {a.reward ? (
             <span className="pointer-events-none flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden">
@@ -258,8 +258,8 @@ function Toasts({
       ))}
       {(more > 0 || shown.length > 0) && (
         <button
-          onClick={onDismissAll}
-          className="pointer-events-auto rounded-full bg-neutral-900 px-4 py-1.5 text-xs font-semibold text-neutral-400 transition hover:text-amber-400"
+          onClick={(e) => { e.stopPropagation(); onDismissAll(); }}
+          className="pointer-events-auto relative z-[10000] rounded-full bg-neutral-800 px-5 py-2.5 text-sm font-semibold text-neutral-300 shadow-lg transition active:scale-95 hover:text-amber-400"
         >
           {more > 0 ? `Dismiss all (+${more} more)` : "Dismiss"}
         </button>
