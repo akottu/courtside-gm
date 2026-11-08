@@ -24,7 +24,9 @@ const SYSTEM = [
   "- Think basketball culture: scouting reports, 2K badges, playground nicknames, GM reputations.",
   "- The nickname MUST be different from every name in the TAKEN list below.",
   "- The nickname should feel earned — rooted in what the stats actually show.",
-  "- If their current nickname still fits their stats well, you may return it unchanged.",
+  "- IMPORTANT: If they already have a nickname and it still fits, KEEP IT. Only change it when their",
+  "  playstyle has clearly evolved — e.g. they went from losing to dominant, or developed a new pattern.",
+  "  A good nickname that still fits is better than a new one for the sake of change.",
 ].join("\n");
 
 function buildTitlePrompt(
@@ -109,7 +111,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ title: null });
   }
 
-  // Only regenerate on first game or every REGEN_EVERY games
+  // Only regenerate on game 1, then every 5th game (5, 10, 15, 20...)
   const { data: profile } = await supabase
     .from("profiles")
     .select("gm_title")
@@ -118,8 +120,8 @@ export async function POST(request: Request) {
 
   const currentTitle = (profile?.gm_title as string) ?? null;
 
-  // Skip if they already have a title and haven't hit a regen milestone
-  if (currentTitle && games > 1 && games % REGEN_EVERY !== 0) {
+  const shouldRegen = games === 1 || (games % REGEN_EVERY === 0);
+  if (currentTitle && !shouldRegen) {
     return NextResponse.json({ title: currentTitle });
   }
 
