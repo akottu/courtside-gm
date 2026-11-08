@@ -177,6 +177,17 @@ async function finishMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatc
   }
   const { error } = await db.from("games").insert(w.games);
   if (error) console.warn("[match] couldn't save game rows:", error.message);
+
+  // Fire-and-forget: regenerate AI titles for both players
+  for (const g of w.games) {
+    if (g.user_id) {
+      void fetch(new URL("/api/generate-title", process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: g.user_id }),
+      }).catch(() => {});
+    }
+  }
 }
 
 type SeatFields = { misses: "host_misses" | "guest_misses"; cpu: "host_cpu" | "guest_cpu"; id: "host_id" | "guest_id" };

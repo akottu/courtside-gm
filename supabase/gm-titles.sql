@@ -166,7 +166,7 @@ as $$
     max(g.user_avg_rating) as best_team,
     min(g.user_avg_rating) filter (where g.user_won) as worst_winning_team
   from public.profiles p
-    left join public.games g on g.user_id = p.id and g.mode = 'cpu'
+    left join public.games g on g.user_id = p.id
   where p.id = p_user_id
   group by p.id, p.display_name;
 $$;
