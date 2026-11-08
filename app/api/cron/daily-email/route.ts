@@ -99,6 +99,8 @@ export async function GET(request: Request) {
     } catch (err) {
       errors.push(`${user.email}: ${err instanceof Error ? err.message : "unknown"}`);
     }
+    // Throttle to avoid Resend rate limits (~2 emails/sec)
+    await new Promise((r) => setTimeout(r, 500));
   }
 
   return NextResponse.json({
