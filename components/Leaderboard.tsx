@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Avatar from "@/components/Avatar";
 import GmLabel from "@/components/GmLabel";
 import { useAuth } from "@/lib/AuthContext";
-import { fetchLeaderboard, LEADERBOARD_MIN_GAMES, LEADERBOARD_SIZE, type LeaderboardRow as LBRow } from "@/lib/gameRecords";
+import { fetchLeaderboard, LEADERBOARD_MIN_GAMES, type LeaderboardRow as LBRow } from "@/lib/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
 /**
