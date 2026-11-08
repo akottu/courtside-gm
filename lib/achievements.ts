@@ -789,6 +789,35 @@ add("Roster building", "chem-underdog-win", "Chemistry Over Talent", "Beat a hig
   return Object.values(teamCounts).some((c) => c >= 2);
 }));
 
+// --- Country chemistry achievements (International Stars pool) ---
+add("Roster building", "country-pair", "Passport Control", "Win with a same-country pair in International Stars.", gw((x) => {
+  if (x.category !== "international") return false;
+  const countryCounts: Record<string, number> = {};
+  for (const s of roster(x)) {
+    const c = (PLAYERS.get(s.player_id) as (Player & { country?: string }) | undefined)?.country;
+    if (c) countryCounts[c] = (countryCounts[c] ?? 0) + 1;
+  }
+  return Object.values(countryCounts).some((n) => n >= 2);
+}));
+add("Roster building", "country-trio", "National Team", "Win with 3+ players from the same country in International Stars.", gw((x) => {
+  if (x.category !== "international") return false;
+  const countryCounts: Record<string, number> = {};
+  for (const s of roster(x)) {
+    const c = (PLAYERS.get(s.player_id) as (Player & { country?: string }) | undefined)?.country;
+    if (c) countryCounts[c] = (countryCounts[c] ?? 0) + 1;
+  }
+  return Object.values(countryCounts).some((n) => n >= 3);
+}));
+add("Roster building", "country-diversity", "World Cup", "Win International Stars with players from 4+ different countries.", gw((x) => {
+  if (x.category !== "international") return false;
+  const countries = new Set<string>();
+  for (const s of roster(x)) {
+    const c = (PLAYERS.get(s.player_id) as (Player & { country?: string }) | undefined)?.country;
+    if (c) countries.add(c);
+  }
+  return countries.size >= 4;
+}));
+
 // Legends (114): win with a legend to wear his jersey.
 for (const p of AVATAR_PLAYERS) {
   add("Legends", `legend-${p.id}`, p.name, `Win a series with ${p.name} on your roster. Unlocks his jersey.`, gw((x) => mine(x).has(p.id)), {
