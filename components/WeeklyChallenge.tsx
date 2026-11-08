@@ -75,7 +75,7 @@ export default function WeeklyChallenge() {
           <h2 className="text-sm font-bold uppercase tracking-widest text-amber-400">Weekly Challenge</h2>
           <p className="mt-1 text-xl font-extrabold text-white">{thisWeek.categoryName}</p>
           <p className="text-xs text-neutral-500">
-            Same draft for everyone &middot; best try counts &middot; {timeLeft(thisWeek.endsAt, now)}
+            Same draft for everyone &middot; stars only &middot; best try counts &middot; {timeLeft(thisWeek.endsAt, now)}
           </p>
         </div>
         {loading ? null : user ? (

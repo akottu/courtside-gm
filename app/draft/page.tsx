@@ -104,7 +104,7 @@ function DraftPageInner() {
       }
     }
     initializedRef.current = true;
-    startDraft(validCategory, challenge?.week ?? null, starsOnly);
+    startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly);
   }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly]);
 
   useEffect(() => {
