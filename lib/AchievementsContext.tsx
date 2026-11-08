@@ -218,52 +218,64 @@ function Toasts({
   const shown = toasts.slice(0, 3);
   const more = toasts.length - shown.length;
 
+  // No pointer-events-none wrapper — mobile Safari can't reliably re-enable
+  // clicks on children. Instead we use a semi-transparent backdrop that itself
+  // is the dismiss-all target: tap anywhere outside a toast to dismiss all.
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[9999] flex flex-col items-center gap-2 px-4">
-      {summary !== null && (
-        <div className="pointer-events-auto w-full max-w-sm animate-pop rounded-2xl border border-amber-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-amber-400">Achievements are here</p>
-          <p className="mt-1 text-sm font-semibold text-white">
-            Your past games already unlocked {summary} of {ACHIEVEMENT_COUNT}.
-          </p>
-          <div className="mt-3 flex items-center gap-3">
-            <Link href="/profile#achievements" onClick={onDismissAll} className="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-black">
-              See them &amp; equip
-            </Link>
-            <button onClick={onDismissAll} className="text-xs font-semibold text-neutral-500">
-              Later
-            </button>
+    <div
+      className="fixed inset-0 z-[9999]"
+      onClick={onDismissAll}
+      role="presentation"
+    >
+      <div className="absolute inset-x-0 bottom-4 flex flex-col items-center gap-2 px-4">
+        {summary !== null && (
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm animate-pop rounded-2xl border border-amber-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur"
+          >
+            <p className="text-[11px] font-bold uppercase tracking-widest text-amber-400">Achievements are here</p>
+            <p className="mt-1 text-sm font-semibold text-white">
+              Your past games already unlocked {summary} of {ACHIEVEMENT_COUNT}.
+            </p>
+            <div className="mt-3 flex items-center gap-3">
+              <Link href="/profile#achievements" onClick={onDismissAll} className="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-black">
+                See them &amp; equip
+              </Link>
+              <button onClick={onDismissAll} className="text-xs font-semibold text-neutral-500">
+                Later
+              </button>
+            </div>
           </div>
-        </div>
-      )}
-      {shown.map((a) => (
-        <button
-          key={a.id}
-          onClick={(e) => { e.stopPropagation(); onDismiss(a.id); }}
-          className="pointer-events-auto relative z-[10000] flex w-full max-w-sm animate-pop items-center gap-3 rounded-2xl border border-amber-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur transition active:scale-[0.98] hover:border-amber-500"
-        >
-          {a.reward ? (
-            <span className="pointer-events-none flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden">
-              <RewardPreview reward={a.reward} size={36} />
-            </span>
-          ) : (
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-xl">🏆</span>
-          )}
-          <div className="min-w-0 flex-1 text-left">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-amber-400">Unlocked</p>
-            <p className="text-sm font-bold text-white">{a.name}</p>
-          </div>
-          <span className="shrink-0 text-xs text-neutral-500">✕</span>
-        </button>
-      ))}
-      {(more > 0 || shown.length > 0) && (
-        <button
-          onClick={(e) => { e.stopPropagation(); onDismissAll(); }}
-          className="pointer-events-auto relative z-[10000] rounded-full bg-neutral-800 px-5 py-2.5 text-sm font-semibold text-neutral-300 shadow-lg transition active:scale-95 hover:text-amber-400"
-        >
-          {more > 0 ? `Dismiss all (+${more} more)` : "Dismiss"}
-        </button>
-      )}
+        )}
+        {shown.map((a) => (
+          <button
+            key={a.id}
+            onClick={(e) => { e.stopPropagation(); onDismiss(a.id); }}
+            className="flex w-full max-w-sm animate-pop items-center gap-3 rounded-2xl border border-amber-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur transition active:scale-[0.98] hover:border-amber-500"
+          >
+            {a.reward ? (
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden">
+                <RewardPreview reward={a.reward} size={36} />
+              </span>
+            ) : (
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-xl">🏆</span>
+            )}
+            <div className="min-w-0 flex-1 text-left">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-amber-400">Unlocked</p>
+              <p className="text-sm font-bold text-white">{a.name}</p>
+            </div>
+            <span className="shrink-0 text-xs text-neutral-500">✕</span>
+          </button>
+        ))}
+        {(more > 0 || shown.length > 0) && (
+          <button
+            onClick={onDismissAll}
+            className="rounded-full bg-neutral-800 px-5 py-2.5 text-sm font-semibold text-neutral-300 shadow-lg transition active:scale-95 hover:text-amber-400"
+          >
+            {more > 0 ? `Dismiss all (+${more} more)` : "Dismiss"}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

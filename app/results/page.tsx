@@ -82,13 +82,13 @@ export default function ResultsPage() {
   }
 
   function handlePlayAgain() {
-    // Don't resetGame() here — that nulls draft/series immediately, which
-    // triggers the guard useEffect to redirect to "/" before our push fires.
-    // The draft page's startDraft call handles the reset itself.
+    // Full navigation (not router.push) because window.history.replaceState
+    // to /game/<id> puts the Next.js router out of sync — a client push from
+    // a replaceState'd URL fails silently on the first click.
     const t = Date.now();
-    if (challengeWeek) router.push(`/draft?challenge=${challengeWeek}&t=${t}`);
-    else if (dailyDate) router.push(`/draft?daily=${dailyDate}&t=${t}`);
-    else router.push(`/draft?category=${category}&t=${t}`);
+    if (challengeWeek) window.location.href = `/draft?challenge=${challengeWeek}&t=${t}`;
+    else if (dailyDate) window.location.href = `/draft?daily=${dailyDate}&t=${t}`;
+    else window.location.href = `/draft?category=${category}&t=${t}`;
   }
 
   function handleHome() {
