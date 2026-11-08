@@ -42,7 +42,7 @@ export default function Leaderboard() {
     <section className="w-full">
       <h2 className="mb-1 text-sm font-bold uppercase tracking-widest text-amber-400">Leaderboard</h2>
       <p className="mb-3 text-xs text-neutral-600">
-        Top {LEADERBOARD_SIZE} by win percentage vs CPU &middot; minimum {LEADERBOARD_MIN_GAMES} games
+        Top {LEADERBOARD_SIZE} by net wins vs CPU &middot; minimum {LEADERBOARD_MIN_GAMES} games
       </p>
 
       {rows === null ? (
@@ -76,8 +76,8 @@ export default function Leaderboard() {
                   <span className="shrink-0 font-mono text-xs text-neutral-500">
                     {row.wins}-{row.losses}
                   </span>
-                  <span className="w-12 shrink-0 text-right font-mono text-sm font-bold text-amber-400">
-                    {row.win_pct}%
+                  <span className={`w-12 shrink-0 text-right font-mono text-sm font-bold ${row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}>
+                    {row.net_wins > 0 ? "+" : ""}{row.net_wins}
                   </span>
                 </li>
               );

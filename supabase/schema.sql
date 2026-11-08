@@ -214,7 +214,8 @@ returns table (
   wins bigint,
   losses bigint,
   win_pct numeric,
-  avg_team_rating numeric
+  avg_team_rating numeric,
+  net_wins bigint
 )
 language sql
 stable
@@ -231,7 +232,8 @@ as $$
       count(*) filter (where g.user_won) as wins,
       count(*) filter (where not g.user_won) as losses,
       round(100.0 * count(*) filter (where g.user_won) / count(g.id), 1) as win_pct,
-      round(avg(g.user_avg_rating), 1) as avg_team_rating
+      round(avg(g.user_avg_rating), 1) as avg_team_rating,
+      count(*) filter (where g.user_won) - count(*) filter (where not g.user_won) as net_wins
     from public.profiles p
       -- The board ranks CPU records only; head-to-head play will get its
       -- own rating rather than sharing this win percentage.
@@ -239,7 +241,7 @@ as $$
     group by p.id, p.display_name, p.avatar_url
     having count(g.id) >= greatest(coalesce(p_min_games, 5), 1)
   ) s
-  order by s.win_pct desc, s.games_played desc, s.display_name asc
+  order by s.net_wins desc, s.win_pct desc, s.games_played desc, s.display_name asc
   limit least(greatest(coalesce(p_limit, 10), 1), 100);
 $$;
 
