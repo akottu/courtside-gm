@@ -39,9 +39,27 @@ export async function GET(request: Request) {
 
   // --- Fetch opted-in users ---
 
-  const { data: users, error: fetchError } = await supabase
+  // Only email users who have been active in the last 7 days
+  const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const { data: activeUserIds } = await supabase
+    .from("games")
+    .select("user_id")
+    .gte("played_at", sevenDaysAgo);
+  const activeIds = new Set((activeUserIds ?? []).map((r) => r.user_id as string));
+
+  // Also include users who signed up in the last 3 days (they might not have played yet)
+  const threeDaysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
+  const { data: newUsers } = await supabase
+    .from("profiles")
+    .select("id")
+    .gte("created_at", threeDaysAgo);
+  for (const u of newUsers ?? []) activeIds.add(u.id as string);
+
+  const { data: allUsers, error: fetchError } = await supabase
     .from("notifiable_users")
     .select("id, display_name, email");
+
+  const users = (allUsers ?? []).filter((u) => activeIds.has(u.id as string));
 
   if (fetchError) {
     return NextResponse.json({ error: fetchError.message }, { status: 500 });
