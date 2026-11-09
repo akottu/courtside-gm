@@ -119,19 +119,16 @@ function weekHash(week: string): number {
   return Math.abs(hash);
 }
 
-/** Get the current ISO week string like "2026-W45". */
-export function currentWeek(): string {
+/** Get today's date string in Eastern time like "2026-11-09". */
+export function currentDay(): string {
   const now = new Date();
   const eastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
-  const jan1 = new Date(eastern.getFullYear(), 0, 1);
-  const dayOfYear = Math.floor((eastern.getTime() - jan1.getTime()) / 86400000) + 1;
-  const weekNum = Math.ceil((dayOfYear + jan1.getDay()) / 7);
-  return `${eastern.getFullYear()}-W${String(weekNum).padStart(2, "0")}`;
+  return `${eastern.getFullYear()}-${String(eastern.getMonth() + 1).padStart(2, "0")}-${String(eastern.getDate()).padStart(2, "0")}`;
 }
 
-/** Get the 3 missions for a given week. */
-export function getMissions(week: string): Mission[] {
-  const hash = weekHash(week);
+/** Get the 3 missions for a given day. */
+export function getMissions(day: string): Mission[] {
+  const hash = weekHash(day);
   // Shuffle the pool deterministically and pick 3
   const indices = ALL_MISSIONS.map((_, i) => i);
   // Fisher-Yates with seeded random

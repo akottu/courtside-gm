@@ -3,16 +3,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
-import { currentWeek, getMissions, checkMissions } from "@/lib/missions";
+import { currentDay, getMissions, checkMissions } from "@/lib/missions";
 import type { GameRecord } from "@/lib/gameRecords";
 
-export default function WeeklyMissions() {
+export default function DailyMissions() {
   const { user } = useAuth();
-  const [weekGames, setWeekGames] = useState<GameRecord[]>([]);
+  const [dayGames, setDayGames] = useState<GameRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [expanded, setExpanded] = useState(false);
 
-  const week = currentWeek();
-  const missions = useMemo(() => getMissions(week), [week]);
+  const day = currentDay();
+  const missions = useMemo(() => getMissions(day), [day]);
 
   useEffect(() => {
     if (!user || !supabase) {
@@ -22,24 +23,21 @@ export default function WeeklyMissions() {
     let cancelled = false;
 
     (async () => {
-      // Get this week's start (Monday) in Eastern time
+      // Get today's start in Eastern time
       const now = new Date();
       const eastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
-      const dayOfWeek = eastern.getDay(); // 0=Sun, 1=Mon
-      const diffToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
-      const monday = new Date(eastern);
-      monday.setDate(monday.getDate() - diffToMonday);
-      monday.setHours(0, 0, 0, 0);
+      const todayStart = new Date(eastern);
+      todayStart.setHours(0, 0, 0, 0);
 
       const { data } = await supabase
         .from("games")
         .select("*")
         .eq("user_id", user.id)
-        .gte("played_at", monday.toISOString())
+        .gte("played_at", todayStart.toISOString())
         .order("played_at", { ascending: true });
 
       if (!cancelled) {
-        setWeekGames((data ?? []) as GameRecord[]);
+        setDayGames((data ?? []) as GameRecord[]);
         setLoading(false);
       }
     })();
@@ -49,16 +47,35 @@ export default function WeeklyMissions() {
 
   if (!user || loading) return null;
 
-  const results = checkMissions(missions, weekGames);
+  const results = checkMissions(missions, dayGames);
   const completedCount = results.filter((r) => r.completed).length;
   const allDone = completedCount === 3;
 
+  // Collapsed view when all done
+  if (allDone && !expanded) {
+    return (
+      <button
+        onClick={() => setExpanded(true)}
+        className="flex w-full items-center justify-between rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-left transition hover:bg-emerald-500/10"
+      >
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-bold text-emerald-400">Daily Missions</span>
+          <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-400">3/3</span>
+        </div>
+        <span className="text-xs text-neutral-500">▼</span>
+      </button>
+    );
+  }
+
   return (
     <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
-      <div className="flex items-center justify-between">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Weekly Missions</p>
+      <button
+        onClick={() => allDone && setExpanded(false)}
+        className="flex w-full items-center justify-between"
+      >
+        <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Daily Missions</p>
         <span className="text-[10px] font-semibold text-neutral-600">{completedCount}/3</span>
-      </div>
+      </button>
 
       <div className="mt-2 space-y-2">
         {results.map(({ mission, completed }) => (
@@ -68,7 +85,11 @@ export default function WeeklyMissions() {
               completed ? "bg-emerald-500/10" : "bg-neutral-800/50"
             }`}
           >
-            <span className="text-lg">{completed ? "✅" : mission.emoji}</span>
+            <span className={`h-5 w-5 flex-shrink-0 rounded text-center text-xs leading-5 font-bold ${
+              completed ? "bg-emerald-500/30 text-emerald-400" : "bg-neutral-700 text-neutral-500"
+            }`}>
+              {completed ? "✓" : ""}
+            </span>
             <div className="min-w-0 flex-1">
               <p className={`text-xs font-bold ${completed ? "text-emerald-400" : "text-neutral-300"}`}>
                 {mission.name}
@@ -78,12 +99,6 @@ export default function WeeklyMissions() {
           </div>
         ))}
       </div>
-
-      {allDone && (
-        <p className="mt-2 text-center text-xs font-bold text-amber-400">
-          🎉 All missions complete!
-        </p>
-      )}
     </div>
   );
 }
