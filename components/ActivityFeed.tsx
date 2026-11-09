@@ -78,6 +78,10 @@ export default function ActivityFeed() {
 
   if (games.length === 0) return null;
 
+  // Only show the activity list when there's enough activity to look lively
+  const uniquePlayers = new Set(games.map((g) => g.user_id)).size;
+  const showActivityList = uniquePlayers >= 3 && games.length >= 5;
+
   return (
     <div className="w-full space-y-3">
       {/* Best of the Day */}
@@ -102,8 +106,8 @@ export default function ActivityFeed() {
         </div>
       )}
 
-      {/* Recent Activity */}
-      <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
+      {/* Recent Activity — only shown when there's enough to look lively */}
+      {showActivityList && <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
         <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent Activity</p>
         <div className="mt-2 space-y-2">
           {games.map((g) => (
@@ -122,7 +126,7 @@ export default function ActivityFeed() {
             </div>
           ))}
         </div>
-      </div>
+      </div>}
     </div>
   );
 }
