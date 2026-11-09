@@ -1,4 +1,4 @@
-import playersData from "@/data/players.json";
+import { getPool } from "./pools";
 import { createDraft, pickSlotFromOptions, placeUserPick, resolveRound, settle, type BidAction, type DraftState } from "./draft";
 import { buildGameRecord, type NewGameRecord } from "./gameRecords";
 import { getCpuBid } from "./cpu";
@@ -16,7 +16,6 @@ import { ROSTER_SIZE, STARTING_BUDGET, type Player, type Side } from "./types";
  * app/api/match does the reads, the version-checked writes, and auth.
  */
 
-const PLAYERS = playersData as Player[];
 
 export type MatchPatch = Partial<
   Pick<
@@ -65,7 +64,7 @@ export function joinPatch(match: MatchRow, userId: string, displayName: string):
   // (when there's a real choice), like the CPU game. Sealed lists resolve in
   // one go, so there every won player goes straight to their best slot.
   const humans: Side[] = match.format === "sealed" ? [] : ["user", "cpu"];
-  const state = withSeed(seedOf(match), () => createDraft(match.category, PLAYERS, humans));
+  const state = withSeed(seedOf(match), () => createDraft(match.category, getPool(match.category), humans));
   return { status: "active", guest_id: userId, guest_name: displayName, state, turn: 0, host_bid_in: false, guest_bid_in: false };
 }
 

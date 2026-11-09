@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
-import playersData from "@/data/players.json";
 import type { CategoryId, Player } from "./types";
+import { getPool } from "./pools";
 import { advanceAfterReveal, awardNextFreePlayer, createDraft, createDraftFromPool, placeUserPick, submitUserAction, type DraftState } from "./draft";
 import { simulateSeries, type SeriesResult } from "./simulation";
 import { setSeed } from "./rng";
@@ -35,8 +35,6 @@ interface GameContextValue {
 
 const GameContext = createContext<GameContextValue | null>(null);
 
-const PLAYERS = playersData as Player[];
-
 export function GameProvider({ children }: { children: ReactNode }) {
   const [category, setCategory] = useState<CategoryId | string | null>(null);
   const [draft, setDraftRaw] = useState<DraftState | null>(null);
@@ -61,7 +59,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setBeatMyLineupId(null);
     setCategory(cat);
     setSeries(null);
-    const pool = starsOnly ? PLAYERS.filter((p) => p.rating >= 80) : PLAYERS;
+    const pool = starsOnly ? getPool(cat).filter((p) => p.rating >= 80) : getPool(cat);
     const d = createDraft(cat, pool);
     setDraftPool(d.pool);
     setDraft(d);
@@ -132,7 +130,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   return (
     <GameContext.Provider
       value={{
-        players: PLAYERS,
+        players: [],
         category,
         draft,
         series,

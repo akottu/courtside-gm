@@ -1,0 +1,1494 @@
+[
+  {
+    "entryId": "lebron-james-cavaliers-heat-legends",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 23,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Cavaliers",
+      "Heat",
+      "Lakers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "4x MVP",
+      "4x Champion",
+      "All-Time Leading Scorer"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": 2003
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-heat-legends",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x Champion",
+      "MVP",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": 1992
+  },
+  {
+    "entryId": "dwyane-wade-heat-heat-legends",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 2003
+  },
+  {
+    "entryId": "ray-allen-bucks-heat-legends",
+    "playerId": 35,
+    "name": "Ray Allen",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Bucks",
+      "SuperSonics",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Time 3PT Leader"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1996
+  },
+  {
+    "entryId": "chris-bosh-raptors-heat-legends",
+    "playerId": 61,
+    "name": "Chris Bosh",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x Champion",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kyle-lowry-raptors-heat-legends",
+    "playerId": 64,
+    "name": "Kyle Lowry",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "shawn-marion-suns-heat-legends",
+    "playerId": 81,
+    "name": "Shawn Marion",
+    "number": 31,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Suns",
+      "Heat",
+      "Mavericks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "4x All-Star",
+      "The Matrix"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "tim-hardaway-warriors-heat-legends",
+    "playerId": 83,
+    "name": "Tim Hardaway",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Heat",
+    "teams": [
+      "Warriors",
+      "Heat"
+    ],
+    "rating": 82,
+    "accolades": [
+      "5x All-Star",
+      "Killer Crossover"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "alonzo-mourning-hornets-heat-legends",
+    "playerId": 85,
+    "name": "Alonzo Mourning",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Hornets",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "2x Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "glen-rice-heat-heat-legends",
+    "playerId": 103,
+    "name": "Glen Rice",
+    "number": 41,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "Lakers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "shane-battier-grizzlies-heat-legends",
+    "playerId": 114,
+    "name": "Shane Battier",
+    "number": 31,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Grizzlies",
+      "Rockets",
+      "Heat"
+    ],
+    "rating": 75,
+    "accolades": [
+      "2x Champion",
+      "Charge Taker"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "p-j-tucker-suns-heat-legends",
+    "playerId": 115,
+    "name": "P.J. Tucker",
+    "number": 17,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Suns",
+      "Rockets",
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion",
+      "Corner 3 Specialist"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "luol-deng-bulls-heat-legends",
+    "playerId": 117,
+    "name": "Luol Deng",
+    "number": 9,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Bulls",
+      "Heat",
+      "Lakers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "andre-iguodala-76ers-heat-legends",
+    "playerId": 118,
+    "name": "Andre Iguodala",
+    "number": 9,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Warriors",
+      "Heat"
+    ],
+    "rating": 78,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "antoine-walker-celtics-heat-legends",
+    "playerId": 128,
+    "name": "Antoine Walker",
+    "number": 8,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Celtics",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "dan-majerle-suns-heat-legends",
+    "playerId": 140,
+    "name": "Dan Majerle",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Heat",
+    "teams": [
+      "Suns",
+      "Heat"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kelly-olynyk-celtics-heat-legends",
+    "playerId": 157,
+    "name": "Kelly Olynyk",
+    "number": 41,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Celtics",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Versatile Big"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "bam-adebayo-heat-heat-legends",
+    "playerId": 173,
+    "name": "Bam Adebayo",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star",
+      "Defensive Anchor"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jimmy-butler-heat-heat-legends",
+    "playerId": 174,
+    "name": "Jimmy Butler",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Timberwolves",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "6x All-Star",
+      "Playoff Riser"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kevin-love-cavaliers-heat-legends",
+    "playerId": 187,
+    "name": "Kevin Love",
+    "number": 0,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Cavaliers",
+      "Timberwolves",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "steve-smith-heat-heat-legends",
+    "playerId": 197,
+    "name": "Steve Smith",
+    "number": 8,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hawks",
+      "Trail Blazers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "greg-oden-trail-blazers-heat-legends",
+    "playerId": 210,
+    "name": "Greg Oden",
+    "number": 52,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Trail Blazers",
+      "Heat"
+    ],
+    "rating": 55,
+    "accolades": [
+      "#1 Pick, 2007",
+      "Injury-Riddled Career"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "marcus-banks-celtics-heat-legends",
+    "playerId": 247,
+    "name": "Marcus Banks",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Heat",
+    "teams": [
+      "Celtics",
+      "Timberwolves",
+      "Suns",
+      "Heat"
+    ],
+    "rating": 45,
+    "accolades": [
+      "#13 Pick, 2003"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "tyler-herro-heat-heat-legends",
+    "playerId": 282,
+    "name": "Tyler Herro",
+    "number": 14,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 81,
+    "accolades": [
+      "6MOY"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "victor-oladipo-magic-heat-legends",
+    "playerId": 336,
+    "name": "Victor Oladipo",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Magic",
+      "Thunder",
+      "Pacers",
+      "Rockets",
+      "Heat"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Star",
+      "MIP",
+      "Steals Leader"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "hassan-whiteside-heat-heat-legends",
+    "playerId": 341,
+    "name": "Hassan Whiteside",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Trail Blazers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Blocks Leader"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jamal-mashburn-mavericks-heat-legends",
+    "playerId": 364,
+    "name": "Jamal Mashburn",
+    "number": 24,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Mavericks",
+      "Heat",
+      "Hornets"
+    ],
+    "rating": 78,
+    "accolades": [
+      "All-Star",
+      "20+ PPG scorer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "eddie-jones-lakers-heat-legends",
+    "playerId": 367,
+    "name": "Eddie Jones",
+    "number": 6,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Lakers",
+      "Hornets",
+      "Heat",
+      "Mavericks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "3x All-Star",
+      "All-Defensive Team"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "juwan-howard-bullets-wizards-heat-legends",
+    "playerId": 374,
+    "name": "Juwan Howard",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Bullets/Wizards",
+      "Mavericks",
+      "Nuggets",
+      "Rockets",
+      "Heat"
+    ],
+    "rating": 77,
+    "accolades": [
+      "All-Star",
+      "Michigan Fab Five",
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "caron-butler-heat-heat-legends",
+    "playerId": 377,
+    "name": "Caron Butler",
+    "number": 3,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Lakers",
+      "Wizards",
+      "Mavericks",
+      "Clippers",
+      "Bucks",
+      "Thunder",
+      "Pistons",
+      "Kings"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x All-Star",
+      "Champion",
+      "Tough Guy Award"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "lamar-odom-clippers-heat-legends",
+    "playerId": 378,
+    "name": "Lamar Odom",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Clippers",
+      "Heat",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 81,
+    "accolades": [
+      "2x Champion",
+      "Sixth Man of the Year",
+      "Versatile forward"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "mike-miller-magic-heat-legends",
+    "playerId": 379,
+    "name": "Mike Miller",
+    "number": 33,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Magic",
+      "Grizzlies",
+      "Timberwolves",
+      "Wizards",
+      "Heat",
+      "Cavaliers",
+      "Nuggets"
+    ],
+    "rating": 76,
+    "accolades": [
+      "ROY 2001",
+      "2x Champion",
+      "Sharpshooter"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "danny-granger-pacers-heat-legends",
+    "playerId": 385,
+    "name": "Danny Granger",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Pacers",
+      "Clippers",
+      "Heat",
+      "Suns"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "MIP",
+      "25+ PPG scorer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "derrick-jones-jr-suns-heat-legends",
+    "playerId": 394,
+    "name": "Derrick Jones Jr.",
+    "number": 5,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Suns",
+      "Heat",
+      "Trail Blazers",
+      "Bulls",
+      "Mavericks",
+      "Clippers"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Dunk Champion",
+      "Athletic freak"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "michael-beasley-heat-heat-legends",
+    "playerId": 400,
+    "name": "Michael Beasley",
+    "number": 30,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Timberwolves",
+      "Suns",
+      "Rockets",
+      "Bucks",
+      "Knicks",
+      "Lakers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "#2 Pick 2008",
+      "50-point G League game",
+      "Pure talent"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "udonis-haslem-heat-heat-legends",
+    "playerId": 404,
+    "name": "Udonis Haslem",
+    "number": 40,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 72,
+    "accolades": [
+      "3x Champion",
+      "Heat lifer",
+      "Mr. 305",
+      "20 NBA seasons"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null
+  },
+  {
+    "entryId": "jaime-jaquez-jr-heat-heat-legends",
+    "playerId": 413,
+    "name": "Jaime Jaquez Jr.",
+    "number": 11,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 75,
+    "accolades": [
+      "ROY runner-up",
+      "Heat Culture"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jeff-malone-bullets-heat-legends",
+    "playerId": 427,
+    "name": "Jeff Malone",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Heat",
+    "teams": [
+      "Bullets",
+      "Jazz",
+      "76ers",
+      "Heat"
+    ],
+    "rating": 78,
+    "accolades": [
+      "2x All-Star",
+      "Pure scorer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "otis-thorpe-kings-heat-legends",
+    "playerId": 428,
+    "name": "Otis Thorpe",
+    "number": 33,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Kings",
+      "Rockets",
+      "Trail Blazers",
+      "Pistons",
+      "Wizards",
+      "Heat",
+      "Hornets"
+    ],
+    "rating": 77,
+    "accolades": [
+      "All-Star",
+      "Champion",
+      "Ironman"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "rod-strickland-knicks-heat-legends",
+    "playerId": 429,
+    "name": "Rod Strickland",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Knicks",
+      "Spurs",
+      "Trail Blazers",
+      "Wizards",
+      "Heat",
+      "Timberwolves",
+      "Magic",
+      "Raptors",
+      "Rockets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-NBA Third Team",
+      "Crafty PG",
+      "Assist leader"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "goran-dragic-suns-heat-legends",
+    "playerId": 440,
+    "name": "Goran Dragic",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Suns",
+      "Rockets",
+      "Heat",
+      "Raptors",
+      "Nets",
+      "Bucks",
+      "Bulls"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "MIP",
+      "The Dragon"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "terry-rozier-celtics-heat-legends",
+    "playerId": 447,
+    "name": "Terry Rozier",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Celtics",
+      "Hornets",
+      "Heat"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Scary Terry",
+      "2018 Playoff hero",
+      "Clutch"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "manute-bol-bullets-heat-legends",
+    "playerId": 463,
+    "name": "Manute Bol",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Heat",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "76ers",
+      "Heat"
+    ],
+    "rating": 65,
+    "accolades": [
+      "7'7\" shot blocker",
+      "3-point shooting center",
+      "Humanitarian"
+    ],
+    "country": "Sudan",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "b-j-armstrong-bulls-heat-legends",
+    "playerId": 469,
+    "name": "B.J. Armstrong",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Bulls",
+      "Warriors",
+      "Hornets",
+      "Magic",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [
+      "3x Champion",
+      "All-Star",
+      "Jordan's PG"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null
+  },
+  {
+    "entryId": "kurt-thomas-heat-heat-legends",
+    "playerId": 478,
+    "name": "Kurt Thomas",
+    "number": 40,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Mavericks",
+      "Knicks",
+      "Suns",
+      "SuperSonics",
+      "Bucks",
+      "Bulls",
+      "Trail Blazers"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Physical big man",
+      "Tough competitor"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "travis-best-pacers-heat-legends",
+    "playerId": 481,
+    "name": "Travis Best",
+    "number": 6,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Pacers",
+      "Bulls",
+      "Heat",
+      "Mavericks",
+      "Nets"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Speedy PG",
+      "Reggie's teammate"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kevin-willis-hawks-heat-legends",
+    "playerId": 486,
+    "name": "Kevin Willis",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Hawks",
+      "Heat",
+      "Warriors",
+      "Rockets",
+      "Raptors",
+      "Nuggets",
+      "Spurs",
+      "Bucks",
+      "Mavericks"
+    ],
+    "rating": 77,
+    "accolades": [
+      "All-Star",
+      "Champion",
+      "23-year career"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "tyrone-hill-warriors-heat-legends",
+    "playerId": 487,
+    "name": "Tyrone Hill",
+    "number": 11,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Warriors",
+      "Cavaliers",
+      "Bucks",
+      "76ers",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [
+      "All-Star",
+      "Blue-collar big"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "p-j-brown-nets-heat-legends",
+    "playerId": 488,
+    "name": "P.J. Brown",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Nets",
+      "Heat",
+      "Hornets",
+      "Bulls",
+      "Celtics"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Ironman",
+      "Defensive big",
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "walt-williams-kings-heat-legends",
+    "playerId": 490,
+    "name": "Walt Williams",
+    "number": 42,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Kings",
+      "Heat",
+      "Raptors",
+      "Trail Blazers",
+      "Rockets",
+      "Mavericks"
+    ],
+    "rating": 72,
+    "accolades": [
+      "The Wizard",
+      "Smooth scorer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kendall-gill-hornets-heat-legends",
+    "playerId": 491,
+    "name": "Kendall Gill",
+    "number": 13,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Hornets",
+      "SuperSonics",
+      "Nets",
+      "Heat",
+      "Timberwolves",
+      "Bulls",
+      "Bucks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "All-Star",
+      "Slam Dunk contestant",
+      "Athletic guard"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "brent-barry-clippers-heat-legends",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Clippers",
+      "Heat",
+      "Bulls",
+      "SuperSonics",
+      "Spurs",
+      "Rockets"
+    ],
+    "rating": 76,
+    "accolades": [
+      "2x Champion",
+      "Dunk Champion (in sneakers)",
+      "Bones"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "derek-anderson-cavaliers-heat-legends",
+    "playerId": 493,
+    "name": "Derek Anderson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Spurs",
+      "Trail Blazers",
+      "Rockets",
+      "Heat",
+      "Hornets"
+    ],
+    "rating": 76,
+    "accolades": [
+      "All-Star",
+      "Champion",
+      "Kentucky star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "wesley-person-suns-heat-legends",
+    "playerId": 496,
+    "name": "Wesley Person",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Suns",
+      "Cavaliers",
+      "Grizzlies",
+      "Trail Blazers",
+      "Nuggets",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Chuck Person's brother",
+      "Sharpshooter"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "chris-gatling-warriors-heat-legends",
+    "playerId": 497,
+    "name": "Chris Gatling",
+    "number": 35,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Warriors",
+      "Heat",
+      "Mavericks",
+      "Nets",
+      "Bucks",
+      "Nuggets",
+      "Cavaliers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "MIP",
+      "Lefty big man"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jerry-stackhouse-76ers-heat-legends",
+    "playerId": 500,
+    "name": "Jerry Stackhouse",
+    "number": 42,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "76ers",
+      "Pistons",
+      "Wizards",
+      "Bucks",
+      "Mavericks",
+      "Hawks",
+      "Heat",
+      "Nets",
+      "Nets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "2x All-Star",
+      "29 PPG season",
+      "Stack"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "rashad-lewis-supersonics-heat-legends",
+    "playerId": 501,
+    "name": "Rashad Lewis",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "SuperSonics",
+      "Magic",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 81,
+    "accolades": [
+      "2x All-Star",
+      "Champion",
+      "Stretch four"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  }
+]

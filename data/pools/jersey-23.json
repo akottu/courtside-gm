@@ -1,0 +1,271 @@
+[
+  {
+    "entryId": "michael-jordan-bulls-jersey-23",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 99,
+    "accolades": [
+      "6x Champion",
+      "5x MVP",
+      "6x Finals MVP",
+      "10x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1984
+  },
+  {
+    "entryId": "lebron-james-cavaliers-jersey-23",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 23,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Heat",
+      "Lakers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "4x MVP",
+      "4x Champion",
+      "All-Time Leading Scorer"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": 2003
+  },
+  {
+    "entryId": "draymond-green-warriors-jersey-23",
+    "playerId": 62,
+    "name": "Draymond Green",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x Champion",
+      "Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null
+  },
+  {
+    "entryId": "lou-williams-76ers-jersey-23",
+    "playerId": 124,
+    "name": "Lou Williams",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Hawks",
+      "Rockets",
+      "Lakers",
+      "Clippers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x 6th Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "fred-vanvleet-raptors-jersey-23",
+    "playerId": 147,
+    "name": "Fred VanVleet",
+    "number": 23,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Rockets"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "lauri-markkanen-bulls-jersey-23",
+    "playerId": 281,
+    "name": "Lauri Markkanen",
+    "number": 23,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Cavaliers",
+      "Jazz"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star",
+      "MIP"
+    ],
+    "country": "Finland",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "calvin-murphy-rockets-jersey-23",
+    "playerId": 322,
+    "name": "Calvin Murphy",
+    "number": 23,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "Free Throw King"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "cedric-ceballos-suns-jersey-23",
+    "playerId": 365,
+    "name": "Cedric Ceballos",
+    "number": 23,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "All-Star",
+      "Slam Dunk Champion"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jason-richardson-warriors-jersey-23",
+    "playerId": 382,
+    "name": "Jason Richardson",
+    "number": 23,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bobcats",
+      "Suns",
+      "Magic",
+      "76ers"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x Dunk Champion",
+      "We Believe Warriors"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "wayman-tisdale-pacers-jersey-23",
+    "playerId": 434,
+    "name": "Wayman Tisdale",
+    "number": 23,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Kings",
+      "Suns"
+    ],
+    "rating": 77,
+    "accolades": [
+      "All-Star",
+      "Smooth jazz musician",
+      "Olympic gold"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "mitchell-robinson-knicks-jersey-23",
+    "playerId": 451,
+    "name": "Mitchell Robinson",
+    "number": 23,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Shot-blocking machine",
+      "Undrafted gem",
+      "Lob threat"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  }
+]

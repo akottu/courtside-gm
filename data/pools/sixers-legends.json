@@ -1,0 +1,1408 @@
+[
+  {
+    "entryId": "wilt-chamberlain-warriors-sixers-legends",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "4x MVP",
+      "100-Point Game",
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "charles-barkley-76ers-sixers-legends",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984
+  },
+  {
+    "entryId": "julius-erving-76ers-sixers-legends",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Dr. J"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "james-harden-rockets-sixers-legends",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "Rockets",
+      "Thunder",
+      "76ers",
+      "Clippers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009
+  },
+  {
+    "entryId": "moses-malone-76ers-sixers-legends",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 2,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Rockets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x MVP",
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "allen-iverson-76ers-sixers-legends",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996
+  },
+  {
+    "entryId": "joel-embiid-76ers-sixers-legends",
+    "playerId": 45,
+    "name": "Joel Embiid",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2014
+  },
+  {
+    "entryId": "jrue-holiday-76ers-sixers-legends",
+    "playerId": 65,
+    "name": "Jrue Holiday",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Pelicans",
+      "Bucks",
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "al-horford-hawks-sixers-legends",
+    "playerId": 67,
+    "name": "Al Horford",
+    "number": 42,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "76ers",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "paul-george-pacers-sixers-legends",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "Pacers",
+      "Thunder",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA First Team",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "elton-brand-bulls-sixers-legends",
+    "playerId": 79,
+    "name": "Elton Brand",
+    "number": 42,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "Bulls",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "dikembe-mutombo-nuggets-sixers-legends",
+    "playerId": 86,
+    "name": "Dikembe Mutombo",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "Nuggets",
+      "Hawks",
+      "76ers",
+      "Rockets"
+    ],
+    "rating": 83,
+    "accolades": [
+      "4x Defensive POY",
+      "Finger Wag"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "andre-iguodala-76ers-sixers-legends",
+    "playerId": 118,
+    "name": "Andre Iguodala",
+    "number": 9,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Warriors",
+      "Heat"
+    ],
+    "rating": 78,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "lou-williams-76ers-sixers-legends",
+    "playerId": 124,
+    "name": "Lou Williams",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Hawks",
+      "Rockets",
+      "Lakers",
+      "Clippers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x 6th Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "theo-ratliff-pistons-sixers-legends",
+    "playerId": 130,
+    "name": "Theo Ratliff",
+    "number": 42,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "Pistons",
+      "76ers",
+      "Trail Blazers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "All-Star",
+      "Shot Blocker"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "andre-miller-cavaliers-sixers-legends",
+    "playerId": 135,
+    "name": "Andre Miller",
+    "number": 24,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Nuggets",
+      "76ers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Steady Playmaker"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "world-b-free-76ers-sixers-legends",
+    "playerId": 143,
+    "name": "World B. Free",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 75,
+    "accolades": [
+      "All-Star",
+      "All-World"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "buddy-hield-kings-sixers-legends",
+    "playerId": 150,
+    "name": "Buddy Hield",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "Kings",
+      "76ers",
+      "Pacers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "3PT Specialist"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jimmy-butler-heat-sixers-legends",
+    "playerId": 174,
+    "name": "Jimmy Butler",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Timberwolves",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "6x All-Star",
+      "Playoff Riser"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kwame-brown-wizards-sixers-legends",
+    "playerId": 203,
+    "name": "Kwame Brown",
+    "number": 5,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "76ers",
+    "teams": [
+      "Wizards",
+      "Lakers",
+      "Grizzlies",
+      "Pistons",
+      "Bobcats",
+      "76ers"
+    ],
+    "rating": 52,
+    "accolades": [
+      "#1 Pick, 2001",
+      "Draft Bust"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "royce-white-rockets-sixers-legends",
+    "playerId": 225,
+    "name": "Royce White",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "76ers",
+    "teams": [
+      "Rockets",
+      "76ers"
+    ],
+    "rating": 48,
+    "accolades": [
+      "#16 Pick, 2012",
+      "Never Played a Game for Houston"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "thomas-robinson-kings-sixers-legends",
+    "playerId": 229,
+    "name": "Thomas Robinson",
+    "number": 0,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "76ers",
+    "teams": [
+      "Kings",
+      "Rockets",
+      "Trail Blazers",
+      "76ers"
+    ],
+    "rating": 63,
+    "accolades": [
+      "#5 Pick, 2012"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "shawn-bradley-76ers-sixers-legends",
+    "playerId": 230,
+    "name": "Shawn Bradley",
+    "number": 76,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#2 Pick, 1993"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "james-michael-mcadoo-warriors-sixers-legends",
+    "playerId": 252,
+    "name": "James Michael McAdoo",
+    "number": 20,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "76ers",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Grizzlies"
+    ],
+    "rating": 50,
+    "accolades": [
+      "2nd Round Pick",
+      "Fringe NBA Career"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "billy-cunningham-76ers-sixers-legends",
+    "playerId": 258,
+    "name": "Billy Cunningham",
+    "number": 32,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "hal-greer-76ers-sixers-legends",
+    "playerId": 260,
+    "name": "Hal Greer",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "10x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "tyrese-maxey-76ers-sixers-legends",
+    "playerId": 274,
+    "name": "Tyrese Maxey",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star",
+      "MIP"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "chet-walker-76ers-sixers-legends",
+    "playerId": 332,
+    "name": "Chet Walker",
+    "number": 25,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Bulls"
+    ],
+    "rating": 80,
+    "accolades": [
+      "7x All-Star",
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "tobias-harris-magic-sixers-legends",
+    "playerId": 335,
+    "name": "Tobias Harris",
+    "number": 12,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "Magic",
+      "Pistons",
+      "Clippers",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "montrezl-harrell-rockets-sixers-legends",
+    "playerId": 342,
+    "name": "Montrezl Harrell",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "Rockets",
+      "Clippers",
+      "Lakers",
+      "Wizards",
+      "Hornets",
+      "76ers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "6MOY"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "bobby-jones-nuggets-sixers-legends",
+    "playerId": 347,
+    "name": "Bobby Jones",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "Nuggets",
+      "76ers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "5x All-Star",
+      "6th Man Award",
+      "1x Champion"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "maurice-cheeks-76ers-sixers-legends",
+    "playerId": 348,
+    "name": "Maurice Cheeks",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "4x All-Star",
+      "1x Champion"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "derrick-coleman-nets-sixers-legends",
+    "playerId": 363,
+    "name": "Derrick Coleman",
+    "number": 44,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Hornets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "ROY 1991",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jason-richardson-warriors-sixers-legends",
+    "playerId": 382,
+    "name": "Jason Richardson",
+    "number": 23,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "76ers",
+    "teams": [
+      "Warriors",
+      "Bobcats",
+      "Suns",
+      "Magic",
+      "76ers"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x Dunk Champion",
+      "We Believe Warriors"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jerami-grant-76ers-sixers-legends",
+    "playerId": 393,
+    "name": "Jerami Grant",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Thunder",
+      "Nuggets",
+      "Pistons",
+      "Trail Blazers",
+      "Cavaliers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "MIP candidate",
+      "Two-way forward"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "ben-simmons-76ers-sixers-legends",
+    "playerId": 397,
+    "name": "Ben Simmons",
+    "number": 25,
+    "positions": [
+      "PG",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 80,
+    "accolades": [
+      "ROY 2018",
+      "3x All-Star",
+      "DPOY candidate"
+    ],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "markelle-fultz-76ers-sixers-legends",
+    "playerId": 398,
+    "name": "Markelle Fultz",
+    "number": 20,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Magic"
+    ],
+    "rating": 72,
+    "accolades": [
+      "#1 Pick 2017",
+      "Comeback story",
+      "Lost jumper"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "pj-tucker-raptors-sixers-legends",
+    "playerId": 405,
+    "name": "PJ Tucker",
+    "number": 17,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "Raptors",
+      "Suns",
+      "Rockets",
+      "Bucks",
+      "76ers",
+      "Clippers"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion",
+      "Corner specialist",
+      "Sneaker king"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "boban-marjanovic-spurs-sixers-legends",
+    "playerId": 408,
+    "name": "Boban Marjanovic",
+    "number": 51,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "Spurs",
+      "Pistons",
+      "Clippers",
+      "76ers",
+      "Mavericks",
+      "Rockets"
+    ],
+    "rating": 68,
+    "accolades": [
+      "7'4\" gentle giant",
+      "Fan favorite",
+      "John Wick actor"
+    ],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "pat-beverley-rockets-sixers-legends",
+    "playerId": 411,
+    "name": "Pat Beverley",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "Rockets",
+      "Clippers",
+      "Timberwolves",
+      "Lakers",
+      "76ers",
+      "Bucks"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Pest",
+      "Next 5 years are mine",
+      "All-Defensive"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "terry-cummings-clippers-sixers-legends",
+    "playerId": 426,
+    "name": "Terry Cummings",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "76ers",
+    "teams": [
+      "Clippers",
+      "Bucks",
+      "Spurs",
+      "SuperSonics",
+      "76ers",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "ROY 1983",
+      "20/10 player"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jeff-malone-bullets-sixers-legends",
+    "playerId": 427,
+    "name": "Jeff Malone",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "76ers",
+    "teams": [
+      "Bullets",
+      "Jazz",
+      "76ers",
+      "Heat"
+    ],
+    "rating": 78,
+    "accolades": [
+      "2x All-Star",
+      "Pure scorer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "dana-barros-supersonics-sixers-legends",
+    "playerId": 430,
+    "name": "Dana Barros",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "SuperSonics",
+      "76ers",
+      "Celtics",
+      "Mavericks",
+      "Pistons"
+    ],
+    "rating": 75,
+    "accolades": [
+      "All-Star",
+      "MIP",
+      "50-40-90 season"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kelly-oubre-jr-wizards-sixers-legends",
+    "playerId": 443,
+    "name": "Kelly Oubre Jr.",
+    "number": 12,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "Wizards",
+      "Suns",
+      "Warriors",
+      "Hornets",
+      "76ers"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Tsunami Papi",
+      "Fashion icon",
+      "Athletic wing"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "reggie-jackson-thunder-sixers-legends",
+    "playerId": 449,
+    "name": "Reggie Jackson",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "Thunder",
+      "Pistons",
+      "Clippers",
+      "Nuggets",
+      "76ers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Mr. June",
+      "Playoff performer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "richaun-holmes-76ers-sixers-legends",
+    "playerId": 456,
+    "name": "Richaun Holmes",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Suns",
+      "Kings",
+      "Mavericks",
+      "Cavaliers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Energy center",
+      "Efficient scorer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "thaddeus-young-76ers-sixers-legends",
+    "playerId": 458,
+    "name": "Thaddeus Young",
+    "number": 21,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets",
+      "Timberwolves",
+      "Pacers",
+      "Bulls",
+      "Spurs",
+      "Raptors",
+      "Suns"
+    ],
+    "rating": 76,
+    "accolades": [
+      "20-year career",
+      "Ironman",
+      "Swiss army knife"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "t-j-mcconnell-76ers-sixers-legends",
+    "playerId": 459,
+    "name": "T.J. McConnell",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Pacers"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Undrafted hustler",
+      "Triple-double off bench",
+      "Steals machine"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "ish-smith-rockets-sixers-legends",
+    "playerId": 460,
+    "name": "Ish Smith",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "Rockets",
+      "Grizzlies",
+      "Warriors",
+      "Magic",
+      "Bucks",
+      "Suns",
+      "Thunder",
+      "76ers",
+      "Wizards",
+      "Hornets",
+      "Pistons",
+      "Nuggets"
+    ],
+    "rating": 68,
+    "accolades": [
+      "12 NBA teams",
+      "Ultimate journeyman",
+      "Fast"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "manute-bol-bullets-sixers-legends",
+    "playerId": 463,
+    "name": "Manute Bol",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "76ers",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "76ers",
+      "Heat"
+    ],
+    "rating": 65,
+    "accolades": [
+      "7'7\" shot blocker",
+      "3-point shooting center",
+      "Humanitarian"
+    ],
+    "country": "Sudan",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "rick-mahorn-bullets-sixers-legends",
+    "playerId": 473,
+    "name": "Rick Mahorn",
+    "number": 44,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "76ers",
+    "teams": [
+      "Bullets",
+      "Pistons",
+      "76ers",
+      "Nets"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion",
+      "Bad Boy enforcer",
+      "Physical presence"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "keith-van-horn-nets-sixers-legends",
+    "playerId": 485,
+    "name": "Keith Van Horn",
+    "number": 44,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Bucks",
+      "Mavericks"
+    ],
+    "rating": 78,
+    "accolades": [
+      "20+ PPG scorer",
+      "All-Rookie",
+      "Vanilla Thunder"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "tyrone-hill-warriors-sixers-legends",
+    "playerId": 487,
+    "name": "Tyrone Hill",
+    "number": 11,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "Warriors",
+      "Cavaliers",
+      "Bucks",
+      "76ers",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [
+      "All-Star",
+      "Blue-collar big"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jerry-stackhouse-76ers-sixers-legends",
+    "playerId": 500,
+    "name": "Jerry Stackhouse",
+    "number": 42,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Pistons",
+      "Wizards",
+      "Bucks",
+      "Mavericks",
+      "Hawks",
+      "Heat",
+      "Nets",
+      "Nets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "2x All-Star",
+      "29 PPG season",
+      "Stack"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "nerlens-noel-76ers-sixers-legends",
+    "playerId": 509,
+    "name": "Nerlens Noel",
+    "number": 3,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Mavericks",
+      "Thunder",
+      "Knicks",
+      "Pistons",
+      "Cavaliers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Shot-blocking specialist",
+      "#6 pick",
+      "Injury-plagued career"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  }
+]

@@ -1,90 +1,200 @@
 /**
- * Unified pool resolution: standard categories + daily themes.
- * This module can import from both categories.ts and dailyThemes.ts
- * without creating circular dependencies.
+ * Unified pool resolution — reads from per-pool JSON files in data/pools/.
+ * Each pool file is an array of self-contained PoolEntry objects.
+ * Players with the same playerId are deduplicated during draft draw.
  */
-import playersData from "@/data/players.json";
-import { asInPool, CATEGORIES, drawFromPool } from "./categories";
+import { CATEGORIES } from "./categories";
+import { drawFromPool } from "./categories";
 import { THEMES } from "./dailyThemes";
-import type { Player } from "./types";
+import type { Player, PoolEntry } from "./types";
+import { poolEntryToPlayer } from "./types";
 
-const ALL_PLAYERS = playersData as Player[];
+// Import all pool files statically so Next.js bundles them.
+// New pools: add the import + register in POOL_DATA.
+
+import allDecades from "@/data/pools/all-decades.json";
+import hallOfFame from "@/data/pools/hall-of-fame.json";
+import allStars from "@/data/pools/all-stars.json";
+import champions from "@/data/pools/champions.json";
+import nba75 from "@/data/pools/nba-75.json";
+import international from "@/data/pools/international.json";
+import retiredJerseys from "@/data/pools/retired-jerseys.json";
+import modernDay from "@/data/pools/modern-day.json";
+
+// Team legends
+import lakersLegends from "@/data/pools/lakers-legends.json";
+import celticsLegends from "@/data/pools/celtics-legends.json";
+import bullsLegends from "@/data/pools/bulls-legends.json";
+import warriorsLegends from "@/data/pools/warriors-legends.json";
+import knicksLegends from "@/data/pools/knicks-legends.json";
+import heatLegends from "@/data/pools/heat-legends.json";
+import sixersLegends from "@/data/pools/sixers-legends.json";
+import rocketsLegends from "@/data/pools/rockets-legends.json";
+import sunsLegends from "@/data/pools/suns-legends.json";
+import mavsLegends from "@/data/pools/mavs-legends.json";
+
+// Accolade-based
+import noRings from "@/data/pools/no-rings.json";
+import dynasty from "@/data/pools/dynasty.json";
+
+// Position-based
+import bigMen from "@/data/pools/big-men.json";
+import guardsOnly from "@/data/pools/guards-only.json";
+import wings from "@/data/pools/wings.json";
+
+// Style-based
+import oneTeam from "@/data/pools/one-team.json";
+import journeymen from "@/data/pools/journeymen.json";
+
+// Jersey number
+import jersey01 from "@/data/pools/jersey-0-1.json";
+import jersey23 from "@/data/pools/jersey-23.json";
+import jersey3 from "@/data/pools/jersey-3.json";
+import jersey33 from "@/data/pools/jersey-33.json";
+
+// Decade
+import preMerger from "@/data/pools/pre-merger.json";
+import stars1960s from "@/data/pools/1960s-stars.json";
+import stars1970s from "@/data/pools/1970s-stars.json";
+import stars1980s from "@/data/pools/1980s-stars.json";
+import stars1990s from "@/data/pools/1990s-stars.json";
+import stars2000s from "@/data/pools/2000s-stars.json";
+import stars2010s from "@/data/pools/2010s-stars.json";
+import stars2020s from "@/data/pools/2020s-stars.json";
+
+/** Map of pool ID → raw entries. */
+const POOL_DATA: Record<string, PoolEntry[]> = {
+  "all-decades": allDecades as PoolEntry[],
+  "hall-of-fame": hallOfFame as PoolEntry[],
+  "all-stars": allStars as PoolEntry[],
+  "champions": champions as PoolEntry[],
+  "nba-75": nba75 as PoolEntry[],
+  "international": international as PoolEntry[],
+  "retired-jerseys": retiredJerseys as PoolEntry[],
+  "modern-day": modernDay as PoolEntry[],
+  // Team legends
+  "lakers-legends": lakersLegends as PoolEntry[],
+  "celtics-legends": celticsLegends as PoolEntry[],
+  "bulls-legends": bullsLegends as PoolEntry[],
+  "warriors-legends": warriorsLegends as PoolEntry[],
+  "knicks-legends": knicksLegends as PoolEntry[],
+  "heat-legends": heatLegends as PoolEntry[],
+  "sixers-legends": sixersLegends as PoolEntry[],
+  "rockets-legends": rocketsLegends as PoolEntry[],
+  "suns-legends": sunsLegends as PoolEntry[],
+  "mavs-legends": mavsLegends as PoolEntry[],
+  // Accolade
+  "no-rings": noRings as PoolEntry[],
+  "dynasty": dynasty as PoolEntry[],
+  // Position
+  "big-men": bigMen as PoolEntry[],
+  "guards-only": guardsOnly as PoolEntry[],
+  "wings": wings as PoolEntry[],
+  // Style
+  "one-team": oneTeam as PoolEntry[],
+  "journeymen": journeymen as PoolEntry[],
+  // Jersey number
+  "jersey-0-1": jersey01 as PoolEntry[],
+  "jersey-23": jersey23 as PoolEntry[],
+  "jersey-3": jersey3 as PoolEntry[],
+  "jersey-33": jersey33 as PoolEntry[],
+  // Decade
+  "pre-merger": preMerger as PoolEntry[],
+  "1960s-stars": stars1960s as PoolEntry[],
+  "1970s-stars": stars1970s as PoolEntry[],
+  "1980s-stars": stars1980s as PoolEntry[],
+  "1990s-stars": stars1990s as PoolEntry[],
+  "2000s-stars": stars2000s as PoolEntry[],
+  "2010s-stars": stars2010s as PoolEntry[],
+  "2020s-stars": stars2020s as PoolEntry[],
+};
 
 /** The "Legends" meta-pool: all non-modern, non-all-decades standard pools merged. */
 const LEGENDS_POOLS = ["hall-of-fame", "all-stars", "champions", "nba-75", "international", "retired-jerseys"];
 
-/** All valid pool IDs: standard categories + daily theme IDs + "legends" meta-pool. */
-export function isValidPoolId(id: string): boolean {
-  if (id === "legends") return true;
-  if (CATEGORIES.some((c) => c.id === id)) return true;
-  if (THEMES.some((t) => t.id === id)) return true;
-  return false;
+/**
+ * Deduplicate entries by playerId — when the same player appears multiple times
+ * (e.g. Thunder KD and Warriors KD), pick one at random.
+ * This is used when drawing for the draft so you never face two versions of the same player.
+ */
+function deduplicateByPlayerId(entries: PoolEntry[]): PoolEntry[] {
+  const grouped = new Map<number, PoolEntry[]>();
+  for (const e of entries) {
+    const existing = grouped.get(e.playerId) ?? [];
+    existing.push(e);
+    grouped.set(e.playerId, existing);
+  }
+  // For each player, pick one entry (random for multi-version, only entry for single-version)
+  const result: PoolEntry[] = [];
+  Array.from(grouped.values()).forEach((versions) => {
+    if (versions.length === 1) {
+      result.push(versions[0]);
+    } else {
+      // Pick a random version
+      const idx = Math.floor(Math.random() * versions.length);
+      result.push(versions[idx]);
+    }
+  });
+  return result;
 }
 
-/** Human-readable name for any pool ID (standard or themed). */
+/** All valid pool IDs: anything in POOL_DATA + "legends" meta-pool. */
+export function isValidPoolId(id: string): boolean {
+  return id === "legends" || id in POOL_DATA;
+}
+
+/** Human-readable name for any pool ID. */
 export function poolName(id: string): string {
   if (id === "legends") return "Legends";
   const cat = CATEGORIES.find((c) => c.id === id);
   if (cat) return cat.name;
   const theme = THEMES.find((t) => t.id === id);
   if (theme) return `${theme.emoji} ${theme.name}`;
-  // Fallback: title case
   return id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 /**
- * Get the full player pool for any pool ID (standard category or daily theme).
- * Returns players with per-pool jersey/rating overrides applied.
+ * Get the full player pool for any pool ID.
+ * Returns Player objects (converted from PoolEntry) with pool-specific ratings/teams.
  */
 export function getPool(poolId: string): Player[] {
-  // "Legends" meta-pool: merge all legends pools, deduplicate by player ID
   if (poolId === "legends") {
+    // Merge all legends pools, deduplicate by playerId
+    const allEntries: PoolEntry[] = [];
     const seen = new Set<number>();
-    const merged: Player[] = [];
     for (const lpId of LEGENDS_POOLS) {
-      for (const p of ALL_PLAYERS) {
-        if (p.categories.includes(lpId) && !seen.has(p.id)) {
-          seen.add(p.id);
-          merged.push(asInPool(p, poolId));
+      const poolEntries = POOL_DATA[lpId] ?? [];
+      for (const e of poolEntries) {
+        if (!seen.has(e.playerId)) {
+          seen.add(e.playerId);
+          allEntries.push(e);
         }
       }
     }
-    return merged;
+    return allEntries.map(poolEntryToPlayer);
   }
 
-  // Standard categories use the `categories` field on player data
-  const cat = CATEGORIES.find((c) => c.id === poolId);
-  if (cat) {
-    if (poolId === "all-decades") return ALL_PLAYERS;
-    return ALL_PLAYERS.filter((p) => p.categories.includes(poolId)).map((p) => asInPool(p, poolId));
-  }
+  const entries = POOL_DATA[poolId];
+  if (!entries) return [];
 
-  // Daily themes use a filter function
-  const theme = THEMES.find((t) => t.id === poolId);
-  if (theme) {
-    return (ALL_PLAYERS as (Player & { rings?: number; country?: string; height?: number; draftYear?: number })[])
-      .filter(theme.filter)
-      .map((p) => asInPool(p as Player, poolId));
-  }
-
-  return [];
+  return deduplicateByPlayerId(entries).map(poolEntryToPlayer);
 }
 
-/** Draw a 10-player draft pool from any pool ID (standard or themed). */
+/**
+ * Get the raw pool entries (before dedup) — useful when you need multi-version data.
+ */
+export function getPoolEntries(poolId: string): PoolEntry[] {
+  return POOL_DATA[poolId] ?? [];
+}
+
+/** Draw a 10-player draft pool from any pool ID (with dedup and position balancing). */
 export function drawPool(poolId: string): Player[] {
   return drawFromPool(getPool(poolId));
 }
 
 /**
- * All pool IDs available for "Any pool" randomization.
- * Standard categories + today's daily theme.
+ * All pool IDs available.
  */
 export function allPoolIds(): string[] {
-  return [
-    ...CATEGORIES.map((c) => c.id),
-    ...THEMES.filter((t) =>
-      (ALL_PLAYERS as (Player & { rings?: number; country?: string; height?: number; draftYear?: number })[])
-        .filter(t.filter).length >= 10
-    ).map((t) => t.id),
-  ];
+  return Object.keys(POOL_DATA);
 }

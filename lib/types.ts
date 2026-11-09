@@ -36,6 +36,38 @@ export interface Category {
   description: string;
 }
 
+/** A player entry in a per-pool file. Self-contained, pool-specific rating/team. */
+export interface PoolEntry {
+  entryId: string;
+  playerId: number;
+  name: string;
+  number: number;
+  positions: string[];
+  era: string;
+  team: string;       // primary team for this pool
+  teams: string[];    // all teams (for chemistry)
+  rating: number;
+  accolades: string[];
+  country: string;
+  rings: number;
+  draftYear: number | null;
+}
+
+/** Convert a PoolEntry to a Player (for draft, simulation, chemistry). */
+export function poolEntryToPlayer(entry: PoolEntry): Player {
+  return {
+    id: entry.playerId,
+    name: entry.name,
+    number: entry.number,
+    positions: entry.positions,
+    era: entry.era,
+    teams: [entry.team, ...entry.teams.filter((t) => t !== entry.team)],
+    rating: entry.rating,
+    accolades: entry.accolades,
+    categories: [], // not needed in per-pool system
+  };
+}
+
 export type Side = "user" | "cpu";
 
 export interface RosterEntry {

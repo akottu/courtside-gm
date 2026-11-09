@@ -1,6 +1,5 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
-import playersData from "@/data/players.json";
 import { authedUser, displayName, HttpError } from "@/lib/apiServer";
 import { allPoolIds, isValidPoolId, getPool } from "@/lib/pools";
 import {
@@ -39,7 +38,7 @@ import {
 import { getCpuBid } from "@/lib/cpu";
 import { withSeed } from "@/lib/pvpEngine";
 import { getAdminClient } from "@/lib/supabaseAdmin";
-import { ROSTER_SIZE, type CategoryId, type Player } from "@/lib/types";
+import { ROSTER_SIZE, type CategoryId } from "@/lib/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 // Group matches. Same model as /api/match: every write is checked and made
@@ -51,7 +50,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const PLAYERS = playersData as Player[];
 const MAX_RETRIES = 5;
 const RATING_FORMAT = "group";
 
@@ -139,7 +137,7 @@ async function start(db: SupabaseClient, match: GroupRow, members: MemberRow[]):
   const seed = await seedOf(db, match.id);
   const rounds = match.format !== "sealed";
   const state = withSeed(seed, () => {
-    const draft = createGroupDraft(match.category, PLAYERS, members.map((m) => ({ userId: m.user_id, name: m.name })));
+    const draft = createGroupDraft(match.category, getPool(match.category), members.map((m) => ({ userId: m.user_id, name: m.name })));
     return rounds ? startGroupRounds(draft) : draft;
   });
   if (rounds) return write(db, match, { status: "active", state, size: members.length, round_deadline: roundClock(match) });
