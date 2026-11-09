@@ -265,3 +265,33 @@ export function cpuLeaderboardEmail(data: LeaderboardAlertData): { subject: stri
 
   return { subject, html: emailWrap(displayName, siteUrl, body) };
 }
+
+// --- Streak reminder email ---
+
+interface StreakReminderData {
+  displayName: string;
+  streak: number;
+  siteUrl: string;
+}
+
+export function streakReminderEmail(data: StreakReminderData): { subject: string; html: string } {
+  const { displayName, streak, siteUrl } = data;
+
+  const subject = `🔥 Your ${streak}-day streak ends tonight`;
+
+  const body = `
+    <tr><td style="padding-bottom:20px;text-align:center;">
+      <p style="margin:0;font-size:48px;">🔥</p>
+      <p style="margin:12px 0 0;font-size:22px;font-weight:800;color:#f59e0b;">
+        ${streak}-day streak
+      </p>
+      <p style="margin:8px 0 0;font-size:14px;color:#a3a3a3;line-height:1.5;">
+        Don't let it die! Play one quick game before midnight to keep your streak alive.
+      </p>
+    </td></tr>
+    <tr><td style="text-align:center;padding-bottom:20px;">
+      ${amberButton(`${siteUrl}/play/cpu`, "Play now — keep the streak 🔥")}
+    </td></tr>`;
+
+  return { subject, html: emailWrap(displayName, siteUrl, body) };
+}

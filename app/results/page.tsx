@@ -8,6 +8,8 @@ import { teamStrength } from "@/lib/simulation";
 import { chemistryBoost, chemistryBonuses } from "@/lib/chemistry";
 import { useSeriesRecap } from "@/lib/useSeriesRecap";
 import { createChallenge, completeChallenge } from "@/lib/challenges";
+import { getUnlockedPools } from "@/lib/poolUnlocks";
+import { useWins } from "@/lib/useWins";
 import PlayerCard from "@/components/PlayerCard";
 import SeriesResult from "@/components/SeriesResult";
 import DraftHistory from "@/components/DraftHistory";
@@ -38,6 +40,7 @@ export default function ResultsPage() {
   const [challengeCreating, setChallengeCreating] = useState(false);
   const [challengeSubmitted, setChallengeSubmitted] = useState(false);
   const [savedGameId, setSavedGameId] = useState<string | null>(null);
+  const { wins } = useWins();
 
   // Once the game is saved, silently update the URL so refresh loads /game/<id>
   useEffect(() => {
@@ -117,6 +120,24 @@ export default function ResultsPage() {
   const cpuChem = chemistryBoost(draft.cpuRoster, category);
   const userChemBonuses = chemistryBonuses(draft.userRoster, category);
   const cpuChemBonuses = chemistryBonuses(draft.cpuRoster, category);
+
+  // Draft highlights
+  const userPlayers = draft.userRoster.filter(Boolean).map((e) => e!);
+  const mvp = userPlayers.length > 0 ? userPlayers.reduce((best, e) => (e.player.rating > best.player.rating ? e : best)) : null;
+  const biggestSteal = draft.history
+    .filter((h) => h.winner === "user" && !h.userPassed)
+    .sort((a, b) => (a.userBid ?? Infinity) - (b.userBid ?? Infinity))[0] ?? null;
+  const mostExpensive = draft.history
+    .filter((h) => h.winner === "user" && !h.userPassed)
+    .sort((a, b) => (b.userBid ?? 0) - (a.userBid ?? 0))[0] ?? null;
+
+  // Random new pool for "Try a new pool" button
+  function handleNewPool() {
+    const unlocked = Array.from(getUnlockedPools(wins)).filter((id) => id !== category);
+    const pick = unlocked.length > 0 ? unlocked[Math.floor(Math.random() * unlocked.length)] : "modern-day";
+    const t = Date.now();
+    window.location.href = `/draft?category=${pick}&t=${t}`;
+  }
 
   return (
     <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-10 px-4 py-10">
@@ -254,18 +275,67 @@ export default function ResultsPage() {
         <SignInNudge />
       )}
 
-      <div className="mx-auto flex w-full max-w-xs gap-3">
+      {/* Draft Highlights */}
+      {(mvp || biggestSteal || mostExpensive) && (
+        <div className="mx-auto w-full max-w-md">
+          <h3 className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">Draft Highlights</h3>
+          <div className="grid grid-cols-3 gap-2">
+            {mvp && (
+              <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-3 py-2.5 text-center">
+                <p className="text-[10px] font-semibold uppercase text-neutral-500">MVP</p>
+                <p className="mt-1 text-sm font-bold text-amber-400">{mvp.player.name.split(" ").pop()}</p>
+                <p className="text-[11px] text-neutral-500">{mvp.player.rating} OVR</p>
+              </div>
+            )}
+            {biggestSteal && (
+              <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-3 py-2.5 text-center">
+                <p className="text-[10px] font-semibold uppercase text-neutral-500">Steal</p>
+                <p className="mt-1 text-sm font-bold text-emerald-400">{biggestSteal.player.name.split(" ").pop()}</p>
+                <p className="text-[11px] text-neutral-500">${biggestSteal.userBid ?? 0}</p>
+              </div>
+            )}
+            {mostExpensive && (
+              <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-3 py-2.5 text-center">
+                <p className="text-[10px] font-semibold uppercase text-neutral-500">Big Spend</p>
+                <p className="mt-1 text-sm font-bold text-red-400">{mostExpensive.player.name.split(" ").pop()}</p>
+                <p className="text-[11px] text-neutral-500">${mostExpensive.userBid ?? 0}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Action buttons */}
+      <div className="mx-auto flex w-full max-w-sm flex-col gap-2">
+        {!challengeWeek && !dailyDate && (
+          <div className="flex gap-2">
+            <button
+              onClick={handlePlayAgain}
+              className="flex-1 rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
+            >
+              Run it back
+            </button>
+            <button
+              onClick={handleNewPool}
+              className="flex-1 rounded-xl border border-amber-500/50 bg-amber-500/10 py-3 font-bold text-amber-300 transition hover:bg-amber-500/20 active:scale-[0.98]"
+            >
+              New pool
+            </button>
+          </div>
+        )}
+        {(challengeWeek || dailyDate) && (
+          <button
+            onClick={handlePlayAgain}
+            className="w-full rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
+          >
+            {challengeWeek ? "Try Again" : "Play Again"}
+          </button>
+        )}
         <button
           onClick={handleHome}
-          className="w-1/3 rounded-xl border border-neutral-700 bg-neutral-800 py-3 font-bold text-neutral-300 transition hover:bg-neutral-700 active:scale-[0.98]"
+          className="w-full rounded-xl border border-neutral-700 bg-neutral-800 py-2.5 text-sm font-bold text-neutral-400 transition hover:bg-neutral-700 active:scale-[0.98]"
         >
           Home
-        </button>
-        <button
-          onClick={handlePlayAgain}
-          className="w-2/3 rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
-        >
-          {challengeWeek ? "Try Again" : "Play Again"}
         </button>
       </div>
     </main>

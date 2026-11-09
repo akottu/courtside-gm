@@ -1,8 +1,10 @@
 import Link from "next/link";
+import ActivityFeed from "@/components/ActivityFeed";
 import DailyStreak from "@/components/DailyStreak";
 import DailyThemeCard from "@/components/DailyThemeCard";
 import SiteHeader from "@/components/SiteHeader";
 import WeeklyChallenge from "@/components/WeeklyChallenge";
+import WeeklyMissions from "@/components/WeeklyMissions";
 import YourGames from "@/components/play/YourGames";
 
 const DOORS = [
@@ -27,6 +29,8 @@ export default function LandingPage() {
 
         <DailyStreak />
 
+        <WeeklyMissions />
+
         <WeeklyChallenge />
 
         <DailyThemeCard />
@@ -46,6 +50,8 @@ export default function LandingPage() {
             </Link>
           ))}
         </section>
+
+        <ActivityFeed />
 
         <p className="text-xs text-neutral-600">
           $25 budget &middot; 5 roster slots &middot; blind bids &middot; 7-game series
