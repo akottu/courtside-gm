@@ -5,6 +5,7 @@ import Link from "next/link";
 import Avatar from "@/components/Avatar";
 import AchievementsPanel from "@/components/AchievementsPanel";
 import AvatarPicker from "@/components/AvatarPicker";
+import DailyStreak from "@/components/DailyStreak";
 import GmLabel from "@/components/GmLabel";
 import NotificationPrefs from "@/components/NotificationPrefs";
 import PoolUnlockProgress from "@/components/PoolUnlockProgress";
@@ -150,6 +151,8 @@ export default function ProfilePage() {
             </div>
 
             <NotificationPrefs />
+
+            <DailyStreak />
 
             <PoolUnlockProgress wins={wins} />
 

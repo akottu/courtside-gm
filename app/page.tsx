@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DailyStreak from "@/components/DailyStreak";
 import DailyThemeCard from "@/components/DailyThemeCard";
 import SiteHeader from "@/components/SiteHeader";
 import WeeklyChallenge from "@/components/WeeklyChallenge";
@@ -23,6 +24,8 @@ export default function LandingPage() {
         </div>
 
         <YourGames scope="all" hideWhenEmpty />
+
+        <DailyStreak />
 
         <WeeklyChallenge />
 

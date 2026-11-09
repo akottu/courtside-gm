@@ -89,6 +89,8 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId }),
       }).catch(() => {});
+      // Fire-and-forget: update daily streak.
+      void Promise.resolve(supabase.rpc("update_daily_streak", { p_user_id: userId })).catch(() => {});
       if (payload.challengeWeek) {
         const standings = await fetchChallengeStandings(supabase, payload.challengeWeek);
         if (standings.ok) {
