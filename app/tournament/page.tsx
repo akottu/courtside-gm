@@ -46,7 +46,13 @@ export default function TournamentPage() {
         if (!res.ok) throw new Error();
         const data = await res.json();
         if (!cancelled) {
-          setPlayers((data.players ?? []).sort((a: TourneyPlayer, b: TourneyPlayer) => b.rating - a.rating));
+          // Randomize order — no sorting by rating, pure scouting
+          const shuffled = [...(data.players ?? [])];
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+          }
+          setPlayers(shuffled);
           setPoolName(data.pool?.name ?? "");
           setEntryCount(data.tournament?.entries?.length ?? 0);
           setStatus(data.tournament?.status ?? "open");
@@ -211,7 +217,7 @@ export default function TournamentPage() {
                 />
               </div>
               <p className="mt-1 text-[11px] text-neutral-500">
-                Bid on the players you want. CPU has its own sealed bids — highest bid wins each player.
+                Ratings are hidden — use your basketball knowledge. Highest bid wins each player.
               </p>
             </div>
 
@@ -236,7 +242,6 @@ export default function TournamentPage() {
                           {p.positions.join("/")} · {p.teams[0]} · {p.era}
                         </p>
                       </div>
-                      <span className="font-mono text-lg font-extrabold text-amber-400">{p.rating}</span>
                     </div>
                     <div className="mt-2 flex items-center gap-3">
                       <button
