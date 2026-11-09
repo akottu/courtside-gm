@@ -19,6 +19,8 @@ import { currentChallenge } from "@/lib/challenge";
 import { fetchChallenge } from "@/lib/challenges";
 import { isValidPoolId } from "@/lib/pools";
 import { dailyTheme } from "@/lib/dailyThemes";
+import { isPoolUnlocked } from "@/lib/poolUnlocks";
+import { useWins } from "@/lib/useWins";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
 import playersData from "@/data/players.json";
 import type { Player } from "@/lib/types";
@@ -48,6 +50,7 @@ function DraftPageInner() {
   const challengeValid = !challengeParam || challenge?.week === challengeParam;
   const categoryParam = challenge ? challenge.category : searchParams.get("category");
   const { loading: authLoading, user } = useAuth();
+  const { wins, loading: winsLoading } = useWins();
   const { draft, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft, startDailyDraft, startChallengeDraft } = useGame();
   const [simulated, setSimulated] = useState(false);
   const initializedRef = useRef(false);
@@ -103,9 +106,16 @@ function DraftPageInner() {
         return;
       }
     }
+    // Pool unlock check — skip for weekly challenges (always open)
+    if (!challenge && !winsLoading && !isPoolUnlocked(validCategory, wins)) {
+      router.replace("/play/cpu");
+      return;
+    }
+    // Wait for wins to load before starting a non-challenge draft
+    if (!challenge && winsLoading) return;
     initializedRef.current = true;
     startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly);
-  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly]);
+  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, wins, winsLoading]);
 
   useEffect(() => {
     if (draft?.phase === "revealing") {

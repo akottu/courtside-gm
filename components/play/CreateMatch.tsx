@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
+import { useWins } from "@/lib/useWins";
+import { isPoolUnlocked } from "@/lib/poolUnlocks";
 import { groupAction } from "@/lib/groupClient";
 import { matchAction } from "@/lib/matchClient";
 import { LIVE_BID_SECONDS } from "@/lib/pvp";
@@ -209,21 +211,30 @@ function PoolPicker({ category, setCategory }: {
   category: string;
   setCategory: (c: string) => void;
 }) {
+  const { wins } = useWins();
   return (
     <div>
       <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Player pool</p>
       <div className="flex flex-wrap gap-1.5">
-        {MP_POOLS.map((c) => (
-          <button
-            key={c.id}
-            onClick={() => setCategory(c.id)}
-            className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
-              category === c.id ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-neutral-800 text-neutral-500 hover:text-neutral-300"
-            }`}
-          >
-            {c.name}
-          </button>
-        ))}
+        {MP_POOLS.map((c) => {
+          const locked = c.id !== "any" && !isPoolUnlocked(c.id, wins);
+          return (
+            <button
+              key={c.id}
+              onClick={() => !locked && setCategory(c.id)}
+              disabled={locked}
+              className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                locked
+                  ? "cursor-not-allowed border-neutral-800 text-neutral-600 opacity-50"
+                  : category === c.id
+                    ? "border-amber-500 bg-amber-500/10 text-amber-300"
+                    : "border-neutral-800 text-neutral-500 hover:text-neutral-300"
+              }`}
+            >
+              {locked ? `🔒 ${c.name}` : c.name}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

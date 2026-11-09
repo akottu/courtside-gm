@@ -7,10 +7,12 @@ import AchievementsPanel from "@/components/AchievementsPanel";
 import AvatarPicker from "@/components/AvatarPicker";
 import GmLabel from "@/components/GmLabel";
 import NotificationPrefs from "@/components/NotificationPrefs";
+import PoolUnlockProgress from "@/components/PoolUnlockProgress";
 import SavedGameCard from "@/components/SavedGameCard";
 import SiteHeader from "@/components/SiteHeader";
 import GmName from "@/components/play/GmName";
 import { useAuth } from "@/lib/AuthContext";
+import { useWins } from "@/lib/useWins";
 import { fetchUserGames, type GameRecord } from "@/lib/gameRecords";
 import { computeProfileStats } from "@/lib/stats";
 import { supabase } from "@/lib/supabase";
@@ -29,6 +31,7 @@ function StatTile({ label, value, sub }: { label: string; value: string; sub?: s
 
 export default function ProfilePage() {
   const { enabled, loading: authLoading, user, displayName, avatarUrl, signInWithGoogle } = useAuth();
+  const { wins } = useWins();
   const [games, setGames] = useState<GameRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [gmTitle, setGmTitle] = useState<string | null>(null);
@@ -147,6 +150,8 @@ export default function ProfilePage() {
             </div>
 
             <NotificationPrefs />
+
+            <PoolUnlockProgress wins={wins} />
 
             <AchievementsPanel />
 
