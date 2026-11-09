@@ -56,7 +56,6 @@ function PoolCard({
   if (locked) {
     return (
       <div className="flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-900/30 px-3 py-3.5 text-center opacity-50">
-        {info.emoji && <span className="text-xl grayscale">{info.emoji}</span>}
         <span className="text-sm font-bold text-neutral-500">{info.name}</span>
         <span className="mt-1 flex items-center gap-1 text-[10px] text-neutral-600">
           <LockIcon className="h-3 w-3" />
@@ -75,7 +74,6 @@ function PoolCard({
           : "border-neutral-800 bg-neutral-900/60"
       }`}
     >
-      {info.emoji && <span className="text-xl">{info.emoji}</span>}
       <span className="text-sm font-bold text-white group-hover:text-amber-400">{info.name}</span>
       {info.description && featured && (
         <span className="mt-0.5 text-[11px] text-neutral-500">{info.description}</span>
