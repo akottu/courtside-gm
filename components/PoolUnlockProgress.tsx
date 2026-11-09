@@ -61,13 +61,12 @@ export default function PoolUnlockProgress({ wins }: { wins: number }) {
                   return (
                     <span
                       key={poolId}
-                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                         unlocked
                           ? "bg-amber-500/10 text-amber-300"
                           : "bg-neutral-800 text-neutral-600"
                       }`}
                     >
-                      {info.emoji && <span className={unlocked ? "" : "grayscale"}>{info.emoji}</span>}
                       {info.name}
                     </span>
                   );
