@@ -31,6 +31,8 @@ interface GameSaveIndicatorProps {
   recapSettled: boolean;
   /** Set for a weekly challenge run, which also shows the player's standing. */
   challengeWeek?: string | null;
+  /** Set when this game is a tournament entry. */
+  tournamentEntry?: boolean;
   /** Called with the saved game ID once the game is persisted. */
   onSaved?: (gameId: string) => void;
 }
@@ -91,6 +93,20 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
       }).catch(() => {});
       // Fire-and-forget: update daily streak.
       void Promise.resolve(supabase.rpc("update_daily_streak", { p_user_id: userId })).catch(() => {});
+      // Fire-and-forget: enter tournament if this is a tournament game.
+      if (payload.tournamentEntry) {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const accessToken = sessionData?.session?.access_token;
+        if (accessToken) {
+          void fetch("/api/tournament", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${accessToken}` },
+            body: JSON.stringify({ roster: payload.userRoster, teamRating: Number((await import("@/lib/simulation")).teamStrength(payload.userRoster).toFixed(1)) }),
+          }).then(async (res) => {
+            if (res.ok) setMessage("Entered this week's tournament!");
+          }).catch(() => {});
+        }
+      }
       if (payload.challengeWeek) {
         const standings = await fetchChallengeStandings(supabase, payload.challengeWeek);
         if (standings.ok) {

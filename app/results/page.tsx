@@ -36,6 +36,10 @@ export default function ResultsPage() {
   const router = useRouter();
   const { user, displayName, avatarUrl } = useAuth();
   const { draft, series, challengeWeek, dailyDate, beatMyLineupId, draftPool, resetGame } = useGame();
+  // Check if this game was a tournament entry (flag set by DailyTournament link)
+  const [isTournament] = useState(() => {
+    try { const v = sessionStorage.getItem("tournamentEntry"); sessionStorage.removeItem("tournamentEntry"); return v === "true"; } catch { return false; }
+  });
   const [challengeUrl, setChallengeUrl] = useState<string | null>(null);
   const [challengeCreating, setChallengeCreating] = useState(false);
   const [challengeSubmitted, setChallengeSubmitted] = useState(false);
@@ -268,6 +272,7 @@ export default function ResultsPage() {
         recapSource={recap.source}
         recapSettled={recap.settled}
         challengeWeek={challengeWeek}
+        tournamentEntry={isTournament}
         onSaved={setSavedGameId}
       />
 

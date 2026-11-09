@@ -2,7 +2,7 @@ import Link from "next/link";
 import ActivityFeed from "@/components/ActivityFeed";
 import DailyStreak from "@/components/DailyStreak";
 import DailyThemeCard from "@/components/DailyThemeCard";
-// import DailyTournament from "@/components/DailyTournament"; // TODO: wire up entry flow before enabling
+import WeeklyTournament from "@/components/DailyTournament";
 import SiteHeader from "@/components/SiteHeader";
 import WeeklyChallenge from "@/components/WeeklyChallenge";
 import WeeklyMissions from "@/components/WeeklyMissions";
@@ -32,7 +32,7 @@ export default function LandingPage() {
 
         <WeeklyMissions />
 
-        {/* <DailyTournament /> — TODO: wire up draft→tournament entry flow */}
+        <WeeklyTournament />
 
         <WeeklyChallenge />
 

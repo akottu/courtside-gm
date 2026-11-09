@@ -1,22 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 
 interface TournamentEntry {
   user_id: string;
   display_name: string;
   team_rating: number;
+  is_cpu?: boolean;
 }
 
 interface BracketMatch {
   round: number;
   match: number;
-  player1: { user_id: string; name: string } | null;
-  player2: { user_id: string; name: string } | null;
-  winner_id: string | null;
-  series_result: string | null;
+  p1: string;
+  p2: string;
+  winner: string;
+  score: string;
 }
 
 interface Tournament {
@@ -31,10 +31,10 @@ interface Tournament {
   winner_name: string | null;
 }
 
-export default function DailyTournament() {
+export default function WeeklyTournament() {
   const { user } = useAuth();
-  const [today, setToday] = useState<Tournament | null>(null);
-  const [yesterday, setYesterday] = useState<Tournament | null>(null);
+  const [tournament, setTournament] = useState<Tournament | null>(null);
+  const [previous, setPrevious] = useState<Tournament | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -45,12 +45,10 @@ export default function DailyTournament() {
         if (!res.ok) throw new Error();
         const data = await res.json();
         if (!cancelled) {
-          setToday(data.today);
-          setYesterday(data.yesterday);
+          setTournament(data.tournament);
+          setPrevious(data.previous);
         }
-      } catch {
-        // silently fail
-      }
+      } catch { /* silent */ }
       if (!cancelled) setLoading(false);
     })();
     return () => { cancelled = true; };
@@ -58,83 +56,119 @@ export default function DailyTournament() {
 
   if (loading) return null;
 
-  const alreadyEntered = today?.entries?.some((e) => e.user_id === user?.id);
+  const alreadyEntered = tournament?.entries?.some((e) => e.user_id === user?.id);
+  const entryCount = tournament?.entries?.length ?? 0;
+
+  function handleEnter() {
+    if (!tournament) return;
+    // Set flag so results page knows to submit roster to tournament
+    try { sessionStorage.setItem("tournamentEntry", "true"); } catch { /* ok */ }
+    window.location.href = `/draft?category=${tournament.pool_id}`;
+  }
 
   return (
     <div className="w-full space-y-3">
-      {/* Today's Tournament */}
-      {today && (
+      {/* This week's tournament */}
+      {tournament && (
         <div className="rounded-xl border border-purple-500/30 bg-purple-500/5 px-4 py-3">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-purple-400/60">Daily Tournament</p>
-              <p className="mt-1 text-sm font-bold text-white">{today.pool_name}</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-purple-400/60">Weekly Tournament</p>
+              <p className="mt-1 text-sm font-bold text-white">{tournament.pool_name}</p>
             </div>
             <div className="text-right">
               <p className="font-mono text-lg font-extrabold text-purple-400">
-                {today.entries?.length ?? 0}/8
+                {entryCount}/8
               </p>
               <p className="text-[10px] text-neutral-500">
-                {today.status === "resolved" ? "Complete" : today.status === "full" ? "Full" : "Open"}
+                {tournament.status === "resolved" ? "Complete" : "Open"}
               </p>
             </div>
           </div>
 
-          {today.status === "open" && !alreadyEntered && (
-            <Link
-              href={`/draft?category=${today.pool_id}&tournament=true`}
-              className="mt-3 block w-full rounded-lg bg-purple-500 py-2.5 text-center text-sm font-bold text-white transition hover:bg-purple-400"
-            >
-              Enter Tournament
-            </Link>
-          )}
-
-          {alreadyEntered && today.status !== "resolved" && (
-            <p className="mt-2 text-center text-xs font-semibold text-purple-300">
-              You&rsquo;re in! Waiting for more players...
-            </p>
-          )}
-
-          {today.status === "resolved" && today.winner_name && (
-            <div className="mt-2 text-center">
-              <p className="text-xs text-neutral-500">Winner</p>
-              <p className="text-sm font-bold text-amber-400">🏆 {today.winner_name}</p>
+          {/* Entry list */}
+          {entryCount > 0 && (
+            <div className="mt-2 flex flex-wrap gap-1">
+              {tournament.entries.map((e, i) => (
+                <span
+                  key={i}
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                    e.user_id === user?.id
+                      ? "bg-purple-500/20 text-purple-300"
+                      : "bg-neutral-800 text-neutral-400"
+                  }`}
+                >
+                  {e.display_name} · {e.team_rating}
+                </span>
+              ))}
             </div>
           )}
 
-          {/* Entry list */}
-          {(today.entries?.length ?? 0) > 0 && (
-            <div className="mt-2 flex flex-wrap gap-1">
-              {today.entries.map((e) => (
-                <span
-                  key={e.user_id}
-                  className="rounded-full bg-purple-500/10 px-2 py-0.5 text-[10px] font-semibold text-purple-300"
-                >
-                  {e.display_name}
-                </span>
-              ))}
+          {/* Enter button */}
+          {tournament.status === "open" && user && !alreadyEntered && (
+            <button
+              onClick={handleEnter}
+              className="mt-3 w-full rounded-lg bg-purple-500 py-2.5 text-center text-sm font-bold text-white transition hover:bg-purple-400"
+            >
+              Enter Tournament
+            </button>
+          )}
+
+          {tournament.status === "open" && user && alreadyEntered && (
+            <div className="mt-2 text-center">
+              <p className="text-xs font-semibold text-purple-300">You&rsquo;re in! Play again to improve your entry.</p>
+              <button
+                onClick={handleEnter}
+                className="mt-1.5 rounded-lg border border-purple-500/30 px-3 py-1.5 text-xs font-semibold text-purple-300 transition hover:bg-purple-500/10"
+              >
+                Try for a better team
+              </button>
+            </div>
+          )}
+
+          {tournament.status === "open" && !user && (
+            <p className="mt-2 text-center text-[11px] text-neutral-500">Sign in to enter</p>
+          )}
+
+          {/* Resolved bracket */}
+          {tournament.status === "resolved" && tournament.bracket && (
+            <div className="mt-3 space-y-1.5">
+              {tournament.winner_name && (
+                <p className="text-center text-sm font-bold text-amber-400">🏆 {tournament.winner_name}</p>
+              )}
+              <div className="space-y-1">
+                {[3, 2, 1].map((round) => {
+                  const label = round === 3 ? "Final" : round === 2 ? "Semis" : "Quarters";
+                  const matches = tournament.bracket!.filter((m) => m.round === round);
+                  return matches.length > 0 ? (
+                    <div key={round}>
+                      <p className="text-[10px] font-bold uppercase text-neutral-600">{label}</p>
+                      {matches.map((m, i) => (
+                        <p key={i} className="text-[11px] text-neutral-400">
+                          <span className={m.winner === m.p1 ? "text-white font-semibold" : ""}>{m.p1}</span>
+                          {" vs "}
+                          <span className={m.winner === m.p2 ? "text-white font-semibold" : ""}>{m.p2}</span>
+                          <span className="text-neutral-600"> · {m.score}</span>
+                        </p>
+                      ))}
+                    </div>
+                  ) : null;
+                })}
+              </div>
             </div>
           )}
         </div>
       )}
 
-      {/* Yesterday's Results */}
-      {yesterday?.status === "resolved" && yesterday.bracket && (
+      {/* Last week's results */}
+      {previous?.status === "resolved" && previous.winner_name && (
         <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-            Yesterday&rsquo;s Tournament · {yesterday.pool_name}
-          </p>
-          {yesterday.winner_name && (
-            <p className="mt-1 text-sm font-bold text-amber-400">
-              🏆 {yesterday.winner_name}
-            </p>
-          )}
-          <div className="mt-2 space-y-1">
-            {yesterday.bracket.filter((m) => m.round === 3).map((m) => (
-              <p key={`f-${m.match}`} className="text-[11px] text-neutral-400">
-                Final: {m.player1?.name} vs {m.player2?.name} — {m.series_result}
-              </p>
-            ))}
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Last Week&rsquo;s Tournament</p>
+              <p className="mt-0.5 text-xs text-neutral-600">{previous.pool_name}</p>
+            </div>
+            <p className="text-sm font-bold text-amber-400">🏆 {previous.winner_name}</p>
           </div>
         </div>
       )}
