@@ -1,34 +1,53 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Leaderboard from "@/components/Leaderboard";
 import PageHeading from "@/components/play/PageHeading";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { useWins } from "@/lib/useWins";
-import {
-  UNLOCK_TIERS,
-  poolDisplayInfo,
-  getUnlockProgress,
-  type UnlockTier,
-} from "@/lib/poolUnlocks";
+import { supabase } from "@/lib/supabase";
+import { poolDisplayInfo, isPoolUnlocked } from "@/lib/poolUnlocks";
+import { dailyTheme } from "@/lib/dailyThemes";
 
 type Difficulty = "all" | "stars";
 
-/** A few highlighted pools shown as quick picks at the top. */
-const QUICK_PICKS = ["modern-day", "all-stars", "2020s-stars", "lakers-legends"];
-
-/** Pick a "featured" pool that rotates daily. */
-function featuredPool(): string {
-  const rotating = [
-    "champions", "1990s-stars", "bulls-legends", "no-rings",
-    "warriors-legends", "2010s-stars", "guards-only", "heat-legends",
-    "dynasty", "celtics-legends", "big-men", "2000s-stars",
-  ];
-  const day = Math.floor(Date.now() / 86400000);
-  return rotating[day % rotating.length];
-}
+/** Pool categories grouped by TYPE, not unlock tier. */
+const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
+  {
+    label: "Accolades",
+    pools: ["all-stars", "hall-of-fame", "champions", "nba-75", "international", "retired-jerseys"],
+  },
+  {
+    label: "By Era",
+    pools: ["2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars", "1980s-stars", "1970s-stars", "1960s-stars", "pre-merger"],
+  },
+  {
+    label: "Team Legends",
+    pools: [
+      "lakers-legends", "celtics-legends", "bulls-legends",
+      "warriors-legends", "knicks-legends", "heat-legends",
+      "sixers-legends", "rockets-legends", "suns-legends", "mavs-legends",
+    ],
+  },
+  {
+    label: "Position",
+    pools: ["big-men", "guards-only", "wings"],
+  },
+  {
+    label: "Style",
+    pools: ["no-rings", "dynasty", "one-team", "journeymen"],
+  },
+  {
+    label: "Jersey Number",
+    pools: ["jersey-0-1", "jersey-23", "jersey-3", "jersey-33"],
+  },
+  {
+    label: "Ultimate",
+    pools: ["all-decades", "legends"],
+  },
+];
 
 function LockIcon({ className }: { className?: string }) {
   return (
@@ -40,26 +59,24 @@ function LockIcon({ className }: { className?: string }) {
 
 function PoolCard({
   poolId,
-  locked,
-  winsNeeded,
+  wins,
   starsParam,
-  featured,
+  fullWidth,
 }: {
   poolId: string;
-  locked: boolean;
-  winsNeeded: number;
+  wins: number;
   starsParam: string;
-  featured?: boolean;
+  fullWidth?: boolean;
 }) {
   const info = poolDisplayInfo(poolId);
+  const locked = !isPoolUnlocked(poolId, wins);
 
   if (locked) {
     return (
-      <div className="flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-900/30 px-3 py-3.5 text-center opacity-50">
+      <div className={`flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/30 px-3 py-3.5 text-center opacity-50 ${fullWidth ? "col-span-2 sm:col-span-3" : ""}`}>
         <span className="text-sm font-bold text-neutral-500">{info.name}</span>
         <span className="mt-1 flex items-center gap-1 text-[10px] text-neutral-600">
           <LockIcon className="h-3 w-3" />
-          {winsNeeded} win{winsNeeded !== 1 ? "s" : ""} to unlock
         </span>
       </div>
     );
@@ -68,56 +85,13 @@ function PoolCard({
   return (
     <Link
       href={`/draft?category=${poolId}${starsParam}`}
-      className={`group flex flex-col items-center rounded-xl border px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900 ${
-        featured
-          ? "border-amber-500/30 bg-amber-500/5"
-          : "border-neutral-800 bg-neutral-900/60"
-      }`}
+      className={`group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900 ${fullWidth ? "col-span-2 sm:col-span-3" : ""}`}
     >
       <span className="text-sm font-bold text-white group-hover:text-amber-400">{info.name}</span>
-      {info.description && featured && (
+      {fullWidth && info.description && (
         <span className="mt-0.5 text-[11px] text-neutral-500">{info.description}</span>
       )}
     </Link>
-  );
-}
-
-function TierSection({
-  tier,
-  wins,
-  starsParam,
-}: {
-  tier: UnlockTier;
-  wins: number;
-  starsParam: string;
-}) {
-  const unlocked = wins >= tier.wins;
-
-  return (
-    <div className="w-full">
-      <div className="mb-2 flex items-center justify-center gap-2">
-        <h2 className="text-center text-xs font-bold uppercase tracking-widest text-neutral-500">
-          {tier.label}
-        </h2>
-        {!unlocked && (
-          <span className="flex items-center gap-1 rounded-full bg-neutral-800 px-2 py-0.5 text-[10px] font-semibold text-neutral-400">
-            <LockIcon className="h-3 w-3" />
-            {tier.wins} win{tier.wins !== 1 ? "s" : ""}
-          </span>
-        )}
-      </div>
-      <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
-        {tier.pools.map((poolId) => (
-          <PoolCard
-            key={poolId}
-            poolId={poolId}
-            locked={!unlocked}
-            winsNeeded={tier.wins}
-            starsParam={starsParam}
-          />
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -125,30 +99,45 @@ export default function CpuPage() {
   const [difficulty, setDifficulty] = useState<Difficulty>("all");
   const [showAll, setShowAll] = useState(false);
   const [search, setSearch] = useState("");
+  const [lastPlayed, setLastPlayed] = useState<string | null>(null);
   const { user } = useAuth();
-  const { wins, loading: winsLoading } = useWins();
+  const { wins } = useWins();
   const starsParam = difficulty === "stars" ? "&stars=1" : "";
 
-  const progress = getUnlockProgress(wins);
-  const featured = featuredPool();
+  // Get today's daily theme
+  const daily = useMemo(() => {
+    try { return dailyTheme(); } catch { return null; }
+  }, []);
 
-  // Build quick picks: Modern Day always first, then the daily featured, then a couple more
-  const quickPicks = useMemo(() => {
-    const picks = ["modern-day"];
-    if (!picks.includes(featured)) picks.push(featured);
-    for (const id of QUICK_PICKS) {
-      if (!picks.includes(id) && picks.length < 4) picks.push(id);
-    }
-    return picks;
-  }, [featured]);
+  // Fetch user's most recently played pool
+  useEffect(() => {
+    if (!user || !supabase) return;
+    let cancelled = false;
+    void supabase
+      .from("games")
+      .select("category")
+      .eq("user_id", user.id)
+      .order("played_at", { ascending: false })
+      .limit(1)
+      .then(({ data }) => {
+        if (!cancelled && data?.[0]) {
+          const cat = data[0].category as string;
+          // Don't show if it's modern-day (already at top) or today's daily
+          if (cat !== "modern-day" && cat !== daily?.theme.id) {
+            setLastPlayed(cat);
+          }
+        }
+      });
+    return () => { cancelled = true; };
+  }, [user, daily?.theme.id]);
 
-  // Filtered tiers for search
+  // Search filtering
   const searchLower = search.toLowerCase().trim();
-  const filteredTiers = useMemo(() => {
-    if (!searchLower) return UNLOCK_TIERS;
-    return UNLOCK_TIERS.map((tier) => ({
-      ...tier,
-      pools: tier.pools.filter((poolId) => {
+  const filteredCategories = useMemo(() => {
+    if (!searchLower) return POOL_CATEGORIES;
+    return POOL_CATEGORIES.map((cat) => ({
+      ...cat,
+      pools: cat.pools.filter((poolId) => {
         const info = poolDisplayInfo(poolId);
         return (
           info.name.toLowerCase().includes(searchLower) ||
@@ -156,7 +145,7 @@ export default function CpuPage() {
           poolId.includes(searchLower)
         );
       }),
-    })).filter((tier) => tier.pools.length > 0);
+    })).filter((cat) => cat.pools.length > 0);
   }, [searchLower]);
 
   const isSearching = searchLower.length > 0;
@@ -168,13 +157,13 @@ export default function CpuPage() {
         <PageHeading title="vs CPU" subtitle="Pick a player pool and start bidding." />
 
         {/* Difficulty toggle */}
-        <div className="flex w-full items-center justify-between">
+        <div className="flex w-full items-center justify-center">
           <div className="flex items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
             {([["all", "All Players"], ["stars", "Stars Only"]] as [Difficulty, string][]).map(([val, label]) => (
               <button
                 key={val}
                 onClick={() => setDifficulty(val)}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
                   difficulty === val
                     ? "bg-amber-500 text-black"
                     : "text-neutral-400 hover:text-white"
@@ -184,31 +173,41 @@ export default function CpuPage() {
               </button>
             ))}
           </div>
-          {/* Progress badge */}
-          {user && !winsLoading && progress.nextTier && (
-            <span className="text-[11px] text-neutral-500">
-              {progress.winsToNext} win{progress.winsToNext !== 1 ? "s" : ""} to <span className="text-amber-400">{progress.nextTier.label}</span>
-            </span>
-          )}
         </div>
 
         {/* Quick picks — always visible */}
         {!isSearching && (
           <div className="grid w-full grid-cols-2 gap-2">
-            {quickPicks.map((poolId) => (
-              <PoolCard
-                key={poolId}
-                poolId={poolId}
-                locked={false}
-                winsNeeded={0}
-                starsParam={starsParam}
-                featured={poolId === featured}
-              />
-            ))}
+            {/* Modern Day — full width */}
+            <Link
+              href={`/draft?category=modern-day${starsParam}`}
+              className="group col-span-2 flex flex-col items-center rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-4 text-center transition hover:border-amber-500 hover:bg-amber-500/10"
+            >
+              <span className="text-lg font-bold text-amber-400 group-hover:text-amber-300">Modern Day</span>
+              <span className="text-[11px] text-neutral-500">Today&rsquo;s players, rated at their current ability</span>
+            </Link>
+
+            {/* Daily Draft */}
+            {daily && (
+              <Link
+                href={`/draft?daily=${daily.dateLabel}`}
+                className="group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
+              >
+                <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Daily</span>
+                <span className="mt-0.5 text-sm font-bold text-white group-hover:text-amber-400">{daily.theme.name}</span>
+              </Link>
+            )}
+
+            {/* Last played pool */}
+            {lastPlayed ? (
+              <PoolCard poolId={lastPlayed} wins={wins} starsParam={starsParam} />
+            ) : !daily ? null : (
+              <PoolCard poolId="all-stars" wins={wins} starsParam={starsParam} />
+            )}
           </div>
         )}
 
-        {/* Browse all pools — collapsible */}
+        {/* Browse all pools toggle */}
         {!isSearching && (
           <button
             onClick={() => setShowAll(!showAll)}
@@ -219,10 +218,9 @@ export default function CpuPage() {
           </button>
         )}
 
-        {/* Expanded pool browser (or search results) */}
+        {/* Full pool browser */}
         {(showAll || isSearching) && (
           <>
-            {/* Search bar — shown inside expanded section */}
             <div className="relative w-full">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -241,11 +239,20 @@ export default function CpuPage() {
               />
             </div>
 
-            {filteredTiers.map((tier) => (
-              <TierSection key={tier.label} tier={tier} wins={wins} starsParam={starsParam} />
+            {filteredCategories.map((cat) => (
+              <div key={cat.label} className="w-full">
+                <h2 className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">
+                  {cat.label}
+                </h2>
+                <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
+                  {cat.pools.map((poolId) => (
+                    <PoolCard key={poolId} poolId={poolId} wins={wins} starsParam={starsParam} />
+                  ))}
+                </div>
+              </div>
             ))}
 
-            {isSearching && filteredTiers.length === 0 && (
+            {isSearching && filteredCategories.length === 0 && (
               <p className="text-sm text-neutral-500">No pools match &ldquo;{search}&rdquo;</p>
             )}
           </>
