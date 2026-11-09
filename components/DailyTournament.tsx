@@ -60,10 +60,7 @@ export default function WeeklyTournament() {
   const entryCount = tournament?.entries?.length ?? 0;
 
   function handleEnter() {
-    if (!tournament) return;
-    // Set flag so results page knows to submit roster to tournament
-    try { sessionStorage.setItem("tournamentEntry", "true"); } catch { /* ok */ }
-    window.location.href = `/draft?category=${tournament.pool_id}`;
+    window.location.href = "/tournament";
   }
 
   return (
@@ -116,12 +113,12 @@ export default function WeeklyTournament() {
 
           {tournament.status === "open" && user && alreadyEntered && (
             <div className="mt-2 text-center">
-              <p className="text-xs font-semibold text-purple-300">You&rsquo;re in! Play again to improve your entry.</p>
+              <p className="text-xs font-semibold text-purple-300">You&rsquo;re in! Submit again to try for a better roster.</p>
               <button
                 onClick={handleEnter}
                 className="mt-1.5 rounded-lg border border-purple-500/30 px-3 py-1.5 text-xs font-semibold text-purple-300 transition hover:bg-purple-500/10"
               >
-                Try for a better team
+                Resubmit sealed list
               </button>
             </div>
           )}
