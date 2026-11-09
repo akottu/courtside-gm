@@ -68,10 +68,8 @@ export default function TournamentPage() {
 
   const setBid = useCallback((playerId: number, amount: number) => {
     setBids((prev) => {
-      const otherTotal = Object.entries(prev)
-        .filter(([id]) => Number(id) !== playerId)
-        .reduce((s, [, v]) => s + v, 0);
-      const clamped = Math.max(0, Math.min(BUDGET - otherTotal, amount));
+      // Allow overbidding — you won't win every player, so total bids can exceed budget
+      const clamped = Math.max(0, Math.min(BUDGET, amount));
       const next = { ...prev, [playerId]: clamped };
       if (clamped === 0) delete next[playerId];
       return next;
@@ -205,19 +203,22 @@ export default function TournamentPage() {
             {/* Budget bar */}
             <div className="sticky top-0 z-10 w-full rounded-xl border border-neutral-800 bg-neutral-900/95 px-4 py-3 backdrop-blur">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-white">Budget</span>
-                <span className={`font-mono text-lg font-extrabold ${remaining < 0 ? "text-red-400" : remaining === 0 ? "text-neutral-500" : "text-amber-400"}`}>
-                  ${remaining}
+                <div>
+                  <span className="text-sm font-bold text-white">Budget $25</span>
+                  <span className="ml-2 text-xs text-neutral-500">Total bids: ${totalBid}</span>
+                </div>
+                <span className="text-[11px] text-neutral-400">
+                  {totalBid > BUDGET ? `$${totalBid - BUDGET} over — drops if you win too many` : `$${remaining} unallocated`}
                 </span>
               </div>
               <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-neutral-800">
                 <div
-                  className={`h-full rounded-full transition-all ${remaining < 0 ? "bg-red-500" : "bg-amber-500"}`}
-                  style={{ width: `${Math.min(100, (totalBid / BUDGET) * 100)}%` }}
+                  className={`h-full rounded-full transition-all ${totalBid > BUDGET ? "bg-purple-500" : "bg-amber-500"}`}
+                  style={{ width: `${Math.min(100, (Math.min(totalBid, BUDGET) / BUDGET) * 100)}%` }}
                 />
               </div>
               <p className="mt-1 text-[11px] text-neutral-500">
-                Ratings are hidden — use your basketball knowledge. Highest bid wins each player.
+                Overbid encouraged — you won&rsquo;t win every player. If wins exceed $25, later ones drop.
               </p>
             </div>
 
@@ -255,7 +256,7 @@ export default function TournamentPage() {
                         <input
                           type="range"
                           min={0}
-                          max={Math.min(BUDGET, bid + remaining)}
+                          max={BUDGET}
                           value={bid}
                           onChange={(e) => setBid(p.id, parseInt(e.target.value))}
                           className="w-full accent-amber-500"
@@ -281,10 +282,10 @@ export default function TournamentPage() {
             <div className="sticky bottom-4 w-full">
               <button
                 onClick={() => void handleSubmit()}
-                disabled={submitting || totalBid === 0}
+                disabled={submitting}
                 className="w-full rounded-xl bg-purple-500 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-purple-400 disabled:opacity-50"
               >
-                {submitting ? "Submitting..." : `Submit Sealed List ($${totalBid} spent)`}
+                {submitting ? "Submitting..." : `Submit Sealed List${totalBid > 0 ? ` ($${totalBid} in bids)` : ""}`}
               </button>
               {error && <p className="mt-2 text-center text-xs text-red-400">{error}</p>}
             </div>

@@ -93,30 +93,43 @@ function cpuSealedList(players: Player[]): SealedBid[] {
   return bids;
 }
 
-/** Resolve sealed list: user bids vs CPU bids → 5-man roster. */
+/** Resolve sealed list: user bids vs CPU bids → 5-man roster.
+ *  Users can overbid (total > $25). Wins resolve highest-bid-first,
+ *  and once $25 is spent, remaining wins are dropped. */
 function resolveSealedList(players: Player[], userBids: SealedBid[], cpuBids: SealedBid[]): { id: number; name: string; rating: number; position: string }[] {
   const cpuMap = new Map(cpuBids.map((b) => [b.playerId, b.amount]));
-  const won: Player[] = [];
 
-  for (const bid of userBids) {
-    if (bid.amount <= 0) continue;
+  // Determine which players the user outbid the CPU on, sorted by bid desc
+  const wonBids: { player: Player; cost: number }[] = [];
+
+  // Sort user bids highest first — resolve in that order
+  const sortedBids = [...userBids].filter((b) => b.amount > 0).sort((a, b) => b.amount - a.amount);
+
+  for (const bid of sortedBids) {
     const player = players.find((p) => p.id === bid.playerId);
     if (!player) continue;
     const cpuBid = cpuMap.get(bid.playerId) ?? 0;
-    // Higher bid wins; tie = coin flip
     if (bid.amount > cpuBid || (bid.amount === cpuBid && Math.random() < 0.5)) {
-      won.push(player);
+      wonBids.push({ player, cost: bid.amount });
     }
   }
 
-  // Also add players both passed on (amount 0) — user gets them free if CPU also bid 0
-  // Actually, for simplicity: if user bid $0 but CPU also bid $0, coin flip
+  // Also pick up $0 bids where CPU also bid $0 (coin flip)
   for (const player of players) {
     const userBid = userBids.find((b) => b.playerId === player.id)?.amount ?? 0;
     const cpuBid = cpuMap.get(player.id) ?? 0;
-    if (userBid === 0 && cpuBid === 0 && Math.random() < 0.5 && !won.some((w) => w.id === player.id)) {
-      won.push(player);
+    if (userBid === 0 && cpuBid === 0 && Math.random() < 0.5 && !wonBids.some((w) => w.player.id === player.id)) {
+      wonBids.push({ player, cost: 0 });
     }
+  }
+
+  // Apply budget: take wins in order until $25 is spent
+  let spent = 0;
+  const affordableWins: Player[] = [];
+  for (const { player, cost } of wonBids) {
+    if (spent + cost > BUDGET && cost > 0) continue; // Drop — over budget
+    spent += cost;
+    affordableWins.push(player);
   }
 
   // Pick best 5 by rating, respecting position slots
@@ -124,11 +137,9 @@ function resolveSealedList(players: Player[], userBids: SealedBid[], cpuBids: Se
   const filled = new Set<string>();
   const positions = ["PG", "SG", "SF", "PF", "C"];
 
-  // Sort won players by rating
-  won.sort((a, b) => b.rating - a.rating);
+  affordableWins.sort((a, b) => b.rating - a.rating);
 
-  // First pass: assign to natural positions
-  for (const p of won) {
+  for (const p of affordableWins) {
     if (roster.length >= ROSTER_SIZE) break;
     const pos = p.positions.find((pos) => !filled.has(pos));
     if (pos) {
@@ -137,8 +148,7 @@ function resolveSealedList(players: Player[], userBids: SealedBid[], cpuBids: Se
     }
   }
 
-  // Second pass: fill remaining slots with any won player
-  for (const p of won) {
+  for (const p of affordableWins) {
     if (roster.length >= ROSTER_SIZE) break;
     if (roster.some((r) => r.id === p.id)) continue;
     const openPos = positions.find((pos) => !filled.has(pos));
@@ -249,10 +259,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Bids required" }, { status: 400 });
   }
 
-  // Validate total budget
-  const totalBid = body.bids.reduce((s, b) => s + (b.amount ?? 0), 0);
-  if (totalBid > BUDGET) {
-    return NextResponse.json({ error: `Total bids ($${totalBid}) exceed budget ($${BUDGET})` }, { status: 400 });
+  // Validate individual bids (each must be 0-25)
+  for (const b of body.bids) {
+    if (b.amount < 0 || b.amount > BUDGET) {
+      return NextResponse.json({ error: `Each bid must be $0-$${BUDGET}` }, { status: 400 });
+    }
   }
 
   const week = currentWeek();
