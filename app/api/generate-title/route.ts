@@ -125,7 +125,8 @@ export async function POST(request: Request) {
 
   const currentTitle = (profile?.gm_title as string) ?? null;
 
-  const shouldRegen = games === 1 || (games % REGEN_EVERY === 0);
+  // Always generate if the user has no title yet; otherwise only on game 1 and every 5th game
+  const shouldRegen = !currentTitle || games === 1 || (games % REGEN_EVERY === 0);
   if (currentTitle && !shouldRegen) {
     return NextResponse.json({ title: currentTitle });
   }
