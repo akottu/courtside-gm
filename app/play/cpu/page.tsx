@@ -13,7 +13,7 @@ import { dailyTheme } from "@/lib/dailyThemes";
 
 type Difficulty = "all" | "stars";
 
-/** Pool categories grouped by TYPE, not unlock tier. */
+/** Pool categories grouped by TYPE, not unlock tier. Each has a multiple of 6 pools for clean grids. */
 const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
   {
     label: "Accolades",
@@ -21,27 +21,24 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
   },
   {
     label: "By Era",
-    pools: ["2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars", "1980s-stars", "1970s-stars", "1960s-stars", "pre-merger"],
+    pools: ["2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars", "1980s-stars", "1970s-stars"],
   },
   {
     label: "Team Legends",
     pools: [
       "lakers-legends", "celtics-legends", "bulls-legends",
       "warriors-legends", "knicks-legends", "heat-legends",
-      "sixers-legends", "rockets-legends", "suns-legends", "mavs-legends",
+      "sixers-legends", "rockets-legends", "suns-legends",
+      "mavs-legends", "spurs-legends", "bucks-legends",
     ],
   },
   {
-    label: "Position",
-    pools: ["big-men", "guards-only", "wings"],
+    label: "Position & Style",
+    pools: ["big-men", "guards-only", "wings", "no-rings", "dynasty", "one-team"],
   },
   {
-    label: "Style",
-    pools: ["no-rings", "dynasty", "one-team", "journeymen"],
-  },
-  {
-    label: "Jersey Number",
-    pools: ["jersey-0-1", "jersey-23", "jersey-3", "jersey-33"],
+    label: "Jersey & More",
+    pools: ["jersey-0-1", "jersey-23", "jersey-3", "jersey-33", "jersey-24", "journeymen"],
   },
   {
     label: "Ultimate",

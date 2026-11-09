@@ -1,0 +1,1265 @@
+[
+  {
+    "entryId": "kareem-abdul-jabbar-bucks-bucks-legends",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "6x MVP",
+      "6x Champion",
+      "Former All-Time Scoring Leader"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-bucks-legends",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Greece",
+    "rings": 1,
+    "draftYear": 2013
+  },
+  {
+    "entryId": "oscar-robertson-bucks-bucks-legends",
+    "playerId": 14,
+    "name": "Oscar Robertson",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Royals"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Triple-Double Season"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "ray-allen-bucks-bucks-legends",
+    "playerId": 35,
+    "name": "Ray Allen",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "SuperSonics",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Time 3PT Leader"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1996
+  },
+  {
+    "entryId": "damian-lillard-bucks-bucks-legends",
+    "playerId": 49,
+    "name": "Damian Lillard",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Trail Blazers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "7x All-Star",
+      "Logo Lillard"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012
+  },
+  {
+    "entryId": "jrue-holiday-bucks-bucks-legends",
+    "playerId": 65,
+    "name": "Jrue Holiday",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "76ers",
+      "Pelicans",
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "bob-lanier-bucks-bucks-legends",
+    "playerId": 92,
+    "name": "Bob Lanier",
+    "number": 16,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "sidney-moncrief-bucks-bucks-legends",
+    "playerId": 100,
+    "name": "Sidney Moncrief",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "khris-middleton-bucks-bucks-legends",
+    "playerId": 110,
+    "name": "Khris Middleton",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "pj-tucker-bucks-bucks-legends",
+    "playerId": 115,
+    "name": "P.J. Tucker",
+    "number": 17,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Suns",
+      "Rockets",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion",
+      "Corner 3 Specialist"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "monta-ellis-bucks-bucks-legends",
+    "playerId": 122,
+    "name": "Monta Ellis",
+    "number": 8,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Warriors",
+      "Mavericks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Prolific Scorer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "dale-ellis-bucks-bucks-legends",
+    "playerId": 139,
+    "name": "Dale Ellis",
+    "number": 3,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "SuperSonics"
+    ],
+    "rating": 76,
+    "accolades": [
+      "All-Star",
+      "Sharpshooter"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "brook-lopez-bucks-bucks-legends",
+    "playerId": 152,
+    "name": "Brook Lopez",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Nets"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "sam-cassell-bucks-bucks-legends",
+    "playerId": 196,
+    "name": "Sam Cassell",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Rockets",
+      "Timberwolves",
+      "Clippers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "joe-alexander-bucks-bucks-legends",
+    "playerId": 221,
+    "name": "Joe Alexander",
+    "number": 11,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#8 Pick, 2008"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "ekpe-udoh-bucks-bucks-legends",
+    "playerId": 223,
+    "name": "Ekpe Udoh",
+    "number": 20,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Warriors",
+      "Clippers"
+    ],
+    "rating": 63,
+    "accolades": [
+      "#6 Pick, 2010"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "dragan-bender-bucks-bucks-legends",
+    "playerId": 226,
+    "name": "Dragan Bender",
+    "number": 35,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Suns"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#4 Pick, 2016"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jack-sikma-bucks-bucks-legends",
+    "playerId": 318,
+    "name": "Jack Sikma",
+    "number": 43,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "SuperSonics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "7x All-Star",
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "bob-dandridge-bucks-bucks-legends",
+    "playerId": 323,
+    "name": "Bob Dandridge",
+    "number": 10,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Bullets"
+    ],
+    "rating": 83,
+    "accolades": [
+      "4x All-Star",
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jeff-teague-bucks-bucks-legends",
+    "playerId": 339,
+    "name": "Jeff Teague",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Hawks",
+      "Pacers",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 78,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "eric-bledsoe-bucks-bucks-legends",
+    "playerId": 340,
+    "name": "Eric Bledsoe",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Clippers",
+      "Suns",
+      "Pelicans"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "vin-baker-bucks-bucks-legends",
+    "playerId": 362,
+    "name": "Vin Baker",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "SuperSonics",
+      "Celtics"
+    ],
+    "rating": 80,
+    "accolades": [
+      "4x All-Star",
+      "All-NBA Third Team"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "terrell-brandon-bucks-bucks-legends",
+    "playerId": 370,
+    "name": "Terrell Brandon",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Cavaliers",
+      "Timberwolves"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x All-Star",
+      "Elite ball-handler"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "caron-butler-bucks-bucks-legends",
+    "playerId": 377,
+    "name": "Caron Butler",
+    "number": 3,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat",
+      "Lakers",
+      "Wizards",
+      "Mavericks",
+      "Clippers",
+      "Thunder",
+      "Pistons",
+      "Kings"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x All-Star",
+      "Champion",
+      "Tough Guy Award"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "corey-maggette-bucks-bucks-legends",
+    "playerId": 381,
+    "name": "Corey Maggette",
+    "number": 50,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Magic",
+      "Clippers",
+      "Warriors",
+      "Pistons",
+      "Hornets"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Bad Porn",
+      "20+ PPG scorer",
+      "Free throw machine"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "michael-redd-bucks-bucks-legends",
+    "playerId": 383,
+    "name": "Michael Redd",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-Star",
+      "All-NBA",
+      "Olympic Gold 2008",
+      "57-point game"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "michael-beasley-bucks-bucks-legends",
+    "playerId": 400,
+    "name": "Michael Beasley",
+    "number": 30,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat",
+      "Timberwolves",
+      "Suns",
+      "Rockets",
+      "Knicks",
+      "Lakers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "#2 Pick 2008",
+      "50-point G League game",
+      "Pure talent"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "pj-tucker-bucks-bucks-legends",
+    "playerId": 405,
+    "name": "PJ Tucker",
+    "number": 17,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Raptors",
+      "Suns",
+      "Rockets",
+      "76ers",
+      "Clippers"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion",
+      "Corner specialist",
+      "Sneaker king"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "bobby-portis-bucks-bucks-legends",
+    "playerId": 410,
+    "name": "Bobby Portis",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Bulls",
+      "Wizards",
+      "Knicks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Champion",
+      "Crazy Eyes",
+      "Fan favorite"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "pat-beverley-bucks-bucks-legends",
+    "playerId": 411,
+    "name": "Pat Beverley",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Rockets",
+      "Clippers",
+      "Timberwolves",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Pest",
+      "Next 5 years are mine",
+      "All-Defensive"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "terry-cummings-bucks-bucks-legends",
+    "playerId": 426,
+    "name": "Terry Cummings",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Clippers",
+      "Spurs",
+      "SuperSonics",
+      "76ers",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "ROY 1983",
+      "20/10 player"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "danny-manning-bucks-bucks-legends",
+    "playerId": 431,
+    "name": "Danny Manning",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Clippers",
+      "Hawks",
+      "Suns",
+      "Jazz",
+      "Mavericks",
+      "Pistons"
+    ],
+    "rating": 79,
+    "accolades": [
+      "#1 Pick 1988",
+      "All-Star",
+      "NCAA champion"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "goran-dragic-bucks-bucks-legends",
+    "playerId": 440,
+    "name": "Goran Dragic",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Suns",
+      "Rockets",
+      "Heat",
+      "Raptors",
+      "Nets",
+      "Bulls"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "MIP",
+      "The Dragon"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "gary-trent-jr-bucks-bucks-legends",
+    "playerId": 445,
+    "name": "Gary Trent Jr.",
+    "number": 33,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Trail Blazers",
+      "Raptors"
+    ],
+    "rating": 76,
+    "accolades": [
+      "20+ PPG scorer",
+      "Defensive pest",
+      "GTJ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "joe-ingles-bucks-bucks-legends",
+    "playerId": 455,
+    "name": "Joe Ingles",
+    "number": 7,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Jazz",
+      "Magic",
+      "Timberwolves"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Slow Mo Jingles",
+      "Trash talker",
+      "Aussie sniper"
+    ],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "ish-smith-bucks-bucks-legends",
+    "playerId": 460,
+    "name": "Ish Smith",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Rockets",
+      "Grizzlies",
+      "Warriors",
+      "Magic",
+      "Suns",
+      "Thunder",
+      "76ers",
+      "Wizards",
+      "Hornets",
+      "Pistons",
+      "Nuggets"
+    ],
+    "rating": 68,
+    "accolades": [
+      "12 NBA teams",
+      "Ultimate journeyman",
+      "Fast"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "anthony-mason-bucks-bucks-legends",
+    "playerId": 466,
+    "name": "Anthony Mason",
+    "number": 14,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Nets",
+      "Nuggets",
+      "Knicks",
+      "Hornets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-Star",
+      "Sixth Man of the Year",
+      "Tough Knick"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "lindsey-hunter-bucks-bucks-legends",
+    "playerId": 477,
+    "name": "Lindsey Hunter",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons",
+      "Raptors",
+      "Lakers",
+      "Bulls"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Champion",
+      "Defensive pest",
+      "Long career"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "kurt-thomas-bucks-bucks-legends",
+    "playerId": 478,
+    "name": "Kurt Thomas",
+    "number": 40,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat",
+      "Mavericks",
+      "Knicks",
+      "Suns",
+      "SuperSonics",
+      "Bulls",
+      "Trail Blazers"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Physical big man",
+      "Tough competitor"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kenyon-martin-bucks-bucks-legends",
+    "playerId": 484,
+    "name": "Kenyon Martin",
+    "number": 6,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Nets",
+      "Nuggets",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "#1 Pick 2000",
+      "K-Mart",
+      "Alley-oop finisher"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "keith-van-horn-bucks-bucks-legends",
+    "playerId": 485,
+    "name": "Keith Van Horn",
+    "number": 44,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Nets",
+      "76ers",
+      "Mavericks"
+    ],
+    "rating": 78,
+    "accolades": [
+      "20+ PPG scorer",
+      "All-Rookie",
+      "Vanilla Thunder"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kevin-willis-bucks-bucks-legends",
+    "playerId": 486,
+    "name": "Kevin Willis",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Hawks",
+      "Heat",
+      "Warriors",
+      "Rockets",
+      "Raptors",
+      "Nuggets",
+      "Spurs",
+      "Mavericks"
+    ],
+    "rating": 77,
+    "accolades": [
+      "All-Star",
+      "Champion",
+      "23-year career"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "tyrone-hill-bucks-bucks-legends",
+    "playerId": 487,
+    "name": "Tyrone Hill",
+    "number": 11,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Warriors",
+      "Cavaliers",
+      "76ers",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [
+      "All-Star",
+      "Blue-collar big"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kendall-gill-bucks-bucks-legends",
+    "playerId": 491,
+    "name": "Kendall Gill",
+    "number": 13,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Hornets",
+      "SuperSonics",
+      "Nets",
+      "Heat",
+      "Timberwolves",
+      "Bulls"
+    ],
+    "rating": 76,
+    "accolades": [
+      "All-Star",
+      "Slam Dunk contestant",
+      "Athletic guard"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "bobby-jackson-bucks-bucks-legends",
+    "playerId": 494,
+    "name": "Bobby Jackson",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Timberwolves",
+      "Kings",
+      "Rockets"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Sixth Man of the Year",
+      "Kings fan favorite"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "chris-gatling-bucks-bucks-legends",
+    "playerId": 497,
+    "name": "Chris Gatling",
+    "number": 35,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Warriors",
+      "Heat",
+      "Mavericks",
+      "Nets",
+      "Nuggets",
+      "Cavaliers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "MIP",
+      "Lefty big man"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jerry-stackhouse-bucks-bucks-legends",
+    "playerId": 500,
+    "name": "Jerry Stackhouse",
+    "number": 42,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "76ers",
+      "Pistons",
+      "Wizards",
+      "Mavericks",
+      "Hawks",
+      "Heat",
+      "Nets",
+      "Nets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "2x All-Star",
+      "29 PPG season",
+      "Stack"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "robin-lopez-bucks-bucks-legends",
+    "playerId": 508,
+    "name": "Robin Lopez",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Suns",
+      "Hornets",
+      "Trail Blazers",
+      "Knicks",
+      "Bulls",
+      "Wizards",
+      "Magic",
+      "Cavaliers"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion",
+      "Mascot fighter",
+      "Twin bro"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  }
+]

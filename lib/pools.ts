@@ -32,6 +32,8 @@ import sixersLegends from "@/data/pools/sixers-legends.json";
 import rocketsLegends from "@/data/pools/rockets-legends.json";
 import sunsLegends from "@/data/pools/suns-legends.json";
 import mavsLegends from "@/data/pools/mavs-legends.json";
+import spursLegends from "@/data/pools/spurs-legends.json";
+import bucksLegends from "@/data/pools/bucks-legends.json";
 
 // Accolade-based
 import noRings from "@/data/pools/no-rings.json";
@@ -51,6 +53,7 @@ import jersey01 from "@/data/pools/jersey-0-1.json";
 import jersey23 from "@/data/pools/jersey-23.json";
 import jersey3 from "@/data/pools/jersey-3.json";
 import jersey33 from "@/data/pools/jersey-33.json";
+import jersey24 from "@/data/pools/jersey-24.json";
 
 // Decade
 import preMerger from "@/data/pools/pre-merger.json";
@@ -83,6 +86,8 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "rockets-legends": rocketsLegends as PoolEntry[],
   "suns-legends": sunsLegends as PoolEntry[],
   "mavs-legends": mavsLegends as PoolEntry[],
+  "spurs-legends": spursLegends as PoolEntry[],
+  "bucks-legends": bucksLegends as PoolEntry[],
   // Accolade
   "no-rings": noRings as PoolEntry[],
   "dynasty": dynasty as PoolEntry[],
@@ -98,6 +103,7 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "jersey-23": jersey23 as PoolEntry[],
   "jersey-3": jersey3 as PoolEntry[],
   "jersey-33": jersey33 as PoolEntry[],
+  "jersey-24": jersey24 as PoolEntry[],
   // Decade
   "pre-merger": preMerger as PoolEntry[],
   "1960s-stars": stars1960s as PoolEntry[],

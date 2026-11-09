@@ -1,0 +1,935 @@
+[
+  {
+    "entryId": "tim-duncan-spurs-spurs-legends",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 95,
+    "accolades": [
+      "5x Champion",
+      "2x MVP",
+      "The Big Fundamental"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 5,
+    "draftYear": 1997
+  },
+  {
+    "entryId": "david-robinson-spurs-spurs-legends",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "george-gervin-spurs-spurs-legends",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x Scoring Champ",
+      "Iceman"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kawhi-leonard-spurs-spurs-legends",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2011
+  },
+  {
+    "entryId": "manu-ginobili-spurs-spurs-legends",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 83,
+    "accolades": [
+      "4x Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "Argentina",
+    "rings": 4,
+    "draftYear": null
+  },
+  {
+    "entryId": "tony-parker-spurs-spurs-legends",
+    "playerId": 52,
+    "name": "Tony Parker",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 82,
+    "accolades": [
+      "4x Champion",
+      "Finals MVP"
+    ],
+    "country": "France",
+    "rings": 4,
+    "draftYear": null
+  },
+  {
+    "entryId": "artis-gilmore-spurs-spurs-legends",
+    "playerId": 96,
+    "name": "Artis Gilmore",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Bulls"
+    ],
+    "rating": 82,
+    "accolades": [
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "demar-derozan-spurs-spurs-legends",
+    "playerId": 107,
+    "name": "DeMar DeRozan",
+    "number": 10,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors",
+      "Bulls",
+      "Kings"
+    ],
+    "rating": 84,
+    "accolades": [
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "bruce-bowen-spurs-spurs-legends",
+    "playerId": 111,
+    "name": "Bruce Bowen",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 74,
+    "accolades": [
+      "3x Champion",
+      "8x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "robert-horry-spurs-spurs-legends",
+    "playerId": 112,
+    "name": "Robert Horry",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Rockets",
+      "Lakers"
+    ],
+    "rating": 75,
+    "accolades": [
+      "7x Champion",
+      "Big Shot Bob"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "danny-green-spurs-spurs-legends",
+    "playerId": 113,
+    "name": "Danny Green",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x Champion",
+      "3-and-D Wing"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "david-west-spurs-spurs-legends",
+    "playerId": 121,
+    "name": "David West",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hornets",
+      "Pacers",
+      "Warriors"
+    ],
+    "rating": 76,
+    "accolades": [
+      "2x All-Star",
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "victor-wembanyama-spurs-spurs-legends",
+    "playerId": 162,
+    "name": "Victor Wembanyama",
+    "number": 1,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Rookie of the Year",
+      "Unicorn Talent"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": 2023
+  },
+  {
+    "entryId": "deaaron-fox-spurs-spurs-legends",
+    "playerId": 176,
+    "name": "De'Aaron Fox",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star",
+      "Elite Speed"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "dennis-rodman-spurs-spurs-legends",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 91,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Bulls",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [
+      "5x Champion",
+      "2x Defensive POY",
+      "7x Rebounding Champ"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null
+  },
+  {
+    "entryId": "pau-gasol-spurs-spurs-legends",
+    "playerId": 185,
+    "name": "Pau Gasol",
+    "number": 16,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Lakers",
+      "Grizzlies",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "6x All-Star"
+    ],
+    "country": "Spain",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "leon-smith-spurs-spurs-legends",
+    "playerId": 244,
+    "name": "Leon Smith",
+    "number": 22,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Mavericks"
+    ],
+    "rating": 46,
+    "accolades": [
+      "1st Round Pick, 1999"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "derrick-white-spurs-spurs-legends",
+    "playerId": 283,
+    "name": "Derrick White",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "dejounte-murray-spurs-spurs-legends",
+    "playerId": 286,
+    "name": "Dejounte Murray",
+    "number": 5,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hawks",
+      "Pelicans"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "tre-jones-spurs-spurs-legends",
+    "playerId": 316,
+    "name": "Tre Jones",
+    "number": 33,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "lamarcus-aldridge-spurs-spurs-legends",
+    "playerId": 333,
+    "name": "LaMarcus Aldridge",
+    "number": 12,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Trail Blazers",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "7x All-Star",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "rudy-gay-spurs-spurs-legends",
+    "playerId": 338,
+    "name": "Rudy Gay",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Grizzlies",
+      "Raptors",
+      "Kings"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "antonio-mcdyess-spurs-spurs-legends",
+    "playerId": 373,
+    "name": "Antonio McDyess",
+    "number": 24,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Nuggets",
+      "Suns",
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x All-Star",
+      "Athletic big man"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "boris-diaw-spurs-spurs-legends",
+    "playerId": 406,
+    "name": "Boris Diaw",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hawks",
+      "Suns",
+      "Bobcats",
+      "Jazz"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion",
+      "MIP",
+      "Espresso connoisseur",
+      "Point-center"
+    ],
+    "country": "France",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "matt-bonner-spurs-spurs-legends",
+    "playerId": 407,
+    "name": "Matt Bonner",
+    "number": 15,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors"
+    ],
+    "rating": 65,
+    "accolades": [
+      "2x Champion",
+      "Red Mamba",
+      "Sandwich Hunter"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "boban-marjanovic-spurs-spurs-legends",
+    "playerId": 408,
+    "name": "Boban Marjanovic",
+    "number": 51,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Pistons",
+      "Clippers",
+      "76ers",
+      "Mavericks",
+      "Rockets"
+    ],
+    "rating": 68,
+    "accolades": [
+      "7'4\" gentle giant",
+      "Fan favorite",
+      "John Wick actor"
+    ],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "keldon-johnson-spurs-spurs-legends",
+    "playerId": 420,
+    "name": "Keldon Johnson",
+    "number": 3,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Big Body",
+      "Energy guy"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "terry-cummings-spurs-spurs-legends",
+    "playerId": 426,
+    "name": "Terry Cummings",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Clippers",
+      "Bucks",
+      "SuperSonics",
+      "76ers",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "ROY 1983",
+      "20/10 player"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "rod-strickland-spurs-spurs-legends",
+    "playerId": 429,
+    "name": "Rod Strickland",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Knicks",
+      "Trail Blazers",
+      "Wizards",
+      "Heat",
+      "Timberwolves",
+      "Magic",
+      "Raptors",
+      "Rockets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-NBA Third Team",
+      "Crafty PG",
+      "Assist leader"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kyle-anderson-spurs-spurs-legends",
+    "playerId": 448,
+    "name": "Kyle Anderson",
+    "number": 1,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Grizzlies",
+      "Timberwolves",
+      "Warriors"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Slow-Mo",
+      "IQ player",
+      "Defensive versatility"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "davis-bertans-spurs-spurs-legends",
+    "playerId": 454,
+    "name": "Davis Bertans",
+    "number": 42,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Wizards",
+      "Mavericks",
+      "Thunder",
+      "Hornets"
+    ],
+    "rating": 70,
+    "accolades": [
+      "3-point specialist",
+      "Latvian Laser"
+    ],
+    "country": "Latvia",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "thaddeus-young-spurs-spurs-legends",
+    "playerId": 458,
+    "name": "Thaddeus Young",
+    "number": 21,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "76ers",
+      "Nets",
+      "Timberwolves",
+      "Pacers",
+      "Bulls",
+      "Raptors",
+      "Suns"
+    ],
+    "rating": 76,
+    "accolades": [
+      "20-year career",
+      "Ironman",
+      "Swiss army knife"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "vinnie-johnson-spurs-spurs-legends",
+    "playerId": 472,
+    "name": "Vinnie Johnson",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "SuperSonics",
+      "Pistons"
+    ],
+    "rating": 77,
+    "accolades": [
+      "2x Champion",
+      "The Microwave",
+      "Game 5 buzzer beater"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "kevin-willis-spurs-spurs-legends",
+    "playerId": 486,
+    "name": "Kevin Willis",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hawks",
+      "Heat",
+      "Warriors",
+      "Rockets",
+      "Raptors",
+      "Nuggets",
+      "Bucks",
+      "Mavericks"
+    ],
+    "rating": 77,
+    "accolades": [
+      "All-Star",
+      "Champion",
+      "23-year career"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "brent-barry-spurs-spurs-legends",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Clippers",
+      "Heat",
+      "Bulls",
+      "SuperSonics",
+      "Rockets"
+    ],
+    "rating": 76,
+    "accolades": [
+      "2x Champion",
+      "Dunk Champion (in sneakers)",
+      "Bones"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "derek-anderson-spurs-spurs-legends",
+    "playerId": 493,
+    "name": "Derek Anderson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Cavaliers",
+      "Clippers",
+      "Trail Blazers",
+      "Rockets",
+      "Heat",
+      "Hornets"
+    ],
+    "rating": 76,
+    "accolades": [
+      "All-Star",
+      "Champion",
+      "Kentucky star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "michael-finley-spurs-spurs-legends",
+    "playerId": 502,
+    "name": "Michael Finley",
+    "number": 4,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Suns",
+      "Mavericks",
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [
+      "3x All-Star",
+      "Champion",
+      "Smooth scorer"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  }
+]

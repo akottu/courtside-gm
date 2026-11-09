@@ -42,7 +42,7 @@ export const UNLOCK_TIERS: UnlockTier[] = [
     pools: [
       "lakers-legends", "celtics-legends", "bulls-legends", "warriors-legends",
       "knicks-legends", "heat-legends", "sixers-legends", "rockets-legends",
-      "suns-legends", "mavs-legends",
+      "suns-legends", "mavs-legends", "spurs-legends", "bucks-legends",
     ],
   },
   {
@@ -52,7 +52,7 @@ export const UNLOCK_TIERS: UnlockTier[] = [
       "champions", "nba-75", "international", "retired-jerseys",
       "no-rings", "dynasty", "big-men", "guards-only", "wings",
       "one-team", "journeymen",
-      "jersey-0-1", "jersey-23", "jersey-3", "jersey-33",
+      "jersey-0-1", "jersey-23", "jersey-3", "jersey-33", "jersey-24",
     ],
   },
   {

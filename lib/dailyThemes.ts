@@ -26,6 +26,8 @@ export const THEMES: DailyTheme[] = [
   { id: "rockets-legends", name: "Rockets Legends", emoji: "🚀", description: "Houston, we have legends." },
   { id: "suns-legends", name: "Suns Legends", emoji: "☀️", description: "The Valley's finest — still chasing that ring." },
   { id: "mavs-legends", name: "Mavericks Legends", emoji: "🐴", description: "Dallas's best, from Dirk to Luka." },
+  { id: "spurs-legends", name: "Spurs Legends", emoji: "⚙️", description: "Fundamental basketball — Duncan, Robinson, and the dynasty." },
+  { id: "bucks-legends", name: "Bucks Legends", emoji: "🦌", description: "From Kareem to Giannis — Milwaukee's finest." },
 
   // Accolade-based
   { id: "no-rings", name: "No Rings Club", emoji: "💍", description: "All-time greats who never won it all. Can you build a team that would?" },
@@ -49,6 +51,7 @@ export const THEMES: DailyTheme[] = [
   { id: "jersey-23", name: "The #23s", emoji: "🐐", description: "The most iconic number in basketball. Who wore it best?" },
   { id: "jersey-3", name: "The #3s", emoji: "3️⃣", description: "Wade, AI, CP3 — the best to wear number 3." },
   { id: "jersey-33", name: "The #33s", emoji: "🏀", description: "Bird, Kareem, Pippen, Ewing — a legendary number." },
+  { id: "jersey-24", name: "The #24s", emoji: "🎽", description: "Kobe's number — who else wore it best?" },
 
   // Era / Decade pools
   { id: "pre-merger", name: "Pre-Merger Legends", emoji: "📺", description: "The pioneers — players from before the ABA-NBA merger." },

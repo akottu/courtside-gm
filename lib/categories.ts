@@ -63,6 +63,8 @@ const TEAM_THEME_MAP: Record<string, string> = {
   "rockets-legends": "Rockets",
   "suns-legends": "Suns",
   "mavs-legends": "Mavericks",
+  "spurs-legends": "Spurs",
+  "bucks-legends": "Bucks",
 };
 
 /**
