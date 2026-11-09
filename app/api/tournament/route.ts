@@ -192,7 +192,7 @@ export async function GET() {
   const week = currentWeek();
   const pool = weekPool(week);
 
-  // Ensure tournament exists
+  // Ensure tournament exists — seed with 6 CPUs so it looks active
   let { data: tournament } = await supabase
     .from("daily_tournaments")
     .select("*")
@@ -200,9 +200,14 @@ export async function GET() {
     .single();
 
   if (!tournament) {
+    const seedPool = getPool(pool.id);
+    const cpuEntries: TournamentEntry[] = [];
+    for (let i = 0; i < 6; i++) {
+      cpuEntries.push(cpuEntry(seedPool, i));
+    }
     const { data: created } = await supabase
       .from("daily_tournaments")
-      .insert({ date: week, pool_id: pool.id, pool_name: pool.name })
+      .insert({ date: week, pool_id: pool.id, pool_name: pool.name, entries: cpuEntries })
       .select()
       .single();
     tournament = created;
@@ -322,10 +327,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true, roster, teamRating, message: "Kept your better team", entries: entries.length });
     }
   } else {
+    // If there are CPU entries and we're at capacity, bump the weakest CPU
+    const cpuEntries = entries.filter((e) => e.is_cpu);
+    if (entries.length >= MAX_ENTRIES && cpuEntries.length > 0) {
+      // Remove weakest CPU
+      const weakest = cpuEntries.reduce((w, e) => (e.team_rating < w.team_rating ? e : w));
+      const weakIdx = entries.findIndex((e) => e.user_id === weakest.user_id);
+      if (weakIdx >= 0) entries.splice(weakIdx, 1);
+    }
     entries.push(entry);
   }
 
-  const newStatus = entries.length >= MAX_ENTRIES ? "full" : "open";
+  // Resolve when all 8 slots are human (no CPUs left)
+  const cpuRemaining = entries.filter((e) => e.is_cpu).length;
+  const newStatus = cpuRemaining === 0 && entries.length >= MAX_ENTRIES ? "full" : "open";
 
   await supabase
     .from("daily_tournaments")
