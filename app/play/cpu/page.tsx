@@ -16,6 +16,20 @@ import {
 
 type Difficulty = "all" | "stars";
 
+/** A few highlighted pools shown as quick picks at the top. */
+const QUICK_PICKS = ["modern-day", "all-stars", "2020s-stars", "lakers-legends"];
+
+/** Pick a "featured" pool that rotates daily. */
+function featuredPool(): string {
+  const rotating = [
+    "champions", "1990s-stars", "bulls-legends", "no-rings",
+    "warriors-legends", "2010s-stars", "guards-only", "heat-legends",
+    "dynasty", "celtics-legends", "big-men", "2000s-stars",
+  ];
+  const day = Math.floor(Date.now() / 86400000);
+  return rotating[day % rotating.length];
+}
+
 function LockIcon({ className }: { className?: string }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className={className ?? "h-4 w-4"}>
@@ -29,11 +43,13 @@ function PoolCard({
   locked,
   winsNeeded,
   starsParam,
+  featured,
 }: {
   poolId: string;
   locked: boolean;
   winsNeeded: number;
   starsParam: string;
+  featured?: boolean;
 }) {
   const info = poolDisplayInfo(poolId);
 
@@ -53,10 +69,17 @@ function PoolCard({
   return (
     <Link
       href={`/draft?category=${poolId}${starsParam}`}
-      className="group flex flex-col items-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
+      className={`group flex flex-col items-center rounded-xl border px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900 ${
+        featured
+          ? "border-amber-500/30 bg-amber-500/5"
+          : "border-neutral-800 bg-neutral-900/60"
+      }`}
     >
       {info.emoji && <span className="text-xl">{info.emoji}</span>}
       <span className="text-sm font-bold text-white group-hover:text-amber-400">{info.name}</span>
+      {info.description && featured && (
+        <span className="mt-0.5 text-[11px] text-neutral-500">{info.description}</span>
+      )}
     </Link>
   );
 }
@@ -74,7 +97,7 @@ function TierSection({
 
   return (
     <div className="w-full">
-      <div className="mb-3 flex items-center justify-center gap-2">
+      <div className="mb-2 flex items-center justify-center gap-2">
         <h2 className="text-center text-xs font-bold uppercase tracking-widest text-neutral-500">
           {tier.label}
         </h2>
@@ -102,14 +125,26 @@ function TierSection({
 
 export default function CpuPage() {
   const [difficulty, setDifficulty] = useState<Difficulty>("all");
+  const [showAll, setShowAll] = useState(false);
   const [search, setSearch] = useState("");
   const { user } = useAuth();
   const { wins, loading: winsLoading } = useWins();
   const starsParam = difficulty === "stars" ? "&stars=1" : "";
 
   const progress = getUnlockProgress(wins);
+  const featured = featuredPool();
 
-  // Filtered pools for search
+  // Build quick picks: Modern Day always first, then the daily featured, then a couple more
+  const quickPicks = useMemo(() => {
+    const picks = ["modern-day"];
+    if (!picks.includes(featured)) picks.push(featured);
+    for (const id of QUICK_PICKS) {
+      if (!picks.includes(id) && picks.length < 4) picks.push(id);
+    }
+    return picks;
+  }, [featured]);
+
+  // Filtered tiers for search
   const searchLower = search.toLowerCase().trim();
   const filteredTiers = useMemo(() => {
     if (!searchLower) return UNLOCK_TIERS;
@@ -126,53 +161,18 @@ export default function CpuPage() {
     })).filter((tier) => tier.pools.length > 0);
   }, [searchLower]);
 
+  const isSearching = searchLower.length > 0;
+
   return (
     <>
       <SiteHeader />
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10">
         <PageHeading title="vs CPU" subtitle="Pick a player pool and start bidding." />
 
-        {/* Progress bar */}
-        {user && !winsLoading && progress.nextTier && (
-          <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-amber-400">{progress.currentTier.label}</span>
-              <span className="text-neutral-500">
-                {progress.winsToNext} win{progress.winsToNext !== 1 ? "s" : ""} to unlock <span className="text-neutral-400">{progress.nextTier.label}</span>
-              </span>
-            </div>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-neutral-800">
-              <div
-                className="h-full rounded-full bg-amber-500 transition-all"
-                style={{
-                  width: `${Math.min(100, ((wins - progress.currentTier.wins) / (progress.nextTier.wins - progress.currentTier.wins)) * 100)}%`,
-                }}
-              />
-            </div>
-          </div>
-        )}
-
-        {/* Controls row: search + difficulty toggle */}
-        <div className="flex w-full gap-2">
-          <div className="relative flex-1">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500"
-            >
-              <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clipRule="evenodd" />
-            </svg>
-            <input
-              type="text"
-              placeholder="Search pools..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 py-2.5 pl-9 pr-3 text-sm text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
-            />
-          </div>
+        {/* Difficulty toggle */}
+        <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
-            {([["all", "All"], ["stars", "Stars"]] as [Difficulty, string][]).map(([val, label]) => (
+            {([["all", "All Players"], ["stars", "Stars Only"]] as [Difficulty, string][]).map(([val, label]) => (
               <button
                 key={val}
                 onClick={() => setDifficulty(val)}
@@ -186,15 +186,71 @@ export default function CpuPage() {
               </button>
             ))}
           </div>
+          {/* Progress badge */}
+          {user && !winsLoading && progress.nextTier && (
+            <span className="text-[11px] text-neutral-500">
+              {progress.winsToNext} win{progress.winsToNext !== 1 ? "s" : ""} to <span className="text-amber-400">{progress.nextTier.label}</span>
+            </span>
+          )}
         </div>
 
-        {/* Pool tiers */}
-        {filteredTiers.map((tier) => (
-          <TierSection key={tier.label} tier={tier} wins={wins} starsParam={starsParam} />
-        ))}
+        {/* Quick picks — always visible */}
+        {!isSearching && (
+          <div className="grid w-full grid-cols-2 gap-2">
+            {quickPicks.map((poolId) => (
+              <PoolCard
+                key={poolId}
+                poolId={poolId}
+                locked={false}
+                winsNeeded={0}
+                starsParam={starsParam}
+                featured={poolId === featured}
+              />
+            ))}
+          </div>
+        )}
 
-        {searchLower && filteredTiers.length === 0 && (
-          <p className="text-sm text-neutral-500">No pools match &ldquo;{search}&rdquo;</p>
+        {/* Browse all pools — collapsible */}
+        {!isSearching && (
+          <button
+            onClick={() => setShowAll(!showAll)}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3 text-sm font-semibold text-neutral-400 transition hover:border-neutral-700 hover:text-neutral-300"
+          >
+            {showAll ? "Hide pools" : "Browse all pools"}
+            <span className="text-xs">{showAll ? "▲" : "▼"}</span>
+          </button>
+        )}
+
+        {/* Expanded pool browser (or search results) */}
+        {(showAll || isSearching) && (
+          <>
+            {/* Search bar — shown inside expanded section */}
+            <div className="relative w-full">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500"
+              >
+                <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clipRule="evenodd" />
+              </svg>
+              <input
+                type="text"
+                placeholder="Search pools..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 py-2.5 pl-9 pr-3 text-sm text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
+              />
+            </div>
+
+            {filteredTiers.map((tier) => (
+              <TierSection key={tier.label} tier={tier} wins={wins} starsParam={starsParam} />
+            ))}
+
+            {isSearching && filteredTiers.length === 0 && (
+              <p className="text-sm text-neutral-500">No pools match &ldquo;{search}&rdquo;</p>
+            )}
+          </>
         )}
 
         <Leaderboard />
