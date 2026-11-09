@@ -3554,5 +3554,28 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null
+  },
+  {
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "accolades": [
+      "ROY",
+      "All-Star",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "entryId": "shaquille-oneal-magic-1990s-stars",
+    "rating": 92
   }
 ]

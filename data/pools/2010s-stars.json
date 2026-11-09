@@ -4935,5 +4935,101 @@
     "country": "USA",
     "rings": 1,
     "draftYear": null
+  },
+  {
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder"
+    ],
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "entryId": "kevin-durant-thunder-2010s-stars",
+    "rating": 95
+  },
+  {
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "entryId": "kevin-durant-warriors-2010s-stars",
+    "rating": 96
+  },
+  {
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "4x MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2003,
+    "entryId": "lebron-james-heat-2010s-stars",
+    "rating": 98
+  },
+  {
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 23,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "4x MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "entryId": "lebron-james-cavs2-2010s-stars",
+    "rating": 97
   }
 ]

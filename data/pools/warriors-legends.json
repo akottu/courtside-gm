@@ -1413,5 +1413,29 @@
     "country": "USA",
     "rings": 1,
     "draftYear": null
+  },
+  {
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "entryId": "kevin-durant-warriors-warriors-legends",
+    "rating": 96
   }
 ]

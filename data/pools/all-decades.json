@@ -12385,5 +12385,28 @@
     "country": "USA",
     "rings": 1,
     "draftYear": null
+  },
+  {
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 8,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "accolades": [
+      "3x Champion",
+      "All-Star",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1996,
+    "entryId": "kobe-bryant-8-all-decades",
+    "rating": 93
   }
 ]
