@@ -200,7 +200,13 @@ export default function CpuPage() {
 
             {/* Last played pool */}
             {lastPlayed ? (
-              <PoolCard poolId={lastPlayed} wins={wins} starsParam={starsParam} />
+              <Link
+                href={`/draft?category=${lastPlayed}${starsParam}`}
+                className="group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
+              >
+                <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent</span>
+                <span className="mt-0.5 text-sm font-bold text-white group-hover:text-amber-400">{poolDisplayInfo(lastPlayed).name}</span>
+              </Link>
             ) : !daily ? null : (
               <PoolCard poolId="all-stars" wins={wins} starsParam={starsParam} />
             )}
