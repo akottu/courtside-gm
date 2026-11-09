@@ -39,7 +39,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: "all-decades",
-    name: "All-Decades",
+    name: "All Players",
     description: "The entire player pool — anyone, from any era.",
   },
 ];

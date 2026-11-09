@@ -84,7 +84,7 @@ function PoolCard({
       href={`/draft?category=${poolId}${starsParam}`}
       className={`group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900 ${fullWidth ? "col-span-2 sm:col-span-3" : ""}`}
     >
-      <span className="text-sm font-bold text-white group-hover:text-amber-400">{info.name}</span>
+      <span className={`text-sm font-bold text-white group-hover:text-amber-400 ${fullWidth ? "text-base" : ""}`}>{info.name}</span>
       {fullWidth && info.description && (
         <span className="mt-0.5 text-[11px] text-neutral-500">{info.description}</span>
       )}
@@ -247,11 +247,19 @@ export default function CpuPage() {
                 <h2 className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">
                   {cat.label}
                 </h2>
-                <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
-                  {cat.pools.map((poolId) => (
-                    <PoolCard key={poolId} poolId={poolId} wins={wins} starsParam={starsParam} />
-                  ))}
-                </div>
+                {cat.label === "Ultimate" ? (
+                  <div className="flex w-full flex-col gap-2">
+                    {cat.pools.map((poolId) => (
+                      <PoolCard key={poolId} poolId={poolId} wins={wins} starsParam={starsParam} fullWidth />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
+                    {cat.pools.map((poolId) => (
+                      <PoolCard key={poolId} poolId={poolId} wins={wins} starsParam={starsParam} />
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
 
