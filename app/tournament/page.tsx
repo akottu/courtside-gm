@@ -49,13 +49,8 @@ export default function TournamentPage() {
         if (!res.ok) throw new Error();
         const data = await res.json();
         if (!cancelled) {
-          // Randomize order — pure scouting, no rating-sorted hints
-          const shuffled = [...(data.players ?? [])];
-          for (let i = shuffled.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-          }
-          setPlayers(shuffled);
+          // Server sends players in a deterministic seeded order (same for everyone)
+          setPlayers(data.players ?? []);
           setPoolName(data.pool?.name ?? "");
           setEntryCount(data.tournament?.entries?.length ?? 0);
           setStatus(data.tournament?.status ?? "open");
