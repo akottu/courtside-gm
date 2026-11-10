@@ -9,6 +9,7 @@ interface DailyEmailData {
   challengeTimeLeft: string;
   challengeRank?: number | null;
   siteUrl: string;
+  userId?: string;
 }
 
 /**
@@ -16,7 +17,10 @@ interface DailyEmailData {
  * Email clients strip <style> and <link>, so everything is inline.
  */
 export function dailyThemeEmail(data: DailyEmailData): { subject: string; html: string } {
-  const { displayName, themeName, themeEmoji, themeDescription, challengeName, challengeTimeLeft, challengeRank, siteUrl } = data;
+  const { displayName, themeName, themeEmoji, themeDescription, challengeName, challengeTimeLeft, challengeRank, siteUrl, userId } = data;
+  const unsubUrl = userId
+    ? `${siteUrl}/api/unsubscribe?uid=${encodeURIComponent(userId)}`
+    : `${siteUrl}/profile`;
 
   const subject = `${themeEmoji} ${themeDescription}`;
 
@@ -84,9 +88,9 @@ export function dailyThemeEmail(data: DailyEmailData): { subject: string; html: 
         <!-- Footer -->
         <tr><td style="padding-top:32px;text-align:center;border-top:1px solid #1f1f1f;">
           <p style="margin:16px 0 0;font-size:11px;color:#404040;line-height:1.6;">
-            You're receiving this because you enabled daily emails on
-            <a href="${siteUrl}/profile" style="color:#737373;">your profile</a>.
-            Turn them off any time from your profile settings.
+            <a href="${unsubUrl}" style="color:#737373;text-decoration:underline;">Unsubscribe</a>
+            &nbsp;·&nbsp;
+            <a href="${siteUrl}/profile" style="color:#737373;">Manage preferences</a>
           </p>
         </td></tr>
 
@@ -109,7 +113,11 @@ function ordinal(n: number): string {
 // Shared email wrapper
 // ---------------------------------------------------------------------------
 
-function emailWrap(displayName: string, siteUrl: string, body: string): string {
+function emailWrap(displayName: string, siteUrl: string, body: string, userId?: string): string {
+  const unsubUrl = userId
+    ? `${siteUrl}/api/unsubscribe?uid=${encodeURIComponent(userId)}`
+    : `${siteUrl}/profile`;
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -126,9 +134,9 @@ function emailWrap(displayName: string, siteUrl: string, body: string): string {
         ${body}
         <tr><td style="padding-top:32px;text-align:center;border-top:1px solid #1f1f1f;">
           <p style="margin:16px 0 0;font-size:11px;color:#404040;line-height:1.6;">
-            You're receiving this because you enabled daily emails on
-            <a href="${siteUrl}/profile" style="color:#737373;">your profile</a>.
-            Turn them off any time from your profile settings.
+            <a href="${unsubUrl}" style="color:#737373;text-decoration:underline;">Unsubscribe</a>
+            &nbsp;·&nbsp;
+            <a href="${siteUrl}/profile" style="color:#737373;">Manage preferences</a>
           </p>
         </td></tr>
       </table>
@@ -158,10 +166,11 @@ interface PvpTurnData {
   matchType: "match" | "group";
   poolName: string;
   siteUrl: string;
+  userId?: string;
 }
 
 export function pvpTurnEmail(data: PvpTurnData): { subject: string; html: string } {
-  const { displayName, opponentName, matchId, matchType, poolName, siteUrl } = data;
+  const { displayName, opponentName, matchId, matchType, poolName, siteUrl, userId } = data;
 
   const subject = `🏀 It's your turn against ${opponentName}`;
 
@@ -182,7 +191,7 @@ export function pvpTurnEmail(data: PvpTurnData): { subject: string; html: string
       ${amberButton(`${siteUrl}/${matchType}/${matchId}`, "Make your bid")}
     </td></tr>`;
 
-  return { subject, html: emailWrap(displayName, siteUrl, body) };
+  return { subject, html: emailWrap(displayName, siteUrl, body, userId) };
 }
 
 // ---------------------------------------------------------------------------
@@ -195,10 +204,11 @@ interface ChallengeAlertData {
   previousRank: number;
   currentRank: number | null; // null = fell off
   siteUrl: string;
+  userId?: string;
 }
 
 export function challengeLeaderboardEmail(data: ChallengeAlertData): { subject: string; html: string } {
-  const { displayName, challengeName, previousRank, currentRank, siteUrl } = data;
+  const { displayName, challengeName, previousRank, currentRank, siteUrl, userId } = data;
 
   const dropped = currentRank === null;
   const subject = dropped
@@ -223,7 +233,7 @@ export function challengeLeaderboardEmail(data: ChallengeAlertData): { subject: 
       ${amberButton(`${siteUrl}/#weekly`, "Play again")}
     </td></tr>`;
 
-  return { subject, html: emailWrap(displayName, siteUrl, body) };
+  return { subject, html: emailWrap(displayName, siteUrl, body, userId) };
 }
 
 // ---------------------------------------------------------------------------
@@ -235,10 +245,11 @@ interface LeaderboardAlertData {
   previousRank: number;
   currentRank: number | null; // null = fell off
   siteUrl: string;
+  userId?: string;
 }
 
 export function cpuLeaderboardEmail(data: LeaderboardAlertData): { subject: string; html: string } {
-  const { displayName, previousRank, currentRank, siteUrl } = data;
+  const { displayName, previousRank, currentRank, siteUrl, userId } = data;
 
   const dropped = currentRank === null;
   const subject = dropped
@@ -263,7 +274,7 @@ export function cpuLeaderboardEmail(data: LeaderboardAlertData): { subject: stri
       ${amberButton(`${siteUrl}/play/cpu`, "Play now")}
     </td></tr>`;
 
-  return { subject, html: emailWrap(displayName, siteUrl, body) };
+  return { subject, html: emailWrap(displayName, siteUrl, body, userId) };
 }
 
 // --- Streak reminder email ---
@@ -272,10 +283,11 @@ interface StreakReminderData {
   displayName: string;
   streak: number;
   siteUrl: string;
+  userId?: string;
 }
 
 export function streakReminderEmail(data: StreakReminderData): { subject: string; html: string } {
-  const { displayName, streak, siteUrl } = data;
+  const { displayName, streak, siteUrl, userId } = data;
 
   const subject = `🔥 Your ${streak}-day streak ends tonight`;
 
@@ -293,5 +305,5 @@ export function streakReminderEmail(data: StreakReminderData): { subject: string
       ${amberButton(`${siteUrl}/play/cpu`, "Play now — keep the streak 🔥")}
     </td></tr>`;
 
-  return { subject, html: emailWrap(displayName, siteUrl, body) };
+  return { subject, html: emailWrap(displayName, siteUrl, body, userId) };
 }
