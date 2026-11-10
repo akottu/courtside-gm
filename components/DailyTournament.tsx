@@ -79,7 +79,7 @@ export default function WeeklyTournament() {
                 {entryCount}/8
               </p>
               <p className="text-[10px] text-neutral-500">
-                {tournament.status === "resolved" ? "Complete" : `${humanCount} player${humanCount !== 1 ? "s" : ""}`}
+                {tournament.status === "resolved" ? "Complete" : `${humanCount} player${humanCount !== 1 ? "s" : ""} · ends Sun`}
               </p>
             </div>
           </div>

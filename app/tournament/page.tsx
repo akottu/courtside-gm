@@ -176,7 +176,7 @@ export default function TournamentPage() {
         <div className="text-center">
           <h1 className="text-2xl font-extrabold text-white">Weekly Tournament</h1>
           <p className="mt-1 text-sm text-neutral-400">{poolName} · {entryCount}/8 entered</p>
-          <p className="mt-1 text-xs text-neutral-600">Ratings hidden · random order · pure scouting</p>
+          <p className="mt-1 text-xs text-neutral-600">Ratings hidden · bids due Sunday midnight EST</p>
         </div>
 
         {!user && !authLoading && (
