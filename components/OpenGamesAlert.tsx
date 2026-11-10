@@ -15,38 +15,39 @@ export default function OpenGamesAlert() {
 
     (async () => {
       let total = 0;
+      const uid = user?.id;
 
-      // Count 1v1 matches waiting — exclude ones the user created
+      // 1v1 matches waiting — exclude ones the user hosts
       const matchQuery = supabase
         .from("matches")
-        .select("id", { count: "exact", head: true })
+        .select("id, host_id")
         .eq("status", "waiting");
-      if (user) matchQuery.neq("host_id", user.id);
-      const { count: matchCount } = await matchQuery;
-      total += matchCount ?? 0;
+      const { data: openMatches } = await matchQuery;
+      const joinableMatches = (openMatches ?? []).filter(
+        (m) => !uid || (m.host_id as string) !== uid
+      );
+      total += joinableMatches.length;
 
-      // Count group lobbies waiting — exclude ones the user is already in
-      if (user) {
-        // Get groups the user is a member of
-        const { data: myGroups } = await supabase
+      // Group lobbies waiting — exclude ones the user hosts or has joined
+      const { data: openGroups } = await supabase
+        .from("group_matches")
+        .select("id, host_id")
+        .eq("status", "waiting");
+
+      if (uid && openGroups && openGroups.length > 0) {
+        // Check which groups the user is already a member of
+        const { data: memberships } = await supabase
           .from("group_members")
           .select("match_id")
-          .eq("user_id", user.id);
-        const myGroupIds = new Set((myGroups ?? []).map((g) => g.match_id as string));
+          .eq("user_id", uid);
+        const myGroupIds = new Set((memberships ?? []).map((m) => m.match_id as string));
 
-        const { data: openGroups } = await supabase
-          .from("group_matches")
-          .select("id")
-          .eq("status", "waiting");
-        const joinable = (openGroups ?? []).filter((g) => !myGroupIds.has(g.id as string));
-        total += joinable.length;
+        const joinableGroups = openGroups.filter(
+          (g) => (g.host_id as string) !== uid && !myGroupIds.has(g.id as string)
+        );
+        total += joinableGroups.length;
       } else {
-        // Not signed in — show all open groups
-        const { count: groupCount } = await supabase
-          .from("group_matches")
-          .select("id", { count: "exact", head: true })
-          .eq("status", "waiting");
-        total += groupCount ?? 0;
+        total += openGroups?.length ?? 0;
       }
 
       if (!cancelled) setCount(total);
