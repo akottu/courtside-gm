@@ -14,43 +14,48 @@ export default function OpenGamesAlert() {
     let cancelled = false;
 
     (async () => {
-      let total = 0;
       const uid = user?.id;
 
-      // 1v1 matches waiting — exclude ones the user hosts
-      const matchQuery = supabase
-        .from("matches")
-        .select("id, host_id")
-        .eq("status", "waiting");
-      const { data: openMatches } = await matchQuery;
-      const joinableMatches = (openMatches ?? []).filter(
-        (m) => !uid || (m.host_id as string) !== uid
-      );
-      total += joinableMatches.length;
+      // Get ALL open 1v1 matches and groups in one go
+      const [{ data: matches }, { data: groups }] = await Promise.all([
+        supabase.from("matches").select("id, host_id").eq("status", "waiting"),
+        supabase.from("group_matches").select("id, host_id").eq("status", "waiting"),
+      ]);
 
-      // Group lobbies waiting — exclude ones the user hosts or has joined
-      const { data: openGroups } = await supabase
-        .from("group_matches")
-        .select("id, host_id")
-        .eq("status", "waiting");
+      let joinableMatches = matches ?? [];
+      let joinableGroups = groups ?? [];
 
-      if (uid && openGroups && openGroups.length > 0) {
-        // Check which groups the user is already a member of
-        const { data: memberships } = await supabase
-          .from("group_members")
-          .select("match_id")
-          .eq("user_id", uid);
-        const myGroupIds = new Set((memberships ?? []).map((m) => m.match_id as string));
+      if (uid) {
+        // Exclude 1v1 matches the user created
+        joinableMatches = joinableMatches.filter((m) => String(m.host_id) !== uid);
 
-        const joinableGroups = openGroups.filter(
-          (g) => (g.host_id as string) !== uid && !myGroupIds.has(g.id as string)
-        );
-        total += joinableGroups.length;
-      } else {
-        total += openGroups?.length ?? 0;
+        // For groups, exclude ones the user created OR joined
+        if (joinableGroups.length > 0) {
+          const { data: memberships } = await supabase
+            .from("group_members")
+            .select("match_id")
+            .eq("user_id", uid);
+
+          const myIds = new Set<string>();
+          (memberships ?? []).forEach((m) => myIds.add(String(m.match_id)));
+          // Also add groups the user hosts
+          joinableGroups.forEach((g) => {
+            if (String(g.host_id) === uid) myIds.add(String(g.id));
+          });
+
+          joinableGroups = joinableGroups.filter((g) => !myIds.has(String(g.id)));
+        }
       }
 
-      if (!cancelled) setCount(total);
+      // Debug: log what we found
+      console.log("[OpenGamesAlert]", {
+        uid,
+        allMatches: (matches ?? []).map((m) => ({ id: m.id, host: m.host_id })),
+        allGroups: (groups ?? []).map((g) => ({ id: g.id, host: g.host_id })),
+        joinableMatches: joinableMatches.map((m) => ({ id: m.id, host: m.host_id })),
+        joinableGroups: joinableGroups.map((g) => ({ id: g.id, host: g.host_id })),
+      });
+      if (!cancelled) setCount(joinableMatches.length + joinableGroups.length);
     })();
 
     return () => { cancelled = true; };
