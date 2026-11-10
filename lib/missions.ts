@@ -1,6 +1,6 @@
 /**
- * Weekly missions — 3 rotating challenges that refresh every Monday.
- * Checked client-side against the user's game history for the current week.
+ * Daily missions — 3 rotating challenges that refresh every day.
+ * Checked client-side against the user's game history for the current day.
  */
 
 import type { GameRecord } from "./gameRecords";
@@ -33,21 +33,21 @@ const ALL_MISSIONS: Mission[] = [
   {
     id: "play-3",
     name: "Active GM",
-    description: "Play 3 games this week",
+    description: "Play 3 games today",
     emoji: "🎮",
     check: (games) => games.length >= 3,
   },
   {
     id: "win-3",
     name: "Triple Threat",
-    description: "Win 3 games this week",
+    description: "Win 3 games today",
     emoji: "🏆",
     check: (games) => games.filter((g) => g.user_won).length >= 3,
   },
   {
     id: "diff-pools",
     name: "Pool Hopper",
-    description: "Play 3 different pools",
+    description: "Play 3 different pools today",
     emoji: "🏊",
     check: (games) => new Set(games.map((g) => g.category)).size >= 3,
   },
@@ -96,7 +96,7 @@ const ALL_MISSIONS: Mission[] = [
   {
     id: "win-streak-3",
     name: "Hot Streak",
-    description: "Win 3 games in a row",
+    description: "Win 3 in a row today",
     emoji: "🔥",
     check: (games) => {
       const sorted = [...games].sort((a, b) => new Date(a.played_at).getTime() - new Date(b.played_at).getTime());

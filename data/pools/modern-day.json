@@ -266,7 +266,7 @@
     "draftYear": 2017
   },
   {
-    "entryId": "damian-lillard-trail-blazers-modern-day",
+    "entryId": "damian-lillard-bucks-modern-day",
     "playerId": 49,
     "name": "Damian Lillard",
     "number": 0,
@@ -274,7 +274,7 @@
       "PG"
     ],
     "era": "2010s-2020s",
-    "team": "Trail Blazers",
+    "team": "Bucks",
     "teams": [
       "Trail Blazers",
       "Bucks"
@@ -1408,7 +1408,7 @@
     "draftYear": null
   },
   {
-    "entryId": "tyler-herro-heat-modern-day",
+    "entryId": "tyler-herro-bucks-modern-day",
     "playerId": 282,
     "name": "Tyler Herro",
     "number": 14,
@@ -1417,9 +1417,10 @@
       "PG"
     ],
     "era": "2020s",
-    "team": "Heat",
+    "team": "Bucks",
     "teams": [
-      "Heat"
+      "Heat",
+      "Bucks"
     ],
     "rating": 81,
     "accolades": [
@@ -1454,7 +1455,7 @@
     "draftYear": null
   },
   {
-    "entryId": "andrew-wiggins-warriors-modern-day",
+    "entryId": "andrew-wiggins-heat-modern-day",
     "playerId": 284,
     "name": "Andrew Wiggins",
     "number": 22,
@@ -1463,10 +1464,11 @@
       "SG"
     ],
     "era": "2010s-2020s",
-    "team": "Warriors",
+    "team": "Heat",
     "teams": [
       "Timberwolves",
-      "Warriors"
+      "Warriors",
+      "Heat"
     ],
     "rating": 79,
     "accolades": [
@@ -1609,7 +1611,7 @@
     "draftYear": null
   },
   {
-    "entryId": "brandon-ingram-pelicans-modern-day",
+    "entryId": "brandon-ingram-clippers-modern-day",
     "playerId": 291,
     "name": "Brandon Ingram",
     "number": 14,
@@ -1618,10 +1620,11 @@
       "SG"
     ],
     "era": "2010s-2020s",
-    "team": "Pelicans",
+    "team": "Clippers",
     "teams": [
       "Lakers",
-      "Pelicans"
+      "Pelicans",
+      "Clippers"
     ],
     "rating": 82,
     "accolades": [
@@ -1633,7 +1636,7 @@
     "draftYear": null
   },
   {
-    "entryId": "julius-randle-timberwolves-modern-day",
+    "entryId": "julius-randle-nets-modern-day",
     "playerId": 292,
     "name": "Julius Randle",
     "number": 30,
@@ -1642,12 +1645,13 @@
       "C"
     ],
     "era": "2010s-2020s",
-    "team": "Timberwolves",
+    "team": "Nets",
     "teams": [
       "Lakers",
       "Pelicans",
       "Knicks",
-      "Timberwolves"
+      "Timberwolves",
+      "Nets"
     ],
     "rating": 82,
     "accolades": [
@@ -1817,7 +1821,7 @@
     "draftYear": null
   },
   {
-    "entryId": "naz-reid-timberwolves-modern-day",
+    "entryId": "naz-reid-hornets-modern-day",
     "playerId": 300,
     "name": "Naz Reid",
     "number": 11,
@@ -1826,9 +1830,10 @@
       "PF"
     ],
     "era": "2020s",
-    "team": "Timberwolves",
+    "team": "Hornets",
     "teams": [
-      "Timberwolves"
+      "Timberwolves",
+      "Hornets"
     ],
     "rating": 78,
     "accolades": [
@@ -1950,7 +1955,7 @@
     "draftYear": null
   },
   {
-    "entryId": "nic-claxton-nets-modern-day",
+    "entryId": "nic-claxton-bulls-modern-day",
     "playerId": 306,
     "name": "Nic Claxton",
     "number": 33,
@@ -1958,9 +1963,10 @@
       "C"
     ],
     "era": "2020s",
-    "team": "Nets",
+    "team": "Bulls",
     "teams": [
-      "Nets"
+      "Nets",
+      "Bulls"
     ],
     "rating": 77,
     "accolades": [],
@@ -1969,7 +1975,7 @@
     "draftYear": null
   },
   {
-    "entryId": "walker-kessler-jazz-modern-day",
+    "entryId": "walker-kessler-lakers-modern-day",
     "playerId": 307,
     "name": "Walker Kessler",
     "number": 24,
@@ -1977,9 +1983,10 @@
       "C"
     ],
     "era": "2020s",
-    "team": "Jazz",
+    "team": "Lakers",
     "teams": [
-      "Jazz"
+      "Jazz",
+      "Lakers"
     ],
     "rating": 76,
     "accolades": [
@@ -2072,7 +2079,7 @@
     "draftYear": null
   },
   {
-    "entryId": "deandre-ayton-trail-blazers-modern-day",
+    "entryId": "deandre-ayton-wizards-modern-day",
     "playerId": 312,
     "name": "Deandre Ayton",
     "number": 2,
@@ -2080,10 +2087,12 @@
       "C"
     ],
     "era": "2020s",
-    "team": "Trail Blazers",
+    "team": "Wizards",
     "teams": [
       "Suns",
-      "Trail Blazers"
+      "Trail Blazers",
+      "Lakers",
+      "Wizards"
     ],
     "rating": 79,
     "accolades": [
