@@ -47,22 +47,7 @@ const TEAM_POOL_MAP: Record<string, string> = {
   "bucks-legends": "Bucks",
 };
 
-/** Category-based pools: unlock by winning with 3 players from that category. */
-const CATEGORY_POOL_MAP: Record<string, string> = {
-  "all-stars": "all-stars",
-  "hall-of-fame": "hall-of-fame",
-  "champions": "champions",
-  "nba-75": "nba-75",
-  "international": "international",
-  "retired-jerseys": "retired-jerseys",
-  "no-rings": "no-rings",
-  "one-team": "one-team",
-  "journeymen": "journeymen",
-  "big-men": "big-men",
-  "guards-only": "guards-only",
-  "wings": "wings",
-  "dynasty": "dynasty",
-};
+// (Category-based checks replaced with accolades/property-based checks below)
 
 /** Jersey pools: unlock by winning with a player wearing that number. */
 const JERSEY_POOL_MAP: Record<string, number[]> = {
@@ -89,6 +74,22 @@ function countInCategory(playerIds: number[], category: string): number {
   }).length;
 }
 
+/** Helper: count players whose accolades match a pattern. */
+function countByAccolade(playerIds: number[], pattern: RegExp): number {
+  return playerIds.filter((id) => {
+    const p = ALL_PLAYERS.get(id);
+    return p && p.accolades.some((a) => pattern.test(a));
+  }).length;
+}
+
+/** Helper: count players matching a predicate on the Player object. */
+function countByProp(playerIds: number[], test: (p: import("./types").Player) => boolean): number {
+  return playerIds.filter((id) => {
+    const p = ALL_PLAYERS.get(id);
+    return p && test(p);
+  }).length;
+}
+
 /** Helper: check if any roster player wears one of the given numbers. */
 function hasJerseyNumber(playerIds: number[], numbers: number[]): boolean {
   return playerIds.some((id) => {
@@ -103,13 +104,33 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   // Starter — always free
   { poolId: "modern-day", description: "Free", cost: 0 },
 
-  // Category pools — win with 3 from that category
-  ...Object.entries(CATEGORY_POOL_MAP).map(([poolId, cat]) => ({
-    poolId,
-    description: `Win with 3 ${poolDisplayInfoInner(poolId).name} players on your roster`,
-    cost: catCost(poolId),
-    checkWin: (ids: number[]) => countInCategory(ids, cat) >= 3,
-  })),
+  // Accolades/property-based pools
+  { poolId: "all-stars", description: "Win with 3 All-Stars on your roster", cost: 200,
+    checkWin: (ids) => countByAccolade(ids, /All-Star/i) >= 3 },
+  { poolId: "hall-of-fame", description: "Win with 3 Hall of Famers on your roster", cost: 200,
+    checkWin: (ids) => countInCategory(ids, "hall-of-fame") >= 3 },
+  { poolId: "champions", description: "Win with 3 champions on your roster", cost: 500,
+    checkWin: (ids) => countByAccolade(ids, /\bChampion\b/) >= 3 },
+  { poolId: "nba-75", description: "Win with 3 NBA 75 players on your roster", cost: 1000,
+    checkWin: (ids) => countInCategory(ids, "nba-75") >= 3 },
+  { poolId: "international", description: "Win with 3 international players", cost: 500,
+    checkWin: (ids) => countInCategory(ids, "international") >= 3 },
+  { poolId: "retired-jerseys", description: "Win with 3 retired jersey players", cost: 500,
+    checkWin: (ids) => countInCategory(ids, "retired-jerseys") >= 3 },
+  { poolId: "no-rings", description: "Win with 0 champions on your roster", cost: 750,
+    checkWin: (ids) => countByAccolade(ids, /\bChampion\b/) === 0 },
+  { poolId: "dynasty", description: "Win with 3 dynasty players", cost: 750,
+    checkWin: (ids) => countInCategory(ids, "dynasty") >= 3 },
+  { poolId: "big-men", description: "Win with 3 centers or power forwards", cost: 500,
+    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "C" || p.positions[0] === "PF") >= 3 },
+  { poolId: "guards-only", description: "Win with 3 guards", cost: 500,
+    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "PG" || p.positions[0] === "SG") >= 3 },
+  { poolId: "wings", description: "Win with 3 wings", cost: 500,
+    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "SF") >= 3 },
+  { poolId: "one-team", description: "Win with 3 one-team players", cost: 750,
+    checkWin: (ids) => countByProp(ids, (p) => p.teams.length === 1) >= 3 },
+  { poolId: "journeymen", description: "Win with 3 players who played for 4+ teams", cost: 750,
+    checkWin: (ids) => countByProp(ids, (p) => p.teams.length >= 4) >= 3 },
 
   // Team legends — win with 3 players from that franchise
   ...Object.entries(TEAM_POOL_MAP).map(([poolId, team]) => ({
@@ -147,41 +168,6 @@ const CONDITIONS_MAP = new Map(POOL_CONDITIONS.map((c) => [c.poolId, c]));
 
 /** All pool IDs that are part of the unlock system. */
 const ALL_UNLOCK_POOL_IDS = new Set(POOL_CONDITIONS.map((c) => c.poolId));
-
-// ── Cost helper (category pools have varied costs) ─────────────────
-
-function catCost(poolId: string): number {
-  switch (poolId) {
-    case "all-stars":
-    case "hall-of-fame":
-      return 200;
-    case "champions":
-    case "international":
-    case "retired-jerseys":
-      return 500;
-    case "nba-75":
-      return 1000;
-    case "no-rings":
-    case "one-team":
-    case "journeymen":
-    case "dynasty":
-      return 750;
-    case "big-men":
-    case "guards-only":
-    case "wings":
-      return 500;
-    default:
-      return 500;
-  }
-}
-
-// ── Inner helper (avoid circular with poolDisplayInfo) ──────────────
-
-function poolDisplayInfoInner(poolId: string): { name: string } {
-  const cat = CATEGORIES.find((c) => c.id === poolId);
-  if (cat) return { name: cat.name };
-  return { name: poolId.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) };
-}
 
 // ── Public API ──────────────────────────────────────────────────────
 
