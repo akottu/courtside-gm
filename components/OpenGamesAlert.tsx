@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
+import { ASYNC_LOBBY_MS } from "@/lib/pvp";
 import { supabase } from "@/lib/supabase";
 
 export default function OpenGamesAlert() {
@@ -18,9 +19,11 @@ export default function OpenGamesAlert() {
     (async () => {
       const uid = user?.id;
 
+      // Use same filters as the online page: public + within lobby time window
+      const since = new Date(Date.now() - ASYNC_LOBBY_MS).toISOString();
       const [{ data: matches }, { data: groups }] = await Promise.all([
-        supabase.from("matches").select("id, host_id").eq("status", "waiting"),
-        supabase.from("group_matches").select("id, host_id").eq("status", "waiting"),
+        supabase.from("matches").select("id, host_id").eq("status", "waiting").eq("visibility", "public").gte("created_at", since),
+        supabase.from("group_matches").select("id, host_id").eq("status", "waiting").eq("visibility", "public").gte("created_at", since),
       ]);
 
       let joinableMatches = matches ?? [];

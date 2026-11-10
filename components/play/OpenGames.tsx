@@ -60,9 +60,13 @@ export default function OpenGames() {
     ]);
     const groupIds = (groups.data ?? []).map((g) => g.id as string);
     const counts = new Map<string, number>();
+    const myGroupIds = new Set<string>();
     if (groupIds.length) {
-      const { data: members } = await supabase.from("group_members").select("match_id").in("match_id", groupIds);
-      for (const m of members ?? []) counts.set(m.match_id as string, (counts.get(m.match_id as string) ?? 0) + 1);
+      const { data: members } = await supabase.from("group_members").select("match_id, user_id").in("match_id", groupIds);
+      for (const m of members ?? []) {
+        counts.set(m.match_id as string, (counts.get(m.match_id as string) ?? 0) + 1);
+        if ((m.user_id as string) === user.id) myGroupIds.add(m.match_id as string);
+      }
     }
     const list: OpenGame[] = [
       ...(duels.data ?? [])
@@ -78,7 +82,7 @@ export default function OpenGames() {
           created: d.created_at as string,
         })),
       ...(groups.data ?? [])
-        .filter((g) => g.host_id !== user.id && fresh(g.created_at as string, g.pace === "live"))
+        .filter((g) => g.host_id !== user.id && !myGroupIds.has(g.id as string) && fresh(g.created_at as string, g.pace === "live"))
         .map((g) => ({
           kind: "group" as const,
           id: g.id as string,
