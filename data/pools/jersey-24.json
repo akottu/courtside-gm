@@ -581,5 +581,155 @@
     "country": "Canada",
     "rings": 0,
     "draftYear": null
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-jersey-24",
+    "playerId": 535,
+    "name": "Tom Heinsohn",
+    "number": 24,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "8x Champion",
+      "6x All-Star",
+      "HOF"
+    ],
+    "country": "USA",
+    "rings": 8,
+    "draftYear": null
+  },
+  {
+    "entryId": "richard-jefferson-nets-jersey-24",
+    "playerId": 536,
+    "name": "Richard Jefferson",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bucks",
+      "Spurs",
+      "Warriors",
+      "Jazz",
+      "Mavericks",
+      "Cavaliers",
+      "Nuggets"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "lamar-odom-lakers-jersey-24",
+    "playerId": 537,
+    "name": "Lamar Odom",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s",
+    "team": "Lakers",
+    "teams": [
+      "Clippers",
+      "Heat",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x Champion",
+      "6MOY"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "andre-iguodala-sixers-jersey-24",
+    "playerId": 538,
+    "name": "Andre Iguodala",
+    "number": 24,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Warriors",
+      "Heat"
+    ],
+    "rating": 82,
+    "accolades": [
+      "4x Champion",
+      "Finals MVP",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null
+  },
+  {
+    "entryId": "kent-bazemore-hawks-jersey-24",
+    "playerId": 539,
+    "name": "Kent Bazemore",
+    "number": 24,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Hawks",
+    "teams": [
+      "Warriors",
+      "Hawks",
+      "Hornets",
+      "Trail Blazers",
+      "Kings",
+      "Lakers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Hustle Player"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "julian-champagnie-spurs-jersey-24",
+    "playerId": 540,
+    "name": "Julian Champagnie",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
   }
 ]

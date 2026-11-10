@@ -437,5 +437,129 @@
     "country": "USA",
     "rings": 1,
     "draftYear": null
+  },
+  {
+    "entryId": "shaquille-oneal-cavaliers-jersey-33",
+    "playerId": 530,
+    "name": "Shaquille O'Neal",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "4x Champion",
+      "MVP",
+      "HOF"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null
+  },
+  {
+    "entryId": "david-thompson-nuggets-jersey-33",
+    "playerId": 531,
+    "name": "David Thompson",
+    "number": 33,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "SuperSonics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "4x All-Star",
+      "HOF",
+      "Skywalker"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "hersey-hawkins-sixers-jersey-33",
+    "playerId": 532,
+    "name": "Hersey Hawkins",
+    "number": 33,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Hornets",
+      "SuperSonics",
+      "Bulls"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "james-worthy-lakers-jersey-33",
+    "playerId": 533,
+    "name": "James Worthy",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "HOF",
+      "Big Game James"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null
+  },
+  {
+    "entryId": "alvan-adams-suns-jersey-33",
+    "playerId": 534,
+    "name": "Alvan Adams",
+    "number": 33,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 78,
+    "accolades": [
+      "All-Star",
+      "ROY"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
   }
 ]

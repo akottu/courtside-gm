@@ -657,5 +657,99 @@
     "country": "USA",
     "rings": 1,
     "draftYear": null
+  },
+  {
+    "entryId": "trae-young-hawks-jersey-3",
+    "playerId": 541,
+    "name": "Trae Young",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Wizards"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "rex-chapman-hornets-jersey-3",
+    "playerId": 542,
+    "name": "Rex Chapman",
+    "number": 3,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Wizards",
+      "Heat",
+      "Suns"
+    ],
+    "rating": 76,
+    "accolades": [
+      "High Flyer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "quentin-richardson-suns-jersey-3",
+    "playerId": 543,
+    "name": "Quentin Richardson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Suns",
+    "teams": [
+      "Clippers",
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3PT Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "og-anunoby-knicks-jersey-3",
+    "playerId": 544,
+    "name": "OG Anunoby",
+    "number": 3,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Knicks",
+    "teams": [
+      "Raptors",
+      "Knicks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
   }
 ]

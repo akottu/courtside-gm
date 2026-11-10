@@ -1263,5 +1263,322 @@
     "country": "Canada",
     "rings": 0,
     "draftYear": null
+  },
+  {
+    "entryId": "rui-hachimura-lakers-international",
+    "playerId": 552,
+    "name": "Rui Hachimura",
+    "number": 8,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Wizards",
+      "Lakers",
+      "Clippers"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "Japan",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "deni-avdija-trail-blazers-international",
+    "playerId": 553,
+    "name": "Deni Avdija",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Wizards",
+      "Trail Blazers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "Israel",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "cooper-flagg-mavericks-international",
+    "playerId": 554,
+    "name": "Cooper Flagg",
+    "number": 1,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "dyson-daniels-hawks-international",
+    "playerId": 555,
+    "name": "Dyson Daniels",
+    "number": 0,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Pelicans",
+      "Hawks"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "sandro-mamukelashvili-lakers-international",
+    "playerId": 556,
+    "name": "Sandro Mamukelashvili",
+    "number": 54,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Bucks",
+      "Spurs",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "Georgia",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "moritz-wagner-nets-international",
+    "playerId": 557,
+    "name": "Moritz Wagner",
+    "number": 21,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Nets",
+    "teams": [
+      "Lakers",
+      "Wizards",
+      "Celtics",
+      "Magic",
+      "Nets"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "moussa-diabate-hornets-international",
+    "playerId": 558,
+    "name": "Moussa Diabate",
+    "number": 25,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Clippers",
+      "Hornets"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "zaccharie-risacher-mavericks-international",
+    "playerId": 559,
+    "name": "Zaccharie Risacher",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Hawks",
+      "Mavericks"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "yves-missi-pelicans-international",
+    "playerId": 560,
+    "name": "Yves Missi",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "Cameroon",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "gradey-dick-clippers-international",
+    "playerId": 561,
+    "name": "Gradey Dick",
+    "number": 1,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Clippers",
+    "teams": [
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "luguentz-dort-hawks-international",
+    "playerId": 562,
+    "name": "Luguentz Dort",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Thunder",
+      "Hawks"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "nickeil-alexander-walker-hawks-international",
+    "playerId": 563,
+    "name": "Nickeil Alexander-Walker",
+    "number": 0,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Pelicans",
+      "Jazz",
+      "Timberwolves",
+      "Hawks"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "nicolas-batum-clippers-international",
+    "playerId": 564,
+    "name": "Nicolas Batum",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Trail Blazers",
+      "Hornets",
+      "Clippers"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "neemias-queta-celtics-international",
+    "playerId": 565,
+    "name": "Neemias Queta",
+    "number": 88,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "Portugal",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "santi-aldama-mavericks-international",
+    "playerId": 566,
+    "name": "Santi Aldama",
+    "number": 7,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Grizzlies",
+      "Mavericks"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null
   }
 ]

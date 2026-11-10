@@ -810,5 +810,172 @@
     "draftYear": 2003,
     "entryId": "lebron-james-heat-dynasty",
     "rating": 98
+  },
+  {
+    "entryId": "byron-scott-lakers-dynasty",
+    "playerId": 545,
+    "name": "Byron Scott",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Pacers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null
+  },
+  {
+    "entryId": "andre-iguodala-warriors-dynasty",
+    "playerId": 546,
+    "name": "Andre Iguodala",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Warriors",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Warriors",
+      "Heat"
+    ],
+    "rating": 80,
+    "accolades": [
+      "4x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null
+  },
+  {
+    "entryId": "danny-green-spurs-dynasty",
+    "playerId": 547,
+    "name": "Danny Green",
+    "number": 14,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Spurs",
+    "teams": [
+      "Cavaliers",
+      "Spurs",
+      "Raptors",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null
+  },
+  {
+    "entryId": "kc-jones-celtics-dynasty",
+    "playerId": 548,
+    "name": "K.C. Jones",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 78,
+    "accolades": [
+      "8x Champion",
+      "HOF"
+    ],
+    "country": "USA",
+    "rings": 8,
+    "draftYear": null
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-dynasty",
+    "playerId": 549,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "8x Champion",
+      "ROY",
+      "HOF"
+    ],
+    "country": "USA",
+    "rings": 8,
+    "draftYear": null
+  },
+  {
+    "entryId": "ron-harper-bulls-dynasty",
+    "playerId": 550,
+    "name": "Ron Harper",
+    "number": 9,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "5x Champion"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null
+  },
+  {
+    "entryId": "michael-cooper-lakers-dynasty",
+    "playerId": 551,
+    "name": "Michael Cooper",
+    "number": 21,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "5x Champion",
+      "DPOY"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null
   }
 ]

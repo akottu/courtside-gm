@@ -931,5 +931,158 @@
     "country": "USA",
     "rings": 1,
     "draftYear": null
+  },
+  {
+    "entryId": "avery-johnson-spurs-spurs-legends",
+    "playerId": 567,
+    "name": "Avery Johnson",
+    "number": 6,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "SuperSonics",
+      "Nuggets",
+      "Spurs",
+      "Mavericks",
+      "Warriors"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Champion",
+      "The Little General"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "patty-mills-spurs-spurs-legends",
+    "playerId": 568,
+    "name": "Patty Mills",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Trail Blazers",
+      "Spurs",
+      "Nets",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Australia",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "stephen-jackson-spurs-spurs-legends",
+    "playerId": 569,
+    "name": "Stephen Jackson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Spurs",
+    "teams": [
+      "Nets",
+      "Spurs",
+      "Hawks",
+      "Pacers",
+      "Warriors",
+      "Bobcats",
+      "Bucks",
+      "Clippers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion",
+      "Captain Jack"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "tiago-splitter-spurs-spurs-legends",
+    "playerId": 570,
+    "name": "Tiago Splitter",
+    "number": 22,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hawks",
+      "76ers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Brazil",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "stephon-castle-spurs-spurs-legends",
+    "playerId": 571,
+    "name": "Stephon Castle",
+    "number": 5,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Versatile Guard"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "tobias-harris-spurs-spurs-legends",
+    "playerId": 572,
+    "name": "Tobias Harris",
+    "number": 12,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Bucks",
+      "Magic",
+      "Pistons",
+      "Clippers",
+      "76ers",
+      "Pistons",
+      "Spurs"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Veteran Scorer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
   }
 ]
