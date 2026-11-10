@@ -25,7 +25,7 @@ const DISPLAY_GROUPS: { label: string; filter: (c: PoolUnlockCondition) => boole
   { label: "Starter", filter: (c) => c.poolId === "modern-day" },
   { label: "Category Pools", filter: (c) => ["all-stars", "hall-of-fame", "champions", "nba-75", "international", "retired-jerseys", "no-rings", "dynasty", "big-men", "guards-only", "wings", "one-team", "journeymen"].includes(c.poolId) },
   { label: "Team Legends", filter: (c) => c.poolId.endsWith("-legends") && c.poolId !== "all-decades" },
-  { label: "By Era", filter: (c) => c.poolId.endsWith("-stars") || c.poolId === "pre-merger" },
+  { label: "By Era", filter: (c) => (c.poolId.endsWith("-stars") && c.poolId !== "all-stars") || c.poolId === "pre-merger" },
   { label: "Jersey Pools", filter: (c) => c.poolId.startsWith("jersey-") },
   { label: "Ultimate", filter: (c) => c.poolId === "all-decades" || c.poolId === "legends" },
 ];
