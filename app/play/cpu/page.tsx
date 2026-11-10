@@ -10,6 +10,7 @@ import { useCoins } from "@/lib/useCoins";
 import { useWins } from "@/lib/useWins";
 import { supabase } from "@/lib/supabase";
 import { poolDisplayInfo, isPoolTierUnlocked, getPoolCost, getPoolCondition } from "@/lib/poolUnlocks";
+import { usePoolUnlockSync } from "@/lib/usePoolUnlockSync";
 import { dailyTheme } from "@/lib/dailyThemes";
 
 type Difficulty = "all" | "stars";
@@ -130,6 +131,7 @@ function PoolCard({
 }
 
 export default function CpuPage() {
+  usePoolUnlockSync(); // Retroactively unlock pools from past wins
   const [difficulty, setDifficulty] = useState<Difficulty>("all");
   const [showAll, setShowAll] = useState(false);
   const [search, setSearch] = useState("");
