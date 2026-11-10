@@ -3,6 +3,7 @@ import ActivityFeed from "@/components/ActivityFeed";
 import DailyStreak from "@/components/DailyStreak";
 import DailyThemeCard from "@/components/DailyThemeCard";
 import WeeklyTournament from "@/components/DailyTournament";
+import OpenGamesAlert from "@/components/OpenGamesAlert";
 import SiteHeader from "@/components/SiteHeader";
 import WeeklyChallenge from "@/components/WeeklyChallenge";
 import WeeklyMissions from "@/components/WeeklyMissions";
@@ -27,6 +28,8 @@ export default function LandingPage() {
         </div>
 
         <YourGames scope="all" hideWhenEmpty />
+
+        <OpenGamesAlert />
 
         <DailyStreak />
 
