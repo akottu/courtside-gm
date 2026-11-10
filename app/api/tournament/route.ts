@@ -388,13 +388,9 @@ export async function POST(request: Request) {
     // Replace existing entry with new bids
     entries[existingIdx] = entry;
   } else {
-    // Bump weakest CPU if at capacity
-    const cpuEntries = entries.filter((e) => e.is_cpu);
-    if (entries.length >= MAX_ENTRIES && cpuEntries.length > 0) {
-      // Remove a random CPU (they don't have team_rating yet since draft hasn't resolved)
-      const cpuIdx = entries.findIndex((e) => e.is_cpu);
-      if (cpuIdx >= 0) entries.splice(cpuIdx, 1);
-    }
+    // Replace a CPU with this human entry
+    const cpuIdx = entries.findIndex((e) => e.is_cpu);
+    if (cpuIdx >= 0) entries.splice(cpuIdx, 1);
     entries.push(entry);
   }
 
