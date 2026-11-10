@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
+import { useCoins } from "@/lib/useCoins";
 import { useWins } from "@/lib/useWins";
-import { isPoolUnlocked } from "@/lib/poolUnlocks";
+import { isPoolUnlocked, POOL_CONDITIONS, poolDisplayInfo } from "@/lib/poolUnlocks";
 import { groupAction } from "@/lib/groupClient";
 import { matchAction } from "@/lib/matchClient";
 import { LIVE_BID_SECONDS } from "@/lib/pvp";
@@ -198,13 +199,15 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
 }
 
 // --- Pool Picker ---
-// Same for both online and friends: 3 clean options.
+// Dropdown showing all unlocked+purchased pools grouped by category.
 
-const MP_POOLS = [
-  { id: "any", name: "Any pool" },
-  { id: "modern-day", name: "Modern Day" },
-  { id: "legends", name: "Legends" },
-  { id: "all-decades", name: "All" },
+const POOL_GROUPS: { label: string; poolIds: string[] }[] = [
+  { label: "Starter", poolIds: ["modern-day"] },
+  { label: "Category", poolIds: ["all-stars", "hall-of-fame", "champions", "nba-75", "international", "retired-jerseys", "no-rings", "dynasty", "big-men", "guards-only", "wings", "one-team", "journeymen"] },
+  { label: "Team Legends", poolIds: ["lakers-legends", "celtics-legends", "bulls-legends", "warriors-legends", "knicks-legends", "heat-legends", "sixers-legends", "rockets-legends", "suns-legends", "mavs-legends", "spurs-legends", "bucks-legends"] },
+  { label: "By Era", poolIds: ["2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars", "1980s-stars", "1970s-stars", "1960s-stars", "pre-merger"] },
+  { label: "Jersey", poolIds: ["jersey-0-1", "jersey-23", "jersey-3", "jersey-33", "jersey-24"] },
+  { label: "Ultimate", poolIds: ["all-decades", "legends"] },
 ];
 
 function PoolPicker({ category, setCategory }: {
@@ -212,30 +215,86 @@ function PoolPicker({ category, setCategory }: {
   setCategory: (c: string) => void;
 }) {
   const { wins } = useWins();
+  const { purchasedPools, unlockedPools } = useCoins();
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+
+  const searchLower = search.toLowerCase().trim();
+
+  // Build list of playable pools
+  const playable = POOL_CONDITIONS
+    .filter((c) => isPoolUnlocked(c.poolId, wins, purchasedPools, unlockedPools))
+    .map((c) => c.poolId);
+  const playableSet = new Set(playable);
+
+  const selectedName = category === "any" ? "Any pool" : poolDisplayInfo(category).name;
+
   return (
-    <div>
+    <div className="relative">
       <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Player pool</p>
-      <div className="flex flex-wrap gap-1.5">
-        {MP_POOLS.map((c) => {
-          const locked = c.id !== "any" && !isPoolUnlocked(c.id, wins);
-          return (
+      <button
+        onClick={() => setOpen(!open)}
+        className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-sm font-semibold transition ${
+          open ? "border-amber-500 bg-amber-500/5 text-amber-300" : "border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:border-neutral-700"
+        }`}
+      >
+        <span>{selectedName}</span>
+        <span className="text-xs text-neutral-500">{open ? "▲" : "▼"}</span>
+      </button>
+
+      {open && (
+        <div className="absolute left-0 right-0 z-30 mt-1 max-h-72 overflow-y-auto rounded-xl border border-neutral-800 bg-neutral-900 shadow-xl">
+          {/* Search */}
+          <div className="sticky top-0 border-b border-neutral-800 bg-neutral-900 p-2">
+            <input
+              type="text"
+              placeholder="Search pools..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-1.5 text-xs text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
+              autoFocus
+            />
+          </div>
+
+          {/* Any pool option */}
+          {(!searchLower || "any pool".includes(searchLower)) && (
             <button
-              key={c.id}
-              onClick={() => !locked && setCategory(c.id)}
-              disabled={locked}
-              className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
-                locked
-                  ? "cursor-not-allowed border-neutral-800 text-neutral-600 opacity-50"
-                  : category === c.id
-                    ? "border-amber-500 bg-amber-500/10 text-amber-300"
-                    : "border-neutral-800 text-neutral-500 hover:text-neutral-300"
+              onClick={() => { setCategory("any"); setOpen(false); setSearch(""); }}
+              className={`w-full px-3 py-2 text-left text-xs font-semibold transition hover:bg-neutral-800 ${
+                category === "any" ? "text-amber-400" : "text-neutral-300"
               }`}
             >
-              {locked ? `🔒 ${c.name}` : c.name}
+              Any pool
             </button>
-          );
-        })}
-      </div>
+          )}
+
+          {/* Grouped pools */}
+          {POOL_GROUPS.map((group) => {
+            const available = group.poolIds.filter((id) => {
+              if (!playableSet.has(id)) return false;
+              if (!searchLower) return true;
+              return poolDisplayInfo(id).name.toLowerCase().includes(searchLower) || id.includes(searchLower);
+            });
+            if (available.length === 0) return null;
+            return (
+              <div key={group.label}>
+                <p className="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-neutral-600">{group.label}</p>
+                {available.map((id) => (
+                  <button
+                    key={id}
+                    onClick={() => { setCategory(id); setOpen(false); setSearch(""); }}
+                    className={`w-full px-3 py-1.5 text-left text-xs font-semibold transition hover:bg-neutral-800 ${
+                      category === id ? "text-amber-400" : "text-neutral-300"
+                    }`}
+                  >
+                    {poolDisplayInfo(id).name}
+                  </button>
+                ))}
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
