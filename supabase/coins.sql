@@ -8,9 +8,28 @@ ALTER TABLE profiles ADD COLUMN IF NOT EXISTS coins integer NOT NULL DEFAULT 200
 -- (starter pools are free and don't need to be tracked)
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS purchased_pools text[] NOT NULL DEFAULT '{}';
 
+-- Track which pools are condition-unlocked (roster-based unlocks, stored after each game)
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS unlocked_pools text[] NOT NULL DEFAULT '{}';
+
 -- Track which cosmetics each user has purchased
 -- (achievement unlocks availability, coins purchase the item)
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS purchased_cosmetics text[] NOT NULL DEFAULT '{}';
+
+-- Add newly unlocked pools (from roster-based conditions) to a user's unlocked list
+CREATE OR REPLACE FUNCTION unlock_pools(pool_ids text[])
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+BEGIN
+  UPDATE profiles
+  SET unlocked_pools = (
+    SELECT array_agg(DISTINCT elem)
+    FROM unnest(unlocked_pools || pool_ids) AS elem
+  )
+  WHERE id = auth.uid();
+END;
+$$;
 
 -- Atomically award coins to a user
 CREATE OR REPLACE FUNCTION award_coins(amount integer)

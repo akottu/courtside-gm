@@ -52,7 +52,7 @@ function DraftPageInner() {
   const categoryParam = challenge ? challenge.category : searchParams.get("category");
   const { loading: authLoading, user } = useAuth();
   const { wins, loading: winsLoading } = useWins();
-  const { purchasedPools, loading: coinsLoading } = useCoins();
+  const { purchasedPools, unlockedPools, loading: coinsLoading } = useCoins();
   const { draft, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft, startDailyDraft, startChallengeDraft } = useGame();
   const [simulated, setSimulated] = useState(false);
   const initializedRef = useRef(false);
@@ -110,7 +110,7 @@ function DraftPageInner() {
     }
     // Pool unlock check — skip for weekly challenges and replays (user just played this pool)
     const isReplay = searchParams.get("replay") === "1";
-    if (!challenge && !isReplay && !winsLoading && !coinsLoading && !isPoolUnlocked(validCategory, wins, purchasedPools)) {
+    if (!challenge && !isReplay && !winsLoading && !coinsLoading && !isPoolUnlocked(validCategory, wins, purchasedPools, unlockedPools)) {
       router.replace("/play/cpu");
       return;
     }
@@ -118,7 +118,7 @@ function DraftPageInner() {
     if (!challenge && !isReplay && (winsLoading || coinsLoading)) return;
     initializedRef.current = true;
     startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly);
-  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, wins, winsLoading, purchasedPools, coinsLoading]);
+  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, wins, winsLoading, purchasedPools, unlockedPools, coinsLoading]);
 
   useEffect(() => {
     if (draft?.phase === "revealing") {

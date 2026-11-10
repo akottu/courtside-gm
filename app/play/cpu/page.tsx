@@ -9,7 +9,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { useCoins } from "@/lib/useCoins";
 import { useWins } from "@/lib/useWins";
 import { supabase } from "@/lib/supabase";
-import { poolDisplayInfo, isPoolTierUnlocked, getPoolCost } from "@/lib/poolUnlocks";
+import { poolDisplayInfo, isPoolTierUnlocked, getPoolCost, getPoolCondition } from "@/lib/poolUnlocks";
 import { dailyTheme } from "@/lib/dailyThemes";
 
 type Difficulty = "all" | "stars";
@@ -60,6 +60,7 @@ function PoolCard({
   wins,
   coins,
   purchasedPools,
+  unlockedPools,
   starsParam,
   fullWidth,
   onPurchase,
@@ -68,24 +69,27 @@ function PoolCard({
   wins: number;
   coins: number;
   purchasedPools: string[];
+  unlockedPools: string[];
   starsParam: string;
   fullWidth?: boolean;
   onPurchase?: (poolId: string, cost: number) => void;
 }) {
   const info = poolDisplayInfo(poolId);
-  const tierUnlocked = isPoolTierUnlocked(poolId, wins);
+  const cond = getPoolCondition(poolId);
+  const tierUnlocked = isPoolTierUnlocked(poolId, wins, unlockedPools);
   const cost = getPoolCost(poolId);
   const purchased = cost === 0 || purchasedPools.includes(poolId);
   const canAfford = coins >= cost;
   const fw = fullWidth ? "col-span-2 sm:col-span-3" : "";
 
-  // Tier locked — need more wins
+  // Tier locked — show condition
   if (!tierUnlocked) {
     return (
       <div className={`flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/30 px-3 py-3.5 text-center opacity-40 ${fw}`}>
         <span className="text-sm font-bold text-neutral-500">{info.name}</span>
         <span className="mt-1 flex items-center gap-1 text-[10px] text-neutral-600">
           <LockIcon className="h-3 w-3" />
+          {cond?.description && <span className="ml-0.5">{cond.description}</span>}
         </span>
       </div>
     );
@@ -133,7 +137,7 @@ export default function CpuPage() {
   const [purchasing, setPurchasing] = useState(false);
   const { user } = useAuth();
   const { wins } = useWins();
-  const { coins, purchasedPools, refresh: refreshCoins } = useCoins();
+  const { coins, purchasedPools, unlockedPools, refresh: refreshCoins } = useCoins();
   const starsParam = difficulty === "stars" ? "&stars=1" : "";
 
   async function handlePurchase(poolId: string, cost: number) {
@@ -250,7 +254,7 @@ export default function CpuPage() {
                 <span className="mt-0.5 text-sm font-bold text-white group-hover:text-amber-400">{poolDisplayInfo(lastPlayed).name}</span>
               </Link>
             ) : !daily ? null : (
-              <PoolCard poolId="all-stars" wins={wins} coins={coins} purchasedPools={purchasedPools} starsParam={starsParam} onPurchase={handlePurchase} />
+              <PoolCard poolId="all-stars" wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} onPurchase={handlePurchase} />
             )}
           </div>
         )}
@@ -295,13 +299,13 @@ export default function CpuPage() {
                 {cat.label === "Ultimate" ? (
                   <div className="flex w-full flex-col gap-2">
                     {cat.pools.map((poolId) => (
-                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} starsParam={starsParam} onPurchase={handlePurchase} fullWidth />
+                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} onPurchase={handlePurchase} fullWidth />
                     ))}
                   </div>
                 ) : (
                   <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
                     {cat.pools.map((poolId) => (
-                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} starsParam={starsParam} onPurchase={handlePurchase} />
+                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} onPurchase={handlePurchase} />
                     ))}
                   </div>
                 )}

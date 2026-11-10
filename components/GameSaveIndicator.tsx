@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 import { buildGameRecord, fetchChallengeStandings, saveGameRecord, type ChallengeStandingRow } from "@/lib/gameRecords";
 import { gameCoins } from "@/lib/coins";
+import { checkPoolUnlocks } from "@/lib/poolUnlocks";
 import { supabase } from "@/lib/supabase";
 import type { HistoryEntry } from "@/lib/draft";
 import type { SeriesResult } from "@/lib/simulation";
@@ -106,6 +107,25 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
       });
       setCoinsEarned(coinResult);
       void Promise.resolve(supabase.rpc("award_coins", { amount: coinResult.total })).catch(() => {});
+      // Fire-and-forget: check roster-based pool unlocks on wins.
+      if (payload.series.winner === "user") {
+        const rosterPlayerIds = payload.userRoster
+          .filter(Boolean)
+          .map((e) => e!.player.id);
+        // Get current unlocked pools from profile
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("unlocked_pools")
+          .eq("id", userId)
+          .single();
+        const alreadyUnlocked = (profile?.unlocked_pools as string[]) ?? [];
+        const newPools = checkPoolUnlocks(rosterPlayerIds, alreadyUnlocked);
+        if (newPools.length > 0) {
+          void Promise.resolve(
+            supabase.rpc("unlock_pools", { pool_ids: newPools })
+          ).catch(() => {});
+        }
+      }
       // Fire-and-forget: enter tournament if this is a tournament game.
       if (payload.tournamentEntry) {
         const { data: sessionData } = await supabase.auth.getSession();

@@ -1,6 +1,8 @@
 "use client";
 
-import { UNLOCK_TIERS, poolDisplayInfo, getUnlockProgress } from "@/lib/poolUnlocks";
+import { POOL_CONDITIONS, poolDisplayInfo, isPoolTierUnlocked, type PoolUnlockCondition } from "@/lib/poolUnlocks";
+import { useWins } from "@/lib/useWins";
+import { useCoins } from "@/lib/useCoins";
 
 function LockIcon({ className }: { className?: string }) {
   return (
@@ -18,77 +20,76 @@ function CheckIcon({ className }: { className?: string }) {
   );
 }
 
-export default function PoolUnlockProgress({ wins }: { wins: number }) {
-  const progress = getUnlockProgress(wins);
+/** Group conditions by type for display. */
+const DISPLAY_GROUPS: { label: string; filter: (c: PoolUnlockCondition) => boolean }[] = [
+  { label: "Starter", filter: (c) => c.poolId === "modern-day" },
+  { label: "Category Pools", filter: (c) => ["all-stars", "hall-of-fame", "champions", "nba-75", "international", "retired-jerseys", "no-rings", "dynasty", "big-men", "guards-only", "wings", "one-team", "journeymen"].includes(c.poolId) },
+  { label: "Team Legends", filter: (c) => c.poolId.endsWith("-legends") && c.poolId !== "all-decades" },
+  { label: "By Era", filter: (c) => c.poolId.endsWith("-stars") || c.poolId === "pre-merger" },
+  { label: "Jersey Pools", filter: (c) => c.poolId.startsWith("jersey-") },
+  { label: "Ultimate", filter: (c) => c.poolId === "all-decades" || c.poolId === "legends" },
+];
+
+export default function PoolUnlockProgress() {
+  const { wins } = useWins();
+  const { unlockedPools, purchasedPools } = useCoins();
 
   return (
     <div className="w-full">
       <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-neutral-500">Pool Unlocks</h2>
       <div className="flex flex-col gap-3">
-        {UNLOCK_TIERS.map((tier) => {
-          const unlocked = wins >= tier.wins;
-          const isCurrent = tier === progress.currentTier && progress.nextTier !== null;
+        {DISPLAY_GROUPS.map((group) => {
+          const conditions = POOL_CONDITIONS.filter(group.filter);
+          if (conditions.length === 0) return null;
+          const unlockedCount = conditions.filter((c) => isPoolTierUnlocked(c.poolId, wins, unlockedPools)).length;
+          const allUnlocked = unlockedCount === conditions.length;
 
           return (
             <div
-              key={tier.label}
+              key={group.label}
               className={`rounded-xl border px-4 py-3 ${
-                unlocked
+                allUnlocked
                   ? "border-amber-500/30 bg-amber-500/5"
-                  : "border-neutral-800 bg-neutral-900/30 opacity-60"
+                  : "border-neutral-800 bg-neutral-900/30"
               }`}
             >
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  {unlocked ? (
-                    <CheckIcon className="h-4 w-4 text-green-400" />
-                  ) : (
-                    <LockIcon className="h-4 w-4 text-neutral-500" />
-                  )}
-                  <span className={`text-sm font-bold ${unlocked ? "text-amber-400" : "text-neutral-500"}`}>
-                    {tier.label}
-                  </span>
-                </div>
+                <span className={`text-sm font-bold ${allUnlocked ? "text-amber-400" : "text-neutral-400"}`}>
+                  {group.label}
+                </span>
                 <span className="text-[11px] text-neutral-500">
-                  {unlocked ? "Unlocked" : `${tier.wins} win${tier.wins !== 1 ? "s" : ""}`}
+                  {unlockedCount}/{conditions.length}
                 </span>
               </div>
 
-              {/* Pool chips */}
-              <div className="mt-2 flex flex-wrap gap-1">
-                {tier.pools.map((poolId) => {
-                  const info = poolDisplayInfo(poolId);
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {conditions.map((cond) => {
+                  const unlocked = isPoolTierUnlocked(cond.poolId, wins, unlockedPools);
+                  const purchased = cond.cost === 0 || purchasedPools.includes(cond.poolId);
+                  const info = poolDisplayInfo(cond.poolId);
+
                   return (
                     <span
-                      key={poolId}
-                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                        unlocked
-                          ? "bg-amber-500/10 text-amber-300"
-                          : "bg-neutral-800 text-neutral-600"
+                      key={cond.poolId}
+                      title={unlocked ? (purchased ? "Purchased" : `🪙 ${cond.cost}`) : cond.description}
+                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        unlocked && purchased
+                          ? "bg-emerald-500/10 text-emerald-400"
+                          : unlocked
+                            ? "bg-amber-500/10 text-amber-300"
+                            : "bg-neutral-800 text-neutral-600"
                       }`}
                     >
+                      {unlocked ? (
+                        purchased ? <CheckIcon className="h-3 w-3" /> : <span>🪙</span>
+                      ) : (
+                        <LockIcon className="h-2.5 w-2.5" />
+                      )}
                       {info.name}
                     </span>
                   );
                 })}
               </div>
-
-              {/* Progress bar for current tier */}
-              {isCurrent && progress.nextTier && (
-                <div className="mt-2">
-                  <div className="h-1 w-full overflow-hidden rounded-full bg-neutral-800">
-                    <div
-                      className="h-full rounded-full bg-amber-500 transition-all"
-                      style={{
-                        width: `${Math.min(100, ((wins - tier.wins) / (progress.nextTier.wins - tier.wins)) * 100)}%`,
-                      }}
-                    />
-                  </div>
-                  <p className="mt-1 text-[10px] text-neutral-500">
-                    {progress.winsToNext} more win{progress.winsToNext !== 1 ? "s" : ""} to {progress.nextTier.label}
-                  </p>
-                </div>
-              )}
             </div>
           );
         })}

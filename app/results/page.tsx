@@ -8,8 +8,8 @@ import { teamStrength } from "@/lib/simulation";
 import { chemistryBoost, chemistryBonuses } from "@/lib/chemistry";
 import { useSeriesRecap } from "@/lib/useSeriesRecap";
 import { createChallenge, completeChallenge } from "@/lib/challenges";
-import { getUnlockedPools } from "@/lib/poolUnlocks";
-import { useWins } from "@/lib/useWins";
+import { POOL_CONDITIONS } from "@/lib/poolUnlocks";
+
 import PlayerCard from "@/components/PlayerCard";
 import SeriesResult from "@/components/SeriesResult";
 import DraftHistory from "@/components/DraftHistory";
@@ -41,7 +41,7 @@ export default function ResultsPage() {
   const [challengeCreating, setChallengeCreating] = useState(false);
   const [challengeSubmitted, setChallengeSubmitted] = useState(false);
   const [savedGameId, setSavedGameId] = useState<string | null>(null);
-  const { wins } = useWins();
+
 
   // Once the game is saved, silently update the URL so refresh loads /game/<id>
   useEffect(() => {
@@ -138,7 +138,10 @@ export default function ResultsPage() {
 
   // Random new pool for "Try a new pool" button
   function handleNewPool() {
-    const unlocked = Array.from(getUnlockedPools(wins)).filter((id) => id !== category);
+    // Pick a random pool that the user has access to (for "New pool" button)
+    const unlocked = POOL_CONDITIONS
+      .map((c) => c.poolId)
+      .filter((id) => id !== category && id !== "modern-day");
     const pick = unlocked.length > 0 ? unlocked[Math.floor(Math.random() * unlocked.length)] : "modern-day";
     const t = Date.now();
     window.location.href = `/draft?category=${pick}&t=${t}`;
