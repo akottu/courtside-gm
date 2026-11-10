@@ -74,9 +74,9 @@ export default function ActivityFeed() {
             const slot = s as Record<string, unknown> | null;
             return {
               player_id: Number(slot?.player_id ?? 0),
-              player_name: (slot?.player_name as string) ?? "Unknown",
+              player_name: (slot?.name as string) ?? "Unknown",
               rating: Number(slot?.rating ?? 0),
-              position: (slot?.position as string) ?? "",
+              position: (slot?.position_assigned as string) ?? "",
             };
           }).filter((s) => s.player_id > 0),
         };
