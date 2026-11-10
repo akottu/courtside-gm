@@ -93,7 +93,7 @@ export default function Leaderboard() {
     <section className="w-full">
       <h2 className="mb-1 text-sm font-bold uppercase tracking-widest text-amber-400">Leaderboard</h2>
       <p className="mb-3 text-xs text-neutral-600">
-        Top 5 by net wins vs CPU &middot; minimum {LEADERBOARD_MIN_GAMES} games
+        Top 5 by net wins vs CPU
       </p>
 
       {rows === null ? (
@@ -104,7 +104,7 @@ export default function Leaderboard() {
         </div>
       ) : rows.length === 0 ? (
         <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-6 text-center text-xs text-neutral-500">
-          Nobody has {LEADERBOARD_MIN_GAMES} games yet. Play {LEADERBOARD_MIN_GAMES} and you&rsquo;re on the board.
+          No games yet. Play one and you&rsquo;re on the board.
         </p>
       ) : (
         <LeaderboardList rows={rows} userId={user?.id ?? null} />

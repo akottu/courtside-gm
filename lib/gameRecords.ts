@@ -216,7 +216,7 @@ export interface LeaderboardRow {
   gm_title: string | null;
 }
 
-export const LEADERBOARD_MIN_GAMES = 5;
+export const LEADERBOARD_MIN_GAMES = 1;
 export const LEADERBOARD_SIZE = 10;
 
 export async function fetchLeaderboard(
