@@ -31,7 +31,20 @@ BEGIN
 END;
 $$;
 
--- Atomically award coins to a user
+-- Server-side coin award (takes uid, for API routes using service role)
+CREATE OR REPLACE FUNCTION award_coins_server(uid uuid, amount integer)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+BEGIN
+  UPDATE profiles
+  SET coins = coins + amount
+  WHERE id = uid;
+END;
+$$;
+
+-- Atomically award coins to a user (client-side, uses auth.uid())
 CREATE OR REPLACE FUNCTION award_coins(amount integer)
 RETURNS void
 LANGUAGE plpgsql

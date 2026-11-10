@@ -187,6 +187,20 @@ async function rateGroup(
       .eq("match_id", match.id)
       .eq("user_id", ids[seat]);
   }
+
+  // Award coins based on placement (skip CPU seats)
+  for (let seat = 0; seat < ids.length; seat++) {
+    if (cpuIds.has(ids[seat])) continue;
+    const place = results.place[seat];
+    // PvP base: winner gets 500, everyone else 100
+    let coins = place === 1 ? 500 : 100;
+    // Placement bonuses for groups: 2nd gets extra, 3rd-4th modest
+    if (ids.length >= 4) {
+      if (place === 1) coins += 200;     // group winner bonus
+      else if (place === 2) coins += 100; // runner-up bonus
+    }
+    void db.rpc("award_coins_server", { uid: ids[seat], amount: coins }).then(null, () => {});
+  }
 }
 
 /**

@@ -5,9 +5,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 import { buildGameRecord, fetchChallengeStandings, saveGameRecord, type ChallengeStandingRow } from "@/lib/gameRecords";
-import { gameCoins } from "@/lib/coins";
+import { gameCoins, COINS } from "@/lib/coins";
+import { currentDay, getMissions, checkMissions } from "@/lib/missions";
 import { checkPoolUnlocks } from "@/lib/poolUnlocks";
 import { supabase } from "@/lib/supabase";
+import type { GameRecord } from "@/lib/gameRecords";
 import type { HistoryEntry } from "@/lib/draft";
 import type { SeriesResult } from "@/lib/simulation";
 import type { Roster } from "@/lib/types";
@@ -94,8 +96,23 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId }),
       }).catch(() => {});
-      // Fire-and-forget: update daily streak.
-      void Promise.resolve(supabase.rpc("update_daily_streak", { p_user_id: userId })).catch(() => {});
+      // Fire-and-forget: update daily streak and award streak coins.
+      void (async () => {
+        try {
+          // Check streak BEFORE updating (to see if this extends it)
+          const { data: pre } = await supabase.from("profiles").select("streak_count").eq("id", userId).single();
+          const hadStreak = (pre?.streak_count as number ?? 0) > 0;
+          await supabase.rpc("update_daily_streak", { p_user_id: userId });
+          // If they had a streak going and just extended it, award streak coins
+          if (hadStreak) {
+            const streakKey = `streak-coins-${currentDay()}`;
+            if (!sessionStorage.getItem(streakKey)) {
+              void Promise.resolve(supabase.rpc("award_coins", { amount: COINS.STREAK_DAY })).catch(() => {});
+              try { sessionStorage.setItem(streakKey, "1"); } catch {}
+            }
+          }
+        } catch {}
+      })();
       // Award coins for this game.
       const isPvp = false; // CPU game; PvP coin awards happen in their own save flows
       const coinResult = gameCoins({
@@ -107,6 +124,40 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
       });
       setCoinsEarned(coinResult);
       void Promise.resolve(supabase.rpc("award_coins", { amount: coinResult.total })).catch(() => {});
+      // Fire-and-forget: check missions and award coins for newly completed ones.
+      void (async () => {
+        try {
+          const day = currentDay();
+          const eastern = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+          const todayStart = new Date(eastern);
+          todayStart.setHours(0, 0, 0, 0);
+          const { data: todayGames } = await supabase
+            .from("games")
+            .select("*")
+            .eq("user_id", userId)
+            .gte("played_at", todayStart.toISOString());
+          if (!todayGames) return;
+          const missions = getMissions(day);
+          const results = checkMissions(missions, todayGames as GameRecord[]);
+          const completed = results.filter((r) => r.completed).length;
+          // Check how many were completed before this game (stored in sessionStorage)
+          const key = `missions-coins-${day}`;
+          const prev = parseInt(sessionStorage.getItem(key) ?? "0", 10);
+          if (completed > prev) {
+            const newlyCompleted = completed - prev;
+            let missionCoins = newlyCompleted * COINS.MISSION_COMPLETE;
+            // All 3 done bonus
+            if (completed === 3 && prev < 3) missionCoins += COINS.ALL_MISSIONS_BONUS;
+            void Promise.resolve(supabase.rpc("award_coins", { amount: missionCoins })).catch(() => {});
+            // Add to the displayed coin breakdown
+            setCoinsEarned((c) => c ? {
+              total: c.total + missionCoins,
+              breakdown: [...c.breakdown, { label: `Mission${newlyCompleted > 1 ? "s" : ""}`, amount: missionCoins }],
+            } : c);
+          }
+          try { sessionStorage.setItem(key, String(completed)); } catch {}
+        } catch {}
+      })();
       // Fire-and-forget: check roster-based pool unlocks on wins.
       if (payload.series.winner === "user") {
         const rosterPlayerIds = payload.userRoster

@@ -180,6 +180,17 @@ async function finishMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatc
   const { error } = await db.from("games").insert(w.games);
   if (error) console.warn("[match] couldn't save game rows:", error.message);
 
+  // Award coins for PvP result to each human player
+  for (const g of w.games) {
+    if (!g.user_id) continue;
+    const won = g.user_won as boolean;
+    const sr = g.series_result as string;
+    let amount = won ? 500 : 100; // PVP_WIN / PVP_LOSS
+    if (won && sr === "4-0") amount += 50;  // sweep bonus
+    if (won && sr === "4-3") amount += 75;  // game 7 bonus
+    void db.rpc("award_coins_server", { uid: g.user_id, amount }).then(null, () => {});
+  }
+
   // Fire-and-forget: regenerate AI titles for both players
   for (const g of w.games) {
     if (g.user_id) {
