@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 import { useCoins } from "@/lib/useCoins";
@@ -22,6 +23,85 @@ function GoogleMark() {
         d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07Z"
       />
     </svg>
+  );
+}
+
+/**
+ * Avatar button that opens a small dropdown with Profile + Sign out, so the
+ * header stays one line on phones. Closes on outside click, Escape, or
+ * picking an item.
+ */
+function AccountMenu({
+  displayName,
+  avatarUrl,
+  onSignOut,
+}: {
+  displayName: string | null | undefined;
+  avatarUrl: string | null | undefined;
+  onSignOut: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label="Account menu"
+        title={displayName ?? undefined}
+        className="flex items-center gap-2 rounded-full transition hover:opacity-90"
+      >
+        <Avatar name={displayName ?? null} url={avatarUrl ?? null} size={28} />
+        <span className="hidden max-w-[12ch] truncate text-xs font-semibold text-neutral-200 sm:inline">
+          {displayName}
+        </span>
+      </button>
+      {open && (
+        <div
+          role="menu"
+          className="absolute right-0 top-full mt-2 w-40 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 py-1 shadow-xl"
+        >
+          <Link
+            href="/profile"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="block px-3 py-2 text-sm font-semibold text-neutral-200 transition hover:bg-neutral-900 hover:text-amber-400"
+          >
+            Profile
+          </Link>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setOpen(false);
+              onSignOut();
+            }}
+            className="block w-full px-3 py-2 text-left text-sm font-semibold text-neutral-400 transition hover:bg-neutral-900 hover:text-neutral-100"
+          >
+            Sign out
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -50,7 +130,7 @@ export default function SiteHeader() {
             <>
               <Link
                 href="/profile"
-                className="rounded-full border border-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-300 transition hover:border-amber-500 hover:text-amber-400"
+                className="hidden rounded-full border border-neutral-800 px-3 py-1.5 text-xs sm:inline-flex font-semibold text-neutral-300 transition hover:border-amber-500 hover:text-amber-400"
               >
                 Profile
               </Link>
@@ -59,18 +139,7 @@ export default function SiteHeader() {
                   🪙 {coins.toLocaleString()}
                 </span>
               )}
-              <Link href="/profile" className="flex items-center gap-2" title={displayName ?? undefined}>
-                <Avatar name={displayName} url={avatarUrl} size={28} />
-                <span className="hidden max-w-[12ch] truncate text-xs font-semibold text-neutral-200 sm:inline">
-                  {displayName}
-                </span>
-              </Link>
-              <button
-                onClick={() => void signOut()}
-                className="rounded-full px-2.5 py-1.5 text-xs font-semibold text-neutral-500 transition hover:text-neutral-200"
-              >
-                Sign out
-              </button>
+              <AccountMenu displayName={displayName} avatarUrl={avatarUrl} onSignOut={() => void signOut()} />
             </>
           ) : (
             <button
