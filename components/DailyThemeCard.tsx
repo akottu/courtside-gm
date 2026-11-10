@@ -27,11 +27,18 @@ export default function DailyThemeCard() {
 
     void (async () => {
       // Find the best winning team for today's daily draft
+      // Daily games are stored with category = theme.id, played today
+      const now = new Date();
+      const eastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
+      const todayStart = new Date(eastern);
+      todayStart.setHours(0, 0, 0, 0);
+
       const { data } = await supabase
         .from("games")
         .select("user_avg_rating, series_result, user_won, profiles!inner(display_name, avatar_url)")
-        .eq("daily_date", dateLabel)
+        .eq("category", theme.id)
         .eq("user_won", true)
+        .gte("played_at", todayStart.toISOString())
         .order("user_avg_rating", { ascending: false })
         .limit(1);
 
