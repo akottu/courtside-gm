@@ -6,8 +6,11 @@ import PlayerSilhouette from "@/components/PlayerSilhouette";
 import { ACHIEVEMENTS, achievementById } from "@/lib/achievements";
 import { useAchievements } from "@/lib/AchievementsContext";
 import { useAuth } from "@/lib/AuthContext";
+import { useCoins } from "@/lib/useCoins";
 import { buildStyle, nameStyle, NAME_COLORS, NO_AVATAR, RINGS, type ProfileStyle } from "@/lib/cosmetics";
 import { AVATAR_PLAYERS, jerseyAvatarPlayer, jerseyAvatarValue } from "@/lib/jerseyAvatar";
+import { COINS } from "@/lib/coins";
+import { supabase } from "@/lib/supabase";
 
 type Tab = "picture" | "color" | "ring" | "title";
 
@@ -15,7 +18,9 @@ type Tab = "picture" | "color" | "ring" | "title";
 export default function AvatarPicker() {
   const { user, displayName, providerAvatarUrl } = useAuth();
   const { unlocked, rewards, style, equip } = useAchievements();
+  const { coins, purchasedCosmetics, refresh: refreshCoins } = useCoins();
   const [open, setOpen] = useState(false);
+  const [buying, setBuying] = useState(false);
   const [tab, setTab] = useState<Tab>("picture");
   const [query, setQuery] = useState("");
   const [saving, setSaving] = useState(false);
@@ -44,6 +49,27 @@ export default function AvatarPicker() {
 
   if (!user) return null;
   const current = jerseyAvatarPlayer(style.avatar);
+
+  /** Whether a cosmetic has been purchased (or is free). */
+  const isPurchased = (cosmeticId: string) => purchasedCosmetics.includes(cosmeticId);
+
+  /** Buy a cosmetic with coins, then equip it. */
+  async function buyAndWear(cosmeticId: string, cost: number, patch: Partial<ProfileStyle>) {
+    if (!supabase || buying) return;
+    setBuying(true);
+    setError(null);
+    const { data } = await supabase.rpc("purchase_cosmetic", { cosmetic_id: cosmeticId, cost });
+    if (!data) {
+      setError("Not enough coins");
+      setBuying(false);
+      return;
+    }
+    refreshCoins();
+    setSaving(true);
+    setError(await equip(patch));
+    setSaving(false);
+    setBuying(false);
+  }
 
   async function wear(patch: Partial<ProfileStyle>) {
     setSaving(true);
@@ -130,19 +156,25 @@ export default function AvatarPicker() {
           <p className="mt-2 text-[11px] text-neutral-600">Win a series with a legend to earn his jersey.</p>
           <div className="mt-2 grid max-h-80 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6">
             {jerseys.map((p) => {
-              const owned = rewards.jerseys.has(p.id) || current?.id === p.id;
-              const tip = tipFor(`jersey:${p.id}`, owned) || (owned ? "" : `Win a series with ${p.name}`);
+              const achievementEarned = rewards.jerseys.has(p.id) || current?.id === p.id;
+              const purchased = isPurchased(`jersey:${p.id}`);
+              const owned = achievementEarned && purchased;
+              const canBuy = achievementEarned && !purchased && coins >= COINS.JERSEY_COST;
+              const tip = tipFor(`jersey:${p.id}`, owned) || (owned ? "" : !achievementEarned ? `Win a series with ${p.name}` : `🪙 ${COINS.JERSEY_COST} to unlock`);
               return (
                 <button
                   key={p.id}
                   title={tip}
-                  className={tile(current?.id === p.id, !owned)}
-                  disabled={saving || !owned}
-                  onClick={() => void wear({ avatar: jerseyAvatarValue(p) })}
+                  className={tile(current?.id === p.id, !achievementEarned)}
+                  disabled={saving || buying || (!owned && !canBuy)}
+                  onClick={() => {
+                    if (owned) void wear({ avatar: jerseyAvatarValue(p) });
+                    else if (canBuy) void buyAndWear(`jersey:${p.id}`, COINS.JERSEY_COST, { avatar: jerseyAvatarValue(p) });
+                  }}
                 >
                   <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-12 w-12" />
                   <span className="w-full truncate text-center text-[10px] text-neutral-400">
-                    {owned ? "" : "🔒 "}
+                    {!achievementEarned ? "🔒 " : !purchased ? "🪙 " : ""}
                     {p.name.split(" ").slice(-1)[0]}
                   </span>
                 </button>
@@ -159,21 +191,27 @@ export default function AvatarPicker() {
             <span className="text-[10px] text-neutral-500">Plain white</span>
           </button>
           {Object.entries(NAME_COLORS).map(([id, c]) => {
-            const owned = rewards.colors.has(id);
+            const achievementEarned = rewards.colors.has(id);
+            const purchased = isPurchased(`color:${id}`);
+            const owned = achievementEarned && purchased;
+            const canBuy = achievementEarned && !purchased && coins >= c.cost;
             const tip = tipFor(`color:${id}`, owned);
             return (
               <button
                 key={id}
                 title={tip}
-                className={`${tile(style.color === id, !owned)} items-start px-3 py-2`}
-                disabled={saving || !owned}
-                onClick={() => void wear({ color: id })}
+                className={`${tile(style.color === id, !achievementEarned)} items-start px-3 py-2`}
+                disabled={saving || buying || (!owned && !canBuy)}
+                onClick={() => {
+                  if (owned) void wear({ color: id });
+                  else if (canBuy) void buyAndWear(`color:${id}`, c.cost, { color: id });
+                }}
               >
                 <span className="max-w-full truncate text-sm font-bold" style={nameStyle(id)}>
                   {displayName}
                 </span>
                 <span className="text-[10px] text-neutral-500">
-                  {owned ? "" : "🔒 "}
+                  {!achievementEarned ? "🔒 " : !purchased ? `🪙 ${c.cost} ` : ""}
                   {c.label}
                 </span>
               </button>
@@ -189,19 +227,25 @@ export default function AvatarPicker() {
             <span className="text-[10px] text-neutral-500">No ring</span>
           </button>
           {Object.entries(RINGS).map(([id, r]) => {
-            const owned = rewards.rings.has(id);
+            const achievementEarned = rewards.rings.has(id);
+            const purchased = isPurchased(`ring:${id}`);
+            const owned = achievementEarned && purchased;
+            const canBuy = achievementEarned && !purchased && coins >= r.cost;
             const tip = tipFor(`ring:${id}`, owned);
             return (
               <button
                 key={id}
                 title={tip}
-                className={tile(style.ring === id, !owned)}
-                disabled={saving || !owned}
-                onClick={() => void wear({ ring: id })}
+                className={tile(style.ring === id, !achievementEarned)}
+                disabled={saving || buying || (!owned && !canBuy)}
+                onClick={() => {
+                  if (owned) void wear({ ring: id });
+                  else if (canBuy) void buyAndWear(`ring:${id}`, r.cost, { ring: id });
+                }}
               >
                 <Avatar name={displayName} url={preview({ ring: id })} size={44} />
                 <span className="text-[10px] text-neutral-500">
-                  {owned ? "" : "🔒 "}
+                  {!achievementEarned ? "🔒 " : !purchased ? `🪙 ${r.cost} ` : ""}
                   {r.label}
                 </span>
               </button>

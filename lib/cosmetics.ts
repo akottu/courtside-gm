@@ -62,6 +62,8 @@ export interface NameColor {
   /** A solid color, or a CSS gradient for the specials. */
   css: string;
   gradient?: boolean;
+  /** Coin cost to purchase (after achievement unlocks it). */
+  cost: number;
 }
 
 /** The 30 franchises, keyed by current name; historical names map onto them. */
@@ -142,18 +144,18 @@ function teamGradient(team: string): string {
 }
 
 export const NAME_COLORS: Record<string, NameColor> = {
-  ...Object.fromEntries(FRANCHISES.map((f) => [f.id, { label: f.team, css: teamGradient(f.team), gradient: true }])),
-  GOLD: { label: "Championship gold", css: "linear-gradient(90deg,#F5D06F,#FFF1B8,#E0A526)", gradient: true },
-  PRISM: { label: "Prism", css: "linear-gradient(90deg,#F87171,#FBBF24,#34D399,#60A5FA,#C084FC)", gradient: true },
-  HOTRED: { label: "Hot Hand", css: "#EF4444" },
-  COMEBACK: { label: "Comeback Orange", css: "linear-gradient(90deg,#F97316,#FDBA74,#EA580C)", gradient: true },
-  DEVOTION: { label: "Devotion Pink", css: "#F472B6" },
-  FROST: { label: "Frost Blue", css: "linear-gradient(90deg,#7DD3FC,#E0F2FE,#38BDF8)", gradient: true },
-  TOXIC: { label: "Toxic Green", css: "#4ADE80" },
-  ROYAL: { label: "Royal Purple", css: "linear-gradient(90deg,#A855F7,#E9D5FF,#7C3AED)", gradient: true },
-  MIDNIGHT: { label: "Midnight", css: "linear-gradient(90deg,#1E3A5F,#60A5FA,#1E3A5F)", gradient: true },
-  SUNSET: { label: "Sunset", css: "linear-gradient(90deg,#F97316,#EC4899,#8B5CF6)", gradient: true },
-  BLAZE: { label: "Blaze", css: "linear-gradient(90deg,#EF4444,#F59E0B,#EF4444)", gradient: true },
+  ...Object.fromEntries(FRANCHISES.map((f) => [f.id, { label: f.team, css: teamGradient(f.team), gradient: true, cost: 200 }])),
+  GOLD: { label: "Championship gold", css: "linear-gradient(90deg,#F5D06F,#FFF1B8,#E0A526)", gradient: true, cost: 1000 },
+  PRISM: { label: "Prism", css: "linear-gradient(90deg,#F87171,#FBBF24,#34D399,#60A5FA,#C084FC)", gradient: true, cost: 2000 },
+  HOTRED: { label: "Hot Hand", css: "#EF4444", cost: 750 },
+  COMEBACK: { label: "Comeback Orange", css: "linear-gradient(90deg,#F97316,#FDBA74,#EA580C)", gradient: true, cost: 500 },
+  DEVOTION: { label: "Devotion Pink", css: "#F472B6", cost: 500 },
+  FROST: { label: "Frost Blue", css: "linear-gradient(90deg,#7DD3FC,#E0F2FE,#38BDF8)", gradient: true, cost: 500 },
+  TOXIC: { label: "Toxic Green", css: "#4ADE80", cost: 500 },
+  ROYAL: { label: "Royal Purple", css: "linear-gradient(90deg,#A855F7,#E9D5FF,#7C3AED)", gradient: true, cost: 750 },
+  MIDNIGHT: { label: "Midnight", css: "linear-gradient(90deg,#1E3A5F,#60A5FA,#1E3A5F)", gradient: true, cost: 750 },
+  SUNSET: { label: "Sunset", css: "linear-gradient(90deg,#F97316,#EC4899,#8B5CF6)", gradient: true, cost: 750 },
+  BLAZE: { label: "Blaze", css: "linear-gradient(90deg,#EF4444,#F59E0B,#EF4444)", gradient: true, cost: 750 },
 };
 
 /** Inline style for a GM's name in their chosen color (empty if none). */
@@ -172,27 +174,29 @@ export interface Ring {
   label: string;
   /** CSS background for the ring (drawn as a padded circle behind the avatar). */
   css: string;
+  /** Coin cost to purchase (after achievement unlocks it). */
+  cost: number;
 }
 
 export const RINGS: Record<string, Ring> = {
-  bronze: { label: "Bronze", css: "linear-gradient(135deg,#B87333,#E3A06B,#8A5523)" },
-  silver: { label: "Silver", css: "linear-gradient(135deg,#9CA3AF,#F3F4F6,#6B7280)" },
-  gold: { label: "Gold", css: "linear-gradient(135deg,#D4A017,#FFE58A,#B8860B)" },
-  diamond: { label: "Diamond", css: "conic-gradient(#A5F3FC,#E0E7FF,#F0ABFC,#A5F3FC,#BAE6FD,#A5F3FC)" },
-  flame: { label: "Flame", css: "conic-gradient(#F97316,#FACC15,#EF4444,#F97316,#FDBA74,#F97316)" },
-  ice: { label: "Ice", css: "linear-gradient(135deg,#7DD3FC,#E0F2FE,#38BDF8)" },
-  crown: { label: "Crown", css: "conic-gradient(#FACC15,#A855F7,#FACC15,#A855F7,#FACC15)" },
-  lightning: { label: "Lightning", css: "linear-gradient(135deg,#FDE047,#FFFFFF,#60A5FA)" },
-  platinum: { label: "Platinum", css: "linear-gradient(135deg,#E5E7EB,#FFFFFF,#9CA3AF,#E5E7EB)" },
-  emerald: { label: "Emerald", css: "linear-gradient(135deg,#059669,#34D399,#065F46)" },
-  obsidian: { label: "Obsidian", css: "linear-gradient(135deg,#1F2937,#4B5563,#111827)" },
-  rainbow: { label: "Rainbow", css: "conic-gradient(#EF4444,#F59E0B,#22C55E,#3B82F6,#A855F7,#EF4444)" },
-  ruby: { label: "Ruby", css: "linear-gradient(135deg,#DC2626,#FCA5A5,#991B1B)" },
-  neon: { label: "Neon", css: "conic-gradient(#22D3EE,#A3E635,#F472B6,#22D3EE,#818CF8,#22D3EE)" },
-  sapphire: { label: "Sapphire", css: "linear-gradient(135deg,#1D4ED8,#93C5FD,#1E3A8A)" },
-  amethyst: { label: "Amethyst", css: "linear-gradient(135deg,#7C3AED,#DDD6FE,#5B21B6)" },
-  solar: { label: "Solar", css: "conic-gradient(#FACC15,#F97316,#EF4444,#FACC15,#FDE047,#FACC15)" },
-  void: { label: "Void", css: "conic-gradient(#0F172A,#6366F1,#0F172A,#8B5CF6,#0F172A)" },
-  toxic: { label: "Toxic", css: "conic-gradient(#22C55E,#86EFAC,#14532D,#22C55E,#4ADE80,#22C55E)" },
-  sunset: { label: "Sunset", css: "linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)" },
+  bronze: { label: "Bronze", css: "linear-gradient(135deg,#B87333,#E3A06B,#8A5523)", cost: 300 },
+  silver: { label: "Silver", css: "linear-gradient(135deg,#9CA3AF,#F3F4F6,#6B7280)", cost: 500 },
+  gold: { label: "Gold", css: "linear-gradient(135deg,#D4A017,#FFE58A,#B8860B)", cost: 1000 },
+  diamond: { label: "Diamond", css: "conic-gradient(#A5F3FC,#E0E7FF,#F0ABFC,#A5F3FC,#BAE6FD,#A5F3FC)", cost: 2000 },
+  flame: { label: "Flame", css: "conic-gradient(#F97316,#FACC15,#EF4444,#F97316,#FDBA74,#F97316)", cost: 1000 },
+  ice: { label: "Ice", css: "linear-gradient(135deg,#7DD3FC,#E0F2FE,#38BDF8)", cost: 750 },
+  crown: { label: "Crown", css: "conic-gradient(#FACC15,#A855F7,#FACC15,#A855F7,#FACC15)", cost: 1500 },
+  lightning: { label: "Lightning", css: "linear-gradient(135deg,#FDE047,#FFFFFF,#60A5FA)", cost: 1000 },
+  platinum: { label: "Platinum", css: "linear-gradient(135deg,#E5E7EB,#FFFFFF,#9CA3AF,#E5E7EB)", cost: 1500 },
+  emerald: { label: "Emerald", css: "linear-gradient(135deg,#059669,#34D399,#065F46)", cost: 2000 },
+  obsidian: { label: "Obsidian", css: "linear-gradient(135deg,#1F2937,#4B5563,#111827)", cost: 2000 },
+  rainbow: { label: "Rainbow", css: "conic-gradient(#EF4444,#F59E0B,#22C55E,#3B82F6,#A855F7,#EF4444)", cost: 3000 },
+  ruby: { label: "Ruby", css: "linear-gradient(135deg,#DC2626,#FCA5A5,#991B1B)", cost: 1500 },
+  neon: { label: "Neon", css: "conic-gradient(#22D3EE,#A3E635,#F472B6,#22D3EE,#818CF8,#22D3EE)", cost: 1500 },
+  sapphire: { label: "Sapphire", css: "linear-gradient(135deg,#1D4ED8,#93C5FD,#1E3A8A)", cost: 1000 },
+  amethyst: { label: "Amethyst", css: "linear-gradient(135deg,#7C3AED,#DDD6FE,#5B21B6)", cost: 1500 },
+  solar: { label: "Solar", css: "conic-gradient(#FACC15,#F97316,#EF4444,#FACC15,#FDE047,#FACC15)", cost: 2000 },
+  void: { label: "Void", css: "conic-gradient(#0F172A,#6366F1,#0F172A,#8B5CF6,#0F172A)", cost: 2500 },
+  toxic: { label: "Toxic", css: "conic-gradient(#22C55E,#86EFAC,#14532D,#22C55E,#4ADE80,#22C55E)", cost: 1500 },
+  sunset: { label: "Sunset", css: "linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)", cost: 1500 },
 };

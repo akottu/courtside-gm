@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase";
 interface CoinState {
   coins: number;
   purchasedPools: string[];
+  purchasedCosmetics: string[];
   loading: boolean;
   refresh: () => void;
 }
@@ -15,6 +16,7 @@ export function useCoins(): CoinState {
   const { user } = useAuth();
   const [coins, setCoins] = useState(0);
   const [purchasedPools, setPurchasedPools] = useState<string[]>([]);
+  const [purchasedCosmetics, setPurchasedCosmetics] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
@@ -24,13 +26,14 @@ export function useCoins(): CoinState {
     }
     const { data } = await supabase
       .from("profiles")
-      .select("coins, purchased_pools")
+      .select("coins, purchased_pools, purchased_cosmetics")
       .eq("id", user.id)
       .single();
 
     if (data) {
       setCoins(data.coins as number ?? 0);
       setPurchasedPools((data.purchased_pools as string[]) ?? []);
+      setPurchasedCosmetics((data.purchased_cosmetics as string[]) ?? []);
     }
     setLoading(false);
   }, [user]);
@@ -39,5 +42,5 @@ export function useCoins(): CoinState {
     void load();
   }, [load]);
 
-  return { coins, purchasedPools, loading, refresh: load };
+  return { coins, purchasedPools, purchasedCosmetics, loading, refresh: load };
 }

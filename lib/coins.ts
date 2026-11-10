@@ -28,6 +28,9 @@ export const COINS = {
   // Streaks
   STREAK_DAY: 25,        // Per day of streak maintained
 
+  // Cosmetic costs
+  JERSEY_COST: 150,      // Per jersey avatar
+
   // Tournament placement
   TOURNAMENT_1ST: 500,
   TOURNAMENT_2ND: 300,

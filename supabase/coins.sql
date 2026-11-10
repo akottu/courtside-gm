@@ -8,6 +8,10 @@ ALTER TABLE profiles ADD COLUMN IF NOT EXISTS coins integer NOT NULL DEFAULT 200
 -- (starter pools are free and don't need to be tracked)
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS purchased_pools text[] NOT NULL DEFAULT '{}';
 
+-- Track which cosmetics each user has purchased
+-- (achievement unlocks availability, coins purchase the item)
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS purchased_cosmetics text[] NOT NULL DEFAULT '{}';
+
 -- Atomically award coins to a user
 CREATE OR REPLACE FUNCTION award_coins(amount integer)
 RETURNS void
@@ -18,6 +22,38 @@ BEGIN
   UPDATE profiles
   SET coins = coins + amount
   WHERE id = auth.uid();
+END;
+$$;
+
+-- Purchase a cosmetic: deducts coins and adds cosmetic to purchased list
+CREATE OR REPLACE FUNCTION purchase_cosmetic(cosmetic_id text, cost integer)
+RETURNS boolean
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+  current_coins integer;
+  current_cosmetics text[];
+BEGIN
+  SELECT coins, purchased_cosmetics INTO current_coins, current_cosmetics
+  FROM profiles
+  WHERE id = auth.uid()
+  FOR UPDATE;
+
+  IF cosmetic_id = ANY(current_cosmetics) THEN
+    RETURN true;
+  END IF;
+
+  IF current_coins < cost THEN
+    RETURN false;
+  END IF;
+
+  UPDATE profiles
+  SET coins = coins - cost,
+      purchased_cosmetics = array_append(purchased_cosmetics, cosmetic_id)
+  WHERE id = auth.uid();
+
+  RETURN true;
 END;
 $$;
 
