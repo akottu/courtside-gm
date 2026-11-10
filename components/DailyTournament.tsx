@@ -96,7 +96,7 @@ export default function WeeklyTournament() {
                       : "bg-neutral-800 text-neutral-400"
                   }`}
                 >
-                  {e.display_name} · {e.team_rating}
+                  {e.display_name}
                 </span>
               ))}
             </div>
