@@ -139,7 +139,7 @@ export default function BidInput({ budget, disabled = false, disabledReason, onS
           onClick={() => onSubmit(amount)}
           className="w-2/3 rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
         >
-          Lock In Bid <span className="text-black/50">(B)</span>
+          Bid <span className="text-black/50">(B)</span>
         </button>
       </div>
     </div>
