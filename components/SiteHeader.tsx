@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
+import { useCoins } from "@/lib/useCoins";
 import Avatar from "./Avatar";
 
 function GoogleMark() {
@@ -31,6 +32,7 @@ function GoogleMark() {
  */
 export default function SiteHeader() {
   const { enabled, loading, user, displayName, avatarUrl, signInWithGoogle, signOut, error } = useAuth();
+  const { coins, loading: coinsLoading } = useCoins();
 
   if (!enabled) return null;
 
@@ -52,6 +54,11 @@ export default function SiteHeader() {
               >
                 Profile
               </Link>
+              {!coinsLoading && (
+                <span className="flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-400">
+                  🪙 {coins.toLocaleString()}
+                </span>
+              )}
               <Link href="/profile" className="flex items-center gap-2" title={displayName ?? undefined}>
                 <Avatar name={displayName} url={avatarUrl} size={28} />
                 <span className="hidden max-w-[12ch] truncate text-xs font-semibold text-neutral-200 sm:inline">

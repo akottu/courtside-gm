@@ -1,12 +1,16 @@
 /**
  * Pool unlock progression system.
  *
- * Players start with only Modern Day unlocked and earn more pools
- * as they accumulate wins. The weekly challenge is always open.
+ * Two layers:
+ * 1. Win tiers gate which pools BECOME available to purchase.
+ * 2. Coins must be spent to actually unlock individual pools.
+ *
+ * Starter pools (Modern Day) are free. The weekly challenge is always open.
  */
 
 import { CATEGORIES } from "./categories";
 import { THEMES } from "./dailyThemes";
+import { POOL_COST } from "./coins";
 
 export interface UnlockTier {
   /** Number of wins required to unlock this tier. */
@@ -86,11 +90,31 @@ export function getUnlockedPools(wins: number): Set<string> {
   return unlocked;
 }
 
-/** Check if a specific pool is unlocked for a given win count. */
-export function isPoolUnlocked(poolId: string, wins: number): boolean {
+/** Check if a specific pool is unlocked for a given win count (tier-only, ignores purchase). */
+export function isPoolTierUnlocked(poolId: string, wins: number): boolean {
   // Pools not in the unlock system are always available (e.g. daily themes)
   if (!ALL_UNLOCK_POOL_IDS.has(poolId)) return true;
   return getUnlockedPools(wins).has(poolId);
+}
+
+/** Check if a pool is fully playable: tier unlocked AND purchased (or free). */
+export function isPoolUnlocked(poolId: string, wins: number, purchasedPools: string[] = []): boolean {
+  // Pools not in the unlock system are always available
+  if (!ALL_UNLOCK_POOL_IDS.has(poolId)) return true;
+  // Must be in an unlocked tier
+  if (!getUnlockedPools(wins).has(poolId)) return false;
+  // Starter pools are free
+  const tier = getPoolTier(poolId);
+  if (tier && tier.label === "Starter") return true;
+  // Must be purchased
+  return purchasedPools.includes(poolId);
+}
+
+/** Get the coin cost for a pool. */
+export function getPoolCost(poolId: string): number {
+  const tier = getPoolTier(poolId);
+  if (!tier) return 0;
+  return POOL_COST[tier.label] ?? 0;
 }
 
 /** Get the tier info for a specific pool. */

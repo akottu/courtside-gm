@@ -1,0 +1,59 @@
+-- Currency system: add coins to profiles
+-- Run this in the Supabase SQL editor
+
+-- Add coins column (default 200 for new users, existing users get 200 too)
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS coins integer NOT NULL DEFAULT 200;
+
+-- Track which pools each user has purchased
+-- (starter pools are free and don't need to be tracked)
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS purchased_pools text[] NOT NULL DEFAULT '{}';
+
+-- Atomically award coins to a user
+CREATE OR REPLACE FUNCTION award_coins(amount integer)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+BEGIN
+  UPDATE profiles
+  SET coins = coins + amount
+  WHERE id = auth.uid();
+END;
+$$;
+
+-- Purchase a pool: deducts coins and adds pool to purchased list
+-- Returns true if successful, false if not enough coins or already purchased
+CREATE OR REPLACE FUNCTION purchase_pool(pool_id text, cost integer)
+RETURNS boolean
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+  current_coins integer;
+  current_pools text[];
+BEGIN
+  -- Get current state
+  SELECT coins, purchased_pools INTO current_coins, current_pools
+  FROM profiles
+  WHERE id = auth.uid()
+  FOR UPDATE;
+
+  -- Already purchased?
+  IF pool_id = ANY(current_pools) THEN
+    RETURN true;
+  END IF;
+
+  -- Not enough coins?
+  IF current_coins < cost THEN
+    RETURN false;
+  END IF;
+
+  -- Deduct and add pool
+  UPDATE profiles
+  SET coins = coins - cost,
+      purchased_pools = array_append(purchased_pools, pool_id)
+  WHERE id = auth.uid();
+
+  RETURN true;
+END;
+$$;

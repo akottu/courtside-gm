@@ -6,9 +6,10 @@ import Leaderboard from "@/components/Leaderboard";
 import PageHeading from "@/components/play/PageHeading";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
+import { useCoins } from "@/lib/useCoins";
 import { useWins } from "@/lib/useWins";
 import { supabase } from "@/lib/supabase";
-import { poolDisplayInfo, isPoolUnlocked } from "@/lib/poolUnlocks";
+import { poolDisplayInfo, isPoolTierUnlocked, getPoolCost } from "@/lib/poolUnlocks";
 import { dailyTheme } from "@/lib/dailyThemes";
 
 type Difficulty = "all" | "stars";
@@ -57,20 +58,31 @@ function LockIcon({ className }: { className?: string }) {
 function PoolCard({
   poolId,
   wins,
+  coins,
+  purchasedPools,
   starsParam,
   fullWidth,
+  onPurchase,
 }: {
   poolId: string;
   wins: number;
+  coins: number;
+  purchasedPools: string[];
   starsParam: string;
   fullWidth?: boolean;
+  onPurchase?: (poolId: string, cost: number) => void;
 }) {
   const info = poolDisplayInfo(poolId);
-  const locked = !isPoolUnlocked(poolId, wins);
+  const tierUnlocked = isPoolTierUnlocked(poolId, wins);
+  const cost = getPoolCost(poolId);
+  const purchased = cost === 0 || purchasedPools.includes(poolId);
+  const canAfford = coins >= cost;
+  const fw = fullWidth ? "col-span-2 sm:col-span-3" : "";
 
-  if (locked) {
+  // Tier locked — need more wins
+  if (!tierUnlocked) {
     return (
-      <div className={`flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/30 px-3 py-3.5 text-center opacity-50 ${fullWidth ? "col-span-2 sm:col-span-3" : ""}`}>
+      <div className={`flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/30 px-3 py-3.5 text-center opacity-40 ${fw}`}>
         <span className="text-sm font-bold text-neutral-500">{info.name}</span>
         <span className="mt-1 flex items-center gap-1 text-[10px] text-neutral-600">
           <LockIcon className="h-3 w-3" />
@@ -79,10 +91,31 @@ function PoolCard({
     );
   }
 
+  // Tier unlocked but not purchased — show buy button
+  if (!purchased) {
+    return (
+      <button
+        onClick={() => canAfford && onPurchase?.(poolId, cost)}
+        disabled={!canAfford}
+        className={`flex flex-col items-center justify-center rounded-xl border px-3 py-3.5 text-center transition ${
+          canAfford
+            ? "border-amber-500/30 bg-amber-500/5 hover:border-amber-500 hover:bg-amber-500/10 cursor-pointer"
+            : "border-neutral-800 bg-neutral-900/30 opacity-50 cursor-not-allowed"
+        } ${fw}`}
+      >
+        <span className={`text-sm font-bold ${canAfford ? "text-neutral-300" : "text-neutral-500"}`}>{info.name}</span>
+        <span className={`mt-1 flex items-center gap-1 text-[10px] font-bold ${canAfford ? "text-amber-400" : "text-neutral-600"}`}>
+          🪙 {cost.toLocaleString()}
+        </span>
+      </button>
+    );
+  }
+
+  // Purchased — playable
   return (
     <Link
       href={`/draft?category=${poolId}${starsParam}`}
-      className={`group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900 ${fullWidth ? "col-span-2 sm:col-span-3" : ""}`}
+      className={`group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900 ${fw}`}
     >
       <span className={`text-sm font-bold text-white group-hover:text-amber-400 ${fullWidth ? "text-base" : ""}`}>{info.name}</span>
       {fullWidth && info.description && (
@@ -97,9 +130,21 @@ export default function CpuPage() {
   const [showAll, setShowAll] = useState(false);
   const [search, setSearch] = useState("");
   const [lastPlayed, setLastPlayed] = useState<string | null>(null);
+  const [purchasing, setPurchasing] = useState(false);
   const { user } = useAuth();
   const { wins } = useWins();
+  const { coins, purchasedPools, refresh: refreshCoins } = useCoins();
   const starsParam = difficulty === "stars" ? "&stars=1" : "";
+
+  async function handlePurchase(poolId: string, cost: number) {
+    if (!supabase || !user || purchasing) return;
+    setPurchasing(true);
+    const { data } = await supabase.rpc("purchase_pool", { pool_id: poolId, cost });
+    if (data) {
+      refreshCoins();
+    }
+    setPurchasing(false);
+  }
 
   // Get today's daily theme
   const daily = useMemo(() => {
@@ -205,7 +250,7 @@ export default function CpuPage() {
                 <span className="mt-0.5 text-sm font-bold text-white group-hover:text-amber-400">{poolDisplayInfo(lastPlayed).name}</span>
               </Link>
             ) : !daily ? null : (
-              <PoolCard poolId="all-stars" wins={wins} starsParam={starsParam} />
+              <PoolCard poolId="all-stars" wins={wins} coins={coins} purchasedPools={purchasedPools} starsParam={starsParam} onPurchase={handlePurchase} />
             )}
           </div>
         )}
@@ -250,13 +295,13 @@ export default function CpuPage() {
                 {cat.label === "Ultimate" ? (
                   <div className="flex w-full flex-col gap-2">
                     {cat.pools.map((poolId) => (
-                      <PoolCard key={poolId} poolId={poolId} wins={wins} starsParam={starsParam} fullWidth />
+                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} starsParam={starsParam} onPurchase={handlePurchase} fullWidth />
                     ))}
                   </div>
                 ) : (
                   <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
                     {cat.pools.map((poolId) => (
-                      <PoolCard key={poolId} poolId={poolId} wins={wins} starsParam={starsParam} />
+                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} starsParam={starsParam} onPurchase={handlePurchase} />
                     ))}
                   </div>
                 )}

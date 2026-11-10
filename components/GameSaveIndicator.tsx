@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 import { buildGameRecord, fetchChallengeStandings, saveGameRecord, type ChallengeStandingRow } from "@/lib/gameRecords";
+import { gameCoins } from "@/lib/coins";
 import { supabase } from "@/lib/supabase";
 import type { HistoryEntry } from "@/lib/draft";
 import type { SeriesResult } from "@/lib/simulation";
@@ -49,6 +50,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
   const [status, setStatus] = useState<SaveStatus>("idle");
   const [message, setMessage] = useState<string | null>(null);
   const [standing, setStanding] = useState<{ rank: number; of: number; row: ChallengeStandingRow } | null>(null);
+  const [coinsEarned, setCoinsEarned] = useState<{ total: number; breakdown: { label: string; amount: number }[] } | null>(null);
 
   // The payload is stable for the life of this screen but isn't referentially
   // stable across renders, so it's read through a ref to keep it out of the
@@ -93,6 +95,17 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
       }).catch(() => {});
       // Fire-and-forget: update daily streak.
       void Promise.resolve(supabase.rpc("update_daily_streak", { p_user_id: userId })).catch(() => {});
+      // Award coins for this game.
+      const isPvp = false; // CPU game; PvP coin awards happen in their own save flows
+      const coinResult = gameCoins({
+        won: payload.series.winner === "user",
+        isPvp,
+        seriesResult: payload.series.winner === "user"
+          ? `${payload.series.userWins}-${payload.series.cpuWins}`
+          : `${payload.series.cpuWins}-${payload.series.userWins}`,
+      });
+      setCoinsEarned(coinResult);
+      void Promise.resolve(supabase.rpc("award_coins", { amount: coinResult.total })).catch(() => {});
       // Fire-and-forget: enter tournament if this is a tournament game.
       if (payload.tournamentEntry) {
         const { data: sessionData } = await supabase.auth.getSession();
@@ -228,11 +241,24 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
   }
 
   return (
-    <div className={`${base} text-emerald-400`}>
-      <span>&#10003; Game saved to your profile</span>
-      <Link href="/profile" className="font-semibold text-neutral-400 underline-offset-2 transition hover:text-amber-400 hover:underline">
-        View profile
-      </Link>
+    <div className="flex flex-col items-center gap-1 text-center text-xs">
+      <div className={`${base} text-emerald-400`}>
+        <span>&#10003; Game saved to your profile</span>
+        <Link href="/profile" className="font-semibold text-neutral-400 underline-offset-2 transition hover:text-amber-400 hover:underline">
+          View profile
+        </Link>
+      </div>
+      {coinsEarned && coinsEarned.total > 0 && (
+        <div className="flex items-center gap-1.5 text-amber-400">
+          <span className="text-sm font-bold">+{coinsEarned.total}</span>
+          <span className="text-[11px] text-amber-400/60">🪙</span>
+          {coinsEarned.breakdown.length > 1 && (
+            <span className="text-[10px] text-neutral-500">
+              ({coinsEarned.breakdown.map((b) => `${b.label} +${b.amount}`).join(", ")})
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }

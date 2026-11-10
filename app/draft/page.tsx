@@ -20,6 +20,7 @@ import { fetchChallenge } from "@/lib/challenges";
 import { isValidPoolId } from "@/lib/pools";
 import { dailyTheme } from "@/lib/dailyThemes";
 import { isPoolUnlocked } from "@/lib/poolUnlocks";
+import { useCoins } from "@/lib/useCoins";
 import { useWins } from "@/lib/useWins";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
 import playersData from "@/data/players.json";
@@ -51,6 +52,7 @@ function DraftPageInner() {
   const categoryParam = challenge ? challenge.category : searchParams.get("category");
   const { loading: authLoading, user } = useAuth();
   const { wins, loading: winsLoading } = useWins();
+  const { purchasedPools, loading: coinsLoading } = useCoins();
   const { draft, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft, startDailyDraft, startChallengeDraft } = useGame();
   const [simulated, setSimulated] = useState(false);
   const initializedRef = useRef(false);
@@ -108,15 +110,15 @@ function DraftPageInner() {
     }
     // Pool unlock check — skip for weekly challenges and replays (user just played this pool)
     const isReplay = searchParams.get("replay") === "1";
-    if (!challenge && !isReplay && !winsLoading && !isPoolUnlocked(validCategory, wins)) {
+    if (!challenge && !isReplay && !winsLoading && !coinsLoading && !isPoolUnlocked(validCategory, wins, purchasedPools)) {
       router.replace("/play/cpu");
       return;
     }
-    // Wait for wins to load before starting a non-challenge/non-replay draft
-    if (!challenge && !isReplay && winsLoading) return;
+    // Wait for wins/coins to load before starting a non-challenge/non-replay draft
+    if (!challenge && !isReplay && (winsLoading || coinsLoading)) return;
     initializedRef.current = true;
     startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly);
-  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, wins, winsLoading]);
+  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, wins, winsLoading, purchasedPools, coinsLoading]);
 
   useEffect(() => {
     if (draft?.phase === "revealing") {
