@@ -106,13 +106,14 @@ function DraftPageInner() {
         return;
       }
     }
-    // Pool unlock check — skip for weekly challenges (always open)
-    if (!challenge && !winsLoading && !isPoolUnlocked(validCategory, wins)) {
+    // Pool unlock check — skip for weekly challenges and replays (user just played this pool)
+    const isReplay = searchParams.get("replay") === "1";
+    if (!challenge && !isReplay && !winsLoading && !isPoolUnlocked(validCategory, wins)) {
       router.replace("/play/cpu");
       return;
     }
-    // Wait for wins to load before starting a non-challenge draft
-    if (!challenge && winsLoading) return;
+    // Wait for wins to load before starting a non-challenge/non-replay draft
+    if (!challenge && !isReplay && winsLoading) return;
     initializedRef.current = true;
     startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly);
   }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, wins, winsLoading]);

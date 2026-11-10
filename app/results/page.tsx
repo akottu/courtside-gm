@@ -107,7 +107,7 @@ export default function ResultsPage() {
     const t = Date.now();
     if (challengeWeek) window.location.href = `/draft?challenge=${challengeWeek}&t=${t}`;
     else if (dailyDate) window.location.href = `/draft?daily=${dailyDate}&t=${t}`;
-    else window.location.href = `/draft?category=${category}&t=${t}`;
+    else window.location.href = `/draft?category=${category}&replay=1&t=${t}`;
   }
 
   function handleHome() {
