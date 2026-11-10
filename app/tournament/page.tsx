@@ -21,11 +21,10 @@ interface TourneyPlayer {
   categories: string[];
 }
 
-interface RosterPlayer {
-  id: number;
-  name: string;
-  rating: number;
-  position: string;
+interface SubmitResult {
+  humanCount: number;
+  totalEntries: number;
+  status: string;
 }
 
 export default function TournamentPage() {
@@ -37,7 +36,7 @@ export default function TournamentPage() {
   const [status, setStatus] = useState<string>("open");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<SealedBid[] | null>(null);
-  const [result, setResult] = useState<{ roster: RosterPlayer[]; teamRating: number } | null>(null);
+  const [submitResult, setSubmitResult] = useState<SubmitResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -98,8 +97,8 @@ export default function TournamentPage() {
         setError(data.error ?? "Failed");
       } else {
         setSubmitted(list);
-        setResult({ roster: data.roster, teamRating: data.teamRating });
-        setEntryCount(data.entries);
+        setSubmitResult({ humanCount: data.humanCount, totalEntries: data.totalEntries, status: data.status });
+        setEntryCount(data.totalEntries);
         setStatus(data.status);
       }
     } catch {
@@ -119,43 +118,44 @@ export default function TournamentPage() {
     );
   }
 
-  // Result screen after submitting
-  if (result) {
+  // Confirmation screen after submitting
+  if (submitResult) {
+    const allHuman = submitResult.status === "resolved";
     return (
       <>
         <SiteHeader />
         <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10">
           <div className="text-center">
-            <h1 className="text-2xl font-extrabold text-white">Tournament Entry Submitted!</h1>
-            <p className="mt-2 text-sm text-neutral-400">{poolName} · {entryCount}/8 entered</p>
+            <p className="text-4xl">🔒</p>
+            <h1 className="mt-3 text-2xl font-extrabold text-white">Bids Locked In!</h1>
+            <p className="mt-2 text-sm text-neutral-400">{poolName}</p>
           </div>
 
-          <div className="w-full rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-4">
-            <p className="text-center text-xs font-bold uppercase tracking-widest text-amber-500/60">Your Roster</p>
-            <p className="mt-1 text-center font-mono text-3xl font-extrabold text-amber-400">{result.teamRating}</p>
-            <p className="text-center text-xs text-neutral-500">Team Rating</p>
-            <div className="mt-4 space-y-2">
-              {result.roster.map((p) => (
-                <div key={p.id} className="flex items-center justify-between rounded-lg bg-neutral-900/60 px-3 py-2">
-                  <div>
-                    <span className="text-sm font-bold text-white">{p.name}</span>
-                    <span className="ml-2 text-xs text-neutral-500">{p.position}</span>
-                  </div>
-                  <span className="font-mono text-sm font-bold text-amber-400">{p.rating}</span>
-                </div>
-              ))}
-              {result.roster.length === 0 && (
-                <p className="text-center text-sm text-neutral-500">No players won — try different bid allocation</p>
-              )}
-            </div>
+          <div className="w-full rounded-xl border border-purple-500/30 bg-purple-500/5 px-4 py-4 text-center">
+            {allHuman ? (
+              <>
+                <p className="text-sm font-bold text-purple-300">All 8 entries are in — the draft has resolved!</p>
+                <p className="mt-1 text-xs text-neutral-400">Head home to see the bracket results.</p>
+              </>
+            ) : (
+              <>
+                <p className="text-sm font-bold text-purple-300">
+                  {submitResult.humanCount} player{submitResult.humanCount !== 1 ? "s" : ""} entered so far
+                </p>
+                <p className="mt-1 text-xs text-neutral-400">
+                  The draft resolves once all 8 human entries are in, or Sunday midnight EST with CPU fill-ins.
+                  Your roster is determined by how your bids stack up against everyone else&rsquo;s.
+                </p>
+              </>
+            )}
           </div>
 
           <div className="flex w-full gap-3">
             <button
-              onClick={() => { setResult(null); setSubmitted(null); }}
+              onClick={() => { setSubmitResult(null); setSubmitted(null); }}
               className="flex-1 rounded-xl border border-neutral-700 bg-neutral-800 py-3 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"
             >
-              Try Again
+              Resubmit Bids
             </button>
             <button
               onClick={() => router.push("/")}

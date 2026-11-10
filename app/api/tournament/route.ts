@@ -10,8 +10,8 @@ export const runtime = "nodejs";
 const MAX_ENTRIES = 8;
 const BUDGET = 25;
 const ROSTER_SIZE = 5;
+const TOURNAMENT_POOL_SIZE = 40;
 
-// Realistic-sounding names for CPU fill-ins
 const CPU_NAMES = [
   "Jordan M.", "Marcus T.", "Chris W.", "Darius J.",
   "Malik R.", "Tyler B.", "Brandon K.", "Jaylen H.",
@@ -28,13 +28,29 @@ interface TournamentEntry {
   user_id: string;
   display_name: string;
   avatar_url: string | null;
-  roster: { id: number; name: string; rating: number; position: string }[];
-  team_rating: number;
+  bids: SealedBid[];         // Raw bids — not resolved until all 8 are in
+  roster?: RosterPlayer[];   // Only populated after resolution
+  team_rating?: number;      // Only populated after resolution
   joined_at: string;
   is_cpu?: boolean;
 }
 
-/** Current week string in Eastern time. */
+interface RosterPlayer {
+  id: number;
+  name: string;
+  rating: number;
+  position: string;
+}
+
+interface BracketMatch {
+  round: number;
+  match: number;
+  p1: string;
+  p2: string;
+  winner: string;
+  score: string;
+}
+
 function currentWeek(): string {
   const now = new Date();
   const eastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
@@ -44,7 +60,6 @@ function currentWeek(): string {
   return `${eastern.getFullYear()}-W${String(weekNum).padStart(2, "0")}`;
 }
 
-/** Pick this week's pool. */
 function weekPool(week: string): { id: string; name: string } {
   const POOLS = [
     "modern-day", "all-stars", "hall-of-fame", "champions",
@@ -58,8 +73,22 @@ function weekPool(week: string): { id: string; name: string } {
   const poolId = POOLS[Math.abs(hash) % POOLS.length];
   const cat = CATEGORIES.find((c) => c.id === poolId);
   const theme = THEMES.find((t) => t.id === poolId);
-  const name = cat?.name ?? (theme ? theme.name : poolId);
-  return { id: poolId, name };
+  return { id: poolId, name: cat?.name ?? (theme ? theme.name : poolId) };
+}
+
+/** Deterministic seeded shuffle for the week. */
+function seededPool(poolId: string, week: string): Player[] {
+  const fullPool = getPool(poolId);
+  if (fullPool.length <= TOURNAMENT_POOL_SIZE) return fullPool;
+  const shuffled = [...fullPool];
+  let seed = 0;
+  for (let i = 0; i < week.length; i++) seed = ((seed << 5) - seed + week.charCodeAt(i)) | 0;
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    seed = ((seed * 1103515245 + 12345) & 0x7fffffff);
+    const j = seed % (i + 1);
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled.slice(0, TOURNAMENT_POOL_SIZE);
 }
 
 function serviceClient() {
@@ -69,119 +98,186 @@ function serviceClient() {
   return createClient(url, key);
 }
 
-/** Generate a CPU sealed list for a pool. CPU bids ~proportional to rating. */
-function cpuSealedList(players: Player[]): SealedBid[] {
-  // Budget allocation: proportional to rating with some noise
+/** Generate CPU sealed bids proportional to rating with noise. */
+function cpuBids(players: Player[]): SealedBid[] {
   const totalRating = players.reduce((s, p) => s + p.rating, 0);
-  const bids: SealedBid[] = [];
-  let spent = 0;
-
-  // Sort by rating desc, bid on top players
   const sorted = [...players].sort((a, b) => b.rating - a.rating);
+  const bids: SealedBid[] = [];
+  let budget = BUDGET * 1.5; // CPUs overbid a bit
+
   for (const p of sorted) {
-    if (spent >= BUDGET) {
-      bids.push({ playerId: p.id, amount: 0 });
-      continue;
-    }
-    // CPU bids proportionally with noise
     const base = (p.rating / totalRating) * BUDGET * 2;
-    const noise = (Math.random() - 0.5) * 3;
-    const bid = Math.max(0, Math.min(BUDGET - spent, Math.round(base + noise)));
+    const noise = (Math.random() - 0.5) * 4;
+    const bid = Math.max(0, Math.min(BUDGET, Math.round(base + noise)));
     bids.push({ playerId: p.id, amount: bid });
-    spent += bid;
+    budget -= bid;
+    if (budget <= 0) {
+      // Rest are $0
+      for (const remaining of sorted.slice(sorted.indexOf(p) + 1)) {
+        if (!bids.some((b) => b.playerId === remaining.id)) {
+          bids.push({ playerId: remaining.id, amount: 0 });
+        }
+      }
+      break;
+    }
+  }
+  // Fill any missing
+  for (const p of players) {
+    if (!bids.some((b) => b.playerId === p.id)) {
+      bids.push({ playerId: p.id, amount: 0 });
+    }
   }
   return bids;
 }
 
-/** Resolve sealed list: user bids vs CPU bids → 5-man roster.
- *  Users can overbid (total > $25). Wins resolve highest-bid-first,
- *  and once $25 is spent, remaining wins are dropped. */
-function resolveSealedList(players: Player[], userBids: SealedBid[], cpuBids: SealedBid[]): { id: number; name: string; rating: number; position: string }[] {
-  const cpuMap = new Map(cpuBids.map((b) => [b.playerId, b.amount]));
-
-  // Determine which players the user outbid the CPU on, sorted by bid desc
-  const wonBids: { player: Player; cost: number }[] = [];
-
-  // Sort user bids highest first — resolve in that order
-  const sortedBids = [...userBids].filter((b) => b.amount > 0).sort((a, b) => b.amount - a.amount);
-
-  for (const bid of sortedBids) {
-    const player = players.find((p) => p.id === bid.playerId);
-    if (!player) continue;
-    const cpuBid = cpuMap.get(bid.playerId) ?? 0;
-    if (bid.amount > cpuBid || (bid.amount === cpuBid && Math.random() < 0.5)) {
-      wonBids.push({ player, cost: bid.amount });
-    }
-  }
-
-  // Also pick up $0 bids where CPU also bid $0 (coin flip)
-  for (const player of players) {
-    const userBid = userBids.find((b) => b.playerId === player.id)?.amount ?? 0;
-    const cpuBid = cpuMap.get(player.id) ?? 0;
-    if (userBid === 0 && cpuBid === 0 && Math.random() < 0.5 && !wonBids.some((w) => w.player.id === player.id)) {
-      wonBids.push({ player, cost: 0 });
-    }
-  }
-
-  // Apply budget: take wins in order until $25 is spent
-  let spent = 0;
-  const affordableWins: Player[] = [];
-  for (const { player, cost } of wonBids) {
-    if (spent + cost > BUDGET && cost > 0) continue; // Drop — over budget
-    spent += cost;
-    affordableWins.push(player);
-  }
-
-  // Pick best 5 by rating, respecting position slots
-  const roster: { id: number; name: string; rating: number; position: string }[] = [];
-  const filled = new Set<string>();
-  const positions = ["PG", "SG", "SF", "PF", "C"];
-
-  affordableWins.sort((a, b) => b.rating - a.rating);
-
-  for (const p of affordableWins) {
-    if (roster.length >= ROSTER_SIZE) break;
-    const pos = p.positions.find((pos) => !filled.has(pos));
-    if (pos) {
-      roster.push({ id: p.id, name: p.name, rating: p.rating, position: pos });
-      filled.add(pos);
-    }
-  }
-
-  for (const p of affordableWins) {
-    if (roster.length >= ROSTER_SIZE) break;
-    if (roster.some((r) => r.id === p.id)) continue;
-    const openPos = positions.find((pos) => !filled.has(pos));
-    if (openPos) {
-      roster.push({ id: p.id, name: p.name, rating: p.rating, position: openPos });
-      filled.add(openPos);
-    }
-  }
-
-  return roster;
-}
-
-/** Generate a CPU tournament entry. */
-function cpuEntry(pool: Player[], nameIndex: number): TournamentEntry {
-  // CPU picks top 5 by rating with some variance
-  const sorted = [...pool].sort((a, b) => (b.rating + Math.random() * 10 - 5) - (a.rating + Math.random() * 10 - 5));
-  const roster = sorted.slice(0, 5).map((p) => ({
-    id: p.id,
-    name: p.name,
-    rating: p.rating,
-    position: p.positions[0],
-  }));
-  const avgRating = roster.reduce((s, p) => s + p.rating, 0) / roster.length;
-
+function cpuEntry(players: Player[], idx: number): TournamentEntry {
   return {
-    user_id: `cpu-${nameIndex}`,
-    display_name: CPU_NAMES[nameIndex % CPU_NAMES.length],
+    user_id: `cpu-${idx}`,
+    display_name: CPU_NAMES[idx % CPU_NAMES.length],
     avatar_url: null,
-    roster,
-    team_rating: Math.round(avgRating * 10) / 10,
+    bids: cpuBids(players),
     joined_at: new Date().toISOString(),
     is_cpu: true,
   };
+}
+
+/**
+ * Resolve the entire draft: all 8 entrants' bids compete player by player.
+ * Players are resolved in pool order. Highest bid wins, ties = coin flip.
+ * Each entrant has a $25 budget — if a win would exceed their remaining
+ * budget, that bid is skipped.
+ */
+function resolveDraft(players: Player[], entries: TournamentEntry[]): TournamentEntry[] {
+  // Track each entrant's remaining budget and won players
+  const state = entries.map((e) => ({
+    entry: e,
+    budgetLeft: BUDGET,
+    won: [] as { player: Player; cost: number }[],
+    bidMap: new Map(e.bids.map((b) => [b.playerId, b.amount])),
+  }));
+
+  // Go through each player in pool order
+  for (const player of players) {
+    // Collect all bids for this player
+    const bidsForPlayer = state.map((s) => ({
+      state: s,
+      amount: s.bidMap.get(player.id) ?? 0,
+    })).filter((b) => b.amount > 0 && b.state.budgetLeft >= b.amount);
+
+    if (bidsForPlayer.length === 0) continue;
+
+    // Sort by bid amount desc, then random for ties
+    bidsForPlayer.sort((a, b) => {
+      if (b.amount !== a.amount) return b.amount - a.amount;
+      return Math.random() - 0.5; // coin flip on ties
+    });
+
+    // Winner is the highest bidder who can afford it
+    const winner = bidsForPlayer[0];
+    winner.state.budgetLeft -= winner.amount;
+    winner.state.won.push({ player, cost: winner.amount });
+  }
+
+  // Build rosters from won players (best 5 by rating, respecting positions)
+  return entries.map((e, i) => {
+    const s = state[i];
+    const positions = ["PG", "SG", "SF", "PF", "C"];
+    const roster: RosterPlayer[] = [];
+    const filled = new Set<string>();
+
+    // Sort won players by rating
+    const sorted = [...s.won].sort((a, b) => b.player.rating - a.player.rating);
+
+    // First pass: natural positions
+    for (const { player: p } of sorted) {
+      if (roster.length >= ROSTER_SIZE) break;
+      const pos = p.positions.find((pos) => !filled.has(pos));
+      if (pos) {
+        roster.push({ id: p.id, name: p.name, rating: p.rating, position: pos });
+        filled.add(pos);
+      }
+    }
+    // Second pass: fill remaining
+    for (const { player: p } of sorted) {
+      if (roster.length >= ROSTER_SIZE) break;
+      if (roster.some((r) => r.id === p.id)) continue;
+      const openPos = positions.find((pos) => !filled.has(pos));
+      if (openPos) {
+        roster.push({ id: p.id, name: p.name, rating: p.rating, position: openPos });
+        filled.add(openPos);
+      }
+    }
+
+    const teamRating = roster.length > 0
+      ? Math.round((roster.reduce((sum, r) => sum + r.rating, 0) / roster.length) * 10) / 10
+      : 0;
+
+    return { ...e, roster, team_rating: teamRating };
+  });
+}
+
+function sim(r1: number, r2: number) {
+  let w1 = 0, w2 = 0;
+  for (let g = 0; g < 7 && w1 < 4 && w2 < 4; g++) {
+    const s1 = 70 + r1 * 0.7 + (Math.random() * 22 - 11);
+    const s2 = 70 + r2 * 0.7 + (Math.random() * 22 - 11);
+    if (s1 > s2) w1++; else w2++;
+  }
+  if (w1 === w2) { if (Math.random() < 0.5) w1++; else w2++; }
+  return { w1, w2, score: w1 > w2 ? `${w1}-${w2}` : `${w2}-${w1}` };
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function resolveTournament(db: any, tournamentId: string, poolId: string, week: string, rawEntries: TournamentEntry[]) {
+  // Fill with CPUs if < 8
+  const entries = [...rawEntries];
+  const pool = seededPool(poolId, week);
+  let cpuIdx = 0;
+  while (entries.length < MAX_ENTRIES) {
+    entries.push(cpuEntry(pool, cpuIdx++));
+  }
+
+  // Resolve the draft — all 8 entrants' bids compete against each other
+  const resolved = resolveDraft(pool, entries);
+
+  // Seed bracket by team rating
+  const seeded = [...resolved].sort((a, b) => (b.team_rating ?? 0) - (a.team_rating ?? 0));
+
+  const matchups: [number, number][] = [[0, 7], [3, 4], [1, 6], [2, 5]];
+  const bracket: BracketMatch[] = [];
+
+  const qf: typeof seeded = [];
+  for (let i = 0; i < matchups.length; i++) {
+    const [a, b] = matchups[i];
+    const r = sim(seeded[a].team_rating ?? 0, seeded[b].team_rating ?? 0);
+    const winner = r.w1 > r.w2 ? seeded[a] : seeded[b];
+    bracket.push({ round: 1, match: i, p1: seeded[a].display_name, p2: seeded[b].display_name, winner: winner.display_name, score: r.score });
+    qf.push(winner);
+  }
+
+  const sf: typeof seeded = [];
+  for (let i = 0; i < 2; i++) {
+    const r = sim(qf[i * 2].team_rating ?? 0, qf[i * 2 + 1].team_rating ?? 0);
+    const winner = r.w1 > r.w2 ? qf[i * 2] : qf[i * 2 + 1];
+    bracket.push({ round: 2, match: i, p1: qf[i * 2].display_name, p2: qf[i * 2 + 1].display_name, winner: winner.display_name, score: r.score });
+    sf.push(winner);
+  }
+
+  const finalR = sim(sf[0].team_rating ?? 0, sf[1].team_rating ?? 0);
+  const champion = finalR.w1 > finalR.w2 ? sf[0] : sf[1];
+  bracket.push({ round: 3, match: 0, p1: sf[0].display_name, p2: sf[1].display_name, winner: champion.display_name, score: finalR.score });
+
+  await db
+    .from("daily_tournaments")
+    .update({
+      status: "resolved",
+      entries: resolved,
+      bracket,
+      winner_id: champion.user_id,
+      winner_name: champion.display_name,
+      resolved_at: new Date().toISOString(),
+    })
+    .eq("id", tournamentId);
 }
 
 /** GET: fetch tournament info + pool players. */
@@ -192,7 +288,6 @@ export async function GET() {
   const week = currentWeek();
   const pool = weekPool(week);
 
-  // Ensure tournament exists — seed with 6 CPUs so it looks active
   let { data: tournament } = await supabase
     .from("daily_tournaments")
     .select("*")
@@ -200,11 +295,10 @@ export async function GET() {
     .single();
 
   if (!tournament) {
-    const seedPool = getPool(pool.id);
+    // Seed with 6 CPUs
+    const tournamentPool = seededPool(pool.id, week);
     const cpuEntries: TournamentEntry[] = [];
-    for (let i = 0; i < 6; i++) {
-      cpuEntries.push(cpuEntry(seedPool, i));
-    }
+    for (let i = 0; i < 6; i++) cpuEntries.push(cpuEntry(tournamentPool, i));
     const { data: created } = await supabase
       .from("daily_tournaments")
       .insert({ date: week, pool_id: pool.id, pool_name: pool.name, entries: cpuEntries })
@@ -213,30 +307,9 @@ export async function GET() {
     tournament = created;
   }
 
-  // Get pool players — cap at 40, seeded by week so everyone gets the same set
-  const fullPool = getPool(pool.id);
-  const TOURNAMENT_POOL_SIZE = 40;
-  let tournamentPlayers = fullPool;
-  if (fullPool.length > TOURNAMENT_POOL_SIZE) {
-    // Deterministic shuffle seeded by week string
-    const shuffled = [...fullPool];
-    let seed = 0;
-    for (let i = 0; i < week.length; i++) seed = ((seed << 5) - seed + week.charCodeAt(i)) | 0;
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      seed = ((seed * 1103515245 + 12345) & 0x7fffffff);
-      const j = seed % (i + 1);
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    tournamentPlayers = shuffled.slice(0, TOURNAMENT_POOL_SIZE);
-  }
-  const players = tournamentPlayers.map((p) => ({
-    id: p.id,
-    name: p.name,
-    number: p.number,
-    rating: p.rating,
-    positions: p.positions,
-    teams: p.teams,
-    era: p.era,
+  const players = seededPool(pool.id, week).map((p) => ({
+    id: p.id, name: p.name, number: p.number, rating: p.rating,
+    positions: p.positions, teams: p.teams, era: p.era,
   }));
 
   // Last week
@@ -248,16 +321,10 @@ export async function GET() {
     .eq("date", lastWeek)
     .single();
 
-  return NextResponse.json({
-    tournament,
-    previous: previous ?? null,
-    pool,
-    players,
-    week,
-  });
+  return NextResponse.json({ tournament, previous: previous ?? null, pool, players, week });
 }
 
-/** POST: submit sealed list for this week's tournament. */
+/** POST: submit sealed bids for this week's tournament. */
 export async function POST(request: Request) {
   const supabase = serviceClient();
   if (!supabase) return NextResponse.json({ error: "Not configured" }, { status: 500 });
@@ -269,21 +336,11 @@ export async function POST(request: Request) {
   const userId = authData.user.id;
 
   let body: { bids: SealedBid[] } | undefined;
-  try {
-    body = (await request.json()) as { bids: SealedBid[] };
-  } catch {
+  try { body = (await request.json()) as { bids: SealedBid[] }; } catch {
     return NextResponse.json({ error: "Bad request" }, { status: 400 });
   }
-
   if (!body?.bids || !Array.isArray(body.bids)) {
     return NextResponse.json({ error: "Bids required" }, { status: 400 });
-  }
-
-  // Validate individual bids (each must be 0-25)
-  for (const b of body.bids) {
-    if (b.amount < 0 || b.amount > BUDGET) {
-      return NextResponse.json({ error: `Each bid must be $0-$${BUDGET}` }, { status: 400 });
-    }
   }
 
   const week = currentWeek();
@@ -296,42 +353,23 @@ export async function POST(request: Request) {
     .single();
 
   if (!tournament) {
+    const tournamentPool = seededPool(poolInfo.id, week);
+    const cpuEntries: TournamentEntry[] = [];
+    for (let i = 0; i < 6; i++) cpuEntries.push(cpuEntry(tournamentPool, i));
     const { data: created } = await supabase
       .from("daily_tournaments")
-      .insert({ date: week, pool_id: poolInfo.id, pool_name: poolInfo.name })
+      .insert({ date: week, pool_id: poolInfo.id, pool_name: poolInfo.name, entries: cpuEntries })
       .select()
       .single();
     tournament = created;
   }
 
   if (!tournament) return NextResponse.json({ error: "Tournament error" }, { status: 500 });
-  if (tournament.status !== "open") return NextResponse.json({ error: "Tournament is full or resolved" }, { status: 400 });
+  if (tournament.status !== "open") return NextResponse.json({ error: "Tournament is closed" }, { status: 400 });
 
   const entries = (tournament.entries as TournamentEntry[]) ?? [];
-
-  // Check existing entry
   const existingIdx = entries.findIndex((e) => e.user_id === userId);
 
-  // Resolve sealed list using the same 40-player subset
-  const fullPool = getPool(poolInfo.id);
-  const TOURNAMENT_POOL_SIZE = 40;
-  let pool: Player[] = fullPool;
-  if (fullPool.length > TOURNAMENT_POOL_SIZE) {
-    const shuffled = [...fullPool];
-    let seed = 0;
-    for (let i = 0; i < week.length; i++) seed = ((seed << 5) - seed + week.charCodeAt(i)) | 0;
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      seed = ((seed * 1103515245 + 12345) & 0x7fffffff);
-      const j = seed % (i + 1);
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    pool = shuffled.slice(0, TOURNAMENT_POOL_SIZE);
-  }
-  const cpuBids = cpuSealedList(pool);
-  const roster = resolveSealedList(pool, body.bids, cpuBids);
-  const teamRating = roster.length > 0 ? Math.round((roster.reduce((s, p) => s + p.rating, 0) / roster.length) * 10) / 10 : 0;
-
-  // Get profile
   const { data: profile } = await supabase
     .from("profiles")
     .select("display_name, avatar_url")
@@ -342,96 +380,43 @@ export async function POST(request: Request) {
     user_id: userId,
     display_name: (profile?.display_name as string) ?? "GM",
     avatar_url: (profile?.avatar_url as string) ?? null,
-    roster,
-    team_rating: teamRating,
+    bids: body.bids,
     joined_at: new Date().toISOString(),
   };
 
   if (existingIdx >= 0) {
-    // Replace if better
-    if (teamRating > entries[existingIdx].team_rating) {
-      entries[existingIdx] = entry;
-    } else {
-      return NextResponse.json({ ok: true, roster, teamRating, message: "Kept your better team", entries: entries.length });
-    }
+    // Replace existing entry with new bids
+    entries[existingIdx] = entry;
   } else {
-    // If there are CPU entries and we're at capacity, bump the weakest CPU
+    // Bump weakest CPU if at capacity
     const cpuEntries = entries.filter((e) => e.is_cpu);
     if (entries.length >= MAX_ENTRIES && cpuEntries.length > 0) {
-      // Remove weakest CPU
-      const weakest = cpuEntries.reduce((w, e) => (e.team_rating < w.team_rating ? e : w));
-      const weakIdx = entries.findIndex((e) => e.user_id === weakest.user_id);
-      if (weakIdx >= 0) entries.splice(weakIdx, 1);
+      // Remove a random CPU (they don't have team_rating yet since draft hasn't resolved)
+      const cpuIdx = entries.findIndex((e) => e.is_cpu);
+      if (cpuIdx >= 0) entries.splice(cpuIdx, 1);
     }
     entries.push(entry);
   }
 
-  // Resolve when all 8 slots are human (no CPUs left)
+  // Check if all 8 slots are human → auto-resolve
   const cpuRemaining = entries.filter((e) => e.is_cpu).length;
-  const newStatus = cpuRemaining === 0 && entries.length >= MAX_ENTRIES ? "full" : "open";
+  const shouldResolve = cpuRemaining === 0 && entries.length >= MAX_ENTRIES;
 
   await supabase
     .from("daily_tournaments")
-    .update({ entries, status: newStatus })
+    .update({ entries, status: shouldResolve ? "full" : "open" })
     .eq("id", tournament.id);
 
-  // Auto-resolve if full
-  if (newStatus === "full") {
-    await resolveTournament(supabase, tournament.id, entries);
+  if (shouldResolve) {
+    await resolveTournament(supabase, tournament.id, tournament.pool_id as string, week, entries);
   }
 
-  return NextResponse.json({ ok: true, roster, teamRating, entries: entries.length, status: newStatus });
-}
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-async function resolveTournament(db: any, tournamentId: string, humanEntries: TournamentEntry[]) {
-  // Fill with CPU entries if < 8
-  const entries = [...humanEntries];
-  const poolInfo = weekPool(currentWeek());
-  const pool = getPool(poolInfo.id);
-  let cpuIdx = 0;
-  while (entries.length < MAX_ENTRIES) {
-    entries.push(cpuEntry(pool, cpuIdx++));
-  }
-
-  // Seed by rating
-  const seeded = entries.sort((a, b) => b.team_rating - a.team_rating);
-
-  const matchups: [number, number][] = [[0, 7], [3, 4], [1, 6], [2, 5]];
-  const bracket: { round: number; match: number; p1: string; p2: string; winner: string; score: string }[] = [];
-
-  const qf: TournamentEntry[] = [];
-  for (let i = 0; i < matchups.length; i++) {
-    const [a, b] = matchups[i];
-    const r = sim(seeded[a], seeded[b]);
-    bracket.push({ round: 1, match: i, p1: seeded[a].display_name, p2: seeded[b].display_name, winner: r.winner.display_name, score: r.score });
-    qf.push(r.winner);
-  }
-
-  const sf: TournamentEntry[] = [];
-  for (let i = 0; i < 2; i++) {
-    const r = sim(qf[i * 2], qf[i * 2 + 1]);
-    bracket.push({ round: 2, match: i, p1: qf[i * 2].display_name, p2: qf[i * 2 + 1].display_name, winner: r.winner.display_name, score: r.score });
-    sf.push(r.winner);
-  }
-
-  const final = sim(sf[0], sf[1]);
-  bracket.push({ round: 3, match: 0, p1: sf[0].display_name, p2: sf[1].display_name, winner: final.winner.display_name, score: final.score });
-
-  await db
-    .from("daily_tournaments")
-    .update({ status: "resolved", bracket, entries, winner_id: final.winner.user_id, winner_name: final.winner.display_name, resolved_at: new Date().toISOString() })
-    .eq("id", tournamentId);
-}
-
-function sim(p1: TournamentEntry, p2: TournamentEntry) {
-  let w1 = 0, w2 = 0;
-  for (let g = 0; g < 7 && w1 < 4 && w2 < 4; g++) {
-    const s1 = 70 + p1.team_rating * 0.7 + (Math.random() * 22 - 11);
-    const s2 = 70 + p2.team_rating * 0.7 + (Math.random() * 22 - 11);
-    if (s1 > s2) w1++; else w2++;
-  }
-  if (w1 === w2) { if (Math.random() < 0.5) w1++; else w2++; }
-  const winner = w1 > w2 ? p1 : p2;
-  return { winner, score: w1 > w2 ? `${w1}-${w2}` : `${w2}-${w1}` };
+  const humanCount = entries.filter((e) => !e.is_cpu).length;
+  return NextResponse.json({
+    ok: true,
+    message: "Bids locked in!",
+    humanCount,
+    totalEntries: entries.length,
+    status: shouldResolve ? "resolved" : "open",
+  });
 }
