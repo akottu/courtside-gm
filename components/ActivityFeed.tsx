@@ -6,6 +6,13 @@ import Avatar from "@/components/Avatar";
 import { supabase } from "@/lib/supabase";
 import { categoryName } from "@/lib/stats";
 
+interface RosterSlot {
+  player_id: number;
+  player_name: string;
+  rating: number;
+  position: string;
+}
+
 interface RecentGame {
   id: string;
   user_id: string;
@@ -16,6 +23,7 @@ interface RecentGame {
   series_result: string;
   user_won: boolean;
   played_at: string;
+  roster: RosterSlot[];
 }
 
 function timeAgo(dateStr: string): string {
@@ -31,6 +39,7 @@ function timeAgo(dateStr: string): string {
 export default function ActivityFeed() {
   const [games, setGames] = useState<RecentGame[]>([]);
   const [bestToday, setBestToday] = useState<RecentGame | null>(null);
+  const [showRoster, setShowRoster] = useState(false);
 
   useEffect(() => {
     if (!supabase) return;
@@ -41,7 +50,7 @@ export default function ActivityFeed() {
       const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
       const { data } = await supabase
         .from("games")
-        .select("id, user_id, category, user_avg_rating, series_result, user_won, played_at, profiles!inner(display_name, avatar_url)")
+        .select("id, user_id, category, user_avg_rating, series_result, user_won, played_at, user_roster, profiles!inner(display_name, avatar_url)")
         .gte("played_at", oneDayAgo)
         .order("played_at", { ascending: false })
         .limit(10);
@@ -61,6 +70,15 @@ export default function ActivityFeed() {
           series_result: r.series_result as string,
           user_won: Boolean(r.user_won),
           played_at: r.played_at as string,
+          roster: ((r.user_roster as unknown[]) ?? []).map((s: unknown) => {
+            const slot = s as Record<string, unknown> | null;
+            return {
+              player_id: Number(slot?.player_id ?? 0),
+              player_name: (slot?.player_name as string) ?? "Unknown",
+              rating: Number(slot?.rating ?? 0),
+              position: (slot?.position as string) ?? "",
+            };
+          }).filter((s) => s.player_id > 0),
         };
       });
 
@@ -87,22 +105,34 @@ export default function ActivityFeed() {
       {/* Best of the Day */}
       {bestToday && (
         <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-amber-500/60">Best Team Today</p>
-          <div className="mt-1.5 flex items-center gap-2.5">
-            <Avatar name={bestToday.display_name} url={bestToday.avatar_url} size={28} />
-            <div className="min-w-0 flex-1">
-              <Link href={`/profile/${bestToday.user_id}`} className="text-sm font-bold text-white hover:text-amber-400">
-                {bestToday.display_name}
-              </Link>
-              <span className="ml-1.5 text-xs text-neutral-500">
-                {categoryName(bestToday.category)}
-              </span>
+          <button onClick={() => setShowRoster(!showRoster)} className="w-full text-left">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-amber-500/60">Best Team Today</p>
+            <div className="mt-1.5 flex items-center gap-2.5">
+              <Avatar name={bestToday.display_name} url={bestToday.avatar_url} size={28} />
+              <div className="min-w-0 flex-1">
+                <span className="text-sm font-bold text-white">
+                  {bestToday.display_name}
+                </span>
+                <span className="ml-1.5 text-xs text-neutral-500">
+                  {categoryName(bestToday.category)}
+                </span>
+              </div>
+              <div className="text-right">
+                <span className="font-mono text-lg font-extrabold text-amber-400">{bestToday.user_avg_rating.toFixed(1)}</span>
+                <p className="text-[10px] text-neutral-500">{bestToday.series_result}</p>
+              </div>
             </div>
-            <div className="text-right">
-              <span className="font-mono text-lg font-extrabold text-amber-400">{bestToday.user_avg_rating.toFixed(1)}</span>
-              <p className="text-[10px] text-neutral-500">{bestToday.series_result}</p>
+          </button>
+          {showRoster && bestToday.roster.length > 0 && (
+            <div className="mt-2 space-y-1 border-t border-amber-500/10 pt-2">
+              {bestToday.roster.map((p) => (
+                <div key={p.player_id} className="flex items-center justify-between text-xs">
+                  <span className="text-neutral-300">{p.player_name} <span className="text-neutral-600">{p.position}</span></span>
+                  <span className="font-mono font-bold text-amber-400">{p.rating}</span>
+                </div>
+              ))}
             </div>
-          </div>
+          )}
         </div>
       )}
 
