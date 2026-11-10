@@ -122,15 +122,19 @@ export default function ResultsPage() {
   const userChemBonuses = chemistryBonuses(draft.userRoster, category);
   const cpuChemBonuses = chemistryBonuses(draft.cpuRoster, category);
 
-  // Draft highlights
+  // Draft highlights — deduplicate so the same player doesn't fill two slots
   const userPlayers = draft.userRoster.filter(Boolean).map((e) => e!);
   const mvp = userPlayers.length > 0 ? userPlayers.reduce((best, e) => (e.player.rating > best.player.rating ? e : best)) : null;
-  const biggestSteal = draft.history
-    .filter((h) => h.winner === "user" && !h.userPassed)
-    .sort((a, b) => (a.userBid ?? Infinity) - (b.userBid ?? Infinity))[0] ?? null;
-  const mostExpensive = draft.history
-    .filter((h) => h.winner === "user" && !h.userPassed)
-    .sort((a, b) => (b.userBid ?? 0) - (a.userBid ?? 0))[0] ?? null;
+  const userWonBids = draft.history.filter((h) => h.winner === "user" && !h.userPassed && (h.userBid ?? 0) > 0);
+  const cheapestWin = userWonBids.slice().sort((a, b) => (a.userBid ?? Infinity) - (b.userBid ?? Infinity))[0] ?? null;
+  const priciest = userWonBids.slice().sort((a, b) => (b.userBid ?? 0) - (a.userBid ?? 0))[0] ?? null;
+  // Don't show steal if it's the MVP
+  const biggestSteal = cheapestWin && mvp && cheapestWin.player.id === mvp.player.id ? null : cheapestWin;
+  // Don't show big spend if it's the same player as steal or MVP
+  const mostExpensive = priciest &&
+    ((biggestSteal && priciest.player.id === biggestSteal.player.id) ||
+     (mvp && priciest.player.id === mvp.player.id))
+    ? null : priciest;
 
   // Random new pool for "Try a new pool" button
   function handleNewPool() {
