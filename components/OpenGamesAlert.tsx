@@ -6,17 +6,18 @@ import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
 
 export default function OpenGamesAlert() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [count, setCount] = useState(0);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (!supabase) return;
+    // Wait for auth to load before querying so we filter correctly
+    if (!supabase || authLoading) return;
     let cancelled = false;
 
     (async () => {
       const uid = user?.id;
 
-      // Get ALL open 1v1 matches and groups in one go
       const [{ data: matches }, { data: groups }] = await Promise.all([
         supabase.from("matches").select("id, host_id").eq("status", "waiting"),
         supabase.from("group_matches").select("id, host_id").eq("status", "waiting"),
@@ -38,30 +39,23 @@ export default function OpenGamesAlert() {
 
           const myIds = new Set<string>();
           (memberships ?? []).forEach((m) => myIds.add(String(m.match_id)));
-          // Also add groups the user hosts
           joinableGroups.forEach((g) => {
             if (String(g.host_id) === uid) myIds.add(String(g.id));
           });
-
           joinableGroups = joinableGroups.filter((g) => !myIds.has(String(g.id)));
         }
       }
 
-      // Debug: log what we found
-      console.log("[OpenGamesAlert]", {
-        uid,
-        allMatches: (matches ?? []).map((m) => ({ id: m.id, host: m.host_id })),
-        allGroups: (groups ?? []).map((g) => ({ id: g.id, host: g.host_id })),
-        joinableMatches: joinableMatches.map((m) => ({ id: m.id, host: m.host_id })),
-        joinableGroups: joinableGroups.map((g) => ({ id: g.id, host: g.host_id })),
-      });
-      if (!cancelled) setCount(joinableMatches.length + joinableGroups.length);
+      if (!cancelled) {
+        setCount(joinableMatches.length + joinableGroups.length);
+        setReady(true);
+      }
     })();
 
     return () => { cancelled = true; };
-  }, [user]);
+  }, [user, authLoading]);
 
-  if (count === 0) return null;
+  if (!ready || count === 0) return null;
 
   return (
     <Link
