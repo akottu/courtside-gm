@@ -229,8 +229,14 @@ function PoolPicker({ category, setCategory }: {
 
   const selectedName = category === "any" ? "Any pool" : poolDisplayInfo(category).name;
 
+  function pick(id: string) {
+    setCategory(id);
+    setOpen(false);
+    setSearch("");
+  }
+
   return (
-    <div className="relative">
+    <div>
       <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Player pool</p>
       <button
         onClick={() => setOpen(!open)}
@@ -243,32 +249,30 @@ function PoolPicker({ category, setCategory }: {
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 z-30 mt-1 max-h-72 overflow-y-auto rounded-xl border border-neutral-800 bg-neutral-900 shadow-xl">
+        <div className="mt-2 rounded-xl border border-neutral-800 bg-neutral-900/80 p-3">
           {/* Search */}
-          <div className="sticky top-0 border-b border-neutral-800 bg-neutral-900 p-2">
-            <input
-              type="text"
-              placeholder="Search pools..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-1.5 text-xs text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
-              autoFocus
-            />
-          </div>
+          <input
+            type="text"
+            placeholder="Search pools..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="mb-2 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-1.5 text-xs text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
+            autoFocus
+          />
 
-          {/* Any pool option */}
+          {/* Any pool chip */}
           {(!searchLower || "any pool".includes(searchLower)) && (
             <button
-              onClick={() => { setCategory("any"); setOpen(false); setSearch(""); }}
-              className={`w-full px-3 py-2 text-left text-xs font-semibold transition hover:bg-neutral-800 ${
-                category === "any" ? "text-amber-400" : "text-neutral-300"
+              onClick={() => pick("any")}
+              className={`mb-2 rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                category === "any" ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-neutral-700 text-neutral-400 hover:text-neutral-200"
               }`}
             >
               Any pool
             </button>
           )}
 
-          {/* Grouped pools */}
+          {/* Grouped pool chips */}
           {POOL_GROUPS.map((group) => {
             const available = group.poolIds.filter((id) => {
               if (!playableSet.has(id)) return false;
@@ -277,19 +281,21 @@ function PoolPicker({ category, setCategory }: {
             });
             if (available.length === 0) return null;
             return (
-              <div key={group.label}>
-                <p className="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-neutral-600">{group.label}</p>
-                {available.map((id) => (
-                  <button
-                    key={id}
-                    onClick={() => { setCategory(id); setOpen(false); setSearch(""); }}
-                    className={`w-full px-3 py-1.5 text-left text-xs font-semibold transition hover:bg-neutral-800 ${
-                      category === id ? "text-amber-400" : "text-neutral-300"
-                    }`}
-                  >
-                    {poolDisplayInfo(id).name}
-                  </button>
-                ))}
+              <div key={group.label} className="mb-2">
+                <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-neutral-600">{group.label}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {available.map((id) => (
+                    <button
+                      key={id}
+                      onClick={() => pick(id)}
+                      className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+                        category === id ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-neutral-700 text-neutral-400 hover:text-neutral-200"
+                      }`}
+                    >
+                      {poolDisplayInfo(id).name}
+                    </button>
+                  ))}
+                </div>
               </div>
             );
           })}

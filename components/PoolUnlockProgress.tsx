@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { POOL_CONDITIONS, poolDisplayInfo, isPoolTierUnlocked, type PoolUnlockCondition } from "@/lib/poolUnlocks";
 import { useWins } from "@/lib/useWins";
 import { useCoins } from "@/lib/useCoins";
+import { supabase } from "@/lib/supabase";
 
 function LockIcon({ className }: { className?: string }) {
   return (
@@ -32,7 +34,16 @@ const DISPLAY_GROUPS: { label: string; filter: (c: PoolUnlockCondition) => boole
 
 export default function PoolUnlockProgress() {
   const { wins } = useWins();
-  const { unlockedPools, purchasedPools } = useCoins();
+  const { coins, unlockedPools, purchasedPools, refresh } = useCoins();
+  const [buying, setBuying] = useState(false);
+
+  async function handlePurchase(poolId: string, cost: number) {
+    if (!supabase || buying) return;
+    setBuying(true);
+    const { data } = await supabase.rpc("purchase_pool", { pool_id: poolId, cost });
+    if (data) refresh();
+    setBuying(false);
+  }
 
   return (
     <div className="w-full">
@@ -41,24 +52,27 @@ export default function PoolUnlockProgress() {
         {DISPLAY_GROUPS.map((group) => {
           const conditions = POOL_CONDITIONS.filter(group.filter);
           if (conditions.length === 0) return null;
-          const unlockedCount = conditions.filter((c) => isPoolTierUnlocked(c.poolId, wins, unlockedPools)).length;
-          const allUnlocked = unlockedCount === conditions.length;
+          const purchasedCount = conditions.filter((c) => {
+            const unlocked = isPoolTierUnlocked(c.poolId, wins, unlockedPools);
+            return unlocked && (c.cost === 0 || purchasedPools.includes(c.poolId));
+          }).length;
+          const allPurchased = purchasedCount === conditions.length;
 
           return (
             <div
               key={group.label}
               className={`rounded-xl border px-4 py-3 ${
-                allUnlocked
+                allPurchased
                   ? "border-amber-500/30 bg-amber-500/5"
                   : "border-neutral-800 bg-neutral-900/30"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className={`text-sm font-bold ${allUnlocked ? "text-amber-400" : "text-neutral-400"}`}>
+                <span className={`text-sm font-bold ${allPurchased ? "text-amber-400" : "text-neutral-400"}`}>
                   {group.label}
                 </span>
                 <span className="text-[11px] text-neutral-500">
-                  {unlockedCount}/{conditions.length}
+                  {purchasedCount}/{conditions.length}
                 </span>
               </div>
 
@@ -66,25 +80,50 @@ export default function PoolUnlockProgress() {
                 {conditions.map((cond) => {
                   const unlocked = isPoolTierUnlocked(cond.poolId, wins, unlockedPools);
                   const purchased = cond.cost === 0 || purchasedPools.includes(cond.poolId);
+                  const canAfford = coins >= cond.cost;
                   const info = poolDisplayInfo(cond.poolId);
 
+                  // Purchased — green check
+                  if (unlocked && purchased) {
+                    return (
+                      <span
+                        key={cond.poolId}
+                        className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400"
+                      >
+                        <CheckIcon className="h-3 w-3" />
+                        {info.name}
+                      </span>
+                    );
+                  }
+
+                  // Unlocked, not purchased — buy button
+                  if (unlocked && !purchased) {
+                    return (
+                      <button
+                        key={cond.poolId}
+                        onClick={() => canAfford && handlePurchase(cond.poolId, cond.cost)}
+                        disabled={buying || !canAfford}
+                        title={canAfford ? `Buy for ${cond.cost} coins` : `Need ${cond.cost} coins (you have ${coins})`}
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold transition ${
+                          canAfford
+                            ? "bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 cursor-pointer"
+                            : "bg-amber-500/5 text-amber-400/50 cursor-not-allowed"
+                        }`}
+                      >
+                        🪙 {cond.cost}
+                        <span className="ml-0.5">{info.name}</span>
+                      </button>
+                    );
+                  }
+
+                  // Locked — show condition
                   return (
                     <span
                       key={cond.poolId}
-                      title={unlocked ? (purchased ? "Purchased" : `🪙 ${cond.cost}`) : cond.description}
-                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                        unlocked && purchased
-                          ? "bg-emerald-500/10 text-emerald-400"
-                          : unlocked
-                            ? "bg-amber-500/10 text-amber-300"
-                            : "bg-neutral-800 text-neutral-600"
-                      }`}
+                      title={cond.description}
+                      className="inline-flex items-center gap-1 rounded-full bg-neutral-800 px-2 py-0.5 text-[10px] font-semibold text-neutral-600"
                     >
-                      {unlocked ? (
-                        purchased ? <CheckIcon className="h-3 w-3" /> : <span>🪙</span>
-                      ) : (
-                        <LockIcon className="h-2.5 w-2.5" />
-                      )}
+                      <LockIcon className="h-2.5 w-2.5" />
                       {info.name}
                     </span>
                   );
