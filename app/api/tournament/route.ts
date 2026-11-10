@@ -213,8 +213,23 @@ export async function GET() {
     tournament = created;
   }
 
-  // Get pool players for sealed list display
-  const players = getPool(pool.id).map((p) => ({
+  // Get pool players — cap at 40, seeded by week so everyone gets the same set
+  const fullPool = getPool(pool.id);
+  const TOURNAMENT_POOL_SIZE = 40;
+  let tournamentPlayers = fullPool;
+  if (fullPool.length > TOURNAMENT_POOL_SIZE) {
+    // Deterministic shuffle seeded by week string
+    const shuffled = [...fullPool];
+    let seed = 0;
+    for (let i = 0; i < week.length; i++) seed = ((seed << 5) - seed + week.charCodeAt(i)) | 0;
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      seed = ((seed * 1103515245 + 12345) & 0x7fffffff);
+      const j = seed % (i + 1);
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    tournamentPlayers = shuffled.slice(0, TOURNAMENT_POOL_SIZE);
+  }
+  const players = tournamentPlayers.map((p) => ({
     id: p.id,
     name: p.name,
     number: p.number,
@@ -297,8 +312,21 @@ export async function POST(request: Request) {
   // Check existing entry
   const existingIdx = entries.findIndex((e) => e.user_id === userId);
 
-  // Resolve sealed list
-  const pool = getPool(poolInfo.id);
+  // Resolve sealed list using the same 40-player subset
+  const fullPool = getPool(poolInfo.id);
+  const TOURNAMENT_POOL_SIZE = 40;
+  let pool: Player[] = fullPool;
+  if (fullPool.length > TOURNAMENT_POOL_SIZE) {
+    const shuffled = [...fullPool];
+    let seed = 0;
+    for (let i = 0; i < week.length; i++) seed = ((seed << 5) - seed + week.charCodeAt(i)) | 0;
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      seed = ((seed * 1103515245 + 12345) & 0x7fffffff);
+      const j = seed % (i + 1);
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    pool = shuffled.slice(0, TOURNAMENT_POOL_SIZE);
+  }
   const cpuBids = cpuSealedList(pool);
   const roster = resolveSealedList(pool, body.bids, cpuBids);
   const teamRating = roster.length > 0 ? Math.round((roster.reduce((s, p) => s + p.rating, 0) / roster.length) * 10) / 10 : 0;
