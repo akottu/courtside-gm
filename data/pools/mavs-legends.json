@@ -1433,5 +1433,168 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null
+  },
+  {
+    "entryId": "cooper-flagg-mavericks-mavs-legends",
+    "playerId": 584,
+    "name": "Cooper Flagg",
+    "number": 1,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "#1 Pick 2025"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "derek-harper-mavericks-mavs-legends",
+    "playerId": 585,
+    "name": "Derek Harper",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Knicks",
+      "Magic",
+      "Lakers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Franchise Great"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "brad-davis-mavericks-mavs-legends",
+    "playerId": 586,
+    "name": "Brad Davis",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s",
+    "team": "Mavericks",
+    "teams": [
+      "Lakers",
+      "Pacers",
+      "Mavericks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Franchise Pioneer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jay-vincent-mavericks-mavs-legends",
+    "playerId": 587,
+    "name": "Jay Vincent",
+    "number": 31,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Wizards",
+      "Nuggets",
+      "76ers",
+      "Spurs"
+    ],
+    "rating": 78,
+    "accolades": [
+      "All-Rookie"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "sam-perkins-mavericks-mavs-legends",
+    "playerId": 588,
+    "name": "Sam Perkins",
+    "number": 41,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Lakers",
+      "SuperSonics",
+      "Pacers"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Big Smooth"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "pj-washington-mavericks-mavs-legends",
+    "playerId": 589,
+    "name": "P.J. Washington",
+    "number": 25,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Hornets",
+      "Mavericks"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Stretch Four"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "dereck-lively-ii-mavericks-mavs-legends",
+    "playerId": 590,
+    "name": "Dereck Lively II",
+    "number": 2,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Young Rim Protector"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
   }
 ]

@@ -1261,5 +1261,146 @@
     "country": "USA",
     "rings": 1,
     "draftYear": null
+  },
+  {
+    "entryId": "jon-mcglocklin-bucks-bucks-legends",
+    "playerId": 578,
+    "name": "Jon McGlocklin",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bucks",
+    "teams": [
+      "Pacers",
+      "Bucks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "junior-bridgeman-bucks-bucks-legends",
+    "playerId": 579,
+    "name": "Junior Bridgeman",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Clippers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "6th Man"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "redd-bucks-bucks-legends",
+    "playerId": 580,
+    "name": "Redd",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Star",
+      "57-Point Game"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "andrew-bogut-bucks-bucks-legends",
+    "playerId": 581,
+    "name": "Andrew Bogut",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Warriors",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 79,
+    "accolades": [
+      "#1 Pick",
+      "Champion"
+    ],
+    "country": "Australia",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "brandon-jennings-bucks-bucks-legends",
+    "playerId": 582,
+    "name": "Brandon Jennings",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons",
+      "Magic",
+      "Knicks",
+      "Wizards"
+    ],
+    "rating": 77,
+    "accolades": [
+      "55-Point Debut"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "tyler-herro-bucks-bucks-legends",
+    "playerId": 583,
+    "name": "Tyler Herro",
+    "number": 14,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Bucks",
+    "teams": [
+      "Heat",
+      "Bucks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "6MOY"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
   }
 ]

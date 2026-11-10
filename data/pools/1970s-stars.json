@@ -1050,5 +1050,56 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null
+  },
+  {
+    "entryId": "maurice-lucas-trail-blazers-1970s-stars",
+    "playerId": 576,
+    "name": "Maurice Lucas",
+    "number": 20,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nets",
+      "Knicks",
+      "Suns",
+      "SuperSonics",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "3x All-Star",
+      "The Enforcer"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "norm-nixon-lakers-1970s-stars",
+    "playerId": 577,
+    "name": "Norm Nixon",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Clippers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
   }
 ]

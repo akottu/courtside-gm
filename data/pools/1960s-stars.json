@@ -831,5 +831,78 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null
+  },
+  {
+    "entryId": "tom-gola-warriors-1960s-stars",
+    "playerId": 573,
+    "name": "Tom Gola",
+    "number": 15,
+    "positions": [
+      "PG",
+      "SF"
+    ],
+    "era": "1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "HOF"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "don-nelson-celtics-1960s-stars",
+    "playerId": 574,
+    "name": "Don Nelson",
+    "number": 19,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Bulls",
+      "Lakers",
+      "Celtics"
+    ],
+    "rating": 78,
+    "accolades": [
+      "5x Champion",
+      "HOF Coach"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null
+  },
+  {
+    "entryId": "dick-barnett-knicks-1960s-stars",
+    "playerId": 575,
+    "name": "Dick Barnett",
+    "number": 12,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Nationals",
+      "Lakers",
+      "Knicks"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
   }
 ]

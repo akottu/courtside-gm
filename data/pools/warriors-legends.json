@@ -1437,5 +1437,180 @@
     "draftYear": 2007,
     "entryId": "kevin-durant-warriors-warriors-legends",
     "rating": 96
+  },
+  {
+    "entryId": "jimmy-butler-warriors-warriors-legends",
+    "playerId": 596,
+    "name": "Jimmy Butler",
+    "number": 10,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Timberwolves",
+      "76ers",
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kristaps-porzingis-warriors-warriors-legends",
+    "playerId": 597,
+    "name": "Kristaps Porzingis",
+    "number": 7,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Knicks",
+      "Mavericks",
+      "Wizards",
+      "Celtics",
+      "Warriors"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "Unicorn"
+    ],
+    "country": "Latvia",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "brandin-podziemski-warriors-warriors-legends",
+    "playerId": 598,
+    "name": "Brandin Podziemski",
+    "number": 2,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Hustle Guard"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "al-horford-warriors-warriors-legends",
+    "playerId": 599,
+    "name": "Al Horford",
+    "number": 42,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "76ers",
+      "Thunder",
+      "Warriors"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Champion",
+      "5x All-Star"
+    ],
+    "country": "Dominican Republic",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "purvis-short-warriors-warriors-legends",
+    "playerId": 600,
+    "name": "Purvis Short",
+    "number": 23,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Rockets",
+      "Nets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-Star",
+      "Scoring Wing"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "joe-barry-carroll-warriors-warriors-legends",
+    "playerId": 601,
+    "name": "Joe Barry Carroll",
+    "number": 2,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Rockets",
+      "Nets",
+      "Suns"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "#1 Pick"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "sleepy-floyd-warriors-warriors-legends",
+    "playerId": 602,
+    "name": "Sleepy Floyd",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Warriors",
+    "teams": [
+      "Nets",
+      "Warriors",
+      "Rockets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "51-Point Playoff Game"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
   }
 ]
