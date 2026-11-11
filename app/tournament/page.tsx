@@ -80,8 +80,8 @@ export default function TournamentPage() {
     setSubmitting(true);
     setError(null);
 
-    const { data: sessionData } = await supabase.auth.getSession();
-    const token = sessionData?.session?.access_token;
+    const { getAccessToken } = await import("@/lib/getAccessToken");
+    const token = await getAccessToken();
     if (!token) { setError("Not signed in"); setSubmitting(false); return; }
 
     try {

@@ -179,8 +179,8 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
       }
       // Fire-and-forget: enter tournament if this is a tournament game.
       if (payload.tournamentEntry) {
-        const { data: sessionData } = await supabase.auth.getSession();
-        const accessToken = sessionData?.session?.access_token;
+        const { getAccessToken } = await import("@/lib/getAccessToken");
+        const accessToken = await getAccessToken();
         if (accessToken) {
           void fetch("/api/tournament", {
             method: "POST",

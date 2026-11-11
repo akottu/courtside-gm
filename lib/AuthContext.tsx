@@ -122,7 +122,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     supabase.auth
       .getSession()
-      .then(({ data }) => applySession(data.session))
+      .then(async ({ data }) => {
+        if (!active) return;
+        const session = data.session;
+        // If the session exists but the token is expired, force a refresh
+        if (session?.expires_at && session.expires_at * 1000 < Date.now()) {
+          const { data: refreshed } = await supabase!.auth.refreshSession();
+          applySession(refreshed.session);
+        } else {
+          applySession(session);
+        }
+      })
       .catch((e: unknown) => {
         if (!active) return;
         setError(e instanceof Error ? e.message : "Could not reach Supabase.");

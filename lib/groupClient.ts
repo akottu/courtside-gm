@@ -76,8 +76,8 @@ export async function groupAction(
   body: GroupActionBody
 ): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; error: string }> {
   if (!supabase) return { ok: false, error: "Accounts aren't set up on this site." };
-  const { data } = await supabase.auth.getSession();
-  const token = data.session?.access_token;
+  const { getAccessToken } = await import("@/lib/getAccessToken");
+  const token = await getAccessToken();
   if (!token) return { ok: false, error: "Sign in to play." };
   try {
     const res = await fetch("/api/group", {
