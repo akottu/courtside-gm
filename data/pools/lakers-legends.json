@@ -16,7 +16,7 @@
       "Heat",
       "Lakers"
     ],
-    "rating": 98,
+    "rating": 94,
     "accolades": [
       "4x MVP",
       "4x Champion",
@@ -114,7 +114,7 @@
       "Magic",
       "Heat"
     ],
-    "rating": 95,
+    "rating": 96,
     "accolades": [
       "4x Champion",
       "MVP",
@@ -252,7 +252,7 @@
       "Mavericks",
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 93,
     "accolades": [
       "Scoring Champ",
       "5x All-NBA First Team"
@@ -276,7 +276,7 @@
       "Lakers",
       "Hornets/Pelicans"
     ],
-    "rating": 90,
+    "rating": 91,
     "accolades": [
       "Champion",
       "Defensive POY"
@@ -302,7 +302,7 @@
       "Lakers",
       "Clippers"
     ],
-    "rating": 89,
+    "rating": 78,
     "accolades": [
       "MVP",
       "Triple-Double Machine"
@@ -326,7 +326,7 @@
       "Lakers",
       "Rockets"
     ],
-    "rating": 84,
+    "rating": 83,
     "accolades": [
       "Champion",
       "3x Defensive POY"
@@ -660,7 +660,7 @@
       "Bulls",
       "Spurs"
     ],
-    "rating": 85,
+    "rating": 89,
     "accolades": [
       "2x Champion",
       "6x All-Star"
@@ -853,7 +853,7 @@
       "Knicks",
       "Lakers"
     ],
-    "rating": 85,
+    "rating": 86,
     "accolades": [
       "MVP",
       "3x Scoring Champ",
@@ -901,7 +901,7 @@
     "teams": [
       "Lakers"
     ],
-    "rating": 80,
+    "rating": 86,
     "accolades": [
       "All-Star"
     ],
@@ -950,7 +950,7 @@
       "Knicks",
       "Timberwolves"
     ],
-    "rating": 82,
+    "rating": 83,
     "accolades": [
       "All-Star",
       "All-NBA",
@@ -976,7 +976,7 @@
       "Bulls",
       "Thunder"
     ],
-    "rating": 76,
+    "rating": 78,
     "accolades": [
       "All-Defense"
     ],
@@ -1274,7 +1274,7 @@
       "Lakers",
       "Mavericks"
     ],
-    "rating": 81,
+    "rating": 83,
     "accolades": [
       "2x Champion",
       "Sixth Man of the Year",
@@ -1747,7 +1747,7 @@
     "rings": 5,
     "draftYear": 1996,
     "entryId": "kobe-bryant-8-lakers-legends",
-    "rating": 93
+    "rating": 95
   },
   {
     "playerId": 2,
@@ -1772,6 +1772,6 @@
     "rings": 4,
     "draftYear": 2003,
     "entryId": "lebron-james-lakers-lakers-legends",
-    "rating": 96
+    "rating": 94
   }
 ]

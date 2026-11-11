@@ -41,7 +41,7 @@
       "Heat",
       "Lakers"
     ],
-    "rating": 98,
+    "rating": 95,
     "accolades": [
       "4x MVP",
       "4x Champion",
@@ -182,7 +182,7 @@
       "Magic",
       "Heat"
     ],
-    "rating": 95,
+    "rating": 96,
     "accolades": [
       "4x Champion",
       "MVP",
@@ -228,7 +228,7 @@
     "teams": [
       "Warriors"
     ],
-    "rating": 93,
+    "rating": 95,
     "accolades": [
       "4x Champion",
       "2x MVP",
@@ -252,7 +252,7 @@
     "teams": [
       "Heat"
     ],
-    "rating": 91,
+    "rating": 94,
     "accolades": [
       "3x Champion",
       "Finals MVP"
@@ -275,7 +275,7 @@
     "teams": [
       "Bulls"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
       "6x Champion",
       "Defensive POY"
@@ -319,7 +319,7 @@
     "teams": [
       "Spurs"
     ],
-    "rating": 83,
+    "rating": 87,
     "accolades": [
       "4x Champion",
       "Sixth Man of the Year"
@@ -341,7 +341,7 @@
     "teams": [
       "Spurs"
     ],
-    "rating": 82,
+    "rating": 88,
     "accolades": [
       "4x Champion",
       "Finals MVP"
@@ -387,7 +387,7 @@
       "Warriors",
       "Mavericks"
     ],
-    "rating": 83,
+    "rating": 88,
     "accolades": [
       "4x Champion",
       "Splash Brother"
@@ -411,7 +411,7 @@
       "Pistons",
       "Spurs"
     ],
-    "rating": 86,
+    "rating": 84,
     "accolades": [
       "5x Champion",
       "2x Defensive POY",
@@ -785,7 +785,7 @@
     "rings": 5,
     "draftYear": 1996,
     "entryId": "kobe-bryant-8-dynasty",
-    "rating": 93
+    "rating": 95
   },
   {
     "playerId": 2,

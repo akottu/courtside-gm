@@ -64,7 +64,7 @@
     "teams": [
       "Bucks"
     ],
-    "rating": 96,
+    "rating": 92,
     "accolades": [
       "2x MVP",
       "Champion",
@@ -90,7 +90,7 @@
       "Warriors",
       "Suns"
     ],
-    "rating": 93,
+    "rating": 91,
     "accolades": [
       "2x Champion",
       "MVP",
@@ -113,7 +113,7 @@
     "teams": [
       "Warriors"
     ],
-    "rating": 93,
+    "rating": 95,
     "accolades": [
       "4x Champion",
       "2x MVP",
@@ -140,7 +140,7 @@
       "76ers",
       "Clippers"
     ],
-    "rating": 87,
+    "rating": 84,
     "accolades": [
       "MVP",
       "3x Scoring Champ"
@@ -165,7 +165,7 @@
       "Raptors",
       "Clippers"
     ],
-    "rating": 93,
+    "rating": 92,
     "accolades": [
       "2x Champion",
       "2x Finals MVP"
@@ -189,7 +189,7 @@
       "Mavericks",
       "Lakers"
     ],
-    "rating": 96,
+    "rating": 93,
     "accolades": [
       "Scoring Champ",
       "5x All-NBA First Team"
@@ -211,7 +211,7 @@
     "teams": [
       "Thunder"
     ],
-    "rating": 97,
+    "rating": 96,
     "accolades": [
       "MVP",
       "Scoring Champ"
@@ -233,7 +233,7 @@
     "teams": [
       "76ers"
     ],
-    "rating": 91,
+    "rating": 92,
     "accolades": [
       "MVP",
       "Scoring Champ"
@@ -330,7 +330,7 @@
       "Clippers",
       "76ers"
     ],
-    "rating": 82,
+    "rating": 83,
     "accolades": [
       "All-NBA First Team",
       "9x All-Star"
@@ -719,7 +719,7 @@
     "teams": [
       "Spurs"
     ],
-    "rating": 97,
+    "rating": 94,
     "accolades": [
       "Rookie of the Year",
       "Unicorn Talent"
@@ -741,7 +741,7 @@
     "teams": [
       "Timberwolves"
     ],
-    "rating": 95,
+    "rating": 94,
     "accolades": [
       "All-Star",
       "Explosive Scorer"
@@ -939,7 +939,7 @@
       "Timberwolves",
       "Knicks"
     ],
-    "rating": 93,
+    "rating": 91,
     "accolades": [
       "4x All-Star",
       "Stretch Big"
@@ -986,7 +986,7 @@
       "Timberwolves",
       "76ers"
     ],
-    "rating": 85,
+    "rating": 83,
     "accolades": [
       "6x All-Star",
       "Playoff Riser"
@@ -1054,7 +1054,7 @@
       "Knicks",
       "Mavericks"
     ],
-    "rating": 96,
+    "rating": 93,
     "accolades": [
       "All-Star",
       "Clutch Scorer"
@@ -1167,7 +1167,7 @@
       "Jazz",
       "Cavaliers"
     ],
-    "rating": 93,
+    "rating": 92,
     "accolades": [
       "4x All-Star",
       "Spida"
@@ -1239,7 +1239,7 @@
     "teams": [
       "76ers"
     ],
-    "rating": 92,
+    "rating": 91,
     "accolades": [
       "All-Star",
       "MIP"
@@ -1351,7 +1351,7 @@
       "Raptors",
       "Knicks"
     ],
-    "rating": 88,
+    "rating": 87,
     "accolades": [
       "All-Defense"
     ],
@@ -1493,7 +1493,7 @@
     "teams": [
       "Lakers"
     ],
-    "rating": 88,
+    "rating": 86,
     "accolades": [
       "All-Star"
     ],
@@ -1582,7 +1582,7 @@
       "Knicks",
       "Raptors"
     ],
-    "rating": 82,
+    "rating": 80,
     "accolades": [],
     "country": "USA",
     "rings": 0,
@@ -1703,7 +1703,7 @@
       "Thunder",
       "Bulls"
     ],
-    "rating": 84,
+    "rating": 80,
     "accolades": [],
     "country": "Australia",
     "rings": 0,
@@ -1725,7 +1725,7 @@
       "Bulls",
       "Thunder"
     ],
-    "rating": 81,
+    "rating": 82,
     "accolades": [
       "All-Defense"
     ],
@@ -1770,7 +1770,7 @@
       "Nets",
       "Cavaliers"
     ],
-    "rating": 85,
+    "rating": 84,
     "accolades": [
       "All-Star"
     ],
@@ -1814,7 +1814,7 @@
       "Lakers",
       "Clippers"
     ],
-    "rating": 84,
+    "rating": 82,
     "accolades": [],
     "country": "Croatia",
     "rings": 0,
@@ -1857,7 +1857,7 @@
     "teams": [
       "Pistons"
     ],
-    "rating": 94,
+    "rating": 91,
     "accolades": [
       "All-Star"
     ],
@@ -1924,7 +1924,7 @@
     "teams": [
       "Nuggets"
     ],
-    "rating": 89,
+    "rating": 88,
     "accolades": [
       "Champion"
     ],
@@ -1946,7 +1946,7 @@
     "teams": [
       "Nuggets"
     ],
-    "rating": 85,
+    "rating": 84,
     "accolades": [
       "Champion"
     ],
@@ -2030,7 +2030,7 @@
     "teams": [
       "Hawks"
     ],
-    "rating": 87,
+    "rating": 86,
     "accolades": [],
     "country": "USA",
     "rings": 0,
@@ -2116,7 +2116,7 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 85,
+    "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
@@ -2195,7 +2195,7 @@
     "teams": [
       "Jazz"
     ],
-    "rating": 84,
+    "rating": 80,
     "accolades": [],
     "country": "USA",
     "rings": 0,
@@ -2217,7 +2217,7 @@
       "Lakers",
       "Wizards"
     ],
-    "rating": 90,
+    "rating": 91,
     "accolades": [
       "8x All-Star",
       "Champion"
@@ -2240,7 +2240,7 @@
     "teams": [
       "Warriors"
     ],
-    "rating": 80,
+    "rating": 84,
     "accolades": [
       "4x Champion",
       "DPOY"
@@ -2267,7 +2267,7 @@
       "Celtics",
       "Trail Blazers"
     ],
-    "rating": 82,
+    "rating": 83,
     "accolades": [
       "2x Champion",
       "All-Star"
@@ -2962,7 +2962,7 @@
       "Wizards",
       "Trail Blazers"
     ],
-    "rating": 88,
+    "rating": 84,
     "accolades": [
       "Versatile Forward"
     ],
@@ -3980,7 +3980,7 @@
       "Clippers",
       "Nuggets"
     ],
-    "rating": 76,
+    "rating": 74,
     "accolades": [
       "MVP",
       "Triple-Double King"
@@ -4277,7 +4277,7 @@
       "Heat",
       "76ers"
     ],
-    "rating": 73,
+    "rating": 76,
     "accolades": [
       "Champion",
       "6x All-Star"
