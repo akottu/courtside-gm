@@ -76,47 +76,21 @@ export default function PlayerCard({
           </p>
         </div>
 
-        {/* Rating + chem */}
+        {/* Rating + penalty + chemistry */}
         {showRating && (
           <div className="flex shrink-0 items-center gap-1">
-            {chemistryBonus ? (
-              <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-400">
-                +{chemistryBonus}
-              </span>
-            ) : null}
-            <div className="flex flex-col items-center">
-              <span className="text-[8px] font-medium uppercase leading-none text-neutral-500">OVR</span>
-              <span
-                className={`min-w-[2rem] rounded-lg px-2 py-1 text-center text-sm font-extrabold ${
-                  penalty > 0 ? "bg-red-500/15 text-red-400" : "text-white"
-                }`}
-                style={penalty > 0 ? undefined : { backgroundColor: `${tier.color}20`, color: tier.color }}
-              >
-                {penalty > 0 ? effectiveRating : player.rating}
-              </span>
-            </div>
-          </div>
-        )}
-
-        {/* Bids */}
-        {(yourBid !== undefined || opponentBid !== undefined) && (
-          <div className="flex shrink-0 items-center gap-1.5">
-            {yourBid !== undefined && (
-              <div className="flex flex-col items-center">
-                <span className="text-[8px] font-medium uppercase leading-none text-emerald-400/60">You</span>
-                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-400">
-                  {autoAssigned ? "–" : youPassed ? "Pass" : `$${yourBid}`}
-                </span>
-              </div>
-            )}
-            {opponentBid !== undefined && (
-              <div className="flex flex-col items-center">
-                <span className="text-[8px] font-medium uppercase leading-none text-sky-400/60">CPU</span>
-                <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-400">
-                  {autoAssigned ? "–" : opponentPassed ? "Pass" : `$${opponentBid}`}
-                </span>
-              </div>
-            )}
+            <span
+              className="min-w-[2rem] text-center text-sm font-extrabold"
+              style={{ color: tier.color }}
+            >
+              {player.rating}
+            </span>
+            <span className={`text-[11px] font-bold ${penalty > 0 ? "text-red-400" : "text-red-400/30"}`}>
+              {penalty > 0 ? `-${penalty}` : "-0"}
+            </span>
+            <span className={`text-[11px] font-bold ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/30"}`}>
+              +{chemistryBonus ?? 0}
+            </span>
           </div>
         )}
       </div>
