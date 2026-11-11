@@ -3,6 +3,8 @@ import { wouldCreateChemistry } from "./chemistry";
 import { penaltyForSlot } from "./positionPenalty";
 import { random } from "./rng";
 
+export type CpuDifficulty = "easy" | "medium" | "hard";
+
 interface CpuBidParams {
   player: Player;
   budget: number;
@@ -17,6 +19,8 @@ interface CpuBidParams {
   cpuRoster?: Roster;
   /** Pool category — enables country chemistry in international pool. */
   category?: string;
+  /** CPU difficulty — affects bidding aggressiveness and awareness. */
+  difficulty?: CpuDifficulty;
 }
 
 export interface CpuDecision {
@@ -26,7 +30,7 @@ export interface CpuDecision {
 
 const VALUE_MULTIPLIER = (STARTING_BUDGET / ROSTER_SIZE) * 1.667;
 
-export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaining, opponentBudget, poolAvgRating, cpuRoster, category }: CpuBidParams): CpuDecision {
+export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaining, opponentBudget, poolAvgRating, cpuRoster, category, difficulty = "medium" }: CpuBidParams): CpuDecision {
   if (slotsRemaining <= 0) return { passed: true, amount: 0 };
   if (budget <= 0) return { passed: false, amount: 0 };
 
@@ -228,6 +232,30 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
 
   // Apply minimum bid floor — this is the key anti-exploit measure
   bid = Math.max(bid, Math.min(minBid, budget));
+
+  // --- Difficulty modifiers ---
+  if (difficulty === "easy") {
+    // Easy: underbids by 20-40%, ignores opponent awareness,
+    // more likely to pass on good players, less likely to exploit budget advantage
+    bid *= 0.6 + r() * 0.2;
+    // Occasionally makes a "mistake" and passes on a good player
+    if (player.rating >= 80 && player.rating < 90 && r() < 0.15) {
+      return { passed: true, amount: 0 };
+    }
+  } else if (difficulty === "hard") {
+    // Hard: overbids by 10-30%, never lets elite players go,
+    // more aggressive on superstars, better budget management
+    bid *= 1.1 + r() * 0.2;
+    // Hard CPU always bids at least $2 on 85+ players
+    if (player.rating >= 85) {
+      bid = Math.max(bid, Math.min(2, budget));
+    }
+    // Hard CPU bids at least $4 on 90+ players
+    if (player.rating >= 90) {
+      bid = Math.max(bid, Math.min(4, budget));
+    }
+  }
+  // Medium uses the base strategy as-is
 
   bid = Math.max(0, Math.min(bid, budget));
   return { passed: false, amount: Math.round(bid) };

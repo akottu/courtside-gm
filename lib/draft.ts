@@ -1,5 +1,5 @@
 import { drawFromPool } from "./categories";
-import { getCpuBid } from "./cpu";
+import { getCpuBid, type CpuDifficulty } from "./cpu";
 import { penaltyForSlot } from "./positionPenalty";
 import { drawPool } from "./pools";
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
@@ -78,6 +78,8 @@ export interface DraftState {
   humans: Side[];
   // The side currently choosing a slot during "placing" (whose pendingEntry it is).
   pendingSide: Side | null;
+  /** CPU difficulty: easy, medium, or hard. Defaults to medium. */
+  difficulty: CpuDifficulty;
 }
 
 export function openSlots(roster: Roster): number {
@@ -153,12 +155,13 @@ export function createDraft(category: CategoryId | string, players: Player[], hu
     history: [],
     humans,
     pendingSide: null,
+    difficulty: "medium",
   };
 }
 
 /** Create a draft from a pre-filtered player pool (e.g. daily themed drafts).
  *  When preserveOrder is true, the pool is used as-is (for challenge links). */
-export function createDraftFromPool(category: CategoryId | string, pool: Player[], humans: Side[] = ["user"], preserveOrder = false): DraftState {
+export function createDraftFromPool(category: CategoryId | string, pool: Player[], humans: Side[] = ["user"], preserveOrder = false, difficulty: CpuDifficulty = "medium"): DraftState {
   const queue = preserveOrder ? pool.slice(0, 10) : drawFromPool(pool);
   const [currentPlayer = null, ...rest] = queue;
   return {
@@ -179,6 +182,7 @@ export function createDraftFromPool(category: CategoryId | string, pool: Player[
     history: [],
     humans,
     pendingSide: null,
+    difficulty,
   };
 }
 
@@ -206,6 +210,7 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
     poolAvgRating,
     cpuRoster: state.cpuRoster,
     category: state.category,
+    difficulty: state.difficulty,
   });
   const cpuAction: BidAction = cpuDecision.passed ? { passed: true } : { passed: false, amount: cpuDecision.amount };
   return resolveRound(state, action, cpuAction);
