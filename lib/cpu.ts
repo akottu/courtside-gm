@@ -235,24 +235,34 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
 
   // --- Difficulty modifiers ---
   if (difficulty === "easy") {
-    // Easy: underbids by 20-40%, ignores opponent awareness,
-    // more likely to pass on good players, less likely to exploit budget advantage
+    // Easy: underbids by 20-40%, makes occasional mistakes
     bid *= 0.6 + r() * 0.2;
-    // Occasionally makes a "mistake" and passes on a good player
+    // Occasionally passes on decent players that medium wouldn't
     if (player.rating >= 80 && player.rating < 90 && r() < 0.15) {
       return { passed: true, amount: 0 };
     }
   } else if (difficulty === "hard") {
-    // Hard: overbids by 10-30%, never lets elite players go,
-    // more aggressive on superstars, better budget management
-    bid *= 1.1 + r() * 0.2;
-    // Hard CPU always bids at least $2 on 85+ players
-    if (player.rating >= 85) {
-      bid = Math.max(bid, Math.min(2, budget));
-    }
-    // Hard CPU bids at least $4 on 90+ players
-    if (player.rating >= 90) {
-      bid = Math.max(bid, Math.min(4, budget));
+    // Hard: plays optimally — no emotional variance, no lowballing,
+    // no early-draft restraint, higher bid floors, tighter budget play.
+    // Undo the random lowball that medium sometimes applies:
+    bid = Math.max(bid, trueValue * 1.1);
+    // Overbid by 15-35% across the board
+    bid *= 1.15 + r() * 0.2;
+    // Higher minimum bid floors — never lets anyone go cheap
+    const hardMinBid = player.rating >= 93 ? 5
+      : player.rating >= 90 ? 4
+      : player.rating >= 87 ? 3
+      : player.rating >= 83 ? 2
+      : player.rating >= 78 ? 1
+      : 0;
+    bid = Math.max(bid, Math.min(hardMinBid, budget));
+    // Never passes on anyone rated 78+
+    // (the strategic pass logic above may have returned early — this overrides it
+    //  but we already passed that point, so just ensure the bid is nonzero)
+    if (player.rating >= 78 && bid < 1) bid = Math.min(1, budget);
+    // Tighter hard caps — willing to spend 90% on a superstar
+    if (slotsRemaining > 1 && player.rating >= 93) {
+      bid = Math.min(bid, budget * 0.9);
     }
   }
   // Medium uses the base strategy as-is
