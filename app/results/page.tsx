@@ -119,6 +119,12 @@ export default function ResultsPage() {
   const cpuAvg = teamStrength(draft.cpuRoster);
   const userChem = chemistryBoost(draft.userRoster, category);
   const cpuChem = chemistryBoost(draft.cpuRoster, category);
+  // Raw base = average of player ratings with no penalties or chemistry
+  const userBase = draft.userRoster.filter(Boolean).reduce((s, e) => s + e!.player.rating, 0) / draft.userRoster.filter(Boolean).length;
+  const cpuBase = draft.cpuRoster.filter(Boolean).reduce((s, e) => s + e!.player.rating, 0) / draft.cpuRoster.filter(Boolean).length;
+  // Final = base - penalties + chemistry
+  const userFinal = userAvg + userChem;
+  const cpuFinal = cpuAvg + cpuChem;
   const userChemBonuses = chemistryBonuses(draft.userRoster, category);
   const cpuChemBonuses = chemistryBonuses(draft.cpuRoster, category);
 
@@ -154,10 +160,14 @@ export default function ResultsPage() {
         <div className="mt-6 space-y-6">
           <div>
             <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-amber-400">
-              Your Squad &mdash; {userAvg.toFixed(1)} →{" "}
-              <span className={userChem > 0 ? "text-emerald-400" : userChem < 0 ? "text-red-400" : ""}>
-                {(userAvg + userChem).toFixed(1)}
-              </span>
+              Your Squad &mdash; {userBase.toFixed(1)}
+              {userFinal !== userBase && (
+                <> →{" "}
+                  <span className={userFinal > userBase ? "text-emerald-400" : "text-red-400"}>
+                    {userFinal.toFixed(1)}
+                  </span>
+                </>
+              )}
             </h2>
             <div className="flex flex-col gap-1.5">
               {draft.userRoster.map((entry, i) =>
@@ -181,10 +191,14 @@ export default function ResultsPage() {
           </div>
           <div>
             <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-neutral-400">
-              CPU Squad &mdash; {cpuAvg.toFixed(1)} →{" "}
-              <span className={cpuChem > 0 ? "text-emerald-400" : cpuChem < 0 ? "text-red-400" : ""}>
-                {(cpuAvg + cpuChem).toFixed(1)}
-              </span>
+              CPU Squad &mdash; {cpuBase.toFixed(1)}
+              {cpuFinal !== cpuBase && (
+                <> →{" "}
+                  <span className={cpuFinal > cpuBase ? "text-emerald-400" : "text-red-400"}>
+                    {cpuFinal.toFixed(1)}
+                  </span>
+                </>
+              )}
             </h2>
             <div className="flex flex-col gap-1.5">
               {draft.cpuRoster.map((entry, i) =>
