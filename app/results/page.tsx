@@ -16,6 +16,7 @@ import DraftHistory from "@/components/DraftHistory";
 import GameSaveIndicator from "@/components/GameSaveIndicator";
 import CopyScoreBlock from "@/components/CopyScoreBlock";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
+import ShareCardButton from "@/components/ShareCardButton";
 
 function SignInNudge() {
   const { signInWithGoogle } = useAuth();
@@ -232,6 +233,13 @@ export default function ResultsPage() {
             userRoster={draft.userRoster}
             category={category}
             challengeWeek={challengeWeek}
+          />
+          <ShareCardButton
+            roster={draft.userRoster}
+            series={series}
+            avgRating={userFinal}
+            category={category}
+            playerName={displayName ?? "GM"}
           />
           {!challengeWeek && (
             <ShareButton
