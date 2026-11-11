@@ -242,27 +242,64 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
       return { passed: true, amount: 0 };
     }
   } else if (difficulty === "hard") {
-    // Hard: plays optimally — no emotional variance, no lowballing,
-    // no early-draft restraint, higher bid floors, tighter budget play.
-    // Undo the random lowball that medium sometimes applies:
-    bid = Math.max(bid, trueValue * 1.1);
-    // Overbid by 15-35% across the board
-    bid *= 1.15 + r() * 0.2;
-    // Higher minimum bid floors — never lets anyone go cheap
-    const hardMinBid = player.rating >= 93 ? 5
-      : player.rating >= 90 ? 4
-      : player.rating >= 87 ? 3
-      : player.rating >= 83 ? 2
-      : player.rating >= 78 ? 1
+    // Hard: plays optimally. The core philosophy:
+    //   1. Pass aggressively on BAD players to poison the opponent's roster
+    //   2. Bid efficiently on GOOD players — never overpay when the pool is deep
+    //   3. Hoard budget to dominate late rounds
+    //   4. No emotional variance, no random mistakes
+
+    const avg = poolAvgRating ?? 82;
+
+    // STRATEGIC PASSING: pass on players below pool average to saddle opponent
+    // with bad roster spots. More aggressive passing than medium.
+    if (player.rating < avg - 5 && slotsRemaining > 1) {
+      // Well below average — almost always pass to dump them on opponent
+      return { passed: true, amount: 0 };
+    }
+    if (player.rating < avg - 2 && slotsRemaining > 2 && r() < 0.7) {
+      // Below average with plenty of picks left — usually pass
+      return { passed: true, amount: 0 };
+    }
+    if (player.rating < avg && slotsRemaining > 3 && r() < 0.4) {
+      // Slightly below average early on — sometimes pass
+      return { passed: true, amount: 0 };
+    }
+
+    // EFFICIENT BIDDING: bid relative to pool quality, not absolute rating.
+    // In a pool full of 90s, don't overpay — everyone's getting good players.
+    // In a pool with one star, bid more.
+    const aboveAvg = player.rating - avg;
+    if (aboveAvg > 8) {
+      // Standout player — bid confidently but not recklessly
+      bid *= 1.2;
+    } else if (aboveAvg > 4) {
+      // Good player — bid fairly
+      bid *= 1.05;
+    } else if (aboveAvg > 0) {
+      // Average-ish — bid conservatively, save budget
+      bid *= 0.85;
+    } else {
+      // Below average but still bidding (last slots) — minimum effort
+      bid *= 0.6;
+    }
+
+    // BUDGET HOARDING: hard CPU values having money later.
+    // Never spend more than what's proportional unless it's a standout.
+    if (aboveAvg <= 4) {
+      bid = Math.min(bid, perSlot * 1.5);
+    }
+
+    // Still enforce minimum floors so it doesn't let true stars go free
+    const hardMinBid = player.rating >= 93 ? 4
+      : player.rating >= 90 ? 3
+      : player.rating >= 87 ? 2
+      : player.rating >= 83 ? 1
       : 0;
     bid = Math.max(bid, Math.min(hardMinBid, budget));
-    // Never passes on anyone rated 78+
-    // (the strategic pass logic above may have returned early — this overrides it
-    //  but we already passed that point, so just ensure the bid is nonzero)
-    if (player.rating >= 78 && bid < 1) bid = Math.min(1, budget);
-    // Tighter hard caps — willing to spend 90% on a superstar
-    if (slotsRemaining > 1 && player.rating >= 93) {
-      bid = Math.min(bid, budget * 0.9);
+
+    // Never passes on last slot — take whoever's there
+    if (slotsRemaining === 1) {
+      bid = Math.max(bid, 0);
     }
   }
   // Medium uses the base strategy as-is
