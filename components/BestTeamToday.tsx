@@ -24,10 +24,13 @@ export default function BestTeamToday() {
     if (!supabase) return;
     let cancelled = false;
     void (async () => {
+      // Today's midnight Eastern as a UTC Date for Supabase queries.
+      // We parse the Eastern local time, zero the hours, then adjust back to UTC.
       const now = new Date();
-      const eastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
-      const todayStart = new Date(eastern);
-      todayStart.setHours(0, 0, 0, 0);
+      const inEastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
+      const diffMs = now.getTime() - inEastern.getTime(); // UTC - Eastern offset
+      inEastern.setHours(0, 0, 0, 0); // midnight Eastern (in fake-UTC)
+      const todayStart = new Date(inEastern.getTime() + diffMs); // convert back to real UTC
 
       const { data } = await supabase
         .from("games")
