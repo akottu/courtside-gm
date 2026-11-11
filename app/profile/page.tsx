@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
 import AchievementsPanel from "@/components/AchievementsPanel";
@@ -34,6 +34,7 @@ function StatTile({ label, value, sub }: { label: string; value: string; sub?: s
 }
 
 export default function ProfilePage() {
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
   const { enabled, loading: authLoading, user, displayName, avatarUrl, signInWithGoogle } = useAuth();
   const [games, setGames] = useState<GameRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);

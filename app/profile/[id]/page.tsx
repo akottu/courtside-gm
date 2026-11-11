@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
 import FriendButton from "@/components/FriendButton";
@@ -33,6 +33,8 @@ interface ProfileData {
 }
 
 export default function PublicProfilePage({ params }: { params: { id: string } }) {
+  // Scroll to top on navigation
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, [params.id]);
   const { user } = useAuth();
   const [profile, setProfile] = useState<ProfileData | null>(null);
   const [games, setGames] = useState<GameRecord[] | null>(null);
