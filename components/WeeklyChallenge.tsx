@@ -109,7 +109,7 @@ export default function WeeklyChallenge() {
         onClick={() => setExpanded(!expanded)}
         className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-neutral-800/50 px-3 py-1.5 text-[11px] font-semibold text-neutral-400 transition hover:text-neutral-300"
       >
-        {expanded ? "Hide standings" : `View standings${rows ? ` (${rows.length})` : ""}`}
+        {expanded ? "Hide standings" : "View standings"}
         <span className="text-[10px]">{expanded ? "▲" : "▼"}</span>
       </button>
 

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
+import FriendButton from "@/components/FriendButton";
 import GmLabel from "@/components/GmLabel";
 import SavedGameCard from "@/components/SavedGameCard";
 import SiteHeader from "@/components/SiteHeader";
@@ -139,11 +140,14 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
               {pvpGames.length > 0 && ` · ${pvpGames.length} head-to-head`}
             </p>
           </div>
-          {isOwnProfile && (
-            <Link href="/profile" className="ml-auto text-xs font-semibold text-amber-400 hover:text-amber-300">
-              Edit profile →
-            </Link>
-          )}
+          <div className="ml-auto flex items-center gap-2">
+            {!isOwnProfile && <FriendButton targetId={params.id} />}
+            {isOwnProfile && (
+              <Link href="/profile" className="text-xs font-semibold text-amber-400 hover:text-amber-300">
+                Edit profile →
+              </Link>
+            )}
+          </div>
         </div>
 
         {(games ?? []).length === 0 ? (

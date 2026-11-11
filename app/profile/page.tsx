@@ -7,6 +7,8 @@ import AchievementsPanel from "@/components/AchievementsPanel";
 import AvatarPicker from "@/components/AvatarPicker";
 import CollectionBook from "@/components/CollectionBook";
 import DailyStreak from "@/components/DailyStreak";
+import FriendsLeaderboard from "@/components/FriendsLeaderboard";
+import FriendsList from "@/components/FriendsList";
 import GmLabel from "@/components/GmLabel";
 import NotificationPrefs from "@/components/NotificationPrefs";
 import PoolUnlockProgress from "@/components/PoolUnlockProgress";
@@ -149,6 +151,10 @@ export default function ProfilePage() {
               <GmName prompt="Your GM name is" />
               <AvatarPicker />
             </div>
+
+            <FriendsList />
+
+            <FriendsLeaderboard />
 
             <NotificationPrefs />
 
