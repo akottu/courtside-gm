@@ -72,11 +72,9 @@ export default function ActivityFeed() {
     return () => { cancelled = true; };
   }, [user]);
 
-  if (!user || games.length === 0) return null;
-
-  // Only show when there's enough activity from different people
-  const uniquePlayers = new Set(games.map((g) => g.user_id)).size;
-  if (uniquePlayers < 2 && games.length < 3) return null;
+  // Admin-only: only show to akottu for monitoring
+  const isAdmin = user?.email === "akottu@gmail.com";
+  if (!isAdmin || games.length === 0) return null;
 
   return (
     <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
