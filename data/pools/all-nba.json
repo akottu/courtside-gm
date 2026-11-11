@@ -267,7 +267,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-all-nba",
-    "playerId": 337,
+    "playerId": 425,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -481,7 +481,7 @@
     "entryId": "dennis-johnson-supersonics-all-nba",
     "playerId": 321,
     "name": "Dennis Johnson",
-    "number": 3,
+    "number": 24,
     "positions": [
       "SG",
       "PG"
@@ -500,7 +500,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 3
   },
   {
     "entryId": "lamarcus-aldridge-trail-blazers-all-nba",
@@ -682,7 +682,7 @@
       "11x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2
   },
   {
     "entryId": "grant-hill-pistons-all-nba",
@@ -756,7 +756,7 @@
   },
   {
     "entryId": "bradley-beal-wizards-all-nba",
-    "playerId": 189,
+    "playerId": 400,
     "name": "Bradley Beal",
     "number": 3,
     "positions": [
@@ -821,7 +821,7 @@
       "All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1
   },
   {
     "entryId": "joe-dumars-pistons-all-nba",
@@ -843,7 +843,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2
   },
   {
     "entryId": "shawn-kemp-supersonics-all-nba",
@@ -1110,7 +1110,7 @@
   },
   {
     "entryId": "khris-middleton-bucks-all-nba",
-    "playerId": 110,
+    "playerId": 458,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
@@ -1235,7 +1235,7 @@
       "Hall of Fame Coach"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0
   },
   {
     "entryId": "julius-randle-lakers-all-nba",
@@ -1306,7 +1306,7 @@
       "Champion"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1
   },
   {
     "entryId": "tom-heinsohn-celtics-all-nba",
@@ -1329,7 +1329,7 @@
       "ROY"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 8
   },
   {
     "entryId": "isaiah-thomas-kings-all-nba",
@@ -1417,7 +1417,7 @@
   },
   {
     "entryId": "kyle-lowry-raptors-all-nba",
-    "playerId": 64,
+    "playerId": 410,
     "name": "Kyle Lowry",
     "number": 7,
     "positions": [
@@ -1550,7 +1550,7 @@
   },
   {
     "entryId": "john-wall-wizards-all-nba",
-    "playerId": 188,
+    "playerId": 431,
     "name": "John Wall",
     "number": 2,
     "positions": [
@@ -1686,7 +1686,7 @@
   },
   {
     "entryId": "al-horford-hawks-all-nba",
-    "playerId": 67,
+    "playerId": 357,
     "name": "Al Horford",
     "number": 42,
     "positions": [

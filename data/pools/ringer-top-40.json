@@ -44,7 +44,7 @@
       "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 4
   },
   {
     "entryId": "kareem-abdul-jabbar-lakers-ringer-top-40",
@@ -292,7 +292,7 @@
       "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2
   },
   {
     "entryId": "karl-malone-jazz-ringer-top-40",
@@ -721,7 +721,7 @@
   },
   {
     "entryId": "chris-paul-hornets-ringer-top-40",
-    "playerId": 27,
+    "playerId": 399,
     "name": "Chris Paul",
     "number": 3,
     "positions": [

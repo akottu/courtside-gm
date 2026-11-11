@@ -223,7 +223,7 @@
       "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -405,7 +405,7 @@
   },
   {
     "entryId": "brandon-miller-hornets-jersey-24",
-    "playerId": 417,
+    "playerId": 330,
     "name": "Brandon Miller",
     "number": 24,
     "positions": [
@@ -479,7 +479,7 @@
   },
   {
     "entryId": "norman-powell-raptors-jersey-24",
-    "playerId": 444,
+    "playerId": 377,
     "name": "Norman Powell",
     "number": 24,
     "positions": [
@@ -559,7 +559,7 @@
   },
   {
     "entryId": "dillon-brooks-grizzlies-jersey-24",
-    "playerId": 512,
+    "playerId": 324,
     "name": "Dillon Brooks",
     "number": 24,
     "positions": [
@@ -584,9 +584,9 @@
   },
   {
     "entryId": "tom-heinsohn-celtics-jersey-24",
-    "playerId": 535,
+    "playerId": 329,
     "name": "Tom Heinsohn",
-    "number": 24,
+    "number": 15,
     "positions": [
       "PF"
     ],
@@ -635,7 +635,7 @@
   },
   {
     "entryId": "lamar-odom-lakers-jersey-24",
-    "playerId": 537,
+    "playerId": 378,
     "name": "Lamar Odom",
     "number": 24,
     "positions": [
@@ -661,7 +661,7 @@
   },
   {
     "entryId": "andre-iguodala-sixers-jersey-24",
-    "playerId": 538,
+    "playerId": 118,
     "name": "Andre Iguodala",
     "number": 24,
     "positions": [
@@ -715,7 +715,7 @@
   },
   {
     "entryId": "julian-champagnie-spurs-jersey-24",
-    "playerId": 540,
+    "playerId": 388,
     "name": "Julian Champagnie",
     "number": 24,
     "positions": [

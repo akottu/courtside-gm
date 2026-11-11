@@ -24,7 +24,7 @@
   },
   {
     "entryId": "chris-paul-hornets-jersey-3",
-    "playerId": 27,
+    "playerId": 399,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -71,7 +71,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-jersey-3",
-    "playerId": 47,
+    "playerId": 320,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -113,7 +113,7 @@
       "4x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -210,7 +210,7 @@
   },
   {
     "entryId": "bradley-beal-wizards-jersey-3",
-    "playerId": 189,
+    "playerId": 400,
     "name": "Bradley Beal",
     "number": 3,
     "positions": [
@@ -365,7 +365,7 @@
     "entryId": "dennis-johnson-supersonics-jersey-3",
     "playerId": 321,
     "name": "Dennis Johnson",
-    "number": 3,
+    "number": 24,
     "positions": [
       "SG",
       "PG"
@@ -384,7 +384,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 3,
     "draftYear": null
   },
   {
@@ -475,7 +475,7 @@
   },
   {
     "entryId": "keldon-johnson-spurs-jersey-3",
-    "playerId": 420,
+    "playerId": 441,
     "name": "Keldon Johnson",
     "number": 3,
     "positions": [
@@ -526,7 +526,7 @@
   },
   {
     "entryId": "terry-rozier-celtics-jersey-3",
-    "playerId": 447,
+    "playerId": 404,
     "name": "Terry Rozier",
     "number": 3,
     "positions": [
@@ -635,7 +635,7 @@
   },
   {
     "entryId": "jordan-poole-warriors-jersey-3",
-    "playerId": 511,
+    "playerId": 345,
     "name": "Jordan Poole",
     "number": 3,
     "positions": [
@@ -660,7 +660,7 @@
   },
   {
     "entryId": "trae-young-hawks-jersey-3",
-    "playerId": 541,
+    "playerId": 170,
     "name": "Trae Young",
     "number": 3,
     "positions": [
@@ -731,7 +731,7 @@
   },
   {
     "entryId": "og-anunoby-knicks-jersey-3",
-    "playerId": 544,
+    "playerId": 279,
     "name": "OG Anunoby",
     "number": 3,
     "positions": [

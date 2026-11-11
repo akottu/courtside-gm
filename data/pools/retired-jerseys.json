@@ -876,7 +876,7 @@
       "4x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -1016,7 +1016,7 @@
       "2x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -1927,7 +1927,7 @@
     "entryId": "dennis-johnson-supersonics-retired-jerseys",
     "playerId": 321,
     "name": "Dennis Johnson",
-    "number": 3,
+    "number": 24,
     "positions": [
       "SG",
       "PG"
@@ -1946,7 +1946,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 3,
     "draftYear": null
   },
   {
@@ -2015,7 +2015,7 @@
       "Champion"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -2036,7 +2036,7 @@
       "8x Champion"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 8,
     "draftYear": null
   },
   {
@@ -2060,7 +2060,7 @@
       "ROY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 8,
     "draftYear": null
   },
   {
@@ -2090,7 +2090,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-retired-jerseys",
-    "playerId": 337,
+    "playerId": 425,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -2135,7 +2135,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null
   },
   {

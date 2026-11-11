@@ -623,7 +623,7 @@
   },
   {
     "entryId": "chris-paul-hornets-all-decades",
-    "playerId": 27,
+    "playerId": 399,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -1080,7 +1080,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-all-decades",
-    "playerId": 47,
+    "playerId": 320,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -1104,7 +1104,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-all-decades",
-    "playerId": 48,
+    "playerId": 398,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -1263,7 +1263,7 @@
       "4x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -1425,12 +1425,12 @@
       "11x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null
   },
   {
     "entryId": "draymond-green-warriors-all-decades",
-    "playerId": 62,
+    "playerId": 321,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -1453,7 +1453,7 @@
   },
   {
     "entryId": "klay-thompson-warriors-all-decades",
-    "playerId": 63,
+    "playerId": 370,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
@@ -1476,7 +1476,7 @@
   },
   {
     "entryId": "kyle-lowry-raptors-all-decades",
-    "playerId": 64,
+    "playerId": 410,
     "name": "Kyle Lowry",
     "number": 7,
     "positions": [
@@ -1499,7 +1499,7 @@
   },
   {
     "entryId": "jrue-holiday-76ers-all-decades",
-    "playerId": 65,
+    "playerId": 322,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
@@ -1519,7 +1519,7 @@
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 2,
     "draftYear": null
   },
   {
@@ -1548,7 +1548,7 @@
   },
   {
     "entryId": "al-horford-hawks-all-decades",
-    "playerId": 67,
+    "playerId": 357,
     "name": "Al Horford",
     "number": 42,
     "positions": [
@@ -1993,7 +1993,7 @@
       "2x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -2547,7 +2547,7 @@
   },
   {
     "entryId": "khris-middleton-bucks-all-decades",
-    "playerId": 110,
+    "playerId": 458,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
@@ -2663,7 +2663,7 @@
   },
   {
     "entryId": "p-j-tucker-suns-all-decades",
-    "playerId": 115,
+    "playerId": 403,
     "name": "P.J. Tucker",
     "number": 17,
     "positions": [
@@ -2755,7 +2755,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 4,
     "draftYear": null
   },
   {
@@ -3663,7 +3663,7 @@
   },
   {
     "entryId": "spencer-dinwiddie-nets-all-decades",
-    "playerId": 158,
+    "playerId": 449,
     "name": "Spencer Dinwiddie",
     "number": 26,
     "positions": [
@@ -4195,7 +4195,7 @@
       "Unicorn"
     ],
     "country": "Latvia",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -4346,7 +4346,7 @@
   },
   {
     "entryId": "john-wall-wizards-all-decades",
-    "playerId": 188,
+    "playerId": 431,
     "name": "John Wall",
     "number": 2,
     "positions": [
@@ -4369,7 +4369,7 @@
   },
   {
     "entryId": "bradley-beal-wizards-all-decades",
-    "playerId": 189,
+    "playerId": 400,
     "name": "Bradley Beal",
     "number": 3,
     "positions": [
@@ -6267,7 +6267,7 @@
       "Hall of Fame Coach"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null
   },
   {
@@ -7360,7 +7360,7 @@
     "entryId": "dennis-johnson-supersonics-all-decades",
     "playerId": 321,
     "name": "Dennis Johnson",
-    "number": 3,
+    "number": 24,
     "positions": [
       "SG",
       "PG"
@@ -7379,7 +7379,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 3,
     "draftYear": null
   },
   {
@@ -7448,7 +7448,7 @@
       "Champion"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -7493,7 +7493,7 @@
       "8x Champion"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 8,
     "draftYear": null
   },
   {
@@ -7560,7 +7560,7 @@
       "ROY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 8,
     "draftYear": null
   },
   {
@@ -7661,7 +7661,7 @@
   },
   {
     "entryId": "gordon-hayward-jazz-all-decades",
-    "playerId": 334,
+    "playerId": 432,
     "name": "Gordon Hayward",
     "number": 20,
     "positions": [
@@ -7686,7 +7686,7 @@
   },
   {
     "entryId": "tobias-harris-magic-all-decades",
-    "playerId": 335,
+    "playerId": 358,
     "name": "Tobias Harris",
     "number": 12,
     "positions": [
@@ -7738,7 +7738,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-all-decades",
-    "playerId": 337,
+    "playerId": 425,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -7858,7 +7858,7 @@
   },
   {
     "entryId": "montrezl-harrell-rockets-all-decades",
-    "playerId": 342,
+    "playerId": 401,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
@@ -7906,7 +7906,7 @@
       "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -7929,7 +7929,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null
   },
   {
@@ -9179,7 +9179,7 @@
   },
   {
     "entryId": "derrick-jones-jr-suns-all-decades",
-    "playerId": 394,
+    "playerId": 371,
     "name": "Derrick Jones Jr.",
     "number": 5,
     "positions": [
@@ -9280,7 +9280,7 @@
   },
   {
     "entryId": "markelle-fultz-76ers-all-decades",
-    "playerId": 398,
+    "playerId": 455,
     "name": "Markelle Fultz",
     "number": 20,
     "positions": [
@@ -9602,7 +9602,7 @@
   },
   {
     "entryId": "bobby-portis-bulls-all-decades",
-    "playerId": 410,
+    "playerId": 383,
     "name": "Bobby Portis",
     "number": 9,
     "positions": [
@@ -9683,7 +9683,7 @@
   },
   {
     "entryId": "jaime-jaquez-jr-heat-all-decades",
-    "playerId": 413,
+    "playerId": 384,
     "name": "Jaime Jaquez Jr.",
     "number": 11,
     "positions": [
@@ -9706,7 +9706,7 @@
   },
   {
     "entryId": "jalen-suggs-magic-all-decades",
-    "playerId": 414,
+    "playerId": 336,
     "name": "Jalen Suggs",
     "number": 4,
     "positions": [
@@ -9729,7 +9729,7 @@
   },
   {
     "entryId": "jonathan-kuminga-warriors-all-decades",
-    "playerId": 415,
+    "playerId": 349,
     "name": "Jonathan Kuminga",
     "number": 0,
     "positions": [
@@ -9752,7 +9752,7 @@
   },
   {
     "entryId": "amen-thompson-rockets-all-decades",
-    "playerId": 416,
+    "playerId": 334,
     "name": "Amen Thompson",
     "number": 1,
     "positions": [
@@ -9776,7 +9776,7 @@
   },
   {
     "entryId": "brandon-miller-hornets-all-decades",
-    "playerId": 417,
+    "playerId": 330,
     "name": "Brandon Miller",
     "number": 24,
     "positions": [
@@ -9799,7 +9799,7 @@
   },
   {
     "entryId": "scoot-henderson-trail-blazers-all-decades",
-    "playerId": 418,
+    "playerId": 414,
     "name": "Scoot Henderson",
     "number": 0,
     "positions": [
@@ -9821,7 +9821,7 @@
   },
   {
     "entryId": "onyeka-okongwu-hawks-all-decades",
-    "playerId": 419,
+    "playerId": 364,
     "name": "Onyeka Okongwu",
     "number": 21,
     "positions": [
@@ -9844,7 +9844,7 @@
   },
   {
     "entryId": "keldon-johnson-spurs-all-decades",
-    "playerId": 420,
+    "playerId": 441,
     "name": "Keldon Johnson",
     "number": 3,
     "positions": [
@@ -9867,7 +9867,7 @@
   },
   {
     "entryId": "aaron-nesmith-celtics-all-decades",
-    "playerId": 421,
+    "playerId": 361,
     "name": "Aaron Nesmith",
     "number": 26,
     "positions": [
@@ -9914,7 +9914,7 @@
   },
   {
     "entryId": "daniel-gafford-bulls-all-decades",
-    "playerId": 423,
+    "playerId": 341,
     "name": "Daniel Gafford",
     "number": 21,
     "positions": [
@@ -10434,7 +10434,7 @@
   },
   {
     "entryId": "malik-monk-hornets-all-decades",
-    "playerId": 442,
+    "playerId": 445,
     "name": "Malik Monk",
     "number": 5,
     "positions": [
@@ -10459,7 +10459,7 @@
   },
   {
     "entryId": "kelly-oubre-jr-wizards-all-decades",
-    "playerId": 443,
+    "playerId": 362,
     "name": "Kelly Oubre Jr.",
     "number": 12,
     "positions": [
@@ -10487,7 +10487,7 @@
   },
   {
     "entryId": "norman-powell-raptors-all-decades",
-    "playerId": 444,
+    "playerId": 377,
     "name": "Norman Powell",
     "number": 24,
     "positions": [
@@ -10513,7 +10513,7 @@
   },
   {
     "entryId": "gary-trent-jr-trail-blazers-all-decades",
-    "playerId": 445,
+    "playerId": 426,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
@@ -10538,7 +10538,7 @@
   },
   {
     "entryId": "miles-bridges-hornets-all-decades",
-    "playerId": 446,
+    "playerId": 427,
     "name": "Miles Bridges",
     "number": 0,
     "positions": [
@@ -10562,7 +10562,7 @@
   },
   {
     "entryId": "terry-rozier-celtics-all-decades",
-    "playerId": 447,
+    "playerId": 404,
     "name": "Terry Rozier",
     "number": 3,
     "positions": [
@@ -10615,7 +10615,7 @@
   },
   {
     "entryId": "reggie-jackson-thunder-all-decades",
-    "playerId": 449,
+    "playerId": 402,
     "name": "Reggie Jackson",
     "number": 1,
     "positions": [
@@ -10668,7 +10668,7 @@
   },
   {
     "entryId": "mitchell-robinson-knicks-all-decades",
-    "playerId": 451,
+    "playerId": 395,
     "name": "Mitchell Robinson",
     "number": 23,
     "positions": [
@@ -10691,7 +10691,7 @@
   },
   {
     "entryId": "bogdan-bogdanovic-kings-all-decades",
-    "playerId": 452,
+    "playerId": 409,
     "name": "Bogdan Bogdanovic",
     "number": 13,
     "positions": [
@@ -12289,7 +12289,7 @@
   },
   {
     "entryId": "kevon-looney-warriors-all-decades",
-    "playerId": 510,
+    "playerId": 412,
     "name": "Kevon Looney",
     "number": 5,
     "positions": [
@@ -12313,7 +12313,7 @@
   },
   {
     "entryId": "jordan-poole-warriors-all-decades",
-    "playerId": 511,
+    "playerId": 345,
     "name": "Jordan Poole",
     "number": 3,
     "positions": [
@@ -12338,7 +12338,7 @@
   },
   {
     "entryId": "dillon-brooks-grizzlies-all-decades",
-    "playerId": 512,
+    "playerId": 324,
     "name": "Dillon Brooks",
     "number": 24,
     "positions": [
@@ -12363,7 +12363,7 @@
   },
   {
     "entryId": "kyle-kuzma-lakers-all-decades",
-    "playerId": 513,
+    "playerId": 323,
     "name": "Kyle Kuzma",
     "number": 33,
     "positions": [
@@ -12389,7 +12389,7 @@
   {
     "playerId": 12,
     "name": "Kobe Bryant",
-    "number": 8,
+    "number": 24,
     "positions": [
       "SG"
     ],
@@ -12404,7 +12404,7 @@
       "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 3,
+    "rings": 5,
     "draftYear": 1996,
     "entryId": "kobe-bryant-8-all-decades",
     "rating": 93

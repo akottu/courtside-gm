@@ -600,7 +600,7 @@
   },
   {
     "entryId": "chris-paul-hornets-nba-75",
-    "playerId": 27,
+    "playerId": 399,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -944,7 +944,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-nba-75",
-    "playerId": 47,
+    "playerId": 320,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -968,7 +968,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-nba-75",
-    "playerId": 48,
+    "playerId": 398,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -1760,7 +1760,7 @@
       "Hall of Fame Coach"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null
   },
   {

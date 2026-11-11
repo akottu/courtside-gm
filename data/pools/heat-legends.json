@@ -3,7 +3,7 @@
     "entryId": "lebron-james-cavaliers-heat-legends",
     "playerId": 2,
     "name": "LeBron James",
-    "number": 23,
+    "number": 6,
     "positions": [
       "SF",
       "PF",
@@ -30,7 +30,7 @@
     "entryId": "shaquille-o-neal-lakers-heat-legends",
     "playerId": 11,
     "name": "Shaquille O'Neal",
-    "number": 34,
+    "number": 32,
     "positions": [
       "C"
     ],
@@ -119,12 +119,12 @@
       "11x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null
   },
   {
     "entryId": "kyle-lowry-raptors-heat-legends",
-    "playerId": 64,
+    "playerId": 410,
     "name": "Kyle Lowry",
     "number": 7,
     "positions": [
@@ -213,7 +213,7 @@
       "2x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -266,7 +266,7 @@
   },
   {
     "entryId": "p-j-tucker-suns-heat-legends",
-    "playerId": 115,
+    "playerId": 403,
     "name": "P.J. Tucker",
     "number": 17,
     "positions": [
@@ -335,7 +335,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 4,
     "draftYear": null
   },
   {
@@ -816,7 +816,7 @@
   },
   {
     "entryId": "derrick-jones-jr-suns-heat-legends",
-    "playerId": 394,
+    "playerId": 371,
     "name": "Derrick Jones Jr.",
     "number": 5,
     "positions": [
@@ -899,7 +899,7 @@
   },
   {
     "entryId": "jaime-jaquez-jr-heat-heat-legends",
-    "playerId": 413,
+    "playerId": 384,
     "name": "Jaime Jaquez Jr.",
     "number": 11,
     "positions": [
@@ -1038,7 +1038,7 @@
   },
   {
     "entryId": "terry-rozier-celtics-heat-legends",
-    "playerId": 447,
+    "playerId": 404,
     "name": "Terry Rozier",
     "number": 3,
     "positions": [
@@ -1510,7 +1510,7 @@
       "4x MVP"
     ],
     "country": "USA",
-    "rings": 2,
+    "rings": 4,
     "draftYear": 2003,
     "entryId": "lebron-james-heat-heat-legends",
     "rating": 98
@@ -1532,14 +1532,14 @@
       "All-Star"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 4,
     "draftYear": 1992,
     "entryId": "shaquille-oneal-heat-heat-legends",
     "rating": 88
   },
   {
     "entryId": "giannis-antetokounmpo-heat-heat-legends",
-    "playerId": 591,
+    "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 7,
     "positions": [
@@ -1565,7 +1565,7 @@
   },
   {
     "entryId": "andrew-wiggins-heat-heat-legends",
-    "playerId": 592,
+    "playerId": 284,
     "name": "Andrew Wiggins",
     "number": 22,
     "positions": [
@@ -1590,7 +1590,7 @@
   },
   {
     "entryId": "klay-thompson-heat-heat-legends",
-    "playerId": 593,
+    "playerId": 370,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
@@ -1614,7 +1614,7 @@
   },
   {
     "entryId": "bobby-portis-heat-heat-legends",
-    "playerId": 594,
+    "playerId": 383,
     "name": "Bobby Portis",
     "number": 9,
     "positions": [

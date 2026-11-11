@@ -44,7 +44,7 @@
       "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 4
   },
   {
     "entryId": "kareem-abdul-jabbar-lakers-espn-100",
@@ -315,7 +315,7 @@
       "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2
   },
   {
     "entryId": "jerry-west-lakers-espn-100",
@@ -849,7 +849,7 @@
   },
   {
     "entryId": "chris-paul-hornets-espn-100",
-    "playerId": 27,
+    "playerId": 399,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -1099,7 +1099,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-espn-100",
-    "playerId": 48,
+    "playerId": 398,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -1281,7 +1281,7 @@
   },
   {
     "entryId": "anthony-davis-pelicans-espn-100",
-    "playerId": 47,
+    "playerId": 320,
     "name": "Anthony Davis",
     "number": 23,
     "positions": [
@@ -1412,7 +1412,7 @@
       "2x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1
   },
   {
     "entryId": "luka-doncic-mavericks-espn-100",
@@ -1441,7 +1441,7 @@
     "entryId": "dennis-johnson-supersonics-espn-100",
     "playerId": 321,
     "name": "Dennis Johnson",
-    "number": 3,
+    "number": 24,
     "positions": [
       "SG",
       "PG"
@@ -1460,7 +1460,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 3
   },
   {
     "entryId": "alex-english-nuggets-espn-100",
@@ -1878,7 +1878,7 @@
       "4x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1
   },
   {
     "entryId": "jimmy-butler-heat-espn-100",
@@ -2077,7 +2077,7 @@
       "11x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2
   },
   {
     "entryId": "paul-george-pacers-espn-100",

@@ -444,7 +444,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-big-men",
-    "playerId": 47,
+    "playerId": 320,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -486,7 +486,7 @@
       "4x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -533,12 +533,12 @@
       "11x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null
   },
   {
     "entryId": "draymond-green-warriors-big-men",
-    "playerId": 62,
+    "playerId": 321,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -561,7 +561,7 @@
   },
   {
     "entryId": "al-horford-hawks-big-men",
-    "playerId": 67,
+    "playerId": 357,
     "name": "Al Horford",
     "number": 42,
     "positions": [
@@ -767,7 +767,7 @@
       "2x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -979,7 +979,7 @@
   },
   {
     "entryId": "p-j-tucker-suns-big-men",
-    "playerId": 115,
+    "playerId": 403,
     "name": "P.J. Tucker",
     "number": 17,
     "positions": [
@@ -1456,7 +1456,7 @@
       "Unicorn"
     ],
     "country": "Latvia",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -3110,7 +3110,7 @@
       "ROY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 8,
     "draftYear": null
   },
   {
@@ -3140,7 +3140,7 @@
   },
   {
     "entryId": "tobias-harris-magic-big-men",
-    "playerId": 335,
+    "playerId": 358,
     "name": "Tobias Harris",
     "number": 12,
     "positions": [
@@ -3186,7 +3186,7 @@
   },
   {
     "entryId": "montrezl-harrell-rockets-big-men",
-    "playerId": 342,
+    "playerId": 401,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
@@ -3234,7 +3234,7 @@
       "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -3984,7 +3984,7 @@
   },
   {
     "entryId": "bobby-portis-bulls-big-men",
-    "playerId": 410,
+    "playerId": 383,
     "name": "Bobby Portis",
     "number": 9,
     "positions": [
@@ -4037,7 +4037,7 @@
   },
   {
     "entryId": "onyeka-okongwu-hawks-big-men",
-    "playerId": 419,
+    "playerId": 364,
     "name": "Onyeka Okongwu",
     "number": 21,
     "positions": [
@@ -4083,7 +4083,7 @@
   },
   {
     "entryId": "daniel-gafford-bulls-big-men",
-    "playerId": 423,
+    "playerId": 341,
     "name": "Daniel Gafford",
     "number": 21,
     "positions": [
@@ -4353,7 +4353,7 @@
   },
   {
     "entryId": "miles-bridges-hornets-big-men",
-    "playerId": 446,
+    "playerId": 427,
     "name": "Miles Bridges",
     "number": 0,
     "positions": [
@@ -4403,7 +4403,7 @@
   },
   {
     "entryId": "mitchell-robinson-knicks-big-men",
-    "playerId": 451,
+    "playerId": 395,
     "name": "Mitchell Robinson",
     "number": 23,
     "positions": [
@@ -5122,7 +5122,7 @@
   },
   {
     "entryId": "kevon-looney-warriors-big-men",
-    "playerId": 510,
+    "playerId": 412,
     "name": "Kevon Looney",
     "number": 5,
     "positions": [
@@ -5146,7 +5146,7 @@
   },
   {
     "entryId": "kyle-kuzma-lakers-big-men",
-    "playerId": 513,
+    "playerId": 323,
     "name": "Kyle Kuzma",
     "number": 33,
     "positions": [

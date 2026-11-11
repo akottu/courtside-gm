@@ -1,7 +1,7 @@
 [
   {
     "entryId": "jerry-west-lakers-team-usa",
-    "playerId": 630,
+    "playerId": 15,
     "name": "Jerry West",
     "number": 44,
     "positions": [
@@ -24,7 +24,7 @@
   },
   {
     "entryId": "charles-barkley-sixers-team-usa",
-    "playerId": 631,
+    "playerId": 21,
     "name": "Charles Barkley",
     "number": 34,
     "positions": [
@@ -49,7 +49,7 @@
   },
   {
     "entryId": "anthony-edwards-timberwolves-team-usa",
-    "playerId": 632,
+    "playerId": 163,
     "name": "Anthony Edwards",
     "number": 5,
     "positions": [
@@ -71,7 +71,7 @@
   },
   {
     "entryId": "devin-booker-suns-team-usa",
-    "playerId": 633,
+    "playerId": 165,
     "name": "Devin Booker",
     "number": 1,
     "positions": [
@@ -93,7 +93,7 @@
   },
   {
     "entryId": "elgin-baylor-lakers-team-usa",
-    "playerId": 634,
+    "playerId": 31,
     "name": "Elgin Baylor",
     "number": 22,
     "positions": [
@@ -115,7 +115,7 @@
   },
   {
     "entryId": "damian-lillard-trail-blazers-team-usa",
-    "playerId": 635,
+    "playerId": 49,
     "name": "Damian Lillard",
     "number": 0,
     "positions": [
@@ -138,7 +138,7 @@
   },
   {
     "entryId": "jimmy-butler-heat-team-usa",
-    "playerId": 636,
+    "playerId": 174,
     "name": "Jimmy Butler",
     "number": 22,
     "positions": [
@@ -163,7 +163,7 @@
   },
   {
     "entryId": "donovan-mitchell-jazz-team-usa",
-    "playerId": 637,
+    "playerId": 182,
     "name": "Donovan Mitchell",
     "number": 45,
     "positions": [
@@ -186,7 +186,7 @@
   },
   {
     "entryId": "clyde-drexler-trail-blazers-team-usa",
-    "playerId": 638,
+    "playerId": 37,
     "name": "Clyde Drexler",
     "number": 22,
     "positions": [
@@ -209,7 +209,7 @@
   },
   {
     "entryId": "jalen-brunson-knicks-team-usa",
-    "playerId": 639,
+    "playerId": 177,
     "name": "Jalen Brunson",
     "number": 11,
     "positions": [
@@ -232,7 +232,7 @@
   },
   {
     "entryId": "john-havlicek-celtics-team-usa",
-    "playerId": 640,
+    "playerId": 261,
     "name": "John Havlicek",
     "number": 17,
     "positions": [
@@ -256,7 +256,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-team-usa",
-    "playerId": 641,
+    "playerId": 425,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -283,7 +283,7 @@
   },
   {
     "entryId": "ja-morant-grizzlies-team-usa",
-    "playerId": 642,
+    "playerId": 164,
     "name": "Ja Morant",
     "number": 12,
     "positions": [
@@ -305,7 +305,7 @@
   },
   {
     "entryId": "tyrese-haliburton-pacers-team-usa",
-    "playerId": 643,
+    "playerId": 167,
     "name": "Tyrese Haliburton",
     "number": 0,
     "positions": [
@@ -327,7 +327,7 @@
   },
   {
     "entryId": "karl-anthony-towns-timberwolves-team-usa",
-    "playerId": 644,
+    "playerId": 172,
     "name": "Karl-Anthony Towns",
     "number": 32,
     "positions": [
@@ -350,7 +350,7 @@
   },
   {
     "entryId": "bam-adebayo-heat-team-usa",
-    "playerId": 645,
+    "playerId": 173,
     "name": "Bam Adebayo",
     "number": 13,
     "positions": [
@@ -372,7 +372,7 @@
   },
   {
     "entryId": "deaaron-fox-kings-team-usa",
-    "playerId": 646,
+    "playerId": 176,
     "name": "De'Aaron Fox",
     "number": 5,
     "positions": [
@@ -395,7 +395,7 @@
   },
   {
     "entryId": "tyrese-maxey-sixers-team-usa",
-    "playerId": 647,
+    "playerId": 274,
     "name": "Tyrese Maxey",
     "number": 0,
     "positions": [
@@ -418,7 +418,7 @@
   },
   {
     "entryId": "elvin-hayes-rockets-team-usa",
-    "playerId": 648,
+    "playerId": 262,
     "name": "Elvin Hayes",
     "number": 11,
     "positions": [
@@ -442,7 +442,7 @@
   },
   {
     "entryId": "scottie-barnes-raptors-team-usa",
-    "playerId": 649,
+    "playerId": 273,
     "name": "Scottie Barnes",
     "number": 4,
     "positions": [
@@ -467,7 +467,7 @@
   },
   {
     "entryId": "chris-mullin-warriors-team-usa",
-    "playerId": 650,
+    "playerId": 331,
     "name": "Chris Mullin",
     "number": 17,
     "positions": [
@@ -492,7 +492,7 @@
   },
   {
     "entryId": "tracy-mcgrady-magic-team-usa",
-    "playerId": 651,
+    "playerId": 56,
     "name": "Tracy McGrady",
     "number": 1,
     "positions": [
@@ -515,7 +515,7 @@
   },
   {
     "entryId": "reggie-miller-pacers-team-usa",
-    "playerId": 652,
+    "playerId": 58,
     "name": "Reggie Miller",
     "number": 31,
     "positions": [
@@ -537,7 +537,7 @@
   },
   {
     "entryId": "paul-george-pacers-team-usa",
-    "playerId": 653,
+    "playerId": 68,
     "name": "Paul George",
     "number": 13,
     "positions": [
@@ -563,7 +563,7 @@
   },
   {
     "entryId": "trae-young-hawks-team-usa",
-    "playerId": 654,
+    "playerId": 170,
     "name": "Trae Young",
     "number": 11,
     "positions": [
@@ -585,7 +585,7 @@
   },
   {
     "entryId": "lamelo-ball-hornets-team-usa",
-    "playerId": 655,
+    "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
     "positions": [
@@ -607,7 +607,7 @@
   },
   {
     "entryId": "carmelo-anthony-nuggets-team-usa",
-    "playerId": 656,
+    "playerId": 253,
     "name": "Carmelo Anthony",
     "number": 15,
     "positions": [
@@ -632,9 +632,9 @@
   },
   {
     "entryId": "dennis-johnson-supersonics-team-usa",
-    "playerId": 657,
+    "playerId": 321,
     "name": "Dennis Johnson",
-    "number": 3,
+    "number": 24,
     "positions": [
       "SG",
       "PG"
@@ -653,12 +653,12 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 3,
     "draftYear": null
   },
   {
     "entryId": "lamarcus-aldridge-trail-blazers-team-usa",
-    "playerId": 658,
+    "playerId": 333,
     "name": "LaMarcus Aldridge",
     "number": 12,
     "positions": [
@@ -683,7 +683,7 @@
   },
   {
     "entryId": "pete-maravich-hawks-team-usa",
-    "playerId": 659,
+    "playerId": 93,
     "name": "Pete Maravich",
     "number": 44,
     "positions": [
@@ -707,7 +707,7 @@
   },
   {
     "entryId": "demar-derozan-raptors-team-usa",
-    "playerId": 660,
+    "playerId": 107,
     "name": "DeMar DeRozan",
     "number": 10,
     "positions": [
@@ -732,7 +732,7 @@
   },
   {
     "entryId": "zion-williamson-pelicans-team-usa",
-    "playerId": 661,
+    "playerId": 169,
     "name": "Zion Williamson",
     "number": 1,
     "positions": [
@@ -754,7 +754,7 @@
   },
   {
     "entryId": "robert-parish-celtics-team-usa",
-    "playerId": 662,
+    "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
     "positions": [
@@ -777,7 +777,7 @@
   },
   {
     "entryId": "darius-garland-cavaliers-team-usa",
-    "playerId": 663,
+    "playerId": 276,
     "name": "Darius Garland",
     "number": 10,
     "positions": [
@@ -798,7 +798,7 @@
   },
   {
     "entryId": "cade-cunningham-pistons-team-usa",
-    "playerId": 664,
+    "playerId": 301,
     "name": "Cade Cunningham",
     "number": 2,
     "positions": [
@@ -820,7 +820,7 @@
   },
   {
     "entryId": "jalen-williams-thunder-team-usa",
-    "playerId": 665,
+    "playerId": 302,
     "name": "Jalen Williams",
     "number": 8,
     "positions": [
@@ -843,7 +843,7 @@
   },
   {
     "entryId": "walt-bellamy-knicks-team-usa",
-    "playerId": 666,
+    "playerId": 320,
     "name": "Walt Bellamy",
     "number": 8,
     "positions": [
@@ -866,7 +866,7 @@
   },
   {
     "entryId": "vince-carter-raptors-team-usa",
-    "playerId": 667,
+    "playerId": 55,
     "name": "Vince Carter",
     "number": 15,
     "positions": [
@@ -890,7 +890,7 @@
   },
   {
     "entryId": "chris-bosh-raptors-team-usa",
-    "playerId": 668,
+    "playerId": 61,
     "name": "Chris Bosh",
     "number": 1,
     "positions": [
@@ -908,12 +908,12 @@
       "11x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null
   },
   {
     "entryId": "grant-hill-pistons-team-usa",
-    "playerId": 669,
+    "playerId": 75,
     "name": "Grant Hill",
     "number": 33,
     "positions": [
@@ -937,7 +937,7 @@
   },
   {
     "entryId": "chris-webber-warriors-team-usa",
-    "playerId": 670,
+    "playerId": 77,
     "name": "Chris Webber",
     "number": 4,
     "positions": [
@@ -962,7 +962,7 @@
   },
   {
     "entryId": "kevin-love-cavaliers-team-usa",
-    "playerId": 671,
+    "playerId": 187,
     "name": "Kevin Love",
     "number": 0,
     "positions": [
@@ -986,7 +986,7 @@
   },
   {
     "entryId": "bradley-beal-wizards-team-usa",
-    "playerId": 672,
+    "playerId": 400,
     "name": "Bradley Beal",
     "number": 3,
     "positions": [
@@ -1008,7 +1008,7 @@
   },
   {
     "entryId": "bob-dandridge-bucks-team-usa",
-    "playerId": 673,
+    "playerId": 323,
     "name": "Bob Dandridge",
     "number": 10,
     "positions": [
@@ -1032,7 +1032,7 @@
   },
   {
     "entryId": "spencer-haywood-supersonics-team-usa",
-    "playerId": 674,
+    "playerId": 343,
     "name": "Spencer Haywood",
     "number": 24,
     "positions": [
@@ -1053,12 +1053,12 @@
       "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
     "entryId": "joe-dumars-pistons-team-usa",
-    "playerId": 675,
+    "playerId": 344,
     "name": "Joe Dumars",
     "number": 4,
     "positions": [
@@ -1076,12 +1076,12 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null
   },
   {
     "entryId": "shawn-kemp-supersonics-team-usa",
-    "playerId": 676,
+    "playerId": 358,
     "name": "Shawn Kemp",
     "number": 40,
     "positions": [
@@ -1104,7 +1104,7 @@
   },
   {
     "entryId": "blake-griffin-clippers-team-usa",
-    "playerId": 677,
+    "playerId": 69,
     "name": "Blake Griffin",
     "number": 32,
     "positions": [
@@ -1127,7 +1127,7 @@
   },
   {
     "entryId": "deron-williams-jazz-team-usa",
-    "playerId": 678,
+    "playerId": 72,
     "name": "Deron Williams",
     "number": 8,
     "positions": [
@@ -1150,7 +1150,7 @@
   },
   {
     "entryId": "penny-hardaway-magic-team-usa",
-    "playerId": 679,
+    "playerId": 76,
     "name": "Penny Hardaway",
     "number": 1,
     "positions": [
@@ -1173,7 +1173,7 @@
   },
   {
     "entryId": "shawn-marion-suns-team-usa",
-    "playerId": 680,
+    "playerId": 81,
     "name": "Shawn Marion",
     "number": 31,
     "positions": [
@@ -1198,7 +1198,7 @@
   },
   {
     "entryId": "amare-stoudemire-suns-team-usa",
-    "playerId": 681,
+    "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
     "positions": [
@@ -1221,7 +1221,7 @@
   },
   {
     "entryId": "tim-hardaway-warriors-team-usa",
-    "playerId": 682,
+    "playerId": 83,
     "name": "Tim Hardaway",
     "number": 10,
     "positions": [
@@ -1244,7 +1244,7 @@
   },
   {
     "entryId": "kevin-johnson-suns-team-usa",
-    "playerId": 683,
+    "playerId": 84,
     "name": "Kevin Johnson",
     "number": 7,
     "positions": [
@@ -1266,7 +1266,7 @@
   },
   {
     "entryId": "bob-lanier-pistons-team-usa",
-    "playerId": 684,
+    "playerId": 92,
     "name": "Bob Lanier",
     "number": 16,
     "positions": [
@@ -1288,7 +1288,7 @@
   },
   {
     "entryId": "nate-thurmond-warriors-team-usa",
-    "playerId": 685,
+    "playerId": 95,
     "name": "Nate Thurmond",
     "number": 42,
     "positions": [
@@ -1312,7 +1312,7 @@
   },
   {
     "entryId": "artis-gilmore-bulls-team-usa",
-    "playerId": 686,
+    "playerId": 96,
     "name": "Artis Gilmore",
     "number": 53,
     "positions": [
@@ -1334,7 +1334,7 @@
   },
   {
     "entryId": "gilbert-arenas-wizards-team-usa",
-    "playerId": 687,
+    "playerId": 104,
     "name": "Gilbert Arenas",
     "number": 0,
     "positions": [
@@ -1356,7 +1356,7 @@
   },
   {
     "entryId": "zach-lavine-timberwolves-team-usa",
-    "playerId": 688,
+    "playerId": 108,
     "name": "Zach LaVine",
     "number": 8,
     "positions": [
@@ -1379,7 +1379,7 @@
   },
   {
     "entryId": "khris-middleton-bucks-team-usa",
-    "playerId": 689,
+    "playerId": 458,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
@@ -1401,7 +1401,7 @@
   },
   {
     "entryId": "drazen-petrovic-nets-team-usa",
-    "playerId": 690,
+    "playerId": 195,
     "name": "Drazen Petrovic",
     "number": 3,
     "positions": [
@@ -1423,7 +1423,7 @@
   },
   {
     "entryId": "billy-cunningham-sixers-team-usa",
-    "playerId": 691,
+    "playerId": 258,
     "name": "Billy Cunningham",
     "number": 32,
     "positions": [
@@ -1446,7 +1446,7 @@
   },
   {
     "entryId": "hal-greer-sixers-team-usa",
-    "playerId": 692,
+    "playerId": 260,
     "name": "Hal Greer",
     "number": 15,
     "positions": [
@@ -1468,7 +1468,7 @@
   },
   {
     "entryId": "sam-jones-celtics-team-usa",
-    "playerId": 693,
+    "playerId": 263,
     "name": "Sam Jones",
     "number": 24,
     "positions": [
@@ -1490,7 +1490,7 @@
   },
   {
     "entryId": "dolph-schayes-nationals-team-usa",
-    "playerId": 694,
+    "playerId": 268,
     "name": "Dolph Schayes",
     "number": 4,
     "positions": [
@@ -1513,7 +1513,7 @@
   },
   {
     "entryId": "lenny-wilkens-hawks-team-usa",
-    "playerId": 695,
+    "playerId": 271,
     "name": "Lenny Wilkens",
     "number": 19,
     "positions": [
@@ -1531,12 +1531,12 @@
       "Hall of Fame Coach"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null
   },
   {
     "entryId": "brandon-ingram-lakers-team-usa",
-    "playerId": 696,
+    "playerId": 291,
     "name": "Brandon Ingram",
     "number": 14,
     "positions": [
@@ -1560,7 +1560,7 @@
   },
   {
     "entryId": "julius-randle-lakers-team-usa",
-    "playerId": 697,
+    "playerId": 292,
     "name": "Julius Randle",
     "number": 30,
     "positions": [
@@ -1587,7 +1587,7 @@
   },
   {
     "entryId": "jarrett-allen-nets-team-usa",
-    "playerId": 698,
+    "playerId": 297,
     "name": "Jarrett Allen",
     "number": 31,
     "positions": [
@@ -1609,7 +1609,7 @@
   },
   {
     "entryId": "jack-sikma-supersonics-team-usa",
-    "playerId": 699,
+    "playerId": 318,
     "name": "Jack Sikma",
     "number": 43,
     "positions": [
@@ -1633,7 +1633,7 @@
   },
   {
     "entryId": "gail-goodrich-lakers-team-usa",
-    "playerId": 700,
+    "playerId": 324,
     "name": "Gail Goodrich",
     "number": 25,
     "positions": [
@@ -1651,12 +1651,12 @@
       "Champion"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
     "entryId": "tom-heinsohn-celtics-team-usa",
-    "playerId": 701,
+    "playerId": 329,
     "name": "Tom Heinsohn",
     "number": 15,
     "positions": [
@@ -1675,12 +1675,12 @@
       "ROY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 8,
     "draftYear": null
   },
   {
     "entryId": "gordon-hayward-jazz-team-usa",
-    "playerId": 702,
+    "playerId": 432,
     "name": "Gordon Hayward",
     "number": 20,
     "positions": [
@@ -1705,7 +1705,7 @@
   },
   {
     "entryId": "victor-oladipo-magic-team-usa",
-    "playerId": 703,
+    "playerId": 336,
     "name": "Victor Oladipo",
     "number": 4,
     "positions": [
@@ -1733,7 +1733,7 @@
   },
   {
     "entryId": "isaiah-thomas-kings-team-usa",
-    "playerId": 704,
+    "playerId": 392,
     "name": "Isaiah Thomas",
     "number": 4,
     "positions": [
@@ -1765,7 +1765,7 @@
   },
   {
     "entryId": "mark-aguirre-mavericks-team-usa",
-    "playerId": 705,
+    "playerId": 425,
     "name": "Mark Aguirre",
     "number": 24,
     "positions": [
@@ -1791,7 +1791,7 @@
   },
   {
     "entryId": "kyle-lowry-raptors-team-usa",
-    "playerId": 706,
+    "playerId": 410,
     "name": "Kyle Lowry",
     "number": 7,
     "positions": [
@@ -1814,7 +1814,7 @@
   },
   {
     "entryId": "demarcus-cousins-kings-team-usa",
-    "playerId": 707,
+    "playerId": 70,
     "name": "DeMarcus Cousins",
     "number": 0,
     "positions": [
@@ -1836,7 +1836,7 @@
   },
   {
     "entryId": "joe-johnson-suns-team-usa",
-    "playerId": 708,
+    "playerId": 73,
     "name": "Joe Johnson",
     "number": 2,
     "positions": [
@@ -1860,7 +1860,7 @@
   },
   {
     "entryId": "rasheed-wallace-trail-blazers-team-usa",
-    "playerId": 709,
+    "playerId": 87,
     "name": "Rasheed Wallace",
     "number": 30,
     "positions": [

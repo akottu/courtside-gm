@@ -1,7 +1,7 @@
 [
   {
     "entryId": "michael-jordan-bulls-six-plus-rings",
-    "playerId": 762,
+    "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
@@ -26,7 +26,7 @@
   },
   {
     "entryId": "kareem-abdul-jabbar-lakers-six-plus-rings",
-    "playerId": 763,
+    "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
     "positions": [
@@ -50,7 +50,7 @@
   },
   {
     "entryId": "bill-russell-celtics-six-plus-rings",
-    "playerId": 764,
+    "playerId": 5,
     "name": "Bill Russell",
     "number": 6,
     "positions": [
@@ -72,7 +72,7 @@
   },
   {
     "entryId": "scottie-pippen-bulls-six-plus-rings",
-    "playerId": 765,
+    "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
     "positions": [
@@ -95,7 +95,7 @@
   },
   {
     "entryId": "john-havlicek-celtics-six-plus-rings",
-    "playerId": 766,
+    "playerId": 261,
     "name": "John Havlicek",
     "number": 17,
     "positions": [
@@ -119,7 +119,7 @@
   },
   {
     "entryId": "bob-cousy-celtics-six-plus-rings",
-    "playerId": 767,
+    "playerId": 257,
     "name": "Bob Cousy",
     "number": 14,
     "positions": [
@@ -142,7 +142,7 @@
   },
   {
     "entryId": "sam-jones-celtics-six-plus-rings",
-    "playerId": 768,
+    "playerId": 263,
     "name": "Sam Jones",
     "number": 24,
     "positions": [

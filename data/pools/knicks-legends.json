@@ -369,7 +369,7 @@
       "Unicorn"
     ],
     "country": "Latvia",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -750,7 +750,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-knicks-legends",
-    "playerId": 337,
+    "playerId": 425,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -798,7 +798,7 @@
       "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -1015,7 +1015,7 @@
   },
   {
     "entryId": "bobby-portis-bulls-knicks-legends",
-    "playerId": 410,
+    "playerId": 383,
     "name": "Bobby Portis",
     "number": 9,
     "positions": [
@@ -1236,7 +1236,7 @@
   },
   {
     "entryId": "mitchell-robinson-knicks-knicks-legends",
-    "playerId": 451,
+    "playerId": 395,
     "name": "Mitchell Robinson",
     "number": 23,
     "positions": [
@@ -1539,7 +1539,7 @@
   },
   {
     "entryId": "josh-hart-knicks-knicks-legends",
-    "playerId": 623,
+    "playerId": 338,
     "name": "Josh Hart",
     "number": 3,
     "positions": [
@@ -1564,7 +1564,7 @@
   },
   {
     "entryId": "andre-drummond-knicks-knicks-legends",
-    "playerId": 624,
+    "playerId": 411,
     "name": "Andre Drummond",
     "number": 0,
     "positions": [

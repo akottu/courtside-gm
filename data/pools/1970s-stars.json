@@ -715,7 +715,7 @@
       "Hall of Fame Coach"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null
   },
   {
@@ -792,7 +792,7 @@
     "entryId": "dennis-johnson-supersonics-1970s-stars",
     "playerId": 321,
     "name": "Dennis Johnson",
-    "number": 3,
+    "number": 24,
     "positions": [
       "SG",
       "PG"
@@ -811,7 +811,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 3,
     "draftYear": null
   },
   {
@@ -880,7 +880,7 @@
       "Champion"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -929,7 +929,7 @@
       "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {

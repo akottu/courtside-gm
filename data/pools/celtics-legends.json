@@ -168,9 +168,9 @@
   },
   {
     "entryId": "jrue-holiday-76ers-celtics-legends",
-    "playerId": 65,
+    "playerId": 322,
     "name": "Jrue Holiday",
-    "number": 11,
+    "number": 4,
     "positions": [
       "PG"
     ],
@@ -188,12 +188,12 @@
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 2,
     "draftYear": null
   },
   {
     "entryId": "al-horford-hawks-celtics-legends",
-    "playerId": 67,
+    "playerId": 357,
     "name": "Al Horford",
     "number": 42,
     "positions": [
@@ -474,7 +474,7 @@
     "entryId": "kristaps-porzingis-knicks-celtics-legends",
     "playerId": 181,
     "name": "Kristaps Porzingis",
-    "number": 6,
+    "number": 8,
     "positions": [
       "PF",
       "C"
@@ -493,7 +493,7 @@
       "Unicorn"
     ],
     "country": "Latvia",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -940,7 +940,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 3,
     "draftYear": null
   },
   {
@@ -985,7 +985,7 @@
       "8x Champion"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 8,
     "draftYear": null
   },
   {
@@ -1009,12 +1009,12 @@
       "ROY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 8,
     "draftYear": null
   },
   {
     "entryId": "gordon-hayward-jazz-celtics-legends",
-    "playerId": 334,
+    "playerId": 432,
     "name": "Gordon Hayward",
     "number": 20,
     "positions": [
@@ -1275,7 +1275,7 @@
   },
   {
     "entryId": "aaron-nesmith-celtics-celtics-legends",
-    "playerId": 421,
+    "playerId": 361,
     "name": "Aaron Nesmith",
     "number": 26,
     "positions": [
@@ -1406,7 +1406,7 @@
   },
   {
     "entryId": "terry-rozier-celtics-celtics-legends",
-    "playerId": 447,
+    "playerId": 404,
     "name": "Terry Rozier",
     "number": 3,
     "positions": [
@@ -1543,7 +1543,7 @@
   },
   {
     "entryId": "paul-george-celtics-celtics-legends",
-    "playerId": 603,
+    "playerId": 68,
     "name": "Paul George",
     "number": 13,
     "positions": [
@@ -1570,7 +1570,7 @@
   },
   {
     "entryId": "payton-pritchard-celtics-celtics-legends",
-    "playerId": 604,
+    "playerId": 351,
     "name": "Payton Pritchard",
     "number": 11,
     "positions": [
@@ -1592,7 +1592,7 @@
   },
   {
     "entryId": "mitchell-robinson-celtics-celtics-legends",
-    "playerId": 605,
+    "playerId": 395,
     "name": "Mitchell Robinson",
     "number": 23,
     "positions": [
@@ -1614,7 +1614,7 @@
   },
   {
     "entryId": "sam-hauser-celtics-celtics-legends",
-    "playerId": 606,
+    "playerId": 360,
     "name": "Sam Hauser",
     "number": 30,
     "positions": [

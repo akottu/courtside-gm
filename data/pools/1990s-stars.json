@@ -393,7 +393,7 @@
       "4x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -747,7 +747,7 @@
       "2x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -1832,7 +1832,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null
   },
   {
@@ -3573,7 +3573,7 @@
       "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 4,
     "draftYear": 1992,
     "entryId": "shaquille-oneal-magic-1990s-stars",
     "rating": 92

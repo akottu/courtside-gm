@@ -1,7 +1,7 @@
 [
   {
     "entryId": "hakeem-olajuwon-rockets-defenders",
-    "playerId": 1208,
+    "playerId": 13,
     "name": "Hakeem Olajuwon",
     "number": 34,
     "positions": [
@@ -24,7 +24,7 @@
   },
   {
     "entryId": "kevin-garnett-timberwolves-defenders",
-    "playerId": 1209,
+    "playerId": 19,
     "name": "Kevin Garnett",
     "number": 21,
     "positions": [
@@ -49,7 +49,7 @@
   },
   {
     "entryId": "scottie-pippen-bulls-defenders",
-    "playerId": 1210,
+    "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
     "positions": [
@@ -72,7 +72,7 @@
   },
   {
     "entryId": "david-robinson-spurs-defenders",
-    "playerId": 1211,
+    "playerId": 29,
     "name": "David Robinson",
     "number": 50,
     "positions": [
@@ -95,7 +95,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-defenders",
-    "playerId": 1212,
+    "playerId": 320,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -119,7 +119,7 @@
   },
   {
     "entryId": "john-stockton-jazz-defenders",
-    "playerId": 1213,
+    "playerId": 23,
     "name": "John Stockton",
     "number": 12,
     "positions": [
@@ -141,7 +141,7 @@
   },
   {
     "entryId": "chris-paul-hornets-defenders",
-    "playerId": 1214,
+    "playerId": 399,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -166,7 +166,7 @@
   },
   {
     "entryId": "bam-adebayo-heat-defenders",
-    "playerId": 1215,
+    "playerId": 173,
     "name": "Bam Adebayo",
     "number": 13,
     "positions": [
@@ -188,7 +188,7 @@
   },
   {
     "entryId": "rudy-gobert-jazz-defenders",
-    "playerId": 1216,
+    "playerId": 175,
     "name": "Rudy Gobert",
     "number": 27,
     "positions": [
@@ -210,7 +210,7 @@
   },
   {
     "entryId": "dennis-rodman-bulls-defenders",
-    "playerId": 1217,
+    "playerId": 183,
     "name": "Dennis Rodman",
     "number": 91,
     "positions": [
@@ -235,7 +235,7 @@
   },
   {
     "entryId": "gary-payton-supersonics-defenders",
-    "playerId": 1218,
+    "playerId": 59,
     "name": "Gary Payton",
     "number": 20,
     "positions": [
@@ -257,7 +257,7 @@
   },
   {
     "entryId": "dwight-howard-magic-defenders",
-    "playerId": 1219,
+    "playerId": 57,
     "name": "Dwight Howard",
     "number": 12,
     "positions": [
@@ -281,7 +281,7 @@
   },
   {
     "entryId": "draymond-green-warriors-defenders",
-    "playerId": 1220,
+    "playerId": 321,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -304,7 +304,7 @@
   },
   {
     "entryId": "evan-mobley-cavaliers-defenders",
-    "playerId": 1221,
+    "playerId": 180,
     "name": "Evan Mobley",
     "number": 4,
     "positions": [
@@ -325,7 +325,7 @@
   },
   {
     "entryId": "jaren-jackson-jr-grizzlies-defenders",
-    "playerId": 1222,
+    "playerId": 280,
     "name": "Jaren Jackson Jr.",
     "number": 13,
     "positions": [
@@ -348,7 +348,7 @@
   },
   {
     "entryId": "jrue-holiday-sixers-defenders",
-    "playerId": 1223,
+    "playerId": 322,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
@@ -368,12 +368,12 @@
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 2,
     "draftYear": null
   },
   {
     "entryId": "alonzo-mourning-hornets-defenders",
-    "playerId": 1224,
+    "playerId": 85,
     "name": "Alonzo Mourning",
     "number": 33,
     "positions": [
@@ -391,12 +391,12 @@
       "2x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
     "entryId": "dikembe-mutombo-nuggets-defenders",
-    "playerId": 1225,
+    "playerId": 86,
     "name": "Dikembe Mutombo",
     "number": 55,
     "positions": [
@@ -421,7 +421,7 @@
   },
   {
     "entryId": "chet-holmgren-thunder-defenders",
-    "playerId": 1226,
+    "playerId": 178,
     "name": "Chet Holmgren",
     "number": 7,
     "positions": [
@@ -443,7 +443,7 @@
   },
   {
     "entryId": "marc-gasol-grizzlies-defenders",
-    "playerId": 1227,
+    "playerId": 186,
     "name": "Marc Gasol",
     "number": 33,
     "positions": [
@@ -467,7 +467,7 @@
   },
   {
     "entryId": "og-anunoby-raptors-defenders",
-    "playerId": 1228,
+    "playerId": 279,
     "name": "OG Anunoby",
     "number": 8,
     "positions": [
@@ -490,7 +490,7 @@
   },
   {
     "entryId": "derrick-white-spurs-defenders",
-    "playerId": 1229,
+    "playerId": 283,
     "name": "Derrick White",
     "number": 9,
     "positions": [
@@ -514,7 +514,7 @@
   },
   {
     "entryId": "victor-oladipo-magic-defenders",
-    "playerId": 1230,
+    "playerId": 336,
     "name": "Victor Oladipo",
     "number": 4,
     "positions": [
@@ -542,7 +542,7 @@
   },
   {
     "entryId": "dave-debusschere-knicks-defenders",
-    "playerId": 1231,
+    "playerId": 259,
     "name": "Dave DeBusschere",
     "number": 22,
     "positions": [
@@ -566,7 +566,7 @@
   },
   {
     "entryId": "mikal-bridges-suns-defenders",
-    "playerId": 1232,
+    "playerId": 278,
     "name": "Mikal Bridges",
     "number": 1,
     "positions": [
@@ -590,7 +590,7 @@
   },
   {
     "entryId": "dejounte-murray-spurs-defenders",
-    "playerId": 1233,
+    "playerId": 286,
     "name": "Dejounte Murray",
     "number": 5,
     "positions": [
@@ -615,7 +615,7 @@
   },
   {
     "entryId": "ben-wallace-pistons-defenders",
-    "playerId": 1234,
+    "playerId": 54,
     "name": "Ben Wallace",
     "number": 3,
     "positions": [
@@ -633,12 +633,12 @@
       "4x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
     "entryId": "sidney-moncrief-bucks-defenders",
-    "playerId": 1235,
+    "playerId": 100,
     "name": "Sidney Moncrief",
     "number": 4,
     "positions": [
@@ -659,7 +659,7 @@
   },
   {
     "entryId": "eddie-jones-lakers-defenders",
-    "playerId": 1236,
+    "playerId": 367,
     "name": "Eddie Jones",
     "number": 6,
     "positions": [
@@ -685,7 +685,7 @@
   },
   {
     "entryId": "ben-simmons-sixers-defenders",
-    "playerId": 1237,
+    "playerId": 397,
     "name": "Ben Simmons",
     "number": 25,
     "positions": [
@@ -710,7 +710,7 @@
   },
   {
     "entryId": "larry-nance-suns-defenders",
-    "playerId": 1238,
+    "playerId": 432,
     "name": "Larry Nance",
     "number": 22,
     "positions": [
@@ -735,7 +735,7 @@
   },
   {
     "entryId": "andrei-kirilenko-jazz-defenders",
-    "playerId": 1239,
+    "playerId": 506,
     "name": "Andrei Kirilenko",
     "number": 47,
     "positions": [
@@ -762,7 +762,7 @@
   },
   {
     "entryId": "myles-turner-pacers-defenders",
-    "playerId": 1240,
+    "playerId": 303,
     "name": "Myles Turner",
     "number": 33,
     "positions": [
@@ -784,7 +784,7 @@
   },
   {
     "entryId": "buck-williams-nets-defenders",
-    "playerId": 1241,
+    "playerId": 435,
     "name": "Buck Williams",
     "number": 52,
     "positions": [
@@ -810,7 +810,7 @@
   },
   {
     "entryId": "brook-lopez-nets-defenders",
-    "playerId": 1242,
+    "playerId": 152,
     "name": "Brook Lopez",
     "number": 11,
     "positions": [
@@ -833,7 +833,7 @@
   },
   {
     "entryId": "hassan-whiteside-heat-defenders",
-    "playerId": 1243,
+    "playerId": 341,
     "name": "Hassan Whiteside",
     "number": 21,
     "positions": [
@@ -855,7 +855,7 @@
   },
   {
     "entryId": "horace-grant-bulls-defenders",
-    "playerId": 1244,
+    "playerId": 361,
     "name": "Horace Grant",
     "number": 54,
     "positions": [
@@ -879,7 +879,7 @@
   },
   {
     "entryId": "tyson-chandler-bulls-defenders",
-    "playerId": 1245,
+    "playerId": 380,
     "name": "Tyson Chandler",
     "number": 6,
     "positions": [
@@ -908,7 +908,7 @@
   },
   {
     "entryId": "gerald-wallace-kings-defenders",
-    "playerId": 1246,
+    "playerId": 388,
     "name": "Gerald Wallace",
     "number": 3,
     "positions": [
@@ -936,7 +936,7 @@
   },
   {
     "entryId": "tayshaun-prince-pistons-defenders",
-    "playerId": 1247,
+    "playerId": 479,
     "name": "Tayshaun Prince",
     "number": 22,
     "positions": [
@@ -962,7 +962,7 @@
   },
   {
     "entryId": "marcus-smart-celtics-defenders",
-    "playerId": 1248,
+    "playerId": 116,
     "name": "Marcus Smart",
     "number": 36,
     "positions": [
@@ -985,7 +985,7 @@
   },
   {
     "entryId": "dyson-daniels-pelicans-defenders",
-    "playerId": 1249,
+    "playerId": 310,
     "name": "Dyson Daniels",
     "number": 0,
     "positions": [
@@ -1008,7 +1008,7 @@
   },
   {
     "entryId": "luol-deng-bulls-defenders",
-    "playerId": 1250,
+    "playerId": 117,
     "name": "Luol Deng",
     "number": 9,
     "positions": [
@@ -1032,7 +1032,7 @@
   },
   {
     "entryId": "metta-world-peace-bulls-defenders",
-    "playerId": 1251,
+    "playerId": 132,
     "name": "Metta World Peace",
     "number": 37,
     "positions": [
@@ -1057,7 +1057,7 @@
   },
   {
     "entryId": "alex-caruso-lakers-defenders",
-    "playerId": 1252,
+    "playerId": 295,
     "name": "Alex Caruso",
     "number": 6,
     "positions": [
@@ -1081,7 +1081,7 @@
   },
   {
     "entryId": "herbert-jones-pelicans-defenders",
-    "playerId": 1253,
+    "playerId": 298,
     "name": "Herbert Jones",
     "number": 5,
     "positions": [
@@ -1103,7 +1103,7 @@
   },
   {
     "entryId": "walker-kessler-jazz-defenders",
-    "playerId": 1254,
+    "playerId": 307,
     "name": "Walker Kessler",
     "number": 24,
     "positions": [
@@ -1124,7 +1124,7 @@
   },
   {
     "entryId": "herb-jones-pelicans-defenders",
-    "playerId": 1255,
+    "playerId": 395,
     "name": "Herb Jones",
     "number": 4,
     "positions": [
@@ -1147,7 +1147,7 @@
   },
   {
     "entryId": "gary-trent-jr-trail-blazers-defenders",
-    "playerId": 1256,
+    "playerId": 426,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
@@ -1172,7 +1172,7 @@
   },
   {
     "entryId": "dale-davis-pacers-defenders",
-    "playerId": 1257,
+    "playerId": 482,
     "name": "Dale Davis",
     "number": 32,
     "positions": [
@@ -1199,7 +1199,7 @@
   },
   {
     "entryId": "marcus-camby-raptors-defenders",
-    "playerId": 1258,
+    "playerId": 131,
     "name": "Marcus Camby",
     "number": 21,
     "positions": [
@@ -1223,7 +1223,7 @@
   },
   {
     "entryId": "mookie-blaylock-nets-defenders",
-    "playerId": 1259,
+    "playerId": 141,
     "name": "Mookie Blaylock",
     "number": 10,
     "positions": [
@@ -1245,7 +1245,7 @@
   },
   {
     "entryId": "pj-brown-nets-defenders",
-    "playerId": 1260,
+    "playerId": 488,
     "name": "P.J. Brown",
     "number": 42,
     "positions": [
@@ -1273,7 +1273,7 @@
   },
   {
     "entryId": "dillon-brooks-grizzlies-defenders",
-    "playerId": 1261,
+    "playerId": 324,
     "name": "Dillon Brooks",
     "number": 24,
     "positions": [
@@ -1298,7 +1298,7 @@
   },
   {
     "entryId": "bruce-bowen-spurs-defenders",
-    "playerId": 1262,
+    "playerId": 111,
     "name": "Bruce Bowen",
     "number": 12,
     "positions": [
@@ -1320,7 +1320,7 @@
   },
   {
     "entryId": "kerry-kittles-nets-defenders",
-    "playerId": 1263,
+    "playerId": 372,
     "name": "Kerry Kittles",
     "number": 30,
     "positions": [
@@ -1343,7 +1343,7 @@
   },
   {
     "entryId": "derrick-mckey-supersonics-defenders",
-    "playerId": 1264,
+    "playerId": 375,
     "name": "Derrick McKey",
     "number": 9,
     "positions": [
@@ -1367,7 +1367,7 @@
   },
   {
     "entryId": "jalen-suggs-magic-defenders",
-    "playerId": 1265,
+    "playerId": 336,
     "name": "Jalen Suggs",
     "number": 4,
     "positions": [
@@ -1390,7 +1390,7 @@
   },
   {
     "entryId": "stacey-augmon-hawks-defenders",
-    "playerId": 1266,
+    "playerId": 470,
     "name": "Stacey Augmon",
     "number": 2,
     "positions": [
@@ -1418,7 +1418,7 @@
   },
   {
     "entryId": "pat-beverley-rockets-defenders",
-    "playerId": 1267,
+    "playerId": 411,
     "name": "Pat Beverley",
     "number": 21,
     "positions": [
@@ -1446,7 +1446,7 @@
   },
   {
     "entryId": "kyle-anderson-spurs-defenders",
-    "playerId": 1268,
+    "playerId": 448,
     "name": "Kyle Anderson",
     "number": 1,
     "positions": [
@@ -1473,7 +1473,7 @@
   },
   {
     "entryId": "lindsey-hunter-pistons-defenders",
-    "playerId": 1269,
+    "playerId": 477,
     "name": "Lindsey Hunter",
     "number": 10,
     "positions": [
@@ -1501,7 +1501,7 @@
   },
   {
     "entryId": "tj-mcconnell-sixers-defenders",
-    "playerId": 1270,
+    "playerId": 459,
     "name": "T.J. McConnell",
     "number": 9,
     "positions": [
@@ -1525,7 +1525,7 @@
   },
   {
     "entryId": "bryon-russell-jazz-defenders",
-    "playerId": 1271,
+    "playerId": 475,
     "name": "Bryon Russell",
     "number": 7,
     "positions": [

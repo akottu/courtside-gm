@@ -52,7 +52,7 @@
   },
   {
     "entryId": "chris-paul-hornets-suns-legends",
-    "playerId": 27,
+    "playerId": 399,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -290,7 +290,7 @@
   },
   {
     "entryId": "p-j-tucker-suns-suns-legends",
-    "playerId": 115,
+    "playerId": 403,
     "name": "P.J. Tucker",
     "number": 17,
     "positions": [
@@ -451,7 +451,7 @@
   },
   {
     "entryId": "bradley-beal-wizards-suns-legends",
-    "playerId": 189,
+    "playerId": 400,
     "name": "Bradley Beal",
     "number": 3,
     "positions": [
@@ -663,7 +663,7 @@
     "entryId": "dennis-johnson-supersonics-suns-legends",
     "playerId": 321,
     "name": "Dennis Johnson",
-    "number": 3,
+    "number": 24,
     "positions": [
       "SG",
       "PG"
@@ -682,7 +682,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 3,
     "draftYear": null
   },
   {
@@ -927,7 +927,7 @@
   },
   {
     "entryId": "derrick-jones-jr-suns-suns-legends",
-    "playerId": 394,
+    "playerId": 371,
     "name": "Derrick Jones Jr.",
     "number": 5,
     "positions": [
@@ -1264,7 +1264,7 @@
   },
   {
     "entryId": "kelly-oubre-jr-wizards-suns-legends",
-    "playerId": 443,
+    "playerId": 362,
     "name": "Kelly Oubre Jr.",
     "number": 12,
     "positions": [
@@ -1581,7 +1581,7 @@
   },
   {
     "entryId": "jalen-green-suns-suns-legends",
-    "playerId": 619,
+    "playerId": 331,
     "name": "Jalen Green",
     "number": 4,
     "positions": [
@@ -1603,7 +1603,7 @@
   },
   {
     "entryId": "miles-bridges-suns-suns-legends",
-    "playerId": 620,
+    "playerId": 427,
     "name": "Miles Bridges",
     "number": 0,
     "positions": [
@@ -1626,7 +1626,7 @@
   },
   {
     "entryId": "dillon-brooks-suns-suns-legends",
-    "playerId": 621,
+    "playerId": 324,
     "name": "Dillon Brooks",
     "number": 24,
     "positions": [

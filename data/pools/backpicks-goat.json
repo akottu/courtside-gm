@@ -44,7 +44,7 @@
       "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 4
   },
   {
     "entryId": "kareem-abdul-jabbar-lakers-backpicks-goat",
@@ -248,7 +248,7 @@
       "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2
   },
   {
     "entryId": "stephen-curry-warriors-backpicks-goat",
@@ -547,7 +547,7 @@
   },
   {
     "entryId": "chris-paul-hornets-backpicks-goat",
-    "playerId": 27,
+    "playerId": 399,
     "name": "Chris Paul",
     "number": 3,
     "positions": [

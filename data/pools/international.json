@@ -432,7 +432,7 @@
       "Unicorn"
     ],
     "country": "Latvia",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -1005,7 +1005,7 @@
   },
   {
     "entryId": "bogdan-bogdanovic-kings-international",
-    "playerId": 452,
+    "playerId": 409,
     "name": "Bogdan Bogdanovic",
     "number": 13,
     "positions": [
@@ -1241,7 +1241,7 @@
   },
   {
     "entryId": "dillon-brooks-grizzlies-international",
-    "playerId": 512,
+    "playerId": 324,
     "name": "Dillon Brooks",
     "number": 24,
     "positions": [
@@ -1266,7 +1266,7 @@
   },
   {
     "entryId": "rui-hachimura-lakers-international",
-    "playerId": 552,
+    "playerId": 372,
     "name": "Rui Hachimura",
     "number": 8,
     "positions": [
@@ -1288,7 +1288,7 @@
   },
   {
     "entryId": "deni-avdija-trail-blazers-international",
-    "playerId": 553,
+    "playerId": 353,
     "name": "Deni Avdija",
     "number": 9,
     "positions": [
@@ -1309,7 +1309,7 @@
   },
   {
     "entryId": "cooper-flagg-mavericks-international",
-    "playerId": 554,
+    "playerId": 325,
     "name": "Cooper Flagg",
     "number": 1,
     "positions": [
@@ -1329,7 +1329,7 @@
   },
   {
     "entryId": "dyson-daniels-hawks-international",
-    "playerId": 555,
+    "playerId": 310,
     "name": "Dyson Daniels",
     "number": 0,
     "positions": [
@@ -1350,7 +1350,7 @@
   },
   {
     "entryId": "sandro-mamukelashvili-lakers-international",
-    "playerId": 556,
+    "playerId": 386,
     "name": "Sandro Mamukelashvili",
     "number": 54,
     "positions": [
@@ -1373,7 +1373,7 @@
   },
   {
     "entryId": "moritz-wagner-nets-international",
-    "playerId": 557,
+    "playerId": 460,
     "name": "Moritz Wagner",
     "number": 21,
     "positions": [
@@ -1397,7 +1397,7 @@
   },
   {
     "entryId": "moussa-diabate-hornets-international",
-    "playerId": 558,
+    "playerId": 381,
     "name": "Moussa Diabate",
     "number": 25,
     "positions": [
@@ -1418,7 +1418,7 @@
   },
   {
     "entryId": "zaccharie-risacher-mavericks-international",
-    "playerId": 559,
+    "playerId": 416,
     "name": "Zaccharie Risacher",
     "number": 12,
     "positions": [
@@ -1438,7 +1438,7 @@
   },
   {
     "entryId": "yves-missi-pelicans-international",
-    "playerId": 560,
+    "playerId": 378,
     "name": "Yves Missi",
     "number": 21,
     "positions": [
@@ -1457,7 +1457,7 @@
   },
   {
     "entryId": "gradey-dick-clippers-international",
-    "playerId": 561,
+    "playerId": 413,
     "name": "Gradey Dick",
     "number": 1,
     "positions": [
@@ -1477,7 +1477,7 @@
   },
   {
     "entryId": "luguentz-dort-hawks-international",
-    "playerId": 562,
+    "playerId": 366,
     "name": "Luguentz Dort",
     "number": 5,
     "positions": [
@@ -1498,7 +1498,7 @@
   },
   {
     "entryId": "nickeil-alexander-walker-hawks-international",
-    "playerId": 563,
+    "playerId": 363,
     "name": "Nickeil Alexander-Walker",
     "number": 0,
     "positions": [
@@ -1521,7 +1521,7 @@
   },
   {
     "entryId": "nicolas-batum-clippers-international",
-    "playerId": 564,
+    "playerId": 444,
     "name": "Nicolas Batum",
     "number": 33,
     "positions": [
@@ -1543,7 +1543,7 @@
   },
   {
     "entryId": "neemias-queta-celtics-international",
-    "playerId": 565,
+    "playerId": 393,
     "name": "Neemias Queta",
     "number": 88,
     "positions": [
@@ -1562,7 +1562,7 @@
   },
   {
     "entryId": "santi-aldama-mavericks-international",
-    "playerId": 566,
+    "playerId": 463,
     "name": "Santi Aldama",
     "number": 7,
     "positions": [

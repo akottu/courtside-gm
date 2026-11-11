@@ -75,7 +75,7 @@
   },
   {
     "entryId": "draymond-green-warriors-warriors-legends",
-    "playerId": 62,
+    "playerId": 321,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -98,7 +98,7 @@
   },
   {
     "entryId": "klay-thompson-warriors-warriors-legends",
-    "playerId": 63,
+    "playerId": 370,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
@@ -307,7 +307,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 4,
     "draftYear": null
   },
   {
@@ -892,7 +892,7 @@
   },
   {
     "entryId": "jonathan-kuminga-warriors-warriors-legends",
-    "playerId": 415,
+    "playerId": 349,
     "name": "Jonathan Kuminga",
     "number": 0,
     "positions": [
@@ -973,7 +973,7 @@
   },
   {
     "entryId": "kelly-oubre-jr-wizards-warriors-legends",
-    "playerId": 443,
+    "playerId": 362,
     "name": "Kelly Oubre Jr.",
     "number": 12,
     "positions": [
@@ -1367,7 +1367,7 @@
   },
   {
     "entryId": "kevon-looney-warriors-warriors-legends",
-    "playerId": 510,
+    "playerId": 412,
     "name": "Kevon Looney",
     "number": 5,
     "positions": [
@@ -1391,7 +1391,7 @@
   },
   {
     "entryId": "jordan-poole-warriors-warriors-legends",
-    "playerId": 511,
+    "playerId": 345,
     "name": "Jordan Poole",
     "number": 3,
     "positions": [
@@ -1440,7 +1440,7 @@
   },
   {
     "entryId": "jimmy-butler-warriors-warriors-legends",
-    "playerId": 596,
+    "playerId": 174,
     "name": "Jimmy Butler",
     "number": 10,
     "positions": [
@@ -1465,7 +1465,7 @@
   },
   {
     "entryId": "kristaps-porzingis-warriors-warriors-legends",
-    "playerId": 597,
+    "playerId": 181,
     "name": "Kristaps Porzingis",
     "number": 7,
     "positions": [
@@ -1492,7 +1492,7 @@
   },
   {
     "entryId": "brandin-podziemski-warriors-warriors-legends",
-    "playerId": 598,
+    "playerId": 359,
     "name": "Brandin Podziemski",
     "number": 2,
     "positions": [
@@ -1514,7 +1514,7 @@
   },
   {
     "entryId": "al-horford-warriors-warriors-legends",
-    "playerId": 599,
+    "playerId": 357,
     "name": "Al Horford",
     "number": 42,
     "positions": [

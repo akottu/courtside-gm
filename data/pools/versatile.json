@@ -1,7 +1,7 @@
 [
   {
     "entryId": "lebron-james-cavaliers-versatile",
-    "playerId": 1169,
+    "playerId": 2,
     "name": "LeBron James",
     "number": 23,
     "positions": [
@@ -28,7 +28,7 @@
   },
   {
     "entryId": "giannis-antetokounmpo-bucks-versatile",
-    "playerId": 1170,
+    "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 34,
     "positions": [
@@ -53,7 +53,7 @@
   },
   {
     "entryId": "scottie-barnes-raptors-versatile",
-    "playerId": 1171,
+    "playerId": 273,
     "name": "Scottie Barnes",
     "number": 4,
     "positions": [
@@ -78,7 +78,7 @@
   },
   {
     "entryId": "jalen-williams-thunder-versatile",
-    "playerId": 1172,
+    "playerId": 302,
     "name": "Jalen Williams",
     "number": 8,
     "positions": [
@@ -101,7 +101,7 @@
   },
   {
     "entryId": "boris-diaw-hawks-versatile",
-    "playerId": 1173,
+    "playerId": 406,
     "name": "Boris Diaw",
     "number": 33,
     "positions": [

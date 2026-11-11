@@ -24,7 +24,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-jersey-0-1",
-    "playerId": 48,
+    "playerId": 398,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -137,7 +137,7 @@
       "11x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null
   },
   {
@@ -768,7 +768,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-jersey-0-1",
-    "playerId": 337,
+    "playerId": 425,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -902,7 +902,7 @@
   },
   {
     "entryId": "jonathan-kuminga-warriors-jersey-0-1",
-    "playerId": 415,
+    "playerId": 349,
     "name": "Jonathan Kuminga",
     "number": 0,
     "positions": [
@@ -925,7 +925,7 @@
   },
   {
     "entryId": "amen-thompson-rockets-jersey-0-1",
-    "playerId": 416,
+    "playerId": 334,
     "name": "Amen Thompson",
     "number": 1,
     "positions": [
@@ -949,7 +949,7 @@
   },
   {
     "entryId": "scoot-henderson-trail-blazers-jersey-0-1",
-    "playerId": 418,
+    "playerId": 414,
     "name": "Scoot Henderson",
     "number": 0,
     "positions": [
@@ -1054,7 +1054,7 @@
   },
   {
     "entryId": "miles-bridges-hornets-jersey-0-1",
-    "playerId": 446,
+    "playerId": 427,
     "name": "Miles Bridges",
     "number": 0,
     "positions": [
@@ -1105,7 +1105,7 @@
   },
   {
     "entryId": "reggie-jackson-thunder-jersey-0-1",
-    "playerId": 449,
+    "playerId": 402,
     "name": "Reggie Jackson",
     "number": 1,
     "positions": [

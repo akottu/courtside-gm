@@ -1,7 +1,7 @@
 [
   {
     "entryId": "giannis-antetokounmpo-bucks-jersey-34",
-    "playerId": 1437,
+    "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 34,
     "positions": [
@@ -26,7 +26,7 @@
   },
   {
     "entryId": "shaquille-oneal-lakers-jersey-34",
-    "playerId": 1438,
+    "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
     "positions": [
@@ -51,7 +51,7 @@
   },
   {
     "entryId": "hakeem-olajuwon-rockets-jersey-34",
-    "playerId": 1439,
+    "playerId": 13,
     "name": "Hakeem Olajuwon",
     "number": 34,
     "positions": [
@@ -74,7 +74,7 @@
   },
   {
     "entryId": "charles-barkley-sixers-jersey-34",
-    "playerId": 1440,
+    "playerId": 21,
     "name": "Charles Barkley",
     "number": 34,
     "positions": [
@@ -99,7 +99,7 @@
   },
   {
     "entryId": "ray-allen-bucks-jersey-34",
-    "playerId": 1441,
+    "playerId": 35,
     "name": "Ray Allen",
     "number": 34,
     "positions": [
@@ -124,7 +124,7 @@
   },
   {
     "entryId": "paul-pierce-celtics-jersey-34",
-    "playerId": 1442,
+    "playerId": 60,
     "name": "Paul Pierce",
     "number": 34,
     "positions": [
@@ -148,7 +148,7 @@
   },
   {
     "entryId": "terry-cummings-clippers-jersey-34",
-    "playerId": 1443,
+    "playerId": 426,
     "name": "Terry Cummings",
     "number": 34,
     "positions": [
@@ -178,7 +178,7 @@
   },
   {
     "entryId": "xavier-mcdaniel-supersonics-jersey-34",
-    "playerId": 1444,
+    "playerId": 436,
     "name": "Xavier McDaniel",
     "number": 34,
     "positions": [
@@ -205,7 +205,7 @@
   },
   {
     "entryId": "charles-oakley-bulls-jersey-34",
-    "playerId": 1445,
+    "playerId": 465,
     "name": "Charles Oakley",
     "number": 34,
     "positions": [
@@ -233,7 +233,7 @@
   },
   {
     "entryId": "javale-mcgee-wizards-jersey-34",
-    "playerId": 1446,
+    "playerId": 507,
     "name": "JaVale McGee",
     "number": 34,
     "positions": [
@@ -263,7 +263,7 @@
   },
   {
     "entryId": "michael-olowokandi-clippers-jersey-34",
-    "playerId": 1447,
+    "playerId": 209,
     "name": "Michael Olowokandi",
     "number": 34,
     "positions": [
@@ -286,7 +286,7 @@
   },
   {
     "entryId": "hasheem-thabeet-grizzlies-jersey-34",
-    "playerId": 1448,
+    "playerId": 207,
     "name": "Hasheem Thabeet",
     "number": 34,
     "positions": [

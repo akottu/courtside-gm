@@ -91,7 +91,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-dpoy",
-    "playerId": 47,
+    "playerId": 320,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -203,7 +203,7 @@
   },
   {
     "entryId": "draymond-green-warriors-dpoy",
-    "playerId": 62,
+    "playerId": 321,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -267,7 +267,7 @@
   },
   {
     "entryId": "jrue-holiday-sixers-dpoy",
-    "playerId": 65,
+    "playerId": 322,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
@@ -287,7 +287,7 @@
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 2
   },
   {
     "entryId": "alonzo-mourning-hornets-dpoy",
@@ -309,7 +309,7 @@
       "2x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1
   },
   {
     "entryId": "dikembe-mutombo-nuggets-dpoy",
@@ -514,7 +514,7 @@
       "4x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1
   },
   {
     "entryId": "sidney-moncrief-bucks-dpoy",
@@ -944,7 +944,7 @@
   },
   {
     "entryId": "gary-trent-jr-trail-blazers-dpoy",
-    "playerId": 445,
+    "playerId": 426,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
@@ -1012,7 +1012,7 @@
   },
   {
     "entryId": "jalen-suggs-magic-dpoy",
-    "playerId": 414,
+    "playerId": 336,
     "name": "Jalen Suggs",
     "number": 4,
     "positions": [

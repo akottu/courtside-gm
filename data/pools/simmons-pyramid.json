@@ -1402,7 +1402,7 @@
   },
   {
     "entryId": "chris-paul-hornets-simmons-pyramid",
-    "playerId": 27,
+    "playerId": 399,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -1510,7 +1510,7 @@
       "2x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1
   },
   {
     "entryId": "grant-hill-pistons-simmons-pyramid",
@@ -1585,7 +1585,7 @@
     "entryId": "dennis-johnson-supersonics-simmons-pyramid",
     "playerId": 321,
     "name": "Dennis Johnson",
-    "number": 3,
+    "number": 24,
     "positions": [
       "SG",
       "PG"
@@ -1604,7 +1604,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 3
   },
   {
     "entryId": "manu-ginobili-spurs-simmons-pyramid",
@@ -1668,7 +1668,7 @@
       "4x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1
   },
   {
     "entryId": "chauncey-billups-pistons-simmons-pyramid",

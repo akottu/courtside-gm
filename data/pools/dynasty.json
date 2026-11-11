@@ -352,7 +352,7 @@
   },
   {
     "entryId": "draymond-green-warriors-dynasty",
-    "playerId": 62,
+    "playerId": 321,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -375,7 +375,7 @@
   },
   {
     "entryId": "klay-thompson-warriors-dynasty",
-    "playerId": 63,
+    "playerId": 370,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
@@ -742,7 +742,7 @@
   },
   {
     "entryId": "kevon-looney-warriors-dynasty",
-    "playerId": 510,
+    "playerId": 412,
     "name": "Kevon Looney",
     "number": 5,
     "positions": [
@@ -767,7 +767,7 @@
   {
     "playerId": 12,
     "name": "Kobe Bryant",
-    "number": 8,
+    "number": 24,
     "positions": [
       "SG"
     ],
@@ -782,7 +782,7 @@
       "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 3,
+    "rings": 5,
     "draftYear": 1996,
     "entryId": "kobe-bryant-8-dynasty",
     "rating": 93
@@ -806,7 +806,7 @@
       "4x MVP"
     ],
     "country": "USA",
-    "rings": 2,
+    "rings": 4,
     "draftYear": 2003,
     "entryId": "lebron-james-heat-dynasty",
     "rating": 98
@@ -835,7 +835,7 @@
   },
   {
     "entryId": "andre-iguodala-warriors-dynasty",
-    "playerId": 546,
+    "playerId": 118,
     "name": "Andre Iguodala",
     "number": 9,
     "positions": [
@@ -861,7 +861,7 @@
   },
   {
     "entryId": "danny-green-spurs-dynasty",
-    "playerId": 547,
+    "playerId": 113,
     "name": "Danny Green",
     "number": 14,
     "positions": [
@@ -887,7 +887,7 @@
   },
   {
     "entryId": "kc-jones-celtics-dynasty",
-    "playerId": 548,
+    "playerId": 326,
     "name": "K.C. Jones",
     "number": 25,
     "positions": [
@@ -909,7 +909,7 @@
   },
   {
     "entryId": "tom-heinsohn-celtics-dynasty",
-    "playerId": 549,
+    "playerId": 329,
     "name": "Tom Heinsohn",
     "number": 15,
     "positions": [

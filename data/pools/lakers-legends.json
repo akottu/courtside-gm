@@ -263,7 +263,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-lakers-legends",
-    "playerId": 47,
+    "playerId": 320,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -287,7 +287,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-lakers-legends",
-    "playerId": 48,
+    "playerId": 398,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -577,7 +577,7 @@
   },
   {
     "entryId": "spencer-dinwiddie-nets-lakers-legends",
-    "playerId": 158,
+    "playerId": 449,
     "name": "Spencer Dinwiddie",
     "number": 26,
     "positions": [
@@ -1024,12 +1024,12 @@
       "Champion"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
     "entryId": "montrezl-harrell-rockets-lakers-legends",
-    "playerId": 342,
+    "playerId": 401,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
@@ -1077,7 +1077,7 @@
       "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -1542,7 +1542,7 @@
   },
   {
     "entryId": "malik-monk-hornets-lakers-legends",
-    "playerId": 442,
+    "playerId": 445,
     "name": "Malik Monk",
     "number": 5,
     "positions": [
@@ -1703,7 +1703,7 @@
   },
   {
     "entryId": "kyle-kuzma-lakers-lakers-legends",
-    "playerId": 513,
+    "playerId": 323,
     "name": "Kyle Kuzma",
     "number": 33,
     "positions": [
@@ -1729,7 +1729,7 @@
   {
     "playerId": 12,
     "name": "Kobe Bryant",
-    "number": 8,
+    "number": 24,
     "positions": [
       "SG"
     ],
@@ -1744,7 +1744,7 @@
       "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 3,
+    "rings": 5,
     "draftYear": 1996,
     "entryId": "kobe-bryant-8-lakers-legends",
     "rating": 93
@@ -1769,7 +1769,7 @@
       "All-Time Scoring Leader"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 4,
     "draftYear": 2003,
     "entryId": "lebron-james-lakers-lakers-legends",
     "rating": 96

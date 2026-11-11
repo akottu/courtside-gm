@@ -1,7 +1,7 @@
 [
   {
     "entryId": "michael-jordan-bulls-second-act",
-    "playerId": 1357,
+    "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
@@ -26,7 +26,7 @@
   },
   {
     "entryId": "lebron-james-cavaliers-second-act",
-    "playerId": 1358,
+    "playerId": 2,
     "name": "LeBron James",
     "number": 23,
     "positions": [
@@ -53,7 +53,7 @@
   },
   {
     "entryId": "kareem-abdul-jabbar-lakers-second-act",
-    "playerId": 1359,
+    "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
     "positions": [
@@ -77,7 +77,7 @@
   },
   {
     "entryId": "wilt-chamberlain-warriors-second-act",
-    "playerId": 1360,
+    "playerId": 4,
     "name": "Wilt Chamberlain",
     "number": 13,
     "positions": [
@@ -102,7 +102,7 @@
   },
   {
     "entryId": "shaquille-oneal-lakers-second-act",
-    "playerId": 1361,
+    "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
     "positions": [
@@ -127,7 +127,7 @@
   },
   {
     "entryId": "oscar-robertson-royals-second-act",
-    "playerId": 1362,
+    "playerId": 14,
     "name": "Oscar Robertson",
     "number": 14,
     "positions": [
@@ -151,7 +151,7 @@
   },
   {
     "entryId": "luka-doncic-mavericks-second-act",
-    "playerId": 1363,
+    "playerId": 43,
     "name": "Luka Doncic",
     "number": 77,
     "positions": [
@@ -175,7 +175,7 @@
   },
   {
     "entryId": "kevin-durant-supersonics/thunder-second-act",
-    "playerId": 1364,
+    "playerId": 16,
     "name": "Kevin Durant",
     "number": 35,
     "positions": [
@@ -201,7 +201,7 @@
   },
   {
     "entryId": "karl-malone-jazz-second-act",
-    "playerId": 1365,
+    "playerId": 22,
     "name": "Karl Malone",
     "number": 32,
     "positions": [
@@ -224,7 +224,7 @@
   },
   {
     "entryId": "julius-erving-sixers-second-act",
-    "playerId": 1366,
+    "playerId": 25,
     "name": "Julius Erving",
     "number": 6,
     "positions": [
@@ -248,7 +248,7 @@
   },
   {
     "entryId": "kevin-garnett-timberwolves-second-act",
-    "playerId": 1367,
+    "playerId": 19,
     "name": "Kevin Garnett",
     "number": 21,
     "positions": [
@@ -273,7 +273,7 @@
   },
   {
     "entryId": "charles-barkley-sixers-second-act",
-    "playerId": 1368,
+    "playerId": 21,
     "name": "Charles Barkley",
     "number": 34,
     "positions": [
@@ -298,7 +298,7 @@
   },
   {
     "entryId": "kawhi-leonard-spurs-second-act",
-    "playerId": 1369,
+    "playerId": 42,
     "name": "Kawhi Leonard",
     "number": 2,
     "positions": [
@@ -323,7 +323,7 @@
   },
   {
     "entryId": "james-harden-rockets-second-act",
-    "playerId": 1370,
+    "playerId": 26,
     "name": "James Harden",
     "number": 13,
     "positions": [
@@ -349,7 +349,7 @@
   },
   {
     "entryId": "moses-malone-sixers-second-act",
-    "playerId": 1371,
+    "playerId": 32,
     "name": "Moses Malone",
     "number": 2,
     "positions": [
@@ -372,7 +372,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-second-act",
-    "playerId": 1372,
+    "playerId": 320,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -396,7 +396,7 @@
   },
   {
     "entryId": "chris-paul-hornets-second-act",
-    "playerId": 1373,
+    "playerId": 399,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -421,7 +421,7 @@
   },
   {
     "entryId": "steve-nash-suns-second-act",
-    "playerId": 1374,
+    "playerId": 34,
     "name": "Steve Nash",
     "number": 13,
     "positions": [
@@ -444,7 +444,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-second-act",
-    "playerId": 1375,
+    "playerId": 398,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -470,7 +470,7 @@
   },
   {
     "entryId": "damian-lillard-trail-blazers-second-act",
-    "playerId": 1376,
+    "playerId": 49,
     "name": "Damian Lillard",
     "number": 0,
     "positions": [
@@ -493,7 +493,7 @@
   },
   {
     "entryId": "kyrie-irving-mavericks-second-act",
-    "playerId": 1377,
+    "playerId": 50,
     "name": "Kyrie Irving",
     "number": 11,
     "positions": [
@@ -518,7 +518,7 @@
   },
   {
     "entryId": "jimmy-butler-heat-second-act",
-    "playerId": 1378,
+    "playerId": 174,
     "name": "Jimmy Butler",
     "number": 22,
     "positions": [
@@ -543,7 +543,7 @@
   },
   {
     "entryId": "donovan-mitchell-jazz-second-act",
-    "playerId": 1379,
+    "playerId": 182,
     "name": "Donovan Mitchell",
     "number": 45,
     "positions": [
@@ -566,7 +566,7 @@
   },
   {
     "entryId": "ray-allen-bucks-second-act",
-    "playerId": 1380,
+    "playerId": 35,
     "name": "Ray Allen",
     "number": 34,
     "positions": [
@@ -591,7 +591,7 @@
   },
   {
     "entryId": "clyde-drexler-trail-blazers-second-act",
-    "playerId": 1381,
+    "playerId": 37,
     "name": "Clyde Drexler",
     "number": 22,
     "positions": [
@@ -614,7 +614,7 @@
   },
   {
     "entryId": "jalen-brunson-knicks-second-act",
-    "playerId": 1382,
+    "playerId": 177,
     "name": "Jalen Brunson",
     "number": 11,
     "positions": [
@@ -637,7 +637,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-second-act",
-    "playerId": 1383,
+    "playerId": 425,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -664,7 +664,7 @@
   },
   {
     "entryId": "karl-anthony-towns-timberwolves-second-act",
-    "playerId": 1384,
+    "playerId": 172,
     "name": "Karl-Anthony Towns",
     "number": 32,
     "positions": [
@@ -687,7 +687,7 @@
   },
   {
     "entryId": "deaaron-fox-kings-second-act",
-    "playerId": 1385,
+    "playerId": 176,
     "name": "De'Aaron Fox",
     "number": 5,
     "positions": [
@@ -710,7 +710,7 @@
   },
   {
     "entryId": "rudy-gobert-jazz-second-act",
-    "playerId": 1386,
+    "playerId": 175,
     "name": "Rudy Gobert",
     "number": 27,
     "positions": [
@@ -732,7 +732,7 @@
   },
   {
     "entryId": "dennis-rodman-bulls-second-act",
-    "playerId": 1387,
+    "playerId": 183,
     "name": "Dennis Rodman",
     "number": 91,
     "positions": [
@@ -757,7 +757,7 @@
   },
   {
     "entryId": "elvin-hayes-rockets-second-act",
-    "playerId": 1388,
+    "playerId": 262,
     "name": "Elvin Hayes",
     "number": 11,
     "positions": [
@@ -781,7 +781,7 @@
   },
   {
     "entryId": "chris-mullin-warriors-second-act",
-    "playerId": 1389,
+    "playerId": 331,
     "name": "Chris Mullin",
     "number": 17,
     "positions": [
@@ -806,7 +806,7 @@
   },
   {
     "entryId": "tracy-mcgrady-magic-second-act",
-    "playerId": 1390,
+    "playerId": 56,
     "name": "Tracy McGrady",
     "number": 1,
     "positions": [
@@ -829,7 +829,7 @@
   },
   {
     "entryId": "paul-george-pacers-second-act",
-    "playerId": 1391,
+    "playerId": 68,
     "name": "Paul George",
     "number": 13,
     "positions": [
@@ -855,7 +855,7 @@
   },
   {
     "entryId": "jason-kidd-nets-second-act",
-    "playerId": 1392,
+    "playerId": 74,
     "name": "Jason Kidd",
     "number": 5,
     "positions": [
@@ -880,7 +880,7 @@
   },
   {
     "entryId": "rick-barry-warriors-second-act",
-    "playerId": 1393,
+    "playerId": 94,
     "name": "Rick Barry",
     "number": 24,
     "positions": [
@@ -903,7 +903,7 @@
   },
   {
     "entryId": "pau-gasol-lakers-second-act",
-    "playerId": 1394,
+    "playerId": 185,
     "name": "Pau Gasol",
     "number": 16,
     "positions": [
@@ -929,7 +929,7 @@
   },
   {
     "entryId": "carmelo-anthony-nuggets-second-act",
-    "playerId": 1395,
+    "playerId": 253,
     "name": "Carmelo Anthony",
     "number": 15,
     "positions": [
@@ -954,7 +954,7 @@
   },
   {
     "entryId": "bob-mcadoo-braves-second-act",
-    "playerId": 1396,
+    "playerId": 265,
     "name": "Bob McAdoo",
     "number": 11,
     "positions": [
@@ -980,7 +980,7 @@
   },
   {
     "entryId": "lauri-markkanen-bulls-second-act",
-    "playerId": 1397,
+    "playerId": 281,
     "name": "Lauri Markkanen",
     "number": 23,
     "positions": [
@@ -1005,9 +1005,9 @@
   },
   {
     "entryId": "dennis-johnson-supersonics-second-act",
-    "playerId": 1398,
+    "playerId": 321,
     "name": "Dennis Johnson",
-    "number": 3,
+    "number": 24,
     "positions": [
       "SG",
       "PG"
@@ -1026,12 +1026,12 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 3,
     "draftYear": null
   },
   {
     "entryId": "lamarcus-aldridge-trail-blazers-second-act",
-    "playerId": 1399,
+    "playerId": 333,
     "name": "LaMarcus Aldridge",
     "number": 12,
     "positions": [
@@ -1056,7 +1056,7 @@
   },
   {
     "entryId": "dwight-howard-magic-second-act",
-    "playerId": 1400,
+    "playerId": 57,
     "name": "Dwight Howard",
     "number": 12,
     "positions": [
@@ -1080,7 +1080,7 @@
   },
   {
     "entryId": "paul-pierce-celtics-second-act",
-    "playerId": 1401,
+    "playerId": 60,
     "name": "Paul Pierce",
     "number": 34,
     "positions": [
@@ -1104,7 +1104,7 @@
   },
   {
     "entryId": "pete-maravich-hawks-second-act",
-    "playerId": 1402,
+    "playerId": 93,
     "name": "Pete Maravich",
     "number": 44,
     "positions": [
@@ -1128,7 +1128,7 @@
   },
   {
     "entryId": "demar-derozan-raptors-second-act",
-    "playerId": 1403,
+    "playerId": 107,
     "name": "DeMar DeRozan",
     "number": 10,
     "positions": [
@@ -1153,7 +1153,7 @@
   },
   {
     "entryId": "domantas-sabonis-pacers-second-act",
-    "playerId": 1404,
+    "playerId": 109,
     "name": "Domantas Sabonis",
     "number": 11,
     "positions": [
@@ -1176,7 +1176,7 @@
   },
   {
     "entryId": "kristaps-porzingis-knicks-second-act",
-    "playerId": 1405,
+    "playerId": 181,
     "name": "Kristaps Porzingis",
     "number": 6,
     "positions": [
@@ -1197,12 +1197,12 @@
       "Unicorn"
     ],
     "country": "Latvia",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
     "entryId": "bill-walton-trail-blazers-second-act",
-    "playerId": 1406,
+    "playerId": 184,
     "name": "Bill Walton",
     "number": 32,
     "positions": [
@@ -1226,7 +1226,7 @@
   },
   {
     "entryId": "nate-archibald-royals-second-act",
-    "playerId": 1407,
+    "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
     "positions": [
@@ -1249,7 +1249,7 @@
   },
   {
     "entryId": "robert-parish-celtics-second-act",
-    "playerId": 1408,
+    "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
     "positions": [
@@ -1272,7 +1272,7 @@
   },
   {
     "entryId": "pascal-siakam-raptors-second-act",
-    "playerId": 1409,
+    "playerId": 293,
     "name": "Pascal Siakam",
     "number": 43,
     "positions": [
@@ -1297,7 +1297,7 @@
   },
   {
     "entryId": "walt-bellamy-knicks-second-act",
-    "playerId": 1410,
+    "playerId": 320,
     "name": "Walt Bellamy",
     "number": 8,
     "positions": [
@@ -1320,7 +1320,7 @@
   },
   {
     "entryId": "vince-carter-raptors-second-act",
-    "playerId": 1411,
+    "playerId": 55,
     "name": "Vince Carter",
     "number": 15,
     "positions": [
@@ -1344,7 +1344,7 @@
   },
   {
     "entryId": "chris-bosh-raptors-second-act",
-    "playerId": 1412,
+    "playerId": 61,
     "name": "Chris Bosh",
     "number": 1,
     "positions": [
@@ -1362,12 +1362,12 @@
       "11x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null
   },
   {
     "entryId": "klay-thompson-warriors-second-act",
-    "playerId": 1413,
+    "playerId": 370,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
@@ -1390,7 +1390,7 @@
   },
   {
     "entryId": "jrue-holiday-sixers-second-act",
-    "playerId": 1414,
+    "playerId": 322,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
@@ -1410,12 +1410,12 @@
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 2,
     "draftYear": null
   },
   {
     "entryId": "grant-hill-pistons-second-act",
-    "playerId": 1415,
+    "playerId": 75,
     "name": "Grant Hill",
     "number": 33,
     "positions": [
@@ -1439,7 +1439,7 @@
   },
   {
     "entryId": "chris-webber-warriors-second-act",
-    "playerId": 1416,
+    "playerId": 77,
     "name": "Chris Webber",
     "number": 4,
     "positions": [
@@ -1464,7 +1464,7 @@
   },
   {
     "entryId": "alonzo-mourning-hornets-second-act",
-    "playerId": 1417,
+    "playerId": 85,
     "name": "Alonzo Mourning",
     "number": 33,
     "positions": [
@@ -1482,12 +1482,12 @@
       "2x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
     "entryId": "dikembe-mutombo-nuggets-second-act",
-    "playerId": 1418,
+    "playerId": 86,
     "name": "Dikembe Mutombo",
     "number": 55,
     "positions": [
@@ -1512,7 +1512,7 @@
   },
   {
     "entryId": "earl-monroe-knicks-second-act",
-    "playerId": 1419,
+    "playerId": 90,
     "name": "Earl Monroe",
     "number": 15,
     "positions": [
@@ -1535,7 +1535,7 @@
   },
   {
     "entryId": "kevin-love-cavaliers-second-act",
-    "playerId": 1420,
+    "playerId": 187,
     "name": "Kevin Love",
     "number": 0,
     "positions": [
@@ -1559,7 +1559,7 @@
   },
   {
     "entryId": "bradley-beal-wizards-second-act",
-    "playerId": 1421,
+    "playerId": 400,
     "name": "Bradley Beal",
     "number": 3,
     "positions": [
@@ -1581,7 +1581,7 @@
   },
   {
     "entryId": "jerry-lucas-royals-second-act",
-    "playerId": 1422,
+    "playerId": 264,
     "name": "Jerry Lucas",
     "number": 16,
     "positions": [
@@ -1606,7 +1606,7 @@
   },
   {
     "entryId": "bob-dandridge-bucks-second-act",
-    "playerId": 1423,
+    "playerId": 323,
     "name": "Bob Dandridge",
     "number": 10,
     "positions": [
@@ -1630,7 +1630,7 @@
   },
   {
     "entryId": "spencer-haywood-supersonics-second-act",
-    "playerId": 1424,
+    "playerId": 343,
     "name": "Spencer Haywood",
     "number": 24,
     "positions": [
@@ -1651,12 +1651,12 @@
       "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
     "entryId": "shawn-kemp-supersonics-second-act",
-    "playerId": 1425,
+    "playerId": 358,
     "name": "Shawn Kemp",
     "number": 40,
     "positions": [
@@ -1679,7 +1679,7 @@
   },
   {
     "entryId": "blake-griffin-clippers-second-act",
-    "playerId": 1426,
+    "playerId": 69,
     "name": "Blake Griffin",
     "number": 32,
     "positions": [
@@ -1702,7 +1702,7 @@
   },
   {
     "entryId": "deron-williams-jazz-second-act",
-    "playerId": 1427,
+    "playerId": 72,
     "name": "Deron Williams",
     "number": 8,
     "positions": [
@@ -1725,7 +1725,7 @@
   },
   {
     "entryId": "penny-hardaway-magic-second-act",
-    "playerId": 1428,
+    "playerId": 76,
     "name": "Penny Hardaway",
     "number": 1,
     "positions": [
@@ -1748,7 +1748,7 @@
   },
   {
     "entryId": "shawn-marion-suns-second-act",
-    "playerId": 1429,
+    "playerId": 81,
     "name": "Shawn Marion",
     "number": 31,
     "positions": [
@@ -1773,7 +1773,7 @@
   },
   {
     "entryId": "amare-stoudemire-suns-second-act",
-    "playerId": 1430,
+    "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
     "positions": [
@@ -1796,7 +1796,7 @@
   },
   {
     "entryId": "tim-hardaway-warriors-second-act",
-    "playerId": 1431,
+    "playerId": 83,
     "name": "Tim Hardaway",
     "number": 10,
     "positions": [
@@ -1819,7 +1819,7 @@
   },
   {
     "entryId": "bob-lanier-pistons-second-act",
-    "playerId": 1432,
+    "playerId": 92,
     "name": "Bob Lanier",
     "number": 16,
     "positions": [
@@ -1841,7 +1841,7 @@
   },
   {
     "entryId": "nate-thurmond-warriors-second-act",
-    "playerId": 1433,
+    "playerId": 95,
     "name": "Nate Thurmond",
     "number": 42,
     "positions": [
@@ -1865,7 +1865,7 @@
   },
   {
     "entryId": "artis-gilmore-bulls-second-act",
-    "playerId": 1434,
+    "playerId": 96,
     "name": "Artis Gilmore",
     "number": 53,
     "positions": [
@@ -1887,7 +1887,7 @@
   },
   {
     "entryId": "adrian-dantley-jazz-second-act",
-    "playerId": 1435,
+    "playerId": 98,
     "name": "Adrian Dantley",
     "number": 4,
     "positions": [
@@ -1909,7 +1909,7 @@
   },
   {
     "entryId": "zach-lavine-timberwolves-second-act",
-    "playerId": 1436,
+    "playerId": 108,
     "name": "Zach LaVine",
     "number": 8,
     "positions": [

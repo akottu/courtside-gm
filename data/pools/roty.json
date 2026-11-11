@@ -108,7 +108,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-roty",
-    "playerId": 337,
+    "playerId": 425,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -333,7 +333,7 @@
       "ROY"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 8
   },
   {
     "entryId": "mitch-richmond-warriors-roty",
@@ -650,7 +650,7 @@
   },
   {
     "entryId": "jaime-jaquez-jr-heat-roty",
-    "playerId": 413,
+    "playerId": 384,
     "name": "Jaime Jaquez Jr.",
     "number": 11,
     "positions": [

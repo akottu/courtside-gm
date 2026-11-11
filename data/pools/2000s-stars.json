@@ -247,7 +247,7 @@
       "4x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -338,7 +338,7 @@
       "11x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null
   },
   {
@@ -526,7 +526,7 @@
       "2x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -762,7 +762,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 4,
     "draftYear": null
   },
   {
@@ -3917,7 +3917,7 @@
   {
     "playerId": 12,
     "name": "Kobe Bryant",
-    "number": 8,
+    "number": 24,
     "positions": [
       "SG"
     ],
@@ -3932,7 +3932,7 @@
       "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 3,
+    "rings": 5,
     "draftYear": 1996,
     "entryId": "kobe-bryant-8-2000s-stars",
     "rating": 93
@@ -3956,7 +3956,7 @@
       "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 4,
     "draftYear": 2003,
     "entryId": "lebron-james-cavs1-2000s-stars",
     "rating": 95
@@ -3978,7 +3978,7 @@
       "All-Star"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 4,
     "draftYear": 1992,
     "entryId": "shaquille-oneal-heat-2000s-stars",
     "rating": 88

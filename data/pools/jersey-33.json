@@ -159,7 +159,7 @@
       "2x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -364,7 +364,7 @@
   },
   {
     "entryId": "gary-trent-jr-trail-blazers-jersey-33",
-    "playerId": 445,
+    "playerId": 426,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
@@ -415,7 +415,7 @@
   },
   {
     "entryId": "kyle-kuzma-lakers-jersey-33",
-    "playerId": 513,
+    "playerId": 323,
     "name": "Kyle Kuzma",
     "number": 33,
     "positions": [
@@ -440,7 +440,7 @@
   },
   {
     "entryId": "shaquille-oneal-cavaliers-jersey-33",
-    "playerId": 530,
+    "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 33,
     "positions": [
@@ -493,7 +493,7 @@
   },
   {
     "entryId": "hersey-hawkins-sixers-jersey-33",
-    "playerId": 532,
+    "playerId": 612,
     "name": "Hersey Hawkins",
     "number": 33,
     "positions": [
@@ -517,7 +517,7 @@
   },
   {
     "entryId": "james-worthy-lakers-jersey-33",
-    "playerId": 533,
+    "playerId": 272,
     "name": "James Worthy",
     "number": 33,
     "positions": [

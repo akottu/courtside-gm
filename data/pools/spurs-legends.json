@@ -327,7 +327,7 @@
     "entryId": "dennis-rodman-spurs-spurs-legends",
     "playerId": 183,
     "name": "Dennis Rodman",
-    "number": 91,
+    "number": 10,
     "positions": [
       "PF"
     ],
@@ -623,7 +623,7 @@
   },
   {
     "entryId": "keldon-johnson-spurs-spurs-legends",
-    "playerId": 420,
+    "playerId": 441,
     "name": "Keldon Johnson",
     "number": 3,
     "positions": [
@@ -1037,7 +1037,7 @@
   },
   {
     "entryId": "stephon-castle-spurs-spurs-legends",
-    "playerId": 571,
+    "playerId": 329,
     "name": "Stephon Castle",
     "number": 5,
     "positions": [
@@ -1059,7 +1059,7 @@
   },
   {
     "entryId": "tobias-harris-spurs-spurs-legends",
-    "playerId": 572,
+    "playerId": 358,
     "name": "Tobias Harris",
     "number": 12,
     "positions": [

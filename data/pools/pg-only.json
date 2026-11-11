@@ -1,7 +1,7 @@
 [
   {
     "entryId": "magic-johnson-lakers-pg-only",
-    "playerId": 769,
+    "playerId": 6,
     "name": "Magic Johnson",
     "number": 32,
     "positions": [
@@ -25,7 +25,7 @@
   },
   {
     "entryId": "oscar-robertson-royals-pg-only",
-    "playerId": 770,
+    "playerId": 14,
     "name": "Oscar Robertson",
     "number": 14,
     "positions": [
@@ -49,7 +49,7 @@
   },
   {
     "entryId": "luka-doncic-mavericks-pg-only",
-    "playerId": 771,
+    "playerId": 43,
     "name": "Luka Doncic",
     "number": 77,
     "positions": [
@@ -73,7 +73,7 @@
   },
   {
     "entryId": "shai-gilgeous-alexander-thunder-pg-only",
-    "playerId": 772,
+    "playerId": 44,
     "name": "Shai Gilgeous-Alexander",
     "number": 2,
     "positions": [
@@ -95,7 +95,7 @@
   },
   {
     "entryId": "stephen-curry-warriors-pg-only",
-    "playerId": 773,
+    "playerId": 17,
     "name": "Stephen Curry",
     "number": 30,
     "positions": [
@@ -118,7 +118,7 @@
   },
   {
     "entryId": "isiah-thomas-pistons-pg-only",
-    "playerId": 774,
+    "playerId": 24,
     "name": "Isiah Thomas",
     "number": 11,
     "positions": [
@@ -140,7 +140,7 @@
   },
   {
     "entryId": "john-stockton-jazz-pg-only",
-    "playerId": 775,
+    "playerId": 23,
     "name": "John Stockton",
     "number": 12,
     "positions": [
@@ -162,7 +162,7 @@
   },
   {
     "entryId": "chris-paul-hornets-pg-only",
-    "playerId": 776,
+    "playerId": 399,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -187,7 +187,7 @@
   },
   {
     "entryId": "allen-iverson-sixers-pg-only",
-    "playerId": 777,
+    "playerId": 33,
     "name": "Allen Iverson",
     "number": 3,
     "positions": [
@@ -209,7 +209,7 @@
   },
   {
     "entryId": "steve-nash-suns-pg-only",
-    "playerId": 778,
+    "playerId": 34,
     "name": "Steve Nash",
     "number": 13,
     "positions": [
@@ -232,7 +232,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-pg-only",
-    "playerId": 779,
+    "playerId": 398,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -258,7 +258,7 @@
   },
   {
     "entryId": "damian-lillard-trail-blazers-pg-only",
-    "playerId": 780,
+    "playerId": 49,
     "name": "Damian Lillard",
     "number": 0,
     "positions": [
@@ -281,7 +281,7 @@
   },
   {
     "entryId": "kyrie-irving-mavericks-pg-only",
-    "playerId": 781,
+    "playerId": 50,
     "name": "Kyrie Irving",
     "number": 11,
     "positions": [
@@ -306,7 +306,7 @@
   },
   {
     "entryId": "jalen-brunson-knicks-pg-only",
-    "playerId": 782,
+    "playerId": 177,
     "name": "Jalen Brunson",
     "number": 11,
     "positions": [
@@ -329,7 +329,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-pg-only",
-    "playerId": 783,
+    "playerId": 425,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -356,7 +356,7 @@
   },
   {
     "entryId": "ja-morant-grizzlies-pg-only",
-    "playerId": 784,
+    "playerId": 164,
     "name": "Ja Morant",
     "number": 12,
     "positions": [
@@ -378,7 +378,7 @@
   },
   {
     "entryId": "tyrese-haliburton-pacers-pg-only",
-    "playerId": 785,
+    "playerId": 167,
     "name": "Tyrese Haliburton",
     "number": 0,
     "positions": [
@@ -400,7 +400,7 @@
   },
   {
     "entryId": "deaaron-fox-kings-pg-only",
-    "playerId": 786,
+    "playerId": 176,
     "name": "De'Aaron Fox",
     "number": 5,
     "positions": [
@@ -423,7 +423,7 @@
   },
   {
     "entryId": "bob-cousy-celtics-pg-only",
-    "playerId": 787,
+    "playerId": 257,
     "name": "Bob Cousy",
     "number": 14,
     "positions": [
@@ -446,7 +446,7 @@
   },
   {
     "entryId": "tyrese-maxey-sixers-pg-only",
-    "playerId": 788,
+    "playerId": 274,
     "name": "Tyrese Maxey",
     "number": 0,
     "positions": [
@@ -469,7 +469,7 @@
   },
   {
     "entryId": "gary-payton-supersonics-pg-only",
-    "playerId": 789,
+    "playerId": 59,
     "name": "Gary Payton",
     "number": 20,
     "positions": [
@@ -491,7 +491,7 @@
   },
   {
     "entryId": "jason-kidd-nets-pg-only",
-    "playerId": 790,
+    "playerId": 74,
     "name": "Jason Kidd",
     "number": 5,
     "positions": [
@@ -516,7 +516,7 @@
   },
   {
     "entryId": "walt-frazier-knicks-pg-only",
-    "playerId": 791,
+    "playerId": 89,
     "name": "Walt Frazier",
     "number": 10,
     "positions": [
@@ -538,7 +538,7 @@
   },
   {
     "entryId": "trae-young-hawks-pg-only",
-    "playerId": 792,
+    "playerId": 170,
     "name": "Trae Young",
     "number": 11,
     "positions": [
@@ -560,7 +560,7 @@
   },
   {
     "entryId": "lamelo-ball-hornets-pg-only",
-    "playerId": 793,
+    "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
     "positions": [
@@ -582,7 +582,7 @@
   },
   {
     "entryId": "jamal-murray-nuggets-pg-only",
-    "playerId": 794,
+    "playerId": 304,
     "name": "Jamal Murray",
     "number": 27,
     "positions": [
@@ -604,7 +604,7 @@
   },
   {
     "entryId": "pete-maravich-hawks-pg-only",
-    "playerId": 795,
+    "playerId": 93,
     "name": "Pete Maravich",
     "number": 44,
     "positions": [
@@ -628,7 +628,7 @@
   },
   {
     "entryId": "nate-archibald-royals-pg-only",
-    "playerId": 796,
+    "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
     "positions": [
@@ -651,7 +651,7 @@
   },
   {
     "entryId": "darius-garland-cavaliers-pg-only",
-    "playerId": 797,
+    "playerId": 276,
     "name": "Darius Garland",
     "number": 10,
     "positions": [
@@ -672,7 +672,7 @@
   },
   {
     "entryId": "cade-cunningham-pistons-pg-only",
-    "playerId": 798,
+    "playerId": 301,
     "name": "Cade Cunningham",
     "number": 2,
     "positions": [
@@ -694,7 +694,7 @@
   },
   {
     "entryId": "jrue-holiday-sixers-pg-only",
-    "playerId": 799,
+    "playerId": 322,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
@@ -714,12 +714,12 @@
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 2,
     "draftYear": null
   },
   {
     "entryId": "tony-parker-spurs-pg-only",
-    "playerId": 800,
+    "playerId": 52,
     "name": "Tony Parker",
     "number": 9,
     "positions": [
@@ -741,7 +741,7 @@
   },
   {
     "entryId": "deron-williams-jazz-pg-only",
-    "playerId": 801,
+    "playerId": 72,
     "name": "Deron Williams",
     "number": 8,
     "positions": [
@@ -764,7 +764,7 @@
   },
   {
     "entryId": "penny-hardaway-magic-pg-only",
-    "playerId": 802,
+    "playerId": 76,
     "name": "Penny Hardaway",
     "number": 1,
     "positions": [
@@ -787,7 +787,7 @@
   },
   {
     "entryId": "tim-hardaway-warriors-pg-only",
-    "playerId": 803,
+    "playerId": 83,
     "name": "Tim Hardaway",
     "number": 10,
     "positions": [
@@ -810,7 +810,7 @@
   },
   {
     "entryId": "kevin-johnson-suns-pg-only",
-    "playerId": 804,
+    "playerId": 84,
     "name": "Kevin Johnson",
     "number": 7,
     "positions": [
@@ -832,7 +832,7 @@
   },
   {
     "entryId": "gilbert-arenas-wizards-pg-only",
-    "playerId": 805,
+    "playerId": 104,
     "name": "Gilbert Arenas",
     "number": 0,
     "positions": [
@@ -854,7 +854,7 @@
   },
   {
     "entryId": "lenny-wilkens-hawks-pg-only",
-    "playerId": 806,
+    "playerId": 271,
     "name": "Lenny Wilkens",
     "number": 19,
     "positions": [
@@ -872,12 +872,12 @@
       "Hall of Fame Coach"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null
   },
   {
     "entryId": "jo-jo-white-celtics-pg-only",
-    "playerId": 807,
+    "playerId": 319,
     "name": "Jo Jo White",
     "number": 10,
     "positions": [
@@ -900,7 +900,7 @@
   },
   {
     "entryId": "isaiah-thomas-kings-pg-only",
-    "playerId": 808,
+    "playerId": 392,
     "name": "Isaiah Thomas",
     "number": 4,
     "positions": [
@@ -932,7 +932,7 @@
   },
   {
     "entryId": "chauncey-billups-pistons-pg-only",
-    "playerId": 809,
+    "playerId": 53,
     "name": "Chauncey Billups",
     "number": 1,
     "positions": [
@@ -955,7 +955,7 @@
   },
   {
     "entryId": "kyle-lowry-raptors-pg-only",
-    "playerId": 810,
+    "playerId": 410,
     "name": "Kyle Lowry",
     "number": 7,
     "positions": [
@@ -978,7 +978,7 @@
   },
   {
     "entryId": "rajon-rondo-celtics-pg-only",
-    "playerId": 811,
+    "playerId": 71,
     "name": "Rajon Rondo",
     "number": 9,
     "positions": [
@@ -1002,7 +1002,7 @@
   },
   {
     "entryId": "john-wall-wizards-pg-only",
-    "playerId": 812,
+    "playerId": 431,
     "name": "John Wall",
     "number": 2,
     "positions": [
@@ -1025,7 +1025,7 @@
   },
   {
     "entryId": "dave-bing-pistons-pg-only",
-    "playerId": 813,
+    "playerId": 256,
     "name": "Dave Bing",
     "number": 21,
     "positions": [
@@ -1049,7 +1049,7 @@
   },
   {
     "entryId": "dejounte-murray-spurs-pg-only",
-    "playerId": 814,
+    "playerId": 286,
     "name": "Dejounte Murray",
     "number": 5,
     "positions": [
@@ -1074,7 +1074,7 @@
   },
   {
     "entryId": "mike-conley-grizzlies-pg-only",
-    "playerId": 815,
+    "playerId": 66,
     "name": "Mike Conley",
     "number": 11,
     "positions": [
@@ -1098,7 +1098,7 @@
   },
   {
     "entryId": "baron-davis-hornets-pg-only",
-    "playerId": 816,
+    "playerId": 105,
     "name": "Baron Davis",
     "number": 1,
     "positions": [
@@ -1121,7 +1121,7 @@
   },
   {
     "entryId": "steve-francis-rockets-pg-only",
-    "playerId": 817,
+    "playerId": 106,
     "name": "Steve Francis",
     "number": 3,
     "positions": [
@@ -1144,7 +1144,7 @@
   },
   {
     "entryId": "kemba-walker-bobcats/hornets-pg-only",
-    "playerId": 818,
+    "playerId": 190,
     "name": "Kemba Walker",
     "number": 15,
     "positions": [
@@ -1166,7 +1166,7 @@
   },
   {
     "entryId": "calvin-murphy-rockets-pg-only",
-    "playerId": 819,
+    "playerId": 322,
     "name": "Calvin Murphy",
     "number": 23,
     "positions": [
@@ -1188,7 +1188,7 @@
   },
   {
     "entryId": "maurice-cheeks-sixers-pg-only",
-    "playerId": 820,
+    "playerId": 348,
     "name": "Maurice Cheeks",
     "number": 10,
     "positions": [
@@ -1210,7 +1210,7 @@
   },
   {
     "entryId": "fat-lever-trail-blazers-pg-only",
-    "playerId": 821,
+    "playerId": 360,
     "name": "Fat Lever",
     "number": 12,
     "positions": [
@@ -1234,7 +1234,7 @@
   },
   {
     "entryId": "ben-simmons-sixers-pg-only",
-    "playerId": 822,
+    "playerId": 397,
     "name": "Ben Simmons",
     "number": 25,
     "positions": [
@@ -1259,7 +1259,7 @@
   },
   {
     "entryId": "goran-dragic-suns-pg-only",
-    "playerId": 823,
+    "playerId": 440,
     "name": "Goran Dragic",
     "number": 7,
     "positions": [
@@ -1289,7 +1289,7 @@
   },
   {
     "entryId": "coby-white-bulls-pg-only",
-    "playerId": 824,
+    "playerId": 290,
     "name": "Coby White",
     "number": 0,
     "positions": [
@@ -1311,7 +1311,7 @@
   },
   {
     "entryId": "nick-van-exel-lakers-pg-only",
-    "playerId": 825,
+    "playerId": 366,
     "name": "Nick Van Exel",
     "number": 31,
     "positions": [
@@ -1336,7 +1336,7 @@
   },
   {
     "entryId": "terrell-brandon-cavaliers-pg-only",
-    "playerId": 826,
+    "playerId": 370,
     "name": "Terrell Brandon",
     "number": 1,
     "positions": [
@@ -1360,7 +1360,7 @@
   },
   {
     "entryId": "rod-strickland-knicks-pg-only",
-    "playerId": 827,
+    "playerId": 429,
     "name": "Rod Strickland",
     "number": 1,
     "positions": [
@@ -1391,7 +1391,7 @@
   },
   {
     "entryId": "stephon-marbury-timberwolves-pg-only",
-    "playerId": 828,
+    "playerId": 127,
     "name": "Stephon Marbury",
     "number": 3,
     "positions": [
@@ -1415,7 +1415,7 @@
   },
   {
     "entryId": "fred-vanvleet-raptors-pg-only",
-    "playerId": 829,
+    "playerId": 147,
     "name": "Fred VanVleet",
     "number": 23,
     "positions": [
@@ -1438,7 +1438,7 @@
   },
   {
     "entryId": "dangelo-russell-lakers-pg-only",
-    "playerId": 830,
+    "playerId": 149,
     "name": "D'Angelo Russell",
     "number": 1,
     "positions": [
@@ -1461,7 +1461,7 @@
   },
   {
     "entryId": "sam-cassell-rockets-pg-only",
-    "playerId": 831,
+    "playerId": 196,
     "name": "Sam Cassell",
     "number": 10,
     "positions": [
@@ -1486,7 +1486,7 @@
   },
   {
     "entryId": "jeff-teague-hawks-pg-only",
-    "playerId": 832,
+    "playerId": 339,
     "name": "Jeff Teague",
     "number": 0,
     "positions": [
@@ -1511,7 +1511,7 @@
   },
   {
     "entryId": "eric-bledsoe-clippers-pg-only",
-    "playerId": 833,
+    "playerId": 340,
     "name": "Eric Bledsoe",
     "number": 2,
     "positions": [
@@ -1534,7 +1534,7 @@
   },
   {
     "entryId": "ricky-rubio-timberwolves-pg-only",
-    "playerId": 834,
+    "playerId": 439,
     "name": "Ricky Rubio",
     "number": 9,
     "positions": [
@@ -1561,7 +1561,7 @@
   },
   {
     "entryId": "kenny-anderson-nets-pg-only",
-    "playerId": 835,
+    "playerId": 468,
     "name": "Kenny Anderson",
     "number": 7,
     "positions": [
@@ -1591,7 +1591,7 @@
   },
   {
     "entryId": "marcus-smart-celtics-pg-only",
-    "playerId": 836,
+    "playerId": 116,
     "name": "Marcus Smart",
     "number": 36,
     "positions": [
@@ -1614,7 +1614,7 @@
   },
   {
     "entryId": "mark-price-cavaliers-pg-only",
-    "playerId": 837,
+    "playerId": 142,
     "name": "Mark Price",
     "number": 25,
     "positions": [
@@ -1636,7 +1636,7 @@
   },
   {
     "entryId": "immanuel-quickley-knicks-pg-only",
-    "playerId": 838,
+    "playerId": 289,
     "name": "Immanuel Quickley",
     "number": 5,
     "positions": [
@@ -1657,7 +1657,7 @@
   },
   {
     "entryId": "damon-stoudamire-raptors-pg-only",
-    "playerId": 839,
+    "playerId": 371,
     "name": "Damon Stoudamire",
     "number": 20,
     "positions": [
@@ -1681,7 +1681,7 @@
   },
   {
     "entryId": "lonzo-ball-lakers-pg-only",
-    "playerId": 840,
+    "playerId": 396,
     "name": "Lonzo Ball",
     "number": 2,
     "positions": [
@@ -1706,7 +1706,7 @@
   },
   {
     "entryId": "terry-rozier-celtics-pg-only",
-    "playerId": 841,
+    "playerId": 404,
     "name": "Terry Rozier",
     "number": 3,
     "positions": [
@@ -1732,7 +1732,7 @@
   },
   {
     "entryId": "andre-miller-cavaliers-pg-only",
-    "playerId": 842,
+    "playerId": 135,
     "name": "Andre Miller",
     "number": 24,
     "positions": [
@@ -1756,7 +1756,7 @@
   },
   {
     "entryId": "mike-bibby-grizzlies-pg-only",
-    "playerId": 843,
+    "playerId": 136,
     "name": "Mike Bibby",
     "number": 10,
     "positions": [
@@ -1779,7 +1779,7 @@
   },
   {
     "entryId": "terry-porter-trail-blazers-pg-only",
-    "playerId": 844,
+    "playerId": 137,
     "name": "Terry Porter",
     "number": 30,
     "positions": [
@@ -1801,7 +1801,7 @@
   },
   {
     "entryId": "dennis-schroder-hawks-pg-only",
-    "playerId": 845,
+    "playerId": 161,
     "name": "Dennis Schroder",
     "number": 17,
     "positions": [
@@ -1824,7 +1824,7 @@
   },
   {
     "entryId": "bob-davies-royals-pg-only",
-    "playerId": 846,
+    "playerId": 351,
     "name": "Bob Davies",
     "number": 11,
     "positions": [
@@ -1846,7 +1846,7 @@
   },
   {
     "entryId": "derek-fisher-lakers-pg-only",
-    "playerId": 847,
+    "playerId": 403,
     "name": "Derek Fisher",
     "number": 2,
     "positions": [
@@ -1872,7 +1872,7 @@
   },
   {
     "entryId": "reggie-jackson-thunder-pg-only",
-    "playerId": 848,
+    "playerId": 402,
     "name": "Reggie Jackson",
     "number": 1,
     "positions": [

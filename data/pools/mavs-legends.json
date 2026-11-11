@@ -97,9 +97,9 @@
   },
   {
     "entryId": "klay-thompson-warriors-mavs-legends",
-    "playerId": 63,
+    "playerId": 370,
     "name": "Klay Thompson",
-    "number": 11,
+    "number": 31,
     "positions": [
       "SG"
     ],
@@ -309,7 +309,7 @@
   },
   {
     "entryId": "spencer-dinwiddie-nets-mavs-legends",
-    "playerId": 158,
+    "playerId": 449,
     "name": "Spencer Dinwiddie",
     "number": 26,
     "positions": [
@@ -376,7 +376,7 @@
       "Unicorn"
     ],
     "country": "Latvia",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -769,7 +769,7 @@
   },
   {
     "entryId": "derrick-jones-jr-suns-mavs-legends",
-    "playerId": 394,
+    "playerId": 371,
     "name": "Derrick Jones Jr.",
     "number": 5,
     "positions": [
@@ -825,7 +825,7 @@
   },
   {
     "entryId": "daniel-gafford-bulls-mavs-legends",
-    "playerId": 423,
+    "playerId": 341,
     "name": "Daniel Gafford",
     "number": 21,
     "positions": [
@@ -1436,7 +1436,7 @@
   },
   {
     "entryId": "cooper-flagg-mavericks-mavs-legends",
-    "playerId": 584,
+    "playerId": 325,
     "name": "Cooper Flagg",
     "number": 1,
     "positions": [
@@ -1556,7 +1556,7 @@
   },
   {
     "entryId": "pj-washington-mavericks-mavs-legends",
-    "playerId": 589,
+    "playerId": 339,
     "name": "P.J. Washington",
     "number": 25,
     "positions": [
@@ -1578,7 +1578,7 @@
   },
   {
     "entryId": "dereck-lively-ii-mavericks-mavs-legends",
-    "playerId": 590,
+    "playerId": 342,
     "name": "Dereck Lively II",
     "number": 2,
     "positions": [

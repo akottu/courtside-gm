@@ -1,7 +1,7 @@
 [
   {
     "entryId": "michael-jordan-bulls-three-peat",
-    "playerId": 710,
+    "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
@@ -26,7 +26,7 @@
   },
   {
     "entryId": "lebron-james-cavaliers-three-peat",
-    "playerId": 711,
+    "playerId": 2,
     "name": "LeBron James",
     "number": 23,
     "positions": [
@@ -53,7 +53,7 @@
   },
   {
     "entryId": "kareem-abdul-jabbar-lakers-three-peat",
-    "playerId": 712,
+    "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
     "positions": [
@@ -77,7 +77,7 @@
   },
   {
     "entryId": "bill-russell-celtics-three-peat",
-    "playerId": 713,
+    "playerId": 5,
     "name": "Bill Russell",
     "number": 6,
     "positions": [
@@ -99,7 +99,7 @@
   },
   {
     "entryId": "magic-johnson-lakers-three-peat",
-    "playerId": 714,
+    "playerId": 6,
     "name": "Magic Johnson",
     "number": 32,
     "positions": [
@@ -123,7 +123,7 @@
   },
   {
     "entryId": "larry-bird-celtics-three-peat",
-    "playerId": 715,
+    "playerId": 7,
     "name": "Larry Bird",
     "number": 33,
     "positions": [
@@ -146,7 +146,7 @@
   },
   {
     "entryId": "shaquille-oneal-lakers-three-peat",
-    "playerId": 716,
+    "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
     "positions": [
@@ -171,7 +171,7 @@
   },
   {
     "entryId": "kobe-bryant-lakers-three-peat",
-    "playerId": 717,
+    "playerId": 12,
     "name": "Kobe Bryant",
     "number": 24,
     "positions": [
@@ -194,7 +194,7 @@
   },
   {
     "entryId": "stephen-curry-warriors-three-peat",
-    "playerId": 718,
+    "playerId": 17,
     "name": "Stephen Curry",
     "number": 30,
     "positions": [
@@ -217,7 +217,7 @@
   },
   {
     "entryId": "scottie-pippen-bulls-three-peat",
-    "playerId": 719,
+    "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
     "positions": [
@@ -240,7 +240,7 @@
   },
   {
     "entryId": "george-mikan-lakers-three-peat",
-    "playerId": 720,
+    "playerId": 40,
     "name": "George Mikan",
     "number": 99,
     "positions": [
@@ -262,7 +262,7 @@
   },
   {
     "entryId": "john-havlicek-celtics-three-peat",
-    "playerId": 721,
+    "playerId": 261,
     "name": "John Havlicek",
     "number": 17,
     "positions": [
@@ -286,7 +286,7 @@
   },
   {
     "entryId": "bob-cousy-celtics-three-peat",
-    "playerId": 722,
+    "playerId": 257,
     "name": "Bob Cousy",
     "number": 14,
     "positions": [
@@ -309,7 +309,7 @@
   },
   {
     "entryId": "dennis-rodman-bulls-three-peat",
-    "playerId": 723,
+    "playerId": 183,
     "name": "Dennis Rodman",
     "number": 91,
     "positions": [
@@ -334,7 +334,7 @@
   },
   {
     "entryId": "kevin-mchale-celtics-three-peat",
-    "playerId": 724,
+    "playerId": 266,
     "name": "Kevin McHale",
     "number": 32,
     "positions": [
@@ -357,7 +357,7 @@
   },
   {
     "entryId": "james-worthy-lakers-three-peat",
-    "playerId": 725,
+    "playerId": 272,
     "name": "James Worthy",
     "number": 42,
     "positions": [
@@ -381,7 +381,7 @@
   },
   {
     "entryId": "draymond-green-warriors-three-peat",
-    "playerId": 726,
+    "playerId": 321,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -404,7 +404,7 @@
   },
   {
     "entryId": "robert-parish-celtics-three-peat",
-    "playerId": 727,
+    "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
     "positions": [
@@ -427,7 +427,7 @@
   },
   {
     "entryId": "klay-thompson-warriors-three-peat",
-    "playerId": 728,
+    "playerId": 370,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
@@ -450,7 +450,7 @@
   },
   {
     "entryId": "sam-jones-celtics-three-peat",
-    "playerId": 729,
+    "playerId": 263,
     "name": "Sam Jones",
     "number": 24,
     "positions": [
@@ -472,7 +472,7 @@
   },
   {
     "entryId": "bill-sharman-celtics-three-peat",
-    "playerId": 730,
+    "playerId": 269,
     "name": "Bill Sharman",
     "number": 21,
     "positions": [
@@ -494,7 +494,7 @@
   },
   {
     "entryId": "horace-grant-bulls-three-peat",
-    "playerId": 731,
+    "playerId": 361,
     "name": "Horace Grant",
     "number": 54,
     "positions": [
@@ -518,7 +518,7 @@
   },
   {
     "entryId": "derek-fisher-lakers-three-peat",
-    "playerId": 732,
+    "playerId": 403,
     "name": "Derek Fisher",
     "number": 2,
     "positions": [
@@ -544,7 +544,7 @@
   },
   {
     "entryId": "bj-armstrong-bulls-three-peat",
-    "playerId": 733,
+    "playerId": 469,
     "name": "B.J. Armstrong",
     "number": 10,
     "positions": [
@@ -572,7 +572,7 @@
   },
   {
     "entryId": "kevon-looney-warriors-three-peat",
-    "playerId": 734,
+    "playerId": 412,
     "name": "Kevon Looney",
     "number": 5,
     "positions": [
@@ -596,7 +596,7 @@
   },
   {
     "entryId": "javale-mcgee-wizards-three-peat",
-    "playerId": 735,
+    "playerId": 507,
     "name": "JaVale McGee",
     "number": 34,
     "positions": [
@@ -626,7 +626,7 @@
   },
   {
     "entryId": "luc-longley-timberwolves-three-peat",
-    "playerId": 736,
+    "playerId": 471,
     "name": "Luc Longley",
     "number": 13,
     "positions": [

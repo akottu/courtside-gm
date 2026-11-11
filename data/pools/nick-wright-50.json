@@ -20,7 +20,7 @@
       "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 4
   },
   {
     "entryId": "kareem-abdul-jabbar-lakers-nick-wright-50",
@@ -292,7 +292,7 @@
       "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2
   },
   {
     "entryId": "giannis-antetokounmpo-bucks-nick-wright-50",
@@ -455,7 +455,7 @@
   },
   {
     "entryId": "chris-paul-hornets-nick-wright-50",
-    "playerId": 27,
+    "playerId": 399,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -771,7 +771,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-nick-wright-50",
-    "playerId": 48,
+    "playerId": 398,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -930,7 +930,7 @@
   },
   {
     "entryId": "anthony-davis-pelicans-nick-wright-50",
-    "playerId": 47,
+    "playerId": 320,
     "name": "Anthony Davis",
     "number": 23,
     "positions": [

@@ -97,7 +97,7 @@
   },
   {
     "entryId": "chris-paul-hornets-no-rings",
-    "playerId": 27,
+    "playerId": 399,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -323,7 +323,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-no-rings",
-    "playerId": 48,
+    "playerId": 398,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -1324,7 +1324,7 @@
   },
   {
     "entryId": "derrick-jones-jr-suns-no-rings",
-    "playerId": 394,
+    "playerId": 371,
     "name": "Derrick Jones Jr.",
     "number": 5,
     "positions": [
@@ -1425,7 +1425,7 @@
   },
   {
     "entryId": "markelle-fultz-76ers-no-rings",
-    "playerId": 398,
+    "playerId": 455,
     "name": "Markelle Fultz",
     "number": 20,
     "positions": [
@@ -1640,7 +1640,7 @@
   },
   {
     "entryId": "jaime-jaquez-jr-heat-no-rings",
-    "playerId": 413,
+    "playerId": 384,
     "name": "Jaime Jaquez Jr.",
     "number": 11,
     "positions": [
@@ -1663,7 +1663,7 @@
   },
   {
     "entryId": "jalen-suggs-magic-no-rings",
-    "playerId": 414,
+    "playerId": 336,
     "name": "Jalen Suggs",
     "number": 4,
     "positions": [
@@ -1686,7 +1686,7 @@
   },
   {
     "entryId": "jonathan-kuminga-warriors-no-rings",
-    "playerId": 415,
+    "playerId": 349,
     "name": "Jonathan Kuminga",
     "number": 0,
     "positions": [
@@ -1709,7 +1709,7 @@
   },
   {
     "entryId": "amen-thompson-rockets-no-rings",
-    "playerId": 416,
+    "playerId": 334,
     "name": "Amen Thompson",
     "number": 1,
     "positions": [
@@ -1733,7 +1733,7 @@
   },
   {
     "entryId": "brandon-miller-hornets-no-rings",
-    "playerId": 417,
+    "playerId": 330,
     "name": "Brandon Miller",
     "number": 24,
     "positions": [
@@ -1756,7 +1756,7 @@
   },
   {
     "entryId": "scoot-henderson-trail-blazers-no-rings",
-    "playerId": 418,
+    "playerId": 414,
     "name": "Scoot Henderson",
     "number": 0,
     "positions": [
@@ -1778,7 +1778,7 @@
   },
   {
     "entryId": "onyeka-okongwu-hawks-no-rings",
-    "playerId": 419,
+    "playerId": 364,
     "name": "Onyeka Okongwu",
     "number": 21,
     "positions": [
@@ -1801,7 +1801,7 @@
   },
   {
     "entryId": "keldon-johnson-spurs-no-rings",
-    "playerId": 420,
+    "playerId": 441,
     "name": "Keldon Johnson",
     "number": 3,
     "positions": [
@@ -1824,7 +1824,7 @@
   },
   {
     "entryId": "aaron-nesmith-celtics-no-rings",
-    "playerId": 421,
+    "playerId": 361,
     "name": "Aaron Nesmith",
     "number": 26,
     "positions": [
@@ -1871,7 +1871,7 @@
   },
   {
     "entryId": "daniel-gafford-bulls-no-rings",
-    "playerId": 423,
+    "playerId": 341,
     "name": "Daniel Gafford",
     "number": 21,
     "positions": [
@@ -2335,7 +2335,7 @@
   },
   {
     "entryId": "malik-monk-hornets-no-rings",
-    "playerId": 442,
+    "playerId": 445,
     "name": "Malik Monk",
     "number": 5,
     "positions": [
@@ -2360,7 +2360,7 @@
   },
   {
     "entryId": "kelly-oubre-jr-wizards-no-rings",
-    "playerId": 443,
+    "playerId": 362,
     "name": "Kelly Oubre Jr.",
     "number": 12,
     "positions": [
@@ -2388,7 +2388,7 @@
   },
   {
     "entryId": "gary-trent-jr-trail-blazers-no-rings",
-    "playerId": 445,
+    "playerId": 426,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
@@ -2413,7 +2413,7 @@
   },
   {
     "entryId": "miles-bridges-hornets-no-rings",
-    "playerId": 446,
+    "playerId": 427,
     "name": "Miles Bridges",
     "number": 0,
     "positions": [
@@ -2437,7 +2437,7 @@
   },
   {
     "entryId": "terry-rozier-celtics-no-rings",
-    "playerId": 447,
+    "playerId": 404,
     "name": "Terry Rozier",
     "number": 3,
     "positions": [
@@ -2490,7 +2490,7 @@
   },
   {
     "entryId": "reggie-jackson-thunder-no-rings",
-    "playerId": 449,
+    "playerId": 402,
     "name": "Reggie Jackson",
     "number": 1,
     "positions": [
@@ -2543,7 +2543,7 @@
   },
   {
     "entryId": "mitchell-robinson-knicks-no-rings",
-    "playerId": 451,
+    "playerId": 395,
     "name": "Mitchell Robinson",
     "number": 23,
     "positions": [
@@ -2566,7 +2566,7 @@
   },
   {
     "entryId": "bogdan-bogdanovic-kings-no-rings",
-    "playerId": 452,
+    "playerId": 409,
     "name": "Bogdan Bogdanovic",
     "number": 13,
     "positions": [
@@ -3742,7 +3742,7 @@
   },
   {
     "entryId": "dillon-brooks-grizzlies-no-rings",
-    "playerId": 512,
+    "playerId": 324,
     "name": "Dillon Brooks",
     "number": 24,
     "positions": [
@@ -3784,33 +3784,9 @@
       "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": 2007,
     "entryId": "kevin-durant-thunder-no-rings",
-    "rating": 95
-  },
-  {
-    "playerId": 2,
-    "name": "LeBron James",
-    "number": 23,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers"
-    ],
-    "accolades": [
-      "2x MVP",
-      "All-Star",
-      "Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2003,
-    "entryId": "lebron-james-cavs1-no-rings",
     "rating": 95
   }
 ]

@@ -121,7 +121,7 @@
     "entryId": "demar-derozan-raptors-bulls-legends",
     "playerId": 107,
     "name": "DeMar DeRozan",
-    "number": 10,
+    "number": 11,
     "positions": [
       "SG",
       "SF"
@@ -676,7 +676,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-bulls-legends",
-    "playerId": 337,
+    "playerId": 425,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -756,7 +756,7 @@
   },
   {
     "entryId": "derrick-jones-jr-suns-bulls-legends",
-    "playerId": 394,
+    "playerId": 371,
     "name": "Derrick Jones Jr.",
     "number": 5,
     "positions": [
@@ -863,7 +863,7 @@
   },
   {
     "entryId": "bobby-portis-bulls-bulls-legends",
-    "playerId": 410,
+    "playerId": 383,
     "name": "Bobby Portis",
     "number": 9,
     "positions": [
@@ -890,7 +890,7 @@
   },
   {
     "entryId": "daniel-gafford-bulls-bulls-legends",
-    "playerId": 423,
+    "playerId": 341,
     "name": "Daniel Gafford",
     "number": 21,
     "positions": [
@@ -1422,7 +1422,7 @@
   },
   {
     "entryId": "nic-claxton-bulls-bulls-legends",
-    "playerId": 625,
+    "playerId": 306,
     "name": "Nic Claxton",
     "number": 33,
     "positions": [
@@ -1442,7 +1442,7 @@
   },
   {
     "entryId": "norman-powell-bulls-bulls-legends",
-    "playerId": 626,
+    "playerId": 377,
     "name": "Norman Powell",
     "number": 24,
     "positions": [
@@ -1468,7 +1468,7 @@
   },
   {
     "entryId": "matas-buzelis-bulls-bulls-legends",
-    "playerId": 627,
+    "playerId": 376,
     "name": "Matas Buzelis",
     "number": 9,
     "positions": [

@@ -1150,7 +1150,7 @@
       "Unicorn"
     ],
     "country": "Latvia",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -2205,7 +2205,7 @@
     "entryId": "anthony-davis-wizards-modern-day",
     "playerId": 320,
     "name": "Anthony Davis",
-    "number": 3,
+    "number": 23,
     "positions": [
       "PF",
       "C"
@@ -2253,7 +2253,7 @@
     "entryId": "jrue-holiday-trail-blazers-modern-day",
     "playerId": 322,
     "name": "Jrue Holiday",
-    "number": 4,
+    "number": 5,
     "positions": [
       "PG",
       "SG"
@@ -3965,7 +3965,7 @@
     "entryId": "russell-westbrook-nuggets-modern-day",
     "playerId": 398,
     "name": "Russell Westbrook",
-    "number": 0,
+    "number": 4,
     "positions": [
       "PG",
       "SG"

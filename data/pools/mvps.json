@@ -751,7 +751,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-mvps",
-    "playerId": 48,
+    "playerId": 398,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -841,7 +841,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-mvps",
-    "playerId": 337,
+    "playerId": 425,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -961,7 +961,7 @@
     "entryId": "dennis-johnson-supersonics-mvps",
     "playerId": 321,
     "name": "Dennis Johnson",
-    "number": 3,
+    "number": 24,
     "positions": [
       "SG",
       "PG"
@@ -980,7 +980,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 3
   },
   {
     "entryId": "paul-pierce-celtics-mvps",
@@ -1095,7 +1095,7 @@
       "All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1
   },
   {
     "entryId": "joe-dumars-pistons-mvps",
@@ -1117,7 +1117,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2
   },
   {
     "entryId": "tony-parker-spurs-mvps",
@@ -1294,7 +1294,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 4
   },
   {
     "entryId": "ricky-rubio-timberwolves-mvps",

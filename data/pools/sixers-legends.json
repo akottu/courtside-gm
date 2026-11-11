@@ -77,7 +77,7 @@
     "entryId": "james-harden-rockets-sixers-legends",
     "playerId": 26,
     "name": "James Harden",
-    "number": 13,
+    "number": 1,
     "positions": [
       "SG",
       "PG"
@@ -168,7 +168,7 @@
   },
   {
     "entryId": "jrue-holiday-76ers-sixers-legends",
-    "playerId": 65,
+    "playerId": 322,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
@@ -188,12 +188,12 @@
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 2,
     "draftYear": null
   },
   {
     "entryId": "al-horford-hawks-sixers-legends",
-    "playerId": 67,
+    "playerId": 357,
     "name": "Al Horford",
     "number": 42,
     "positions": [
@@ -219,7 +219,7 @@
     "entryId": "paul-george-pacers-sixers-legends",
     "playerId": 68,
     "name": "Paul George",
-    "number": 13,
+    "number": 8,
     "positions": [
       "SF",
       "SG"
@@ -312,7 +312,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 4,
     "draftYear": null
   },
   {
@@ -674,7 +674,7 @@
   },
   {
     "entryId": "tobias-harris-magic-sixers-legends",
-    "playerId": 335,
+    "playerId": 358,
     "name": "Tobias Harris",
     "number": 12,
     "positions": [
@@ -698,7 +698,7 @@
   },
   {
     "entryId": "montrezl-harrell-rockets-sixers-legends",
-    "playerId": 342,
+    "playerId": 401,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
@@ -876,7 +876,7 @@
   },
   {
     "entryId": "markelle-fultz-76ers-sixers-legends",
-    "playerId": 398,
+    "playerId": 455,
     "name": "Markelle Fultz",
     "number": 20,
     "positions": [
@@ -1069,7 +1069,7 @@
   },
   {
     "entryId": "kelly-oubre-jr-wizards-sixers-legends",
-    "playerId": 443,
+    "playerId": 362,
     "name": "Kelly Oubre Jr.",
     "number": 12,
     "positions": [
@@ -1097,7 +1097,7 @@
   },
   {
     "entryId": "reggie-jackson-thunder-sixers-legends",
-    "playerId": 449,
+    "playerId": 402,
     "name": "Reggie Jackson",
     "number": 1,
     "positions": [
@@ -1406,35 +1406,8 @@
     "draftYear": null
   },
   {
-    "entryId": "lebron-james-sixers-sixers-legends",
-    "playerId": 610,
-    "name": "LeBron James",
-    "number": 23,
-    "positions": [
-      "SF",
-      "PF",
-      "PG"
-    ],
-    "era": "2000s-2020s",
-    "team": "76ers",
-    "teams": [
-      "Cavaliers",
-      "Heat",
-      "Lakers",
-      "76ers"
-    ],
-    "rating": 91,
-    "accolades": [
-      "4x MVP",
-      "4x Champion"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null
-  },
-  {
     "entryId": "jaylen-brown-sixers-sixers-legends",
-    "playerId": 611,
+    "playerId": 166,
     "name": "Jaylen Brown",
     "number": 7,
     "positions": [

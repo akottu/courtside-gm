@@ -53,7 +53,7 @@
   },
   {
     "entryId": "draymond-green-warriors-jersey-23",
-    "playerId": 62,
+    "playerId": 321,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -247,7 +247,7 @@
   },
   {
     "entryId": "mitchell-robinson-knicks-jersey-23",
-    "playerId": 451,
+    "playerId": 395,
     "name": "Mitchell Robinson",
     "number": 23,
     "positions": [
@@ -270,7 +270,7 @@
   },
   {
     "entryId": "anthony-davis-pelicans-jersey-23",
-    "playerId": 514,
+    "playerId": 320,
     "name": "Anthony Davis",
     "number": 23,
     "positions": [
@@ -294,7 +294,7 @@
   },
   {
     "entryId": "blake-griffin-pistons-jersey-23",
-    "playerId": 515,
+    "playerId": 69,
     "name": "Blake Griffin",
     "number": 23,
     "positions": [
@@ -318,7 +318,7 @@
   },
   {
     "entryId": "jimmy-butler-bulls-jersey-23",
-    "playerId": 516,
+    "playerId": 174,
     "name": "Jimmy Butler",
     "number": 23,
     "positions": [
@@ -343,7 +343,7 @@
   },
   {
     "entryId": "marcus-camby-nuggets-jersey-23",
-    "playerId": 517,
+    "playerId": 131,
     "name": "Marcus Camby",
     "number": 23,
     "positions": [
@@ -369,7 +369,7 @@
   },
   {
     "entryId": "mitch-richmond-kings-jersey-23",
-    "playerId": 518,
+    "playerId": 102,
     "name": "Mitch Richmond",
     "number": 23,
     "positions": [
@@ -419,7 +419,7 @@
   },
   {
     "entryId": "mark-aguirre-mavericks-jersey-23",
-    "playerId": 520,
+    "playerId": 425,
     "name": "Mark Aguirre",
     "number": 23,
     "positions": [
@@ -437,12 +437,12 @@
       "Champion"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 2,
     "draftYear": null
   },
   {
     "entryId": "robert-horry-rockets-jersey-23",
-    "playerId": 521,
+    "playerId": 112,
     "name": "Robert Horry",
     "number": 23,
     "positions": [
@@ -516,7 +516,7 @@
   },
   {
     "entryId": "devin-vassell-spurs-jersey-23",
-    "playerId": 524,
+    "playerId": 352,
     "name": "Devin Vassell",
     "number": 23,
     "positions": [
@@ -538,7 +538,7 @@
   },
   {
     "entryId": "max-strus-cavaliers-jersey-23",
-    "playerId": 525,
+    "playerId": 389,
     "name": "Max Strus",
     "number": 23,
     "positions": [
@@ -561,7 +561,7 @@
   },
   {
     "entryId": "trey-lyles-kings-jersey-23",
-    "playerId": 526,
+    "playerId": 435,
     "name": "Trey Lyles",
     "number": 23,
     "positions": [
@@ -639,7 +639,7 @@
   },
   {
     "entryId": "metta-world-peace-lakers-jersey-23",
-    "playerId": 529,
+    "playerId": 132,
     "name": "Metta World Peace",
     "number": 23,
     "positions": [

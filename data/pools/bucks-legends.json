@@ -122,9 +122,9 @@
   },
   {
     "entryId": "jrue-holiday-bucks-bucks-legends",
-    "playerId": 65,
+    "playerId": 322,
     "name": "Jrue Holiday",
-    "number": 11,
+    "number": 21,
     "positions": [
       "PG"
     ],
@@ -142,7 +142,7 @@
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 2,
     "draftYear": null
   },
   {
@@ -190,7 +190,7 @@
   },
   {
     "entryId": "khris-middleton-bucks-bucks-legends",
-    "playerId": 110,
+    "playerId": 458,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
@@ -212,7 +212,7 @@
   },
   {
     "entryId": "pj-tucker-bucks-bucks-legends",
-    "playerId": 115,
+    "playerId": 403,
     "name": "P.J. Tucker",
     "number": 17,
     "positions": [
@@ -656,37 +656,8 @@
     "draftYear": null
   },
   {
-    "entryId": "pj-tucker-bucks-bucks-legends",
-    "playerId": 405,
-    "name": "PJ Tucker",
-    "number": 17,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks",
-      "Raptors",
-      "Suns",
-      "Rockets",
-      "76ers",
-      "Clippers"
-    ],
-    "rating": 74,
-    "accolades": [
-      "Champion",
-      "Corner specialist",
-      "Sneaker king"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
     "entryId": "bobby-portis-bucks-bucks-legends",
-    "playerId": 410,
+    "playerId": 383,
     "name": "Bobby Portis",
     "number": 9,
     "positions": [
@@ -831,7 +802,7 @@
   },
   {
     "entryId": "gary-trent-jr-bucks-bucks-legends",
-    "playerId": 445,
+    "playerId": 426,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
@@ -1382,7 +1353,7 @@
   },
   {
     "entryId": "tyler-herro-bucks-bucks-legends",
-    "playerId": 583,
+    "playerId": 282,
     "name": "Tyler Herro",
     "number": 14,
     "positions": [

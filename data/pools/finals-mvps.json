@@ -1,7 +1,7 @@
 [
   {
     "entryId": "michael-jordan-bulls-finals-mvps",
-    "playerId": 737,
+    "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
@@ -26,7 +26,7 @@
   },
   {
     "entryId": "nikola-jokic-nuggets-finals-mvps",
-    "playerId": 738,
+    "playerId": 8,
     "name": "Nikola Jokic",
     "number": 15,
     "positions": [
@@ -49,7 +49,7 @@
   },
   {
     "entryId": "magic-johnson-lakers-finals-mvps",
-    "playerId": 739,
+    "playerId": 6,
     "name": "Magic Johnson",
     "number": 32,
     "positions": [
@@ -73,7 +73,7 @@
   },
   {
     "entryId": "giannis-antetokounmpo-bucks-finals-mvps",
-    "playerId": 740,
+    "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 34,
     "positions": [
@@ -98,7 +98,7 @@
   },
   {
     "entryId": "shaquille-oneal-lakers-finals-mvps",
-    "playerId": 741,
+    "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
     "positions": [
@@ -123,7 +123,7 @@
   },
   {
     "entryId": "kobe-bryant-lakers-finals-mvps",
-    "playerId": 742,
+    "playerId": 12,
     "name": "Kobe Bryant",
     "number": 24,
     "positions": [
@@ -146,7 +146,7 @@
   },
   {
     "entryId": "jerry-west-lakers-finals-mvps",
-    "playerId": 743,
+    "playerId": 15,
     "name": "Jerry West",
     "number": 44,
     "positions": [
@@ -169,7 +169,7 @@
   },
   {
     "entryId": "kevin-durant-supersonics/thunder-finals-mvps",
-    "playerId": 744,
+    "playerId": 16,
     "name": "Kevin Durant",
     "number": 35,
     "positions": [
@@ -195,7 +195,7 @@
   },
   {
     "entryId": "dirk-nowitzki-mavericks-finals-mvps",
-    "playerId": 745,
+    "playerId": 18,
     "name": "Dirk Nowitzki",
     "number": 41,
     "positions": [
@@ -219,7 +219,7 @@
   },
   {
     "entryId": "dwyane-wade-heat-finals-mvps",
-    "playerId": 746,
+    "playerId": 20,
     "name": "Dwyane Wade",
     "number": 3,
     "positions": [
@@ -242,7 +242,7 @@
   },
   {
     "entryId": "kawhi-leonard-spurs-finals-mvps",
-    "playerId": 747,
+    "playerId": 42,
     "name": "Kawhi Leonard",
     "number": 2,
     "positions": [
@@ -267,7 +267,7 @@
   },
   {
     "entryId": "isiah-thomas-pistons-finals-mvps",
-    "playerId": 748,
+    "playerId": 24,
     "name": "Isiah Thomas",
     "number": 11,
     "positions": [
@@ -289,7 +289,7 @@
   },
   {
     "entryId": "jayson-tatum-celtics-finals-mvps",
-    "playerId": 749,
+    "playerId": 46,
     "name": "Jayson Tatum",
     "number": 0,
     "positions": [
@@ -312,7 +312,7 @@
   },
   {
     "entryId": "jaylen-brown-celtics-finals-mvps",
-    "playerId": 750,
+    "playerId": 166,
     "name": "Jaylen Brown",
     "number": 7,
     "positions": [
@@ -334,7 +334,7 @@
   },
   {
     "entryId": "john-havlicek-celtics-finals-mvps",
-    "playerId": 751,
+    "playerId": 261,
     "name": "John Havlicek",
     "number": 17,
     "positions": [
@@ -358,7 +358,7 @@
   },
   {
     "entryId": "james-worthy-lakers-finals-mvps",
-    "playerId": 752,
+    "playerId": 272,
     "name": "James Worthy",
     "number": 42,
     "positions": [
@@ -382,7 +382,7 @@
   },
   {
     "entryId": "rick-barry-warriors-finals-mvps",
-    "playerId": 753,
+    "playerId": 94,
     "name": "Rick Barry",
     "number": 24,
     "positions": [
@@ -405,9 +405,9 @@
   },
   {
     "entryId": "dennis-johnson-supersonics-finals-mvps",
-    "playerId": 754,
+    "playerId": 321,
     "name": "Dennis Johnson",
-    "number": 3,
+    "number": 24,
     "positions": [
       "SG",
       "PG"
@@ -426,12 +426,12 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 3,
     "draftYear": null
   },
   {
     "entryId": "paul-pierce-celtics-finals-mvps",
-    "playerId": 755,
+    "playerId": 60,
     "name": "Paul Pierce",
     "number": 34,
     "positions": [
@@ -455,7 +455,7 @@
   },
   {
     "entryId": "wes-unseld-bullets-finals-mvps",
-    "playerId": 756,
+    "playerId": 270,
     "name": "Wes Unseld",
     "number": 41,
     "positions": [
@@ -479,7 +479,7 @@
   },
   {
     "entryId": "joe-dumars-pistons-finals-mvps",
-    "playerId": 757,
+    "playerId": 344,
     "name": "Joe Dumars",
     "number": 4,
     "positions": [
@@ -497,12 +497,12 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null
   },
   {
     "entryId": "tony-parker-spurs-finals-mvps",
-    "playerId": 758,
+    "playerId": 52,
     "name": "Tony Parker",
     "number": 9,
     "positions": [
@@ -524,7 +524,7 @@
   },
   {
     "entryId": "jo-jo-white-celtics-finals-mvps",
-    "playerId": 759,
+    "playerId": 319,
     "name": "Jo Jo White",
     "number": 10,
     "positions": [
@@ -547,7 +547,7 @@
   },
   {
     "entryId": "chauncey-billups-pistons-finals-mvps",
-    "playerId": 760,
+    "playerId": 53,
     "name": "Chauncey Billups",
     "number": 1,
     "positions": [
@@ -570,7 +570,7 @@
   },
   {
     "entryId": "andre-iguodala-sixers-finals-mvps",
-    "playerId": 761,
+    "playerId": 118,
     "name": "Andre Iguodala",
     "number": 9,
     "positions": [
@@ -590,7 +590,7 @@
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 4,
     "draftYear": null
   }
 ]
