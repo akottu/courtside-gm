@@ -183,7 +183,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .maybeSingle();
       if (updateError?.code === "23505") {
         // Username taken — tell the user
-        return `The name "${clean}" is taken (username "${username}" already exists). Try a different name.`;
+        return `${username} already exists! Please try a different username :)`;
       }
       if (updateError) return updateError.message;
       if (data) setProfile(data as Profile);
