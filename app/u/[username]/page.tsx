@@ -3,11 +3,15 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
+// Dynamically import the real profile page to avoid duplication
+import PublicProfilePage from "@/app/profile/[id]/page";
+
 /**
- * /u/[username] → resolves username to user ID, then redirects to /profile/[id].
- * This gives users shareable, memorable profile URLs.
+ * /u/[username] → resolves username to user ID, then renders the profile inline.
+ * The URL stays as /u/akottu — no redirect to the UUID.
  */
 export default function UsernamePage({ params }: { params: { username: string } }) {
+  const [userId, setUserId] = useState<string | null>(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -16,8 +20,7 @@ export default function UsernamePage({ params }: { params: { username: string } 
     void (async () => {
       const { data } = await supabase.rpc("get_profile_by_username", { uname: params.username });
       if (data?.id) {
-        // Use window.location for a clean redirect that updates the URL bar
-        window.location.replace(`/profile/${data.id}`);
+        setUserId(data.id);
       } else {
         setError(true);
       }
@@ -34,9 +37,14 @@ export default function UsernamePage({ params }: { params: { username: string } 
     );
   }
 
-  return (
-    <main className="flex min-h-screen items-center justify-center">
-      <p className="text-sm text-neutral-500">Loading profile&hellip;</p>
-    </main>
-  );
+  if (!userId) {
+    return (
+      <main className="flex min-h-screen items-center justify-center">
+        <p className="text-sm text-neutral-500">Loading profile&hellip;</p>
+      </main>
+    );
+  }
+
+  // Render the actual profile page with the resolved user ID
+  return <PublicProfilePage params={{ id: userId }} />;
 }

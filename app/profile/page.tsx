@@ -14,7 +14,6 @@ import NotificationPrefs from "@/components/NotificationPrefs";
 import PoolUnlockProgress from "@/components/PoolUnlockProgress";
 import SavedGameCard from "@/components/SavedGameCard";
 import SiteHeader from "@/components/SiteHeader";
-import UsernameEditor from "@/components/UsernameEditor";
 import GmName from "@/components/play/GmName";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -36,7 +35,7 @@ function StatTile({ label, value, sub }: { label: string; value: string; sub?: s
 
 export default function ProfilePage() {
   useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
-  const { enabled, loading: authLoading, user, displayName, avatarUrl, signInWithGoogle } = useAuth();
+  const { enabled, loading: authLoading, user, profile, displayName, avatarUrl, signInWithGoogle } = useAuth();
   const [games, setGames] = useState<GameRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [gmTitle, setGmTitle] = useState<string | null>(null);
@@ -147,11 +146,13 @@ export default function ProfilePage() {
                   {stats.gamesPlayed === 1 ? "1 game vs CPU" : `${stats.gamesPlayed} games vs CPU`}
                   {pvpGames.length > 0 && ` · ${pvpGames.length} head-to-head`}
                 </p>
+                {profile?.username && (
+                  <p className="text-xs text-neutral-600">courtsidegm.com/u/<span className="text-neutral-400">{profile.username}</span></p>
+                )}
               </div>
             </div>
             <div className="-mt-4 flex flex-col items-start gap-2 text-left [&>div]:text-left">
               <GmName prompt="Your GM name is" />
-              <UsernameEditor />
               <AvatarPicker />
             </div>
 

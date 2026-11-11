@@ -38,7 +38,41 @@ BEGIN
   END LOOP;
 END $$;
 
--- 4. RPC to change username (validates format, checks uniqueness)
+-- 4. Trigger: auto-update username when display_name changes
+CREATE OR REPLACE FUNCTION sync_username_from_display_name()
+RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE
+  base text;
+  candidate text;
+  suffix int;
+BEGIN
+  IF NEW.display_name IS NOT NULL AND (OLD.display_name IS DISTINCT FROM NEW.display_name) THEN
+    base := lower(regexp_replace(NEW.display_name, '[^a-zA-Z0-9]', '', 'g'));
+    IF base = '' THEN base := 'gm'; END IF;
+    IF length(base) < 3 THEN base := base || 'gm'; END IF;
+    candidate := base;
+    suffix := 1;
+    LOOP
+      BEGIN
+        NEW.username := candidate;
+        RETURN NEW;
+      EXCEPTION WHEN unique_violation THEN
+        suffix := suffix + 1;
+        candidate := base || suffix::text;
+      END;
+    END LOOP;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_sync_username ON profiles;
+CREATE TRIGGER trg_sync_username
+  BEFORE UPDATE OF display_name ON profiles
+  FOR EACH ROW
+  EXECUTE FUNCTION sync_username_from_display_name();
+
+-- 5. RPC to change username (validates format, checks uniqueness)
 CREATE OR REPLACE FUNCTION change_username(new_username text)
 RETURNS json LANGUAGE plpgsql SECURITY DEFINER AS $$
 DECLARE

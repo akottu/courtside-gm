@@ -8,6 +8,7 @@ export interface Profile {
   id: string;
   display_name: string;
   avatar_url: string | null;
+  username: string | null;
   created_at: string;
 }
 
@@ -89,12 +90,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (backfilledFor.current === current.id) return;
     backfilledFor.current = current.id;
 
+    const displayNameVal = shortName(nameFromUser(current));
+    const usernameVal = displayNameVal.toLowerCase().replace(/[^a-z0-9]/g, "");
     const { data: inserted, error: insertError } = await supabase
       .from("profiles")
       .insert({
         id: current.id,
-        display_name: shortName(nameFromUser(current)),
+        display_name: displayNameVal,
         avatar_url: avatarFromUser(current),
+        username: usernameVal.length >= 3 ? usernameVal : usernameVal + "gm",
       })
       .select()
       .maybeSingle();
@@ -166,12 +170,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!supabase || !user) return "Sign in first.";
       const clean = name.trim().replace(/\s+/g, " ");
       if (clean.length < 2 || clean.length > 24) return "Pick a name between 2 and 24 characters.";
+      // Derive username from display name
+      let username = clean.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (username.length < 3) username = username + "gm";
+      // Try to update with derived username; fall back without on conflict
       const { data, error: updateError } = await supabase
         .from("profiles")
-        .update({ display_name: clean })
+        .update({ display_name: clean, username })
         .eq("id", user.id)
         .select()
         .maybeSingle();
+      if (updateError?.code === "23505") {
+        // Username conflict — try with a numeric suffix
+        for (let i = 2; i <= 99; i++) {
+          const candidate = username + i;
+          const { data: retry, error: retryErr } = await supabase
+            .from("profiles")
+            .update({ display_name: clean, username: candidate })
+            .eq("id", user.id)
+            .select()
+            .maybeSingle();
+          if (!retryErr && retry) { setProfile(retry as Profile); return null; }
+          if (retryErr?.code !== "23505") return retryErr?.message ?? "Something went wrong";
+        }
+        // Give up on username, just update the name
+        const { data: nameOnly } = await supabase
+          .from("profiles")
+          .update({ display_name: clean })
+          .eq("id", user.id)
+          .select()
+          .maybeSingle();
+        if (nameOnly) setProfile(nameOnly as Profile);
+        return null;
+      }
       if (updateError) return updateError.message;
       if (data) setProfile(data as Profile);
       return null;
