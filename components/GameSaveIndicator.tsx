@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 import { buildGameRecord, fetchChallengeStandings, saveGameRecord, type ChallengeStandingRow } from "@/lib/gameRecords";
 import { gameCoins, COINS } from "@/lib/coins";
-import { currentDay, getMissions, checkMissions } from "@/lib/missions";
+import { currentDay, currentWeek, getMissions, getWeeklyMissions, checkMissions, weekStartUtc } from "@/lib/missions";
 import { checkPoolUnlocks } from "@/lib/poolUnlocks";
 import { supabase } from "@/lib/supabase";
 import type { GameRecord } from "@/lib/gameRecords";
@@ -156,6 +156,35 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
             } : c);
           }
           try { sessionStorage.setItem(key, String(completed)); } catch {}
+        } catch {}
+      })();
+      // Fire-and-forget: check weekly missions and award coins for newly completed ones.
+      void (async () => {
+        try {
+          const week = currentWeek();
+          const weekStart = weekStartUtc();
+          const { data: weekGames } = await supabase
+            .from("games")
+            .select("*")
+            .eq("user_id", userId)
+            .gte("played_at", weekStart.toISOString());
+          if (!weekGames) return;
+          const weeklyMissions = getWeeklyMissions(week);
+          const weeklyResults = checkMissions(weeklyMissions, weekGames as GameRecord[]);
+          const weeklyCompleted = weeklyResults.filter((r) => r.completed).length;
+          const wKey = `weekly-missions-coins-${week}`;
+          const wPrev = parseInt(sessionStorage.getItem(wKey) ?? "0", 10);
+          if (weeklyCompleted > wPrev) {
+            const newlyDone = weeklyCompleted - wPrev;
+            let weeklyCoins = newlyDone * COINS.WEEKLY_MISSION_COMPLETE;
+            if (weeklyCompleted === 3 && wPrev < 3) weeklyCoins += COINS.ALL_WEEKLY_MISSIONS_BONUS;
+            void Promise.resolve(supabase.rpc("award_coins", { amount: weeklyCoins })).catch(() => {});
+            setCoinsEarned((c) => c ? {
+              total: c.total + weeklyCoins,
+              breakdown: [...c.breakdown, { label: `Weekly${newlyDone > 1 ? " Missions" : " Mission"}`, amount: weeklyCoins }],
+            } : c);
+          }
+          try { sessionStorage.setItem(wKey, String(weeklyCompleted)); } catch {}
         } catch {}
       })();
       // Fire-and-forget: check roster-based pool unlocks on wins.

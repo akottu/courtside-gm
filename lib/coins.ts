@@ -21,9 +21,13 @@ export const COINS = {
   SWEEP_BONUS: 50,       // 4-0 win
   GAME7_WIN_BONUS: 75,   // Win in 7 games
 
-  // Missions
+  // Daily Missions
   MISSION_COMPLETE: 50,
-  ALL_MISSIONS_BONUS: 100, // Extra bonus for completing all 3
+  ALL_MISSIONS_BONUS: 100, // Extra bonus for completing all 3 daily
+
+  // Weekly Missions
+  WEEKLY_MISSION_COMPLETE: 150,
+  ALL_WEEKLY_MISSIONS_BONUS: 300, // Extra bonus for completing all 3 weekly
 
   // Streaks
   STREAK_DAY: 25,        // Per day of streak maintained
