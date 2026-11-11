@@ -154,10 +154,10 @@ export default function ResultsPage() {
         <div className="mt-6 space-y-6">
           <div>
             <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-amber-400">
-              Your Squad &mdash; Avg: {userAvg.toFixed(1)}
-              {userChem > 0 && (
-                <span className="ml-1 text-emerald-400">(+{userChem.toFixed(1)} chem)</span>
-              )}
+              Your Squad &mdash; {userAvg.toFixed(1)} →{" "}
+              <span className={userChem > 0 ? "text-emerald-400" : userChem < 0 ? "text-red-400" : ""}>
+                {(userAvg + userChem).toFixed(1)}
+              </span>
             </h2>
             <div className="flex flex-col gap-1.5">
               {draft.userRoster.map((entry, i) =>
@@ -181,10 +181,10 @@ export default function ResultsPage() {
           </div>
           <div>
             <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-neutral-400">
-              CPU Squad &mdash; Avg: {cpuAvg.toFixed(1)}
-              {cpuChem > 0 && (
-                <span className="ml-1 text-emerald-400">(+{cpuChem.toFixed(1)} chem)</span>
-              )}
+              CPU Squad &mdash; {cpuAvg.toFixed(1)} →{" "}
+              <span className={cpuChem > 0 ? "text-emerald-400" : cpuChem < 0 ? "text-red-400" : ""}>
+                {(cpuAvg + cpuChem).toFixed(1)}
+              </span>
             </h2>
             <div className="flex flex-col gap-1.5">
               {draft.cpuRoster.map((entry, i) =>

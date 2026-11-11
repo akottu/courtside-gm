@@ -266,13 +266,14 @@ function DraftPageInner() {
               // roster sits right underneath on a phone.
               <RevealPanel reveal={draft.reveal} compact />
             ) : draft.currentPlayer ? (
-              <PlayerCard player={draft.currentPlayer} />
+              <PlayerCard player={draft.currentPlayer} size={draft.phase === "bidding" ? "md" : "lg"} />
             ) : null}
 
             {draft.phase === "bidding" && (
               <BidInput
                 key={draft.currentPlayer?.id}
                 budget={draft.userBudget}
+                opponentBudget={draft.cpuBudget}
                 disabled={!canUserBid(draft)}
                 disabledReason="You're out of budget — you'll automatically bid $0 on the rest (still winning any that go uncontested)."
                 onSubmit={submitUserBid}

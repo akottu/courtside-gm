@@ -5,6 +5,8 @@ import CountdownTimer from "./CountdownTimer";
 
 interface BidInputProps {
   budget: number;
+  /** Opponent's remaining budget — MAX bids opponent budget + 1 to guarantee the win. */
+  opponentBudget?: number;
   disabled?: boolean;
   disabledReason?: string;
   onSubmit: (amount: number) => void;
@@ -15,10 +17,24 @@ interface BidInputProps {
 
 const BID_SECONDS = 10;
 
-export default function BidInput({ budget, disabled = false, disabledReason, onSubmit, onPass, timed = true }: BidInputProps) {
+export default function BidInput({
+  budget,
+  opponentBudget,
+  disabled = false,
+  disabledReason,
+  onSubmit,
+  onPass,
+  timed = true,
+}: BidInputProps) {
   const [digits, setDigits] = useState("");
   const max = Math.max(0, budget);
   const amount = digits === "" ? 0 : Math.min(max, Number(digits));
+
+  // MAX = opponent budget + 1 (to guarantee outbidding), capped at our budget.
+  // Falls back to full budget if opponent budget isn't known (PvP).
+  const maxBid = opponentBudget !== undefined
+    ? Math.min(max, opponentBudget + 1)
+    : max;
 
   // Latest values in refs for keyboard listener
   const amountRef = useRef(amount);
@@ -27,11 +43,39 @@ export default function BidInput({ budget, disabled = false, disabledReason, onS
   onSubmitRef.current = onSubmit;
   const onPassRef = useRef(onPass);
   onPassRef.current = onPass;
+  const maxBidRef = useRef(maxBid);
+  maxBidRef.current = maxBid;
+
+  function tapDigit(d: string) {
+    setDigits((prev) => {
+      const next = prev + d;
+      const num = Number(next);
+      if (num > max) return prev;
+      return String(num);
+    });
+  }
+
+  function tapBackspace() {
+    setDigits((prev) => prev.slice(0, -1));
+  }
+
+  function tapMax() {
+    setDigits(String(maxBidRef.current));
+  }
+
+  // Stable refs for tap functions so the keyboard listener doesn't go stale
+  const tapDigitRef = useRef(tapDigit);
+  tapDigitRef.current = tapDigit;
+  const tapBackspaceRef = useRef(tapBackspace);
+  tapBackspaceRef.current = tapBackspace;
+  const tapMaxRef = useRef(tapMax);
+  tapMaxRef.current = tapMax;
 
   useEffect(() => {
     if (disabled) return;
     function handleKeyDown(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.repeat) return;
       const key = e.key.toLowerCase();
       if (key === "p") {
         e.preventDefault();
@@ -39,17 +83,19 @@ export default function BidInput({ budget, disabled = false, disabledReason, onS
       } else if (key === "b" || key === "enter") {
         e.preventDefault();
         onSubmitRef.current(amountRef.current);
+      } else if (key === "m") {
+        e.preventDefault();
+        tapMaxRef.current();
       } else if (key >= "0" && key <= "9") {
         e.preventDefault();
-        tapDigit(key);
+        tapDigitRef.current(key);
       } else if (key === "backspace") {
         e.preventDefault();
-        tapBackspace();
+        tapBackspaceRef.current();
       }
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [disabled]);
 
   if (disabled) {
@@ -58,19 +104,6 @@ export default function BidInput({ budget, disabled = false, disabledReason, onS
         {disabledReason ?? "You can't bid right now."}
       </div>
     );
-  }
-
-  function tapDigit(d: string) {
-    setDigits((prev) => {
-      const next = prev + d;
-      const num = Number(next);
-      if (num > max) return prev; // don't let them exceed budget
-      return String(num); // strips leading zeros
-    });
-  }
-
-  function tapBackspace() {
-    setDigits((prev) => prev.slice(0, -1));
   }
 
   const numpadBtn =
@@ -93,18 +126,36 @@ export default function BidInput({ budget, disabled = false, disabledReason, onS
         </div>
       </div>
 
-      {/* Slider */}
-      <input
-        type="range"
-        min={0}
-        max={max}
-        value={amount}
-        onChange={(e) => {
-          const v = Math.min(max, Math.max(0, Math.round(Number(e.target.value))));
-          setDigits(v === 0 ? "" : String(v));
-        }}
-        className="mb-3 w-full accent-amber-500"
-      />
+      {/* Slider with +/- */}
+      <div className="mb-3 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setDigits((prev) => { const v = Math.max(0, (prev === "" ? 0 : Number(prev)) - 1); return v === 0 ? "" : String(v); })}
+          className="h-8 w-8 shrink-0 rounded-lg border border-neutral-700 text-lg font-bold text-neutral-300 hover:bg-neutral-800 active:scale-95"
+          aria-label="Decrease bid"
+        >
+          −
+        </button>
+        <input
+          type="range"
+          min={0}
+          max={max}
+          value={amount}
+          onChange={(e) => {
+            const v = Math.min(max, Math.max(0, Math.round(Number(e.target.value))));
+            setDigits(v === 0 ? "" : String(v));
+          }}
+          className="w-full accent-amber-500"
+        />
+        <button
+          type="button"
+          onClick={() => setDigits((prev) => { const v = Math.min(max, (prev === "" ? 0 : Number(prev)) + 1); return String(v); })}
+          className="h-8 w-8 shrink-0 rounded-lg border border-neutral-700 text-lg font-bold text-neutral-300 hover:bg-neutral-800 active:scale-95"
+          aria-label="Increase bid"
+        >
+          +
+        </button>
+      </div>
 
       {/* In-game number pad */}
       <div className="grid grid-cols-3 gap-1.5">
@@ -135,14 +186,17 @@ export default function BidInput({ budget, disabled = false, disabledReason, onS
         </button>
         <button
           type="button"
-          onClick={() => setDigits(String(max))}
+          onClick={tapMax}
           className={`${numpadBtn} h-12 bg-neutral-800 text-xs font-semibold text-amber-400 hover:bg-neutral-700`}
+          title={`Bid $${maxBid} to guarantee the win`}
         >
           MAX
         </button>
       </div>
 
-      <p className="mt-2 text-center text-xs text-neutral-500">Max ${max} · $0 = free if uncontested</p>
+      <p className="mt-2 text-center text-xs text-neutral-500">
+        Budget: ${max} · MAX = ${maxBid} to guarantee win
+      </p>
 
       {/* Action buttons */}
       <div className="mt-3 flex gap-2">

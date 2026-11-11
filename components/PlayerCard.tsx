@@ -76,19 +76,19 @@ export default function PlayerCard({
           </p>
         </div>
 
-        {/* Rating + penalty + chemistry */}
+        {/* Rating + penalty + chemistry — fixed widths for alignment */}
         {showRating && (
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="flex shrink-0 items-center font-variant-numeric:tabular-nums">
             <span
-              className="min-w-[2rem] text-center text-sm font-extrabold"
+              className="w-9 text-right text-sm font-extrabold"
               style={{ color: tier.color }}
             >
               {player.rating}
             </span>
-            <span className={`text-[11px] font-bold ${penalty > 0 ? "text-red-400" : "text-red-400/30"}`}>
+            <span className={`w-7 text-right text-[11px] font-bold ${penalty > 0 ? "text-red-400" : "text-red-400/30"}`}>
               {penalty > 0 ? `-${penalty}` : "-0"}
             </span>
-            <span className={`text-[11px] font-bold ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/30"}`}>
+            <span className={`w-7 text-right text-[11px] font-bold ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/30"}`}>
               +{chemistryBonus ?? 0}
             </span>
           </div>
