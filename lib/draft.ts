@@ -80,6 +80,8 @@ export interface DraftState {
   pendingSide: Side | null;
   /** CPU difficulty: easy, medium, or hard. Defaults to medium. */
   difficulty: CpuDifficulty;
+  /** Extra players from the full pool, used as replacements when both sides pass. */
+  reservePool?: Player[];
 }
 
 export function openSlots(roster: Roster): number {
@@ -413,11 +415,25 @@ function awardFreePlayer(state: DraftState, side: Side): DraftState {
 
 function drawNextPlayer(state: DraftState): DraftState {
   let queue = state.queue;
-  // No winner this round (a tied bid, or a mutual pass) sends the player to
-  // the back of the queue — nobody is ever discarded from the pool; a
-  // resolution is only ever forced via the second-tie coin flip above.
+  // No winner: either a tied bid ($X vs $X) or a mutual pass.
+  // Tied bids → re-queue (they both wanted the player, just couldn't agree on price).
+  // Double pass → player is DROPPED. Both sides said "I don't want this player."
+  //   Dropping the player rewards decisive bidding and prevents pass stalemates.
+  //   A replacement is drawn from the reserve pool if one exists.
   if (state.reveal?.winner === null && state.currentPlayer) {
-    queue = [...queue, state.currentPlayer];
+    const bothPassed = state.reveal?.userPassed && state.reveal?.cpuPassed;
+    if (bothPassed) {
+      // Drop the player entirely — pull a replacement from reserve if available
+      if (state.reservePool && state.reservePool.length > 0) {
+        const [replacement, ...restReserve] = state.reservePool;
+        queue = [...queue, replacement];
+        state = { ...state, reservePool: restReserve };
+      }
+      // If no reserve, the pool just shrinks — both sides get fewer options
+    } else {
+      // Tied bids → back of the queue for a second chance (coin flip if it ties again)
+      queue = [...queue, state.currentPlayer];
+    }
   }
 
   const userOpen = openSlots(state.userRoster);

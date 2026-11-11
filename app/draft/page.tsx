@@ -118,7 +118,9 @@ function DraftPageInner() {
     // Wait for wins/coins to load before starting a non-challenge/non-replay draft
     if (!challenge && !isReplay && (winsLoading || coinsLoading)) return;
     const diffParam = searchParams.get("diff");
-    const difficulty = (diffParam === "easy" || diffParam === "hard") ? diffParam : "medium";
+    const baseDifficulty = (diffParam === "easy" || diffParam === "hard") ? diffParam : "medium";
+    // Weekly challenge is always hard CPU
+    const difficulty = challenge ? "hard" : baseDifficulty;
     initializedRef.current = true;
     startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly, difficulty, scrubsOnly);
   }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, scrubsOnly, wins, winsLoading, purchasedPools, unlockedPools, coinsLoading, searchParams]);
