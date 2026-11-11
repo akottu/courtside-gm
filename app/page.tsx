@@ -27,6 +27,20 @@ export default function LandingPage() {
           <p className="mt-3 text-lg text-neutral-400">Draft your squad. Outsmart the market.</p>
         </div>
 
+        {/* Play buttons first — the primary action */}
+        <section className="grid w-full grid-cols-3 gap-2">
+          {DOORS.map((d) => (
+            <Link
+              key={d.href}
+              href={d.href}
+              className="group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
+            >
+              <span className="text-base font-extrabold text-white group-hover:text-amber-400">{d.title}</span>
+              <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">{d.body.split(".")[0]}</span>
+            </Link>
+          ))}
+        </section>
+
         <YourGames scope="all" hideWhenEmpty />
 
         <OpenGamesAlert />
@@ -40,22 +54,6 @@ export default function LandingPage() {
         <WeeklyChallenge />
 
         <DailyThemeCard />
-
-        <section className="grid w-full gap-3">
-          {DOORS.map((d) => (
-            <Link
-              key={d.href}
-              href={d.href}
-              className="group flex w-full items-center justify-between gap-4 rounded-2xl border border-neutral-800 bg-neutral-900/60 px-5 py-4 text-left transition hover:border-amber-500 hover:bg-neutral-900"
-            >
-              <span>
-                <span className="block text-xl font-extrabold text-white group-hover:text-amber-400">{d.title}</span>
-                <span className="block text-sm text-neutral-500">{d.body}</span>
-              </span>
-              <span className="text-2xl text-neutral-600 transition group-hover:translate-x-0.5 group-hover:text-amber-400">&rsaquo;</span>
-            </Link>
-          ))}
-        </section>
 
         <ActivityFeed />
 
