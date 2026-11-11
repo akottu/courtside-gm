@@ -99,14 +99,20 @@ export default function PlayerCard({
         {(yourBid !== undefined || opponentBid !== undefined) && (
           <div className="flex shrink-0 items-center gap-1.5">
             {yourBid !== undefined && (
-              <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-400">
-                {autoAssigned ? "–" : youPassed ? "Pass" : `$${yourBid}`}
-              </span>
+              <div className="flex flex-col items-center">
+                <span className="text-[8px] font-medium uppercase leading-none text-emerald-400/60">You</span>
+                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-400">
+                  {autoAssigned ? "–" : youPassed ? "Pass" : `$${yourBid}`}
+                </span>
+              </div>
             )}
             {opponentBid !== undefined && (
-              <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-400">
-                {autoAssigned ? "–" : opponentPassed ? "Pass" : `$${opponentBid}`}
-              </span>
+              <div className="flex flex-col items-center">
+                <span className="text-[8px] font-medium uppercase leading-none text-sky-400/60">CPU</span>
+                <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-400">
+                  {autoAssigned ? "–" : opponentPassed ? "Pass" : `$${opponentBid}`}
+                </span>
+              </div>
             )}
           </div>
         )}
