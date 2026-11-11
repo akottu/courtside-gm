@@ -14,8 +14,9 @@ export interface Mission {
   check: (games: GameRecord[]) => boolean;
 }
 
-/** All possible missions. 3 are chosen each week by hashing the week string. */
+/** All possible daily missions. 3 are chosen each day by hashing the date string. */
 const ALL_MISSIONS: Mission[] = [
+  // --- WINNING ---
   {
     id: "sweep",
     name: "Clean Sweep",
@@ -24,18 +25,11 @@ const ALL_MISSIONS: Mission[] = [
     check: (games) => games.some((g) => g.user_won && g.series_result === "4-0"),
   },
   {
-    id: "underdog",
-    name: "Underdog Win",
-    description: "Win with a team rated under 75",
-    emoji: "🐕",
-    check: (games) => games.some((g) => g.user_won && g.user_avg_rating < 75),
-  },
-  {
-    id: "play-3",
-    name: "Active GM",
-    description: "Play 3 games today",
-    emoji: "🎮",
-    check: (games) => games.length >= 3,
+    id: "game7-win",
+    name: "Game 7 Hero",
+    description: "Win a series that goes to Game 7",
+    emoji: "🦸",
+    check: (games) => games.some((g) => g.user_won && g.series_result === "4-3"),
   },
   {
     id: "win-3",
@@ -45,11 +39,52 @@ const ALL_MISSIONS: Mission[] = [
     check: (games) => games.filter((g) => g.user_won).length >= 3,
   },
   {
-    id: "diff-pools",
-    name: "Pool Hopper",
-    description: "Play 3 different pools today",
-    emoji: "🏊",
-    check: (games) => new Set(games.map((g) => g.category)).size >= 3,
+    id: "win-5",
+    name: "Dominant Day",
+    description: "Win 5 games today",
+    emoji: "👊",
+    check: (games) => games.filter((g) => g.user_won).length >= 5,
+  },
+  {
+    id: "win-streak-3",
+    name: "Hot Streak",
+    description: "Win 3 in a row today",
+    emoji: "🔥",
+    check: (games) => {
+      const sorted = [...games].sort((a, b) => new Date(a.played_at).getTime() - new Date(b.played_at).getTime());
+      let streak = 0;
+      for (const g of sorted) {
+        streak = g.user_won ? streak + 1 : 0;
+        if (streak >= 3) return true;
+      }
+      return false;
+    },
+  },
+  {
+    id: "perfect-day",
+    name: "Perfect Day",
+    description: "Win every game you play today (min 3)",
+    emoji: "💯",
+    check: (games) => games.length >= 3 && games.every((g) => g.user_won),
+  },
+  {
+    id: "comeback",
+    name: "Comeback Kid",
+    description: "Win after losing your first game today",
+    emoji: "🔄",
+    check: (games) => {
+      const sorted = [...games].sort((a, b) => new Date(a.played_at).getTime() - new Date(b.played_at).getTime());
+      return sorted.length >= 2 && !sorted[0].user_won && sorted.some((g) => g.user_won);
+    },
+  },
+
+  // --- TEAM BUILDING ---
+  {
+    id: "underdog",
+    name: "Underdog Win",
+    description: "Win with a team rated under 75",
+    emoji: "🐕",
+    check: (games) => games.some((g) => g.user_won && g.user_avg_rating < 75),
   },
   {
     id: "team-85",
@@ -66,18 +101,50 @@ const ALL_MISSIONS: Mission[] = [
     check: (games) => games.some((g) => g.user_avg_rating >= 90),
   },
   {
-    id: "game7-win",
-    name: "Game 7 Hero",
-    description: "Win a series that goes to Game 7",
-    emoji: "🦸",
-    check: (games) => games.some((g) => g.user_won && g.series_result === "4-3"),
+    id: "budget-win",
+    name: "Budget Build",
+    description: "Win with a team rated under 80",
+    emoji: "💰",
+    check: (games) => games.some((g) => g.user_won && g.user_avg_rating < 80),
   },
+  {
+    id: "beat-better",
+    name: "Giant Slayer",
+    description: "Beat a CPU team rated higher than yours",
+    emoji: "🗡️",
+    check: (games) => games.some((g) => g.user_won && g.cpu_avg_rating > g.user_avg_rating),
+  },
+
+  // --- ACTIVITY ---
+  {
+    id: "play-3",
+    name: "Active GM",
+    description: "Play 3 games today",
+    emoji: "🎮",
+    check: (games) => games.length >= 3,
+  },
+  {
+    id: "play-5",
+    name: "Hoops Addict",
+    description: "Play 5 games today",
+    emoji: "🏀",
+    check: (games) => games.length >= 5,
+  },
+  {
+    id: "diff-pools",
+    name: "Pool Hopper",
+    description: "Play 3 different pools today",
+    emoji: "🏊",
+    check: (games) => new Set(games.map((g) => g.category)).size >= 3,
+  },
+
+  // --- POOL TYPES ---
   {
     id: "legends-win",
     name: "Legend Status",
-    description: "Win a game in a Legends pool",
+    description: "Win in a Legends pool",
     emoji: "👑",
-    check: (games) => games.some((g) => g.user_won && ["hall-of-fame", "all-stars", "champions", "nba-75", "legends"].includes(g.category)),
+    check: (games) => games.some((g) => g.user_won && ["hall-of-fame", "all-stars", "champions", "nba-75"].includes(g.category)),
   },
   {
     id: "decade-win",
@@ -94,19 +161,48 @@ const ALL_MISSIONS: Mission[] = [
     check: (games) => games.some((g) => g.user_won && g.category === "modern-day"),
   },
   {
-    id: "win-streak-3",
-    name: "Hot Streak",
-    description: "Win 3 in a row today",
-    emoji: "🔥",
-    check: (games) => {
-      const sorted = [...games].sort((a, b) => new Date(a.played_at).getTime() - new Date(b.played_at).getTime());
-      let streak = 0;
-      for (const g of sorted) {
-        streak = g.user_won ? streak + 1 : 0;
-        if (streak >= 3) return true;
-      }
-      return false;
-    },
+    id: "team-legends-win",
+    name: "Franchise Pride",
+    description: "Win in a team legends pool",
+    emoji: "🏟️",
+    check: (games) => games.some((g) => g.user_won && g.category.endsWith("-legends")),
+  },
+  {
+    id: "jersey-win",
+    name: "Number Game",
+    description: "Win in a jersey number pool",
+    emoji: "👕",
+    check: (games) => games.some((g) => g.user_won && g.category.startsWith("jersey-")),
+  },
+  {
+    id: "analyst-win",
+    name: "Expert Approved",
+    description: "Win in an analyst list pool",
+    emoji: "📋",
+    check: (games) => games.some((g) => g.user_won && ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25"].includes(g.category)),
+  },
+  {
+    id: "awards-win",
+    name: "Hardware",
+    description: "Win in an awards pool",
+    emoji: "🏅",
+    check: (games) => games.some((g) => g.user_won && ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"].includes(g.category)),
+  },
+
+  // --- HEAD-TO-HEAD ---
+  {
+    id: "pvp-win",
+    name: "Rival Defeated",
+    description: "Win an online game",
+    emoji: "⚔️",
+    check: (games) => games.some((g) => g.user_won && (g.mode === "pvp_async" || g.mode === "pvp_live")),
+  },
+  {
+    id: "pvp-play",
+    name: "Social Butterfly",
+    description: "Play 2 online games today",
+    emoji: "🦋",
+    check: (games) => games.filter((g) => g.mode === "pvp_async" || g.mode === "pvp_live").length >= 2,
   },
 ];
 
@@ -154,12 +250,20 @@ export function checkMissions(missions: Mission[], games: GameRecord[]): { missi
 // ============================================================
 
 const ALL_WEEKLY_MISSIONS: Mission[] = [
+  // --- VOLUME ---
   {
     id: "w-win-10",
     name: "Grinder",
     description: "Win 10 games this week",
     emoji: "⚙️",
     check: (games) => games.filter((g) => g.user_won).length >= 10,
+  },
+  {
+    id: "w-win-15",
+    name: "Franchise Mode",
+    description: "Win 15 games this week",
+    emoji: "🏢",
+    check: (games) => games.filter((g) => g.user_won).length >= 15,
   },
   {
     id: "w-play-20",
@@ -169,25 +273,52 @@ const ALL_WEEKLY_MISSIONS: Mission[] = [
     check: (games) => games.length >= 20,
   },
   {
-    id: "w-pools-5",
-    name: "Explorer",
-    description: "Play 5 different pools this week",
-    emoji: "🗺️",
-    check: (games) => new Set(games.map((g) => g.category)).size >= 5,
+    id: "w-play-30",
+    name: "Iron Man",
+    description: "Play 30 games this week",
+    emoji: "🦾",
+    check: (games) => games.length >= 30,
   },
+
+  // --- CONSISTENCY ---
+  {
+    id: "w-daily-3",
+    name: "Dedicated",
+    description: "Play on 3 different days this week",
+    emoji: "📅",
+    check: (games) => {
+      const days = new Set(games.map((g) => g.played_at.slice(0, 10)));
+      return days.size >= 3;
+    },
+  },
+  {
+    id: "w-daily-5",
+    name: "Committed",
+    description: "Play on 5 different days this week",
+    emoji: "📆",
+    check: (games) => {
+      const days = new Set(games.map((g) => g.played_at.slice(0, 10)));
+      return days.size >= 5;
+    },
+  },
+  {
+    id: "w-daily-7",
+    name: "No Days Off",
+    description: "Play every day this week",
+    emoji: "🗓️",
+    check: (games) => {
+      const days = new Set(games.map((g) => g.played_at.slice(0, 10)));
+      return days.size >= 7;
+    },
+  },
+
+  // --- DOMINANCE ---
   {
     id: "w-sweep-3",
     name: "Broom Closet",
     description: "Get 3 sweeps (4-0) this week",
     emoji: "🧹",
     check: (games) => games.filter((g) => g.user_won && g.series_result === "4-0").length >= 3,
-  },
-  {
-    id: "w-team-88",
-    name: "All-Star GM",
-    description: "Build an 88+ rated team",
-    emoji: "🌟",
-    check: (games) => games.some((g) => g.user_avg_rating >= 88),
   },
   {
     id: "w-win-streak-5",
@@ -205,16 +336,6 @@ const ALL_WEEKLY_MISSIONS: Mission[] = [
     },
   },
   {
-    id: "w-daily-3",
-    name: "Dedicated",
-    description: "Play on 3 different days this week",
-    emoji: "📅",
-    check: (games) => {
-      const days = new Set(games.map((g) => g.played_at.slice(0, 10)));
-      return days.size >= 3;
-    },
-  },
-  {
     id: "w-game7-2",
     name: "Clutch Gene",
     description: "Win 2 Game 7s this week",
@@ -222,14 +343,104 @@ const ALL_WEEKLY_MISSIONS: Mission[] = [
     check: (games) => games.filter((g) => g.user_won && g.series_result === "4-3").length >= 2,
   },
   {
+    id: "w-win-rate-70",
+    name: "Elite Record",
+    description: "Win 70%+ of your games this week (min 10)",
+    emoji: "📊",
+    check: (games) => games.length >= 10 && games.filter((g) => g.user_won).length / games.length >= 0.7,
+  },
+
+  // --- TEAM BUILDING ---
+  {
+    id: "w-team-88",
+    name: "All-Star GM",
+    description: "Build an 88+ rated team",
+    emoji: "🌟",
+    check: (games) => games.some((g) => g.user_avg_rating >= 88),
+  },
+  {
+    id: "w-team-92",
+    name: "Dynasty Builder",
+    description: "Build a 92+ rated team",
+    emoji: "💎",
+    check: (games) => games.some((g) => g.user_avg_rating >= 92),
+  },
+  {
+    id: "w-underdog-3",
+    name: "Moneyball",
+    description: "Win 3 games with teams rated under 78",
+    emoji: "📉",
+    check: (games) => games.filter((g) => g.user_won && g.user_avg_rating < 78).length >= 3,
+  },
+  {
+    id: "w-giant-slayer",
+    name: "Giant Slayer",
+    description: "Beat 3 CPU teams rated higher than yours",
+    emoji: "🗡️",
+    check: (games) => games.filter((g) => g.user_won && g.cpu_avg_rating > g.user_avg_rating).length >= 3,
+  },
+
+  // --- VARIETY ---
+  {
+    id: "w-pools-5",
+    name: "Explorer",
+    description: "Play 5 different pools this week",
+    emoji: "🗺️",
+    check: (games) => new Set(games.map((g) => g.category)).size >= 5,
+  },
+  {
+    id: "w-pools-10",
+    name: "World Tour",
+    description: "Play 10 different pools this week",
+    emoji: "🌍",
+    check: (games) => new Set(games.map((g) => g.category)).size >= 10,
+  },
+  {
     id: "w-legends",
     name: "Hall of Famer",
-    description: "Win in 3 different legend pools",
+    description: "Win in 3 different team legends pools",
     emoji: "🏛️",
     check: (games) => {
       const legendPools = games.filter((g) => g.user_won && g.category.endsWith("-legends")).map((g) => g.category);
       return new Set(legendPools).size >= 3;
     },
+  },
+  {
+    id: "w-decades-3",
+    name: "Time Machine",
+    description: "Win in 3 different decade pools",
+    emoji: "⏳",
+    check: (games) => {
+      const decades = games.filter((g) => g.user_won && g.category.endsWith("-stars")).map((g) => g.category);
+      return new Set(decades).size >= 3;
+    },
+  },
+  {
+    id: "w-awards-2",
+    name: "Trophy Case",
+    description: "Win in 2 different awards pools",
+    emoji: "🏆",
+    check: (games) => {
+      const awardPools = ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"];
+      const won = games.filter((g) => g.user_won && awardPools.includes(g.category)).map((g) => g.category);
+      return new Set(won).size >= 2;
+    },
+  },
+
+  // --- HEAD-TO-HEAD ---
+  {
+    id: "w-pvp-5",
+    name: "Competitor",
+    description: "Play 5 online games this week",
+    emoji: "⚔️",
+    check: (games) => games.filter((g) => g.mode === "pvp_async" || g.mode === "pvp_live").length >= 5,
+  },
+  {
+    id: "w-pvp-win-3",
+    name: "Online King",
+    description: "Win 3 online games this week",
+    emoji: "👑",
+    check: (games) => games.filter((g) => g.user_won && (g.mode === "pvp_async" || g.mode === "pvp_live")).length >= 3,
   },
 ];
 
