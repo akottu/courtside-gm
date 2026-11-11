@@ -1,0 +1,673 @@
+[
+  {
+    "entryId": "magic-johnson-lakers-roty",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "5x Champion",
+      "3x MVP",
+      "Rookie Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5
+  },
+  {
+    "entryId": "victor-wembanyama-spurs-roty",
+    "playerId": 162,
+    "name": "Victor Wembanyama",
+    "number": 1,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Rookie of the Year",
+      "Unicorn Talent"
+    ],
+    "country": "France",
+    "rings": 0
+  },
+  {
+    "entryId": "elgin-baylor-lakers-roty",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "11x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "patrick-ewing-knicks-roty",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "11x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "Jamaica",
+    "rings": 0
+  },
+  {
+    "entryId": "yao-ming-rockets-roty",
+    "playerId": 41,
+    "name": "Yao Ming",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "8x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "China",
+    "rings": 0
+  },
+  {
+    "entryId": "derrick-rose-bulls-roty",
+    "playerId": 337,
+    "name": "Derrick Rose",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Timberwolves",
+      "Pistons",
+      "Grizzlies"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "3x All-Star",
+      "ROY"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "scottie-barnes-raptors-roty",
+    "playerId": 273,
+    "name": "Scottie Barnes",
+    "number": 4,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "ROY",
+      "All-Star",
+      "MIP"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "lamelo-ball-hornets-roty",
+    "playerId": 171,
+    "name": "LaMelo Ball",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "paolo-banchero-magic-roty",
+    "playerId": 168,
+    "name": "Paolo Banchero",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "walt-bellamy-knicks-roty",
+    "playerId": 320,
+    "name": "Walt Bellamy",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x All-Star",
+      "ROY"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "grant-hill-pistons-roty",
+    "playerId": 75,
+    "name": "Grant Hill",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Magic",
+      "Suns"
+    ],
+    "rating": 83,
+    "accolades": [
+      "7x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "chris-webber-warriors-roty",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bullets",
+      "Kings"
+    ],
+    "rating": 83,
+    "accolades": [
+      "5x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jerry-lucas-royals-roty",
+    "playerId": 264,
+    "name": "Jerry Lucas",
+    "number": 16,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "amare-stoudemire-suns-roty",
+    "playerId": 82,
+    "name": "Amar'e Stoudemire",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "6x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-roty",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "6x All-Star",
+      "8x Champion",
+      "ROY"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "mitch-richmond-warriors-roty",
+    "playerId": 102,
+    "name": "Mitch Richmond",
+    "number": 2,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Kings",
+      "Wizards"
+    ],
+    "rating": 81,
+    "accolades": [
+      "6x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "dave-bing-pistons-roty",
+    "playerId": 256,
+    "name": "Dave Bing",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bullets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "7x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "ralph-sampson-rockets-roty",
+    "playerId": 345,
+    "name": "Ralph Sampson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "4x All-Star",
+      "ROY"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "elton-brand-bulls-roty",
+    "playerId": 79,
+    "name": "Elton Brand",
+    "number": 42,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "steve-francis-rockets-roty",
+    "playerId": 106,
+    "name": "Steve Francis",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Magic"
+    ],
+    "rating": 80,
+    "accolades": [
+      "3x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "larry-johnson-hornets-roty",
+    "playerId": 198,
+    "name": "Larry Johnson",
+    "number": 2,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "ben-simmons-sixers-roty",
+    "playerId": 397,
+    "name": "Ben Simmons",
+    "number": 25,
+    "positions": [
+      "PG",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 80,
+    "accolades": [
+      "ROY 2018",
+      "3x All-Star",
+      "DPOY candidate"
+    ],
+    "country": "Australia",
+    "rings": 0
+  },
+  {
+    "entryId": "terry-cummings-clippers-roty",
+    "playerId": 426,
+    "name": "Terry Cummings",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bucks",
+      "Spurs",
+      "SuperSonics",
+      "76ers",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "ROY 1983",
+      "20/10 player"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "derrick-coleman-nets-roty",
+    "playerId": 363,
+    "name": "Derrick Coleman",
+    "number": 44,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Hornets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "ROY 1991",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "buck-williams-nets-roty",
+    "playerId": 435,
+    "name": "Buck Williams",
+    "number": 52,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Trail Blazers",
+      "Knicks"
+    ],
+    "rating": 79,
+    "accolades": [
+      "3x All-Star",
+      "ROY 1982",
+      "All-Defensive"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "keith-van-horn-nets-roty",
+    "playerId": 485,
+    "name": "Keith Van Horn",
+    "number": 44,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Bucks",
+      "Mavericks"
+    ],
+    "rating": 78,
+    "accolades": [
+      "20+ PPG scorer",
+      "All-Rookie",
+      "Vanilla Thunder"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "damon-stoudamire-raptors-roty",
+    "playerId": 371,
+    "name": "Damon Stoudamire",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Trail Blazers",
+      "Grizzlies"
+    ],
+    "rating": 77,
+    "accolades": [
+      "ROY 1996",
+      "First Raptor"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "mike-miller-magic-roty",
+    "playerId": 379,
+    "name": "Mike Miller",
+    "number": 33,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Grizzlies",
+      "Timberwolves",
+      "Wizards",
+      "Heat",
+      "Cavaliers",
+      "Nuggets"
+    ],
+    "rating": 76,
+    "accolades": [
+      "ROY 2001",
+      "2x Champion",
+      "Sharpshooter"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "jaime-jaquez-jr-heat-roty",
+    "playerId": 413,
+    "name": "Jaime Jaquez Jr.",
+    "number": 11,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 75,
+    "accolades": [
+      "ROY runner-up",
+      "Heat Culture"
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

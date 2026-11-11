@@ -13,6 +13,8 @@ export interface GroupMatchRow {
   size: number;
   host_id: string;
   host_name: string;
+  /** Whether the host is also playing (false = spectator/commissioner mode). */
+  host_plays: boolean;
   status: "waiting" | "active" | "done" | "cancelled";
   visibility: "private" | "public";
   pace: "async" | "live";
@@ -21,6 +23,8 @@ export interface GroupMatchRow {
   list_deadline: string | null;
   /** Round by round: when bidding on the current player closes. */
   round_deadline: string | null;
+  /** Custom deadline set by host (overrides default). */
+  custom_deadline: string | null;
   state: GroupState | null;
   results: GroupResults | null;
   version: number;
@@ -43,12 +47,13 @@ export interface GroupMemberRow {
 }
 
 export type GroupActionBody =
-  | { op: "create"; category: string; size: number; visibility?: "private" | "public"; format: MatchFormat }
+  | { op: "create"; category: string; size: number; visibility?: "private" | "public"; format: MatchFormat; hostPlays?: boolean; customDeadlineHours?: number }
   | { op: "quick"; category?: string | null; size: number; format: MatchFormat }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
   | { op: "start"; id: string }
   | { op: "cancel"; id: string }
+  | { op: "kick"; id: string; userId: string }
   | { op: "list"; id: string; bids: GroupLine[] }
   | { op: "force"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }

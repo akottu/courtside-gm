@@ -58,6 +58,7 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
   const [pace, setPace] = useState<Pace>("async");
   const [listStyle, setListStyle] = useState<"sealed" | "rounds">("rounds");
   const [category, setCategory] = useState<string>("any");
+  const [hostPlays, setHostPlays] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -93,7 +94,7 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
       size === "group"
         ? kind === "quick"
           ? await groupAction({ op: "quick", category: pool, size: groupSize, format })
-          : await groupAction({ op: "create", category: chosen, size: groupSize, visibility, format })
+          : await groupAction({ op: "create", category: chosen, size: groupSize, visibility, format, hostPlays })
         : kind === "quick"
           ? await matchAction({ op: "quick", category: pool, format })
           : await matchAction({ op: "create", category: chosen, format, visibility });
@@ -157,6 +158,22 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
         />
       )}
 
+      {/* Host-only toggle — only for group private matches */}
+      {size === "group" && audience === "friends" && (
+        <div className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
+          <div>
+            <p className="text-sm font-bold text-neutral-200">Host only (spectator)</p>
+            <p className="text-[11px] text-neutral-500">Create without taking a seat. You run the draft but don&rsquo;t play.</p>
+          </div>
+          <button
+            onClick={() => setHostPlays(!hostPlays)}
+            className={`relative h-6 w-11 rounded-full transition ${hostPlays ? "bg-neutral-700" : "bg-amber-500"}`}
+          >
+            <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${hostPlays ? "left-0.5" : "left-[22px]"}`} />
+          </button>
+        </div>
+      )}
+
       <PoolPicker
         category={category}
         setCategory={setCategory}
@@ -203,10 +220,15 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
 
 const POOL_GROUPS: { label: string; poolIds: string[] }[] = [
   { label: "Starter", poolIds: ["modern-day"] },
-  { label: "Category", poolIds: ["all-stars", "hall-of-fame", "champions", "nba-75", "international", "retired-jerseys", "no-rings", "dynasty", "big-men", "guards-only", "wings", "one-team", "journeymen"] },
-  { label: "Team Legends", poolIds: ["lakers-legends", "celtics-legends", "bulls-legends", "warriors-legends", "knicks-legends", "heat-legends", "sixers-legends", "rockets-legends", "suns-legends", "mavs-legends", "spurs-legends", "bucks-legends"] },
+  { label: "Accolades", poolIds: ["all-stars", "hall-of-fame", "team-usa", "nba-75", "international", "retired-jerseys"] },
+  { label: "Awards", poolIds: ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"] },
+  { label: "Champions & Rings", poolIds: ["champions", "no-rings", "dynasty", "three-peat", "finals-mvps", "six-plus-rings"] },
   { label: "By Era", poolIds: ["2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars", "1980s-stars", "1970s-stars", "1960s-stars", "pre-merger"] },
-  { label: "Jersey", poolIds: ["jersey-0-1", "jersey-23", "jersey-3", "jersey-33", "jersey-24"] },
+  { label: "Team Legends", poolIds: ["lakers-legends", "celtics-legends", "bulls-legends", "warriors-legends", "knicks-legends", "heat-legends", "sixers-legends", "rockets-legends", "suns-legends", "mavs-legends", "spurs-legends", "bucks-legends"] },
+  { label: "Positions", poolIds: ["big-men", "guards-only", "wings", "pg-only", "sg-only", "sf-only", "pf-only", "c-only", "versatile", "sharpshooters", "defenders", "sixth-men"] },
+  { label: "Career Paths", poolIds: ["one-team", "journeymen", "undrafted", "nomads", "second-act", "late-bloomers"] },
+  { label: "Jersey Numbers", poolIds: ["jersey-0-1", "jersey-23", "jersey-3", "jersey-33", "jersey-24", "jersey-34"] },
+  { label: "Analyst Lists", poolIds: ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25"] },
   { label: "Ultimate", poolIds: ["all-decades", "legends"] },
 ];
 

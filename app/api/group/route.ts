@@ -54,12 +54,13 @@ const MAX_RETRIES = 5;
 const RATING_FORMAT = "group";
 
 type Body =
-  | { op: "create"; category: string; size: number; visibility?: string; format?: string; pace?: string }
+  | { op: "create"; category: string; size: number; visibility?: string; format?: string; pace?: string; hostPlays?: boolean; customDeadlineHours?: number }
   | { op: "quick"; category?: string | null; size: number; format?: string; pace?: string }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
   | { op: "start"; id: string }
   | { op: "cancel"; id: string }
+  | { op: "kick"; id: string; userId: string }
   | { op: "list"; id: string; bids: unknown }
   | { op: "force"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
@@ -78,11 +79,13 @@ interface GroupRow {
   category: CategoryId;
   size: number;
   host_id: string;
+  host_plays: boolean;
   status: "waiting" | "active" | "done" | "cancelled";
   pace: "async" | "live";
   format: MatchFormat;
   list_deadline: string | null;
   round_deadline: string | null;
+  custom_deadline: string | null;
   state: GroupState | null;
   version: number;
   last_move_at: string;
@@ -292,21 +295,36 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const visibility = body.visibility === "public" ? "public" : "private";
       const format = formatOf(body);
       const pace = format === "live" ? "live" : "async";
+      const hostPlays = body.hostPlays !== false; // default true
+      const customDeadline = body.customDeadlineHours
+        ? new Date(Date.now() + body.customDeadlineHours * 3600_000).toISOString()
+        : null;
       for (let attempt = 0; attempt < 4; attempt++) {
         const { data, error } = await db
           .from("group_matches")
-          .insert({ code: makeJoinCode(), category: body.category, size, visibility, pace, format, host_id: userId, host_name: name })
+          .insert({
+            code: makeJoinCode(), category: body.category, size, visibility, pace, format,
+            host_id: userId, host_name: name, host_plays: hostPlays,
+            ...(customDeadline ? { custom_deadline: customDeadline } : {}),
+          })
           .select("id, code")
           .single();
         if (error?.code === "23505") continue;
         if (error || !data) throw new HttpError(500, error?.message ?? "Couldn't create the match.");
         const secret = await db.from("group_secrets").insert({ match_id: data.id, seed: randomUUID() });
-        const member = await db.from("group_members").insert({ match_id: data.id, user_id: userId, name });
-        if (secret.error || member.error) {
+        if (secret.error) {
           await db.from("group_matches").delete().eq("id", data.id);
-          throw new HttpError(500, (secret.error ?? member.error)!.message);
+          throw new HttpError(500, secret.error.message);
         }
-        return { id: data.id, code: data.code };
+        // Only add the host as a member if they're playing
+        if (hostPlays) {
+          const member = await db.from("group_members").insert({ match_id: data.id, user_id: userId, name });
+          if (member.error) {
+            await db.from("group_matches").delete().eq("id", data.id);
+            throw new HttpError(500, member.error.message);
+          }
+        }
+        return { id: data.id, code: data.code, hostPlays };
       }
       throw new HttpError(500, "Couldn't create the match. Try again.");
     }
@@ -355,6 +373,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const ins = await db.from("group_members").insert({ match_id: match.id, user_id: userId, name: await displayName(db, userId) });
       if (ins.error && ins.error.code !== "23505") throw new HttpError(500, ins.error.message);
       // Bump the version so everyone's lobby refreshes, and start once full.
+      // Host-only lobbies don't auto-start — the host manually starts.
       for (let i = 0; i < MAX_RETRIES; i++) {
         const fresh = await load(db, body.id);
         if (fresh.match.status !== "waiting") break;
@@ -364,7 +383,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
           throw new HttpError(400, "This match just filled up.");
         }
         const ok =
-          fresh.members.length === fresh.match.size
+          fresh.members.length === fresh.match.size && fresh.match.host_plays
             ? await start(db, fresh.match, fresh.members)
             : await write(db, fresh.match, {});
         if (ok) break;
@@ -381,8 +400,19 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     case "leave": {
       const { match } = await load(db, body.id);
       if (match.status !== "waiting") throw new HttpError(400, "You can only leave before the draft starts.");
-      if (match.host_id === userId) throw new HttpError(400, "You're the host. Cancel the match instead.");
+      if (match.host_id === userId && match.host_plays) throw new HttpError(400, "You're the host. Cancel the match instead.");
       await db.from("group_members").delete().eq("match_id", match.id).eq("user_id", userId);
+      await write(db, match, {});
+      return { ok: true };
+    }
+
+    case "kick": {
+      const { match, members } = await load(db, body.id);
+      if (match.host_id !== userId) throw new HttpError(403, "Only the host can kick members.");
+      if (match.status !== "waiting") throw new HttpError(400, "You can only kick before the draft starts.");
+      if (body.userId === userId) throw new HttpError(400, "You can't kick yourself.");
+      if (!members.some((m) => m.user_id === body.userId)) throw new HttpError(404, "That player isn't in this match.");
+      await db.from("group_members").delete().eq("match_id", match.id).eq("user_id", body.userId);
       await write(db, match, {});
       return { ok: true };
     }

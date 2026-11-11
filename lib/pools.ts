@@ -48,12 +48,52 @@ import wings from "@/data/pools/wings.json";
 import oneTeam from "@/data/pools/one-team.json";
 import journeymen from "@/data/pools/journeymen.json";
 
+// Champions & Rings
+import teamUsa from "@/data/pools/team-usa.json";
+import threePeat from "@/data/pools/three-peat.json";
+import finalsMvps from "@/data/pools/finals-mvps.json";
+import sixPlusRings from "@/data/pools/six-plus-rings.json";
+
+// Position pools
+import pgOnly from "@/data/pools/pg-only.json";
+import sgOnly from "@/data/pools/sg-only.json";
+import sfOnly from "@/data/pools/sf-only.json";
+import pfOnly from "@/data/pools/pf-only.json";
+import cOnly from "@/data/pools/c-only.json";
+import versatile from "@/data/pools/versatile.json";
+import sharpshooters from "@/data/pools/sharpshooters.json";
+import defenders from "@/data/pools/defenders.json";
+import sixthMen from "@/data/pools/sixth-men.json";
+
+// Career Paths
+import undrafted from "@/data/pools/undrafted.json";
+import nomads from "@/data/pools/nomads.json";
+import secondAct from "@/data/pools/second-act.json";
+import lateBlooms from "@/data/pools/late-bloomers.json";
+
 // Jersey number
 import jersey01 from "@/data/pools/jersey-0-1.json";
 import jersey23 from "@/data/pools/jersey-23.json";
 import jersey3 from "@/data/pools/jersey-3.json";
 import jersey33 from "@/data/pools/jersey-33.json";
 import jersey24 from "@/data/pools/jersey-24.json";
+import jersey34 from "@/data/pools/jersey-34.json";
+
+// Awards
+import mvps from "@/data/pools/mvps.json";
+import allNba from "@/data/pools/all-nba.json";
+import allDefense from "@/data/pools/all-defense.json";
+import roty from "@/data/pools/roty.json";
+import dpoy from "@/data/pools/dpoy.json";
+import scoringChamps from "@/data/pools/scoring-champs.json";
+
+// Analyst Lists
+import nickWright50 from "@/data/pools/nick-wright-50.json";
+import simmonsPyramid from "@/data/pools/simmons-pyramid.json";
+import espn100 from "@/data/pools/espn-100.json";
+import ringerTop40 from "@/data/pools/ringer-top-40.json";
+import backpicksGoat from "@/data/pools/backpicks-goat.json";
+import hoopshype25 from "@/data/pools/hoopshype-25.json";
 
 // Decade
 import preMerger from "@/data/pools/pre-merger.json";
@@ -88,22 +128,54 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "mavs-legends": mavsLegends as PoolEntry[],
   "spurs-legends": spursLegends as PoolEntry[],
   "bucks-legends": bucksLegends as PoolEntry[],
-  // Accolade
+  // Champions & Rings
   "no-rings": noRings as PoolEntry[],
   "dynasty": dynasty as PoolEntry[],
+  "team-usa": teamUsa as PoolEntry[],
+  "three-peat": threePeat as PoolEntry[],
+  "finals-mvps": finalsMvps as PoolEntry[],
+  "six-plus-rings": sixPlusRings as PoolEntry[],
   // Position
   "big-men": bigMen as PoolEntry[],
   "guards-only": guardsOnly as PoolEntry[],
   "wings": wings as PoolEntry[],
-  // Style
+  "pg-only": pgOnly as PoolEntry[],
+  "sg-only": sgOnly as PoolEntry[],
+  "sf-only": sfOnly as PoolEntry[],
+  "pf-only": pfOnly as PoolEntry[],
+  "c-only": cOnly as PoolEntry[],
+  "versatile": versatile as PoolEntry[],
+  "sharpshooters": sharpshooters as PoolEntry[],
+  "defenders": defenders as PoolEntry[],
+  "sixth-men": sixthMen as PoolEntry[],
+  // Career Paths
   "one-team": oneTeam as PoolEntry[],
   "journeymen": journeymen as PoolEntry[],
+  "undrafted": undrafted as PoolEntry[],
+  "nomads": nomads as PoolEntry[],
+  "second-act": secondAct as PoolEntry[],
+  "late-bloomers": lateBlooms as PoolEntry[],
   // Jersey number
   "jersey-0-1": jersey01 as PoolEntry[],
   "jersey-23": jersey23 as PoolEntry[],
   "jersey-3": jersey3 as PoolEntry[],
   "jersey-33": jersey33 as PoolEntry[],
   "jersey-24": jersey24 as PoolEntry[],
+  "jersey-34": jersey34 as PoolEntry[],
+  // Awards
+  "mvps": mvps as PoolEntry[],
+  "all-nba": allNba as PoolEntry[],
+  "all-defense": allDefense as PoolEntry[],
+  "roty": roty as PoolEntry[],
+  "dpoy": dpoy as PoolEntry[],
+  "scoring-champs": scoringChamps as PoolEntry[],
+  // Analyst Lists
+  "nick-wright-50": nickWright50 as PoolEntry[],
+  "simmons-pyramid": simmonsPyramid as PoolEntry[],
+  "espn-100": espn100 as PoolEntry[],
+  "ringer-top-40": ringerTop40 as PoolEntry[],
+  "backpicks-goat": backpicksGoat as PoolEntry[],
+  "hoopshype-25": hoopshype25 as PoolEntry[],
   // Decade
   "pre-merger": preMerger as PoolEntry[],
   "1960s-stars": stars1960s as PoolEntry[],

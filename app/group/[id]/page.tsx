@@ -137,7 +137,18 @@ function GroupPageInner({ params }: { params: { id: string } }) {
                   {m ? m.name : "Open seat"}
                   {m?.user_id === user.id && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}
                 </span>
-                {m?.user_id === match.host_id && <span className="text-[11px] text-neutral-500">host</span>}
+                <span className="flex items-center gap-2">
+                  {m?.user_id === match.host_id && <span className="text-[11px] text-neutral-500">host</span>}
+                  {isHost && m && m.user_id !== user.id && (
+                    <button
+                      onClick={() => void act({ op: "kick", id: match.id, userId: m.user_id })}
+                      disabled={busy}
+                      className="text-[10px] font-semibold text-red-400/70 hover:text-red-400 transition"
+                    >
+                      kick
+                    </button>
+                  )}
+                </span>
               </li>
             );
           })}
@@ -185,7 +196,11 @@ function GroupPageInner({ params }: { params: { id: string } }) {
             )
           )}
         </div>
-        <p className="text-center text-xs text-neutral-600">The draft starts automatically when every seat is filled.</p>
+        <p className="text-center text-xs text-neutral-600">
+          {match.host_plays
+            ? "The draft starts automatically when every seat is filled."
+            : "The host starts the draft manually. It won't auto-start."}
+        </p>
         {errorLine}
       </Shell>
     );

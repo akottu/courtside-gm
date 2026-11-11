@@ -25,10 +25,15 @@ function CheckIcon({ className }: { className?: string }) {
 /** Group conditions by type for display. */
 const DISPLAY_GROUPS: { label: string; filter: (c: PoolUnlockCondition) => boolean }[] = [
   { label: "Starter", filter: (c) => c.poolId === "modern-day" },
-  { label: "Category Pools", filter: (c) => ["all-stars", "hall-of-fame", "champions", "nba-75", "international", "retired-jerseys", "no-rings", "dynasty", "big-men", "guards-only", "wings", "one-team", "journeymen"].includes(c.poolId) },
-  { label: "Team Legends", filter: (c) => c.poolId.endsWith("-legends") && c.poolId !== "all-decades" },
+  { label: "Accolades", filter: (c) => ["all-stars", "hall-of-fame", "team-usa", "nba-75", "international", "retired-jerseys"].includes(c.poolId) },
+  { label: "Awards", filter: (c) => ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"].includes(c.poolId) },
+  { label: "Champions & Rings", filter: (c) => ["champions", "no-rings", "dynasty", "three-peat", "finals-mvps", "six-plus-rings"].includes(c.poolId) },
   { label: "By Era", filter: (c) => (c.poolId.endsWith("-stars") && c.poolId !== "all-stars") || c.poolId === "pre-merger" },
-  { label: "Jersey Pools", filter: (c) => c.poolId.startsWith("jersey-") },
+  { label: "Team Legends", filter: (c) => c.poolId.endsWith("-legends") && c.poolId !== "all-decades" },
+  { label: "Positions", filter: (c) => ["big-men", "guards-only", "wings", "pg-only", "sg-only", "sf-only", "pf-only", "c-only", "versatile", "sharpshooters", "defenders", "sixth-men"].includes(c.poolId) },
+  { label: "Career Paths", filter: (c) => ["one-team", "journeymen", "undrafted", "nomads", "second-act", "late-bloomers"].includes(c.poolId) },
+  { label: "Jersey Numbers", filter: (c) => c.poolId.startsWith("jersey-") },
+  { label: "Analyst Lists", filter: (c) => ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25"].includes(c.poolId) },
   { label: "Ultimate", filter: (c) => c.poolId === "all-decades" || c.poolId === "legends" },
 ];
 

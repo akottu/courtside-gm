@@ -22,6 +22,10 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
     pools: ["all-stars", "hall-of-fame", "team-usa", "nba-75", "international", "retired-jerseys"],
   },
   {
+    label: "Awards",
+    pools: ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"],
+  },
+  {
     label: "Champions & Rings",
     pools: ["champions", "no-rings", "dynasty", "three-peat", "finals-mvps", "six-plus-rings"],
   },
@@ -53,6 +57,10 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
   {
     label: "Jersey Numbers",
     pools: ["jersey-0-1", "jersey-23", "jersey-3", "jersey-33", "jersey-24", "jersey-34"],
+  },
+  {
+    label: "Analyst Lists",
+    pools: ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25"],
   },
   {
     label: "Ultimate",
