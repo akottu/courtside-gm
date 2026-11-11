@@ -16,19 +16,11 @@ interface BidInputProps {
 const BID_SECONDS = 10;
 
 export default function BidInput({ budget, disabled = false, disabledReason, onSubmit, onPass, timed = true }: BidInputProps) {
-  const [amount, setAmount] = useState(0);
+  const [digits, setDigits] = useState("");
   const max = Math.max(0, budget);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const amount = digits === "" ? 0 : Math.min(max, Number(digits));
 
-  // This component remounts (via a `key` on the player) each time a new
-  // player hits the block, so focusing on mount re-focuses every round.
-  useEffect(() => {
-    inputRef.current?.focus();
-    inputRef.current?.select();
-  }, []);
-
-  // Latest amount/callbacks in refs so the keydown listener (attached once)
-  // always acts on current values without needing to re-attach every keystroke.
+  // Latest values in refs for keyboard listener
   const amountRef = useRef(amount);
   amountRef.current = amount;
   const onSubmitRef = useRef(onSubmit);
@@ -47,10 +39,17 @@ export default function BidInput({ budget, disabled = false, disabledReason, onS
       } else if (key === "b" || key === "enter") {
         e.preventDefault();
         onSubmitRef.current(amountRef.current);
+      } else if (key >= "0" && key <= "9") {
+        e.preventDefault();
+        tapDigit(key);
+      } else if (key === "backspace") {
+        e.preventDefault();
+        tapBackspace();
       }
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [disabled]);
 
   if (disabled) {
@@ -61,85 +60,105 @@ export default function BidInput({ budget, disabled = false, disabledReason, onS
     );
   }
 
-  const clamp = (v: number) => Math.min(max, Math.max(0, Math.round(v)));
-
-  function handleTextInput(raw: string) {
-    const digitsOnly = raw.replace(/[^0-9]/g, "").replace(/^0+(?=\d)/, "");
-    setAmount(digitsOnly === "" ? 0 : clamp(Number(digitsOnly)));
+  function tapDigit(d: string) {
+    setDigits((prev) => {
+      const next = prev + d;
+      const num = Number(next);
+      if (num > max) return prev; // don't let them exceed budget
+      return String(num); // strips leading zeros
+    });
   }
 
+  function tapBackspace() {
+    setDigits((prev) => prev.slice(0, -1));
+  }
+
+  const numpadBtn =
+    "flex items-center justify-center rounded-xl text-xl font-bold transition active:scale-95 select-none";
+
   return (
-    <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-6">
+    <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5">
       {timed && (
-        <div className="mb-4 flex justify-center">
+        <div className="mb-3 flex justify-center">
           <CountdownTimer seconds={BID_SECONDS} label="Time to bid" onExpire={() => onSubmitRef.current(amountRef.current)} />
         </div>
       )}
 
-      <div className="mb-4 flex items-baseline justify-between">
+      {/* Display */}
+      <div className="mb-3 flex items-baseline justify-between">
         <span className="text-sm text-neutral-400">Your bid</span>
-        <span className="font-mono text-3xl font-bold text-amber-400">${amount}</span>
+        <div className="flex items-baseline gap-0.5">
+          <span className="font-mono text-3xl font-bold text-amber-400">${amount}</span>
+          <span className="h-6 w-0.5 animate-pulse bg-amber-400/60" />
+        </div>
       </div>
 
+      {/* Slider */}
       <input
         type="range"
         min={0}
         max={max}
         value={amount}
-        onChange={(e) => setAmount(clamp(Number(e.target.value)))}
-        className="w-full accent-amber-500"
+        onChange={(e) => {
+          const v = Math.min(max, Math.max(0, Math.round(Number(e.target.value))));
+          setDigits(v === 0 ? "" : String(v));
+        }}
+        className="mb-3 w-full accent-amber-500"
       />
 
-      <div className="mt-3 flex items-center justify-between gap-2">
+      {/* In-game number pad */}
+      <div className="grid grid-cols-3 gap-1.5">
+        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+          <button
+            key={n}
+            type="button"
+            onClick={() => tapDigit(String(n))}
+            className={`${numpadBtn} h-12 bg-neutral-800 text-white hover:bg-neutral-700`}
+          >
+            {n}
+          </button>
+        ))}
         <button
           type="button"
-          onClick={() => setAmount((a) => clamp(a - 1))}
-          className="h-10 w-10 rounded-lg border border-neutral-700 text-lg font-bold text-neutral-300 hover:bg-neutral-800"
-          aria-label="Decrease bid"
+          onClick={tapBackspace}
+          className={`${numpadBtn} h-12 bg-neutral-800 text-neutral-400 hover:bg-neutral-700`}
+          aria-label="Backspace"
         >
-          −
+          ⌫
         </button>
-        <input
-          ref={inputRef}
-          type="text"
-          inputMode="numeric"
-          pattern="[0-9]*"
-          value={String(amount)}
-          onChange={(e) => handleTextInput(e.target.value)}
-          // Guards against an OS key-repeat from the *previous* screen's
-          // keyboard shortcut (e.g. holding "3" to place a slot) landing on
-          // this freshly-focused input a moment after it mounts.
-          onKeyDown={(e) => {
-            if (e.repeat) e.preventDefault();
-          }}
-          className="w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-center font-mono text-lg text-white"
-        />
         <button
           type="button"
-          onClick={() => setAmount((a) => clamp(a + 1))}
-          className="h-10 w-10 rounded-lg border border-neutral-700 text-lg font-bold text-neutral-300 hover:bg-neutral-800"
-          aria-label="Increase bid"
+          onClick={() => tapDigit("0")}
+          className={`${numpadBtn} h-12 bg-neutral-800 text-white hover:bg-neutral-700`}
         >
-          +
+          0
+        </button>
+        <button
+          type="button"
+          onClick={() => setDigits(String(max))}
+          className={`${numpadBtn} h-12 bg-neutral-800 text-xs font-semibold text-amber-400 hover:bg-neutral-700`}
+        >
+          MAX
         </button>
       </div>
 
-      <p className="mt-2 text-center text-xs text-neutral-500">Max ${max} &middot; $0 = free if uncontested</p>
+      <p className="mt-2 text-center text-xs text-neutral-500">Max ${max} · $0 = free if uncontested</p>
 
-      <div className="mt-4 flex gap-2">
+      {/* Action buttons */}
+      <div className="mt-3 flex gap-2">
         <button
           type="button"
           onClick={onPass}
           className="w-1/3 rounded-xl border border-neutral-700 bg-neutral-800 py-3 font-bold text-neutral-300 transition hover:bg-neutral-700 active:scale-[0.98]"
         >
-          Pass <span className="text-neutral-500">(P)</span>
+          Pass
         </button>
         <button
           type="button"
           onClick={() => onSubmit(amount)}
           className="w-2/3 rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
         >
-          Bid <span className="text-black/50">(B)</span>
+          Bid ${amount}
         </button>
       </div>
     </div>
