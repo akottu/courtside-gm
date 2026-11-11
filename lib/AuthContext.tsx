@@ -173,7 +173,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Derive username from display name
       let username = clean.toLowerCase().replace(/[^a-z0-9]/g, "");
       if (username.length < 3) username = username + "gm";
-      // Try to update with derived username; fall back without on conflict
+      // Try to update with derived username
       const { data, error: updateError } = await supabase
         .from("profiles")
         .update({ display_name: clean, username })
@@ -181,27 +181,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .select()
         .maybeSingle();
       if (updateError?.code === "23505") {
-        // Username conflict — try with a numeric suffix
-        for (let i = 2; i <= 99; i++) {
-          const candidate = username + i;
-          const { data: retry, error: retryErr } = await supabase
-            .from("profiles")
-            .update({ display_name: clean, username: candidate })
-            .eq("id", user.id)
-            .select()
-            .maybeSingle();
-          if (!retryErr && retry) { setProfile(retry as Profile); return null; }
-          if (retryErr?.code !== "23505") return retryErr?.message ?? "Something went wrong";
-        }
-        // Give up on username, just update the name
-        const { data: nameOnly } = await supabase
-          .from("profiles")
-          .update({ display_name: clean })
-          .eq("id", user.id)
-          .select()
-          .maybeSingle();
-        if (nameOnly) setProfile(nameOnly as Profile);
-        return null;
+        // Username taken — tell the user
+        return `The name "${clean}" is taken (username "${username}" already exists). Try a different name.`;
       }
       if (updateError) return updateError.message;
       if (data) setProfile(data as Profile);
