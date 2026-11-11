@@ -14,6 +14,7 @@ import NotificationPrefs from "@/components/NotificationPrefs";
 import PoolUnlockProgress from "@/components/PoolUnlockProgress";
 import SavedGameCard from "@/components/SavedGameCard";
 import SiteHeader from "@/components/SiteHeader";
+import UsernameEditor from "@/components/UsernameEditor";
 import GmName from "@/components/play/GmName";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -150,6 +151,7 @@ export default function ProfilePage() {
             </div>
             <div className="-mt-4 flex flex-col items-start gap-2 text-left [&>div]:text-left">
               <GmName prompt="Your GM name is" />
+              <UsernameEditor />
               <AvatarPicker />
             </div>
 
