@@ -422,16 +422,17 @@ function drawNextPlayer(state: DraftState): DraftState {
   //   A replacement is drawn from the reserve pool if one exists.
   if (state.reveal?.winner === null && state.currentPlayer) {
     const bothPassed = state.reveal?.userPassed && state.reveal?.cpuPassed;
-    if (bothPassed) {
-      // Drop the player entirely — pull a replacement from reserve if available
-      if (state.reservePool && state.reservePool.length > 0) {
-        const [replacement, ...restReserve] = state.reservePool;
-        queue = [...queue, replacement];
-        state = { ...state, reservePool: restReserve };
-      }
-      // If no reserve, the pool just shrinks — both sides get fewer options
+    if (bothPassed && state.reservePool && state.reservePool.length > 0) {
+      // Drop the player entirely — pull a replacement from reserve.
+      // Only in regular drafts that have a reserve pool. Weekly challenges
+      // and seeded drafts have no reserve (fixed 10-player pool for fairness),
+      // so they fall through to the re-queue path below.
+      const [replacement, ...restReserve] = state.reservePool;
+      queue = [...queue, replacement];
+      state = { ...state, reservePool: restReserve };
     } else {
-      // Tied bids → back of the queue for a second chance (coin flip if it ties again)
+      // Tied bids, or no reserve available → back of the queue.
+      // Second tie on the same player forces a coin flip (handled in resolveBid).
       queue = [...queue, state.currentPlayer];
     }
   }
