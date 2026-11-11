@@ -14,7 +14,7 @@ import { usePoolUnlockSync } from "@/lib/usePoolUnlockSync";
 import { dailyTheme } from "@/lib/dailyThemes";
 import type { CpuDifficulty } from "@/lib/cpu";
 
-type PoolFilter = "all" | "stars";
+type PoolFilter = "scrubs" | "all" | "stars";
 
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";
 
@@ -178,7 +178,7 @@ export default function CpuPage() {
   const { user } = useAuth();
   const { wins } = useWins();
   const { coins, purchasedPools, unlockedPools, refresh: refreshCoins } = useCoins();
-  const starsParam = poolFilter === "stars" ? "&stars=1" : "";
+  const starsParam = poolFilter === "stars" ? "&stars=1" : poolFilter === "scrubs" ? "&scrubs=1" : "";
   const diffParam = cpuDiff !== "medium" ? `&diff=${cpuDiff}` : "";
 
   // Load saved difficulty on mount
@@ -249,7 +249,7 @@ export default function CpuPage() {
         {/* Pool filter + CPU difficulty */}
         <div className="flex w-full flex-col items-center gap-2">
           <div className="flex items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
-            {([["all", "All Players"], ["stars", "Stars Only"]] as [PoolFilter, string][]).map(([val, label]) => (
+            {([["scrubs", "Scrubs Only"], ["all", "All Players"], ["stars", "Stars Only"]] as [PoolFilter, string][]).map(([val, label]) => (
               <button
                 key={val}
                 onClick={() => setPoolFilter(val)}

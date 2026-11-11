@@ -45,6 +45,7 @@ function DraftPageInner() {
   const dailyParam = searchParams.get("daily");
   const beatMyLineupParam = searchParams.get("beatMyLineup");
   const starsOnly = searchParams.get("stars") === "1";
+  const scrubsOnly = searchParams.get("scrubs") === "1";
   // A challenge link must be for the week that's open right now, and needs a
   // signed-in player so the run can go on the standings.
   const challenge = challengeParam ? currentChallenge() : null;
@@ -119,8 +120,8 @@ function DraftPageInner() {
     const diffParam = searchParams.get("diff");
     const difficulty = (diffParam === "easy" || diffParam === "hard") ? diffParam : "medium";
     initializedRef.current = true;
-    startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly, difficulty);
-  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, wins, winsLoading, purchasedPools, unlockedPools, coinsLoading, searchParams]);
+    startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly, difficulty, scrubsOnly);
+  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, scrubsOnly, wins, winsLoading, purchasedPools, unlockedPools, coinsLoading, searchParams]);
 
   useEffect(() => {
     if (draft?.phase === "revealing" && draft.reveal) {

@@ -21,7 +21,7 @@ interface GameContextValue {
   beatMyLineupId: string | null;
   /** The pool of players used in this draft (for challenge link creation). */
   draftPool: Player[] | null;
-  startDraft: (category: CategoryId | string, challengeWeek?: string | null, starsOnly?: boolean, difficulty?: "easy" | "medium" | "hard") => void;
+  startDraft: (category: CategoryId | string, challengeWeek?: string | null, starsOnly?: boolean, difficulty?: "easy" | "medium" | "hard", scrubsOnly?: boolean) => void;
   startDailyDraft: (dateLabel: string, themeId: string, pool: Player[]) => void;
   startChallengeDraft: (challengeId: string, category: string, pool: Player[]) => void;
   submitUserBid: (amount: number) => void;
@@ -52,14 +52,16 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [beatMyLineupId, setBeatMyLineupId] = useState<string | null>(null);
   const [draftPool, setDraftPool] = useState<Player[] | null>(null);
 
-  const startDraft = useCallback((cat: CategoryId | string, week: string | null = null, starsOnly = false, difficulty: "easy" | "medium" | "hard" = "medium") => {
+  const startDraft = useCallback((cat: CategoryId | string, week: string | null = null, starsOnly = false, difficulty: "easy" | "medium" | "hard" = "medium", scrubsOnly = false) => {
     setSeed(week ? challengeSeed(week) : null);
     setChallengeWeek(week);
     setDailyDate(null);
     setBeatMyLineupId(null);
     setCategory(cat);
     setSeries(null);
-    const pool = starsOnly ? getPool(cat).filter((p) => p.rating >= 80) : getPool(cat);
+    let pool = getPool(cat);
+    if (starsOnly) pool = pool.filter((p) => p.rating >= 80);
+    else if (scrubsOnly) pool = pool.filter((p) => p.rating < 80);
     const d = createDraft(cat, pool);
     d.difficulty = difficulty;
     setDraftPool(d.pool);
