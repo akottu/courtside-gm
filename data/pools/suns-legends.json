@@ -1578,5 +1578,101 @@
     "country": "USA",
     "rings": 1,
     "draftYear": null
+  },
+  {
+    "entryId": "jalen-green-suns-suns-legends",
+    "playerId": 619,
+    "name": "Jalen Green",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Rockets",
+      "Suns"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Explosive Scorer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "miles-bridges-suns-suns-legends",
+    "playerId": 620,
+    "name": "Miles Bridges",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Hornets",
+      "Suns"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Athletic Forward"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "dillon-brooks-suns-suns-legends",
+    "playerId": 621,
+    "name": "Dillon Brooks",
+    "number": 24,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Grizzlies",
+      "Rockets",
+      "Suns"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Defensive Specialist"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "leandro-barbosa-suns-suns-legends",
+    "playerId": 622,
+    "name": "Leandro Barbosa",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Raptors",
+      "Pacers",
+      "Celtics",
+      "Warriors"
+    ],
+    "rating": 77,
+    "accolades": [
+      "6MOY",
+      "Champion"
+    ],
+    "country": "Brazil",
+    "rings": 1,
+    "draftYear": null
   }
 ]

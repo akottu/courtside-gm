@@ -1540,5 +1540,171 @@
     "country": "USA",
     "rings": 1,
     "draftYear": null
+  },
+  {
+    "entryId": "paul-george-celtics-celtics-legends",
+    "playerId": 603,
+    "name": "Paul George",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Pacers",
+      "Thunder",
+      "Clippers",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-NBA",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "payton-pritchard-celtics-celtics-legends",
+    "playerId": 604,
+    "name": "Payton Pritchard",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "6MOY",
+      "3PT Specialist"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "mitchell-robinson-celtics-celtics-legends",
+    "playerId": 605,
+    "name": "Mitchell Robinson",
+    "number": 23,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Lob Target"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "sam-hauser-celtics-celtics-legends",
+    "playerId": 606,
+    "name": "Sam Hauser",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Champion",
+      "Sharpshooter"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "cedric-maxwell-celtics-celtics-legends",
+    "playerId": 607,
+    "name": "Cedric Maxwell",
+    "number": 31,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Clippers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "HOF"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "danny-ainge-celtics-celtics-legends",
+    "playerId": 608,
+    "name": "Danny Ainge",
+    "number": 44,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Trail Blazers",
+      "Suns"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "reggie-lewis-celtics-celtics-legends",
+    "playerId": 609,
+    "name": "Reggie Lewis",
+    "number": 35,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Star",
+      "Gone Too Soon"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
   }
 ]

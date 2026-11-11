@@ -1419,5 +1419,122 @@
     "country": "USA",
     "rings": 1,
     "draftYear": null
+  },
+  {
+    "entryId": "nic-claxton-bulls-bulls-legends",
+    "playerId": 625,
+    "name": "Nic Claxton",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Nets",
+      "Bulls"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "norman-powell-bulls-bulls-legends",
+    "playerId": 626,
+    "name": "Norman Powell",
+    "number": 24,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Raptors",
+      "Trail Blazers",
+      "Clippers",
+      "Heat",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Microwave Scorer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "matas-buzelis-bulls-bulls-legends",
+    "playerId": 627,
+    "name": "Matas Buzelis",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "steve-kerr-bulls-bulls-legends",
+    "playerId": 628,
+    "name": "Steve Kerr",
+    "number": 25,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Cavaliers",
+      "Magic",
+      "Bulls",
+      "Spurs",
+      "Trail Blazers"
+    ],
+    "rating": 75,
+    "accolades": [
+      "5x Champion",
+      "Clutch Shooter"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null
+  },
+  {
+    "entryId": "kirk-hinrich-bulls-bulls-legends",
+    "playerId": 629,
+    "name": "Kirk Hinrich",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards",
+      "Hawks"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Steady Guard"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
   }
 ]

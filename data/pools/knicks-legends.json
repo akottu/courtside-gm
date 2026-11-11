@@ -1536,5 +1536,57 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null
+  },
+  {
+    "entryId": "josh-hart-knicks-knicks-legends",
+    "playerId": 623,
+    "name": "Josh Hart",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Knicks",
+    "teams": [
+      "Lakers",
+      "Pelicans",
+      "Trail Blazers",
+      "Knicks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Hustle Player"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "andre-drummond-knicks-knicks-legends",
+    "playerId": 624,
+    "name": "Andre Drummond",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Knicks",
+    "teams": [
+      "Pistons",
+      "Cavaliers",
+      "Lakers",
+      "76ers",
+      "Nets",
+      "Bulls",
+      "Knicks"
+    ],
+    "rating": 74,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
   }
 ]

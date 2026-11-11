@@ -1420,5 +1420,152 @@
     "country": "Canada",
     "rings": 0,
     "draftYear": null
+  },
+  {
+    "entryId": "kevin-durant-rockets-rockets-legends",
+    "playerId": 613,
+    "name": "Kevin Durant",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "SuperSonics/Thunder",
+      "Warriors",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x Champion",
+      "MVP",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "tari-eason-rockets-rockets-legends",
+    "playerId": 614,
+    "name": "Tari Eason",
+    "number": 17,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 77,
+    "accolades": [
+      "High-Energy Forward"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "reed-sheppard-rockets-rockets-legends",
+    "playerId": 615,
+    "name": "Reed Sheppard",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Sharpshooter"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kenny-smith-rockets-rockets-legends",
+    "playerId": 616,
+    "name": "Kenny Smith",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Rockets",
+    "teams": [
+      "Kings",
+      "Hawks",
+      "Rockets",
+      "Pistons",
+      "Magic",
+      "Nuggets"
+    ],
+    "rating": 77,
+    "accolades": [
+      "2x Champion",
+      "The Jet"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "vernon-maxwell-rockets-rockets-legends",
+    "playerId": 617,
+    "name": "Vernon Maxwell",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Rockets",
+    "teams": [
+      "Spurs",
+      "Rockets",
+      "76ers",
+      "Magic"
+    ],
+    "rating": 77,
+    "accolades": [
+      "2x Champion",
+      "Mad Max"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "cuttino-mobley-rockets-rockets-legends",
+    "playerId": 618,
+    "name": "Cuttino Mobley",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Magic",
+      "Kings",
+      "Clippers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Scoring Guard"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
   }
 ]
