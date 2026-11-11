@@ -17,7 +17,7 @@ interface PlayerCardProps {
   slotIndex?: number;
   /** Chemistry bonus this player receives (e.g. 1.0, 1.5). */
   chemistryBonus?: number;
-  size?: "lg" | "md";
+  size?: "lg" | "md" | "row";
   className?: string;
 }
 
@@ -34,12 +34,88 @@ export default function PlayerCard({
   size = "lg",
   className = "",
 }: PlayerCardProps) {
-  const isLg = size === "lg";
   const tier = getTier(player.rating);
   const hasSlot = showRating && slotIndex !== undefined;
   const penalty = hasSlot ? penaltyForSlot(player.positions, slotIndex as number) : 0;
   const effectiveRating = Math.max(0, player.rating - penalty);
   const assignedPosition = hasSlot ? ROSTER_POSITIONS[slotIndex as number] : null;
+
+  // ── Compact horizontal row (for results page) ──────────────────────
+  if (size === "row") {
+    const borderStyle = showRating
+      ? { borderColor: tier.color, boxShadow: `0 0 12px -4px ${tier.color}60` }
+      : undefined;
+
+    return (
+      <div
+        className={`flex items-center gap-2.5 rounded-xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 px-2.5 py-2 ${
+          showRating ? "" : "border-neutral-800"
+        } ${className}`}
+        style={borderStyle}
+      >
+        {/* Position badge */}
+        {assignedPosition && (
+          <span className="w-7 shrink-0 text-center text-[11px] font-bold text-neutral-400">
+            {assignedPosition}
+          </span>
+        )}
+
+        {/* Jersey */}
+        <PlayerSilhouette
+          teams={player.teams}
+          number={player.number}
+          name={player.name}
+          className="h-9 w-9"
+        />
+
+        {/* Name + info */}
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-bold leading-tight text-white">{player.name}</p>
+          <p className="truncate text-[10px] leading-tight text-neutral-500">
+            {player.positions.join("/")} &middot; {player.era}
+          </p>
+        </div>
+
+        {/* Rating + chem */}
+        {showRating && (
+          <div className="flex shrink-0 items-center gap-1">
+            {chemistryBonus ? (
+              <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-400">
+                +{chemistryBonus}
+              </span>
+            ) : null}
+            <span
+              className={`min-w-[2rem] rounded-lg px-2 py-1 text-center text-sm font-extrabold ${
+                penalty > 0 ? "bg-red-500/15 text-red-400" : "text-white"
+              }`}
+              style={penalty > 0 ? undefined : { backgroundColor: `${tier.color}20`, color: tier.color }}
+            >
+              {penalty > 0 ? effectiveRating : player.rating}
+            </span>
+          </div>
+        )}
+
+        {/* Bids */}
+        {(yourBid !== undefined || opponentBid !== undefined) && (
+          <div className="flex shrink-0 items-center gap-1.5">
+            {yourBid !== undefined && (
+              <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-400">
+                {autoAssigned ? "–" : youPassed ? "Pass" : `$${yourBid}`}
+              </span>
+            )}
+            {opponentBid !== undefined && (
+              <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-400">
+                {autoAssigned ? "–" : opponentPassed ? "Pass" : `$${opponentBid}`}
+              </span>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ── Original card layout (lg / md) ─────────────────────────────────
+  const isLg = size === "lg";
 
   const borderStyle = showRating
     ? { borderColor: tier.color, boxShadow: `0 0 20px -4px ${tier.color}80` }
