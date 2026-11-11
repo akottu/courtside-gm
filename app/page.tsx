@@ -1,5 +1,4 @@
 import ActivityFeed from "@/components/ActivityFeed";
-import BestTeamToday from "@/components/BestTeamToday";
 import DailyThemeCard from "@/components/DailyThemeCard";
 import WeeklyTournament from "@/components/DailyTournament";
 import OpenGamesAlert from "@/components/OpenGamesAlert";
@@ -32,8 +31,6 @@ export default function LandingPage() {
         <OpenGamesAlert />
 
         <StreakAndMissions />
-
-        <BestTeamToday />
 
         <ActivityFeed />
 
