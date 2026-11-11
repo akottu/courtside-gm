@@ -28,6 +28,7 @@ interface ProfileData {
   id: string;
   display_name: string;
   avatar_url: string | null;
+  username: string | null;
   gm_title: string | null;
   gm_title_reason: string | null;
 }
@@ -57,7 +58,7 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
       // Fetch profile
       const { data: profileData, error: profileError } = await supabase!
         .from("profiles")
-        .select("id, display_name, avatar_url, gm_title, gm_title_reason")
+        .select("id, display_name, avatar_url, username, gm_title, gm_title_reason")
         .eq("id", params.id)
         .maybeSingle();
 
@@ -67,7 +68,13 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
         return;
       }
 
-      setProfile(profileData as ProfileData);
+      // If this user has a username, redirect to the clean /u/ URL
+      const pd = profileData as ProfileData;
+      if (pd.username && window.location.pathname.startsWith("/profile/")) {
+        window.history.replaceState(null, "", `/u/${pd.username}`);
+      }
+
+      setProfile(pd);
 
       // Fetch their games
       const result = await fetchUserGames(supabase!, params.id);
