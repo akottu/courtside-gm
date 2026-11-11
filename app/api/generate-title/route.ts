@@ -8,8 +8,11 @@ export const runtime = "nodejs";
 // The Creator's account — never regenerate their title.
 const CREATOR_ID = "2cf5de8c-443a-4074-9270-f2be934cd6a4";
 
-// Only regenerate every N games, or on the very first game.
-const REGEN_EVERY = 5;
+// Minimum minutes between nickname regenerations.
+// After a game ends, we only regen if 30+ min have passed since the last regen.
+// This means the nickname updates once per "session" — after their last game,
+// not during a flurry of games.
+const COOLDOWN_MINUTES = 30;
 
 const SYSTEM = [
   "You generate unique GM nicknames for players of a basketball drafting game called Courtside GM.",
@@ -117,19 +120,26 @@ export async function POST(request: Request) {
     return NextResponse.json({ title: null });
   }
 
-  // Only regenerate on game 1, then every 5th game (5, 10, 15, 20...)
+  // Get current profile
   const { data: profile } = await supabase
     .from("profiles")
-    .select("gm_title")
+    .select("gm_title, gm_title_updated_at")
     .eq("id", userId)
     .single();
 
   const currentTitle = (profile?.gm_title as string) ?? null;
+  const lastUpdated = profile?.gm_title_updated_at
+    ? new Date(profile.gm_title_updated_at as string)
+    : null;
 
-  // Always generate if the user has no title yet; otherwise only on game 1 and every 5th game
-  const shouldRegen = !currentTitle || games === 1 || (games % REGEN_EVERY === 0);
-  if (currentTitle && !shouldRegen) {
-    return NextResponse.json({ title: currentTitle });
+  // Decide whether to regenerate:
+  // - Always if no title yet (first game)
+  // - Otherwise, only if 30+ minutes have passed since last regen
+  if (currentTitle && lastUpdated) {
+    const minutesSince = (Date.now() - lastUpdated.getTime()) / 60_000;
+    if (minutesSince < COOLDOWN_MINUTES) {
+      return NextResponse.json({ title: currentTitle });
+    }
   }
 
   // Get all taken titles (excluding this user's current one)
@@ -167,7 +177,10 @@ export async function POST(request: Request) {
     const { parsedTitle, parsedReason } = parseGmTitle(title);
 
     if (parsedTitle && !takenTitles.includes(parsedTitle)) {
-      const update: Record<string, unknown> = { gm_title: parsedTitle };
+      const update: Record<string, unknown> = {
+        gm_title: parsedTitle,
+        gm_title_updated_at: new Date().toISOString(),
+      };
       if (parsedReason) update.gm_title_reason = parsedReason;
       await supabase.from("profiles").update(update).eq("id", userId);
       return NextResponse.json({ title: parsedTitle, reason: parsedReason });
@@ -175,5 +188,13 @@ export async function POST(request: Request) {
   }
 
   // If generation failed or produced a duplicate, keep the current title
+  // but still update the timestamp so we don't retry immediately
+  if (currentTitle) {
+    await supabase
+      .from("profiles")
+      .update({ gm_title_updated_at: new Date().toISOString() })
+      .eq("id", userId);
+  }
+
   return NextResponse.json({ title: currentTitle });
 }
