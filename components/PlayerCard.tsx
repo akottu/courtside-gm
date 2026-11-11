@@ -97,9 +97,66 @@ export default function PlayerCard({
     );
   }
 
-  // ── Original card layout (lg / md) ─────────────────────────────────
-  const isLg = size === "lg";
+  // ── Compact horizontal card (md) — jersey left, info middle, rating right ──
+  if (size === "md") {
+    const borderStyle = showRating
+      ? { borderColor: tier.color, boxShadow: `0 0 16px -4px ${tier.color}60` }
+      : undefined;
 
+    return (
+      <div
+        className={`flex items-center gap-3 rounded-2xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 p-3 ${
+          showRating ? "" : "border-neutral-800"
+        } ${className}`}
+        style={borderStyle}
+      >
+        {/* Jersey — full height left column */}
+        <PlayerSilhouette
+          teams={player.teams}
+          number={player.number}
+          name={player.name}
+          className="h-16 w-16 shrink-0"
+        />
+
+        {/* Name + position/era + accolades */}
+        <div className="min-w-0 flex-1">
+          <h3 className="text-base font-bold leading-tight text-white">{player.name}</h3>
+          <p className="text-xs leading-snug text-neutral-400">
+            {player.positions.join("/")} &middot; {player.era}
+          </p>
+          {player.accolades.length > 0 && (
+            <div className="mt-1 flex flex-wrap gap-1">
+              {player.accolades.map((a) => (
+                <span
+                  key={a}
+                  className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-300"
+                >
+                  {a}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Rating */}
+        {showRating && (
+          <div className="flex shrink-0 flex-col items-center">
+            <span
+              className="text-2xl font-extrabold"
+              style={{ color: tier.color }}
+            >
+              {player.rating}
+            </span>
+            <span className="text-[9px] font-bold uppercase tracking-wider" style={{ color: tier.color }}>
+              {tier.name}
+            </span>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ── Full card layout (lg) ─────────────────────────────────────────
   const borderStyle = showRating
     ? { borderColor: tier.color, boxShadow: `0 0 20px -4px ${tier.color}80` }
     : undefined;
@@ -108,13 +165,11 @@ export default function PlayerCard({
   const hasTop = Boolean(assignedPosition) || showRating;
   const hasBids = yourBid !== undefined || opponentBid !== undefined;
 
-  // Badges and bids sit in their own rows (not pinned to the corners), so on a
-  // narrow phone card they never overlap the jersey, name or era.
   return (
     <div
       className={`relative flex flex-col gap-2 rounded-2xl border-2 bg-gradient-to-b from-neutral-900 to-neutral-950 ${
         showRating ? "" : "border-neutral-800"
-      } ${isLg ? "p-6" : "p-3"} ${className}`}
+      } p-6 ${className}`}
       style={borderStyle}
     >
       {hasTop && (
@@ -146,30 +201,28 @@ export default function PlayerCard({
           teams={player.teams}
           number={player.number}
           name={player.name}
-          className={isLg ? "h-24 w-24" : "h-12 w-12"}
+          className="h-24 w-24"
         />
 
         <div className="min-w-0 max-w-full">
-          <h3 className={`font-bold text-white ${isLg ? "text-xl" : "text-sm leading-tight"}`}>{player.name}</h3>
-          <p className={`text-neutral-400 ${isLg ? "text-sm" : "text-[11px] leading-snug"}`}>
+          <h3 className="text-xl font-bold text-white">{player.name}</h3>
+          <p className="text-sm text-neutral-400">
             {player.positions.join("/")} &middot; {player.era}
           </p>
         </div>
 
-        {isLg && (
-          <div className="flex flex-wrap justify-center gap-1.5">
-            {player.accolades.map((a) => (
-              <span
-                key={a}
-                className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300"
-              >
-                {a}
-              </span>
-            ))}
-          </div>
-        )}
+        <div className="flex flex-wrap justify-center gap-1.5">
+          {player.accolades.map((a) => (
+            <span
+              key={a}
+              className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300"
+            >
+              {a}
+            </span>
+          ))}
+        </div>
 
-        {isLg && showRating && (
+        {showRating && (
           <p className="text-[11px] uppercase tracking-wide" style={{ color: tier.color }}>
             {tier.name} Tier
           </p>
