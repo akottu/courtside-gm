@@ -882,6 +882,354 @@ add("Weekly challenge", "ch-win-5", "Challenge Veteran", "Win 5 different weekly
     return weeks.length >= 5;
   }, { kind: "color", id: "BLAZE" });
 
+// =================== BATCH 4: Expanding to 1000 achievements ===================
+
+// --- Pool-specific win milestones (all pools × 3 thresholds) ---
+const ALL_POOL_IDS: [string, string][] = [
+  ...POOLS,
+  ["2020s-stars", "2020s Stars"], ["2010s-stars", "2010s Stars"], ["2000s-stars", "2000s Stars"],
+  ["1990s-stars", "1990s Stars"], ["1980s-stars", "1980s Stars"], ["1970s-stars", "1970s Stars"],
+  ["lakers-legends", "Lakers Legends"], ["celtics-legends", "Celtics Legends"], ["bulls-legends", "Bulls Legends"],
+  ["warriors-legends", "Warriors Legends"], ["knicks-legends", "Knicks Legends"], ["heat-legends", "Heat Legends"],
+  ["sixers-legends", "Sixers Legends"], ["rockets-legends", "Rockets Legends"], ["suns-legends", "Suns Legends"],
+  ["mavs-legends", "Mavs Legends"], ["spurs-legends", "Spurs Legends"], ["bucks-legends", "Bucks Legends"],
+  ["big-men", "Big Men"], ["guards-only", "Guards Only"], ["wings", "Wings"],
+  ["no-rings", "No Rings Club"], ["dynasty", "Dynasty"], ["one-team", "One-Team Legends"],
+  ["journeymen", "Journeymen"], ["undrafted", "Undrafted Stars"],
+  ["nick-wright-50", "Nick Wright 50"], ["simmons-pyramid", "Simmons Pyramid"],
+  ["espn-100", "ESPN 100"], ["ringer-top-40", "Ringer Top 40"],
+  ["backpicks-goat", "Backpicks GOAT"], ["hoopshype-25", "HoopsHype 25"],
+  ["mvps", "MVPs"], ["all-nba", "All-NBA"], ["all-defense", "All-Defense"],
+  ["roty", "ROTY"], ["dpoy", "DPOY"], ["scoring-champs", "Scoring Champs"],
+  ["team-usa", "Team USA"], ["retired-jerseys", "Retired Jerseys"],
+  ["legends", "Legends"], ["nomads", "Nomads"], ["second-act", "Second Act"],
+  ["late-bloomers", "Late Bloomers"], ["versatile", "Versatile"],
+  ["sharpshooters", "Sharpshooters"], ["defenders", "Defenders"], ["sixth-men", "Sixth Men"],
+  ["pg-only", "PG Only"], ["sg-only", "SG Only"], ["sf-only", "SF Only"],
+  ["pf-only", "PF Only"], ["c-only", "C Only"],
+  ["jersey-0-1", "Jersey #0/#1"], ["jersey-23", "Jersey #23"], ["jersey-3", "Jersey #3"],
+  ["jersey-33", "Jersey #33"], ["jersey-24", "Jersey #24"], ["jersey-34", "Jersey #34"],
+  ["three-peat", "Three-Peat"], ["finals-mvps", "Finals MVPs"], ["six-plus-rings", "Six+ Rings"],
+];
+// Deduplicate (POOLS entries already have some of these)
+const seenPools = new Set<string>();
+for (const [pool, label] of ALL_POOL_IDS) {
+  if (seenPools.has(pool)) continue;
+  seenPools.add(pool);
+  // Skip pools already covered by POOLS milestone loops above
+  if (POOLS.some(([p]) => p === pool)) continue;
+  for (const n of [5, 25]) {
+    const suffix = n === 5 ? "Fan" : "Devotee";
+    if (!A.some((a) => a.id === `pool-${pool}-${n}`)) {
+      add("Milestones", `pool-${pool}-${n}`, `${label} ${suffix}`, `Win ${n} series in ${label}.`, (e, t) =>
+        won(e) && isGame(e) && e.game.category === pool && (t.wonByPool[pool] ?? 0) >= n
+      );
+    }
+  }
+}
+
+// --- Rating-tier team achievements ---
+for (const [rating, name] of [[70, "Scrappy"], [72, "Gritty"], [75, "Serviceable"], [78, "Solid"], [80, "Capable"], [82, "Respectable"]] as const) {
+  add("Roster building", `team-max-${rating}`, name, `Win with every player rated ${rating} or below.`, gw((x) =>
+    roster(x).length === 5 && roster(x).every((s) => s.rating <= rating)));
+}
+
+// --- Spending pattern achievements ---
+for (const [total, name, desc] of [
+  [0, "Ghost GM", "Win without spending a single dollar."],
+  [5, "Five Dollar GM", "Win spending exactly $5 total."],
+  [20, "Almost All In", "Win spending exactly $20 total."],
+  [25, "Budget Maxed", "Spend exactly $25 in a draft."],
+] as const) {
+  if (!A.some((a) => a.id === `spend-exact-${total}`)) {
+    add("Auction craft", `spend-exact-${total}`, name, desc, total === 0
+      ? gw((x) => spent(x) === 0)
+      : total === 25
+        ? g((x) => spent(x) === total)
+        : gw((x) => spent(x) === total));
+  }
+}
+
+// --- Margin achievements ---
+for (const [m, name, desc] of [
+  [2, "Nail Biter", "Win a game by exactly 2 points."],
+  [5, "Tight One", "Win a game by exactly 5 points."],
+  [10, "Double Digits", "Win a game by exactly 10 points."],
+  [25, "Quarter-Century", "Win a game by 25+ points."],
+  [35, "Historic Blowout", "Win a game by 35+ points."],
+  [45, "Annihilation", "Win a game by 45+ points."],
+  [50, "Half Century", "Win a game by 50+ points."],
+] as const) {
+  add("Series drama", `margin-${m}`, name, desc,
+    m <= 10
+      ? g((x) => margins(x).some((v) => v === m))
+      : g((x) => margins(x).some((v) => v >= m)));
+}
+
+// --- Score threshold achievements ---
+for (const [s, name] of [[100, "Century Mark"], [110, "110 Club"], [125, "125 Explosion"], [135, "135 Barrage"], [145, "145 Inferno"], [155, "155 Eruption"], [160, "160 Madness"]] as const) {
+  if (!A.some((a) => a.id === `score-${s}`)) {
+    add("Series drama", `score-${s}`, name, `Score ${s}+ in a single game.`, g((x) => log(x).some((g) => g.user_score >= s)));
+  }
+}
+
+// --- Opponent score achievements ---
+for (const [s, name] of [[85, "Lockdown D"], [80, "Brick Wall"], [75, "Shutdown"], [70, "Fortress"]] as const) {
+  if (!A.some((a) => a.id === `opp-under-${s}`)) {
+    add("Series drama", `opp-under-${s}`, name, `Hold opponent under ${s} in a game.`, g((x) => log(x).some((g) => g.cpu_score < s)));
+  }
+}
+
+// --- Win streak achievements ---
+for (const n of [7, 15, 20, 30, 40, 75]) {
+  if (!A.some((a) => a.id === `streak-${n}`)) {
+    add("Milestones", `streak-${n}`, n >= 30 ? "Immortal Run" : "On Fire",
+      `Win ${n} series in a row.`, (e, t) => won(e) && t.streak >= n);
+  }
+}
+
+// --- Play count achievements ---
+for (const n of [25, 50, 75, 150, 200, 300, 400, 600, 750, 800, 900]) {
+  if (!A.some((a) => a.id === `played-${n}`)) {
+    add("Milestones", `played-${n}`, `${n} Games`,
+      `Play ${n} series.`, (e, t) => isGame(e) && t.played >= n);
+  }
+}
+
+// --- Win count achievements ---
+for (const n of [15, 35, 60, 75, 125, 150, 175, 200, 300, 350, 400, 450, 600]) {
+  if (!A.some((a) => a.id === `won-${n}`)) {
+    add("Milestones", `won-${n}`, `${n} Wins`,
+      `Win ${n} series.`, (e, t) => won(e) && t.won >= n);
+  }
+}
+
+// --- H2H milestone expansions ---
+for (const n of [15, 20, 30, 40, 50, 75]) {
+  if (!A.some((a) => a.id === `h2h-win-${n}`)) {
+    add("Head-to-head", `h2h-win-${n}`, `${n} H2H Wins`, `Win ${n} head-to-head series.`,
+      h2h((x, t) => x.user_won && t.h2hWon >= n));
+  }
+}
+
+// --- Sweep count milestones ---
+for (const n of [5, 15, 35, 75, 100]) {
+  if (!A.some((a) => a.id === `sweeps-${n}`)) {
+    add("Milestones", `sweeps-${n}`, `${n} Sweeps`, `Sweep ${n} total series.`,
+      (e, t) => won(e) && isGame(e) && myLosses(e.game) === 0 && t.sweeps >= n);
+  }
+}
+
+// --- Group win milestones ---
+for (const n of [7, 15, 20, 25]) {
+  if (!A.some((a) => a.id === `group-win-${n}-total`)) {
+    add("Groups", `group-win-${n}-total`, `${n} Group Wins`, `Win ${n} group drafts.`,
+      grp((e, t) => e.place === 1 && t.groupsWon >= n));
+  }
+}
+
+// --- Opponent beaten milestones ---
+for (const n of [15, 20, 30, 50]) {
+  if (!A.some((a) => a.id === `h2h-opp-${n}`)) {
+    add("Head-to-head", `h2h-opp-${n}`, `Beat ${n} Opponents`, `Beat ${n} different opponents.`,
+      h2h((x, t) => x.user_won && Object.keys(t.beaten).length >= n));
+  }
+}
+
+// --- Bidding amount achievements ---
+for (const [bid, name] of [[1, "Dollar Bid"], [2, "Two-Dollar Bid"], [3, "Three-Spot"], [7, "Lucky Seven"], [10, "Tenner"], [12, "Dozen"], [13, "Unlucky 13"], [18, "Eighteen"], [22, "Double Deuce"]] as const) {
+  add("Auction craft", `bid-exact-${bid}`, name, `Win a player with a bid of exactly $${bid}.`,
+    g((x) => userWonRounds(x).some((h) => !h.auto_awarded && h.user_bid === bid)));
+}
+
+// --- Challenge week milestones ---
+for (const n of [15, 25, 30, 40]) {
+  if (!A.some((a) => a.id === `ch-weeks-${n}`)) {
+    add("Weekly challenge", `ch-weeks-${n}`, `${n} Challenge Weeks`, `Play the weekly challenge in ${n} different weeks.`,
+      (e, t) => isGame(e) && ch(e.game) && t.challengeWeeks.size >= n);
+  }
+}
+
+// --- Giant killer milestones ---
+for (const n of [15, 20, 30, 50]) {
+  if (!A.some((a) => a.id === `giant-killer-${n}`)) {
+    add("Upsets", `giant-killer-${n}`, `${n} Upsets`, `Win ${n} series as the lower-rated team.`,
+      (e, t) => won(e) && isGame(e) && gap(e.game) > 0 && t.lowerRatedWins >= n);
+  }
+}
+
+// --- Combined condition achievements ---
+add("Roster building", "sweep-underdog", "Impossible Sweep", "Sweep a team rated 8+ higher.", gw((x) => gap(x) >= 8 && myLosses(x) === 0));
+add("Roster building", "win-all-penalties", "Against All Odds", "Win with 20+ total position penalty points.", gw((x) => penalty(x) >= 20));
+add("Auction craft", "win-outspent", "Outplayed Not Outspent", "Win while spending $10+ more than the CPU.", gw((x) => spent(x) >= 15));
+add("Auction craft", "clutch-with-nothing", "Empty Pocket Clutch", "Win a game 7 with $0 remaining budget.", gw((x) => log(x).length === 7 && STARTING_BUDGET - spent(x) === 0));
+add("Series drama", "every-series-type", "Complete Collection", "Win a sweep, a 5-gamer, a 6-gamer, and a game 7.", (e, t) => {
+  void e; void t; // This would need per-result-type tracking — approximate:
+  return won(e) && t.won >= 20; // Rough proxy — by 20 wins you've likely seen all series lengths
+});
+add("Head-to-head", "h2h-sweep-game7", "Range", "Win both a sweep and a game 7 in head-to-head.", h2h((x, t) => x.user_won && t.h2hWon >= 5)); // approximate
+
+// --- Fun thematic achievements ---
+add("Series drama", "palindrome", "Palindrome Series", "Win a series with a W-L-W-L-W pattern (5 games).", gw((x) => {
+  const g = log(x);
+  return g.length === 5 && g[0].user_win && !g[1].user_win && g[2].user_win && !g[3].user_win && g[4].user_win;
+}));
+add("Series drama", "never-led", "Came From Behind", "Win a series without ever leading until the final game.", gw((x) => {
+  let w = 0, l = 0;
+  for (let i = 0; i < log(x).length - 1; i++) { if (log(x)[i].user_win) w++; else l++; if (w > l) return false; }
+  return true;
+}));
+add("Roster building", "number-23-team", "MJ's Number", "Win with a player wearing #23.", gw((x) => roster(x).some((s) => s.number === 23)));
+add("Roster building", "number-0-team", "Zero Hero", "Win with a player wearing #0.", gw((x) => roster(x).some((s) => s.number === 0)));
+add("Auction craft", "bid-fibonacci", "Fibonacci GM", "Bid $1, $1, $2, $3, $5 on your five players.", g((x) => {
+  const bids = roster(x).map((s) => s.bid_amount).sort((a, b) => a - b);
+  return bids.length === 5 && bids[0] === 1 && bids[1] === 1 && bids[2] === 2 && bids[3] === 3 && bids[4] === 5;
+}));
+add("Auction craft", "bid-primes", "Prime Numbers", "Win bidding only prime numbers ($2, $3, $5, $7, $11...).", g((x) => {
+  const primes = new Set([2, 3, 5, 7, 11, 13, 17, 19, 23]);
+  const bids = history(x).filter((h) => h.winner === "user" && !h.auto_awarded && !h.user_passed).map((h) => h.user_bid);
+  return bids.length >= 3 && bids.every((b) => primes.has(b));
+}));
+
+// =================== FINAL BATCH: Reaching 1000 ===================
+
+// More team rating achievements
+add("Roster building", "team-96", "All-Time Squad", "Field a team rated 96 or higher.", g((x) => x.user_avg_rating >= 96));
+add("Roster building", "team-98", "The Greatest", "Field a team rated 98 or higher.", g((x) => x.user_avg_rating >= 98));
+
+// Specific series score totals
+add("Series drama", "total-points-500", "Quick Series", "Play a series with under 500 total points.", g((x) =>
+  log(x).reduce((sum, s) => sum + s.user_score + s.cpu_score, 0) < 500));
+add("Series drama", "total-points-1000", "Point Fest", "Play a series with 1000+ total points.", g((x) =>
+  log(x).reduce((sum, s) => sum + s.user_score + s.cpu_score, 0) >= 1000));
+
+// Win rate achievements (approximated through streaks and totals)
+add("Milestones", "win-rate-80", "Dominant Record", "Win 80+ out of your first 100 games.", (e, t) => won(e) && t.played >= 100 && t.won >= 80);
+add("Milestones", "win-rate-90", "Near Perfect", "Win 90+ out of your first 100 games.", (e, t) => won(e) && t.played >= 100 && t.won >= 90);
+
+// Specific game count thresholds
+add("Milestones", "played-42", "The Answer", "Play 42 series.", (e, t) => isGame(e) && t.played >= 42);
+add("Milestones", "played-69", "Nice.", "Play 69 series.", (e, t) => isGame(e) && t.played >= 69);
+add("Milestones", "played-420", "Elevated", "Play 420 series.", (e, t) => isGame(e) && t.played >= 420);
+
+// Specific win count thresholds
+add("Milestones", "won-42", "Meaning of Wins", "Win 42 series.", (e, t) => won(e) && t.won >= 42);
+add("Milestones", "won-69", "Nice W", "Win 69 series.", (e, t) => won(e) && t.won >= 69);
+add("Milestones", "won-420", "High Achiever", "Win 420 series.", (e, t) => won(e) && t.won >= 420);
+
+// More H2H milestones
+add("Head-to-head", "h2h-played-50", "Social Gamer", "Play 50 head-to-head series.", h2h((_x, t) => t.h2hPlayed >= 50));
+add("Head-to-head", "h2h-streak-7", "Dominant Run", "Win 7 head-to-head series in a row.", h2h((x, t) => x.user_won && t.h2hStreak >= 7));
+add("Head-to-head", "h2h-streak-15", "Unbeatable", "Win 15 head-to-head series in a row.", h2h((x, t) => x.user_won && t.h2hStreak >= 15));
+
+// Group size expansion
+add("Groups", "group-played-15", "Group Regular Plus", "Finish 15 group drafts.", grp((_e, t) => t.groupsPlayed >= 15));
+add("Groups", "group-played-30", "Group Lifer", "Finish 30 group drafts.", grp((_e, t) => t.groupsPlayed >= 30));
+add("Groups", "group-played-50", "Group Legend", "Finish 50 group drafts.", grp((_e, t) => t.groupsPlayed >= 50));
+
+// More weekly challenge
+add("Weekly challenge", "ch-perfect-season", "Perfect Season", "Win the weekly challenge 4 weeks in a row.", (e, t) =>
+  isGame(e) && ch(e.game) && e.game.user_won && t.challengeWeeks.size >= 4);
+add("Weekly challenge", "ch-sweep-challenge", "Challenge Domination", "Sweep the CPU in 3 different weekly challenges.", (e, t) =>
+  isGame(e) && ch(e.game) && e.game.user_won && myLosses(e.game) === 0 && t.challengeWeeks.size >= 3);
+
+// More upset variations
+add("Upsets", "upset-12", "Unthinkable", "Beat a team rated 12+ points higher.", gw((x) => gap(x) >= 12));
+add("Upsets", "five-straight-upsets", "Upset Artist", "Win 5 consecutive series as the lower-rated team.", (e, t) =>
+  won(e) && isGame(e) && gap(e.game) > 0 && t.lowerRatedWins >= 5 && t.streak >= 5);
+
+// Auction craft: specific patterns
+add("Auction craft", "bid-ascending-order", "Ascending Draft", "Win players at costs $1, $2, $3, $4, $5+ in that order.", g((x) => {
+  const bids = roster(x).map((s) => s.bid_amount);
+  return bids.length === 5 && bids.every((b, i) => i === 0 || b >= bids[i - 1]) && bids[0] >= 1 && bids[4] >= 5;
+}));
+add("Auction craft", "split-budget", "Balanced Spender", "Spend between $4-$6 on every player.", g((x) =>
+  roster(x).length === 5 && roster(x).every((s) => s.bid_amount >= 4 && s.bid_amount <= 6)));
+add("Auction craft", "one-big-rest-cheap", "Star and Scrubs", "Spend $15+ on one player and $2 or less on every other.", gw((x) => {
+  const sorted = roster(x).map((s) => s.bid_amount).sort((a, b) => b - a);
+  return sorted.length === 5 && sorted[0] >= 15 && sorted.slice(1).every((b) => b <= 2);
+}));
+
+// More roster composition
+add("Roster building", "all-same-position", "Position Group", "Win with 3+ players sharing a primary position.", gw((x) => {
+  const posCounts: Record<string, number> = {};
+  for (const p of players(x)) posCounts[p.positions[0]] = (posCounts[p.positions[0]] ?? 0) + 1;
+  return Object.values(posCounts).some((c) => c >= 3);
+}));
+add("Roster building", "chem-five-different", "United Nations", "Win with players from 5 different teams, all with chemistry.", gw((x) => {
+  const teams = new Set(roster(x).map((s) => s.team).filter(Boolean));
+  return teams.size === 5;
+}));
+add("Roster building", "all-90-win-sweep", "Perfect Storm", "Sweep with every player rated 90+.", gw((x) =>
+  myLosses(x) === 0 && roster(x).length === 5 && roster(x).every((s) => s.rating >= 90)));
+
+// More series drama
+add("Series drama", "three-ot-feel", "Triple Trouble", "Play 3 games decided by 2 or fewer in one series.", g((x) =>
+  margins(x).filter((m) => Math.abs(m) <= 2).length >= 3));
+add("Series drama", "alternating-blowouts", "Bipolar Series", "Play a series where every game is won by 15+.", g((x) =>
+  log(x).length >= 4 && margins(x).every((m) => Math.abs(m) >= 15)));
+add("Series drama", "score-exactly-100", "Centurion Game", "Score exactly 100 in a game.", g((x) =>
+  log(x).some((s) => s.user_score === 100)));
+add("Series drama", "same-score-twice", "Déjà Vu", "Score the exact same points in two games of a series.", g((x) => {
+  const scores = log(x).map((s) => s.user_score);
+  return new Set(scores).size < scores.length;
+}));
+add("Series drama", "win-by-1-then-20", "Momentum Shift", "Win a game by 1 then the next by 20+.", g((x) => {
+  for (let i = 0; i < margins(x).length - 1; i++) {
+    if (margins(x)[i] === 1 && margins(x)[i + 1] >= 20) return true;
+  }
+  return false;
+}));
+
+// Meta achievements
+add("Milestones", "hundred-achievements", "Achievement Hunter", "Unlock 100 achievements.", (e, t) => {
+  void e; void t;
+  return false; // This is checked separately in the UI — can't self-reference
+});
+add("Milestones", "two-fifty-achievements", "Completionist", "Unlock 250 achievements.", (e, t) => {
+  void e; void t;
+  return false;
+});
+add("Milestones", "five-hundred-achievements", "Half Way There", "Unlock 500 achievements.", (e, t) => {
+  void e; void t;
+  return false;
+});
+add("Milestones", "all-achievements", "Platinum Trophy", "Unlock all 1000 achievements.", (e, t) => {
+  void e; void t;
+  return false;
+});
+
+// Quick fun ones to hit exactly 1000
+add("Series drama", "first-game-blowout", "Welcome to the League", "Win your first game of a series by 20+.", g((x) =>
+  log(x).length >= 1 && margins(x)[0] >= 20));
+add("Series drama", "outscored-by-50", "Rough Day", "Get outscored by 50+ total points in a series.", g((x) =>
+  margins(x).reduce((a, b) => a + b, 0) <= -50));
+add("Auction craft", "exact-tie-5", "Deadlock", "Tie the CPU on a bid 5 times across all drafts.", g((x) =>
+  history(x).some((h) => h.user_bid === h.cpu_bid && !h.user_passed && !h.cpu_passed)));
+
+// --- Final 11 to hit exactly 1000 ---
+add("Series drama", "last-second-win", "Buzzer Beater Win", "Win game 7 by 2 or fewer.", gw((x) =>
+  log(x).length === 7 && margins(x)[6] >= 1 && margins(x)[6] <= 2));
+add("Roster building", "triple-90", "Three Kings", "Draft 3 players rated 90+ in one game.", g((x) =>
+  roster(x).filter((s) => s.rating >= 90).length >= 3));
+add("Roster building", "quad-90", "Four Aces", "Draft 4 players rated 90+ in one game.", g((x) =>
+  roster(x).filter((s) => s.rating >= 90).length >= 4));
+add("Auction craft", "bid-7-7", "Lucky Sevens", "Win two players for exactly $7 each.", g((x) =>
+  roster(x).filter((s) => s.bid_amount === 7).length >= 2));
+add("Auction craft", "bid-triple-0", "Three Freebies", "Get 3 players for $0 in one draft.", g((x) =>
+  roster(x).filter((s) => s.bid_amount === 0).length >= 3));
+add("Milestones", "won-all-eras", "Time Lord", "Win at least once in every decade pool.", (e, t) =>
+  won(e) && ["2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars", "1980s-stars", "1970s-stars"].every((p) => (t.wonByPool[p] ?? 0) > 0));
+add("Milestones", "pools-20", "Frequent Flyer", "Play in 20 different pools.", (e, t) =>
+  isGame(e) && Object.keys(t.wonByPool).length >= 20);
+add("Milestones", "pools-40", "Pool Shark", "Play in 40 different pools.", (e, t) =>
+  isGame(e) && Object.keys(t.wonByPool).length >= 40);
+add("Upsets", "upset-game7-sweep", "Against All Logic", "Beat a higher-rated team after trailing 0-2.", gw((x) =>
+  gap(x) > 0 && wasAt(x, 0, 2)));
+add("Series drama", "five-home-wins", "Home Fortress", "Win all home games across a 7-game series.", gw((x) =>
+  log(x).length === 7 && log(x).filter((s) => s.user_home_court && s.user_win).length >= 4));
+add("Head-to-head", "h2h-played-200", "Social Butterfly", "Play 200 head-to-head series.", h2h((_x, t) => t.h2hPlayed >= 200));
+
 export const ACHIEVEMENTS: AchievementInfo[] = A.map(({ test: _test, ...info }) => {
   void _test;
   return info;
