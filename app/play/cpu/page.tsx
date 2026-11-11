@@ -12,8 +12,23 @@ import { supabase } from "@/lib/supabase";
 import { poolDisplayInfo, isPoolTierUnlocked, getPoolCost, getPoolCondition } from "@/lib/poolUnlocks";
 import { usePoolUnlockSync } from "@/lib/usePoolUnlockSync";
 import { dailyTheme } from "@/lib/dailyThemes";
+import type { CpuDifficulty } from "@/lib/cpu";
 
-type Difficulty = "all" | "stars";
+type PoolFilter = "all" | "stars";
+
+const CPU_DIFF_KEY = "cgm-cpu-difficulty";
+
+function getSavedDifficulty(): CpuDifficulty {
+  try {
+    const val = localStorage.getItem(CPU_DIFF_KEY);
+    if (val === "easy" || val === "medium" || val === "hard") return val;
+  } catch {}
+  return "medium";
+}
+
+function saveDifficulty(d: CpuDifficulty) {
+  try { localStorage.setItem(CPU_DIFF_KEY, d); } catch {}
+}
 
 /** Pool categories grouped by TYPE. Each has a multiple of 2 and 3 for clean grids. */
 const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
@@ -83,6 +98,7 @@ function PoolCard({
   purchasedPools,
   unlockedPools,
   starsParam,
+  diffParam,
   fullWidth,
   onPurchase,
 }: {
@@ -92,6 +108,7 @@ function PoolCard({
   purchasedPools: string[];
   unlockedPools: string[];
   starsParam: string;
+  diffParam: string;
   fullWidth?: boolean;
   onPurchase?: (poolId: string, cost: number) => void;
 }) {
@@ -139,7 +156,7 @@ function PoolCard({
   // Purchased — playable
   return (
     <Link
-      href={`/draft?category=${poolId}${starsParam}`}
+      href={`/draft?category=${poolId}${starsParam}${diffParam}`}
       className={`group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900 ${fw}`}
     >
       <span className={`text-sm font-bold text-white group-hover:text-amber-400 ${fullWidth ? "text-base" : ""}`}>{info.name}</span>
@@ -152,7 +169,8 @@ function PoolCard({
 
 export default function CpuPage() {
   usePoolUnlockSync(); // Retroactively unlock pools from past wins
-  const [difficulty, setDifficulty] = useState<Difficulty>("all");
+  const [poolFilter, setPoolFilter] = useState<PoolFilter>("all");
+  const [cpuDiff, setCpuDiff] = useState<CpuDifficulty>("medium");
   const [showAll, setShowAll] = useState(false);
   const [search, setSearch] = useState("");
   const [lastPlayed, setLastPlayed] = useState<string | null>(null);
@@ -160,7 +178,11 @@ export default function CpuPage() {
   const { user } = useAuth();
   const { wins } = useWins();
   const { coins, purchasedPools, unlockedPools, refresh: refreshCoins } = useCoins();
-  const starsParam = difficulty === "stars" ? "&stars=1" : "";
+  const starsParam = poolFilter === "stars" ? "&stars=1" : "";
+  const diffParam = cpuDiff !== "medium" ? `&diff=${cpuDiff}` : "";
+
+  // Load saved difficulty on mount
+  useEffect(() => { setCpuDiff(getSavedDifficulty()); }, []);
 
   async function handlePurchase(poolId: string, cost: number) {
     if (!supabase || !user || purchasing) return;
@@ -224,16 +246,33 @@ export default function CpuPage() {
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10">
         <PageHeading title="vs CPU" subtitle="Pick a player pool and start bidding." />
 
-        {/* Difficulty toggle */}
-        <div className="flex w-full items-center justify-center">
+        {/* Pool filter + CPU difficulty */}
+        <div className="flex w-full flex-col items-center gap-2">
           <div className="flex items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
-            {([["all", "All Players"], ["stars", "Stars Only"]] as [Difficulty, string][]).map(([val, label]) => (
+            {([["all", "All Players"], ["stars", "Stars Only"]] as [PoolFilter, string][]).map(([val, label]) => (
               <button
                 key={val}
-                onClick={() => setDifficulty(val)}
+                onClick={() => setPoolFilter(val)}
                 className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
-                  difficulty === val
+                  poolFilter === val
                     ? "bg-amber-500 text-black"
+                    : "text-neutral-400 hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
+            {([["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]] as [CpuDifficulty, string][]).map(([val, label]) => (
+              <button
+                key={val}
+                onClick={() => { setCpuDiff(val); saveDifficulty(val); }}
+                className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
+                  cpuDiff === val
+                    ? val === "easy" ? "bg-emerald-500 text-black"
+                      : val === "hard" ? "bg-red-500 text-white"
+                      : "bg-amber-500 text-black"
                     : "text-neutral-400 hover:text-white"
                 }`}
               >
@@ -248,7 +287,7 @@ export default function CpuPage() {
           <div className="grid w-full grid-cols-2 gap-2">
             {/* Modern Day — full width */}
             <Link
-              href={`/draft?category=modern-day${starsParam}`}
+              href={`/draft?category=modern-day${starsParam}${diffParam}`}
               className="group col-span-2 flex flex-col items-center rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-4 text-center transition hover:border-amber-500 hover:bg-amber-500/10"
             >
               <span className="text-lg font-bold text-amber-400 group-hover:text-amber-300">Modern Day</span>
@@ -269,14 +308,14 @@ export default function CpuPage() {
             {/* Last played pool */}
             {lastPlayed ? (
               <Link
-                href={`/draft?category=${lastPlayed}${starsParam}`}
+                href={`/draft?category=${lastPlayed}${starsParam}${diffParam}`}
                 className="group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
               >
                 <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent</span>
                 <span className="mt-0.5 text-sm font-bold text-white group-hover:text-amber-400">{poolDisplayInfo(lastPlayed).name}</span>
               </Link>
             ) : !daily ? null : (
-              <PoolCard poolId="all-stars" wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} onPurchase={handlePurchase} />
+              <PoolCard poolId="all-stars" wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} diffParam={diffParam} onPurchase={handlePurchase} />
             )}
           </div>
         )}
@@ -321,13 +360,13 @@ export default function CpuPage() {
                 {cat.label === "Ultimate" ? (
                   <div className="flex w-full flex-col gap-2">
                     {cat.pools.map((poolId) => (
-                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} onPurchase={handlePurchase} fullWidth />
+                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} diffParam={diffParam} onPurchase={handlePurchase} fullWidth />
                     ))}
                   </div>
                 ) : (
                   <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
                     {cat.pools.map((poolId) => (
-                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} onPurchase={handlePurchase} />
+                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} diffParam={diffParam} onPurchase={handlePurchase} />
                     ))}
                   </div>
                 )}

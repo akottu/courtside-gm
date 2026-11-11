@@ -116,9 +116,11 @@ function DraftPageInner() {
     }
     // Wait for wins/coins to load before starting a non-challenge/non-replay draft
     if (!challenge && !isReplay && (winsLoading || coinsLoading)) return;
+    const diffParam = searchParams.get("diff");
+    const difficulty = (diffParam === "easy" || diffParam === "hard") ? diffParam : "medium";
     initializedRef.current = true;
-    startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly);
-  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, wins, winsLoading, purchasedPools, unlockedPools, coinsLoading]);
+    startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly, difficulty);
+  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, wins, winsLoading, purchasedPools, unlockedPools, coinsLoading, searchParams]);
 
   useEffect(() => {
     if (draft?.phase === "revealing" && draft.reveal) {
