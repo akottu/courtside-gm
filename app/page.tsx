@@ -1,18 +1,18 @@
 import Link from "next/link";
 import ActivityFeed from "@/components/ActivityFeed";
-import DailyStreak from "@/components/DailyStreak";
 import DailyThemeCard from "@/components/DailyThemeCard";
 import WeeklyTournament from "@/components/DailyTournament";
+import GamesSummary from "@/components/GamesSummary";
 import OpenGamesAlert from "@/components/OpenGamesAlert";
 import SiteHeader from "@/components/SiteHeader";
+import StreakAndMissions from "@/components/StreakAndMissions";
+import UrgentGames from "@/components/UrgentGames";
 import WeeklyChallenge from "@/components/WeeklyChallenge";
-import WeeklyMissions from "@/components/WeeklyMissions";
-import YourGames from "@/components/play/YourGames";
 
 const DOORS = [
-  { href: "/play/cpu", title: "vs CPU", body: "Draft against the computer. Multiple player pools, no sign-in needed." },
-  { href: "/play/friends", title: "vs Friends", body: "1v1 or a group of up to 8. Send a link; play async or live." },
-  { href: "/play/online", title: "Online", body: "Jump into an open game with other GMs, or start one." },
+  { href: "/play/cpu", title: "vs CPU", sub: "Draft against the computer" },
+  { href: "/play/friends", title: "vs Friends", sub: "1v1 or group of up to 8" },
+  { href: "/play/online", title: "Online", sub: "Play other GMs" },
 ];
 
 export default function LandingPage() {
@@ -27,7 +27,10 @@ export default function LandingPage() {
           <p className="mt-3 text-lg text-neutral-400">Draft your squad. Outsmart the market.</p>
         </div>
 
-        {/* Play buttons first — the primary action */}
+        {/* Urgent games — compact one-liner when it's your turn */}
+        <UrgentGames />
+
+        {/* Play buttons — the primary action */}
         <section className="grid w-full grid-cols-3 gap-2">
           {DOORS.map((d) => (
             <Link
@@ -36,22 +39,20 @@ export default function LandingPage() {
               className="group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
             >
               <span className="text-base font-extrabold text-white group-hover:text-amber-400">{d.title}</span>
-              <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">{d.body.split(".")[0]}</span>
+              <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">{d.sub}</span>
             </Link>
           ))}
         </section>
 
-        <YourGames scope="all" hideWhenEmpty />
-
-        <OpenGamesAlert />
-
-        <DailyStreak />
-
-        <WeeklyMissions />
+        <GamesSummary />
 
         <WeeklyTournament />
 
         <WeeklyChallenge />
+
+        <StreakAndMissions />
+
+        <OpenGamesAlert />
 
         <DailyThemeCard />
 

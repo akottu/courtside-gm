@@ -125,8 +125,8 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   // Awards
   { poolId: "mvps", description: "Win with an MVP on your roster", cost: 750,
     checkWin: (ids) => countByAccolade(ids, /MVP/) >= 1 },
-  { poolId: "all-nba", description: "Win with 3 All-Stars on your roster", cost: 500,
-    checkWin: (ids) => countByAccolade(ids, /All-Star/i) >= 3 },
+  { poolId: "all-nba", description: "Win with an MVP on your roster", cost: 500,
+    checkWin: (ids) => countByAccolade(ids, /MVP/) >= 1 },
   { poolId: "all-defense", description: "Win with a defender on your roster", cost: 750,
     checkWin: (ids) => countByAccolade(ids, /Defen|DPOY/i) >= 1 },
   { poolId: "roty", description: "Win 5 games", cost: 500, winsRequired: 5 },
@@ -136,8 +136,8 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
     checkWin: (ids) => countByAccolade(ids, /Scor|PPG/i) >= 1 },
 
   // Champions & Rings
-  { poolId: "team-usa", description: "Win with 3 All-Stars on your roster", cost: 500,
-    checkWin: (ids) => countByAccolade(ids, /All-Star/i) >= 3 },
+  { poolId: "team-usa", description: "Win with 3 champions on your roster", cost: 500,
+    checkWin: (ids) => countByAccolade(ids, /\bChampion\b/) >= 3 },
   { poolId: "three-peat", description: "Win with 3 players with 3+ rings", cost: 750,
     checkWin: (ids) => countByProp(ids, (p) => (p as unknown as { rings?: number }).rings !== undefined && (p as unknown as { rings?: number }).rings! >= 3) >= 3 },
   { poolId: "finals-mvps", description: "Win with a Finals MVP on your roster", cost: 1000,
@@ -164,8 +164,8 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   { poolId: "versatile", description: "Win 20 games", cost: 1000, winsRequired: 20 },
   { poolId: "sharpshooters", description: "Win with a 3-Point Contest winner", cost: 750,
     checkWin: (ids) => countByAccolade(ids, /3.?P(oin)?t|Shoot/i) >= 1 },
-  { poolId: "defenders", description: "Win with a DPOY on your roster", cost: 750,
-    checkWin: (ids) => countByAccolade(ids, /DPOY|Defensive Player/i) >= 1 },
+  { poolId: "defenders", description: "Win with 3 defenders on your roster", cost: 750,
+    checkWin: (ids) => countByAccolade(ids, /Defen|DPOY|Block|Steal/i) >= 3 },
   { poolId: "sixth-men", description: "Win with a 6th Man winner on your roster", cost: 750,
     checkWin: (ids) => countByAccolade(ids, /6MOY|6th Man|Sixth Man/i) >= 1 },
 
@@ -175,8 +175,8 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   { poolId: "journeymen", description: "Win with 3 players who played for 4+ teams", cost: 750,
     checkWin: (ids) => countByProp(ids, (p) => p.teams.length >= 4) >= 3 },
   { poolId: "undrafted", description: "Win 10 games", cost: 750, winsRequired: 10 },
-  { poolId: "nomads", description: "Win with 3 players who played for 4+ teams", cost: 750,
-    checkWin: (ids) => countByProp(ids, (p) => p.teams.length >= 4) >= 3 },
+  { poolId: "nomads", description: "Win with a player who played for 6+ teams", cost: 750,
+    checkWin: (ids) => countByProp(ids, (p) => p.teams.length >= 6) >= 1 },
   { poolId: "second-act", description: "Win with 3 players who played for 2+ teams", cost: 500,
     checkWin: (ids) => countByProp(ids, (p) => p.teams.length >= 2) >= 3 },
   { poolId: "late-bloomers", description: "Win with a MIP on your roster", cost: 750,
