@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ActivityFeed from "@/components/ActivityFeed";
+import BestTeamToday from "@/components/BestTeamToday";
 import DailyThemeCard from "@/components/DailyThemeCard";
 import WeeklyTournament from "@/components/DailyTournament";
 import GamesSummary from "@/components/GamesSummary";
@@ -50,11 +51,13 @@ export default function LandingPage() {
 
         <WeeklyChallenge />
 
-        <StreakAndMissions />
+        <DailyThemeCard />
 
         <OpenGamesAlert />
 
-        <DailyThemeCard />
+        <StreakAndMissions />
+
+        <BestTeamToday />
 
         <ActivityFeed />
 

@@ -29,6 +29,7 @@ export default function WeeklyChallenge() {
   const [tab, setTab] = useState<Tab>("this");
   const [rows, setRows] = useState<ChallengeStandingRow[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [now, setNow] = useState(() => new Date());
 
   const thisWeek = useMemo(() => currentChallenge(now), [now]);
@@ -103,37 +104,50 @@ export default function WeeklyChallenge() {
         </p>
       )}
 
-      <div className="mt-4 mb-2 flex gap-1 text-xs font-semibold">
-        {(["this", "last"] as const).map((t) => (
-          <button
-            key={t}
-            onClick={() => setTab(t)}
-            className={`rounded-full px-3 py-1 transition ${
-              tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
-            }`}
-          >
-            {t === "this" ? "This week" : `Last week · ${lastWeek.categoryName}`}
-          </button>
-        ))}
-      </div>
-      <p className="mb-2 text-[11px] text-neutral-600">
-        {tab === "this" ? "Live standings" : "Final standings"} &middot; ranked by series result, then team rating, then fewest tries
-      </p>
+      {/* Collapsible leaderboard */}
+      <button
+        onClick={() => setExpanded(!expanded)}
+        className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-neutral-800/50 px-3 py-1.5 text-[11px] font-semibold text-neutral-400 transition hover:text-neutral-300"
+      >
+        {expanded ? "Hide standings" : `View standings${rows ? ` (${rows.length})` : ""}`}
+        <span className="text-[10px]">{expanded ? "▲" : "▼"}</span>
+      </button>
 
-      {failed ? (
-        <p className="text-xs text-neutral-600">Standings are unavailable right now.</p>
-      ) : rows === null ? (
-        <div className="flex flex-col gap-2">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-11 animate-pulse rounded-xl bg-neutral-900/70" />
-          ))}
-        </div>
-      ) : rows.length === 0 ? (
-        <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500">
-          {tab === "this" ? "No entries yet. Be the first on the board." : "Nobody played last week's challenge."}
-        </p>
-      ) : (
-        <ChallengeStandings rows={rows} meId={user?.id ?? null} limit={5} />
+      {expanded && (
+        <>
+          <div className="mt-3 mb-2 flex gap-1 text-xs font-semibold">
+            {(["this", "last"] as const).map((t) => (
+              <button
+                key={t}
+                onClick={() => setTab(t)}
+                className={`rounded-full px-3 py-1 transition ${
+                  tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
+                }`}
+              >
+                {t === "this" ? "This week" : `Last week · ${lastWeek.categoryName}`}
+              </button>
+            ))}
+          </div>
+          <p className="mb-2 text-[11px] text-neutral-600">
+            {tab === "this" ? "Live standings" : "Final standings"} &middot; ranked by series result, then team rating, then fewest tries
+          </p>
+
+          {failed ? (
+            <p className="text-xs text-neutral-600">Standings are unavailable right now.</p>
+          ) : rows === null ? (
+            <div className="flex flex-col gap-2">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="h-11 animate-pulse rounded-xl bg-neutral-900/70" />
+              ))}
+            </div>
+          ) : rows.length === 0 ? (
+            <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500">
+              {tab === "this" ? "No entries yet. Be the first on the board." : "Nobody played last week's challenge."}
+            </p>
+          ) : (
+            <ChallengeStandings rows={rows} meId={user?.id ?? null} limit={5} />
+          )}
+        </>
       )}
     </section>
   );
