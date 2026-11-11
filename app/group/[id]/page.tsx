@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import ChatPanel from "@/components/ChatPanel";
 import LiveClock from "@/components/play/LiveClock";
@@ -9,7 +9,7 @@ import SealedListForm from "@/components/SealedListForm";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { announcePlayed } from "@/lib/AchievementsContext";
-import { groupAction, groupTurn, useGroup, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
+import { groupAction, getGuestSession, saveGuestSession, groupTurn, useGroup, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
 import type { GroupResults, GroupState } from "@/lib/groupDraft";
 import { FORFEIT_AFTER_MS, LIVE_BID_SECONDS, LIVE_LIST_MINUTES } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
@@ -36,16 +36,29 @@ const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3
 
 export default function GroupPage({ params }: { params: { id: string } }) {
   const { user: chatUser, displayName: chatName } = useAuth();
-  const { match: chatMatch } = useGroup(params.id, chatUser?.id ?? null);
-  const showChat = Boolean(chatMatch && chatUser);
+  const [guestSession, setGuestSession] = useState<{ guestId: string; guestToken: string; name: string } | null>(null);
+
+  // Load guest session from localStorage on mount
+  useEffect(() => {
+    if (!chatUser) {
+      const saved = getGuestSession(params.id);
+      if (saved) setGuestSession(saved);
+    }
+  }, [params.id, chatUser]);
+
+  const effectiveUserId = chatUser?.id ?? guestSession?.guestId ?? null;
+  const effectiveName = chatUser ? chatName : guestSession?.name ?? "Guest";
+  const { match: chatMatch } = useGroup(params.id, chatUser?.id ?? null, !chatUser ? guestSession : null);
+  const showChat = Boolean(chatMatch && effectiveUserId);
+
   return (
     <>
-      <GroupPageInner params={params} />
+      <GroupPageInner params={params} guestSession={guestSession} onGuestJoined={setGuestSession} />
       {showChat && (
         <ChatPanel
           groupId={params.id}
-          userId={chatUser!.id}
-          displayName={chatName}
+          userId={effectiveUserId!}
+          displayName={effectiveName}
           isPublic={chatMatch!.visibility === "public"}
         />
       )}
@@ -53,31 +66,107 @@ export default function GroupPage({ params }: { params: { id: string } }) {
   );
 }
 
-function GroupPageInner({ params }: { params: { id: string } }) {
+function GroupPageInner({
+  params,
+  guestSession,
+  onGuestJoined,
+}: {
+  params: { id: string };
+  guestSession: { guestId: string; guestToken: string; name: string } | null;
+  onGuestJoined: (s: { guestId: string; guestToken: string; name: string }) => void;
+}) {
   const { enabled, loading: authLoading, user, signInWithGoogle } = useAuth();
-  const { match, members, myList, myBid, loading, error, refresh } = useGroup(params.id, user?.id ?? null);
+
+  // All hooks must be called unconditionally (React rules of hooks)
+  const effectiveUserId = user?.id ?? guestSession?.guestId ?? null;
+  const { match, members, myList, myBid, loading, error, refresh } = useGroup(
+    params.id,
+    user?.id ?? null,
+    !user ? guestSession : null,
+  );
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [guestName, setGuestName] = useState("");
+  const [guestJoining, setGuestJoining] = useState(false);
+  const [guestError, setGuestError] = useState<string | null>(null);
 
-  async function act(body: Parameters<typeof groupAction>[0]) {
+  const act = useCallback(async (body: Parameters<typeof groupAction>[0]) => {
     setBusy(true);
     setActionError(null);
     const result = await groupAction(body);
     setBusy(false);
     if (!result.ok) setActionError(result.error);
     void refresh();
+  }, [refresh]);
+
+  async function handleGuestJoin() {
+    if (guestName.trim().length < 2) { setGuestError("Name must be at least 2 characters."); return; }
+    setGuestJoining(true);
+    setGuestError(null);
+    try {
+      const res = await fetch("/api/group/guest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ matchId: params.id, guestName: guestName.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) { setGuestError(data.error ?? "Couldn't join."); return; }
+      const session = { guestId: data.guestId, guestToken: data.guestToken, name: data.name };
+      saveGuestSession(params.id, session);
+      onGuestJoined(session);
+    } catch {
+      setGuestError("Network error. Try again.");
+    } finally {
+      setGuestJoining(false);
+    }
   }
 
-  if (!enabled) return <Shell><p className="text-center text-neutral-400">Group matches need accounts, which aren&rsquo;t set up here.</p></Shell>;
-  if (authLoading) return <Shell><p className="text-center text-neutral-500">Checking your account&hellip;</p></Shell>;
-  if (!user) {
+  // --- Render logic ---
+
+  if (!enabled && !guestSession) return <Shell><p className="text-center text-neutral-400">Group matches need accounts, which aren&rsquo;t set up here.</p></Shell>;
+  if (authLoading && !guestSession) return <Shell><p className="text-center text-neutral-500">Checking your account&hellip;</p></Shell>;
+
+  if (!user && !guestSession) {
     return (
       <Shell>
-        <div className="flex flex-col items-center gap-4 py-16 text-center">
+        <div className="flex flex-col items-center gap-5 py-12 text-center">
           <h1 className="text-2xl font-extrabold text-white">You&rsquo;re invited to a group draft</h1>
-          <p className="text-sm text-neutral-400">Sign in to see who&rsquo;s in and grab a seat.</p>
-          <button onClick={() => void signInWithGoogle()} className={primaryBtn}>Sign in with Google</button>
+          <p className="text-sm text-neutral-400">Jump in with a name, or sign in to save your stats.</p>
+
+          {/* Guest join */}
+          <div className="flex w-full max-w-xs flex-col gap-2">
+            <input
+              type="text"
+              value={guestName}
+              onChange={(e) => setGuestName(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && void handleGuestJoin()}
+              placeholder="Enter your name"
+              maxLength={20}
+              className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center text-sm font-semibold text-white placeholder-neutral-600 focus:border-amber-500 focus:outline-none"
+            />
+            <button
+              onClick={() => void handleGuestJoin()}
+              disabled={guestJoining || guestName.trim().length < 2}
+              className={primaryBtn}
+            >
+              {guestJoining ? "Joining…" : "Join as Guest"}
+            </button>
+            {guestError && <p className="text-xs text-red-400">{guestError}</p>}
+          </div>
+
+          {/* Divider */}
+          <div className="flex w-full max-w-xs items-center gap-3">
+            <div className="h-px flex-1 bg-neutral-800" />
+            <span className="text-xs text-neutral-600">or</span>
+            <div className="h-px flex-1 bg-neutral-800" />
+          </div>
+
+          {/* Google sign in */}
+          <button onClick={() => void signInWithGoogle()} className={secondaryBtn}>
+            Sign in with Google
+          </button>
+          <p className="text-[11px] text-neutral-600">Sign in to track your wins, achievements, and play online.</p>
         </div>
       </Shell>
     );
@@ -96,8 +185,8 @@ function GroupPageInner({ params }: { params: { id: string } }) {
   }
 
   const cat = categoryName(match.category);
-  const isMember = members.some((m) => m.user_id === user.id);
-  const isHost = match.host_id === user.id;
+  const isMember = members.some((m) => m.user_id === effectiveUserId);
+  const isHost = user ? match.host_id === user.id : false;
   const errorLine = actionError && <p className="text-center text-sm text-red-400">{actionError}</p>;
 
   if (match.status === "waiting") {
@@ -135,11 +224,11 @@ function GroupPageInner({ params }: { params: { id: string } }) {
               >
                 <span className="font-semibold">
                   {m ? m.name : "Open seat"}
-                  {m?.user_id === user.id && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}
+                  {m?.user_id === effectiveUserId && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}
                 </span>
                 <span className="flex items-center gap-2">
                   {m?.user_id === match.host_id && <span className="text-[11px] text-neutral-500">host</span>}
-                  {isHost && m && m.user_id !== user.id && (
+                  {isHost && m && m.user_id !== effectiveUserId && (
                     <button
                       onClick={() => void act({ op: "kick", id: match.id, userId: m.user_id })}
                       disabled={busy}
@@ -218,7 +307,7 @@ function GroupPageInner({ params }: { params: { id: string } }) {
   }
 
   if (match.status === "done" && match.results) {
-    return <GroupResultsView match={match} state={match.state} results={match.results} members={members} userId={user.id} />;
+    return <GroupResultsView match={match} state={match.state} results={match.results} members={members} userId={effectiveUserId!} />;
   }
 
   if (match.format !== "sealed") {
@@ -227,7 +316,7 @@ function GroupPageInner({ params }: { params: { id: string } }) {
         match={match}
         state={match.state}
         members={members}
-        userId={user.id}
+        userId={effectiveUserId!}
         myBid={myBid && myBid.turn === groupTurn(match) ? myBid : null}
         busy={busy}
         errorLine={errorLine}
@@ -238,7 +327,7 @@ function GroupPageInner({ params }: { params: { id: string } }) {
     );
   }
 
-  const me = members.find((m) => m.user_id === user.id);
+  const me = members.find((m) => m.user_id === effectiveUserId);
   const waitingOn = members.filter((m) => !m.submitted);
   const live = match.pace === "live";
   // Lists have a day (a few minutes, live); past that, whoever has submitted
@@ -293,7 +382,7 @@ function GroupPageInner({ params }: { params: { id: string } }) {
             }`}
           >
             {m.submitted ? "✓ " : ""}
-            {m.user_id === user.id ? "You" : m.name}
+            {m.user_id === effectiveUserId ? "You" : m.name}
           </span>
         ))}
       </div>

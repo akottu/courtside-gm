@@ -72,17 +72,46 @@ export function owesMove(g: GroupMatchRow, member: Pick<GroupMemberRow, "user_id
   return groupOwing(g.state).includes(seat) && member.bid_turn !== groupTurn(g);
 }
 
+/** Get guest session for a match from localStorage, if any. */
+export function getGuestSession(matchId: string): { guestId: string; guestToken: string; name: string } | null {
+  try {
+    const saved = localStorage.getItem(`cgm-guest-${matchId}`);
+    if (saved) return JSON.parse(saved);
+  } catch {}
+  return null;
+}
+
+/** Save guest session to localStorage. */
+export function saveGuestSession(matchId: string, session: { guestId: string; guestToken: string; name: string }) {
+  try {
+    localStorage.setItem(`cgm-guest-${matchId}`, JSON.stringify(session));
+  } catch {}
+}
+
 export async function groupAction(
   body: GroupActionBody
 ): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; error: string }> {
-  if (!supabase) return { ok: false, error: "Accounts aren't set up on this site." };
-  const { getAccessToken } = await import("@/lib/getAccessToken");
-  const token = await getAccessToken();
-  if (!token) return { ok: false, error: "Sign in to play." };
+  const headers: Record<string, string> = { "content-type": "application/json" };
+
+  // Try guest auth if we have a guest session for this match
+  const matchId = (body as { id?: string }).id;
+  const guest = matchId ? getGuestSession(matchId) : null;
+
+  if (guest) {
+    headers["x-guest-id"] = guest.guestId;
+    headers["x-guest-token"] = guest.guestToken;
+  } else {
+    if (!supabase) return { ok: false, error: "Accounts aren't set up on this site." };
+    const { getAccessToken } = await import("@/lib/getAccessToken");
+    const token = await getAccessToken();
+    if (!token) return { ok: false, error: "Sign in to play." };
+    headers["authorization"] = `Bearer ${token}`;
+  }
+
   try {
     const res = await fetch("/api/group", {
       method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      headers,
       body: JSON.stringify(body),
     });
     const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
@@ -94,7 +123,7 @@ export async function groupAction(
 }
 
 /** A group match, its members, and the viewer's own list, kept live. */
-export function useGroup(id: string | null, userId: string | null) {
+export function useGroup(id: string | null, userId: string | null, guestSession?: { guestId: string; guestToken: string } | null) {
   const [match, setMatch] = useState<GroupMatchRow | null>(null);
   const [members, setMembers] = useState<GroupMemberRow[]>([]);
   const [myList, setMyList] = useState<GroupLine[] | null>(null);
@@ -102,7 +131,34 @@ export function useGroup(id: string | null, userId: string | null) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const refresh = useCallback(async () => {
+  const isGuest = Boolean(guestSession);
+  const effectiveUserId = guestSession?.guestId ?? userId;
+
+  // Guest refresh: polls /api/group/state with guest headers
+  const refreshAsGuest = useCallback(async () => {
+    if (!id || !guestSession) return;
+    try {
+      const res = await fetch(`/api/group/state?id=${encodeURIComponent(id)}`, {
+        headers: { "x-guest-id": guestSession.guestId, "x-guest-token": guestSession.guestToken },
+      });
+      if (!res.ok) {
+        setLoading(false);
+        setError(res.status === 404 ? "not_found" : "Failed to load match.");
+        return;
+      }
+      const data = await res.json() as { match: GroupMatchRow; members: GroupMemberRow[] };
+      setLoading(false);
+      setError(null);
+      setMatch(data.match);
+      setMembers(data.members);
+    } catch {
+      setLoading(false);
+      setError("Couldn't reach the server.");
+    }
+  }, [id, guestSession]);
+
+  // Authenticated refresh: direct Supabase queries
+  const refreshAsUser = useCallback(async () => {
     if (!supabase || !id || !userId) return;
     const { data, error: err } = await supabase.from("group_matches").select("*").eq("id", id).maybeSingle();
     if (!data && !err) {
@@ -152,10 +208,23 @@ export function useGroup(id: string | null, userId: string | null) {
     setMyList(((list?.list as GroupLine[] | undefined) ?? null));
   }, [id, userId]);
 
+  const refresh = useCallback(() => {
+    return isGuest ? refreshAsGuest() : refreshAsUser();
+  }, [isGuest, refreshAsGuest, refreshAsUser]);
+
   useEffect(() => {
-    if (!supabase || !id || !userId) return;
-    const client = supabase;
+    if (!id || !effectiveUserId) return;
     void refresh();
+
+    // Guests: poll only (no Supabase realtime)
+    if (isGuest) {
+      const poll = setInterval(() => void refresh(), 5_000);
+      return () => clearInterval(poll);
+    }
+
+    // Authenticated: realtime + fallback polling
+    const client = supabase;
+    if (!client) return;
     let channel: ReturnType<typeof client.channel> | null = null;
     try {
       channel = client
@@ -171,7 +240,7 @@ export function useGroup(id: string | null, userId: string | null) {
       clearInterval(poll);
       if (channel) void client.removeChannel(channel);
     };
-  }, [id, userId, refresh]);
+  }, [id, effectiveUserId, isGuest, refresh]);
 
   return { match, members, myList, myBid, loading, error, refresh };
 }

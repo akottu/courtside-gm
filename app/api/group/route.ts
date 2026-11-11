@@ -578,16 +578,35 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
   }
 }
 
+/** Authenticate as a real user (JWT) or a guest (X-Guest-Id + X-Guest-Token headers). */
+async function authedUserOrGuest(db: SupabaseClient, request: Request): Promise<string> {
+  // Try guest auth first (cheaper — no Supabase auth call)
+  const guestId = request.headers.get("x-guest-id");
+  const guestToken = request.headers.get("x-guest-token");
+  if (guestId && guestToken && guestId.startsWith("guest-")) {
+    const { data } = await db.from("guest_tokens").select("guest_id").eq("guest_id", guestId).eq("token", guestToken).maybeSingle();
+    if (data) return guestId;
+    throw new HttpError(401, "Invalid guest session.");
+  }
+  // Fall back to real user auth
+  const user = await authedUser(db, request);
+  return user.id;
+}
+
 export async function POST(request: Request) {
   const db = getAdminClient();
   if (!db) return NextResponse.json({ error: "Group matches aren't set up on this server yet." }, { status: 503 });
   try {
-    const user = await authedUser(db, request);
+    const userId = await authedUserOrGuest(db, request);
     const body = (await request.json().catch(() => null)) as Body | null;
     if (!body || typeof body !== "object" || typeof (body as { op?: unknown }).op !== "string") {
       throw new HttpError(400, "Bad request.");
     }
-    return NextResponse.json(await handle(db, user.id, body));
+    // Guests can only join/leave/bid/list/place — not create/start/cancel/kick
+    if (userId.startsWith("guest-") && ["create", "quick", "start", "cancel", "kick"].includes(body.op)) {
+      throw new HttpError(403, "Guests can't do that. Sign in to create or manage games.");
+    }
+    return NextResponse.json(await handle(db, userId, body));
   } catch (err) {
     if (err instanceof HttpError) return NextResponse.json({ error: err.message }, { status: err.status });
     console.error("[group] unexpected error:", err);
