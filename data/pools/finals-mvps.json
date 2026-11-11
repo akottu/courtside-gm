@@ -1,0 +1,596 @@
+[
+  {
+    "entryId": "michael-jordan-bulls-finals-mvps",
+    "playerId": 737,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 99,
+    "accolades": [
+      "6x Champion",
+      "5x MVP",
+      "6x Finals MVP",
+      "10x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1984
+  },
+  {
+    "entryId": "nikola-jokic-nuggets-finals-mvps",
+    "playerId": 738,
+    "name": "Nikola Jokic",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Serbia",
+    "rings": 1,
+    "draftYear": 2014
+  },
+  {
+    "entryId": "magic-johnson-lakers-finals-mvps",
+    "playerId": 739,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "5x Champion",
+      "3x MVP",
+      "Rookie Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": 1979
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-finals-mvps",
+    "playerId": 740,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Greece",
+    "rings": 1,
+    "draftYear": 2013
+  },
+  {
+    "entryId": "shaquille-oneal-lakers-finals-mvps",
+    "playerId": 741,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x Champion",
+      "MVP",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": 1992
+  },
+  {
+    "entryId": "kobe-bryant-lakers-finals-mvps",
+    "playerId": 742,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "5x Champion",
+      "MVP",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": 1996
+  },
+  {
+    "entryId": "jerry-west-lakers-finals-mvps",
+    "playerId": 743,
+    "name": "Jerry West",
+    "number": 44,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "The Logo",
+      "Finals MVP",
+      "14x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "kevin-durant-supersonics/thunder-finals-mvps",
+    "playerId": 744,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "SuperSonics/Thunder",
+    "teams": [
+      "SuperSonics/Thunder",
+      "Warriors",
+      "Suns"
+    ],
+    "rating": 94,
+    "accolades": [
+      "2x Champion",
+      "MVP",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007
+  },
+  {
+    "entryId": "dirk-nowitzki-mavericks-finals-mvps",
+    "playerId": 745,
+    "name": "Dirk Nowitzki",
+    "number": 41,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "MVP",
+      "Finals MVP"
+    ],
+    "country": "Germany",
+    "rings": 1,
+    "draftYear": 1998
+  },
+  {
+    "entryId": "dwyane-wade-heat-finals-mvps",
+    "playerId": 746,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 2003
+  },
+  {
+    "entryId": "kawhi-leonard-spurs-finals-mvps",
+    "playerId": 747,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2011
+  },
+  {
+    "entryId": "isiah-thomas-pistons-finals-mvps",
+    "playerId": 748,
+    "name": "Isiah Thomas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "jayson-tatum-celtics-finals-mvps",
+    "playerId": 749,
+    "name": "Jayson Tatum",
+    "number": 0,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2017
+  },
+  {
+    "entryId": "jaylen-brown-celtics-finals-mvps",
+    "playerId": 750,
+    "name": "Jaylen Brown",
+    "number": 7,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "john-havlicek-celtics-finals-mvps",
+    "playerId": 751,
+    "name": "John Havlicek",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "8x Champion",
+      "Finals MVP",
+      "13x All-Star"
+    ],
+    "country": "USA",
+    "rings": 8,
+    "draftYear": null
+  },
+  {
+    "entryId": "james-worthy-lakers-finals-mvps",
+    "playerId": 752,
+    "name": "James Worthy",
+    "number": 42,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "Big Game James"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null
+  },
+  {
+    "entryId": "rick-barry-warriors-finals-mvps",
+    "playerId": 753,
+    "name": "Rick Barry",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "dennis-johnson-supersonics-finals-mvps",
+    "playerId": 754,
+    "name": "Dennis Johnson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Suns",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "5x All-Star",
+      "3x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "paul-pierce-celtics-finals-mvps",
+    "playerId": 755,
+    "name": "Paul Pierce",
+    "number": 34,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Wizards"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "wes-unseld-bullets-finals-mvps",
+    "playerId": 756,
+    "name": "Wes Unseld",
+    "number": 41,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "joe-dumars-pistons-finals-mvps",
+    "playerId": 757,
+    "name": "Joe Dumars",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 83,
+    "accolades": [
+      "6x All-Star",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "tony-parker-spurs-finals-mvps",
+    "playerId": 758,
+    "name": "Tony Parker",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 82,
+    "accolades": [
+      "4x Champion",
+      "Finals MVP"
+    ],
+    "country": "France",
+    "rings": 4,
+    "draftYear": null
+  },
+  {
+    "entryId": "jo-jo-white-celtics-finals-mvps",
+    "playerId": 759,
+    "name": "Jo Jo White",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "chauncey-billups-pistons-finals-mvps",
+    "playerId": 760,
+    "name": "Chauncey Billups",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Nuggets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "andre-iguodala-sixers-finals-mvps",
+    "playerId": 761,
+    "name": "Andre Iguodala",
+    "number": 9,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Warriors",
+      "Heat"
+    ],
+    "rating": 78,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  }
+]

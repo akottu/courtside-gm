@@ -15,11 +15,15 @@ import { dailyTheme } from "@/lib/dailyThemes";
 
 type Difficulty = "all" | "stars";
 
-/** Pool categories grouped by TYPE, not unlock tier. Each has a multiple of 6 pools for clean grids. */
+/** Pool categories grouped by TYPE. Each has a multiple of 2 and 3 for clean grids. */
 const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
   {
     label: "Accolades",
-    pools: ["all-stars", "hall-of-fame", "champions", "nba-75", "international", "retired-jerseys"],
+    pools: ["all-stars", "hall-of-fame", "team-usa", "nba-75", "international", "retired-jerseys"],
+  },
+  {
+    label: "Champions & Rings",
+    pools: ["champions", "no-rings", "dynasty", "three-peat", "finals-mvps", "six-plus-rings"],
   },
   {
     label: "By Era",
@@ -35,12 +39,20 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
     ],
   },
   {
-    label: "Position & Style",
-    pools: ["big-men", "guards-only", "wings", "no-rings", "dynasty", "one-team"],
+    label: "Positions",
+    pools: [
+      "big-men", "guards-only", "wings",
+      "pg-only", "sg-only", "sf-only", "pf-only", "c-only",
+      "versatile", "sharpshooters", "defenders", "sixth-men",
+    ],
   },
   {
-    label: "Jersey & More",
-    pools: ["jersey-0-1", "jersey-23", "jersey-3", "jersey-33", "jersey-24", "journeymen"],
+    label: "Career Paths",
+    pools: ["one-team", "journeymen", "undrafted", "nomads", "second-act", "late-bloomers"],
+  },
+  {
+    label: "Jersey Numbers",
+    pools: ["jersey-0-1", "jersey-23", "jersey-3", "jersey-33", "jersey-24", "jersey-34"],
   },
   {
     label: "Ultimate",

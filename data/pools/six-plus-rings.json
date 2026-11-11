@@ -1,0 +1,165 @@
+[
+  {
+    "entryId": "michael-jordan-bulls-six-plus-rings",
+    "playerId": 762,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 99,
+    "accolades": [
+      "6x Champion",
+      "5x MVP",
+      "6x Finals MVP",
+      "10x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1984
+  },
+  {
+    "entryId": "kareem-abdul-jabbar-lakers-six-plus-rings",
+    "playerId": 763,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Bucks"
+    ],
+    "rating": 97,
+    "accolades": [
+      "6x MVP",
+      "6x Champion",
+      "Former All-Time Scoring Leader"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null
+  },
+  {
+    "entryId": "bill-russell-celtics-six-plus-rings",
+    "playerId": 764,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "11x Champion",
+      "5x MVP"
+    ],
+    "country": "USA",
+    "rings": 11,
+    "draftYear": null
+  },
+  {
+    "entryId": "scottie-pippen-bulls-six-plus-rings",
+    "playerId": 765,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 90,
+    "accolades": [
+      "6x Champion",
+      "Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null
+  },
+  {
+    "entryId": "john-havlicek-celtics-six-plus-rings",
+    "playerId": 766,
+    "name": "John Havlicek",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "8x Champion",
+      "Finals MVP",
+      "13x All-Star"
+    ],
+    "country": "USA",
+    "rings": 8,
+    "draftYear": null
+  },
+  {
+    "entryId": "bob-cousy-celtics-six-plus-rings",
+    "playerId": 767,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "6x Champion",
+      "MVP",
+      "8x Assists Leader"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null
+  },
+  {
+    "entryId": "sam-jones-celtics-six-plus-rings",
+    "playerId": 768,
+    "name": "Sam Jones",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "10x Champion",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 10,
+    "draftYear": null
+  }
+]

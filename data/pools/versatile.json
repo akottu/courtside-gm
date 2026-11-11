@@ -1,0 +1,132 @@
+[
+  {
+    "entryId": "lebron-james-cavaliers-versatile",
+    "playerId": 1169,
+    "name": "LeBron James",
+    "number": 23,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Heat",
+      "Lakers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "4x MVP",
+      "4x Champion",
+      "All-Time Leading Scorer"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": 2003
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-versatile",
+    "playerId": 1170,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Greece",
+    "rings": 1,
+    "draftYear": 2013
+  },
+  {
+    "entryId": "scottie-barnes-raptors-versatile",
+    "playerId": 1171,
+    "name": "Scottie Barnes",
+    "number": 4,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "ROY",
+      "All-Star",
+      "MIP"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jalen-williams-thunder-versatile",
+    "playerId": 1172,
+    "name": "Jalen Williams",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "boris-diaw-hawks-versatile",
+    "playerId": 1173,
+    "name": "Boris Diaw",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Suns",
+      "Bobcats",
+      "Spurs",
+      "Jazz"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion",
+      "MIP",
+      "Espresso connoisseur",
+      "Point-center"
+    ],
+    "country": "France",
+    "rings": 1,
+    "draftYear": null
+  }
+]

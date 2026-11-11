@@ -1,0 +1,312 @@
+[
+  {
+    "entryId": "giannis-antetokounmpo-bucks-jersey-34",
+    "playerId": 1437,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Greece",
+    "rings": 1,
+    "draftYear": 2013
+  },
+  {
+    "entryId": "shaquille-oneal-lakers-jersey-34",
+    "playerId": 1438,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x Champion",
+      "MVP",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": 1992
+  },
+  {
+    "entryId": "hakeem-olajuwon-rockets-jersey-34",
+    "playerId": 1439,
+    "name": "Hakeem Olajuwon",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x Champion",
+      "MVP",
+      "2x Defensive POY"
+    ],
+    "country": "Nigeria",
+    "rings": 2,
+    "draftYear": 1984
+  },
+  {
+    "entryId": "charles-barkley-sixers-jersey-34",
+    "playerId": 1440,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984
+  },
+  {
+    "entryId": "ray-allen-bucks-jersey-34",
+    "playerId": 1441,
+    "name": "Ray Allen",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "SuperSonics",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Time 3PT Leader"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1996
+  },
+  {
+    "entryId": "paul-pierce-celtics-jersey-34",
+    "playerId": 1442,
+    "name": "Paul Pierce",
+    "number": 34,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Wizards"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "terry-cummings-clippers-jersey-34",
+    "playerId": 1443,
+    "name": "Terry Cummings",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bucks",
+      "Spurs",
+      "SuperSonics",
+      "76ers",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "ROY 1983",
+      "20/10 player"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "xavier-mcdaniel-supersonics-jersey-34",
+    "playerId": 1444,
+    "name": "Xavier McDaniel",
+    "number": 34,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Suns",
+      "Celtics",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "X-Man",
+      "Physical enforcer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "charles-oakley-bulls-jersey-34",
+    "playerId": 1445,
+    "name": "Charles Oakley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Raptors",
+      "Wizards",
+      "Rockets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-Star",
+      "Enforcer",
+      "MJ's bodyguard"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "javale-mcgee-wizards-jersey-34",
+    "playerId": 1446,
+    "name": "JaVale McGee",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Nuggets",
+      "Mavericks",
+      "Warriors",
+      "Lakers",
+      "Cavaliers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 73,
+    "accolades": [
+      "3x Champion",
+      "Shaqtin' MVP",
+      "From meme to ring collector"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null
+  },
+  {
+    "entryId": "michael-olowokandi-clippers-jersey-34",
+    "playerId": 1447,
+    "name": "Michael Olowokandi",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#1 Pick, 1998"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "hasheem-thabeet-grizzlies-jersey-34",
+    "playerId": 1448,
+    "name": "Hasheem Thabeet",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Rockets",
+      "Trail Blazers",
+      "Thunder"
+    ],
+    "rating": 47,
+    "accolades": [
+      "#2 Pick, 2009",
+      "Short-Lived Top Pick"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "entryId": "brad-miller-hornets-undrafted",
+    "playerId": 1295,
+    "name": "Brad Miller",
+    "number": 52,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bulls",
+      "Pacers",
+      "Kings",
+      "Rockets",
+      "Timberwolves"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x All-Star",
+      "Passing center",
+      "Undrafted"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "mitchell-robinson-knicks-undrafted",
+    "playerId": 1296,
+    "name": "Mitchell Robinson",
+    "number": 23,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Shot-blocking machine",
+      "Undrafted gem",
+      "Lob threat"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "tj-mcconnell-sixers-undrafted",
+    "playerId": 1297,
+    "name": "T.J. McConnell",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Pacers"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Undrafted hustler",
+      "Triple-double off bench",
+      "Steals machine"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  }
+]
