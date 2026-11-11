@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { writeRecap } from "@/lib/recapAI";
+import { parseGmTitle } from "@/lib/parseGmTitle";
 import { createClient } from "@supabase/supabase-js";
 
 export const runtime = "nodejs";
@@ -163,18 +164,13 @@ export async function POST(request: Request) {
   const title = await writeRecap(SYSTEM, prompt, "gm-title");
 
   if (title) {
-    // Parse: first line is the title, second line (if any) is the reason
-    const lines = title.split("\n").map((l) => l.trim()).filter(Boolean);
-    const rawTitle = (lines[0] ?? "").replace(/^["']|["'.]$/g, "").trim();
-    const rawReason = lines.length > 1 ? lines.slice(1).join(" ").trim() : null;
-    // Strip "Still fits:" prefix the AI sometimes adds
-    const reason = rawReason?.replace(/^still fits:\s*/i, "").trim() || null;
+    const { parsedTitle, parsedReason } = parseGmTitle(title);
 
-    if (rawTitle && !takenTitles.includes(rawTitle)) {
-      const update: Record<string, unknown> = { gm_title: rawTitle };
-      if (reason) update.gm_title_reason = reason;
+    if (parsedTitle && !takenTitles.includes(parsedTitle)) {
+      const update: Record<string, unknown> = { gm_title: parsedTitle };
+      if (parsedReason) update.gm_title_reason = parsedReason;
       await supabase.from("profiles").update(update).eq("id", userId);
-      return NextResponse.json({ title: rawTitle, reason });
+      return NextResponse.json({ title: parsedTitle, reason: parsedReason });
     }
   }
 

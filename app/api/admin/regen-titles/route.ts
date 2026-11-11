@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { writeRecap } from "@/lib/recapAI";
 import { createClient } from "@supabase/supabase-js";
+import { parseGmTitle } from "@/lib/parseGmTitle";
 
 export const runtime = "nodejs";
 export const maxDuration = 60; // allow up to 60 seconds
@@ -113,18 +114,15 @@ export async function POST(request: Request) {
     const title = await writeRecap(SYSTEM, prompt, "gm-title");
 
     if (title) {
-      const lines = title.split("\n").map((l) => l.trim()).filter(Boolean);
-      const rawTitle = (lines[0] ?? "").replace(/^["']|["'.]$/g, "").trim();
-      const rawReason = lines.length > 1 ? lines.slice(1).join(" ").trim() : null;
-      const reason = rawReason?.replace(/^still fits:\s*/i, "").trim() || null;
+      const { parsedTitle, parsedReason } = parseGmTitle(title);
 
-      if (rawTitle && !takenTitles.includes(rawTitle)) {
-        const update: Record<string, unknown> = { gm_title: rawTitle };
-        if (reason) update.gm_title_reason = reason;
+      if (parsedTitle && !takenTitles.includes(parsedTitle)) {
+        const update: Record<string, unknown> = { gm_title: parsedTitle };
+        if (parsedReason) update.gm_title_reason = parsedReason;
         await supabase.from("profiles").update(update).eq("id", user.id);
 
-        takenTitles.push(rawTitle);
-        results.push({ user: String(user.display_name), old: user.gm_title, new_title: rawTitle });
+        takenTitles.push(parsedTitle);
+        results.push({ user: String(user.display_name), old: user.gm_title, new_title: parsedTitle });
       } else {
         results.push({ user: String(user.display_name), old: user.gm_title, new_title: null });
       }
