@@ -1,6 +1,7 @@
 import ActivityFeed from "@/components/ActivityFeed";
 import DailyThemeCard from "@/components/DailyThemeCard";
 import WeeklyTournament from "@/components/DailyTournament";
+import MuteButton from "@/components/MuteButton";
 import OpenGamesAlert from "@/components/OpenGamesAlert";
 import PlayButtons from "@/components/PlayButtons";
 import SiteHeader from "@/components/SiteHeader";
@@ -39,6 +40,7 @@ export default function LandingPage() {
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-2">
+          <MuteButton />
           <a
             href="https://discord.gg/wt3gtgUxMe"
             target="_blank"

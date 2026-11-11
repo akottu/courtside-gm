@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { playTap, playPass as playPassSound } from "@/lib/sounds";
 import CountdownTimer from "./CountdownTimer";
 
 interface BidInputProps {
@@ -47,6 +48,7 @@ export default function BidInput({
   maxBidRef.current = maxBid;
 
   function tapDigit(d: string) {
+    playTap();
     setDigits((prev) => {
       const next = prev + d;
       const num = Number(next);
@@ -56,10 +58,12 @@ export default function BidInput({
   }
 
   function tapBackspace() {
+    playTap();
     setDigits((prev) => prev.slice(0, -1));
   }
 
   function tapMax() {
+    playTap();
     setDigits(String(maxBidRef.current));
   }
 
@@ -202,14 +206,14 @@ export default function BidInput({
       <div className="mt-3 flex gap-2">
         <button
           type="button"
-          onClick={onPass}
+          onClick={() => { playPassSound(); onPass(); }}
           className="w-1/3 rounded-xl border border-neutral-700 bg-neutral-800 py-3 font-bold text-neutral-300 transition hover:bg-neutral-700 active:scale-[0.98]"
         >
           Pass
         </button>
         <button
           type="button"
-          onClick={() => onSubmit(amount)}
+          onClick={() => { playTap(); onSubmit(amount); }}
           className="w-2/3 rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
         >
           Bid ${amount}

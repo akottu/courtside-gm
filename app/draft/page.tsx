@@ -121,9 +121,16 @@ function DraftPageInner() {
   }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, wins, winsLoading, purchasedPools, unlockedPools, coinsLoading]);
 
   useEffect(() => {
-    if (draft?.phase === "revealing") {
+    if (draft?.phase === "revealing" && draft.reveal) {
+      // Play bid result sound
+      const winner = draft.reveal.winner;
+      if (winner === "user") {
+        import("@/lib/sounds").then((s) => s.playBidWin()).catch(() => {});
+      } else if (winner === "cpu") {
+        import("@/lib/sounds").then((s) => s.playBidLoss()).catch(() => {});
+      }
       // Coin-flip reveals get extra time so the flip animation can play out.
-      const delay = draft.reveal?.coinFlip ? 3200 : 1700;
+      const delay = draft.reveal.coinFlip ? 3200 : 1700;
       const t = setTimeout(() => advanceReveal(), delay);
       return () => clearTimeout(t);
     }

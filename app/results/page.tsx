@@ -51,6 +51,21 @@ export default function ResultsPage() {
     }
   }, [savedGameId]);
 
+  // Play series result sound once on mount
+  useEffect(() => {
+    if (!series) return;
+    const won = series.userWins > series.cpuWins;
+    const sweep = won && series.cpuWins === 0;
+    if (sweep) {
+      import("@/lib/sounds").then((s) => s.playSweep()).catch(() => {});
+    } else if (won) {
+      import("@/lib/sounds").then((s) => s.playSeriesWin()).catch(() => {});
+    } else {
+      import("@/lib/sounds").then((s) => s.playSeriesLoss()).catch(() => {});
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     if (!draft || !series) router.replace("/");
   }, [draft, series, router]);
