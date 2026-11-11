@@ -84,14 +84,17 @@ export default function PlayerCard({
                 +{chemistryBonus}
               </span>
             ) : null}
-            <span
-              className={`min-w-[2rem] rounded-lg px-2 py-1 text-center text-sm font-extrabold ${
-                penalty > 0 ? "bg-red-500/15 text-red-400" : "text-white"
-              }`}
-              style={penalty > 0 ? undefined : { backgroundColor: `${tier.color}20`, color: tier.color }}
-            >
-              {penalty > 0 ? effectiveRating : player.rating}
-            </span>
+            <div className="flex flex-col items-center">
+              <span className="text-[8px] font-medium uppercase leading-none text-neutral-500">OVR</span>
+              <span
+                className={`min-w-[2rem] rounded-lg px-2 py-1 text-center text-sm font-extrabold ${
+                  penalty > 0 ? "bg-red-500/15 text-red-400" : "text-white"
+                }`}
+                style={penalty > 0 ? undefined : { backgroundColor: `${tier.color}20`, color: tier.color }}
+              >
+                {penalty > 0 ? effectiveRating : player.rating}
+              </span>
+            </div>
           </div>
         )}
 
