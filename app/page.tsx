@@ -2,6 +2,7 @@ import ActivityFeed from "@/components/ActivityFeed";
 import DailyThemeCard from "@/components/DailyThemeCard";
 import WeeklyTournament from "@/components/DailyTournament";
 import MuteButton from "@/components/MuteButton";
+import OnboardingOverlay from "@/components/OnboardingOverlay";
 import OpenGamesAlert from "@/components/OpenGamesAlert";
 import PlayButtons from "@/components/PlayButtons";
 import SiteHeader from "@/components/SiteHeader";
@@ -11,6 +12,7 @@ import WeeklyChallenge from "@/components/WeeklyChallenge";
 export default function LandingPage() {
   return (
     <>
+      <OnboardingOverlay />
       <SiteHeader />
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-9 px-6 py-12 text-center">
         <div>
