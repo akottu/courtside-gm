@@ -38,7 +38,7 @@ export default function DraftTutorial() {
 
         <div className="mt-5 flex flex-col gap-4">
           <Step num={1} emoji="💰" title="Bid on players">
-            Players appear one at a time. You and the CPU both place blind bids — highest bid wins the player.
+            Players appear one at a time. You and your opponent both place blind bids — highest bid wins the player.
           </Step>
           <Step num={2} emoji="📊" title="Manage your budget">
             You have $25 for 5 roster spots. Spend big on a star and you might not be able to afford the rest.

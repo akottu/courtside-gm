@@ -13,7 +13,7 @@ const STEPS = [
   {
     emoji: "💰",
     title: "Bid on Players",
-    description: "You and the CPU each get $25. Bid on players in a blind auction — neither side sees the other's bid. Highest bid wins the player.",
+    description: "You and your opponent each get $25. Bid on players in a blind auction — neither side sees the other's bid. Highest bid wins the player.",
   },
   {
     emoji: "🏆",
