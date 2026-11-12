@@ -342,7 +342,7 @@ export function isPoolTierUnlocked(poolId: string, wins: number, unlockedPools: 
   if (!ALL_UNLOCK_POOL_IDS.has(poolId)) return true; // not gated (e.g. daily themes)
   const cond = CONDITIONS_MAP.get(poolId);
   if (!cond) return true;
-  if (cond.cost === 0 && !cond.winsRequired && !cond.checkWin) return true; // free
+  if (!cond.winsRequired && !cond.checkWin) return true; // no achievement needed (free or coin-only)
   // Win-count conditions check against wins
   if (cond.winsRequired) return wins >= cond.winsRequired;
   // Roster-based conditions are tracked in unlockedPools (checked after each game)
