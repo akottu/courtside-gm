@@ -4,17 +4,22 @@ import { getAdminClient } from "@/lib/supabaseAdmin";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+const NO_CACHE = { "Cache-Control": "no-store, no-cache, must-revalidate", "Pragma": "no-cache" };
+
 /**
- * GET /api/group/state?id=<matchId>
+ * POST /api/group/state
+ * Body: { matchId: string }
+ * Headers: X-Guest-Id, X-Guest-Token
  *
  * Returns group match + members for a guest poller.
- * Requires X-Guest-Id and X-Guest-Token headers.
+ * Uses POST to prevent any browser/CDN caching of the response.
  */
-export async function GET(request: NextRequest) {
+export async function POST(request: NextRequest) {
   const db = getAdminClient();
   if (!db) return NextResponse.json({ error: "Not available." }, { status: 503 });
 
-  const matchId = request.nextUrl.searchParams.get("id");
+  const body = await request.json().catch(() => null) as { matchId?: string } | null;
+  const matchId = body?.matchId;
   if (!matchId) return NextResponse.json({ error: "Missing match id." }, { status: 400 });
 
   const guestId = request.headers.get("x-guest-id");
@@ -49,13 +54,17 @@ export async function GET(request: NextRequest) {
   }
 
   // Fetch members
-  const { data: members } = await db
+  const { data: members, error: membersErr } = await db
     .from("group_members")
     .select("user_id, name, submitted, bid_turn, misses, cpu, place, rating_change, joined_at")
     .eq("match_id", matchId)
     .order("joined_at", { ascending: true });
 
-  return NextResponse.json({ match, members: members ?? [] }, {
-    headers: { "Cache-Control": "no-store, no-cache, must-revalidate", "Pragma": "no-cache" },
+  if (membersErr) {
+    console.error("[group/state] members query error:", membersErr.message);
+  }
+
+  return NextResponse.json({ match, members: members ?? [], _debug: { memberCount: members?.length ?? 0 } }, {
+    headers: NO_CACHE,
   });
 }
