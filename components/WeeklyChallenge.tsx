@@ -128,6 +128,13 @@ export default function WeeklyChallenge() {
               </button>
             ))}
           </div>
+          {tab === "this" && shownWeek.week === "2026-W46" && (
+            <div className="mb-3 rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-center text-xs text-neutral-400">
+              <p>Standings were reset mid-week due to a pool fix — everyone who played was awarded coins.</p>
+              <p className="mt-1 font-semibold text-amber-400/70">Same pool for everyone now. Play again to get back on the board!</p>
+            </div>
+          )}
+
           <p className="mb-2 text-[11px] text-neutral-600">
             {tab === "this" ? "Live standings" : "Final standings"} &middot; ranked by series result, then team rating, then fewest tries
             &middot; top 5 earn coins
@@ -142,14 +149,9 @@ export default function WeeklyChallenge() {
               ))}
             </div>
           ) : rows.length === 0 ? (
-            <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500">
-              {tab === "this" && shownWeek.week === "2026-W46" ? (
-                <>
-                  <p>Standings were reset mid-week due to a pool fix — everyone who played was awarded coins.</p>
-                  <p className="mt-1 font-semibold text-amber-400/70">Same pool for everyone now. Be the first on the new board!</p>
-                </>
-              ) : tab === "this" ? "No entries yet. Be the first on the board." : "Nobody played last week's challenge."}
-            </div>
+            <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500">
+              {tab === "this" ? "No entries yet. Be the first on the board." : "Nobody played last week's challenge."}
+            </p>
           ) : (
             <ChallengeStandings rows={rows} meId={user?.id ?? null} limit={5} />
           )}
