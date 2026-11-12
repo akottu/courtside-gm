@@ -267,16 +267,17 @@ function GroupPageInner({
                 </li>
               );
             }
-            // Empty seat — host can click to add a CPU
+            // Empty seat — only the FIRST empty slot is clickable to add a CPU
+            const isNextEmpty = i === members.length;
             return (
               <li
                 key={`empty-${i}`}
                 className={`flex items-center justify-between rounded-xl border border-dashed border-neutral-800 px-4 py-2.5 text-sm text-neutral-600 ${
-                  isHost ? "cursor-pointer hover:border-neutral-600 hover:text-neutral-400 transition" : ""
+                  isHost && isNextEmpty ? "cursor-pointer hover:border-neutral-600 hover:text-neutral-400 transition" : ""
                 }`}
-                onClick={isHost ? () => void act({ op: "add_cpu", id: match.id, difficulty: "medium" }) : undefined}
+                onClick={isHost && isNextEmpty ? () => void act({ op: "add_cpu", id: match.id, difficulty: "medium" }) : undefined}
               >
-                <span className="font-semibold">{isHost ? "+ Add CPU" : "Open seat"}</span>
+                <span className="font-semibold">{isHost && isNextEmpty ? "+ Add CPU" : "Open seat"}</span>
               </li>
             );
           })}
