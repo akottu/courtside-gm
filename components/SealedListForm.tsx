@@ -125,7 +125,7 @@ export default function SealedListForm({
                       const n = Number(e.target.value.replace(/[^0-9]/g, "") || "0");
                       set(p.id, { amount: Math.min(STARTING_BUDGET, n) });
                     }}
-                    className="h-8 w-11 rounded-lg border border-neutral-800 bg-neutral-950 text-center font-mono text-sm font-bold text-white focus:border-amber-500 focus:outline-none disabled:text-neutral-700"
+                    className="h-8 w-11 rounded-lg border border-neutral-800 bg-neutral-950 text-center font-mono text-[16px] font-bold text-white focus:border-amber-500 focus:outline-none disabled:text-neutral-700"
                   />
                   <button
                     type="button"
