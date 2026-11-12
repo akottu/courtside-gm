@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import type { BracketSeries, GroupResults, GroupState } from "@/lib/groupDraft";
 
@@ -197,41 +198,58 @@ function DesktopBracket({ results, state, mySeat }: VisualBracketProps) {
 
 function MobileBracket({ results, state, mySeat }: VisualBracketProps) {
   const totalRounds = results.rounds.length;
+  // Start on the final round so the result is immediately visible
+  const [activeRound, setActiveRound] = useState(totalRounds - 1);
+  const round = results.rounds[activeRound];
 
   return (
-    <div className="flex flex-col gap-1">
-      {results.rounds.map((round, i) => {
-        const label = roundLabel(totalRounds, i);
-        return (
-          <div key={i}>
-            <div className="flex items-center gap-2 mb-1" style={{ paddingLeft: i * 12 }}>
-              {i > 0 && (
-                <div className="flex flex-col items-center text-neutral-700">
-                  <div className="h-3 w-px bg-neutral-700" />
-                  <span className="text-[10px]">▼</span>
-                </div>
-              )}
-              <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-                {label}
-              </p>
-            </div>
-            <div
-              className="flex flex-col gap-1.5 mb-3"
-              style={{ paddingLeft: i * 12 }}
+    <div className="flex flex-col gap-3">
+      {/* Tab bar */}
+      <div className="flex overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900/60">
+        {results.rounds.map((_, i) => {
+          const label = roundLabel(totalRounds, i);
+          const active = i === activeRound;
+          return (
+            <button
+              key={i}
+              onClick={() => setActiveRound(i)}
+              className={`flex-1 py-2.5 text-center text-[11px] font-bold uppercase tracking-wider transition ${
+                active
+                  ? "bg-amber-500/15 text-amber-400 border-b-2 border-amber-500"
+                  : "text-neutral-500 hover:text-neutral-300"
+              }`}
             >
-              {round.map((s, j) => (
-                <MatchupCard
-                  key={j}
-                  series={s}
-                  state={state}
-                  results={results}
-                  mySeat={mySeat}
-                />
-              ))}
-            </div>
-          </div>
-        );
-      })}
+              {label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Matchups for the active round */}
+      <div className="flex flex-col gap-2">
+        {round.map((s, j) => (
+          <MatchupCard
+            key={j}
+            series={s}
+            state={state}
+            results={results}
+            mySeat={mySeat}
+          />
+        ))}
+      </div>
+
+      {/* Round navigation hint */}
+      <div className="flex justify-center gap-1.5">
+        {results.rounds.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setActiveRound(i)}
+            className={`h-1.5 rounded-full transition ${
+              i === activeRound ? "w-6 bg-amber-500" : "w-1.5 bg-neutral-700"
+            }`}
+          />
+        ))}
+      </div>
     </div>
   );
 }
