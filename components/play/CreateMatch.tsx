@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { useCoins } from "@/lib/useCoins";
 import { useWins } from "@/lib/useWins";
 import { isPoolUnlocked, POOL_CONDITIONS, poolDisplayInfo } from "@/lib/poolUnlocks";
+import { poolSize } from "@/lib/pools";
 import { groupAction } from "@/lib/groupClient";
 import { matchAction } from "@/lib/matchClient";
 import { LIVE_BID_SECONDS } from "@/lib/pvp";
@@ -164,6 +165,7 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
       <PoolPicker
         category={category}
         setCategory={setCategory}
+        minPlayers={size === "group" ? groupSize * 5 : 0}
       />
 
       {audience === "online" ? (
@@ -219,9 +221,11 @@ const POOL_GROUPS: { label: string; poolIds: string[] }[] = [
   { label: "Ultimate", poolIds: ["all-decades", "legends"] },
 ];
 
-function PoolPicker({ category, setCategory }: {
+function PoolPicker({ category, setCategory, minPlayers = 0 }: {
   category: string;
   setCategory: (c: string) => void;
+  /** Hide pools with fewer players than this (for group drafts). */
+  minPlayers?: number;
 }) {
   const { wins } = useWins();
   const { purchasedPools, unlockedPools } = useCoins();
@@ -285,6 +289,7 @@ function PoolPicker({ category, setCategory }: {
           {POOL_GROUPS.map((group) => {
             const available = group.poolIds.filter((id) => {
               if (!playableSet.has(id)) return false;
+              if (minPlayers > 0 && poolSize(id) < minPlayers) return false;
               if (!searchLower) return true;
               return poolDisplayInfo(id).name.toLowerCase().includes(searchLower) || id.includes(searchLower);
             });

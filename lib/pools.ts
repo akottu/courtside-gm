@@ -277,3 +277,8 @@ export function drawPool(poolId: string): Player[] {
 export function allPoolIds(): string[] {
   return Object.keys(POOL_DATA);
 }
+
+/** Number of unique players in a pool (after dedup). */
+export function poolSize(poolId: string): number {
+  return getPool(poolId).length;
+}
