@@ -78,7 +78,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .maybeSingle();
 
     if (data) {
-      setProfile(data as Profile);
+      const p = data as Profile;
+      // The DB trigger uses the full Google name ("Daniel G.") — fix it up
+      // to the short GM name format if no username has been set yet.
+      if (!p.username && supabase && backfilledFor.current !== current.id) {
+        backfilledFor.current = current.id;
+        const gmName = shortName(nameFromUser(current));
+        const { error: upErr } = await supabase
+          .from("profiles")
+          .update({ display_name: gmName, username: gmName })
+          .eq("id", current.id);
+        if (!upErr) {
+          p.display_name = gmName;
+          p.username = gmName;
+        }
+      }
+      setProfile(p);
       return;
     }
     if (selectError) {
