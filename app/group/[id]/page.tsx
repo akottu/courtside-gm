@@ -17,6 +17,7 @@ import ShareButton, { lineupIds } from "@/components/ShareButton";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
 import { describeRound } from "@/components/group/describeRound";
+import { chemistryBonuses } from "@/lib/chemistry";
 
 const primaryBtn =
   "rounded-xl bg-amber-500 px-5 py-2.5 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98] disabled:opacity-50";
@@ -550,18 +551,30 @@ function GroupResultsView({
       <section>
         <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-amber-400">Teams</h2>
         <div className="grid gap-5 sm:grid-cols-2">
-          {[...standings].sort((a, b) => (a.seat === me ? -1 : b.seat === me ? 1 : 0)).map((s) => (
-            <div key={s.seat}>
-              <p className="mb-2 text-sm font-semibold text-neutral-300">
-                {s.seat === me ? "Your team" : s.name} <span className="text-neutral-600">&middot; ${s.budget} left</span>
-              </p>
-              <div className="flex flex-col gap-1.5">
-                {s.roster.map((entry, i) => (
-                  <RosterSlot key={i} entry={entry} index={i} showRating />
-                ))}
+          {[...standings].sort((a, b) => (a.seat === me ? -1 : b.seat === me ? 1 : 0)).map((s) => {
+            const bonuses = chemistryBonuses(s.roster, match.category);
+            const chemSlots = new Set(bonuses.map((b, i) => b > 0 ? i : -1).filter((i) => i >= 0));
+            return (
+              <div key={s.seat}>
+                <p className="mb-2 text-sm font-semibold text-neutral-300">
+                  {s.seat === me ? "Your team" : s.name} <span className="text-neutral-600">&middot; ${s.budget} left</span>
+                </p>
+                <div className="flex flex-col gap-1.5">
+                  {s.roster.map((entry, i) => (
+                    <RosterSlot
+                      key={i}
+                      entry={entry}
+                      index={i}
+                      showRating
+                      chemistrySlots={chemSlots}
+                      chemistryBonus={bonuses[i] || undefined}
+                      category={match.category}
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

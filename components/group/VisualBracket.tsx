@@ -131,7 +131,7 @@ function DesktopBracket({ results, state, mySeat }: VisualBracketProps) {
   const CARD_H = 72;
   const GAP = 12;
   const COL_W = 220;
-  const COL_GAP = 48;
+  const COL_GAP = 56;
 
   return (
     <div className="relative flex items-start gap-0" style={{ minHeight: totalRounds > 2 ? 400 : 200 }}>
@@ -168,7 +168,6 @@ function DesktopBracket({ results, state, mySeat }: VisualBracketProps) {
                 style={{ left: COL_W, width: COL_GAP, height: totalH + 24 /* +24 for label */ }}
               >
                 {results.rounds[ri + 1].map((_, ni) => {
-                  // This next-round matchup ni is fed by matchups ni*2 and ni*2+1
                   const nextBlockH = totalH / results.rounds[ri + 1].length;
                   const feederBlockH = blockH;
 
@@ -176,21 +175,17 @@ function DesktopBracket({ results, state, mySeat }: VisualBracketProps) {
                   const feederTop1 = (ni * 2 + 1) * feederBlockH + (feederBlockH - CARD_H) / 2;
                   const nextTop = ni * nextBlockH + (nextBlockH - CARD_H) / 2;
 
-                  const y0 = feederTop0 + CARD_H / 2 + 24; // +24 for label offset
+                  const y0 = feederTop0 + CARD_H / 2 + 24;
                   const y1 = feederTop1 + CARD_H / 2 + 24;
                   const yNext = nextTop + CARD_H / 2 + 24;
-                  const midX = COL_GAP / 2;
+                  const qx = COL_GAP * 0.35;
 
                   return (
-                    <g key={ni}>
-                      {/* Horizontal from matchup a → middle */}
-                      <line x1={0} y1={y0} x2={midX} y2={y0} stroke="#404040" strokeWidth={1.5} />
-                      {/* Horizontal from matchup b → middle */}
-                      <line x1={0} y1={y1} x2={midX} y2={y1} stroke="#404040" strokeWidth={1.5} />
-                      {/* Vertical connecting the two */}
-                      <line x1={midX} y1={y0} x2={midX} y2={y1} stroke="#404040" strokeWidth={1.5} />
-                      {/* Horizontal from middle → next round matchup */}
-                      <line x1={midX} y1={yNext} x2={COL_GAP} y2={yNext} stroke="#404040" strokeWidth={1.5} />
+                    <g key={ni} fill="none" stroke="#404040" strokeWidth={1.5}>
+                      {/* Curve from feeder a → next round */}
+                      <path d={`M 0 ${y0} C ${qx} ${y0}, ${COL_GAP - qx} ${yNext}, ${COL_GAP} ${yNext}`} />
+                      {/* Curve from feeder b → next round */}
+                      <path d={`M 0 ${y1} C ${qx} ${y1}, ${COL_GAP - qx} ${yNext}, ${COL_GAP} ${yNext}`} />
                     </g>
                   );
                 })}

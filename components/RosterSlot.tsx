@@ -1,6 +1,7 @@
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import { penaltyForSlot } from "@/lib/positionPenalty";
 import { teamAbbrev, countryCode } from "@/lib/chemistry";
+import { getTier } from "@/lib/tiers";
 import { ROSTER_POSITIONS } from "@/lib/types";
 import type { Player, RosterEntry } from "@/lib/types";
 
@@ -74,29 +75,30 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
               </span>
             )}
           </div>
-          <div className="flex items-center justify-between text-xs text-neutral-400">
-            <span>{entry.player.positions.join("/")}</span>
-            <span className="font-mono text-amber-400">${entry.paid}</span>
-          </div>
+          <p className="text-xs text-neutral-500">{entry.player.positions.join("/")}</p>
         </div>
-        {hasChemistry && chemistryBonus ? (
-          <span className="shrink-0 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-400">
-            +{chemistryBonus}
-          </span>
-        ) : null}
-        {showRating && (
-          <span
-            className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${
-              slotPenalty > 0
-                ? "bg-red-900/30 text-red-400"
-                : "bg-neutral-800 text-neutral-300"
-            }`}
-          >
-            {slotPenalty > 0
-              ? `${entry.player.rating}→${effectiveRating}`
-              : entry.player.rating}
-          </span>
-        )}
+        {/* Right side: bid + rating info stacked vertically, right-aligned */}
+        <div className="flex shrink-0 items-center gap-2">
+          <span className="font-mono text-xs text-amber-400">${entry.paid}</span>
+          {showRating ? (
+            <div className="flex items-center gap-1">
+              {slotPenalty > 0 && (
+                <span className="text-[10px] font-bold text-red-400">−{slotPenalty}</span>
+              )}
+              {hasChemistry && chemistryBonus ? (
+                <span className="text-[10px] font-bold text-emerald-400">+{chemistryBonus}</span>
+              ) : null}
+              <span
+                className="font-mono text-sm font-bold"
+                style={{ color: getTier(slotPenalty > 0 ? effectiveRating : entry.player.rating).color }}
+              >
+                {slotPenalty > 0 || (hasChemistry && chemistryBonus)
+                  ? effectiveRating + (chemistryBonus ?? 0)
+                  : entry.player.rating}
+              </span>
+            </div>
+          ) : null}
+        </div>
       </div>
     );
   }
