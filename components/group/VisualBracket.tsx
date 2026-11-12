@@ -127,24 +127,26 @@ function MatchupCard({
 
 function DesktopBracket({ results, state, mySeat }: VisualBracketProps) {
   const totalRounds = results.rounds.length;
-  // Each matchup card height ~ 72px, gap between matchups in a round ~ 8px
   const CARD_H = 72;
   const GAP = 12;
   const COL_W = 220;
   const COL_GAP = 56;
+  const LABEL_H = 24;
+
+  // One consistent height for ALL columns, based on the first round
+  const firstRoundCount = results.rounds[0].length;
+  const totalH = firstRoundCount * (CARD_H + GAP) - GAP;
+
+  // Pre-compute each matchup's vertical center (absolute, same coord system)
+  const cardCenters: number[][] = results.rounds.map((round) => {
+    const blockH = totalH / round.length;
+    return round.map((_, mi) => mi * blockH + blockH / 2);
+  });
 
   return (
-    <div className="relative flex items-start gap-0" style={{ minHeight: totalRounds > 2 ? 400 : 200 }}>
+    <div className="relative flex items-start gap-0" style={{ minHeight: totalH + LABEL_H }}>
       {results.rounds.map((round, ri) => {
-        // Vertical spacing doubles each round so matchups center between their feeders
-        const matchCount = round.length;
-        // How tall the full column of this round's matchups is, if we space them to center
-        // between previous-round feeders
-        const prevMatchCount = ri > 0 ? results.rounds[ri - 1].length : matchCount;
-        const prevBlockH = CARD_H + GAP;
-        const totalH = prevMatchCount * prevBlockH - GAP;
-        // Each matchup in this round should be centered between its two feeder matchups
-        const blockH = totalH / matchCount;
+        const blockH = totalH / round.length;
 
         return (
           <div key={ri} className="relative flex flex-col" style={{ width: COL_W, marginRight: ri < totalRounds - 1 ? COL_GAP : 0 }}>
@@ -161,31 +163,24 @@ function DesktopBracket({ results, state, mySeat }: VisualBracketProps) {
                 );
               })}
             </div>
-            {/* SVG connector lines to next round */}
+            {/* SVG bezier connectors to next round */}
             {ri < totalRounds - 1 && (
               <svg
                 className="pointer-events-none absolute top-0"
-                style={{ left: COL_W, width: COL_GAP, height: totalH + 24 /* +24 for label */ }}
+                style={{ left: COL_W, width: COL_GAP, height: totalH + LABEL_H }}
               >
                 {results.rounds[ri + 1].map((_, ni) => {
-                  const nextBlockH = totalH / results.rounds[ri + 1].length;
-                  const feederBlockH = blockH;
-
-                  const feederTop0 = ni * 2 * feederBlockH + (feederBlockH - CARD_H) / 2;
-                  const feederTop1 = (ni * 2 + 1) * feederBlockH + (feederBlockH - CARD_H) / 2;
-                  const nextTop = ni * nextBlockH + (nextBlockH - CARD_H) / 2;
-
-                  const y0 = feederTop0 + CARD_H / 2 + 24;
-                  const y1 = feederTop1 + CARD_H / 2 + 24;
-                  const yNext = nextTop + CARD_H / 2 + 24;
+                  // Centers of the two feeder matchups in this round
+                  const cy0 = cardCenters[ri][ni * 2] + LABEL_H;
+                  const cy1 = cardCenters[ri][ni * 2 + 1] + LABEL_H;
+                  // Center of the destination matchup in the next round
+                  const cyNext = cardCenters[ri + 1][ni] + LABEL_H;
                   const qx = COL_GAP * 0.35;
 
                   return (
                     <g key={ni} fill="none" stroke="#404040" strokeWidth={1.5}>
-                      {/* Curve from feeder a → next round */}
-                      <path d={`M 0 ${y0} C ${qx} ${y0}, ${COL_GAP - qx} ${yNext}, ${COL_GAP} ${yNext}`} />
-                      {/* Curve from feeder b → next round */}
-                      <path d={`M 0 ${y1} C ${qx} ${y1}, ${COL_GAP - qx} ${yNext}, ${COL_GAP} ${yNext}`} />
+                      <path d={`M 0 ${cy0} C ${qx} ${cy0}, ${COL_GAP - qx} ${cyNext}, ${COL_GAP} ${cyNext}`} />
+                      <path d={`M 0 ${cy1} C ${qx} ${cy1}, ${COL_GAP - qx} ${cyNext}, ${COL_GAP} ${cyNext}`} />
                     </g>
                   );
                 })}
