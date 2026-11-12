@@ -4,12 +4,24 @@
     "playerId": 2,
     "name": "LeBron James",
     "number": 23,
-    "positions": ["SF", "PF", "PG"],
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
     "era": "2000s-2020s",
     "team": "Cavaliers",
-    "teams": ["Cavaliers", "Heat", "Lakers"],
-    "rating": 95,
-    "accolades": ["4x MVP", "4x Champion", "All-Time Leading Scorer"],
+    "teams": [
+      "Cavaliers",
+      "Heat",
+      "Lakers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "4x MVP",
+      "4x Champion",
+      "All-Time Leading Scorer"
+    ],
     "country": "USA",
     "rings": 4
   },
@@ -18,12 +30,22 @@
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 34,
-    "positions": ["PF", "SF", "C"],
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
     "era": "2010s-2020s",
     "team": "Bucks",
-    "teams": ["Bucks"],
+    "teams": [
+      "Bucks"
+    ],
     "rating": 96,
-    "accolades": ["2x MVP", "Champion", "Finals MVP"],
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
     "country": "Greece",
     "rings": 1
   },
@@ -32,12 +54,21 @@
     "playerId": 6,
     "name": "Magic Johnson",
     "number": 32,
-    "positions": ["PG", "SF"],
+    "positions": [
+      "PG",
+      "SF"
+    ],
     "era": "1980s",
     "team": "Lakers",
-    "teams": ["Lakers"],
+    "teams": [
+      "Lakers"
+    ],
     "rating": 96,
-    "accolades": ["5x Champion", "3x MVP", "3x Finals MVP"],
+    "accolades": [
+      "5x Champion",
+      "3x MVP",
+      "3x Finals MVP"
+    ],
     "country": "USA",
     "rings": 5
   },
@@ -46,12 +77,21 @@
     "playerId": 56,
     "name": "Tracy McGrady",
     "number": 1,
-    "positions": ["SG", "SF"],
+    "positions": [
+      "SG",
+      "SF"
+    ],
     "era": "1990s-2010s",
     "team": "Magic",
-    "teams": ["Magic", "Rockets"],
+    "teams": [
+      "Magic",
+      "Rockets"
+    ],
     "rating": 93,
-    "accolades": ["2x Scoring Champ", "7x All-Star"],
+    "accolades": [
+      "2x Scoring Champ",
+      "7x All-Star"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -60,12 +100,23 @@
     "playerId": 42,
     "name": "Kawhi Leonard",
     "number": 2,
-    "positions": ["SF", "SG"],
+    "positions": [
+      "SF",
+      "SG"
+    ],
     "era": "2010s-2020s",
     "team": "Clippers",
-    "teams": ["Spurs", "Raptors", "Clippers"],
+    "teams": [
+      "Spurs",
+      "Raptors",
+      "Clippers"
+    ],
     "rating": 92,
-    "accolades": ["2x Champion", "2x Finals MVP", "2x DPOY"],
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "2x DPOY"
+    ],
     "country": "USA",
     "rings": 2
   },
@@ -74,12 +125,20 @@
     "playerId": 301,
     "name": "Cade Cunningham",
     "number": 2,
-    "positions": ["PG", "SG"],
+    "positions": [
+      "PG",
+      "SG"
+    ],
     "era": "2020s",
     "team": "Pistons",
-    "teams": ["Pistons"],
+    "teams": [
+      "Pistons"
+    ],
     "rating": 91,
-    "accolades": ["All-Star", "#1 Pick"],
+    "accolades": [
+      "All-Star",
+      "#1 Pick"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -88,12 +147,20 @@
     "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
-    "positions": ["SF", "PG"],
+    "positions": [
+      "SF",
+      "PG"
+    ],
     "era": "1980s-1990s",
     "team": "Bulls",
-    "teams": ["Bulls"],
+    "teams": [
+      "Bulls"
+    ],
     "rating": 89,
-    "accolades": ["6x Champion", "All-around defender"],
+    "accolades": [
+      "6x Champion",
+      "All-around defender"
+    ],
     "country": "USA",
     "rings": 6
   },
@@ -102,12 +169,23 @@
     "playerId": 174,
     "name": "Jimmy Butler",
     "number": 22,
-    "positions": ["SF", "SG"],
+    "positions": [
+      "SF",
+      "SG"
+    ],
     "era": "2010s-2020s",
     "team": "Heat",
-    "teams": ["Heat", "Bulls", "Timberwolves", "76ers"],
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Timberwolves",
+      "76ers"
+    ],
     "rating": 89,
-    "accolades": ["6x All-Star", "Playoff Jimmy"],
+    "accolades": [
+      "6x All-Star",
+      "Playoff Jimmy"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -116,12 +194,22 @@
     "playerId": 273,
     "name": "Scottie Barnes",
     "number": 4,
-    "positions": ["SF", "PF", "PG"],
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
     "era": "2020s",
     "team": "Raptors",
-    "teams": ["Raptors"],
+    "teams": [
+      "Raptors"
+    ],
     "rating": 88,
-    "accolades": ["ROY", "All-Star", "MIP"],
+    "accolades": [
+      "ROY",
+      "All-Star",
+      "MIP"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -130,12 +218,21 @@
     "playerId": 173,
     "name": "Bam Adebayo",
     "number": 13,
-    "positions": ["C", "PF"],
+    "positions": [
+      "C",
+      "PF"
+    ],
     "era": "2010s-2020s",
     "team": "Heat",
-    "teams": ["Heat"],
+    "teams": [
+      "Heat"
+    ],
     "rating": 87,
-    "accolades": ["3x All-Star", "All-Defense", "Switchable big"],
+    "accolades": [
+      "3x All-Star",
+      "All-Defense",
+      "Switchable big"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -144,12 +241,20 @@
     "playerId": 180,
     "name": "Evan Mobley",
     "number": 4,
-    "positions": ["PF", "C"],
+    "positions": [
+      "PF",
+      "C"
+    ],
     "era": "2020s",
     "team": "Cavaliers",
-    "teams": ["Cavaliers"],
+    "teams": [
+      "Cavaliers"
+    ],
     "rating": 87,
-    "accolades": ["All-Star", "Unicorn defender"],
+    "accolades": [
+      "All-Star",
+      "Unicorn defender"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -158,12 +263,21 @@
     "playerId": 321,
     "name": "Draymond Green",
     "number": 23,
-    "positions": ["PF", "C"],
+    "positions": [
+      "PF",
+      "C"
+    ],
     "era": "2010s-2020s",
     "team": "Warriors",
-    "teams": ["Warriors"],
+    "teams": [
+      "Warriors"
+    ],
     "rating": 84,
-    "accolades": ["4x Champion", "DPOY", "Triple-double threat"],
+    "accolades": [
+      "4x Champion",
+      "DPOY",
+      "Triple-double threat"
+    ],
     "country": "USA",
     "rings": 4
   },
@@ -172,12 +286,20 @@
     "playerId": 302,
     "name": "Jalen Williams",
     "number": 8,
-    "positions": ["SG", "SF", "PG"],
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
     "era": "2020s",
     "team": "Thunder",
-    "teams": ["Thunder"],
+    "teams": [
+      "Thunder"
+    ],
     "rating": 84,
-    "accolades": ["All-Star"],
+    "accolades": [
+      "All-Star"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -186,12 +308,22 @@
     "playerId": 397,
     "name": "Ben Simmons",
     "number": 25,
-    "positions": ["PG", "PF"],
+    "positions": [
+      "PG",
+      "PF"
+    ],
     "era": "2010s-2020s",
     "team": "76ers",
-    "teams": ["76ers", "Nets"],
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
     "rating": 84,
-    "accolades": ["ROY", "3x All-Star", "All-Defense"],
+    "accolades": [
+      "ROY",
+      "3x All-Star",
+      "All-Defense"
+    ],
     "country": "Australia",
     "rings": 0
   },
@@ -200,12 +332,22 @@
     "playerId": 75,
     "name": "Grant Hill",
     "number": 33,
-    "positions": ["SF", "PG"],
+    "positions": [
+      "SF",
+      "PG"
+    ],
     "era": "1990s-2000s",
     "team": "Pistons",
-    "teams": ["Pistons", "Magic", "Suns"],
+    "teams": [
+      "Pistons",
+      "Magic",
+      "Suns"
+    ],
     "rating": 83,
-    "accolades": ["7x All-Star", "Co-ROY"],
+    "accolades": [
+      "7x All-Star",
+      "Co-ROY"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -214,12 +356,23 @@
     "playerId": 68,
     "name": "Paul George",
     "number": 13,
-    "positions": ["SF", "SG"],
+    "positions": [
+      "SF",
+      "SG"
+    ],
     "era": "2010s-2020s",
     "team": "Pacers",
-    "teams": ["Pacers", "Thunder", "Clippers", "76ers"],
+    "teams": [
+      "Pacers",
+      "Thunder",
+      "Clippers",
+      "76ers"
+    ],
     "rating": 83,
-    "accolades": ["9x All-Star", "Comeback player"],
+    "accolades": [
+      "9x All-Star",
+      "Comeback player"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -228,12 +381,21 @@
     "playerId": 76,
     "name": "Penny Hardaway",
     "number": 1,
-    "positions": ["PG", "SG"],
+    "positions": [
+      "PG",
+      "SG"
+    ],
     "era": "1990s-2000s",
     "team": "Magic",
-    "teams": ["Magic", "Suns"],
+    "teams": [
+      "Magic",
+      "Suns"
+    ],
     "rating": 82,
-    "accolades": ["4x All-Star", "Could do everything"],
+    "accolades": [
+      "4x All-Star",
+      "Could do everything"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -242,12 +404,23 @@
     "playerId": 378,
     "name": "Lamar Odom",
     "number": 7,
-    "positions": ["PF", "SF"],
+    "positions": [
+      "PF",
+      "SF"
+    ],
     "era": "1990s-2010s",
     "team": "Lakers",
-    "teams": ["Clippers", "Heat", "Lakers", "Mavericks"],
+    "teams": [
+      "Clippers",
+      "Heat",
+      "Lakers",
+      "Mavericks"
+    ],
     "rating": 80,
-    "accolades": ["2x Champion", "6th Man of the Year"],
+    "accolades": [
+      "2x Champion",
+      "6th Man of the Year"
+    ],
     "country": "USA",
     "rings": 2
   },
@@ -256,12 +429,20 @@
     "playerId": 294,
     "name": "Josh Giddey",
     "number": 3,
-    "positions": ["PG", "SF"],
+    "positions": [
+      "PG",
+      "SF"
+    ],
     "era": "2020s",
     "team": "Thunder",
-    "teams": ["Thunder", "Bulls"],
+    "teams": [
+      "Thunder",
+      "Bulls"
+    ],
     "rating": 79,
-    "accolades": ["Triple-double machine"],
+    "accolades": [
+      "Triple-double machine"
+    ],
     "country": "Australia",
     "rings": 0
   },
@@ -270,12 +451,26 @@
     "playerId": 406,
     "name": "Boris Diaw",
     "number": 33,
-    "positions": ["PF", "SF", "C"],
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
     "era": "2000s-2010s",
     "team": "Hawks",
-    "teams": ["Hawks", "Suns", "Bobcats", "Spurs", "Jazz"],
+    "teams": [
+      "Hawks",
+      "Suns",
+      "Bobcats",
+      "Spurs",
+      "Jazz"
+    ],
     "rating": 77,
-    "accolades": ["Champion", "MIP", "Point-center"],
+    "accolades": [
+      "Champion",
+      "MIP",
+      "Point-center"
+    ],
     "country": "France",
     "rings": 1
   }
