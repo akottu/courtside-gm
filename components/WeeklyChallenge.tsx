@@ -13,6 +13,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { currentChallenge, previousChallenge, timeLeft } from "@/lib/challenge";
 import { fetchChallengeStandings, type ChallengeStandingRow } from "@/lib/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { generateSyntheticChallengeEntries } from "@/lib/syntheticPlayers";
 
 // Standings are live: everyone can see where they stand and keep trying.
 const REFRESH_MS = 20_000;
@@ -51,7 +52,27 @@ export default function WeeklyChallenge() {
       void fetchChallengeStandings(client, shownWeek.week).then((result) => {
         if (!active) return;
         if (result.ok) {
-          setRows(result.rows);
+          // Fill with synthetics if fewer than 5 real entries
+          const TARGET = 5;
+          let final = result.rows;
+          if (final.length < TARGET) {
+            const synthetics = generateSyntheticChallengeEntries(shownWeek.week, 8) as unknown as ChallengeStandingRow[];
+            const merged = [...final, ...synthetics];
+            // Sort: wins first, then team_rating desc
+            merged.sort((a, b) => {
+              if (a.user_won !== b.user_won) return a.user_won ? -1 : 1;
+              return b.team_rating - a.team_rating;
+            });
+            const ids = new Set<string>();
+            final = [];
+            for (const e of merged) {
+              if (ids.has(e.user_id)) continue;
+              ids.add(e.user_id);
+              final.push(e);
+              if (final.length >= TARGET) break;
+            }
+          }
+          setRows(final);
           setFailed(false);
         } else setFailed(true);
       });

@@ -48,6 +48,80 @@ export interface SyntheticEntry {
  * Generate N synthetic leaderboard entries for a given dateLabel (e.g. "2026-11-12").
  * Each entry has a deterministic name, rating, and series result.
  */
+/** Synthetic entry for weekly challenge standings. */
+export interface SyntheticChallengeEntry {
+  user_id: string;
+  display_name: string;
+  avatar_url: null;
+  series_result: string;
+  user_won: boolean;
+  margin: number;
+  team_rating: number;
+  cpu_rating: number;
+  attempts: number;
+  tries_to_best: number;
+  played_at: string;
+  gm_title: string | null;
+  synthetic: true;
+}
+
+/**
+ * Generate N synthetic weekly challenge entries for a given week label (e.g. "2026-W46").
+ */
+export function generateSyntheticChallengeEntries(weekLabel: string, count: number): SyntheticChallengeEntry[] {
+  let seed = 0;
+  for (let i = 0; i < weekLabel.length; i++) {
+    seed = (seed * 37 + weekLabel.charCodeAt(i)) & 0x7fffffff;
+  }
+  const rng = makeLcg(seed);
+
+  const entries: SyntheticChallengeEntry[] = [];
+  const usedNames = new Set<string>();
+
+  for (let i = 0; i < count; i++) {
+    let name: string;
+    let attempts = 0;
+    do {
+      name = NICKNAMES[Math.floor(rng() * NICKNAMES.length)];
+      attempts++;
+    } while (usedNames.has(name) && attempts < 20);
+    usedNames.add(name);
+
+    const won = rng() > 0.3; // 70% win rate
+    const teamRating = won ? 78 + rng() * 14 : 72 + rng() * 12;
+    const cpuRating = 78 + rng() * 10;
+    const losses = won ? Math.floor(rng() * 4) : 4;
+    const wins = won ? 4 : Math.floor(rng() * 4);
+    const seriesResult = `${Math.max(wins, losses)}-${Math.min(wins, losses)}`;
+    const margin = teamRating - cpuRating;
+    const gmTitle = GM_TITLES[Math.floor(rng() * GM_TITLES.length)];
+    const triesToBest = 1 + Math.floor(rng() * 3);
+
+    entries.push({
+      user_id: `synth-${weekLabel}-${i}`,
+      display_name: name,
+      avatar_url: null,
+      series_result: seriesResult,
+      user_won: won,
+      margin: +margin.toFixed(1),
+      team_rating: +teamRating.toFixed(1),
+      cpu_rating: +cpuRating.toFixed(1),
+      attempts: triesToBest,
+      tries_to_best: triesToBest,
+      played_at: new Date().toISOString(),
+      gm_title: gmTitle,
+      synthetic: true,
+    });
+  }
+
+  // Sort: wins first, then by team rating desc
+  entries.sort((a, b) => {
+    if (a.user_won !== b.user_won) return a.user_won ? -1 : 1;
+    return b.team_rating - a.team_rating;
+  });
+  return entries;
+}
+
 export function generateSyntheticEntries(dateLabel: string, count: number): SyntheticEntry[] {
   // Seed from date string
   let seed = 0;
