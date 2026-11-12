@@ -263,7 +263,7 @@ const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
   "mvps": { name: "MVPs", description: "League MVP winners — the best of the best" },
   "all-nba": { name: "All-NBA", description: "All-NBA selections and perennial All-Stars" },
   "all-defense": { name: "All-Defense", description: "Elite defenders — All-Defense, blocks, steals leaders" },
-  "roty": { name: "ROTY", description: "Every Rookie of the Year winner" },
+  "roty": { name: "ROTYs", description: "Every Rookie of the Year winner" },
   "dpoy": { name: "DPOYs", description: "Defensive Player of the Year winners and All-Defense selections" },
   "scoring-champs": { name: "Scoring Champs", description: "Scoring title winners and 20+ PPG scorers" },
   "team-usa": { name: "Team USA", description: "American All-Stars who represented the red, white and blue" },

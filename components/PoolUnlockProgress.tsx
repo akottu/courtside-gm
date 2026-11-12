@@ -22,20 +22,23 @@ function CheckIcon({ className }: { className?: string }) {
   );
 }
 
-/** Group conditions by type for display. */
-const DISPLAY_GROUPS: { label: string; filter: (c: PoolUnlockCondition) => boolean }[] = [
-  { label: "Starter", filter: (c) => ["modern-day", "fan-favorites", "highlight-reel", "clutch", "trash-talkers", "athletic-freaks"].includes(c.poolId) },
-  { label: "Accolades", filter: (c) => ["all-stars", "hall-of-fame", "team-usa", "nba-75", "international", "retired-jerseys"].includes(c.poolId) },
-  { label: "Awards", filter: (c) => ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"].includes(c.poolId) },
-  { label: "Rings", filter: (c) => ["champions", "no-rings", "dynasty", "three-peat", "finals-mvps", "six-plus-rings"].includes(c.poolId) },
-  { label: "By Era", filter: (c) => (c.poolId.endsWith("-stars") && c.poolId !== "all-stars") || c.poolId === "pre-merger" },
-  { label: "Team Legends", filter: (c) => c.poolId.endsWith("-legends") && c.poolId !== "all-decades" },
-  { label: "Positions", filter: (c) => ["big-men", "guards-only", "wings", "pg-only", "sg-only", "sf-only", "pf-only", "c-only", "versatile", "sharpshooters", "defenders", "sixth-men"].includes(c.poolId) },
-  { label: "Career Paths", filter: (c) => ["one-team", "journeymen", "undrafted", "second-rounders", "number-one-picks", "second-act"].includes(c.poolId) },
-  { label: "Jersey Numbers", filter: (c) => c.poolId.startsWith("jersey-") },
-  { label: "Analyst Lists", filter: (c) => ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25", "slam-75", "cbs-50", "athletic-75", "br-50", "fox-50", "statmuse-40"].includes(c.poolId) },
-  { label: "Ultimate", filter: (c) => ["goat-debate", "playoff-legends", "floor-raisers", "fifty-forty-ninety", "all-decades", "legends"].includes(c.poolId) },
+/** Ordered pool IDs per section — controls display order exactly. */
+const DISPLAY_GROUPS: { label: string; poolIds: string[] }[] = [
+  { label: "Starter", poolIds: ["modern-day", "fan-favorites", "highlight-reel", "clutch", "trash-talkers", "athletic-freaks"] },
+  { label: "Accolades", poolIds: ["all-stars", "hall-of-fame", "nba-75", "team-usa", "international", "retired-jerseys"] },
+  { label: "Awards", poolIds: ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"] },
+  { label: "Rings", poolIds: ["champions", "no-rings", "dynasty", "three-peat", "finals-mvps", "six-plus-rings"] },
+  { label: "By Era", poolIds: ["2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars", "1980s-stars", "1970s-stars", "1960s-stars", "pre-merger"] },
+  { label: "Team Legends", poolIds: ["lakers-legends", "celtics-legends", "bulls-legends", "warriors-legends", "knicks-legends", "heat-legends", "sixers-legends", "rockets-legends", "suns-legends", "mavs-legends", "spurs-legends", "bucks-legends"] },
+  { label: "Positions", poolIds: ["guards-only", "wings", "big-men", "pg-only", "sg-only", "sf-only", "pf-only", "c-only", "sixth-men", "sharpshooters", "defenders", "versatile"] },
+  { label: "Career Paths", poolIds: ["journeymen", "one-team", "second-rounders", "undrafted", "number-one-picks", "second-act"] },
+  { label: "Jersey Numbers", poolIds: ["jersey-0", "jersey-1", "jersey-3", "jersey-5", "jersey-7", "jersey-11", "jersey-13", "jersey-21", "jersey-23", "jersey-24", "jersey-33", "jersey-34"] },
+  { label: "Analyst Lists", poolIds: ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25", "slam-75", "cbs-50", "athletic-75", "br-50", "fox-50", "statmuse-40"] },
+  { label: "Ultimate", poolIds: ["goat-debate", "playoff-legends", "floor-raisers", "fifty-forty-ninety", "all-decades", "legends"] },
 ];
+
+/** Map poolId → condition for quick lookup. */
+const CONDITIONS_BY_ID = new Map(POOL_CONDITIONS.map((c) => [c.poolId, c]));
 
 export default function PoolUnlockProgress() {
   const { wins } = useWins();
@@ -55,7 +58,7 @@ export default function PoolUnlockProgress() {
       <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-neutral-500">Pool Unlocks</h2>
       <div className="flex flex-col gap-3">
         {DISPLAY_GROUPS.map((group) => {
-          const conditions = POOL_CONDITIONS.filter(group.filter);
+          const conditions = group.poolIds.map((id) => CONDITIONS_BY_ID.get(id)).filter(Boolean) as PoolUnlockCondition[];
           if (conditions.length === 0) return null;
           const purchasedCount = conditions.filter((c) => {
             const unlocked = isPoolTierUnlocked(c.poolId, wins, unlockedPools);

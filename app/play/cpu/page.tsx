@@ -38,7 +38,7 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
   },
   {
     label: "Accolades",
-    pools: ["all-stars", "hall-of-fame", "team-usa", "nba-75", "international", "retired-jerseys"],
+    pools: ["all-stars", "hall-of-fame", "nba-75", "team-usa", "international", "retired-jerseys"],
   },
   {
     label: "Awards",
@@ -64,14 +64,14 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
   {
     label: "Positions",
     pools: [
-      "guards-only", "wings", "big-men",
+      "guards-only", "wings",  "big-men",
       "pg-only", "sg-only", "sf-only", "pf-only", "c-only",
       "sixth-men", "sharpshooters", "defenders", "versatile",
     ],
   },
   {
     label: "Career Paths",
-    pools: ["one-team", "journeymen", "undrafted", "second-rounders", "number-one-picks", "second-act"],
+    pools: ["journeymen", "one-team", "second-rounders", "undrafted", "number-one-picks", "second-act"],
   },
   {
     label: "Jersey Numbers",
