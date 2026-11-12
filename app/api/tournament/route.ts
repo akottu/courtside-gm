@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { COINS } from "@/lib/coins";
 import { getPool } from "@/lib/pools";
 import { THEMES } from "@/lib/dailyThemes";
 import { CATEGORIES } from "@/lib/categories";
@@ -278,6 +279,26 @@ async function resolveTournament(db: any, tournamentId: string, poolId: string, 
       resolved_at: new Date().toISOString(),
     })
     .eq("id", tournamentId);
+
+  // ── Award coins by placement ──────────────────────────────────────
+  // 1st = champion, 2nd = finals loser, 3rd-4th = lost in semis, 5th-8th = lost in QF
+  const finalistId = sf[0].user_id === champion.user_id ? sf[1].user_id : sf[0].user_id;
+  const qfWinnerIds = new Set(qf.map((e) => e.user_id)); // made it past quarters
+
+  for (const entry of seeded) {
+    if (entry.is_cpu || !entry.user_id) continue;
+    let amount: number;
+    if (entry.user_id === champion.user_id) {
+      amount = COINS.TOURNAMENT_1ST;
+    } else if (entry.user_id === finalistId) {
+      amount = COINS.TOURNAMENT_2ND;
+    } else if (qfWinnerIds.has(entry.user_id)) {
+      amount = COINS.TOURNAMENT_3RD; // won QF, lost in semis = 3rd-4th
+    } else {
+      amount = COINS.TOURNAMENT_5TH; // lost in QF = 5th-8th
+    }
+    void db.rpc("award_coins_server", { uid: entry.user_id, amount }).then(null, () => {});
+  }
 }
 
 /** GET: fetch tournament info + pool players. */

@@ -42,9 +42,10 @@ export const COINS = {
   TOURNAMENT_5TH: 50,    // 5th-8th
 
   // Daily draft leaderboard (top 3 by team rating, wins only)
-  DAILY_1ST: 300,
-  DAILY_2ND: 150,
-  DAILY_3RD: 75,
+  // Modest bonus on top of the 100 CPU_WIN they already earn
+  DAILY_1ST: 100,
+  DAILY_2ND: 50,
+  DAILY_3RD: 25,
 
   // Weekly challenge leaderboard (top 5 by team rating, wins only)
   CHALLENGE_1ST: 1000,

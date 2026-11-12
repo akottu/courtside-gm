@@ -3,11 +3,9 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
-const OFFSET = 57;
-
 /**
- * Small "X GMs active today" line. Counts distinct players who played
- * today (since midnight ET). Adds a fixed offset for social proof.
+ * Small "X drafts today" line. Counts total games played today
+ * (since midnight ET). Shows real numbers — no inflation.
  */
 export default function PlayersToday() {
   const [count, setCount] = useState<number | null>(null);
@@ -23,26 +21,25 @@ export default function PlayersToday() {
       inEastern.setHours(0, 0, 0, 0);
       const todayStart = new Date(inEastern.getTime() + diffMs);
 
-      // Count distinct users who played today
-      const { data } = await supabase
+      // Count total games played today (more impressive than unique users)
+      const { count: total } = await supabase
         .from("games")
-        .select("user_id")
+        .select("id", { count: "exact", head: true })
         .gte("played_at", todayStart.toISOString());
 
-      if (cancelled || !data) return;
-      const unique = new Set((data as { user_id: string }[]).map((r) => r.user_id));
-      setCount(unique.size + OFFSET);
+      if (cancelled || total === null) return;
+      setCount(total);
     })();
 
     return () => { cancelled = true; };
   }, []);
 
-  if (count === null) return null;
+  if (count === null || count === 0) return null;
 
   return (
     <p className="flex items-center justify-center gap-1.5 text-xs text-neutral-500">
       <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
-      {count} GMs active today
+      {count} draft{count !== 1 ? "s" : ""} played today
     </p>
   );
 }
