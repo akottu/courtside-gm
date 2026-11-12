@@ -1,5 +1,4 @@
 import ActivityFeed from "@/components/ActivityFeed";
-import DailyLeaderboard from "@/components/DailyLeaderboard";
 import DailyThemeCard from "@/components/DailyThemeCard";
 import WeeklyTournament from "@/components/DailyTournament";
 import MuteButton from "@/components/MuteButton";
@@ -31,8 +30,6 @@ export default function LandingPage() {
         <WeeklyChallenge />
 
         <DailyThemeCard />
-
-        <DailyLeaderboard />
 
         <OpenGamesAlert />
 
