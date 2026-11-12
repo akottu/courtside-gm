@@ -80,21 +80,29 @@ export default function ActivityFeed() {
     <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
       <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent Activity</p>
       <div className="mt-2 space-y-2">
-        {games.map((g) => (
-          <div key={g.id} className="flex items-center gap-2.5">
-            <Avatar name={g.display_name} url={g.avatar_url} size={24} />
-            <div className="min-w-0 flex-1 text-xs">
-              <Link href={`/profile/${g.user_id}`} className="font-bold text-neutral-200 hover:text-amber-400">
-                {g.display_name}
-              </Link>
-              <span className="text-neutral-500">
-                {g.user_won ? " won " : " lost "}
-                {g.series_result} in {categoryName(g.category)}
-              </span>
+        {games.map((g) => {
+          // Parse series_result like "4-1" into player wins vs opponent wins
+          const [w, l] = (g.series_result ?? "").split("-").map(Number);
+          const playerWins = g.user_won ? w : l;
+          const cpuWins = g.user_won ? l : w;
+          return (
+            <div key={g.id} className="flex items-center gap-2.5">
+              <Avatar name={g.display_name} url={g.avatar_url} size={24} />
+              <div className="min-w-0 flex-1 text-xs">
+                <Link href={`/profile/${g.user_id}`} className="font-bold text-neutral-200 hover:text-amber-400">
+                  {g.display_name}
+                </Link>
+                <span className={g.user_won ? "font-semibold text-emerald-400" : "font-semibold text-red-400"}>
+                  {" "}{playerWins}-{cpuWins}{" "}
+                </span>
+                <span className="text-neutral-500">
+                  CPU · {categoryName(g.category)}
+                </span>
+              </div>
+              <span className="whitespace-nowrap text-[10px] text-neutral-600">{timeAgo(g.played_at)}</span>
             </div>
-            <span className="whitespace-nowrap text-[10px] text-neutral-600">{timeAgo(g.played_at)}</span>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
