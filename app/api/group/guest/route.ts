@@ -63,8 +63,10 @@ export async function POST(request: Request) {
       .insert({ match_id: match.id, user_id: guestId, name });
     if (joinErr) throw new HttpError(500, joinErr.message);
 
-    // Bump version so lobby refreshes
-    await db.from("group_matches").update({ version: match.id }).eq("id", match.id);
+    // Touch last_move_at so the host's realtime subscription refreshes
+    await db.from("group_matches")
+      .update({ last_move_at: new Date().toISOString() })
+      .eq("id", match.id);
 
     return NextResponse.json({ guestId, guestToken, name });
   } catch (err) {
