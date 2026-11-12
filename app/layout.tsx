@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
+import GaInternalTag from "@/components/GaInternalTag";
 import { AchievementsProvider } from "@/lib/AchievementsContext";
 import { AuthProvider } from "@/lib/AuthContext";
 import { GameProvider } from "@/lib/GameContext";
@@ -63,6 +64,7 @@ export default function RootLayout({
         {process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         )}
+        <GaInternalTag />
       </body>
     </html>
   );
