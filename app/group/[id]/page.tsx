@@ -579,24 +579,63 @@ function GroupResultsView({
         </div>
       </section>
 
-      <section className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
-        <button onClick={() => setShowLog((v) => !v)} className="flex w-full items-center justify-between px-5 py-4 text-left">
-          <span className="text-sm font-bold uppercase tracking-widest text-amber-400">Draft history</span>
-          <span className="text-neutral-500">{showLog ? "▲" : "▼"}</span>
-        </button>
-        {showLog && (
-          <ol className="flex flex-col gap-1 px-5 pb-5 text-xs text-neutral-400">
-            {state.history.map((h) => (
-              <li key={h.round}>
-                <span className="font-mono text-neutral-600">{h.round}.</span> {describeRound(h, state, me)}
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
+      <DraftHistorySection state={state} me={me} />
 
       <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
     </Shell>
   );
 }
 
+function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
+  const [open, setOpen] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+
+  const picks = state.history.filter((h) => h.how !== "requeued");
+  const skipCount = state.history.length - picks.length;
+  const rows = showAll ? state.history : picks;
+
+  return (
+    <section className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
+      <button onClick={() => setOpen((v) => !v)} className="flex w-full items-center justify-between px-5 py-4 text-left">
+        <span className="text-sm font-bold uppercase tracking-widest text-amber-400">Draft history</span>
+        <span className="text-neutral-500">{open ? "▲" : "▼"}</span>
+      </button>
+      {open && (
+        <div className="px-5 pb-5">
+          {skipCount > 0 && (
+            <button
+              onClick={() => setShowAll((v) => !v)}
+              className="mb-3 text-[11px] font-semibold text-neutral-500 hover:text-neutral-300 transition"
+            >
+              {showAll ? "Hide passes" : `Show all (${skipCount} passes hidden)`}
+            </button>
+          )}
+          <ol className="flex flex-col gap-1.5 text-xs text-neutral-400">
+            {rows.map((h) => {
+              const isSkip = h.how === "requeued";
+              return (
+                <li key={h.round} className={isSkip ? "text-neutral-600" : ""}>
+                  <span className="font-mono text-neutral-600">{h.round}.</span>{" "}
+                  <span className="font-semibold text-neutral-300">{h.player.name}</span>
+                  {isSkip ? (
+                    <span className="text-neutral-600"> — everyone passed</span>
+                  ) : (
+                    <>
+                      {" → "}
+                      <span className={h.winner === me ? "font-bold text-amber-400" : "text-white"}>
+                        {h.winner === me ? "You" : state.seats[h.winner!].name}
+                      </span>
+                      <span className="text-amber-500"> ${h.amountPaid}</span>
+                      {h.how === "priority" && <span className="text-neutral-600"> (tiebreak)</span>}
+                      {h.how === "free" && <span className="text-neutral-600"> (free)</span>}
+                    </>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      )}
+    </section>
+  );
+}
