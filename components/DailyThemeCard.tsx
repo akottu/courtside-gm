@@ -91,8 +91,8 @@ export default function DailyThemeCard() {
       }
 
       // Fill remaining slots with synthetic entries so standings never look empty.
-      // Generate 8 synthetics, then interleave with real entries by rating.
       const TARGET = 5;
+      console.log(`[daily] ${top.length} real entries, filling to ${TARGET}`);
       if (top.length < TARGET) {
         const synthetics = generateSyntheticEntries(dateLabel, 8) as LeaderboardEntry[];
         // Merge real + synthetic, sort by rating, take top TARGET
