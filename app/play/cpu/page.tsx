@@ -41,7 +41,7 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
     pools: ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"],
   },
   {
-    label: "Champions & Rings",
+    label: "Rings",
     pools: ["champions", "no-rings", "dynasty", "three-peat", "finals-mvps", "six-plus-rings"],
   },
   {
@@ -62,7 +62,7 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
     pools: [
       "big-men", "guards-only", "wings",
       "pg-only", "sg-only", "sf-only", "pf-only", "c-only",
-      "versatile", "sharpshooters", "defenders", "sixth-men",
+      "sixth-men", "sharpshooters", "defenders", "versatile",
     ],
   },
   {

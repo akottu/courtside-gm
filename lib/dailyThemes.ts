@@ -45,14 +45,14 @@ export const THEMES: DailyTheme[] = [
 
   // Style-based
   { id: "one-team", name: "One-Team Legends", emoji: "💯", description: "Loyalty. These players spent their career with one franchise." },
-  { id: "journeymen", name: "The Journeymen", emoji: "🧳", description: "Four or more teams. They got around, but they got buckets." },
+  { id: "journeymen", name: "Journeymen", emoji: "🧳", description: "Four or more teams. They got around, but they got buckets." },
 
   // Jersey number themes
-  { id: "jersey-0-1", name: "Zero & One Club", emoji: "0️⃣", description: "Players who wore #0 or #1 — making something from nothing." },
-  { id: "jersey-23", name: "The #23s", emoji: "🐐", description: "The most iconic number in basketball. Who wore it best?" },
-  { id: "jersey-3", name: "The #3s", emoji: "3️⃣", description: "Wade, AI, CP3 — the best to wear number 3." },
-  { id: "jersey-33", name: "The #33s", emoji: "🏀", description: "Bird, Kareem, Pippen, Ewing — a legendary number." },
-  { id: "jersey-24", name: "The #24s", emoji: "🎽", description: "Kobe's number — who else wore it best?" },
+  { id: "jersey-0-1", name: "Jersey #0 & #1", emoji: "0️⃣", description: "Players who wore #0 or #1 — making something from nothing." },
+  { id: "jersey-23", name: "Jersey #23", emoji: "🐐", description: "The most iconic number in basketball. Who wore it best?" },
+  { id: "jersey-3", name: "Jersey #3", emoji: "3️⃣", description: "Wade, AI, CP3 — the best to wear number 3." },
+  { id: "jersey-33", name: "Jersey #33", emoji: "🏀", description: "Bird, Kareem, Pippen, Ewing — a legendary number." },
+  { id: "jersey-24", name: "Jersey #24", emoji: "🎽", description: "Kobe's number — who else wore it best?" },
 
   // Era / Decade pools
   { id: "pre-merger", name: "Pre-Merger Legends", emoji: "📺", description: "The pioneers — players from before the ABA-NBA merger." },
