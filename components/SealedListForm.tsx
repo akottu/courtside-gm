@@ -16,6 +16,8 @@ interface SealedListFormProps {
   onSubmit: (list: SealedBid[]) => void;
   /** How ties are settled, in one sentence; defaults to the 1v1 rule. */
   tieRule?: string;
+  /** Prefill with previous bids (for re-editing an existing submission). */
+  initialBids?: SealedBid[] | null;
 }
 
 /**
@@ -32,10 +34,19 @@ export default function SealedListForm({
   submitted,
   onSubmit,
   tieRule = "Ties go to the back of the line, then a coin flip.",
+  initialBids,
 }: SealedListFormProps) {
-  const [lines, setLines] = useState<Record<number, Line>>(() =>
-    Object.fromEntries(pool.map((p) => [p.id, { passed: false, amount: 0 }]))
-  );
+  const [lines, setLines] = useState<Record<number, Line>>(() => {
+    if (initialBids && initialBids.length > 0) {
+      const map: Record<number, Line> = {};
+      for (const p of pool) {
+        const prev = initialBids.find((b) => b.player_id === p.id);
+        map[p.id] = prev ? { passed: prev.passed, amount: prev.amount } : { passed: false, amount: 0 };
+      }
+      return map;
+    }
+    return Object.fromEntries(pool.map((p) => [p.id, { passed: false, amount: 0 }]));
+  });
   const [confirming, setConfirming] = useState(false);
   const locked = submitted !== null;
   const lineFor = (id: number): Line => {

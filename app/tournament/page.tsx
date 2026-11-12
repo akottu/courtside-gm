@@ -36,6 +36,7 @@ export default function TournamentPage() {
   const [status, setStatus] = useState<string>("open");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<SealedBid[] | null>(null);
+  const [previousBids, setPreviousBids] = useState<SealedBid[] | null>(null);
   const [submitResult, setSubmitResult] = useState<SubmitResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -48,17 +49,29 @@ export default function TournamentPage() {
         if (!res.ok) throw new Error();
         const data = await res.json();
         if (!cancelled) {
-          // Server sends players in a deterministic seeded order (same for everyone)
           setPlayers(data.players ?? []);
           setPoolName(data.pool?.name ?? "");
           setEntryCount(data.tournament?.entries?.length ?? 0);
           setStatus(data.tournament?.status ?? "open");
+
+          // Extract user's previous bids if they already submitted
+          if (user && data.tournament?.entries) {
+            const myEntry = (data.tournament.entries as { user_id: string; bids?: { playerId: number; amount: number }[] }[])
+              .find((e) => e.user_id === user.id);
+            if (myEntry?.bids) {
+              setPreviousBids(myEntry.bids.map((b) => ({
+                player_id: b.playerId,
+                passed: b.amount === 0,
+                amount: b.amount,
+              })));
+            }
+          }
         }
       } catch { /* silent */ }
       if (!cancelled) setLoading(false);
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, [user]);
 
   // Convert TourneyPlayer[] to Player[] for SealedListForm (hide ratings by setting them all to 0)
   const poolForForm: Player[] = useMemo(() =>
@@ -152,10 +165,10 @@ export default function TournamentPage() {
 
           <div className="flex w-full gap-3">
             <button
-              onClick={() => { setSubmitResult(null); setSubmitted(null); }}
+              onClick={() => { setSubmitResult(null); setSubmitted(null); setPreviousBids(submitted); }}
               className="flex-1 rounded-xl border border-neutral-700 bg-neutral-800 py-3 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"
             >
-              Resubmit Bids
+              Adjust Bids
             </button>
             <button
               onClick={() => router.push("/")}
@@ -205,6 +218,7 @@ export default function TournamentPage() {
             submitted={submitted}
             onSubmit={handleSubmit}
             tieRule="Highest bid wins each player. Ties are a coin flip."
+            initialBids={previousBids}
           />
         )}
 
