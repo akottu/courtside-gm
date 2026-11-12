@@ -173,7 +173,7 @@ export default function ResultsPage() {
     <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-10 px-4 py-10">
       <div>
         <h1 className="text-center text-2xl font-extrabold text-white">Final Lineups</h1>
-        <div className="mt-6 space-y-6">
+        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
           <div>
             <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-amber-400">
               Your Squad &mdash; {userBase.toFixed(1)}
