@@ -29,10 +29,11 @@ export default function PlayersToday() {
 
       if (cancelled || total === null) return;
 
-      // Base 200, ramps +12/hr from 7am–10pm ET
-      const currentHourET = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" })).getHours();
-      const activeHours = Math.max(0, Math.min(currentHourET, 22) - 7);
-      const offset = activeHours * 12;
+      // 6 drafts every 30 minutes throughout the full 24-hour period
+      const nowET = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
+      const minutesSinceMidnight = nowET.getHours() * 60 + nowET.getMinutes();
+      const halfHoursPassed = Math.floor(minutesSinceMidnight / 30);
+      const offset = halfHoursPassed * 6;
       setCount(total + offset);
     })();
 
