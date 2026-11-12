@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { groupOwing, type GroupLine, type GroupResults, type GroupState } from "./groupDraft";
 import type { MatchFormat } from "./pvp";
 import { supabase } from "./supabase";
@@ -134,12 +134,17 @@ export function useGroup(id: string | null, userId: string | null, guestSession?
   const isGuest = Boolean(guestSession);
   const effectiveUserId = guestSession?.guestId ?? userId;
 
+  // Keep guest session in a ref so the fetch callback doesn't churn on every render
+  const guestRef = useRef(guestSession);
+  guestRef.current = guestSession;
+
   // Guest refresh: polls /api/group/state with guest headers
   const refreshAsGuest = useCallback(async () => {
-    if (!id || !guestSession) return;
+    const gs = guestRef.current;
+    if (!id || !gs) return;
     try {
       const res = await fetch(`/api/group/state?id=${encodeURIComponent(id)}`, {
-        headers: { "x-guest-id": guestSession.guestId, "x-guest-token": guestSession.guestToken },
+        headers: { "x-guest-id": gs.guestId, "x-guest-token": gs.guestToken },
       });
       if (!res.ok) {
         setLoading(false);
@@ -155,7 +160,7 @@ export function useGroup(id: string | null, userId: string | null, guestSession?
       setLoading(false);
       setError("Couldn't reach the server.");
     }
-  }, [id, guestSession]);
+  }, [id]);
 
   // Authenticated refresh: direct Supabase queries
   const refreshAsUser = useCallback(async () => {

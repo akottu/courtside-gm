@@ -115,8 +115,9 @@ function GroupPageInner({
       const session = { guestId: data.guestId, guestToken: data.guestToken, name: data.name };
       saveGuestSession(params.id, session);
       onGuestJoined(session);
-      // Small delay then refresh to pick up the new member list
-      setTimeout(() => void refresh(), 500);
+      // Don't call refresh() here — it's a stale closure from before guestSession
+      // was set, so it points to refreshAsUser which returns early for guests.
+      // The useEffect in useGroup re-fires when guestSession changes and handles it.
     } catch {
       setGuestError("Network error. Try again.");
     } finally {
