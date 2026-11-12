@@ -247,13 +247,13 @@ export default function CpuPage() {
         <PageHeading title="vs CPU" subtitle="Pick a player pool and start bidding." />
 
         {/* Pool filter + CPU difficulty */}
-        <div className="flex w-full flex-col items-center gap-2">
-          <div className="flex items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
+        <div className="flex w-full max-w-xs flex-col items-center gap-2">
+          <div className="flex w-full items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
             {([["scrubs", "Scrubs Only"], ["all", "All Players"], ["stars", "Stars Only"]] as [PoolFilter, string][]).map(([val, label]) => (
               <button
                 key={val}
                 onClick={() => setPoolFilter(val)}
-                className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
+                className={`flex-1 rounded-lg py-2 text-center text-xs font-semibold transition ${
                   poolFilter === val
                     ? "bg-amber-500 text-black"
                     : "text-neutral-400 hover:text-white"
@@ -263,12 +263,12 @@ export default function CpuPage() {
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
+          <div className="flex w-full items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
             {([["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]] as [CpuDifficulty, string][]).map(([val, label]) => (
               <button
                 key={val}
                 onClick={() => { setCpuDiff(val); saveDifficulty(val); }}
-                className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
+                className={`flex-1 rounded-lg py-2 text-center text-xs font-semibold transition ${
                   cpuDiff === val
                     ? val === "easy" ? "bg-emerald-500 text-black"
                       : val === "hard" ? "bg-red-500 text-white"
