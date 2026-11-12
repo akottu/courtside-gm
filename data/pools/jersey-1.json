@@ -1,0 +1,715 @@
+[
+  {
+    "entryId": "victor-wembanyama-spurs-jersey-1",
+    "playerId": 162,
+    "name": "Victor Wembanyama",
+    "number": 1,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Rookie of the Year",
+      "Unicorn Talent"
+    ],
+    "country": "France",
+    "rings": 0
+  },
+  {
+    "entryId": "devin-booker-suns-jersey-1",
+    "playerId": 165,
+    "name": "Devin Booker",
+    "number": 1,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-Star",
+      "Elite Scorer"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "derrick-rose-bulls-jersey-1",
+    "playerId": 337,
+    "name": "Derrick Rose",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Timberwolves",
+      "Pistons",
+      "Grizzlies"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "3x All-Star",
+      "ROY"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "tracy-mcgrady-magic-jersey-1",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "7x All-Star",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "lamelo-ball-hornets-jersey-1",
+    "playerId": 171,
+    "name": "LaMelo Ball",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "zion-williamson-pelicans-jersey-1",
+    "playerId": 169,
+    "name": "Zion Williamson",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star",
+      "Explosive Finisher"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "nate-archibald-royals-jersey-1",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "Led NBA in Points & Assists"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "chris-bosh-raptors-jersey-1",
+    "playerId": 61,
+    "name": "Chris Bosh",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x Champion",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "penny-hardaway-magic-jersey-1",
+    "playerId": 76,
+    "name": "Penny Hardaway",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Suns"
+    ],
+    "rating": 82,
+    "accolades": [
+      "4x All-Star",
+      "All-NBA First Team"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "amare-stoudemire-suns-jersey-1",
+    "playerId": 82,
+    "name": "Amar'e Stoudemire",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "6x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "chauncey-billups-pistons-jersey-1",
+    "playerId": 53,
+    "name": "Chauncey Billups",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Nuggets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "mikal-bridges-suns-jersey-1",
+    "playerId": 278,
+    "name": "Mikal Bridges",
+    "number": 1,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Nets",
+      "Knicks"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "baron-davis-hornets-jersey-1",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Warriors",
+      "Clippers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "anfernee-simons-trail-blazers-jersey-1",
+    "playerId": 288,
+    "name": "Anfernee Simons",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "michael-porter-jr-nuggets-jersey-1",
+    "playerId": 305,
+    "name": "Michael Porter Jr.",
+    "number": 1,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jalen-johnson-hawks-jersey-1",
+    "playerId": 309,
+    "name": "Jalen Johnson",
+    "number": 1,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "terrell-brandon-cavaliers-jersey-1",
+    "playerId": 370,
+    "name": "Terrell Brandon",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bucks",
+      "Timberwolves"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x All-Star",
+      "Elite ball-handler"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "rod-strickland-knicks-jersey-1",
+    "playerId": 429,
+    "name": "Rod Strickland",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Spurs",
+      "Trail Blazers",
+      "Wizards",
+      "Heat",
+      "Timberwolves",
+      "Magic",
+      "Raptors",
+      "Rockets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-NBA Third Team",
+      "Crafty PG",
+      "Assist leader"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "dangelo-russell-lakers-jersey-1",
+    "playerId": 149,
+    "name": "D'Angelo Russell",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Nets",
+      "Timberwolves"
+    ],
+    "rating": 78,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jabari-smith-jr-rockets-jersey-1",
+    "playerId": 315,
+    "name": "Jabari Smith Jr.",
+    "number": 1,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "kentavious-caldwell-pope-pistons-jersey-1",
+    "playerId": 156,
+    "name": "Kentavious Caldwell-Pope",
+    "number": 1,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Lakers",
+      "Nuggets",
+      "Magic"
+    ],
+    "rating": 76,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "reggie-jackson-thunder-jersey-1",
+    "playerId": 449,
+    "name": "Reggie Jackson",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Pistons",
+      "Clippers",
+      "Nuggets",
+      "76ers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Mr. June",
+      "Playoff performer"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "derek-anderson-cavaliers-jersey-1",
+    "playerId": 493,
+    "name": "Derek Anderson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Spurs",
+      "Trail Blazers",
+      "Rockets",
+      "Heat",
+      "Hornets"
+    ],
+    "rating": 76,
+    "accolades": [
+      "All-Star",
+      "Champion",
+      "Kentucky star"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "tyus-jones-timberwolves-jersey-1",
+    "playerId": 160,
+    "name": "Tyus Jones",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Wizards"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Assist-to-Turnover King"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "muggsy-bogues-bullets-jersey-1",
+    "playerId": 462,
+    "name": "Muggsy Bogues",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Hornets",
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 75,
+    "accolades": [
+      "5'3\" NBA player",
+      "Hornets legend",
+      "Blocked Ewing"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "amen-thompson-rockets-jersey-1",
+    "playerId": 416,
+    "name": "Amen Thompson",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 74,
+    "accolades": [
+      "#4 Pick 2023",
+      "Twin power",
+      "Freak athlete"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "lance-stephenson-pacers-jersey-1",
+    "playerId": 390,
+    "name": "Lance Stephenson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Clippers",
+      "Grizzlies",
+      "Timberwolves",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Born Ready",
+      "Ear blower",
+      "Triple-double machine"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "obi-toppin-knicks-jersey-1",
+    "playerId": 422,
+    "name": "Obi Toppin",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pacers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Dunk Champion",
+      "Dayton legend"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "kyle-anderson-spurs-jersey-1",
+    "playerId": 448,
+    "name": "Kyle Anderson",
+    "number": 1,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Grizzlies",
+      "Timberwolves",
+      "Warriors"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Slow-Mo",
+      "IQ player",
+      "Defensive versatility"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "dennis-smith-jr-mavericks-jersey-1",
+    "playerId": 441,
+    "name": "Dennis Smith Jr.",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Knicks",
+      "Pistons",
+      "Trail Blazers",
+      "Nets",
+      "Hornets",
+      "Pelicans"
+    ],
+    "rating": 70,
+    "accolades": [
+      "Dunk Contest star",
+      "Athletic PG",
+      "#9 Pick"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "korleone-young-pistons-jersey-1",
+    "playerId": 243,
+    "name": "Korleone Young",
+    "number": 1,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 45,
+    "accolades": [
+      "#40 Pick, 1998",
+      "Played 15 Total Minutes"
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

@@ -73,18 +73,18 @@ import secondRounders from "@/data/pools/second-rounders.json";
 import numberOnePicks from "@/data/pools/number-one-picks.json";
 
 // Jersey number
-import jersey01 from "@/data/pools/jersey-0-1.json";
-import jersey23 from "@/data/pools/jersey-23.json";
+import jersey0 from "@/data/pools/jersey-0.json";
+import jersey1 from "@/data/pools/jersey-1.json";
 import jersey3 from "@/data/pools/jersey-3.json";
-import jersey33 from "@/data/pools/jersey-33.json";
-import jersey24 from "@/data/pools/jersey-24.json";
-import jersey34 from "@/data/pools/jersey-34.json";
 import jersey5 from "@/data/pools/jersey-5.json";
 import jersey7 from "@/data/pools/jersey-7.json";
 import jersey11 from "@/data/pools/jersey-11.json";
 import jersey13 from "@/data/pools/jersey-13.json";
 import jersey21 from "@/data/pools/jersey-21.json";
-import jersey32 from "@/data/pools/jersey-32.json";
+import jersey23 from "@/data/pools/jersey-23.json";
+import jersey24 from "@/data/pools/jersey-24.json";
+import jersey33 from "@/data/pools/jersey-33.json";
+import jersey34 from "@/data/pools/jersey-34.json";
 
 // Awards
 import mvps from "@/data/pools/mvps.json";
@@ -169,18 +169,18 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "second-rounders": secondRounders as PoolEntry[],
   "number-one-picks": numberOnePicks as PoolEntry[],
   // Jersey number
-  "jersey-0-1": jersey01 as PoolEntry[],
-  "jersey-23": jersey23 as PoolEntry[],
+  "jersey-0": jersey0 as PoolEntry[],
+  "jersey-1": jersey1 as PoolEntry[],
   "jersey-3": jersey3 as PoolEntry[],
-  "jersey-33": jersey33 as PoolEntry[],
-  "jersey-24": jersey24 as PoolEntry[],
-  "jersey-34": jersey34 as PoolEntry[],
   "jersey-5": jersey5 as PoolEntry[],
   "jersey-7": jersey7 as PoolEntry[],
   "jersey-11": jersey11 as PoolEntry[],
   "jersey-13": jersey13 as PoolEntry[],
   "jersey-21": jersey21 as PoolEntry[],
-  "jersey-32": jersey32 as PoolEntry[],
+  "jersey-23": jersey23 as PoolEntry[],
+  "jersey-24": jersey24 as PoolEntry[],
+  "jersey-33": jersey33 as PoolEntry[],
+  "jersey-34": jersey34 as PoolEntry[],
   // Awards
   "mvps": mvps as PoolEntry[],
   "all-nba": allNba as PoolEntry[],

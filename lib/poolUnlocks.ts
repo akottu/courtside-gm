@@ -51,7 +51,8 @@ const TEAM_POOL_MAP: Record<string, string> = {
 
 /** Jersey pools: unlock by winning with a player wearing that number. */
 const JERSEY_POOL_MAP: Record<string, number[]> = {
-  "jersey-0-1": [0, 1],
+  "jersey-0": [0],
+  "jersey-1": [1],
   "jersey-3": [3],
   "jersey-5": [5],
   "jersey-7": [7],
@@ -60,7 +61,6 @@ const JERSEY_POOL_MAP: Record<string, number[]> = {
   "jersey-21": [21],
   "jersey-23": [23],
   "jersey-24": [24],
-  "jersey-32": [32],
   "jersey-33": [33],
   "jersey-34": [34],
 };
@@ -245,7 +245,7 @@ const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
   "mvps": { name: "MVPs", description: "League MVP winners — the best of the best" },
   "all-nba": { name: "All-NBA", description: "All-NBA selections and perennial All-Stars" },
   "all-defense": { name: "All-Defense", description: "Elite defenders — All-Defense, blocks, steals leaders" },
-  "roty": { name: "Rookies of the Year", description: "Every Rookie of the Year winner" },
+  "roty": { name: "ROTY", description: "Every Rookie of the Year winner" },
   "dpoy": { name: "DPOYs", description: "Defensive Player of the Year winners and All-Defense selections" },
   "scoring-champs": { name: "Scoring Champs", description: "Scoring title winners and 20+ PPG scorers" },
   "team-usa": { name: "Team USA", description: "American All-Stars who represented the red, white and blue" },
@@ -277,7 +277,8 @@ const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
   "jersey-11": { name: "Jersey #11", description: "Players who wore number 11" },
   "jersey-13": { name: "Jersey #13", description: "Players who wore number 13" },
   "jersey-21": { name: "Jersey #21", description: "Players who wore number 21" },
-  "jersey-32": { name: "Jersey #32", description: "Players who wore number 32" },
+  "jersey-0": { name: "Jersey #0", description: "Players who wore number 0" },
+  "jersey-1": { name: "Jersey #1", description: "Players who wore number 1" },
   "jersey-34": { name: "Jersey #34", description: "Players who wore number 34" },
   "slam-75": { name: "SLAM 75", description: "SLAM Magazine's greatest 75 players" },
   "cbs-50": { name: "CBS Top 50", description: "CBS Sports' top 50 greatest players" },

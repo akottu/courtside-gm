@@ -67,14 +67,14 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
   },
   {
     label: "Career Paths",
-    pools: ["one-team", "journeymen", "undrafted", "second-rounders", "second-act", "number-one-picks"],
+    pools: ["one-team", "journeymen", "undrafted", "second-rounders", "number-one-picks", "second-act"],
   },
   {
     label: "Jersey Numbers",
     pools: [
-      "jersey-0-1", "jersey-3", "jersey-5", "jersey-7",
-      "jersey-11", "jersey-13", "jersey-21", "jersey-23",
-      "jersey-24", "jersey-32", "jersey-33", "jersey-34",
+      "jersey-0", "jersey-1", "jersey-3", "jersey-5",
+      "jersey-7", "jersey-11", "jersey-13", "jersey-21",
+      "jersey-23", "jersey-24", "jersey-33", "jersey-34",
     ],
   },
   {

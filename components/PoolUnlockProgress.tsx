@@ -31,9 +31,9 @@ const DISPLAY_GROUPS: { label: string; filter: (c: PoolUnlockCondition) => boole
   { label: "By Era", filter: (c) => (c.poolId.endsWith("-stars") && c.poolId !== "all-stars") || c.poolId === "pre-merger" },
   { label: "Team Legends", filter: (c) => c.poolId.endsWith("-legends") && c.poolId !== "all-decades" },
   { label: "Positions", filter: (c) => ["big-men", "guards-only", "wings", "pg-only", "sg-only", "sf-only", "pf-only", "c-only", "versatile", "sharpshooters", "defenders", "sixth-men"].includes(c.poolId) },
-  { label: "Career Paths", filter: (c) => ["one-team", "journeymen", "undrafted", "nomads", "second-act", "late-bloomers"].includes(c.poolId) },
+  { label: "Career Paths", filter: (c) => ["one-team", "journeymen", "undrafted", "second-rounders", "number-one-picks", "second-act"].includes(c.poolId) },
   { label: "Jersey Numbers", filter: (c) => c.poolId.startsWith("jersey-") },
-  { label: "Analyst Lists", filter: (c) => ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25"].includes(c.poolId) },
+  { label: "Analyst Lists", filter: (c) => ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25", "slam-75", "cbs-50", "athletic-75", "br-50", "fox-50", "statmuse-40"].includes(c.poolId) },
   { label: "Ultimate", filter: (c) => c.poolId === "all-decades" || c.poolId === "legends" },
 ];
 
