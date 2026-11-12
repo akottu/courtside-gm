@@ -625,6 +625,18 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
                       <span className="text-amber-500"> ${h.amountPaid}</span>
                       {h.how === "priority" && <span className="text-neutral-600"> (tiebreak)</span>}
                       {h.how === "free" && <span className="text-neutral-600"> (free)</span>}
+                      {h.bids.length > 1 && h.how !== "free" && (() => {
+                        const others = h.bids
+                          .filter((b) => b.seat !== h.winner)
+                          .filter((b) => !b.passed || b.dropped !== undefined)
+                          .map((b) => {
+                            const name = b.seat === me ? "You" : state.seats[b.seat].name;
+                            if (b.dropped !== undefined) return `${name} $${b.dropped}✗`;
+                            return `${name} $${b.amount}`;
+                          });
+                        if (others.length === 0) return null;
+                        return <span className="text-neutral-600"> · {others.join(", ")}</span>;
+                      })()}
                     </>
                   )}
                 </li>
