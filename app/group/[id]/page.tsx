@@ -532,7 +532,6 @@ function GroupResultsView({
                   {s.name}
                   <span className="ml-2 text-[11px] font-normal text-neutral-500">#{results.seeds.indexOf(s.seat) + 1} seed</span>
                 </Link>
-                <span className="shrink-0 font-mono text-[11px] text-neutral-500">${s.budget} left</span>
                 {!isCpu && <span className="shrink-0 font-mono text-[11px] text-amber-400">+{coins} 🪙</span>}
               </li>
             );
@@ -550,16 +549,19 @@ function GroupResultsView({
             const changed = Math.abs(final - base) > 0.05;
             return (
               <div key={s.seat}>
-                <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-neutral-400">
-                  {s.seat === me ? "Your team" : s.name}
-                  <span className="text-neutral-500"> — {base.toFixed(1)}</span>
-                  {changed && (
-                    <>
-                      <span className="text-neutral-600"> → </span>
-                      <span className={final > base ? "text-emerald-400" : "text-red-400"}>{final.toFixed(1)}</span>
-                    </>
-                  )}
-                </p>
+                <div className="mb-2 flex items-baseline justify-between">
+                  <p className="text-sm font-semibold uppercase tracking-wide text-neutral-400">
+                    {s.seat === me ? "Your team" : s.name}
+                    <span className="text-neutral-500"> — {base.toFixed(1)}</span>
+                    {changed && (
+                      <>
+                        <span className="text-neutral-600"> → </span>
+                        <span className={final > base ? "text-emerald-400" : "text-red-400"}>{final.toFixed(1)}</span>
+                      </>
+                    )}
+                  </p>
+                  <span className="font-mono text-xs text-neutral-500">${s.budget} left</span>
+                </div>
                 <div className="flex flex-col gap-1.5">
                   {s.roster.map((entry, i) =>
                     entry ? (
@@ -567,6 +569,7 @@ function GroupResultsView({
                         key={i}
                         player={entry.player}
                         showRating
+                        yourBid={entry.paid}
                         slotIndex={i}
                         chemistryBonus={bonuses[i] || undefined}
                         size="row"

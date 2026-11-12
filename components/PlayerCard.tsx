@@ -76,9 +76,12 @@ export default function PlayerCard({
           </p>
         </div>
 
-        {/* Rating + penalty + chemistry — fixed widths for alignment */}
+        {/* Bid (if present) + Rating + penalty + chemistry */}
         {showRating && (
-          <div className="flex shrink-0 items-center font-variant-numeric:tabular-nums">
+          <div className="flex shrink-0 items-center">
+            {yourBid !== undefined && (
+              <span className="w-8 text-right font-mono text-[11px] font-bold text-amber-400">${yourBid}</span>
+            )}
             <span
               className="w-9 text-right text-sm font-extrabold"
               style={{ color: tier.color }}
