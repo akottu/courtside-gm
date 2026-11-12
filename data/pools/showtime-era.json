@@ -1,0 +1,608 @@
+[
+  {
+    "entryId": "kareem-abdul-jabbar-lakers-showtime-era",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Bucks"
+    ],
+    "rating": 97,
+    "accolades": [
+      "6x MVP",
+      "6x Champion",
+      "Former All-Time Scoring Leader"
+    ],
+    "country": "USA",
+    "rings": 6
+  },
+  {
+    "entryId": "magic-johnson-lakers-showtime-era",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "5x Champion",
+      "3x MVP",
+      "Rookie Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5
+  },
+  {
+    "entryId": "larry-bird-celtics-showtime-era",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "3x Champion",
+      "3x MVP"
+    ],
+    "country": "USA",
+    "rings": 3
+  },
+  {
+    "entryId": "hakeem-olajuwon-rockets-showtime-era",
+    "playerId": 13,
+    "name": "Hakeem Olajuwon",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x Champion",
+      "MVP",
+      "2x Defensive POY"
+    ],
+    "country": "Nigeria",
+    "rings": 2
+  },
+  {
+    "entryId": "julius-erving-76ers-showtime-era",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Dr. J"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "charles-barkley-76ers-showtime-era",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "moses-malone-76ers-showtime-era",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 2,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Rockets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x MVP",
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "isiah-thomas-pistons-showtime-era",
+    "playerId": 24,
+    "name": "Isiah Thomas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "dominique-wilkins-hawks-showtime-era",
+    "playerId": 38,
+    "name": "Dominique Wilkins",
+    "number": 21,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Scoring Champ",
+      "Human Highlight Film"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "patrick-ewing-knicks-showtime-era",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "11x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "Jamaica",
+    "rings": 0
+  },
+  {
+    "entryId": "clyde-drexler-trail-blazers-showtime-era",
+    "playerId": 37,
+    "name": "Clyde Drexler",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "10x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "james-worthy-lakers-showtime-era",
+    "playerId": 272,
+    "name": "James Worthy",
+    "number": 42,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "Big Game James"
+    ],
+    "country": "USA",
+    "rings": 3
+  },
+  {
+    "entryId": "kevin-mchale-celtics-showtime-era",
+    "playerId": 266,
+    "name": "Kevin McHale",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "2x Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 3
+  },
+  {
+    "entryId": "dennis-rodman-bulls-showtime-era",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 91,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Pistons",
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [
+      "5x Champion",
+      "2x Defensive POY",
+      "7x Rebounding Champ"
+    ],
+    "country": "USA",
+    "rings": 5
+  },
+  {
+    "entryId": "bob-mcadoo-braves-showtime-era",
+    "playerId": 265,
+    "name": "Bob McAdoo",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Knicks",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ",
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "robert-parish-celtics-showtime-era",
+    "playerId": 267,
+    "name": "Robert Parish",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Warriors"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x Champion",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4
+  },
+  {
+    "entryId": "joe-dumars-pistons-showtime-era",
+    "playerId": 344,
+    "name": "Joe Dumars",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 83,
+    "accolades": [
+      "6x All-Star",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "adrian-dantley-jazz-showtime-era",
+    "playerId": 98,
+    "name": "Adrian Dantley",
+    "number": 4,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Nuggets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "bernard-king-knicks-showtime-era",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Scoring Champ",
+      "Comeback Legend"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jack-sikma-supersonics-showtime-era",
+    "playerId": 318,
+    "name": "Jack Sikma",
+    "number": 43,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Bucks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "7x All-Star",
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "artis-gilmore-bulls-showtime-era",
+    "playerId": 96,
+    "name": "Artis Gilmore",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 82,
+    "accolades": [
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "mark-aguirre-mavericks-showtime-era",
+    "playerId": 425,
+    "name": "Mark Aguirre",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Pistons",
+      "Clippers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "3x All-Star",
+      "2x Champion",
+      "Bad Boy Piston"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "alex-english-nuggets-showtime-era",
+    "playerId": 101,
+    "name": "Alex English",
+    "number": 2,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "8x All-Star",
+      "Scoring Machine"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "ralph-sampson-rockets-showtime-era",
+    "playerId": 345,
+    "name": "Ralph Sampson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "4x All-Star",
+      "ROY"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "bill-laimbeer-pistons-showtime-era",
+    "playerId": 356,
+    "name": "Bill Laimbeer",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 80,
+    "accolades": [
+      "4x All-Star",
+      "2x Champion",
+      "Enforcer"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "sidney-moncrief-bucks-showtime-era",
+    "playerId": 100,
+    "name": "Sidney Moncrief",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "terry-cummings-clippers-showtime-era",
+    "playerId": 426,
+    "name": "Terry Cummings",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bucks",
+      "Spurs",
+      "SuperSonics",
+      "76ers",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "ROY 1983",
+      "20/10 player"
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

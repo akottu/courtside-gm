@@ -115,7 +115,6 @@ import statmuse40 from "@/data/pools/statmuse-40.json";
 
 // Ultimate
 import goatDebate from "@/data/pools/goat-debate.json";
-import playoffLegends from "@/data/pools/playoff-legends.json";
 import floorRaisers from "@/data/pools/floor-raisers.json";
 import fiftyFortyNinety from "@/data/pools/fifty-forty-ninety.json";
 
@@ -128,6 +127,10 @@ import stars1990s from "@/data/pools/1990s-stars.json";
 import stars2000s from "@/data/pools/2000s-stars.json";
 import stars2010s from "@/data/pools/2010s-stars.json";
 import stars2020s from "@/data/pools/2020s-stars.json";
+import jordanEra from "@/data/pools/jordan-era.json";
+import spacingEra from "@/data/pools/spacing-era.json";
+import showtimeEra from "@/data/pools/showtime-era.json";
+import physicalEra from "@/data/pools/physical-era.json";
 
 /** Map of pool ID → raw entries. */
 const POOL_DATA: Record<string, PoolEntry[]> = {
@@ -226,9 +229,12 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "2000s-stars": stars2000s as PoolEntry[],
   "2010s-stars": stars2010s as PoolEntry[],
   "2020s-stars": stars2020s as PoolEntry[],
+  "jordan-era": jordanEra as PoolEntry[],
+  "spacing-era": spacingEra as PoolEntry[],
+  "showtime-era": showtimeEra as PoolEntry[],
+  "physical-era": physicalEra as PoolEntry[],
   // Ultimate
   "goat-debate": goatDebate as PoolEntry[],
-  "playoff-legends": playoffLegends as PoolEntry[],
   "floor-raisers": floorRaisers as PoolEntry[],
   "fifty-forty-ninety": fiftyFortyNinety as PoolEntry[],
 };

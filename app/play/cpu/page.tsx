@@ -50,7 +50,10 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
   },
   {
     label: "By Era",
-    pools: ["2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars", "1980s-stars", "1970s-stars"],
+    pools: [
+      "2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars", "1980s-stars", "1970s-stars",
+      "1960s-stars", "pre-merger", "jordan-era", "spacing-era", "showtime-era", "physical-era",
+    ],
   },
   {
     label: "Team Legends",
@@ -64,9 +67,9 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
   {
     label: "Positions",
     pools: [
-      "guards-only", "wings",  "big-men",
       "pg-only", "sg-only", "sf-only", "pf-only", "c-only",
-      "sixth-men", "sharpshooters", "defenders", "versatile",
+      "sixth-men", "guards-only", "wings", "big-men",
+      "sharpshooters", "defenders", "versatile",
     ],
   },
   {
@@ -91,7 +94,7 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
   },
   {
     label: "Ultimate",
-    pools: ["goat-debate", "playoff-legends", "floor-raisers", "fifty-forty-ninety", "all-decades", "legends"],
+    pools: ["goat-debate", "floor-raisers", "fifty-forty-ninety", "all-decades", "legends"],
   },
 ];
 

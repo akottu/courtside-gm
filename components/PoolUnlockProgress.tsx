@@ -28,13 +28,14 @@ const DISPLAY_GROUPS: { label: string; poolIds: string[] }[] = [
   { label: "Accolades", poolIds: ["all-stars", "hall-of-fame", "nba-75", "team-usa", "international", "retired-jerseys"] },
   { label: "Awards", poolIds: ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"] },
   { label: "Rings", poolIds: ["champions", "no-rings", "dynasty", "three-peat", "finals-mvps", "six-plus-rings"] },
-  { label: "By Era", poolIds: ["2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars", "1980s-stars", "1970s-stars", "1960s-stars", "pre-merger"] },
+  { label: "By Era", poolIds: ["2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars", "1980s-stars", "1970s-stars", "1960s-stars", "pre-merger", "jordan-era", "spacing-era", "showtime-era", "physical-era"] },
   { label: "Team Legends", poolIds: ["lakers-legends", "celtics-legends", "bulls-legends", "warriors-legends", "knicks-legends", "heat-legends", "sixers-legends", "rockets-legends", "suns-legends", "mavs-legends", "spurs-legends", "bucks-legends"] },
-  { label: "Positions", poolIds: ["guards-only", "wings", "big-men", "pg-only", "sg-only", "sf-only", "pf-only", "c-only", "sixth-men", "sharpshooters", "defenders", "versatile"] },
+  { label: "Positions", poolIds: ["pg-only", "sg-only", "sf-only", "pf-only", "c-only", "sixth-men", "guards-only", "wings", "big-men", "sharpshooters", "defenders", "versatile"] },
+
   { label: "Career Paths", poolIds: ["journeymen", "one-team", "second-rounders", "undrafted", "number-one-picks", "second-act"] },
   { label: "Jersey Numbers", poolIds: ["jersey-0", "jersey-1", "jersey-3", "jersey-5", "jersey-7", "jersey-11", "jersey-13", "jersey-21", "jersey-23", "jersey-24", "jersey-33", "jersey-34"] },
   { label: "Analyst Lists", poolIds: ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25", "slam-75", "cbs-50", "athletic-75", "br-50", "fox-50", "statmuse-40"] },
-  { label: "Ultimate", poolIds: ["goat-debate", "playoff-legends", "floor-raisers", "fifty-forty-ninety", "all-decades", "legends"] },
+  { label: "Ultimate", poolIds: ["goat-debate", "floor-raisers", "fifty-forty-ninety", "all-decades", "legends"] },
 ];
 
 /** Map poolId → condition for quick lookup. */

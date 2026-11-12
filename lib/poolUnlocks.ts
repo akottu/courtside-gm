@@ -222,6 +222,10 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   { poolId: "1970s-stars", description: "Win 15 games", cost: 750, winsRequired: 15 },
   { poolId: "1960s-stars", description: "Win 15 games", cost: 750, winsRequired: 15 },
   { poolId: "pre-merger",  description: "Win 20 games", cost: 750, winsRequired: 20 },
+  { poolId: "jordan-era", description: "Win 10 games", cost: 750, winsRequired: 10 },
+  { poolId: "spacing-era", description: "Win 5 games", cost: 500, winsRequired: 5 },
+  { poolId: "showtime-era", description: "Win 15 games", cost: 750, winsRequired: 15 },
+  { poolId: "physical-era", description: "Win 10 games", cost: 750, winsRequired: 10 },
 
   // Jersey pools — win with a player wearing that number
   ...Object.entries(JERSEY_POOL_MAP).map(([poolId, nums]) => ({
@@ -235,7 +239,6 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   { poolId: "all-decades", description: "Win 100 games", cost: 5000, winsRequired: 100 },
   { poolId: "legends",     description: "Win 250 games", cost: 5000, winsRequired: 250 },
   { poolId: "goat-debate", description: "Win 75 games", cost: 3000, winsRequired: 75 },
-  { poolId: "playoff-legends", description: "Win 50 games", cost: 2500, winsRequired: 50 },
   { poolId: "floor-raisers", description: "Win 40 games", cost: 2000, winsRequired: 40 },
   { poolId: "fifty-forty-ninety", description: "Win 60 games", cost: 2500, winsRequired: 60 },
 ];
@@ -252,8 +255,11 @@ const ALL_UNLOCK_POOL_IDS = new Set(POOL_CONDITIONS.map((c) => c.poolId));
 const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
   "legends": { name: "All Legends", description: "Every legends pool combined — the biggest talent pool" },
   "goat-debate": { name: "GOAT Debate", description: "The consensus top 15 of all time" },
-  "playoff-legends": { name: "Playoff Legends", description: "Greatest postseason performers ever" },
   "floor-raisers": { name: "Floor Raisers", description: "Solo carry artists who elevated teams" },
+  "jordan-era": { name: "Jordan Era", description: "Late 80s to late 90s — the iconic era" },
+  "spacing-era": { name: "Spacing Era", description: "The 3-point revolution — 2015 and beyond" },
+  "showtime-era": { name: "Showtime Era", description: "Early-mid 80s — fast breaks and flash" },
+  "physical-era": { name: "Physical Era", description: "Early-mid 2000s — iso ball and bruising defense" },
   "fifty-forty-ninety": { name: "50-40-90 Club", description: "Ultra-efficient scorers" },
   "fan-favorites": { name: "Fan Favorites", description: "The most beloved players across eras" },
   "highlight-reel": { name: "Highlight Reel", description: "Dunkers and showmen" },

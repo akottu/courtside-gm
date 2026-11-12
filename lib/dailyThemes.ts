@@ -68,6 +68,10 @@ export const THEMES: DailyTheme[] = [
   { id: "1990s-stars", name: "1990s Stars", emoji: "📼", description: "The golden era. Physical, dramatic, iconic." },
   { id: "2000s-stars", name: "2000s Stars", emoji: "💿", description: "The post-Jordan era — AI, Kobe, Duncan, Shaq." },
   { id: "2010s-stars", name: "2010s Stars", emoji: "📱", description: "The players who defined the social media era." },
+  { id: "jordan-era", name: "Jordan Era", emoji: "🏆", description: "Late 80s to late 90s — the most iconic era in basketball.", dailyOnly: true },
+  { id: "spacing-era", name: "Spacing Era", emoji: "🎯", description: "The 3-point revolution — 2015 and beyond.", dailyOnly: true },
+  { id: "showtime-era", name: "Showtime Era", emoji: "✨", description: "Early-mid 80s — fast breaks, flash, entertainment.", dailyOnly: true },
+  { id: "physical-era", name: "Physical Era", emoji: "💪", description: "Early-mid 2000s — iso ball and bruising defense.", dailyOnly: true },
   { id: "2020s-stars", name: "2020s Stars", emoji: "🔥", description: "Today's game. Jokic, Giannis, Wemby, and the next wave." },
 ];
 
