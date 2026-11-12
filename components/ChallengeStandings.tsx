@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
+import { COINS } from "@/lib/coins";
 import type { ChallengeStandingRow } from "@/lib/gameRecords";
+
+const CHALLENGE_REWARDS = [COINS.CHALLENGE_1ST, COINS.CHALLENGE_2ND, COINS.CHALLENGE_3RD, COINS.CHALLENGE_4TH, COINS.CHALLENGE_5TH];
 
 function formatResult(row: ChallengeStandingRow): string {
   // series_result is winner-first; show it from this player's side.
@@ -57,9 +60,11 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
         </span>
         <span className="flex w-14 shrink-0 flex-col items-end leading-tight" title="Your team rating vs the CPU team you faced">
           <span className="font-mono text-sm font-bold text-amber-400">{Number(row.team_rating).toFixed(1)}</span>
-          {row.cpu_rating != null && (
+          {rank <= 5 ? (
+            <span className="font-mono text-[10px] text-amber-500/60">+{CHALLENGE_REWARDS[rank - 1]}</span>
+          ) : row.cpu_rating != null ? (
             <span className="font-mono text-[10px] text-neutral-500">vs {Number(row.cpu_rating).toFixed(1)}</span>
-          )}
+          ) : null}
         </span>
       </li>
     );

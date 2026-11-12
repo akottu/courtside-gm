@@ -130,6 +130,7 @@ export default function WeeklyChallenge() {
           </div>
           <p className="mb-2 text-[11px] text-neutral-600">
             {tab === "this" ? "Live standings" : "Final standings"} &middot; ranked by series result, then team rating, then fewest tries
+            &middot; top 5 earn coins
           </p>
 
           {failed ? (

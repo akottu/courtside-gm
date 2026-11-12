@@ -40,6 +40,18 @@ export const COINS = {
   TOURNAMENT_2ND: 300,
   TOURNAMENT_3RD: 150,   // 3rd-4th
   TOURNAMENT_5TH: 50,    // 5th-8th
+
+  // Daily draft leaderboard (top 3 by team rating, wins only)
+  DAILY_1ST: 300,
+  DAILY_2ND: 150,
+  DAILY_3RD: 75,
+
+  // Weekly challenge leaderboard (top 5 by team rating, wins only)
+  CHALLENGE_1ST: 1000,
+  CHALLENGE_2ND: 500,
+  CHALLENGE_3RD: 300,
+  CHALLENGE_4TH: 150,
+  CHALLENGE_5TH: 75,
 } as const;
 
 // ── Pool costs by tier ─────────────────────────────────────────────
