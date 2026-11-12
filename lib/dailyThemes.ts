@@ -84,7 +84,20 @@ export function dailyTheme(now: Date = new Date()): { theme: DailyTheme; dateLab
   );
 
   const daysSinceEpoch = Math.floor(Date.UTC(y, m, d) / (24 * 60 * 60 * 1000));
-  const theme = viable[daysSinceEpoch % viable.length];
+
+  // Shuffle the viable list deterministically per cycle so themes are mixed
+  // (not 12 straight days of team legends). Each full cycle through the list
+  // gets a different shuffle so it doesn't repeat the same order.
+  const cycleNum = Math.floor(daysSinceEpoch / viable.length);
+  const shuffled = [...viable];
+  // Simple seeded shuffle (Fisher-Yates with a deterministic seed)
+  let seed = cycleNum * 2654435761; // knuth multiplicative hash
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    seed = (seed * 1664525 + 1013904223) & 0x7fffffff; // LCG
+    const j = seed % (i + 1);
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const theme = shuffled[daysSinceEpoch % shuffled.length];
 
   const entries = getPoolEntries(theme.id);
   const pool = entries.map(poolEntryToPlayer);
