@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { chemistryBoost } from "./chemistry";
 import type { HistoryEntry } from "./draft";
 import { effectiveRating } from "./positionPenalty";
 import type { SeriesResult } from "./simulation";
@@ -58,6 +59,9 @@ export interface GameRecord {
   cpu_roster: SavedRosterSlot[];
   user_avg_rating: number;
   cpu_avg_rating: number;
+  /** Post-chemistry team rating used in the actual simulation. Null on older rows. */
+  user_final_rating?: number | null;
+  cpu_final_rating?: number | null;
   series_result: string;
   user_won: boolean;
   draft_history: SavedDraftRound[];
@@ -158,6 +162,9 @@ export function buildGameRecord(params: {
     // comes back, and client-side averages agree with SQL aggregates.
     user_avg_rating: Number(teamStrength(userRoster).toFixed(2)),
     cpu_avg_rating: Number(teamStrength(cpuRoster).toFixed(2)),
+    // Post-chemistry ratings: what the simulation actually used.
+    user_final_rating: Number((teamStrength(userRoster) + chemistryBoost(userRoster, category)).toFixed(2)),
+    cpu_final_rating: Number((teamStrength(cpuRoster) + chemistryBoost(cpuRoster, category)).toFixed(2)),
     series_result: formatSeriesResult(series),
     user_won: series.winner === "user",
     draft_history: serializeDraftHistory(history),

@@ -92,8 +92,8 @@ export default function GamePage({ params }: { params: { id: string } }) {
 
         {/* Both rosters */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <RosterCard label={playerName} rating={game.user_avg_rating} roster={game.user_roster} accent="text-amber-400" />
-          <RosterCard label={opponentLabel} rating={game.cpu_avg_rating} roster={game.cpu_roster} accent="text-neutral-400" />
+          <RosterCard label={playerName} rating={game.user_avg_rating} finalRating={game.user_final_rating} roster={game.user_roster} accent="text-amber-400" />
+          <RosterCard label={opponentLabel} rating={game.cpu_avg_rating} finalRating={game.cpu_final_rating} roster={game.cpu_roster} accent="text-neutral-400" />
         </div>
 
         {/* Series log */}
@@ -141,11 +141,24 @@ export default function GamePage({ params }: { params: { id: string } }) {
   );
 }
 
-function RosterCard({ label, rating, roster, accent }: { label: string; rating: number; roster: SavedRosterSlot[]; accent: string }) {
+function RosterCard({ label, rating, finalRating, roster, accent }: { label: string; rating: number; finalRating?: number | null; roster: SavedRosterSlot[]; accent: string }) {
+  const base = Number(rating);
+  const final = finalRating != null ? Number(finalRating) : null;
+  const chemBonus = final != null ? +(final - base).toFixed(1) : null;
+
   return (
     <div className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4">
       <p className={`text-[11px] font-bold uppercase tracking-widest ${accent}`}>{label}</p>
-      <p className="mt-0.5 font-mono text-sm font-bold text-amber-400">{Number(rating).toFixed(1)} avg</p>
+      <p className="mt-0.5 font-mono text-sm font-bold text-amber-400">
+        {base.toFixed(1)}
+        {chemBonus != null && chemBonus !== 0 && (
+          <span className="text-emerald-400"> → {final!.toFixed(1)}</span>
+        )}
+        <span className="ml-1 text-xs font-normal text-neutral-500">avg</span>
+        {chemBonus != null && chemBonus > 0 && (
+          <span className="ml-1.5 text-[10px] font-semibold text-emerald-400/70">+{chemBonus} chem</span>
+        )}
+      </p>
       <div className="mt-3 flex flex-col gap-1.5">
         {roster.map((slot, i) => {
           const penalty = slot.rating - slot.effective_rating;
