@@ -15,6 +15,25 @@ interface RecentGame {
   category: string;
   series_result: string;
   user_won: boolean;
+  mode: string;
+  opponent_name: string | null;
+  played_at: string;
+}
+
+/** A display-ready activity row — either a single CPU game or a merged PvP match. */
+interface ActivityRow {
+  id: string;
+  // Winner info
+  winnerId: string;
+  winnerName: string;
+  winnerAvatar: string | null;
+  // Loser info (opponent)
+  loserName: string;
+  // Score from winner's perspective
+  winnerScore: number;
+  loserScore: number;
+  category: string;
+  isPvp: boolean;
   played_at: string;
 }
 
@@ -30,11 +49,12 @@ function timeAgo(dateStr: string): string {
 
 /**
  * Recent activity feed — only shown to logged-in users.
- * Shows the last 5 games across all players from the past 24 hours.
+ * PvP games are merged into one line (winner score loser).
+ * CPU games show "player score CPU".
  */
 export default function ActivityFeed() {
   const { user } = useAuth();
-  const [games, setGames] = useState<RecentGame[]>([]);
+  const [rows, setRows] = useState<ActivityRow[]>([]);
 
   useEffect(() => {
     if (!supabase || !user) return;
@@ -44,10 +64,10 @@ export default function ActivityFeed() {
       const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
       const { data } = await supabase
         .from("games")
-        .select("id, user_id, category, series_result, user_won, played_at, profiles!inner(display_name, avatar_url)")
+        .select("id, user_id, category, series_result, user_won, mode, opponent_name, played_at, profiles!inner(display_name, avatar_url)")
         .gte("played_at", oneDayAgo)
         .order("played_at", { ascending: false })
-        .limit(10);
+        .limit(20);
 
       if (cancelled || !data) return;
 
@@ -62,11 +82,64 @@ export default function ActivityFeed() {
           category: r.category as string,
           series_result: r.series_result as string,
           user_won: Boolean(r.user_won),
+          mode: (r.mode as string) ?? "cpu",
+          opponent_name: (r.opponent_name as string) ?? null,
           played_at: r.played_at as string,
         };
       });
 
-      setGames(parsed.slice(0, 5));
+      // Merge PvP pairs: for PvP games, only keep the winner's row.
+      // This deduplicates because both players get a row for the same match.
+      const merged: ActivityRow[] = [];
+      const usedIds = new Set<string>();
+
+      for (const g of parsed) {
+        if (usedIds.has(g.id)) continue;
+        const [w, l] = g.series_result.split("-").map(Number);
+        const isPvp = g.mode !== "cpu" && Boolean(g.opponent_name);
+
+        if (isPvp) {
+          // For PvP, only show the winner's row to avoid duplicates
+          if (!g.user_won) {
+            // Check if the winner's row is already in the list or will appear
+            // Skip this loser row — the winner's row covers the match
+            continue;
+          }
+          usedIds.add(g.id);
+          merged.push({
+            id: g.id,
+            winnerId: g.user_id,
+            winnerName: g.display_name,
+            winnerAvatar: g.avatar_url,
+            loserName: g.opponent_name ?? "Opponent",
+            winnerScore: w,
+            loserScore: l,
+            category: g.category,
+            isPvp: true,
+            played_at: g.played_at,
+          });
+        } else {
+          // CPU game
+          usedIds.add(g.id);
+          const playerWins = g.user_won ? w : l;
+          const cpuWins = g.user_won ? l : w;
+          merged.push({
+            id: g.id,
+            winnerId: g.user_id,
+            winnerName: g.display_name,
+            winnerAvatar: g.avatar_url,
+            loserName: "CPU",
+            winnerScore: playerWins,
+            loserScore: cpuWins,
+            category: g.category,
+            isPvp: false,
+            played_at: g.played_at,
+          });
+        }
+        if (merged.length >= 5) break;
+      }
+
+      setRows(merged);
     })();
 
     return () => { cancelled = true; };
@@ -74,35 +147,30 @@ export default function ActivityFeed() {
 
   // Admin-only: only show to akottu for monitoring
   const isAdmin = user?.email === "akottu@gmail.com";
-  if (!isAdmin || games.length === 0) return null;
+  if (!isAdmin || rows.length === 0) return null;
 
   return (
     <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
       <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent Activity</p>
       <div className="mt-2 space-y-2">
-        {games.map((g) => {
-          // Parse series_result like "4-1" into player wins vs opponent wins
-          const [w, l] = (g.series_result ?? "").split("-").map(Number);
-          const playerWins = g.user_won ? w : l;
-          const cpuWins = g.user_won ? l : w;
-          return (
-            <div key={g.id} className="flex items-center gap-2.5">
-              <Avatar name={g.display_name} url={g.avatar_url} size={24} />
-              <div className="min-w-0 flex-1 text-xs">
-                <Link href={`/profile/${g.user_id}`} className="font-bold text-neutral-200 hover:text-amber-400">
-                  {g.display_name}
-                </Link>
-                <span className={g.user_won ? "font-semibold text-emerald-400" : "font-semibold text-red-400"}>
-                  {" "}{playerWins}-{cpuWins}{" "}
-                </span>
-                <span className="text-neutral-500">
-                  CPU · {categoryName(g.category)}
-                </span>
-              </div>
-              <span className="whitespace-nowrap text-[10px] text-neutral-600">{timeAgo(g.played_at)}</span>
+        {rows.map((r) => (
+          <div key={r.id} className="flex items-center gap-2.5">
+            <Avatar name={r.winnerName} url={r.winnerAvatar} size={24} />
+            <div className="min-w-0 flex-1 text-xs">
+              <Link href={`/profile/${r.winnerId}`} className="font-bold text-neutral-200 hover:text-amber-400">
+                {r.winnerName}
+              </Link>
+              <span className="font-semibold text-emerald-400">
+                {" "}{r.winnerScore}-{r.loserScore}{" "}
+              </span>
+              <span className={r.isPvp ? "font-bold text-neutral-300" : "text-neutral-500"}>
+                {r.loserName}
+              </span>
+              <span className="text-neutral-600"> · {categoryName(r.category)}</span>
             </div>
-          );
-        })}
+            <span className="whitespace-nowrap text-[10px] text-neutral-600">{timeAgo(r.played_at)}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
