@@ -314,7 +314,7 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
  * Walks through every player in the pool, using getCpuBid to decide
  * the bid amount while tracking remaining budget and slots.
  */
-export function generateCpuSealedList(state: GroupState, seatIndex: number): GroupLine[] {
+export function generateCpuSealedList(state: GroupState, seatIndex: number, difficulty: CpuDifficulty = "medium"): GroupLine[] {
   const pool = state.pool;
   const avgRating = pool.reduce((sum, p) => sum + p.rating, 0) / pool.length;
 
@@ -341,6 +341,7 @@ export function generateCpuSealedList(state: GroupState, seatIndex: number): Gro
       poolAvgRating: avgRating,
       cpuRoster: roster,
       category: state.pool[0]?.teams ? "international" : undefined,
+      difficulty,
     });
 
     if (decision.passed) {

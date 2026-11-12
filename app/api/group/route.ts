@@ -40,7 +40,15 @@ import { getCpuBid, generateCpuSealedList } from "@/lib/cpu";
 import { withSeed } from "@/lib/pvpEngine";
 import { getAdminClient } from "@/lib/supabaseAdmin";
 import { ROSTER_SIZE, type CategoryId } from "@/lib/types";
+import type { CpuDifficulty } from "@/lib/cpu";
 import type { SupabaseClient } from "@supabase/supabase-js";
+
+/** Extract CPU difficulty from its user_id (e.g. "cpu-hard-<uuid>" → "hard"). */
+function cpuDifficultyOf(userId: string): CpuDifficulty {
+  if (userId.startsWith("cpu-easy-")) return "easy";
+  if (userId.startsWith("cpu-hard-")) return "hard";
+  return "medium";
+}
 
 // Group matches. Same model as /api/match: every write is checked and made
 // here with the service role, and lists and bids are readable only by their
@@ -62,7 +70,7 @@ type Body =
   | { op: "start"; id: string }
   | { op: "cancel"; id: string }
   | { op: "kick"; id: string; userId: string }
-  | { op: "add_cpu"; id: string }
+  | { op: "add_cpu"; id: string; difficulty?: "easy" | "medium" | "hard" }
   | { op: "list"; id: string; bids: unknown }
   | { op: "force"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
@@ -157,7 +165,7 @@ async function start(db: SupabaseClient, match: GroupRow, members: MemberRow[]):
     for (const cpu of cpuMembers) {
       const seatIndex = state.seats.findIndex((s) => s.userId === cpu.user_id);
       if (seatIndex < 0) continue;
-      const list = withSeed(seed, () => generateCpuSealedList(state, seatIndex));
+      const list = withSeed(seed, () => generateCpuSealedList(state, seatIndex, cpuDifficultyOf(cpu.user_id)));
       await db.from("group_lists").insert({ match_id: match.id, user_id: cpu.user_id, list });
       await db.from("group_members").update({ submitted: true }).eq("match_id", match.id).eq("user_id", cpu.user_id);
     }
@@ -253,7 +261,7 @@ async function resolveRoundIfReady(db: SupabaseClient, id: string, firstTurn: nu
       if (b) actions[seat] = { passed: b.passed as boolean, amount: b.amount as number };
       else if (cpuIds.has(s.userId) && player) {
         // The CPU bids for a GM who went quiet, with the vs CPU game's logic.
-        const d = getCpuBid({ player, budget: s.budget, slotsRemaining: groupOpenSlots(state, seat) });
+        const d = getCpuBid({ player, budget: s.budget, slotsRemaining: groupOpenSlots(state, seat), difficulty: cpuDifficultyOf(s.userId) });
         actions[seat] = { passed: d.passed, amount: d.passed ? 0 : Math.min(s.budget, Math.max(0, Math.round(d.amount))) };
       }
     }
@@ -454,10 +462,11 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       if (match.host_id !== userId) throw new HttpError(403, "Only the host can add CPUs.");
       if (match.status !== "waiting") throw new HttpError(400, "Draft has already started.");
       if (members.length >= match.size) throw new HttpError(400, "This match is full.");
-      // Name the CPU: CPU 1, CPU 2, etc.
+      const difficulty = body.difficulty ?? "medium";
       const cpuCount = members.filter((m) => m.cpu).length;
-      const cpuName = `CPU ${cpuCount + 1}`;
-      const cpuId = `cpu-${randomUUID()}`;
+      const diffLabel = difficulty === "easy" ? "Easy" : difficulty === "hard" ? "Hard" : "Med";
+      const cpuName = `CPU ${cpuCount + 1} (${diffLabel})`;
+      const cpuId = `cpu-${difficulty}-${randomUUID()}`;
       await db.from("group_members").insert({ match_id: match.id, user_id: cpuId, name: cpuName, cpu: true });
       await write(db, match, {});
       return { ok: true };

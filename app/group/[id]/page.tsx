@@ -90,6 +90,7 @@ function GroupPageInner({
   const [guestName, setGuestName] = useState("");
   const [guestJoining, setGuestJoining] = useState(false);
   const [guestError, setGuestError] = useState<string | null>(null);
+  const [cpuDifficulty, setCpuDifficulty] = useState<"easy" | "medium" | "hard">("medium");
 
   const act = useCallback(async (body: Parameters<typeof groupAction>[0]) => {
     setBusy(true);
@@ -272,9 +273,25 @@ function GroupPageInner({
             {copied ? "Copied!" : "Copy invite link"}
           </button>
           {isHost && members.length < match.size && (
-            <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "add_cpu", id: match.id })}>
-              + CPU
-            </button>
+            <span className="flex items-center gap-1.5">
+              <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "add_cpu", id: match.id, difficulty: cpuDifficulty })}>
+                + CPU
+              </button>
+              <span className="flex overflow-hidden rounded-lg border border-neutral-700 text-[11px] font-bold">
+                {(["easy", "medium", "hard"] as const).map((d) => (
+                  <button
+                    key={d}
+                    onClick={() => setCpuDifficulty(d)}
+                    className={`px-2 py-1.5 transition ${cpuDifficulty === d
+                      ? d === "easy" ? "bg-green-600 text-white" : d === "hard" ? "bg-red-600 text-white" : "bg-amber-600 text-white"
+                      : "bg-neutral-800 text-neutral-500 hover:text-neutral-300"
+                    }`}
+                  >
+                    {d === "easy" ? "E" : d === "medium" ? "M" : "H"}
+                  </button>
+                ))}
+              </span>
+            </span>
           )}
           {isHost && members.length >= 3 && (
             <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "start", id: match.id })}>
