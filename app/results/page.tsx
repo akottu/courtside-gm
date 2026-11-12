@@ -241,7 +241,7 @@ export default function ResultsPage() {
 
       <div>
         <h2 className="mb-4 text-center text-2xl font-extrabold text-white">7-Game Series</h2>
-        <SeriesResult series={series} narrative={recap.text} recapSource={recap.source} />
+        <SeriesResult series={series} narrative={recap.text} recapSource={recap.source} recapLoading={recap.loading} onRequestAIRecap={recap.fetchAI} />
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <CopyScoreBlock
             series={series}

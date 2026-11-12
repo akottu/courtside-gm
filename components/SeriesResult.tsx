@@ -8,9 +8,13 @@ interface SeriesResultProps {
   recapSource?: RecapSource;
   /** Who the other side is; "CPU" unless this is a head-to-head match. */
   opponent?: string;
+  /** True while the AI recap is loading. */
+  recapLoading?: boolean;
+  /** Call to request an AI-generated recap. */
+  onRequestAIRecap?: () => void;
 }
 
-export default function SeriesResult({ series, narrative, recapSource, opponent = "CPU" }: SeriesResultProps) {
+export default function SeriesResult({ series, narrative, recapSource, opponent = "CPU", recapLoading, onRequestAIRecap }: SeriesResultProps) {
   const userWonSeries = series.winner === "user";
 
   return (
@@ -49,15 +53,24 @@ export default function SeriesResult({ series, narrative, recapSource, opponent 
         </p>
       </div>
 
-      {narrative && (
-        <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5">
-          <div className="mb-2 flex items-center gap-2">
+      <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5">
+        <div className="mb-2 flex items-center justify-between">
+          <div className="flex items-center gap-2">
             <p className="text-xs font-bold uppercase tracking-widest text-amber-400">The Recap</p>
-            <RecapBadge source={recapSource} />
+            {recapSource === "ai" && <RecapBadge source={recapSource} />}
           </div>
-          <p className="text-sm leading-relaxed text-neutral-300">{narrative}</p>
+          {onRequestAIRecap && recapSource !== "ai" && (
+            <button
+              onClick={onRequestAIRecap}
+              disabled={recapLoading}
+              className="rounded-lg border border-neutral-700 bg-neutral-800 px-3 py-1 text-[11px] font-semibold text-neutral-400 transition hover:border-amber-500/50 hover:text-amber-300 disabled:opacity-50"
+            >
+              {recapLoading ? "Analyzing…" : "✨ AI Analysis"}
+            </button>
+          )}
         </div>
-      )}
+        <p className="text-sm leading-relaxed text-neutral-300">{narrative}</p>
+      </div>
     </div>
   );
 }

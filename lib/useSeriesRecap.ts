@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { CATEGORIES } from "./categories";
 import { generateSeriesNarrative } from "./narrative";
 import { effectiveRating } from "./positionPenalty";
@@ -19,10 +19,12 @@ export interface SeriesRecap {
    * on this so the recap stored in the database is the one actually displayed.
    */
   settled: boolean;
+  /** True while the AI request is in flight. */
+  loading: boolean;
+  /** Call this to request an AI-generated recap on demand. */
+  fetchAI: () => void;
 }
 
-// Slightly longer than the route's own 15s model timeout, so the route always
-// gets to answer (with a null recap) before the client gives up on it.
 const CLIENT_TIMEOUT_MS = 18_000;
 
 interface RecapInputs {
@@ -52,11 +54,8 @@ function serializeForPrompt(roster: Roster) {
 /**
  * Produces the series recap shown on the results screen.
  *
- * The locally generated template recap is returned immediately so the screen
- * is never blank, then an AI recap is attempted in the background and swapped
- * in if it arrives. Every failure path — no API key, rate limit, timeout,
- * exhausted budget, a declined request — just leaves the template in place,
- * with nothing shown to the player.
+ * The locally generated template recap is returned immediately. AI recap
+ * is only fetched when fetchAI() is called (on-demand via button).
  */
 export function useSeriesRecap({ category, userRoster, cpuRoster, series }: RecapInputs): SeriesRecap {
   const template = useMemo(() => {
@@ -66,13 +65,14 @@ export function useSeriesRecap({ category, userRoster, cpuRoster, series }: Reca
 
   const [aiText, setAiText] = useState<string | null>(null);
   const [settled, setSettled] = useState(false);
-  // One attempt per completed game, even under a double-invoked effect.
+  const [loading, setLoading] = useState(false);
   const attempted = useRef(false);
 
-  useEffect(() => {
+  const fetchAI = useCallback(() => {
     if (!series || !userRoster || !cpuRoster || !category) return;
     if (attempted.current) return;
     attempted.current = true;
+    setLoading(true);
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), CLIENT_TIMEOUT_MS);
@@ -99,24 +99,19 @@ export function useSeriesRecap({ category, userRoster, cpuRoster, series }: Reca
         const recap = typeof data?.recap === "string" ? data.recap.trim() : "";
         if (recap) setAiText(recap);
       })
-      .catch(() => {
-        // Silent by design — the template recap is already on screen.
-      })
+      .catch(() => {})
       .finally(() => {
         clearTimeout(timer);
         setSettled(true);
+        setLoading(false);
       });
-
-    // Cleanup deliberately does NOT abort the request. React strict mode tears
-    // an effect down and immediately re-runs it; with the one-attempt guard
-    // above, aborting here would cancel the only call we ever make and the AI
-    // recap would never arrive in development. The timeout still bounds it.
-    return () => clearTimeout(timer);
   }, [series, userRoster, cpuRoster, category]);
 
   return {
     text: aiText ?? template,
     source: aiText ? "ai" : "template",
-    settled,
+    settled: aiText ? settled : true, // template is always settled
+    loading,
+    fetchAI,
   };
 }
