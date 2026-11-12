@@ -157,12 +157,12 @@ export default function ActivityFeed() {
       <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent Activity</p>
       <div className="mt-2 space-y-2">
         {visible.map((r) => (
-          <div key={r.id} className="flex items-center gap-2.5">
+          <Link key={r.id} href={`/game/${r.id}`} className="flex items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50">
             <Avatar name={r.winnerName} url={r.winnerAvatar} size={24} />
             <div className="min-w-0 flex-1 text-xs">
-              <Link href={`/profile/${r.winnerId}`} className="font-bold text-neutral-200 hover:text-amber-400">
+              <span className="font-bold text-neutral-200">
                 {r.winnerName}
-              </Link>
+              </span>
               <span className="font-semibold text-emerald-400">
                 {" "}{r.winnerScore}-{r.loserScore}{" "}
               </span>
@@ -172,7 +172,7 @@ export default function ActivityFeed() {
               <span className="text-neutral-600"> · {categoryName(r.category)}</span>
             </div>
             <span className="whitespace-nowrap text-[10px] text-neutral-600">{timeAgo(r.played_at)}</span>
-          </div>
+          </Link>
         ))}
       </div>
       {rows.length > 5 && (
