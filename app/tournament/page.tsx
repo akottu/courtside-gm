@@ -144,24 +144,11 @@ export default function TournamentPage() {
             <p className="mt-2 text-sm text-neutral-400">{poolName}</p>
           </div>
 
-          <div className="w-full rounded-xl border border-purple-500/30 bg-purple-500/5 px-4 py-4 text-center">
-            {allHuman ? (
-              <>
-                <p className="text-sm font-bold text-purple-300">All 8 entries are in — the draft has resolved!</p>
-                <p className="mt-1 text-xs text-neutral-400">Head home to see the bracket results.</p>
-              </>
-            ) : (
-              <>
-                <p className="text-sm font-bold text-purple-300">
-                  {submitResult.humanCount} player{submitResult.humanCount !== 1 ? "s" : ""} entered so far
-                </p>
-                <p className="mt-1 text-xs text-neutral-400">
-                  The draft resolves once all 8 entries are in, or Sunday midnight EST.
-                  Your roster is determined by how your bids stack up against everyone else&rsquo;s.
-                </p>
-              </>
-            )}
-          </div>
+          <p className="text-center text-sm text-neutral-400">
+            {allHuman
+              ? "The draft has resolved — head home to see the bracket."
+              : "The draft resolves Sunday midnight EST. Your roster is determined by how your bids stack up against everyone else’s."}
+          </p>
 
           <div className="flex w-full gap-3">
             <button
