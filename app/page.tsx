@@ -5,6 +5,7 @@ import MuteButton from "@/components/MuteButton";
 import OnboardingOverlay from "@/components/OnboardingOverlay";
 import OpenGamesAlert from "@/components/OpenGamesAlert";
 import PlayButtons from "@/components/PlayButtons";
+import PlayersToday from "@/components/PlayersToday";
 import SiteHeader from "@/components/SiteHeader";
 import StreakAndMissions from "@/components/StreakAndMissions";
 import WeeklyChallenge from "@/components/WeeklyChallenge";
@@ -21,6 +22,8 @@ export default function LandingPage() {
           </h1>
           <p className="mt-3 text-lg text-neutral-400">Draft your squad. Outsmart the market.</p>
         </div>
+
+        <PlayersToday />
 
         {/* Play buttons with notification badges for your-turn games */}
         <PlayButtons />
