@@ -115,8 +115,8 @@ function GroupPageInner({
       const session = { guestId: data.guestId, guestToken: data.guestToken, name: data.name };
       saveGuestSession(params.id, session);
       onGuestJoined(session);
-      // Force a page reload so the lobby view picks up the new guest session cleanly
-      window.location.reload();
+      // Small delay then refresh to pick up the new member list
+      setTimeout(() => void refresh(), 500);
     } catch {
       setGuestError("Network error. Try again.");
     } finally {
