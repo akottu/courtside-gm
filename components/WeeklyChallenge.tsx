@@ -52,25 +52,13 @@ export default function WeeklyChallenge() {
       void fetchChallengeStandings(client, shownWeek.week).then((result) => {
         if (!active) return;
         if (result.ok) {
-          // Fill with synthetics if fewer than 5 real entries
+          // Fill empty slots with synthetics — real entries always come first
           const TARGET = 5;
           let final = result.rows;
           if (final.length < TARGET) {
-            const synthetics = generateSyntheticChallengeEntries(shownWeek.week, 8) as unknown as ChallengeStandingRow[];
-            const merged = [...final, ...synthetics];
-            // Sort: wins first, then team_rating desc
-            merged.sort((a, b) => {
-              if (a.user_won !== b.user_won) return a.user_won ? -1 : 1;
-              return b.team_rating - a.team_rating;
-            });
-            const ids = new Set<string>();
-            final = [];
-            for (const e of merged) {
-              if (ids.has(e.user_id)) continue;
-              ids.add(e.user_id);
-              final.push(e);
-              if (final.length >= TARGET) break;
-            }
+            const synthetics = generateSyntheticChallengeEntries(shownWeek.week, TARGET - final.length) as unknown as ChallengeStandingRow[];
+            // Real entries first (already sorted from DB), then synthetics fill the rest
+            final = [...final, ...synthetics].slice(0, TARGET);
           }
           setRows(final);
           setFailed(false);

@@ -90,22 +90,11 @@ export default function DailyThemeCard() {
         if (top.length >= 3) break;
       }
 
-      // Fill remaining slots with synthetic entries so standings never look empty.
+      // Fill empty slots with synthetics — real entries always come first
       const TARGET = 3;
       if (top.length < TARGET) {
-        const synthetics = generateSyntheticEntries(dateLabel, 8) as LeaderboardEntry[];
-        // Merge real + synthetic, sort by rating, take top TARGET
-        const merged = [...top, ...synthetics].sort((a, b) => b.avgRating - a.avgRating);
-        // Deduplicate (shouldn't collide, but safe)
-        const finalList: LeaderboardEntry[] = [];
-        const ids = new Set<string>();
-        for (const e of merged) {
-          if (ids.has(e.userId)) continue;
-          ids.add(e.userId);
-          finalList.push(e);
-          if (finalList.length >= TARGET) break;
-        }
-        setEntries(finalList);
+        const synthetics = generateSyntheticEntries(dateLabel, TARGET - top.length) as LeaderboardEntry[];
+        setEntries([...top, ...synthetics].slice(0, TARGET));
       } else {
         setEntries(top);
       }
