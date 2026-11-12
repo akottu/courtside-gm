@@ -311,50 +311,72 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
 
 /**
  * Generates a full sealed bid list for a CPU seat.
- * Walks through every player in the pool, using getCpuBid to decide
- * the bid amount while tracking remaining budget and slots.
+ *
+ * Key insight for sealed drafts: you SHOULD bid on many more players
+ * than you need, because most bids will fail (someone else outbids you).
+ * The game drops bids you can't afford when the player comes up.
+ * So total bids >> $25 is correct strategy.
+ *
+ * Each CPU gets unique random values via a per-seat stream prefix.
  */
 export function generateCpuSealedList(state: GroupState, seatIndex: number, difficulty: CpuDifficulty = "medium"): GroupLine[] {
   const pool = state.pool;
   const avgRating = pool.reduce((sum, p) => sum + p.rating, 0) / pool.length;
+  const numGMs = state.seats.length;
+  // Per-CPU random stream so each CPU gets different values
+  const r = (tag: string) => random(`sealed:${seatIndex}:${tag}`);
 
-  // Sort players by rating (descending) to prioritize bids on better players.
-  // This way the CPU allocates more budget to stars and less to role players.
-  const sortedPlayers = [...pool].sort((a, b) => b.rating - a.rating);
+  const VALUE_MUL = (STARTING_BUDGET / ROSTER_SIZE) * 1.667;
 
-  let budget = STARTING_BUDGET;
-  let slotsRemaining = ROSTER_SIZE;
-  const roster: Roster = Array(ROSTER_SIZE).fill(null);
-  const bids = new Map<number, GroupLine>();
+  return pool.map((player) => {
+    // Base value from rating
+    const trueValue = (player.rating / 100) * VALUE_MUL;
+    const variance = 1 + (r(`v:${player.id}`) * 0.8 - 0.3); // 0.7x to 1.5x
+    let bid = trueValue * variance;
 
-  // First pass: decide bids in priority order (best players first)
-  for (const player of sortedPlayers) {
-    if (slotsRemaining <= 0) {
-      bids.set(player.id, { player_id: player.id, passed: true, amount: 0 });
-      continue;
+    // Pool-quality awareness: bid more on players above average
+    const aboveAvg = (player.rating - avgRating) / 10;
+    bid *= 1 + aboveAvg * 0.2;
+
+    // Competition multiplier: more GMs = need to bid higher to win
+    // In a 8-GM draft you need to outbid 7 others; in 3-GM only 2
+    const competitionFactor = 1 + (numGMs - 2) * 0.08;
+    bid *= competitionFactor;
+
+    // Pass on genuinely bad players (below avg by a lot)
+    if (player.rating < avgRating - 8 && r(`pass:${player.id}`) < 0.6) {
+      return { player_id: player.id, passed: true, amount: 0 };
+    }
+    if (player.rating < avgRating - 4 && r(`pass2:${player.id}`) < 0.25) {
+      return { player_id: player.id, passed: true, amount: 0 };
     }
 
-    const decision = getCpuBid({
-      player,
-      budget,
-      slotsRemaining,
-      poolAvgRating: avgRating,
-      cpuRoster: roster,
-      category: state.pool[0]?.teams ? "international" : undefined,
-      difficulty,
-    });
-
-    if (decision.passed) {
-      bids.set(player.id, { player_id: player.id, passed: true, amount: 0 });
-    } else {
-      const amount = Math.min(Math.round(decision.amount), budget);
-      bids.set(player.id, { player_id: player.id, passed: false, amount });
-      // Simulate budget and slot depletion so later bids are realistic
-      budget -= amount;
-      slotsRemaining--;
+    // Difficulty adjustments
+    if (difficulty === "easy") {
+      bid *= 0.5 + r(`diff:${player.id}`) * 0.3; // underbids significantly
+      // Easy CPUs pass on more players
+      if (player.rating < avgRating && r(`epass:${player.id}`) < 0.3) {
+        return { player_id: player.id, passed: true, amount: 0 };
+      }
+    } else if (difficulty === "hard") {
+      // Hard CPUs bid smarter: higher on stars, lower on role players
+      if (aboveAvg > 0.5) bid *= 1.3;
+      else bid *= 0.8;
     }
-  }
 
-  // Return in pool order (required by resolveGroupDraft)
-  return pool.map((p) => bids.get(p.id) ?? { player_id: p.id, passed: true, amount: 0 });
+    // Personality variance: occasional splurge or lowball
+    if (player.rating >= 92 && r(`splurge:${player.id}`) < 0.2) {
+      bid *= 1.4 + r(`splurge2:${player.id}`) * 0.5; // superstar splurge
+    } else if (player.rating < 80 && r(`low:${player.id}`) < 0.15) {
+      bid *= 0.4; // meh, lowball
+    }
+
+    // Floor: never bid $0 on a player you want — bid at least $1 on anyone 80+
+    if (player.rating >= 80) bid = Math.max(bid, 1);
+
+    // Cap: don't bid more than the full budget on any one player
+    bid = Math.min(Math.max(0, Math.round(bid)), STARTING_BUDGET);
+
+    return { player_id: player.id, passed: false, amount: bid };
+  });
 }
