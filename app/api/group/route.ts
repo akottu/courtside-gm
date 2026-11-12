@@ -2,6 +2,7 @@ import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { authedUser, displayName, HttpError } from "@/lib/apiServer";
 import { allPoolIds, isValidPoolId, getPool } from "@/lib/pools";
+import { canUserPlayPool } from "@/lib/serverPoolCheck";
 import {
   allPassList,
   createGroupDraft,
@@ -285,6 +286,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
   switch (body.op) {
     case "create": {
       if (!isValidPoolId(body.category)) throw new HttpError(400, "Unknown game type.");
+      if (!(await canUserPlayPool(db, userId, body.category))) throw new HttpError(403, "You haven't unlocked that pool yet.");
       const size = Number(body.size);
       const poolPlayers = getPool(body.category);
       const cap = Math.min(GROUP_MAX, Math.floor(poolPlayers.length / ROSTER_SIZE));

@@ -1,6 +1,7 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { allPoolIds, isValidPoolId, poolName } from "@/lib/pools";
+import { canUserPlayPool } from "@/lib/serverPoolCheck";
 import { sendEmailToUser } from "@/lib/sendEmail";
 import { pvpTurnEmail } from "@/lib/emailTemplates";
 import type { BidAction } from "@/lib/draft";
@@ -298,6 +299,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
   switch (body.op) {
     case "create": {
       if (!isValidPoolId(body.category)) throw new HttpError(400, "Unknown game type.");
+      if (!(await canUserPlayPool(db, userId, body.category))) throw new HttpError(403, "You haven't unlocked that pool yet.");
       const { count } = await db
         .from("matches")
         .select("id", { count: "exact", head: true })
