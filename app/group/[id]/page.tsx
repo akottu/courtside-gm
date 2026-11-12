@@ -9,14 +9,15 @@ import SealedListForm from "@/components/SealedListForm";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { announcePlayed } from "@/lib/AchievementsContext";
-import { groupAction, getGuestSession, saveGuestSession, groupTurn, useGroup, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
+import { groupAction, getGuestSession, saveGuestSession, groupTurn, useGroup, type GroupMatchRow } from "@/lib/groupClient";
 import type { GroupResults, GroupState } from "@/lib/groupDraft";
 import { FORFEIT_AFTER_MS, LIVE_BID_SECONDS, LIVE_LIST_MINUTES } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
-import { chemistryBonuses } from "@/lib/chemistry";
+import { chemistryBonuses, chemistryBoost } from "@/lib/chemistry";
+import { teamStrength } from "@/lib/simulation";
 
 const primaryBtn =
   "rounded-xl bg-amber-500 px-5 py-2.5 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98] disabled:opacity-50";
@@ -344,7 +345,7 @@ function GroupPageInner({
   }
 
   if (match.status === "done" && match.results) {
-    return <GroupResultsView match={match} state={match.state} results={match.results} members={members} userId={effectiveUserId!} />;
+    return <GroupResultsView match={match} state={match.state} results={match.results} userId={effectiveUserId!} />;
   }
 
   if (match.format !== "sealed") {
@@ -456,13 +457,11 @@ function GroupResultsView({
   match,
   state,
   results,
-  members,
   userId,
 }: {
   match: GroupMatchRow;
   state: GroupState;
   results: GroupResults;
-  members: GroupMemberRow[];
   userId: string;
 }) {
   // Finished group drafts count toward achievements.
@@ -475,7 +474,6 @@ function GroupResultsView({
   const standings = state.seats
     .map((s, seat) => ({ seat, ...s, place: results.place[seat], rating: results.teamRatings[seat] }))
     .sort((a, b) => a.place - b.place || results.seeds.indexOf(a.seat) - results.seeds.indexOf(b.seat));
-  const changeOf = (u: string) => members.find((m) => m.user_id === u)?.rating_change ?? null;
 
   return (
     <Shell wide>
@@ -522,24 +520,20 @@ function GroupResultsView({
         <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-amber-400">Standings</h2>
         <ol className="flex flex-col gap-1.5">
           {standings.map((s) => {
-            const change = changeOf(s.userId);
+            const coins = s.place === 1 ? 700 : s.place === 2 && state.seats.length >= 4 ? 200 : 100;
+            const isCpu = s.userId.startsWith("cpu-");
             return (
               <li
                 key={s.seat}
                 className={`flex items-center gap-3 rounded-xl border px-4 py-2.5 ${s.seat === me ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"}`}
               >
-                <span className="w-9 font-mono text-xs font-bold text-neutral-500">{ordinal(s.place)}</span>
+                <span className="w-9 shrink-0 font-mono text-xs font-bold text-neutral-500">{ordinal(s.place)}</span>
                 <Link href={`/profile/${s.userId}`} className="min-w-0 flex-1 truncate text-sm font-semibold text-white hover:text-amber-300 transition">
                   {s.name}
                   <span className="ml-2 text-[11px] font-normal text-neutral-500">#{results.seeds.indexOf(s.seat) + 1} seed</span>
                 </Link>
-                <span className="font-mono text-xs text-neutral-400">team {s.rating.toFixed(1)}</span>
-                {change !== null && (
-                  <span className={`w-10 text-right font-mono text-xs font-bold ${change >= 0 ? "text-emerald-400" : "text-red-400"}`}>
-                    {change >= 0 ? "+" : ""}
-                    {change}
-                  </span>
-                )}
+                <span className="shrink-0 font-mono text-[11px] text-neutral-500">${s.budget} left</span>
+                {!isCpu && <span className="shrink-0 font-mono text-[11px] text-amber-400">+{coins} 🪙</span>}
               </li>
             );
           })}
@@ -551,10 +545,20 @@ function GroupResultsView({
         <div className="grid gap-5 sm:grid-cols-2">
           {[...standings].sort((a, b) => (a.seat === me ? -1 : b.seat === me ? 1 : 0)).map((s) => {
             const bonuses = chemistryBonuses(s.roster, match.category);
+            const base = s.roster.filter(Boolean).reduce((sum, e) => sum + e!.player.rating, 0) / s.roster.filter(Boolean).length;
+            const final = teamStrength(s.roster) + chemistryBoost(s.roster, match.category);
+            const changed = Math.abs(final - base) > 0.05;
             return (
               <div key={s.seat}>
-                <p className="mb-2 text-sm font-semibold text-neutral-300">
-                  {s.seat === me ? "Your team" : s.name} <span className="text-neutral-600">&middot; ${s.budget} left</span>
+                <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-neutral-400">
+                  {s.seat === me ? "Your team" : s.name}
+                  <span className="text-neutral-500"> — {base.toFixed(1)}</span>
+                  {changed && (
+                    <>
+                      <span className="text-neutral-600"> → </span>
+                      <span className={final > base ? "text-emerald-400" : "text-red-400"}>{final.toFixed(1)}</span>
+                    </>
+                  )}
                 </p>
                 <div className="flex flex-col gap-1.5">
                   {s.roster.map((entry, i) =>
