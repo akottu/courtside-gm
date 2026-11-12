@@ -241,7 +241,7 @@ const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
   "team-usa": { name: "Team USA", description: "American All-Stars who represented the red, white and blue" },
   "three-peat": { name: "Three-Peat Club", description: "Players with 3+ rings from dynasty teams" },
   "finals-mvps": { name: "Finals MVPs", description: "The greatest performers on the biggest stage" },
-  "six-plus-rings": { name: "6+ Rings", description: "The most decorated champions of all time" },
+  "six-plus-rings": { name: "5+ Rings", description: "The most decorated champions of all time" },
   "no-rings": { name: "No Rings", description: "All-time greats who never won a championship" },
   "dynasty": { name: "Dynasties", description: "Players from the greatest team runs in history" },
   "big-men": { name: "Big Men Only", description: "Centers and power forwards — the paint is theirs" },
