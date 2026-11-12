@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { dailyTheme } from "@/lib/dailyThemes";
 import { supabase } from "@/lib/supabase";
 import { COINS } from "@/lib/coins";
+import { generateSyntheticEntries, type SyntheticEntry } from "@/lib/syntheticPlayers";
 
 function ordinal(n: number): string {
   const s = ["th", "st", "nd", "rd"];
@@ -24,6 +25,7 @@ interface LeaderboardEntry {
   seriesResult: string;
   userWon: boolean;
   gameId: string;
+  synthetic?: boolean;
 }
 
 const REWARDS = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD] as const;
@@ -85,10 +87,29 @@ export default function DailyThemeCard() {
           userWon: Boolean(r.user_won),
           gameId: r.id as string,
         });
-        if (top.length >= 3) break;
+        if (top.length >= 5) break;
       }
 
-      setEntries(top);
+      // Fill remaining slots with synthetic entries so standings never look empty.
+      // Generate 8 synthetics, then interleave with real entries by rating.
+      const TARGET = 5;
+      if (top.length < TARGET) {
+        const synthetics = generateSyntheticEntries(dateLabel, 8) as LeaderboardEntry[];
+        // Merge real + synthetic, sort by rating, take top TARGET
+        const merged = [...top, ...synthetics].sort((a, b) => b.avgRating - a.avgRating);
+        // Deduplicate (shouldn't collide, but safe)
+        const finalList: LeaderboardEntry[] = [];
+        const ids = new Set<string>();
+        for (const e of merged) {
+          if (ids.has(e.userId)) continue;
+          ids.add(e.userId);
+          finalList.push(e);
+          if (finalList.length >= TARGET) break;
+        }
+        setEntries(finalList);
+      } else {
+        setEntries(top);
+      }
     })();
 
     return () => { cancelled = true; };
@@ -150,7 +171,7 @@ export default function DailyThemeCard() {
 
           {entries.length === 0 ? (
             <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500">
-              No wins yet today. Be the first on the board.
+              Loading standings&hellip;
             </p>
           ) : (
             <ol className="flex flex-col gap-1.5">
@@ -160,33 +181,45 @@ export default function DailyThemeCard() {
                   <li
                     key={e.gameId}
                     onClick={(ev) => {
+                      if (e.synthetic) return;
                       if ((ev.target as HTMLElement).closest("a")) return;
                       router.push(`/game/${e.gameId}`);
                     }}
-                    className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 transition hover:border-amber-500/40 ${
-                      isMe ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
-                    }`}
+                    className={`flex items-center gap-3 rounded-xl border px-3 py-2 transition ${
+                      isMe ? "border-amber-500/50 bg-amber-500/5 cursor-pointer hover:border-amber-500/40" : "border-neutral-800 bg-neutral-900/40"
+                    } ${!e.synthetic && !isMe ? "cursor-pointer hover:border-amber-500/40" : ""}`}
                   >
                     <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">
                       {i + 1}
                     </span>
                     <Avatar name={e.displayName} url={e.avatarUrl} size={26} />
-                    <Link
-                      href={`/profile/${e.userId}`}
-                      className="flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
-                    >
-                      <span className="flex items-center gap-1.5">
-                        <span className="text-sm font-semibold text-white hover:text-amber-300">
-                          {e.displayName}
+                    {e.synthetic ? (
+                      <div className="flex min-w-0 flex-1 flex-col text-left">
+                        <span className="text-sm font-semibold text-white">{e.displayName}</span>
+                        {e.gmTitle && (
+                          <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">
+                            {e.gmTitle}
+                          </span>
+                        )}
+                      </div>
+                    ) : (
+                      <Link
+                        href={`/profile/${e.userId}`}
+                        className="flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
+                      >
+                        <span className="flex items-center gap-1.5">
+                          <span className="text-sm font-semibold text-white hover:text-amber-300">
+                            {e.displayName}
+                          </span>
+                          {isMe && <span className="text-[10px] font-bold uppercase text-amber-400">you</span>}
                         </span>
-                        {isMe && <span className="text-[10px] font-bold uppercase text-amber-400">you</span>}
-                      </span>
-                      {e.gmTitle && (
-                        <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">
-                          {e.gmTitle}
-                        </span>
-                      )}
-                    </Link>
+                        {e.gmTitle && (
+                          <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">
+                            {e.gmTitle}
+                          </span>
+                        )}
+                      </Link>
+                    )}
                     <span
                       className={`w-14 shrink-0 text-right font-mono text-xs font-bold ${
                         e.userWon ? "text-emerald-400" : "text-red-400"
