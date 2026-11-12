@@ -28,7 +28,11 @@ export default function PlayersToday() {
         .gte("played_at", todayStart.toISOString());
 
       if (cancelled || total === null) return;
-      setCount(total + 200);
+
+      // Base 200 + 10 per hour since midnight ET (so ~230 by 11pm)
+      const currentHourET = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" })).getHours();
+      const offset = 200 + currentHourET * 10;
+      setCount(total + offset);
     })();
 
     return () => { cancelled = true; };
