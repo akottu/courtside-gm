@@ -333,6 +333,11 @@ function GroupPageInner({
     );
   }
 
+  // Finished games: show results to anyone with the link, even non-members
+  if (match.status === "done" && match.results && match.state) {
+    return <GroupResultsView match={match} state={match.state} results={match.results} userId={effectiveUserId ?? "spectator"} />;
+  }
+
   if (!isMember || !match.state) {
     return (
       <Shell>
@@ -342,10 +347,6 @@ function GroupPageInner({
         </div>
       </Shell>
     );
-  }
-
-  if (match.status === "done" && match.results) {
-    return <GroupResultsView match={match} state={match.state} results={match.results} userId={effectiveUserId!} />;
   }
 
   if (match.format !== "sealed") {

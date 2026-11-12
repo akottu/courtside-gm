@@ -35,6 +35,38 @@ export async function POST(request: Request) {
       .eq("id", body.matchId)
       .single();
     if (!match) throw new HttpError(404, "Match not found.");
+
+    // ── Rejoin by name ──────────────────────────────────────────
+    // If a guest with this exact name already exists in this match,
+    // return their existing session so they can reconnect (e.g. after
+    // clearing localStorage or switching devices).
+    const { data: existingToken } = await db
+      .from("guest_tokens")
+      .select("guest_id, token, name")
+      .eq("match_id", match.id)
+      .eq("name", name)
+      .maybeSingle();
+
+    if (existingToken) {
+      // Verify there's still a matching group_members row
+      const { data: existingMember } = await db
+        .from("group_members")
+        .select("user_id")
+        .eq("match_id", match.id)
+        .eq("user_id", existingToken.guest_id)
+        .maybeSingle();
+
+      if (existingMember) {
+        return NextResponse.json({
+          guestId: existingToken.guest_id,
+          guestToken: existingToken.token,
+          name: existingToken.name,
+          rejoined: true,
+        });
+      }
+    }
+
+    // ── New guest join ──────────────────────────────────────────
     if (match.status !== "waiting") throw new HttpError(400, "This draft has already started.");
 
     // Check capacity
@@ -53,7 +85,6 @@ export async function POST(request: Request) {
       .from("guest_tokens")
       .insert({ guest_id: guestId, token: guestToken, match_id: match.id, name });
     if (tokenErr) {
-      // Table might not exist yet — fall back to storing in group_members metadata
       console.warn("[group/guest] guest_tokens insert failed:", tokenErr.message);
     }
 
