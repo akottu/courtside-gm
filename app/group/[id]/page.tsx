@@ -275,16 +275,15 @@ function GroupPageInner({
               Start with {members.length}
             </button>
           )}
-          {isHost ? (
+          {isMember && (
+            <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "leave", id: match.id })}>
+              Leave
+            </button>
+          )}
+          {isHost && (
             <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "cancel", id: match.id })}>
               Cancel
             </button>
-          ) : (
-            isMember && (
-              <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "leave", id: match.id })}>
-                Leave
-              </button>
-            )
           )}
         </div>
         <p className="text-center text-xs text-neutral-600">
