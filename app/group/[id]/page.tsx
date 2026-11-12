@@ -231,6 +231,7 @@ function GroupPageInner({
                 </span>
                 <span className="flex items-center gap-2">
                   {m?.user_id === match.host_id && <span className="text-[11px] text-neutral-500">host</span>}
+                  {m?.cpu && <span className="text-[11px] text-neutral-500">cpu</span>}
                   {isHost && m && m.user_id !== effectiveUserId && (
                     <button
                       onClick={() => void act({ op: "kick", id: match.id, userId: m.user_id })}
@@ -254,26 +255,30 @@ function GroupPageInner({
         </div>
 
         <div className="flex flex-wrap justify-center gap-3">
-          {!isMember ? (
+          {!isMember && (effectiveUserId || guestSession) && (
             <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "join", id: match.id })}>
               {busy ? "Joining…" : "Take a seat"}
             </button>
-          ) : (
-            <button
-              className={primaryBtn}
-              onClick={() =>
-                void navigator.clipboard?.writeText(link).then(() => {
-                  setCopied(true);
-                  setTimeout(() => setCopied(false), 2000);
-                })
-              }
-            >
-              {copied ? "Copied!" : "Copy invite link"}
+          )}
+          <button
+            className={isMember ? primaryBtn : secondaryBtn}
+            onClick={() =>
+              void navigator.clipboard?.writeText(link).then(() => {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+              })
+            }
+          >
+            {copied ? "Copied!" : "Copy invite link"}
+          </button>
+          {isHost && members.length < match.size && (
+            <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "add_cpu", id: match.id })}>
+              + CPU
             </button>
           )}
-          {isHost && members.length >= 3 && members.length < match.size && (
+          {isHost && members.length >= 3 && (
             <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "start", id: match.id })}>
-              Start with {members.length}
+              Start{members.length < match.size ? ` with ${members.length}` : ""}
             </button>
           )}
           {isMember && (
@@ -288,9 +293,7 @@ function GroupPageInner({
           )}
         </div>
         <p className="text-center text-xs text-neutral-600">
-          {match.host_plays
-            ? "The draft starts automatically when every seat is filled."
-            : "The host starts the draft manually. It won't auto-start."}
+          The host starts the draft manually, or it auto-starts when every seat fills.
         </p>
         {errorLine}
       </Shell>

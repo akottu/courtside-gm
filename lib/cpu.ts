@@ -1,4 +1,5 @@
 import { ROSTER_SIZE, STARTING_BUDGET, type Player, type Roster } from "./types";
+import type { GroupLine, GroupState } from "./groupDraft";
 import { wouldCreateChemistry } from "./chemistry";
 import { penaltyForSlot } from "./positionPenalty";
 import { random } from "./rng";
@@ -306,4 +307,53 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
 
   bid = Math.max(0, Math.min(bid, budget));
   return { passed: false, amount: Math.round(bid) };
+}
+
+/**
+ * Generates a full sealed bid list for a CPU seat.
+ * Walks through every player in the pool, using getCpuBid to decide
+ * the bid amount while tracking remaining budget and slots.
+ */
+export function generateCpuSealedList(state: GroupState, seatIndex: number): GroupLine[] {
+  const pool = state.pool;
+  const avgRating = pool.reduce((sum, p) => sum + p.rating, 0) / pool.length;
+
+  // Sort players by rating (descending) to prioritize bids on better players.
+  // This way the CPU allocates more budget to stars and less to role players.
+  const sortedPlayers = [...pool].sort((a, b) => b.rating - a.rating);
+
+  let budget = STARTING_BUDGET;
+  let slotsRemaining = ROSTER_SIZE;
+  const roster: Roster = Array(ROSTER_SIZE).fill(null);
+  const bids = new Map<number, GroupLine>();
+
+  // First pass: decide bids in priority order (best players first)
+  for (const player of sortedPlayers) {
+    if (slotsRemaining <= 0) {
+      bids.set(player.id, { player_id: player.id, passed: true, amount: 0 });
+      continue;
+    }
+
+    const decision = getCpuBid({
+      player,
+      budget,
+      slotsRemaining,
+      poolAvgRating: avgRating,
+      cpuRoster: roster,
+      category: state.pool[0]?.teams ? "international" : undefined,
+    });
+
+    if (decision.passed) {
+      bids.set(player.id, { player_id: player.id, passed: true, amount: 0 });
+    } else {
+      const amount = Math.min(Math.round(decision.amount), budget);
+      bids.set(player.id, { player_id: player.id, passed: false, amount });
+      // Simulate budget and slot depletion so later bids are realistic
+      budget -= amount;
+      slotsRemaining--;
+    }
+  }
+
+  // Return in pool order (required by resolveGroupDraft)
+  return pool.map((p) => bids.get(p.id) ?? { player_id: p.id, passed: true, amount: 0 });
 }

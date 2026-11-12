@@ -36,7 +36,7 @@ import {
   missesToTakeover,
   type MatchFormat,
 } from "@/lib/pvp";
-import { getCpuBid } from "@/lib/cpu";
+import { getCpuBid, generateCpuSealedList } from "@/lib/cpu";
 import { withSeed } from "@/lib/pvpEngine";
 import { getAdminClient } from "@/lib/supabaseAdmin";
 import { ROSTER_SIZE, type CategoryId } from "@/lib/types";
@@ -62,6 +62,7 @@ type Body =
   | { op: "start"; id: string }
   | { op: "cancel"; id: string }
   | { op: "kick"; id: string; userId: string }
+  | { op: "add_cpu"; id: string }
   | { op: "list"; id: string; bids: unknown }
   | { op: "force"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
@@ -147,7 +148,21 @@ async function start(db: SupabaseClient, match: GroupRow, members: MemberRow[]):
   if (rounds) return write(db, match, { status: "active", state, size: members.length, round_deadline: roundClock(match) });
   // Sealed: a day to get lists in (minutes, for the old live sealed groups).
   const ms = match.pace === "live" ? LIVE_LIST_MINUTES * 60_000 : ASYNC_MOVE_MS;
-  return write(db, match, { status: "active", state, size: members.length, list_deadline: new Date(Date.now() + ms).toISOString() });
+  const ok = await write(db, match, { status: "active", state, size: members.length, list_deadline: new Date(Date.now() + ms).toISOString() });
+  if (!ok) return false;
+
+  // Auto-submit sealed lists for CPU seats
+  const cpuMembers = members.filter((m) => m.cpu);
+  if (cpuMembers.length > 0) {
+    for (const cpu of cpuMembers) {
+      const seatIndex = state.seats.findIndex((s) => s.userId === cpu.user_id);
+      if (seatIndex < 0) continue;
+      const list = withSeed(seed, () => generateCpuSealedList(state, seatIndex));
+      await db.from("group_lists").insert({ match_id: match.id, user_id: cpu.user_id, list });
+      await db.from("group_members").update({ submitted: true }).eq("match_id", match.id).eq("user_id", cpu.user_id);
+    }
+  }
+  return true;
 }
 
 /** Rates a finished group and records everyone's place. Runs once, by whoever won the final write. */
@@ -402,7 +417,6 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     case "leave": {
       const { match } = await load(db, body.id);
       if (match.status !== "waiting") throw new HttpError(400, "You can only leave before the draft starts.");
-      if (match.host_id === userId && match.host_plays) throw new HttpError(400, "You're the host. Cancel the match instead.");
       await db.from("group_members").delete().eq("match_id", match.id).eq("user_id", userId);
       await write(db, match, {});
       return { ok: true };
@@ -432,6 +446,20 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const { match } = await load(db, body.id);
       if (match.host_id !== userId || match.status !== "waiting") throw new HttpError(400, "Only the host can cancel, before the draft starts.");
       await write(db, match, { status: "cancelled" });
+      return { ok: true };
+    }
+
+    case "add_cpu": {
+      const { match, members } = await load(db, body.id);
+      if (match.host_id !== userId) throw new HttpError(403, "Only the host can add CPUs.");
+      if (match.status !== "waiting") throw new HttpError(400, "Draft has already started.");
+      if (members.length >= match.size) throw new HttpError(400, "This match is full.");
+      // Name the CPU: CPU 1, CPU 2, etc.
+      const cpuCount = members.filter((m) => m.cpu).length;
+      const cpuName = `CPU ${cpuCount + 1}`;
+      const cpuId = `cpu-${randomUUID()}`;
+      await db.from("group_members").insert({ match_id: match.id, user_id: cpuId, name: cpuName, cpu: true });
+      await write(db, match, {});
       return { ok: true };
     }
 

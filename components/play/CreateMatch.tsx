@@ -58,7 +58,8 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
   const [pace, setPace] = useState<Pace>("async");
   const [listStyle, setListStyle] = useState<"sealed" | "rounds">("rounds");
   const [category, setCategory] = useState<string>("any");
-  const [hostPlays, setHostPlays] = useState(true);
+  // Host is not auto-added — they can take a seat in the lobby if they want
+  const hostPlays = false;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -158,21 +159,7 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
         />
       )}
 
-      {/* Host-only toggle — only for group private matches */}
-      {size === "group" && audience === "friends" && (
-        <div className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
-          <div>
-            <p className="text-sm font-bold text-neutral-200">Host only (spectator)</p>
-            <p className="text-[11px] text-neutral-500">Create without taking a seat. You run the draft but don&rsquo;t play.</p>
-          </div>
-          <button
-            onClick={() => setHostPlays(!hostPlays)}
-            className={`relative h-6 w-11 rounded-full transition ${hostPlays ? "bg-neutral-700" : "bg-amber-500"}`}
-          >
-            <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${hostPlays ? "left-0.5" : "left-[22px]"}`} />
-          </button>
-        </div>
-      )}
+      {/* Host always plays — no spectator mode */}
 
       <PoolPicker
         category={category}
