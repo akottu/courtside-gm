@@ -6,6 +6,7 @@
 import { CATEGORIES } from "./categories";
 import { drawFromPool } from "./categories";
 import { THEMES } from "./dailyThemes";
+import { random } from "./rng";
 import type { Player, PoolEntry } from "./types";
 import { poolEntryToPlayer } from "./types";
 
@@ -208,8 +209,8 @@ function deduplicateByPlayerId(entries: PoolEntry[]): PoolEntry[] {
     if (versions.length === 1) {
       result.push(versions[0]);
     } else {
-      // Pick a random version
-      const idx = Math.floor(Math.random() * versions.length);
+      // Pick a version — uses seeded RNG when a seed is set (weekly challenge)
+      const idx = Math.floor(random("dedup") * versions.length);
       result.push(versions[idx]);
     }
   });
