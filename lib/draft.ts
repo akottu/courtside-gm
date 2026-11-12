@@ -1,7 +1,6 @@
 import { drawFromPool } from "./categories";
 import { getCpuBid, type CpuDifficulty } from "./cpu";
 import { penaltyForSlot } from "./positionPenalty";
-import { drawPool } from "./pools";
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
 import { random } from "./rng";
 
@@ -135,9 +134,8 @@ export function canUserBid(state: DraftState): boolean {
 }
 
 export function createDraft(category: CategoryId | string, players: Player[], humans: Side[] = ["user"]): DraftState {
-  // Use the unified pool resolver so both standard categories and daily
-  // theme IDs work (multiplayer matches can use either).
-  const queue = drawPool(category);
+  // Draw from the provided players (which may be pre-filtered for stars/scrubs).
+  const queue = drawFromPool(players);
   const [currentPlayer = null, ...rest] = queue;
   return {
     category,
