@@ -1,6 +1,7 @@
 import type { Player } from "./types";
 import { poolEntryToPlayer } from "./types";
-import { getPoolEntries } from "./pools";
+import { allPoolIds, getPoolEntries } from "./pools";
+import { poolDisplayInfo } from "./poolUnlocks";
 
 export interface DailyTheme {
   id: string;
@@ -75,29 +76,36 @@ export function dailyTheme(now: Date = new Date()): { theme: DailyTheme; dateLab
   const d = eastern.getDate();
   const dateLabel = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
-  // Exclude decade pools (always on CPU page) and standard category duplicates from daily rotation
-  const DECADE_IDS = new Set(["1960s-stars", "1970s-stars", "1980s-stars", "1990s-stars", "2000s-stars", "2010s-stars", "2020s-stars", "pre-merger"]);
-  const STANDARD_IDS = new Set(["international", "champions"]);
-
-  const viable = THEMES.filter((t) =>
-    !DECADE_IDS.has(t.id) && !STANDARD_IDS.has(t.id) && getPoolEntries(t.id).length >= 10
-  );
+  // All pools with 10+ players are eligible for the daily draft
+  const viable = allPoolIds()
+    .filter((id) => getPoolEntries(id).length >= 10)
+    .map((id) => {
+      const info = poolDisplayInfo(id);
+      const theme = THEMES.find((t) => t.id === id);
+      return { id, name: info.name, emoji: theme?.emoji ?? "🏀", description: info.description ?? "" };
+    });
 
   const daysSinceEpoch = Math.floor(Date.UTC(y, m, d) / (24 * 60 * 60 * 1000));
 
-  // Shuffle the viable list deterministically per cycle so themes are mixed
-  // (not 12 straight days of team legends). Each full cycle through the list
-  // gets a different shuffle so it doesn't repeat the same order.
+  // Shuffle the pool list deterministically per cycle so themes are mixed.
+  // Each full cycle gets a different shuffle so it doesn't repeat the same order.
   const cycleNum = Math.floor(daysSinceEpoch / viable.length);
   const shuffled = [...viable];
-  // Simple seeded shuffle (Fisher-Yates with a deterministic seed)
   let seed = cycleNum * 2654435761; // knuth multiplicative hash
   for (let i = shuffled.length - 1; i > 0; i--) {
     seed = (seed * 1664525 + 1013904223) & 0x7fffffff; // LCG
     const j = seed % (i + 1);
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  const theme = shuffled[daysSinceEpoch % shuffled.length];
+  const pick = shuffled[daysSinceEpoch % shuffled.length];
+
+  // Build a DailyTheme-compatible object
+  const theme: DailyTheme = THEMES.find((t) => t.id === pick.id) ?? {
+    id: pick.id,
+    name: pick.name,
+    emoji: pick.emoji,
+    description: pick.description,
+  };
 
   const entries = getPoolEntries(theme.id);
   const pool = entries.map(poolEntryToPlayer);
