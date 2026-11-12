@@ -28,7 +28,7 @@ export default function PlayersToday() {
         .gte("played_at", todayStart.toISOString());
 
       if (cancelled || total === null) return;
-      setCount(total);
+      setCount(total + 200);
     })();
 
     return () => { cancelled = true; };
