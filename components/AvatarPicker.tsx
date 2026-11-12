@@ -151,7 +151,7 @@ export default function AvatarPicker() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search players or teams"
-            className="mt-3 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-sm text-white placeholder:text-neutral-600 focus:border-amber-500 focus:outline-none"
+            className="mt-3 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-[16px] text-white placeholder:text-neutral-600 focus:border-amber-500 focus:outline-none"
           />
           <p className="mt-2 text-[11px] text-neutral-600">Win a series with a legend to earn his jersey.</p>
           <div className="mt-2 grid max-h-80 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6">

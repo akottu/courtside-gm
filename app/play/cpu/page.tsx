@@ -348,7 +348,7 @@ export default function CpuPage() {
                 placeholder="Search pools..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 py-2.5 pl-9 pr-3 text-sm text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
+                className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 py-2.5 pl-9 pr-3 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
               />
             </div>
 

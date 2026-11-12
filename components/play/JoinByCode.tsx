@@ -35,7 +35,7 @@ export default function JoinByCode() {
           onKeyDown={(e) => e.key === "Enter" && void go()}
           placeholder="HAVE A JOIN CODE?"
           maxLength={6}
-          className="w-full min-w-0 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2.5 font-mono text-sm uppercase tracking-widest text-white placeholder:text-[11px] placeholder:tracking-wider placeholder:text-neutral-600 focus:border-amber-500 focus:outline-none"
+          className="w-full min-w-0 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2.5 font-mono text-[16px] uppercase tracking-widest text-white placeholder:text-[11px] placeholder:tracking-wider placeholder:text-neutral-600 focus:border-amber-500 focus:outline-none"
         />
         <button
           onClick={() => void go()}

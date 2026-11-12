@@ -278,7 +278,7 @@ function PoolPicker({ category, setCategory }: {
             placeholder="Search pools..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="mb-2 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-1.5 text-xs text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
+            className="mb-2 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-1.5 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
             autoFocus
           />
 

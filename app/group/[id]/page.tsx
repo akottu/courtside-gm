@@ -143,7 +143,7 @@ function GroupPageInner({
               onKeyDown={(e) => e.key === "Enter" && void handleGuestJoin()}
               placeholder="Enter your name"
               maxLength={20}
-              className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center text-sm font-semibold text-white placeholder-neutral-600 focus:border-amber-500 focus:outline-none"
+              className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center text-[16px] font-semibold text-white placeholder-neutral-600 focus:border-amber-500 focus:outline-none"
             />
             <button
               onClick={() => void handleGuestJoin()}

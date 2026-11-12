@@ -127,7 +127,7 @@ export default function FriendsList() {
               placeholder="Search by name to add friends…"
               value={search}
               onChange={(e) => void handleSearch(e.target.value)}
-              className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-sm text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
+              className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
             />
             {searchResults.length > 0 && (
               <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-xl border border-neutral-700 bg-neutral-900 shadow-xl">
