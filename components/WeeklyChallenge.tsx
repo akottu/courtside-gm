@@ -142,9 +142,14 @@ export default function WeeklyChallenge() {
               ))}
             </div>
           ) : rows.length === 0 ? (
-            <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500">
-              {tab === "this" ? "No entries yet. Be the first on the board." : "Nobody played last week's challenge."}
-            </p>
+            <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500">
+              {tab === "this" && shownWeek.week === "2026-W46" ? (
+                <>
+                  <p>Standings were reset mid-week due to a pool fix — everyone who played was awarded coins.</p>
+                  <p className="mt-1 font-semibold text-amber-400/70">Same pool for everyone now. Be the first on the new board!</p>
+                </>
+              ) : tab === "this" ? "No entries yet. Be the first on the board." : "Nobody played last week's challenge."}
+            </div>
           ) : (
             <ChallengeStandings rows={rows} meId={user?.id ?? null} limit={5} />
           )}
