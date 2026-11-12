@@ -416,25 +416,12 @@ function awardFreePlayer(state: DraftState, side: Side): DraftState {
 function drawNextPlayer(state: DraftState): DraftState {
   let queue = state.queue;
   // No winner: either a tied bid ($X vs $X) or a mutual pass.
-  // Tied bids → re-queue (they both wanted the player, just couldn't agree on price).
-  // Double pass → player is DROPPED. Both sides said "I don't want this player."
-  //   Dropping the player rewards decisive bidding and prevents pass stalemates.
-  //   A replacement is drawn from the reserve pool if one exists.
+  // Both cases → back of the queue. On the second appearance of the same
+  // player, resolveBid forces a coin flip so they always get drafted.
+  // This keeps the pool fixed at 10 players and the order deterministic
+  // for weekly challenges.
   if (state.reveal?.winner === null && state.currentPlayer) {
-    const bothPassed = state.reveal?.userPassed && state.reveal?.cpuPassed;
-    if (bothPassed && state.reservePool && state.reservePool.length > 0) {
-      // Drop the player entirely — pull a replacement from reserve.
-      // Only in regular drafts that have a reserve pool. Weekly challenges
-      // and seeded drafts have no reserve (fixed 10-player pool for fairness),
-      // so they fall through to the re-queue path below.
-      const [replacement, ...restReserve] = state.reservePool;
-      queue = [...queue, replacement];
-      state = { ...state, reservePool: restReserve };
-    } else {
-      // Tied bids, or no reserve available → back of the queue.
-      // Second tie on the same player forces a coin flip (handled in resolveBid).
-      queue = [...queue, state.currentPlayer];
-    }
+    queue = [...queue, state.currentPlayer];
   }
 
   const userOpen = openSlots(state.userRoster);

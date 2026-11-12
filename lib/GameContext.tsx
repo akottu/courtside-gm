@@ -64,9 +64,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
     else if (scrubsOnly) pool = pool.filter((p) => p.rating < 80);
     const d = createDraft(cat, pool);
     d.difficulty = difficulty;
-    // Reserve = full pool minus the 10 drawn, shuffled, for double-pass replacements
-    const drawnIds = new Set(d.pool.map((p) => p.id));
-    d.reservePool = pool.filter((p) => !drawnIds.has(p.id)).sort(() => Math.random() - 0.5);
     setDraftPool(d.pool);
     setDraft(d);
   }, []);
