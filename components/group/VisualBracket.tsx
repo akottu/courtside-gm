@@ -24,6 +24,8 @@ function TeamRow({
   won,
   isBye,
   isMe,
+  rating,
+  isFavorite,
 }: {
   userId: string;
   seed: number;
@@ -32,14 +34,16 @@ function TeamRow({
   won: boolean;
   isBye: boolean;
   isMe: boolean;
+  rating?: number;
+  isFavorite?: boolean;
 }) {
   return (
     <div
-      className={`flex items-center gap-2 px-3 py-1.5 ${
+      className={`flex items-center gap-1.5 px-3 py-1.5 ${
         !isBye && won ? "bg-amber-500/10" : ""
       }`}
     >
-      <span className="w-5 text-center font-mono text-[10px] font-bold text-neutral-600">
+      <span className="w-5 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-600">
         {seed}
       </span>
       <Link
@@ -54,9 +58,14 @@ function TeamRow({
       >
         {name}
       </Link>
+      {rating !== undefined && (
+        <span className={`shrink-0 font-mono text-[10px] font-bold ${isFavorite ? "text-emerald-400" : "text-red-400/60"}`}>
+          {rating.toFixed(1)}
+        </span>
+      )}
       {score !== null && (
         <span
-          className={`font-mono text-sm font-bold ${
+          className={`shrink-0 font-mono text-sm font-bold ${
             won ? "text-amber-400" : "text-neutral-600"
           }`}
         >
@@ -83,11 +92,14 @@ function MatchupCard({
 }) {
   const name = (seat: number) => state.seats[seat].name;
   const seed = (seat: number) => results.seeds.indexOf(seat) + 1;
+  const rating = (seat: number) => results.teamRatings[seat];
   const isBye = series.b === null;
   const aWon = series.winner === series.a;
   const aScore = series.series ? series.series.userWins : null;
   const bScore = series.series ? series.series.cpuWins : null;
   const isMyMatch = series.a === mySeat || series.b === mySeat;
+  const aRating = rating(series.a);
+  const bRating = series.b !== null ? rating(series.b) : 0;
 
   return (
     <div
@@ -103,6 +115,8 @@ function MatchupCard({
         won={!isBye && aWon}
         isBye={false}
         isMe={series.a === mySeat}
+        rating={aRating}
+        isFavorite={!isBye && aRating >= bRating}
       />
       <div className="h-px bg-neutral-800" />
       {isBye ? (
@@ -118,6 +132,8 @@ function MatchupCard({
           won={!aWon}
           isBye={false}
           isMe={series.b === mySeat}
+          rating={bRating}
+          isFavorite={bRating >= aRating}
         />
       )}
     </div>
@@ -164,24 +180,28 @@ function DesktopBracket({ results, state, mySeat }: VisualBracketProps) {
                 );
               })}
             </div>
-            {/* SVG bezier connectors to next round */}
+            {/* SVG right-angle connectors to next round */}
             {ri < totalRounds - 1 && (
               <svg
                 className="pointer-events-none absolute top-0"
                 style={{ left: COL_W, width: COL_GAP, height: totalH + LABEL_H }}
               >
                 {results.rounds[ri + 1].map((_, ni) => {
-                  // Centers of the two feeder matchups in this round
                   const cy0 = cardCenters[ri][ni * 2] + LABEL_H;
                   const cy1 = cardCenters[ri][ni * 2 + 1] + LABEL_H;
-                  // Center of the destination matchup in the next round
                   const cyNext = cardCenters[ri + 1][ni] + LABEL_H;
-                  const qx = COL_GAP * 0.35;
+                  const midX = COL_GAP / 2;
 
                   return (
                     <g key={ni} fill="none" stroke="#404040" strokeWidth={1.5}>
-                      <path d={`M 0 ${cy0} C ${qx} ${cy0}, ${COL_GAP - qx} ${cyNext}, ${COL_GAP} ${cyNext}`} />
-                      <path d={`M 0 ${cy1} C ${qx} ${cy1}, ${COL_GAP - qx} ${cyNext}, ${COL_GAP} ${cyNext}`} />
+                      {/* Horizontal from feeder a → middle */}
+                      <line x1={0} y1={cy0} x2={midX} y2={cy0} />
+                      {/* Horizontal from feeder b → middle */}
+                      <line x1={0} y1={cy1} x2={midX} y2={cy1} />
+                      {/* Vertical connecting the two */}
+                      <line x1={midX} y1={cy0} x2={midX} y2={cy1} />
+                      {/* Horizontal from middle → next round */}
+                      <line x1={midX} y1={cyNext} x2={COL_GAP} y2={cyNext} />
                     </g>
                   );
                 })}

@@ -530,8 +530,8 @@ function GroupResultsView({
                 <span className="w-9 shrink-0 font-mono text-xs font-bold text-neutral-500">{ordinal(s.place)}</span>
                 <Link href={`/profile/${s.userId}`} className="min-w-0 flex-1 truncate text-sm font-semibold text-white hover:text-amber-300 transition">
                   {s.name}
-                  <span className="ml-2 text-[11px] font-normal text-neutral-500">#{results.seeds.indexOf(s.seat) + 1} seed</span>
                 </Link>
+                <span className="shrink-0 font-mono text-[11px] text-neutral-500">#{results.seeds.indexOf(s.seat) + 1}</span>
                 {!isCpu && <span className="shrink-0 font-mono text-[11px] text-amber-400">+{coins} 🪙</span>}
               </li>
             );
@@ -549,7 +549,7 @@ function GroupResultsView({
             const changed = Math.abs(final - base) > 0.05;
             return (
               <div key={s.seat}>
-                <div className="mb-2 flex items-baseline justify-between">
+                <div className="mb-2 flex items-baseline justify-between pl-10">
                   <p className="text-sm font-semibold uppercase tracking-wide text-neutral-400">
                     {s.seat === me ? "Your team" : s.name}
                     <span className="text-neutral-500"> — {base.toFixed(1)}</span>
@@ -560,7 +560,7 @@ function GroupResultsView({
                       </>
                     )}
                   </p>
-                  <span className="font-mono text-xs text-neutral-500">${s.budget} left</span>
+                  <span className="font-mono text-xs text-neutral-500 pr-0.5">${s.budget} left</span>
                 </div>
                 <div className="flex flex-col gap-1.5">
                   {s.roster.map((entry, i) =>
