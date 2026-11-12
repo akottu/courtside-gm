@@ -55,6 +55,7 @@ export type GroupActionBody =
   | { op: "cancel"; id: string }
   | { op: "kick"; id: string; userId: string }
   | { op: "add_cpu"; id: string; difficulty?: "easy" | "medium" | "hard" }
+  | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: "easy" | "medium" | "hard" }
   | { op: "list"; id: string; bids: GroupLine[] }
   | { op: "force"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }

@@ -71,6 +71,7 @@ type Body =
   | { op: "cancel"; id: string }
   | { op: "kick"; id: string; userId: string }
   | { op: "add_cpu"; id: string; difficulty?: "easy" | "medium" | "hard" }
+  | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: "easy" | "medium" | "hard" }
   | { op: "list"; id: string; bids: unknown }
   | { op: "force"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
@@ -468,6 +469,25 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const cpuName = `CPU ${cpuCount + 1} (${diffLabel})`;
       const cpuId = `cpu-${difficulty}-${randomUUID()}`;
       await db.from("group_members").insert({ match_id: match.id, user_id: cpuId, name: cpuName, cpu: true });
+      await write(db, match, {});
+      return { ok: true };
+    }
+
+    case "set_cpu_difficulty": {
+      const { match, members } = await load(db, body.id);
+      if (match.host_id !== userId) throw new HttpError(403, "Only the host can change CPU difficulty.");
+      if (match.status !== "waiting") throw new HttpError(400, "Draft has already started.");
+      const cpu = members.find((m) => m.user_id === body.userId && m.cpu);
+      if (!cpu) throw new HttpError(404, "CPU not found.");
+      const difficulty = body.difficulty;
+      // Extract the CPU number from the old name (e.g. "CPU 3 (Med)" → 3)
+      const num = cpu.name.match(/^CPU (\d+)/)?.[1] ?? "1";
+      const diffLabel = difficulty === "easy" ? "Easy" : difficulty === "hard" ? "Hard" : "Med";
+      const newName = `CPU ${num} (${diffLabel})`;
+      // Build new user_id with updated difficulty prefix, keeping the UUID
+      const uuid = body.userId.replace(/^cpu-(easy|medium|hard)-/, "");
+      const newId = `cpu-${difficulty}-${uuid}`;
+      await db.from("group_members").update({ user_id: newId, name: newName }).eq("match_id", match.id).eq("user_id", body.userId);
       await write(db, match, {});
       return { ok: true };
     }
