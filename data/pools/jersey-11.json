@@ -1,0 +1,575 @@
+[
+  {
+    "entryId": "isiah-thomas-pistons-jersey-11",
+    "playerId": 24,
+    "name": "Isiah Thomas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "kyrie-irving-mavericks-jersey-11",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Cavaliers",
+      "Celtics",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "Iconic Handles"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "yao-ming-rockets-jersey-11",
+    "playerId": 41,
+    "name": "Yao Ming",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "8x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "China",
+    "rings": 0
+  },
+  {
+    "entryId": "jalen-brunson-knicks-jersey-11",
+    "playerId": 177,
+    "name": "Jalen Brunson",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star",
+      "Clutch Scorer"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "elvin-hayes-rockets-jersey-11",
+    "playerId": 262,
+    "name": "Elvin Hayes",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bullets"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "12x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "trae-young-hawks-jersey-11",
+    "playerId": 170,
+    "name": "Trae Young",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-Star",
+      "Deep Range Shooter"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "bob-mcadoo-braves-jersey-11",
+    "playerId": 265,
+    "name": "Bob McAdoo",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Knicks",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ",
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "domantas-sabonis-pacers-jersey-11",
+    "playerId": 109,
+    "name": "Domantas Sabonis",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Kings"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "country": "Lithuania",
+    "rings": 0
+  },
+  {
+    "entryId": "klay-thompson-warriors-jersey-11",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "4x Champion",
+      "Splash Brother"
+    ],
+    "country": "USA",
+    "rings": 4
+  },
+  {
+    "entryId": "jrue-holiday-76ers-jersey-11",
+    "playerId": 65,
+    "name": "Jrue Holiday",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Pelicans",
+      "Bucks",
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "paul-arizin-warriors-jersey-11",
+    "playerId": 255,
+    "name": "Paul Arizin",
+    "number": 11,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-jersey-11",
+    "playerId": 357,
+    "name": "Arvydas Sabonis",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Olympic Gold",
+      "Euroleague MVP"
+    ],
+    "country": "Lithuania",
+    "rings": 0
+  },
+  {
+    "entryId": "mike-conley-grizzlies-jersey-11",
+    "playerId": 66,
+    "name": "Mike Conley",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz",
+      "Timberwolves"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Iron Man",
+      "Sportsmanship Award"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "brook-lopez-nets-jersey-11",
+    "playerId": 152,
+    "name": "Brook Lopez",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bucks"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "detlef-schrempf-pacers-jersey-11",
+    "playerId": 200,
+    "name": "Detlef Schrempf",
+    "number": 11,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "SuperSonics",
+      "Trail Blazers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "3x 6th Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "naz-reid-timberwolves-jersey-11",
+    "playerId": 300,
+    "name": "Naz Reid",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 78,
+    "accolades": [
+      "6MOY"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jamal-crawford-bulls-jersey-11",
+    "playerId": 125,
+    "name": "Jamal Crawford",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Hawks",
+      "Clippers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x 6th Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "bob-davies-royals-jersey-11",
+    "playerId": 351,
+    "name": "Bob Davies",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 76,
+    "accolades": [
+      "1x Champion",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jaime-jaquez-jr-heat-jersey-11",
+    "playerId": 413,
+    "name": "Jaime Jaquez Jr.",
+    "number": 11,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 75,
+    "accolades": [
+      "ROY runner-up",
+      "Heat Culture"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "dana-barros-supersonics-jersey-11",
+    "playerId": 430,
+    "name": "Dana Barros",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "76ers",
+      "Celtics",
+      "Mavericks",
+      "Pistons"
+    ],
+    "rating": 75,
+    "accolades": [
+      "All-Star",
+      "MIP",
+      "50-40-90 season"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "enes-freedom-jazz-jersey-11",
+    "playerId": 438,
+    "name": "Enes Freedom",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Thunder",
+      "Knicks",
+      "Trail Blazers",
+      "Celtics",
+      "Rockets"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Double-double machine",
+      "Name change",
+      "Controversial"
+    ],
+    "country": "Turkey",
+    "rings": 0
+  },
+  {
+    "entryId": "tyrone-hill-warriors-jersey-11",
+    "playerId": 487,
+    "name": "Tyrone Hill",
+    "number": 11,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Cavaliers",
+      "Bucks",
+      "76ers",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [
+      "All-Star",
+      "Blue-collar big"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "wesley-person-suns-jersey-11",
+    "playerId": 496,
+    "name": "Wesley Person",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Cavaliers",
+      "Grizzlies",
+      "Trail Blazers",
+      "Nuggets",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Chuck Person's brother",
+      "Sharpshooter"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "manute-bol-bullets-jersey-11",
+    "playerId": 463,
+    "name": "Manute Bol",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "76ers",
+      "Heat"
+    ],
+    "rating": 65,
+    "accolades": [
+      "7'7\" shot blocker",
+      "3-point shooting center",
+      "Humanitarian"
+    ],
+    "country": "Sudan",
+    "rings": 0
+  },
+  {
+    "entryId": "joe-alexander-bucks-jersey-11",
+    "playerId": 221,
+    "name": "Joe Alexander",
+    "number": 11,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#8 Pick, 2008"
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

@@ -1,0 +1,446 @@
+[
+  {
+    "entryId": "nikola-jokic-nuggets-2nd-rounder",
+    "playerId": 8,
+    "name": "Nikola Jokic",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Serbia",
+    "rings": 1
+  },
+  {
+    "entryId": "dennis-rodman-bulls-2nd-rounder",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 91,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Pistons",
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [
+      "5x Champion",
+      "2x Defensive POY",
+      "7x Rebounding Champ"
+    ],
+    "country": "USA",
+    "rings": 5
+  },
+  {
+    "entryId": "draymond-green-warriors-2nd-rounder",
+    "playerId": 62,
+    "name": "Draymond Green",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x Champion",
+      "Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 4
+  },
+  {
+    "entryId": "wes-unseld-bullets-2nd-rounder",
+    "playerId": 270,
+    "name": "Wes Unseld",
+    "number": 41,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "manu-ginobili-spurs-2nd-rounder",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 83,
+    "accolades": [
+      "4x Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "Argentina",
+    "rings": 4
+  },
+  {
+    "entryId": "isaiah-thomas-kings-2nd-rounder",
+    "playerId": 392,
+    "name": "Isaiah Thomas",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Suns",
+      "Celtics",
+      "Cavaliers",
+      "Lakers",
+      "Nuggets",
+      "Wizards",
+      "Hornets",
+      "Mavericks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x All-Star",
+      "All-NBA",
+      "5'9\" legend"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "marc-gasol-grizzlies-2nd-rounder",
+    "playerId": 186,
+    "name": "Marc Gasol",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "Defensive POY"
+    ],
+    "country": "Spain",
+    "rings": 1
+  },
+  {
+    "entryId": "gilbert-arenas-wizards-2nd-rounder",
+    "playerId": 104,
+    "name": "Gilbert Arenas",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards"
+    ],
+    "rating": 82,
+    "accolades": [
+      "3x All-Star",
+      "Agent Zero"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "khris-middleton-bucks-2nd-rounder",
+    "playerId": 110,
+    "name": "Khris Middleton",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "alex-english-nuggets-2nd-rounder",
+    "playerId": 101,
+    "name": "Alex English",
+    "number": 2,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "8x All-Star",
+      "Scoring Machine"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "michael-redd-bucks-2nd-rounder",
+    "playerId": 383,
+    "name": "Michael Redd",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-Star",
+      "All-NBA",
+      "Olympic Gold 2008"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "dejounte-murray-spurs-2nd-rounder",
+    "playerId": 286,
+    "name": "Dejounte Murray",
+    "number": 5,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hawks",
+      "Pelicans"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "nikola-vucevic-magic-2nd-rounder",
+    "playerId": 119,
+    "name": "Nikola Vucevic",
+    "number": 9,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bulls"
+    ],
+    "rating": 78,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "Montenegro",
+    "rings": 0
+  },
+  {
+    "entryId": "mehmet-okur-pistons-2nd-rounder",
+    "playerId": 387,
+    "name": "Mehmet Okur",
+    "number": 13,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Jazz"
+    ],
+    "rating": 78,
+    "accolades": [
+      "All-Star",
+      "Champion",
+      "Stretch-five pioneer"
+    ],
+    "country": "Turkey",
+    "rings": 1
+  },
+  {
+    "entryId": "boris-diaw-hawks-2nd-rounder",
+    "playerId": 406,
+    "name": "Boris Diaw",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Suns",
+      "Bobcats",
+      "Spurs",
+      "Jazz"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion",
+      "MIP",
+      "Espresso connoisseur"
+    ],
+    "country": "France",
+    "rings": 1
+  },
+  {
+    "entryId": "jordan-clarkson-lakers-2nd-rounder",
+    "playerId": 159,
+    "name": "Jordan Clarkson",
+    "number": 0,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Jazz"
+    ],
+    "rating": 77,
+    "accolades": [
+      "6th Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "montrezl-harrell-rockets-2nd-rounder",
+    "playerId": 342,
+    "name": "Montrezl Harrell",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Clippers",
+      "Lakers",
+      "Wizards",
+      "Hornets",
+      "76ers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "6MOY"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jeff-hornacek-suns-2nd-rounder",
+    "playerId": 199,
+    "name": "Jeff Hornacek",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Jazz"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Sharpshooter"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "lance-stephenson-pacers-2nd-rounder",
+    "playerId": 390,
+    "name": "Lance Stephenson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Clippers",
+      "Grizzlies",
+      "Timberwolves",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Born Ready",
+      "Ear blower",
+      "Triple-double machine"
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

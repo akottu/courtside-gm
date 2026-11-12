@@ -49,10 +49,16 @@ export const THEMES: DailyTheme[] = [
 
   // Jersey number themes
   { id: "jersey-0-1", name: "Jersey #0 & #1", emoji: "0️⃣", description: "Players who wore #0 or #1 — making something from nothing." },
-  { id: "jersey-23", name: "Jersey #23", emoji: "🐐", description: "The most iconic number in basketball. Who wore it best?" },
   { id: "jersey-3", name: "Jersey #3", emoji: "3️⃣", description: "Wade, AI, CP3 — the best to wear number 3." },
-  { id: "jersey-33", name: "Jersey #33", emoji: "🏀", description: "Bird, Kareem, Pippen, Ewing — a legendary number." },
+  { id: "jersey-5", name: "Jersey #5", emoji: "5️⃣", description: "Jason Kidd, De'Aaron Fox — the #5 club.", dailyOnly: true },
+  { id: "jersey-7", name: "Jersey #7", emoji: "7️⃣", description: "Carmelo's number — who else wore it best?", dailyOnly: true },
+  { id: "jersey-11", name: "Jersey #11", emoji: "🏀", description: "Isiah Thomas, Kyrie Irving — the #11 legends.", dailyOnly: true },
+  { id: "jersey-13", name: "Jersey #13", emoji: "🔢", description: "Wilt, Harden, Nash — lucky number 13.", dailyOnly: true },
+  { id: "jersey-21", name: "Jersey #21", emoji: "🏀", description: "Tim Duncan's number — the #21 greats.", dailyOnly: true },
+  { id: "jersey-23", name: "Jersey #23", emoji: "🐐", description: "The most iconic number in basketball. Who wore it best?" },
   { id: "jersey-24", name: "Jersey #24", emoji: "🎽", description: "Kobe's number — who else wore it best?" },
+  { id: "jersey-32", name: "Jersey #32", emoji: "🏀", description: "Magic, Karl Malone, Shaq — the #32 legends.", dailyOnly: true },
+  { id: "jersey-33", name: "Jersey #33", emoji: "🏀", description: "Bird, Kareem, Pippen, Ewing — a legendary number." },
 
   // Era / Decade pools
   { id: "pre-merger", name: "Pre-Merger Legends", emoji: "📺", description: "The pioneers — players from before the ABA-NBA merger." },

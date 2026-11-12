@@ -1,0 +1,585 @@
+[
+  {
+    "entryId": "anthony-edwards-timberwolves-jersey-5",
+    "playerId": 163,
+    "name": "Anthony Edwards",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star",
+      "Explosive Scorer"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "deaaron-fox-kings-jersey-5",
+    "playerId": 176,
+    "name": "De'Aaron Fox",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Spurs"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star",
+      "Elite Speed"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jason-kidd-nets-jersey-5",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "Assists Leader"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "paolo-banchero-magic-jersey-5",
+    "playerId": 168,
+    "name": "Paolo Banchero",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "dejounte-murray-spurs-jersey-5",
+    "playerId": 286,
+    "name": "Dejounte Murray",
+    "number": 5,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hawks",
+      "Pelicans"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "josh-smith-hawks-jersey-5",
+    "playerId": 384,
+    "name": "Josh Smith",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pistons",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-Star",
+      "Shot-blocking wing",
+      "Shot-selection issues"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "danny-manning-clippers-jersey-5",
+    "playerId": 431,
+    "name": "Danny Manning",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Hawks",
+      "Suns",
+      "Bucks",
+      "Jazz",
+      "Mavericks",
+      "Pistons"
+    ],
+    "rating": 79,
+    "accolades": [
+      "#1 Pick 1988",
+      "All-Star",
+      "NCAA champion"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "immanuel-quickley-knicks-jersey-5",
+    "playerId": 289,
+    "name": "Immanuel Quickley",
+    "number": 5,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Raptors"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "montrezl-harrell-rockets-jersey-5",
+    "playerId": 342,
+    "name": "Montrezl Harrell",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Clippers",
+      "Lakers",
+      "Wizards",
+      "Hornets",
+      "76ers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "6MOY"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "juwan-howard-bullets/wizards-jersey-5",
+    "playerId": 374,
+    "name": "Juwan Howard",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets/Wizards",
+    "teams": [
+      "Bullets/Wizards",
+      "Mavericks",
+      "Nuggets",
+      "Rockets",
+      "Heat"
+    ],
+    "rating": 77,
+    "accolades": [
+      "All-Star",
+      "Michigan Fab Five",
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "josh-howard-mavericks-jersey-5",
+    "playerId": 386,
+    "name": "Josh Howard",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Wizards",
+      "Jazz",
+      "Timberwolves"
+    ],
+    "rating": 77,
+    "accolades": [
+      "All-Star",
+      "2006 Finals contributor"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jr-smith-hornets-jersey-5",
+    "playerId": 389,
+    "name": "JR Smith",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nuggets",
+      "Knicks",
+      "Cavaliers",
+      "Lakers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Sixth Man of the Year",
+      "2x Champion",
+      "Iconic moments"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "herbert-jones-pelicans-jersey-5",
+    "playerId": 298,
+    "name": "Herbert Jones",
+    "number": 5,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 76,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "mark-williams-hornets-jersey-5",
+    "playerId": 311,
+    "name": "Mark Williams",
+    "number": 5,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "malik-monk-hornets-jersey-5",
+    "playerId": 442,
+    "name": "Malik Monk",
+    "number": 5,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Lakers",
+      "Kings"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Sixth Man of the Year finalist",
+      "Microwave scorer"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "robert-horry-rockets-jersey-5",
+    "playerId": 112,
+    "name": "Robert Horry",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Lakers",
+      "Spurs"
+    ],
+    "rating": 75,
+    "accolades": [
+      "7x Champion",
+      "Big Shot Bob"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jr-smith-nuggets-jersey-5",
+    "playerId": 123,
+    "name": "J.R. Smith",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Knicks",
+      "Cavaliers"
+    ],
+    "rating": 75,
+    "accolades": [
+      "2x Champion",
+      "6th Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "kevon-looney-warriors-jersey-5",
+    "playerId": 510,
+    "name": "Kevon Looney",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 74,
+    "accolades": [
+      "4x Champion",
+      "Warriors lifer",
+      "22-rebound Finals game"
+    ],
+    "country": "USA",
+    "rings": 4
+  },
+  {
+    "entryId": "derrick-jones-jr-suns-jersey-5",
+    "playerId": 394,
+    "name": "Derrick Jones Jr.",
+    "number": 5,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Heat",
+      "Trail Blazers",
+      "Bulls",
+      "Mavericks",
+      "Clippers"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Dunk Champion",
+      "Athletic freak"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "kwame-brown-wizards-jersey-5",
+    "playerId": 203,
+    "name": "Kwame Brown",
+    "number": 5,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Lakers",
+      "Grizzlies",
+      "Pistons",
+      "Bobcats",
+      "76ers"
+    ],
+    "rating": 52,
+    "accolades": [
+      "#1 Pick, 2001",
+      "Draft Bust"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "nikoloz-tskitishvili-nuggets-jersey-5",
+    "playerId": 212,
+    "name": "Nikoloz Tskitishvili",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Warriors",
+      "Bobcats"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#5 Pick, 2002"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "randy-white-mavericks-jersey-5",
+    "playerId": 240,
+    "name": "Randy White",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#20 Pick, 1994"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "ndudi-ebi-timberwolves-jersey-5",
+    "playerId": 219,
+    "name": "Ndudi Ebi",
+    "number": 5,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 46,
+    "accolades": [
+      "#26 Pick, 2003"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jerome-moiso-celtics-jersey-5",
+    "playerId": 234,
+    "name": "Jerome Moiso",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Mavericks",
+      "Knicks",
+      "Nuggets"
+    ],
+    "rating": 46,
+    "accolades": [
+      "#11 Pick, 2000"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "bruno-caboclo-raptors-jersey-5",
+    "playerId": 224,
+    "name": "Bruno Caboclo",
+    "number": 5,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Rockets"
+    ],
+    "rating": 45,
+    "accolades": [
+      "#20 Pick, 2014",
+      "\"The Next Durant... in 2 Years\""
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

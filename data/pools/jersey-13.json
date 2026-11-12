@@ -1,0 +1,303 @@
+[
+  {
+    "entryId": "wilt-chamberlain-warriors-jersey-13",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "4x MVP",
+      "100-Point Game",
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "james-harden-rockets-jersey-13",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Thunder",
+      "76ers",
+      "Clippers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "steve-nash-suns-jersey-13",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x MVP",
+      "Assists Leader"
+    ],
+    "country": "Canada",
+    "rings": 0
+  },
+  {
+    "entryId": "bam-adebayo-heat-jersey-13",
+    "playerId": 173,
+    "name": "Bam Adebayo",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star",
+      "Defensive Anchor"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "paul-george-pacers-jersey-13",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Thunder",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA First Team",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jaren-jackson-jr-grizzlies-jersey-13",
+    "playerId": 280,
+    "name": "Jaren Jackson Jr.",
+    "number": 13,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [
+      "DPOY",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "keegan-murray-kings-jersey-13",
+    "playerId": 314,
+    "name": "Keegan Murray",
+    "number": 13,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "mehmet-okur-pistons-jersey-13",
+    "playerId": 387,
+    "name": "Mehmet Okur",
+    "number": 13,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Jazz"
+    ],
+    "rating": 78,
+    "accolades": [
+      "All-Star",
+      "Champion",
+      "Stretch-five pioneer"
+    ],
+    "country": "Turkey",
+    "rings": 1
+  },
+  {
+    "entryId": "bogdan-bogdanovic-kings-jersey-13",
+    "playerId": 452,
+    "name": "Bogdan Bogdanovic",
+    "number": 13,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Clutch shooter",
+      "Serbian sniper"
+    ],
+    "country": "Serbia",
+    "rings": 0
+  },
+  {
+    "entryId": "kendall-gill-hornets-jersey-13",
+    "playerId": 491,
+    "name": "Kendall Gill",
+    "number": 13,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "SuperSonics",
+      "Nets",
+      "Heat",
+      "Timberwolves",
+      "Bulls",
+      "Bucks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "All-Star",
+      "Slam Dunk contestant",
+      "Athletic guard"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "marcus-morris-suns-jersey-13",
+    "playerId": 148,
+    "name": "Marcus Morris",
+    "number": 13,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Pistons",
+      "Clippers"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Solid Wing Scorer"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "luc-longley-timberwolves-jersey-13",
+    "playerId": 471,
+    "name": "Luc Longley",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Bulls",
+      "Suns"
+    ],
+    "rating": 72,
+    "accolades": [
+      "3x Champion",
+      "First Australian in NBA",
+      "Jordan's center"
+    ],
+    "country": "Australia",
+    "rings": 3
+  },
+  {
+    "entryId": "patrick-obryant-warriors-jersey-13",
+    "playerId": 233,
+    "name": "Patrick O'Bryant",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Celtics"
+    ],
+    "rating": 48,
+    "accolades": [
+      "#9 Pick, 2006"
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

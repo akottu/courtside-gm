@@ -1,0 +1,426 @@
+[
+  {
+    "entryId": "jaylen-brown-celtics-jersey-7",
+    "playerId": 166,
+    "name": "Jaylen Brown",
+    "number": 7,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "chet-holmgren-thunder-jersey-7",
+    "playerId": 178,
+    "name": "Chet Holmgren",
+    "number": 7,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Defense",
+      "Rim Protector"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "kevin-johnson-suns-jersey-7",
+    "playerId": 84,
+    "name": "Kevin Johnson",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 82,
+    "accolades": [
+      "3x All-Star",
+      "Elite Scorer"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "kyle-lowry-raptors-jersey-7",
+    "playerId": 64,
+    "name": "Kyle Lowry",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "lamar-odom-clippers-jersey-7",
+    "playerId": 378,
+    "name": "Lamar Odom",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Heat",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 81,
+    "accolades": [
+      "2x Champion",
+      "Sixth Man of the Year",
+      "Versatile forward"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "rashad-lewis-supersonics-jersey-7",
+    "playerId": 501,
+    "name": "Rashad Lewis",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Magic",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 81,
+    "accolades": [
+      "2x All-Star",
+      "Champion",
+      "Stretch four"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "jermaine-oneal-trail-blazers-jersey-7",
+    "playerId": 78,
+    "name": "Jermaine O'Neal",
+    "number": 7,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Pacers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "6x All-Star",
+      "Shot Blocker"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "toni-kukoc-bulls-jersey-7",
+    "playerId": 194,
+    "name": "Toni Kukoc",
+    "number": 7,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 80,
+    "accolades": [
+      "3x Champion",
+      "6th Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "goran-dragic-suns-jersey-7",
+    "playerId": 440,
+    "name": "Goran Dragic",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Rockets",
+      "Heat",
+      "Raptors",
+      "Nets",
+      "Bucks",
+      "Bulls"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "MIP",
+      "The Dragon"
+    ],
+    "country": "Slovenia",
+    "rings": 0
+  },
+  {
+    "entryId": "kenny-anderson-nets-jersey-7",
+    "playerId": 468,
+    "name": "Kenny Anderson",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Hornets",
+      "Trail Blazers",
+      "Celtics",
+      "SuperSonics",
+      "Clippers",
+      "Pacers",
+      "Hawks"
+    ],
+    "rating": 78,
+    "accolades": [
+      "All-Star",
+      "NYC legend",
+      "Crafty handles"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "ben-gordon-bulls-jersey-7",
+    "playerId": 134,
+    "name": "Ben Gordon",
+    "number": 7,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Pistons"
+    ],
+    "rating": 76,
+    "accolades": [
+      "6th Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "andy-phillip-warriors-jersey-7",
+    "playerId": 353,
+    "name": "Andy Phillip",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Celtics"
+    ],
+    "rating": 75,
+    "accolades": [
+      "5x All-Star",
+      "1x Champion"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "joe-ingles-jazz-jersey-7",
+    "playerId": 455,
+    "name": "Joe Ingles",
+    "number": 7,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bucks",
+      "Magic",
+      "Timberwolves"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Slow Mo Jingles",
+      "Trash talker",
+      "Aussie sniper"
+    ],
+    "country": "Australia",
+    "rings": 0
+  },
+  {
+    "entryId": "dwight-powell-celtics-jersey-7",
+    "playerId": 437,
+    "name": "Dwight Powell",
+    "number": 7,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Mavericks"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Lob finisher",
+      "Mavs lifer"
+    ],
+    "country": "Canada",
+    "rings": 0
+  },
+  {
+    "entryId": "bryon-russell-jazz-jersey-7",
+    "playerId": 475,
+    "name": "Bryon Russell",
+    "number": 7,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Wizards",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Jordan pushed off",
+      "Jazz starter",
+      "Tough defender"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "andrea-bargnani-raptors-jersey-7",
+    "playerId": 399,
+    "name": "Andrea Bargnani",
+    "number": 7,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Knicks",
+      "Nets"
+    ],
+    "rating": 68,
+    "accolades": [
+      "#1 Pick 2006",
+      "Primo Pasta",
+      "Never rebounded"
+    ],
+    "country": "Italy",
+    "rings": 0
+  },
+  {
+    "entryId": "derrick-williams-timberwolves-jersey-7",
+    "playerId": 228,
+    "name": "Derrick Williams",
+    "number": 7,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Kings",
+      "Knicks"
+    ],
+    "rating": 65,
+    "accolades": [
+      "#2 Pick, 2011"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "fran-vazquez-magic-jersey-7",
+    "playerId": 237,
+    "name": "Fran Vazquez",
+    "number": 7,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 45,
+    "accolades": [
+      "#11 Pick, 2005",
+      "Never Came to the NBA"
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

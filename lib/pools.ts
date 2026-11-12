@@ -68,9 +68,9 @@ import sixthMen from "@/data/pools/sixth-men.json";
 
 // Career Paths
 import undrafted from "@/data/pools/undrafted.json";
-import nomads from "@/data/pools/nomads.json";
 import secondAct from "@/data/pools/second-act.json";
-import lateBlooms from "@/data/pools/late-bloomers.json";
+import secondRounders from "@/data/pools/second-rounders.json";
+import numberOnePicks from "@/data/pools/number-one-picks.json";
 
 // Jersey number
 import jersey01 from "@/data/pools/jersey-0-1.json";
@@ -79,6 +79,12 @@ import jersey3 from "@/data/pools/jersey-3.json";
 import jersey33 from "@/data/pools/jersey-33.json";
 import jersey24 from "@/data/pools/jersey-24.json";
 import jersey34 from "@/data/pools/jersey-34.json";
+import jersey5 from "@/data/pools/jersey-5.json";
+import jersey7 from "@/data/pools/jersey-7.json";
+import jersey11 from "@/data/pools/jersey-11.json";
+import jersey13 from "@/data/pools/jersey-13.json";
+import jersey21 from "@/data/pools/jersey-21.json";
+import jersey32 from "@/data/pools/jersey-32.json";
 
 // Awards
 import mvps from "@/data/pools/mvps.json";
@@ -95,6 +101,12 @@ import espn100 from "@/data/pools/espn-100.json";
 import ringerTop40 from "@/data/pools/ringer-top-40.json";
 import backpicksGoat from "@/data/pools/backpicks-goat.json";
 import hoopshype25 from "@/data/pools/hoopshype-25.json";
+import slam75 from "@/data/pools/slam-75.json";
+import cbs50 from "@/data/pools/cbs-50.json";
+import athletic75 from "@/data/pools/athletic-75.json";
+import br50 from "@/data/pools/br-50.json";
+import fox50 from "@/data/pools/fox-50.json";
+import statmuse40 from "@/data/pools/statmuse-40.json";
 
 // Decade
 import preMerger from "@/data/pools/pre-merger.json";
@@ -153,9 +165,9 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "one-team": oneTeam as PoolEntry[],
   "journeymen": journeymen as PoolEntry[],
   "undrafted": undrafted as PoolEntry[],
-  "nomads": nomads as PoolEntry[],
   "second-act": secondAct as PoolEntry[],
-  "late-bloomers": lateBlooms as PoolEntry[],
+  "second-rounders": secondRounders as PoolEntry[],
+  "number-one-picks": numberOnePicks as PoolEntry[],
   // Jersey number
   "jersey-0-1": jersey01 as PoolEntry[],
   "jersey-23": jersey23 as PoolEntry[],
@@ -163,6 +175,12 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "jersey-33": jersey33 as PoolEntry[],
   "jersey-24": jersey24 as PoolEntry[],
   "jersey-34": jersey34 as PoolEntry[],
+  "jersey-5": jersey5 as PoolEntry[],
+  "jersey-7": jersey7 as PoolEntry[],
+  "jersey-11": jersey11 as PoolEntry[],
+  "jersey-13": jersey13 as PoolEntry[],
+  "jersey-21": jersey21 as PoolEntry[],
+  "jersey-32": jersey32 as PoolEntry[],
   // Awards
   "mvps": mvps as PoolEntry[],
   "all-nba": allNba as PoolEntry[],
@@ -177,6 +195,12 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "ringer-top-40": ringerTop40 as PoolEntry[],
   "backpicks-goat": backpicksGoat as PoolEntry[],
   "hoopshype-25": hoopshype25 as PoolEntry[],
+  "slam-75": slam75 as PoolEntry[],
+  "cbs-50": cbs50 as PoolEntry[],
+  "athletic-75": athletic75 as PoolEntry[],
+  "br-50": br50 as PoolEntry[],
+  "fox-50": fox50 as PoolEntry[],
+  "statmuse-40": statmuse40 as PoolEntry[],
   // Decade
   "pre-merger": preMerger as PoolEntry[],
   "1960s-stars": stars1960s as PoolEntry[],

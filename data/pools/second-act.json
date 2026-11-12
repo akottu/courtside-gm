@@ -25,33 +25,6 @@
     "draftYear": 1984
   },
   {
-    "entryId": "lebron-james-cavaliers-second-act",
-    "playerId": 2,
-    "name": "LeBron James",
-    "number": 23,
-    "positions": [
-      "SF",
-      "PF",
-      "PG"
-    ],
-    "era": "2000s-2020s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers",
-      "Heat",
-      "Lakers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "4x MVP",
-      "4x Champion",
-      "All-Time Leading Scorer"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": 2003
-  },
-  {
     "entryId": "kareem-abdul-jabbar-lakers-second-act",
     "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
@@ -124,6 +97,33 @@
     "country": "USA",
     "rings": 4,
     "draftYear": 1992
+  },
+  {
+    "entryId": "lebron-james-cavaliers-second-act",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 23,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Heat",
+      "Lakers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x MVP",
+      "4x Champion",
+      "All-Time Leading Scorer"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": 2003
   },
   {
     "entryId": "oscar-robertson-royals-second-act",
@@ -200,27 +200,30 @@
     "draftYear": 2007
   },
   {
-    "entryId": "karl-malone-jazz-second-act",
-    "playerId": 22,
-    "name": "Karl Malone",
-    "number": 32,
+    "entryId": "james-harden-rockets-second-act",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
     "positions": [
-      "PF"
+      "SG",
+      "PG"
     ],
-    "era": "1980s-2000s",
-    "team": "Jazz",
+    "era": "2010s-2020s",
+    "team": "Rockets",
     "teams": [
-      "Jazz",
-      "Lakers"
+      "Rockets",
+      "Thunder",
+      "76ers",
+      "Clippers"
     ],
-    "rating": 92,
+    "rating": 94,
     "accolades": [
-      "2x MVP",
-      "The Mailman"
+      "MVP",
+      "3x Scoring Champ"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": 2009
   },
   {
     "entryId": "julius-erving-sixers-second-act",
@@ -244,6 +247,75 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "jalen-brunson-knicks-second-act",
+    "playerId": 177,
+    "name": "Jalen Brunson",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "All-Star",
+      "Clutch Scorer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "tracy-mcgrady-magic-second-act",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Rockets"
+    ],
+    "rating": 93,
+    "accolades": [
+      "7x All-Star",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "karl-malone-jazz-second-act",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x MVP",
+      "The Mailman"
+    ],
+    "country": "USA",
+    "rings": 0,
     "draftYear": null
   },
   {
@@ -322,32 +394,6 @@
     "draftYear": 2011
   },
   {
-    "entryId": "james-harden-rockets-second-act",
-    "playerId": 26,
-    "name": "James Harden",
-    "number": 13,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Thunder",
-      "76ers",
-      "Clippers"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "3x Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2009
-  },
-  {
     "entryId": "moses-malone-sixers-second-act",
     "playerId": 32,
     "name": "Moses Malone",
@@ -369,30 +415,6 @@
     "country": "USA",
     "rings": 1,
     "draftYear": null
-  },
-  {
-    "entryId": "anthony-davis-lakers-second-act",
-    "playerId": 320,
-    "name": "Anthony Davis",
-    "number": 3,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Hornets/Pelicans"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Champion",
-      "Defensive POY"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 2012
   },
   {
     "entryId": "chris-paul-hornets-second-act",
@@ -418,29 +440,6 @@
     "country": "USA",
     "rings": 0,
     "draftYear": 2005
-  },
-  {
-    "entryId": "steve-nash-suns-second-act",
-    "playerId": 34,
-    "name": "Steve Nash",
-    "number": 13,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s-2010s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Mavericks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x MVP",
-      "Assists Leader"
-    ],
-    "country": "Canada",
-    "rings": 0,
-    "draftYear": 1996
   },
   {
     "entryId": "russell-westbrook-thunder-second-act",
@@ -469,79 +468,6 @@
     "draftYear": 2008
   },
   {
-    "entryId": "damian-lillard-trail-blazers-second-act",
-    "playerId": 49,
-    "name": "Damian Lillard",
-    "number": 0,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Bucks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "7x All-Star",
-      "Logo Lillard"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2012
-  },
-  {
-    "entryId": "kyrie-irving-mavericks-second-act",
-    "playerId": 50,
-    "name": "Kyrie Irving",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Cavaliers",
-      "Celtics",
-      "Nets"
-    ],
-    "rating": 87,
-    "accolades": [
-      "Champion",
-      "Iconic Handles"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 2011
-  },
-  {
-    "entryId": "jimmy-butler-heat-second-act",
-    "playerId": 174,
-    "name": "Jimmy Butler",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Heat",
-    "teams": [
-      "Heat",
-      "Bulls",
-      "Timberwolves",
-      "76ers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "6x All-Star",
-      "Playoff Riser"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
     "entryId": "donovan-mitchell-jazz-second-act",
     "playerId": 182,
     "name": "Donovan Mitchell",
@@ -565,29 +491,51 @@
     "draftYear": 2017
   },
   {
-    "entryId": "ray-allen-bucks-second-act",
-    "playerId": 35,
-    "name": "Ray Allen",
-    "number": 34,
+    "entryId": "anthony-davis-lakers-second-act",
+    "playerId": 320,
+    "name": "Anthony Davis",
+    "number": 3,
     "positions": [
-      "SG"
+      "PF",
+      "C"
     ],
-    "era": "1990s-2010s",
-    "team": "Bucks",
+    "era": "2010s-2020s",
+    "team": "Lakers",
     "teams": [
-      "Bucks",
-      "SuperSonics",
-      "Celtics",
-      "Heat"
+      "Lakers",
+      "Hornets/Pelicans"
     ],
-    "rating": 87,
+    "rating": 91,
     "accolades": [
-      "2x Champion",
-      "All-Time 3PT Leader"
+      "Champion",
+      "Defensive POY"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": 1996
+    "rings": 1,
+    "draftYear": 2012
+  },
+  {
+    "entryId": "damian-lillard-trail-blazers-second-act",
+    "playerId": 49,
+    "name": "Damian Lillard",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "7x All-Star",
+      "Logo Lillard"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012
   },
   {
     "entryId": "clyde-drexler-trail-blazers-second-act",
@@ -610,29 +558,6 @@
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "jalen-brunson-knicks-second-act",
-    "playerId": 177,
-    "name": "Jalen Brunson",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Mavericks"
-    ],
-    "rating": 93,
-    "accolades": [
-      "All-Star",
-      "Clutch Scorer"
-    ],
-    "country": "USA",
-    "rings": 0,
     "draftYear": null
   },
   {
@@ -686,219 +611,98 @@
     "draftYear": 2015
   },
   {
-    "entryId": "deaaron-fox-kings-second-act",
-    "playerId": 176,
-    "name": "De'Aaron Fox",
-    "number": 5,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Kings",
-    "teams": [
-      "Kings",
-      "Spurs"
-    ],
-    "rating": 84,
-    "accolades": [
-      "All-Star",
-      "Elite Speed"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "rudy-gobert-jazz-second-act",
-    "playerId": 175,
-    "name": "Rudy Gobert",
-    "number": 27,
+    "entryId": "dwight-howard-magic-second-act",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Timberwolves"
-    ],
-    "rating": 84,
-    "accolades": [
-      "4x Defensive POY"
-    ],
-    "country": "France",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "dennis-rodman-bulls-second-act",
-    "playerId": 183,
-    "name": "Dennis Rodman",
-    "number": 91,
-    "positions": [
-      "PF"
-    ],
-    "era": "1980s-1990s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Pistons",
-      "Spurs"
-    ],
-    "rating": 84,
-    "accolades": [
-      "5x Champion",
-      "2x Defensive POY",
-      "7x Rebounding Champ"
-    ],
-    "country": "USA",
-    "rings": 5,
-    "draftYear": null
-  },
-  {
-    "entryId": "elvin-hayes-rockets-second-act",
-    "playerId": 262,
-    "name": "Elvin Hayes",
-    "number": 11,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1960s-1980s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Bullets"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "12x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "chris-mullin-warriors-second-act",
-    "playerId": 331,
-    "name": "Chris Mullin",
-    "number": 17,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1980s-1990s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Pacers"
-    ],
-    "rating": 86,
-    "accolades": [
-      "5x All-Star",
-      "Dream Team",
-      "Scoring Machine"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "tracy-mcgrady-magic-second-act",
-    "playerId": 56,
-    "name": "Tracy McGrady",
-    "number": 1,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s-2010s",
+    "era": "2000s-2010s",
     "team": "Magic",
     "teams": [
       "Magic",
+      "Lakers",
       "Rockets"
     ],
-    "rating": 93,
+    "rating": 91,
     "accolades": [
-      "7x All-Star",
-      "2x Scoring Champ"
+      "Champion",
+      "3x Defensive POY"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null
   },
   {
-    "entryId": "paul-george-pacers-second-act",
-    "playerId": 68,
-    "name": "Paul George",
-    "number": 13,
+    "entryId": "tyrese-maxey-sixers-second-acts",
+    "playerId": 274,
+    "name": "Tyrese Maxey",
+    "number": 0,
     "positions": [
-      "SF",
+      "PG",
       "SG"
     ],
-    "era": "2010s-2020s",
-    "team": "Pacers",
+    "era": "2020s",
+    "team": "76ers",
     "teams": [
-      "Pacers",
-      "Thunder",
-      "Clippers",
       "76ers"
     ],
-    "rating": 83,
+    "rating": 91,
     "accolades": [
-      "All-NBA First Team",
-      "9x All-Star"
+      "All-Star",
+      "MIP"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null
   },
   {
-    "entryId": "jason-kidd-nets-second-act",
-    "playerId": 74,
-    "name": "Jason Kidd",
-    "number": 5,
+    "entryId": "steve-nash-suns-second-act",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
     "positions": [
       "PG"
     ],
     "era": "1990s-2010s",
-    "team": "Nets",
+    "team": "Suns",
     "teams": [
-      "Nets",
-      "Mavericks",
       "Suns",
-      "Knicks"
+      "Mavericks"
     ],
-    "rating": 85,
+    "rating": 89,
     "accolades": [
-      "Champion",
+      "2x MVP",
       "Assists Leader"
     ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996
   },
   {
-    "entryId": "rick-barry-warriors-second-act",
-    "playerId": 94,
-    "name": "Rick Barry",
-    "number": 24,
+    "entryId": "jimmy-butler-heat-second-act",
+    "playerId": 174,
+    "name": "Jimmy Butler",
+    "number": 22,
     "positions": [
       "SF"
     ],
-    "era": "1960s-1980s",
-    "team": "Warriors",
+    "era": "2010s-2020s",
+    "team": "Heat",
     "teams": [
-      "Warriors",
-      "Nets"
+      "Heat",
+      "Bulls",
+      "Timberwolves",
+      "76ers"
     ],
-    "rating": 85,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "Finals MVP"
+      "6x All-Star",
+      "Playoff Riser"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null
   },
   {
@@ -953,6 +757,297 @@
     "draftYear": 2003
   },
   {
+    "entryId": "paul-pierce-celtics-second-act",
+    "playerId": 60,
+    "name": "Paul Pierce",
+    "number": 34,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Wizards"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "vince-carter-raptors-second-act",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Nets",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "8x All-Star",
+      "Dunk Legend"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "elvin-hayes-rockets-second-act",
+    "playerId": 262,
+    "name": "Elvin Hayes",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bullets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "12x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "bill-walton-trail-blazers-second-act",
+    "playerId": 184,
+    "name": "Bill Walton",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "6th Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "klay-thompson-warriors-second-act",
+    "playerId": 370,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "4x Champion",
+      "Splash Brother"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null
+  },
+  {
+    "entryId": "scottie-barnes-raptors-second-acts",
+    "playerId": 273,
+    "name": "Scottie Barnes",
+    "number": 4,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "ROY",
+      "All-Star",
+      "MIP"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "kyrie-irving-mavericks-second-act",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Cavaliers",
+      "Celtics",
+      "Nets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "Iconic Handles"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011
+  },
+  {
+    "entryId": "ray-allen-bucks-second-act",
+    "playerId": 35,
+    "name": "Ray Allen",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "SuperSonics",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "All-Time 3PT Leader"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1996
+  },
+  {
+    "entryId": "pete-maravich-hawks-second-act",
+    "playerId": 93,
+    "name": "Pete Maravich",
+    "number": 44,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Jazz",
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "4x All-Star",
+      "Pistol Pete"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "pascal-siakam-raptors-second-act",
+    "playerId": 293,
+    "name": "Pascal Siakam",
+    "number": 43,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pacers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "MIP"
+    ],
+    "country": "Cameroon",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "chris-bosh-raptors-second-act",
+    "playerId": 61,
+    "name": "Chris Bosh",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "chris-mullin-warriors-second-act",
+    "playerId": 331,
+    "name": "Chris Mullin",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Pacers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "5x All-Star",
+      "Dream Team",
+      "Scoring Machine"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
     "entryId": "bob-mcadoo-braves-second-act",
     "playerId": 265,
     "name": "Bob McAdoo",
@@ -976,6 +1071,77 @@
     ],
     "country": "USA",
     "rings": 2,
+    "draftYear": null
+  },
+  {
+    "entryId": "nate-archibald-royals-second-act",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "Led NBA in Points & Assists"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "jason-kidd-nets-second-act",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "Assists Leader"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "rick-barry-warriors-second-act",
+    "playerId": 94,
+    "name": "Rick Barry",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
     "draftYear": null
   },
   {
@@ -1055,103 +1221,6 @@
     "draftYear": null
   },
   {
-    "entryId": "dwight-howard-magic-second-act",
-    "playerId": 57,
-    "name": "Dwight Howard",
-    "number": 12,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s-2010s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Lakers",
-      "Rockets"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Champion",
-      "3x Defensive POY"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "paul-pierce-celtics-second-act",
-    "playerId": 60,
-    "name": "Paul Pierce",
-    "number": 34,
-    "positions": [
-      "SF"
-    ],
-    "era": "1990s-2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Nets",
-      "Wizards"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "pete-maravich-hawks-second-act",
-    "playerId": 93,
-    "name": "Pete Maravich",
-    "number": 44,
-    "positions": [
-      "PG"
-    ],
-    "era": "1970s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Jazz",
-      "Celtics"
-    ],
-    "rating": 87,
-    "accolades": [
-      "4x All-Star",
-      "Pistol Pete"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "demar-derozan-raptors-second-act",
-    "playerId": 107,
-    "name": "DeMar DeRozan",
-    "number": 10,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Spurs",
-      "Bulls",
-      "Kings"
-    ],
-    "rating": 83,
-    "accolades": [
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
     "entryId": "domantas-sabonis-pacers-second-act",
     "playerId": 109,
     "name": "Domantas Sabonis",
@@ -1201,50 +1270,73 @@
     "draftYear": null
   },
   {
-    "entryId": "bill-walton-trail-blazers-second-act",
-    "playerId": 184,
-    "name": "Bill Walton",
-    "number": 32,
-    "positions": [
-      "C"
-    ],
-    "era": "1970s-1980s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Celtics"
-    ],
-    "rating": 88,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "6th Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null
-  },
-  {
-    "entryId": "nate-archibald-royals-second-act",
-    "playerId": 254,
-    "name": "Nate Archibald",
-    "number": 1,
+    "entryId": "deaaron-fox-kings-second-act",
+    "playerId": 176,
+    "name": "De'Aaron Fox",
+    "number": 5,
     "positions": [
       "PG"
     ],
-    "era": "1970s-1980s",
-    "team": "Royals",
+    "era": "2010s-2020s",
+    "team": "Kings",
     "teams": [
-      "Royals",
-      "Celtics"
+      "Kings",
+      "Spurs"
     ],
-    "rating": 86,
+    "rating": 84,
     "accolades": [
-      "Champion",
-      "Led NBA in Points & Assists"
+      "All-Star",
+      "Elite Speed"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "rudy-gobert-jazz-second-act",
+    "playerId": 175,
+    "name": "Rudy Gobert",
+    "number": 27,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Timberwolves"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x Defensive POY"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "dennis-rodman-bulls-second-act",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 91,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Pistons",
+      "Spurs"
+    ],
+    "rating": 84,
+    "accolades": [
+      "5x Champion",
+      "2x Defensive POY",
+      "7x Rebounding Champ"
+    ],
+    "country": "USA",
+    "rings": 5,
     "draftYear": null
   },
   {
@@ -1271,31 +1363,6 @@
     "draftYear": null
   },
   {
-    "entryId": "pascal-siakam-raptors-second-act",
-    "playerId": 293,
-    "name": "Pascal Siakam",
-    "number": 43,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Pacers"
-    ],
-    "rating": 87,
-    "accolades": [
-      "Champion",
-      "All-Star",
-      "MIP"
-    ],
-    "country": "Cameroon",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
     "entryId": "walt-bellamy-knicks-second-act",
     "playerId": 320,
     "name": "Walt Bellamy",
@@ -1319,98 +1386,54 @@
     "draftYear": null
   },
   {
-    "entryId": "vince-carter-raptors-second-act",
-    "playerId": 55,
-    "name": "Vince Carter",
-    "number": 15,
+    "entryId": "paul-george-pacers-second-act",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 13,
     "positions": [
+      "SF",
       "SG"
     ],
-    "era": "1990s-2010s",
-    "team": "Raptors",
+    "era": "2010s-2020s",
+    "team": "Pacers",
     "teams": [
-      "Raptors",
-      "Nets",
-      "Suns"
+      "Pacers",
+      "Thunder",
+      "Clippers",
+      "76ers"
     ],
-    "rating": 89,
+    "rating": 83,
     "accolades": [
-      "8x All-Star",
-      "Dunk Legend"
+      "All-NBA First Team",
+      "9x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null
   },
   {
-    "entryId": "chris-bosh-raptors-second-act",
-    "playerId": 61,
-    "name": "Chris Bosh",
-    "number": 1,
+    "entryId": "demar-derozan-raptors-second-act",
+    "playerId": 107,
+    "name": "DeMar DeRozan",
+    "number": 10,
     "positions": [
-      "PF"
+      "SG",
+      "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s-2020s",
     "team": "Raptors",
     "teams": [
       "Raptors",
-      "Heat"
+      "Spurs",
+      "Bulls",
+      "Kings"
     ],
-    "rating": 87,
+    "rating": 83,
     "accolades": [
-      "2x Champion",
-      "11x All-Star"
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
-  },
-  {
-    "entryId": "klay-thompson-warriors-second-act",
-    "playerId": 370,
-    "name": "Klay Thompson",
-    "number": 11,
-    "positions": [
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Mavericks"
-    ],
-    "rating": 88,
-    "accolades": [
-      "4x Champion",
-      "Splash Brother"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null
-  },
-  {
-    "entryId": "jrue-holiday-sixers-second-act",
-    "playerId": 322,
-    "name": "Jrue Holiday",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s-2020s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Pelicans",
-      "Bucks",
-      "Celtics"
-    ],
-    "rating": 82,
-    "accolades": [
-      "2x Champion",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 2,
+    "rings": 0,
     "draftYear": null
   },
   {
@@ -1678,6 +1701,58 @@
     "draftYear": null
   },
   {
+    "entryId": "julius-randle-lakers-second-acts",
+    "playerId": 292,
+    "name": "Julius Randle",
+    "number": 30,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Pelicans",
+      "Knicks",
+      "Timberwolves"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Star",
+      "All-NBA",
+      "MIP"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jrue-holiday-sixers-second-act",
+    "playerId": 322,
+    "name": "Jrue Holiday",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Pelicans",
+      "Bucks",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null
+  },
+  {
     "entryId": "blake-griffin-clippers-second-act",
     "playerId": 69,
     "name": "Blake Griffin",
@@ -1927,6 +2002,322 @@
       "Dunk Champion"
     ],
     "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "brandon-ingram-lakers-second-acts",
+    "playerId": 291,
+    "name": "Brandon Ingram",
+    "number": 14,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Pelicans"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Star",
+      "MIP"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "victor-oladipo-magic-second-acts",
+    "playerId": 336,
+    "name": "Victor Oladipo",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Thunder",
+      "Pacers",
+      "Rockets",
+      "Heat"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Star",
+      "MIP",
+      "Steals Leader"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "danny-granger-pacers-second-acts",
+    "playerId": 385,
+    "name": "Danny Granger",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Clippers",
+      "Heat",
+      "Suns"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "MIP",
+      "25+ PPG scorer"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "goran-dragic-suns-second-acts",
+    "playerId": 440,
+    "name": "Goran Dragic",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Rockets",
+      "Heat",
+      "Raptors",
+      "Nets",
+      "Bucks",
+      "Bulls"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "MIP",
+      "The Dragon"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "cj-mccollum-trail-blazers-second-acts",
+    "playerId": 151,
+    "name": "CJ McCollum",
+    "number": 3,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Pelicans"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Most Improved Player"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "coby-white-bulls-second-acts",
+    "playerId": 290,
+    "name": "Coby White",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 79,
+    "accolades": [
+      "MIP candidate"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jerami-grant-sixers-second-acts",
+    "playerId": 393,
+    "name": "Jerami Grant",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Thunder",
+      "Nuggets",
+      "Pistons",
+      "Trail Blazers",
+      "Cavaliers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "MIP candidate",
+      "Two-way forward"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "boris-diaw-hawks-second-acts",
+    "playerId": 406,
+    "name": "Boris Diaw",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Suns",
+      "Bobcats",
+      "Spurs",
+      "Jazz"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion",
+      "MIP",
+      "Espresso connoisseur",
+      "Point-center"
+    ],
+    "country": "France",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "jordan-poole-warriors-second-acts",
+    "playerId": 345,
+    "name": "Jordan Poole",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Wizards"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Champion",
+      "Bubble breakout",
+      "$140M contract"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null
+  },
+  {
+    "entryId": "dana-barros-supersonics-second-acts",
+    "playerId": 430,
+    "name": "Dana Barros",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "76ers",
+      "Celtics",
+      "Mavericks",
+      "Pistons"
+    ],
+    "rating": 75,
+    "accolades": [
+      "All-Star",
+      "MIP",
+      "50-40-90 season"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "chris-gatling-warriors-second-acts",
+    "playerId": 497,
+    "name": "Chris Gatling",
+    "number": 35,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Heat",
+      "Mavericks",
+      "Nets",
+      "Bucks",
+      "Nuggets",
+      "Cavaliers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "MIP",
+      "Lefty big man"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "gheorghe-muresan-bullets-second-acts",
+    "playerId": 464,
+    "name": "Gheorghe Muresan",
+    "number": 77,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Nets"
+    ],
+    "rating": 70,
+    "accolades": [
+      "7'7\" tallest NBA player",
+      "MIP",
+      "My Giant actor"
+    ],
+    "country": "Romania",
     "rings": 0,
     "draftYear": null
   }
