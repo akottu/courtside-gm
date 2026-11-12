@@ -143,8 +143,9 @@ export function useGroup(id: string | null, userId: string | null, guestSession?
     const gs = guestRef.current;
     if (!id || !gs) return;
     try {
-      const res = await fetch(`/api/group/state?id=${encodeURIComponent(id)}`, {
+      const res = await fetch(`/api/group/state?id=${encodeURIComponent(id)}&_t=${Date.now()}`, {
         headers: { "x-guest-id": gs.guestId, "x-guest-token": gs.guestToken },
+        cache: "no-store",
       });
       if (!res.ok) {
         setLoading(false);

@@ -55,5 +55,7 @@ export async function GET(request: NextRequest) {
     .eq("match_id", matchId)
     .order("joined_at", { ascending: true });
 
-  return NextResponse.json({ match, members: members ?? [] });
+  return NextResponse.json({ match, members: members ?? [] }, {
+    headers: { "Cache-Control": "no-store, no-cache, must-revalidate", "Pragma": "no-cache" },
+  });
 }
