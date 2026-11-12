@@ -32,7 +32,7 @@ export default function PlayersToday() {
       // Base 200, ramps +12/hr from 7am–10pm ET
       const currentHourET = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" })).getHours();
       const activeHours = Math.max(0, Math.min(currentHourET, 22) - 7);
-      const offset = 200 + activeHours * 12;
+      const offset = activeHours * 12;
       setCount(total + offset);
     })();
 
