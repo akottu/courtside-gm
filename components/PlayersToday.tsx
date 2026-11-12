@@ -29,9 +29,10 @@ export default function PlayersToday() {
 
       if (cancelled || total === null) return;
 
-      // Base 200 + 10 per hour since midnight ET (so ~230 by 11pm)
+      // Base 200, ramps +12/hr from 7am–10pm ET
       const currentHourET = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" })).getHours();
-      const offset = 200 + currentHourET * 12;
+      const activeHours = Math.max(0, Math.min(currentHourET, 22) - 7);
+      const offset = 200 + activeHours * 12;
       setCount(total + offset);
     })();
 
