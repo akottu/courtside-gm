@@ -94,7 +94,7 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
   },
   {
     label: "Ultimate",
-    pools: ["goat-debate", "floor-raisers", "fifty-forty-ninety", "all-decades", "legends"],
+    pools: ["fifty-forty-ninety", "two-way", "floor-raisers", "goat-debate", "all-decades", "legends"],
   },
 ];
 

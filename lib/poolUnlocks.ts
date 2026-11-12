@@ -240,6 +240,7 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   { poolId: "legends",     description: "Win 250 games", cost: 5000, winsRequired: 250 },
   { poolId: "goat-debate", description: "Win 75 games", cost: 3000, winsRequired: 75 },
   { poolId: "floor-raisers", description: "Win 40 games", cost: 2000, winsRequired: 40 },
+  { poolId: "two-way", description: "Win 50 games", cost: 2500, winsRequired: 50 },
   { poolId: "fifty-forty-ninety", description: "Win 60 games", cost: 2500, winsRequired: 60 },
 ];
 
@@ -256,6 +257,7 @@ const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
   "legends": { name: "All Legends", description: "Every legends pool combined — the biggest talent pool" },
   "goat-debate": { name: "GOAT Debate", description: "The consensus top 15 of all time" },
   "floor-raisers": { name: "Floor Raisers", description: "Solo carry artists who elevated teams" },
+  "two-way": { name: "Two-Way Monsters", description: "Elite on both ends of the floor" },
   "jordan-era": { name: "Jordan Era", description: "Late 80s to late 90s — the iconic era" },
   "spacing-era": { name: "Spacing Era", description: "The 3-point revolution — 2015 and beyond" },
   "showtime-era": { name: "Showtime Era", description: "Early-mid 80s — fast breaks and flash" },

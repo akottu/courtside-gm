@@ -116,6 +116,7 @@ import statmuse40 from "@/data/pools/statmuse-40.json";
 // Ultimate
 import goatDebate from "@/data/pools/goat-debate.json";
 import floorRaisers from "@/data/pools/floor-raisers.json";
+import twoWay from "@/data/pools/two-way.json";
 import fiftyFortyNinety from "@/data/pools/fifty-forty-ninety.json";
 
 // Decade
@@ -236,6 +237,7 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   // Ultimate
   "goat-debate": goatDebate as PoolEntry[],
   "floor-raisers": floorRaisers as PoolEntry[],
+  "two-way": twoWay as PoolEntry[],
   "fifty-forty-ninety": fiftyFortyNinety as PoolEntry[],
 };
 
