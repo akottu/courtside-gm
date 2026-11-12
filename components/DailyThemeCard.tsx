@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
 import { useAuth } from "@/lib/AuthContext";
@@ -37,6 +38,7 @@ function formatResult(result: string, won: boolean): string {
  * Mirrors the WeeklyChallenge card structure.
  */
 export default function DailyThemeCard() {
+  const router = useRouter();
   const { user } = useAuth();
   const { theme, dateLabel, pool } = useMemo(() => dailyTheme(), []);
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
@@ -157,7 +159,12 @@ export default function DailyThemeCard() {
                 return (
                   <li
                     key={e.gameId}
-                    className={`flex items-center gap-3 rounded-xl border px-3 py-2 ${
+                    onClick={(ev) => {
+                      // Don't navigate if user clicked the profile link
+                      if ((ev.target as HTMLElement).closest("a")) return;
+                      router.push(`/match/${e.gameId}`);
+                    }}
+                    className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 transition hover:border-amber-500/40 ${
                       isMe ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
                     }`}
                   >
