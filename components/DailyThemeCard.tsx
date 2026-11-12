@@ -8,7 +8,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { dailyTheme } from "@/lib/dailyThemes";
 import { supabase } from "@/lib/supabase";
 import { COINS } from "@/lib/coins";
-import { generateSyntheticEntries, type SyntheticEntry } from "@/lib/syntheticPlayers";
+import { generateSyntheticEntries } from "@/lib/syntheticPlayers";
 
 function ordinal(n: number): string {
   const s = ["th", "st", "nd", "rd"];
