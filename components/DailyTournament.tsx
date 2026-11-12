@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
+import { COINS } from "@/lib/coins";
 
 interface TournamentEntry {
   user_id: string;
@@ -101,6 +102,11 @@ export default function WeeklyTournament() {
               ))}
             </div>
           )}
+
+          {/* Prize line */}
+          <p className="mt-2 text-[10px] text-neutral-600">
+            🏆 {COINS.TOURNAMENT_1ST} · 🥈 {COINS.TOURNAMENT_2ND} · 🥉 {COINS.TOURNAMENT_3RD} · 4th-8th {COINS.TOURNAMENT_5TH} coins
+          </p>
 
           {/* Enter button */}
           {tournament.status === "open" && user && !alreadyEntered && (
