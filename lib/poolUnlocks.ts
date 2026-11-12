@@ -110,6 +110,11 @@ function hasJerseyNumber(playerIds: number[], numbers: number[]): boolean {
 export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   // Starter — always free
   { poolId: "modern-day", description: "Free", cost: 0 },
+  { poolId: "fan-favorites", description: "Free", cost: 0 },
+  { poolId: "highlight-reel", description: "Free", cost: 0 },
+  { poolId: "clutch", description: "Free", cost: 0 },
+  { poolId: "trash-talkers", description: "Free", cost: 0 },
+  { poolId: "athletic-freaks", description: "Free", cost: 0 },
 
   // Accolades/property-based pools
   { poolId: "all-stars", description: "Win with 3 All-Stars", cost: 200,
@@ -229,6 +234,10 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   // Ultimate — high win counts
   { poolId: "all-decades", description: "Win 100 games", cost: 5000, winsRequired: 100 },
   { poolId: "legends",     description: "Win 250 games", cost: 5000, winsRequired: 250 },
+  { poolId: "goat-debate", description: "Win 75 games", cost: 3000, winsRequired: 75 },
+  { poolId: "playoff-legends", description: "Win 50 games", cost: 2500, winsRequired: 50 },
+  { poolId: "floor-raisers", description: "Win 40 games", cost: 2000, winsRequired: 40 },
+  { poolId: "fifty-forty-ninety", description: "Win 60 games", cost: 2500, winsRequired: 60 },
 ];
 
 /** Map for quick lookup. */
@@ -242,6 +251,15 @@ const ALL_UNLOCK_POOL_IDS = new Set(POOL_CONDITIONS.map((c) => c.poolId));
 /** Human-friendly display names for pools that don't appear in CATEGORIES or THEMES. */
 const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
   "legends": { name: "All Legends", description: "Every legends pool combined — the biggest talent pool" },
+  "goat-debate": { name: "GOAT Debate", description: "The consensus top 15 of all time" },
+  "playoff-legends": { name: "Playoff Legends", description: "Greatest postseason performers ever" },
+  "floor-raisers": { name: "Floor Raisers", description: "Solo carry artists who elevated teams" },
+  "fifty-forty-ninety": { name: "50-40-90 Club", description: "Ultra-efficient scorers" },
+  "fan-favorites": { name: "Fan Favorites", description: "The most beloved players across eras" },
+  "highlight-reel": { name: "Highlight Reel", description: "Dunkers and showmen" },
+  "clutch": { name: "Clutch", description: "Buzzer beaters and late-game killers" },
+  "trash-talkers": { name: "Trash Talkers", description: "The biggest personalities in NBA history" },
+  "athletic-freaks": { name: "Athletic Freaks", description: "Physical specimens and athletic marvels" },
   "mvps": { name: "MVPs", description: "League MVP winners — the best of the best" },
   "all-nba": { name: "All-NBA", description: "All-NBA selections and perennial All-Stars" },
   "all-defense": { name: "All-Defense", description: "Elite defenders — All-Defense, blocks, steals leaders" },

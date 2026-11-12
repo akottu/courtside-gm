@@ -30,8 +30,12 @@ function saveDifficulty(d: CpuDifficulty) {
   try { localStorage.setItem(CPU_DIFF_KEY, d); } catch {}
 }
 
-/** Pool categories grouped by TYPE. Each has a multiple of 2 and 3 for clean grids. */
+/** Pool categories grouped by TYPE. Each has a multiple of 6 for clean grids. */
 const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
+  {
+    label: "Starter",
+    pools: ["modern-day", "fan-favorites", "highlight-reel", "clutch", "trash-talkers", "athletic-freaks"],
+  },
   {
     label: "Accolades",
     pools: ["all-stars", "hall-of-fame", "team-usa", "nba-75", "international", "retired-jerseys"],
@@ -60,7 +64,7 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
   {
     label: "Positions",
     pools: [
-      "big-men", "guards-only", "wings",
+      "guards-only", "wings", "big-men",
       "pg-only", "sg-only", "sf-only", "pf-only", "c-only",
       "sixth-men", "sharpshooters", "defenders", "versatile",
     ],
@@ -87,7 +91,7 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
   },
   {
     label: "Ultimate",
-    pools: ["all-decades", "legends"],
+    pools: ["goat-debate", "playoff-legends", "floor-raisers", "fifty-forty-ninety", "all-decades", "legends"],
   },
 ];
 
@@ -365,19 +369,11 @@ export default function CpuPage() {
                 <h2 className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">
                   {cat.label}
                 </h2>
-                {cat.label === "Ultimate" ? (
-                  <div className="flex w-full flex-col gap-2">
-                    {cat.pools.map((poolId) => (
-                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} diffParam={diffParam} onPurchase={handlePurchase} fullWidth />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
-                    {cat.pools.map((poolId) => (
-                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} diffParam={diffParam} onPurchase={handlePurchase} />
-                    ))}
-                  </div>
-                )}
+                <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
+                  {cat.pools.map((poolId) => (
+                    <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} diffParam={diffParam} onPurchase={handlePurchase} />
+                  ))}
+                </div>
               </div>
             ))}
 

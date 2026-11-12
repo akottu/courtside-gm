@@ -21,6 +21,11 @@ import nba75 from "@/data/pools/nba-75.json";
 import international from "@/data/pools/international.json";
 import retiredJerseys from "@/data/pools/retired-jerseys.json";
 import modernDay from "@/data/pools/modern-day.json";
+import fanFavorites from "@/data/pools/fan-favorites.json";
+import highlightReel from "@/data/pools/highlight-reel.json";
+import clutch from "@/data/pools/clutch.json";
+import trashTalkers from "@/data/pools/trash-talkers.json";
+import athleticFreaks from "@/data/pools/athletic-freaks.json";
 
 // Team legends
 import lakersLegends from "@/data/pools/lakers-legends.json";
@@ -108,6 +113,12 @@ import br50 from "@/data/pools/br-50.json";
 import fox50 from "@/data/pools/fox-50.json";
 import statmuse40 from "@/data/pools/statmuse-40.json";
 
+// Ultimate
+import goatDebate from "@/data/pools/goat-debate.json";
+import playoffLegends from "@/data/pools/playoff-legends.json";
+import floorRaisers from "@/data/pools/floor-raisers.json";
+import fiftyFortyNinety from "@/data/pools/fifty-forty-ninety.json";
+
 // Decade
 import preMerger from "@/data/pools/pre-merger.json";
 import stars1960s from "@/data/pools/1960s-stars.json";
@@ -128,6 +139,11 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "international": international as PoolEntry[],
   "retired-jerseys": retiredJerseys as PoolEntry[],
   "modern-day": modernDay as PoolEntry[],
+  "fan-favorites": fanFavorites as PoolEntry[],
+  "highlight-reel": highlightReel as PoolEntry[],
+  "clutch": clutch as PoolEntry[],
+  "trash-talkers": trashTalkers as PoolEntry[],
+  "athletic-freaks": athleticFreaks as PoolEntry[],
   // Team legends
   "lakers-legends": lakersLegends as PoolEntry[],
   "celtics-legends": celticsLegends as PoolEntry[],
@@ -210,6 +226,11 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "2000s-stars": stars2000s as PoolEntry[],
   "2010s-stars": stars2010s as PoolEntry[],
   "2020s-stars": stars2020s as PoolEntry[],
+  // Ultimate
+  "goat-debate": goatDebate as PoolEntry[],
+  "playoff-legends": playoffLegends as PoolEntry[],
+  "floor-raisers": floorRaisers as PoolEntry[],
+  "fifty-forty-ninety": fiftyFortyNinety as PoolEntry[],
 };
 
 /** The "Legends" meta-pool: all non-modern, non-all-decades standard pools merged. */

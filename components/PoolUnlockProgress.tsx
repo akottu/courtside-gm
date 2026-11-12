@@ -24,17 +24,17 @@ function CheckIcon({ className }: { className?: string }) {
 
 /** Group conditions by type for display. */
 const DISPLAY_GROUPS: { label: string; filter: (c: PoolUnlockCondition) => boolean }[] = [
-  { label: "Starter", filter: (c) => c.poolId === "modern-day" },
+  { label: "Starter", filter: (c) => ["modern-day", "fan-favorites", "highlight-reel", "clutch", "trash-talkers", "athletic-freaks"].includes(c.poolId) },
   { label: "Accolades", filter: (c) => ["all-stars", "hall-of-fame", "team-usa", "nba-75", "international", "retired-jerseys"].includes(c.poolId) },
   { label: "Awards", filter: (c) => ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"].includes(c.poolId) },
-  { label: "Champions & Rings", filter: (c) => ["champions", "no-rings", "dynasty", "three-peat", "finals-mvps", "six-plus-rings"].includes(c.poolId) },
+  { label: "Rings", filter: (c) => ["champions", "no-rings", "dynasty", "three-peat", "finals-mvps", "six-plus-rings"].includes(c.poolId) },
   { label: "By Era", filter: (c) => (c.poolId.endsWith("-stars") && c.poolId !== "all-stars") || c.poolId === "pre-merger" },
   { label: "Team Legends", filter: (c) => c.poolId.endsWith("-legends") && c.poolId !== "all-decades" },
   { label: "Positions", filter: (c) => ["big-men", "guards-only", "wings", "pg-only", "sg-only", "sf-only", "pf-only", "c-only", "versatile", "sharpshooters", "defenders", "sixth-men"].includes(c.poolId) },
   { label: "Career Paths", filter: (c) => ["one-team", "journeymen", "undrafted", "second-rounders", "number-one-picks", "second-act"].includes(c.poolId) },
   { label: "Jersey Numbers", filter: (c) => c.poolId.startsWith("jersey-") },
   { label: "Analyst Lists", filter: (c) => ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25", "slam-75", "cbs-50", "athletic-75", "br-50", "fox-50", "statmuse-40"].includes(c.poolId) },
-  { label: "Ultimate", filter: (c) => c.poolId === "all-decades" || c.poolId === "legends" },
+  { label: "Ultimate", filter: (c) => ["goat-debate", "playoff-legends", "floor-raisers", "fifty-forty-ninety", "all-decades", "legends"].includes(c.poolId) },
 ];
 
 export default function PoolUnlockProgress() {
@@ -81,7 +81,7 @@ export default function PoolUnlockProgress() {
                 </span>
               </div>
 
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              <div className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-6">
                 {conditions.map((cond) => {
                   const unlocked = isPoolTierUnlocked(cond.poolId, wins, unlockedPools);
                   const purchased = cond.cost === 0 || purchasedPools.includes(cond.poolId);
@@ -93,10 +93,10 @@ export default function PoolUnlockProgress() {
                     return (
                       <span
                         key={cond.poolId}
-                        className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400"
+                        className="flex items-center justify-center gap-1 rounded-lg bg-emerald-500/10 px-1.5 py-1.5 text-[10px] font-semibold text-emerald-400 text-center truncate"
                       >
-                        <CheckIcon className="h-3 w-3" />
-                        {info.name}
+                        <CheckIcon className="h-3 w-3 shrink-0" />
+                        <span className="truncate">{info.name}</span>
                       </span>
                     );
                   }
@@ -109,14 +109,14 @@ export default function PoolUnlockProgress() {
                         onClick={() => canAfford && handlePurchase(cond.poolId, cond.cost)}
                         disabled={buying || !canAfford}
                         title={canAfford ? `Buy for ${cond.cost} coins` : `Need ${cond.cost} coins (you have ${coins})`}
-                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold transition ${
+                        className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-[10px] font-semibold transition text-center truncate ${
                           canAfford
                             ? "bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 cursor-pointer"
                             : "bg-amber-500/5 text-amber-400/50 cursor-not-allowed"
                         }`}
                       >
                         🪙 {cond.cost}
-                        <span className="ml-0.5">{info.name}</span>
+                        <span className="truncate">{info.name}</span>
                       </button>
                     );
                   }
@@ -126,10 +126,10 @@ export default function PoolUnlockProgress() {
                     <span
                       key={cond.poolId}
                       title={cond.description}
-                      className="inline-flex items-center gap-1 rounded-full bg-neutral-800 px-2 py-0.5 text-[10px] font-semibold text-neutral-600"
+                      className="flex items-center justify-center gap-1 rounded-lg bg-neutral-800 px-1.5 py-1.5 text-[10px] font-semibold text-neutral-600 text-center truncate"
                     >
-                      <LockIcon className="h-2.5 w-2.5" />
-                      {info.name}
+                      <LockIcon className="h-2.5 w-2.5 shrink-0" />
+                      <span className="truncate">{info.name}</span>
                     </span>
                   );
                 })}
