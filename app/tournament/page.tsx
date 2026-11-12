@@ -156,7 +156,7 @@ export default function TournamentPage() {
                   {submitResult.humanCount} player{submitResult.humanCount !== 1 ? "s" : ""} entered so far
                 </p>
                 <p className="mt-1 text-xs text-neutral-400">
-                  The draft resolves once all 8 human entries are in, or Sunday midnight EST with CPU fill-ins.
+                  The draft resolves once all 8 entries are in, or Sunday midnight EST.
                   Your roster is determined by how your bids stack up against everyone else&rsquo;s.
                 </p>
               </>

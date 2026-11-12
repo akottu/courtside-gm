@@ -59,7 +59,6 @@ export default function WeeklyTournament() {
 
   const alreadyEntered = tournament?.entries?.some((e) => e.user_id === user?.id);
   const entryCount = tournament?.entries?.length ?? 0;
-  const humanCount = tournament?.entries?.filter((e) => !e.is_cpu).length ?? 0;
 
   function handleEnter() {
     window.location.href = "/tournament";
@@ -80,7 +79,7 @@ export default function WeeklyTournament() {
                 {entryCount}/8
               </p>
               <p className="text-[10px] text-neutral-500">
-                {tournament.status === "resolved" ? "Complete" : `${humanCount} player${humanCount !== 1 ? "s" : ""} · ends Sun`}
+                {tournament.status === "resolved" ? "Complete" : `${entryCount} entered · ends Sun`}
               </p>
             </div>
           </div>
