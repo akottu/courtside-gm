@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import ChatPanel from "@/components/ChatPanel";
 import LiveClock from "@/components/play/LiveClock";
+import PlayerCard from "@/components/PlayerCard";
 import RosterSlot from "@/components/RosterSlot";
 import SealedListForm from "@/components/SealedListForm";
 import SiteHeader from "@/components/SiteHeader";
@@ -553,24 +554,24 @@ function GroupResultsView({
         <div className="grid gap-5 sm:grid-cols-2">
           {[...standings].sort((a, b) => (a.seat === me ? -1 : b.seat === me ? 1 : 0)).map((s) => {
             const bonuses = chemistryBonuses(s.roster, match.category);
-            const chemSlots = new Set(bonuses.map((b, i) => b > 0 ? i : -1).filter((i) => i >= 0));
             return (
               <div key={s.seat}>
                 <p className="mb-2 text-sm font-semibold text-neutral-300">
                   {s.seat === me ? "Your team" : s.name} <span className="text-neutral-600">&middot; ${s.budget} left</span>
                 </p>
                 <div className="flex flex-col gap-1.5">
-                  {s.roster.map((entry, i) => (
-                    <RosterSlot
-                      key={i}
-                      entry={entry}
-                      index={i}
-                      showRating
-                      chemistrySlots={chemSlots}
-                      chemistryBonus={bonuses[i] || undefined}
-                      category={match.category}
-                    />
-                  ))}
+                  {s.roster.map((entry, i) =>
+                    entry ? (
+                      <PlayerCard
+                        key={i}
+                        player={entry.player}
+                        showRating
+                        slotIndex={i}
+                        chemistryBonus={bonuses[i] || undefined}
+                        size="row"
+                      />
+                    ) : null
+                  )}
                 </div>
               </div>
             );

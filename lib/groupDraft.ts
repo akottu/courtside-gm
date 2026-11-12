@@ -438,7 +438,9 @@ export function playBracket(state: GroupState): GroupResults {
         continue;
       }
       const [a, b] = seedOf(x) < seedOf(y) ? [x, y] : [y, x];
-      const series = simulateSeries(state.seats[a].roster, state.seats[b].roster);
+      // Each series gets a unique stream prefix so it draws its own random values
+      const seriesPrefix = `bracket:r${rounds.length}:m${round.length}`;
+      const series = simulateSeries(state.seats[a].roster, state.seats[b].roster, undefined, seriesPrefix);
       const winner = series.winner === "user" ? a : b;
       const loser = winner === a ? b : a;
       // Places by the round you went out in: final loser 2nd, semis 3rd, quarters 5th.
