@@ -55,6 +55,7 @@ function timeAgo(dateStr: string): string {
 export default function ActivityFeed() {
   const { user } = useAuth();
   const [rows, setRows] = useState<ActivityRow[]>([]);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     if (!supabase || !user) return;
@@ -67,7 +68,7 @@ export default function ActivityFeed() {
         .select("id, user_id, category, series_result, user_won, mode, opponent_name, played_at, profiles!inner(display_name, avatar_url)")
         .gte("played_at", oneDayAgo)
         .order("played_at", { ascending: false })
-        .limit(20);
+        .limit(50);
 
       if (cancelled || !data) return;
 
@@ -136,7 +137,7 @@ export default function ActivityFeed() {
             played_at: g.played_at,
           });
         }
-        if (merged.length >= 5) break;
+        if (merged.length >= 25) break;
       }
 
       setRows(merged);
@@ -149,11 +150,13 @@ export default function ActivityFeed() {
   const isAdmin = user?.email === "akottu@gmail.com";
   if (!isAdmin || rows.length === 0) return null;
 
+  const visible = expanded ? rows : rows.slice(0, 5);
+
   return (
     <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
       <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent Activity</p>
       <div className="mt-2 space-y-2">
-        {rows.map((r) => (
+        {visible.map((r) => (
           <div key={r.id} className="flex items-center gap-2.5">
             <Avatar name={r.winnerName} url={r.winnerAvatar} size={24} />
             <div className="min-w-0 flex-1 text-xs">
@@ -172,6 +175,14 @@ export default function ActivityFeed() {
           </div>
         ))}
       </div>
+      {rows.length > 5 && (
+        <button
+          onClick={() => setExpanded(!expanded)}
+          className="mt-2 w-full text-center text-[11px] font-semibold text-neutral-500 hover:text-neutral-300 transition"
+        >
+          {expanded ? "Show less ▲" : `Show all ${rows.length} ▼`}
+        </button>
+      )}
     </div>
   );
 }
