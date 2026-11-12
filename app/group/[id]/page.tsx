@@ -5,7 +5,6 @@ import Link from "next/link";
 import ChatPanel from "@/components/ChatPanel";
 import LiveClock from "@/components/play/LiveClock";
 import PlayerCard from "@/components/PlayerCard";
-import RosterSlot from "@/components/RosterSlot";
 import SealedListForm from "@/components/SealedListForm";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
@@ -17,7 +16,6 @@ import { categoryName } from "@/lib/stats";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
-import { describeRound } from "@/components/group/describeRound";
 import { chemistryBonuses } from "@/lib/chemistry";
 
 const primaryBtn =
@@ -473,7 +471,6 @@ function GroupResultsView({
   }, [match.id]);
 
   const me = state.seats.findIndex((s) => s.userId === userId);
-  const [showLog, setShowLog] = useState(false);
   const champ = state.seats[results.champion];
   const standings = state.seats
     .map((s, seat) => ({ seat, ...s, place: results.place[seat], rating: results.teamRatings[seat] }))
