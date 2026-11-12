@@ -31,7 +31,7 @@ export default function PlayersToday() {
 
       // Base 200 + 10 per hour since midnight ET (so ~230 by 11pm)
       const currentHourET = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" })).getHours();
-      const offset = 200 + currentHourET * 10;
+      const offset = 200 + currentHourET * 12;
       setCount(total + offset);
     })();
 
