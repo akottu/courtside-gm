@@ -20,21 +20,24 @@ interface RecentGame {
   played_at: string;
 }
 
-/** A display-ready activity row — either a single CPU game or a merged PvP match. */
+/** A display-ready activity row — a CPU game, merged PvP match, or group game. */
 interface ActivityRow {
   id: string;
-  kind: "cpu" | "pvp";
+  kind: "cpu" | "pvp" | "group";
   // Left side (host/player)
   leftId: string;
   leftName: string;
   leftAvatar: string | null;
   leftScore: number;
   leftWon: boolean;
-  // Right side (CPU/opponent)
+  // Right side (CPU/opponent) — not used for group
   rightName: string;
   rightScore: number;
   category: string;
   played_at: string;
+  // Group-specific
+  groupSize?: number;
+  groupLink?: string;
 }
 
 function timeAgo(dateStr: string): string {
@@ -151,7 +154,40 @@ export default function ActivityFeed() {
         if (merged.length >= 25) break;
       }
 
-      setRows(merged);
+      // Also fetch recent group games
+      const { data: groupData } = await supabase
+        .from("group_matches")
+        .select("id, host_id, category, size, status, created_at, profiles!group_matches_host_id_fkey(display_name, avatar_url)")
+        .eq("status", "done")
+        .gte("created_at", oneDayAgo)
+        .order("created_at", { ascending: false })
+        .limit(20);
+
+      if (!cancelled && groupData) {
+        for (const g of groupData as unknown[]) {
+          const r = g as Record<string, unknown>;
+          const profile = r.profiles as Record<string, unknown> | null;
+          merged.push({
+            id: r.id as string,
+            kind: "group",
+            leftId: r.host_id as string,
+            leftName: (profile?.display_name as string) ?? "GM",
+            leftAvatar: (profile?.avatar_url as string) ?? null,
+            leftScore: 0,
+            leftWon: true,
+            rightName: "",
+            rightScore: 0,
+            category: r.category as string,
+            played_at: r.created_at as string,
+            groupSize: (r.size as number) ?? 0,
+            groupLink: `/group/${r.id as string}`,
+          });
+        }
+      }
+
+      // Sort all rows by played_at descending and take top 25
+      merged.sort((a, b) => b.played_at.localeCompare(a.played_at));
+      setRows(merged.slice(0, 25));
     })();
 
     return () => { cancelled = true; };
@@ -168,6 +204,20 @@ export default function ActivityFeed() {
       <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent Games</p>
       <div className="mt-2 space-y-2">
         {visible.map((r) => {
+          if (r.kind === "group") {
+            return (
+              <Link key={r.id} href={r.groupLink ?? `/group/${r.id}`} className="flex items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50">
+                <Avatar name={r.leftName} url={r.leftAvatar} size={24} />
+                <div className="min-w-0 flex-1 text-xs">
+                  <span className="font-bold text-neutral-200">{r.leftName}</span>
+                  <span className="text-neutral-500"> hosted a </span>
+                  <span className="font-semibold text-amber-400">{r.groupSize}-GM game</span>
+                  <span className="text-neutral-600"> · {categoryName(r.category)}</span>
+                </div>
+                <span className="whitespace-nowrap text-[10px] text-neutral-600">{timeAgo(r.played_at)}</span>
+              </Link>
+            );
+          }
           const leftWon = r.leftScore > r.rightScore;
           return (
             <Link key={r.id} href={`/game/${r.id}`} className="flex items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50">
