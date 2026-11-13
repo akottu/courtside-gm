@@ -23,17 +23,17 @@ interface RecentGame {
 /** A display-ready activity row — either a single CPU game or a merged PvP match. */
 interface ActivityRow {
   id: string;
-  // Winner info
-  winnerId: string;
-  winnerName: string;
-  winnerAvatar: string | null;
-  // Loser info (opponent)
-  loserName: string;
-  // Score from winner's perspective
-  winnerScore: number;
-  loserScore: number;
+  kind: "cpu" | "pvp";
+  // Left side (host/player)
+  leftId: string;
+  leftName: string;
+  leftAvatar: string | null;
+  leftScore: number;
+  leftWon: boolean;
+  // Right side (CPU/opponent)
+  rightName: string;
+  rightScore: number;
   category: string;
-  isPvp: boolean;
   played_at: string;
 }
 
@@ -89,8 +89,9 @@ export default function ActivityFeed() {
         };
       });
 
-      // Merge PvP pairs: for PvP games, only keep the winner's row.
-      // This deduplicates because both players get a row for the same match.
+      // Merge PvP pairs and build display rows.
+      // For PvP, the first row we see for a match is the "host" (created first).
+      // For CPU, the player is always on the left.
       const merged: ActivityRow[] = [];
       const usedIds = new Set<string>();
 
@@ -100,40 +101,50 @@ export default function ActivityFeed() {
         const isPvp = g.mode !== "cpu" && Boolean(g.opponent_name);
 
         if (isPvp) {
-          // For PvP, only show the winner's row to avoid duplicates
-          if (!g.user_won) {
-            // Check if the winner's row is already in the list or will appear
-            // Skip this loser row — the winner's row covers the match
-            continue;
-          }
+          // Find both rows for this match to get host (first created) and guest
+          const matchRows = parsed.filter((p) =>
+            p.opponent_name === g.display_name || (p.display_name === g.display_name && p.opponent_name === g.opponent_name)
+          );
+          // The earliest played_at is the host's row
+          const hostRow = matchRows.length > 1
+            ? matchRows.sort((a, b) => a.played_at.localeCompare(b.played_at))[0]
+            : g;
+          const hostWins = hostRow.user_won ? w : l;
+          const guestWins = hostRow.user_won ? l : w;
+
+          // Mark all rows for this match as used
+          for (const mr of matchRows) usedIds.add(mr.id);
           usedIds.add(g.id);
+
           merged.push({
-            id: g.id,
-            winnerId: g.user_id,
-            winnerName: g.display_name,
-            winnerAvatar: g.avatar_url,
-            loserName: g.opponent_name ?? "Opponent",
-            winnerScore: w,
-            loserScore: l,
-            category: g.category,
-            isPvp: true,
-            played_at: g.played_at,
+            id: hostRow.id,
+            kind: "pvp",
+            leftId: hostRow.user_id,
+            leftName: hostRow.display_name,
+            leftAvatar: hostRow.avatar_url,
+            leftScore: hostWins,
+            leftWon: hostRow.user_won,
+            rightName: hostRow.opponent_name ?? "Opponent",
+            rightScore: guestWins,
+            category: hostRow.category,
+            played_at: hostRow.played_at,
           });
         } else {
-          // CPU game
+          // CPU game — player always on left
           usedIds.add(g.id);
           const playerWins = g.user_won ? w : l;
           const cpuWins = g.user_won ? l : w;
           merged.push({
             id: g.id,
-            winnerId: g.user_id,
-            winnerName: g.display_name,
-            winnerAvatar: g.avatar_url,
-            loserName: "CPU",
-            winnerScore: playerWins,
-            loserScore: cpuWins,
+            kind: "cpu",
+            leftId: g.user_id,
+            leftName: g.display_name,
+            leftAvatar: g.avatar_url,
+            leftScore: playerWins,
+            leftWon: g.user_won,
+            rightName: "CPU",
+            rightScore: cpuWins,
             category: g.category,
-            isPvp: false,
             played_at: g.played_at,
           });
         }
@@ -154,26 +165,29 @@ export default function ActivityFeed() {
 
   return (
     <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent Activity</p>
+      <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent Games</p>
       <div className="mt-2 space-y-2">
-        {visible.map((r) => (
-          <Link key={r.id} href={`/game/${r.id}`} className="flex items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50">
-            <Avatar name={r.winnerName} url={r.winnerAvatar} size={24} />
-            <div className="min-w-0 flex-1 text-xs">
-              <span className="font-bold text-neutral-200">
-                {r.winnerName}
-              </span>
-              <span className="font-semibold text-emerald-400">
-                {" "}{r.winnerScore}-{r.loserScore}{" "}
-              </span>
-              <span className={r.isPvp ? "font-bold text-neutral-300" : "text-neutral-500"}>
-                {r.loserName}
-              </span>
-              <span className="text-neutral-600"> · {categoryName(r.category)}</span>
-            </div>
-            <span className="whitespace-nowrap text-[10px] text-neutral-600">{timeAgo(r.played_at)}</span>
-          </Link>
-        ))}
+        {visible.map((r) => {
+          const leftWon = r.leftScore > r.rightScore;
+          return (
+            <Link key={r.id} href={`/game/${r.id}`} className="flex items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50">
+              <Avatar name={r.leftName} url={r.leftAvatar} size={24} />
+              <div className="min-w-0 flex-1 text-xs">
+                <span className="font-bold text-neutral-200">
+                  {r.leftName}
+                </span>
+                <span className={`font-semibold ${leftWon ? "text-emerald-400" : "text-red-400"}`}>
+                  {" "}{r.leftScore}-{r.rightScore}{" "}
+                </span>
+                <span className={r.kind === "pvp" ? "font-bold text-neutral-300" : "text-neutral-500"}>
+                  {r.rightName}
+                </span>
+                <span className="text-neutral-600"> · {categoryName(r.category)}</span>
+              </div>
+              <span className="whitespace-nowrap text-[10px] text-neutral-600">{timeAgo(r.played_at)}</span>
+            </Link>
+          );
+        })}
       </div>
       {rows.length > 5 && (
         <button
