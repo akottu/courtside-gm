@@ -35,6 +35,8 @@ interface ActivityRow {
   rightScore: number;
   category: string;
   played_at: string;
+  /** Display label: "CPU", "Async", "Live" */
+  modeLabel?: string;
   // Group-specific
   groupSize?: number;
   groupLink?: string;
@@ -131,6 +133,7 @@ export default function ActivityFeed() {
             rightScore: guestWins,
             category: hostRow.category,
             played_at: hostRow.played_at,
+            modeLabel: hostRow.mode === "pvp_live" ? "Live" : "Async",
           });
         } else {
           // CPU game — player always on left
@@ -149,6 +152,7 @@ export default function ActivityFeed() {
             rightScore: cpuWins,
             category: g.category,
             played_at: g.played_at,
+            modeLabel: "CPU",
           });
         }
         if (merged.length >= 25) break;
@@ -232,7 +236,10 @@ export default function ActivityFeed() {
                 <span className={r.kind === "pvp" ? "font-bold text-neutral-300" : "text-neutral-500"}>
                   {r.rightName}
                 </span>
-                <span className="text-neutral-600"> · {categoryName(r.category)}</span>
+                <span className="text-neutral-600">
+                  {" "}· {categoryName(r.category)}
+                  {r.modeLabel && r.kind === "pvp" && <> · {r.modeLabel}</>}
+                </span>
               </div>
               <span className="whitespace-nowrap text-[10px] text-neutral-600">{timeAgo(r.played_at)}</span>
             </Link>
