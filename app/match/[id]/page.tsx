@@ -545,7 +545,7 @@ function FinishedMatch({
               >
                 {title} &mdash; Avg: {teamStrength(roster).toFixed(1)}
               </h2>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-1">
+              <div className="flex flex-col gap-1.5">
                 {roster.map((entry, i) =>
                   entry ? (
                     <PlayerCard
@@ -553,12 +553,9 @@ function FinishedMatch({
                       player={entry.player}
                       showRating
                       yourBid={entry.userBid}
-                      opponentBid={entry.cpuBid}
-                      autoAssigned={entry.auto}
-                    youPassed={entry.userPassed}
-                    opponentPassed={entry.cpuPassed}
                       slotIndex={i}
-                      size="md"
+                      chemistryBonus={0}
+                      size="row"
                     />
                   ) : null
                 )}
