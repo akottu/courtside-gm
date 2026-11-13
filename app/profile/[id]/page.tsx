@@ -137,12 +137,7 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
               <GmLabel name={profile.display_name} style={profile.avatar_url} />
             </h1>
             {profile.gm_title && (
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">{profile.gm_title}</p>
-                {profile.gm_title_reason && (
-                  <p className="text-[11px] italic text-neutral-600">{profile.gm_title_reason}</p>
-                )}
-              </div>
+              <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">{profile.gm_title}</p>
             )}
             <p className="text-sm text-neutral-500">
               {stats.gamesPlayed === 1 ? "1 game vs CPU" : `${stats.gamesPlayed} games vs CPU`}

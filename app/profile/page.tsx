@@ -39,7 +39,7 @@ export default function ProfilePage() {
   const [games, setGames] = useState<GameRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [gmTitle, setGmTitle] = useState<string | null>(null);
-  const [gmTitleReason, setGmTitleReason] = useState<string | null>(null);
+  // gm_title_reason is fetched but no longer displayed (AI reasoning often leaked)
 
   const load = useCallback(async (userId: string) => {
     if (!supabase) return;
@@ -50,7 +50,7 @@ export default function ProfilePage() {
     // Fetch gm_title and reason
     const { data: profile } = await supabase.from("profiles").select("gm_title, gm_title_reason").eq("id", userId).single();
     if (profile?.gm_title) setGmTitle(profile.gm_title);
-    if (profile?.gm_title_reason) setGmTitleReason(profile.gm_title_reason as string);
+    // gm_title_reason no longer displayed
   }, []);
 
   useEffect(() => {
@@ -135,12 +135,7 @@ export default function ProfilePage() {
                   <GmLabel name={displayName ?? "GM"} style={avatarUrl} />
                 </h1>
                 {gmTitle && (
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">{gmTitle}</p>
-                    {gmTitleReason && (
-                      <p className="text-[11px] italic text-neutral-600">{gmTitleReason}</p>
-                    )}
-                  </div>
+                  <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">{gmTitle}</p>
                 )}
                 <p className="text-sm text-neutral-500">
                   {stats.gamesPlayed === 1 ? "1 game vs CPU" : `${stats.gamesPlayed} games vs CPU`}
