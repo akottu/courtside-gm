@@ -18,38 +18,25 @@ export default function OpenGamesAlert() {
     (async () => {
       const uid = user?.id;
 
-      // Only show games from the last 24 hours — older ones are likely abandoned
-      const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-      const [{ data: matches }, { data: groups }] = await Promise.all([
-        supabase.from("matches").select("id, host_id").eq("status", "waiting").eq("visibility", "public").gte("created_at", since),
-        supabase.from("group_matches").select("id, host_id").eq("status", "waiting").eq("visibility", "public").gte("created_at", since),
-      ]);
+      // Only count 1v1 public matches from the last 2 hours — anything older
+      // is likely abandoned. This matches what the online page shows.
+      const since = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
+      const { data: matches } = await supabase
+        .from("matches")
+        .select("id, host_id")
+        .eq("status", "waiting")
+        .eq("visibility", "public")
+        .gte("created_at", since);
 
-      let joinableMatches = matches ?? [];
-      let joinableGroups = groups ?? [];
+      let joinable = (matches ?? []);
 
       if (uid) {
-        // Exclude 1v1 matches the user created
-        joinableMatches = joinableMatches.filter((m) => String(m.host_id) !== uid);
-
-        // For groups, exclude ones the user created OR joined
-        if (joinableGroups.length > 0) {
-          const { data: memberships } = await supabase
-            .from("group_members")
-            .select("match_id")
-            .eq("user_id", uid);
-
-          const myIds = new Set<string>();
-          (memberships ?? []).forEach((m) => myIds.add(String(m.match_id)));
-          joinableGroups.forEach((g) => {
-            if (String(g.host_id) === uid) myIds.add(String(g.id));
-          });
-          joinableGroups = joinableGroups.filter((g) => !myIds.has(String(g.id)));
-        }
+        // Exclude matches the user created or is already in
+        joinable = joinable.filter((m) => String(m.host_id) !== uid);
       }
 
       if (!cancelled) {
-        setCount(joinableMatches.length + joinableGroups.length);
+        setCount(joinable.length);
         setReady(true);
       }
     })();
