@@ -84,23 +84,34 @@ export default function WeeklyTournament() {
             </div>
           </div>
 
-          {/* Entry list */}
-          {entryCount > 0 && (
-            <div className="mt-2 flex flex-wrap gap-1">
-              {tournament.entries.map((e, i) => (
+          {/* Entry grid — 4 columns × 2 rows = 8 slots */}
+          <div className="mt-2 grid grid-cols-4 gap-1">
+            {Array.from({ length: 8 }).map((_, i) => {
+              const entry = tournament.entries[i];
+              if (entry) {
+                return (
+                  <span
+                    key={i}
+                    className={`truncate rounded-full px-2 py-1 text-center text-[10px] font-semibold ${
+                      entry.user_id === user?.id
+                        ? "bg-purple-500/20 text-purple-300"
+                        : "bg-neutral-800 text-neutral-400"
+                    }`}
+                  >
+                    {entry.display_name}
+                  </span>
+                );
+              }
+              return (
                 <span
                   key={i}
-                  className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                    e.user_id === user?.id
-                      ? "bg-purple-500/20 text-purple-300"
-                      : "bg-neutral-800 text-neutral-400"
-                  }`}
+                  className="truncate rounded-full border border-dashed border-neutral-700 px-2 py-1 text-center text-[10px] text-neutral-600"
                 >
-                  {e.display_name}
+                  Open
                 </span>
-              ))}
-            </div>
-          )}
+              );
+            })}
+          </div>
 
           {/* Prize line */}
           <p className="mt-2 text-[10px] text-neutral-600">
