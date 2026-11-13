@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
-import { ASYNC_LOBBY_MS } from "@/lib/pvp";
 import { supabase } from "@/lib/supabase";
 
 export default function OpenGamesAlert() {
@@ -19,8 +18,8 @@ export default function OpenGamesAlert() {
     (async () => {
       const uid = user?.id;
 
-      // Use same filters as the online page: public + within lobby time window
-      const since = new Date(Date.now() - ASYNC_LOBBY_MS).toISOString();
+      // Only show games from the last 24 hours — older ones are likely abandoned
+      const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
       const [{ data: matches }, { data: groups }] = await Promise.all([
         supabase.from("matches").select("id, host_id").eq("status", "waiting").eq("visibility", "public").gte("created_at", since),
         supabase.from("group_matches").select("id, host_id").eq("status", "waiting").eq("visibility", "public").gte("created_at", since),
@@ -71,7 +70,7 @@ export default function OpenGamesAlert() {
           <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
         </span>
         <span className="text-sm font-bold text-white">
-          {count} open game{count !== 1 ? "s" : ""} waiting
+          {count} player{count !== 1 ? "s" : ""} looking for a match
         </span>
       </div>
       <span className="text-xs font-semibold text-green-400">Join &rarr;</span>
