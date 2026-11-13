@@ -13,7 +13,6 @@ import { useAuth } from "@/lib/AuthContext";
 import { currentChallenge, previousChallenge, timeLeft } from "@/lib/challenge";
 import { fetchChallengeStandings, type ChallengeStandingRow } from "@/lib/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
-import { generateSyntheticChallengeEntries } from "@/lib/syntheticPlayers";
 
 // Standings are live: everyone can see where they stand and keep trying.
 const REFRESH_MS = 20_000;
@@ -52,15 +51,7 @@ export default function WeeklyChallenge() {
       void fetchChallengeStandings(client, shownWeek.week).then((result) => {
         if (!active) return;
         if (result.ok) {
-          // Fill empty slots with synthetics — real entries always come first
-          const TARGET = 5;
-          let final = result.rows;
-          if (final.length < TARGET) {
-            const synthetics = generateSyntheticChallengeEntries(shownWeek.week, TARGET - final.length) as unknown as ChallengeStandingRow[];
-            // Real entries first (already sorted from DB), then synthetics fill the rest
-            final = [...final, ...synthetics].slice(0, TARGET);
-          }
-          setRows(final);
+          setRows(result.rows);
           setFailed(false);
         } else setFailed(true);
       });

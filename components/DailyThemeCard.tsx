@@ -8,7 +8,6 @@ import { useAuth } from "@/lib/AuthContext";
 import { dailyTheme } from "@/lib/dailyThemes";
 import { supabase } from "@/lib/supabase";
 import { COINS } from "@/lib/coins";
-import { generateSyntheticEntries } from "@/lib/syntheticPlayers";
 
 function ordinal(n: number): string {
   const s = ["th", "st", "nd", "rd"];
@@ -25,7 +24,6 @@ interface LeaderboardEntry {
   seriesResult: string;
   userWon: boolean;
   gameId: string;
-  synthetic?: boolean;
 }
 
 const REWARDS = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD] as const;
@@ -90,14 +88,7 @@ export default function DailyThemeCard() {
         if (top.length >= 3) break;
       }
 
-      // Fill empty slots with synthetics — real entries always come first
-      const TARGET = 3;
-      if (top.length < TARGET) {
-        const synthetics = generateSyntheticEntries(dateLabel, TARGET - top.length) as LeaderboardEntry[];
-        setEntries([...top, ...synthetics].slice(0, TARGET));
-      } else {
-        setEntries(top);
-      }
+      setEntries(top);
     })();
 
     return () => { cancelled = true; };
@@ -169,45 +160,33 @@ export default function DailyThemeCard() {
                   <li
                     key={e.gameId}
                     onClick={(ev) => {
-                      if (e.synthetic) return;
                       if ((ev.target as HTMLElement).closest("a")) return;
                       router.push(`/game/${e.gameId}`);
                     }}
-                    className={`flex items-center gap-3 rounded-xl border px-3 py-2 transition ${
-                      isMe ? "border-amber-500/50 bg-amber-500/5 cursor-pointer hover:border-amber-500/40" : "border-neutral-800 bg-neutral-900/40"
-                    } ${!e.synthetic && !isMe ? "cursor-pointer hover:border-amber-500/40" : ""}`}
+                    className={`flex items-center gap-3 rounded-xl border px-3 py-2 transition cursor-pointer ${
+                      isMe ? "border-amber-500/50 bg-amber-500/5 hover:border-amber-500/40" : "border-neutral-800 bg-neutral-900/40 hover:border-amber-500/40"
+                    }`}
                   >
                     <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">
                       {i + 1}
                     </span>
                     <Avatar name={e.displayName} url={e.avatarUrl} size={26} />
-                    {e.synthetic ? (
-                      <div className="flex min-w-0 flex-1 flex-col text-left">
-                        <span className="text-sm font-semibold text-white">{e.displayName}</span>
-                        {e.gmTitle && (
-                          <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">
-                            {e.gmTitle}
-                          </span>
-                        )}
-                      </div>
-                    ) : (
-                      <Link
-                        href={`/profile/${e.userId}`}
-                        className="flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
-                      >
-                        <span className="flex items-center gap-1.5">
-                          <span className="text-sm font-semibold text-white hover:text-amber-300">
-                            {e.displayName}
-                          </span>
-                          {isMe && <span className="text-[10px] font-bold uppercase text-amber-400">you</span>}
+                    <Link
+                      href={`/profile/${e.userId}`}
+                      className="flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
+                    >
+                      <span className="flex items-center gap-1.5">
+                        <span className="text-sm font-semibold text-white hover:text-amber-300">
+                          {e.displayName}
                         </span>
-                        {e.gmTitle && (
-                          <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">
-                            {e.gmTitle}
-                          </span>
-                        )}
-                      </Link>
-                    )}
+                        {isMe && <span className="text-[10px] font-bold uppercase text-amber-400">you</span>}
+                      </span>
+                      {e.gmTitle && (
+                        <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">
+                          {e.gmTitle}
+                        </span>
+                      )}
+                    </Link>
                     <span
                       className={`w-14 shrink-0 text-right font-mono text-xs font-bold ${
                         e.userWon ? "text-emerald-400" : "text-red-400"
