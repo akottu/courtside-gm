@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 import { COINS } from "@/lib/coins";
 
@@ -90,16 +91,17 @@ export default function WeeklyTournament() {
               const entry = tournament.entries[i];
               if (entry) {
                 return (
-                  <span
+                  <Link
                     key={i}
-                    className={`truncate rounded-full px-2 py-1 text-center text-[10px] font-semibold ${
+                    href={`/profile/${entry.user_id}`}
+                    className={`truncate rounded-full px-2 py-1 text-center text-[10px] font-semibold transition hover:brightness-125 ${
                       entry.user_id === user?.id
                         ? "bg-purple-500/20 text-purple-300"
-                        : "bg-neutral-800 text-neutral-400"
+                        : "bg-neutral-800 text-neutral-400 hover:text-neutral-200"
                     }`}
                   >
                     {entry.display_name}
-                  </span>
+                  </Link>
                 );
               }
               return (
