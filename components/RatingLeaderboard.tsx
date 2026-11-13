@@ -17,7 +17,7 @@ interface RatingRow {
 
 const FORMATS = [
   { key: "sealed", label: "Sealed" },
-  { key: "rounds", label: "Round by Round" },
+  { key: "rounds", label: "Rounds" },
   { key: "live", label: "Live" },
   { key: "group", label: "Group" },
 ] as const;
@@ -41,14 +41,14 @@ export default function RatingLeaderboard() {
         .select("user_id, rating, wins, losses")
         .eq("format", tab)
         .order("rating", { ascending: false })
-        .limit(20);
+        .limit(50);
 
       if (cancelled || !data) return;
 
-      // Filter to players with at least 3 games, then take top 5
+      // Filter to players with at least 3 games, then take top 10
       const qualified = (data as { user_id: string; rating: number; wins: number; losses: number }[])
         .filter((r) => r.wins + r.losses >= 3)
-        .slice(0, 5);
+        .slice(0, 10);
 
       if (qualified.length === 0) {
         setRows([]);
