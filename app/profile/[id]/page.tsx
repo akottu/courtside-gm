@@ -139,7 +139,7 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
             {profile.gm_title && (
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">{profile.gm_title}</p>
-                {profile.gm_title_reason && (
+                {profile.gm_title_reason && (profile.gm_title_reason as string).length < 80 && !/keeping to|distinctive|1-3 words|actually,/i.test(profile.gm_title_reason as string) && (
                   <p className="text-[10px] italic text-neutral-600">{profile.gm_title_reason}</p>
                 )}
               </div>

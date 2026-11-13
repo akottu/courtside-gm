@@ -23,8 +23,27 @@ export function parseGmTitle(raw: string): { parsedTitle: string | null; parsedR
     return { parsedTitle: null, parsedReason: null };
   }
 
-  const rawReason = lines.length > 1 ? lines.slice(1).join(" ").trim() : null;
-  const parsedReason = rawReason?.replace(/^(still fits:|because)\s*/i, "").trim() || null;
+  // Parse the reason line — must be a short, clean sentence (not AI reasoning).
+  let parsedReason: string | null = null;
+  if (lines.length > 1) {
+    let reason = lines[1].trim(); // Only use the second line, not all remaining lines
+    reason = reason.replace(/^(still fits:|because)\s*/i, "").trim();
+
+    // Reject if it looks like AI reasoning / meta-commentary
+    const looksLikeReasoning =
+      reason.length > 100 ||                          // Way too long
+      reason.split(/\s+/).length > 20 ||              // More than 20 words
+      /keeping to|distinctive style|1-3 words|format:|actually,/i.test(reason) || // Meta-commentary
+      /\bi chose\b|\bi picked\b|\blet me\b|\bhere'?s\b/i.test(reason) ||         // AI self-reference
+      reason.includes(candidate);                       // Repeats the title — probably reasoning
+
+    if (!looksLikeReasoning && reason.length > 5) {
+      // Capitalize first letter
+      parsedReason = reason.charAt(0).toUpperCase() + reason.slice(1);
+      // Ensure it ends with a period
+      if (!/[.!]$/.test(parsedReason)) parsedReason += ".";
+    }
+  }
 
   return { parsedTitle: candidate, parsedReason };
 }

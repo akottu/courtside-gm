@@ -137,7 +137,7 @@ export default function ProfilePage() {
                 {gmTitle && (
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">{gmTitle}</p>
-                    {gmTitleReason && (
+                    {gmTitleReason && gmTitleReason.length < 80 && !/keeping to|distinctive|1-3 words|actually,/i.test(gmTitleReason) && (
                       <p className="text-[10px] italic text-neutral-600">{gmTitleReason}</p>
                     )}
                   </div>
