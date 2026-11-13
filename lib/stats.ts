@@ -1,5 +1,6 @@
 import { CATEGORIES } from "./categories";
 import { THEMES } from "./dailyThemes";
+import { poolDisplayInfo } from "./poolUnlocks";
 import type { GameRecord } from "./gameRecords";
 import type { CategoryId } from "./types";
 
@@ -45,6 +46,9 @@ export function categoryName(id: CategoryId | string): string {
   // Check daily themes for friendly names
   const theme = THEMES.find((t) => t.id === id);
   if (theme) return theme.name;
+  // Check pool display names (handles ROTYs, DPOYs, etc.)
+  const poolInfo = poolDisplayInfo(id);
+  if (poolInfo.name !== id) return poolInfo.name;
   // Fallback: convert kebab-case to Title Case
   return id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
