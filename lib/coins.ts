@@ -13,7 +13,7 @@ export const COINS = {
 
   // Game results
   CPU_WIN: 100,
-  CPU_LOSS: 25,
+  CPU_LOSS: 0,
   PVP_WIN: 500,
   PVP_LOSS: 100,
 
