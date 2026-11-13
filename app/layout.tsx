@@ -20,7 +20,7 @@ const geistMono = localFont({
 });
 
 const DESCRIPTION =
-  "A blind-bid NBA draft. $25, five roster slots, and the legends on the board. Play the CPU, take on friends 1v1 or in groups of up to 8, or chase the weekly challenge.";
+  "Free NBA draft game — you get a $25 budget to blind-bid on legends, build a 5-man roster, and sim a 7-game series. Play solo, with friends, or chase the weekly challenge.";
 
 // What link previews show (iMessage, Slack, Discord, X): this title and
 // description, plus the card from app/opengraph-image.tsx (match and group

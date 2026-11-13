@@ -190,8 +190,8 @@ function Card(d: CardData) {
           <div style={{ display: "flex", flex: 1, alignItems: "center" }}>
             <div style={{ display: "flex", flexDirection: "column", width: 520, marginTop: -40 }}>
               <Label>Courtside GM</Label>
-              <Big size={74}>$25. Five legends. Outbid your friends.</Big>
-              <Sub>A blind-bid NBA draft</Sub>
+              <Big size={74}>Draft 5 legends. Outbid your friends.</Big>
+              <Sub>Free NBA draft game · Play now</Sub>
             </div>
             <div style={{ display: "flex", position: "relative", width: 580, height: 460, marginLeft: -10 }}>
               {order.map((i) => {
