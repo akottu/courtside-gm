@@ -35,6 +35,8 @@ interface GameSaveIndicatorProps {
   recapSettled: boolean;
   /** Set for a weekly challenge run, which also shows the player's standing. */
   challengeWeek?: string | null;
+  /** CPU difficulty for coin multiplier. */
+  difficulty?: "easy" | "medium" | "hard";
   /** Set when this game is a tournament entry. */
   tournamentEntry?: boolean;
   /** Called with the saved game ID once the game is persisted. */
@@ -121,6 +123,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         seriesResult: payload.series.winner === "user"
           ? `${payload.series.userWins}-${payload.series.cpuWins}`
           : `${payload.series.cpuWins}-${payload.series.userWins}`,
+        difficulty: payload.difficulty,
       });
       setCoinsEarned(coinResult);
       void Promise.resolve(supabase.rpc("award_coins", { amount: coinResult.total })).catch(() => {});

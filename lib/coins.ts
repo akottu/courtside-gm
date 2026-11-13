@@ -68,29 +68,42 @@ export const POOL_COST: Record<string, number> = {
 
 // ── Helpers ─────────────────────────────────────────────────────────
 
+/** Difficulty coin multipliers. */
+export const DIFFICULTY_MULTIPLIER: Record<string, number> = {
+  easy: 0.5,
+  medium: 1,
+  hard: 2,
+};
+
 /** Calculate coins earned from a single game result. */
 export function gameCoins(opts: {
   won: boolean;
   isPvp: boolean;
   seriesResult: string; // e.g. "4-0", "4-3"
+  difficulty?: "easy" | "medium" | "hard";
 }): { total: number; breakdown: { label: string; amount: number }[] } {
   const breakdown: { label: string; amount: number }[] = [];
+  const multiplier = opts.isPvp ? 1 : (DIFFICULTY_MULTIPLIER[opts.difficulty ?? "medium"] ?? 1);
 
-  // Base reward
-  const base = opts.isPvp
+  // Base reward (multiplied by difficulty)
+  const rawBase = opts.isPvp
     ? (opts.won ? COINS.PVP_WIN : COINS.PVP_LOSS)
     : (opts.won ? COINS.CPU_WIN : COINS.CPU_LOSS);
+  const base = Math.round(rawBase * multiplier);
+  const diffLabel = !opts.isPvp && opts.difficulty && opts.difficulty !== "medium"
+    ? ` (${opts.difficulty === "hard" ? "2x" : "0.5x"})`
+    : "";
   breakdown.push({
-    label: opts.isPvp ? (opts.won ? "PvP Win" : "PvP Loss") : (opts.won ? "Win" : "Loss"),
+    label: opts.isPvp ? (opts.won ? "PvP Win" : "PvP Loss") : (opts.won ? `Win${diffLabel}` : `Loss${diffLabel}`),
     amount: base,
   });
 
-  // Sweep bonus
+  // Sweep bonus (not multiplied — flat reward)
   if (opts.won && opts.seriesResult === "4-0") {
     breakdown.push({ label: "Sweep", amount: COINS.SWEEP_BONUS });
   }
 
-  // Game 7 win bonus
+  // Game 7 win bonus (not multiplied — flat reward)
   if (opts.won && opts.seriesResult === "4-3") {
     breakdown.push({ label: "Game 7 Hero", amount: COINS.GAME7_WIN_BONUS });
   }

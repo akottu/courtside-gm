@@ -314,6 +314,7 @@ export default function ResultsPage() {
         recapSettled={recap.settled}
         challengeWeek={challengeWeek}
         tournamentEntry={isTournament}
+        difficulty={draft.difficulty}
         onSaved={setSavedGameId}
       />
 

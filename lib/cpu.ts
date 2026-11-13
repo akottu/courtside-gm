@@ -243,62 +243,88 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
       return { passed: true, amount: 0 };
     }
   } else if (difficulty === "hard") {
-    // Hard: plays optimally. The core philosophy:
-    //   1. Pass aggressively on BAD players to poison the opponent's roster
-    //   2. Bid efficiently on GOOD players — never overpay when the pool is deep
-    //   3. Hoard budget to dominate late rounds
-    //   4. No emotional variance, no random mistakes
+    // Hard: ruthlessly optimal. Designed to feel unfair.
+    //   1. Aggressive passing to poison opponent's roster with bad players
+    //   2. Efficient bidding — reads the pool and opponent's budget
+    //   3. Budget hoarding to dominate late rounds
+    //   4. Higher minimum bids on stars — never lets value slip
+    //   5. Counter-bidding: bids just enough to beat likely human amounts
 
     const avg = poolAvgRating ?? 82;
 
-    // STRATEGIC PASSING: pass on players below pool average to saddle opponent
-    // with bad roster spots. More aggressive passing than medium.
-    if (player.rating < avg - 5 && slotsRemaining > 1) {
-      // Well below average — almost always pass to dump them on opponent
+    // STRATEGIC PASSING: pass on below-average players aggressively.
+    // The goal is to force the opponent to either take bad players or
+    // spend money winning them — both outcomes favor the hard CPU.
+    if (player.rating < avg - 3 && slotsRemaining > 1) {
+      // Below average — always pass to dump on opponent
       return { passed: true, amount: 0 };
     }
-    if (player.rating < avg - 2 && slotsRemaining > 2 && r() < 0.7) {
-      // Below average with plenty of picks left — usually pass
+    if (player.rating < avg && slotsRemaining > 2 && r() < 0.8) {
+      // Average or below with picks left — usually pass
       return { passed: true, amount: 0 };
     }
-    if (player.rating < avg && slotsRemaining > 3 && r() < 0.4) {
-      // Slightly below average early on — sometimes pass
+    if (player.rating < avg + 2 && slotsRemaining > 3 && r() < 0.5) {
+      // Slightly above average early — pass to wait for better
       return { passed: true, amount: 0 };
     }
 
-    // EFFICIENT BIDDING: bid relative to pool quality, not absolute rating.
-    // In a pool full of 90s, don't overpay — everyone's getting good players.
-    // In a pool with one star, bid more.
+    // COUNTER-BIDDING: estimate what a human would bid and go just above.
+    // Humans typically bid 20-40% of their budget on stars, $0-2 on role players.
+    const humanLikelyBid = player.rating >= 93 ? Math.ceil(perSlot * 1.5)
+      : player.rating >= 88 ? Math.ceil(perSlot * 0.9)
+      : Math.ceil(perSlot * 0.5);
+    bid = Math.max(bid, humanLikelyBid + 1);
+
+    // EFFICIENT BIDDING: relative to pool quality
     const aboveAvg = player.rating - avg;
     if (aboveAvg > 8) {
-      // Standout player — bid confidently but not recklessly
-      bid *= 1.2;
+      // Elite outlier — bid aggressively, these players win games
+      bid *= 1.35;
     } else if (aboveAvg > 4) {
-      // Good player — bid fairly
-      bid *= 1.05;
+      // Strong player — bid confidently
+      bid *= 1.15;
     } else if (aboveAvg > 0) {
-      // Average-ish — bid conservatively, save budget
-      bid *= 0.85;
+      // Average — conserve budget
+      bid *= 0.8;
     } else {
-      // Below average but still bidding (last slots) — minimum effort
-      bid *= 0.6;
+      // Below average but still bidding — minimum effort
+      bid *= 0.5;
     }
 
-    // BUDGET HOARDING: hard CPU values having money later.
-    // Never spend more than what's proportional unless it's a standout.
-    if (aboveAvg <= 4) {
-      bid = Math.min(bid, perSlot * 1.5);
+    // BUDGET HOARDING: hard CPU values having money for the last 2 picks.
+    if (aboveAvg <= 4 && slotsRemaining > 2) {
+      bid = Math.min(bid, perSlot * 1.3);
     }
 
-    // Still enforce minimum floors so it doesn't let true stars go free
-    const hardMinBid = player.rating >= 93 ? 4
-      : player.rating >= 90 ? 3
-      : player.rating >= 87 ? 2
-      : player.rating >= 83 ? 1
+    // POSITION PRIORITY: hard CPU bids more for players that fill
+    // its remaining positions with zero penalty.
+    if (cpuRoster) {
+      const openSlotIndexes: number[] = [];
+      for (let i = 0; i < cpuRoster.length; i++) {
+        if (!cpuRoster[i]) openSlotIndexes.push(i);
+      }
+      let bestPenalty = Infinity;
+      for (const idx of openSlotIndexes) {
+        const pen = penaltyForSlot(player.positions, idx);
+        if (pen < bestPenalty) bestPenalty = pen;
+      }
+      if (bestPenalty === 0) {
+        bid *= 1.15; // Perfect fit bonus
+      } else if (bestPenalty >= 5) {
+        bid *= 0.5; // Terrible fit — heavy discount
+      }
+    }
+
+    // HIGHER MINIMUM FLOORS — hard CPU never lets stars go cheap
+    const hardMinBid = player.rating >= 95 ? 6
+      : player.rating >= 93 ? 5
+      : player.rating >= 90 ? 4
+      : player.rating >= 87 ? 3
+      : player.rating >= 83 ? 2
       : 0;
     bid = Math.max(bid, Math.min(hardMinBid, budget));
 
-    // Never passes on last slot — take whoever's there
+    // Never passes on last slot
     if (slotsRemaining === 1) {
       bid = Math.max(bid, 0);
     }

@@ -279,11 +279,11 @@ export default function CpuPage() {
             ))}
           </div>
           <div className="flex w-full items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
-            {([["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]] as [CpuDifficulty, string][]).map(([val, label]) => (
+            {([["easy", "Easy", "0.5×"], ["medium", "Medium", "1×"], ["hard", "Hard", "2×"]] as [CpuDifficulty, string, string][]).map(([val, label, mult]) => (
               <button
                 key={val}
                 onClick={() => { setCpuDiff(val); saveDifficulty(val); }}
-                className={`flex-1 rounded-lg py-2 text-center text-xs font-semibold transition ${
+                className={`flex-1 rounded-lg py-1.5 text-center font-semibold transition ${
                   cpuDiff === val
                     ? val === "easy" ? "bg-emerald-500 text-black"
                       : val === "hard" ? "bg-red-500 text-white"
@@ -291,7 +291,12 @@ export default function CpuPage() {
                     : "text-neutral-400 hover:text-white"
                 }`}
               >
-                {label}
+                <span className="text-xs">{label}</span>
+                <span className={`ml-1 text-[10px] ${
+                  cpuDiff === val
+                    ? val === "hard" ? "text-white/70" : "text-black/50"
+                    : "text-neutral-600"
+                }`}>{mult}</span>
               </button>
             ))}
           </div>
