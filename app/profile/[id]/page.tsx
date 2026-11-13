@@ -88,7 +88,10 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
 
   const cpuGames = useMemo(() => (games ?? []).filter((g) => !g.mode || g.mode === "cpu"), [games]);
   const pvpGames = useMemo(() => (games ?? []).filter((g) => g.mode === "pvp_async" || g.mode === "pvp_live"), [games]);
-  const stats = useMemo(() => computeProfileStats(cpuGames), [cpuGames]);
+  const cpuStats = useMemo(() => computeProfileStats(cpuGames), [cpuGames]);
+  const pvpStats = useMemo(() => computeProfileStats(pvpGames), [pvpGames]);
+  const [statsTab, setStatsTab] = useState<"cpu" | "pvp">("cpu");
+  const stats = statsTab === "cpu" ? cpuStats : pvpStats;
   const [pvpRatings, setPvpRatings] = useState<{ format: string; rating: number; wins: number; losses: number }[]>([]);
   const [showAllGames, setShowAllGames] = useState(false);
 
@@ -145,7 +148,7 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
               </div>
             )}
             <p className="text-sm text-neutral-500">
-              {stats.gamesPlayed === 1 ? "1 game vs CPU" : `${stats.gamesPlayed} games vs CPU`}
+              {cpuGames.length === 1 ? "1 game vs CPU" : `${cpuGames.length} games vs CPU`}
               {pvpGames.length > 0 && ` · ${pvpGames.length} head-to-head`}
             </p>
           </div>
@@ -165,7 +168,27 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
           </div>
         ) : (
           <>
-            <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {/* Stats tab toggle */}
+            <div className="flex gap-1 rounded-lg bg-neutral-900 p-0.5 self-start">
+              <button
+                onClick={() => setStatsTab("cpu")}
+                className={`rounded-md px-4 py-1.5 text-xs font-semibold transition ${
+                  statsTab === "cpu" ? "bg-amber-500 text-black" : "text-neutral-500 hover:text-white"
+                }`}
+              >
+                vs CPU
+              </button>
+              <button
+                onClick={() => setStatsTab("pvp")}
+                className={`rounded-md px-4 py-1.5 text-xs font-semibold transition ${
+                  statsTab === "pvp" ? "bg-amber-500 text-black" : "text-neutral-500 hover:text-white"
+                }`}
+              >
+                vs GMs
+              </button>
+            </div>
+
+            <section className="-mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <StatTile label="Record" value={`${stats.wins}-${stats.losses}`} sub={`${stats.winPct}% wins`} />
               <StatTile
                 label="Current Streak"

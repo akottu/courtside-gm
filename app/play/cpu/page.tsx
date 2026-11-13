@@ -14,8 +14,6 @@ import { usePoolUnlockSync } from "@/lib/usePoolUnlockSync";
 import { dailyTheme } from "@/lib/dailyThemes";
 import type { CpuDifficulty } from "@/lib/cpu";
 
-type PoolFilter = "scrubs" | "all" | "stars";
-
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";
 
 function getSavedDifficulty(): CpuDifficulty {
@@ -112,7 +110,6 @@ function PoolCard({
   coins,
   purchasedPools,
   unlockedPools,
-  starsParam,
   diffParam,
   fullWidth,
   onPurchase,
@@ -122,7 +119,6 @@ function PoolCard({
   coins: number;
   purchasedPools: string[];
   unlockedPools: string[];
-  starsParam: string;
   diffParam: string;
   fullWidth?: boolean;
   onPurchase?: (poolId: string, cost: number) => void;
@@ -171,7 +167,7 @@ function PoolCard({
   // Purchased — playable
   return (
     <Link
-      href={`/draft?category=${poolId}${starsParam}${diffParam}`}
+      href={`/draft?category=${poolId}${diffParam}`}
       className={`group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900 ${fw}`}
     >
       <span className={`text-sm font-bold text-white group-hover:text-amber-400 ${fullWidth ? "text-base" : ""}`}>{info.name}</span>
@@ -184,7 +180,6 @@ function PoolCard({
 
 export default function CpuPage() {
   usePoolUnlockSync(); // Retroactively unlock pools from past wins
-  const [poolFilter, setPoolFilter] = useState<PoolFilter>("all");
   const [cpuDiff, setCpuDiff] = useState<CpuDifficulty>("medium");
   const [showAll, setShowAll] = useState(false);
   const [search, setSearch] = useState("");
@@ -193,7 +188,6 @@ export default function CpuPage() {
   const { user } = useAuth();
   const { wins } = useWins();
   const { coins, purchasedPools, unlockedPools, refresh: refreshCoins } = useCoins();
-  const starsParam = poolFilter === "stars" ? "&stars=1" : poolFilter === "scrubs" ? "&scrubs=1" : "";
   const diffParam = cpuDiff !== "medium" ? `&diff=${cpuDiff}` : "";
 
   // Load saved difficulty on mount
@@ -261,23 +255,8 @@ export default function CpuPage() {
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10">
         <PageHeading title="vs CPU" subtitle="Pick a player pool and start bidding." />
 
-        {/* Pool filter + CPU difficulty */}
+        {/* CPU difficulty */}
         <div className="flex w-full max-w-xs flex-col items-center gap-2">
-          <div className="flex w-full items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
-            {([["scrubs", "Scrubs Only"], ["all", "All Players"], ["stars", "Stars Only"]] as [PoolFilter, string][]).map(([val, label]) => (
-              <button
-                key={val}
-                onClick={() => setPoolFilter(val)}
-                className={`flex-1 rounded-lg py-2 text-center text-xs font-semibold transition ${
-                  poolFilter === val
-                    ? "bg-amber-500 text-black"
-                    : "text-neutral-400 hover:text-white"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
           <div className="flex w-full items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
             {([["easy", "Easy", "0.5×"], ["medium", "Medium", "1×"], ["hard", "Hard", "2×"]] as [CpuDifficulty, string, string][]).map(([val, label, mult]) => (
               <button
@@ -307,7 +286,7 @@ export default function CpuPage() {
           <div className="grid w-full grid-cols-2 gap-2">
             {/* Modern Day — full width */}
             <Link
-              href={`/draft?category=modern-day${starsParam}${diffParam}`}
+              href={`/draft?category=modern-day${diffParam}`}
               className="group col-span-2 flex flex-col items-center rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-4 text-center transition hover:border-amber-500 hover:bg-amber-500/10"
             >
               <span className="text-lg font-bold text-amber-400 group-hover:text-amber-300">Modern Day</span>
@@ -328,14 +307,14 @@ export default function CpuPage() {
             {/* Last played pool */}
             {lastPlayed ? (
               <Link
-                href={`/draft?category=${lastPlayed}${starsParam}${diffParam}`}
+                href={`/draft?category=${lastPlayed}${diffParam}`}
                 className="group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
               >
                 <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent</span>
                 <span className="mt-0.5 text-sm font-bold text-white group-hover:text-amber-400">{poolDisplayInfo(lastPlayed).name}</span>
               </Link>
             ) : !daily ? null : (
-              <PoolCard poolId="all-stars" wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} diffParam={diffParam} onPurchase={handlePurchase} />
+              <PoolCard poolId="all-stars" wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} diffParam={diffParam} onPurchase={handlePurchase} />
             )}
           </div>
         )}
@@ -379,7 +358,7 @@ export default function CpuPage() {
                 </h2>
                 <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
                   {cat.pools.map((poolId) => (
-                    <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} starsParam={starsParam} diffParam={diffParam} onPurchase={handlePurchase} />
+                    <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} diffParam={diffParam} onPurchase={handlePurchase} />
                   ))}
                 </div>
               </div>
