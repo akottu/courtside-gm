@@ -1,6 +1,7 @@
 import ActivityFeed from "@/components/ActivityFeed";
 import DailyThemeCard from "@/components/DailyThemeCard";
 import WeeklyTournament from "@/components/DailyTournament";
+import RatingLeaderboard from "@/components/RatingLeaderboard";
 import MuteButton from "@/components/MuteButton";
 import OnboardingOverlay from "@/components/OnboardingOverlay";
 import OpenGamesAlert from "@/components/OpenGamesAlert";
@@ -39,6 +40,7 @@ export default function LandingPage() {
         <StreakAndMissions />
 
         <ActivityFeed />
+        <RatingLeaderboard />
 
         <p className="text-xs text-neutral-600">
           $25 budget &middot; 5 roster slots &middot; blind bids &middot; 7-game series
