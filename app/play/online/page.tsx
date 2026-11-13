@@ -4,7 +4,7 @@ import CreateMatch from "@/components/play/CreateMatch";
 import GmName from "@/components/play/GmName";
 import OpenGames from "@/components/play/OpenGames";
 import PageHeading from "@/components/play/PageHeading";
-// import Rankings from "@/components/play/Rankings";
+import RatingLeaderboard from "@/components/RatingLeaderboard";
 import YourGames from "@/components/play/YourGames";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -18,7 +18,7 @@ export default function OnlinePage() {
         <YourGames scope="online" hideWhenEmpty />
         <CreateMatch audience="online" />
         <OpenGames />
-        {/* <Rankings showAvatars={false} /> — hidden until more online play */}
+        <RatingLeaderboard />
       </main>
     </>
   );
