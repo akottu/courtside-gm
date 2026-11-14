@@ -1,16 +1,18 @@
+import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { COINS } from "@/lib/coins";
+import { createGroupDraft, playBracket, resolveGroupDraft, groupRatingChanges, type GroupLine } from "@/lib/groupDraft";
 import { getPool } from "@/lib/pools";
+import { withSeed } from "@/lib/pvpEngine";
 import { THEMES } from "@/lib/dailyThemes";
 import { CATEGORIES } from "@/lib/categories";
-import type { Player } from "@/lib/types";
+import type { CategoryId, Player } from "@/lib/types";
 
 export const runtime = "nodejs";
 
 const MAX_ENTRIES = 8;
 const BUDGET = 25;
-const ROSTER_SIZE = 5;
 const TOURNAMENT_POOL_SIZE = 40;
 
 const CPU_NAMES = [
@@ -30,27 +32,11 @@ interface TournamentEntry {
   display_name: string;
   avatar_url: string | null;
   bids: SealedBid[];         // Raw bids — not resolved until all 8 are in
-  roster?: RosterPlayer[];   // Only populated after resolution
   team_rating?: number;      // Only populated after resolution
   joined_at: string;
   is_cpu?: boolean;
 }
 
-interface RosterPlayer {
-  id: number;
-  name: string;
-  rating: number;
-  position: string;
-}
-
-interface BracketMatch {
-  round: number;
-  match: number;
-  p1: string;
-  p2: string;
-  winner: string;
-  score: string;
-}
 
 function currentWeek(): string {
   const now = new Date();
@@ -142,91 +128,7 @@ function cpuEntry(players: Player[], idx: number): TournamentEntry {
   };
 }
 
-/**
- * Resolve the entire draft: all 8 entrants' bids compete player by player.
- * Players are resolved in pool order. Highest bid wins, ties = coin flip.
- * Each entrant has a $25 budget — if a win would exceed their remaining
- * budget, that bid is skipped.
- */
-function resolveDraft(players: Player[], entries: TournamentEntry[]): TournamentEntry[] {
-  // Track each entrant's remaining budget and won players
-  const state = entries.map((e) => ({
-    entry: e,
-    budgetLeft: BUDGET,
-    won: [] as { player: Player; cost: number }[],
-    bidMap: new Map(e.bids.map((b) => [b.playerId, b.amount])),
-  }));
-
-  // Go through each player in pool order
-  for (const player of players) {
-    // Collect all bids for this player
-    const bidsForPlayer = state.map((s) => ({
-      state: s,
-      amount: s.bidMap.get(player.id) ?? 0,
-    })).filter((b) => b.amount > 0 && b.state.budgetLeft >= b.amount);
-
-    if (bidsForPlayer.length === 0) continue;
-
-    // Sort by bid amount desc, then random for ties
-    bidsForPlayer.sort((a, b) => {
-      if (b.amount !== a.amount) return b.amount - a.amount;
-      return Math.random() - 0.5; // coin flip on ties
-    });
-
-    // Winner is the highest bidder who can afford it
-    const winner = bidsForPlayer[0];
-    winner.state.budgetLeft -= winner.amount;
-    winner.state.won.push({ player, cost: winner.amount });
-  }
-
-  // Build rosters from won players (best 5 by rating, respecting positions)
-  return entries.map((e, i) => {
-    const s = state[i];
-    const positions = ["PG", "SG", "SF", "PF", "C"];
-    const roster: RosterPlayer[] = [];
-    const filled = new Set<string>();
-
-    // Sort won players by rating
-    const sorted = [...s.won].sort((a, b) => b.player.rating - a.player.rating);
-
-    // First pass: natural positions
-    for (const { player: p } of sorted) {
-      if (roster.length >= ROSTER_SIZE) break;
-      const pos = p.positions.find((pos) => !filled.has(pos));
-      if (pos) {
-        roster.push({ id: p.id, name: p.name, rating: p.rating, position: pos });
-        filled.add(pos);
-      }
-    }
-    // Second pass: fill remaining
-    for (const { player: p } of sorted) {
-      if (roster.length >= ROSTER_SIZE) break;
-      if (roster.some((r) => r.id === p.id)) continue;
-      const openPos = positions.find((pos) => !filled.has(pos));
-      if (openPos) {
-        roster.push({ id: p.id, name: p.name, rating: p.rating, position: openPos });
-        filled.add(openPos);
-      }
-    }
-
-    const teamRating = roster.length > 0
-      ? Math.round((roster.reduce((sum, r) => sum + r.rating, 0) / roster.length) * 10) / 10
-      : 0;
-
-    return { ...e, roster, team_rating: teamRating };
-  });
-}
-
-function sim(r1: number, r2: number) {
-  let w1 = 0, w2 = 0;
-  for (let g = 0; g < 7 && w1 < 4 && w2 < 4; g++) {
-    const s1 = 70 + r1 * 0.7 + (Math.random() * 22 - 11);
-    const s2 = 70 + r2 * 0.7 + (Math.random() * 22 - 11);
-    if (s1 > s2) w1++; else w2++;
-  }
-  if (w1 === w2) { if (Math.random() < 0.5) w1++; else w2++; }
-  return { w1, w2, score: w1 > w2 ? `${w1}-${w2}` : `${w2}-${w1}` };
-}
+const ELO_START = 1200;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function resolveTournament(db: any, tournamentId: string, poolId: string, week: string, rawEntries: TournamentEntry[]) {
@@ -238,66 +140,147 @@ async function resolveTournament(db: any, tournamentId: string, poolId: string, 
     entries.push(cpuEntry(pool, cpuIdx++));
   }
 
-  // Resolve the draft — all 8 entrants' bids compete against each other
-  const resolved = resolveDraft(pool, entries);
+  // ── Create a real group match so results use the standard /group/[id] page ──
 
-  // Seed bracket by team rating
-  const seeded = [...resolved].sort((a, b) => (b.team_rating ?? 0) - (a.team_rating ?? 0));
+  // 1. Create group_matches row
+  const hostEntry = entries.find((e) => !e.is_cpu) ?? entries[0];
+  const { data: gm, error: gmErr } = await db
+    .from("group_matches")
+    .insert({
+      code: `T${week.replace(/\D/g, "")}`,
+      category: poolId,
+      size: entries.length,
+      visibility: "private",
+      pace: "async",
+      format: "sealed",
+      host_id: hostEntry.user_id,
+      host_name: hostEntry.display_name,
+      host_plays: true,
+    })
+    .select("id, version")
+    .single();
+  if (gmErr || !gm) {
+    console.error("Failed to create group match for tournament:", gmErr);
+    return;
+  }
+  const matchId = gm.id as string;
 
-  const matchups: [number, number][] = [[0, 7], [3, 4], [1, 6], [2, 5]];
-  const bracket: BracketMatch[] = [];
+  // 2. Create seed for deterministic resolution
+  await db.from("group_secrets").insert({ match_id: matchId, seed: randomUUID() });
 
-  const qf: typeof seeded = [];
-  for (let i = 0; i < matchups.length; i++) {
-    const [a, b] = matchups[i];
-    const r = sim(seeded[a].team_rating ?? 0, seeded[b].team_rating ?? 0);
-    const winner = r.w1 > r.w2 ? seeded[a] : seeded[b];
-    bracket.push({ round: 1, match: i, p1: seeded[a].display_name, p2: seeded[b].display_name, winner: winner.display_name, score: r.score });
-    qf.push(winner);
+  // 3. Add members
+  for (const entry of entries) {
+    await db.from("group_members").insert({
+      match_id: matchId,
+      user_id: entry.user_id,
+      name: entry.display_name,
+      cpu: entry.is_cpu ?? false,
+      submitted: true,
+    });
   }
 
-  const sf: typeof seeded = [];
-  for (let i = 0; i < 2; i++) {
-    const r = sim(qf[i * 2].team_rating ?? 0, qf[i * 2 + 1].team_rating ?? 0);
-    const winner = r.w1 > r.w2 ? qf[i * 2] : qf[i * 2 + 1];
-    bracket.push({ round: 2, match: i, p1: qf[i * 2].display_name, p2: qf[i * 2 + 1].display_name, winner: winner.display_name, score: r.score });
-    sf.push(winner);
+  // 4. Create group draft state
+  const fullPool = getPool(poolId);
+  const members = entries.map((e) => ({ userId: e.user_id, name: e.display_name }));
+  const { data: seedRow } = await db.from("group_secrets").select("seed").eq("match_id", matchId).single();
+  const seed = (seedRow?.seed as string) ?? randomUUID();
+
+  const draft = withSeed(seed, () => createGroupDraft(poolId as CategoryId, fullPool, members));
+
+  // 5. Convert tournament bids to GroupLine lists and store them
+  for (const entry of entries) {
+    const list: GroupLine[] = draft.pool.map((p) => {
+      const bid = entry.bids.find((b) => b.playerId === p.id);
+      const amount = bid?.amount ?? 0;
+      return { player_id: p.id, passed: amount === 0, amount };
+    });
+    await db.from("group_lists").upsert({
+      match_id: matchId,
+      user_id: entry.user_id,
+      list,
+    });
   }
 
-  const finalR = sim(sf[0].team_rating ?? 0, sf[1].team_rating ?? 0);
-  const champion = finalR.w1 > finalR.w2 ? sf[0] : sf[1];
-  bracket.push({ round: 3, match: 0, p1: sf[0].display_name, p2: sf[1].display_name, winner: champion.display_name, score: finalR.score });
+  // 6. Resolve the draft and play the bracket — exactly like the group system
+  const { data: listRows } = await db.from("group_lists").select("user_id, list").eq("match_id", matchId);
+  const allPassList = draft.pool.map((p) => ({ player_id: p.id, passed: true, amount: 0 }));
+  const lists: GroupLine[][] = draft.seats.map(
+    (seat) => ((listRows ?? []).find((r: { user_id: string }) => r.user_id === seat.userId)?.list as GroupLine[] | undefined) ?? allPassList
+  );
 
+  const { final, results } = withSeed(seed, () => {
+    const final = resolveGroupDraft(draft, lists);
+    return { final, results: playBracket(final) };
+  });
+
+  // 7. Write the resolved state to the group match
+  await db
+    .from("group_matches")
+    .update({
+      status: "done",
+      state: final,
+      results,
+      size: entries.length,
+      version: (gm.version as number) + 1,
+      last_move_at: new Date().toISOString(),
+    })
+    .eq("id", matchId);
+
+  // 8. Update tournament with winner and group_match_id
+  const champion = final.seats[results.champion];
   await db
     .from("daily_tournaments")
     .update({
       status: "resolved",
-      entries: resolved,
-      bracket,
-      winner_id: champion.user_id,
-      winner_name: champion.display_name,
+      entries,
+      winner_id: champion.userId,
+      winner_name: champion.name,
+      group_match_id: matchId,
       resolved_at: new Date().toISOString(),
     })
     .eq("id", tournamentId);
 
-  // ── Award coins by placement ──────────────────────────────────────
-  // 1st = champion, 2nd = finals loser, 3rd-4th = lost in semis, 5th-8th = lost in QF
-  const finalistId = sf[0].user_id === champion.user_id ? sf[1].user_id : sf[0].user_id;
-  const qfWinnerIds = new Set(qf.map((e) => e.user_id)); // made it past quarters
-
-  for (const entry of seeded) {
-    if (entry.is_cpu || !entry.user_id) continue;
+  // 9. Award coins by placement
+  for (let seat = 0; seat < final.seats.length; seat++) {
+    const s = final.seats[seat];
+    if (s.userId.startsWith("cpu-")) continue;
+    const place = results.place[seat];
     let amount: number;
-    if (entry.user_id === champion.user_id) {
-      amount = COINS.TOURNAMENT_1ST;
-    } else if (entry.user_id === finalistId) {
-      amount = COINS.TOURNAMENT_2ND;
-    } else if (qfWinnerIds.has(entry.user_id)) {
-      amount = COINS.TOURNAMENT_3RD; // won QF, lost in semis = 3rd-4th
-    } else {
-      amount = COINS.TOURNAMENT_5TH; // lost in QF = 5th-8th
-    }
-    void db.rpc("award_coins_server", { uid: entry.user_id, amount }).then(null, () => {});
+    if (place === 1) amount = COINS.TOURNAMENT_1ST;
+    else if (place === 2) amount = COINS.TOURNAMENT_2ND;
+    else if (place <= 4) amount = COINS.TOURNAMENT_3RD;
+    else amount = COINS.TOURNAMENT_5TH;
+    void db.rpc("award_coins_server", { uid: s.userId, amount }).then(null, () => {});
+  }
+
+  // 10. Rate players (same as group matches)
+  const ids = final.seats.map((s) => s.userId);
+  const cpuIds = new Set(entries.filter((e) => e.is_cpu).map((e) => e.user_id));
+  const { data: current } = await db
+    .from("ratings")
+    .select("user_id, rating, wins, losses")
+    .eq("format", "group")
+    .in("user_id", ids);
+  const cur = (id: string) =>
+    (current ?? []).find((r: { user_id: string }) => r.user_id === id) ?? { rating: ELO_START, wins: 0, losses: 0 };
+  const changes = groupRatingChanges(results, (seat) => cur(ids[seat]).rating as number).map((c, seat) =>
+    cpuIds.has(ids[seat]) ? Math.min(0, c) : c
+  );
+  const upserts = ids.map((id, seat) => {
+    const c = cur(id);
+    const won = results.champion === seat;
+    return {
+      user_id: id,
+      format: "group",
+      rating: (c.rating as number) + changes[seat],
+      wins: (c.wins as number) + (won ? 1 : 0),
+      losses: (c.losses as number) + (won ? 0 : 1),
+      updated_at: new Date().toISOString(),
+    };
+  });
+  for (const u of upserts) {
+    if (u.user_id.startsWith("cpu-")) continue;
+    void db.from("ratings").upsert(u, { onConflict: "user_id,format" }).then(null, () => {});
   }
 }
 

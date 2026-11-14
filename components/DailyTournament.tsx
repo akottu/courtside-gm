@@ -5,18 +5,10 @@ import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 import { COINS } from "@/lib/coins";
 
-interface RosterPlayer {
-  id: number;
-  name: string;
-  rating: number;
-  position: string;
-}
-
 interface TournamentEntry {
   user_id: string;
   display_name: string;
   team_rating: number;
-  roster?: RosterPlayer[];
   is_cpu?: boolean;
 }
 
@@ -39,45 +31,7 @@ interface Tournament {
   bracket: BracketMatch[] | null;
   winner_id: string | null;
   winner_name: string | null;
-}
-
-function MatchDetail({ t, m }: { t: Tournament; m: BracketMatch }) {
-  const p1Entry = t.entries.find((e) => e.display_name === m.p1);
-  const p2Entry = t.entries.find((e) => e.display_name === m.p2);
-  const p1Won = m.winner === m.p1;
-
-  return (
-    <div className="mt-1.5 mb-1 rounded-lg bg-neutral-900/80 px-3 py-2">
-      <div className="grid grid-cols-2 gap-3">
-        {/* P1 roster */}
-        <div>
-          <p className={`text-[10px] font-bold ${p1Won ? "text-amber-400" : "text-neutral-500"}`}>
-            {m.p1} {p1Won && "✓"}
-            {p1Entry?.team_rating ? <span className="ml-1 font-normal text-neutral-600">{p1Entry.team_rating}</span> : null}
-          </p>
-          {p1Entry?.roster?.map((r) => (
-            <p key={r.id} className="flex justify-between text-[10px]">
-              <span className="truncate text-neutral-400">{r.name}</span>
-              <span className="ml-1 shrink-0 font-mono text-neutral-600">{r.rating}</span>
-            </p>
-          )) ?? <p className="text-[10px] text-neutral-600">No roster data</p>}
-        </div>
-        {/* P2 roster */}
-        <div>
-          <p className={`text-[10px] font-bold ${!p1Won ? "text-amber-400" : "text-neutral-500"}`}>
-            {m.p2} {!p1Won && "✓"}
-            {p2Entry?.team_rating ? <span className="ml-1 font-normal text-neutral-600">{p2Entry.team_rating}</span> : null}
-          </p>
-          {p2Entry?.roster?.map((r) => (
-            <p key={r.id} className="flex justify-between text-[10px]">
-              <span className="truncate text-neutral-400">{r.name}</span>
-              <span className="ml-1 shrink-0 font-mono text-neutral-600">{r.rating}</span>
-            </p>
-          )) ?? <p className="text-[10px] text-neutral-600">No roster data</p>}
-        </div>
-      </div>
-    </div>
-  );
+  group_match_id: string | null;
 }
 
 export default function WeeklyTournament() {
@@ -85,7 +39,6 @@ export default function WeeklyTournament() {
   const [tournament, setTournament] = useState<Tournament | null>(null);
   const [previous, setPrevious] = useState<Tournament | null>(null);
   const [loading, setLoading] = useState(true);
-  const [expandedMatch, setExpandedMatch] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -194,42 +147,40 @@ export default function WeeklyTournament() {
             <p className="mt-2 text-center text-[11px] text-neutral-500">Sign in to enter</p>
           )}
 
-          {/* Resolved bracket */}
-          {tournament.status === "resolved" && tournament.bracket && (
+          {/* Resolved results */}
+          {tournament.status === "resolved" && (
             <div className="mt-3 space-y-1.5">
               {tournament.winner_name && (
                 <p className="text-center text-sm font-bold text-amber-400">🏆 {tournament.winner_name}</p>
               )}
-              <div className="space-y-1">
-                {[3, 2, 1].map((round) => {
-                  const label = round === 3 ? "Final" : round === 2 ? "Semis" : "Quarters";
-                  const matches = tournament.bracket!.filter((m) => m.round === round);
-                  return matches.length > 0 ? (
-                    <div key={round}>
-                      <p className="text-[10px] font-bold uppercase text-neutral-600">{label}</p>
-                      {matches.map((m, i) => {
-                        const key = `${round}-${i}`;
-                        const isExpanded = expandedMatch === key;
-                        return (
-                          <div key={i}>
-                            <button
-                              onClick={() => setExpandedMatch(isExpanded ? null : key)}
-                              className="w-full text-left text-[11px] text-neutral-400 transition hover:text-neutral-200"
-                            >
-                              <span className={m.winner === m.p1 ? "text-white font-semibold" : ""}>{m.p1}</span>
-                              {" vs "}
-                              <span className={m.winner === m.p2 ? "text-white font-semibold" : ""}>{m.p2}</span>
-                              <span className="text-neutral-600"> · {m.score}</span>
-                              <span className="ml-1 text-[9px] text-neutral-700">{isExpanded ? "▲" : "▼"}</span>
-                            </button>
-                            {isExpanded && <MatchDetail t={tournament} m={m} />}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ) : null;
-                })}
-              </div>
+              {tournament.group_match_id ? (
+                <Link
+                  href={`/group/${tournament.group_match_id}`}
+                  className="mt-2 block rounded-lg border border-purple-500/30 bg-purple-500/10 py-2.5 text-center text-xs font-semibold text-purple-300 hover:bg-purple-500/20 transition"
+                >
+                  View bracket, rosters &amp; results →
+                </Link>
+              ) : tournament.bracket ? (
+                <div className="space-y-1">
+                  {[3, 2, 1].map((round) => {
+                    const label = round === 3 ? "Final" : round === 2 ? "Semis" : "Quarters";
+                    const matches = tournament.bracket!.filter((m) => m.round === round);
+                    return matches.length > 0 ? (
+                      <div key={round}>
+                        <p className="text-[10px] font-bold uppercase text-neutral-600">{label}</p>
+                        {matches.map((m, i) => (
+                          <p key={i} className="text-[11px] text-neutral-400">
+                            <span className={m.winner === m.p1 ? "text-white font-semibold" : ""}>{m.p1}</span>
+                            {" vs "}
+                            <span className={m.winner === m.p2 ? "text-white font-semibold" : ""}>{m.p2}</span>
+                            <span className="text-neutral-600"> · {m.score}</span>
+                          </p>
+                        ))}
+                      </div>
+                    ) : null;
+                  })}
+                </div>
+              ) : null}
             </div>
           )}
         </div>
