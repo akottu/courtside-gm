@@ -525,18 +525,24 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     case "force": {
       const { match, members } = await load(db, body.id);
       const me = members.find((m) => m.user_id === userId);
-      if (!me) throw new HttpError(403, "You're not in this match.");
+      // A host without a seat can play it out once the list clock runs out.
+      const hostOnly = !me && match.host_id === userId;
+      if (!me && !hostOnly) throw new HttpError(403, "You're not in this match.");
       if (match.status !== "active") throw new HttpError(400, "This match isn't in progress.");
       if (match.format !== "sealed") throw new HttpError(400, "This draft is played round by round.");
-      if (match.list_deadline) {
+      if (hostOnly) {
+        if (!match.list_deadline || Date.now() < new Date(match.list_deadline).getTime()) {
+          throw new HttpError(400, "The clock hasn't run out yet.");
+        }
+      } else if (match.list_deadline) {
         // Once the list clock runs out: anyone in a live group, anyone who
         // has submitted in an async one (so the late GM can still submit
         // until someone calls it).
         if (Date.now() < new Date(match.list_deadline).getTime()) throw new HttpError(400, "The clock hasn't run out yet.");
-        if (match.pace !== "live" && !me.submitted) throw new HttpError(403, "Submit your own list first.");
+        if (match.pace !== "live" && !me!.submitted) throw new HttpError(403, "Submit your own list first.");
       } else {
         // Groups started before lists had a clock.
-        if (!me.submitted) throw new HttpError(403, "Submit your own list first.");
+        if (!me!.submitted) throw new HttpError(403, "Submit your own list first.");
         if (Date.now() - new Date(match.last_move_at).getTime() < FORFEIT_AFTER_MS) {
           throw new HttpError(400, "You can play it out without the missing lists 72 hours after the last submission.");
         }

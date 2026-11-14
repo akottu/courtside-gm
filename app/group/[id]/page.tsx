@@ -338,6 +338,64 @@ function GroupPageInner({
     return <GroupResultsView match={match} state={match.state} results={match.results} userId={effectiveUserId ?? "spectator"} />;
   }
 
+  if (!isMember && isHost && match.state) {
+    const waiting = members.filter((m) => !m.cpu && !m.submitted);
+    const sealed = match.format === "sealed";
+    const clockOut = match.list_deadline ? Date.now() >= new Date(match.list_deadline).getTime() : false;
+    return (
+      <Shell>
+        <div className="text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+            Group draft &middot; {cat} &middot; {match.size} GMs &middot; you&rsquo;re hosting
+          </p>
+          <h1 className="mt-1 text-2xl font-extrabold text-white">
+            {sealed ? `${members.length - waiting.length} of ${members.length} lists in` : "Draft in progress"}
+          </h1>
+        </div>
+        {sealed && match.list_deadline && (
+          <div className="-mt-1 flex justify-center">
+            <LiveClock
+              key={match.list_deadline}
+              small
+              label="Lists due in"
+              warnAt={3600}
+              deadline={match.list_deadline}
+              onExpire={() => void refresh()}
+            />
+          </div>
+        )}
+        <div className="flex flex-wrap justify-center gap-1.5">
+          {members.map((m) => (
+            <span
+              key={m.user_id}
+              className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                m.submitted || m.cpu ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" : "border-neutral-800 text-neutral-500"
+              }`}
+            >
+              {m.submitted || m.cpu ? "✓ " : ""}
+              {m.name}
+            </span>
+          ))}
+        </div>
+        {sealed && waiting.length > 0 && (
+          <p className="text-center text-xs text-neutral-500">Waiting on {waiting.map((m) => m.name).join(", ")}</p>
+        )}
+        {errorLine}
+        {sealed && clockOut && waiting.length > 0 && (
+          <button
+            className="mx-auto rounded-xl bg-amber-500 px-4 py-2 text-sm font-bold text-black transition hover:bg-amber-400 disabled:opacity-50"
+            disabled={busy}
+            onClick={() => void act({ op: "force", id: match.id })}
+          >
+            Time&rsquo;s up &mdash; play it out (missing lists pass on everyone)
+          </button>
+        )}
+        <p className="text-center text-[11px] text-neutral-600">The results show here once the bracket is played.</p>
+        <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
+      </Shell>
+    );
+  }
+
   if (!isMember || !match.state) {
     return (
       <Shell>

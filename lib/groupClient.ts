@@ -124,6 +124,24 @@ export async function groupAction(
   }
 }
 
+/** A started group draft, read server-side for a host who isn't seated in it. */
+async function fetchAsHost(id: string): Promise<{ match: GroupMatchRow; members: GroupMemberRow[] } | null> {
+  try {
+    const { getAccessToken } = await import("@/lib/getAccessToken");
+    const token = await getAccessToken();
+    if (!token) return null;
+    const res = await fetch("/api/group/state", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      body: JSON.stringify({ matchId: id }),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as { match: GroupMatchRow; members: GroupMemberRow[] };
+  } catch {
+    return null;
+  }
+}
+
 /** A group match, its members, and the viewer's own list, kept live. */
 export function useGroup(id: string | null, userId: string | null, guestSession?: { guestId: string; guestToken: string } | null) {
   const [match, setMatch] = useState<GroupMatchRow | null>(null);
@@ -178,10 +196,20 @@ export function useGroup(id: string | null, userId: string | null, guestSession?
       // A private lobby isn't readable until you've joined: peek by id.
       const peek = await supabase.rpc("peek_group", { p_id: id });
       const row = ((peek.data as { match: GroupMatchRow; members: GroupMemberRow[] }[] | null) ?? [])[0];
+      if (row) {
+        setLoading(false);
+        setError(null);
+        setMatch(row.match);
+        setMembers(row.members);
+        setMyList(null);
+        return;
+      }
+      // Past the lobby, a host without a seat can't read it directly: ask the server.
+      const hosted = await fetchAsHost(id);
       setLoading(false);
-      setError(row ? null : "not_found");
-      setMatch(row?.match ?? null);
-      setMembers(row?.members ?? []);
+      setError(hosted ? null : "not_found");
+      setMatch(hosted?.match ?? null);
+      setMembers(hosted?.members ?? []);
       setMyList(null);
       return;
     }
@@ -198,8 +226,17 @@ export function useGroup(id: string | null, userId: string | null, guestSession?
       .select("user_id, name, submitted, bid_turn, misses, cpu, place, rating_change, joined_at")
       .eq("match_id", id)
       .order("joined_at", { ascending: true });
-    setMembers((m ?? []) as GroupMemberRow[]);
     const row = data as GroupMatchRow;
+    const seated = (m ?? []).some((x) => x.user_id === userId);
+    if (row.host_id === userId && !seated && row.status !== "waiting") {
+      // Hosting without a seat: the member list may be hidden by RLS.
+      const hosted = await fetchAsHost(id);
+      setMembers(hosted?.members ?? ((m ?? []) as GroupMemberRow[]));
+      if (hosted) setMatch(hosted.match);
+      setMyList(null);
+      return;
+    }
+    setMembers((m ?? []) as GroupMemberRow[]);
     if (row.format !== "sealed") {
       const turn = groupTurn(row);
       const { data: bid } = await supabase

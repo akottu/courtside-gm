@@ -24,22 +24,30 @@ export async function POST(request: NextRequest) {
 
   const guestId = request.headers.get("x-guest-id");
   const guestToken = request.headers.get("x-guest-token");
+  const bearer = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
 
-  if (!guestId || !guestToken) {
+  // Signed-in host who isn't seated: RLS hides an active draft from
+  // non-members, so the host reads it through here instead.
+  let hostId: string | null = null;
+  if (!guestId && bearer) {
+    const { data: auth } = await db.auth.getUser(bearer);
+    if (!auth.user) return NextResponse.json({ error: "Your session expired. Sign in again." }, { status: 401 });
+    hostId = auth.user.id;
+  } else if (!guestId || !guestToken) {
     return NextResponse.json({ error: "Guest auth required." }, { status: 401 });
-  }
+  } else {
+    // Verify guest token
+    const { data: guest } = await db
+      .from("guest_tokens")
+      .select("guest_id")
+      .eq("guest_id", guestId)
+      .eq("token", guestToken)
+      .eq("match_id", matchId)
+      .maybeSingle();
 
-  // Verify guest token
-  const { data: guest } = await db
-    .from("guest_tokens")
-    .select("guest_id")
-    .eq("guest_id", guestId)
-    .eq("token", guestToken)
-    .eq("match_id", matchId)
-    .maybeSingle();
-
-  if (!guest) {
-    return NextResponse.json({ error: "Invalid guest session." }, { status: 403 });
+    if (!guest) {
+      return NextResponse.json({ error: "Invalid guest session." }, { status: 403 });
+    }
   }
 
   // Fetch match
@@ -51,6 +59,9 @@ export async function POST(request: NextRequest) {
 
   if (!match) {
     return NextResponse.json({ error: "Match not found." }, { status: 404 });
+  }
+  if (hostId && match.host_id !== hostId) {
+    return NextResponse.json({ error: "Only the host can view this draft." }, { status: 403 });
   }
 
   // Fetch members
