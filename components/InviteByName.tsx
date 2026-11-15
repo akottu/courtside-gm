@@ -4,6 +4,7 @@ import { useState } from "react";
 import Avatar from "@/components/Avatar";
 import { useAuth } from "@/lib/AuthContext";
 import { useFriends } from "@/lib/useFriends";
+import { useNotifications } from "@/lib/useNotifications";
 import { supabase } from "@/lib/supabase";
 
 interface SearchResult {
@@ -16,9 +17,8 @@ interface SearchResult {
 
 /**
  * Inline search to invite a player by display name or username.
- * Friends appear first, then other players. The "Invite" button
- * copies the match/group link to clipboard (a future version could
- * push a notification to the invited player).
+ * Friends appear first, then other players. "Invite" copies the link
+ * AND sends an in-app notification to the target player.
  */
 export default function InviteByName({
   matchLink,
@@ -26,8 +26,9 @@ export default function InviteByName({
   matchLink: string;
   matchCode?: string;
 }) {
-  const { user } = useAuth();
+  const { user, displayName } = useAuth();
   const { friends } = useFriends();
+  const { sendNotification } = useNotifications();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [invited, setInvited] = useState<Set<string>>(new Set());
@@ -44,7 +45,6 @@ export default function InviteByName({
     }
     const trimmed = q.trim();
 
-    // When query is empty-ish, show friends. Otherwise search everyone.
     const { data } = await supabase
       .from("profiles")
       .select("id, display_name, avatar_url, username")
@@ -67,17 +67,30 @@ export default function InviteByName({
     setResults(all.slice(0, 6));
   }
 
-  function handleInvite(targetId: string) {
-    void navigator.clipboard?.writeText(matchLink).then(() => {
-      setInvited((prev) => new Set(prev).add(targetId));
-      setTimeout(() => {
-        setInvited((prev) => {
-          const next = new Set(prev);
-          next.delete(targetId);
-          return next;
-        });
-      }, 3000);
-    });
+  async function handleInvite(targetId: string) {
+    // Copy link to clipboard
+    void navigator.clipboard?.writeText(matchLink);
+
+    // Send in-app notification to the target player
+    const myName = displayName ?? "Someone";
+    // Extract match path from full URL for the link
+    const path = matchLink.replace(/^https?:\/\/[^/]+/, "");
+    void sendNotification(
+      targetId,
+      "match_invite",
+      `${myName} invited you to a draft`,
+      "Tap to join the game",
+      path
+    );
+
+    setInvited((prev) => new Set(prev).add(targetId));
+    setTimeout(() => {
+      setInvited((prev) => {
+        const next = new Set(prev);
+        next.delete(targetId);
+        return next;
+      });
+    }, 3000);
   }
 
   return (
@@ -110,10 +123,10 @@ export default function InviteByName({
                   )}
                 </div>
                 <button
-                  onClick={() => handleInvite(r.id)}
+                  onClick={() => void handleInvite(r.id)}
                   className="shrink-0 rounded-lg bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold text-amber-400 transition hover:bg-amber-500/20"
                 >
-                  {invited.has(r.id) ? "Link copied!" : "Invite"}
+                  {invited.has(r.id) ? "Invited!" : "Invite"}
                 </button>
               </div>
             ))}

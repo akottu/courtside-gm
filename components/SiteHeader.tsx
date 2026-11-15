@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 import { useCoins } from "@/lib/useCoins";
 import Avatar from "./Avatar";
+import NotificationBell from "./NotificationBell";
 
 function GoogleMark() {
   return (
@@ -139,6 +140,7 @@ export default function SiteHeader() {
                   🪙 {coins.toLocaleString()}
                 </span>
               )}
+              <NotificationBell />
               <AccountMenu displayName={displayName} avatarUrl={avatarUrl} onSignOut={() => void signOut()} />
             </>
           ) : (
