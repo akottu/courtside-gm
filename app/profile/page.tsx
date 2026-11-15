@@ -141,7 +141,17 @@ export default function ProfilePage() {
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">{gmTitle}</p>
                     {gmTitleReason && gmTitleReason.length < 80 && !/keeping to|distinctive|1-3 words|actually,/i.test(gmTitleReason) && (
-                      <p className="text-[10px] italic text-neutral-600">{gmTitleReason}</p>
+                      <p className="text-[10px] italic text-neutral-600">
+                        {gmTitleReason
+                          .replace(/\bThey've\b/g, "You've")
+                          .replace(/\bthey've\b/g, "you've")
+                          .replace(/\bThey\b/g, "You")
+                          .replace(/\bthey\b/g, "you")
+                          .replace(/\bTheir\b/g, "Your")
+                          .replace(/\btheir\b/g, "your")
+                          .replace(/\bThem\b/g, "You")
+                          .replace(/\bthem\b/g, "you")}
+                      </p>
                     )}
                   </div>
                 )}
