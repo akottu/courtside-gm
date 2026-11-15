@@ -600,7 +600,7 @@ function GroupResultsView({
 
       <section>
         <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-amber-400">Teams</h2>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 overflow-hidden sm:grid-cols-2">
           {[...standings].sort((a, b) => (a.seat === me ? -1 : b.seat === me ? 1 : 0)).map((s) => {
             const bonuses = chemistryBonuses(s.roster, match.category);
             const base = s.roster.filter(Boolean).reduce((sum, e) => sum + e!.player.rating, 0) / s.roster.filter(Boolean).length;

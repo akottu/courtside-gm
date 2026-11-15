@@ -48,7 +48,7 @@ export default function PlayerCard({
 
     return (
       <div
-        className={`flex items-center gap-2.5 rounded-xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 px-2.5 py-2 ${
+        className={`flex min-w-0 items-center gap-2 rounded-xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 px-2 py-2 ${
           showRating ? "" : "border-neutral-800"
         } ${className}`}
         style={borderStyle}
@@ -80,18 +80,18 @@ export default function PlayerCard({
         {showRating && (
           <div className="flex shrink-0 items-center">
             {yourBid !== undefined && (
-              <span className="w-8 text-right font-mono text-[11px] font-bold text-amber-400">${yourBid}</span>
+              <span className="w-7 text-right font-mono text-[11px] font-bold text-amber-400">${yourBid}</span>
             )}
             <span
-              className="w-9 text-right text-sm font-extrabold"
+              className="w-8 text-right text-sm font-extrabold"
               style={{ color: tier.color }}
             >
               {player.rating}
             </span>
-            <span className={`w-7 text-right text-[11px] font-bold ${penalty > 0 ? "text-red-400" : "text-red-400/30"}`}>
+            <span className={`w-6 text-right text-[11px] font-bold ${penalty > 0 ? "text-red-400" : "text-red-400/30"}`}>
               {penalty > 0 ? `-${penalty}` : "-0"}
             </span>
-            <span className={`w-7 text-right text-[11px] font-bold ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/30"}`}>
+            <span className={`w-6 text-right text-[11px] font-bold ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/30"}`}>
               +{chemistryBonus ?? 0}
             </span>
           </div>
