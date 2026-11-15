@@ -151,7 +151,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           <h1 className="text-2xl font-extrabold text-white">Waiting for an opponent</h1>
           <p className="text-sm text-neutral-400">
             {match.format === "live"
-              ? "Live match: stay on this page. The draft starts the moment they join, with a 20-second clock on every player."
+              ? `Live match: stay on this page. The draft starts the moment they join, with a ${LIVE_BID_SECONDS}-second clock on every player.`
               : match.visibility === "public"
                 ? "Your game is listed in Online for anyone to join. You can also send the link."
                 : "Send this link to a friend. The draft starts as soon as they join."}
@@ -195,7 +195,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           {match.format === "sealed"
             ? "Sealed list: you each bid on the whole pool in one turn, and the draft plays out once both lists are in."
             : match.format === "live"
-              ? "Live: you're both on now, bidding one player at a time with a 20-second clock. Run out of time and you pass."
+              ? `Live: you're both on now, bidding one player at a time with a ${LIVE_BID_SECONDS}-second clock. Run out of time and you pass.`
               : "Round by round: bid on one player at a time, with a day per bid. The board updates live when you're both on."}
         </p>
         <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "join", id: match.id })}>
