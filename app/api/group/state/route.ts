@@ -75,7 +75,20 @@ export async function POST(request: NextRequest) {
     console.error("[group/state] members query error:", membersErr.message);
   }
 
-  return NextResponse.json({ match, members: members ?? [], _debug: { memberCount: members?.length ?? 0 } }, {
+  // Fetch the requesting user's own sealed list (if any)
+  const listUserId = guestId ?? hostId;
+  let myList = null;
+  if (listUserId && match.format === "sealed") {
+    const { data: listRow } = await db
+      .from("group_lists")
+      .select("list")
+      .eq("match_id", matchId)
+      .eq("user_id", listUserId)
+      .maybeSingle();
+    if (listRow) myList = listRow.list;
+  }
+
+  return NextResponse.json({ match, members: members ?? [], myList, _debug: { memberCount: members?.length ?? 0 } }, {
     headers: NO_CACHE,
   });
 }

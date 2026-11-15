@@ -177,11 +177,12 @@ export function useGroup(id: string | null, userId: string | null, guestSession?
         setError(res.status === 404 ? "not_found" : "Failed to load match.");
         return;
       }
-      const data = await res.json() as { match: GroupMatchRow; members: GroupMemberRow[] };
+      const data = await res.json() as { match: GroupMatchRow; members: GroupMemberRow[]; myList?: GroupLine[] | null };
       setLoading(false);
       setError(null);
       setMatch(data.match);
       setMembers(data.members);
+      if (data.myList !== undefined) setMyList(data.myList ?? null);
     } catch {
       setLoading(false);
       setError("Couldn't reach the server.");

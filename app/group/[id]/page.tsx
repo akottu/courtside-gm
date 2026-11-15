@@ -92,6 +92,7 @@ function GroupPageInner({
   const [guestName, setGuestName] = useState("");
   const [guestJoining, setGuestJoining] = useState(false);
   const [guestError, setGuestError] = useState<string | null>(null);
+  const [adjusting, setAdjusting] = useState(false);
   // no longer need global cpuDifficulty state — difficulty is set per CPU after adding
 
   // Spectator fetch: when no user/guest, try loading finished match results directly
@@ -518,15 +519,36 @@ function GroupPageInner({
         Tie priority: {match.state.priority.map((seat, i) => `${i + 1}. ${match.state!.seats[seat].name}`).join(" · ")}
       </p>
 
-      <SealedListForm
-        key={match.id}
-        pool={match.state.pool}
-        opponent={waitingOn.length === 0 ? "everyone" : waitingOn.length === 1 ? waitingOn[0].name : "everyone else"}
-        busy={busy}
-        submitted={me?.submitted ? (myList ?? []) : null}
-        onSubmit={(list) => void act({ op: "list", id: match.id, bids: list })}
-        tieRule="A tie goes to whoever is highest on the tie priority list, who then drops to the bottom of it."
-      />
+      {me?.submitted && !adjusting ? (
+        <div className="flex flex-col items-center gap-3">
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-5 py-4 text-center">
+            <p className="text-sm font-semibold text-emerald-300">Your list is locked in!</p>
+            <p className="mt-1 text-xs text-neutral-500">
+              {myList ? `$${myList.filter(b => !b.passed).reduce((s, b) => s + b.amount, 0)} across ${myList.filter(b => !b.passed).length} players` : "Submitted"}
+            </p>
+          </div>
+          <button
+            onClick={() => setAdjusting(true)}
+            className="rounded-lg border border-neutral-700 bg-neutral-800 px-4 py-2 text-xs font-semibold text-neutral-300 transition hover:bg-neutral-700"
+          >
+            Adjust bids
+          </button>
+        </div>
+      ) : (
+        <SealedListForm
+          key={adjusting ? `${match.id}-adjust` : match.id}
+          pool={match.state.pool}
+          opponent={waitingOn.length === 0 ? "everyone" : waitingOn.length === 1 ? waitingOn[0].name : "everyone else"}
+          busy={busy}
+          submitted={null}
+          initialBids={adjusting && myList ? myList.map(b => ({ player_id: b.player_id, passed: b.passed, amount: b.amount })) : undefined}
+          onSubmit={(list) => {
+            setAdjusting(false);
+            void act({ op: "list", id: match.id, bids: list });
+          }}
+          tieRule="A tie goes to whoever is highest on the tie priority list, who then drops to the bottom of it."
+        />
+      )}
       {errorLine}
       {canForce && (
         <button
