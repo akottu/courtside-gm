@@ -13,6 +13,7 @@ import { groupAction, getGuestSession, saveGuestSession, groupTurn, useGroup, ty
 import type { GroupResults, GroupState } from "@/lib/groupDraft";
 import { FORFEIT_AFTER_MS, LIVE_BID_SECONDS, LIVE_LIST_MINUTES } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
+import { supabase } from "@/lib/supabase";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
@@ -93,6 +94,25 @@ function GroupPageInner({
   const [guestError, setGuestError] = useState<string | null>(null);
   // no longer need global cpuDifficulty state — difficulty is set per CPU after adding
 
+  // Spectator fetch: when no user/guest, try loading finished match results directly
+  const [spectatorMatch, setSpectatorMatch] = useState<GroupMatchRow | null>(null);
+  const [spectatorLoading, setSpectatorLoading] = useState(false);
+  useEffect(() => {
+    if (user || guestSession || !supabase) return;
+    let cancelled = false;
+    setSpectatorLoading(true);
+    void supabase
+      .from("group_matches")
+      .select("*")
+      .eq("id", params.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!cancelled && data) setSpectatorMatch(data as GroupMatchRow);
+        if (!cancelled) setSpectatorLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, [params.id, user, guestSession]);
+
   const act = useCallback(async (body: Parameters<typeof groupAction>[0]) => {
     setBusy(true);
     setActionError(null);
@@ -128,6 +148,14 @@ function GroupPageInner({
   }
 
   // --- Render logic ---
+
+  // Spectators can view finished matches without signing in
+  if (!user && !guestSession && spectatorMatch?.status === "done" && spectatorMatch.results && spectatorMatch.state) {
+    return <GroupResultsView match={spectatorMatch} state={spectatorMatch.state} results={spectatorMatch.results} userId="spectator" />;
+  }
+  if (!user && !guestSession && spectatorLoading) {
+    return <Shell><p className="text-center text-neutral-500">Loading&hellip;</p></Shell>;
+  }
 
   if (!enabled && !guestSession) return <Shell><p className="text-center text-neutral-400">Group matches need accounts, which aren&rsquo;t set up here.</p></Shell>;
   if (authLoading && !guestSession) return <Shell><p className="text-center text-neutral-500">Checking your account&hellip;</p></Shell>;
