@@ -25,9 +25,14 @@ const SYSTEM = [
   "- Focus on what CHANGED recently (marked with ⭐). The new nickname should reflect the new milestone.",
   "- After the nickname, on a NEW LINE, write a single short sentence (under 15 words) explaining why.",
   "  Format: NICKNAME\\nBecause they...",
+  "  IMPORTANT: The reason line must NOT include specific numbers or counts.",
+  "  Say what they're known for, not how many times they did it.",
+  "  BAD:  'They've swept 22 series while grinding through 37 comeback wins.'",
+  "  GOOD: 'Known for dominating series and clawing back from the brink.'",
+  "  GOOD: 'Always in it, never finishing — heartbreak follows them around.'",
   "  Example output:",
   "  Heartbreak Kid",
-  "  Half their losses come in game 7 — always in it, never finishing.",
+  "  Always in it, never finishing — heartbreak follows them around.",
 ].join("\n");
 
 interface TitleStats {
