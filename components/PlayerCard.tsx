@@ -88,12 +88,16 @@ export default function PlayerCard({
             >
               {player.rating}
             </span>
-            <span className={`w-6 text-right text-[11px] font-bold ${penalty > 0 ? "text-red-400" : "text-red-400/30"}`}>
-              {penalty > 0 ? `-${penalty}` : "-0"}
-            </span>
-            <span className={`w-6 text-right text-[11px] font-bold ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/30"}`}>
-              +{chemistryBonus ?? 0}
-            </span>
+            {penalty > 0 && (
+              <span className="w-6 text-right text-[11px] font-bold text-red-400">
+                -{penalty}
+              </span>
+            )}
+            {(chemistryBonus ?? 0) > 0 && (
+              <span className="w-6 text-right text-[11px] font-bold text-emerald-400">
+                +{chemistryBonus}
+              </span>
+            )}
           </div>
         )}
       </div>
