@@ -1,5 +1,6 @@
 "use client";
 
+import ChallengeByName from "@/components/play/ChallengeByName";
 import CreateMatch from "@/components/play/CreateMatch";
 import GmName from "@/components/play/GmName";
 import JoinByCode from "@/components/play/JoinByCode";
@@ -15,6 +16,7 @@ export default function FriendsPage() {
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-7 px-5 py-10">
         <PageHeading title="vs Friends" subtitle="Set it up, send the link. Only people with the link or code can join." />
         <YourGames scope="friends" hideWhenEmpty />
+        <ChallengeByName />
         <CreateMatch audience="friends" />
         <JoinByCode />
         <GmName />

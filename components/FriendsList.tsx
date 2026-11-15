@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
+import ChallengeButton from "@/components/ChallengeButton";
 import { useFriends, type FriendRow } from "@/lib/useFriends";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
@@ -52,12 +53,7 @@ function FriendCard({ f, onAccept, onDecline, onRemove, busy }: {
           </button>
         )}
         {f.status === "accepted" && (
-          <Link
-            href={`/play/friends?challenge=${f.friend_id}`}
-            className="rounded-lg bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold text-amber-400 transition hover:bg-amber-500/20"
-          >
-            Challenge
-          </Link>
+          <ChallengeButton targetId={f.friend_id} />
         )}
       </div>
     </div>

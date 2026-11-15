@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import ChatPanel from "@/components/ChatPanel";
+import InviteByName from "@/components/InviteByName";
 import LiveClock from "@/components/play/LiveClock";
 import PlayerCard from "@/components/PlayerCard";
 import SealedListForm from "@/components/SealedListForm";
@@ -312,6 +313,8 @@ function GroupPageInner({
             );
           })}
         </ul>
+
+        <InviteByName matchLink={link} matchCode={match.code} />
 
         <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 text-center">
           <p className="break-all font-mono text-xs text-neutral-300">{link}</p>

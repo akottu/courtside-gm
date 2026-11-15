@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
+import ChallengeButton from "@/components/ChallengeButton";
 import FriendButton from "@/components/FriendButton";
 import GmLabel from "@/components/GmLabel";
 import SavedGameCard from "@/components/SavedGameCard";
@@ -11,6 +12,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { fetchUserGames, type GameRecord } from "@/lib/gameRecords";
 import { computeProfileStats } from "@/lib/stats";
 import { supabase } from "@/lib/supabase";
+import { useFriends } from "@/lib/useFriends";
 
 const LIST_CAP = 5;
 
@@ -44,6 +46,8 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
 
   // If this is the current user's own profile, redirect to /profile
   const isOwnProfile = user?.id === params.id;
+  const { statusWith } = useFriends();
+  const isFriend = !isOwnProfile && statusWith(params.id).status === "accepted";
 
   useEffect(() => {
     if (!supabase) {
@@ -153,6 +157,7 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
             </p>
           </div>
           <div className="ml-auto flex items-center gap-2">
+            {isFriend && <ChallengeButton targetId={params.id} size="md" />}
             {!isOwnProfile && <FriendButton targetId={params.id} />}
             {isOwnProfile && (
               <Link href="/profile" className="text-xs font-semibold text-amber-400 hover:text-amber-300">

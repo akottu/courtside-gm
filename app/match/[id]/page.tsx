@@ -8,6 +8,7 @@ import ChatPanel from "@/components/ChatPanel";
 import CopyScoreBlock from "@/components/CopyScoreBlock";
 import DraftHistory from "@/components/DraftHistory";
 import Header from "@/components/Header";
+import InviteByName from "@/components/InviteByName";
 import PlayerCard from "@/components/PlayerCard";
 import RosterSlot from "@/components/RosterSlot";
 import LiveClock from "@/components/play/LiveClock";
@@ -156,6 +157,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 ? "Your game is listed in Online for anyone to join. You can also send the link."
                 : "Send this link to a friend. The draft starts as soon as they join."}
           </p>
+          <InviteByName matchLink={link} matchCode={match.code} />
           <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 p-4">
             <p className="break-all font-mono text-xs text-neutral-300">{link}</p>
             <p className="mt-2 text-xs text-neutral-500">
