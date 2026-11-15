@@ -1,6 +1,7 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { authedUser, displayName, HttpError } from "@/lib/apiServer";
+import { notify } from "@/lib/notify";
 import { allPoolIds, isValidPoolId, getPool } from "@/lib/pools";
 import { canUserPlayPool } from "@/lib/serverPoolCheck";
 import {
@@ -229,6 +230,31 @@ async function rateGroup(
     }
     void db.rpc("award_coins_server", { uid: ids[seat], amount: coins }).then(null, () => {});
   }
+
+  // Notify all human players the group draft is done
+  const championName = final.seats[results.champion]?.name ?? "???";
+  for (let seat = 0; seat < ids.length; seat++) {
+    if (cpuIds.has(ids[seat])) continue;
+    const place = results.place[seat];
+    const placeLabel = place === 1 ? "1st" : place === 2 ? "2nd" : place === 3 ? "3rd" : `${place}th`;
+    notify(
+      ids[seat],
+      "match_complete",
+      place === 1 ? `You won the group draft!` : `Group draft finished — you placed ${placeLabel}`,
+      place === 1 ? undefined : `${championName} took 1st`,
+      `/group/${match.id}`
+    );
+  }
+
+  // Fire-and-forget: regenerate AI titles for human players
+  for (const id of ids) {
+    if (cpuIds.has(id)) continue;
+    void fetch(new URL("/api/generate-title", process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: id }),
+    }).catch(() => {});
+  }
 }
 
 /**
@@ -396,8 +422,13 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       if (members.some((m) => m.user_id === userId)) return { id: match.id };
       if (match.status !== "waiting") throw new HttpError(400, "This draft has already started.");
       if (members.length >= match.size) throw new HttpError(400, "This match is full.");
-      const ins = await db.from("group_members").insert({ match_id: match.id, user_id: userId, name: await displayName(db, userId) });
+      const joinerName = await displayName(db, userId);
+      const ins = await db.from("group_members").insert({ match_id: match.id, user_id: userId, name: joinerName });
       if (ins.error && ins.error.code !== "23505") throw new HttpError(500, ins.error.message);
+      // Notify the host that someone joined their group
+      if (match.host_id && match.host_id !== userId) {
+        notify(match.host_id, "group_invite", `${joinerName} joined your group draft`, `${members.length + 1}/${match.size} GMs`, `/group/${match.id}`);
+      }
       // Bump the version so everyone's lobby refreshes, and start once full.
       // Host-only lobbies don't auto-start — the host manually starts.
       for (let i = 0; i < MAX_RETRIES; i++) {

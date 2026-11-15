@@ -1,5 +1,6 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
+import { notify } from "@/lib/notify";
 import { allPoolIds, isValidPoolId, poolName } from "@/lib/pools";
 import { canUserPlayPool } from "@/lib/serverPoolCheck";
 import { sendEmailToUser } from "@/lib/sendEmail";
@@ -201,6 +202,18 @@ async function finishMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatc
         body: JSON.stringify({ userId: g.user_id }),
       }).catch(() => {});
     }
+  }
+
+  // Notify both players the match is done
+  const series = patch.series;
+  const result = `${series.userWins}-${series.cpuWins}`;
+  if (match.host_id) {
+    const won = series.winner === "user";
+    notify(match.host_id, "match_complete", won ? `You won ${result}!` : `You lost ${result}`, `vs ${match.guest_name ?? "opponent"}`, `/match/${match.id}`);
+  }
+  if (match.guest_id) {
+    const won = series.winner !== "user";
+    notify(match.guest_id, "match_complete", won ? `You won ${result}!` : `You lost ${result}`, `vs ${match.host_name ?? "opponent"}`, `/match/${match.id}`);
   }
 }
 
@@ -406,11 +419,22 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     }
 
     case "join": {
+      const joinerName = await displayName(db, userId);
       for (let i = 0; i < MAX_RETRIES; i++) {
         const match = await loadMatch(db, body.id);
         if (match.guest_id === userId) return { id: match.id };
-        const patch = joinPatch(match, userId, await displayName(db, userId));
-        if (await writeMatch(db, match, patch)) return { id: match.id };
+        const patch = joinPatch(match, userId, joinerName);
+        if (await writeMatch(db, match, patch)) {
+          // Notify the host that someone joined
+          notify(
+            match.host_id,
+            "match_invite",
+            `${joinerName} joined your match`,
+            categoryName(match.category),
+            `/match/${match.id}`
+          );
+          return { id: match.id };
+        }
       }
       throw new HttpError(409, "Someone else just joined this match.");
     }
@@ -439,6 +463,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         const myName = userId === match.host_id ? (match.host_name ?? "Your opponent") : (match.guest_name ?? "Your opponent");
         if (opponentId && !(userId === match.host_id ? match.guest_cpu : match.host_cpu)) {
           void notifyTurn(opponentId, myName, match.id, match.category ?? "unknown").catch(() => {});
+          notify(opponentId, "your_turn", `${myName} made a move`, "It's your turn", `/match/${match.id}`);
         }
       }
 

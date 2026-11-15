@@ -1,6 +1,7 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { notifyMany } from "@/lib/notify";
 import { COINS } from "@/lib/coins";
 import { createGroupDraft, playBracket, resolveGroupDraft, groupRatingChanges, type GroupLine } from "@/lib/groupDraft";
 import { getPool } from "@/lib/pools";
@@ -282,6 +283,16 @@ async function resolveTournament(db: any, tournamentId: string, poolId: string, 
     if (u.user_id.startsWith("cpu-")) continue;
     void db.from("ratings").upsert(u, { onConflict: "user_id,format" }).then(null, () => {});
   }
+
+  // Notify all human entrants that the tournament is done
+  const humanIds = ids.filter((id) => !cpuIds.has(id));
+  notifyMany(
+    humanIds,
+    "challenge_available",
+    `Weekly Tournament finished — ${champion.name} won!`,
+    "Check results and see how you placed",
+    matchId ? `/group/${matchId}` : undefined
+  );
 }
 
 /** GET: fetch tournament info + pool players. */

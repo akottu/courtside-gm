@@ -4,6 +4,18 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
 
+/** Fire-and-forget: send an in-app notification via the API */
+async function sendNotif(targetId: string, type: string, title: string, body?: string, link?: string) {
+  const { getAccessToken } = await import("@/lib/getAccessToken");
+  const token = await getAccessToken();
+  if (!token) return;
+  void fetch("/api/notifications", {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+    body: JSON.stringify({ op: "send", targetId, type, title, body, link }),
+  }).catch(() => {});
+}
+
 export interface FriendRow {
   friendship_id: string;
   status: "pending" | "accepted" | "declined";
@@ -42,15 +54,24 @@ export function useFriends() {
   const sendRequest = useCallback(async (targetId: string) => {
     if (!supabase) return null;
     const { data } = await supabase.rpc("send_friend_request", { target_id: targetId });
+    // Notify the target about the friend request
+    const myName = user?.user_metadata?.display_name ?? user?.user_metadata?.full_name ?? "Someone";
+    void sendNotif(targetId, "friend_request", `${myName} sent you a friend request`, undefined, "/profile");
     await load();
     return data as { status: string; id?: string; error?: string } | null;
-  }, [load]);
+  }, [load, user]);
 
   const acceptRequest = useCallback(async (friendshipId: string) => {
     if (!supabase) return;
+    // Find who sent the request so we can notify them
+    const req = all.find((f) => f.friendship_id === friendshipId);
     await supabase.rpc("accept_friend_request", { friendship_id: friendshipId });
+    if (req) {
+      const myName = user?.user_metadata?.display_name ?? user?.user_metadata?.full_name ?? "Someone";
+      void sendNotif(req.friend_id, "friend_request", `${myName} accepted your friend request`, undefined, "/profile");
+    }
     await load();
-  }, [load]);
+  }, [load, all, user]);
 
   const declineRequest = useCallback(async (friendshipId: string) => {
     if (!supabase) return;

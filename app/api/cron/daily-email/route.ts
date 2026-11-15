@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { createServiceClient } from "@/lib/supabaseServer";
+import { notifyMany } from "@/lib/notify";
 import { dailyThemeEmail } from "@/lib/emailTemplates";
 import { currentChallenge, timeLeft } from "@/lib/challenge";
 
@@ -80,6 +81,16 @@ export async function GET(request: Request) {
       rankByUser.set(row.user_id, i + 1);
     });
   }
+
+  // --- In-app notifications for all active users ---
+  const allActiveIds = [...activeIds];
+  notifyMany(
+    allActiveIds,
+    "challenge_available",
+    `Today's Daily Draft: ${daily.theme.emoji} ${daily.theme.name}`,
+    daily.theme.description,
+    "/"
+  );
 
   // --- Send emails ---
 
