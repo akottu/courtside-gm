@@ -20,9 +20,9 @@ export type MatchFormat = "sealed" | "rounds" | "live";
 export type Visibility = "private" | "public";
 
 /** Live 1v1: seconds on the shot clock for each round. */
-export const LIVE_BID_SECONDS = 20;
+export const LIVE_BID_SECONDS = 24;
 /** Live 1v1: seconds to pick a roster slot for a player you won. */
-export const LIVE_PLACE_SECONDS = 10;
+export const LIVE_PLACE_SECONDS = 8;
 /** Live group: minutes everyone has to lock in their list once it starts. */
 export const LIVE_LIST_MINUTES = 3;
 /** Async games (1v1 and group): how long each player has to make a move. */
