@@ -88,10 +88,10 @@ export default function PlayerCard({
             >
               {player.rating}
             </span>
-            <span className={`w-6 text-right text-[11px] font-bold ${penalty > 0 ? "text-red-400" : "hidden sm:inline text-red-400/20"}`}>
+            <span className={`w-6 text-right text-[11px] font-bold ${penalty > 0 ? "text-red-400" : "text-red-400/20"}`}>
               {penalty > 0 ? `-${penalty}` : "-0"}
             </span>
-            <span className={`w-6 text-right text-[11px] font-bold ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "hidden sm:inline text-emerald-400/20"}`}>
+            <span className={`w-6 text-right text-[11px] font-bold ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/20"}`}>
               +{chemistryBonus ?? 0}
             </span>
           </div>

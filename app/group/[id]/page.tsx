@@ -371,7 +371,7 @@ function GroupPageInner({
     const sealed = match.format === "sealed";
     const clockOut = match.list_deadline ? Date.now() >= new Date(match.list_deadline).getTime() : false;
     return (
-      <Shell>
+      <Shell wide>
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
             Group draft &middot; {cat} &middot; {match.size} GMs &middot; you&rsquo;re hosting
@@ -418,7 +418,10 @@ function GroupPageInner({
             Time&rsquo;s up &mdash; play it out (missing lists pass on everyone)
           </button>
         )}
-        <p className="text-center text-[11px] text-neutral-600">The results show here once the bracket is played.</p>
+
+        {/* Host commissioner view: pool + bids */}
+        {sealed && <HostBidView matchId={match.id} />}
+
         <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
       </Shell>
     );
@@ -537,6 +540,110 @@ function GroupPageInner({
       )}
       <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
     </Shell>
+  );
+}
+
+interface HostBidData {
+  pool: { id: number; name: string; rating: number; positions: string[] }[];
+  bids: Record<number, { name: string; amount: number }[]>;
+  submittedCount: number;
+  totalMembers: number;
+}
+
+function HostBidView({ matchId }: { matchId: string }) {
+  const [data, setData] = useState<HostBidData | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  async function load() {
+    setLoading(true);
+    try {
+      const { getAccessToken } = await import("@/lib/getAccessToken");
+      const token = await getAccessToken();
+      const res = await fetch("/api/group/host-view", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        body: JSON.stringify({ matchId }),
+      });
+      if (res.ok) {
+        const d = await res.json();
+        setData(d as HostBidData);
+      }
+    } catch { /* silent */ }
+    setLoading(false);
+  }
+
+  function handleToggle() {
+    if (!open && !data) void load();
+    setOpen((v) => !v);
+  }
+
+  return (
+    <section className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
+      <button onClick={handleToggle} className="flex w-full items-center justify-between px-5 py-4 text-left">
+        <span className="text-sm font-bold uppercase tracking-widest text-amber-400">Commissioner View</span>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={(e) => { e.stopPropagation(); void load(); }}
+            className="text-[10px] text-neutral-500 hover:text-amber-400 transition"
+          >
+            ↻ Refresh
+          </button>
+          <span className="text-neutral-500">{open ? "▲" : "▼"}</span>
+        </div>
+      </button>
+      {open && (
+        <div className="px-5 pb-5">
+          {loading && !data && <p className="text-xs text-neutral-500">Loading pool &amp; bids…</p>}
+          {data && (
+            <>
+              <p className="mb-3 text-xs text-neutral-500">
+                {data.submittedCount} of {data.totalMembers} lists submitted
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-neutral-800">
+                      <th className="pb-2 pr-3 font-semibold text-neutral-400">Player</th>
+                      <th className="pb-2 pr-3 text-right font-semibold text-neutral-400">OVR</th>
+                      <th className="pb-2 font-semibold text-neutral-400">Bids</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.pool
+                      .sort((a, b) => b.rating - a.rating)
+                      .map((p) => {
+                        const playerBids = data.bids[p.id] ?? [];
+                        return (
+                          <tr key={p.id} className="border-b border-neutral-800/50">
+                            <td className="py-1.5 pr-3 font-semibold text-white">{p.name}</td>
+                            <td className="py-1.5 pr-3 text-right font-mono text-neutral-400">{p.rating}</td>
+                            <td className="py-1.5">
+                              {playerBids.length === 0 ? (
+                                <span className="text-neutral-700">—</span>
+                              ) : (
+                                <span className="text-neutral-300">
+                                  {playerBids.map((b, i) => (
+                                    <span key={i}>
+                                      {i > 0 && <span className="text-neutral-700">, </span>}
+                                      <span className="text-amber-400">${b.amount}</span>
+                                      <span className="text-neutral-500"> {b.name}</span>
+                                    </span>
+                                  ))}
+                                </span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </section>
   );
 }
 
