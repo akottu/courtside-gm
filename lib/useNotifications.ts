@@ -60,7 +60,8 @@ export function useNotifications() {
     const poll = setInterval(() => void refresh(), 30_000);
 
     // Realtime: listen for new notifications
-    let channel: ReturnType<(typeof supabase)["channel"]> | null = null;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let channel: any = null;
     if (supabase) {
       try {
         channel = supabase
