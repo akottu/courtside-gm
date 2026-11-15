@@ -610,9 +610,7 @@ function HostBidView({ matchId }: { matchId: string }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {data.pool
-                      .sort((a, b) => b.rating - a.rating)
-                      .map((p) => {
+                    {data.pool.map((p) => {
                         const playerBids = data.bids[p.id] ?? [];
                         return (
                           <tr key={p.id} className="border-b border-neutral-800/50">
