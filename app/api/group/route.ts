@@ -498,17 +498,21 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       if (!me) throw new HttpError(403, "You're not in this match.");
       if (match.status !== "active" || !match.state) throw new HttpError(400, "This match isn't taking lists.");
       if (match.format !== "sealed") throw new HttpError(400, "This draft is played round by round.");
-      if (me.submitted) throw new HttpError(409, "You've already submitted your list.");
       let list: GroupLine[];
       try {
         list = validateGroupList(match.state, body.bids);
       } catch (err) {
         throw new HttpError(400, (err as Error).message);
       }
-      const ins = await db.from("group_lists").insert({ match_id: match.id, user_id: userId, list });
-      if (ins.error?.code === "23505") throw new HttpError(409, "You've already submitted your list.");
-      if (ins.error) throw new HttpError(500, ins.error.message);
-      await db.from("group_members").update({ submitted: true }).eq("match_id", match.id).eq("user_id", userId);
+      // Upsert: allow re-submission (adjust bids) before the draft resolves
+      const ups = await db.from("group_lists").upsert(
+        { match_id: match.id, user_id: userId, list },
+        { onConflict: "match_id,user_id" }
+      );
+      if (ups.error) throw new HttpError(500, ups.error.message);
+      if (!me.submitted) {
+        await db.from("group_members").update({ submitted: true }).eq("match_id", match.id).eq("user_id", userId);
+      }
       for (let i = 0; i < MAX_RETRIES; i++) {
         const fresh = await load(db, body.id);
         if (fresh.match.status !== "active") break;
