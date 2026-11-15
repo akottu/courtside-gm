@@ -6,6 +6,7 @@ import Avatar from "@/components/Avatar";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
 import { categoryName } from "@/lib/stats";
+import { dailyTheme } from "@/lib/dailyThemes";
 
 interface RecentGame {
   id: string;
@@ -18,6 +19,7 @@ interface RecentGame {
   mode: string;
   opponent_name: string | null;
   played_at: string;
+  challenge_week: string | null;
 }
 
 /** A display-ready activity row — a CPU game, merged PvP match, or group game. */
@@ -37,6 +39,8 @@ interface ActivityRow {
   played_at: string;
   /** Display label: "CPU", "Async", "Live" */
   modeLabel?: string;
+  /** "Daily Draft", "Weekly Challenge", or pool name */
+  gameTypeLabel: string;
   // Group-specific
   groupSize?: number;
   groupLink?: string;
@@ -70,7 +74,7 @@ export default function ActivityFeed() {
       const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
       const { data } = await supabase
         .from("games")
-        .select("id, user_id, category, series_result, user_won, mode, opponent_name, played_at, profiles!inner(display_name, avatar_url)")
+        .select("id, user_id, category, series_result, user_won, mode, opponent_name, played_at, challenge_week, profiles!inner(display_name, avatar_url)")
         .gte("played_at", oneDayAgo)
         .order("played_at", { ascending: false })
         .limit(50);
@@ -91,8 +95,19 @@ export default function ActivityFeed() {
           mode: (r.mode as string) ?? "cpu",
           opponent_name: (r.opponent_name as string) ?? null,
           played_at: r.played_at as string,
+          challenge_week: (r.challenge_week as string) ?? null,
         };
       });
+
+      // Get today's daily theme for labeling
+      let todaysDailyId: string | null = null;
+      try { todaysDailyId = dailyTheme()?.theme.id ?? null; } catch { /* */ }
+
+      function gameTypeLabel(g: RecentGame): string {
+        if (g.challenge_week) return "Weekly Challenge";
+        if (todaysDailyId && g.category === todaysDailyId && g.mode === "cpu") return "Daily Draft";
+        return categoryName(g.category);
+      }
 
       // Merge PvP pairs and build display rows.
       // For PvP, the first row we see for a match is the "host" (created first).
@@ -134,6 +149,7 @@ export default function ActivityFeed() {
             category: hostRow.category,
             played_at: hostRow.played_at,
             modeLabel: hostRow.mode === "pvp_live" ? "Live" : "Async",
+            gameTypeLabel: categoryName(hostRow.category),
           });
         } else {
           // CPU game — player always on left
@@ -153,6 +169,7 @@ export default function ActivityFeed() {
             category: g.category,
             played_at: g.played_at,
             modeLabel: "CPU",
+            gameTypeLabel: gameTypeLabel(g),
           });
         }
         if (merged.length >= 25) break;
@@ -183,6 +200,7 @@ export default function ActivityFeed() {
             rightScore: 0,
             category: r.category as string,
             played_at: r.created_at as string,
+            gameTypeLabel: categoryName(r.category as string),
             groupSize: (r.size as number) ?? 0,
             groupLink: `/group/${r.id as string}`,
           });
@@ -216,7 +234,7 @@ export default function ActivityFeed() {
                   <span className="font-bold text-neutral-200">{r.leftName}</span>
                   <span className="text-neutral-500"> hosted a </span>
                   <span className="font-semibold text-amber-400">{r.groupSize}-GM game</span>
-                  <span className="text-neutral-600"> · {categoryName(r.category)}</span>
+                  <span className="text-neutral-600"> · {r.gameTypeLabel}</span>
                 </div>
                 <span className="whitespace-nowrap text-[10px] text-neutral-600">{timeAgo(r.played_at)}</span>
               </Link>
@@ -237,7 +255,7 @@ export default function ActivityFeed() {
                   {r.rightName}
                 </span>
                 <span className="text-neutral-600">
-                  {" "}· {categoryName(r.category)}
+                  {" "}· {r.gameTypeLabel}
                   {r.modeLabel && r.kind === "pvp" && <> · {r.modeLabel}</>}
                 </span>
               </div>
