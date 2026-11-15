@@ -59,8 +59,9 @@ export default function WeeklyTournament() {
 
   if (loading) return null;
 
-  const alreadyEntered = tournament?.entries?.some((e) => e.user_id === user?.id);
-  const entryCount = tournament?.entries?.length ?? 0;
+  const humanEntries = (tournament?.entries ?? []).filter((e) => !e.is_cpu);
+  const alreadyEntered = humanEntries.some((e) => e.user_id === user?.id);
+  const entryCount = humanEntries.length;
 
   function handleEnter() {
     window.location.href = "/tournament";
@@ -86,10 +87,10 @@ export default function WeeklyTournament() {
             </div>
           </div>
 
-          {/* Entry grid — 4 columns × 2 rows = 8 slots */}
+          {/* Entry grid — 4 columns × 2 rows = 8 slots, humans only */}
           <div className="mt-2 grid grid-cols-4 gap-1">
             {Array.from({ length: 8 }).map((_, i) => {
-              const entry = tournament.entries[i];
+              const entry = humanEntries[i];
               if (entry) {
                 return (
                   <Link
