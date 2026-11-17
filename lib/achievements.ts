@@ -864,21 +864,11 @@ add("Roster building", "underdog-10", "Giant Slayer", "Beat a higher-rated CPU t
 add("Milestones", "played-200-ring", "Lifer", "Play 200 total games. Unlocks the sunset ring.",
   (e, t) => isGame(e) && t.played >= 200, { kind: "ring", id: "sunset" });
 
-// --- New ring achievements ---
-add("Milestones", "won-3-ring", "Triple Threat", "Win 3 series. Unlocks the coral ring.",
-  (e, t) => won(e) && t.won >= 3, { kind: "ring", id: "coral" });
+// --- New ring achievements (9 rings → 30 total) ---
 add("Milestones", "won-7-ring", "Lucky Seven", "Win 7 series. Unlocks the mint ring.",
   (e, t) => won(e) && t.won >= 7, { kind: "ring", id: "mint" });
-add("Milestones", "won-15-ring", "Franchise Builder", "Win 15 series. Unlocks the amber ring.",
-  (e, t) => won(e) && t.won >= 15, { kind: "ring", id: "amber" });
-add("Milestones", "played-100-ring", "Iron Man", "Play 100 total games. Unlocks the steel ring.",
-  (e, t) => isGame(e) && t.played >= 100, { kind: "ring", id: "steel" });
-add("Series drama", "comeback-5-ring", "Comeback Cherry", "Come back from 1-3 to win. Unlocks the cherry ring.",
-  gw((x) => wasAt(x, 1, 3)), { kind: "ring", id: "cherry" });
 add("Series drama", "game7-win-ring", "Game 7 Legend", "Win a game 7. Unlocks the ocean ring.",
   gw((x) => log(x).length === 7), { kind: "ring", id: "ocean" });
-add("Milestones", "won-10-ring", "Double Digits", "Win 10 series. Unlocks the lavender ring.",
-  (e, t) => won(e) && t.won >= 10, { kind: "ring", id: "lavender" });
 add("Series drama", "streak-10-ring", "On Fire", "Win 10 series in a row. Unlocks the rose gold ring.",
   (e, t) => won(e) && t.streak >= 10, { kind: "ring", id: "rose_gold" });
 add("Milestones", "won-150-ring", "Northern Lights", "Win 150 series. Unlocks the aurora ring.",
@@ -887,24 +877,14 @@ add("Series drama", "sweep-15-ring", "Scorched Earth", "Sweep 15 series. Unlocks
   (e, t) => won(e) && isGame(e) && myLosses(e.game) === 0 && t.sweeps >= 15, { kind: "ring", id: "inferno" });
 add("Milestones", "won-250-ring", "Galactic", "Win 250 series. Unlocks the galaxy ring.",
   (e, t) => won(e) && t.won >= 250, { kind: "ring", id: "galaxy" });
-add("Series drama", "sweep-3-ring", "Cold Snap", "Sweep 3 series. Unlocks the frostbite ring.",
-  (e, t) => won(e) && isGame(e) && myLosses(e.game) === 0 && t.sweeps >= 3, { kind: "ring", id: "frost_bite" });
 add("Milestones", "won-100-ring", "Blood Moon Rising", "Win 100 series. Unlocks the blood moon ring.",
   (e, t) => won(e) && t.won >= 100, { kind: "ring", id: "blood_moon" });
 add("Milestones", "won-300-ring", "Holographic", "Win 300 series. Unlocks the hologram ring.",
   (e, t) => won(e) && t.won >= 300, { kind: "ring", id: "hologram" });
-add("Roster building", "underdog-15-ring", "Black Ice", "Beat a higher-rated CPU team 15 times. Unlocks the black ice ring.",
-  (e, t) => won(e) && isGame(e) && gap(e.game) > 0 && t.lowerRatedWins >= 15, { kind: "ring", id: "black_ice" });
-add("Milestones", "played-50-ring", "Peridot Grind", "Play 50 total games. Unlocks the peridot ring.",
-  (e, t) => isGame(e) && t.played >= 50, { kind: "ring", id: "peridot" });
-add("Milestones", "won-200-ring", "Prismatic", "Win 200 series. Unlocks the opal ring.",
-  (e, t) => won(e) && t.won >= 200, { kind: "ring", id: "opal" });
-add("Series drama", "streak-7-ring", "Magma Flow", "Win 7 series in a row. Unlocks the magma ring.",
-  (e, t) => won(e) && t.streak >= 7, { kind: "ring", id: "magma" });
-add("Milestones", "played-300-ring", "Titanium Will", "Play 300 total games. Unlocks the titanium ring.",
-  (e, t) => isGame(e) && t.played >= 300, { kind: "ring", id: "titanium" });
 add("Milestones", "won-400-ring", "Going Supernova", "Win 400 series. Unlocks the supernova ring.",
   (e, t) => won(e) && t.won >= 400, { kind: "ring", id: "supernova" });
+add("Roster building", "underdog-15-ring", "Cold Blooded", "Beat a higher-rated CPU team 15 times. Unlocks the black ice ring.",
+  (e, t) => won(e) && isGame(e) && gap(e.game) > 0 && t.lowerRatedWins >= 15, { kind: "ring", id: "black_ice" });
 
 // --- More name colors ---
 add("Series drama", "sweep-5-color", "Frostbite", "Sweep 5 series. Unlocks the Frost Blue name color.",
