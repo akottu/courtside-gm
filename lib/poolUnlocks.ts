@@ -331,6 +331,8 @@ const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
   "space-jam-2": { name: "Space Jam 2", description: "A New Legacy — the 2021 squad" },
   "uncle-drew": { name: "Uncle Drew", description: "Get buckets — the 2018 movie cast" },
   "like-mike": { name: "Like Mike", description: "NBA cameos from the 2002 classic" },
+  "hustle": { name: "Hustle", description: "NBA stars from the 2022 Adam Sandler film" },
+  "blue-chips": { name: "Blue Chips", description: "Blue-chip recruits — the 1994 movie and beyond" },
 };
 
 /** Get pool display info (name, emoji, description) from categories or themes. */

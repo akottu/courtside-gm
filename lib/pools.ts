@@ -126,6 +126,8 @@ import spaceJam from "@/data/pools/space-jam.json";
 import spaceJam2 from "@/data/pools/space-jam-2.json";
 import uncleDrew from "@/data/pools/uncle-drew.json";
 import likeMike from "@/data/pools/like-mike.json";
+import hustle from "@/data/pools/hustle.json";
+import blueChips from "@/data/pools/blue-chips.json";
 
 // Ultimate
 import goatDebate from "@/data/pools/goat-debate.json";
@@ -260,6 +262,8 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "space-jam-2": spaceJam2 as PoolEntry[],
   "uncle-drew": uncleDrew as PoolEntry[],
   "like-mike": likeMike as PoolEntry[],
+  "hustle": hustle as PoolEntry[],
+  "blue-chips": blueChips as PoolEntry[],
   // Ultimate
   "goat-debate": goatDebate as PoolEntry[],
   "floor-raisers": floorRaisers as PoolEntry[],

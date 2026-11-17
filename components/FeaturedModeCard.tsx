@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import { useAuth } from "@/lib/AuthContext";
 import { currentFeaturedMode, featuredTimeLeft } from "@/lib/featuredMode";
 
 /**
@@ -11,7 +9,6 @@ import { currentFeaturedMode, featuredTimeLeft } from "@/lib/featuredMode";
  * Rotates weekly (Sunday midnight ET).
  */
 export default function FeaturedModeCard() {
-  const { user, loading, signInWithGoogle } = useAuth();
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -52,23 +49,12 @@ export default function FeaturedModeCard() {
           </p>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-2">
-          {loading ? null : user ? (
-            <Link
-              href={mode.href(featured.week)}
-              className="rounded-xl px-4 py-2.5 text-sm font-bold text-black transition hover:opacity-90 active:scale-[0.98]"
-              style={{ background: mode.color }}
-            >
-              Play
-            </Link>
-          ) : (
-            <button
-              onClick={() => void signInWithGoogle()}
-              className="rounded-xl px-4 py-2.5 text-sm font-bold text-black transition hover:opacity-90 active:scale-[0.98]"
-              style={{ background: mode.color }}
-            >
-              Sign in
-            </button>
-          )}
+          <span
+            className="rounded-xl px-4 py-2.5 text-sm font-bold text-white/60 cursor-default"
+            style={{ background: `${mode.color}30` }}
+          >
+            Coming soon
+          </span>
         </div>
       </div>
 

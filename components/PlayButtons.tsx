@@ -45,8 +45,11 @@ export default function PlayButtons() {
     router.push(`/draft?category=${pool}`);
   }
 
+  const ACTIVE_MODES = [
+    { title: "Blacktop", emoji: "🏀", href: "/blacktop?category=modern-day" },
+  ];
+
   const COMING_SOON = [
-    { title: "Blacktop", emoji: "🏀" },
     { title: "Full GM", emoji: "📋" },
     { title: "Gauntlet", emoji: "🔥" },
     { title: "Playoff Run", emoji: "🏆" },
@@ -101,8 +104,18 @@ export default function PlayButtons() {
         <span className="text-xs font-semibold text-neutral-500 group-hover:text-neutral-300">Browse all pools · vs CPU →</span>
       </Link>
 
-      {/* Coming soon modes */}
+      {/* Mode tiles: active + coming soon */}
       <div className="grid grid-cols-6 gap-1">
+        {ACTIVE_MODES.map((item) => (
+          <Link
+            key={item.title}
+            href={item.href}
+            className="flex flex-col items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/5 px-1 py-2 text-center transition hover:border-amber-500 hover:bg-amber-500/10"
+          >
+            <span className="text-xs">{item.emoji}</span>
+            <span className="mt-0.5 text-[9px] font-bold leading-tight text-amber-400">{item.title}</span>
+          </Link>
+        ))}
         {COMING_SOON.map((item) => (
           <div
             key={item.title}
