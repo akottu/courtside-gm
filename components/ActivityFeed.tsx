@@ -71,13 +71,13 @@ export default function ActivityFeed() {
     let cancelled = false;
 
     void (async () => {
-      const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
       const { data } = await supabase
         .from("games")
         .select("id, user_id, category, series_result, user_won, mode, opponent_name, played_at, challenge_week, profiles!inner(display_name, avatar_url)")
-        .gte("played_at", oneDayAgo)
+        .gte("played_at", sevenDaysAgo)
         .order("played_at", { ascending: false })
-        .limit(50);
+        .limit(100);
 
       if (cancelled || !data) return;
 
@@ -192,7 +192,7 @@ export default function ActivityFeed() {
         .from("group_matches")
         .select("id, host_id, category, size, status, created_at, profiles!group_matches_host_id_fkey(display_name, avatar_url)")
         .eq("status", "done")
-        .gte("created_at", oneDayAgo)
+        .gte("created_at", sevenDaysAgo)
         .order("created_at", { ascending: false })
         .limit(20);
 
@@ -221,15 +221,13 @@ export default function ActivityFeed() {
 
       // Sort all rows by played_at descending and take top 25
       merged.sort((a, b) => b.played_at.localeCompare(a.played_at));
-      setRows(merged.slice(0, 25));
+      setRows(merged.slice(0, 50));
     })();
 
     return () => { cancelled = true; };
   }, [user]);
 
-  // Admin-only: only show to akottu for monitoring
-  const isAdmin = user?.email === "akottu@gmail.com";
-  if (!isAdmin || rows.length === 0) return null;
+  if (!user || rows.length === 0) return null;
 
   const visible = expanded ? rows : rows.slice(0, 5);
 
