@@ -99,6 +99,22 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
     pools: ["space-jam", "space-jam-2", "uncle-drew", "like-mike", "hustle", "blue-chips"],
   },
   {
+    label: "Entertainment",
+    pools: ["the-analysts", "sneaker-icons", "players-who-rap"],
+  },
+  {
+    label: "Showcase",
+    pools: ["dunk-contest", "2k-covers"],
+  },
+  {
+    label: "Family",
+    pools: ["nba-brothers", "nba-dads-and-sons"],
+  },
+  {
+    label: "Fun",
+    pools: ["left-handed", "under-six-feet", "one-and-done"],
+  },
+  {
     label: "Ultimate",
     pools: ["fifty-forty-ninety", "two-way", "floor-raisers", "goat-debate", "all-decades", "legends"],
   },
