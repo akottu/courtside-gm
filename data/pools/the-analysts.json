@@ -1,0 +1,299 @@
+[
+  {
+    "entryId": "shaquille-oneal-lakers-the-analysts",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x Champion",
+      "MVP",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4
+  },
+  {
+    "entryId": "charles-barkley-76ers-the-analysts",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "kevin-garnett-timberwolves-the-analysts",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "MVP",
+      "Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "dwyane-wade-heat-the-analysts",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3
+  },
+  {
+    "entryId": "paul-pierce-celtics-the-analysts",
+    "playerId": 60,
+    "name": "Paul Pierce",
+    "number": 34,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Wizards"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "vince-carter-raptors-the-analysts",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Nets",
+      "Suns"
+    ],
+    "rating": 83,
+    "accolades": [
+      "8x All-Star",
+      "Dunk Legend"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jamal-crawford-bulls-the-analysts",
+    "playerId": 125,
+    "name": "Jamal Crawford",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Hawks",
+      "Clippers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x 6th Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "reggie-miller-pacers-the-analysts",
+    "playerId": 58,
+    "name": "Reggie Miller",
+    "number": 31,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "5x All-Star",
+      "Clutch Shooter"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "chris-webber-warriors-the-analysts",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bullets",
+      "Kings"
+    ],
+    "rating": 83,
+    "accolades": [
+      "5x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "gary-payton-supersonics-the-analysts",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Defensive POY",
+      "The Glove"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "grant-hill-pistons-the-analysts",
+    "playerId": 75,
+    "name": "Grant Hill",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Magic",
+      "Suns"
+    ],
+    "rating": 83,
+    "accolades": [
+      "7x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "steve-smith-heat-the-analysts",
+    "playerId": 197,
+    "name": "Steve Smith",
+    "number": 8,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hawks",
+      "Trail Blazers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "robert-horry-rockets-the-analysts",
+    "playerId": 112,
+    "name": "Robert Horry",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Lakers",
+      "Spurs"
+    ],
+    "rating": 75,
+    "accolades": [
+      "7x Champion",
+      "Big Shot Bob"
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

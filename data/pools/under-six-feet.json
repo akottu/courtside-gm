@@ -1,0 +1,257 @@
+[
+  {
+    "entryId": "muggsy-bogues-bullets-under-six-feet",
+    "playerId": 462,
+    "name": "Muggsy Bogues",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Hornets",
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 75,
+    "accolades": [
+      "5'3\" NBA player",
+      "Hornets legend",
+      "Blocked Ewing"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "spud-webb-hawks-under-six-feet",
+    "playerId": 461,
+    "name": "Spud Webb",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Kings",
+      "Timberwolves",
+      "Magic"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Slam Dunk Champion at 5'7\"",
+      "Tiny but mighty"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "nate-robinson-knicks-under-six-feet",
+    "playerId": 126,
+    "name": "Nate Robinson",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics",
+      "Bulls"
+    ],
+    "rating": 73,
+    "accolades": [
+      "3x Dunk Champion"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "isaiah-thomas-kings-under-six-feet",
+    "playerId": 392,
+    "name": "Isaiah Thomas",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Suns",
+      "Celtics",
+      "Cavaliers",
+      "Lakers",
+      "Nuggets",
+      "Wizards",
+      "Hornets",
+      "Mavericks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x All-Star",
+      "All-NBA",
+      "5'9\" legend",
+      "IT4"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "allen-iverson-76ers-under-six-feet",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "chris-paul-hornets-under-six-feet",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers",
+      "Rockets",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Assists Leader",
+      "Steals Leader"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "isiah-thomas-pistons-under-six-feet",
+    "playerId": 24,
+    "name": "Isiah Thomas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "calvin-murphy-rockets-under-six-feet",
+    "playerId": 322,
+    "name": "Calvin Murphy",
+    "number": 23,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "Free Throw King"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "damon-stoudamire-raptors-under-six-feet",
+    "playerId": 371,
+    "name": "Damon Stoudamire",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Trail Blazers",
+      "Grizzlies"
+    ],
+    "rating": 77,
+    "accolades": [
+      "ROY 1996",
+      "First Raptor"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "nate-archibald-royals-under-six-feet",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "Led NBA in Points & Assists"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "kemba-walker-bobcats/hornets-under-six-feet",
+    "playerId": 190,
+    "name": "Kemba Walker",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bobcats/Hornets",
+    "teams": [
+      "Bobcats/Hornets",
+      "Celtics"
+    ],
+    "rating": 80,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

@@ -129,6 +129,24 @@ import likeMike from "@/data/pools/like-mike.json";
 import hustle from "@/data/pools/hustle.json";
 import blueChips from "@/data/pools/blue-chips.json";
 
+// Entertainment
+import theAnalysts from "@/data/pools/the-analysts.json";
+import sneakerIcons from "@/data/pools/sneaker-icons.json";
+import playersWhoRap from "@/data/pools/players-who-rap.json";
+
+// Showcase
+import dunkContest from "@/data/pools/dunk-contest.json";
+import twoKCovers from "@/data/pools/2k-covers.json";
+
+// Family
+import nbaBrothers from "@/data/pools/nba-brothers.json";
+import nbaDadsAndSons from "@/data/pools/nba-dads-and-sons.json";
+
+// Fun
+import leftHanded from "@/data/pools/left-handed.json";
+import underSixFeet from "@/data/pools/under-six-feet.json";
+import oneAndDone from "@/data/pools/one-and-done.json";
+
 // Ultimate
 import goatDebate from "@/data/pools/goat-debate.json";
 import floorRaisers from "@/data/pools/floor-raisers.json";
@@ -264,6 +282,20 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "like-mike": likeMike as PoolEntry[],
   "hustle": hustle as PoolEntry[],
   "blue-chips": blueChips as PoolEntry[],
+  // Entertainment
+  "the-analysts": theAnalysts as PoolEntry[],
+  "sneaker-icons": sneakerIcons as PoolEntry[],
+  "players-who-rap": playersWhoRap as PoolEntry[],
+  // Showcase
+  "dunk-contest": dunkContest as PoolEntry[],
+  "2k-covers": twoKCovers as PoolEntry[],
+  // Family
+  "nba-brothers": nbaBrothers as PoolEntry[],
+  "nba-dads-and-sons": nbaDadsAndSons as PoolEntry[],
+  // Fun
+  "left-handed": leftHanded as PoolEntry[],
+  "under-six-feet": underSixFeet as PoolEntry[],
+  "one-and-done": oneAndDone as PoolEntry[],
   // Ultimate
   "goat-debate": goatDebate as PoolEntry[],
   "floor-raisers": floorRaisers as PoolEntry[],

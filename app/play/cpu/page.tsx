@@ -186,6 +186,30 @@ function PoolCard({
   );
 }
 
+function CollapsibleGroup({ label, count, defaultOpen = false, children }: {
+  label: string;
+  count: number;
+  defaultOpen?: boolean;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  // Open when default changes (search mode)
+  useEffect(() => { setOpen(defaultOpen); }, [defaultOpen]);
+  return (
+    <div className="w-full">
+      <button
+        onClick={() => setOpen(!open)}
+        className="mb-2 flex w-full items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-neutral-500 transition hover:text-neutral-300"
+      >
+        {label}
+        <span className="rounded-full bg-neutral-800 px-1.5 py-0.5 text-[9px] font-bold text-neutral-600">{count}</span>
+        <span className="text-[10px]">{open ? "▲" : "▼"}</span>
+      </button>
+      {open && children}
+    </div>
+  );
+}
+
 export default function CpuPage() {
   usePoolUnlockSync(); // Retroactively unlock pools from past wins
   const [cpuDiff, setCpuDiff] = useState<CpuDifficulty>("medium");
@@ -360,16 +384,18 @@ export default function CpuPage() {
             </div>
 
             {filteredCategories.map((cat) => (
-              <div key={cat.label} className="w-full">
-                <h2 className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">
-                  {cat.label}
-                </h2>
+              <CollapsibleGroup
+                key={cat.label}
+                label={cat.label}
+                count={cat.pools.length}
+                defaultOpen={isSearching || ["Starter", "Rivalries", "Movies"].includes(cat.label)}
+              >
                 <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
                   {cat.pools.map((poolId) => (
                     <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} diffParam={diffParam} onPurchase={handlePurchase} />
                   ))}
                 </div>
-              </div>
+              </CollapsibleGroup>
             ))}
 
             {isSearching && filteredCategories.length === 0 && (
