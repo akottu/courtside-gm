@@ -21,7 +21,7 @@ interface RosterSlotProps {
   onPlace?: (index: number) => void;
 }
 
-export default function RosterSlot({ entry, index, placeable = false, penalty, showRating = false, chemistrySlots, chemistryBonus, category, onPlace }: RosterSlotProps) {
+export default function RosterSlot({ entry, index, placeable = false, penalty, showRating = true, chemistrySlots, chemistryBonus, category, onPlace }: RosterSlotProps) {
   const positionLabel = ROSTER_POSITIONS[index];
 
   let slot;
