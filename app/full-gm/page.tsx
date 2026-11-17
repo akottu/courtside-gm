@@ -297,7 +297,7 @@ function FullGmInner() {
             )}
             {state.current && (
               <>
-                <PlayerCard player={state.current} showRating />
+                <PlayerCard player={state.current} showRating size="md" />
                 <BidInput
                   key={state.current.id}
                   budget={state.userBudget}

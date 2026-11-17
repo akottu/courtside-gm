@@ -160,7 +160,7 @@ export default function GroupRounds({
                     }}
                   />
                 ))}
-              <PlayerCard key={player.id} player={player} showRating />
+              <PlayerCard key={player.id} player={player} showRating size="md" />
               {!bidders.includes(me) ? (
                 <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
                   Your roster is full. Sit back and watch the rest go.

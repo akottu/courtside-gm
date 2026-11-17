@@ -41,17 +41,17 @@ export const GM_POSITION_LABELS: Record<string, string> = {
   "8th": "8th Man",
   "9th": "Deep Bench",
   "10th": "Deep Bench",
-  "11th": "Deep Bench",
-  "12th": "End of Bench",
-  "13th": "End of Bench",
+  "11th": "Benchwarmer",
+  "12th": "Benchwarmer",
+  "13th": "Benchwarmer",
 };
 
 /** Impact multipliers per roster slot index (0-12) */
 export const GM_SLOT_WEIGHTS: number[] = [
   1.0, 1.0, 1.0, 1.0, 1.0,  // Starters
   0.8, 0.6, 0.4,              // Key reserves
-  0.1, 0.1, 0.1,              // Deep bench
-  0.1, 0.1,                   // End of bench
+  0.2, 0.2,                    // Deep bench
+  0.1, 0.1, 0.1,              // Benchwarmers
 ];
 
 /** Star multipliers applied on top of slot weights */

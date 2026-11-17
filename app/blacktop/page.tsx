@@ -294,7 +294,7 @@ function BlacktopInner() {
             <p className="text-xs text-neutral-500">
               Player {state.history.length + 1} of {state.pool.length}
             </p>
-            <PlayerCard player={state.current} showRating />
+            <PlayerCard player={state.current} showRating size="md" />
             <BidInput
               key={state.current.id}
               budget={state.userBudget}
