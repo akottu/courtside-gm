@@ -50,11 +50,8 @@ export default function PlayButtons() {
     { title: "Full GM", emoji: "📋", href: "/full-gm?category=modern-day" },
     { title: "Gauntlet", emoji: "🔥", href: "/gauntlet" },
     { title: "Playoff", emoji: "🏆", href: "/playoff-run" },
+    { title: "Career", emoji: "📈", href: "/career?category=modern-day" },
     { title: "Mystery", emoji: "❓", href: "/mystery?category=modern-day" },
-  ];
-
-  const COMING_SOON = [
-    { title: "Career", emoji: "📈" },
   ];
 
   return (
@@ -115,15 +112,6 @@ export default function PlayButtons() {
             <span className="text-xs">{item.emoji}</span>
             <span className="mt-0.5 text-[9px] font-bold leading-tight text-amber-400">{item.title}</span>
           </Link>
-        ))}
-        {COMING_SOON.map((item) => (
-          <div
-            key={item.title}
-            className="flex flex-col items-center justify-center rounded-lg border border-dashed border-neutral-800 bg-neutral-950/40 px-1 py-2 text-center opacity-40"
-          >
-            <span className="text-xs">{item.emoji}</span>
-            <span className="mt-0.5 text-[9px] font-bold leading-tight text-neutral-600">{item.title}</span>
-          </div>
         ))}
       </div>
     </section>
