@@ -210,4 +210,10 @@ export const RINGS: Record<string, Ring> = {
   hologram: { label: "Hologram", css: "conic-gradient(#F0ABFC,#67E8F9,#FDE047,#A3E635,#F0ABFC)", cost: 3000 },
   supernova: { label: "Supernova", css: "conic-gradient(#FEFCE8,#FDE047,#F97316,#EF4444,#FEFCE8)", cost: 3000 },
   black_ice: { label: "Black Ice", css: "linear-gradient(135deg,#0F172A,#38BDF8,#0F172A)", cost: 1500 },
+  coral: { label: "Coral", css: "linear-gradient(135deg,#FB7185,#FECDD3,#E11D48)", cost: 500 },
+  amber: { label: "Amber", css: "linear-gradient(135deg,#F59E0B,#FEF3C7,#D97706)", cost: 750 },
+  lavender: { label: "Lavender", css: "linear-gradient(135deg,#A78BFA,#EDE9FE,#7C3AED)", cost: 750 },
+  cherry: { label: "Cherry", css: "linear-gradient(135deg,#BE123C,#FDA4AF,#9F1239)", cost: 1000 },
+  magma: { label: "Magma", css: "linear-gradient(135deg,#7F1D1D,#EF4444,#FCD34D)", cost: 1500 },
+  opal: { label: "Opal", css: "conic-gradient(#FDE68A,#C4B5FD,#99F6E4,#FBCFE8,#FDE68A)", cost: 2500 },
 };

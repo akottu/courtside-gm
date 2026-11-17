@@ -885,6 +885,18 @@ add("Milestones", "won-400-ring", "Going Supernova", "Win 400 series. Unlocks th
   (e, t) => won(e) && t.won >= 400, { kind: "ring", id: "supernova" });
 add("Roster building", "underdog-15-ring", "Cold Blooded", "Beat a higher-rated CPU team 15 times. Unlocks the black ice ring.",
   (e, t) => won(e) && isGame(e) && gap(e.game) > 0 && t.lowerRatedWins >= 15, { kind: "ring", id: "black_ice" });
+add("Milestones", "won-3-ring", "Triple Threat", "Win 3 series. Unlocks the coral ring.",
+  (e, t) => won(e) && t.won >= 3, { kind: "ring", id: "coral" });
+add("Milestones", "won-15-ring", "Franchise Builder", "Win 15 series. Unlocks the amber ring.",
+  (e, t) => won(e) && t.won >= 15, { kind: "ring", id: "amber" });
+add("Milestones", "won-10-ring", "Double Digits", "Win 10 series. Unlocks the lavender ring.",
+  (e, t) => won(e) && t.won >= 10, { kind: "ring", id: "lavender" });
+add("Series drama", "comeback-ring", "Comeback Cherry", "Come back from 1-3 to win. Unlocks the cherry ring.",
+  gw((x) => wasAt(x, 1, 3)), { kind: "ring", id: "cherry" });
+add("Series drama", "streak-7-ring", "Magma Flow", "Win 7 series in a row. Unlocks the magma ring.",
+  (e, t) => won(e) && t.streak >= 7, { kind: "ring", id: "magma" });
+add("Milestones", "won-200-ring", "Prismatic", "Win 200 series. Unlocks the opal ring.",
+  (e, t) => won(e) && t.won >= 200, { kind: "ring", id: "opal" });
 
 // --- More name colors ---
 add("Series drama", "sweep-5-color", "Frostbite", "Sweep 5 series. Unlocks the Frost Blue name color.",
