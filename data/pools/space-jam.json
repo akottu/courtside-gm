@@ -1,0 +1,162 @@
+[
+  {
+    "entryId": "michael-jordan-bulls-space-jam",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 99,
+    "accolades": [
+      "6x Champion",
+      "5x MVP",
+      "6x Finals MVP",
+      "10x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 6
+  },
+  {
+    "entryId": "charles-barkley-76ers-space-jam",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "patrick-ewing-knicks-space-jam",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "11x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "Jamaica",
+    "rings": 0
+  },
+  {
+    "entryId": "muggsy-bogues-bullets-space-jam",
+    "playerId": 462,
+    "name": "Muggsy Bogues",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Hornets",
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 75,
+    "accolades": [
+      "5'3\" NBA player",
+      "Hornets legend",
+      "Blocked Ewing"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "larry-johnson-hornets-space-jam",
+    "playerId": 198,
+    "name": "Larry Johnson",
+    "number": 2,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "shawn-bradley-76ers-space-jam",
+    "playerId": 230,
+    "name": "Shawn Bradley",
+    "number": 76,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 50,
+    "accolades": [
+      "#2 Pick, 1993"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "larry-bird-celtics-space-jam",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "3x Champion",
+      "3x MVP"
+    ],
+    "country": "USA",
+    "rings": 3
+  }
+]

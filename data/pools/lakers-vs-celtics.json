@@ -1,0 +1,454 @@
+[
+  {
+    "entryId": "kobe-bryant-lakers-lakers-vs-celtics",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "5x Champion",
+      "MVP",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5
+  },
+  {
+    "entryId": "magic-johnson-lakers-lakers-vs-celtics",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "5x Champion",
+      "3x MVP",
+      "Rookie Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5
+  },
+  {
+    "entryId": "kareem-abdul-jabbar-lakers-lakers-vs-celtics",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Bucks"
+    ],
+    "rating": 97,
+    "accolades": [
+      "6x MVP",
+      "6x Champion",
+      "Former All-Time Scoring Leader"
+    ],
+    "country": "USA",
+    "rings": 6
+  },
+  {
+    "entryId": "shaquille-oneal-lakers-lakers-vs-celtics",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x Champion",
+      "MVP",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4
+  },
+  {
+    "entryId": "jerry-west-lakers-lakers-vs-celtics",
+    "playerId": 15,
+    "name": "Jerry West",
+    "number": 44,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "The Logo",
+      "Finals MVP",
+      "14x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "elgin-baylor-lakers-lakers-vs-celtics",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "11x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "wilt-chamberlain-warriors-lakers-vs-celtics",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "4x MVP",
+      "100-Point Game",
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "james-worthy-lakers-lakers-vs-celtics",
+    "playerId": 272,
+    "name": "James Worthy",
+    "number": 42,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "Big Game James"
+    ],
+    "country": "USA",
+    "rings": 3
+  },
+  {
+    "entryId": "pau-gasol-lakers-lakers-vs-celtics",
+    "playerId": 185,
+    "name": "Pau Gasol",
+    "number": 16,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Grizzlies",
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "6x All-Star"
+    ],
+    "country": "Spain",
+    "rings": 2
+  },
+  {
+    "entryId": "gail-goodrich-lakers-lakers-vs-celtics",
+    "playerId": 324,
+    "name": "Gail Goodrich",
+    "number": 25,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "5x All-Star",
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "larry-bird-celtics-lakers-vs-celtics",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "3x Champion",
+      "3x MVP"
+    ],
+    "country": "USA",
+    "rings": 3
+  },
+  {
+    "entryId": "bill-russell-celtics-lakers-vs-celtics",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "11x Champion",
+      "5x MVP"
+    ],
+    "country": "USA",
+    "rings": 11
+  },
+  {
+    "entryId": "john-havlicek-celtics-lakers-vs-celtics",
+    "playerId": 261,
+    "name": "John Havlicek",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "8x Champion",
+      "Finals MVP",
+      "13x All-Star"
+    ],
+    "country": "USA",
+    "rings": 8
+  },
+  {
+    "entryId": "bob-cousy-celtics-lakers-vs-celtics",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "6x Champion",
+      "MVP",
+      "8x Assists Leader"
+    ],
+    "country": "USA",
+    "rings": 6
+  },
+  {
+    "entryId": "paul-pierce-celtics-lakers-vs-celtics",
+    "playerId": 60,
+    "name": "Paul Pierce",
+    "number": 34,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Wizards"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "kevin-garnett-timberwolves-lakers-vs-celtics",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "MVP",
+      "Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "ray-allen-bucks-lakers-vs-celtics",
+    "playerId": 35,
+    "name": "Ray Allen",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "SuperSonics",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Time 3PT Leader"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "sam-jones-celtics-lakers-vs-celtics",
+    "playerId": 263,
+    "name": "Sam Jones",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "10x Champion",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 10
+  },
+  {
+    "entryId": "dave-cowens-celtics-lakers-vs-celtics",
+    "playerId": 146,
+    "name": "Dave Cowens",
+    "number": 18,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x Champion",
+      "MVP"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "robert-parish-celtics-lakers-vs-celtics",
+    "playerId": 267,
+    "name": "Robert Parish",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Warriors"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x Champion",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4
+  }
+]

@@ -1,0 +1,406 @@
+[
+  {
+    "entryId": "larry-bird-celtics-celtics-vs-sixers",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "3x Champion",
+      "3x MVP"
+    ],
+    "country": "USA",
+    "rings": 3
+  },
+  {
+    "entryId": "bill-russell-celtics-celtics-vs-sixers",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "11x Champion",
+      "5x MVP"
+    ],
+    "country": "USA",
+    "rings": 11
+  },
+  {
+    "entryId": "john-havlicek-celtics-celtics-vs-sixers",
+    "playerId": 261,
+    "name": "John Havlicek",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "8x Champion",
+      "Finals MVP",
+      "13x All-Star"
+    ],
+    "country": "USA",
+    "rings": 8
+  },
+  {
+    "entryId": "bob-cousy-celtics-celtics-vs-sixers",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "6x Champion",
+      "MVP",
+      "8x Assists Leader"
+    ],
+    "country": "USA",
+    "rings": 6
+  },
+  {
+    "entryId": "paul-pierce-celtics-celtics-vs-sixers",
+    "playerId": 60,
+    "name": "Paul Pierce",
+    "number": 34,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Wizards"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "kevin-garnett-timberwolves-celtics-vs-sixers",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "MVP",
+      "Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "ray-allen-bucks-celtics-vs-sixers",
+    "playerId": 35,
+    "name": "Ray Allen",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "SuperSonics",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Time 3PT Leader"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "sam-jones-celtics-celtics-vs-sixers",
+    "playerId": 263,
+    "name": "Sam Jones",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "10x Champion",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 10
+  },
+  {
+    "entryId": "allen-iverson-76ers-celtics-vs-sixers",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "julius-erving-76ers-celtics-vs-sixers",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Dr. J"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "moses-malone-76ers-celtics-vs-sixers",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 2,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Rockets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x MVP",
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "charles-barkley-76ers-celtics-vs-sixers",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "wilt-chamberlain-warriors-celtics-vs-sixers",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "4x MVP",
+      "100-Point Game",
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "joel-embiid-76ers-celtics-vs-sixers",
+    "playerId": 45,
+    "name": "Joel Embiid",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "hal-greer-76ers-celtics-vs-sixers",
+    "playerId": 260,
+    "name": "Hal Greer",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "10x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "bobby-jones-nuggets-celtics-vs-sixers",
+    "playerId": 347,
+    "name": "Bobby Jones",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "76ers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "5x All-Star",
+      "6th Man Award",
+      "1x Champion"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "billy-cunningham-76ers-celtics-vs-sixers",
+    "playerId": 258,
+    "name": "Billy Cunningham",
+    "number": 32,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "dolph-schayes-nationals-celtics-vs-sixers",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "12x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1
+  }
+]

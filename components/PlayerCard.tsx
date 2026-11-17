@@ -23,7 +23,7 @@ interface PlayerCardProps {
 
 export default function PlayerCard({
   player,
-  showRating = false,
+  showRating = true,
   yourBid,
   opponentBid,
   autoAssigned = false,

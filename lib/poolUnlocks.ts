@@ -319,6 +319,18 @@ const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
   "ringer-top-40": { name: "Ringer Top 40", description: "The Ringer's most valuable careers ranking" },
   "backpicks-goat": { name: "Backpicks GOAT", description: "Ben Taylor's analytically rigorous all-time top 40" },
   "hoopshype-25": { name: "HoopsHype 25", description: "The consensus top 25 greatest players ever" },
+  // Rivalry pools
+  "lakers-vs-celtics": { name: "Lakers vs Celtics", description: "The greatest rivalry in NBA history" },
+  "bulls-vs-pistons": { name: "Bulls vs Pistons", description: "Bad Boys vs His Airness" },
+  "heat-vs-knicks": { name: "Heat vs Knicks", description: "90s grit meets South Beach flash" },
+  "warriors-vs-cavaliers": { name: "Warriors vs Cavs", description: "The modern-era Finals rivalry" },
+  "spurs-vs-lakers": { name: "Spurs vs Lakers", description: "Duncan vs Kobe — a generation of battles" },
+  "celtics-vs-sixers": { name: "Celtics vs Sixers", description: "East Coast rivalry since the 60s" },
+  // Movie pools
+  "space-jam": { name: "Space Jam", description: "The Monstars' stolen talent — 1996 cast" },
+  "space-jam-2": { name: "Space Jam 2", description: "A New Legacy — the 2021 squad" },
+  "uncle-drew": { name: "Uncle Drew", description: "Get buckets — the 2018 movie cast" },
+  "like-mike": { name: "Like Mike", description: "NBA cameos from the 2002 classic" },
 };
 
 /** Get pool display info (name, emoji, description) from categories or themes. */

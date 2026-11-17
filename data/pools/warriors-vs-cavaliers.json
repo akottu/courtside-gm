@@ -1,0 +1,347 @@
+[
+  {
+    "entryId": "stephen-curry-warriors-warriors-vs-cavaliers",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 93,
+    "accolades": [
+      "4x Champion",
+      "2x MVP",
+      "Greatest Shooter Ever"
+    ],
+    "country": "USA",
+    "rings": 4
+  },
+  {
+    "entryId": "kevin-durant-supersonics/thunder-warriors-vs-cavaliers",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "SuperSonics/Thunder",
+    "teams": [
+      "SuperSonics/Thunder",
+      "Warriors",
+      "Suns"
+    ],
+    "rating": 94,
+    "accolades": [
+      "2x Champion",
+      "MVP",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2
+  },
+  {
+    "entryId": "klay-thompson-warriors-warriors-vs-cavaliers",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "4x Champion",
+      "Splash Brother"
+    ],
+    "country": "USA",
+    "rings": 4
+  },
+  {
+    "entryId": "draymond-green-warriors-warriors-vs-cavaliers",
+    "playerId": 62,
+    "name": "Draymond Green",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x Champion",
+      "Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 4
+  },
+  {
+    "entryId": "andre-iguodala-76ers-warriors-vs-cavaliers",
+    "playerId": 118,
+    "name": "Andre Iguodala",
+    "number": 9,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Warriors",
+      "Heat"
+    ],
+    "rating": 78,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "chris-mullin-warriors-warriors-vs-cavaliers",
+    "playerId": 331,
+    "name": "Chris Mullin",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Pacers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "5x All-Star",
+      "Dream Team",
+      "Scoring Machine"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "rick-barry-warriors-warriors-vs-cavaliers",
+    "playerId": 94,
+    "name": "Rick Barry",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "tim-hardaway-warriors-warriors-vs-cavaliers",
+    "playerId": 83,
+    "name": "Tim Hardaway",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Heat"
+    ],
+    "rating": 82,
+    "accolades": [
+      "5x All-Star",
+      "Killer Crossover"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "mitch-richmond-warriors-warriors-vs-cavaliers",
+    "playerId": 102,
+    "name": "Mitch Richmond",
+    "number": 2,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Kings",
+      "Wizards"
+    ],
+    "rating": 81,
+    "accolades": [
+      "6x All-Star",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "lebron-james-cavaliers-warriors-vs-cavaliers",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 23,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Heat",
+      "Lakers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "4x MVP",
+      "4x Champion",
+      "All-Time Leading Scorer"
+    ],
+    "country": "USA",
+    "rings": 4
+  },
+  {
+    "entryId": "kyrie-irving-mavericks-warriors-vs-cavaliers",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Cavaliers",
+      "Celtics",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "Iconic Handles"
+    ],
+    "country": "USA",
+    "rings": 1
+  },
+  {
+    "entryId": "mark-price-cavaliers-warriors-vs-cavaliers",
+    "playerId": 142,
+    "name": "Mark Price",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "4x All-Star",
+      "Elite Shooter"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "kevin-love-cavaliers-warriors-vs-cavaliers",
+    "playerId": 187,
+    "name": "Kevin Love",
+    "number": 0,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Timberwolves",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "larry-nance-jr-lakers-warriors-vs-cavaliers",
+    "playerId": 201,
+    "name": "Larry Nance Jr.",
+    "number": 22,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Cavaliers",
+      "Pelicans",
+      "Hawks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Athletic Big"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "donovan-mitchell-jazz-warriors-vs-cavaliers",
+    "playerId": 182,
+    "name": "Donovan Mitchell",
+    "number": 45,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x All-Star",
+      "Spida"
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

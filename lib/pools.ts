@@ -113,6 +113,20 @@ import br50 from "@/data/pools/br-50.json";
 import fox50 from "@/data/pools/fox-50.json";
 import statmuse40 from "@/data/pools/statmuse-40.json";
 
+// Rivalry
+import lakersVsCeltics from "@/data/pools/lakers-vs-celtics.json";
+import bullsVsPistons from "@/data/pools/bulls-vs-pistons.json";
+import heatVsKnicks from "@/data/pools/heat-vs-knicks.json";
+import warriorsVsCavaliers from "@/data/pools/warriors-vs-cavaliers.json";
+import spursVsLakers from "@/data/pools/spurs-vs-lakers.json";
+import celticsVsSixers from "@/data/pools/celtics-vs-sixers.json";
+
+// Movies
+import spaceJam from "@/data/pools/space-jam.json";
+import spaceJam2 from "@/data/pools/space-jam-2.json";
+import uncleDrew from "@/data/pools/uncle-drew.json";
+import likeMike from "@/data/pools/like-mike.json";
+
 // Ultimate
 import goatDebate from "@/data/pools/goat-debate.json";
 import floorRaisers from "@/data/pools/floor-raisers.json";
@@ -234,6 +248,18 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "spacing-era": spacingEra as PoolEntry[],
   "showtime-era": showtimeEra as PoolEntry[],
   "physical-era": physicalEra as PoolEntry[],
+  // Rivalry
+  "lakers-vs-celtics": lakersVsCeltics as PoolEntry[],
+  "bulls-vs-pistons": bullsVsPistons as PoolEntry[],
+  "heat-vs-knicks": heatVsKnicks as PoolEntry[],
+  "warriors-vs-cavaliers": warriorsVsCavaliers as PoolEntry[],
+  "spurs-vs-lakers": spursVsLakers as PoolEntry[],
+  "celtics-vs-sixers": celticsVsSixers as PoolEntry[],
+  // Movies
+  "space-jam": spaceJam as PoolEntry[],
+  "space-jam-2": spaceJam2 as PoolEntry[],
+  "uncle-drew": uncleDrew as PoolEntry[],
+  "like-mike": likeMike as PoolEntry[],
   // Ultimate
   "goat-debate": goatDebate as PoolEntry[],
   "floor-raisers": floorRaisers as PoolEntry[],

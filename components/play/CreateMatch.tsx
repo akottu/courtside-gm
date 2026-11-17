@@ -218,6 +218,8 @@ const POOL_GROUPS: { label: string; poolIds: string[] }[] = [
   { label: "Career Paths", poolIds: ["journeymen", "one-team", "second-rounders", "undrafted", "number-one-picks", "second-act"] },
   { label: "Jersey Numbers", poolIds: ["jersey-0", "jersey-1", "jersey-3", "jersey-5", "jersey-7", "jersey-11", "jersey-13", "jersey-21", "jersey-23", "jersey-24", "jersey-33", "jersey-34"] },
   { label: "Analyst Lists", poolIds: ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25", "slam-75", "cbs-50", "athletic-75", "br-50", "fox-50", "statmuse-40"] },
+  { label: "Rivalries", poolIds: ["lakers-vs-celtics", "bulls-vs-pistons", "heat-vs-knicks", "warriors-vs-cavaliers", "spurs-vs-lakers", "celtics-vs-sixers"] },
+  { label: "Movies", poolIds: ["space-jam", "space-jam-2", "uncle-drew", "like-mike"] },
   { label: "Ultimate", poolIds: ["fifty-forty-ninety", "two-way", "floor-raisers", "goat-debate", "all-decades", "legends"] },
 ];
 
