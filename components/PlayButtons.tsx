@@ -49,26 +49,48 @@ export default function PlayButtons() {
     return 0;
   }
 
+  const COMING_SOON = [
+    { title: "Gauntlet", sub: "How far can you go?", emoji: "🔥" },
+    { title: "Playoff Run", sub: "4 rounds to the chip", emoji: "🏆" },
+    { title: "Career Mode", sub: "Build your legacy", emoji: "📈" },
+    { title: "Ranked", sub: "Climb the ladder", emoji: "⚔️" },
+  ];
+
   return (
-    <section className="grid w-full grid-cols-3 gap-2">
-      {DOORS.map((d) => {
-        const count = badgeFor(d.mode);
-        return (
-          <Link
-            key={d.href}
-            href={d.href}
-            className="group relative flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
+    <section className="w-full space-y-3">
+      <div className="grid grid-cols-3 gap-2">
+        {DOORS.map((d) => {
+          const count = badgeFor(d.mode);
+          return (
+            <Link
+              key={d.href}
+              href={d.href}
+              className="group relative flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
+            >
+              <span className="text-base font-extrabold text-white group-hover:text-amber-400">{d.title}</span>
+              <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">{d.sub}</span>
+              {count > 0 && (
+                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-lg shadow-red-500/30">
+                  {count}
+                </span>
+              )}
+            </Link>
+          );
+        })}
+      </div>
+
+      <div className="grid grid-cols-4 gap-1.5">
+        {COMING_SOON.map((item) => (
+          <div
+            key={item.title}
+            className="flex flex-col items-center justify-center rounded-lg border border-dashed border-neutral-800 bg-neutral-950/40 px-2 py-2.5 text-center opacity-50"
           >
-            <span className="text-base font-extrabold text-white group-hover:text-amber-400">{d.title}</span>
-            <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">{d.sub}</span>
-            {count > 0 && (
-              <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-lg shadow-red-500/30">
-                {count}
-              </span>
-            )}
-          </Link>
-        );
-      })}
+            <span className="text-sm">{item.emoji}</span>
+            <span className="mt-0.5 text-[11px] font-bold text-neutral-500">{item.title}</span>
+            <span className="text-[8px] font-semibold uppercase tracking-wider text-neutral-700">Coming soon</span>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
