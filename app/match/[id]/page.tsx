@@ -303,6 +303,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           </button>
         )}
         {errorLine}
+        <MatchExits match={match} userId={user.id} opp={opp} busy={busy} act={act} />
         <Link href="/" className="text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
       </Shell>
     );
