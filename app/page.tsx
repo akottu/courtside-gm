@@ -39,8 +39,6 @@ export default function LandingPage() {
 
         <StreakAndMissions />
 
-        <GlobalChat />
-
         <ActivityFeed />
 
         <p className="text-xs text-neutral-600">
@@ -73,6 +71,7 @@ export default function LandingPage() {
           </a>
         </div>
       </main>
+      <GlobalChat />
     </>
   );
 }

@@ -16,14 +16,19 @@ interface ChatMessage {
 const MAX_MSG_LENGTH = 500;
 const PAGE_SIZE = 50;
 
+/**
+ * Global chat as a floating bubble in the bottom-right corner.
+ * Matches the ChatPanel pattern used in matches.
+ */
 export default function GlobalChat() {
   const { user, displayName, signInWithGoogle } = useAuth();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
-  const [expanded, setExpanded] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [unread, setUnread] = useState(0);
   const bottomRef = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
+  const prevCount = useRef(0);
 
   // Load initial messages
   useEffect(() => {
@@ -37,6 +42,7 @@ export default function GlobalChat() {
         .limit(PAGE_SIZE);
       if (!cancelled && data) {
         setMessages(data.reverse());
+        prevCount.current = data.length;
       }
     })();
     return () => { cancelled = true; };
@@ -53,10 +59,8 @@ export default function GlobalChat() {
         (payload: { new: ChatMessage }) => {
           const msg = payload.new as ChatMessage;
           setMessages((prev) => {
-            // Prevent duplicates
             if (prev.some((m) => m.id === msg.id)) return prev;
             const next = [...prev, msg];
-            // Keep last 200
             if (next.length > 200) return next.slice(-200);
             return next;
           });
@@ -67,12 +71,23 @@ export default function GlobalChat() {
     return () => { supabase!.removeChannel(channel); };
   }, []);
 
-  // Auto-scroll to bottom on new messages
+  // Track unread when closed, auto-scroll when open
   useEffect(() => {
-    if (expanded) {
-      bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (messages.length > prevCount.current) {
+      if (!open) setUnread((u) => u + 1);
+      else bottomRef.current?.scrollIntoView({ behavior: "smooth" });
     }
-  }, [messages.length, expanded]);
+    prevCount.current = messages.length;
+  }, [messages.length, open]);
+
+  // Clear unread when opening
+  useEffect(() => {
+    if (open) {
+      setUnread(0);
+      // Scroll to bottom on open
+      setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
+    }
+  }, [open]);
 
   const send = useCallback(async () => {
     if (!supabase || !user || !input.trim() || sending) return;
@@ -88,101 +103,115 @@ export default function GlobalChat() {
 
     if (error) {
       console.warn("[chat] send error:", error.message);
-      setInput(text); // restore on failure
+      setInput(text);
     }
     setSending(false);
   }, [user, displayName, input, sending]);
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      void send();
-    }
-  };
-
-  const recentMessages = expanded ? messages : messages.slice(-3);
-
   return (
-    <section className="w-full rounded-2xl border border-neutral-800 bg-neutral-900/60 overflow-hidden">
-      {/* Header */}
-      <button
-        onClick={() => setExpanded(!expanded)}
-        className="flex w-full items-center justify-between px-4 py-3 text-left hover:bg-neutral-900/80 transition"
-      >
-        <div className="flex items-center gap-2">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
-          </span>
-          <span className="text-sm font-bold text-white">Global Chat</span>
-          <span className="text-[10px] text-neutral-500">{messages.length} messages</span>
-        </div>
-        <span className="text-xs text-neutral-500">{expanded ? "▲" : "▼"}</span>
-      </button>
-
-      {/* Messages */}
-      <div
-        ref={listRef}
-        className={`flex flex-col gap-1 px-3 overflow-y-auto transition-all ${
-          expanded ? "max-h-80 pb-2" : "max-h-28 pb-2"
-        }`}
-      >
-        {recentMessages.length === 0 && (
-          <p className="py-4 text-center text-xs text-neutral-600">No messages yet. Be the first!</p>
-        )}
-        {recentMessages.map((msg) => (
-          <div key={msg.id} className="flex items-start gap-2 py-1">
-            <div className="shrink-0 mt-0.5">
-              <Avatar name={msg.user_name} url={null} size={20} />
+    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
+      {open && (
+        <div className="flex h-96 w-80 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/95 shadow-2xl backdrop-blur sm:w-96">
+          {/* Header */}
+          <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-2.5">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+              </span>
+              <span className="text-xs font-bold uppercase tracking-widest text-amber-400">Global Chat</span>
+              <span className="text-[10px] text-neutral-600">{messages.length}</span>
             </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-[11px] font-bold text-amber-400 truncate max-w-[100px]">
-                  {msg.user_name}
-                </span>
-                <span className="text-[9px] text-neutral-600 shrink-0">
-                  {formatTime(msg.created_at)}
-                </span>
-              </div>
-              <p className="text-xs text-neutral-300 break-words">{msg.message}</p>
-            </div>
+            <button onClick={() => setOpen(false)} className="text-neutral-500 hover:text-white">✕</button>
           </div>
-        ))}
-        <div ref={bottomRef} />
-      </div>
 
-      {/* Input */}
-      {expanded && (
-        <div className="border-t border-neutral-800 px-3 py-2">
-          {user ? (
-            <div className="flex gap-2">
-              <input
-                value={input}
-                onChange={(e) => setInput(e.target.value.slice(0, MAX_MSG_LENGTH))}
-                onKeyDown={handleKeyDown}
-                placeholder="Say something..."
-                maxLength={MAX_MSG_LENGTH}
-                className="flex-1 rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-[16px] text-white placeholder:text-neutral-600 focus:border-amber-500 focus:outline-none"
-              />
-              <button
-                onClick={() => void send()}
-                disabled={sending || !input.trim()}
-                className="rounded-lg bg-amber-500 px-3 py-2 text-xs font-bold text-black transition hover:bg-amber-400 disabled:opacity-40"
+          {/* Messages */}
+          <div className="flex-1 overflow-y-auto px-3 py-2">
+            {messages.length === 0 ? (
+              <p className="py-8 text-center text-xs text-neutral-600">No messages yet. Say something!</p>
+            ) : (
+              <div className="flex flex-col gap-1">
+                {messages.map((msg) => {
+                  const isMe = msg.user_id === user?.id;
+                  return (
+                    <div key={msg.id} className={`flex flex-col ${isMe ? "items-end" : "items-start"}`}>
+                      {!isMe && (
+                        <div className="mb-0.5 flex items-center gap-1.5">
+                          <Avatar name={msg.user_name} url={null} size={16} />
+                          <span className="text-[10px] font-semibold text-neutral-500">{msg.user_name}</span>
+                          <span className="text-[9px] text-neutral-700">{formatTime(msg.created_at)}</span>
+                        </div>
+                      )}
+                      {isMe && (
+                        <span className="mb-0.5 text-[9px] text-neutral-700">{formatTime(msg.created_at)}</span>
+                      )}
+                      <div
+                        className={`max-w-[85%] rounded-xl px-3 py-1.5 text-sm ${
+                          isMe
+                            ? "bg-amber-500/20 text-amber-200"
+                            : "bg-neutral-800 text-neutral-300"
+                        }`}
+                      >
+                        {msg.message}
+                      </div>
+                    </div>
+                  );
+                })}
+                <div ref={bottomRef} />
+              </div>
+            )}
+          </div>
+
+          {/* Input */}
+          <div className="border-t border-neutral-800 px-3 py-2">
+            {user ? (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void send();
+                }}
+                className="flex gap-2"
               >
-                Send
+                <input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value.slice(0, MAX_MSG_LENGTH))}
+                  placeholder="Say something…"
+                  maxLength={MAX_MSG_LENGTH}
+                  className="min-w-0 flex-1 rounded-lg bg-neutral-800 px-3 py-1.5 text-[16px] text-white placeholder-neutral-600 outline-none focus:ring-1 focus:ring-amber-500/50"
+                />
+                <button
+                  type="submit"
+                  disabled={sending || !input.trim()}
+                  className="shrink-0 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-black transition hover:bg-amber-400 disabled:opacity-40"
+                >
+                  Send
+                </button>
+              </form>
+            ) : (
+              <button
+                onClick={() => void signInWithGoogle()}
+                className="w-full rounded-lg border border-neutral-700 bg-neutral-800 px-3 py-2 text-xs font-semibold text-neutral-300 transition hover:bg-neutral-700"
+              >
+                Sign in to chat
               </button>
-            </div>
-          ) : (
-            <button
-              onClick={() => void signInWithGoogle()}
-              className="w-full rounded-lg border border-neutral-700 bg-neutral-800 px-3 py-2 text-xs font-semibold text-neutral-300 transition hover:bg-neutral-700"
-            >
-              Sign in to chat
-            </button>
-          )}
+            )}
+          </div>
         </div>
       )}
-    </section>
+
+      {/* Floating bubble */}
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="relative flex h-12 w-12 items-center justify-center rounded-full bg-amber-500 text-xl shadow-lg transition hover:bg-amber-400 active:scale-95"
+      >
+        {open ? "✕" : "💬"}
+        {!open && unread > 0 && (
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+            {unread > 9 ? "9+" : unread}
+          </span>
+        )}
+      </button>
+    </div>
   );
 }
 
