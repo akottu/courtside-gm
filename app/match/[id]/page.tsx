@@ -87,6 +87,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [rosterTab, setRosterTab] = useState<"mine" | "opp">("mine");
   // Who has this match open: shown in live games so you know they're there.
   const here = usePresence(params.id, user?.id ?? null);
   // After a round resolves, keep the result and any slot prompt on screen.
@@ -323,8 +324,27 @@ function MatchPageInner({ params }: { params: { id: string } }) {
       />
       <div className="flex flex-1 flex-col gap-6 px-4 py-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
-          <div className="order-2 md:order-1">
-            <h2 className="mb-2 text-sm font-semibold text-neutral-400">Your Roster</h2>
+          {/* Mobile: tabbed roster switcher */}
+          <div className="order-2 flex gap-1 md:hidden">
+            <button
+              onClick={() => setRosterTab("mine")}
+              className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition ${
+                rosterTab === "mine" ? "bg-amber-500/15 text-amber-400" : "text-neutral-500 hover:text-neutral-300"
+              }`}
+            >
+              Your Roster
+            </button>
+            <button
+              onClick={() => setRosterTab("opp")}
+              className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition ${
+                rosterTab === "opp" ? "bg-neutral-800 text-neutral-200" : "text-neutral-500 hover:text-neutral-300"
+              }`}
+            >
+              {opp}&rsquo;s Roster
+            </button>
+          </div>
+          <div className={`order-3 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
+            <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">Your Roster</h2>
             <div className="flex flex-col gap-2">
               {s.userRoster.map((entry, i) => (
                 <RosterSlot
@@ -461,8 +481,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             <MatchExits match={match} userId={user.id} opp={opp} busy={busy} act={act} />
           </div>
 
-          <div className="order-3">
-            <h2 className="mb-2 truncate text-sm font-semibold text-neutral-400">{opp}&rsquo;s Roster</h2>
+          <div className={`order-4 md:order-3 ${rosterTab !== "opp" ? "hidden md:block" : ""}`}>
+            <h2 className="mb-2 hidden truncate text-sm font-semibold text-neutral-400 md:block">{opp}&rsquo;s Roster</h2>
             <div className="flex flex-col gap-2">
               {s.cpuRoster.map((entry, i) => (
                 <RosterSlot key={i} entry={entry} index={i} />

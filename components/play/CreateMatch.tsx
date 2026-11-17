@@ -14,6 +14,28 @@ import { LIVE_BID_SECONDS } from "@/lib/pvp";
 type Size = "duel" | "group";
 type Pace = "async" | "live";
 
+const CACHE_KEY = "courtside-create-settings";
+
+interface CachedSettings {
+  size: Size;
+  groupSize: number;
+  pace: Pace;
+  listStyle: "sealed" | "rounds";
+  category: string;
+}
+
+function loadCached(): Partial<CachedSettings> {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (raw) return JSON.parse(raw) as Partial<CachedSettings>;
+  } catch { /* noop */ }
+  return {};
+}
+
+function saveCached(s: CachedSettings) {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify(s)); } catch { /* noop */ }
+}
+
 function Choice<T extends string>({
   label,
   value,
@@ -54,15 +76,23 @@ function Choice<T extends string>({
 export default function CreateMatch({ audience }: { audience: "friends" | "online" }) {
   const router = useRouter();
   const { loading, user, signInWithGoogle } = useAuth();
-  const [size, setSize] = useState<Size>("duel");
-  const [groupSize, setGroupSize] = useState(4);
-  const [pace, setPace] = useState<Pace>("async");
-  const [listStyle, setListStyle] = useState<"sealed" | "rounds">("rounds");
-  const [category, setCategory] = useState<string>("any");
+  const [cached] = useState(loadCached);
+  const [size, setSize] = useState<Size>(cached.size ?? "duel");
+  const [groupSize, setGroupSize] = useState(cached.groupSize ?? 4);
+  const [pace, setPace] = useState<Pace>(cached.pace ?? "async");
+  const [listStyle, setListStyle] = useState<"sealed" | "rounds">(cached.listStyle ?? "rounds");
+  const [category, setCategory] = useState<string>(cached.category ?? "modern-day");
   // Host is not auto-added — they can take a seat in the lobby if they want
   const hostPlays = false;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Save settings whenever they change
+  function updateAndCache<K extends keyof CachedSettings>(key: K, value: CachedSettings[K], setter: (v: CachedSettings[K]) => void) {
+    setter(value);
+    const next = { size, groupSize, pace, listStyle, category, [key]: value };
+    saveCached(next);
+  }
 
   if (loading) return null;
   if (!user) {
@@ -82,16 +112,14 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
   }
 
   const format = pace === "live" ? "live" : listStyle;
-  const pool = category === "any" ? null : category;
-
-  // "Any pool" in multiplayer picks from Modern Day or Legends
-  const anyPoolOptions = ["modern-day", "legends"];
+  const pool = category;
 
   async function run(kind: "create" | "quick") {
     setBusy(true);
     setError(null);
+    saveCached({ size, groupSize, pace, listStyle, category });
     const visibility = audience === "online" ? "public" : "private";
-    const chosen = pool ?? anyPoolOptions[Math.floor(Math.random() * anyPoolOptions.length)];
+    const chosen = pool;
     const result =
       size === "group"
         ? kind === "quick"
@@ -118,7 +146,7 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
       <Choice
         label="Who's playing"
         value={size}
-        onChange={setSize}
+        onChange={(v) => updateAndCache("size", v, setSize)}
         options={[
           ["duel", "1 vs 1", "You against one GM"],
           ["group", "Group", "3-8 GMs, playoff bracket"],
@@ -134,7 +162,7 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
             {[3, 4, 5, 6, 7, 8].map((n) => (
               <button
                 key={n}
-                onClick={() => setGroupSize(n)}
+                onClick={() => updateAndCache("groupSize", n, setGroupSize)}
                 className={`h-9 flex-1 rounded-lg border font-mono text-sm font-bold transition ${
                   groupSize === n ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-neutral-800 text-neutral-500 hover:text-neutral-300"
                 }`}
@@ -146,13 +174,13 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
         </div>
       )}
 
-      <Choice label="Pace" value={pace} onChange={setPace} options={paceHints} />
+      <Choice label="Pace" value={pace} onChange={(v) => updateAndCache("pace", v, setPace)} options={paceHints} />
 
       {pace === "async" && (
         <Choice
           label="Bidding"
           value={listStyle}
-          onChange={setListStyle}
+          onChange={(v) => updateAndCache("listStyle", v, setListStyle)}
           options={[
             ["rounds", "Round by round", "One player at a time; each is a surprise"],
             ["sealed", "Sealed list", "Bid on the whole pool in one turn; see every player up front"],
@@ -164,7 +192,7 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
 
       <PoolPicker
         category={category}
-        setCategory={setCategory}
+        setCategory={(v) => updateAndCache("category", v, setCategory)}
         minPlayers={size === "group" ? groupSize * 5 : 0}
       />
 
@@ -242,7 +270,7 @@ function PoolPicker({ category, setCategory, minPlayers = 0 }: {
     .map((c) => c.poolId);
   const playableSet = new Set(playable);
 
-  const selectedName = category === "any" ? "Any pool" : poolDisplayInfo(category).name;
+  const selectedName = poolDisplayInfo(category).name;
 
   function pick(id: string) {
     setCategory(id);
@@ -274,18 +302,6 @@ function PoolPicker({ category, setCategory, minPlayers = 0 }: {
             className="mb-2 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-1.5 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
             autoFocus
           />
-
-          {/* Any pool chip */}
-          {(!searchLower || "any pool".includes(searchLower)) && (
-            <button
-              onClick={() => pick("any")}
-              className={`mb-2 rounded-full border px-3 py-1 text-xs font-semibold transition ${
-                category === "any" ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-neutral-700 text-neutral-400 hover:text-neutral-200"
-              }`}
-            >
-              Any pool
-            </button>
-          )}
 
           {/* Grouped pool chips */}
           {POOL_GROUPS.map((group) => {
