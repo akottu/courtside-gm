@@ -83,7 +83,8 @@ export async function GET(request: Request) {
   }
 
   // --- In-app notifications for all active users ---
-  const allActiveIds = [...activeIds];
+  const allActiveIds: string[] = [];
+  activeIds.forEach((id) => allActiveIds.push(id));
   notifyMany(
     allActiveIds,
     "challenge_available",

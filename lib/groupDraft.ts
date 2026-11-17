@@ -1,6 +1,6 @@
 import { shuffle } from "./categories";
 import { getPool } from "./pools";
-import { bestSlotForPosition, openSlotIndexes, optimalOpenSlots, pickSlotFromOptions } from "./draft";
+import { bestSlotForPosition, openSlotIndexes, optimalOpenSlots, reoptimizeRoster } from "./draft";
 import { simulateSeries, teamStrength, type SeriesResult } from "./simulation";
 import { ROSTER_SIZE, STARTING_BUDGET, type CategoryId, type Player, type Roster, type RosterEntry } from "./types";
 
@@ -169,15 +169,13 @@ function optionsFor(player: Player, roster: Roster): number[] {
   return optimal.length >= 1 ? optimal : open;
 }
 
-/** Places pending players for which there's only one sensible slot. */
+/** Auto-places all pending players into their best available slot. */
 function placeObvious(seat: GroupSeat): GroupSeat {
   let s = seat;
   while (s.pending?.length) {
     const [first, ...rest] = s.pending;
-    const options = optionsFor(first.player, s.roster);
-    if (options.length !== 1) break;
     const roster = [...s.roster];
-    roster[options[0]] = first;
+    roster[bestSlotForPosition(first.player.positions, roster)] = first;
     s = { ...s, roster, pending: rest };
   }
   return s;
@@ -189,7 +187,7 @@ function placeAllPending(seat: GroupSeat): GroupSeat {
   while (s.pending?.length) {
     const [first, ...rest] = s.pending;
     const roster = [...s.roster];
-    roster[pickSlotFromOptions(first.player.positions, optionsFor(first.player, roster))] = first;
+    roster[bestSlotForPosition(first.player.positions, roster)] = first;
     s = { ...s, roster, pending: rest };
   }
   return s;
@@ -306,7 +304,9 @@ export function resolveGroupDraft(state: GroupState, lists: GroupLine[][]): Grou
     return { seat, passed: false, amount: Math.max(0, Math.round(line.amount)) };
   };
   for (let guard = 0; guard < 500 && !settleFree(ctx); guard++) bidOnce(ctx, fromList);
-  return { ...state, seats: ctx.seats, priority: ctx.priority, history: ctx.history, done: true };
+  // Reoptimize all rosters for globally best positions
+  const seats = ctx.seats.map((s) => ({ ...s, roster: reoptimizeRoster(s.roster) }));
+  return { ...state, seats, priority: ctx.priority, history: ctx.history, done: true };
 }
 
 // ---------------------------------------------------------------------------
@@ -342,9 +342,11 @@ function finishRound(state: GroupState, ctx: Ctx): GroupState {
     done = settleFree(ctx);
   }
   if (done) ctx.seats = ctx.seats.map(placeAllPending);
+  // Reoptimize all rosters for globally best positions when done
+  const seats = done ? ctx.seats.map((s) => ({ ...s, roster: reoptimizeRoster(s.roster) })) : ctx.seats;
   return {
     ...state,
-    seats: ctx.seats,
+    seats,
     priority: ctx.priority,
     history: ctx.history,
     queue: done ? [] : ctx.queue,

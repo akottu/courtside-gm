@@ -1,6 +1,6 @@
 import { drawFromPool } from "./categories";
 import { getCpuBid, type CpuDifficulty } from "./cpu";
-import { penaltyForSlot } from "./positionPenalty";
+import { optimalAssignment, penaltyForSlot } from "./positionPenalty";
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
 import { random } from "./rng";
 
@@ -294,58 +294,18 @@ export function resolveRound(state: DraftState, userAction: BidAction, cpuAction
       : { cpuBudget: state.cpuBudget - amountPaid };
     const withRoster = (next: Roster) => (isUser ? { userRoster: next } : { cpuRoster: next });
 
-    // A CPU side is auto-placed in its least-penalty slot.
-    if (!state.humans.includes(winner)) {
-      const next = [...roster];
-      next[bestSlotForPosition(player.positions, next)] = entry;
-      return {
-        ...state,
-        ...withRoster(next),
-        ...budgets,
-        phase: "revealing",
-        reveal,
-        pendingEntry: null,
-        placementOptions: null,
-        pendingSide: null,
-        tieCounts,
-        history,
-      };
-    }
-
-    const optimal = optimalOpenSlots(player.positions, roster);
-    const openIdx = openSlotIndexes(roster);
-
-    // Nothing to actually decide: either this is the only open slot left, or
-    // exactly one slot is a zero-penalty fit — place immediately, no prompt.
-    if (openIdx.length === 1 || optimal.length === 1) {
-      const next = [...roster];
-      next[openIdx.length === 1 ? openIdx[0] : optimal[0]] = entry;
-      return {
-        ...state,
-        ...withRoster(next),
-        ...budgets,
-        phase: "revealing",
-        reveal,
-        pendingEntry: null,
-        placementOptions: null,
-        pendingSide: null,
-        tieCounts,
-        history,
-      };
-    }
-
-    // Multiple zero-penalty slots: choose among just those. Zero zero-penalty
-    // slots: choose among every open slot instead, with the penalty for each
-    // shown so the choice is informed.
-    const placementOptions = optimal.length >= 2 ? optimal : openIdx;
+    // All sides auto-placed in their least-penalty slot — no manual placing phase.
+    const next = [...roster];
+    next[bestSlotForPosition(player.positions, next)] = entry;
     return {
       ...state,
+      ...withRoster(next),
       ...budgets,
       phase: "revealing",
       reveal,
-      pendingEntry: entry,
-      placementOptions,
-      pendingSide: winner,
+      pendingEntry: null,
+      placementOptions: null,
+      pendingSide: null,
       tieCounts,
       history,
     };
@@ -354,9 +314,29 @@ export function resolveRound(state: DraftState, userAction: BidAction, cpuAction
   return { ...state, phase: "revealing", reveal, pendingEntry: null, placementOptions: null, tieCounts, history };
 }
 
+/**
+ * Reoptimize a roster so players are in their globally best positions.
+ * During the draft, greedy placement can be suboptimal (e.g. a PG/SG takes PG
+ * early, then a pure PG later gets stuck at SG). This fixes that at the end.
+ */
+export function reoptimizeRoster(roster: Roster): Roster {
+  const filled = roster.map((entry, i) => ({ entry, originalIndex: i })).filter((x) => x.entry !== null);
+  if (filled.length <= 1) return roster;
+  const players = filled.map((x) => ({ positions: x.entry!.player.positions }));
+  const assignment = optimalAssignment(players);
+  const next: Roster = [...roster].map(() => null) as Roster;
+  for (let i = 0; i < filled.length; i++) {
+    next[assignment[i]] = filled[i].entry;
+  }
+  return next;
+}
+
 function finishDraft(state: DraftState): DraftState {
   return {
     ...state,
+    // Reoptimize both rosters for globally best positions
+    userRoster: reoptimizeRoster(state.userRoster),
+    cpuRoster: reoptimizeRoster(state.cpuRoster),
     queue: [],
     phase: "done",
     currentPlayer: null,

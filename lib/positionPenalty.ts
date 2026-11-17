@@ -29,3 +29,44 @@ export function penaltyForSlot(eligiblePositions: string[], slotIndex: number): 
 export function effectiveRating(rating: number, eligiblePositions: string[], slotIndex: number): number {
   return Math.max(0, rating - penaltyForSlot(eligiblePositions, slotIndex));
 }
+
+/**
+ * Given an array of player position lists (one per filled roster slot),
+ * returns the optimal slot assignment that minimizes total position penalties.
+ * With 5 players this is just 120 permutations — trivial to brute-force.
+ *
+ * Returns the best permutation as an array where result[i] = the slot index
+ * player i should go into. Only considers non-null entries.
+ */
+export function optimalAssignment(players: { positions: string[] }[]): number[] {
+  const n = players.length;
+  if (n === 0) return [];
+  if (n === 1) return [0];
+
+  const slots = Array.from({ length: n }, (_, i) => i);
+  let bestPerm = slots;
+  let bestPenalty = Infinity;
+
+  // Generate all permutations of slot assignments
+  function permute(arr: number[], start: number) {
+    if (start === arr.length) {
+      let total = 0;
+      for (let i = 0; i < n; i++) {
+        total += penaltyForSlot(players[i].positions, arr[i]);
+      }
+      if (total < bestPenalty) {
+        bestPenalty = total;
+        bestPerm = [...arr];
+      }
+      return;
+    }
+    for (let i = start; i < arr.length; i++) {
+      [arr[start], arr[i]] = [arr[i], arr[start]];
+      permute(arr, start + 1);
+      [arr[start], arr[i]] = [arr[i], arr[start]];
+    }
+  }
+
+  permute([...slots], 0);
+  return bestPerm;
+}
