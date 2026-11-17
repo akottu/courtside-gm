@@ -18,9 +18,8 @@ export default function OpenGamesAlert() {
     (async () => {
       const uid = user?.id;
 
-      // Only count 1v1 public matches from the last 2 hours — anything older
-      // is likely abandoned. This matches what the online page shows.
-      const since = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
+      // Count 1v1 public matches from the last 24 hours.
+      const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
       const { data: matches } = await supabase
         .from("matches")
         .select("id, host_id")
