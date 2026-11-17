@@ -371,7 +371,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 ) : (
                   <AsyncClock match={match} userId={user.id} label="Time to bid" onTimeout={refresh} />
                 )}
-                <PlayerCard key={s.currentPlayer.id} player={s.currentPlayer} />
+                <PlayerCard key={s.currentPlayer.id} player={s.currentPlayer} showRating />
                 {s.userBudget < 1 ? (
                   <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
                     You&rsquo;re out of budget, so you bid $0 automatically &mdash; you still get anyone {opp} passes on.

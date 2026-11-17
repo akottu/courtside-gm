@@ -3,6 +3,7 @@
 import { useState } from "react";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import type { SealedBid } from "@/lib/pvp";
+import { getTier } from "@/lib/tiers";
 import { STARTING_BUDGET, type Player } from "@/lib/types";
 
 type Line = { passed: boolean; amount: number };
@@ -100,6 +101,7 @@ export default function SealedListForm({
                   {p.positions.join("/")} &middot; {p.era}
                 </span>
               </span>
+              <span className="shrink-0 text-xs font-bold" style={{ color: getTier(p.rating).color }}>{p.rating}</span>
               {locked ? (
                 <span className="w-16 shrink-0 text-right font-mono text-sm font-bold text-amber-400">
                   {line.passed ? "Pass" : `$${line.amount}`}

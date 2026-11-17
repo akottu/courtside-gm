@@ -278,7 +278,7 @@ function DraftPageInner() {
               // roster sits right underneath on a phone.
               <RevealPanel reveal={draft.reveal} compact />
             ) : draft.currentPlayer ? (
-              <PlayerCard player={draft.currentPlayer} size={draft.phase === "bidding" ? "md" : "lg"} />
+              <PlayerCard player={draft.currentPlayer} showRating size={draft.phase === "bidding" ? "md" : "lg"} />
             ) : null}
 
             {draft.phase === "bidding" && (
@@ -335,7 +335,7 @@ function FreeAwardPanel({ autoAward }: { autoAward: NonNullable<DraftState["auto
   return (
     <div className="flex w-full flex-col items-center gap-3">
       {/* Keyed so the card animation replays for each new player. */}
-      <PlayerCard key={player.id} player={player} className="animate-pop" />
+      <PlayerCard key={player.id} player={player} showRating className="animate-pop" />
       <p
         className={`animate-pop rounded-xl border px-4 py-2 text-center text-sm font-semibold ${
           youReceive
