@@ -280,7 +280,34 @@ function BlacktopInner() {
           </div>
         </div>
 
-        {/* Rosters side by side */}
+        {/* Draft center */}
+        {state.phase === "bidding" && state.current && (
+          <div className="flex flex-col items-center gap-4">
+            {last && (
+              <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-center text-xs text-neutral-400">
+                {last.player.name}: you ${last.userBid}, CPU ${last.cpuBid} →{" "}
+                <span className={last.winner === "user" ? "font-bold text-amber-400" : "font-bold text-neutral-300"}>
+                  {last.winner === "user" ? "yours" : "CPU's"} for ${last.paid}
+                </span>
+              </p>
+            )}
+            <p className="text-xs text-neutral-500">
+              Player {state.history.length + 1} of {state.pool.length}
+            </p>
+            <PlayerCard player={state.current} showRating />
+            <BidInput
+              key={state.current.id}
+              budget={state.userBudget}
+              opponentBudget={state.cpuBudget}
+              disabled={false}
+              timed={false}
+              onSubmit={(amount) => bid(amount)}
+              onPass={() => pass()}
+            />
+          </div>
+        )}
+
+        {/* Rosters side by side — below the bidding */}
         <div className="grid grid-cols-2 gap-3">
           <div>
             <h3 className="mb-1.5 text-xs font-bold text-neutral-400">Your Squad</h3>
@@ -341,33 +368,6 @@ function BlacktopInner() {
             ))}
           </div>
         </div>
-
-        {/* Draft center */}
-        {state.phase === "bidding" && state.current && (
-          <div className="flex flex-col items-center gap-4">
-            {last && (
-              <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-center text-xs text-neutral-400">
-                {last.player.name}: you ${last.userBid}, CPU ${last.cpuBid} →{" "}
-                <span className={last.winner === "user" ? "font-bold text-amber-400" : "font-bold text-neutral-300"}>
-                  {last.winner === "user" ? "yours" : "CPU's"} for ${last.paid}
-                </span>
-              </p>
-            )}
-            <p className="text-xs text-neutral-500">
-              Player {state.history.length + 1} of {state.pool.length}
-            </p>
-            <PlayerCard player={state.current} showRating />
-            <BidInput
-              key={state.current.id}
-              budget={state.userBudget}
-              opponentBudget={state.cpuBudget}
-              disabled={false}
-              timed={false}
-              onSubmit={(amount) => bid(amount)}
-              onPass={() => pass()}
-            />
-          </div>
-        )}
 
         {/* Results */}
         {state.phase === "done" && series && (
