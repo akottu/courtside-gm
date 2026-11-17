@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Avatar from "@/components/Avatar";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
-import { ACHIEVEMENTS, achievementById } from "@/lib/achievements";
+import { ACHIEVEMENTS } from "@/lib/achievements";
 import { useAchievements } from "@/lib/AchievementsContext";
 import { useAuth } from "@/lib/AuthContext";
 import { useCoins } from "@/lib/useCoins";
@@ -105,7 +105,6 @@ export default function AvatarPicker() {
             <p className="truncate text-sm font-bold" style={nameStyle(style.color)}>
               {displayName}
             </p>
-            {style.title && <p className="truncate text-[10px] font-semibold uppercase tracking-wide text-neutral-500">{achievementById.get(style.title)?.name}</p>}
           </div>
         </div>
         <button onClick={() => setOpen(false)} className="text-xs font-semibold text-neutral-500 hover:text-neutral-300">
@@ -116,7 +115,7 @@ export default function AvatarPicker() {
       <div className="mt-3 flex gap-1 text-xs font-semibold">
         {(
           [
-            ["picture", `Jersey ${rewards.jerseys.size}/${AVATAR_PLAYERS.length}`],
+            ["picture", `Jersey ${rewards.jerseys.size}`],
             ["color", `Name color ${rewards.colors.size}`],
             ["ring", `Ring ${rewards.rings.size}`],
           ] as [Tab, string][]
