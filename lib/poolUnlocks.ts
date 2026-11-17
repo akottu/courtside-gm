@@ -333,6 +333,20 @@ const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
   "like-mike": { name: "Like Mike", description: "NBA cameos from the 2002 classic" },
   "hustle": { name: "Hustle", description: "NBA stars from the 2022 Adam Sandler film" },
   "blue-chips": { name: "Blue Chips", description: "Blue-chip recruits — the 1994 movie and beyond" },
+  // Entertainment
+  "the-analysts": { name: "The Analysts", description: "NBA players who became TV commentators and analysts" },
+  "sneaker-icons": { name: "Sneaker Icons", description: "Every player with their own signature shoe line" },
+  "players-who-rap": { name: "Players Who Rap", description: "NBA players known for dropping bars" },
+  // Showcase
+  "dunk-contest": { name: "Dunk Contest", description: "Iconic dunkers and dunk contest legends" },
+  "2k-covers": { name: "2K Covers", description: "Every NBA 2K cover athlete through the years" },
+  // Family
+  "nba-brothers": { name: "NBA Brothers", description: "Brother duos who both made it to the league" },
+  "nba-dads-and-sons": { name: "Dads & Sons", description: "Father-son NBA dynasties across generations" },
+  // Fun
+  "left-handed": { name: "Left-Handed", description: "The best southpaws in NBA history" },
+  "under-six-feet": { name: "Under 6 Feet", description: "Small guards who proved size doesn't matter" },
+  "one-and-done": { name: "One-and-Done", description: "Players who left college after just one year" },
 };
 
 /** Get pool display info (name, emoji, description) from categories or themes. */
