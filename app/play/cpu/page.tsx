@@ -91,6 +91,14 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
     ],
   },
   {
+    label: "Rivalries",
+    pools: ["lakers-vs-celtics", "bulls-vs-pistons", "heat-vs-knicks", "warriors-vs-cavaliers", "spurs-vs-lakers", "celtics-vs-sixers"],
+  },
+  {
+    label: "Movies",
+    pools: ["space-jam", "space-jam-2", "uncle-drew", "like-mike", "hustle", "blue-chips"],
+  },
+  {
     label: "Ultimate",
     pools: ["fifty-forty-ninety", "two-way", "floor-raisers", "goat-debate", "all-decades", "legends"],
   },

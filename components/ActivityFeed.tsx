@@ -109,6 +109,18 @@ export default function ActivityFeed() {
         return categoryName(g.category);
       }
 
+      function modeLabel(g: RecentGame): string {
+        if (g.mode === "pvp_live") return "Live";
+        if (g.mode === "pvp_async") return "Async";
+        if (g.mode === "blacktop") return "Blacktop";
+        if (g.mode === "full-gm") return "Full GM";
+        if (g.mode === "gauntlet") return "Gauntlet";
+        if (g.mode === "playoff-run") return "Playoff Run";
+        if (g.mode === "career") return "Career";
+        if (g.mode === "mystery") return "Mystery";
+        return "CPU";
+      }
+
       // Merge PvP pairs and build display rows.
       // For PvP, the first row we see for a match is the "host" (created first).
       // For CPU, the player is always on the left.
@@ -148,7 +160,7 @@ export default function ActivityFeed() {
             rightScore: guestWins,
             category: hostRow.category,
             played_at: hostRow.played_at,
-            modeLabel: hostRow.mode === "pvp_live" ? "Live" : "Async",
+            modeLabel: modeLabel(hostRow),
             gameTypeLabel: categoryName(hostRow.category),
           });
         } else {
@@ -168,7 +180,7 @@ export default function ActivityFeed() {
             rightScore: cpuWins,
             category: g.category,
             played_at: g.played_at,
-            modeLabel: "CPU",
+            modeLabel: modeLabel(g),
             gameTypeLabel: gameTypeLabel(g),
           });
         }
@@ -256,7 +268,7 @@ export default function ActivityFeed() {
                 </span>
                 <span className="text-neutral-600">
                   {" "}· {r.gameTypeLabel}
-                  {r.modeLabel && r.kind === "pvp" && <> · {r.modeLabel}</>}
+                  {r.modeLabel && <> · {r.modeLabel}</>}
                 </span>
               </div>
               <span className="whitespace-nowrap text-[10px] text-neutral-600">{timeAgo(r.played_at)}</span>
