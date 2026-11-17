@@ -47,10 +47,10 @@ export default function PlayButtons() {
 
   const ACTIVE_MODES = [
     { title: "Blacktop", emoji: "🏀", href: "/blacktop?category=modern-day" },
+    { title: "Full GM", emoji: "📋", href: "/full-gm?category=modern-day" },
   ];
 
   const COMING_SOON = [
-    { title: "Full GM", emoji: "📋" },
     { title: "Gauntlet", emoji: "🔥" },
     { title: "Playoff Run", emoji: "🏆" },
     { title: "Career", emoji: "📈" },
