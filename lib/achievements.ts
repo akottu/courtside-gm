@@ -897,6 +897,16 @@ add("Series drama", "streak-7-ring", "Magma Flow", "Win 7 series in a row. Unloc
   (e, t) => won(e) && t.streak >= 7, { kind: "ring", id: "magma" });
 add("Milestones", "won-200-ring", "Prismatic", "Win 200 series. Unlocks the opal ring.",
   (e, t) => won(e) && t.won >= 200, { kind: "ring", id: "opal" });
+add("Milestones", "played-5-ring", "Rookie Ring", "Play 5 total games. Unlocks the slate ring.",
+  (e, t) => isGame(e) && t.played >= 5, { kind: "ring", id: "slate" });
+add("Milestones", "played-150-ring", "Prism Bearer", "Play 150 total games. Unlocks the prism ring.",
+  (e, t) => isGame(e) && t.played >= 150, { kind: "ring", id: "prism" });
+add("Milestones", "won-175-ring", "Celestial GM", "Win 175 series. Unlocks the celestial ring.",
+  (e, t) => won(e) && t.won >= 175, { kind: "ring", id: "celestial" });
+add("Milestones", "won-350-ring", "Phantom Lord", "Win 350 series. Unlocks the phantom ring.",
+  (e, t) => won(e) && t.won >= 350, { kind: "ring", id: "phantom" });
+add("Milestones", "won-500-ring", "Eternal", "Win 500 series. Unlocks the eternal ring.",
+  (e, t) => won(e) && t.won >= 500, { kind: "ring", id: "eternal" });
 
 // --- More name colors ---
 add("Series drama", "sweep-5-color", "Frostbite", "Sweep 5 series. Unlocks the Frost Blue name color.",
