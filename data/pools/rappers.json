@@ -1,0 +1,214 @@
+[
+  {
+    "entryId": "rappers-90101",
+    "playerId": 90101,
+    "name": "J. Cole",
+    "number": 15,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Scarborough Shooting Stars",
+    "teams": [
+      "Scarborough Shooting Stars"
+    ],
+    "rating": 72,
+    "accolades": [
+      "CEBL Player",
+      "Platinum Artist"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "rappers-90102",
+    "playerId": 90102,
+    "name": "2 Chainz",
+    "number": 4,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s",
+    "team": "Alabama State",
+    "teams": [
+      "Alabama State"
+    ],
+    "rating": 68,
+    "accolades": [
+      "D1 College Player",
+      "Rapper"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "rappers-90103",
+    "playerId": 90103,
+    "name": "Master P",
+    "number": 96,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets"
+    ],
+    "rating": 60,
+    "accolades": [
+      "NBA Preseason",
+      "No Limit Soldier"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "rappers-90104",
+    "playerId": 90104,
+    "name": "Drake",
+    "number": 6,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 55,
+    "accolades": [
+      "Celebrity Game",
+      "Raptors Ambassador"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "rappers-90105",
+    "playerId": 90105,
+    "name": "Quavo",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 58,
+    "accolades": [
+      "Celebrity Game MVP",
+      "Migos"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "rappers-90106",
+    "playerId": 90106,
+    "name": "Jack Harlow",
+    "number": 5,
+    "positions": [
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Louisville",
+    "teams": [
+      "Louisville"
+    ],
+    "rating": 50,
+    "accolades": [
+      "Celebrity Game",
+      "White Men Can't Jump Reboot"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "rappers-90107",
+    "playerId": 90107,
+    "name": "Bad Bunny",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 45,
+    "accolades": [
+      "Celebrity Game",
+      "El Conejo"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "rappers-90108",
+    "playerId": 90108,
+    "name": "Lil Dicky",
+    "number": 69,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 40,
+    "accolades": [
+      "Celebrity Game",
+      "Dave"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "rappers-90109",
+    "playerId": 90109,
+    "name": "Offset",
+    "number": 14,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 55,
+    "accolades": [
+      "Celebrity Game",
+      "Migos"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "rappers-90110",
+    "playerId": 90110,
+    "name": "Chance the Rapper",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Chicago",
+    "teams": [
+      "Chicago"
+    ],
+    "rating": 48,
+    "accolades": [
+      "Celebrity Game",
+      "Acid Rap"
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

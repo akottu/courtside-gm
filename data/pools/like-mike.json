@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "allen-iverson-76ers-like-mike",
+    "entryId": "like-mike-33",
     "playerId": 33,
     "name": "Allen Iverson",
     "number": 3,
@@ -21,7 +21,7 @@
     "rings": 0
   },
   {
-    "entryId": "tracy-mcgrady-magic-like-mike",
+    "entryId": "like-mike-56",
     "playerId": 56,
     "name": "Tracy McGrady",
     "number": 1,
@@ -43,53 +43,7 @@
     "rings": 0
   },
   {
-    "entryId": "steve-nash-suns-like-mike",
-    "playerId": 34,
-    "name": "Steve Nash",
-    "number": 13,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s-2010s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Mavericks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x MVP",
-      "Assists Leader"
-    ],
-    "country": "Canada",
-    "rings": 0
-  },
-  {
-    "entryId": "jason-kidd-nets-like-mike",
-    "playerId": 74,
-    "name": "Jason Kidd",
-    "number": 5,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s-2010s",
-    "team": "Nets",
-    "teams": [
-      "Nets",
-      "Mavericks",
-      "Suns",
-      "Knicks"
-    ],
-    "rating": 85,
-    "accolades": [
-      "Champion",
-      "Assists Leader"
-    ],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "vince-carter-raptors-like-mike",
+    "entryId": "like-mike-55",
     "playerId": 55,
     "name": "Vince Carter",
     "number": 15,
@@ -112,7 +66,53 @@
     "rings": 0
   },
   {
-    "entryId": "dirk-nowitzki-mavericks-like-mike",
+    "entryId": "like-mike-74",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "Assists Leader"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "like-mike-34",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x MVP",
+      "Assists Leader"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "like-mike-18",
     "playerId": 18,
     "name": "Dirk Nowitzki",
     "number": 41,
@@ -131,59 +131,99 @@
       "MVP",
       "Finals MVP"
     ],
-    "country": "Germany",
-    "rings": 1
+    "country": "USA",
+    "rings": 0
   },
   {
-    "entryId": "steve-francis-rockets-like-mike",
-    "playerId": 106,
-    "name": "Steve Francis",
-    "number": 3,
+    "entryId": "like-mike-59",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
     "positions": [
       "PG"
     ],
-    "era": "2000s",
-    "team": "Rockets",
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
     "teams": [
-      "Rockets",
-      "Magic"
+      "SuperSonics"
     ],
-    "rating": 80,
+    "rating": 85,
     "accolades": [
-      "3x All-Star",
-      "Rookie of the Year"
+      "Defensive POY",
+      "The Glove"
     ],
     "country": "USA",
     "rings": 0
   },
   {
-    "entryId": "michael-finley-suns-like-mike",
-    "playerId": 502,
-    "name": "Michael Finley",
-    "number": 4,
+    "entryId": "like-mike-29",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
     "positions": [
-      "SG",
-      "SF"
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "like-mike-85",
+    "playerId": 85,
+    "name": "Alonzo Mourning",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "2x Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "like-mike-87",
+    "playerId": 87,
+    "name": "Rasheed Wallace",
+    "number": 30,
+    "positions": [
+      "PF"
     ],
     "era": "1990s-2010s",
-    "team": "Suns",
+    "team": "Trail Blazers",
     "teams": [
-      "Suns",
-      "Mavericks",
-      "Spurs",
+      "Trail Blazers",
+      "Pistons",
       "Celtics"
     ],
     "rating": 81,
     "accolades": [
-      "3x All-Star",
       "Champion",
-      "Smooth scorer"
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0
   },
   {
-    "entryId": "chris-webber-warriors-like-mike",
+    "entryId": "like-mike-77",
     "playerId": 77,
     "name": "Chris Webber",
     "number": 4,

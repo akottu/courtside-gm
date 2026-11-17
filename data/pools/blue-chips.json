@@ -1,141 +1,137 @@
 [
   {
-    "entryId": "shaq-magic-blue-chips",
+    "entryId": "blue-chips-11",
     "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
-    "positions": ["C"],
+    "positions": [
+      "C"
+    ],
     "era": "1990s-2000s",
-    "team": "Magic",
-    "teams": ["Lakers", "Magic", "Heat"],
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat"
+    ],
     "rating": 95,
-    "accolades": ["4x Champion", "MVP", "3x Finals MVP"],
+    "accolades": [
+      "4x Champion",
+      "MVP",
+      "3x Finals MVP"
+    ],
     "country": "USA",
-    "rings": 4
+    "rings": 0
   },
   {
-    "entryId": "penny-hardaway-magic-blue-chips",
+    "entryId": "blue-chips-76",
     "playerId": 76,
     "name": "Penny Hardaway",
     "number": 1,
-    "positions": ["PG"],
+    "positions": [
+      "PG"
+    ],
     "era": "1990s-2000s",
     "team": "Magic",
-    "teams": ["Magic", "Suns"],
+    "teams": [
+      "Magic",
+      "Suns"
+    ],
     "rating": 82,
-    "accolades": ["4x All-Star", "All-NBA First Team"],
+    "accolades": [
+      "4x All-Star",
+      "All-NBA First Team"
+    ],
     "country": "USA",
     "rings": 0
   },
   {
-    "entryId": "bob-cousy-celtics-blue-chips",
+    "entryId": "blue-chips-257",
     "playerId": 257,
     "name": "Bob Cousy",
     "number": 14,
-    "positions": ["PG"],
+    "positions": [
+      "PG"
+    ],
     "era": "1950s-1960s",
     "team": "Celtics",
-    "teams": ["Celtics"],
+    "teams": [
+      "Celtics"
+    ],
     "rating": 87,
-    "accolades": ["6x Champion", "MVP", "8x Assists Leader"],
+    "accolades": [
+      "6x Champion",
+      "MVP",
+      "8x Assists Leader"
+    ],
     "country": "USA",
-    "rings": 6
+    "rings": 0
   },
   {
-    "entryId": "tim-duncan-spurs-blue-chips",
-    "playerId": 10,
-    "name": "Tim Duncan",
-    "number": 21,
-    "positions": ["PF"],
-    "era": "1990s-2010s",
-    "team": "Spurs",
-    "teams": ["Spurs"],
-    "rating": 95,
-    "accolades": ["5x Champion", "2x MVP", "The Big Fundamental"],
-    "country": "U.S. Virgin Islands",
-    "rings": 5
-  },
-  {
-    "entryId": "kevin-garnett-wolves-blue-chips",
+    "entryId": "blue-chips-19",
     "playerId": 19,
     "name": "Kevin Garnett",
     "number": 21,
-    "positions": ["PF", "C"],
+    "positions": [
+      "PF",
+      "C"
+    ],
     "era": "1990s-2010s",
     "team": "Timberwolves",
-    "teams": ["Timberwolves", "Celtics"],
+    "teams": [
+      "Timberwolves",
+      "Celtics"
+    ],
     "rating": 91,
-    "accolades": ["Champion", "MVP", "Defensive POY"],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "alonzo-mourning-heat-blue-chips",
-    "playerId": 85,
-    "name": "Alonzo Mourning",
-    "number": 33,
-    "positions": ["C"],
-    "era": "1990s-2000s",
-    "team": "Heat",
-    "teams": ["Hornets", "Heat"],
-    "rating": 83,
-    "accolades": ["Champion", "2x Defensive POY"],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "chris-webber-kings-blue-chips",
-    "playerId": 77,
-    "name": "Chris Webber",
-    "number": 4,
-    "positions": ["PF", "C"],
-    "era": "1990s-2000s",
-    "team": "Kings",
-    "teams": ["Warriors", "Bullets", "Kings"],
-    "rating": 83,
-    "accolades": ["5x All-Star", "Rookie of the Year"],
+    "accolades": [
+      "Champion",
+      "MVP",
+      "Defensive POY"
+    ],
     "country": "USA",
     "rings": 0
   },
   {
-    "entryId": "grant-hill-pistons-blue-chips",
-    "playerId": 75,
-    "name": "Grant Hill",
+    "entryId": "blue-chips-7",
+    "playerId": 7,
+    "name": "Larry Bird",
     "number": 33,
-    "positions": ["SF"],
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "3x Champion",
+      "3x MVP"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "blue-chips-369",
+    "playerId": 369,
+    "name": "Allan Houston",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
     "era": "1990s-2000s",
     "team": "Pistons",
-    "teams": ["Pistons", "Magic", "Suns"],
-    "rating": 83,
-    "accolades": ["7x All-Star", "Rookie of the Year"],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "jason-kidd-nets-blue-chips",
-    "playerId": 74,
-    "name": "Jason Kidd",
-    "number": 5,
-    "positions": ["PG"],
-    "era": "1990s-2010s",
-    "team": "Nets",
-    "teams": ["Nets", "Mavericks", "Suns", "Knicks"],
-    "rating": 85,
-    "accolades": ["Champion", "Assists Leader"],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "allen-iverson-76ers-blue-chips",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
-    "positions": ["PG"],
-    "era": "1990s-2000s",
-    "team": "76ers",
-    "teams": ["76ers"],
-    "rating": 89,
-    "accolades": ["MVP", "4x Scoring Champ"],
+    "teams": [
+      "Pistons",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-Star",
+      "2000 All-Star MVP runner-up"
+    ],
     "country": "USA",
     "rings": 0
   }

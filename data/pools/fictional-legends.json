@@ -1,0 +1,261 @@
+[
+  {
+    "entryId": "fictional-legends-90001",
+    "playerId": 90001,
+    "name": "The Monstars",
+    "number": 0,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Moron Mountain",
+    "teams": [
+      "Moron Mountain"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Stolen NBA Talent",
+      "Space Jam Villains"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "fictional-legends-90002",
+    "playerId": 90002,
+    "name": "Bo Cruz",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Discovered in Spain",
+      "Hustle Star"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "fictional-legends-90003",
+    "playerId": 90003,
+    "name": "Jesus Shuttlesworth",
+    "number": 34,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Big State",
+    "teams": [
+      "Big State"
+    ],
+    "rating": 90,
+    "accolades": [
+      "He Got Game",
+      "Elite Scorer"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "fictional-legends-90004",
+    "playerId": 90004,
+    "name": "Neon Boudreaux",
+    "number": 42,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Western University",
+    "teams": [
+      "Western University"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Blue Chip Recruit",
+      "Dominant Big Man"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "fictional-legends-90005",
+    "playerId": 90005,
+    "name": "Butch McRae",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Western University",
+    "teams": [
+      "Western University"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Blue Chip Recruit",
+      "Floor General"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "fictional-legends-90006",
+    "playerId": 90006,
+    "name": "Calvin Cambridge",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Knights",
+    "teams": [
+      "Knights"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Like Mike",
+      "MJ's Magic Shoes"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "fictional-legends-90007",
+    "playerId": 90007,
+    "name": "Jackie Moon",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s",
+    "team": "Flint Tropics",
+    "teams": [
+      "Flint Tropics"
+    ],
+    "rating": 65,
+    "accolades": [
+      "Love Me Sexy",
+      "Semi-Pro Legend"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "fictional-legends-90008",
+    "playerId": 90008,
+    "name": "Uncle Drew",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Get Buckets",
+      "Streetball Legend"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "fictional-legends-90009",
+    "playerId": 90009,
+    "name": "Sidney Deane",
+    "number": 21,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Venice Beach",
+    "teams": [
+      "Venice Beach"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Hustler",
+      "White Men Can't Jump"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "fictional-legends-90010",
+    "playerId": 90010,
+    "name": "Billy Hoyle",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Venice Beach",
+    "teams": [
+      "Venice Beach"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Can't Jump",
+      "Sharpshooter"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "fictional-legends-90011",
+    "playerId": 90011,
+    "name": "Kermit Wilts",
+    "number": 1,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Hustle Villain",
+      "Physical Freak"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "fictional-legends-90012",
+    "playerId": 90012,
+    "name": "Scott Howard",
+    "number": 42,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Beavers",
+    "teams": [
+      "Beavers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Teen Wolf",
+      "Werewolf Dunker"
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

@@ -347,6 +347,9 @@ const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
   "left-handed": { name: "Left-Handed", description: "The best southpaws in NBA history" },
   "under-six-feet": { name: "Under 6 Feet", description: "Small guards who proved size doesn't matter" },
   "one-and-done": { name: "One-and-Done", description: "Players who left college after just one year" },
+  // Fictional
+  "fictional-legends": { name: "Fictional Legends", description: "Movie characters — Monstars, Uncle Drew, Bo Cruz and more" },
+  "rappers": { name: "Rappers", description: "Musicians who ball — J. Cole, Drake, 2 Chainz and more" },
 };
 
 /** Get pool display info (name, emoji, description) from categories or themes. */

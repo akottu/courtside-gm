@@ -115,6 +115,10 @@ const POOL_CATEGORIES: { label: string; pools: string[] }[] = [
     pools: ["left-handed", "under-six-feet", "one-and-done"],
   },
   {
+    label: "Fictional",
+    pools: ["fictional-legends", "rappers"],
+  },
+  {
     label: "Ultimate",
     pools: ["fifty-forty-ninety", "two-way", "floor-raisers", "goat-debate", "all-decades", "legends"],
   },

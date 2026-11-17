@@ -13296,5 +13296,410 @@
     "poolRatings": {
       "modern-day": 75
     }
+  },
+  {
+    "id": 90001,
+    "name": "The Monstars",
+    "number": 0,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Moron Mountain"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Stolen NBA Talent",
+      "Space Jam Villains"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90002,
+    "name": "Bo Cruz",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Discovered in Spain",
+      "Hustle Star"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90003,
+    "name": "Jesus Shuttlesworth",
+    "number": 34,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Big State"
+    ],
+    "rating": 90,
+    "accolades": [
+      "He Got Game",
+      "Elite Scorer"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90004,
+    "name": "Neon Boudreaux",
+    "number": 42,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Western University"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Blue Chip Recruit",
+      "Dominant Big Man"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90005,
+    "name": "Butch McRae",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Western University"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Blue Chip Recruit",
+      "Floor General"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90006,
+    "name": "Calvin Cambridge",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Knights"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Like Mike",
+      "MJ's Magic Shoes"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90007,
+    "name": "Jackie Moon",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s",
+    "teams": [
+      "Flint Tropics"
+    ],
+    "rating": 65,
+    "accolades": [
+      "Love Me Sexy",
+      "Semi-Pro Legend"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90008,
+    "name": "Uncle Drew",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Get Buckets",
+      "Streetball Legend"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90009,
+    "name": "Sidney Deane",
+    "number": 21,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Venice Beach"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Hustler",
+      "White Men Can't Jump"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90010,
+    "name": "Billy Hoyle",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Venice Beach"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Can't Jump",
+      "Sharpshooter"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90011,
+    "name": "Kermit Wilts",
+    "number": 1,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Hustle Villain",
+      "Physical Freak"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90012,
+    "name": "Scott Howard",
+    "number": 42,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "teams": [
+      "Beavers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Teen Wolf",
+      "Werewolf Dunker"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90101,
+    "name": "J. Cole",
+    "number": 15,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Scarborough Shooting Stars"
+    ],
+    "rating": 72,
+    "accolades": [
+      "CEBL Player",
+      "Platinum Artist"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90102,
+    "name": "2 Chainz",
+    "number": 4,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s",
+    "teams": [
+      "Alabama State"
+    ],
+    "rating": 68,
+    "accolades": [
+      "D1 College Player",
+      "Rapper"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90103,
+    "name": "Master P",
+    "number": 96,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "teams": [
+      "Hornets"
+    ],
+    "rating": 60,
+    "accolades": [
+      "NBA Preseason",
+      "No Limit Soldier"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90104,
+    "name": "Drake",
+    "number": 6,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 55,
+    "accolades": [
+      "Celebrity Game",
+      "Raptors Ambassador"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90105,
+    "name": "Quavo",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 58,
+    "accolades": [
+      "Celebrity Game MVP",
+      "Migos"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90106,
+    "name": "Jack Harlow",
+    "number": 5,
+    "positions": [
+      "SF"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Louisville"
+    ],
+    "rating": 50,
+    "accolades": [
+      "Celebrity Game",
+      "White Men Can't Jump Reboot"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90107,
+    "name": "Bad Bunny",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 45,
+    "accolades": [
+      "Celebrity Game",
+      "El Conejo"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90108,
+    "name": "Lil Dicky",
+    "number": 69,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 40,
+    "accolades": [
+      "Celebrity Game",
+      "Dave"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90109,
+    "name": "Offset",
+    "number": 14,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 55,
+    "accolades": [
+      "Celebrity Game",
+      "Migos"
+    ],
+    "categories": []
+  },
+  {
+    "id": 90110,
+    "name": "Chance the Rapper",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "teams": [
+      "Chicago"
+    ],
+    "rating": 48,
+    "accolades": [
+      "Celebrity Game",
+      "Acid Rap"
+    ],
+    "categories": []
   }
 ]

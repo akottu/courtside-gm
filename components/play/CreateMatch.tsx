@@ -252,6 +252,7 @@ const POOL_GROUPS: { label: string; poolIds: string[] }[] = [
   { label: "Showcase", poolIds: ["dunk-contest", "2k-covers"] },
   { label: "Family", poolIds: ["nba-brothers", "nba-dads-and-sons"] },
   { label: "Fun", poolIds: ["left-handed", "under-six-feet", "one-and-done"] },
+  { label: "Fictional", poolIds: ["fictional-legends", "rappers"] },
   { label: "Ultimate", poolIds: ["fifty-forty-ninety", "two-way", "floor-raisers", "goat-debate", "all-decades", "legends"] },
 ];
 

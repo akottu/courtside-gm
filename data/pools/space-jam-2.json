@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "lebron-james-cavaliers-space-jam-2",
+    "entryId": "space-jam-2-2",
     "playerId": 2,
     "name": "LeBron James",
     "number": 23,
@@ -10,7 +10,7 @@
       "PG"
     ],
     "era": "2000s-2020s",
-    "team": "Cavaliers",
+    "team": "76ers",
     "teams": [
       "Cavaliers",
       "Heat",
@@ -23,10 +23,10 @@
       "All-Time Leading Scorer"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 0
   },
   {
-    "entryId": "anthony-davis-lakers-space-jam-2",
+    "entryId": "space-jam-2-47",
     "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
@@ -46,10 +46,10 @@
       "Defensive POY"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0
   },
   {
-    "entryId": "klay-thompson-warriors-space-jam-2",
+    "entryId": "space-jam-2-63",
     "playerId": 63,
     "name": "Klay Thompson",
     "number": 11,
@@ -68,10 +68,10 @@
       "Splash Brother"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 0
   },
   {
-    "entryId": "damian-lillard-trail-blazers-space-jam-2",
+    "entryId": "space-jam-2-49",
     "playerId": 49,
     "name": "Damian Lillard",
     "number": 0,
@@ -93,7 +93,7 @@
     "rings": 0
   },
   {
-    "entryId": "chris-paul-hornets-space-jam-2",
+    "entryId": "space-jam-2-27",
     "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
@@ -117,7 +117,7 @@
     "rings": 0
   },
   {
-    "entryId": "kyle-kuzma-lakers-space-jam-2",
+    "entryId": "space-jam-2-513",
     "playerId": 513,
     "name": "Kyle Kuzma",
     "number": 33,
@@ -126,7 +126,7 @@
       "SF"
     ],
     "era": "2010s-2020s",
-    "team": "Lakers",
+    "team": "Wizards",
     "teams": [
       "Lakers",
       "Wizards"
@@ -138,28 +138,6 @@
       "Kuz Control"
     ],
     "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "draymond-green-warriors-space-jam-2",
-    "playerId": 62,
-    "name": "Draymond Green",
-    "number": 23,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 84,
-    "accolades": [
-      "4x Champion",
-      "Defensive POY"
-    ],
-    "country": "USA",
-    "rings": 4
+    "rings": 0
   }
 ]

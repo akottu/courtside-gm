@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "michael-jordan-bulls-space-jam",
+    "entryId": "space-jam-1",
     "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
@@ -21,10 +21,10 @@
       "10x Scoring Champ"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 0
   },
   {
-    "entryId": "charles-barkley-76ers-space-jam",
+    "entryId": "space-jam-21",
     "playerId": 21,
     "name": "Charles Barkley",
     "number": 34,
@@ -48,7 +48,7 @@
     "rings": 0
   },
   {
-    "entryId": "patrick-ewing-knicks-space-jam",
+    "entryId": "space-jam-30",
     "playerId": 30,
     "name": "Patrick Ewing",
     "number": 33,
@@ -65,11 +65,11 @@
       "11x All-Star",
       "Rookie of the Year"
     ],
-    "country": "Jamaica",
+    "country": "USA",
     "rings": 0
   },
   {
-    "entryId": "muggsy-bogues-bullets-space-jam",
+    "entryId": "space-jam-462",
     "playerId": 462,
     "name": "Muggsy Bogues",
     "number": 1,
@@ -94,7 +94,7 @@
     "rings": 0
   },
   {
-    "entryId": "larry-johnson-hornets-space-jam",
+    "entryId": "space-jam-198",
     "playerId": 198,
     "name": "Larry Johnson",
     "number": 2,
@@ -116,7 +116,7 @@
     "rings": 0
   },
   {
-    "entryId": "shawn-bradley-76ers-space-jam",
+    "entryId": "space-jam-230",
     "playerId": 230,
     "name": "Shawn Bradley",
     "number": 76,
@@ -138,7 +138,7 @@
     "rings": 0
   },
   {
-    "entryId": "larry-bird-celtics-space-jam",
+    "entryId": "space-jam-7",
     "playerId": 7,
     "name": "Larry Bird",
     "number": 33,
@@ -157,6 +157,100 @@
       "3x MVP"
     ],
     "country": "USA",
-    "rings": 3
+    "rings": 0
+  },
+  {
+    "entryId": "space-jam-85",
+    "playerId": 85,
+    "name": "Alonzo Mourning",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "2x Defensive POY"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "space-jam-361",
+    "playerId": 361,
+    "name": "Horace Grant",
+    "number": 54,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Magic",
+      "Lakers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "4x Champion",
+      "All-Defensive Team"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "space-jam-193",
+    "playerId": 193,
+    "name": "Vlade Divac",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Kings"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "Passing Big"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "space-jam-465",
+    "playerId": 465,
+    "name": "Charles Oakley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Raptors",
+      "Wizards",
+      "Rockets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-Star",
+      "Enforcer",
+      "MJ's bodyguard"
+    ],
+    "country": "USA",
+    "rings": 0
   }
 ]

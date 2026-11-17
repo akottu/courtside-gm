@@ -142,6 +142,10 @@ import twoKCovers from "@/data/pools/2k-covers.json";
 import nbaBrothers from "@/data/pools/nba-brothers.json";
 import nbaDadsAndSons from "@/data/pools/nba-dads-and-sons.json";
 
+// Fictional
+import fictionalLegends from "@/data/pools/fictional-legends.json";
+import rappers from "@/data/pools/rappers.json";
+
 // Fun
 import leftHanded from "@/data/pools/left-handed.json";
 import underSixFeet from "@/data/pools/under-six-feet.json";
@@ -296,6 +300,9 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "left-handed": leftHanded as PoolEntry[],
   "under-six-feet": underSixFeet as PoolEntry[],
   "one-and-done": oneAndDone as PoolEntry[],
+  // Fictional
+  "fictional-legends": fictionalLegends as PoolEntry[],
+  "rappers": rappers as PoolEntry[],
   // Ultimate
   "goat-debate": goatDebate as PoolEntry[],
   "floor-raisers": floorRaisers as PoolEntry[],
