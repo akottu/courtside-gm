@@ -1,36 +1,31 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
 import { useMyMatches } from "@/lib/matchClient";
 import { useMyGroups } from "@/lib/groupClient";
 import { isMyMove } from "@/lib/pvp";
 
-const DOORS = [
-  { href: "/play/cpu", title: "vs CPU", sub: "Draft against the computer", mode: "cpu" as const },
-  { href: "/play/friends", title: "vs Friends", sub: "1v1 or group of up to 8", mode: "friends" as const },
-  { href: "/play/online", title: "Online", sub: "Play other GMs", mode: "online" as const },
-];
-
 /**
- * Three play buttons with red notification badges showing "your turn" counts.
- * Friends badge = PvP 1v1 matches + private groups needing your action.
- * Online badge = public/open matches + groups needing your action.
+ * Main play buttons: Quick Play (immediate CPU game), Custom Game (full setup),
+ * Online (rated 1v1). Plus coming soon modes.
  */
 export default function PlayButtons() {
+  const router = useRouter();
   const { user } = useAuth();
   const { matches } = useMyMatches(user?.id ?? null);
   const { groups } = useMyGroups(user?.id ?? null);
 
-  // Count urgent games per mode
-  let friendsUrgent = 0;
+  // Count urgent games
+  let customUrgent = 0;
   let onlineUrgent = 0;
 
   if (user && matches) {
     for (const m of matches) {
       if (m.status === "active" && isMyMove(m, user.id)) {
         if (m.visibility === "public") onlineUrgent++;
-        else friendsUrgent++;
+        else customUrgent++;
       }
     }
   }
@@ -38,56 +33,83 @@ export default function PlayButtons() {
     for (const g of groups) {
       if (g.status === "active" && g.myMove) {
         if (g.visibility === "public") onlineUrgent++;
-        else friendsUrgent++;
+        else customUrgent++;
       }
     }
   }
 
-  function badgeFor(mode: "cpu" | "friends" | "online"): number {
-    if (mode === "friends") return friendsUrgent;
-    if (mode === "online") return onlineUrgent;
-    return 0;
+  function handleQuickPlay() {
+    // Pick a random popular pool and go straight to drafting
+    const pools = ["modern-day", "hall-of-fame", "fan-favorites", "all-stars", "champions", "goat-debate"];
+    const pool = pools[Math.floor(Math.random() * pools.length)];
+    router.push(`/draft?category=${pool}`);
   }
 
   const COMING_SOON = [
-    { title: "Gauntlet", sub: "How far can you go?", emoji: "🔥" },
-    { title: "Playoff Run", sub: "4 rounds to the chip", emoji: "🏆" },
-    { title: "Career Mode", sub: "Build your legacy", emoji: "📈" },
-    { title: "Ranked", sub: "Climb the ladder", emoji: "⚔️" },
+    { title: "Blacktop", emoji: "🏀" },
+    { title: "Full GM", emoji: "📋" },
+    { title: "Gauntlet", emoji: "🔥" },
+    { title: "Playoff Run", emoji: "🏆" },
+    { title: "Career", emoji: "📈" },
+    { title: "Mystery", emoji: "❓" },
   ];
 
   return (
     <section className="w-full space-y-3">
-      <div className="grid grid-cols-3 gap-2">
-        {DOORS.map((d) => {
-          const count = badgeFor(d.mode);
-          return (
-            <Link
-              key={d.href}
-              href={d.href}
-              className="group relative flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
-            >
-              <span className="text-base font-extrabold text-white group-hover:text-amber-400">{d.title}</span>
-              <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">{d.sub}</span>
-              {count > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-lg shadow-red-500/30">
-                  {count}
-                </span>
-              )}
-            </Link>
-          );
-        })}
+      {/* Quick Play — one click, immediate game */}
+      <button
+        onClick={handleQuickPlay}
+        className="group flex w-full flex-col items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-4 text-center transition hover:border-amber-500 hover:bg-amber-500/20 active:scale-[0.98]"
+      >
+        <span className="text-xl font-extrabold text-amber-400 group-hover:text-amber-300">Quick Play</span>
+        <span className="mt-0.5 text-[11px] text-neutral-500">Random pool · vs CPU · instant game</span>
+      </button>
+
+      {/* Custom Game + Online */}
+      <div className="grid grid-cols-2 gap-2">
+        <Link
+          href="/play/friends"
+          className="group relative flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
+        >
+          <span className="text-base font-extrabold text-white group-hover:text-amber-400">Custom Game</span>
+          <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">Friends · CPU · Groups</span>
+          {customUrgent > 0 && (
+            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-lg shadow-red-500/30">
+              {customUrgent}
+            </span>
+          )}
+        </Link>
+        <Link
+          href="/play/online"
+          className="group relative flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
+        >
+          <span className="text-base font-extrabold text-white group-hover:text-amber-400">Online</span>
+          <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">Rated 1v1 · Modern Day</span>
+          {onlineUrgent > 0 && (
+            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-lg shadow-red-500/30">
+              {onlineUrgent}
+            </span>
+          )}
+        </Link>
       </div>
 
-      <div className="grid grid-cols-4 gap-1.5">
+      {/* vs CPU — browse pools */}
+      <Link
+        href="/play/cpu"
+        className="group flex w-full items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5 text-center transition hover:border-neutral-700 hover:text-neutral-300"
+      >
+        <span className="text-xs font-semibold text-neutral-500 group-hover:text-neutral-300">Browse all pools · vs CPU →</span>
+      </Link>
+
+      {/* Coming soon modes */}
+      <div className="grid grid-cols-6 gap-1">
         {COMING_SOON.map((item) => (
           <div
             key={item.title}
-            className="flex flex-col items-center justify-center rounded-lg border border-dashed border-neutral-800 bg-neutral-950/40 px-2 py-2.5 text-center opacity-50"
+            className="flex flex-col items-center justify-center rounded-lg border border-dashed border-neutral-800 bg-neutral-950/40 px-1 py-2 text-center opacity-40"
           >
-            <span className="text-sm">{item.emoji}</span>
-            <span className="mt-0.5 text-[11px] font-bold text-neutral-500">{item.title}</span>
-            <span className="text-[8px] font-semibold uppercase tracking-wider text-neutral-700">Coming soon</span>
+            <span className="text-xs">{item.emoji}</span>
+            <span className="mt-0.5 text-[9px] font-bold leading-tight text-neutral-600">{item.title}</span>
           </div>
         ))}
       </div>
