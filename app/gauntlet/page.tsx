@@ -1,0 +1,490 @@
+"use client";
+
+import { Suspense, useCallback, useRef, useState } from "react";
+import Link from "next/link";
+import BidInput from "@/components/BidInput";
+import PlayerCard from "@/components/PlayerCard";
+import RosterSlot from "@/components/RosterSlot";
+import SiteHeader from "@/components/SiteHeader";
+import { getCpuBid, type CpuDifficulty } from "@/lib/cpu";
+import { optimalAssignment, penaltyForSlot } from "@/lib/positionPenalty";
+import { drawPool, poolName } from "@/lib/pools";
+import { setSeed, random } from "@/lib/rng";
+import { simulateSeries, teamStrength, type SeriesResult } from "@/lib/simulation";
+import type { Player, RosterEntry, Roster, Side } from "@/lib/types";
+import { ROSTER_SIZE, STARTING_BUDGET } from "@/lib/types";
+
+export default function GauntletPage() {
+  return (
+    <Suspense fallback={null}>
+      <GauntletInner />
+    </Suspense>
+  );
+}
+
+// ── Pool rotation — a different pool each round ──────────────────
+const POOL_ROTATION = [
+  "modern-day", "hall-of-fame", "fan-favorites", "all-stars",
+  "champions", "goat-debate", "nba-75", "mvps",
+  "all-nba", "highlight-reel", "clutch", "athletic-freaks",
+];
+
+function difficultyForRound(round: number): CpuDifficulty {
+  if (round <= 1) return "easy";
+  if (round <= 2) return "medium";
+  return "hard";
+}
+
+function difficultyLabel(d: CpuDifficulty): string {
+  return d === "easy" ? "Easy" : d === "medium" ? "Medium" : "Hard";
+}
+
+function difficultyColor(d: CpuDifficulty): string {
+  return d === "easy" ? "text-green-400" : d === "medium" ? "text-amber-400" : "text-red-400";
+}
+
+// ── State types ──────────────────────────────────────────────────
+type GauntletPhase = "drafting" | "simulated" | "eliminated";
+
+interface DraftState {
+  pool: Player[];
+  queue: Player[];
+  current: Player | null;
+  userBudget: number;
+  cpuBudget: number;
+  userRoster: Roster;
+  cpuRoster: Roster;
+  draftHistory: { player: Player; userBid: number; cpuBid: number; winner: Side; paid: number }[];
+}
+
+interface GauntletState {
+  round: number;
+  phase: GauntletPhase;
+  difficulty: CpuDifficulty;
+  poolId: string;
+  draft: DraftState | null;
+  series: SeriesResult | null;
+  /** All past round results for the run summary. */
+  results: { round: number; poolId: string; difficulty: CpuDifficulty; series: SeriesResult; userStrength: number; cpuStrength: number }[];
+}
+
+// ── Helpers ──────────────────────────────────────────────────────
+function emptyRoster(): Roster {
+  return Array(ROSTER_SIZE).fill(null);
+}
+
+function filledCount(roster: Roster): number {
+  return roster.filter(Boolean).length;
+}
+
+function autoPlace(roster: Roster, entry: RosterEntry): Roster {
+  const next = [...roster];
+  const open = roster.map((s, i) => (s === null ? i : -1)).filter((i) => i >= 0);
+  if (open.length === 0) return next;
+  if (open.length === 1) { next[open[0]] = entry; return next; }
+  let bestSlot = open[0];
+  let bestPenalty = Infinity;
+  for (const slot of open) {
+    const p = penaltyForSlot(entry.player.positions, slot);
+    if (p < bestPenalty) { bestPenalty = p; bestSlot = slot; }
+  }
+  next[bestSlot] = entry;
+  return next;
+}
+
+function reoptimize(roster: Roster): Roster {
+  const players = roster.filter(Boolean).map((e) => e!);
+  if (players.length < 2) return roster;
+  const assignment = optimalAssignment(players.map((e) => e.player));
+  const next: Roster = Array(ROSTER_SIZE).fill(null);
+  for (let slot = 0; slot < assignment.length; slot++) {
+    next[slot] = players[assignment[slot]];
+  }
+  return next;
+}
+
+function initRound(round: number): GauntletState {
+  const poolId = POOL_ROTATION[(round - 1) % POOL_ROTATION.length];
+  const difficulty = difficultyForRound(round);
+  setSeed(`gauntlet-${Date.now()}-r${round}`);
+  const pool = drawPool(poolId);
+  const queue = [...pool];
+  const current = queue.shift()!;
+  return {
+    round,
+    phase: "drafting",
+    difficulty,
+    poolId,
+    draft: {
+      pool,
+      queue,
+      current,
+      userBudget: STARTING_BUDGET,
+      cpuBudget: STARTING_BUDGET,
+      userRoster: emptyRoster(),
+      cpuRoster: emptyRoster(),
+      draftHistory: [],
+    },
+    series: null,
+    results: [],
+  };
+}
+
+// ── Component ────────────────────────────────────────────────────
+function GauntletInner() {
+  const [state, setState] = useState<GauntletState>(() => initRound(1));
+  const prevResultsRef = useRef<GauntletState["results"]>([]);
+
+  const bid = useCallback((amount: number) => {
+    setState((prev) => {
+      if (!prev.draft || !prev.draft.current || prev.phase !== "drafting") return prev;
+      const d = prev.draft;
+      const player = d.current!;
+      const cpuDecision = getCpuBid({
+        player,
+        budget: d.cpuBudget,
+        slotsRemaining: ROSTER_SIZE - filledCount(d.cpuRoster),
+        opponentSlotsRemaining: ROSTER_SIZE - filledCount(d.userRoster),
+        opponentBudget: d.userBudget,
+        poolAvgRating: d.pool.reduce((s, p) => s + p.rating, 0) / d.pool.length,
+        cpuRoster: d.cpuRoster,
+        category: prev.poolId,
+        difficulty: prev.difficulty,
+      });
+      const cpuBid = cpuDecision.passed ? 0 : cpuDecision.amount;
+      const userBid = amount;
+
+      let winner: Side;
+      let paid: number;
+      if (userBid > cpuBid) { winner = "user"; paid = userBid; }
+      else if (cpuBid > userBid) { winner = "cpu"; paid = cpuBid; }
+      else { winner = random(`gnt-tie-${d.draftHistory.length}`) < 0.5 ? "user" : "cpu"; paid = userBid; }
+
+      const entry: RosterEntry = { player, paid, userBid, cpuBid };
+      let userRoster = d.userRoster;
+      let cpuRoster = d.cpuRoster;
+      let userBudget = d.userBudget;
+      let cpuBudget = d.cpuBudget;
+
+      if (winner === "user") { userRoster = autoPlace(userRoster, entry); userBudget -= paid; }
+      else { cpuRoster = autoPlace(cpuRoster, entry); cpuBudget -= paid; }
+
+      const draftHistory = [...d.draftHistory, { player, userBid, cpuBid, winner, paid }];
+      const userFull = filledCount(userRoster) >= ROSTER_SIZE;
+      const cpuFull = filledCount(cpuRoster) >= ROSTER_SIZE;
+
+      // Both full — draft done, simulate
+      if (userFull && cpuFull) {
+        const finalUser = reoptimize(userRoster);
+        const finalCpu = reoptimize(cpuRoster);
+        const series = simulateSeries(finalUser, finalCpu, prev.poolId, `gnt-r${prev.round}`);
+        const roundResult = {
+          round: prev.round,
+          poolId: prev.poolId,
+          difficulty: prev.difficulty,
+          series,
+          userStrength: teamStrength(finalUser),
+          cpuStrength: teamStrength(finalCpu),
+        };
+        const results = [...prevResultsRef.current, roundResult];
+        prevResultsRef.current = results;
+        return {
+          ...prev,
+          phase: series.winner === "user" ? "simulated" : "eliminated",
+          draft: { ...d, current: null, userBudget, cpuBudget, userRoster: finalUser, cpuRoster: finalCpu, draftHistory },
+          series,
+          results,
+        };
+      }
+
+      // Auto-award remaining if one side full
+      const queue = [...d.queue];
+      if (userFull || cpuFull) {
+        const side: Side = userFull ? "cpu" : "user";
+        while (queue.length > 0 && (side === "user" ? filledCount(userRoster) : filledCount(cpuRoster)) < ROSTER_SIZE) {
+          const p = queue.shift()!;
+          const autoEntry: RosterEntry = { player: p, paid: 0, userBid: 0, cpuBid: 0, auto: true };
+          if (side === "user") userRoster = autoPlace(userRoster, autoEntry);
+          else cpuRoster = autoPlace(cpuRoster, autoEntry);
+          draftHistory.push({ player: p, userBid: 0, cpuBid: 0, winner: side, paid: 0 });
+        }
+        const finalUser = reoptimize(userRoster);
+        const finalCpu = reoptimize(cpuRoster);
+        const series = simulateSeries(finalUser, finalCpu, prev.poolId, `gnt-r${prev.round}`);
+        const roundResult = {
+          round: prev.round,
+          poolId: prev.poolId,
+          difficulty: prev.difficulty,
+          series,
+          userStrength: teamStrength(finalUser),
+          cpuStrength: teamStrength(finalCpu),
+        };
+        const results = [...prevResultsRef.current, roundResult];
+        prevResultsRef.current = results;
+        return {
+          ...prev,
+          phase: series.winner === "user" ? "simulated" : "eliminated",
+          draft: { ...d, queue: [], current: null, userBudget, cpuBudget, userRoster: finalUser, cpuRoster: finalCpu, draftHistory },
+          series,
+          results,
+        };
+      }
+
+      // Next player
+      const next = queue.shift() ?? null;
+      return {
+        ...prev,
+        draft: { ...d, queue, current: next, userBudget, cpuBudget, userRoster, cpuRoster, draftHistory },
+      };
+    });
+  }, []);
+
+  const pass = useCallback(() => bid(0), [bid]);
+
+  function nextRound() {
+    const nextRoundNum = state.round + 1;
+    const poolId = POOL_ROTATION[(nextRoundNum - 1) % POOL_ROTATION.length];
+    const difficulty = difficultyForRound(nextRoundNum);
+    setSeed(`gauntlet-${Date.now()}-r${nextRoundNum}`);
+    const pool = drawPool(poolId);
+    const queue = [...pool];
+    const current = queue.shift()!;
+    setState({
+      round: nextRoundNum,
+      phase: "drafting",
+      difficulty,
+      poolId,
+      draft: {
+        pool,
+        queue,
+        current,
+        userBudget: STARTING_BUDGET,
+        cpuBudget: STARTING_BUDGET,
+        userRoster: emptyRoster(),
+        cpuRoster: emptyRoster(),
+        draftHistory: [],
+      },
+      series: null,
+      results: prevResultsRef.current,
+    });
+  }
+
+  function restart() {
+    prevResultsRef.current = [];
+    const fresh = initRound(1);
+    setState(fresh);
+  }
+
+  const d = state.draft;
+  const last = d && d.draftHistory.length > 0 ? d.draftHistory[d.draftHistory.length - 1] : null;
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-5 px-4 py-6">
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-amber-400">🔥 Gauntlet</span>
+            <span className="ml-2 text-xs text-neutral-500">Round {state.round}</span>
+            <span className={`ml-2 text-xs font-bold ${difficultyColor(state.difficulty)}`}>
+              {difficultyLabel(state.difficulty)} CPU
+            </span>
+          </div>
+          {d && (
+            <div className="flex gap-4 text-sm font-bold">
+              <span className="text-amber-400">${d.userBudget}</span>
+              <span className="text-neutral-500">CPU ${d.cpuBudget}</span>
+            </div>
+          )}
+        </div>
+
+        {/* Round info bar */}
+        <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5 text-center">
+          <p className="text-xs text-neutral-400">
+            {poolName(state.poolId)} pool ·{" "}
+            <span className={difficultyColor(state.difficulty)}>{difficultyLabel(state.difficulty)}</span> CPU
+            {state.round > 1 && (
+              <> · 🔥 {state.round - 1} win{state.round - 1 !== 1 ? "s" : ""} so far</>
+            )}
+          </p>
+        </div>
+
+        {/* Draft phase */}
+        {state.phase === "drafting" && d && d.current && (
+          <div className="flex flex-col items-center gap-4">
+            {last && (
+              <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-center text-xs text-neutral-400">
+                {last.player.name}: you ${last.userBid}, CPU ${last.cpuBid} →{" "}
+                <span className={last.winner === "user" ? "font-bold text-amber-400" : "font-bold text-neutral-300"}>
+                  {last.winner === "user" ? "yours" : "CPU's"} for ${last.paid}
+                </span>
+              </p>
+            )}
+            <p className="text-xs text-neutral-500">
+              Player {d.draftHistory.length + 1} of {d.pool.length}
+            </p>
+            <PlayerCard player={d.current} showRating size="md" />
+            <BidInput
+              key={d.current.id}
+              budget={d.userBudget}
+              opponentBudget={d.cpuBudget}
+              disabled={false}
+              timed={false}
+              onSubmit={(amount) => bid(amount)}
+              onPass={() => pass()}
+            />
+          </div>
+        )}
+
+        {/* Rosters — below bidding */}
+        {d && (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div>
+              <h3 className="mb-1.5 text-xs font-bold text-neutral-400">Your Roster</h3>
+              <div className="flex flex-col gap-1.5">
+                {d.userRoster.map((entry, i) => (
+                  <RosterSlot key={i} entry={entry} index={i} />
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className="mb-1.5 text-xs font-bold text-neutral-400">CPU Roster</h3>
+              <div className="flex flex-col gap-1.5">
+                {d.cpuRoster.map((entry, i) => (
+                  <RosterSlot key={i} entry={entry} index={i} />
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Series result — won round */}
+        {state.phase === "simulated" && state.series && (
+          <div className="flex flex-col items-center gap-4">
+            <div className="rounded-2xl border border-green-500/40 bg-green-500/5 px-6 py-5 text-center">
+              <p className="text-xs font-bold uppercase tracking-widest text-green-400">Round {state.round} — Victory!</p>
+              <p className="mt-1 text-3xl font-extrabold text-white">
+                {state.series.userWins} – {state.series.cpuWins}
+              </p>
+              <p className="mt-1 text-sm text-green-400">
+                🔥 {state.round} win{state.round !== 1 ? " streak" : ""}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-2">
+              {state.series.games.map((g) => (
+                <div
+                  key={g.game}
+                  className={`rounded-xl border px-3 py-1.5 text-center ${
+                    g.userWin ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+                  }`}
+                >
+                  <p className="text-[9px] font-bold text-neutral-500">G{g.game}</p>
+                  <p className="font-mono text-xs font-bold text-white">{g.userScore}–{g.cpuScore}</p>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-xs text-neutral-500">
+              Next: Round {state.round + 1} ·{" "}
+              <span className={difficultyColor(difficultyForRound(state.round + 1))}>
+                {difficultyLabel(difficultyForRound(state.round + 1))} CPU
+              </span>{" "}
+              · {poolName(POOL_ROTATION[state.round % POOL_ROTATION.length])}
+            </p>
+
+            <button
+              onClick={nextRound}
+              className="rounded-xl bg-amber-500 px-6 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
+            >
+              Next Round →
+            </button>
+          </div>
+        )}
+
+        {/* Eliminated */}
+        {state.phase === "eliminated" && state.series && (
+          <div className="flex flex-col items-center gap-4">
+            <div className="rounded-2xl border border-red-500/40 bg-red-500/5 px-6 py-5 text-center">
+              <p className="text-xs font-bold uppercase tracking-widest text-red-400">Eliminated</p>
+              <p className="mt-1 text-3xl font-extrabold text-white">
+                {state.series.userWins} – {state.series.cpuWins}
+              </p>
+              <p className="mt-2 text-lg font-bold text-neutral-300">
+                🔥 Final streak: {state.round - 1} win{state.round - 1 !== 1 ? "s" : ""}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-2">
+              {state.series.games.map((g) => (
+                <div
+                  key={g.game}
+                  className={`rounded-xl border px-3 py-1.5 text-center ${
+                    g.userWin ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+                  }`}
+                >
+                  <p className="text-[9px] font-bold text-neutral-500">G{g.game}</p>
+                  <p className="font-mono text-xs font-bold text-white">{g.userScore}–{g.cpuScore}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Run summary */}
+            {state.results.length > 0 && (
+              <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
+                <p className="mb-2 text-xs font-bold uppercase tracking-widest text-neutral-500">Run Summary</p>
+                <div className="flex flex-col gap-1">
+                  {state.results.map((r) => (
+                    <div key={r.round} className="flex items-center justify-between text-xs">
+                      <span className="text-neutral-400">
+                        R{r.round} · {poolName(r.poolId)} ·{" "}
+                        <span className={difficultyColor(r.difficulty)}>{difficultyLabel(r.difficulty)}</span>
+                      </span>
+                      <span className={r.series.winner === "user" ? "font-bold text-green-400" : "font-bold text-red-400"}>
+                        {r.series.userWins}–{r.series.cpuWins}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="flex gap-3">
+              <button
+                onClick={restart}
+                className="rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400"
+              >
+                Try Again
+              </button>
+              <Link
+                href="/"
+                className="rounded-xl border border-neutral-700 bg-neutral-800 px-5 py-2.5 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"
+              >
+                Home
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {/* Draft log */}
+        {d && d.draftHistory.length > 0 && state.phase === "drafting" && (
+          <details className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
+            <summary className="cursor-pointer text-xs font-bold uppercase tracking-widest text-neutral-500">
+              Draft log
+            </summary>
+            <ol className="mt-2 flex flex-col gap-0.5 text-[11px] text-neutral-400">
+              {d.draftHistory.map((h, i) => (
+                <li key={i}>
+                  <span className="font-mono text-neutral-600">{i + 1}.</span>{" "}
+                  {h.player.name} → {h.winner === "user" ? "You" : "CPU"} for ${h.paid}
+                  {h.paid === 0 && " (free)"}
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+      </main>
+    </>
+  );
+}

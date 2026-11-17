@@ -48,13 +48,13 @@ export default function PlayButtons() {
   const ACTIVE_MODES = [
     { title: "Blacktop", emoji: "🏀", href: "/blacktop?category=modern-day" },
     { title: "Full GM", emoji: "📋", href: "/full-gm?category=modern-day" },
+    { title: "Gauntlet", emoji: "🔥", href: "/gauntlet" },
+    { title: "Playoff", emoji: "🏆", href: "/playoff-run" },
+    { title: "Mystery", emoji: "❓", href: "/mystery?category=modern-day" },
   ];
 
   const COMING_SOON = [
-    { title: "Gauntlet", emoji: "🔥" },
-    { title: "Playoff Run", emoji: "🏆" },
     { title: "Career", emoji: "📈" },
-    { title: "Mystery", emoji: "❓" },
   ];
 
   return (
