@@ -593,7 +593,21 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         if (match.format !== "live" || match.status !== "active") return { ok: true };
         const patch: MatchPatch = side === "user" ? { host_ready: true } : { guest_ready: true };
         // Include the state so the clock is (re)computed once both are in.
-        if (await writeMatch(db, match, { ...patch, state: match.state })) return { ok: true };
+        if (await writeMatch(db, match, { ...patch, state: match.state })) {
+          // Notify the opponent that this player is ready and waiting
+          const myName = await displayName(db, userId);
+          const opponentId = side === "user" ? match.guest_id : match.host_id;
+          if (opponentId) {
+            notify(
+              opponentId,
+              "your_turn",
+              `${myName} is ready for your live match!`,
+              `${categoryName(match.category)} · Live`,
+              `/match/${match.id}`
+            );
+          }
+          return { ok: true };
+        }
       }
       throw new HttpError(409, "The match changed. Try again.");
     }
