@@ -391,6 +391,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   <BidInput
                     key={`${match.turn}-${s.currentPlayer.id}`}
                     budget={s.userBudget}
+                    opponentBudget={s.cpuBudget}
                     disabled={busy}
                     disabledReason="Sending your bid…"
                     timed={false}

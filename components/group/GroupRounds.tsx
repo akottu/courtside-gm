@@ -188,6 +188,7 @@ export default function GroupRounds({
                 <BidInput
                   key={`${state.history.length}-${player.id}`}
                   budget={mine.budget}
+                  opponentBudget={Math.max(...state.seats.filter((_, i) => i !== me).map((s) => s.budget))}
                   disabled={busy}
                   disabledReason="Sending your bid…"
                   timed={false}
