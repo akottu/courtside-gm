@@ -29,6 +29,12 @@ export default function GlobalChat() {
   const [unread, setUnread] = useState(0);
   const bottomRef = useRef<HTMLDivElement>(null);
   const prevCount = useRef(0);
+  const lastReadRef = useRef<string | null>(null);
+
+  // Load last-read timestamp from localStorage
+  useEffect(() => {
+    try { lastReadRef.current = localStorage.getItem("cgm-chat-last-read"); } catch { /* noop */ }
+  }, []);
 
   // Load initial messages
   useEffect(() => {
@@ -41,8 +47,14 @@ export default function GlobalChat() {
         .order("created_at", { ascending: false })
         .limit(PAGE_SIZE);
       if (!cancelled && data) {
-        setMessages(data.reverse());
-        prevCount.current = data.length;
+        const sorted = data.reverse();
+        setMessages(sorted);
+        prevCount.current = sorted.length;
+        // Count messages newer than last read
+        if (lastReadRef.current && sorted.length > 0) {
+          const newCount = sorted.filter((m) => m.created_at > lastReadRef.current!).length;
+          if (newCount > 0) setUnread(newCount);
+        }
       }
     })();
     return () => { cancelled = true; };
@@ -80,11 +92,16 @@ export default function GlobalChat() {
     prevCount.current = messages.length;
   }, [messages.length, open]);
 
-  // Clear unread when opening
+  // Clear unread when opening + save last-read timestamp
   useEffect(() => {
     if (open) {
       setUnread(0);
-      // Scroll to bottom on open
+      // Mark all current messages as read
+      if (messages.length > 0) {
+        const latest = messages[messages.length - 1].created_at;
+        lastReadRef.current = latest;
+        try { localStorage.setItem("cgm-chat-last-read", latest); } catch { /* noop */ }
+      }
       setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
     }
   }, [open]);

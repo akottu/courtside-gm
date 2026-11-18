@@ -76,7 +76,8 @@ type Body =
   | { op: "ready"; id: string }
   | { op: "recap"; id: string }
   | { op: "calloff"; id: string }
-  | { op: "resign"; id: string };
+  | { op: "resign"; id: string }
+  | { op: "leave"; id: string };
 
 async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
   if (typeof id !== "string" || id.length > 64) throw new HttpError(400, "Bad match id.");
@@ -616,6 +617,30 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const match = await loadMatch(db, body.id);
       if (match.host_id !== userId || match.status !== "waiting") throw new HttpError(400, "Only an unjoined match can be cancelled, by its host.");
       if (!(await writeMatch(db, match, { status: "cancelled" }))) throw new HttpError(409, "Someone just joined.");
+      return { ok: true };
+    }
+
+    case "leave": {
+      // Leave a match before the draft has started (no bids placed yet).
+      // No rating change — the match is simply cancelled.
+      const match = await loadMatch(db, body.id);
+      const side = sideOf(match, userId);
+      if (!side) throw new HttpError(403, "You're not in this match.");
+      if (match.status !== "active") throw new HttpError(400, "This match isn't active.");
+      // Only allow leaving if no bids have been placed (history is empty)
+      const s = match.state;
+      if (s && s.history && s.history.length > 0) {
+        throw new HttpError(400, "The draft has already started. Use resign instead.");
+      }
+      if (!(await writeMatch(db, match, { status: "cancelled" }))) {
+        throw new HttpError(409, "The match changed. Refresh and try again.");
+      }
+      // Notify the opponent
+      const myName = await displayName(db, userId);
+      const opponentId = side === "user" ? match.guest_id : match.host_id;
+      if (opponentId) {
+        notify(opponentId, "match_complete", `${myName} left your match`, categoryName(match.category), "/");
+      }
       return { ok: true };
     }
 

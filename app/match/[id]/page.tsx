@@ -303,7 +303,13 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           </button>
         )}
         {errorLine}
-        <MatchExits match={match} userId={user.id} opp={opp} busy={busy} act={act} />
+        <button
+          className="text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-red-400 disabled:opacity-50"
+          disabled={busy}
+          onClick={() => void act({ op: "leave", id: match.id }, () => router.push("/"))}
+        >
+          Leave match (no penalty)
+        </button>
         <Link href="/" className="text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
       </Shell>
     );
