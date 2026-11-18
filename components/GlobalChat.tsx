@@ -50,10 +50,15 @@ export default function GlobalChat() {
         const sorted = data.reverse();
         setMessages(sorted);
         prevCount.current = sorted.length;
-        // Count messages newer than last read
-        if (lastReadRef.current && sorted.length > 0) {
-          const newCount = sorted.filter((m) => m.created_at > lastReadRef.current!).length;
-          if (newCount > 0) setUnread(newCount);
+        // Count messages newer than last read — if never opened, all are unread
+        if (sorted.length > 0) {
+          if (lastReadRef.current) {
+            const newCount = sorted.filter((m) => m.created_at > lastReadRef.current!).length;
+            if (newCount > 0) setUnread(newCount);
+          } else {
+            // Never opened chat before — show count so they know there's activity
+            setUnread(sorted.length);
+          }
         }
       }
     })();
