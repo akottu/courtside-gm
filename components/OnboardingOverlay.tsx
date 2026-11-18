@@ -1,28 +1,35 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 const STORAGE_KEY = "cgm-onboarded";
 
 const STEPS = [
   {
     emoji: "🏀",
-    title: "Pick a Pool",
-    description: "Choose from 70+ player pools — NBA legends, decade stars, team legends, and more. Each pool has its own set of players to draft.",
+    title: "Welcome to Courtside GM",
+    description: "You're the general manager. Draft your dream team in a blind auction against the CPU — or challenge your friends online.",
   },
   {
     emoji: "💰",
-    title: "Bid on Players",
-    description: "You and your opponent each get $25. Bid on players in a blind auction — neither side sees the other's bid. Highest bid wins the player.",
+    title: "Blind Bid Drafting",
+    description: "You get $25 to fill 5 roster slots. Players appear one at a time — bid without seeing what the other side bids. Highest bid wins.",
+  },
+  {
+    emoji: "⭐",
+    title: "Ratings Matter",
+    description: "Every player has a rating. Higher-rated players are worth more — but overpay for a star and you won't afford the rest of your roster.",
   },
   {
     emoji: "🏆",
     title: "Win the Series",
-    description: "Your 5-player roster faces off in a best-of-7 series. Higher-rated teams have an edge, but upsets happen. Chemistry and position fit matter!",
+    description: "After the draft, your 5-player squad plays a best-of-7 series. Position fit, chemistry, and a little luck decide who wins.",
   },
 ];
 
 export default function OnboardingOverlay() {
+  const router = useRouter();
   const [visible, setVisible] = useState(false);
   const [step, setStep] = useState(0);
 
@@ -41,21 +48,28 @@ export default function OnboardingOverlay() {
     } catch {}
   }
 
+  function playNow() {
+    dismiss();
+    const pools = ["modern-day", "hall-of-fame", "fan-favorites", "all-stars"];
+    const pool = pools[Math.floor(Math.random() * pools.length)];
+    router.push(`/draft?category=${pool}`);
+  }
+
   if (!visible) return null;
 
   const current = STEPS[step];
   const isLast = step === STEPS.length - 1;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm">
-      <div className="mx-4 w-full max-w-sm rounded-2xl border border-neutral-800 bg-neutral-950 p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm px-4">
+      <div className="w-full max-w-sm rounded-2xl border border-neutral-800 bg-neutral-950 p-6">
         {/* Progress dots */}
         <div className="mb-5 flex items-center justify-center gap-2">
           {STEPS.map((_, i) => (
             <div
               key={i}
               className={`h-1.5 rounded-full transition-all ${
-                i === step ? "w-6 bg-amber-500" : "w-1.5 bg-neutral-700"
+                i === step ? "w-6 bg-amber-500" : i < step ? "w-1.5 bg-amber-500/50" : "w-1.5 bg-neutral-700"
               }`}
             />
           ))}
@@ -80,10 +94,10 @@ export default function OnboardingOverlay() {
           )}
           {isLast ? (
             <button
-              onClick={dismiss}
+              onClick={playNow}
               className="flex-1 rounded-xl bg-amber-500 py-3 text-sm font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
             >
-              Let&apos;s Go!
+              Play my first game →
             </button>
           ) : (
             <button
@@ -101,7 +115,7 @@ export default function OnboardingOverlay() {
             onClick={dismiss}
             className="mt-3 w-full text-center text-xs text-neutral-600 transition hover:text-neutral-400"
           >
-            Skip tutorial
+            Skip — I&apos;ll figure it out
           </button>
         )}
       </div>
