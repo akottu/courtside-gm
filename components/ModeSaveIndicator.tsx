@@ -1,0 +1,148 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useAuth } from "@/lib/AuthContext";
+import { gameCoins } from "@/lib/coins";
+import { saveModeGame, type ModeSaveParams } from "@/lib/modeSave";
+import { supabase } from "@/lib/supabase";
+
+type SaveStatus = "idle" | "saving" | "saved" | "error";
+
+interface ModeSaveIndicatorProps {
+  /** Pre-built save params (minus userId, which we pull from auth). */
+  params: Omit<ModeSaveParams, "userId">;
+  /** CPU difficulty for coin multiplier. */
+  difficulty?: "easy" | "medium" | "hard";
+}
+
+/**
+ * Lightweight save indicator for the new game modes (Blacktop, Full GM, etc.).
+ * Saves the game, awards coins, and shows the result — same UX as the standard
+ * GameSaveIndicator but without challenge/mission/tournament/streak logic.
+ */
+export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndicatorProps) {
+  const { enabled, loading, user, signInWithGoogle } = useAuth();
+  const [status, setStatus] = useState<SaveStatus>("idle");
+  const [message, setMessage] = useState<string | null>(null);
+  const [coinsEarned, setCoinsEarned] = useState<{
+    total: number;
+    breakdown: { label: string; amount: number }[];
+  } | null>(null);
+
+  const paramsRef = useRef(params);
+  paramsRef.current = params;
+  const diffRef = useRef(difficulty);
+  diffRef.current = difficulty;
+
+  const save = useCallback(async (userId: string) => {
+    if (!supabase) return;
+    setStatus("saving");
+    setMessage(null);
+
+    const p = paramsRef.current;
+    const result = await saveModeGame(supabase, { ...p, userId });
+
+    if (result.ok) {
+      setStatus("saved");
+
+      // Award coins
+      const coinResult = gameCoins({
+        won: p.userWon,
+        isPvp: false,
+        seriesResult: p.seriesResult,
+        difficulty: diffRef.current,
+      });
+      setCoinsEarned(coinResult);
+      void Promise.resolve(supabase.rpc("award_coins", { amount: coinResult.total })).catch(() => {});
+
+      // Fire-and-forget: update daily streak
+      void (async () => {
+        try {
+          await supabase.rpc("update_daily_streak", { p_user_id: userId });
+        } catch {}
+      })();
+    } else {
+      setStatus("error");
+      setMessage(result.error);
+    }
+  }, []);
+
+  const savedFor = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!supabase || loading || !user) return;
+    if (savedFor.current === user.id) return;
+    savedFor.current = user.id;
+    void save(user.id);
+  }, [loading, user, save]);
+
+  const retry = useCallback(() => {
+    if (user) void save(user.id);
+  }, [user, save]);
+
+  if (!enabled) return null;
+
+  const base = "flex flex-wrap items-center justify-center gap-2 text-center text-xs";
+
+  if (loading) {
+    return <div className={`${base} text-neutral-600`}>Checking your account&hellip;</div>;
+  }
+
+  if (!user) {
+    return (
+      <div className={`${base} text-neutral-500`}>
+        <span>Sign in to save your games</span>
+        <button
+          onClick={() => void signInWithGoogle()}
+          className="rounded-full border border-neutral-700 px-3 py-1 font-semibold text-neutral-300 transition hover:border-amber-500 hover:text-amber-400"
+        >
+          Sign in with Google
+        </button>
+      </div>
+    );
+  }
+
+  if (status === "saving" || status === "idle") {
+    return <div className={`${base} text-neutral-500`}>Saving game&hellip;</div>;
+  }
+
+  if (status === "error") {
+    return (
+      <div className={`${base} text-red-400`}>
+        <span>Couldn&rsquo;t save this game{message ? `: ${message}` : ""}</span>
+        <button
+          onClick={retry}
+          className="rounded-full border border-red-500/40 px-3 py-1 font-semibold text-red-300 transition hover:border-red-400 hover:text-red-200"
+        >
+          Retry
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col items-center gap-1 text-center text-xs">
+      <div className={`${base} text-emerald-400`}>
+        <span>&#10003; Game saved</span>
+        <Link
+          href="/profile"
+          className="font-semibold text-neutral-400 underline-offset-2 transition hover:text-amber-400 hover:underline"
+        >
+          View profile
+        </Link>
+      </div>
+      {coinsEarned && coinsEarned.total > 0 && (
+        <div className="flex items-center gap-1.5 text-amber-400">
+          <span className="text-sm font-bold">+{coinsEarned.total}</span>
+          <span className="text-[11px] text-amber-400/60">🪙</span>
+          {coinsEarned.breakdown.length > 1 && (
+            <span className="text-[10px] text-neutral-500">
+              ({coinsEarned.breakdown.map((b) => `${b.label} +${b.amount}`).join(", ")})
+            </span>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

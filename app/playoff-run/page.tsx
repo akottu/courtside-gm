@@ -3,10 +3,12 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import BidInput from "@/components/BidInput";
+import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerCard from "@/components/PlayerCard";
 import RosterSlot from "@/components/RosterSlot";
 import SiteHeader from "@/components/SiteHeader";
 import { getCpuBid, type CpuDifficulty } from "@/lib/cpu";
+import { serializeModeRoster } from "@/lib/modeSave";
 import { optimalAssignment, penaltyForSlot } from "@/lib/positionPenalty";
 import { drawPool, poolName } from "@/lib/pools";
 import { setSeed, random } from "@/lib/rng";
@@ -435,6 +437,23 @@ function PlayoffRunInner() {
               <p className="text-sm text-neutral-400">
                 Eliminated in the {ROUND_NAMES[currentRound]} · {roundResults.filter((r) => r.won).length} round{roundResults.filter((r) => r.won).length !== 1 ? "s" : ""} won
               </p>
+            )}
+
+            {/* Save game on elimination or championship */}
+            {(phase === "eliminated" || phase === "champion") && (
+              <ModeSaveIndicator
+                params={{
+                  mode: "playoff-run",
+                  category: POOL_ROTATION[currentRound % POOL_ROTATION.length],
+                  userRoster: serializeModeRoster(draft.userRoster, ["PG", "SG", "SF", "PF", "C"]),
+                  cpuRoster: serializeModeRoster(draft.cpuRoster, ["PG", "SG", "SF", "PF", "C"]),
+                  userAvgRating: teamStrength(draft.userRoster),
+                  cpuAvgRating: teamStrength(draft.cpuRoster),
+                  seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
+                  userWon: phase === "champion",
+                }}
+                difficulty={ROUND_DIFFICULTIES[currentRound]}
+              />
             )}
 
             {/* Action buttons */}

@@ -4,14 +4,16 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import BidInput from "@/components/BidInput";
+import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerCard from "@/components/PlayerCard";
 import RosterSlot from "@/components/RosterSlot";
 import SiteHeader from "@/components/SiteHeader";
 import { getCpuBid, type CpuDifficulty } from "@/lib/cpu";
+import { serializeModeRoster } from "@/lib/modeSave";
 import { getPool } from "@/lib/pools";
 import { optimalAssignment, penaltyForSlot } from "@/lib/positionPenalty";
 import { setSeed, random } from "@/lib/rng";
-import { simulateSeries, type SeriesResult } from "@/lib/simulation";
+import { simulateSeries, teamStrength, type SeriesResult } from "@/lib/simulation";
 import type { Player, Roster, RosterEntry, Side } from "@/lib/types";
 import { ROSTER_SIZE, STARTING_BUDGET } from "@/lib/types";
 
@@ -375,6 +377,27 @@ function CareerInner() {
                     Season complete: {state.record.wins}W – {state.record.losses}L
                   </p>
                 )}
+
+                {/* Save career result */}
+                {(() => {
+                  const lastResult = state.results[state.results.length - 1];
+                  const cpuRoster = lastResult?.opponentRoster ?? emptyRoster();
+                  return (
+                    <ModeSaveIndicator
+                      params={{
+                        mode: "career",
+                        category: startPool,
+                        userRoster: serializeModeRoster(state.userRoster, ["PG", "SG", "SF", "PF", "C"]),
+                        cpuRoster: serializeModeRoster(cpuRoster, ["PG", "SG", "SF", "PF", "C"]),
+                        userAvgRating: teamStrength(state.userRoster),
+                        cpuAvgRating: teamStrength(cpuRoster),
+                        seriesResult: `${state.record.wins}-${state.record.losses}`,
+                        userWon: !state.eliminated && state.record.wins === SEASON.length,
+                      }}
+                    />
+                  );
+                })()}
+
                 <div className="flex gap-3">
                   <Link
                     href={`/career?category=${startPool}&t=${Date.now()}`}

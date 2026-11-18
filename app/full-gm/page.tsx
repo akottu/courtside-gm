@@ -4,6 +4,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import BidInput from "@/components/BidInput";
+import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerCard from "@/components/PlayerCard";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import SiteHeader from "@/components/SiteHeader";
@@ -23,6 +24,7 @@ import {
   type GmSeriesResult,
   type StarDesignation,
 } from "@/lib/fullGm";
+import { serializeModeRoster } from "@/lib/modeSave";
 import { getPool, poolName } from "@/lib/pools";
 import { setSeed, random } from "@/lib/rng";
 import { getTier } from "@/lib/tiers";
@@ -382,6 +384,20 @@ function FullGmInner() {
               <span>Your team: {gmTeamStrength(state.userRoster).toFixed(1)}</span>
               <span>CPU team: {gmTeamStrength(state.cpuRoster).toFixed(1)}</span>
             </div>
+
+            {/* Save game */}
+            <ModeSaveIndicator
+              params={{
+                mode: "full-gm",
+                category: categoryParam,
+                userRoster: serializeModeRoster(state.userRoster, GM_POSITIONS.map((p) => GM_POSITION_LABELS[p])),
+                cpuRoster: serializeModeRoster(state.cpuRoster, GM_POSITIONS.map((p) => GM_POSITION_LABELS[p])),
+                userAvgRating: gmTeamStrength(state.userRoster),
+                cpuAvgRating: gmTeamStrength(state.cpuRoster),
+                seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
+                userWon: series.winner === "user",
+              }}
+            />
 
             <div className="flex gap-3">
               <Link

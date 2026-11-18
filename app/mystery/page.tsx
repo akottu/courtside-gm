@@ -4,12 +4,14 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import BidInput from "@/components/BidInput";
+import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import SiteHeader from "@/components/SiteHeader";
 import { getCpuBid } from "@/lib/cpu";
 import { getPool, poolName } from "@/lib/pools";
 import { setSeed, random } from "@/lib/rng";
-import { simulateSeries, type SeriesResult } from "@/lib/simulation";
+import { serializeModeRoster } from "@/lib/modeSave";
+import { simulateSeries, teamStrength, type SeriesResult } from "@/lib/simulation";
 import { getTier } from "@/lib/tiers";
 import { optimalAssignment, penaltyForSlot } from "@/lib/positionPenalty";
 import type { Player, RosterEntry, Roster, Side } from "@/lib/types";
@@ -386,6 +388,20 @@ function MysteryInner() {
                 </div>
               ))}
             </div>
+
+            {/* Save game */}
+            <ModeSaveIndicator
+              params={{
+                mode: "mystery",
+                category: categoryParam,
+                userRoster: serializeModeRoster(state.userRoster, ["PG", "SG", "SF", "PF", "C"]),
+                cpuRoster: serializeModeRoster(state.cpuRoster, ["PG", "SG", "SF", "PF", "C"]),
+                userAvgRating: teamStrength(state.userRoster),
+                cpuAvgRating: teamStrength(state.cpuRoster),
+                seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
+                userWon: series.winner === "user",
+              }}
+            />
 
             <div className="flex gap-3">
               <Link

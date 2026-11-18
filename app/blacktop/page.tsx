@@ -4,6 +4,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import BidInput from "@/components/BidInput";
+import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerCard from "@/components/PlayerCard";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import SiteHeader from "@/components/SiteHeader";
@@ -20,6 +21,7 @@ import {
   simulateBlacktopSeries,
   type BlacktopSeriesResult,
 } from "@/lib/blacktop";
+import { serializeModeRoster } from "@/lib/modeSave";
 import { getCpuBid } from "@/lib/cpu";
 import { getPool, poolName } from "@/lib/pools";
 import { setSeed, random } from "@/lib/rng";
@@ -404,6 +406,20 @@ function BlacktopInner() {
               <span>Your team: {blacktopTeamStrength(state.userRoster).toFixed(1)}</span>
               <span>CPU team: {blacktopTeamStrength(state.cpuRoster).toFixed(1)}</span>
             </div>
+
+            {/* Save game */}
+            <ModeSaveIndicator
+              params={{
+                mode: "blacktop",
+                category: categoryParam,
+                userRoster: serializeModeRoster(state.userRoster, BLACKTOP_POSITIONS.map((p) => BLACKTOP_POSITION_LABELS[p])),
+                cpuRoster: serializeModeRoster(state.cpuRoster, BLACKTOP_POSITIONS.map((p) => BLACKTOP_POSITION_LABELS[p])),
+                userAvgRating: blacktopTeamStrength(state.userRoster),
+                cpuAvgRating: blacktopTeamStrength(state.cpuRoster),
+                seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
+                userWon: series.winner === "user",
+              }}
+            />
 
             {/* Play again / home */}
             <div className="flex gap-3">

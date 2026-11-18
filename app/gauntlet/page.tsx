@@ -3,10 +3,12 @@
 import { Suspense, useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import BidInput from "@/components/BidInput";
+import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerCard from "@/components/PlayerCard";
 import RosterSlot from "@/components/RosterSlot";
 import SiteHeader from "@/components/SiteHeader";
 import { getCpuBid, type CpuDifficulty } from "@/lib/cpu";
+import { serializeModeRoster } from "@/lib/modeSave";
 import { optimalAssignment, penaltyForSlot } from "@/lib/positionPenalty";
 import { drawPool, poolName } from "@/lib/pools";
 import { setSeed, random } from "@/lib/rng";
@@ -448,6 +450,23 @@ function GauntletInner() {
                   ))}
                 </div>
               </div>
+            )}
+
+            {/* Save gauntlet run */}
+            {state.draft && (
+              <ModeSaveIndicator
+                params={{
+                  mode: "gauntlet",
+                  category: state.results[state.results.length - 1]?.poolId ?? "modern-day",
+                  userRoster: serializeModeRoster(state.draft.userRoster, ["PG", "SG", "SF", "PF", "C"]),
+                  cpuRoster: serializeModeRoster(state.draft.cpuRoster, ["PG", "SG", "SF", "PF", "C"]),
+                  userAvgRating: teamStrength(state.draft.userRoster),
+                  cpuAvgRating: teamStrength(state.draft.cpuRoster),
+                  seriesResult: `${Math.max(state.series!.userWins, state.series!.cpuWins)}-${Math.min(state.series!.userWins, state.series!.cpuWins)}`,
+                  userWon: false,
+                }}
+                difficulty={difficultyForRound(state.round)}
+              />
             )}
 
             <div className="flex gap-3">

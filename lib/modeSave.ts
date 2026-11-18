@@ -1,0 +1,90 @@
+/**
+ * Lightweight game-save helper for the new modes (Blacktop, Full GM, Gauntlet,
+ * Playoff Run, Career, Mystery). These modes have different roster sizes and
+ * series formats, so we store a simplified record rather than forcing
+ * everything through the standard 5v5 buildGameRecord.
+ *
+ * The row still lands in public.games with mode = 'blacktop' | 'full-gm' etc.,
+ * and counts toward coins, activity feed, draft tickers, and profiles.
+ */
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { RosterEntry } from "@/lib/types";
+
+export type GameMode = "blacktop" | "full-gm" | "gauntlet" | "playoff-run" | "career" | "mystery";
+
+/** Minimal roster slot that any mode can produce. */
+export interface ModeRosterSlot {
+  player_id: number;
+  name: string;
+  rating: number;
+  position_assigned: string;
+  bid_amount: number;
+  effective_rating: number;
+  team: string | null;
+  number: number | null;
+}
+
+/** Convert a generic (RosterEntry | null)[] into SavedRosterSlot[] for the DB. */
+export function serializeModeRoster(
+  roster: (RosterEntry | null)[],
+  positionLabels: string[]
+): ModeRosterSlot[] {
+  return roster.flatMap((entry, i) =>
+    entry
+      ? [{
+          player_id: entry.player.id,
+          name: entry.player.name,
+          rating: entry.player.rating,
+          position_assigned: positionLabels[i] ?? `Slot ${i + 1}`,
+          bid_amount: entry.paid,
+          effective_rating: entry.player.rating, // modes compute their own effective rating
+          team: entry.player.teams?.[0] ?? null,
+          number: entry.player.number ?? null,
+        }]
+      : []
+  );
+}
+
+export interface ModeSaveParams {
+  userId: string;
+  mode: GameMode;
+  category: string;
+  userRoster: ModeRosterSlot[];
+  cpuRoster: ModeRosterSlot[];
+  userAvgRating: number;
+  cpuAvgRating: number;
+  seriesResult: string; // e.g. "2-1", "4-2", "3-0"
+  userWon: boolean;
+  draftHistory?: unknown[];
+  seriesLog?: unknown[];
+}
+
+export type ModeSaveResult = { ok: true; id: string } | { ok: false; error: string };
+
+export async function saveModeGame(
+  client: SupabaseClient,
+  params: ModeSaveParams
+): Promise<ModeSaveResult> {
+  const { data, error } = await client
+    .from("games")
+    .insert({
+      user_id: params.userId,
+      mode: params.mode,
+      category: params.category,
+      user_roster: params.userRoster,
+      cpu_roster: params.cpuRoster,
+      user_avg_rating: Number(params.userAvgRating.toFixed(2)),
+      cpu_avg_rating: Number(params.cpuAvgRating.toFixed(2)),
+      series_result: params.seriesResult,
+      user_won: params.userWon,
+      draft_history: params.draftHistory ?? [],
+      series_log: params.seriesLog ?? [],
+      recap_text: null,
+      recap_source: null,
+    })
+    .select("id")
+    .single();
+
+  if (error || !data) return { ok: false, error: error?.message ?? "No data returned" };
+  return { ok: true, id: data.id };
+}
