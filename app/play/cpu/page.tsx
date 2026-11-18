@@ -206,19 +206,49 @@ function PoolCard({
   );
 }
 
-function CollapsibleGroup({ label, count, defaultOpen = false, children }: {
+const POOL_GROUPS_CACHE_KEY = "cgm-pool-groups-open";
+
+function loadOpenGroups(): Set<string> {
+  try {
+    const raw = localStorage.getItem(POOL_GROUPS_CACHE_KEY);
+    if (raw) return new Set(JSON.parse(raw) as string[]);
+  } catch { /* noop */ }
+  return new Set();
+}
+
+function saveOpenGroups(open: Set<string>) {
+  try { const arr: string[] = []; open.forEach((v) => arr.push(v)); localStorage.setItem(POOL_GROUPS_CACHE_KEY, JSON.stringify(arr)); } catch { /* noop */ }
+}
+
+function CollapsibleGroup({ label, count, forceOpen = false, children }: {
   label: string;
   count: number;
-  defaultOpen?: boolean;
+  /** Force open during search — ignores cache */
+  forceOpen?: boolean;
   children: React.ReactNode;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
-  // Open when default changes (search mode)
-  useEffect(() => { setOpen(defaultOpen); }, [defaultOpen]);
+  const [open, setOpen] = useState(() => {
+    if (forceOpen) return true;
+    return loadOpenGroups().has(label);
+  });
+  // Force open during search
+  useEffect(() => { if (forceOpen) setOpen(true); }, [forceOpen]);
+
+  function toggle() {
+    const next = !open;
+    setOpen(next);
+    if (!forceOpen) {
+      const groups = loadOpenGroups();
+      if (next) groups.add(label);
+      else groups.delete(label);
+      saveOpenGroups(groups);
+    }
+  }
+
   return (
     <div className="w-full">
       <button
-        onClick={() => setOpen(!open)}
+        onClick={toggle}
         className="mb-2 flex w-full items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-neutral-500 transition hover:text-neutral-300"
       >
         {label}
@@ -408,7 +438,7 @@ export default function CpuPage() {
                 key={cat.label}
                 label={cat.label}
                 count={cat.pools.length}
-                defaultOpen={isSearching || ["Starter", "Rivalries", "Movies"].includes(cat.label)}
+                forceOpen={isSearching}
               >
                 <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
                   {cat.pools.map((poolId) => (
