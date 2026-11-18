@@ -28,13 +28,7 @@ export default function PlayersToday() {
         .gte("played_at", todayStart.toISOString());
 
       if (cancelled || total === null) return;
-
-      // 6 drafts every 30 minutes throughout the full 24-hour period
-      const nowET = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
-      const minutesSinceMidnight = nowET.getHours() * 60 + nowET.getMinutes();
-      const halfHoursPassed = Math.floor(minutesSinceMidnight / 30);
-      const offset = halfHoursPassed * 6;
-      setCount(total + offset);
+      setCount(total);
     })();
 
     return () => { cancelled = true; };
