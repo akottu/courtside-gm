@@ -31,19 +31,19 @@ export const GM_POSITIONS = [
 ] as const;
 
 export const GM_POSITION_LABELS: Record<string, string> = {
-  PG: "Starting PG",
-  SG: "Starting SG",
-  SF: "Starting SF",
-  PF: "Starting PF",
-  C: "Starting C",
+  PG: "Start PG",
+  SG: "Start SG",
+  SF: "Start SF",
+  PF: "Start PF",
+  C: "Start C",
   "6th": "6th Man",
   "7th": "7th Man",
   "8th": "8th Man",
-  "9th": "Deep Bench",
-  "10th": "Deep Bench",
-  "11th": "Benchwarmer",
-  "12th": "Benchwarmer",
-  "13th": "Benchwarmer",
+  "9th": "Bench",
+  "10th": "Bench",
+  "11th": "Bench",
+  "12th": "Bench",
+  "13th": "Bench",
 };
 
 /** Impact multipliers per roster slot index (0-12) */
