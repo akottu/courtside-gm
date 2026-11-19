@@ -143,15 +143,17 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
 
   return (
     <div className="flex w-full flex-col gap-4 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 text-left">
-      <Choice
-        label="Who's playing"
-        value={size}
-        onChange={(v) => updateAndCache("size", v, setSize)}
-        options={[
-          ["duel", "1 vs 1", "You against one GM"],
-          ["group", "Group", "3-8 GMs, playoff bracket"],
-        ]}
-      />
+      {audience === "friends" && (
+        <Choice
+          label="Who's playing"
+          value={size}
+          onChange={(v) => updateAndCache("size", v, setSize)}
+          options={[
+            ["duel", "1 vs 1", "You against one GM"],
+            ["group", "Group", "3-8 GMs, playoff bracket"],
+          ]}
+        />
+      )}
 
       {size === "group" && (
         <div>
