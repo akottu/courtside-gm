@@ -250,7 +250,7 @@ function FullGmInner() {
 
     if (!entry) {
       return (
-        <div className="flex items-center gap-2 rounded-lg border border-dashed border-neutral-800 bg-neutral-950/40 px-2 py-1.5">
+        <div className="flex h-11 items-center overflow-hidden gap-2 rounded-lg border border-dashed border-neutral-800 bg-neutral-950/40 px-2 py-1.5">
           <span className="w-14 shrink-0 truncate text-[9px] font-bold uppercase text-neutral-700">{posLabel}</span>
           <span className="text-[10px] text-neutral-700">Open</span>
         </div>
@@ -258,7 +258,7 @@ function FullGmInner() {
     }
 
     return (
-      <div className="flex items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/60 px-2 py-1.5">
+      <div className="flex h-11 items-center overflow-hidden gap-2 rounded-lg border border-neutral-800 bg-neutral-900/60 px-2 py-1.5">
         <span className="w-14 shrink-0 truncate text-[9px] font-bold uppercase text-neutral-600">{posLabel}</span>
         <PlayerSilhouette teams={entry.player.teams} number={entry.player.number} name={entry.player.name} className="h-7 w-7 shrink-0" />
         <div className="min-w-0 flex-1">
@@ -409,12 +409,13 @@ function FullGmInner() {
             />
 
             <div className="flex gap-3">
-              <Link
-                href={`/full-gm?category=${categoryParam}&t=${Date.now()}`}
+              <button
+                // Full navigation: a same-route push keeps the finished draft mounted.
+                onClick={() => { window.location.href = `/full-gm?category=${categoryParam}&t=${Date.now()}`; }}
                 className="rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400"
               >
                 Draft again
-              </Link>
+              </button>
               <Link
                 href="/"
                 className="rounded-xl border border-neutral-700 bg-neutral-800 px-5 py-2.5 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"

@@ -4,10 +4,13 @@
  * - 3 roster slots: Guard (G), Wing (W), Big (B)
  * - $15 budget, 6-player pool (3 per team)
  * - Scoring: 1s inside the arc, 2s outside — first to 21 wins
- * - Best-of-3 series (not best-of-7)
+ * - One game. The winner is drawn with the same odds the two teams would have
+ *   in a best-of-7 standard series, so a single game is just as decisive.
  */
 
 import { random, restartStreams } from "./rng";
+import { chemistryBoost } from "./chemistry";
+import { seriesWinProbability } from "./simulation";
 import type { Player, RosterEntry } from "./types";
 
 // ── Constants ──────────────────────────────────────────────────────
@@ -105,8 +108,16 @@ export interface BlacktopSeriesResult {
   winner: "user" | "cpu";
 }
 
-/** Average effective rating across a 3-player blacktop roster. */
-export function blacktopTeamStrength(roster: (RosterEntry | null)[]): number {
+/**
+ * Team strength used by the sim: average rating after blacktop position
+ * penalties, plus the same chemistry boost standard drafts get.
+ */
+export function blacktopTeamStrength(roster: (RosterEntry | null)[], category?: string): number {
+  return blacktopEffectiveAverage(roster) + chemistryBoost(roster, category);
+}
+
+/** Average rating after blacktop position penalties (no chemistry). */
+function blacktopEffectiveAverage(roster: (RosterEntry | null)[]): number {
   const ratings = roster.map((slot, i) => {
     if (!slot) return 0;
     return slot.player.rating - blacktopPenalty(slot.player.positions, i);
@@ -168,11 +179,15 @@ export function simulateBlacktopGame(
 }
 
 /**
- * Simulate a best-of-3 blacktop series.
+ * Play one blacktop game. Who wins is decided with the best-of-7 series odds
+ * for these two strengths; the possession-by-possession game only supplies a
+ * realistic score, flipped if it disagrees with the drawn winner.
+ * Returned in series shape (1-0) so saving and display stay uniform.
  */
 export function simulateBlacktopSeries(
   userRoster: (RosterEntry | null)[],
   cpuRoster: (RosterEntry | null)[],
+  category?: string,
   streamPrefix?: string
 ): BlacktopSeriesResult {
   const prefix = streamPrefix ?? "bt";
@@ -180,26 +195,19 @@ export function simulateBlacktopSeries(
     restartStreams("bt:");
   }
 
-  const userStrength = blacktopTeamStrength(userRoster);
-  const cpuStrength = blacktopTeamStrength(cpuRoster);
+  const userStrength = blacktopTeamStrength(userRoster, category);
+  const cpuStrength = blacktopTeamStrength(cpuRoster, category);
 
-  const games: BlacktopGameResult[] = [];
-  let userWins = 0;
-  let cpuWins = 0;
-  let game = 1;
-
-  while (userWins < 2 && cpuWins < 2 && game <= 3) {
-    const result = simulateBlacktopGame(userStrength, cpuStrength, game, prefix);
-    games.push(result);
-    if (result.userWin) userWins++;
-    else cpuWins++;
-    game++;
+  const userWinsGame = random(`${prefix}:winner`) < seriesWinProbability(userStrength, cpuStrength);
+  let result = simulateBlacktopGame(userStrength, cpuStrength, 1, prefix);
+  if (result.userWin !== userWinsGame) {
+    result = { ...result, userScore: result.cpuScore, cpuScore: result.userScore, userWin: userWinsGame };
   }
 
   return {
-    games,
-    userWins,
-    cpuWins,
-    winner: userWins > cpuWins ? "user" : "cpu",
+    games: [result],
+    userWins: userWinsGame ? 1 : 0,
+    cpuWins: userWinsGame ? 0 : 1,
+    winner: userWinsGame ? "user" : "cpu",
   };
 }

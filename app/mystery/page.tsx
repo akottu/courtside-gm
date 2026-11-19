@@ -413,12 +413,13 @@ function MysteryInner() {
             />
 
             <div className="flex gap-3">
-              <Link
-                href={`/mystery?category=${categoryParam}&t=${Date.now()}`}
+              <button
+                // Full navigation: a same-route push keeps the finished draft mounted.
+                onClick={() => { window.location.href = `/mystery?category=${categoryParam}&t=${Date.now()}`; }}
                 className="rounded-xl bg-purple-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-purple-400"
               >
                 Play again
-              </Link>
+              </button>
               <Link
                 href="/"
                 className="rounded-xl border border-neutral-700 bg-neutral-800 px-5 py-2.5 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"
@@ -441,15 +442,17 @@ function RosterMiniSlot({ entry, index }: { entry: RosterEntry | null; index: nu
   if (!entry) {
     return (
       <div className="mb-1.5 rounded-xl border border-dashed border-neutral-800 bg-neutral-950/40 px-3 py-2">
-        <span className="text-[10px] font-bold uppercase text-neutral-700">{positions[index]}</span>
-        <p className="text-xs text-neutral-600">Open</p>
+        <span className="block h-4 text-[10px] font-bold uppercase leading-4 text-neutral-700">{positions[index]}</span>
+        <div className="flex h-8 items-center">
+                    <p className="text-xs text-neutral-600">Open</p>
+                  </div>
       </div>
     );
   }
   return (
     <div className="mb-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2">
-      <span className="text-[10px] font-bold uppercase text-neutral-600">{positions[index]}</span>
-      <div className="flex items-center gap-2">
+      <span className="block h-4 text-[10px] font-bold uppercase leading-4 text-neutral-600">{positions[index]}</span>
+      <div className="flex h-8 items-center gap-2">
         <PlayerSilhouette teams={entry.player.teams} number={entry.player.number} name={entry.player.name} className="h-8 w-8" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs font-bold text-white">{entry.player.name}</p>

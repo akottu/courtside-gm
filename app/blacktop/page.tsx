@@ -2,10 +2,9 @@
 
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
 import BidInput from "@/components/BidInput";
-import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerCard from "@/components/PlayerCard";
+import BlacktopRecap from "@/components/BlacktopRecap";
 import SimpleDraftHistory from "@/components/SimpleDraftHistory";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import SiteHeader from "@/components/SiteHeader";
@@ -17,12 +16,10 @@ import {
   BLACKTOP_POSITION_LABELS,
   BLACKTOP_ROSTER_SIZE,
   blacktopPenalty,
-  blacktopTeamStrength,
   optimalBlacktopAssignment,
   simulateBlacktopSeries,
   type BlacktopSeriesResult,
 } from "@/lib/blacktop";
-import { serializeModeRoster } from "@/lib/modeSave";
 import { getCpuBid } from "@/lib/cpu";
 import { resolveBid } from "@/lib/modeBid";
 import { getPool, poolName } from "@/lib/pools";
@@ -50,7 +47,7 @@ interface BtState {
   userRoster: (RosterEntry | null)[];
   cpuRoster: (RosterEntry | null)[];
   phase: Phase;
-  history: { player: Player; userBid: number; cpuBid: number; winner: Side; paid: number }[];
+  history: { player: Player; userBid: number; cpuBid: number; winner: Side; paid: number; userPassed?: boolean }[];
 }
 
 function emptyRoster(): (RosterEntry | null)[] {
@@ -171,7 +168,14 @@ function BlacktopInner() {
       const userBid = result.userBid;
       const cpuBid = result.cpuBid;
 
-      const entry: RosterEntry = { player, paid, userBid, cpuBid };
+      const entry: RosterEntry = {
+        player,
+        paid,
+        userBid,
+        cpuBid,
+        ...(result.userPassed ? { userPassed: true as const } : {}),
+        ...(result.cpuPassed ? { cpuPassed: true as const } : {}),
+      };
       let userRoster = prev.userRoster;
       let cpuRoster = prev.cpuRoster;
       let userBudget = prev.userBudget;
@@ -185,7 +189,7 @@ function BlacktopInner() {
         cpuBudget -= paid;
       }
 
-      const history = [...prev.history, { player, userBid, cpuBid, winner, paid }];
+      const history = [...prev.history, { player, userBid, cpuBid, winner, paid, userPassed: result.userPassed }];
 
       // Check if draft is done
       const userFull = filledCount(userRoster) >= BLACKTOP_ROSTER_SIZE;
@@ -249,9 +253,9 @@ function BlacktopInner() {
   // Simulate series once draft is done
   useEffect(() => {
     if (!state || state.phase !== "done" || series) return;
-    const result = simulateBlacktopSeries(state.userRoster, state.cpuRoster);
+    const result = simulateBlacktopSeries(state.userRoster, state.cpuRoster, categoryParam);
     setSeries(result);
-  }, [state, series]);
+  }, [state, series, categoryParam]);
 
   // Loading
   if (!state) {
@@ -274,7 +278,7 @@ function BlacktopInner() {
         {/* Header bar */}
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-amber-400">Blacktop 3v3</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-teal-400">Blacktop 3v3</span>
             <span className="ml-2 text-xs text-neutral-500">{cat}</span>
           </div>
           <div className="flex gap-4 text-sm font-bold">
@@ -311,6 +315,7 @@ function BlacktopInner() {
         )}
 
         {/* Rosters side by side — below the bidding */}
+        {state.phase !== "done" && (
         <div className="grid grid-cols-2 gap-3">
           <div>
             <h3 className="mb-1.5 text-xs font-bold text-neutral-400">Your Squad</h3>
@@ -321,11 +326,11 @@ function BlacktopInner() {
                   entry ? "border-neutral-800 bg-neutral-900/60" : "border-dashed border-neutral-800 bg-neutral-950/40"
                 }`}
               >
-                <span className="text-[10px] font-bold uppercase text-neutral-600">
+                <span className="block h-4 text-[10px] font-bold uppercase leading-4 text-neutral-600">
                   {BLACKTOP_POSITION_LABELS[BLACKTOP_POSITIONS[i]]}
                 </span>
                 {entry ? (
-                  <div className="flex items-center gap-2">
+                  <div className="flex h-8 items-center gap-2">
                     <PlayerSilhouette teams={entry.player.teams} number={entry.player.number} name={entry.player.name} className="h-8 w-8" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-xs font-bold text-white">{entry.player.name}</p>
@@ -336,7 +341,9 @@ function BlacktopInner() {
                     </span>
                   </div>
                 ) : (
-                  <p className="text-xs text-neutral-600">Open</p>
+                  <div className="flex h-8 items-center">
+                    <p className="text-xs text-neutral-600">Open</p>
+                  </div>
                 )}
               </div>
             ))}
@@ -350,11 +357,11 @@ function BlacktopInner() {
                   entry ? "border-neutral-800 bg-neutral-900/60" : "border-dashed border-neutral-800 bg-neutral-950/40"
                 }`}
               >
-                <span className="text-[10px] font-bold uppercase text-neutral-600">
+                <span className="block h-4 text-[10px] font-bold uppercase leading-4 text-neutral-600">
                   {BLACKTOP_POSITION_LABELS[BLACKTOP_POSITIONS[i]]}
                 </span>
                 {entry ? (
-                  <div className="flex items-center gap-2">
+                  <div className="flex h-8 items-center gap-2">
                     <PlayerSilhouette teams={entry.player.teams} number={entry.player.number} name={entry.player.name} className="h-8 w-8" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-xs font-bold text-white">{entry.player.name}</p>
@@ -365,82 +372,28 @@ function BlacktopInner() {
                     </span>
                   </div>
                 ) : (
-                  <p className="text-xs text-neutral-600">Open</p>
+                  <div className="flex h-8 items-center">
+                    <p className="text-xs text-neutral-600">Open</p>
+                  </div>
                 )}
               </div>
             ))}
           </div>
         </div>
-
-        {/* Results */}
-        {state.phase === "done" && series && (
-          <div className="flex flex-col items-center gap-4">
-            <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 px-6 py-5 text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Best of 3</p>
-              <p className="mt-1 text-3xl font-extrabold text-white">
-                {series.userWins} – {series.cpuWins}
-              </p>
-              <p className={`mt-1 text-lg font-bold ${series.winner === "user" ? "text-amber-400" : "text-red-400"}`}>
-                {series.winner === "user" ? "You win!" : "CPU wins"}
-              </p>
-            </div>
-
-            {/* Game scores */}
-            <div className="flex gap-3">
-              {series.games.map((g) => (
-                <div
-                  key={g.game}
-                  className={`rounded-xl border px-4 py-2 text-center ${
-                    g.userWin ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
-                  }`}
-                >
-                  <p className="text-[10px] font-bold text-neutral-500">Game {g.game}</p>
-                  <p className="font-mono text-sm font-bold text-white">
-                    {g.userScore}–{g.cpuScore}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* Team strengths */}
-            <div className="flex gap-6 text-xs text-neutral-400">
-              <span>Your team: {blacktopTeamStrength(state.userRoster).toFixed(1)}</span>
-              <span>CPU team: {blacktopTeamStrength(state.cpuRoster).toFixed(1)}</span>
-            </div>
-
-            {/* Save game */}
-            <ModeSaveIndicator
-              params={{
-                mode: "blacktop",
-                category: categoryParam,
-                userRoster: serializeModeRoster(state.userRoster, BLACKTOP_POSITIONS.map((p) => BLACKTOP_POSITION_LABELS[p])),
-                cpuRoster: serializeModeRoster(state.cpuRoster, BLACKTOP_POSITIONS.map((p) => BLACKTOP_POSITION_LABELS[p])),
-                userAvgRating: blacktopTeamStrength(state.userRoster),
-                cpuAvgRating: blacktopTeamStrength(state.cpuRoster),
-                seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
-                userWon: series.winner === "user",
-              }}
-            />
-
-            {/* Play again / home */}
-            <div className="flex gap-3">
-              <Link
-                href={`/blacktop?category=${categoryParam}&t=${Date.now()}`}
-                className="rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400"
-              >
-                Run it back
-              </Link>
-              <Link
-                href="/"
-                className="rounded-xl border border-neutral-700 bg-neutral-800 px-5 py-2.5 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"
-              >
-                Home
-              </Link>
-            </div>
-          </div>
         )}
 
-        {state.history.length > 0 && <SimpleDraftHistory history={state.history} />}
+        {/* Results — same layout as the standard recap, scoring aside */}
+        {state.phase === "done" && series && (
+          <BlacktopRecap
+            category={categoryParam}
+            userRoster={state.userRoster}
+            cpuRoster={state.cpuRoster}
+            history={state.history}
+            series={series}
+          />
+        )}
+
+        {state.phase !== "done" && state.history.length > 0 && <SimpleDraftHistory history={state.history} />}
       </main>
     </>
   );

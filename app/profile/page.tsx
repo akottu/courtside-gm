@@ -73,7 +73,7 @@ export default function ProfilePage() {
   const [showAllCategories, setShowAllCategories] = useState(false);
   const [showAllH2H, setShowAllH2H] = useState(false);
   const [showAllGames, setShowAllGames] = useState(false);
-  const [profileTab, setProfileTab] = useState<"stats" | "history" | "customize" | "pools">("stats");
+  const [profileTab, setProfileTab] = useState<"stats" | "history" | "friends" | "customize" | "pools">("stats");
 
   useEffect(() => {
     if (!supabase || !user) return;
@@ -166,30 +166,32 @@ export default function ProfilePage() {
               </div>
             </div>
             {/* Profile tabs */}
-            <div className="flex gap-1 rounded-lg bg-neutral-900 p-0.5 self-start">
-              {(["stats", "history", "customize", "pools"] as const).map((t) => (
+            <div className="flex w-full gap-1 rounded-lg bg-neutral-900 p-0.5">
+              {(["stats", "history", "friends", "customize", "pools"] as const).map((t) => (
                 <button
                   key={t}
                   onClick={() => setProfileTab(t)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`flex-1 rounded-md px-1 py-1.5 text-xs font-semibold transition ${
                     profileTab === t ? "bg-amber-500 text-black" : "text-neutral-500 hover:text-white"
                   }`}
                 >
-                  {t === "stats" ? "Stats" : t === "history" ? "History" : t === "customize" ? "Customize" : "Pools"}
+                  {t === "stats" ? "Stats" : t === "history" ? "History" : t === "friends" ? "Friends" : t === "customize" ? "Customize" : "Pools"}
                 </button>
               ))}
             </div>
 
-            {profileTab === "customize" && (
+            {profileTab === "friends" && (
               <>
-                <div className="flex flex-col items-start gap-2 text-left [&>div]:text-left">
-                  <GmName prompt="Your GM name is" />
-                  <AvatarPicker />
-                </div>
-                <FriendsList />
+                <FriendsList defaultExpanded />
                 <FriendsLeaderboard />
-                <NotificationPrefs />
               </>
+            )}
+
+            {profileTab === "customize" && (
+              <div className="flex flex-col items-start gap-3 text-left [&>div]:text-left">
+                <GmName prompt="Your GM name is" />
+                <AvatarPicker alwaysOpen />
+              </div>
             )}
 
             {profileTab === "pools" && (
@@ -316,6 +318,9 @@ export default function ProfilePage() {
                 </section>
               )
             )}
+
+            {/* Account setting, independent of the tabs */}
+            <NotificationPrefs />
 
             <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 transition hover:text-amber-400">
               &larr; Back to the game

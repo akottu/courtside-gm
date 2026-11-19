@@ -12,6 +12,7 @@ import { POOL_CONDITIONS } from "@/lib/poolUnlocks";
 
 import PlayerCard from "@/components/PlayerCard";
 import SeriesResult from "@/components/SeriesResult";
+import DraftHighlights from "@/components/DraftHighlights";
 import DraftHistory from "@/components/DraftHistory";
 import GameSaveIndicator from "@/components/GameSaveIndicator";
 import CopyScoreBlock from "@/components/CopyScoreBlock";
@@ -144,19 +145,11 @@ export default function ResultsPage() {
   const userChemBonuses = chemistryBonuses(draft.userRoster, category);
   const cpuChemBonuses = chemistryBonuses(draft.cpuRoster, category);
 
-  // Draft highlights — deduplicate so the same player doesn't fill two slots
+  // Draft highlights
   const userPlayers = draft.userRoster.filter(Boolean).map((e) => e!);
-  const mvp = userPlayers.length > 0 ? userPlayers.reduce((best, e) => (e.player.rating > best.player.rating ? e : best)) : null;
-  const userWonBids = draft.history.filter((h) => h.winner === "user" && !h.userPassed && (h.userBid ?? 0) > 0);
-  const cheapestWin = userWonBids.slice().sort((a, b) => (a.userBid ?? Infinity) - (b.userBid ?? Infinity))[0] ?? null;
-  const priciest = userWonBids.slice().sort((a, b) => (b.userBid ?? 0) - (a.userBid ?? 0))[0] ?? null;
-  // Don't show steal if it's the MVP
-  const biggestSteal = cheapestWin && mvp && cheapestWin.player.id === mvp.player.id ? null : cheapestWin;
-  // Don't show big spend if it's the same player as steal or MVP
-  const mostExpensive = priciest &&
-    ((biggestSteal && priciest.player.id === biggestSteal.player.id) ||
-     (mvp && priciest.player.id === mvp.player.id))
-    ? null : priciest;
+  const userWonBids = draft.history
+    .filter((h) => h.winner === "user" && !h.userPassed && (h.userBid ?? 0) > 0)
+    .map((h) => ({ player: h.player, bid: h.userBid ?? 0 }));
 
   // Random new pool for "Try a new pool" button
   function handleNewPool() {
@@ -323,34 +316,7 @@ export default function ResultsPage() {
       )}
 
       {/* Draft Highlights */}
-      {(mvp || biggestSteal || mostExpensive) && (
-        <div className="mx-auto w-full max-w-md">
-          <h3 className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">Draft Highlights</h3>
-          <div className="grid grid-cols-3 gap-2">
-            {mvp && (
-              <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-3 py-2.5 text-center">
-                <p className="text-[10px] font-semibold uppercase text-neutral-500">MVP</p>
-                <p className="mt-1 text-sm font-bold text-amber-400">{mvp.player.name.split(" ").pop()}</p>
-                <p className="text-[11px] text-neutral-500">{mvp.player.rating} OVR</p>
-              </div>
-            )}
-            {biggestSteal && (
-              <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-3 py-2.5 text-center">
-                <p className="text-[10px] font-semibold uppercase text-neutral-500">Steal</p>
-                <p className="mt-1 text-sm font-bold text-emerald-400">{biggestSteal.player.name.split(" ").pop()}</p>
-                <p className="text-[11px] text-neutral-500">${biggestSteal.userBid ?? 0}</p>
-              </div>
-            )}
-            {mostExpensive && (
-              <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-3 py-2.5 text-center">
-                <p className="text-[10px] font-semibold uppercase text-neutral-500">Big Spend</p>
-                <p className="mt-1 text-sm font-bold text-red-400">{mostExpensive.player.name.split(" ").pop()}</p>
-                <p className="text-[11px] text-neutral-500">${mostExpensive.userBid ?? 0}</p>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+      <DraftHighlights roster={userPlayers} wonBids={userWonBids} />
 
       {/* Action buttons */}
       <div className="mx-auto flex w-full max-w-sm flex-col gap-2">

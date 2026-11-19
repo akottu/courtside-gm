@@ -15,11 +15,16 @@ import { supabase } from "@/lib/supabase";
 type Tab = "picture" | "color" | "ring" | "title";
 
 /** The locker: jerseys, name colors, rings and titles, each earned through achievements. */
-export default function AvatarPicker() {
+interface AvatarPickerProps {
+  /** Render the editor expanded with no "Done" button (e.g. its own tab). */
+  alwaysOpen?: boolean;
+}
+
+export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps = {}) {
   const { user, displayName, providerAvatarUrl } = useAuth();
   const { unlocked, rewards, style, equip } = useAchievements();
   const { coins, purchasedCosmetics, refresh: refreshCoins } = useCoins();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(alwaysOpen);
   const [buying, setBuying] = useState(false);
   const [tab, setTab] = useState<Tab>("picture");
   const [query, setQuery] = useState("");
@@ -107,9 +112,11 @@ export default function AvatarPicker() {
             </p>
           </div>
         </div>
-        <button onClick={() => setOpen(false)} className="text-xs font-semibold text-neutral-500 hover:text-neutral-300">
-          Done
-        </button>
+        {!alwaysOpen && (
+          <button onClick={() => setOpen(false)} className="text-xs font-semibold text-neutral-500 hover:text-neutral-300">
+            Done
+          </button>
+        )}
       </div>
 
       <div className="mt-3 flex gap-1 text-xs font-semibold">
