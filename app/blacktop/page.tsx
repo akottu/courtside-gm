@@ -321,11 +321,11 @@ function BlacktopInner() {
                   entry ? "border-neutral-800 bg-neutral-900/60" : "border-dashed border-neutral-800 bg-neutral-950/40"
                 }`}
               >
-                <span className="text-[10px] font-bold uppercase text-neutral-600">
+                <span className="block h-4 text-[10px] font-bold uppercase leading-4 text-neutral-600">
                   {BLACKTOP_POSITION_LABELS[BLACKTOP_POSITIONS[i]]}
                 </span>
                 {entry ? (
-                  <div className="flex items-center gap-2">
+                  <div className="flex h-8 items-center gap-2">
                     <PlayerSilhouette teams={entry.player.teams} number={entry.player.number} name={entry.player.name} className="h-8 w-8" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-xs font-bold text-white">{entry.player.name}</p>
@@ -336,7 +336,9 @@ function BlacktopInner() {
                     </span>
                   </div>
                 ) : (
-                  <p className="text-xs text-neutral-600">Open</p>
+                  <div className="flex h-8 items-center">
+                    <p className="text-xs text-neutral-600">Open</p>
+                  </div>
                 )}
               </div>
             ))}
@@ -350,11 +352,11 @@ function BlacktopInner() {
                   entry ? "border-neutral-800 bg-neutral-900/60" : "border-dashed border-neutral-800 bg-neutral-950/40"
                 }`}
               >
-                <span className="text-[10px] font-bold uppercase text-neutral-600">
+                <span className="block h-4 text-[10px] font-bold uppercase leading-4 text-neutral-600">
                   {BLACKTOP_POSITION_LABELS[BLACKTOP_POSITIONS[i]]}
                 </span>
                 {entry ? (
-                  <div className="flex items-center gap-2">
+                  <div className="flex h-8 items-center gap-2">
                     <PlayerSilhouette teams={entry.player.teams} number={entry.player.number} name={entry.player.name} className="h-8 w-8" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-xs font-bold text-white">{entry.player.name}</p>
@@ -365,7 +367,9 @@ function BlacktopInner() {
                     </span>
                   </div>
                 ) : (
-                  <p className="text-xs text-neutral-600">Open</p>
+                  <div className="flex h-8 items-center">
+                    <p className="text-xs text-neutral-600">Open</p>
+                  </div>
                 )}
               </div>
             ))}
