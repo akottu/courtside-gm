@@ -24,7 +24,7 @@ const MODE_LABELS: Record<string, string> = {
   "full-gm": "📋 Full GM",
   gauntlet: "🔥 Gauntlet",
   "playoff-run": "🏆 Playoff Run",
-  career: "📈 Career",
+  career: "📈 Story Mode",
   mystery: "❓ Mystery",
   deficit: "📉 Deficit",
 };

@@ -116,7 +116,7 @@ export default function ActivityFeed() {
         if (g.mode === "full-gm") return "Full GM";
         if (g.mode === "gauntlet") return "Gauntlet";
         if (g.mode === "playoff-run") return "Playoff Run";
-        if (g.mode === "career") return "Career";
+        if (g.mode === "career") return "Story Mode";
         if (g.mode === "mystery") return "Mystery";
         if (g.mode === "deficit") return "Deficit";
         return "Standard";

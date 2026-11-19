@@ -94,11 +94,11 @@ export default function PlayButtons() {
       {/* Alternative modes: tap a tile to see its standings */}
       <AlternativeModes />
 
-      {/* Career Mode — coming soon */}
+      {/* Story Mode — coming soon */}
       <div className="flex w-full items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
         <div className="flex items-center gap-2">
           <span>📈</span>
-          <span className="text-sm font-bold text-neutral-400">Career Mode</span>
+          <span className="text-sm font-bold text-neutral-400">Story Mode</span>
         </div>
         <span className="rounded-full border border-neutral-700 px-3 py-1 text-[10px] font-bold text-neutral-500">Coming soon</span>
       </div>

@@ -255,9 +255,12 @@ function normalizeAction(action: BidAction, budget: number): { passed: boolean; 
   return { passed: false, bid: Math.max(0, Math.min(Math.round(action.amount), budget)) };
 }
 
-// The CPU game: the user's action against the CPU bidder.
-export function submitUserAction(state: DraftState, action: BidAction): DraftState {
-  if (state.phase !== "bidding" || !state.currentPlayer) return state;
+/**
+ * What the CPU side bids on the current player. Bots that play as the user
+ * use it on a flipped state (flipPerspective) with their own difficulty.
+ */
+export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | undefined = state.difficulty): BidAction {
+  if (!state.currentPlayer) return { passed: true };
   // Pool average helps the CPU judge how good this player is relative to what's left
   const poolAvgRating = state.pool.length > 0
     ? state.pool.reduce((sum, p) => sum + p.rating, 0) / state.pool.length
@@ -272,14 +275,19 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
     poolAvgRating,
     cpuRoster: state.cpuRoster,
     category: state.category,
-    difficulty: state.difficulty,
+    difficulty,
     slotPenalty: rules.penalty,
   };
   const cpuDecision = rules.slotWeights
     ? getBigRosterCpuBid(bidParams, { slotWeights: rules.slotWeights, remaining: [state.currentPlayer, ...state.queue] })
     : getCpuBidForEconomy(bidParams, { startingBudget: state.economyBudget ?? STARTING_BUDGET, rosterSize: rules.rosterSize });
-  const cpuAction: BidAction = cpuDecision.passed ? { passed: true } : { passed: false, amount: cpuDecision.amount };
-  return resolveRound(state, action, cpuAction);
+  return cpuDecision.passed ? { passed: true } : { passed: false, amount: cpuDecision.amount };
+}
+
+// The CPU game: the user's action against the CPU bidder.
+export function submitUserAction(state: DraftState, action: BidAction): DraftState {
+  if (state.phase !== "bidding" || !state.currentPlayer) return state;
+  return resolveRound(state, action, cpuActionFor(state));
 }
 
 // Resolves one blind round from both sides' actions. Head-to-head calls this

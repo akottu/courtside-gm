@@ -26,7 +26,7 @@ export default function CareerPage() {
 }
 
 /**
- * Career Mode — draft your team once, then take it through a 5-series season
+ * Story Mode (route /career) — draft your team once, then take it through a 5-series season
  * against tougher and tougher opponents. Lose in the playoffs and you're out.
  */
 const DRAFT_DIFFICULTY: CpuDifficulty = "starter";
@@ -121,7 +121,7 @@ function CareerInner() {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={`📈 Career · ${poolName(draft.category)}`}
+        categoryName={`📈 Story Mode · ${poolName(draft.category)}`}
         onBid={bid}
         onPass={pass}
         onPlace={place}

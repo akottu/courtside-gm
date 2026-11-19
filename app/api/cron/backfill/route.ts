@@ -4,6 +4,8 @@ import { dailyTheme } from "@/lib/dailyThemes";
 import { currentChallenge } from "@/lib/challenge";
 import { getPool } from "@/lib/pools";
 import { setSeed, random } from "@/lib/rng";
+import { BOT_MODES, playBotGame } from "@/lib/botGames";
+import type { CpuDifficulty } from "@/lib/cpu";
 
 export const runtime = "nodejs";
 
@@ -16,12 +18,17 @@ const BOT_IDS = [
   "b0100000-0000-0000-0000-000000000005", // devonj
 ];
 
+/** How well each bot drafts in the alternative modes (same order as BOT_IDS). */
+const BOT_SKILL: CpuDifficulty[] = ["superstar", "all-star", "starter", "all-star", "pro"];
+
 /**
  * Backfill leaderboards with bot entries if not enough humans played.
  * Runs nightly around 11:50 PM ET (before midnight reset).
  *
  * - Daily Draft: fills up to 3 entries (top 3 earn coins)
  * - Weekly Challenge: fills up to 5 entries (top 5 earn coins)
+ * - Alternative modes: one real bot game per mode per day, the bot rotating
+ *   daily, so each mode's standings fill in gradually (lib/botGames)
  */
 export async function GET(request: Request) {
   const authHeader = request.headers.get("authorization");
@@ -115,6 +122,46 @@ export async function GET(request: Request) {
     }
   } catch (e) {
     results.push(`weekly error: ${(e as Error).message}`);
+  }
+
+  // ── Alternative modes: one bot game per mode per day ─────────────
+  try {
+    const now = new Date();
+    const dayNumber = Math.floor(now.getTime() / 86_400_000);
+    const since = new Date(now.getTime() - 20 * 3_600_000).toISOString();
+
+    for (let m = 0; m < BOT_MODES.length; m++) {
+      const mode = BOT_MODES[m];
+      // Already ran today (the cron retried)? Skip this mode.
+      const { data: recent } = await sb.from("games").select("id").eq("mode", mode).in("user_id", BOT_IDS).gte("played_at", since).limit(1);
+      if (recent && recent.length > 0) {
+        results.push(`${mode}: bot already played today`);
+        continue;
+      }
+
+      const b = (dayNumber + m) % BOT_IDS.length;
+      const botId = BOT_IDS[b];
+
+      // Gauntlet: the bot's next round is its current streak + 1.
+      let gauntletRound = 1;
+      if (mode === "gauntlet") {
+        const { data: past } = await sb.from("games").select("user_won").eq("mode", "gauntlet").eq("user_id", botId).order("played_at", { ascending: false }).limit(50);
+        const streak = (past ?? []).findIndex((g) => !g.user_won);
+        gauntletRound = 1 + (streak === -1 ? (past ?? []).length : streak);
+      }
+
+      const game = playBotGame(mode, botId, BOT_SKILL[b], `bot-${mode}-${dayNumber}`, gauntletRound);
+      if (!game) {
+        results.push(`${mode}: no pool fit`);
+        continue;
+      }
+      // Spread over the day rather than all at 11:50 PM.
+      game.played_at = new Date(now.getTime() - (1 + Math.random() * 18) * 3_600_000).toISOString();
+      const { error } = await sb.from("games").insert(game);
+      results.push(`${mode}: ${error ? error.message : `${game.user_won ? "won" : "lost"} (${game.series_result})`}`);
+    }
+  } catch (e) {
+    results.push(`alt modes error: ${(e as Error).message}`);
   }
 
   return NextResponse.json({ ok: true, results });
