@@ -64,13 +64,13 @@ function FriendCard({ f, onAccept, onDecline, onRemove, busy }: {
  * Friends list section for the user's own profile.
  * Shows accepted friends, incoming requests, and a search to add friends.
  */
-export default function FriendsList() {
+export default function FriendsList({ defaultExpanded = false }: { defaultExpanded?: boolean } = {}) {
   const { user } = useAuth();
   const { friends, incoming, outgoing, acceptRequest, declineRequest, removeFriend, sendRequest } = useFriends();
   const [busy, setBusy] = useState(false);
   const [search, setSearch] = useState("");
   const [searchResults, setSearchResults] = useState<{ id: string; display_name: string; avatar_url: string | null }[]>([]);
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(defaultExpanded);
 
   if (!user) return null;
 
