@@ -73,6 +73,7 @@ export default function ProfilePage() {
   const [showAllCategories, setShowAllCategories] = useState(false);
   const [showAllH2H, setShowAllH2H] = useState(false);
   const [showAllGames, setShowAllGames] = useState(false);
+  const [profileTab, setProfileTab] = useState<"stats" | "history" | "customize" | "pools">("stats");
 
   useEffect(() => {
     if (!supabase || !user) return;
@@ -164,24 +165,39 @@ export default function ProfilePage() {
                 )}
               </div>
             </div>
-            <div className="-mt-4 flex flex-col items-start gap-2 text-left [&>div]:text-left">
-              <GmName prompt="Your GM name is" />
-              <AvatarPicker />
+            {/* Profile tabs */}
+            <div className="flex gap-1 rounded-lg bg-neutral-900 p-0.5 self-start">
+              {(["stats", "history", "customize", "pools"] as const).map((t) => (
+                <button
+                  key={t}
+                  onClick={() => setProfileTab(t)}
+                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                    profileTab === t ? "bg-amber-500 text-black" : "text-neutral-500 hover:text-white"
+                  }`}
+                >
+                  {t === "stats" ? "Stats" : t === "history" ? "History" : t === "customize" ? "Customize" : "Pools"}
+                </button>
+              ))}
             </div>
 
-            <FriendsList />
+            {profileTab === "customize" && (
+              <>
+                <div className="flex flex-col items-start gap-2 text-left [&>div]:text-left">
+                  <GmName prompt="Your GM name is" />
+                  <AvatarPicker />
+                </div>
+                <FriendsList />
+                <FriendsLeaderboard />
+                <NotificationPrefs />
+              </>
+            )}
 
-            <FriendsLeaderboard />
-
-            <NotificationPrefs />
-
-            <DailyStreak />
-
-            <CollectionBook />
-
-            <PoolUnlockProgress />
-
-            <AchievementsPanel />
+            {profileTab === "pools" && (
+              <>
+                <PoolUnlockProgress />
+                <CollectionBook />
+              </>
+            )}
 
             {error && (
               <div className="rounded-xl border border-red-500/40 bg-red-500/5 px-4 py-3 text-sm text-red-300">
@@ -195,143 +211,110 @@ export default function ProfilePage() {
               </div>
             )}
 
-            {games === null && !error ? (
-              <p className="py-10 text-center text-sm text-neutral-500">Loading your games&hellip;</p>
-            ) : (games ?? []).length === 0 ? (
-              <div className="flex flex-col items-center gap-4 rounded-2xl border border-neutral-800 bg-neutral-900/40 py-14 text-center">
-                <p className="text-lg font-bold text-white">No games yet</p>
-                <p className="max-w-xs text-sm text-neutral-500">
-                  Finish a 7-game series and it&rsquo;ll show up here automatically.
-                </p>
-                <Link
-                  href="/"
-                  className="rounded-xl bg-amber-500 px-5 py-2.5 font-bold text-black transition hover:bg-amber-400"
-                >
-                  Draft a squad
-                </Link>
-              </div>
-            ) : (
+            {profileTab === "stats" && (
               <>
-                {/* Stats tab toggle */}
-                <div className="flex gap-1 rounded-lg bg-neutral-900 p-0.5 self-start">
-                  <button
-                    onClick={() => setStatsTab("cpu")}
-                    className={`rounded-md px-4 py-1.5 text-xs font-semibold transition ${
-                      statsTab === "cpu" ? "bg-amber-500 text-black" : "text-neutral-500 hover:text-white"
-                    }`}
-                  >
-                    vs CPU
-                  </button>
-                  <button
-                    onClick={() => setStatsTab("pvp")}
-                    className={`rounded-md px-4 py-1.5 text-xs font-semibold transition ${
-                      statsTab === "pvp" ? "bg-amber-500 text-black" : "text-neutral-500 hover:text-white"
-                    }`}
-                  >
-                    vs GMs
-                  </button>
-                </div>
+                <DailyStreak />
+                <AchievementsPanel />
+                {games === null && !error ? (
+                  <p className="py-10 text-center text-sm text-neutral-500">Loading your games&hellip;</p>
+                ) : (games ?? []).length === 0 ? (
+                  <div className="flex flex-col items-center gap-4 rounded-2xl border border-neutral-800 bg-neutral-900/40 py-14 text-center">
+                    <p className="text-lg font-bold text-white">No games yet</p>
+                    <p className="max-w-xs text-sm text-neutral-500">
+                      Finish a series and it&rsquo;ll show up here automatically.
+                    </p>
+                    <Link href="/" className="rounded-xl bg-amber-500 px-5 py-2.5 font-bold text-black transition hover:bg-amber-400">
+                      Draft a squad
+                    </Link>
+                  </div>
+                ) : (
+                  <>
+                    {/* CPU vs GMs toggle */}
+                    <div className="flex gap-1 rounded-lg bg-neutral-900 p-0.5 self-start">
+                      <button onClick={() => setStatsTab("cpu")} className={`rounded-md px-4 py-1.5 text-xs font-semibold transition ${statsTab === "cpu" ? "bg-amber-500 text-black" : "text-neutral-500 hover:text-white"}`}>vs CPU</button>
+                      <button onClick={() => setStatsTab("pvp")} className={`rounded-md px-4 py-1.5 text-xs font-semibold transition ${statsTab === "pvp" ? "bg-amber-500 text-black" : "text-neutral-500 hover:text-white"}`}>vs GMs</button>
+                    </div>
 
-                <section className="-mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <StatTile label="Record" value={`${stats.wins}-${stats.losses}`} sub={`${stats.winPct}% wins`} />
-                  <StatTile
-                    label="Current Streak"
-                    value={`${stats.streak.type === "win" ? "W" : "L"}${stats.streak.count}`}
-                    sub={stats.streak.type === "win" ? "wins in a row" : "losses in a row"}
-                  />
-                  <StatTile label="Avg Team Rating" value={stats.avgTeamRating.toFixed(1)} sub="across all games" />
-                  <StatTile
-                    label="Best Team"
-                    value={stats.bestTeam ? stats.bestTeam.avgRating.toFixed(1) : "—"}
-                    sub={stats.bestTeam ? stats.bestTeam.categoryName : undefined}
-                  />
-                </section>
+                    <section className="-mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      <StatTile label="Record" value={`${stats.wins}-${stats.losses}`} sub={`${stats.winPct}% wins`} />
+                      <StatTile label="Current Streak" value={`${stats.streak.type === "win" ? "W" : "L"}${stats.streak.count}`} sub={stats.streak.type === "win" ? "wins in a row" : "losses in a row"} />
+                      <StatTile label="Avg Team Rating" value={stats.avgTeamRating.toFixed(1)} sub="across all games" />
+                      <StatTile label="Best Team" value={stats.bestTeam ? stats.bestTeam.avgRating.toFixed(1) : "—"} sub={stats.bestTeam ? stats.bestTeam.categoryName : undefined} />
+                    </section>
 
-                <section>
-                  <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">
-                    By Pool
-                    <span className="ml-2 font-normal normal-case tracking-normal text-neutral-600">{statsTab === "cpu" ? "vs CPU" : "vs GMs"}</span>
-                  </h2>
-                  <ul className="flex flex-col gap-2">
-                    {(showAllCategories ? stats.byCategory : stats.byCategory.slice(0, LIST_CAP)).map((rec) => (
-                      <li
-                        key={rec.category}
-                        className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5"
-                      >
-                        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{rec.name}</span>
-                        <span className="w-12 shrink-0 text-right font-mono text-sm text-neutral-300">
-                          {rec.wins}&ndash;{rec.losses}
-                        </span>
-                        <span className="w-14 shrink-0 text-right font-mono text-sm text-neutral-500">
-                          {rec.winPct}%
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  {stats.byCategory.length > LIST_CAP && (
-                    <button onClick={() => setShowAllCategories((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
-                      {showAllCategories ? "Show less" : `Show all ${stats.byCategory.length}`}
-                    </button>
-                  )}
-                </section>
-
-                {(pvpGames.length > 0 || pvpRatings.length > 0) && (
-                  <section>
-                    <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">
-                      Head-to-Head
-                    </h2>
-                    {pvpRatings.length > 0 && (
-                      <div className="mb-3 grid grid-cols-2 gap-3">
-                        {pvpRatings.map((r) => (
-                          <StatTile
-                            key={r.format}
-                            label={r.format === "sealed" ? "Sealed list rating" : r.format === "rounds" ? "Round-by-round rating" : r.format === "group" ? "Group rating" : `${r.format} rating`}
-                            value={String(r.rating)}
-                            sub={`${r.wins}-${r.losses}`}
-                          />
+                    <section>
+                      <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">By Pool</h2>
+                      <ul className="flex flex-col gap-2">
+                        {(showAllCategories ? stats.byCategory : stats.byCategory.slice(0, LIST_CAP)).map((rec) => (
+                          <li key={rec.category} className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5">
+                            <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{rec.name}</span>
+                            <span className="w-12 shrink-0 text-right font-mono text-sm text-neutral-300">{rec.wins}&ndash;{rec.losses}</span>
+                            <span className="w-14 shrink-0 text-right font-mono text-sm text-neutral-500">{rec.winPct}%</span>
+                          </li>
                         ))}
-                      </div>
-                    )}
-                    <ul className="flex flex-col gap-2">
-                      {(showAllH2H ? headToHead : headToHead.slice(0, LIST_CAP)).map((rec) => (
-                        <li
-                          key={rec.name}
-                          className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5"
-                        >
-                          <span className="text-sm font-semibold text-white">vs {rec.name}</span>
-                          <span className="font-mono text-sm text-neutral-300">
-                            {rec.wins}-{rec.losses}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                    {headToHead.length > LIST_CAP && (
-                      <button onClick={() => setShowAllH2H((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
-                        {showAllH2H ? "Show less" : `Show all ${headToHead.length}`}
-                      </button>
-                    )}
-                  </section>
-                )}
+                      </ul>
+                      {stats.byCategory.length > LIST_CAP && (
+                        <button onClick={() => setShowAllCategories((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
+                          {showAllCategories ? "Show less" : `Show all ${stats.byCategory.length}`}
+                        </button>
+                      )}
+                    </section>
 
+                    {(pvpGames.length > 0 || pvpRatings.length > 0) && (
+                      <section>
+                        <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">Head-to-Head</h2>
+                        {pvpRatings.length > 0 && (
+                          <div className="mb-3 grid grid-cols-2 gap-3">
+                            {pvpRatings.map((r) => (
+                              <StatTile key={r.format} label={r.format === "sealed" ? "Sealed list rating" : r.format === "rounds" ? "Round-by-round rating" : r.format === "group" ? "Group rating" : `${r.format} rating`} value={String(r.rating)} sub={`${r.wins}-${r.losses}`} />
+                            ))}
+                          </div>
+                        )}
+                        <ul className="flex flex-col gap-2">
+                          {(showAllH2H ? headToHead : headToHead.slice(0, LIST_CAP)).map((rec) => (
+                            <li key={rec.name} className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5">
+                              <span className="text-sm font-semibold text-white">vs {rec.name}</span>
+                              <span className="font-mono text-sm text-neutral-300">{rec.wins}-{rec.losses}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        {headToHead.length > LIST_CAP && (
+                          <button onClick={() => setShowAllH2H((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
+                            {showAllH2H ? "Show less" : `Show all ${headToHead.length}`}
+                          </button>
+                        )}
+                      </section>
+                    )}
+                  </>
+                )}
+              </>
+            )}
+
+            {profileTab === "history" && (
+              games === null && !error ? (
+                <p className="py-10 text-center text-sm text-neutral-500">Loading your games&hellip;</p>
+              ) : (games ?? []).length === 0 ? (
+                <p className="py-10 text-center text-sm text-neutral-500">No games yet. Play a draft to see your history here.</p>
+              ) : (
                 <section>
                   <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">
-                    Recent Games
+                    Game History
                     <span className="ml-2 font-normal normal-case tracking-normal text-neutral-600">
                       tap to see the lineups
                     </span>
                   </h2>
                   <ul className="flex flex-col gap-2">
-                    {(games ?? []).slice(0, showAllGames ? undefined : LIST_CAP).map((game) => (
+                    {(games ?? []).slice(0, showAllGames ? undefined : 20).map((game) => (
                       <SavedGameCard key={game.id} game={game} />
                     ))}
                   </ul>
-                  {(games ?? []).length > LIST_CAP && (
+                  {(games ?? []).length > 20 && (
                     <button onClick={() => setShowAllGames((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
                       {showAllGames ? "Show less" : `Show all ${(games ?? []).length}`}
                     </button>
                   )}
                 </section>
-              </>
+              )
             )}
 
             <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 transition hover:text-amber-400">
