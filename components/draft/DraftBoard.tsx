@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import BidInput from "@/components/BidInput";
 import CoinFlipAnimation from "@/components/CoinFlipAnimation";
+import DraftHistory from "@/components/DraftHistory";
 import Header from "@/components/Header";
 import PlayerCard from "@/components/PlayerCard";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
@@ -167,6 +168,9 @@ export default function DraftBoard({
             </div>
           </div>
         </div>
+
+        {/* Every pick so far, latest first: who went where and for what, including passes and re-queues. */}
+        {draft.history.length > 0 && <DraftHistory history={draft.history} opponent={opponent} defaultOpen newestFirst />}
       </div>
     </main>
   );

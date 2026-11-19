@@ -54,6 +54,8 @@ interface ModeResultsProps {
   savedRecap?: { text: string; source: RecapSource | null } | null;
   /** The user's squad heading; "Your Squad" unless viewing someone else's game. */
   userLabel?: string;
+  /** Replaces the two-sided Draft History (Playoff Run's 8-GM table). */
+  historyView?: ReactNode;
   /**
    * False when the opponent's roster was built rather than drafted (Playoff
    * Run, Career): their rows show no bids.
@@ -91,6 +93,7 @@ export default function ModeResults({
   opponentDrafted = true,
   savedRecap,
   userLabel = "Your Squad",
+  historyView,
 }: ModeResultsProps) {
   const rules = rulesOf(draft);
   const won = series.winner === "user";
@@ -201,7 +204,7 @@ export default function ModeResults({
 
       {children}
 
-      <DraftHistory history={draft.history} opponent={historyOpponent ?? opponent} />
+      {historyView ?? <DraftHistory history={draft.history} opponent={historyOpponent ?? opponent} />}
 
       {save}
 

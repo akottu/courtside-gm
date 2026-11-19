@@ -200,6 +200,95 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
   );
 }
 
+// Columns: # · rating · player · your bid · top rival bid (wider screens) · who won it.
+const GROUP_GRID =
+  "grid grid-cols-[1.5rem_1.75rem_minmax(0,1fr)_2.75rem_5.5rem] items-center gap-1.5 sm:grid-cols-[1.75rem_2rem_minmax(0,1fr)_3.25rem_3.75rem_8.5rem] sm:gap-2";
+
+/** Every pick of the 8-GM draft so far, latest first. */
+function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
+  if (state.history.length === 0) return null;
+  const badge = (text: string, tone: "amber" | "grey") => (
+    <span className={`rounded-full px-1.5 py-0.5 text-xs ${tone === "amber" ? "bg-amber-900/40 font-semibold text-amber-300" : "bg-neutral-700/60 text-neutral-400"}`}>
+      {text}
+    </span>
+  );
+  return (
+    <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
+      <button onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between px-5 py-4 text-left" aria-expanded={open}>
+        <span className="text-sm font-bold uppercase tracking-widest text-amber-400">Draft History</span>
+        <span className="text-neutral-500">{open ? "▲" : "▼"}</span>
+      </button>
+      {open && (
+        <div className="border-t border-neutral-800 px-2 py-3 sm:px-4">
+          <div className={`${GROUP_GRID} px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-neutral-600 sm:px-3`}>
+            <span className="text-center">#</span>
+            <span className="text-center">Ovr</span>
+            <span>Player</span>
+            <span className="text-center">You</span>
+            <span className="hidden text-center sm:block">Top rival</span>
+            <span className="text-right">Won by</span>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            {[...state.history].reverse().map((h) => {
+              const mine = h.bids.find((b) => b.seat === ME);
+              const rivalBids = h.bids.filter((b) => b.seat !== ME && !b.passed);
+              const topRival = rivalBids.length ? Math.max(...rivalBids.map((b) => b.amount)) : null;
+              const iWon = h.winner === ME;
+              const iLost = !iWon && h.winner !== null && mine && !mine.passed && h.how !== "free";
+              return (
+                <div
+                  key={h.round}
+                  className={`${GROUP_GRID} rounded-xl px-2 py-2 sm:px-3 ${
+                    iWon
+                      ? "border border-green-900/30 bg-green-950/20"
+                      : h.how === "requeued"
+                        ? "border border-yellow-900/30 bg-yellow-950/20"
+                        : iLost
+                          ? "border border-red-900/30 bg-red-950/20"
+                          : "bg-neutral-800/30"
+                  }`}
+                >
+                  <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-[11px] font-bold text-neutral-300">
+                    {h.round}
+                  </span>
+                  <span className="text-center font-mono text-sm font-bold" style={{ color: getTier(h.player.rating).color }}>
+                    {h.player.rating}
+                  </span>
+                  <span className="truncate text-sm font-medium text-neutral-100">{h.player.name}</span>
+                  <span className="flex justify-center">
+                    {h.how === "free" || !mine ? (
+                      <span className="text-xs text-neutral-600">–</span>
+                    ) : mine.passed ? (
+                      badge("pass", "grey")
+                    ) : (
+                      badge(`$${mine.amount}`, mine.amount > 0 ? "amber" : "grey")
+                    )}
+                  </span>
+                  <span className="hidden justify-center sm:flex">
+                    {h.how === "free" ? (
+                      <span className="text-xs text-neutral-600">–</span>
+                    ) : topRival === null ? (
+                      badge("pass", "grey")
+                    ) : (
+                      badge(`$${topRival}`, topRival > 0 ? "amber" : "grey")
+                    )}
+                  </span>
+                  <span className={`truncate text-right text-xs ${iWon ? "font-semibold text-green-400" : h.winner === null ? "text-yellow-500" : "text-neutral-300"}`}>
+                    {h.how === "requeued"
+                      ? "↩ Re-queued"
+                      : `${iWon ? "✓ You" : nameOf(state, h.winner!)} · ${h.how === "free" ? "free" : `$${h.amountPaid}`}`}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function FieldPanel({ state }: { state: GroupState }) {
   return (
     <div className="flex flex-col gap-2">
@@ -385,6 +474,8 @@ function PlayoffRunInner() {
               <FieldPanel state={state} />
             </div>
           </div>
+
+          <GroupHistory state={state} />
         </div>
       </main>
     );
@@ -435,6 +526,7 @@ function PlayoffRunInner() {
       series={series}
       opponent={oppName}
       historyOpponent="Field"
+      historyView={<GroupHistory state={state} defaultOpen={false} />}
       seriesTitle={`${roundName} vs ${oppName}`}
       userStrength={userStrength}
       cpuStrength={oppStrength}

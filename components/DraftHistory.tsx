@@ -6,6 +6,10 @@ import { getTier } from "@/lib/tiers";
 
 interface DraftHistoryProps {
   history: HistoryEntry[];
+  /** Start expanded (the live history under the draft board). */
+  defaultOpen?: boolean;
+  /** Latest pick at the top (while the draft is still going). */
+  newestFirst?: boolean;
   /** Who the other side is; "CPU" unless this is a head-to-head match. */
   opponent?: string;
 }
@@ -45,8 +49,9 @@ function outcome(entry: HistoryEntry, opp: string): { short: string; long: strin
 const GRID =
   "grid grid-cols-[1.5rem_1.75rem_minmax(0,1fr)_2.75rem_2.75rem_2rem] items-center gap-1.5 sm:grid-cols-[1.75rem_2rem_minmax(0,1fr)_3.25rem_1.25rem_3.25rem_7.5rem] sm:gap-2";
 
-export default function DraftHistory({ history, opponent = "CPU" }: DraftHistoryProps) {
-  const [open, setOpen] = useState(false);
+export default function DraftHistory({ history, opponent = "CPU", defaultOpen = false, newestFirst = false }: DraftHistoryProps) {
+  const [open, setOpen] = useState(defaultOpen);
+  const rows = newestFirst ? [...history].reverse() : history;
 
   return (
     <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
@@ -73,7 +78,7 @@ export default function DraftHistory({ history, opponent = "CPU" }: DraftHistory
             </span>
           </div>
           <div className="flex flex-col gap-1.5">
-            {history.map((entry, i) => {
+            {rows.map((entry, i) => {
               const o = outcome(entry, opponent);
               return (
                 <div
