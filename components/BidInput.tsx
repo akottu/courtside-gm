@@ -80,6 +80,9 @@ export default function BidInput({
     function handleKeyDown(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.repeat) return;
+      // Don't capture keys when user is typing in chat or any other input
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || (e.target as HTMLElement)?.isContentEditable) return;
       const key = e.key.toLowerCase();
       if (key === "p") {
         e.preventDefault();
