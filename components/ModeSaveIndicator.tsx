@@ -13,7 +13,7 @@ interface ModeSaveIndicatorProps {
   /** Pre-built save params (minus userId, which we pull from auth). */
   params: Omit<ModeSaveParams, "userId">;
   /** CPU difficulty for coin multiplier. */
-  difficulty?: "easy" | "medium" | "hard";
+  difficulty?: string;
 }
 
 /**

@@ -4,7 +4,75 @@ import { wouldCreateChemistry } from "./chemistry";
 import { penaltyForSlot } from "./positionPenalty";
 import { random } from "./rng";
 
-export type CpuDifficulty = "easy" | "medium" | "hard";
+/**
+ * 7 CPU difficulty tiers, from clueless to unfair.
+ *
+ * | Tier       | Gauntlet Rounds | Behavior                                           |
+ * |------------|----------------|----------------------------------------------------|
+ * | rookie     | 1-5            | Overbids low players, passes on stars, no awareness |
+ * | pro        | 6-10           | Slight underbidding, basic awareness, loose play    |
+ * | starter    | 11-15          | Standard baseline — current medium                  |
+ * | all-star   | 16-20          | Sharper pool awareness, starts counter-bidding      |
+ * | superstar  | 21-25          | Current hard — strategic passing, budget bullying    |
+ * | hall-of-fame| 26-30         | Even harder — tighter counters, chemistry hunting    |
+ * | legend     | 31-35+         | Near-perfect play — reads your budget, wastes nothing|
+ */
+export type CpuDifficulty =
+  | "rookie"
+  | "pro"
+  | "starter"
+  | "all-star"
+  | "superstar"
+  | "hall-of-fame"
+  | "legend"
+  // Legacy aliases — map to new tiers internally
+  | "easy"
+  | "medium"
+  | "hard";
+
+/** Normalize legacy difficulty names to new tier names. */
+export function normalizeDifficulty(d: CpuDifficulty): Exclude<CpuDifficulty, "easy" | "medium" | "hard"> {
+  if (d === "easy") return "pro";
+  if (d === "medium") return "starter";
+  if (d === "hard") return "superstar";
+  return d;
+}
+
+/** Numeric level 0-6 for comparison operators in bidding logic. */
+function difficultyLevel(d: CpuDifficulty): number {
+  const levels: Record<string, number> = {
+    rookie: 0, pro: 1, starter: 2, "all-star": 3,
+    superstar: 4, "hall-of-fame": 5, legend: 6,
+    easy: 1, medium: 2, hard: 4,
+  };
+  return levels[d] ?? 2;
+}
+
+export const DIFFICULTY_LABELS: Record<string, string> = {
+  rookie: "Rookie",
+  pro: "Pro",
+  starter: "Starter",
+  "all-star": "All-Star",
+  superstar: "Superstar",
+  "hall-of-fame": "Hall of Fame",
+  legend: "Legend",
+  easy: "Easy",
+  medium: "Medium",
+  hard: "Hard",
+};
+
+export const DIFFICULTY_COLORS: Record<string, string> = {
+  rookie: "text-green-400",
+  pro: "text-green-300",
+  starter: "text-amber-400",
+  "all-star": "text-amber-300",
+  superstar: "text-red-400",
+  "hall-of-fame": "text-red-500",
+  legend: "text-purple-400",
+  easy: "text-green-400",
+  medium: "text-amber-400",
+  hard: "text-red-400",
+};
 
 interface CpuBidParams {
   player: Player;
@@ -234,102 +302,175 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
   // Apply minimum bid floor — this is the key anti-exploit measure
   bid = Math.max(bid, Math.min(minBid, budget));
 
-  // --- Difficulty modifiers ---
-  if (difficulty === "easy") {
-    // Easy: underbids by 20-40%, makes occasional mistakes
-    bid *= 0.6 + r() * 0.2;
-    // Occasionally passes on decent players that medium wouldn't
-    if (player.rating >= 80 && player.rating < 90 && r() < 0.15) {
+  // --- Difficulty modifiers (7 tiers) ---
+  const level = difficultyLevel(difficulty);
+  const avg = poolAvgRating ?? 82;
+
+  if (level <= 0) {
+    // ── ROOKIE: genuinely bad at drafting ──────────────────────────
+    // Overbids on low players, passes on stars, no position/chemistry awareness.
+    bid *= 0.4 + r() * 0.5; // wildly inaccurate bids
+    // Passes on good players by mistake
+    if (player.rating >= 85 && r() < 0.2) {
       return { passed: true, amount: 0 };
     }
-  } else if (difficulty === "hard") {
-    // Hard: ruthlessly optimal. Designed to feel unfair.
-    //   1. Aggressive passing to poison opponent's roster with bad players
-    //   2. Efficient bidding — reads the pool and opponent's budget
-    //   3. Budget hoarding to dominate late rounds
-    //   4. Higher minimum bids on stars — never lets value slip
-    //   5. Counter-bidding: bids just enough to beat likely human amounts
+    // Overbids on bad players
+    if (player.rating < 78) {
+      bid *= 1.5 + r() * 1.0;
+    }
+  } else if (level <= 1) {
+    // ── PRO: loose, underbids, basic awareness ─────────────────────
+    bid *= 0.6 + r() * 0.25;
+    if (player.rating >= 80 && player.rating < 90 && r() < 0.12) {
+      return { passed: true, amount: 0 };
+    }
+  } else if (level <= 2) {
+    // ── STARTER: standard baseline (current medium) ────────────────
+    // Uses the base strategy as-is — no modifier needed.
+  } else if (level <= 3) {
+    // ── ALL-STAR: sharper pool awareness, starts counter-bidding ───
+    const aboveAvg = player.rating - avg;
+    if (aboveAvg > 5) bid *= 1.15;
+    else if (aboveAvg < -3) bid *= 0.7;
 
-    const avg = poolAvgRating ?? 82;
+    // Light counter-bidding
+    const humanGuess = player.rating >= 90 ? Math.ceil(perSlot * 1.2)
+      : player.rating >= 85 ? Math.ceil(perSlot * 0.7)
+      : Math.ceil(perSlot * 0.35);
+    bid = Math.max(bid, humanGuess);
 
-    // STRATEGIC PASSING: pass on below-average players aggressively.
-    // The goal is to force the opponent to either take bad players or
-    // spend money winning them — both outcomes favor the hard CPU.
+    // Slightly higher min floors
+    const asMinBid = player.rating >= 92 ? 4
+      : player.rating >= 87 ? 3
+      : player.rating >= 82 ? 1
+      : 0;
+    bid = Math.max(bid, Math.min(asMinBid, budget));
+  } else if (level <= 4) {
+    // ── SUPERSTAR: strategic passing, budget bullying (old "hard") ─
     if (player.rating < avg - 3 && slotsRemaining > 1) {
-      // Below average — always pass to dump on opponent
       return { passed: true, amount: 0 };
     }
     if (player.rating < avg && slotsRemaining > 2 && r() < 0.8) {
-      // Average or below with picks left — usually pass
       return { passed: true, amount: 0 };
     }
     if (player.rating < avg + 2 && slotsRemaining > 3 && r() < 0.5) {
-      // Slightly above average early — pass to wait for better
       return { passed: true, amount: 0 };
     }
 
-    // COUNTER-BIDDING: estimate what a human would bid and go just above.
-    // Humans typically bid 20-40% of their budget on stars, $0-2 on role players.
     const humanLikelyBid = player.rating >= 93 ? Math.ceil(perSlot * 1.5)
       : player.rating >= 88 ? Math.ceil(perSlot * 0.9)
       : Math.ceil(perSlot * 0.5);
     bid = Math.max(bid, humanLikelyBid + 1);
 
-    // EFFICIENT BIDDING: relative to pool quality
     const aboveAvg = player.rating - avg;
-    if (aboveAvg > 8) {
-      // Elite outlier — bid aggressively, these players win games
-      bid *= 1.35;
-    } else if (aboveAvg > 4) {
-      // Strong player — bid confidently
-      bid *= 1.15;
-    } else if (aboveAvg > 0) {
-      // Average — conserve budget
-      bid *= 0.8;
-    } else {
-      // Below average but still bidding — minimum effort
-      bid *= 0.5;
-    }
+    if (aboveAvg > 8) bid *= 1.35;
+    else if (aboveAvg > 4) bid *= 1.15;
+    else if (aboveAvg > 0) bid *= 0.8;
+    else bid *= 0.5;
 
-    // BUDGET HOARDING: hard CPU values having money for the last 2 picks.
     if (aboveAvg <= 4 && slotsRemaining > 2) {
       bid = Math.min(bid, perSlot * 1.3);
     }
 
-    // POSITION PRIORITY: hard CPU bids more for players that fill
-    // its remaining positions with zero penalty.
-    if (cpuRoster) {
-      const openSlotIndexes: number[] = [];
-      for (let i = 0; i < cpuRoster.length; i++) {
-        if (!cpuRoster[i]) openSlotIndexes.push(i);
-      }
-      let bestPenalty = Infinity;
-      for (const idx of openSlotIndexes) {
-        const pen = penaltyForSlot(player.positions, idx);
-        if (pen < bestPenalty) bestPenalty = pen;
-      }
-      if (bestPenalty === 0) {
-        bid *= 1.15; // Perfect fit bonus
-      } else if (bestPenalty >= 5) {
-        bid *= 0.5; // Terrible fit — heavy discount
-      }
-    }
-
-    // HIGHER MINIMUM FLOORS — hard CPU never lets stars go cheap
-    const hardMinBid = player.rating >= 95 ? 6
+    const ssMinBid = player.rating >= 95 ? 6
       : player.rating >= 93 ? 5
       : player.rating >= 90 ? 4
       : player.rating >= 87 ? 3
       : player.rating >= 83 ? 2
       : 0;
-    bid = Math.max(bid, Math.min(hardMinBid, budget));
-
-    // Never passes on last slot
-    if (slotsRemaining === 1) {
-      bid = Math.max(bid, 0);
+    bid = Math.max(bid, Math.min(ssMinBid, budget));
+  } else if (level <= 5) {
+    // ── HALL OF FAME: tighter counters, chemistry hunting ──────────
+    // Everything Superstar does, but sharper and with chemistry bias.
+    if (player.rating < avg - 2 && slotsRemaining > 1) {
+      return { passed: true, amount: 0 };
     }
+    if (player.rating < avg + 1 && slotsRemaining > 2 && r() < 0.85) {
+      return { passed: true, amount: 0 };
+    }
+    if (player.rating < avg + 3 && slotsRemaining > 3 && r() < 0.6) {
+      return { passed: true, amount: 0 };
+    }
+
+    // Tight counter-bidding
+    const humanLikelyBid = player.rating >= 93 ? Math.ceil(perSlot * 1.8)
+      : player.rating >= 88 ? Math.ceil(perSlot * 1.1)
+      : Math.ceil(perSlot * 0.6);
+    bid = Math.max(bid, humanLikelyBid + 1);
+
+    const aboveAvg = player.rating - avg;
+    if (aboveAvg > 6) bid *= 1.5;
+    else if (aboveAvg > 3) bid *= 1.25;
+    else if (aboveAvg > 0) bid *= 0.75;
+    else bid *= 0.4;
+
+    // Chemistry hunting: HoF CPU actively seeks teammates
+    if (cpuRoster) {
+      const { hasTeammate, teammateCount } = wouldCreateChemistry(player, cpuRoster, category);
+      if (hasTeammate) bid *= teammateCount >= 2 ? 1.4 : 1.25;
+    }
+
+    // Position priority
+    if (cpuRoster) {
+      const openSlots: number[] = [];
+      for (let i = 0; i < cpuRoster.length; i++) { if (!cpuRoster[i]) openSlots.push(i); }
+      let bestPen = Infinity;
+      for (const idx of openSlots) { const p = penaltyForSlot(player.positions, idx); if (p < bestPen) bestPen = p; }
+      if (bestPen === 0) bid *= 1.2;
+      else if (bestPen >= 5) bid *= 0.4;
+    }
+
+    const hofMinBid = player.rating >= 95 ? 7
+      : player.rating >= 93 ? 6
+      : player.rating >= 90 ? 5
+      : player.rating >= 87 ? 4
+      : player.rating >= 83 ? 2
+      : 0;
+    bid = Math.max(bid, Math.min(hofMinBid, budget));
+  } else {
+    // ── LEGEND: near-perfect play, reads your budget ───────────────
+    // Knows roughly what you can afford and bids just above it.
+    // Never wastes money. Only bids on players that improve the roster.
+    if (player.rating < avg && slotsRemaining > 1) {
+      return { passed: true, amount: 0 };
+    }
+    if (player.rating < avg + 2 && slotsRemaining > 2 && r() < 0.9) {
+      return { passed: true, amount: 0 };
+    }
+
+    // Budget-reading counter-bid: estimates opponent's per-slot spend and goes just above.
+    const oppAvail = oppPerSlot;
+    const readBid = player.rating >= 93 ? Math.ceil(oppAvail * 0.6) + 2
+      : player.rating >= 88 ? Math.ceil(oppAvail * 0.4) + 1
+      : Math.ceil(oppAvail * 0.25) + 1;
+    bid = Math.max(bid, readBid);
+
+    const aboveAvg = player.rating - avg;
+    if (aboveAvg > 5) bid *= 1.6;
+    else if (aboveAvg > 2) bid *= 1.3;
+    else bid *= 0.6;
+
+    // Chemistry + position priority (combined)
+    if (cpuRoster) {
+      const { hasTeammate, teammateCount } = wouldCreateChemistry(player, cpuRoster, category);
+      if (hasTeammate) bid *= teammateCount >= 2 ? 1.5 : 1.3;
+      const openSlots: number[] = [];
+      for (let i = 0; i < cpuRoster.length; i++) { if (!cpuRoster[i]) openSlots.push(i); }
+      let bestPen = Infinity;
+      for (const idx of openSlots) { const p = penaltyForSlot(player.positions, idx); if (p < bestPen) bestPen = p; }
+      if (bestPen === 0) bid *= 1.25;
+      else if (bestPen >= 3) bid *= 0.3; // Legend CPU almost never takes bad-fit players
+    }
+
+    // Brutal min floors
+    const legendMinBid = player.rating >= 95 ? 8
+      : player.rating >= 93 ? 7
+      : player.rating >= 90 ? 5
+      : player.rating >= 87 ? 4
+      : player.rating >= 83 ? 3
+      : 1;
+    bid = Math.max(bid, Math.min(legendMinBid, budget));
   }
-  // Medium uses the base strategy as-is
 
   bid = Math.max(0, Math.min(bid, budget));
   return { passed: false, amount: Math.round(bid) };

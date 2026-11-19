@@ -68,8 +68,16 @@ export const POOL_COST: Record<string, number> = {
 
 // ── Helpers ─────────────────────────────────────────────────────────
 
-/** Difficulty coin multipliers. */
+/** Difficulty coin multipliers (7 tiers + legacy aliases). */
 export const DIFFICULTY_MULTIPLIER: Record<string, number> = {
+  rookie: 0.25,
+  pro: 0.5,
+  starter: 1,
+  "all-star": 1.5,
+  superstar: 2,
+  "hall-of-fame": 3,
+  legend: 4,
+  // Legacy aliases
   easy: 0.5,
   medium: 1,
   hard: 2,
@@ -80,7 +88,7 @@ export function gameCoins(opts: {
   won: boolean;
   isPvp: boolean;
   seriesResult: string; // e.g. "4-0", "4-3"
-  difficulty?: "easy" | "medium" | "hard";
+  difficulty?: string;
 }): { total: number; breakdown: { label: string; amount: number }[] } {
   const breakdown: { label: string; amount: number }[] = [];
   const multiplier = opts.isPvp ? 1 : (DIFFICULTY_MULTIPLIER[opts.difficulty ?? "medium"] ?? 1);
@@ -90,8 +98,8 @@ export function gameCoins(opts: {
     ? (opts.won ? COINS.PVP_WIN : COINS.PVP_LOSS)
     : (opts.won ? COINS.CPU_WIN : COINS.CPU_LOSS);
   const base = Math.round(rawBase * multiplier);
-  const diffLabel = !opts.isPvp && opts.difficulty && opts.difficulty !== "medium"
-    ? ` (${opts.difficulty === "hard" ? "2x" : "0.5x"})`
+  const diffLabel = !opts.isPvp && opts.difficulty && multiplier !== 1
+    ? ` (${multiplier}x)`
     : "";
   breakdown.push({
     label: opts.isPvp ? (opts.won ? "PvP Win" : "PvP Loss") : (opts.won ? `Win${diffLabel}` : `Loss${diffLabel}`),

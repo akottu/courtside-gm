@@ -36,7 +36,7 @@ interface GameSaveIndicatorProps {
   /** Set for a weekly challenge run, which also shows the player's standing. */
   challengeWeek?: string | null;
   /** CPU difficulty for coin multiplier. */
-  difficulty?: "easy" | "medium" | "hard";
+  difficulty?: string;
   /** Set when this game is a tournament entry. */
   tournamentEntry?: boolean;
   /** Called with the saved game ID once the game is persisted. */
