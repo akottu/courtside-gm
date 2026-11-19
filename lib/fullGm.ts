@@ -226,6 +226,36 @@ function permutations(arr: number[]): number[][] {
   return result;
 }
 
+// ── Facilities ─────────────────────────────────────────────────────
+// Money left after the draft goes into facilities: a flat boost to the whole
+// team's strength. Tiers are priced so each one is worth slightly more than
+// the roster strength it costs to save that much, and past $40 saving costs
+// more than it gives, so banking money is a real choice, never a free win.
+
+export interface Facility {
+  /** Least money left to earn it. */
+  min: number;
+  name: string;
+  /** Added to team strength. */
+  bonus: number;
+}
+
+export const FACILITY_TIERS: Facility[] = [
+  { min: 0, name: "No facilities", bonus: 0 },
+  { min: 5, name: "Practice Gym", bonus: 0.5 },
+  { min: 10, name: "Training Staff", bonus: 1 },
+  { min: 20, name: "Performance Lab", bonus: 2 },
+  { min: 30, name: "Sports Science Center", bonus: 2.5 },
+  { min: 40, name: "Elite Campus", bonus: 3 },
+];
+
+/** The facility a team gets with this much money left. */
+export function facilityFor(moneyLeft: number): Facility {
+  let tier = FACILITY_TIERS[0];
+  for (const t of FACILITY_TIERS) if (moneyLeft >= t.min) tier = t;
+  return tier;
+}
+
 // ── Simulation ─────────────────────────────────────────────────────
 
 export interface GmGameResult {
@@ -279,13 +309,15 @@ export function simulateGmSeries(
   userRoster: (RosterEntry | null)[],
   cpuRoster: (RosterEntry | null)[],
   streamPrefix?: string,
-  category?: string
+  category?: string,
+  /** Each side's money left after the draft, spent on facilities. */
+  moneyLeft?: { user: number; cpu: number }
 ): GmSeriesResult {
   const prefix = streamPrefix ?? "gm";
   if (!streamPrefix) restartStreams("gm:");
 
-  const userStrength = gmTeamStrength(userRoster, category);
-  const cpuStrength = gmTeamStrength(cpuRoster, category);
+  const userStrength = gmTeamStrength(userRoster, category) + facilityFor(moneyLeft?.user ?? 0).bonus;
+  const cpuStrength = gmTeamStrength(cpuRoster, category) + facilityFor(moneyLeft?.cpu ?? 0).bonus;
   const userStars = designateStars(userRoster);
   const cpuStars = designateStars(cpuRoster);
 
