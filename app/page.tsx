@@ -1,6 +1,5 @@
 import ActivityFeed from "@/components/ActivityFeed";
 import DailyThemeCard from "@/components/DailyThemeCard";
-import FeaturedModeCard from "@/components/FeaturedModeCard";
 import GlobalChat from "@/components/GlobalChat";
 import MuteButton from "@/components/MuteButton";
 import OnboardingOverlay from "@/components/OnboardingOverlay";
@@ -28,8 +27,6 @@ export default function LandingPage() {
 
         {/* Play buttons with notification badges for your-turn games */}
         <PlayButtons />
-
-        <FeaturedModeCard />
 
         <WeeklyChallenge />
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AlternativeModes from "@/components/AlternativeModes";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
 import { useMyMatches } from "@/lib/matchClient";
@@ -10,7 +11,7 @@ import { pickRandomPool } from "@/lib/randomPool";
 
 /**
  * Main play buttons: Quick Play (immediate CPU game), Custom Game (full setup),
- * Online (rated 1v1). Plus coming soon modes.
+ * Online (rated 1v1), then the alternative modes with per-mode standings.
  */
 export default function PlayButtons() {
   const router = useRouter();
@@ -42,15 +43,6 @@ export default function PlayButtons() {
   function handleQuickPlay() {
     router.push(`/draft?category=${pickRandomPool()}`);
   }
-
-  const ACTIVE_MODES = [
-    { title: "Blacktop", emoji: "🏀", href: "/blacktop" },
-    { title: "Full GM", emoji: "📋", href: "/full-gm" },
-    { title: "Gauntlet", emoji: "🔥", href: "/gauntlet" },
-    { title: "Playoff", emoji: "🏆", href: "/playoff-run" },
-    { title: "Deficit", emoji: "📉", href: "/deficit" },
-    { title: "Mystery", emoji: "❓", href: "/mystery" },
-  ];
 
   return (
     <section className="w-full space-y-3">
@@ -99,19 +91,8 @@ export default function PlayButtons() {
         <span className="text-xs font-semibold text-neutral-500 group-hover:text-neutral-300">Browse all pools · vs CPU →</span>
       </Link>
 
-      {/* Mode tiles: active + coming soon */}
-      <div className="grid grid-cols-6 gap-1">
-        {ACTIVE_MODES.map((item) => (
-          <Link
-            key={item.title}
-            href={item.href}
-            className="flex flex-col items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/5 px-1 py-2 text-center transition hover:border-amber-500 hover:bg-amber-500/10"
-          >
-            <span className="text-xs">{item.emoji}</span>
-            <span className="mt-0.5 text-[9px] font-bold leading-tight text-amber-400">{item.title}</span>
-          </Link>
-        ))}
-      </div>
+      {/* Alternative modes: tap a tile to see its standings */}
+      <AlternativeModes />
 
       {/* Career Mode — coming soon */}
       <div className="flex w-full items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">

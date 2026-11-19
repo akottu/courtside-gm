@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { cleanFillerName, isFiller, trimFillers } from "@/lib/fillers";
 import { chemistryBoost } from "./chemistry";
 import type { HistoryEntry } from "./draft";
 import { effectiveRating } from "./positionPenalty";
@@ -246,7 +247,7 @@ export async function fetchLeaderboard(
     avg_team_rating: Number(row.avg_team_rating),
     net_wins: Number((row as unknown as Record<string, unknown>).net_wins ?? (Number(row.wins) - Number(row.losses))),
   }));
-  return { ok: true, rows };
+  return { ok: true, rows: rows.filter((r) => !isFiller(r.user_id)) };
 }
 
 export interface ChallengeStandingRow {
@@ -267,6 +268,8 @@ export interface ChallengeStandingRow {
 }
 
 export const CHALLENGE_STANDINGS_SIZE = 50;
+/** Top 5 weekly finishers earn coins. */
+const CHALLENGE_PAID_SLOTS = 5;
 
 export async function fetchChallengeStandings(
   client: SupabaseClient,
@@ -277,12 +280,15 @@ export async function fetchChallengeStandings(
     p_limit: CHALLENGE_STANDINGS_SIZE,
   });
   if (error) return { ok: false, error: error.message };
-  const rows = ((data ?? []) as ChallengeStandingRow[]).map((row) => ({
+  const normalized = ((data ?? []) as ChallengeStandingRow[]).map((row) => ({
     ...row,
+    display_name: cleanFillerName(row.user_id, row.display_name),
     margin: Number(row.margin),
     team_rating: Number(row.team_rating),
     attempts: Number(row.attempts),
     tries_to_best: Number(row.tries_to_best),
   }));
+  // Fillers only hold spots real players haven't taken yet.
+  const rows = trimFillers(normalized, (r) => r.user_id, CHALLENGE_PAID_SLOTS);
   return { ok: true, rows };
 }
