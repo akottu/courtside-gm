@@ -260,8 +260,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             </button>
           )}
           <MatchExits match={match} userId={user.id} opp={opp} busy={busy} act={act} />
-          <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">
-            &larr; Home
+          <Link href="/play/online" className="mx-auto rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-2 text-xs font-bold text-neutral-300 transition hover:bg-neutral-700">
+            ← Back to Online
           </Link>
         </main>
       </>
@@ -310,7 +310,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         >
           Leave match (no penalty)
         </button>
-        <Link href="/" className="text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
+        <Link href="/play/online" className="rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-2 text-xs font-bold text-neutral-300 transition hover:bg-neutral-700">← Back to Online</Link>
       </Shell>
     );
   }
@@ -499,8 +499,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         </div>
 
         {s.history.length > 0 && <DraftHistory history={s.history} opponent={opp} />}
-        <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">
-          &larr; Home
+        <Link href="/play/online" className="mx-auto rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-2 text-xs font-bold text-neutral-300 transition hover:bg-neutral-700">
+          ← Back to Online
         </Link>
       </div>
     </main>
@@ -627,8 +627,8 @@ function FinishedMatch({
         {errorLine}
 
         <div className="mx-auto flex w-full max-w-xs gap-3">
-          <Link href="/" className={`${secondaryBtn} w-1/3 text-center`}>
-            Home
+          <Link href="/play/online" className={`${secondaryBtn} w-1/3 text-center`}>
+            Online
           </Link>
           <button className={`${primaryBtn} w-2/3`} disabled={busy} onClick={onRematch}>
             New match
@@ -712,26 +712,26 @@ function MatchExits({
 }) {
   const [confirmResign, setConfirmResign] = useState(false);
   if (match.status !== "active") return null;
-  const link = "text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-amber-400 disabled:opacity-50";
+  const btn = "rounded-xl border px-4 py-2 text-xs font-bold transition active:scale-[0.98] disabled:opacity-50";
   return (
-    <div className="mt-2 flex flex-col items-center gap-2">
+    <div className="mt-3 flex flex-col items-center gap-2">
       {canCallOff(match, userId) && (
-        <button className={link} disabled={busy} onClick={() => void act({ op: "calloff", id: match.id })}>
-          {opp} went quiet &mdash; call it off (no rating change)
+        <button className={`${btn} border-neutral-700 bg-neutral-800 text-neutral-300 hover:bg-neutral-700`} disabled={busy} onClick={() => void act({ op: "calloff", id: match.id })}>
+          {opp} went quiet — call it off (no rating change)
         </button>
       )}
       {confirmResign ? (
-        <span className="flex items-center gap-3 text-xs text-neutral-400">
-          Resign? It counts as a loss.
-          <button className="font-bold text-red-400 hover:text-red-300" disabled={busy} onClick={() => void act({ op: "resign", id: match.id })}>
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-neutral-400">Resign? It counts as a loss.</span>
+          <button className={`${btn} border-red-500/40 bg-red-500/10 text-red-400 hover:bg-red-500/20`} disabled={busy} onClick={() => void act({ op: "resign", id: match.id })}>
             Resign
           </button>
-          <button className="font-semibold text-neutral-500 hover:text-neutral-300" onClick={() => setConfirmResign(false)}>
+          <button className={`${btn} border-neutral-700 bg-neutral-800 text-neutral-300 hover:bg-neutral-700`} onClick={() => setConfirmResign(false)}>
             Keep playing
           </button>
-        </span>
+        </div>
       ) : (
-        <button className={link} onClick={() => setConfirmResign(true)}>
+        <button className={`${btn} border-neutral-700 bg-neutral-800 text-neutral-400 hover:text-red-400 hover:border-red-500/40`} onClick={() => setConfirmResign(true)}>
           Resign
         </button>
       )}
