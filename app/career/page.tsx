@@ -196,7 +196,7 @@ function CareerInner() {
     });
   }, [startPool]);
 
-  const pass = useCallback(() => bid(0), [bid]);
+  const pass = useCallback(() => bid(-1), [bid]);
 
   // Play the current season game
   const playGame = useCallback(() => {

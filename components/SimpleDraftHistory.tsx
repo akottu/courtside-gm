@@ -10,18 +10,19 @@ interface SimpleHistoryEntry {
   cpuBid: number;
   winner: Side;
   paid: number;
+  userPassed?: boolean;
+  cpuPassed?: boolean;
+  requeued?: boolean;
+  tie?: boolean;
 }
 
 interface SimpleDraftHistoryProps {
   history: SimpleHistoryEntry[];
 }
 
-function BidBadge({ amount, isWinner }: { amount: number; isWinner: boolean }) {
-  if (amount === 0 && !isWinner) {
+function BidBadge({ amount, passed, isWinner }: { amount: number; passed?: boolean; isWinner: boolean }) {
+  if (passed) {
     return <span className="rounded-full bg-neutral-700/60 px-2 py-0.5 text-xs text-neutral-400">pass</span>;
-  }
-  if (amount === 0) {
-    return <span className="rounded-full bg-neutral-700/60 px-2 py-0.5 text-xs text-neutral-300">$0</span>;
   }
   return (
     <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
@@ -56,16 +57,18 @@ export default function SimpleDraftHistory({ history }: SimpleDraftHistoryProps)
           <div className="flex flex-col gap-2">
             {history.map((entry, i) => {
               const tier = getTier(entry.player.rating);
-              const isFree = entry.paid === 0 && entry.userBid === 0 && entry.cpuBid === 0;
+              const isFree = !entry.requeued && entry.paid === 0 && entry.userBid === 0 && entry.cpuBid === 0 && !entry.userPassed && !entry.cpuPassed;
               return (
                 <div
                   key={i}
                   className={`flex items-center gap-3 rounded-xl px-4 py-2.5 ${
-                    isFree
-                      ? "bg-neutral-800/30"
-                      : entry.winner === "user"
-                        ? "border border-green-900/30 bg-green-950/20"
-                        : "border border-red-900/30 bg-red-950/20"
+                    entry.requeued
+                      ? "border border-amber-900/20 bg-amber-950/10"
+                      : isFree
+                        ? "bg-neutral-800/30"
+                        : entry.winner === "user"
+                          ? "border border-green-900/30 bg-green-950/20"
+                          : "border border-red-900/30 bg-red-950/20"
                   }`}
                 >
                   {/* Round number */}
@@ -84,19 +87,21 @@ export default function SimpleDraftHistory({ history }: SimpleDraftHistoryProps)
                   {/* Bids */}
                   {!isFree && (
                     <div className="flex items-center gap-2">
-                      <BidBadge amount={entry.userBid} isWinner={entry.winner === "user"} />
+                      <BidBadge amount={entry.userBid} passed={entry.userPassed} isWinner={!entry.requeued && entry.winner === "user"} />
                       <span className="text-xs text-neutral-600">vs</span>
-                      <BidBadge amount={entry.cpuBid} isWinner={entry.winner === "cpu"} />
+                      <BidBadge amount={entry.cpuBid} passed={entry.cpuPassed} isWinner={!entry.requeued && entry.winner === "cpu"} />
                     </div>
                   )}
 
                   {/* Outcome */}
-                  {isFree ? (
+                  {entry.requeued ? (
+                    <span className="text-xs font-semibold text-amber-400">↩ Re-queued</span>
+                  ) : isFree ? (
                     <span className="text-xs text-neutral-500">Free → {entry.winner === "user" ? "You" : "CPU"}</span>
                   ) : entry.winner === "user" ? (
-                    <span className="text-xs font-semibold text-green-400">✓ You win</span>
+                    <span className="text-xs font-semibold text-green-400">✓ You{entry.tie ? " 🪙" : ""}</span>
                   ) : (
-                    <span className="text-xs font-semibold text-red-400">✗ CPU wins</span>
+                    <span className="text-xs font-semibold text-red-400">✗ CPU{entry.tie ? " 🪙" : ""}</span>
                   )}
                 </div>
               );

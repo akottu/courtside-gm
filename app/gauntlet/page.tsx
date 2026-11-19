@@ -80,6 +80,18 @@ function randomPoolId(round: number): string {
 // ── State types ──────────────────────────────────────────────────
 type GauntletPhase = "drafting" | "simulated" | "eliminated";
 
+interface BidOutcome {
+  player: Player;
+  userBid: number;
+  cpuBid: number;
+  winner: Side;
+  paid: number;
+  userPassed?: boolean;
+  cpuPassed?: boolean;
+  requeued?: boolean;
+  tie?: boolean;
+}
+
 interface DraftState {
   pool: Player[];
   queue: Player[];
@@ -88,7 +100,9 @@ interface DraftState {
   cpuBudget: number;
   userRoster: Roster;
   cpuRoster: Roster;
-  draftHistory: { player: Player; userBid: number; cpuBid: number; winner: Side; paid: number }[];
+  draftHistory: BidOutcome[];
+  /** All bid outcomes including passes/re-queues, for the banner. */
+  lastOutcome: BidOutcome | null;
   tieCounts: Record<number, number>;
 }
 
@@ -165,6 +179,7 @@ function initRound(round: number, prevResults: RoundResult[] = []): GauntletStat
       userRoster: emptyRoster(),
       cpuRoster: emptyRoster(),
       draftHistory: [],
+      lastOutcome: null,
       tieCounts: {},
     },
     series: null,
@@ -266,7 +281,9 @@ function GauntletInner() {
         const queue = [...d.queue, player];
         const next = queue.shift() ?? null;
         const tieCounts = { ...d.tieCounts, [player.id]: timesSeen + 1 };
-        return { ...prev, draft: { ...d, queue, current: next, tieCounts } };
+        const outcome: BidOutcome = { player, userBid: result.userBid, cpuBid: result.cpuBid, winner: "user", paid: 0, userPassed: result.userPassed, cpuPassed: result.cpuPassed, requeued: true, tie: result.tie };
+        const draftHistory = [...d.draftHistory, outcome];
+        return { ...prev, draft: { ...d, queue, current: next, tieCounts, draftHistory, lastOutcome: outcome } };
       }
 
       const winner = result.winner;
@@ -283,7 +300,8 @@ function GauntletInner() {
       if (winner === "user") { userRoster = autoPlace(userRoster, entry); userBudget -= paid; }
       else { cpuRoster = autoPlace(cpuRoster, entry); cpuBudget -= paid; }
 
-      const draftHistory = [...d.draftHistory, { player, userBid, cpuBid, winner, paid }];
+      const outcome: BidOutcome = { player, userBid, cpuBid, winner, paid, userPassed: result.userPassed, cpuPassed: result.cpuPassed, tie: result.tie };
+      const draftHistory = [...d.draftHistory, outcome];
       const userFull = filledCount(userRoster) >= ROSTER_SIZE;
       const cpuFull = filledCount(cpuRoster) >= ROSTER_SIZE;
 
@@ -301,7 +319,7 @@ function GauntletInner() {
         return {
           ...prev,
           phase: (series.winner === "user" ? "simulated" : "eliminated") as GauntletPhase,
-          draft: { ...d, queue: q, current: null, userBudget: uBud, cpuBudget: cBud, userRoster: finalUser, cpuRoster: finalCpu, draftHistory: hist },
+          draft: { ...d, queue: q, current: null, userBudget: uBud, cpuBudget: cBud, userRoster: finalUser, cpuRoster: finalCpu, draftHistory: hist, lastOutcome: hist[hist.length - 1] ?? null },
           series, results,
         };
       }
@@ -344,7 +362,7 @@ function GauntletInner() {
   }
 
   const d = state.draft;
-  const last = d && d.draftHistory.length > 0 ? d.draftHistory[d.draftHistory.length - 1] : null;
+  const lastOutcome = d?.lastOutcome ?? null;
   const tier = tierForRound(state.round);
   const tierIdx = tierIndexForRound(state.round);
   const roundNum = roundInTier(state.round);
@@ -443,12 +461,26 @@ function GauntletInner() {
         {/* Draft phase */}
         {state.phase === "drafting" && d && d.current && (
           <div className="flex flex-col items-center gap-4">
-            {last && (
+            {lastOutcome && (
               <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-center text-xs text-neutral-400">
-                {last.player.name}: you ${last.userBid}, CPU ${last.cpuBid} →{" "}
-                <span className={last.winner === "user" ? "font-bold text-amber-400" : "font-bold text-neutral-300"}>
-                  {last.winner === "user" ? "yours" : "CPU's"} for ${last.paid}
-                </span>
+                {lastOutcome.requeued ? (
+                  lastOutcome.userPassed && lastOutcome.cpuPassed ? (
+                    <><span className="font-semibold text-white">{lastOutcome.player.name}</span>: both passed → <span className="font-bold text-amber-400">back in the queue</span></>
+                  ) : lastOutcome.tie ? (
+                    <><span className="font-semibold text-white">{lastOutcome.player.name}</span>: tied at ${lastOutcome.userBid} → <span className="font-bold text-amber-400">back in the queue</span></>
+                  ) : (
+                    <><span className="font-semibold text-white">{lastOutcome.player.name}</span> → <span className="font-bold text-amber-400">re-queued</span></>
+                  )
+                ) : (
+                  <>
+                    {lastOutcome.player.name}:{" "}
+                    {lastOutcome.userPassed ? "you passed" : `you $${lastOutcome.userBid}`},{" "}
+                    {lastOutcome.cpuPassed ? "CPU passed" : `CPU $${lastOutcome.cpuBid}`} →{" "}
+                    <span className={lastOutcome.winner === "user" ? "font-bold text-amber-400" : "font-bold text-neutral-300"}>
+                      {lastOutcome.winner === "user" ? "yours" : "CPU's"}{lastOutcome.tie ? " (coin flip)" : ""} for ${lastOutcome.paid}
+                    </span>
+                  </>
+                )}
               </p>
             )}
             <p className="text-xs text-neutral-500">
