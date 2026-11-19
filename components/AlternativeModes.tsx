@@ -29,7 +29,7 @@ const MODES_SRC: ModeInfo[] = [
   { id: "blacktop",    name: "Blacktop",    emoji: "🏀", color: "#06b6d4", href: "/blacktop",    tagline: "3v3 · $15 budget · first to 21" },
   { id: "full-gm",     name: "Full GM",     emoji: "📋", color: "#3b82f6", href: "/full-gm",     tagline: "13-man roster · $100 budget" },
   { id: "gauntlet",    name: "Gauntlet",    emoji: "🔥", color: "#ef4444", href: "/gauntlet",    tagline: "Climb 7 tiers of tougher CPUs" },
-  { id: "playoff-run", name: "Playoff",     emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "4 rounds to a title" },
+  { id: "playoff-run", name: "Playoff",     emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "8 GMs · 3 rounds to a title" },
   { id: "deficit",     name: "Deficit",     emoji: "📉", color: "#22c55e", href: "/deficit",     tagline: "Win on a smaller budget" },
   { id: "mystery",     name: "Mystery",     emoji: "❓", color: "#a855f7", href: "/mystery",     tagline: "Players hidden · buy hints" },
 ];
@@ -56,25 +56,50 @@ interface ModeLeaderRow {
   net_wins: number;
   /** Gauntlet only: longest consecutive-win streak. */
   best_streak?: number;
+  /** Playoff only: how deep each run went (each column counts every run that got at least that far). */
+  playoff?: PlayoffRecord;
 }
+
+interface PlayoffRecord {
+  titles: number;
+  finals: number;
+  semis: number;
+  runs: number;
+}
+
+/** Playoff columns, in ranking order: each one breaks ties in the one before. */
+const PLAYOFF_COLS: { key: keyof PlayoffRecord; label: string }[] = [
+  { key: "titles", label: "🏆" },
+  { key: "finals", label: "Finals" },
+  { key: "semis", label: "Semis" },
+  { key: "runs", label: "Runs" },
+];
 
 export default function AlternativeModes() {
   const { user } = useAuth();
-  const [modes] = useState(shuffleModes);
-  const [modeId, setModeId] = useState(() => modes[0].id);
+  // Shuffled after mount: shuffling during render gives the server and the
+  // browser different orders (a hydration error). Tiles stay hidden until then.
+  const [modes, setModes] = useState(MODES_SRC);
+  const [shuffled, setShuffled] = useState(false);
+  const [modeId, setModeId] = useState(MODES_SRC[0].id);
   const [rows, setRows] = useState<ModeLeaderRow[] | null>(null);
   const [loading, setLoading] = useState(true);
 
   const mode = modes.find((m) => m.id === modeId) ?? modes[0];
 
-  // Restore the last mode the player looked at.
+  // Shuffle the tiles, then restore the last mode the player looked at.
   useEffect(() => {
+    const order = shuffleModes();
+    let selected = order[0].id;
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved && modes.some((m) => m.id === saved)) setModeId(saved);
+      if (saved && order.some((m) => m.id === saved)) selected = saved;
     } catch {
       /* storage unavailable */
     }
+    setModes(order);
+    setModeId(selected);
+    setShuffled(true);
   }, []);
 
   function select(id: string) {
@@ -87,6 +112,7 @@ export default function AlternativeModes() {
   }
 
   useEffect(() => {
+    if (!shuffled) return;
     let active = true;
     setLoading(true);
     void fetchModeLeaderboard(mode.id).then((r) => {
@@ -97,14 +123,14 @@ export default function AlternativeModes() {
     return () => {
       active = false;
     };
-  }, [mode.id]);
+  }, [mode.id, shuffled]);
 
   return (
     <section className="w-full text-left">
       <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">Alternative Modes</p>
 
       {/* Mode tabs */}
-      <div className="grid grid-cols-6 gap-1" role="tablist">
+      <div className={`grid grid-cols-6 gap-1 transition-opacity ${shuffled ? "opacity-100" : "opacity-0"}`} role="tablist">
         {modes.map((m) => {
           const selected = m.id === mode.id;
           return (
@@ -160,7 +186,7 @@ export default function AlternativeModes() {
 
         <div className="mt-3 border-t border-neutral-800/50 pt-3">
           <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-            Standings · {mode.id === "gauntlet" ? "best streak" : "net wins"}
+            Standings · {mode.id === "gauntlet" ? "best streak" : mode.id === "playoff-run" ? "deepest runs" : "net wins"}
           </p>
           {loading ? (
             <div className="flex flex-col gap-1.5">
@@ -172,6 +198,17 @@ export default function AlternativeModes() {
             <p className="py-4 text-center text-xs text-neutral-600">No games yet. Be the first on the board!</p>
           ) : (
             <ol className="flex flex-col gap-1">
+              {mode.id === "playoff-run" && (
+                <li className="flex items-center gap-2.5 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
+                  <span className="w-4 shrink-0" />
+                  <span className="flex-1">GM</span>
+                  {PLAYOFF_COLS.map((c) => (
+                    <span key={c.key} className="w-9 shrink-0 text-center sm:w-11">
+                      {c.label}
+                    </span>
+                  ))}
+                </li>
+              )}
               {rows.map((row, i) => {
                 const isMe = user?.id === row.user_id;
                 return (
@@ -188,7 +225,18 @@ export default function AlternativeModes() {
                         {row.display_name}
                         {isMe && <span className="ml-1 text-[9px] font-bold uppercase text-amber-400">you</span>}
                       </span>
-                      {mode.id === "gauntlet" && row.best_streak != null ? (
+                      {row.playoff ? (
+                        PLAYOFF_COLS.map((c, ci) => (
+                          <span
+                            key={c.key}
+                            className={`w-9 shrink-0 text-center font-mono text-xs font-bold sm:w-11 ${
+                              row.playoff![c.key] === 0 ? "text-neutral-600" : ci === 0 ? "text-amber-400" : "text-neutral-300"
+                            }`}
+                          >
+                            {row.playoff![c.key]}
+                          </span>
+                        ))
+                      ) : mode.id === "gauntlet" && row.best_streak != null ? (
                         <span className="shrink-0 font-mono text-xs font-bold text-amber-400">
                           🔥 {row.best_streak}
                         </span>
@@ -223,6 +271,8 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
 
   // Gauntlet: rank by longest consecutive win streak
   if (modeId === "gauntlet") return fetchGauntletStreaks();
+  // Playoff: titles, then finals, semis and runs as tiebreakers
+  if (modeId === "playoff-run") return fetchPlayoffStandings();
 
   const { data, error } = await supabase.rpc("get_mode_leaderboard", { p_mode: modeId, p_limit: TOP_N });
   if (!error && data) {
@@ -302,6 +352,74 @@ async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
   const top = Array.from(byUser.entries())
     .map(([user_id, r]) => ({ user_id, wins: r.wins, losses: r.losses, net_wins: r.wins - r.losses, best_streak: r.bestStreak }))
     .sort((a, b) => b.best_streak - a.best_streak || b.wins - a.wins)
+    .slice(0, TOP_N);
+
+  const { data: profiles } = await supabase
+    .from("profiles")
+    .select("id, display_name, avatar_url")
+    .in("id", top.map((t) => t.user_id));
+  const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
+
+  return top.map((t) => ({
+    ...t,
+    display_name: (byId.get(t.user_id)?.display_name as string) ?? "GM",
+    avatar_url: (byId.get(t.user_id)?.avatar_url as string | null) ?? null,
+  }));
+}
+
+/**
+ * How many rounds a saved Playoff run won (0 = out in the quarterfinals,
+ * 3 = champion). Bracket saves store "roundsWon-lost" (e.g. "2-1" lost the
+ * Finals, "3-0" won it); the very first version stored a 7-game series score
+ * ("4-2"), which only tells us whether the run ended in a title.
+ */
+function playoffRoundsWon(seriesResult: string | null, won: boolean): number {
+  if (won) return 3;
+  const [a, b] = (seriesResult ?? "").split("-").map(Number);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || a + b > 3) return 0;
+  return Math.min(Math.max(a, 0), 2);
+}
+
+/** Playoff leaderboard: titles, then finals, semis and total runs as tiebreakers. */
+async function fetchPlayoffStandings(): Promise<ModeLeaderRow[]> {
+  if (!supabase) return [];
+
+  const { data: games, error } = await supabase
+    .from("games")
+    .select("user_id, user_won, series_result")
+    .eq("mode", "playoff-run")
+    .limit(10000);
+  if (error) console.error("Playoff standings:", error.message);
+  if (!games || games.length === 0) return [];
+
+  const byUser = new Map<string, PlayoffRecord & { wins: number; losses: number }>();
+  for (const g of games as { user_id: string; user_won: boolean; series_result: string | null }[]) {
+    const rec = byUser.get(g.user_id) ?? { titles: 0, finals: 0, semis: 0, runs: 0, wins: 0, losses: 0 };
+    const rounds = playoffRoundsWon(g.series_result, g.user_won);
+    rec.runs++;
+    if (rounds >= 1) rec.semis++;
+    if (rounds >= 2) rec.finals++;
+    if (rounds >= 3) rec.titles++;
+    if (g.user_won) rec.wins++;
+    else rec.losses++;
+    byUser.set(g.user_id, rec);
+  }
+
+  const top = Array.from(byUser.entries())
+    .map(([user_id, r]) => ({
+      user_id,
+      wins: r.wins,
+      losses: r.losses,
+      net_wins: r.wins - r.losses,
+      playoff: { titles: r.titles, finals: r.finals, semis: r.semis, runs: r.runs },
+    }))
+    .sort((a, b) => {
+      for (const c of PLAYOFF_COLS) {
+        const d = b.playoff[c.key] - a.playoff[c.key];
+        if (d !== 0) return d;
+      }
+      return 0;
+    })
     .slice(0, TOP_N);
 
   const { data: profiles } = await supabase
