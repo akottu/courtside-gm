@@ -116,6 +116,20 @@ export interface CpuEconomy {
  * with a different economy is translated into standard dollars and slots,
  * bid on, and the bid scaled back. Standard games pass straight through.
  */
+/** Tiers that never pay more than it takes to beat the opponent's whole budget. */
+const READS_BUDGET = new Set<CpuDifficulty>(["superstar", "hall-of-fame", "legend"]);
+
+/**
+ * The most a top-tier CPU will pay: one dollar over everything the opponent
+ * has left wins outright, so anything above that is wasted. When the
+ * opponent's roster is full they can't bid at all, so $0 wins.
+ */
+function capToOpponent(amount: number, difficulty: CpuDifficulty | undefined, opponentBudget?: number, opponentSlotsRemaining?: number): number {
+  if (!difficulty || !READS_BUDGET.has(normalizeDifficulty(difficulty)) || opponentBudget === undefined) return amount;
+  if (opponentSlotsRemaining !== undefined && opponentSlotsRemaining <= 0) return 0;
+  return Math.min(amount, Math.max(0, Math.floor(opponentBudget)) + 1);
+}
+
 export function getCpuBidForEconomy(params: CpuBidParams, economy?: CpuEconomy): CpuDecision {
   if (!economy || (economy.startingBudget === STARTING_BUDGET && economy.rosterSize === ROSTER_SIZE)) {
     return getCpuBid(params);
@@ -130,7 +144,8 @@ export function getCpuBidForEconomy(params: CpuBidParams, economy?: CpuEconomy):
     opponentSlotsRemaining: params.opponentSlotsRemaining === undefined ? undefined : toStdSlots(params.opponentSlotsRemaining),
   });
   if (decision.passed) return decision;
-  return { passed: false, amount: Math.max(0, Math.min(params.budget, Math.round(decision.amount * money))) };
+  const amount = Math.max(0, Math.min(params.budget, Math.round(decision.amount * money)));
+  return { passed: false, amount: capToOpponent(amount, params.difficulty, params.opponentBudget, params.opponentSlotsRemaining) };
 }
 
 export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaining, opponentBudget, poolAvgRating, cpuRoster, category, difficulty = "medium", slotPenalty = penaltyForSlot }: CpuBidParams): CpuDecision {
@@ -507,7 +522,7 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
   }
 
   bid = Math.max(0, Math.min(bid, budget));
-  return { passed: false, amount: Math.round(bid) };
+  return { passed: false, amount: capToOpponent(Math.round(bid), difficulty, opponentBudget, opponentSlotsRemaining) };
 }
 
 /**
@@ -655,7 +670,7 @@ export function getBigRosterCpuBid(params: CpuBidParams, ctx: BigRosterContext):
 
   // The top tiers read your budget: never pay more than it takes to beat
   // what you can still spend, and grab anything you can't afford for $1.
-  const reads = difficulty === "hall-of-fame" || difficulty === "legend";
+  const reads = READS_BUDGET.has(normalizeDifficulty(difficulty));
   if (opponentBudget !== undefined) {
     if (opponentBudget <= 0 && bid >= 0.5) bid = 1;
     else if (reads && bid > opponentBudget + 1) bid = opponentBudget + 1;
@@ -664,5 +679,5 @@ export function getBigRosterCpuBid(params: CpuBidParams, ctx: BigRosterContext):
   // Last open slot: the money has nothing else to buy.
   if (slotsRemaining === 1) bid = Math.max(bid, Math.min(budget, opponentBudget !== undefined ? opponentBudget + 1 : budget));
 
-  return { passed: false, amount: Math.max(0, Math.min(budget, Math.round(bid))) };
+  return { passed: false, amount: capToOpponent(Math.max(0, Math.min(budget, Math.round(bid))), difficulty, opponentBudget, params.opponentSlotsRemaining) };
 }
