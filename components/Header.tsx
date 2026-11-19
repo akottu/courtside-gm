@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 interface HeaderProps {
   userBudget: number;
   cpuBudget: number;
@@ -19,7 +21,7 @@ export default function Header({ userBudget, cpuBudget, userSlotsOpen, cpuSlotsO
         </div>
 
         <div className="text-center">
-          <p className="text-sm font-bold tracking-wide text-white">Courtside GM</p>
+          <Link href="/" className="text-sm font-bold tracking-wide text-white transition hover:text-amber-400">Courtside GM</Link>
           {categoryName && <p className="text-[11px] text-neutral-500">{categoryName}</p>}
         </div>
 

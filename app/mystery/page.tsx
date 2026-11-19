@@ -6,6 +6,7 @@ import Link from "next/link";
 import BidInput from "@/components/BidInput";
 import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
+import SimpleDraftHistory from "@/components/SimpleDraftHistory";
 import SiteHeader from "@/components/SiteHeader";
 import { getCpuBid } from "@/lib/cpu";
 import { getPool, poolName } from "@/lib/pools";
@@ -421,22 +422,7 @@ function MysteryInner() {
           </div>
         )}
 
-        {/* Draft log */}
-        {state.history.length > 0 && (
-          <details className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
-            <summary className="cursor-pointer text-xs font-bold uppercase tracking-widest text-neutral-500">
-              Draft log
-            </summary>
-            <ol className="mt-2 flex flex-col gap-0.5 text-[11px] text-neutral-400">
-              {state.history.map((h, i) => (
-                <li key={i}>
-                  <span className="font-mono text-neutral-600">{i + 1}.</span>{" "}
-                  <span className="font-bold text-white">{h.player.name}</span> ({h.player.rating}) → {h.winner === "user" ? "You" : "CPU"} for ${h.paid}
-                </li>
-              ))}
-            </ol>
-          </details>
-        )}
+        {state.history.length > 0 && <SimpleDraftHistory history={state.history} />}
       </main>
     </>
   );
