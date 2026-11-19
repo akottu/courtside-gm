@@ -254,7 +254,7 @@ const ALL_UNLOCK_POOL_IDS = new Set(POOL_CONDITIONS.map((c) => c.poolId));
 // ── Public API ──────────────────────────────────────────────────────
 
 /** Human-friendly display names for pools that don't appear in CATEGORIES or THEMES. */
-const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
+export const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
   "legends": { name: "All Legends", description: "Every legends pool combined — the biggest talent pool" },
   "goat-debate": { name: "GOAT Debate", description: "The consensus top 15 of all time" },
   "floor-raisers": { name: "Floor Raisers", description: "Solo carry artists who elevated teams" },

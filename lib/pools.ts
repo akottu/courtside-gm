@@ -6,6 +6,7 @@
 import { CATEGORIES } from "./categories";
 import { drawFromPool } from "./categories";
 import { THEMES } from "./dailyThemes";
+import { POOL_DISPLAY } from "./poolUnlocks";
 import { random } from "./rng";
 import type { Player, PoolEntry } from "./types";
 import { poolEntryToPlayer } from "./types";
@@ -350,8 +351,17 @@ export function poolName(id: string): string {
   const cat = CATEGORIES.find((c) => c.id === id);
   if (cat) return cat.name;
   const theme = THEMES.find((t) => t.id === id);
-  if (theme) return `${theme.emoji} ${theme.name}`;
-  return id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  if (theme) return theme.name;
+  const display = POOL_DISPLAY[id];
+  if (display) return display.name;
+  // Fallback: title-case with common abbreviations handled
+  return id.replace(/-/g, " ").replace(/\b\w+/g, (w) => {
+    const upper = w.toUpperCase();
+    if (["nba", "nfl", "usa", "mvp", "mvps", "pg", "sg", "sf", "pf", "cbs", "espn", "br", "fox", "2k", "roi", "roty", "dpoy"].includes(upper.toLowerCase())) {
+      return upper;
+    }
+    return w.charAt(0).toUpperCase() + w.slice(1);
+  });
 }
 
 /**
