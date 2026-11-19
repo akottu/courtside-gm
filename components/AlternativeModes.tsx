@@ -25,7 +25,7 @@ interface ModeInfo {
   tagline: string;
 }
 
-const MODES: ModeInfo[] = [
+const MODES_SRC: ModeInfo[] = [
   { id: "blacktop",    name: "Blacktop",    emoji: "🏀", color: "#06b6d4", href: "/blacktop",    tagline: "3v3 · $15 budget · first to 21" },
   { id: "full-gm",     name: "Full GM",     emoji: "📋", color: "#3b82f6", href: "/full-gm",     tagline: "13-man roster · $100 budget" },
   { id: "gauntlet",    name: "Gauntlet",    emoji: "🔥", color: "#ef4444", href: "/gauntlet",    tagline: "Climb 7 tiers of tougher CPUs" },
@@ -33,6 +33,16 @@ const MODES: ModeInfo[] = [
   { id: "deficit",     name: "Deficit",     emoji: "📉", color: "#22c55e", href: "/deficit",     tagline: "Win on a smaller budget" },
   { id: "mystery",     name: "Mystery",     emoji: "❓", color: "#a855f7", href: "/mystery",     tagline: "Players hidden · buy hints" },
 ];
+
+/** Shuffle on first load so the order is different each visit. */
+function shuffleModes(): ModeInfo[] {
+  const arr = [...MODES_SRC];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 const STORAGE_KEY = "csgm:alt-mode";
 const TOP_N = 5;
@@ -50,17 +60,18 @@ interface ModeLeaderRow {
 
 export default function AlternativeModes() {
   const { user } = useAuth();
-  const [modeId, setModeId] = useState(MODES[0].id);
+  const [modes] = useState(shuffleModes);
+  const [modeId, setModeId] = useState(() => modes[0].id);
   const [rows, setRows] = useState<ModeLeaderRow[] | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const mode = MODES.find((m) => m.id === modeId) ?? MODES[0];
+  const mode = modes.find((m) => m.id === modeId) ?? modes[0];
 
   // Restore the last mode the player looked at.
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved && MODES.some((m) => m.id === saved)) setModeId(saved);
+      if (saved && modes.some((m) => m.id === saved)) setModeId(saved);
     } catch {
       /* storage unavailable */
     }
@@ -94,7 +105,7 @@ export default function AlternativeModes() {
 
       {/* Mode tabs */}
       <div className="grid grid-cols-6 gap-1" role="tablist">
-        {MODES.map((m) => {
+        {modes.map((m) => {
           const selected = m.id === mode.id;
           return (
             <button
