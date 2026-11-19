@@ -12,6 +12,8 @@ interface DraftHistoryProps {
   newestFirst?: boolean;
   /** Who the other side is; "CPU" unless this is a head-to-head match. */
   opponent?: string;
+  /** Name for the player's side ("You" by default; the owner's name on someone else's saved game). */
+  self?: string;
 }
 
 function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boolean; dropped?: number }) {
@@ -29,17 +31,17 @@ function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boole
   );
 }
 
-function outcome(entry: HistoryEntry, opp: string): { short: string; long: string; cls: string } {
+function outcome(entry: HistoryEntry, opp: string, self: string): { short: string; long: string; cls: string } {
   if (entry.autoAwarded) {
-    const receiver = entry.winner === "user" ? "You" : opp;
+    const receiver = entry.winner === "user" ? self : opp;
     return { short: "Free", long: `Free → ${receiver}`, cls: entry.winner === "user" ? "text-green-400/70" : "text-neutral-500" };
   }
   if (entry.coinFlip && entry.winner) {
     const won = entry.winner === "user";
-    return { short: "🪙", long: `🪙 Flip → ${won ? "You" : opp}`, cls: `font-semibold ${won ? "text-green-400" : "text-red-400"}` };
+    return { short: "🪙", long: `🪙 Flip → ${won ? self : opp}`, cls: `font-semibold ${won ? "text-green-400" : "text-red-400"}` };
   }
   if (entry.tie) return { short: "↩", long: "↩ Re-queued", cls: "text-yellow-500" };
-  if (entry.winner === "user") return { short: "✓", long: "✓ You win", cls: "font-semibold text-green-400" };
+  if (entry.winner === "user") return { short: "✓", long: `✓ ${self === "You" ? "You win" : `${self} wins`}`, cls: "font-semibold text-green-400" };
   if (entry.winner === "cpu") return { short: "✗", long: `✗ ${opp} wins`, cls: "font-semibold text-red-400" };
   return { short: "—", long: "—", cls: "text-neutral-500" };
 }
@@ -49,7 +51,7 @@ function outcome(entry: HistoryEntry, opp: string): { short: string; long: strin
 const GRID =
   "grid grid-cols-[1.5rem_1.75rem_minmax(0,1fr)_2.75rem_2.75rem_2rem] items-center gap-1.5 sm:grid-cols-[1.75rem_2rem_minmax(0,1fr)_3.25rem_1.25rem_3.25rem_7.5rem] sm:gap-2";
 
-export default function DraftHistory({ history, opponent = "CPU", defaultOpen = false, newestFirst = false }: DraftHistoryProps) {
+export default function DraftHistory({ history, opponent = "CPU", self = "You", defaultOpen = false, newestFirst = false }: DraftHistoryProps) {
   const [open, setOpen] = useState(defaultOpen);
   const rows = newestFirst ? [...history].reverse() : history;
 
@@ -57,7 +59,7 @@ export default function DraftHistory({ history, opponent = "CPU", defaultOpen = 
     <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between px-5 py-4 text-left"
+        className="flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/50"
         aria-expanded={open}
       >
         <span className="text-sm font-bold uppercase tracking-widest text-amber-400">Draft History</span>
@@ -69,7 +71,7 @@ export default function DraftHistory({ history, opponent = "CPU", defaultOpen = 
             <span className="text-center">#</span>
             <span className="text-center">Ovr</span>
             <span>Player</span>
-            <span className="text-center">You</span>
+            <span className="truncate text-center">{self}</span>
             <span className="hidden sm:block" />
             <span className="truncate text-center">{opponent}</span>
             <span className="text-right">
@@ -79,7 +81,7 @@ export default function DraftHistory({ history, opponent = "CPU", defaultOpen = 
           </div>
           <div className="flex flex-col gap-1.5">
             {rows.map((entry, i) => {
-              const o = outcome(entry, opponent);
+              const o = outcome(entry, opponent, self);
               return (
                 <div
                   key={i}

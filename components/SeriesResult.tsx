@@ -18,13 +18,15 @@ interface SeriesResultProps {
   recapSource?: RecapSource;
   /** Who the other side is; "CPU" unless this is a head-to-head match. */
   opponent?: string;
+  /** Name for the player's side on each game row ("Your Squad" by default). */
+  userLabel?: string;
   /** True while the AI recap is loading. */
   recapLoading?: boolean;
   /** Call to request an AI-generated recap. */
   onRequestAIRecap?: () => void;
 }
 
-export default function SeriesResult({ series, narrative, resultText, gameLabel, recapSource, opponent = "CPU", recapLoading, onRequestAIRecap }: SeriesResultProps) {
+export default function SeriesResult({ series, narrative, resultText, gameLabel, recapSource, opponent = "CPU", userLabel = "Your Squad", recapLoading, onRequestAIRecap }: SeriesResultProps) {
   const userWonSeries = series.winner === "user";
 
   return (
@@ -40,7 +42,7 @@ export default function SeriesResult({ series, narrative, resultText, gameLabel,
           >
             <span className="text-sm font-medium text-neutral-400">{gameLabel ? gameLabel(g.game) : `Game ${g.game}`}</span>
             <span className="font-mono text-sm text-white">
-              Your Squad <strong className="text-base">{g.userScore}</strong> — {opponent === "CPU" ? "CPU Squad" : opponent}{" "}
+              {userLabel} <strong className="text-base">{g.userScore}</strong> — {opponent === "CPU" ? "CPU Squad" : opponent}{" "}
               <strong className="text-base">{g.cpuScore}</strong>
             </span>
             <span className={`text-lg font-bold ${g.userWin ? "text-emerald-400" : "text-red-500"}`}>

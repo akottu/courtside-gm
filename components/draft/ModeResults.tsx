@@ -54,6 +54,8 @@ interface ModeResultsProps {
   savedRecap?: { text: string; source: RecapSource | null } | null;
   /** The user's squad heading; "Your Squad" unless viewing someone else's game. */
   userLabel?: string;
+  /** The user's name in Draft History ("You" unless viewing someone else's game). */
+  selfName?: string;
   /** Replaces the two-sided Draft History (Playoff Run's 8-GM table). */
   historyView?: ReactNode;
   /**
@@ -93,6 +95,7 @@ export default function ModeResults({
   opponentDrafted = true,
   savedRecap,
   userLabel = "Your Squad",
+  selfName = "You",
   historyView,
 }: ModeResultsProps) {
   const rules = rulesOf(draft);
@@ -157,7 +160,7 @@ export default function ModeResults({
                 key={i}
                 player={entry.player}
                 showRating
-                yourBid={mine || opponentDrafted ? entry.userBid : undefined}
+                yourBid={mine || opponentDrafted ? entry.paid : undefined}
                 opponentBid={mine || opponentDrafted ? entry.cpuBid : undefined}
                 autoAssigned={entry.auto}
                 youPassed={entry.userPassed}
@@ -195,6 +198,7 @@ export default function ModeResults({
           resultText={resultText}
           gameLabel={gameLabel}
           opponent={opponent}
+          userLabel={userLabel}
           narrative={savedRecap ? savedRecap.text : recapSeries ? recap.text : undefined}
           recapSource={savedRecap ? (savedRecap.source ?? undefined) : recap.source}
           recapLoading={recap.loading}
@@ -204,7 +208,7 @@ export default function ModeResults({
 
       {children}
 
-      {historyView ?? <DraftHistory history={draft.history} opponent={historyOpponent ?? opponent} />}
+      {historyView ?? <DraftHistory history={draft.history} opponent={historyOpponent ?? opponent} self={selfName} />}
 
       {save}
 

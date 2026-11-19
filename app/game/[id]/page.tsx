@@ -140,6 +140,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
         cpuStrength={rebuilt.cpuStrength}
         opponent={opponent}
         userLabel={mine ? "Your Squad" : `${ownerName}'s Squad`}
+        selfName={mine ? "You" : ownerName}
         savedRecap={game.recap_text ? { text: game.recap_text, source: game.recap_source } : null}
         status={
           <div className="text-center">

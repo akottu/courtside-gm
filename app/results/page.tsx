@@ -182,7 +182,7 @@ export default function ResultsPage() {
                     key={i}
                     player={entry.player}
                     showRating
-                    yourBid={entry.userBid}
+                    yourBid={entry.paid}
                     opponentBid={entry.cpuBid}
                     autoAssigned={entry.auto}
                     youPassed={entry.userPassed}
@@ -213,7 +213,7 @@ export default function ResultsPage() {
                     key={i}
                     player={entry.player}
                     showRating
-                    yourBid={entry.userBid}
+                    yourBid={entry.paid}
                     opponentBid={entry.cpuBid}
                     autoAssigned={entry.auto}
                     youPassed={entry.userPassed}

@@ -26,7 +26,10 @@ const lastName = (name: string) => name.split(" ").pop();
 export default function DraftHighlights({ roster, budget = 25 }: DraftHighlightsProps) {
   if (roster.length === 0) return null;
 
-  const mvp = roster.reduce((best, e) => (e.player.rating > best.player.rating ? e : best));
+  // Highest rating; on a tie the cheaper player is the better story.
+  const mvp = roster.reduce((best, e) =>
+    e.player.rating > best.player.rating || (e.player.rating === best.player.rating && e.paid < best.paid) ? e : best
+  );
   // The steal is someone other than the MVP, so the tiles name different players.
   const stealPool = roster.length > 1 ? roster.filter((e) => e !== mvp) : roster;
   const steal = stealPool.reduce((best, e) => (value(e, budget) > value(best, budget) ? e : best));

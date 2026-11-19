@@ -582,7 +582,7 @@ function FinishedMatch({
                       key={i}
                       player={entry.player}
                       showRating
-                      yourBid={entry.userBid}
+                      yourBid={entry.paid}
                       slotIndex={i}
                       chemistryBonus={0}
                       size="row"
