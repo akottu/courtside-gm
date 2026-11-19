@@ -56,24 +56,44 @@ interface ModeLeaderRow {
   net_wins: number;
   /** Gauntlet only: longest consecutive-win streak. */
   best_streak?: number;
-  /** Playoff only: how deep each run went (each column counts every run that got at least that far). */
-  playoff?: PlayoffRecord;
+  /** Modes with a column table (Playoff, Deficit): one cell per STAT_COLUMNS entry. */
+  stats?: StatCell[];
 }
 
-interface PlayoffRecord {
-  titles: number;
-  finals: number;
-  semis: number;
-  runs: number;
+interface StatCell {
+  text: string;
+  /** Dimmed when the GM has nothing here yet. */
+  empty: boolean;
 }
 
-/** Playoff columns, in ranking order: each one breaks ties in the one before. */
-const PLAYOFF_COLS: { key: keyof PlayoffRecord; label: string }[] = [
-  { key: "titles", label: "🏆" },
-  { key: "finals", label: "Finals" },
-  { key: "semis", label: "Semis" },
-  { key: "runs", label: "Runs" },
-];
+/**
+ * Column-table standings, left to right in ranking order: each column breaks
+ * ties in the one before (Deficit's last one ranks fewer games first).
+ */
+const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
+  "playoff-run": [
+    { label: "🏆", title: "Championships" },
+    { label: "Finals", title: "Finals appearances" },
+    { label: "Semis", title: "Semifinal appearances" },
+    { label: "Runs", title: "Runs played" },
+  ],
+  mystery: [
+    { label: "Wins", title: "Series won" },
+    { label: "Played", title: "Games played" },
+  ],
+  deficit: [
+    { label: "Wins", title: "Series won" },
+    { label: "Best", title: "Biggest budget gap won from" },
+    { label: "Played", title: "Games played" },
+  ],
+};
+
+const STANDINGS_LABEL: Record<string, string> = {
+  gauntlet: "best streak",
+  "playoff-run": "deepest runs",
+  deficit: "total wins",
+  mystery: "total wins",
+};
 
 export default function AlternativeModes() {
   const { user } = useAuth();
@@ -186,7 +206,7 @@ export default function AlternativeModes() {
 
         <div className="mt-3 border-t border-neutral-800/50 pt-3">
           <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-            Standings · {mode.id === "gauntlet" ? "best streak" : mode.id === "playoff-run" ? "deepest runs" : "net wins"}
+            Standings · {STANDINGS_LABEL[mode.id] ?? "net wins"}
           </p>
           {loading ? (
             <div className="flex flex-col gap-1.5">
@@ -198,12 +218,12 @@ export default function AlternativeModes() {
             <p className="py-4 text-center text-xs text-neutral-600">No games yet. Be the first on the board!</p>
           ) : (
             <ol className="flex flex-col gap-1">
-              {mode.id === "playoff-run" && (
+              {STAT_COLUMNS[mode.id] && (
                 <li className="flex items-center gap-2.5 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
                   <span className="w-4 shrink-0" />
                   <span className="flex-1">GM</span>
-                  {PLAYOFF_COLS.map((c) => (
-                    <span key={c.key} className="w-9 shrink-0 text-center sm:w-11">
+                  {STAT_COLUMNS[mode.id].map((c) => (
+                    <span key={c.label} title={c.title} className="w-10 shrink-0 text-center sm:w-12">
                       {c.label}
                     </span>
                   ))}
@@ -225,15 +245,15 @@ export default function AlternativeModes() {
                         {row.display_name}
                         {isMe && <span className="ml-1 text-[9px] font-bold uppercase text-amber-400">you</span>}
                       </span>
-                      {row.playoff ? (
-                        PLAYOFF_COLS.map((c, ci) => (
+                      {row.stats ? (
+                        row.stats.map((cell, ci) => (
                           <span
-                            key={c.key}
-                            className={`w-9 shrink-0 text-center font-mono text-xs font-bold sm:w-11 ${
-                              row.playoff![c.key] === 0 ? "text-neutral-600" : ci === 0 ? "text-amber-400" : "text-neutral-300"
+                            key={ci}
+                            className={`w-10 shrink-0 text-center font-mono text-xs font-bold sm:w-12 ${
+                              cell.empty ? "text-neutral-600" : ci === 0 ? "text-amber-400" : "text-neutral-300"
                             }`}
                           >
-                            {row.playoff![c.key]}
+                            {cell.text}
                           </span>
                         ))
                       ) : mode.id === "gauntlet" && row.best_streak != null ? (
@@ -273,6 +293,10 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   if (modeId === "gauntlet") return fetchGauntletStreaks();
   // Playoff: titles, then finals, semis and runs as tiebreakers
   if (modeId === "playoff-run") return fetchPlayoffStandings();
+  // Deficit: wins, then the biggest budget gap won from, then fewer games
+  if (modeId === "deficit") return fetchDeficitStandings();
+  // Mystery: wins, then fewer games
+  if (modeId === "mystery") return fetchWinsStandings(modeId);
 
   const { data, error } = await supabase.rpc("get_mode_leaderboard", { p_mode: modeId, p_limit: TOP_N });
   if (!error && data) {
@@ -392,7 +416,7 @@ async function fetchPlayoffStandings(): Promise<ModeLeaderRow[]> {
   if (error) console.error("Playoff standings:", error.message);
   if (!games || games.length === 0) return [];
 
-  const byUser = new Map<string, PlayoffRecord & { wins: number; losses: number }>();
+  const byUser = new Map<string, { titles: number; finals: number; semis: number; runs: number; wins: number; losses: number }>();
   for (const g of games as { user_id: string; user_won: boolean; series_result: string | null }[]) {
     const rec = byUser.get(g.user_id) ?? { titles: 0, finals: 0, semis: 0, runs: 0, wins: 0, losses: 0 };
     const rounds = playoffRoundsWon(g.series_result, g.user_won);
@@ -411,16 +435,11 @@ async function fetchPlayoffStandings(): Promise<ModeLeaderRow[]> {
       wins: r.wins,
       losses: r.losses,
       net_wins: r.wins - r.losses,
-      playoff: { titles: r.titles, finals: r.finals, semis: r.semis, runs: r.runs },
+      rank: [r.titles, r.finals, r.semis, r.runs],
     }))
-    .sort((a, b) => {
-      for (const c of PLAYOFF_COLS) {
-        const d = b.playoff[c.key] - a.playoff[c.key];
-        if (d !== 0) return d;
-      }
-      return 0;
-    })
-    .slice(0, TOP_N);
+    .sort((a, b) => compareRank(a.rank, b.rank))
+    .slice(0, TOP_N)
+    .map(({ rank, ...t }) => ({ ...t, stats: rank.map((n) => ({ text: String(n), empty: n === 0 })) }));
 
   const { data: profiles } = await supabase
     .from("profiles")
@@ -433,4 +452,106 @@ async function fetchPlayoffStandings(): Promise<ModeLeaderRow[]> {
     display_name: (byId.get(t.user_id)?.display_name as string) ?? "GM",
     avatar_url: (byId.get(t.user_id)?.avatar_url as string | null) ?? null,
   }));
+}
+
+/** Higher wins in each column, left to right. */
+function compareRank(a: number[], b: number[]): number {
+  for (let i = 0; i < a.length; i++) if (b[i] !== a[i]) return b[i] - a[i];
+  return 0;
+}
+
+const CPU_BUDGET = 25;
+
+/**
+ * Deficit leaderboard: total wins, so playing a hard game never costs you a
+ * spot. Ties go to the biggest budget gap won from ($25 minus your budget),
+ * then to fewer games played. Games saved before start_budget existed count
+ * toward wins and games but have no gap.
+ */
+async function fetchDeficitStandings(): Promise<ModeLeaderRow[]> {
+  if (!supabase) return [];
+
+  type Row = { user_id: string; user_won: boolean; start_budget?: number | null };
+  const first = await supabase.from("games").select("user_id, user_won, start_budget").eq("mode", "deficit").limit(10000);
+  let games = first.data as Row[] | null;
+  let error = first.error;
+  if (error) {
+    // start_budget column not added yet (supabase/start-budget.sql)
+    const retry = await supabase.from("games").select("user_id, user_won").eq("mode", "deficit").limit(10000);
+    games = retry.data as Row[] | null;
+    error = retry.error;
+  }
+  if (error) console.error("Deficit standings:", error.message);
+  if (!games || games.length === 0) return [];
+
+  const byUser = new Map<string, { wins: number; losses: number; best: number }>();
+  for (const g of games as Row[]) {
+    const rec = byUser.get(g.user_id) ?? { wins: 0, losses: 0, best: 0 };
+    if (g.user_won) {
+      rec.wins++;
+      if (g.start_budget != null) rec.best = Math.max(rec.best, CPU_BUDGET - g.start_budget);
+    } else rec.losses++;
+    byUser.set(g.user_id, rec);
+  }
+
+  const top = Array.from(byUser.entries())
+    .map(([user_id, r]) => ({ user_id, wins: r.wins, losses: r.losses, net_wins: r.wins - r.losses, best: r.best, played: r.wins + r.losses }))
+    // Fewer games ranks higher at the very end, so negate it.
+    .sort((a, b) => compareRank([a.wins, a.best, -a.played], [b.wins, b.best, -b.played]))
+    .slice(0, TOP_N)
+    .map(({ best, played, ...t }) => ({
+      ...t,
+      stats: [
+        { text: String(t.wins), empty: t.wins === 0 },
+        { text: best > 0 ? `$${best}` : "–", empty: best === 0 },
+        { text: String(played), empty: false },
+      ],
+    }));
+
+  return withProfiles(top);
+}
+
+/** Attach display names and avatars. */
+async function withProfiles<T extends { user_id: string }>(rows: T[]): Promise<(T & { display_name: string; avatar_url: string | null })[]> {
+  if (!supabase || rows.length === 0) return [];
+  const { data: profiles } = await supabase
+    .from("profiles")
+    .select("id, display_name, avatar_url")
+    .in("id", rows.map((t) => t.user_id));
+  const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
+  return rows.map((t) => ({
+    ...t,
+    display_name: (byId.get(t.user_id)?.display_name as string) ?? "GM",
+    avatar_url: (byId.get(t.user_id)?.avatar_url as string | null) ?? null,
+  }));
+}
+
+/** Wins-only leaderboard (Mystery): total wins, ties to fewer games played. */
+async function fetchWinsStandings(modeId: string): Promise<ModeLeaderRow[]> {
+  if (!supabase) return [];
+  const { data: games, error } = await supabase.from("games").select("user_id, user_won").eq("mode", modeId).limit(10000);
+  if (error) console.error(`${modeId} standings:`, error.message);
+  if (!games || games.length === 0) return [];
+
+  const byUser = new Map<string, { wins: number; losses: number }>();
+  for (const g of games as { user_id: string; user_won: boolean }[]) {
+    const rec = byUser.get(g.user_id) ?? { wins: 0, losses: 0 };
+    if (g.user_won) rec.wins++;
+    else rec.losses++;
+    byUser.set(g.user_id, rec);
+  }
+
+  const top = Array.from(byUser.entries())
+    .map(([user_id, r]) => ({ user_id, ...r, net_wins: r.wins - r.losses }))
+    .sort((a, b) => compareRank([a.wins, -(a.wins + a.losses)], [b.wins, -(b.wins + b.losses)]))
+    .slice(0, TOP_N)
+    .map((t) => ({
+      ...t,
+      stats: [
+        { text: String(t.wins), empty: t.wins === 0 },
+        { text: String(t.wins + t.losses), empty: false },
+      ],
+    }));
+
+  return withProfiles(top);
 }

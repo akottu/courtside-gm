@@ -103,6 +103,7 @@ function DeficitInner() {
             cpuAvgRating: cpuStrength,
             seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
             userWon: won,
+            startBudget: startingBudget.current,
             draftHistory: historyOf(draft.history),
             seriesLog: seriesLogOf(series),
           }}

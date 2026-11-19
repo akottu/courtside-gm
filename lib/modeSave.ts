@@ -75,6 +75,8 @@ export interface ModeSaveParams {
   userWon: boolean;
   draftHistory?: unknown[];
   seriesLog?: unknown[];
+  /** The user's starting budget, when the mode changes it (Deficit). */
+  startBudget?: number;
 }
 
 export type ModeSaveResult = { ok: true; id: string } | { ok: false; error: string };
@@ -83,25 +85,29 @@ export async function saveModeGame(
   client: SupabaseClient,
   params: ModeSaveParams
 ): Promise<ModeSaveResult> {
-  const { data, error } = await client
-    .from("games")
-    .insert({
-      user_id: params.userId,
-      mode: params.mode,
-      category: params.category,
-      user_roster: params.userRoster,
-      cpu_roster: params.cpuRoster,
-      user_avg_rating: Number(params.userAvgRating.toFixed(2)),
-      cpu_avg_rating: Number(params.cpuAvgRating.toFixed(2)),
-      series_result: params.seriesResult,
-      user_won: params.userWon,
-      draft_history: params.draftHistory ?? [],
-      series_log: params.seriesLog ?? [],
-      recap_text: null,
-      recap_source: null,
-    })
-    .select("id")
-    .single();
+  const row: Record<string, unknown> = {
+    user_id: params.userId,
+    mode: params.mode,
+    category: params.category,
+    user_roster: params.userRoster,
+    cpu_roster: params.cpuRoster,
+    user_avg_rating: Number(params.userAvgRating.toFixed(2)),
+    cpu_avg_rating: Number(params.cpuAvgRating.toFixed(2)),
+    series_result: params.seriesResult,
+    user_won: params.userWon,
+    draft_history: params.draftHistory ?? [],
+    series_log: params.seriesLog ?? [],
+    recap_text: null,
+    recap_source: null,
+  };
+  if (params.startBudget !== undefined) row.start_budget = params.startBudget;
+
+  let { data, error } = await client.from("games").insert(row).select("id").single();
+  // Before supabase/start-budget.sql has run the column doesn't exist; save without it.
+  if (error && "start_budget" in row && /start_budget/.test(error.message)) {
+    delete row.start_budget;
+    ({ data, error } = await client.from("games").insert(row).select("id").single());
+  }
 
   if (error || !data) return { ok: false, error: error?.message ?? "No data returned" };
   return { ok: true, id: data.id };
