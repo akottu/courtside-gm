@@ -296,7 +296,7 @@ function DeficitInner() {
 
             <ModeSaveIndicator
               params={{
-                mode: "gauntlet", // reuse gauntlet mode for now
+                mode: "deficit",
                 category: state.poolId,
                 userRoster: serializeModeRoster(state.userRoster, ["PG", "SG", "SF", "PF", "C"]),
                 cpuRoster: serializeModeRoster(state.cpuRoster, ["PG", "SG", "SF", "PF", "C"]),

@@ -10,7 +10,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { RosterEntry } from "@/lib/types";
 
-export type GameMode = "blacktop" | "full-gm" | "gauntlet" | "playoff-run" | "career" | "mystery";
+export type GameMode = "blacktop" | "full-gm" | "gauntlet" | "playoff-run" | "career" | "mystery" | "deficit";
 
 /** Minimal roster slot that any mode can produce. */
 export interface ModeRosterSlot {
