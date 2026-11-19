@@ -147,9 +147,6 @@ export default function ResultsPage() {
 
   // Draft highlights
   const userPlayers = draft.userRoster.filter(Boolean).map((e) => e!);
-  const userWonBids = draft.history
-    .filter((h) => h.winner === "user" && !h.userPassed && (h.userBid ?? 0) > 0)
-    .map((h) => ({ player: h.player, bid: h.userBid ?? 0 }));
 
   // Random new pool for "Try a new pool" button
   function handleNewPool() {
@@ -316,7 +313,7 @@ export default function ResultsPage() {
       )}
 
       {/* Draft Highlights */}
-      <DraftHighlights roster={userPlayers} wonBids={userWonBids} />
+      <DraftHighlights roster={userPlayers} />
 
       {/* Action buttons */}
       <div className="mx-auto flex w-full max-w-sm flex-col gap-2">

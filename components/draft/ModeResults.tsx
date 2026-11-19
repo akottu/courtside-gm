@@ -104,9 +104,7 @@ export default function ModeResults({
   });
 
   const userPlayers = draft.userRoster.filter(Boolean) as RosterEntry[];
-  const wonBids = draft.history
-    .filter((h) => h.winner === "user" && !h.userPassed && !h.autoAwarded && h.userBid > 0)
-    .map((h) => ({ player: h.player, bid: h.userBid }));
+
 
   const squad = (side: Side) => {
     const mine = side === "user";
@@ -187,7 +185,7 @@ export default function ModeResults({
 
       {save}
 
-      <DraftHighlights roster={userPlayers} wonBids={wonBids} />
+      <DraftHighlights roster={userPlayers} budget={draft.economyBudget ?? 25} />
 
       <div className="mx-auto flex w-full max-w-sm flex-col gap-2">{actions}</div>
     </main>

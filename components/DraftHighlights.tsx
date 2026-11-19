@@ -1,58 +1,63 @@
-import type { Player, RosterEntry } from "@/lib/types";
-
-interface WonBid {
-  player: Player;
-  bid: number;
-}
+import type { RosterEntry } from "@/lib/types";
 
 interface DraftHighlightsProps {
   /** The user's drafted players. */
   roster: RosterEntry[];
-  /** Players the user won with a real bid (> $0, not passed or auto-awarded). */
-  wonBids: WonBid[];
+  /** What each side started with ($25 standard, $100 Full GM…), to judge value. */
+  budget?: number;
 }
 
 /**
- * MVP / Steal / Big Spend tiles shown on every results screen. A player only
- * appears once: Steal skips the MVP, Big Spend skips both.
+ * Value of a pick: rating, minus what it cost as a share of the whole budget.
+ * Spending your entire budget on one player costs 40 points of value, so a
+ * $1 97 beats a $1 94, and a $3 95 beats a free 80.
  */
-export default function DraftHighlights({ roster, wonBids }: DraftHighlightsProps) {
-  const mvp = roster.length > 0 ? roster.reduce((best, e) => (e.player.rating > best.player.rating ? e : best)) : null;
-  const cheapest = wonBids.slice().sort((a, b) => a.bid - b.bid)[0] ?? null;
-  const priciest = wonBids.slice().sort((a, b) => b.bid - a.bid)[0] ?? null;
-  const steal = cheapest && mvp && cheapest.player.id === mvp.player.id ? null : cheapest;
-  const bigSpend =
-    priciest && ((steal && priciest.player.id === steal.player.id) || (mvp && priciest.player.id === mvp.player.id))
-      ? null
-      : priciest;
+function value(entry: RosterEntry, budget: number): number {
+  return entry.player.rating - (40 * entry.paid) / budget;
+}
 
-  if (!mvp && !steal && !bigSpend) return null;
+const lastName = (name: string) => name.split(" ").pop();
+
+/**
+ * Biggest Steal / MVP / Biggest Spend tiles on every results screen, always
+ * all three. The steal is never the MVP; the biggest spend can be (a pricey
+ * MVP is worth calling out).
+ */
+export default function DraftHighlights({ roster, budget = 25 }: DraftHighlightsProps) {
+  if (roster.length === 0) return null;
+
+  const mvp = roster.reduce((best, e) => (e.player.rating > best.player.rating ? e : best));
+  // The steal is someone other than the MVP, so the tiles name different players.
+  const stealPool = roster.length > 1 ? roster.filter((e) => e !== mvp) : roster;
+  const steal = stealPool.reduce((best, e) => (value(e, budget) > value(best, budget) ? e : best));
+  // Most money paid; among equal spends the weakest player is the bigger overpay.
+  const bigSpend = roster.reduce((top, e) =>
+    e.paid > top.paid || (e.paid === top.paid && e.player.rating < top.player.rating) ? e : top
+  );
+  const spentNothing = bigSpend.paid === 0;
+
+  const tile = (label: string, name: string, nameClass: string, detail: string) => (
+    <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-2 py-2.5 text-center">
+      <p className="text-[10px] font-semibold uppercase text-neutral-500">{label}</p>
+      <p className={`mt-1 truncate text-sm font-bold ${nameClass}`}>{name}</p>
+      <p className="text-[11px] text-neutral-500">{detail}</p>
+    </div>
+  );
 
   return (
     <div className="mx-auto w-full max-w-md">
       <h3 className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">Draft Highlights</h3>
       <div className="grid grid-cols-3 gap-2">
-        {mvp && (
-          <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-3 py-2.5 text-center">
-            <p className="text-[10px] font-semibold uppercase text-neutral-500">MVP</p>
-            <p className="mt-1 text-sm font-bold text-amber-400">{mvp.player.name.split(" ").pop()}</p>
-            <p className="text-[11px] text-neutral-500">{mvp.player.rating} OVR</p>
-          </div>
+        {tile(
+          "Biggest Steal",
+          lastName(steal.player.name) ?? "",
+          "text-emerald-400",
+          `${steal.player.rating} OVR · ${steal.auto ? "free" : `$${steal.paid}`}`
         )}
-        {steal && (
-          <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-3 py-2.5 text-center">
-            <p className="text-[10px] font-semibold uppercase text-neutral-500">Steal</p>
-            <p className="mt-1 text-sm font-bold text-emerald-400">{steal.player.name.split(" ").pop()}</p>
-            <p className="text-[11px] text-neutral-500">${steal.bid}</p>
-          </div>
-        )}
-        {bigSpend && (
-          <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-3 py-2.5 text-center">
-            <p className="text-[10px] font-semibold uppercase text-neutral-500">Big Spend</p>
-            <p className="mt-1 text-sm font-bold text-red-400">{bigSpend.player.name.split(" ").pop()}</p>
-            <p className="text-[11px] text-neutral-500">${bigSpend.bid}</p>
-          </div>
-        )}
+        {tile("MVP", lastName(mvp.player.name) ?? "", "text-amber-400", `${mvp.player.rating} OVR · $${mvp.paid}`)}
+        {spentNothing
+          ? tile("Biggest Spend", "None", "text-neutral-500", "all free")
+          : tile("Biggest Spend", lastName(bigSpend.player.name) ?? "", "text-red-400", `${bigSpend.player.rating} OVR · $${bigSpend.paid}`)}
       </div>
     </div>
   );

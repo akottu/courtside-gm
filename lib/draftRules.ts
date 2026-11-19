@@ -26,6 +26,8 @@ export interface DraftRules {
   slotLabels: readonly string[];
   /** Extra detail shown beside a slot's label on the draft board (Full GM's weight). */
   slotNotes?: readonly string[];
+  /** How much each slot counts toward team strength, when slots differ (Full GM). */
+  slotWeights?: readonly number[];
   /** Rating points lost by a player with these positions in this slot. */
   penalty: (positions: string[], slotIndex: number) => number;
   /**
@@ -89,6 +91,7 @@ const FULL_GM: DraftRules = {
   rosterSize: GM_ROSTER_SIZE,
   slotLabels: GM_POSITIONS,
   slotNotes: GM_SLOT_WEIGHTS.map((w) => `×${w}`),
+  slotWeights: GM_SLOT_WEIGHTS,
   penalty: gmPenalty,
   slotTieBreak: "first",
   reoptimize(roster) {

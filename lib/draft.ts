@@ -1,5 +1,5 @@
 import { drawFromPool } from "./categories";
-import { getCpuBidForEconomy, type CpuDifficulty } from "./cpu";
+import { getBigRosterCpuBid, getCpuBidForEconomy, type CpuDifficulty } from "./cpu";
 import { getDraftRules, type DraftRules, type DraftRulesId } from "./draftRules";
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
 import { random } from "./rng";
@@ -263,21 +263,21 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
     ? state.pool.reduce((sum, p) => sum + p.rating, 0) / state.pool.length
     : undefined;
   const rules = rulesOf(state);
-  const cpuDecision = getCpuBidForEconomy(
-    {
-      player: state.currentPlayer,
-      budget: state.cpuBudget,
-      slotsRemaining: openSlots(state.cpuRoster),
-      opponentSlotsRemaining: openSlots(state.userRoster),
-      opponentBudget: state.userBudget,
-      poolAvgRating,
-      cpuRoster: state.cpuRoster,
-      category: state.category,
-      difficulty: state.difficulty,
-      slotPenalty: rules.penalty,
-    },
-    { startingBudget: state.economyBudget ?? STARTING_BUDGET, rosterSize: rules.rosterSize }
-  );
+  const bidParams = {
+    player: state.currentPlayer,
+    budget: state.cpuBudget,
+    slotsRemaining: openSlots(state.cpuRoster),
+    opponentSlotsRemaining: openSlots(state.userRoster),
+    opponentBudget: state.userBudget,
+    poolAvgRating,
+    cpuRoster: state.cpuRoster,
+    category: state.category,
+    difficulty: state.difficulty,
+    slotPenalty: rules.penalty,
+  };
+  const cpuDecision = rules.slotWeights
+    ? getBigRosterCpuBid(bidParams, { slotWeights: rules.slotWeights, remaining: [state.currentPlayer, ...state.queue] })
+    : getCpuBidForEconomy(bidParams, { startingBudget: state.economyBudget ?? STARTING_BUDGET, rosterSize: rules.rosterSize });
   const cpuAction: BidAction = cpuDecision.passed ? { passed: true } : { passed: false, amount: cpuDecision.amount };
   return resolveRound(state, action, cpuAction);
 }

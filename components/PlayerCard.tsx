@@ -104,20 +104,20 @@ export default function PlayerCard({
 
         {/* Bid (if present) + Rating + penalty + chemistry */}
         {showRating && (
-          <div className="flex shrink-0 items-center">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2.5">
             {yourBid !== undefined && (
-              <span className="w-6 text-right font-mono text-[10px] font-bold text-amber-400">${yourBid}</span>
+              <span className="w-7 text-right font-mono text-[10px] font-bold text-amber-400 sm:w-8 sm:text-[11px]">${yourBid}</span>
             )}
             <span
-              className="w-7 text-right text-[13px] font-extrabold"
+              className="w-7 text-right text-[13px] font-extrabold sm:w-8 sm:text-sm"
               style={{ color: tier.color }}
             >
               {player.rating}
             </span>
-            <span className={`w-5 text-right text-[10px] font-bold ${penalty > 0 ? "text-red-400" : "text-red-400/20"}`}>
+            <span className={`w-6 text-right text-[10px] font-bold sm:w-7 sm:text-[11px] ${penalty > 0 ? "text-red-400" : "text-red-400/20"}`}>
               {penalty > 0 ? `-${penalty}` : "-0"}
             </span>
-            <span className={`w-5 text-right text-[10px] font-bold ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/20"}`}>
+            <span className={`w-7 text-right text-[10px] font-bold sm:w-8 sm:text-[11px] ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/20"}`}>
               +{chemistryBonus ?? 0}
             </span>
           </div>
