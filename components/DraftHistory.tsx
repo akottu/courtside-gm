@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { HistoryEntry } from "@/lib/draft";
+import { getTier } from "@/lib/tiers";
 
 interface DraftHistoryProps {
   history: HistoryEntry[];
@@ -76,9 +77,12 @@ export default function DraftHistory({ history, opponent = "CPU" }: DraftHistory
                   {entry.round}
                 </span>
 
-                {/* Player name */}
+                {/* Player name + rating */}
                 <span className="min-w-0 flex-1 truncate text-sm font-medium text-neutral-100">
                   {entry.player.name}
+                  <span className="ml-1.5 text-xs font-bold" style={{ color: getTier(entry.player.rating).color }}>
+                    {entry.player.rating}
+                  </span>
                 </span>
 
                 {/* Bids — only show for non-auto-awarded */}

@@ -24,6 +24,7 @@ import {
 import { serializeModeRoster } from "@/lib/modeSave";
 import { getCpuBid } from "@/lib/cpu";
 import { getPool, poolName } from "@/lib/pools";
+import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed, random } from "@/lib/rng";
 import { getTier } from "@/lib/tiers";
 import type { Player, RosterEntry, Side } from "@/lib/types";
@@ -97,7 +98,7 @@ function reoptimize(roster: (RosterEntry | null)[]): (RosterEntry | null)[] {
 function BlacktopInner() {
   const router = useRouter();
   const params = useSearchParams();
-  const categoryParam = params.get("category") ?? "modern-day";
+  const [categoryParam] = useState(() => params.get("category") ?? pickRandomPool());
   const cat = poolName(categoryParam);
   useAuth(); // ensure auth context is loaded
 

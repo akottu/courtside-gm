@@ -157,7 +157,7 @@ function FullGmInner() {
         poolAvgRating: prev.pool.reduce((s, p) => s + p.rating, 0) / prev.pool.length,
         cpuRoster: prev.cpuRoster,
         category: catRef.current,
-        difficulty: "medium",
+        difficulty: "all-star",
       });
       const cpuBid = cpuDecision.passed ? 0 : cpuDecision.amount;
       const userBid = amount;

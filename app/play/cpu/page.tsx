@@ -13,6 +13,7 @@ import { poolDisplayInfo, isPoolTierUnlocked, getPoolCost, getPoolCondition } fr
 import { usePoolUnlockSync } from "@/lib/usePoolUnlockSync";
 import { dailyTheme } from "@/lib/dailyThemes";
 import type { CpuDifficulty } from "@/lib/cpu";
+import { pickRandomPool } from "@/lib/randomPool";
 
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";
 
@@ -366,14 +367,17 @@ export default function CpuPage() {
         {/* Quick picks — always visible */}
         {!isSearching && (
           <div className="grid w-full grid-cols-2 gap-2">
-            {/* Modern Day — full width */}
-            <Link
-              href={`/draft?category=modern-day${diffParam}`}
+            {/* Random Pool — full width */}
+            <button
+              onClick={() => {
+                const pool = pickRandomPool();
+                window.location.href = `/draft?category=${pool}${diffParam}`;
+              }}
               className="group col-span-2 flex flex-col items-center rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-4 text-center transition hover:border-amber-500 hover:bg-amber-500/10"
             >
-              <span className="text-lg font-bold text-amber-400 group-hover:text-amber-300">Modern Day</span>
-              <span className="text-[11px] text-neutral-500">Today&rsquo;s players, rated at their current ability</span>
-            </Link>
+              <span className="text-lg font-bold text-amber-400 group-hover:text-amber-300">🎲 Random Pool</span>
+              <span className="text-[11px] text-neutral-500">Random pool from your unlocked collection</span>
+            </button>
 
             {/* Daily Draft */}
             {daily && (

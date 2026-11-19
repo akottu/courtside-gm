@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { useMyMatches } from "@/lib/matchClient";
 import { useMyGroups } from "@/lib/groupClient";
 import { isMyMove } from "@/lib/pvp";
+import { pickRandomPool } from "@/lib/randomPool";
 
 /**
  * Main play buttons: Quick Play (immediate CPU game), Custom Game (full setup),
@@ -39,19 +40,16 @@ export default function PlayButtons() {
   }
 
   function handleQuickPlay() {
-    // Pick a random popular pool and go straight to drafting
-    const pools = ["modern-day", "hall-of-fame", "fan-favorites", "all-stars", "champions", "goat-debate"];
-    const pool = pools[Math.floor(Math.random() * pools.length)];
-    router.push(`/draft?category=${pool}`);
+    router.push(`/draft?category=${pickRandomPool()}`);
   }
 
   const ACTIVE_MODES = [
-    { title: "Blacktop", emoji: "🏀", href: "/blacktop?category=modern-day" },
+    { title: "Blacktop", emoji: "🏀", href: "/blacktop" },
     { title: "Full GM", emoji: "📋", href: "/full-gm?category=modern-day" },
     { title: "Gauntlet", emoji: "🔥", href: "/gauntlet" },
     { title: "Playoff", emoji: "🏆", href: "/playoff-run" },
-    { title: "Career", emoji: "📈", href: "/career?category=modern-day" },
-    { title: "Mystery", emoji: "❓", href: "/mystery?category=modern-day" },
+    { title: "Career", emoji: "📈", href: "/career" },
+    { title: "Mystery", emoji: "❓", href: "/mystery" },
   ];
 
   return (

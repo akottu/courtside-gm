@@ -9,6 +9,7 @@ import PlayerSilhouette from "@/components/PlayerSilhouette";
 import SiteHeader from "@/components/SiteHeader";
 import { getCpuBid } from "@/lib/cpu";
 import { getPool, poolName } from "@/lib/pools";
+import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed, random } from "@/lib/rng";
 import { serializeModeRoster } from "@/lib/modeSave";
 import { simulateSeries, teamStrength, type SeriesResult } from "@/lib/simulation";
@@ -101,7 +102,7 @@ function reoptimize(roster: Roster): Roster {
 function MysteryInner() {
   const router = useRouter();
   const params = useSearchParams();
-  const categoryParam = params.get("category") ?? "modern-day";
+  const [categoryParam] = useState(() => params.get("category") ?? pickRandomPool());
   const cat = poolName(categoryParam);
 
   const [state, setState] = useState<MysteryState | null>(null);
