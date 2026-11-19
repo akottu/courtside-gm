@@ -14,6 +14,7 @@ import BidInput from "@/components/BidInput";
 import CoinFlipAnimation from "@/components/CoinFlipAnimation";
 import DraftTutorial from "@/components/DraftTutorial";
 import { useAuth } from "@/lib/AuthContext";
+import { parseDifficulty } from "@/lib/cpu";
 import { chemistryBonuses, teammatePairs } from "@/lib/chemistry";
 import { currentChallenge } from "@/lib/challenge";
 import { fetchChallenge } from "@/lib/challenges";
@@ -118,7 +119,7 @@ function DraftPageInner() {
     // Wait for wins/coins to load before starting a non-challenge/non-replay draft
     if (!challenge && !isReplay && (winsLoading || coinsLoading)) return;
     const diffParam = searchParams.get("diff");
-    const baseDifficulty = (diffParam === "easy" || diffParam === "hard") ? diffParam : "medium";
+    const baseDifficulty = parseDifficulty(diffParam);
     // Weekly challenge is always hard CPU
     const difficulty = challenge ? "hard" : baseDifficulty;
     initializedRef.current = true;

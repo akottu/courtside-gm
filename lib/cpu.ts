@@ -61,6 +61,31 @@ export const DIFFICULTY_LABELS: Record<string, string> = {
   hard: "Hard",
 };
 
+/** The 7 selectable CPU tiers, easiest first, for difficulty pickers. */
+export const CPU_TIERS: {
+  id: Exclude<CpuDifficulty, "easy" | "medium" | "hard">;
+  label: string;
+  emoji: string;
+  /** Accent color (hex) — ramps green → purple. */
+  color: string;
+  blurb: string;
+}[] = [
+  { id: "rookie", label: "Rookie", emoji: "🌱", color: "#22c55e", blurb: "Overbids role players, passes on stars" },
+  { id: "pro", label: "Pro", emoji: "⚡", color: "#84cc16", blurb: "Loose bidding, basic awareness" },
+  { id: "starter", label: "Starter", emoji: "🏀", color: "#eab308", blurb: "The standard opponent" },
+  { id: "all-star", label: "All-Star", emoji: "⭐", color: "#f59e0b", blurb: "Reads the pool, starts counter-bidding" },
+  { id: "superstar", label: "Superstar", emoji: "💫", color: "#f97316", blurb: "Strategic passes, bullies your budget" },
+  { id: "hall-of-fame", label: "Hall of Fame", emoji: "🏆", color: "#ef4444", blurb: "Tight counters, hunts chemistry" },
+  { id: "legend", label: "Legend", emoji: "👑", color: "#a855f7", blurb: "Near-perfect — reads your budget, wastes nothing" },
+];
+
+/** Parse a stored or URL difficulty; legacy easy/medium/hard map to tiers. */
+export function parseDifficulty(value: string | null | undefined): Exclude<CpuDifficulty, "easy" | "medium" | "hard"> {
+  if (value === "easy" || value === "medium" || value === "hard") return normalizeDifficulty(value);
+  const tier = CPU_TIERS.find((t) => t.id === value);
+  return tier ? tier.id : "starter";
+}
+
 export const DIFFICULTY_COLORS: Record<string, string> = {
   rookie: "text-green-400",
   pro: "text-green-300",

@@ -12,17 +12,17 @@ import { supabase } from "@/lib/supabase";
 import { poolDisplayInfo, isPoolTierUnlocked, getPoolCost, getPoolCondition } from "@/lib/poolUnlocks";
 import { usePoolUnlockSync } from "@/lib/usePoolUnlockSync";
 import { dailyTheme } from "@/lib/dailyThemes";
-import type { CpuDifficulty } from "@/lib/cpu";
+import { CPU_TIERS, parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
+import { DIFFICULTY_MULTIPLIER } from "@/lib/coins";
 import { pickRandomPool } from "@/lib/randomPool";
 
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";
 
 function getSavedDifficulty(): CpuDifficulty {
   try {
-    const val = localStorage.getItem(CPU_DIFF_KEY);
-    if (val === "easy" || val === "medium" || val === "hard") return val;
+    return parseDifficulty(localStorage.getItem(CPU_DIFF_KEY));
   } catch {}
-  return "medium";
+  return "starter";
 }
 
 function saveDifficulty(d: CpuDifficulty) {
@@ -263,7 +263,7 @@ function CollapsibleGroup({ label, count, forceOpen = false, children }: {
 
 export default function CpuPage() {
   usePoolUnlockSync(); // Retroactively unlock pools from past wins
-  const [cpuDiff, setCpuDiff] = useState<CpuDifficulty>("medium");
+  const [cpuDiff, setCpuDiff] = useState<CpuDifficulty>("starter");
   const [showAll, setShowAll] = useState(false);
   const [search, setSearch] = useState("");
   const [lastPlayed, setLastPlayed] = useState<string | null>(null);
@@ -271,7 +271,7 @@ export default function CpuPage() {
   const { user } = useAuth();
   const { wins } = useWins();
   const { coins, purchasedPools, unlockedPools, refresh: refreshCoins } = useCoins();
-  const diffParam = cpuDiff !== "medium" ? `&diff=${cpuDiff}` : "";
+  const diffParam = cpuDiff !== "starter" ? `&diff=${cpuDiff}` : "";
 
   // Load saved difficulty on mount
   useEffect(() => { setCpuDiff(getSavedDifficulty()); }, []);
@@ -338,31 +338,48 @@ export default function CpuPage() {
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10">
         <PageHeading title="vs CPU" subtitle="Pick a player pool and start bidding." />
 
-        {/* CPU difficulty */}
-        <div className="flex w-full max-w-xs flex-col items-center gap-2">
-          <div className="flex w-full items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
-            {([["easy", "Easy", "0.5×"], ["medium", "Medium", "1×"], ["hard", "Hard", "2×"]] as [CpuDifficulty, string, string][]).map(([val, label, mult]) => (
-              <button
-                key={val}
-                onClick={() => { setCpuDiff(val); saveDifficulty(val); }}
-                className={`flex-1 rounded-lg py-1.5 text-center font-semibold transition ${
-                  cpuDiff === val
-                    ? val === "easy" ? "bg-emerald-500 text-black"
-                      : val === "hard" ? "bg-red-500 text-white"
-                      : "bg-amber-500 text-black"
-                    : "text-neutral-400 hover:text-white"
-                }`}
-              >
-                <span className="text-xs">{label}</span>
-                <span className={`ml-1 text-[10px] ${
-                  cpuDiff === val
-                    ? val === "hard" ? "text-white/70" : "text-black/50"
-                    : "text-neutral-600"
-                }`}>{mult}</span>
-              </button>
-            ))}
-          </div>
-        </div>
+        {/* CPU difficulty: 7 tiers, easiest → hardest */}
+        {(() => {
+          const sel = CPU_TIERS.find((t) => t.id === cpuDiff) ?? CPU_TIERS[2];
+          return (
+            <div className="flex w-full max-w-sm flex-col items-center gap-2">
+              <div className="flex w-full gap-1" role="radiogroup" aria-label="CPU difficulty">
+                {CPU_TIERS.map((t) => {
+                  const on = t.id === sel.id;
+                  return (
+                    <button
+                      key={t.id}
+                      role="radio"
+                      aria-checked={on}
+                      aria-label={t.label}
+                      onClick={() => { setCpuDiff(t.id); saveDifficulty(t.id); }}
+                      className="flex h-10 flex-1 items-center justify-center rounded-lg border text-lg transition"
+                      style={{
+                        borderColor: on ? t.color : "rgb(38 38 38)",
+                        background: on ? `${t.color}26` : "rgba(23, 23, 23, 0.6)",
+                        boxShadow: on ? `0 0 12px -4px ${t.color}` : undefined,
+                        filter: on ? undefined : "grayscale(0.6)",
+                        opacity: on ? 1 : 0.7,
+                      }}
+                    >
+                      {t.emoji}
+                    </button>
+                  );
+                })}
+              </div>
+              {/* Difficulty ramp */}
+              <div
+                className="h-0.5 w-full rounded-full opacity-60"
+                style={{ background: `linear-gradient(90deg, ${CPU_TIERS.map((t) => t.color).join(", ")})` }}
+              />
+              <p className="text-sm">
+                <span className="font-bold" style={{ color: sel.color }}>{sel.label}</span>
+                <span className="text-neutral-500"> · {DIFFICULTY_MULTIPLIER[sel.id]}× coins</span>
+              </p>
+              <p className="-mt-1.5 text-xs text-neutral-500">{sel.blurb}</p>
+            </div>
+          );
+        })()}
 
         {/* Quick picks — always visible */}
         {!isSearching && (

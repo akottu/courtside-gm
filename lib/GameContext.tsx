@@ -7,6 +7,7 @@ import { advanceAfterReveal, awardNextFreePlayer, createDraft, createDraftFromPo
 import { simulateSeries, type SeriesResult } from "./simulation";
 import { setSeed } from "./rng";
 import { challengeSeed } from "./challenge";
+import type { CpuDifficulty } from "./cpu";
 
 interface GameContextValue {
   players: Player[];
@@ -21,7 +22,7 @@ interface GameContextValue {
   beatMyLineupId: string | null;
   /** The pool of players used in this draft (for challenge link creation). */
   draftPool: Player[] | null;
-  startDraft: (category: CategoryId | string, challengeWeek?: string | null, starsOnly?: boolean, difficulty?: "easy" | "medium" | "hard", scrubsOnly?: boolean) => void;
+  startDraft: (category: CategoryId | string, challengeWeek?: string | null, starsOnly?: boolean, difficulty?: CpuDifficulty, scrubsOnly?: boolean) => void;
   startDailyDraft: (dateLabel: string, themeId: string, pool: Player[]) => void;
   startChallengeDraft: (challengeId: string, category: string, pool: Player[]) => void;
   submitUserBid: (amount: number) => void;
@@ -52,7 +53,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [beatMyLineupId, setBeatMyLineupId] = useState<string | null>(null);
   const [draftPool, setDraftPool] = useState<Player[] | null>(null);
 
-  const startDraft = useCallback((cat: CategoryId | string, week: string | null = null, starsOnly = false, difficulty: "easy" | "medium" | "hard" = "medium", scrubsOnly = false) => {
+  const startDraft = useCallback((cat: CategoryId | string, week: string | null = null, starsOnly = false, difficulty: CpuDifficulty = "starter", scrubsOnly = false) => {
     setSeed(week ? challengeSeed(week) : null);
     setChallengeWeek(week);
     setDailyDate(null);
