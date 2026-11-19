@@ -294,6 +294,22 @@ export function resolveRound(state: DraftState, userAction: BidAction, cpuAction
       : { cpuBudget: state.cpuBudget - amountPaid };
     const withRoster = (next: Roster) => (isUser ? { userRoster: next } : { cpuRoster: next });
 
+    // Coin-flip wins: defer roster placement until the animation finishes
+    // so the player doesn't appear on the roster before the flip reveals.
+    if (coinFlip) {
+      return {
+        ...state,
+        ...budgets,
+        phase: "revealing",
+        reveal,
+        pendingEntry: entry,
+        placementOptions: null,
+        pendingSide: winner,
+        tieCounts,
+        history,
+      };
+    }
+
     // All sides auto-placed in their least-penalty slot — no manual placing phase.
     const next = [...roster];
     next[bestSlotForPosition(player.positions, next)] = entry;
@@ -427,6 +443,14 @@ function drawNextPlayer(state: DraftState): DraftState {
 export function advanceAfterReveal(state: DraftState): DraftState {
   if (state.phase !== "revealing") return state;
   if (state.pendingEntry && state.pendingSide) {
+    // Coin-flip deferred placement: auto-place now that the animation is done.
+    if (state.reveal?.coinFlip) {
+      const isUser = state.pendingSide === "user";
+      const roster = [...(isUser ? state.userRoster : state.cpuRoster)];
+      roster[bestSlotForPosition(state.pendingEntry.player.positions, roster)] = state.pendingEntry;
+      const withRoster = isUser ? { userRoster: roster } : { cpuRoster: roster };
+      return drawNextPlayer({ ...state, ...withRoster, pendingEntry: null, pendingSide: null });
+    }
     return { ...state, phase: "placing" };
   }
   return drawNextPlayer(state);
