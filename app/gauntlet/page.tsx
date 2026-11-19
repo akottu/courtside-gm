@@ -171,10 +171,52 @@ function initRound(round: number, prevResults: RoundResult[] = []): GauntletStat
   };
 }
 
+// ── Persistence ──────────────────────────────────────────────────
+const SAVE_KEY = "cgm-gauntlet-run";
+
+interface SavedRun {
+  round: number;
+  results: RoundResult[];
+}
+
+function saveRun(round: number, results: RoundResult[]) {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ round, results })); } catch {}
+}
+
+function loadRun(): SavedRun | null {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw) as SavedRun;
+    if (data.round > 1 && Array.isArray(data.results)) return data;
+  } catch {}
+  return null;
+}
+
+function clearRun() {
+  try { localStorage.removeItem(SAVE_KEY); } catch {}
+}
+
 // ── Component ────────────────────────────────────────────────────
 function GauntletInner() {
+  const [savedRun] = useState<SavedRun | null>(() => loadRun());
+  const [showResume, setShowResume] = useState(() => loadRun() !== null);
   const [state, setState] = useState<GauntletState>(() => initRound(1));
   const prevResultsRef = useRef<RoundResult[]>([]);
+
+  function resumeRun() {
+    if (!savedRun) return;
+    prevResultsRef.current = savedRun.results;
+    setState(initRound(savedRun.round, savedRun.results));
+    setShowResume(false);
+  }
+
+  function startFresh() {
+    clearRun();
+    prevResultsRef.current = [];
+    setState(initRound(1));
+    setShowResume(false);
+  }
 
   const bid = useCallback((amount: number) => {
     setState((prev) => {
@@ -268,10 +310,12 @@ function GauntletInner() {
 
   function nextRound() {
     const nextNum = state.round + 1;
+    saveRun(nextNum, prevResultsRef.current);
     setState(initRound(nextNum, prevResultsRef.current));
   }
 
   function restart() {
+    clearRun();
     prevResultsRef.current = [];
     setState(initRound(1));
   }
@@ -284,6 +328,42 @@ function GauntletInner() {
   const tierRounds = tier.rounds === Infinity ? "∞" : tier.rounds;
   const nextTier = state.round < 35 ? tierForRound(state.round + 1) : null;
   const tierChanged = nextTier && nextTier.name !== tier.name;
+
+  // Resume prompt
+  if (showResume && savedRun) {
+    const savedTier = tierForRound(savedRun.round);
+    const savedRoundInTier = roundInTier(savedRun.round);
+    return (
+      <>
+        <SiteHeader />
+        <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 px-4 py-10">
+          <div className="text-center">
+            <span className="text-4xl">🔥</span>
+            <h1 className="mt-2 text-2xl font-extrabold text-white">Gauntlet Run in Progress</h1>
+            <p className="mt-2 text-sm text-neutral-400">
+              <span className={savedTier.color}>{savedTier.emoji} {savedTier.name} Tier</span>
+              {" · "}Round {savedRoundInTier}
+              {" · "}{savedRun.round - 1} win{savedRun.round - 1 !== 1 ? "s" : ""}
+            </p>
+          </div>
+          <div className="flex gap-3">
+            <button
+              onClick={resumeRun}
+              className="rounded-xl bg-amber-500 px-6 py-3 text-sm font-bold text-black transition hover:bg-amber-400"
+            >
+              Resume Run
+            </button>
+            <button
+              onClick={startFresh}
+              className="rounded-xl border border-neutral-700 bg-neutral-800 px-6 py-3 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"
+            >
+              New Run
+            </button>
+          </div>
+        </main>
+      </>
+    );
+  }
 
   return (
     <>
