@@ -45,10 +45,10 @@ export default function PlayButtons() {
 
   const ACTIVE_MODES = [
     { title: "Blacktop", emoji: "🏀", href: "/blacktop" },
-    { title: "Full GM", emoji: "📋", href: "/full-gm?category=modern-day" },
+    { title: "Full GM", emoji: "📋", href: "/full-gm" },
     { title: "Gauntlet", emoji: "🔥", href: "/gauntlet" },
     { title: "Playoff", emoji: "🏆", href: "/playoff-run" },
-    { title: "Career", emoji: "📈", href: "/career" },
+    { title: "Deficit", emoji: "📉", href: "/deficit" },
     { title: "Mystery", emoji: "❓", href: "/mystery" },
   ];
 
@@ -111,6 +111,15 @@ export default function PlayButtons() {
             <span className="mt-0.5 text-[9px] font-bold leading-tight text-amber-400">{item.title}</span>
           </Link>
         ))}
+      </div>
+
+      {/* Career Mode — coming soon */}
+      <div className="flex w-full items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
+        <div className="flex items-center gap-2">
+          <span>📈</span>
+          <span className="text-sm font-bold text-neutral-400">Career Mode</span>
+        </div>
+        <span className="rounded-full border border-neutral-700 px-3 py-1 text-[10px] font-bold text-neutral-500">Coming soon</span>
       </div>
     </section>
   );
