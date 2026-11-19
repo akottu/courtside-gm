@@ -9,6 +9,7 @@ import PlayerSilhouette from "@/components/PlayerSilhouette";
 import SimpleDraftHistory from "@/components/SimpleDraftHistory";
 import SiteHeader from "@/components/SiteHeader";
 import { getCpuBid } from "@/lib/cpu";
+import { resolveBid } from "@/lib/modeBid";
 import { getPool, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed, random } from "@/lib/rng";
@@ -158,14 +159,20 @@ function MysteryInner() {
         poolAvgRating: prev.pool.reduce((s, p) => s + p.rating, 0) / prev.pool.length,
         cpuRoster: prev.cpuRoster, category: catRef.current, difficulty: "medium",
       });
-      const cpuBid = cpuDecision.passed ? 0 : cpuDecision.amount;
-      const userBid = amount;
+      const cpuAmount = cpuDecision.passed ? 0 : cpuDecision.amount;
+      const result = resolveBid(amount, cpuAmount, cpuDecision.passed, random(`mys-tie-${prev.history.length}`));
 
-      let winner: Side;
-      let paid: number;
-      if (userBid > cpuBid) { winner = "user"; paid = userBid; }
-      else if (cpuBid > userBid) { winner = "cpu"; paid = cpuBid; }
-      else { winner = random(`mys-tie-${prev.history.length}`) < 0.5 ? "user" : "cpu"; paid = userBid; }
+      // Both passed — re-queue the player
+      if (result.winner === null) {
+        const queue = [...prev.queue, player];
+        const next = queue.shift() ?? null;
+        return { ...prev, queue, current: next, hints: NO_HINTS };
+      }
+
+      const winner = result.winner;
+      const paid = result.paid;
+      const userBid = result.userBid;
+      const cpuBid = result.cpuBid;
 
       const entry: RosterEntry = { player, paid, userBid, cpuBid };
       let userRoster = prev.userRoster;
@@ -206,7 +213,7 @@ function MysteryInner() {
     });
   }, []);
 
-  const pass = useCallback(() => bid(0), [bid]);
+  const pass = useCallback(() => bid(-1), [bid]);
 
   useEffect(() => {
     if (!state || state.phase !== "done" || series) return;

@@ -10,6 +10,7 @@ import SimpleDraftHistory from "@/components/SimpleDraftHistory";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import SiteHeader from "@/components/SiteHeader";
 import { getCpuBid } from "@/lib/cpu";
+import { resolveBid } from "@/lib/modeBid";
 import {
   GM_BUDGET,
   GM_POOL_SIZE,
@@ -161,14 +162,20 @@ function FullGmInner() {
         category: catRef.current,
         difficulty: "all-star",
       });
-      const cpuBid = cpuDecision.passed ? 0 : cpuDecision.amount;
-      const userBid = amount;
+      const cpuAmount = cpuDecision.passed ? 0 : cpuDecision.amount;
+      const result = resolveBid(amount, cpuAmount, cpuDecision.passed, random(`gm-tie-${prev.history.length}`));
 
-      let winner: Side;
-      let paid: number;
-      if (userBid > cpuBid) { winner = "user"; paid = userBid; }
-      else if (cpuBid > userBid) { winner = "cpu"; paid = cpuBid; }
-      else { winner = random(`gm-tie-${prev.history.length}`) < 0.5 ? "user" : "cpu"; paid = userBid; }
+      // Both passed — re-queue the player
+      if (result.winner === null) {
+        const queue = [...prev.queue, player];
+        const next = queue.shift() ?? null;
+        return { ...prev, queue, current: next };
+      }
+
+      const winner = result.winner;
+      const paid = result.paid;
+      const userBid = result.userBid;
+      const cpuBid = result.cpuBid;
 
       const entry: RosterEntry = { player, paid, userBid, cpuBid };
       let userRoster = prev.userRoster;
@@ -206,7 +213,7 @@ function FullGmInner() {
     });
   }, []);
 
-  const pass = useCallback(() => bid(0), [bid]);
+  const pass = useCallback(() => bid(-1), [bid]);
 
   useEffect(() => {
     if (!state || state.phase !== "done" || series) return;

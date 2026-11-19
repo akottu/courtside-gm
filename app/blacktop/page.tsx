@@ -24,6 +24,7 @@ import {
 } from "@/lib/blacktop";
 import { serializeModeRoster } from "@/lib/modeSave";
 import { getCpuBid } from "@/lib/cpu";
+import { resolveBid } from "@/lib/modeBid";
 import { getPool, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed, random } from "@/lib/rng";
@@ -155,22 +156,20 @@ function BlacktopInner() {
         category: catRef.current,
         difficulty: "medium",
       });
-      const cpuBid = cpuDecision.passed ? 0 : cpuDecision.amount;
-      const userBid = amount;
+      const cpuAmount = cpuDecision.passed ? 0 : cpuDecision.amount;
+      const result = resolveBid(amount, cpuAmount, cpuDecision.passed, random(`bt-tie-${prev.history.length}`));
 
-      let winner: Side;
-      let paid: number;
-      if (userBid > cpuBid) {
-        winner = "user";
-        paid = userBid;
-      } else if (cpuBid > userBid) {
-        winner = "cpu";
-        paid = cpuBid;
-      } else {
-        // Tie: coin flip
-        winner = random(`bt-tie-${prev.history.length}`) < 0.5 ? "user" : "cpu";
-        paid = userBid;
+      // Both passed — re-queue the player
+      if (result.winner === null) {
+        const queue = [...prev.queue, player];
+        const next = queue.shift() ?? null;
+        return { ...prev, queue, current: next };
       }
+
+      const winner = result.winner;
+      const paid = result.paid;
+      const userBid = result.userBid;
+      const cpuBid = result.cpuBid;
 
       const entry: RosterEntry = { player, paid, userBid, cpuBid };
       let userRoster = prev.userRoster;
@@ -245,7 +244,7 @@ function BlacktopInner() {
     });
   }, []);
 
-  const pass = useCallback(() => bid(0), [bid]);
+  const pass = useCallback(() => bid(-1), [bid]);
 
   // Simulate series once draft is done
   useEffect(() => {

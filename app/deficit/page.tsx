@@ -9,6 +9,7 @@ import SimpleDraftHistory from "@/components/SimpleDraftHistory";
 import RosterSlot from "@/components/RosterSlot";
 import SiteHeader from "@/components/SiteHeader";
 import { getCpuBid } from "@/lib/cpu";
+import { resolveBid } from "@/lib/modeBid";
 import { serializeModeRoster } from "@/lib/modeSave";
 import { optimalAssignment, penaltyForSlot } from "@/lib/positionPenalty";
 import { drawPool, poolName } from "@/lib/pools";
@@ -120,14 +121,20 @@ function DeficitInner() {
         category: prev.poolId,
         difficulty: "starter",
       });
-      const cpuBid = cpuDecision.passed ? 0 : cpuDecision.amount;
-      const userBid = amount;
+      const cpuAmount = cpuDecision.passed ? 0 : cpuDecision.amount;
+      const result = resolveBid(amount, cpuAmount, cpuDecision.passed, random(`def-tie-${prev.history.length}`));
 
-      let winner: Side;
-      let paid: number;
-      if (userBid > cpuBid) { winner = "user"; paid = userBid; }
-      else if (cpuBid > userBid) { winner = "cpu"; paid = cpuBid; }
-      else { winner = random(`def-tie-${prev.history.length}`) < 0.5 ? "user" : "cpu"; paid = userBid; }
+      // Both passed — re-queue the player
+      if (result.winner === null) {
+        const queue = [...prev.queue, player];
+        const next = queue.shift() ?? null;
+        return { ...prev, queue, current: next };
+      }
+
+      const winner = result.winner;
+      const paid = result.paid;
+      const userBid = result.userBid;
+      const cpuBid = result.cpuBid;
 
       const entry: RosterEntry = { player, paid, userBid, cpuBid };
       let userRoster = prev.userRoster;
@@ -165,7 +172,7 @@ function DeficitInner() {
     });
   }, []);
 
-  const pass = useCallback(() => bid(0), [bid]);
+  const pass = useCallback(() => bid(-1), [bid]);
 
   // Simulate
   useEffect(() => {
