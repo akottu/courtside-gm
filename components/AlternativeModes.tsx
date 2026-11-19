@@ -8,9 +8,13 @@ import { supabase } from "@/lib/supabase";
 
 /**
  * Alternative Modes on the home page: six mode tiles act as tabs. Tapping a
- * tile shows that mode's Play button and its all-time standings — top 5 GMs
- * by net wins (wins minus losses), the same ranking as the standard
- * leaderboard. Standings come from every row in public.games with that mode.
+ * tile shows that mode's Play button and its all-time top 5:
+ *   - Gauntlet: longest win streak
+ *   - Playoff: titles, then finals, semis and runs
+ *   - Deficit: wins, then the biggest budget gap won from
+ *   - Mystery, Blacktop, Full GM: total wins
+ * Losses never cost a spot in any of them, so trying a mode is free.
+ * Standings come from every row in public.games with that mode.
  *
  * No auto-rotation: the selected mode only changes when the player taps.
  */
@@ -70,6 +74,11 @@ interface StatCell {
  * Column-table standings, left to right in ranking order: each column breaks
  * ties in the one before (Deficit's last one ranks fewer games first).
  */
+const WINS_COLUMNS = [
+  { label: "Wins", title: "Games won" },
+  { label: "Played", title: "Games played" },
+];
+
 const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
   "playoff-run": [
     { label: "🏆", title: "Championships" },
@@ -77,10 +86,9 @@ const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
     { label: "Semis", title: "Semifinal appearances" },
     { label: "Runs", title: "Runs played" },
   ],
-  mystery: [
-    { label: "Wins", title: "Series won" },
-    { label: "Played", title: "Games played" },
-  ],
+  mystery: WINS_COLUMNS,
+  blacktop: WINS_COLUMNS,
+  "full-gm": WINS_COLUMNS,
   deficit: [
     { label: "Wins", title: "Series won" },
     { label: "Best", title: "Biggest budget gap won from" },
@@ -93,6 +101,8 @@ const STANDINGS_LABEL: Record<string, string> = {
   "playoff-run": "deepest runs",
   deficit: "total wins",
   mystery: "total wins",
+  blacktop: "total wins",
+  "full-gm": "total wins",
 };
 
 export default function AlternativeModes() {
@@ -295,8 +305,8 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   if (modeId === "playoff-run") return fetchPlayoffStandings();
   // Deficit: wins, then the biggest budget gap won from, then fewer games
   if (modeId === "deficit") return fetchDeficitStandings();
-  // Mystery: wins, then fewer games
-  if (modeId === "mystery") return fetchWinsStandings(modeId);
+  // Mystery, Blacktop, Full GM: wins, then fewer games
+  if (modeId === "mystery" || modeId === "blacktop" || modeId === "full-gm") return fetchWinsStandings(modeId);
 
   const { data, error } = await supabase.rpc("get_mode_leaderboard", { p_mode: modeId, p_limit: TOP_N });
   if (!error && data) {
@@ -526,7 +536,7 @@ async function withProfiles<T extends { user_id: string }>(rows: T[]): Promise<(
   }));
 }
 
-/** Wins-only leaderboard (Mystery): total wins, ties to fewer games played. */
+/** Wins-only leaderboard (Mystery, Blacktop, Full GM): total wins, ties to fewer games played. */
 async function fetchWinsStandings(modeId: string): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
   const { data: games, error } = await supabase.from("games").select("user_id, user_won").eq("mode", modeId).limit(10000);
