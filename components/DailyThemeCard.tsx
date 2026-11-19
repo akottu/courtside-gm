@@ -1,5 +1,6 @@
 "use client";
 
+import { cleanFillerName, trimFillers } from "@/lib/fillers";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -77,7 +78,7 @@ export default function DailyThemeCard() {
         const profile = r.profiles as Record<string, unknown> | null;
         top.push({
           userId: uid,
-          displayName: (profile?.display_name as string) ?? "GM",
+          displayName: cleanFillerName(uid, (profile?.display_name as string) ?? "GM"),
           avatarUrl: (profile?.avatar_url as string) ?? null,
           gmTitle: (profile?.gm_title as string) ?? null,
           avgRating: r.user_avg_rating as number,
@@ -85,10 +86,10 @@ export default function DailyThemeCard() {
           userWon: Boolean(r.user_won),
           gameId: r.id as string,
         });
-        if (top.length >= 3) break;
       }
 
-      setEntries(top);
+      // Fillers only hold spots real players haven't taken yet.
+      setEntries(trimFillers(top, (e) => e.userId, 3).slice(0, 3));
     })();
 
     return () => { cancelled = true; };

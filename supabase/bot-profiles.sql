@@ -23,4 +23,4 @@ VALUES
   ('b0100000-0000-0000-0000-000000000003', 'tylerb', null),
   ('b0100000-0000-0000-0000-000000000004', 'noahk', null),
   ('b0100000-0000-0000-0000-000000000005', 'devonj', null)
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT (id) DO UPDATE SET display_name = EXCLUDED.display_name;
