@@ -321,7 +321,7 @@ function GauntletInner() {
             })}
           </div>
           <p className="mt-1.5 text-center text-xs text-neutral-500">
-            {poolName(state.poolId)} pool
+            {poolName(state.poolId)} Pool
             {state.round > 1 && <> · 🔥 {state.round - 1} win{state.round - 1 !== 1 ? "s" : ""}</>}
           </p>
         </div>
