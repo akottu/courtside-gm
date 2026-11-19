@@ -23,12 +23,14 @@ interface ModeInfo {
   color: string;
   href: string;
   tagline: string;
+  /** How the standings rank: net wins, or best single-run win streak. */
+  ranking?: "net" | "streak";
 }
 
 const MODES: ModeInfo[] = [
-  { id: "blacktop",    name: "Blacktop",    emoji: "🏀", color: "#14b8a6", href: "/blacktop",    tagline: "3v3 · $15 budget · first to 21" },
+  { id: "blacktop",    name: "Blacktop",    emoji: "🏀", color: "#06b6d4", href: "/blacktop",    tagline: "3v3 · $15 budget · first to 21" },
   { id: "full-gm",     name: "Full GM",     emoji: "📋", color: "#3b82f6", href: "/full-gm",     tagline: "13-man roster · $100 budget" },
-  { id: "gauntlet",    name: "Gauntlet",    emoji: "🔥", color: "#ef4444", href: "/gauntlet",    tagline: "Climb 7 tiers of tougher CPUs" },
+  { id: "gauntlet",    name: "Gauntlet",    emoji: "🔥", color: "#ef4444", href: "/gauntlet",    tagline: "Climb 7 tiers of tougher CPUs", ranking: "streak" },
   { id: "playoff-run", name: "Playoff",     emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "4 rounds to a title" },
   { id: "deficit",     name: "Deficit",     emoji: "📉", color: "#22c55e", href: "/deficit",     tagline: "Win on a smaller budget" },
   { id: "mystery",     name: "Mystery",     emoji: "❓", color: "#a855f7", href: "/mystery",     tagline: "Players hidden · buy hints" },
@@ -41,9 +43,10 @@ interface ModeLeaderRow {
   user_id: string;
   display_name: string;
   avatar_url: string | null;
-  wins: number;
-  losses: number;
-  net_wins: number;
+  /** Small grey stat: "3-2" record, or "4 runs" for streak modes. */
+  detail: string;
+  /** The ranked number: net wins, or best streak. */
+  score: number;
 }
 
 export default function AlternativeModes() {
@@ -76,7 +79,7 @@ export default function AlternativeModes() {
   useEffect(() => {
     let active = true;
     setLoading(true);
-    void fetchModeLeaderboard(mode.id).then((r) => {
+    void (mode.ranking === "streak" ? fetchStreakLeaderboard(mode.id) : fetchModeLeaderboard(mode.id)).then((r) => {
       if (!active) return;
       setRows(r);
       setLoading(false);
@@ -84,7 +87,7 @@ export default function AlternativeModes() {
     return () => {
       active = false;
     };
-  }, [mode.id]);
+  }, [mode.id, mode.ranking]);
 
   return (
     <section className="w-full text-left">
@@ -147,7 +150,7 @@ export default function AlternativeModes() {
 
         <div className="mt-3 border-t border-neutral-800/50 pt-3">
           <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-            Standings · net wins
+            Standings · {mode.ranking === "streak" ? "longest win streak" : "net wins"}
           </p>
           {loading ? (
             <div className="flex flex-col gap-1.5">
@@ -175,17 +178,21 @@ export default function AlternativeModes() {
                         {row.display_name}
                         {isMe && <span className="ml-1 text-[9px] font-bold uppercase text-amber-400">you</span>}
                       </span>
-                      <span className="shrink-0 font-mono text-[11px] text-neutral-500">
-                        {row.wins}-{row.losses}
-                      </span>
-                      <span
-                        className={`w-8 shrink-0 text-right font-mono text-xs font-bold ${
-                          row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"
-                        }`}
-                      >
-                        {row.net_wins > 0 ? "+" : ""}
-                        {row.net_wins}
-                      </span>
+                      <span className="shrink-0 font-mono text-[11px] text-neutral-500">{row.detail}</span>
+                      {mode.ranking === "streak" ? (
+                        <span className="w-10 shrink-0 text-right font-mono text-xs font-bold text-amber-400">
+                          {row.score}W
+                        </span>
+                      ) : (
+                        <span
+                          className={`w-8 shrink-0 text-right font-mono text-xs font-bold ${
+                            row.score > 0 ? "text-amber-400" : row.score === 0 ? "text-neutral-400" : "text-red-400"
+                          }`}
+                        >
+                          {row.score > 0 ? "+" : ""}
+                          {row.score}
+                        </span>
+                      )}
                     </Link>
                   </li>
                 );
@@ -213,9 +220,8 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
       user_id: String(r.user_id),
       display_name: (r.display_name as string) ?? "GM",
       avatar_url: (r.avatar_url as string | null) ?? null,
-      wins: Number(r.wins),
-      losses: Number(r.losses),
-      net_wins: Number(r.net_wins),
+      detail: `${Number(r.wins)}-${Number(r.losses)}`,
+      score: Number(r.net_wins),
     }));
   }
 
@@ -240,15 +246,71 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
     .sort((a, b) => b.net_wins - a.net_wins || b.wins - a.wins)
     .slice(0, TOP_N);
 
+  return withProfiles(
+    top.map((t) => ({ user_id: t.user_id, detail: `${t.wins}-${t.losses}`, score: t.net_wins }))
+  );
+}
+
+/**
+ * Top GMs by their longest single run (Gauntlet). Each saved game is one run,
+ * with one series_log entry per round; rounds the user won = the streak.
+ * Uses get_gauntlet_leaderboard (supabase/gauntlet-leaderboard.sql), else
+ * aggregates client-side.
+ */
+async function fetchStreakLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
+  if (!supabase) return [];
+
+  const runsLabel = (n: number) => (n === 1 ? "1 run" : `${n} runs`);
+
+  const { data, error } = await supabase.rpc("get_gauntlet_leaderboard", { p_limit: TOP_N });
+  if (!error && data) {
+    return (data as Record<string, unknown>[]).map((r) => ({
+      user_id: String(r.user_id),
+      display_name: (r.display_name as string) ?? "GM",
+      avatar_url: (r.avatar_url as string | null) ?? null,
+      detail: runsLabel(Number(r.runs)),
+      score: Number(r.best_streak),
+    }));
+  }
+
+  const { data: games } = await supabase
+    .from("games")
+    .select("user_id, series_log")
+    .eq("mode", modeId)
+    .limit(10000);
+  if (!games || games.length === 0) return [];
+
+  const byUser = new Map<string, { best: number; runs: number }>();
+  for (const g of games as { user_id: string; series_log: unknown }[]) {
+    const log = Array.isArray(g.series_log) ? (g.series_log as { winner?: string }[]) : [];
+    const streak = log.filter((r) => r?.winner === "user").length;
+    const rec = byUser.get(g.user_id) ?? { best: 0, runs: 0 };
+    rec.best = Math.max(rec.best, streak);
+    rec.runs++;
+    byUser.set(g.user_id, rec);
+  }
+
+  const top = Array.from(byUser.entries())
+    .filter(([, r]) => r.best > 0)
+    .sort(([, a], [, b]) => b.best - a.best || a.runs - b.runs)
+    .slice(0, TOP_N);
+
+  return withProfiles(top.map(([user_id, r]) => ({ user_id, detail: runsLabel(r.runs), score: r.best })));
+}
+
+/** Attach display names and avatars to fallback-computed rows. */
+async function withProfiles(
+  rows: { user_id: string; detail: string; score: number }[]
+): Promise<ModeLeaderRow[]> {
+  if (!supabase || rows.length === 0) return [];
   const { data: profiles } = await supabase
     .from("profiles")
     .select("id, display_name, avatar_url")
-    .in("id", top.map((t) => t.user_id));
+    .in("id", rows.map((r) => r.user_id));
   const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
-
-  return top.map((t) => ({
-    ...t,
-    display_name: (byId.get(t.user_id)?.display_name as string) ?? "GM",
-    avatar_url: (byId.get(t.user_id)?.avatar_url as string | null) ?? null,
+  return rows.map((r) => ({
+    ...r,
+    display_name: (byId.get(r.user_id)?.display_name as string) ?? "GM",
+    avatar_url: (byId.get(r.user_id)?.avatar_url as string | null) ?? null,
   }));
 }
