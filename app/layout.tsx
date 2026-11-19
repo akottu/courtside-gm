@@ -20,26 +20,62 @@ const geistMono = localFont({
 });
 
 const DESCRIPTION =
-  "Free NBA draft game — you get a $25 budget to blind-bid on legends, build a 5-man roster, and sim a 7-game series. Play solo, with friends, or chase the weekly challenge.";
+  "Free NBA draft game — blind-bid on legends with a $25 budget, build a 5-man roster, and sim a best-of-7 series. 100+ player pools, 6 game modes, weekly challenges, and rated 1v1 online play. No download required.";
+
+const KEYWORDS = [
+  "NBA draft game",
+  "NBA fantasy game",
+  "basketball draft simulator",
+  "blind auction draft",
+  "NBA GM game",
+  "NBA roster builder",
+  "basketball strategy game",
+  "free NBA game online",
+  "NBA legends game",
+  "fantasy basketball draft",
+  "NBA blind bid game",
+  "courtside gm",
+];
 
 // What link previews show (iMessage, Slack, Discord, X): this title and
 // description, plus the card from app/opengraph-image.tsx (match and group
 // links have their own, see app/match/[id]/opengraph-image.tsx).
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.courtsidegm.com"),
-  title: "Courtside GM",
+  title: {
+    default: "Courtside GM — Free NBA Draft Game | Blind Bid on Legends",
+    template: "%s | Courtside GM",
+  },
   description: DESCRIPTION,
+  keywords: KEYWORDS,
+  authors: [{ name: "Courtside GM" }],
+  creator: "Courtside GM",
   openGraph: {
     type: "website",
     url: "https://www.courtsidegm.com",
     siteName: "Courtside GM",
-    title: "Courtside GM: outbid your friends for NBA legends",
+    title: "Courtside GM — Free NBA Draft Game | Blind Bid on Legends",
     description: DESCRIPTION,
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Courtside GM: outbid your friends for NBA legends",
+    title: "Courtside GM — Free NBA Draft Game",
     description: DESCRIPTION,
+  },
+  alternates: {
+    canonical: "https://www.courtsidegm.com",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -48,12 +84,34 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Courtside GM",
+    url: "https://www.courtsidegm.com",
+    description: DESCRIPTION,
+    applicationCategory: "GameApplication",
+    genre: "Sports",
+    operatingSystem: "Any",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    aggregateRating: undefined, // Add once you have enough reviews
+    keywords: KEYWORDS.join(", "),
+  };
+
   return (
     <html lang="en">
       <body
         suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0a] text-white`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <AuthProvider>
           <AchievementsProvider>
             <GameProvider>{children}</GameProvider>

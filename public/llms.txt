@@ -1,0 +1,37 @@
+# Courtside GM
+
+> Free NBA draft game — blind-bid on legends, build your roster, sim a best-of-7 series.
+
+Courtside GM is a free browser-based NBA draft strategy game at courtsidegm.com. No download or install required.
+
+## How it works
+
+Players get a $25 budget and blind-bid on NBA players one at a time. The highest bidder wins each player. After filling a 5-man roster (PG, SG, SF, PF, C), teams play a simulated best-of-7 series. Player ratings, position fit, and team chemistry all factor into the simulation.
+
+## Game Modes
+
+- **Standard Draft**: Classic 5v5 blind auction against CPU with 100+ player pools spanning every NBA era
+- **Blacktop 3v3**: Street-style 3-player draft, game to 21, best-of-3
+- **Full GM**: 13-man roster draft with $100 budget — starters, bench, and deep bench all matter
+- **Gauntlet**: Escalating difficulty, one loss ends your streak
+- **Playoff Run**: 4-round bracket from First Round to NBA Finals
+- **Career**: Draft once, carry your roster through a 5-game season
+- **Mystery Draft**: Players are hidden — buy hints before bidding blind
+
+## Multiplayer
+
+- **1v1 Online**: Rated matchmaking with Elo-style ratings, async or live with shot clock
+- **Friends**: Private invite links for head-to-head or group drafts (3-8 players)
+
+## Player Pools
+
+Over 100 curated pools including: Modern Day, Hall of Fame, All-Stars, Champions, MVP Winners, Team Legends (Lakers, Celtics, Bulls, etc.), By Era (1960s through 2020s), Rivalries (Lakers vs Celtics, etc.), Movie pools (Space Jam, Uncle Drew), and themed pools (Dunk Contest, Left-Handed, Under 6 Feet).
+
+## Weekly Content
+
+- **Daily Draft**: New themed pool each day with leaderboard and coin rewards (500/250/100 for top 3)
+- **Weekly Challenge**: Same draft for everyone, compete on team rating
+
+## URL
+
+https://www.courtsidegm.com
