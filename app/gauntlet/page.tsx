@@ -1,16 +1,17 @@
 "use client";
 
-import { Suspense, useCallback, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import BidInput from "@/components/BidInput";
-import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerCard from "@/components/PlayerCard";
 import SimpleDraftHistory from "@/components/SimpleDraftHistory";
 import RosterSlot from "@/components/RosterSlot";
 import SiteHeader from "@/components/SiteHeader";
 import { getCpuBid, DIFFICULTY_LABELS, DIFFICULTY_COLORS, type CpuDifficulty } from "@/lib/cpu";
 import { resolveBid } from "@/lib/modeBid";
-import { serializeModeRoster } from "@/lib/modeSave";
+import { serializeModeRoster, saveModeGame } from "@/lib/modeSave";
+import { useAuth } from "@/lib/AuthContext";
+import { supabase } from "@/lib/supabase";
 import { optimalAssignment, penaltyForSlot } from "@/lib/positionPenalty";
 import { drawPool, poolName, allPoolIds } from "@/lib/pools";
 import { setSeed, random } from "@/lib/rng";
@@ -199,10 +200,32 @@ function clearRun() {
 
 // ── Component ────────────────────────────────────────────────────
 function GauntletInner() {
+  const { user } = useAuth();
   const [savedRun] = useState<SavedRun | null>(() => loadRun());
   const [showResume, setShowResume] = useState(() => loadRun() !== null);
   const [state, setState] = useState<GauntletState>(() => initRound(1));
   const prevResultsRef = useRef<RoundResult[]>([]);
+  const savedRoundsRef = useRef<Set<number>>(new Set());
+
+  // Auto-save each round as a completed draft
+  useEffect(() => {
+    if (!supabase || !user || !state.draft || !state.series) return;
+    if (state.phase !== "simulated" && state.phase !== "eliminated") return;
+    if (savedRoundsRef.current.has(state.round)) return;
+    savedRoundsRef.current.add(state.round);
+
+    void saveModeGame(supabase, {
+      userId: user.id,
+      mode: "gauntlet",
+      category: state.poolId,
+      userRoster: serializeModeRoster(state.draft.userRoster, ["PG", "SG", "SF", "PF", "C"]),
+      cpuRoster: serializeModeRoster(state.draft.cpuRoster, ["PG", "SG", "SF", "PF", "C"]),
+      userAvgRating: teamStrength(state.draft.userRoster),
+      cpuAvgRating: teamStrength(state.draft.cpuRoster),
+      seriesResult: `${Math.max(state.series.userWins, state.series.cpuWins)}-${Math.min(state.series.userWins, state.series.cpuWins)}`,
+      userWon: state.series.winner === "user",
+    });
+  }, [state.phase, state.round, state.series, state.draft, state.poolId, user]);
 
   function resumeRun() {
     if (!savedRun) return;
@@ -571,23 +594,6 @@ function GauntletInner() {
                   ))}
                 </div>
               </div>
-            )}
-
-            {/* Save */}
-            {state.draft && (
-              <ModeSaveIndicator
-                params={{
-                  mode: "gauntlet",
-                  category: state.results[state.results.length - 1]?.poolId ?? "modern-day",
-                  userRoster: serializeModeRoster(state.draft.userRoster, ["PG", "SG", "SF", "PF", "C"]),
-                  cpuRoster: serializeModeRoster(state.draft.cpuRoster, ["PG", "SG", "SF", "PF", "C"]),
-                  userAvgRating: teamStrength(state.draft.userRoster),
-                  cpuAvgRating: teamStrength(state.draft.cpuRoster),
-                  seriesResult: `${Math.max(state.series!.userWins, state.series!.cpuWins)}-${Math.min(state.series!.userWins, state.series!.cpuWins)}`,
-                  userWon: false,
-                }}
-                difficulty={state.difficulty}
-              />
             )}
 
             <div className="flex gap-3">

@@ -35,10 +35,7 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
             <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
           )}
         </span>
-        <span className="shrink-0 font-mono text-xs text-neutral-500">
-          {row.wins}-{row.losses}
-        </span>
-        <span className={`w-12 shrink-0 text-right font-mono text-sm font-bold ${row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}>
+        <span className={`shrink-0 font-mono text-sm font-bold ${row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}>
           {row.net_wins > 0 ? "+" : ""}{row.net_wins}
         </span>
       </Link>

@@ -44,6 +44,8 @@ interface ModeLeaderRow {
   wins: number;
   losses: number;
   net_wins: number;
+  /** Gauntlet only: longest consecutive-win streak. */
+  best_streak?: number;
 }
 
 export default function AlternativeModes() {
@@ -147,7 +149,7 @@ export default function AlternativeModes() {
 
         <div className="mt-3 border-t border-neutral-800/50 pt-3">
           <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-            Standings · net wins
+            Standings · {mode.id === "gauntlet" ? "best streak" : "net wins"}
           </p>
           {loading ? (
             <div className="flex flex-col gap-1.5">
@@ -175,17 +177,19 @@ export default function AlternativeModes() {
                         {row.display_name}
                         {isMe && <span className="ml-1 text-[9px] font-bold uppercase text-amber-400">you</span>}
                       </span>
-                      <span className="shrink-0 font-mono text-[11px] text-neutral-500">
-                        {row.wins}-{row.losses}
-                      </span>
-                      <span
-                        className={`w-8 shrink-0 text-right font-mono text-xs font-bold ${
-                          row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"
-                        }`}
-                      >
-                        {row.net_wins > 0 ? "+" : ""}
-                        {row.net_wins}
-                      </span>
+                      {mode.id === "gauntlet" && row.best_streak != null ? (
+                        <span className="shrink-0 font-mono text-xs font-bold text-amber-400">
+                          🔥 {row.best_streak}
+                        </span>
+                      ) : (
+                        <span
+                          className={`shrink-0 font-mono text-xs font-bold ${
+                            row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"
+                          }`}
+                        >
+                          {row.net_wins > 0 ? "+" : ""}{row.net_wins}
+                        </span>
+                      )}
                     </Link>
                   </li>
                 );
@@ -206,9 +210,11 @@ export default function AlternativeModes() {
 async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
 
+  // Gauntlet: rank by longest consecutive win streak
+  if (modeId === "gauntlet") return fetchGauntletStreaks();
+
   const { data, error } = await supabase.rpc("get_mode_leaderboard", { p_mode: modeId, p_limit: TOP_N });
   if (!error && data) {
-    // bigint columns can arrive as strings from PostgREST.
     return (data as Record<string, unknown>[]).map((r) => ({
       user_id: String(r.user_id),
       display_name: (r.display_name as string) ?? "GM",
@@ -238,6 +244,52 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   const top = Array.from(byUser.entries())
     .map(([user_id, r]) => ({ user_id, ...r, net_wins: r.wins - r.losses }))
     .sort((a, b) => b.net_wins - a.net_wins || b.wins - a.wins)
+    .slice(0, TOP_N);
+
+  const { data: profiles } = await supabase
+    .from("profiles")
+    .select("id, display_name, avatar_url")
+    .in("id", top.map((t) => t.user_id));
+  const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
+
+  return top.map((t) => ({
+    ...t,
+    display_name: (byId.get(t.user_id)?.display_name as string) ?? "GM",
+    avatar_url: (byId.get(t.user_id)?.avatar_url as string | null) ?? null,
+  }));
+}
+
+/** Gauntlet leaderboard: longest consecutive win streak per user. */
+async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
+  if (!supabase) return [];
+
+  // Fetch all gauntlet games ordered by time so we can compute streaks
+  const { data: games } = await supabase
+    .from("games")
+    .select("user_id, user_won, created_at")
+    .eq("mode", "gauntlet")
+    .order("created_at", { ascending: true })
+    .limit(10000);
+  if (!games || games.length === 0) return [];
+
+  // Group games by user in chronological order, compute longest streak
+  const byUser = new Map<string, { wins: number; losses: number; bestStreak: number; currentStreak: number }>();
+  for (const g of games as { user_id: string; user_won: boolean }[]) {
+    const rec = byUser.get(g.user_id) ?? { wins: 0, losses: 0, bestStreak: 0, currentStreak: 0 };
+    if (g.user_won) {
+      rec.wins++;
+      rec.currentStreak++;
+      if (rec.currentStreak > rec.bestStreak) rec.bestStreak = rec.currentStreak;
+    } else {
+      rec.losses++;
+      rec.currentStreak = 0;
+    }
+    byUser.set(g.user_id, rec);
+  }
+
+  const top = Array.from(byUser.entries())
+    .map(([user_id, r]) => ({ user_id, wins: r.wins, losses: r.losses, net_wins: r.wins - r.losses, best_streak: r.bestStreak }))
+    .sort((a, b) => b.best_streak - a.best_streak || b.wins - a.wins)
     .slice(0, TOP_N);
 
   const { data: profiles } = await supabase
