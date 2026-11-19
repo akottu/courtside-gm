@@ -88,6 +88,7 @@ interface DraftState {
   userRoster: Roster;
   cpuRoster: Roster;
   draftHistory: { player: Player; userBid: number; cpuBid: number; winner: Side; paid: number }[];
+  tieCounts: Record<number, number>;
 }
 
 interface RoundResult {
@@ -163,6 +164,7 @@ function initRound(round: number, prevResults: RoundResult[] = []): GauntletStat
       userRoster: emptyRoster(),
       cpuRoster: emptyRoster(),
       draftHistory: [],
+      tieCounts: {},
     },
     series: null,
     results: prevResults,
@@ -191,13 +193,15 @@ function GauntletInner() {
         difficulty: prev.difficulty,
       });
       const cpuAmount = cpuDecision.passed ? 0 : cpuDecision.amount;
-      const result = resolveBid(amount, cpuAmount, cpuDecision.passed, random(`gnt-tie-${d.draftHistory.length}`));
+      const timesSeen = d.tieCounts[player.id] ?? 0;
+      const result = resolveBid(amount, cpuAmount, cpuDecision.passed, random(`gnt-tie-${d.draftHistory.length}`), timesSeen);
 
-      // Both passed — re-queue the player
+      // Tie or both passed — re-queue the player (coin flip on second encounter)
       if (result.winner === null) {
         const queue = [...d.queue, player];
         const next = queue.shift() ?? null;
-        return { ...prev, draft: { ...d, queue, current: next } };
+        const tieCounts = { ...d.tieCounts, [player.id]: timesSeen + 1 };
+        return { ...prev, draft: { ...d, queue, current: next, tieCounts } };
       }
 
       const winner = result.winner;
