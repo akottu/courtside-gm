@@ -130,7 +130,7 @@ export default function ActivityFeed() {
       for (const g of parsed) {
         if (usedIds.has(g.id)) continue;
         const [w, l] = g.series_result.split("-").map(Number);
-        const isPvp = g.mode !== "cpu" && Boolean(g.opponent_name);
+        const isPvp = (g.mode === "pvp_async" || g.mode === "pvp_live") && Boolean(g.opponent_name);
 
         if (isPvp) {
           // Find both rows for this match to get host (first created) and guest
