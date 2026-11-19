@@ -114,7 +114,7 @@ export default function PlayerCard({
 
     return (
       <div
-        className={`flex items-center gap-3 rounded-2xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 p-3 ${
+        className={`flex w-full max-w-md items-center gap-3 rounded-2xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 p-3 ${
           showRating ? "" : "border-neutral-800"
         } ${className}`}
         style={borderStyle}
@@ -129,7 +129,7 @@ export default function PlayerCard({
 
         {/* Name + position/era + accolades */}
         <div className="min-w-0 flex-1">
-          <h3 className="text-base font-bold leading-tight text-white">{player.name}</h3>
+          <h3 className="truncate text-base font-bold leading-tight text-white">{player.name}</h3>
           <p className="text-xs leading-snug text-neutral-400">
             {player.positions.join("/")} &middot; {player.era}
           </p>
@@ -173,7 +173,7 @@ export default function PlayerCard({
 
   return (
     <div
-      className={`relative flex flex-col gap-2 rounded-2xl border-2 bg-gradient-to-b from-neutral-900 to-neutral-950 ${
+      className={`relative flex w-full max-w-sm flex-col gap-2 rounded-2xl border-2 bg-gradient-to-b from-neutral-900 to-neutral-950 ${
         showRating ? "" : "border-neutral-800"
       } p-6 ${className}`}
       style={borderStyle}
