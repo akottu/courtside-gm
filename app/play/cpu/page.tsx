@@ -17,14 +17,14 @@ import { pickRandomPool } from "@/lib/randomPool";
 
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";
 
-const CPU_TIERS: { value: CpuDifficulty; label: string; mult: string; color: string; textColor: string }[] = [
-  { value: "rookie",      label: "Rookie",    mult: "0.25×", color: "bg-green-500",   textColor: "text-black" },
-  { value: "pro",         label: "Pro",       mult: "0.5×",  color: "bg-green-400",   textColor: "text-black" },
-  { value: "starter",     label: "Starter",   mult: "1×",    color: "bg-amber-500",   textColor: "text-black" },
-  { value: "all-star",    label: "All-Star",  mult: "1.5×",  color: "bg-amber-400",   textColor: "text-black" },
-  { value: "superstar",   label: "Superstar", mult: "2×",    color: "bg-red-500",     textColor: "text-white" },
-  { value: "hall-of-fame",label: "HOF",       mult: "3×",    color: "bg-red-600",     textColor: "text-white" },
-  { value: "legend",      label: "Legend",    mult: "4×",    color: "bg-purple-500",  textColor: "text-white" },
+const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: string; color: string; desc: string }[] = [
+  { value: "rookie",       label: "Rookie",    full: "Rookie",       mult: "0.25×", color: "bg-green-500",  desc: "Genuinely bad at drafting: overpays for role players and lets stars slip." },
+  { value: "pro",          label: "Pro",       full: "Pro",          mult: "0.5×",  color: "bg-green-400",  desc: "Loose and cheap. Underbids, with only basic awareness." },
+  { value: "starter",      label: "Starter",   full: "Starter",      mult: "1×",    color: "bg-amber-500",  desc: "The standard opponent. Fair prices, no tricks." },
+  { value: "all-star",     label: "All-Star",  full: "All-Star",     mult: "1.5×",  color: "bg-amber-400",  desc: "Reads the pool and starts counter-bidding on the best players." },
+  { value: "superstar",    label: "Superstar", full: "Superstar",    mult: "2×",    color: "bg-red-500",    desc: "Passes strategically and bullies your budget." },
+  { value: "hall-of-fame", label: "HOF",       full: "Hall of Fame", mult: "3×",    color: "bg-red-600",    desc: "Tight counter-bids, and hunts teammate chemistry." },
+  { value: "legend",       label: "Legend",    full: "Legend",       mult: "4×",    color: "bg-purple-500", desc: "Near-perfect. Reads your budget and bids just past it." },
 ];
 
 const VALID_DIFFS = new Set(CPU_TIERS.map((t) => t.value));
@@ -350,27 +350,50 @@ export default function CpuPage() {
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10">
         <PageHeading title="vs CPU" subtitle="Pick a player pool and start bidding." />
 
-        {/* CPU difficulty — 7 tiers */}
-        <div className="flex w-full max-w-md flex-col items-center gap-2">
-          <div className="flex w-full flex-wrap items-center justify-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-1">
-            {CPU_TIERS.map((tier) => (
-              <button
-                key={tier.value}
-                onClick={() => { setCpuDiff(tier.value); saveDifficulty(tier.value); }}
-                className={`rounded-lg px-2.5 py-1.5 text-center font-semibold transition ${
-                  cpuDiff === tier.value
-                    ? `${tier.color} ${tier.textColor}`
-                    : "text-neutral-400 hover:text-white"
-                }`}
-              >
-                <span className="text-[11px]">{tier.label}</span>
-                <span className={`ml-1 text-[9px] ${
-                  cpuDiff === tier.value ? "opacity-60" : "text-neutral-600"
-                }`}>{tier.mult}</span>
-              </button>
-            ))}
-          </div>
-        </div>
+        {/* CPU difficulty: a ladder of 7 tiers, filled up to the one picked */}
+        {(() => {
+          const sel = Math.max(0, CPU_TIERS.findIndex((t) => t.value === cpuDiff));
+          const tier = CPU_TIERS[sel];
+          return (
+            <div className="w-full max-w-md">
+              <p className="mb-2 text-center text-[11px] font-bold uppercase tracking-widest text-neutral-500">CPU difficulty</p>
+              <div className="grid grid-cols-7 items-end gap-1.5" role="radiogroup" aria-label="CPU difficulty">
+                {CPU_TIERS.map((t, i) => (
+                  <button
+                    key={t.value}
+                    role="radio"
+                    aria-checked={i === sel}
+                    title={`${t.full} · ${t.mult} coins`}
+                    onClick={() => {
+                      setCpuDiff(t.value);
+                      saveDifficulty(t.value);
+                    }}
+                    className="group flex min-w-0 flex-col items-center gap-1.5"
+                  >
+                    <span
+                      className={`w-full rounded-md transition-all ${
+                        i <= sel ? t.color : "bg-neutral-800 group-hover:bg-neutral-700"
+                      } ${i === sel ? "ring-2 ring-white/60 ring-offset-2 ring-offset-[#0a0a0a]" : i < sel ? "opacity-60" : ""}`}
+                      style={{ height: 10 + i * 5 }}
+                    />
+                    <span
+                      className={`whitespace-nowrap text-[9px] font-semibold sm:text-[11px] ${
+                        i === sel ? "text-white" : "text-neutral-500 group-hover:text-neutral-300"
+                      }`}
+                    >
+                      {t.label}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <p className="mt-3 text-center text-sm">
+                <span className="font-bold text-white">{tier.full}</span>
+                <span className="ml-1.5 font-semibold text-amber-400">{tier.mult} coins</span>
+              </p>
+              <p className="mt-0.5 text-center text-xs text-neutral-500">{tier.desc}</p>
+            </div>
+          );
+        })()}
 
         {/* Quick picks — always visible */}
         {!isSearching && (
