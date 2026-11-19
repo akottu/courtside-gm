@@ -17,12 +17,24 @@ import { pickRandomPool } from "@/lib/randomPool";
 
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";
 
+const CPU_TIERS: { value: CpuDifficulty; label: string; mult: string; color: string; textColor: string }[] = [
+  { value: "rookie",      label: "Rookie",    mult: "0.25×", color: "bg-green-500",   textColor: "text-black" },
+  { value: "pro",         label: "Pro",       mult: "0.5×",  color: "bg-green-400",   textColor: "text-black" },
+  { value: "starter",     label: "Starter",   mult: "1×",    color: "bg-amber-500",   textColor: "text-black" },
+  { value: "all-star",    label: "All-Star",  mult: "1.5×",  color: "bg-amber-400",   textColor: "text-black" },
+  { value: "superstar",   label: "Superstar", mult: "2×",    color: "bg-red-500",     textColor: "text-white" },
+  { value: "hall-of-fame",label: "HOF",       mult: "3×",    color: "bg-red-600",     textColor: "text-white" },
+  { value: "legend",      label: "Legend",    mult: "4×",    color: "bg-purple-500",  textColor: "text-white" },
+];
+
+const VALID_DIFFS = new Set(CPU_TIERS.map((t) => t.value));
+
 function getSavedDifficulty(): CpuDifficulty {
   try {
     const val = localStorage.getItem(CPU_DIFF_KEY);
-    if (val === "easy" || val === "medium" || val === "hard") return val;
+    if (val && VALID_DIFFS.has(val as CpuDifficulty)) return val as CpuDifficulty;
   } catch {}
-  return "medium";
+  return "starter";
 }
 
 function saveDifficulty(d: CpuDifficulty) {
@@ -263,7 +275,7 @@ function CollapsibleGroup({ label, count, forceOpen = false, children }: {
 
 export default function CpuPage() {
   usePoolUnlockSync(); // Retroactively unlock pools from past wins
-  const [cpuDiff, setCpuDiff] = useState<CpuDifficulty>("medium");
+  const [cpuDiff, setCpuDiff] = useState<CpuDifficulty>("starter");
   const [showAll, setShowAll] = useState(false);
   const [search, setSearch] = useState("");
   const [lastPlayed, setLastPlayed] = useState<string | null>(null);
@@ -271,7 +283,7 @@ export default function CpuPage() {
   const { user } = useAuth();
   const { wins } = useWins();
   const { coins, purchasedPools, unlockedPools, refresh: refreshCoins } = useCoins();
-  const diffParam = cpuDiff !== "medium" ? `&diff=${cpuDiff}` : "";
+  const diffParam = cpuDiff !== "starter" ? `&diff=${cpuDiff}` : "";
 
   // Load saved difficulty on mount
   useEffect(() => { setCpuDiff(getSavedDifficulty()); }, []);
@@ -338,27 +350,23 @@ export default function CpuPage() {
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10">
         <PageHeading title="vs CPU" subtitle="Pick a player pool and start bidding." />
 
-        {/* CPU difficulty */}
-        <div className="flex w-full max-w-xs flex-col items-center gap-2">
-          <div className="flex w-full items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-0.5">
-            {([["easy", "Easy", "0.5×"], ["medium", "Medium", "1×"], ["hard", "Hard", "2×"]] as [CpuDifficulty, string, string][]).map(([val, label, mult]) => (
+        {/* CPU difficulty — 7 tiers */}
+        <div className="flex w-full max-w-md flex-col items-center gap-2">
+          <div className="flex w-full flex-wrap items-center justify-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-1">
+            {CPU_TIERS.map((tier) => (
               <button
-                key={val}
-                onClick={() => { setCpuDiff(val); saveDifficulty(val); }}
-                className={`flex-1 rounded-lg py-1.5 text-center font-semibold transition ${
-                  cpuDiff === val
-                    ? val === "easy" ? "bg-emerald-500 text-black"
-                      : val === "hard" ? "bg-red-500 text-white"
-                      : "bg-amber-500 text-black"
+                key={tier.value}
+                onClick={() => { setCpuDiff(tier.value); saveDifficulty(tier.value); }}
+                className={`rounded-lg px-2.5 py-1.5 text-center font-semibold transition ${
+                  cpuDiff === tier.value
+                    ? `${tier.color} ${tier.textColor}`
                     : "text-neutral-400 hover:text-white"
                 }`}
               >
-                <span className="text-xs">{label}</span>
-                <span className={`ml-1 text-[10px] ${
-                  cpuDiff === val
-                    ? val === "hard" ? "text-white/70" : "text-black/50"
-                    : "text-neutral-600"
-                }`}>{mult}</span>
+                <span className="text-[11px]">{tier.label}</span>
+                <span className={`ml-1 text-[9px] ${
+                  cpuDiff === tier.value ? "opacity-60" : "text-neutral-600"
+                }`}>{tier.mult}</span>
               </button>
             ))}
           </div>
