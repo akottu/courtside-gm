@@ -118,7 +118,7 @@ export default function ActivityFeed() {
         if (g.mode === "playoff-run") return "Playoff Run";
         if (g.mode === "career") return "Career";
         if (g.mode === "mystery") return "Mystery";
-        return "CPU";
+        return "Standard";
       }
 
       // Merge PvP pairs and build display rows.
