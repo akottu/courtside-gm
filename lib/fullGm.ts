@@ -14,6 +14,7 @@
  *   Next 2 → Co-Stars (1.5x multiplier)
  */
 
+import { chemistryBoost } from "./chemistry";
 import { random, restartStreams } from "./rng";
 import type { Player, RosterEntry } from "./types";
 
@@ -86,10 +87,11 @@ export function designateStars(roster: (RosterEntry | null)[]): StarDesignation 
 }
 
 /**
- * Calculate team strength for Full GM mode.
- * Uses weighted multipliers per slot, plus star/co-star bonuses.
+ * Calculate team strength for Full GM mode: each player's rating after their
+ * slot's position penalty, weighted by slot and star/co-star multipliers,
+ * plus the same chemistry boost standard drafts get.
  */
-export function gmTeamStrength(roster: (RosterEntry | null)[]): number {
+export function gmTeamStrength(roster: (RosterEntry | null)[], category?: string): number {
   const stars = designateStars(roster);
   let totalWeightedRating = 0;
   let totalWeight = 0;
@@ -103,12 +105,20 @@ export function gmTeamStrength(roster: (RosterEntry | null)[]): number {
     if (i === stars.starIndex) weight *= STAR_MULTIPLIER;
     else if (stars.coStarIndices.includes(i)) weight *= CO_STAR_MULTIPLIER;
 
-    totalWeightedRating += player.rating * weight;
+    totalWeightedRating += (player.rating - gmPenalty(player.positions, i)) * weight;
     totalWeight += weight;
   }
 
   if (totalWeight === 0) return 0;
-  return totalWeightedRating / totalWeight;
+  return totalWeightedRating / totalWeight + chemistryBoost(roster, category);
+}
+
+/** A slot's total impact multiplier: its slot weight, times 2 for the Star or 1.5 for a Co-Star. */
+export function gmImpact(slotIndex: number, stars: StarDesignation): { multiplier: number; role: "star" | "costar" | null } {
+  const base = GM_SLOT_WEIGHTS[slotIndex] ?? 0.1;
+  if (slotIndex === stars.starIndex) return { multiplier: base * STAR_MULTIPLIER, role: "star" };
+  if (stars.coStarIndices.includes(slotIndex)) return { multiplier: base * CO_STAR_MULTIPLIER, role: "costar" };
+  return { multiplier: base, role: null };
 }
 
 /**
@@ -268,13 +278,14 @@ export function simulateGmGame(
 export function simulateGmSeries(
   userRoster: (RosterEntry | null)[],
   cpuRoster: (RosterEntry | null)[],
-  streamPrefix?: string
+  streamPrefix?: string,
+  category?: string
 ): GmSeriesResult {
   const prefix = streamPrefix ?? "gm";
   if (!streamPrefix) restartStreams("gm:");
 
-  const userStrength = gmTeamStrength(userRoster);
-  const cpuStrength = gmTeamStrength(cpuRoster);
+  const userStrength = gmTeamStrength(userRoster, category);
+  const cpuStrength = gmTeamStrength(cpuRoster, category);
   const userStars = designateStars(userRoster);
   const cpuStars = designateStars(cpuRoster);
 

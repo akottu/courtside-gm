@@ -91,7 +91,7 @@ export default function DraftBoard({
                   key={i}
                   entry={entry}
                   index={i}
-                  slotLabel={rules.slotLabels[i]}
+                  slotLabel={rules.slotNotes ? `${rules.slotLabels[i]} · ${rules.slotNotes[i]}` : rules.slotLabels[i]}
                   slotPenalty={rules.penalty}
                   placeable={draft.phase === "placing" && (draft.placementOptions?.includes(i) ?? false)}
                   penalty={
@@ -157,7 +157,7 @@ export default function DraftBoard({
                   key={i}
                   entry={entry}
                   index={i}
-                  slotLabel={rules.slotLabels[i]}
+                  slotLabel={rules.slotNotes ? `${rules.slotLabels[i]} · ${rules.slotNotes[i]}` : rules.slotLabels[i]}
                   slotPenalty={rules.penalty}
                   chemistrySlots={cpuChem.slots}
                   chemistryBonus={cpuChem.bonuses[i]}

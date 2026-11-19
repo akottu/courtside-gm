@@ -21,6 +21,8 @@ interface PlayerCardProps {
   penalty?: number;
   /** Chemistry bonus this player receives (e.g. 1.0, 1.5). */
   chemistryBonus?: number;
+  /** A small chip after the name on result rows (Full GM's ×2 star, ×0.8 bench…). */
+  note?: { text: string; tone: "star" | "costar" | "plain" | "dim" };
   size?: "lg" | "md" | "row";
   className?: string;
 }
@@ -37,6 +39,7 @@ export default function PlayerCard({
   positionLabel,
   penalty: penaltyOverride,
   chemistryBonus,
+  note,
   size = "lg",
   className = "",
 }: PlayerCardProps) {
@@ -76,7 +79,24 @@ export default function PlayerCard({
 
         {/* Name + info */}
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-bold leading-tight text-white">{player.name}</p>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <p className="truncate text-[13px] font-bold leading-tight text-white">{player.name}</p>
+            {note && (
+              <span
+                className={`shrink-0 rounded px-1 py-px font-mono text-[9px] font-bold leading-none ${
+                  note.tone === "star"
+                    ? "bg-amber-400/20 text-amber-300"
+                    : note.tone === "costar"
+                      ? "bg-amber-400/10 text-amber-400/90"
+                      : note.tone === "plain"
+                        ? "bg-neutral-700/60 text-neutral-300"
+                        : "bg-neutral-800 text-neutral-500"
+                }`}
+              >
+                {note.text}
+              </span>
+            )}
+          </div>
           <p className="truncate text-[10px] leading-tight text-neutral-500">
             {player.positions.join("/")} &middot; {player.era}
           </p>

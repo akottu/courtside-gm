@@ -11,6 +11,8 @@ import type { SeriesResult as SimSeries } from "@/lib/simulation";
 import type { RosterEntry, Side } from "@/lib/types";
 import { useSeriesRecap } from "@/lib/useSeriesRecap";
 
+export type PlayerNote = { text: string; tone: "star" | "costar" | "plain" | "dim" };
+
 type SeriesLike = Pick<SimSeries, "userWins" | "cpuWins" | "winner"> & {
   games: { game: number; userScore: number; cpuScore: number; userWin: boolean }[];
 };
@@ -33,6 +35,8 @@ interface ModeResultsProps {
   recapSeries?: SimSeries;
   /** Overrides a slot's position label, e.g. to mark Full GM's star. */
   positionLabel?: (side: Side, slotIndex: number, fallback: string) => string;
+  /** A chip after each player's name (Full GM's impact multiplier). */
+  rowNote?: (side: Side, slotIndex: number) => PlayerNote | undefined;
   /** Mode status shown above the lineups (Gauntlet tier progress…). */
   status?: ReactNode;
   /** Extra sections after the games (a Gauntlet run log…). */
@@ -72,6 +76,7 @@ export default function ModeResults({
   cpuStrength,
   recapSeries,
   positionLabel,
+  rowNote,
   status,
   children,
   save,
@@ -140,6 +145,7 @@ export default function ModeResults({
                 positionLabel={positionLabel ? positionLabel(side, i, rules.slotLabels[i]) : rules.slotLabels[i]}
                 penalty={rules.penalty(entry.player.positions, i)}
                 chemistryBonus={chem[i] || undefined}
+                note={rowNote?.(side, i)}
                 size="row"
               />
             ) : null

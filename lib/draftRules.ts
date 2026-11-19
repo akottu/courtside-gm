@@ -13,7 +13,7 @@ import {
   blacktopPenalty,
   optimalBlacktopAssignment,
 } from "./blacktop";
-import { GM_POSITIONS, GM_ROSTER_SIZE, gmPenalty, optimalGmAssignment } from "./fullGm";
+import { GM_POSITIONS, GM_ROSTER_SIZE, GM_SLOT_WEIGHTS, gmPenalty, optimalGmAssignment } from "./fullGm";
 import { optimalAssignment, penaltyForSlot } from "./positionPenalty";
 import { ROSTER_POSITIONS, ROSTER_SIZE, type Player, type Roster, type RosterEntry } from "./types";
 
@@ -24,6 +24,8 @@ export interface DraftRules {
   rosterSize: number;
   /** Short label per slot, shown above the slot and on result rows. */
   slotLabels: readonly string[];
+  /** Extra detail shown beside a slot's label on the draft board (Full GM's weight). */
+  slotNotes?: readonly string[];
   /** Rating points lost by a player with these positions in this slot. */
   penalty: (positions: string[], slotIndex: number) => number;
   /**
@@ -86,6 +88,7 @@ const FULL_GM: DraftRules = {
   id: "full-gm",
   rosterSize: GM_ROSTER_SIZE,
   slotLabels: GM_POSITIONS,
+  slotNotes: GM_SLOT_WEIGHTS.map((w) => `×${w}`),
   penalty: gmPenalty,
   slotTieBreak: "first",
   reoptimize(roster) {

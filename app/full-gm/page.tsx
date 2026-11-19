@@ -12,6 +12,7 @@ import {
   GM_POSITIONS,
   GM_POSITION_LABELS,
   designateStars,
+  gmImpact,
   gmTeamStrength,
   simulateGmSeries,
   type StarDesignation,
@@ -77,7 +78,7 @@ function FullGmInner() {
   }, [params, router, setDraft]);
 
   const done = draft?.phase === "done";
-  const series = useMemo(() => (draft && done ? simulateGmSeries(draft.userRoster, draft.cpuRoster) : null), [draft, done]);
+  const series = useMemo(() => (draft && done ? simulateGmSeries(draft.userRoster, draft.cpuRoster, undefined, draft.category) : null), [draft, done]);
 
   if (!draft) {
     return <main className="flex min-h-screen items-center justify-center text-neutral-500">Building the front office…</main>;
@@ -102,8 +103,9 @@ function FullGmInner() {
   }
 
   const won = series.winner === "user";
-  const userStrength = gmTeamStrength(draft.userRoster);
-  const cpuStrength = gmTeamStrength(draft.cpuRoster);
+  const userStrength = gmTeamStrength(draft.userRoster, draft.category);
+  const cpuStrength = gmTeamStrength(draft.cpuRoster, draft.category);
+  const stars = { user: designateStars(draft.userRoster), cpu: designateStars(draft.cpuRoster) };
 
   return (
     <ModeResults
@@ -111,10 +113,19 @@ function FullGmInner() {
       series={series}
       userStrength={userStrength}
       cpuStrength={cpuStrength}
+      rowNote={(side, i) => {
+        const { multiplier, role } = gmImpact(i, stars[side]);
+        const text = `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}`;
+        return { text, tone: role === "star" ? "star" : role === "costar" ? "costar" : multiplier >= 0.6 ? "plain" : "dim" };
+      }}
       status={
-        <div className="flex flex-col gap-1 rounded-xl border border-blue-500/25 bg-blue-500/5 px-4 py-3 text-center">
-          <StarLine label="Your stars" roster={draft.userRoster} stars={designateStars(draft.userRoster)} />
-          <StarLine label="CPU stars" roster={draft.cpuRoster} stars={designateStars(draft.cpuRoster)} />
+        <div className="flex flex-col gap-2 rounded-xl border border-blue-500/25 bg-blue-500/5 px-4 py-3 text-center">
+          <StarLine label="Your stars" roster={draft.userRoster} stars={stars.user} />
+          <StarLine label="CPU stars" roster={draft.cpuRoster} stars={stars.cpu} />
+          <p className="text-[11px] text-neutral-500">
+            How much each player counts: starters ×1 · 6th ×0.8 · 7th ×0.6 · 8th ×0.4 · 9th–10th ×0.2 · 11th–13th ×0.1. The
+            Star doubles theirs (⭐), Co-Stars get ×1.5 (🌟).
+          </p>
         </div>
       }
       save={

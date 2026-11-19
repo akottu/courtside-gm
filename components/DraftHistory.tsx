@@ -12,34 +12,38 @@ interface DraftHistoryProps {
 
 function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boolean; dropped?: number }) {
   if (dropped !== undefined)
-    return <span className="rounded-full bg-red-900/40 px-2 py-0.5 text-xs text-red-400">dropped ${dropped}</span>;
-  if (passed) return <span className="rounded-full bg-neutral-700/60 px-2 py-0.5 text-xs text-neutral-400">pass</span>;
+    return (
+      <span title={`Listed $${dropped}, but couldn't afford it by then`} className="rounded-full bg-red-900/40 px-1.5 py-0.5 text-xs text-red-400 line-through">
+        ${dropped}
+      </span>
+    );
+  if (passed) return <span className="rounded-full bg-neutral-700/60 px-1.5 py-0.5 text-xs text-neutral-400">pass</span>;
   if (amount === 0)
-    return <span className="rounded-full bg-neutral-700/60 px-2 py-0.5 text-xs text-neutral-300">$0</span>;
+    return <span className="rounded-full bg-neutral-700/60 px-1.5 py-0.5 text-xs text-neutral-300">$0</span>;
   return (
-    <span className="rounded-full bg-amber-900/40 px-2 py-0.5 text-xs font-semibold text-amber-300">${amount}</span>
+    <span className="rounded-full bg-amber-900/40 px-1.5 py-0.5 text-xs font-semibold text-amber-300">${amount}</span>
   );
 }
 
-function OutcomeBadge({ entry, opp }: { entry: HistoryEntry; opp: string }) {
+function outcome(entry: HistoryEntry, opp: string): { short: string; long: string; cls: string } {
   if (entry.autoAwarded) {
     const receiver = entry.winner === "user" ? "You" : opp;
-    return <span className="text-xs text-neutral-500">Free → {receiver}</span>;
+    return { short: "Free", long: `Free → ${receiver}`, cls: entry.winner === "user" ? "text-green-400/70" : "text-neutral-500" };
   }
   if (entry.coinFlip && entry.winner) {
     const won = entry.winner === "user";
-    return (
-      <span className={`text-xs font-semibold ${won ? "text-green-400" : "text-red-400"}`}>
-        🪙 Coin flip → {won ? "You" : opp}
-      </span>
-    );
+    return { short: "🪙", long: `🪙 Flip → ${won ? "You" : opp}`, cls: `font-semibold ${won ? "text-green-400" : "text-red-400"}` };
   }
-  if (entry.tie) return <span className="text-xs text-yellow-500">Tie → re-queue</span>;
-  if (entry.winner === "user") return <span className="text-xs font-semibold text-green-400">✓ You win</span>;
-  if (entry.winner === "cpu")
-    return <span className="text-xs font-semibold text-red-400">✗ {opp} wins</span>;
-  return <span className="text-xs text-neutral-500">—</span>;
+  if (entry.tie) return { short: "↩", long: "↩ Re-queued", cls: "text-yellow-500" };
+  if (entry.winner === "user") return { short: "✓", long: "✓ You win", cls: "font-semibold text-green-400" };
+  if (entry.winner === "cpu") return { short: "✗", long: `✗ ${opp} wins`, cls: "font-semibold text-red-400" };
+  return { short: "—", long: "—", cls: "text-neutral-500" };
 }
+
+// Fixed columns so every row lines up like a table:
+// # · rating · player · your bid · vs · their bid · result
+const GRID =
+  "grid grid-cols-[1.5rem_1.75rem_minmax(0,1fr)_2.75rem_2.75rem_2rem] items-center gap-1.5 sm:grid-cols-[1.75rem_2rem_minmax(0,1fr)_3.25rem_1.25rem_3.25rem_7.5rem] sm:gap-2";
 
 export default function DraftHistory({ history, opponent = "CPU" }: DraftHistoryProps) {
   const [open, setOpen] = useState(false);
@@ -55,57 +59,69 @@ export default function DraftHistory({ history, opponent = "CPU" }: DraftHistory
         <span className="text-neutral-500">{open ? "▲" : "▼"}</span>
       </button>
       {open && (
-        <div className="border-t border-neutral-800 px-4 py-3">
-          <div className="flex flex-col gap-2">
-            {history.map((entry, i) => (
-              <div
-                key={i}
-                className={`flex items-center gap-3 rounded-xl px-4 py-2.5 ${
-                  entry.autoAwarded
-                    ? "bg-neutral-800/30"
-                    : entry.winner === "user"
-                      ? "bg-green-950/20 border border-green-900/30"
-                      : entry.winner === "cpu"
-                        ? "bg-red-950/20 border border-red-900/30"
-                        : entry.tie
-                          ? "bg-yellow-950/20 border border-yellow-900/30"
-                          : "bg-neutral-800/30"
-                }`}
-              >
-                {/* Round number */}
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-neutral-700/60 text-xs font-bold text-neutral-300">
-                  {entry.round}
-                </span>
-
-                {/* Player name + rating */}
-                <span className="min-w-0 flex-1 truncate text-sm font-medium text-neutral-100">
-                  {entry.player.name}
-                  <span className="ml-1.5 text-xs font-bold" style={{ color: getTier(entry.player.rating).color }}>
+        <div className="border-t border-neutral-800 px-2 py-3 sm:px-4">
+          <div className={`${GRID} px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-neutral-600 sm:px-3`}>
+            <span className="text-center">#</span>
+            <span className="text-center">Ovr</span>
+            <span>Player</span>
+            <span className="text-center">You</span>
+            <span className="hidden sm:block" />
+            <span className="truncate text-center">{opponent}</span>
+            <span className="text-right">
+              <span className="sm:hidden">Res</span>
+              <span className="hidden sm:inline">Result</span>
+            </span>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            {history.map((entry, i) => {
+              const o = outcome(entry, opponent);
+              return (
+                <div
+                  key={i}
+                  className={`${GRID} rounded-xl px-2 py-2 sm:px-3 ${
+                    entry.autoAwarded
+                      ? "bg-neutral-800/30"
+                      : entry.winner === "user"
+                        ? "border border-green-900/30 bg-green-950/20"
+                        : entry.winner === "cpu"
+                          ? "border border-red-900/30 bg-red-950/20"
+                          : entry.tie
+                            ? "border border-yellow-900/30 bg-yellow-950/20"
+                            : "bg-neutral-800/30"
+                  }`}
+                >
+                  <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-[11px] font-bold text-neutral-300">
+                    {entry.round}
+                  </span>
+                  <span
+                    className="text-center font-mono text-sm font-bold"
+                    style={{ color: getTier(entry.player.rating).color }}
+                  >
                     {entry.player.rating}
                   </span>
-                </span>
-
-                {/* Bids — only show for non-auto-awarded */}
-                {!entry.autoAwarded && (
-                  <div className="flex items-center gap-2">
-                    <BidBadge
-                      amount={entry.userBid}
-                      passed={entry.userPassed}
-                      dropped={entry.userDropped}
-                    />
-                    <span className="text-xs text-neutral-600">vs</span>
-                    <BidBadge
-                      amount={entry.cpuBid}
-                      passed={entry.cpuPassed}
-                      dropped={entry.cpuDropped}
-                    />
-                  </div>
-                )}
-
-                {/* Outcome */}
-                <OutcomeBadge entry={entry} opp={opponent} />
-              </div>
-            ))}
+                  <span className="truncate text-sm font-medium text-neutral-100">{entry.player.name}</span>
+                  <span className="flex justify-center">
+                    {entry.autoAwarded ? (
+                      <span className="text-xs text-neutral-600">–</span>
+                    ) : (
+                      <BidBadge amount={entry.userBid} passed={entry.userPassed} dropped={entry.userDropped} />
+                    )}
+                  </span>
+                  <span className="hidden text-center text-xs text-neutral-600 sm:block">vs</span>
+                  <span className="flex justify-center">
+                    {entry.autoAwarded ? (
+                      <span className="text-xs text-neutral-600">–</span>
+                    ) : (
+                      <BidBadge amount={entry.cpuBid} passed={entry.cpuPassed} dropped={entry.cpuDropped} />
+                    )}
+                  </span>
+                  <span className={`text-right text-xs ${o.cls}`}>
+                    <span className="sm:hidden">{o.short}</span>
+                    <span className="hidden sm:inline">{o.long}</span>
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}

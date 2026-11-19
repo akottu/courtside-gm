@@ -130,8 +130,19 @@ export function getCpuBidForEconomy(params: CpuBidParams, economy?: CpuEconomy):
     opponentSlotsRemaining: params.opponentSlotsRemaining === undefined ? undefined : toStdSlots(params.opponentSlotsRemaining),
   });
   if (decision.passed) return decision;
-  return { passed: false, amount: Math.max(0, Math.min(params.budget, Math.round(decision.amount * money))) };
+  let amount = decision.amount * money;
+  // Bigger rosters need money left for later picks. The standard AI is tuned
+  // for 5 slots, where one big splurge is fine; in a 13-man draft the same
+  // splurge leaves the CPU broke by pick 4. Cap any single bid at a few
+  // slots' worth of what it has left per open slot.
+  if (economy.rosterSize > ROSTER_SIZE && params.slotsRemaining > 1) {
+    amount = Math.min(amount, (params.budget / params.slotsRemaining) * BIG_ROSTER_BID_CAP);
+  }
+  return { passed: false, amount: Math.max(0, Math.min(params.budget, Math.round(amount))) };
 }
+
+/** In 13-man drafts, the most slots' worth of money the CPU puts into one player. */
+const BIG_ROSTER_BID_CAP = 4;
 
 export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaining, opponentBudget, poolAvgRating, cpuRoster, category, difficulty = "medium", slotPenalty = penaltyForSlot }: CpuBidParams): CpuDecision {
   if (slotsRemaining <= 0) return { passed: true, amount: 0 };
