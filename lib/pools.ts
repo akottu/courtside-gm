@@ -354,11 +354,16 @@ export function poolName(id: string): string {
   if (theme) return theme.name;
   const display = POOL_DISPLAY[id];
   if (display) return display.name;
-  // Fallback: title-case with common abbreviations handled
-  return id.replace(/-/g, " ").replace(/\b\w+/g, (w) => {
-    const upper = w.toUpperCase();
-    if (["nba", "nfl", "usa", "mvp", "mvps", "pg", "sg", "sf", "pf", "cbs", "espn", "br", "fox", "2k", "roi", "roty", "dpoy"].includes(upper.toLowerCase())) {
-      return upper;
+  // Fallback: title-case with common abbreviations and small words handled
+  return id.replace(/-/g, " ").replace(/\b\w+/g, (w, offset) => {
+    const lower = w.toLowerCase();
+    // All-caps abbreviations
+    if (["nba", "nfl", "usa", "mvp", "mvps", "pg", "sg", "sf", "pf", "cbs", "espn", "br", "fox", "2k", "roty", "dpoy"].includes(lower)) {
+      return w.toUpperCase();
+    }
+    // Small words stay lowercase (except at start)
+    if (offset > 0 && ["vs", "and", "the", "of", "in", "at", "by", "for", "to", "a", "an"].includes(lower)) {
+      return lower;
     }
     return w.charAt(0).toUpperCase() + w.slice(1);
   });
