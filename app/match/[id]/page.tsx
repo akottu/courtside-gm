@@ -350,7 +350,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               {opp}&rsquo;s Roster
             </button>
           </div>
-          <div className={`order-3 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
+          <div className={`order-3 min-w-0 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
             <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">Your Roster</h2>
             <div className="flex flex-col gap-2">
               {s.userRoster.map((entry, i) => (
@@ -488,7 +488,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             <MatchExits match={match} userId={user.id} opp={opp} busy={busy} act={act} />
           </div>
 
-          <div className={`order-4 md:order-3 ${rosterTab !== "opp" ? "hidden md:block" : ""}`}>
+          <div className={`order-4 min-w-0 md:order-3 ${rosterTab !== "opp" ? "hidden md:block" : ""}`}>
             <h2 className="mb-2 hidden truncate text-sm font-semibold text-neutral-400 md:block">{opp}&rsquo;s Roster</h2>
             <div className="flex flex-col gap-2">
               {s.cpuRoster.map((entry, i) => (
