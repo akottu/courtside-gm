@@ -585,6 +585,16 @@ function GauntletInner() {
                   cpuAvgRating: teamStrength(state.draft.cpuRoster),
                   seriesResult: `${Math.max(state.series!.userWins, state.series!.cpuWins)}-${Math.min(state.series!.userWins, state.series!.cpuWins)}`,
                   userWon: false,
+                  // One entry per round of the run; the standings rank by
+                  // how many of these the user won (the run's win streak).
+                  seriesLog: state.results.map((r) => ({
+                    round: r.round,
+                    pool: r.poolId,
+                    tier: r.tierName,
+                    userWins: r.series.userWins,
+                    cpuWins: r.series.cpuWins,
+                    winner: r.series.winner,
+                  })),
                 }}
                 difficulty={state.difficulty}
               />
