@@ -2,10 +2,9 @@
 
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
 import BidInput from "@/components/BidInput";
-import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerCard from "@/components/PlayerCard";
+import BlacktopRecap from "@/components/BlacktopRecap";
 import SimpleDraftHistory from "@/components/SimpleDraftHistory";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import SiteHeader from "@/components/SiteHeader";
@@ -17,12 +16,10 @@ import {
   BLACKTOP_POSITION_LABELS,
   BLACKTOP_ROSTER_SIZE,
   blacktopPenalty,
-  blacktopTeamStrength,
   optimalBlacktopAssignment,
   simulateBlacktopSeries,
   type BlacktopSeriesResult,
 } from "@/lib/blacktop";
-import { serializeModeRoster } from "@/lib/modeSave";
 import { getCpuBid } from "@/lib/cpu";
 import { resolveBid } from "@/lib/modeBid";
 import { getPool, poolName } from "@/lib/pools";
@@ -50,7 +47,7 @@ interface BtState {
   userRoster: (RosterEntry | null)[];
   cpuRoster: (RosterEntry | null)[];
   phase: Phase;
-  history: { player: Player; userBid: number; cpuBid: number; winner: Side; paid: number }[];
+  history: { player: Player; userBid: number; cpuBid: number; winner: Side; paid: number; userPassed?: boolean }[];
 }
 
 function emptyRoster(): (RosterEntry | null)[] {
@@ -171,7 +168,14 @@ function BlacktopInner() {
       const userBid = result.userBid;
       const cpuBid = result.cpuBid;
 
-      const entry: RosterEntry = { player, paid, userBid, cpuBid };
+      const entry: RosterEntry = {
+        player,
+        paid,
+        userBid,
+        cpuBid,
+        ...(result.userPassed ? { userPassed: true as const } : {}),
+        ...(result.cpuPassed ? { cpuPassed: true as const } : {}),
+      };
       let userRoster = prev.userRoster;
       let cpuRoster = prev.cpuRoster;
       let userBudget = prev.userBudget;
@@ -185,7 +189,7 @@ function BlacktopInner() {
         cpuBudget -= paid;
       }
 
-      const history = [...prev.history, { player, userBid, cpuBid, winner, paid }];
+      const history = [...prev.history, { player, userBid, cpuBid, winner, paid, userPassed: result.userPassed }];
 
       // Check if draft is done
       const userFull = filledCount(userRoster) >= BLACKTOP_ROSTER_SIZE;
@@ -249,9 +253,9 @@ function BlacktopInner() {
   // Simulate series once draft is done
   useEffect(() => {
     if (!state || state.phase !== "done" || series) return;
-    const result = simulateBlacktopSeries(state.userRoster, state.cpuRoster);
+    const result = simulateBlacktopSeries(state.userRoster, state.cpuRoster, categoryParam);
     setSeries(result);
-  }, [state, series]);
+  }, [state, series, categoryParam]);
 
   // Loading
   if (!state) {
@@ -311,6 +315,7 @@ function BlacktopInner() {
         )}
 
         {/* Rosters side by side — below the bidding */}
+        {state.phase !== "done" && (
         <div className="grid grid-cols-2 gap-3">
           <div>
             <h3 className="mb-1.5 text-xs font-bold text-neutral-400">Your Squad</h3>
@@ -375,59 +380,20 @@ function BlacktopInner() {
             ))}
           </div>
         </div>
-
-        {/* Results */}
-        {state.phase === "done" && series && (
-          <div className="flex flex-col items-center gap-4">
-            <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 px-6 py-5 text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Game to 21</p>
-              <p className="mt-1 text-3xl font-extrabold text-white">
-                {series.games[0].userScore} – {series.games[0].cpuScore}
-              </p>
-              <p className={`mt-1 text-lg font-bold ${series.winner === "user" ? "text-amber-400" : "text-red-400"}`}>
-                {series.winner === "user" ? "You win!" : "CPU wins"}
-              </p>
-            </div>
-
-            {/* Team strengths */}
-            <div className="flex gap-6 text-xs text-neutral-400">
-              <span>Your team: {blacktopTeamStrength(state.userRoster).toFixed(1)}</span>
-              <span>CPU team: {blacktopTeamStrength(state.cpuRoster).toFixed(1)}</span>
-            </div>
-
-            {/* Save game */}
-            <ModeSaveIndicator
-              params={{
-                mode: "blacktop",
-                category: categoryParam,
-                userRoster: serializeModeRoster(state.userRoster, BLACKTOP_POSITIONS.map((p) => BLACKTOP_POSITION_LABELS[p])),
-                cpuRoster: serializeModeRoster(state.cpuRoster, BLACKTOP_POSITIONS.map((p) => BLACKTOP_POSITION_LABELS[p])),
-                userAvgRating: blacktopTeamStrength(state.userRoster),
-                cpuAvgRating: blacktopTeamStrength(state.cpuRoster),
-                seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
-                userWon: series.winner === "user",
-              }}
-            />
-
-            {/* Play again / home */}
-            <div className="flex gap-3">
-              <Link
-                href={`/blacktop?category=${categoryParam}&t=${Date.now()}`}
-                className="rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400"
-              >
-                Run it back
-              </Link>
-              <Link
-                href="/"
-                className="rounded-xl border border-neutral-700 bg-neutral-800 px-5 py-2.5 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"
-              >
-                Home
-              </Link>
-            </div>
-          </div>
         )}
 
-        {state.history.length > 0 && <SimpleDraftHistory history={state.history} />}
+        {/* Results — same layout as the standard recap, scoring aside */}
+        {state.phase === "done" && series && (
+          <BlacktopRecap
+            category={categoryParam}
+            userRoster={state.userRoster}
+            cpuRoster={state.cpuRoster}
+            history={state.history}
+            series={series}
+          />
+        )}
+
+        {state.phase !== "done" && state.history.length > 0 && <SimpleDraftHistory history={state.history} />}
       </main>
     </>
   );

@@ -413,12 +413,13 @@ function MysteryInner() {
             />
 
             <div className="flex gap-3">
-              <Link
-                href={`/mystery?category=${categoryParam}&t=${Date.now()}`}
+              <button
+                // Full navigation: a same-route push keeps the finished draft mounted.
+                onClick={() => { window.location.href = `/mystery?category=${categoryParam}&t=${Date.now()}`; }}
                 className="rounded-xl bg-purple-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-purple-400"
               >
                 Play again
-              </Link>
+              </button>
               <Link
                 href="/"
                 className="rounded-xl border border-neutral-700 bg-neutral-800 px-5 py-2.5 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"

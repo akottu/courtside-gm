@@ -15,6 +15,10 @@ interface PlayerCardProps {
   youPassed?: boolean;
   opponentPassed?: boolean;
   slotIndex?: number;
+  /** Override the slot's position label (e.g. "G" in Blacktop). */
+  positionLabel?: string;
+  /** Override the position penalty for modes with their own slot rules. */
+  penalty?: number;
   /** Chemistry bonus this player receives (e.g. 1.0, 1.5). */
   chemistryBonus?: number;
   size?: "lg" | "md" | "row";
@@ -30,15 +34,17 @@ export default function PlayerCard({
   youPassed = false,
   opponentPassed = false,
   slotIndex,
+  positionLabel,
+  penalty: penaltyOverride,
   chemistryBonus,
   size = "lg",
   className = "",
 }: PlayerCardProps) {
   const tier = getTier(player.rating);
   const hasSlot = showRating && slotIndex !== undefined;
-  const penalty = hasSlot ? penaltyForSlot(player.positions, slotIndex as number) : 0;
+  const penalty = !hasSlot ? 0 : penaltyOverride ?? penaltyForSlot(player.positions, slotIndex as number);
   const effectiveRating = Math.max(0, player.rating - penalty);
-  const assignedPosition = hasSlot ? ROSTER_POSITIONS[slotIndex as number] : null;
+  const assignedPosition = hasSlot ? positionLabel ?? ROSTER_POSITIONS[slotIndex as number] : null;
 
   // ── Compact horizontal row (for results page) ──────────────────────
   if (size === "row") {

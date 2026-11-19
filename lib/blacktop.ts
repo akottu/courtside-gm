@@ -9,6 +9,7 @@
  */
 
 import { random, restartStreams } from "./rng";
+import { chemistryBoost } from "./chemistry";
 import { seriesWinProbability } from "./simulation";
 import type { Player, RosterEntry } from "./types";
 
@@ -107,8 +108,16 @@ export interface BlacktopSeriesResult {
   winner: "user" | "cpu";
 }
 
-/** Average effective rating across a 3-player blacktop roster. */
-export function blacktopTeamStrength(roster: (RosterEntry | null)[]): number {
+/**
+ * Team strength used by the sim: average rating after blacktop position
+ * penalties, plus the same chemistry boost standard drafts get.
+ */
+export function blacktopTeamStrength(roster: (RosterEntry | null)[], category?: string): number {
+  return blacktopEffectiveAverage(roster) + chemistryBoost(roster, category);
+}
+
+/** Average rating after blacktop position penalties (no chemistry). */
+function blacktopEffectiveAverage(roster: (RosterEntry | null)[]): number {
   const ratings = roster.map((slot, i) => {
     if (!slot) return 0;
     return slot.player.rating - blacktopPenalty(slot.player.positions, i);
@@ -178,6 +187,7 @@ export function simulateBlacktopGame(
 export function simulateBlacktopSeries(
   userRoster: (RosterEntry | null)[],
   cpuRoster: (RosterEntry | null)[],
+  category?: string,
   streamPrefix?: string
 ): BlacktopSeriesResult {
   const prefix = streamPrefix ?? "bt";
@@ -185,8 +195,8 @@ export function simulateBlacktopSeries(
     restartStreams("bt:");
   }
 
-  const userStrength = blacktopTeamStrength(userRoster);
-  const cpuStrength = blacktopTeamStrength(cpuRoster);
+  const userStrength = blacktopTeamStrength(userRoster, category);
+  const cpuStrength = blacktopTeamStrength(cpuRoster, category);
 
   const userWinsGame = random(`${prefix}:winner`) < seriesWinProbability(userStrength, cpuStrength);
   let result = simulateBlacktopGame(userStrength, cpuStrength, 1, prefix);

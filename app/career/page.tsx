@@ -399,12 +399,13 @@ function CareerInner() {
                 })()}
 
                 <div className="flex gap-3">
-                  <Link
-                    href={`/career?category=${startPool}&t=${Date.now()}`}
+                  <button
+                    // Full navigation: a same-route push keeps the finished draft mounted.
+                    onClick={() => { window.location.href = `/career?category=${startPool}&t=${Date.now()}`; }}
                     className="rounded-xl bg-green-500 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-green-400"
                   >
                     New Season
-                  </Link>
+                  </button>
                   <Link
                     href="/"
                     className="rounded-xl border border-neutral-700 bg-neutral-800 px-5 py-2.5 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"
