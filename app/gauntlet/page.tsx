@@ -7,10 +7,10 @@ import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerCard from "@/components/PlayerCard";
 import RosterSlot from "@/components/RosterSlot";
 import SiteHeader from "@/components/SiteHeader";
-import { getCpuBid, type CpuDifficulty } from "@/lib/cpu";
+import { getCpuBid, DIFFICULTY_LABELS, DIFFICULTY_COLORS, type CpuDifficulty } from "@/lib/cpu";
 import { serializeModeRoster } from "@/lib/modeSave";
 import { optimalAssignment, penaltyForSlot } from "@/lib/positionPenalty";
-import { drawPool, poolName } from "@/lib/pools";
+import { drawPool, poolName, allPoolIds } from "@/lib/pools";
 import { setSeed, random } from "@/lib/rng";
 import { simulateSeries, teamStrength, type SeriesResult } from "@/lib/simulation";
 import type { Player, RosterEntry, Roster, Side } from "@/lib/types";
@@ -24,25 +24,54 @@ export default function GauntletPage() {
   );
 }
 
-// ── Pool rotation — a different pool each round ──────────────────
-const POOL_ROTATION = [
-  "modern-day", "hall-of-fame", "fan-favorites", "all-stars",
-  "champions", "goat-debate", "nba-75", "mvps",
-  "all-nba", "highlight-reel", "clutch", "athletic-freaks",
+// ── 7 Gauntlet tiers ────────────────────────────────────────────────
+const GAUNTLET_TIERS: { name: string; difficulty: CpuDifficulty; color: string; emoji: string; rounds: number }[] = [
+  { name: "Rookie", difficulty: "rookie", color: "text-green-400", emoji: "🌱", rounds: 5 },
+  { name: "Pro", difficulty: "pro", color: "text-green-300", emoji: "⚡", rounds: 5 },
+  { name: "Starter", difficulty: "starter", color: "text-amber-400", emoji: "🏀", rounds: 5 },
+  { name: "All-Star", difficulty: "all-star", color: "text-amber-300", emoji: "⭐", rounds: 5 },
+  { name: "Superstar", difficulty: "superstar", color: "text-red-400", emoji: "💫", rounds: 5 },
+  { name: "Hall of Fame", difficulty: "hall-of-fame", color: "text-red-500", emoji: "🏆", rounds: 5 },
+  { name: "Legend", difficulty: "legend", color: "text-purple-400", emoji: "👑", rounds: Infinity },
 ];
 
-function difficultyForRound(round: number): CpuDifficulty {
-  if (round <= 1) return "easy";
-  if (round <= 2) return "medium";
-  return "hard";
+function tierForRound(round: number): typeof GAUNTLET_TIERS[number] {
+  let acc = 0;
+  for (const tier of GAUNTLET_TIERS) {
+    acc += tier.rounds === Infinity ? 999 : tier.rounds;
+    if (round <= acc) return tier;
+  }
+  return GAUNTLET_TIERS[GAUNTLET_TIERS.length - 1]; // Legend forever
 }
 
-function difficultyLabel(d: CpuDifficulty): string {
-  return d === "easy" ? "Easy" : d === "medium" ? "Medium" : "Hard";
+function tierIndexForRound(round: number): number {
+  let acc = 0;
+  for (let i = 0; i < GAUNTLET_TIERS.length; i++) {
+    acc += GAUNTLET_TIERS[i].rounds === Infinity ? 999 : GAUNTLET_TIERS[i].rounds;
+    if (round <= acc) return i;
+  }
+  return GAUNTLET_TIERS.length - 1;
 }
 
-function difficultyColor(d: CpuDifficulty): string {
-  return d === "easy" ? "text-green-400" : d === "medium" ? "text-amber-400" : "text-red-400";
+function roundInTier(round: number): number {
+  let acc = 0;
+  for (const tier of GAUNTLET_TIERS) {
+    const tierRounds = tier.rounds === Infinity ? 999 : tier.rounds;
+    if (round <= acc + tierRounds) return round - acc;
+    acc += tierRounds;
+  }
+  return round;
+}
+
+// Random pool from all available pools (10+ players to ensure a full draft)
+const VIABLE_POOLS = allPoolIds().filter((id) => {
+  try { return drawPool(id).length >= 10; } catch { return false; }
+});
+
+function randomPoolId(round: number): string {
+  if (VIABLE_POOLS.length === 0) return "modern-day";
+  const idx = Math.floor(random(`gnt-pool-${round}`) * VIABLE_POOLS.length);
+  return VIABLE_POOLS[idx];
 }
 
 // ── State types ──────────────────────────────────────────────────
@@ -59,25 +88,31 @@ interface DraftState {
   draftHistory: { player: Player; userBid: number; cpuBid: number; winner: Side; paid: number }[];
 }
 
+interface RoundResult {
+  round: number;
+  poolId: string;
+  difficulty: CpuDifficulty;
+  tierName: string;
+  series: SeriesResult;
+  userStrength: number;
+  cpuStrength: number;
+}
+
 interface GauntletState {
   round: number;
   phase: GauntletPhase;
   difficulty: CpuDifficulty;
+  tierName: string;
+  tierColor: string;
   poolId: string;
   draft: DraftState | null;
   series: SeriesResult | null;
-  /** All past round results for the run summary. */
-  results: { round: number; poolId: string; difficulty: CpuDifficulty; series: SeriesResult; userStrength: number; cpuStrength: number }[];
+  results: RoundResult[];
 }
 
 // ── Helpers ──────────────────────────────────────────────────────
-function emptyRoster(): Roster {
-  return Array(ROSTER_SIZE).fill(null);
-}
-
-function filledCount(roster: Roster): number {
-  return roster.filter(Boolean).length;
-}
+function emptyRoster(): Roster { return Array(ROSTER_SIZE).fill(null); }
+function filledCount(roster: Roster): number { return roster.filter(Boolean).length; }
 
 function autoPlace(roster: Roster, entry: RosterEntry): Roster {
   const next = [...roster];
@@ -105,22 +140,22 @@ function reoptimize(roster: Roster): Roster {
   return next;
 }
 
-function initRound(round: number): GauntletState {
-  const poolId = POOL_ROTATION[(round - 1) % POOL_ROTATION.length];
-  const difficulty = difficultyForRound(round);
+function initRound(round: number, prevResults: RoundResult[] = []): GauntletState {
+  const tier = tierForRound(round);
   setSeed(`gauntlet-${Date.now()}-r${round}`);
+  const poolId = randomPoolId(round);
   const pool = drawPool(poolId);
   const queue = [...pool];
   const current = queue.shift()!;
   return {
     round,
     phase: "drafting",
-    difficulty,
+    difficulty: tier.difficulty,
+    tierName: tier.name,
+    tierColor: tier.color,
     poolId,
     draft: {
-      pool,
-      queue,
-      current,
+      pool, queue, current,
       userBudget: STARTING_BUDGET,
       cpuBudget: STARTING_BUDGET,
       userRoster: emptyRoster(),
@@ -128,14 +163,14 @@ function initRound(round: number): GauntletState {
       draftHistory: [],
     },
     series: null,
-    results: [],
+    results: prevResults,
   };
 }
 
 // ── Component ────────────────────────────────────────────────────
 function GauntletInner() {
   const [state, setState] = useState<GauntletState>(() => initRound(1));
-  const prevResultsRef = useRef<GauntletState["results"]>([]);
+  const prevResultsRef = useRef<RoundResult[]>([]);
 
   const bid = useCallback((amount: number) => {
     setState((prev) => {
@@ -175,28 +210,27 @@ function GauntletInner() {
       const userFull = filledCount(userRoster) >= ROSTER_SIZE;
       const cpuFull = filledCount(cpuRoster) >= ROSTER_SIZE;
 
-      // Both full — draft done, simulate
-      if (userFull && cpuFull) {
-        const finalUser = reoptimize(userRoster);
-        const finalCpu = reoptimize(cpuRoster);
+      function finishDraft(uRoster: Roster, cRoster: Roster, hist: typeof draftHistory, uBud: number, cBud: number, q: Player[]) {
+        const finalUser = reoptimize(uRoster);
+        const finalCpu = reoptimize(cRoster);
         const series = simulateSeries(finalUser, finalCpu, prev.poolId, `gnt-r${prev.round}`);
-        const roundResult = {
-          round: prev.round,
-          poolId: prev.poolId,
-          difficulty: prev.difficulty,
-          series,
-          userStrength: teamStrength(finalUser),
-          cpuStrength: teamStrength(finalCpu),
+        const roundResult: RoundResult = {
+          round: prev.round, poolId: prev.poolId, difficulty: prev.difficulty,
+          tierName: prev.tierName, series,
+          userStrength: teamStrength(finalUser), cpuStrength: teamStrength(finalCpu),
         };
         const results = [...prevResultsRef.current, roundResult];
         prevResultsRef.current = results;
         return {
           ...prev,
-          phase: series.winner === "user" ? "simulated" : "eliminated",
-          draft: { ...d, current: null, userBudget, cpuBudget, userRoster: finalUser, cpuRoster: finalCpu, draftHistory },
-          series,
-          results,
+          phase: (series.winner === "user" ? "simulated" : "eliminated") as GauntletPhase,
+          draft: { ...d, queue: q, current: null, userBudget: uBud, cpuBudget: cBud, userRoster: finalUser, cpuRoster: finalCpu, draftHistory: hist },
+          series, results,
         };
+      }
+
+      if (userFull && cpuFull) {
+        return finishDraft(userRoster, cpuRoster, draftHistory, userBudget, cpuBudget, []);
       }
 
       // Auto-award remaining if one side full
@@ -210,75 +244,34 @@ function GauntletInner() {
           else cpuRoster = autoPlace(cpuRoster, autoEntry);
           draftHistory.push({ player: p, userBid: 0, cpuBid: 0, winner: side, paid: 0 });
         }
-        const finalUser = reoptimize(userRoster);
-        const finalCpu = reoptimize(cpuRoster);
-        const series = simulateSeries(finalUser, finalCpu, prev.poolId, `gnt-r${prev.round}`);
-        const roundResult = {
-          round: prev.round,
-          poolId: prev.poolId,
-          difficulty: prev.difficulty,
-          series,
-          userStrength: teamStrength(finalUser),
-          cpuStrength: teamStrength(finalCpu),
-        };
-        const results = [...prevResultsRef.current, roundResult];
-        prevResultsRef.current = results;
-        return {
-          ...prev,
-          phase: series.winner === "user" ? "simulated" : "eliminated",
-          draft: { ...d, queue: [], current: null, userBudget, cpuBudget, userRoster: finalUser, cpuRoster: finalCpu, draftHistory },
-          series,
-          results,
-        };
+        return finishDraft(userRoster, cpuRoster, draftHistory, userBudget, cpuBudget, []);
       }
 
-      // Next player
       const next = queue.shift() ?? null;
-      return {
-        ...prev,
-        draft: { ...d, queue, current: next, userBudget, cpuBudget, userRoster, cpuRoster, draftHistory },
-      };
+      return { ...prev, draft: { ...d, queue, current: next, userBudget, cpuBudget, userRoster, cpuRoster, draftHistory } };
     });
   }, []);
 
   const pass = useCallback(() => bid(0), [bid]);
 
   function nextRound() {
-    const nextRoundNum = state.round + 1;
-    const poolId = POOL_ROTATION[(nextRoundNum - 1) % POOL_ROTATION.length];
-    const difficulty = difficultyForRound(nextRoundNum);
-    setSeed(`gauntlet-${Date.now()}-r${nextRoundNum}`);
-    const pool = drawPool(poolId);
-    const queue = [...pool];
-    const current = queue.shift()!;
-    setState({
-      round: nextRoundNum,
-      phase: "drafting",
-      difficulty,
-      poolId,
-      draft: {
-        pool,
-        queue,
-        current,
-        userBudget: STARTING_BUDGET,
-        cpuBudget: STARTING_BUDGET,
-        userRoster: emptyRoster(),
-        cpuRoster: emptyRoster(),
-        draftHistory: [],
-      },
-      series: null,
-      results: prevResultsRef.current,
-    });
+    const nextNum = state.round + 1;
+    setState(initRound(nextNum, prevResultsRef.current));
   }
 
   function restart() {
     prevResultsRef.current = [];
-    const fresh = initRound(1);
-    setState(fresh);
+    setState(initRound(1));
   }
 
   const d = state.draft;
   const last = d && d.draftHistory.length > 0 ? d.draftHistory[d.draftHistory.length - 1] : null;
+  const tier = tierForRound(state.round);
+  const tierIdx = tierIndexForRound(state.round);
+  const roundNum = roundInTier(state.round);
+  const tierRounds = tier.rounds === Infinity ? "∞" : tier.rounds;
+  const nextTier = state.round < 35 ? tierForRound(state.round + 1) : null;
+  const tierChanged = nextTier && nextTier.name !== tier.name;
 
   return (
     <>
@@ -289,9 +282,6 @@ function GauntletInner() {
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-amber-400">🔥 Gauntlet</span>
             <span className="ml-2 text-xs text-neutral-500">Round {state.round}</span>
-            <span className={`ml-2 text-xs font-bold ${difficultyColor(state.difficulty)}`}>
-              {difficultyLabel(state.difficulty)} CPU
-            </span>
           </div>
           {d && (
             <div className="flex gap-4 text-sm font-bold">
@@ -301,14 +291,37 @@ function GauntletInner() {
           )}
         </div>
 
-        {/* Round info bar */}
-        <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5 text-center">
-          <p className="text-xs text-neutral-400">
-            {poolName(state.poolId)} pool ·{" "}
-            <span className={difficultyColor(state.difficulty)}>{difficultyLabel(state.difficulty)}</span> CPU
-            {state.round > 1 && (
-              <> · 🔥 {state.round - 1} win{state.round - 1 !== 1 ? "s" : ""} so far</>
-            )}
+        {/* Tier progress bar */}
+        <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
+          <div className="mb-2 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="text-lg">{tier.emoji}</span>
+              <span className={`text-sm font-bold ${tier.color}`}>{tier.name} Tier</span>
+              <span className="text-xs text-neutral-500">Round {roundNum}/{tierRounds}</span>
+            </div>
+            <span className={`text-xs font-bold ${DIFFICULTY_COLORS[state.difficulty] ?? "text-neutral-400"}`}>
+              {DIFFICULTY_LABELS[state.difficulty] ?? state.difficulty} CPU
+            </span>
+          </div>
+          {/* Tier dots */}
+          <div className="flex gap-1">
+            {GAUNTLET_TIERS.map((t, i) => {
+              const isCurrent = i === tierIdx;
+              const isPast = i < tierIdx;
+              return (
+                <div
+                  key={t.name}
+                  className={`h-1.5 flex-1 rounded-full transition ${
+                    isCurrent ? "bg-amber-500" : isPast ? "bg-green-500/60" : "bg-neutral-800"
+                  }`}
+                  title={t.name}
+                />
+              );
+            })}
+          </div>
+          <p className="mt-1.5 text-center text-xs text-neutral-500">
+            {poolName(state.poolId)} pool
+            {state.round > 1 && <> · 🔥 {state.round - 1} win{state.round - 1 !== 1 ? "s" : ""}</>}
           </p>
         </div>
 
@@ -339,7 +352,7 @@ function GauntletInner() {
           </div>
         )}
 
-        {/* Rosters — below bidding */}
+        {/* Rosters */}
         {d && (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
@@ -361,11 +374,13 @@ function GauntletInner() {
           </div>
         )}
 
-        {/* Series result — won round */}
+        {/* Won round */}
         {state.phase === "simulated" && state.series && (
           <div className="flex flex-col items-center gap-4">
             <div className="rounded-2xl border border-green-500/40 bg-green-500/5 px-6 py-5 text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-green-400">Round {state.round} — Victory!</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-green-400">
+                {tier.emoji} {tier.name} Tier — Round {roundNum} Victory!
+              </p>
               <p className="mt-1 text-3xl font-extrabold text-white">
                 {state.series.userWins} – {state.series.cpuWins}
               </p>
@@ -388,12 +403,23 @@ function GauntletInner() {
               ))}
             </div>
 
+            {/* Tier promotion message */}
+            {tierChanged && nextTier && (
+              <div className="rounded-xl border border-amber-500/40 bg-amber-500/5 px-4 py-3 text-center">
+                <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Tier Up!</p>
+                <p className="mt-1 text-sm text-white">
+                  <span className={tier.color}>{tier.emoji} {tier.name}</span>
+                  {" → "}
+                  <span className={nextTier.color}>{nextTier.emoji} {nextTier.name}</span>
+                </p>
+              </div>
+            )}
+
             <p className="text-xs text-neutral-500">
-              Next: Round {state.round + 1} ·{" "}
-              <span className={difficultyColor(difficultyForRound(state.round + 1))}>
-                {difficultyLabel(difficultyForRound(state.round + 1))} CPU
-              </span>{" "}
-              · {poolName(POOL_ROTATION[state.round % POOL_ROTATION.length])}
+              Next: Round {state.round + 1}
+              {nextTier && (
+                <> · <span className={nextTier.color}>{nextTier.name}</span> · {DIFFICULTY_LABELS[nextTier.difficulty]} CPU</>
+              )}
             </p>
 
             <button
@@ -415,6 +441,9 @@ function GauntletInner() {
               </p>
               <p className="mt-2 text-lg font-bold text-neutral-300">
                 🔥 Final streak: {state.round - 1} win{state.round - 1 !== 1 ? "s" : ""}
+              </p>
+              <p className="mt-1 text-xs text-neutral-500">
+                Reached: <span className={tier.color}>{tier.emoji} {tier.name} Tier</span> · Round {roundNum}
               </p>
             </div>
 
@@ -441,7 +470,7 @@ function GauntletInner() {
                     <div key={r.round} className="flex items-center justify-between text-xs">
                       <span className="text-neutral-400">
                         R{r.round} · {poolName(r.poolId)} ·{" "}
-                        <span className={difficultyColor(r.difficulty)}>{difficultyLabel(r.difficulty)}</span>
+                        <span className={DIFFICULTY_COLORS[r.difficulty] ?? "text-neutral-400"}>{r.tierName}</span>
                       </span>
                       <span className={r.series.winner === "user" ? "font-bold text-green-400" : "font-bold text-red-400"}>
                         {r.series.userWins}–{r.series.cpuWins}
@@ -452,7 +481,7 @@ function GauntletInner() {
               </div>
             )}
 
-            {/* Save gauntlet run */}
+            {/* Save */}
             {state.draft && (
               <ModeSaveIndicator
                 params={{
@@ -465,7 +494,7 @@ function GauntletInner() {
                   seriesResult: `${Math.max(state.series!.userWins, state.series!.cpuWins)}-${Math.min(state.series!.userWins, state.series!.cpuWins)}`,
                   userWon: false,
                 }}
-                difficulty={difficultyForRound(state.round)}
+                difficulty={state.difficulty}
               />
             )}
 
