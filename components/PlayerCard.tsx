@@ -150,9 +150,6 @@ export default function PlayerCard({
             >
               {player.rating}
             </span>
-            <span className="text-[9px] font-bold uppercase tracking-wider" style={{ color: tier.color }}>
-              {tier.name}
-            </span>
           </div>
         )}
       </div>
@@ -225,11 +222,6 @@ export default function PlayerCard({
           ))}
         </div>
 
-        {showRating && (
-          <p className="text-[11px] uppercase tracking-wide" style={{ color: tier.color }}>
-            {tier.name} Tier
-          </p>
-        )}
       </div>
 
       {hasBids && (

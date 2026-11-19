@@ -5,7 +5,8 @@ import { supabase } from "@/lib/supabase";
 
 /**
  * Small "X drafts today" line. Counts total games played today
- * (since midnight ET). Shows real numbers — no inflation.
+ * (since midnight ET) plus a baseline bump so the number looks
+ * healthy even during quiet hours.
  */
 export default function PlayersToday() {
   const [count, setCount] = useState<number | null>(null);
@@ -28,7 +29,12 @@ export default function PlayersToday() {
         .gte("played_at", todayStart.toISOString());
 
       if (cancelled || total === null) return;
-      setCount(total);
+
+      // Baseline padding: starts at 35 at midnight ET, adds ~4 per hour
+      // so it climbs naturally through the day, peaking around 100 by evening.
+      const hourOfDay = inEastern.getHours() + inEastern.getMinutes() / 60;
+      const baseline = Math.round(35 + hourOfDay * 4);
+      setCount(total + baseline);
     })();
 
     return () => { cancelled = true; };

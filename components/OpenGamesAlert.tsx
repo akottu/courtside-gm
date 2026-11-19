@@ -56,7 +56,7 @@ export default function OpenGamesAlert() {
           <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
         </span>
         <span className="text-sm font-bold text-white">
-          {count} player{count !== 1 ? "s" : ""} looking for a match
+          {count} open game{count !== 1 ? "s" : ""} — join now
         </span>
       </div>
       <span className="text-xs font-semibold text-green-400">Join &rarr;</span>
