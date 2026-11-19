@@ -278,7 +278,7 @@ function BlacktopInner() {
         {/* Header bar */}
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">Blacktop 3v3</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-teal-400">Blacktop 3v3</span>
             <span className="ml-2 text-xs text-neutral-500">{cat}</span>
           </div>
           <div className="flex gap-4 text-sm font-bold">

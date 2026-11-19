@@ -26,7 +26,7 @@ interface ModeInfo {
 }
 
 const MODES: ModeInfo[] = [
-  { id: "blacktop",    name: "Blacktop",    emoji: "🏀", color: "#06b6d4", href: "/blacktop",    tagline: "3v3 · $15 budget · first to 21" },
+  { id: "blacktop",    name: "Blacktop",    emoji: "🏀", color: "#14b8a6", href: "/blacktop",    tagline: "3v3 · $15 budget · first to 21" },
   { id: "full-gm",     name: "Full GM",     emoji: "📋", color: "#3b82f6", href: "/full-gm",     tagline: "13-man roster · $100 budget" },
   { id: "gauntlet",    name: "Gauntlet",    emoji: "🔥", color: "#ef4444", href: "/gauntlet",    tagline: "Climb 7 tiers of tougher CPUs" },
   { id: "playoff-run", name: "Playoff",     emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "4 rounds to a title" },
