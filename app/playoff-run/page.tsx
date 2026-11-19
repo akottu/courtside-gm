@@ -1,19 +1,41 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
-import DraftBoard from "@/components/draft/DraftBoard";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import BidInput from "@/components/BidInput";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import VisualBracket from "@/components/group/VisualBracket";
 import ModeSaveIndicator from "@/components/ModeSaveIndicator";
-import { chemistryBoost } from "@/lib/chemistry";
-import { type CpuDifficulty } from "@/lib/cpu";
-import { bestSlotForPosition, createModeDraft, reoptimizeRoster, rulesOf, type DraftState } from "@/lib/draft";
+import PlayerCard from "@/components/PlayerCard";
+import PlayerSilhouette from "@/components/PlayerSilhouette";
+import RosterSlot from "@/components/RosterSlot";
+import { chemistryBoost, chemistryBonuses, teammatePairs } from "@/lib/chemistry";
+import { DIFFICULTY_COLORS, DIFFICULTY_LABELS, getCpuBid, type CpuDifficulty } from "@/lib/cpu";
+import { pickSlotFromOptions, type DraftState, type HistoryEntry } from "@/lib/draft";
+import {
+  createGroupDraft,
+  groupBidders,
+  groupCurrentPlayer,
+  groupOpenSlots,
+  groupPlacementOptions,
+  groupToPlace,
+  placeGroupPick,
+  playBracket,
+  resolveGroupRound,
+  startGroupRounds,
+  type GroupAction,
+  type GroupHistoryEntry,
+  type GroupResults,
+  type GroupState,
+} from "@/lib/groupDraft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { drawPool, poolName } from "@/lib/pools";
+import { getPool, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed } from "@/lib/rng";
-import { simulateSeries, teamStrength, type SeriesResult } from "@/lib/simulation";
-import { ROSTER_SIZE, type Roster } from "@/lib/types";
-import { useModeDraft } from "@/lib/useModeDraft";
+import { teamStrength, type SeriesResult } from "@/lib/simulation";
+import { getTier } from "@/lib/tiers";
+import type { CategoryId } from "@/lib/types";
+import { useScrollIntoView } from "@/lib/useScrollIntoView";
 
 export default function PlayoffRunPage() {
   return (
@@ -23,165 +45,211 @@ export default function PlayoffRunPage() {
   );
 }
 
-// ── 8-team bracket ──────────────────────────────────────────────
+/**
+ * Playoff Run: an 8-GM draft — you and 7 CPU GMs bidding on one shared pool
+ * of 40 players — then every team is seeded by rating into an 8-team bracket
+ * of 7-game series. Runs on the group draft engine (lib/groupDraft): the
+ * highest bid wins, ties and double passes go by waiver priority, and once
+ * one GM is the only one still drafting they get the rest free.
+ */
+const ME = 0;
+const SEATS = 8;
 const ROUND_NAMES = ["Quarterfinals", "Semifinals", "Finals"] as const;
-const DRAFT_DIFFICULTY: CpuDifficulty = "starter";
-const TEAM_NAMES = ["Team 1", "Team 2", "Team 3", "Team 4", "Team 5", "Team 6", "Team 7"];
+const REVEAL_MS = 1900;
+/** The seven CPU GMs, weakest to toughest. */
+const CPU_GMS: { name: string; difficulty: CpuDifficulty }[] = [
+  { name: "Rivera", difficulty: "pro" },
+  { name: "Okafor", difficulty: "starter" },
+  { name: "Lindqvist", difficulty: "starter" },
+  { name: "Brooks", difficulty: "all-star" },
+  { name: "Tanaka", difficulty: "all-star" },
+  { name: "Delgado", difficulty: "superstar" },
+  { name: "Whitfield", difficulty: "hall-of-fame" },
+];
 
-interface BracketTeam {
-  name: string;
-  roster: Roster;
-  strength: number;
-  isUser: boolean;
-  poolId: string;
-}
-
-interface BracketMatchup {
-  teamA: number; // index into teams[]
-  teamB: number;
-  series: SeriesResult | null;
-  winner: number | null; // index of winning team
-}
-
-interface Bracket {
-  teams: BracketTeam[];
-  rounds: BracketMatchup[][];
-  currentRound: number;
-  userTeamIdx: number;
-  phase: "simulating" | "done";
-  champion: boolean;
-}
-
-/** A CPU playoff team: the five best players of a random pool, in their best slots. */
-function buildCpuTeam(poolId: string, seed: string): Roster {
-  setSeed(seed);
-  const roster: Roster = Array(ROSTER_SIZE).fill(null);
-  const best = [...drawPool(poolId)].sort((a, b) => b.rating - a.rating).slice(0, ROSTER_SIZE);
-  for (const player of best) {
-    roster[bestSlotForPosition(player.positions, roster)] = { player, paid: 0, userBid: 0, cpuBid: 0 };
+/** Puts every won-but-unplaced player in his least-penalty slot, for every GM. */
+function placeAll(state: GroupState): GroupState {
+  let s = state;
+  for (let seat = 0; seat < s.seats.length; seat++) {
+    for (let guard = 0; guard < 10; guard++) {
+      const entry = groupToPlace(s, seat);
+      if (!entry) break;
+      s = placeGroupPick(s, seat, pickSlotFromOptions(entry.player.positions, groupPlacementOptions(s, seat)));
+    }
   }
-  return reoptimizeRoster(roster);
+  return s;
 }
 
-function buildBracket(draft: DraftState): Bracket {
-  const userTeam: BracketTeam = {
-    name: "You",
-    roster: draft.userRoster,
-    strength: teamStrength(draft.userRoster),
-    isUser: true,
-    poolId: draft.category,
-  };
-  const cpuTeams: BracketTeam[] = TEAM_NAMES.map((name, i) => {
-    const poolId = pickRandomPool();
-    const roster = buildCpuTeam(poolId, `po-cpu-${i}-${Date.now()}`);
-    return { name, roster, strength: teamStrength(roster), isUser: false, poolId };
+/** Each CPU GM's move on the player up now. */
+function cpuActions(state: GroupState): Record<number, GroupAction> {
+  const player = groupCurrentPlayer(state);
+  if (!player) return {};
+  const bidders = groupBidders(state);
+  const queue = state.queue ?? [];
+  const poolAvgRating = queue.reduce((sum, p) => sum + p.rating, 0) / Math.max(1, queue.length);
+  const actions: Record<number, GroupAction> = {};
+  for (const seat of bidders) {
+    if (seat === ME) continue;
+    const rivals = bidders.filter((s) => s !== seat);
+    const decision = getCpuBid({
+      player,
+      budget: state.seats[seat].budget,
+      slotsRemaining: groupOpenSlots(state, seat),
+      opponentSlotsRemaining: Math.max(0, ...rivals.map((s) => groupOpenSlots(state, s))),
+      opponentBudget: Math.max(0, ...rivals.map((s) => state.seats[s].budget)),
+      poolAvgRating,
+      cpuRoster: state.seats[seat].roster,
+      category: state.category,
+      difficulty: CPU_GMS[seat - 1].difficulty,
+    });
+    // The bidding AI is tuned for 1-on-1, where going all-in on a star can be
+    // right. With seven rivals there are stars every round, so keep money for
+    // the rest of the roster: at most ~2 slots' worth until the last slot.
+    const slots = groupOpenSlots(state, seat);
+    const cap = slots <= 1 ? state.seats[seat].budget : Math.ceil((state.seats[seat].budget / slots) * GROUP_BID_CAP);
+    actions[seat] = decision.passed ? { passed: true, amount: 0 } : { passed: false, amount: Math.min(decision.amount, cap) };
+  }
+  return actions;
+}
+
+/** In the 8-GM draft, the most slots' worth of money a CPU GM puts into one player. */
+const GROUP_BID_CAP = 2.2;
+
+/** Plays rounds with no human move left (your roster is full) straight through. */
+function playOut(state: GroupState): GroupState {
+  let s = state;
+  for (let guard = 0; guard < 200 && !s.done && !groupBidders(s).includes(ME); guard++) {
+    s = placeAll(resolveGroupRound(s, cpuActions(s)));
+  }
+  return s;
+}
+
+/** The group history as two-sided rounds from your seat: your bid vs the best rival bid. */
+function toHistory(state: GroupState): HistoryEntry[] {
+  return state.history.map((h): HistoryEntry => {
+    const mine = h.bids.find((b) => b.seat === ME);
+    const rivals = h.bids.filter((b) => b.seat !== ME && !b.passed);
+    const topRival = rivals.reduce((max, b) => Math.max(max, b.amount), 0);
+    return {
+      player: h.player,
+      userBid: mine && !mine.passed ? mine.amount : 0,
+      cpuBid: topRival,
+      userPassed: !mine || mine.passed,
+      cpuPassed: rivals.length === 0,
+      winner: h.winner === null ? null : h.winner === ME ? "user" : "cpu",
+      amountPaid: h.amountPaid,
+      tie: h.how === "requeued" || h.how === "priority",
+      coinFlip: false,
+      round: h.round,
+      autoAwarded: h.how === "free",
+    };
   });
-  const teams = [userTeam, ...cpuTeams].sort(() => Math.random() - 0.5);
+}
+
+/** A bracket series seen from your side (series results are from seat a's side). */
+function mySeries(s: SeriesResult, iAmA: boolean): SeriesResult {
+  if (iAmA) return s;
   return {
-    teams,
-    userTeamIdx: teams.findIndex((t) => t.isUser),
-    // Quarterfinals: 0v7, 1v6, 2v5, 3v4
-    rounds: [
-      [
-        [0, 7],
-        [1, 6],
-        [2, 5],
-        [3, 4],
-      ].map(([teamA, teamB]) => ({ teamA, teamB, series: null, winner: null })),
-    ],
-    currentRound: 0,
-    phase: "simulating",
-    champion: false,
+    ...s,
+    games: s.games.map((g) => ({ ...g, userScore: g.cpuScore, cpuScore: g.userScore, userWin: !g.userWin })),
+    userWins: s.cpuWins,
+    cpuWins: s.userWins,
+    winner: s.winner === "user" ? "cpu" : "user",
   };
 }
 
-/** A matchup's series seen from the user's side (simulateSeries calls team A "user"). */
-function userView(series: SeriesResult, userIsA: boolean): SeriesResult {
-  if (userIsA) return series;
-  return {
-    ...series,
-    games: series.games.map((g) => ({ ...g, userScore: g.cpuScore, cpuScore: g.userScore, userWin: !g.userWin })),
-    userWins: series.cpuWins,
-    cpuWins: series.userWins,
-    winner: series.winner === "user" ? "cpu" : "user",
-  };
-}
+const nameOf = (state: GroupState, seat: number) => (seat === ME ? "You" : state.seats[seat].name);
 
-function BracketView({ bracket }: { bracket: Bracket }) {
+function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) {
+  const bids = [...h.bids].sort((a, b) => (a.passed ? -1 : a.amount) - (b.passed ? -1 : b.amount)).reverse();
+  const outcome =
+    h.how === "requeued"
+      ? "Everyone passed — back of the line."
+      : h.how === "free"
+        ? `${nameOf(state, h.winner!)} ${h.winner === ME ? "get" : "gets"} him free.`
+        : h.winner === ME
+          ? `You win him for $${h.amountPaid}!${h.how === "priority" ? " (tie → priority)" : ""}`
+          : `${nameOf(state, h.winner!)} wins him for $${h.amountPaid}.${h.how === "priority" ? " (tie → priority)" : ""}`;
   return (
-    <div className="flex w-full flex-col gap-5">
-      {bracket.rounds.map((round, ri) => (
-        <div key={ri} className="w-full">
-          <p className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">
-            {ROUND_NAMES[ri] ?? `Round ${ri + 1}`}
-          </p>
-          <div className="flex flex-col gap-2">
-            {round.map((m, mi) => {
-              const a = bracket.teams[m.teamA];
-              const b = bracket.teams[m.teamB];
-              const done = m.winner !== null;
-              const userIn = a.isUser || b.isUser;
-              const row = (team: BracketTeam, idx: number) => (
-                <span
-                  className={`text-sm font-bold ${
-                    team.isUser ? "text-amber-400" : m.winner === idx ? "text-green-400" : "text-neutral-300"
-                  } ${done && m.winner !== idx ? "line-through opacity-50" : ""}`}
-                >
-                  {team.name}
-                  <span className="ml-1 text-[10px] text-neutral-500">{team.strength.toFixed(1)}</span>
-                </span>
-              );
-              return (
-                <div
-                  key={mi}
-                  className={`animate-slide-in rounded-xl border px-4 py-2.5 ${
-                    userIn ? "border-amber-500/30 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex flex-col gap-0.5">
-                      {row(a, m.teamA)}
-                      {row(b, m.teamB)}
-                    </div>
-                    {done && m.series ? (
-                      <div className="text-right">
-                        <p className="font-mono text-sm font-bold text-white">
-                          {Math.max(m.series.userWins, m.series.cpuWins)}–{Math.min(m.series.userWins, m.series.cpuWins)}
-                        </p>
-                        <p
-                          className={`text-[10px] font-bold ${
-                            bracket.teams[m.winner!].isUser ? "text-green-400" : userIn ? "text-red-400" : "text-neutral-500"
-                          }`}
-                        >
-                          {bracket.teams[m.winner!].isUser ? "You advance" : userIn ? "You lose" : `${bracket.teams[m.winner!].name} wins`}
-                        </p>
-                      </div>
-                    ) : (
-                      <span className="text-xs text-neutral-600">Playing…</span>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+    <div className="flex w-full animate-pop flex-col items-center gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-5 text-center">
+      <div className="flex items-center gap-2.5">
+        <PlayerSilhouette teams={h.player.teams} number={h.player.number} name={h.player.name} className="h-10 w-10" />
+        <p className="text-sm text-neutral-400">{h.player.name}</p>
+      </div>
+      <div className="grid w-full grid-cols-2 gap-x-4 gap-y-1 text-sm">
+        {bids.map((b) => (
+          <div
+            key={b.seat}
+            className={`flex items-center justify-between rounded-md px-2 py-0.5 ${
+              b.seat === h.winner ? "bg-amber-500/10 font-bold text-amber-300" : b.seat === ME ? "text-white" : "text-neutral-400"
+            }`}
+          >
+            <span className="truncate">{nameOf(state, b.seat)}</span>
+            <span className="font-mono">{b.passed ? "Pass" : `$${b.amount}`}</span>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
+      <p
+        className={`text-base font-bold ${
+          h.winner === ME ? "text-amber-400" : h.winner === null ? "text-neutral-400" : "text-red-400"
+        }`}
+      >
+        {outcome}
+      </p>
+    </div>
+  );
+}
+
+function FieldPanel({ state }: { state: GroupState }) {
+  return (
+    <div className="flex flex-col gap-2">
+      {state.seats.slice(1).map((seat, i) => {
+        const gm = CPU_GMS[i];
+        const players = seat.roster.filter(Boolean);
+        return (
+          <div key={gm.name} className="rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="truncate text-sm font-semibold text-white">{gm.name}</span>
+              <span className={`shrink-0 text-[10px] font-bold uppercase ${DIFFICULTY_COLORS[gm.difficulty] ?? "text-neutral-400"}`}>
+                {DIFFICULTY_LABELS[gm.difficulty]}
+              </span>
+            </div>
+            <div className="mt-0.5 flex items-center justify-between text-[11px] text-neutral-500">
+              <span className="font-mono text-amber-400">${seat.budget}</span>
+              <span>{players.length}/5</span>
+            </div>
+            {players.length > 0 && (
+              <p className="mt-1 truncate text-[11px] text-neutral-400">
+                {players.map((e, j) => (
+                  <span key={j} className="mr-1.5">
+                    {e!.player.name.split(" ").pop()}{" "}
+                    <span style={{ color: getTier(e!.player.rating).color }}>{e!.player.rating}</span>
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }
 
 function PlayoffRunInner() {
-  const { draft, setDraft, bid, pass, place } = useModeDraft(null);
-  const [bracket, setBracket] = useState<Bracket | null>(null);
+  const [state, setState] = useState<GroupState | null>(null);
+  const [reveal, setReveal] = useState<GroupHistoryEntry | null>(null);
+  const [results, setResults] = useState<GroupResults | null>(null);
   const initRef = useRef(false);
 
   const start = useCallback(() => {
     setSeed(`playoff-${Date.now()}`);
-    const poolId = pickRandomPool();
-    setBracket(null);
-    setDraft(createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DRAFT_DIFFICULTY }));
+    const category = pickRandomPool(SEATS * 5) as CategoryId;
+    const members = [{ userId: "you", name: "You" }, ...CPU_GMS.map((g, i) => ({ userId: `cpu-${i}`, name: g.name }))];
+    setState(placeAll(startGroupRounds(createGroupDraft(category, getPool(category), members))));
+    setReveal(null);
+    setResults(null);
     window.scrollTo(0, 0);
-  }, [setDraft]);
+  }, []);
 
   useEffect(() => {
     if (initRef.current) return;
@@ -189,128 +257,221 @@ function PlayoffRunInner() {
     start();
   }, [start]);
 
-  // Draft finished → seed the bracket.
-  useEffect(() => {
-    if (draft?.phase === "done" && !bracket) setBracket(buildBracket(draft));
-  }, [draft, bracket]);
+  const act = useCallback(
+    (action: GroupAction) => {
+      if (!state || state.done || reveal) return;
+      const next = placeAll(resolveGroupRound(state, { ...cpuActions(state), [ME]: action }));
+      setState(next);
+      setReveal(next.history[next.history.length - 1] ?? null);
+    },
+    [state, reveal]
+  );
 
-  // Play the bracket one round at a time, pausing so each round shows.
+  // After the reveal: carry on, playing out the rest if your roster is full.
   useEffect(() => {
-    if (!bracket || bracket.phase !== "simulating") return;
+    if (!reveal) return;
+    if (reveal.winner === ME) import("@/lib/sounds").then((m) => m.playBidWin()).catch(() => {});
+    else if (reveal.winner !== null) import("@/lib/sounds").then((m) => m.playBidLoss()).catch(() => {});
     const t = setTimeout(() => {
-      setBracket((prev) => {
-        if (!prev || prev.phase !== "simulating") return prev;
-        const r = prev.currentRound;
-        const simmed = prev.rounds[r].map((m) => {
-          const a = prev.teams[m.teamA];
-          const b = prev.teams[m.teamB];
-          const series = simulateSeries(a.roster, b.roster, a.poolId, `po-r${r}-${m.teamA}v${m.teamB}`);
-          return { ...m, series, winner: series.winner === "user" ? m.teamA : m.teamB };
-        });
-        const rounds = prev.rounds.map((round, i) => (i === r ? simmed : round));
-        const userMatch = simmed.find((m) => m.teamA === prev.userTeamIdx || m.teamB === prev.userTeamIdx);
-        const userAdvanced = userMatch?.winner === prev.userTeamIdx;
-        if (r >= ROUND_NAMES.length - 1 || !userAdvanced) {
-          return { ...prev, rounds, phase: "done", champion: userAdvanced && r >= ROUND_NAMES.length - 1 };
-        }
-        const next: BracketMatchup[] = [];
-        for (let i = 0; i + 1 < simmed.length; i += 2) {
-          next.push({ teamA: simmed[i].winner!, teamB: simmed[i + 1].winner!, series: null, winner: null });
-        }
-        return { ...prev, rounds: [...rounds, next], currentRound: r + 1 };
-      });
-    }, 1400);
+      setReveal(null);
+      setState((s) => (s ? playOut(s) : s));
+    }, REVEAL_MS);
     return () => clearTimeout(t);
-  }, [bracket]);
+  }, [reveal]);
 
-  if (!draft) {
+  // Out of money: no choice left, so bid $0 automatically.
+  const current = state ? groupCurrentPlayer(state) : null;
+  const myBudget = state?.seats[ME].budget ?? 0;
+  useEffect(() => {
+    if (state && !state.done && !reveal && current && myBudget <= 0 && groupBidders(state).includes(ME)) {
+      act({ passed: false, amount: 0 });
+    }
+  }, [state, reveal, current, myBudget, act]);
+
+  // Draft over: seed and play the bracket.
+  useEffect(() => {
+    if (state?.done && !results && !reveal) setResults(playBracket(state));
+  }, [state, results, reveal]);
+
+  const centerRef = useScrollIntoView<HTMLDivElement>(state ? `${state.history.length}-${reveal ? "r" : "b"}` : null);
+
+  const myChem = useMemo(() => {
+    if (!state) return null;
+    const roster = state.seats[ME].roster;
+    const slots = new Set<number>();
+    teammatePairs(roster, state.category).forEach((info) => info.slots.forEach((s) => slots.add(s)));
+    return { bonuses: chemistryBonuses(roster, state.category), slots };
+  }, [state]);
+
+  if (!state || !myChem) {
     return <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the playoffs…</main>;
   }
 
-  if (draft.phase !== "done") {
+  // ── Draft ────────────────────────────────────────────────────────
+  if (!results) {
+    const me = state.seats[ME];
+    const richest = Math.max(...state.seats.slice(1).map((s) => s.budget));
+    const left = (state.queue ?? []).length;
     return (
-      <DraftBoard
-        draft={draft}
-        categoryName={`🏆 Playoff Run · ${poolName(draft.category)}`}
-        onBid={bid}
-        onPass={pass}
-        onPlace={place}
-        top={
-          <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5 text-center text-xs text-neutral-400">
-            Draft your team, then take it through an 8-team bracket: Quarterfinals → Semifinals → Finals.
+      <main className="mx-auto flex min-h-screen max-w-5xl flex-col">
+        <div className="sticky top-0 z-10 border-b border-neutral-800 bg-[#0a0a0a]/90 backdrop-blur">
+          <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+            <div className="flex flex-col">
+              <span className="text-xs text-neutral-500">You</span>
+              <span className="font-mono text-lg font-bold text-amber-400">${me.budget}</span>
+              <span className="text-[11px] text-neutral-500">{groupOpenSlots(state, ME)} slots left</span>
+            </div>
+            <div className="text-center">
+              <Link href="/" className="text-sm font-bold tracking-wide text-white transition hover:text-amber-400">
+                Courtside GM
+              </Link>
+              <p className="text-[11px] text-neutral-500">🏆 Playoff Run · {poolName(state.category)}</p>
+            </div>
+            <div className="flex flex-col items-end">
+              <span className="text-xs text-neutral-500">7 CPU GMs</span>
+              <span className="font-mono text-lg font-bold text-amber-400">${richest}</span>
+              <span className="text-[11px] text-neutral-500">richest rival</span>
+            </div>
           </div>
-        }
-      />
-    );
-  }
+        </div>
 
-  if (!bracket || bracket.phase !== "done") {
-    return (
-      <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-4 py-10">
-        <h1 className="text-center text-2xl font-extrabold text-white">🏆 The Bracket</h1>
-        <p className="-mt-3 text-sm text-neutral-500">Your team is in. Playing it out…</p>
-        {bracket && <BracketView bracket={bracket} />}
+        <div className="flex flex-1 flex-col gap-6 px-4 py-6">
+          <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5 text-center text-xs text-neutral-400">
+            8 GMs, one pool: you and 7 CPU GMs bid on every player. Ties go by waiver priority. Then all 8 teams are seeded
+            into a bracket — Quarterfinals → Semifinals → Finals. {left > 0 && <span className="text-neutral-500">· {left} players left</span>}
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
+            <div className="order-2 min-w-0 md:order-1">
+              <h2 className="mb-2 text-sm font-semibold text-neutral-400">Your Roster</h2>
+              <div className="flex flex-col gap-2">
+                {me.roster.map((entry, i) => (
+                  <RosterSlot
+                    key={i}
+                    entry={entry}
+                    index={i}
+                    chemistrySlots={myChem.slots}
+                    chemistryBonus={myChem.bonuses[i]}
+                    category={state.category}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div ref={centerRef} className="order-1 flex min-w-0 flex-col items-center gap-4 md:order-2">
+              {reveal ? (
+                <RoundReveal h={reveal} state={state} />
+              ) : current && groupBidders(state).includes(ME) ? (
+                <>
+                  <PlayerCard player={current} showRating size="md" />
+                  <BidInput
+                    key={`${current.id}-${state.history.length}`}
+                    budget={me.budget}
+                    opponentBudget={richest}
+                    disabled={me.budget <= 0}
+                    disabledReason="You're out of budget — you'll automatically bid $0 on the rest."
+                    onSubmit={(amount) => act({ passed: false, amount })}
+                    onPass={() => act({ passed: true, amount: 0 })}
+                    timed={false}
+                  />
+                </>
+              ) : (
+                <p className="py-10 text-sm text-neutral-500">The CPU GMs are finishing the draft…</p>
+              )}
+            </div>
+
+            <div className="order-3 min-w-0">
+              <h2 className="mb-2 text-sm font-semibold text-neutral-400">The Field</h2>
+              <FieldPanel state={state} />
+            </div>
+          </div>
+        </div>
       </main>
     );
   }
 
-  // The series that decided the run: the Finals, or the round you went out in.
-  const lastRound = bracket.rounds[bracket.currentRound];
-  const deciding = lastRound.find((m) => m.teamA === bracket.userTeamIdx || m.teamB === bracket.userTeamIdx)!;
-  const userIsA = deciding.teamA === bracket.userTeamIdx;
-  const opponentTeam = bracket.teams[userIsA ? deciding.teamB : deciding.teamA];
-  const series = userView(deciding.series!, userIsA);
-  const roundName = ROUND_NAMES[bracket.currentRound];
-  const shown: DraftState = { ...draft, cpuRoster: opponentTeam.roster };
-
-  const userStrength = teamStrength(draft.userRoster) + chemistryBoost(draft.userRoster, draft.category);
-  const oppStrength = teamStrength(opponentTeam.roster) + chemistryBoost(opponentTeam.roster, opponentTeam.poolId);
-  const labels = rulesOf(draft).slotLabels as string[];
-  const roundsWon = bracket.champion ? ROUND_NAMES.length : bracket.currentRound;
+  // ── Results ──────────────────────────────────────────────────────
+  // The series that decided your run: the Finals, or the round you went out in.
+  const mine = results.rounds.flatMap((round, r) => round.map((s) => ({ s, r }))).filter(({ s }) => s.b !== null && (s.a === ME || s.b === ME));
+  const { s: deciding, r: roundIdx } = mine[mine.length - 1];
+  const iAmA = deciding.a === ME;
+  const oppSeat = iAmA ? (deciding.b as number) : deciding.a;
+  const series = mySeries(deciding.series as SeriesResult, iAmA);
+  const champion = results.champion === ME;
+  const roundName = ROUND_NAMES[roundIdx] ?? "Finals";
+  const roundsWon = champion ? ROUND_NAMES.length : roundIdx;
+  const oppName = state.seats[oppSeat].name;
+  const myRoster = state.seats[ME].roster;
+  const oppRoster = state.seats[oppSeat].roster;
+  const userStrength = teamStrength(myRoster) + chemistryBoost(myRoster, state.category);
+  const oppStrength = teamStrength(oppRoster) + chemistryBoost(oppRoster, state.category);
+  const history = toHistory(state);
+  const shown: DraftState = {
+    category: state.category,
+    pool: state.pool,
+    queue: [],
+    currentPlayer: null,
+    userBudget: state.seats[ME].budget,
+    cpuBudget: state.seats[oppSeat].budget,
+    userRoster: myRoster,
+    cpuRoster: oppRoster,
+    phase: "done",
+    reveal: null,
+    pendingEntry: null,
+    placementOptions: null,
+    tieCounts: {},
+    autoAward: null,
+    history,
+    humans: ["user"],
+    pendingSide: null,
+    difficulty: "starter",
+  };
+  const labels = ["PG", "SG", "SF", "PF", "C"];
+  const mySeed = results.seeds.indexOf(ME) + 1;
 
   return (
     <ModeResults
       draft={shown}
       series={series}
-      opponent={opponentTeam.name}
-      historyOpponent="CPU"
-      opponentDrafted={false}
-      seriesTitle={`${roundName} vs ${opponentTeam.name}`}
+      opponent={oppName}
+      historyOpponent="Field"
+      seriesTitle={`${roundName} vs ${oppName}`}
       userStrength={userStrength}
       cpuStrength={oppStrength}
+      recapSeries={series}
       resultText={
-        bracket.champion
+        champion
           ? `🏆 CHAMPIONS! ${series.userWins}-${series.cpuWins} IN THE FINALS`
           : `OUT IN THE ${roundName.toUpperCase()} ${series.userWins}-${series.cpuWins}`
       }
       status={
         <div
           className={`rounded-2xl border px-6 py-4 text-center ${
-            bracket.champion ? "border-amber-500/40 bg-amber-500/5" : "border-red-500/40 bg-red-500/5"
+            champion ? "border-amber-500/40 bg-amber-500/5" : "border-red-500/40 bg-red-500/5"
           }`}
         >
-          <p className="text-xs font-bold uppercase tracking-widest text-neutral-400">🏆 Playoff Run</p>
-          <p className={`mt-1 text-xl font-extrabold ${bracket.champion ? "text-amber-400" : "text-red-400"}`}>
-            {bracket.champion ? "You won the bracket!" : `Eliminated in the ${roundName}`}
+          <p className="text-xs font-bold uppercase tracking-widest text-neutral-400">🏆 Playoff Run · #{mySeed} seed</p>
+          <p className={`mt-1 text-xl font-extrabold ${champion ? "text-amber-400" : "text-red-400"}`}>
+            {champion ? "You won the bracket!" : `Eliminated in the ${roundName} by ${oppName}`}
           </p>
           <p className="mt-1 text-xs text-neutral-500">
-            {roundsWon} of {ROUND_NAMES.length} rounds won
+            {roundsWon} of {ROUND_NAMES.length} rounds won · {DIFFICULTY_LABELS[CPU_GMS[oppSeat - 1].difficulty]} CPU GM
           </p>
         </div>
       }
       save={
         <ModeSaveIndicator
-          difficulty={DRAFT_DIFFICULTY}
+          difficulty="starter"
           params={{
             mode: "playoff-run",
-            category: draft.category,
-            userRoster: serializeModeRoster(draft.userRoster, labels),
-            cpuRoster: serializeModeRoster(opponentTeam.roster, labels),
+            category: state.category,
+            userRoster: serializeModeRoster(myRoster, labels),
+            cpuRoster: serializeModeRoster(oppRoster, labels),
             userAvgRating: userStrength,
             cpuAvgRating: oppStrength,
-            seriesResult: `${roundsWon}-${bracket.champion ? 0 : 1}`,
-            userWon: bracket.champion,
-            draftHistory: historyOf(draft.history),
+            seriesResult: `${roundsWon}-${champion ? 0 : 1}`,
+            userWon: champion,
+            draftHistory: historyOf(history),
             seriesLog: seriesLogOf(series),
           }}
         />
@@ -326,7 +487,7 @@ function PlayoffRunInner() {
     >
       <div>
         <h2 className="mb-4 text-center text-2xl font-extrabold text-white">The Bracket</h2>
-        <BracketView bracket={bracket} />
+        <VisualBracket results={results} state={state} mySeat={ME} />
       </div>
     </ModeResults>
   );
