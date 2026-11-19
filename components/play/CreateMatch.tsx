@@ -7,6 +7,7 @@ import { useCoins } from "@/lib/useCoins";
 import { useWins } from "@/lib/useWins";
 import { isPoolUnlocked, POOL_CONDITIONS, poolDisplayInfo } from "@/lib/poolUnlocks";
 import { poolSize } from "@/lib/pools";
+import { pickRandomPool } from "@/lib/randomPool";
 import { groupAction } from "@/lib/groupClient";
 import { matchAction } from "@/lib/matchClient";
 import { LIVE_BID_SECONDS } from "@/lib/pvp";
@@ -81,7 +82,7 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
   const [groupSize, setGroupSize] = useState(cached.groupSize ?? 4);
   const [pace, setPace] = useState<Pace>(cached.pace ?? "async");
   const [listStyle, setListStyle] = useState<"sealed" | "rounds">(cached.listStyle ?? "rounds");
-  const [category, setCategory] = useState<string>(cached.category ?? "modern-day");
+  const [category, setCategory] = useState<string>(cached.category ?? "random");
   // Host is not auto-added — they can take a seat in the lobby if they want
   const hostPlays = false;
   const [busy, setBusy] = useState(false);
@@ -112,7 +113,7 @@ export default function CreateMatch({ audience }: { audience: "friends" | "onlin
   }
 
   const format = pace === "live" ? "live" : listStyle;
-  const pool = category;
+  const pool = category === "random" ? pickRandomPool() : category;
 
   async function run(kind: "create" | "quick") {
     setBusy(true);
@@ -277,7 +278,7 @@ function PoolPicker({ category, setCategory, minPlayers = 0 }: {
     .map((c) => c.poolId);
   const playableSet = new Set(playable);
 
-  const selectedName = poolDisplayInfo(category).name;
+  const selectedName = category === "random" ? "🎲 Random Pool" : poolDisplayInfo(category).name;
 
   function pick(id: string) {
     setCategory(id);
@@ -300,6 +301,21 @@ function PoolPicker({ category, setCategory, minPlayers = 0 }: {
 
       {open && (
         <div className="mt-2 rounded-xl border border-neutral-800 bg-neutral-900/80 p-3">
+          {/* Random Pool — full width at top */}
+          {!searchLower && (
+            <button
+              onClick={() => pick("random")}
+              className={`mb-3 flex w-full flex-col items-center rounded-xl border px-4 py-3 text-center transition ${
+                category === "random"
+                  ? "border-amber-500 bg-amber-500/10"
+                  : "border-amber-500/30 bg-amber-500/5 hover:border-amber-500 hover:bg-amber-500/10"
+              }`}
+            >
+              <span className="text-sm font-bold text-amber-400">🎲 Random Pool</span>
+              <span className="text-[10px] text-neutral-500">Random pool from your unlocked collection</span>
+            </button>
+          )}
+
           {/* Search */}
           <input
             type="text"
