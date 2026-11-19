@@ -18,6 +18,7 @@ import GameSaveIndicator from "@/components/GameSaveIndicator";
 import CopyScoreBlock from "@/components/CopyScoreBlock";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 import ShareCardButton from "@/components/ShareCardButton";
+import type { RosterEntry } from "@/lib/types";
 
 function SignInNudge() {
   const { signInWithGoogle } = useAuth();
@@ -313,7 +314,11 @@ export default function ResultsPage() {
       )}
 
       {/* Draft Highlights */}
-      <DraftHighlights roster={userPlayers} />
+      <DraftHighlights
+        roster={userPlayers}
+        winnerRoster={series.winner === "cpu" ? (draft.cpuRoster.filter(Boolean) as RosterEntry[]) : undefined}
+        winnerName="CPU"
+      />
 
       {/* Action buttons */}
       <div className="mx-auto flex w-full max-w-sm flex-col gap-2">

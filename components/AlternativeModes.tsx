@@ -72,12 +72,9 @@ interface StatCell {
 
 /**
  * Column-table standings, left to right in ranking order: each column breaks
- * ties in the one before (Deficit's last one ranks fewer games first).
+ * ties in the one before. Wins boards break remaining ties by fewer games.
  */
-const WINS_COLUMNS = [
-  { label: "Wins", title: "Games won" },
-  { label: "Played", title: "Games played" },
-];
+const WINS_COLUMNS = [{ label: "Wins", title: "Games won" }];
 
 const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
   "playoff-run": [
@@ -92,7 +89,6 @@ const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
   deficit: [
     { label: "Wins", title: "Series won" },
     { label: "Best", title: "Biggest budget gap won from" },
-    { label: "Played", title: "Games played" },
   ],
 };
 
@@ -509,12 +505,11 @@ async function fetchDeficitStandings(): Promise<ModeLeaderRow[]> {
     // Fewer games ranks higher at the very end, so negate it.
     .sort((a, b) => compareRank([a.wins, a.best, -a.played], [b.wins, b.best, -b.played]))
     .slice(0, TOP_N)
-    .map(({ best, played, ...t }) => ({
+    .map(({ best, ...t }) => ({
       ...t,
       stats: [
         { text: String(t.wins), empty: t.wins === 0 },
         { text: best > 0 ? `$${best}` : "–", empty: best === 0 },
-        { text: String(played), empty: false },
       ],
     }));
 
@@ -557,10 +552,7 @@ async function fetchWinsStandings(modeId: string): Promise<ModeLeaderRow[]> {
     .slice(0, TOP_N)
     .map((t) => ({
       ...t,
-      stats: [
-        { text: String(t.wins), empty: t.wins === 0 },
-        { text: String(t.wins + t.losses), empty: false },
-      ],
+      stats: [{ text: String(t.wins), empty: t.wins === 0 }],
     }));
 
   return withProfiles(top);

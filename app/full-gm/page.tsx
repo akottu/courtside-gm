@@ -37,51 +37,97 @@ export default function FullGmPage() {
 const DIFFICULTY = "all-star" as const;
 const SLOT_NAMES = GM_POSITIONS.map((p) => GM_POSITION_LABELS[p]);
 
-function StarLine({ label, roster, stars }: { label: string; roster: Roster; stars: StarDesignation }) {
-  const star = roster[stars.starIndex]?.player.name;
-  const coStars = stars.coStarIndices.map((i) => roster[i]?.player.name).filter(Boolean);
+/** A labelled line in the results' front-office card. */
+function OfficeRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <p className="text-xs text-neutral-400">
-      <span className="font-semibold text-neutral-300">{label}:</span> ⭐ {star ?? "—"}
-      {coStars.length > 0 && <> · 🌟 {coStars.join(", ")}</>}
-    </p>
+    <div className="min-w-0">
+      <p className="text-[9px] font-bold uppercase tracking-widest text-neutral-600">{label}</p>
+      <div className="mt-0.5 text-[13px] leading-snug text-neutral-200">{children}</div>
+    </div>
+  );
+}
+
+/** One side of the results' front-office card: stars and facilities. */
+function FrontOffice({ title, accent, roster, stars, moneyLeft }: { title: string; accent: string; roster: Roster; stars: StarDesignation; moneyLeft: number }) {
+  const star = roster[stars.starIndex]?.player.name;
+  const coStars = stars.coStarIndices.map((i) => roster[i]?.player.name).filter(Boolean) as string[];
+  const facility = facilityFor(moneyLeft);
+  return (
+    <div className="flex min-w-0 flex-col gap-2.5 px-3 py-3 sm:px-5">
+      <p className={`text-[10px] font-bold uppercase tracking-widest ${accent}`}>{title}</p>
+      <OfficeRow label="Star · ×2">
+        <span className="font-semibold text-white">⭐ {star ?? "—"}</span>
+      </OfficeRow>
+      <OfficeRow label="Co-Stars · ×1.5">
+        {coStars.length ? coStars.map((n) => <p key={n} className="truncate">🌟 {n}</p>) : "—"}
+      </OfficeRow>
+      <OfficeRow label="Facilities">
+        {facility.bonus > 0 ? (
+          <span className="font-semibold text-emerald-400">
+            {facility.name} +{facility.bonus}
+          </span>
+        ) : (
+          <span className="text-neutral-500">None</span>
+        )}
+        <span className="ml-1.5 text-[11px] text-neutral-500">${moneyLeft} left</span>
+      </OfficeRow>
+    </div>
+  );
+}
+
+const WEIGHT_CHIPS = ["Starters ×1", "6th ×0.8", "7th ×0.6", "8th ×0.4", "9th–10th ×0.2", "11th–13th ×0.1"];
+
+/** The three rules of Full GM, as tiles above the draft board. */
+function RuleTiles() {
+  const tiles = [
+    { big: "13", small: "players, $100 each" },
+    { big: "×1 → ×0.1", small: "starters down to the deep bench" },
+    { big: "⭐ ×2", small: "your best player; next two 🌟 ×1.5" },
+  ];
+  return (
+    <div className="grid grid-cols-3 divide-x divide-blue-500/15">
+      {tiles.map((t) => (
+        <div key={t.small} className="px-2 py-2.5 text-center">
+          <p className="font-mono text-sm font-bold text-blue-200 sm:text-base">{t.big}</p>
+          <p className="mt-0.5 text-[10px] leading-tight text-neutral-500 sm:text-[11px]">{t.small}</p>
+        </div>
+      ))}
+    </div>
   );
 }
 
 /**
- * The facility tiers, lit up to what this much money left buys. During the
- * draft it reads "if you stopped spending now"; tiers above what you have
- * left are out of reach.
+ * Facilities as a meter: five tiers in one bar, filled up to what the money
+ * you have left buys right now ("if you stopped spending now").
  */
-function FacilitiesStrip({ moneyLeft, live }: { moneyLeft: number; live: boolean }) {
+function FacilitiesMeter({ moneyLeft }: { moneyLeft: number }) {
   const current = facilityFor(moneyLeft);
+  const tiers = FACILITY_TIERS.slice(1);
   return (
-    <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-3 py-2.5">
-      <p className="text-center text-xs text-emerald-200/90">
-        🏟️ Money left after the draft builds facilities, a boost for the whole team.{" "}
-        <span className="font-semibold text-white">
-          {live ? "If you stopped spending now: " : `$${moneyLeft} left: `}
-          {current.bonus > 0 ? `${current.name} +${current.bonus}` : "none yet"}
+    <div className="px-3 py-3 sm:px-4">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-xs font-bold text-white">🏟️ Facilities</p>
+          <p className="text-[10px] text-neutral-500 sm:text-[11px]">Money you don&apos;t spend boosts your whole team</p>
+        </div>
+        <span
+          className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+            current.bonus > 0 ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" : "border-neutral-700 text-neutral-500"
+          }`}
+        >
+          {current.bonus > 0 ? `${current.name} +${current.bonus}` : "None yet"}
         </span>
-      </p>
-      <div className="mt-2 grid grid-cols-5 gap-1">
-        {FACILITY_TIERS.slice(1).map((t) => {
-          const isCurrent = t === current;
-          const reachable = moneyLeft >= t.min;
+      </div>
+      <div className="mt-2.5 grid grid-cols-5 gap-1">
+        {tiers.map((t) => {
+          const lit = moneyLeft >= t.min;
           return (
-            <div
-              key={t.name}
-              className={`rounded-md border px-1 py-1 text-center ${
-                isCurrent
-                  ? "border-emerald-400 bg-emerald-500/20 text-emerald-200"
-                  : reachable
-                    ? "border-emerald-500/20 text-emerald-300/70"
-                    : "border-neutral-800 text-neutral-600"
-              }`}
-            >
-              <p className="font-mono text-[11px] font-bold">+{t.bonus}</p>
-              <p className="truncate text-[9px] leading-tight sm:text-[10px]">{t.name}</p>
-              <p className="text-[9px] opacity-80">${t.min}+</p>
+            <div key={t.name} title={t.name} className="text-center">
+              <div className={`h-1.5 rounded-full ${lit ? "bg-emerald-400" : "bg-neutral-800"}`} />
+              <p className={`mt-1 font-mono text-[11px] font-bold ${t === current ? "text-emerald-300" : lit ? "text-emerald-400/60" : "text-neutral-600"}`}>
+                +{t.bonus}
+              </p>
+              <p className="text-[9px] text-neutral-600">${t.min}+ left</p>
             </div>
           );
         })}
@@ -142,12 +188,11 @@ function FullGmInner() {
         onPass={pass}
         onPlace={place}
         top={
-          <div className="flex flex-col gap-2">
-            <div className="rounded-xl border border-blue-500/25 bg-blue-500/5 px-4 py-2.5 text-center text-xs text-blue-300">
-              13-man roster, $100 each. Starters count fully, the bench less the deeper it goes. Your best player becomes the
-              Star (2×), the next two Co-Stars (1.5×).
+          <div className="overflow-hidden rounded-2xl border border-blue-500/20 bg-blue-500/[0.03]">
+            <RuleTiles />
+            <div className="border-t border-blue-500/15">
+              <FacilitiesMeter moneyLeft={draft.userBudget} />
             </div>
-            <FacilitiesStrip moneyLeft={draft.userBudget} live />
           </div>
         }
       />
@@ -155,10 +200,8 @@ function FullGmInner() {
   }
 
   const won = series.winner === "user";
-  const userFacility = facilityFor(draft.userBudget);
-  const cpuFacility = facilityFor(draft.cpuBudget);
-  const userStrength = gmTeamStrength(draft.userRoster, draft.category) + userFacility.bonus;
-  const cpuStrength = gmTeamStrength(draft.cpuRoster, draft.category) + cpuFacility.bonus;
+  const userStrength = gmTeamStrength(draft.userRoster, draft.category) + facilityFor(draft.userBudget).bonus;
+  const cpuStrength = gmTeamStrength(draft.cpuRoster, draft.category) + facilityFor(draft.cpuBudget).bonus;
   const stars = { user: designateStars(draft.userRoster), cpu: designateStars(draft.cpuRoster) };
 
   return (
@@ -168,23 +211,18 @@ function FullGmInner() {
       userStrength={userStrength}
       cpuStrength={cpuStrength}
       status={
-        <div className="flex flex-col gap-2 rounded-xl border border-blue-500/25 bg-blue-500/5 px-4 py-3 text-center">
-          <StarLine label="Your stars" roster={draft.userRoster} stars={stars.user} />
-          <StarLine label="CPU stars" roster={draft.cpuRoster} stars={stars.cpu} />
-          <p className="text-xs text-neutral-400">
-            <span className="font-semibold text-neutral-300">🏟️ Facilities:</span> you ${draft.userBudget} left →{" "}
-            <span className={userFacility.bonus ? "font-semibold text-emerald-400" : ""}>
-              {userFacility.bonus ? `${userFacility.name} +${userFacility.bonus}` : "none"}
-            </span>
-            {" · "}CPU ${draft.cpuBudget} left →{" "}
-            <span className={cpuFacility.bonus ? "font-semibold text-emerald-400" : ""}>
-              {cpuFacility.bonus ? `${cpuFacility.name} +${cpuFacility.bonus}` : "none"}
-            </span>
-          </p>
-          <p className="text-[11px] text-neutral-500">
-            How much each player counts: starters ×1 · 6th ×0.8 · 7th ×0.6 · 8th ×0.4 · 9th–10th ×0.2 · 11th–13th ×0.1. The
-            Star doubles theirs (⭐), Co-Stars get ×1.5 (🌟).
-          </p>
+        <div className="overflow-hidden rounded-2xl border border-blue-500/20 bg-blue-500/[0.03]">
+          <div className="grid grid-cols-2 divide-x divide-blue-500/15">
+            <FrontOffice title="Your front office" accent="text-amber-400" roster={draft.userRoster} stars={stars.user} moneyLeft={draft.userBudget} />
+            <FrontOffice title="CPU front office" accent="text-neutral-400" roster={draft.cpuRoster} stars={stars.cpu} moneyLeft={draft.cpuBudget} />
+          </div>
+          <div className="flex flex-wrap justify-center gap-1 border-t border-blue-500/15 px-3 py-2">
+            {WEIGHT_CHIPS.map((c) => (
+              <span key={c} className="rounded-md bg-neutral-900 px-1.5 py-0.5 font-mono text-[10px] text-neutral-500">
+                {c}
+              </span>
+            ))}
+          </div>
         </div>
       }
       save={

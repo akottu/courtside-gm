@@ -5,6 +5,13 @@ interface DraftHighlightsProps {
   roster: RosterEntry[];
   /** What each side started with ($25 standard, $100 Full GM…), to judge value. */
   budget?: number;
+  /**
+   * The series winner's players when that isn't the user: the MVP is always
+   * the best player on the winning team.
+   */
+  winnerRoster?: RosterEntry[];
+  /** Who that winner is ("CPU", a rival's name), shown on the MVP tile. */
+  winnerName?: string;
 }
 
 /**
@@ -20,14 +27,17 @@ const lastName = (name: string) => name.split(" ").pop();
 
 /**
  * Biggest Steal / MVP / Biggest Spend tiles on every results screen, always
- * all three. The steal is never the MVP; the biggest spend can be (a pricey
- * MVP is worth calling out).
+ * all three. Steal and Spend are the user's picks; the MVP is the best player
+ * on whichever team won the series. The steal is never the MVP; the biggest
+ * spend can be (a pricey MVP is worth calling out).
  */
-export default function DraftHighlights({ roster, budget = 25 }: DraftHighlightsProps) {
+export default function DraftHighlights({ roster, budget = 25, winnerRoster, winnerName }: DraftHighlightsProps) {
   if (roster.length === 0) return null;
 
   // Highest rating; on a tie the cheaper player is the better story.
-  const mvp = roster.reduce((best, e) =>
+  const mvpPool = winnerRoster && winnerRoster.length > 0 ? winnerRoster : roster;
+  const mvpIsTheirs = mvpPool !== roster;
+  const mvp = mvpPool.reduce((best, e) =>
     e.player.rating > best.player.rating || (e.player.rating === best.player.rating && e.paid < best.paid) ? e : best
   );
   // The steal is someone other than the MVP, so the tiles name different players.
@@ -57,7 +67,7 @@ export default function DraftHighlights({ roster, budget = 25 }: DraftHighlights
           "text-emerald-400",
           `${steal.player.rating} OVR · ${steal.auto ? "free" : `$${steal.paid}`}`
         )}
-        {tile("MVP", lastName(mvp.player.name) ?? "", "text-amber-400", `${mvp.player.rating} OVR · $${mvp.paid}`)}
+        {tile("MVP", lastName(mvp.player.name) ?? "", "text-amber-400", `${mvp.player.rating} OVR · $${mvp.paid}${mvpIsTheirs ? ` · ${winnerName ?? "CPU"}` : ""}`)}
         {spentNothing
           ? tile("Biggest Spend", "None", "text-neutral-500", "all free")
           : tile("Biggest Spend", lastName(bigSpend.player.name) ?? "", "text-red-400", `${bigSpend.player.rating} OVR · $${bigSpend.paid}`)}

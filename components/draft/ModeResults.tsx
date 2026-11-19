@@ -212,7 +212,12 @@ export default function ModeResults({
 
       {save}
 
-      <DraftHighlights roster={userPlayers} budget={draft.economyBudget ?? 25} />
+      <DraftHighlights
+        roster={userPlayers}
+        budget={draft.economyBudget ?? 25}
+        winnerRoster={won ? undefined : (draft.cpuRoster.filter(Boolean) as RosterEntry[])}
+        winnerName={opponent}
+      />
 
       <div className="mx-auto flex w-full max-w-sm flex-col gap-2">{actions}</div>
     </main>
