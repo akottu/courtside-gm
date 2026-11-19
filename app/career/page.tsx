@@ -9,7 +9,7 @@ import PlayerCard from "@/components/PlayerCard";
 import { chemistryBoost } from "@/lib/chemistry";
 import { DIFFICULTY_LABELS, type CpuDifficulty } from "@/lib/cpu";
 import { bestSlotForPosition, createModeDraft, reoptimizeRoster, rulesOf, type DraftState } from "@/lib/draft";
-import { serializeModeRoster } from "@/lib/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
 import { drawPool, getPool, isValidPoolId, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { random, setSeed } from "@/lib/rng";
@@ -223,7 +223,8 @@ function CareerInner() {
               cpuAvgRating: oppStrength,
               seriesResult: `${record.wins}-${record.losses}`,
               userWon: champion,
-              draftHistory: done.history,
+              draftHistory: historyOf(done.history),
+            seriesLog: seriesLogOf(current.series),
             }}
           />
         ) : undefined

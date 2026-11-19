@@ -7,7 +7,7 @@ import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import { chemistryBoost } from "@/lib/chemistry";
 import { type CpuDifficulty } from "@/lib/cpu";
 import { bestSlotForPosition, createModeDraft, reoptimizeRoster, rulesOf, type DraftState } from "@/lib/draft";
-import { serializeModeRoster } from "@/lib/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
 import { drawPool, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed } from "@/lib/rng";
@@ -310,7 +310,8 @@ function PlayoffRunInner() {
             cpuAvgRating: oppStrength,
             seriesResult: `${roundsWon}-${bracket.champion ? 0 : 1}`,
             userWon: bracket.champion,
-            draftHistory: draft.history,
+            draftHistory: historyOf(draft.history),
+            seriesLog: seriesLogOf(series),
           }}
         />
       }

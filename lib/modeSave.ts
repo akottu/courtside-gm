@@ -8,6 +8,8 @@
  * and counts toward coins, activity feed, draft tickers, and profiles.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { HistoryEntry } from "@/lib/draft";
+import { serializeDraftHistory, type SavedSeriesGame } from "@/lib/gameRecords";
 import type { RosterEntry } from "@/lib/types";
 
 export type GameMode = "blacktop" | "full-gm" | "gauntlet" | "playoff-run" | "career" | "mystery" | "deficit";
@@ -43,6 +45,22 @@ export function serializeModeRoster(
         }]
       : []
   );
+}
+
+/** A mode's games, saved in the same shape as the standard game's series log. */
+export function seriesLogOf(series: { games: { game: number; userScore: number; cpuScore: number; userWin: boolean; userHomeCourt?: boolean }[] }): SavedSeriesGame[] {
+  return series.games.map((g) => ({
+    game: g.game,
+    user_score: g.userScore,
+    cpu_score: g.cpuScore,
+    user_win: g.userWin,
+    user_home_court: g.userHomeCourt ?? false,
+  }));
+}
+
+/** A mode's draft history, saved in the same shape as the standard game's. */
+export function historyOf(history: HistoryEntry[]) {
+  return serializeDraftHistory(history);
 }
 
 export interface ModeSaveParams {

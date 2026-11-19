@@ -6,7 +6,7 @@ import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
 import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import { chemistryBoost } from "@/lib/chemistry";
 import { createModeDraft, rulesOf } from "@/lib/draft";
-import { serializeModeRoster } from "@/lib/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
 import { drawPool, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { random, setSeed } from "@/lib/rng";
@@ -103,7 +103,8 @@ function DeficitInner() {
             cpuAvgRating: cpuStrength,
             seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
             userWon: won,
-            draftHistory: draft.history,
+            draftHistory: historyOf(draft.history),
+            seriesLog: seriesLogOf(series),
           }}
         />
       }

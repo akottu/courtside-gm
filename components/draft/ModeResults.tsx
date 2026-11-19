@@ -7,9 +7,10 @@ import PlayerCard from "@/components/PlayerCard";
 import SeriesResult from "@/components/SeriesResult";
 import { chemistryBonuses } from "@/lib/chemistry";
 import { rulesOf, type DraftState } from "@/lib/draft";
+import { designateStars, gmImpact } from "@/lib/fullGm";
 import type { SeriesResult as SimSeries } from "@/lib/simulation";
 import type { RosterEntry, Side } from "@/lib/types";
-import { useSeriesRecap } from "@/lib/useSeriesRecap";
+import { useSeriesRecap, type RecapSource } from "@/lib/useSeriesRecap";
 
 export type PlayerNote = { text: string; tone: "star" | "costar" | "plain" | "dim" };
 
@@ -49,6 +50,10 @@ interface ModeResultsProps {
   opponent?: string;
   /** Who the draft was against, if not the same (Playoff Run). */
   historyOpponent?: string;
+  /** A recap that was already written (a saved game); shown instead of generating one. */
+  savedRecap?: { text: string; source: RecapSource | null } | null;
+  /** The user's squad heading; "Your Squad" unless viewing someone else's game. */
+  userLabel?: string;
   /**
    * False when the opponent's roster was built rather than drafted (Playoff
    * Run, Career): their rows show no bids.
@@ -84,11 +89,26 @@ export default function ModeResults({
   opponent = "CPU",
   historyOpponent,
   opponentDrafted = true,
+  savedRecap,
+  userLabel = "Your Squad",
 }: ModeResultsProps) {
   const rules = rulesOf(draft);
   const won = series.winner === "user";
 
+  // Full GM rosters always show each player's impact multiplier.
+  const gmStars = rules.id === "full-gm" ? { user: designateStars(draft.userRoster), cpu: designateStars(draft.cpuRoster) } : null;
+  const noteFor =
+    rowNote ??
+    (gmStars
+      ? (side: Side, i: number): PlayerNote => {
+          const { multiplier, role } = gmImpact(i, gmStars[side]);
+          const text = `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}`;
+          return { text, tone: role === "star" ? "star" : role === "costar" ? "costar" : multiplier >= 0.6 ? "plain" : "dim" };
+        }
+      : undefined);
+
   useEffect(() => {
+    if (savedRecap !== undefined) return;
     const sweep = won && series.cpuWins === 0 && series.games.length > 1;
     import("@/lib/sounds")
       .then((s) => (sweep ? s.playSweep() : won ? s.playSeriesWin() : s.playSeriesLoss()))
@@ -119,7 +139,7 @@ export default function ModeResults({
             mine ? "text-amber-400" : "text-neutral-400"
           }`}
         >
-          {mine ? "Your Squad" : `${opponent} Squad`} &mdash; {base.toFixed(1)}
+          {mine ? userLabel : `${opponent} Squad`} &mdash; {base.toFixed(1)}
           {final.toFixed(1) !== base.toFixed(1) && (
             <>
               {" "}→{" "}
@@ -143,7 +163,7 @@ export default function ModeResults({
                 positionLabel={positionLabel ? positionLabel(side, i, rules.slotLabels[i]) : rules.slotLabels[i]}
                 penalty={rules.penalty(entry.player.positions, i)}
                 chemistryBonus={chem[i] || undefined}
-                note={rowNote?.(side, i)}
+                note={noteFor?.(side, i)}
                 size="row"
               />
             ) : null
@@ -172,10 +192,10 @@ export default function ModeResults({
           resultText={resultText}
           gameLabel={gameLabel}
           opponent={opponent}
-          narrative={recapSeries ? recap.text : undefined}
-          recapSource={recap.source}
+          narrative={savedRecap ? savedRecap.text : recapSeries ? recap.text : undefined}
+          recapSource={savedRecap ? (savedRecap.source ?? undefined) : recap.source}
           recapLoading={recap.loading}
-          onRequestAIRecap={recapSeries ? recap.fetchAI : undefined}
+          onRequestAIRecap={!savedRecap && recapSeries ? recap.fetchAI : undefined}
         />
       </div>
 

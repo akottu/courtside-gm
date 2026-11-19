@@ -13,7 +13,7 @@ import {
   simulateBlacktopSeries,
 } from "@/lib/blacktop";
 import { createModeDraft, rulesOf } from "@/lib/draft";
-import { serializeModeRoster } from "@/lib/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
 import { getPool, isValidPoolId, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { random, setSeed } from "@/lib/rng";
@@ -113,7 +113,8 @@ function BlacktopInner() {
             cpuAvgRating: cpuStrength,
             seriesResult: "1-0",
             userWon: won,
-            draftHistory: draft.history,
+            draftHistory: historyOf(draft.history),
+            seriesLog: seriesLogOf(series),
           }}
         />
       }

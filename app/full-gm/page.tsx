@@ -12,12 +12,11 @@ import {
   GM_POSITIONS,
   GM_POSITION_LABELS,
   designateStars,
-  gmImpact,
   gmTeamStrength,
   simulateGmSeries,
   type StarDesignation,
 } from "@/lib/fullGm";
-import { serializeModeRoster } from "@/lib/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
 import { getPool, isValidPoolId, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { random, setSeed } from "@/lib/rng";
@@ -113,11 +112,6 @@ function FullGmInner() {
       series={series}
       userStrength={userStrength}
       cpuStrength={cpuStrength}
-      rowNote={(side, i) => {
-        const { multiplier, role } = gmImpact(i, stars[side]);
-        const text = `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}`;
-        return { text, tone: role === "star" ? "star" : role === "costar" ? "costar" : multiplier >= 0.6 ? "plain" : "dim" };
-      }}
       status={
         <div className="flex flex-col gap-2 rounded-xl border border-blue-500/25 bg-blue-500/5 px-4 py-3 text-center">
           <StarLine label="Your stars" roster={draft.userRoster} stars={stars.user} />
@@ -140,7 +134,8 @@ function FullGmInner() {
             cpuAvgRating: cpuStrength,
             seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
             userWon: won,
-            draftHistory: draft.history,
+            draftHistory: historyOf(draft.history),
+            seriesLog: seriesLogOf(series),
           }}
         />
       }

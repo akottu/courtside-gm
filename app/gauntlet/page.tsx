@@ -7,7 +7,7 @@ import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import { chemistryBoost } from "@/lib/chemistry";
 import { DIFFICULTY_COLORS, DIFFICULTY_LABELS, type CpuDifficulty } from "@/lib/cpu";
 import { createModeDraft, rulesOf } from "@/lib/draft";
-import { serializeModeRoster } from "@/lib/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
 import { drawPool, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed } from "@/lib/rng";
@@ -308,7 +308,8 @@ function GauntletInner() {
             cpuAvgRating: cpuStrength,
             seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
             userWon: won,
-            draftHistory: draft.history,
+            draftHistory: historyOf(draft.history),
+            seriesLog: seriesLogOf(series),
           }}
         />
       }
