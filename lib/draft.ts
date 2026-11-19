@@ -1,6 +1,6 @@
 import { drawFromPool } from "./categories";
-import { getCpuBid, type CpuDifficulty } from "./cpu";
-import { optimalAssignment, penaltyForSlot } from "./positionPenalty";
+import { getCpuBidForEconomy, type CpuDifficulty } from "./cpu";
+import { getDraftRules, type DraftRules, type DraftRulesId } from "./draftRules";
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
 import { random } from "./rng";
 
@@ -81,6 +81,20 @@ export interface DraftState {
   difficulty: CpuDifficulty;
   /** Extra players from the full pool, used as replacements when both sides pass. */
   reservePool?: Player[];
+  /**
+   * Roster rules (slot count, labels, position penalties). Missing means the
+   * standard 5-man game, so saved and in-flight head-to-head states still work.
+   */
+  rules?: DraftRulesId;
+  /**
+   * The budget each side nominally starts with in this mode (Full GM $100,
+   * Blacktop $15). The CPU scales its bidding to it. Missing means $25.
+   */
+  economyBudget?: number;
+}
+
+export function rulesOf(state: Pick<DraftState, "rules">): DraftRules {
+  return getDraftRules(state.rules);
 }
 
 export function openSlots(roster: Roster): number {
@@ -96,34 +110,36 @@ export function openSlotIndexes(roster: Roster): number[] {
 }
 
 // Picks the least-penalty slot among a set of candidate indexes, breaking
-// ties randomly. Shared by CPU auto-placement, free end-of-draft transfers,
-// and the user's placement countdown running out.
-function pickBestSlot(positions: string[], candidates: number[]): number {
+// ties randomly (standard) or by lowest slot (Full GM). Shared by CPU
+// auto-placement, free end-of-draft transfers, and the user's placement
+// countdown running out.
+function pickBestSlot(positions: string[], candidates: number[], rules: DraftRules = getDraftRules("standard")): number {
   let bestPenalty = Infinity;
   for (const idx of candidates) {
-    const penalty = penaltyForSlot(positions, idx);
+    const penalty = rules.penalty(positions, idx);
     if (penalty < bestPenalty) bestPenalty = penalty;
   }
-  const tied = candidates.filter((idx) => penaltyForSlot(positions, idx) === bestPenalty);
+  const tied = candidates.filter((idx) => rules.penalty(positions, idx) === bestPenalty);
+  if (rules.slotTieBreak === "first") return Math.min(...tied);
   return tied[Math.floor(random(`slot:${positions.join("/")}`) * tied.length)];
 }
 
 // Picks the open slot that costs this player the least position penalty,
 // random among ties. Used to auto-place CPU picks and free transfers.
-export function bestSlotForPosition(positions: string[], roster: Roster): number {
+export function bestSlotForPosition(positions: string[], roster: Roster, rules?: DraftRules): number {
   const open = openSlotIndexes(roster);
-  return open.length === 0 ? -1 : pickBestSlot(positions, open);
+  return open.length === 0 ? -1 : pickBestSlot(positions, open, rules);
 }
 
 // Same "least penalty, random among ties" rule, restricted to a specific set
 // of slots — used when the user's placement countdown expires.
-export function pickSlotFromOptions(positions: string[], options: number[]): number {
-  return pickBestSlot(positions, options);
+export function pickSlotFromOptions(positions: string[], options: number[], rules?: DraftRules): number {
+  return pickBestSlot(positions, options, rules);
 }
 
 // The zero-penalty ("optimal") open slots for a player's eligible positions.
-export function optimalOpenSlots(positions: string[], roster: Roster): number[] {
-  return openSlotIndexes(roster).filter((idx) => penaltyForSlot(positions, idx) === 0);
+export function optimalOpenSlots(positions: string[], roster: Roster, rules: DraftRules = getDraftRules("standard")): number[] {
+  return openSlotIndexes(roster).filter((idx) => rules.penalty(positions, idx) === 0);
 }
 
 export function canUserBid(state: DraftState): boolean {
@@ -186,6 +202,51 @@ export function createDraftFromPool(category: CategoryId | string, pool: Player[
   };
 }
 
+export interface ModeDraftOptions {
+  category: string;
+  /** The exact players to draft, in presentation order (already drawn and shuffled). */
+  pool: Player[];
+  difficulty: CpuDifficulty;
+  rules?: DraftRulesId;
+  userBudget?: number;
+  cpuBudget?: number;
+  /** The mode's standard starting budget, if it differs from cpuBudget. */
+  economyBudget?: number;
+}
+
+/**
+ * A CPU draft for an alternative mode (Gauntlet, Deficit, Blacktop, Full GM…).
+ * Same engine as the standard game — passes, tie re-queues, coin flips,
+ * least-penalty placement, free end-of-draft transfers and the final
+ * re-optimization — with the mode's own roster rules and budgets.
+ */
+export function createModeDraft(opts: ModeDraftOptions): DraftState {
+  const rules = getDraftRules(opts.rules);
+  const [currentPlayer = null, ...rest] = opts.pool;
+  return {
+    category: opts.category,
+    pool: opts.pool,
+    queue: rest,
+    currentPlayer,
+    userBudget: opts.userBudget ?? STARTING_BUDGET,
+    cpuBudget: opts.cpuBudget ?? STARTING_BUDGET,
+    userRoster: Array(rules.rosterSize).fill(null),
+    cpuRoster: Array(rules.rosterSize).fill(null),
+    phase: "bidding",
+    reveal: null,
+    pendingEntry: null,
+    placementOptions: null,
+    tieCounts: {},
+    autoAward: null,
+    history: [],
+    humans: ["user"],
+    pendingSide: null,
+    difficulty: opts.difficulty,
+    rules: rules.id,
+    economyBudget: opts.economyBudget ?? opts.cpuBudget ?? STARTING_BUDGET,
+  };
+}
+
 // A broke side can't choose to pass — it automatically bids $0 on every
 // remaining player, and can still win one for free if uncontested.
 function normalizeAction(action: BidAction, budget: number): { passed: boolean; bid: number } {
@@ -201,17 +262,22 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
   const poolAvgRating = state.pool.length > 0
     ? state.pool.reduce((sum, p) => sum + p.rating, 0) / state.pool.length
     : undefined;
-  const cpuDecision = getCpuBid({
-    player: state.currentPlayer,
-    budget: state.cpuBudget,
-    slotsRemaining: openSlots(state.cpuRoster),
-    opponentSlotsRemaining: openSlots(state.userRoster),
-    opponentBudget: state.userBudget,
-    poolAvgRating,
-    cpuRoster: state.cpuRoster,
-    category: state.category,
-    difficulty: state.difficulty,
-  });
+  const rules = rulesOf(state);
+  const cpuDecision = getCpuBidForEconomy(
+    {
+      player: state.currentPlayer,
+      budget: state.cpuBudget,
+      slotsRemaining: openSlots(state.cpuRoster),
+      opponentSlotsRemaining: openSlots(state.userRoster),
+      opponentBudget: state.userBudget,
+      poolAvgRating,
+      cpuRoster: state.cpuRoster,
+      category: state.category,
+      difficulty: state.difficulty,
+      slotPenalty: rules.penalty,
+    },
+    { startingBudget: state.economyBudget ?? STARTING_BUDGET, rosterSize: rules.rosterSize }
+  );
   const cpuAction: BidAction = cpuDecision.passed ? { passed: true } : { passed: false, amount: cpuDecision.amount };
   return resolveRound(state, action, cpuAction);
 }
@@ -312,7 +378,7 @@ export function resolveRound(state: DraftState, userAction: BidAction, cpuAction
 
     // All sides auto-placed in their least-penalty slot — no manual placing phase.
     const next = [...roster];
-    next[bestSlotForPosition(player.positions, next)] = entry;
+    next[bestSlotForPosition(player.positions, next, rulesOf(state))] = entry;
     return {
       ...state,
       ...withRoster(next),
@@ -335,24 +401,17 @@ export function resolveRound(state: DraftState, userAction: BidAction, cpuAction
  * During the draft, greedy placement can be suboptimal (e.g. a PG/SG takes PG
  * early, then a pure PG later gets stuck at SG). This fixes that at the end.
  */
-export function reoptimizeRoster(roster: Roster): Roster {
-  const filled = roster.map((entry, i) => ({ entry, originalIndex: i })).filter((x) => x.entry !== null);
-  if (filled.length <= 1) return roster;
-  const players = filled.map((x) => ({ positions: x.entry!.player.positions }));
-  const assignment = optimalAssignment(players);
-  const next: Roster = [...roster].map(() => null) as Roster;
-  for (let i = 0; i < filled.length; i++) {
-    next[assignment[i]] = filled[i].entry;
-  }
-  return next;
+export function reoptimizeRoster(roster: Roster, rules: DraftRules = getDraftRules("standard")): Roster {
+  return rules.reoptimize(roster);
 }
 
 function finishDraft(state: DraftState): DraftState {
+  const rules = rulesOf(state);
   return {
     ...state,
     // Reoptimize both rosters for globally best positions
-    userRoster: reoptimizeRoster(state.userRoster),
-    cpuRoster: reoptimizeRoster(state.cpuRoster),
+    userRoster: reoptimizeRoster(state.userRoster, rules),
+    cpuRoster: reoptimizeRoster(state.cpuRoster, rules),
     queue: [],
     phase: "done",
     currentPlayer: null,
@@ -371,7 +430,7 @@ function awardFreePlayer(state: DraftState, side: Side): DraftState {
   if (!next) return finishDraft(state);
 
   const roster = [...(side === "cpu" ? state.cpuRoster : state.userRoster)];
-  const slotIdx = bestSlotForPosition(next.positions, roster);
+  const slotIdx = bestSlotForPosition(next.positions, roster, rulesOf(state));
   // No room left for them — the pool is sized so this shouldn't happen, but
   // ending the draft beats writing to a -1 slot index.
   if (slotIdx < 0) return finishDraft(state);
@@ -447,7 +506,7 @@ export function advanceAfterReveal(state: DraftState): DraftState {
     if (state.reveal?.coinFlip) {
       const isUser = state.pendingSide === "user";
       const roster = [...(isUser ? state.userRoster : state.cpuRoster)];
-      roster[bestSlotForPosition(state.pendingEntry.player.positions, roster)] = state.pendingEntry;
+      roster[bestSlotForPosition(state.pendingEntry.player.positions, roster, rulesOf(state))] = state.pendingEntry;
       const withRoster = isUser ? { userRoster: roster } : { cpuRoster: roster };
       return drawNextPlayer({ ...state, ...withRoster, pendingEntry: null, pendingSide: null });
     }

@@ -1,32 +1,23 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import BidInput from "@/components/BidInput";
-import PlayerCard from "@/components/PlayerCard";
-import BlacktopRecap from "@/components/BlacktopRecap";
-import SimpleDraftHistory from "@/components/SimpleDraftHistory";
-import PlayerSilhouette from "@/components/PlayerSilhouette";
-import SiteHeader from "@/components/SiteHeader";
-import { useAuth } from "@/lib/AuthContext";
+import DraftBoard from "@/components/draft/DraftBoard";
+import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import {
   BLACKTOP_BUDGET,
   BLACKTOP_POOL_SIZE,
-  BLACKTOP_POSITIONS,
   BLACKTOP_POSITION_LABELS,
-  BLACKTOP_ROSTER_SIZE,
-  blacktopPenalty,
-  optimalBlacktopAssignment,
+  blacktopTeamStrength,
   simulateBlacktopSeries,
-  type BlacktopSeriesResult,
 } from "@/lib/blacktop";
-import { getCpuBid } from "@/lib/cpu";
-import { resolveBid } from "@/lib/modeBid";
-import { getPool, poolName } from "@/lib/pools";
+import { createModeDraft, rulesOf } from "@/lib/draft";
+import { serializeModeRoster } from "@/lib/modeSave";
+import { getPool, isValidPoolId, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
-import { setSeed, random } from "@/lib/rng";
-import { getTier } from "@/lib/tiers";
-import type { Player, RosterEntry, Side } from "@/lib/types";
+import { random, setSeed } from "@/lib/rng";
+import { useModeDraft } from "@/lib/useModeDraft";
 
 export default function BlacktopPage() {
   return (
@@ -36,365 +27,111 @@ export default function BlacktopPage() {
   );
 }
 
-type Phase = "bidding" | "revealing" | "done";
-
-interface BtState {
-  pool: Player[];
-  queue: Player[];
-  current: Player | null;
-  userBudget: number;
-  cpuBudget: number;
-  userRoster: (RosterEntry | null)[];
-  cpuRoster: (RosterEntry | null)[];
-  phase: Phase;
-  history: { player: Player; userBid: number; cpuBid: number; winner: Side; paid: number; userPassed?: boolean }[];
-}
-
-function emptyRoster(): (RosterEntry | null)[] {
-  return Array(BLACKTOP_ROSTER_SIZE).fill(null);
-}
-
-function filledCount(roster: (RosterEntry | null)[]): number {
-  return roster.filter(Boolean).length;
-}
-
-/** Place a player into the best-fit slot on the blacktop roster. */
-function autoPlace(roster: (RosterEntry | null)[], entry: RosterEntry): (RosterEntry | null)[] {
-  const next = [...roster];
-  // Find open slots
-  const open = roster.map((s, i) => (s === null ? i : -1)).filter((i) => i >= 0);
-  if (open.length === 0) return next;
-  if (open.length === 1) {
-    next[open[0]] = entry;
-    return next;
-  }
-  // Pick slot with lowest penalty
-  let bestSlot = open[0];
-  let bestPenalty = Infinity;
-  for (const slot of open) {
-    const p = blacktopPenalty(entry.player.positions, slot);
-    if (p < bestPenalty) {
-      bestPenalty = p;
-      bestSlot = slot;
-    }
-  }
-  next[bestSlot] = entry;
-  return next;
-}
-
-/** Re-optimize roster positions at end of draft. */
-function reoptimize(roster: (RosterEntry | null)[]): (RosterEntry | null)[] {
-  const players = roster.filter(Boolean).map((e) => e!);
-  if (players.length < 2) return roster;
-  const assignment = optimalBlacktopAssignment(players.map((e) => e.player));
-  const next: (RosterEntry | null)[] = Array(BLACKTOP_ROSTER_SIZE).fill(null);
-  for (let slot = 0; slot < assignment.length; slot++) {
-    next[slot] = players[assignment[slot]];
-  }
-  return next;
-}
+const DIFFICULTY = "starter" as const;
 
 function BlacktopInner() {
   const router = useRouter();
   const params = useSearchParams();
-  const [categoryParam] = useState(() => params.get("category") ?? pickRandomPool());
-  const cat = poolName(categoryParam);
-  useAuth(); // ensure auth context is loaded
-
-  const [state, setState] = useState<BtState | null>(null);
-  const [series, setSeries] = useState<BlacktopSeriesResult | null>(null);
+  const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const initRef = useRef(false);
 
-  // Initialize draft
+  // 3v3: six players from the pool (three per team), $15 each.
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-
+    const requested = params.get("category");
+    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(BLACKTOP_POOL_SIZE);
     setSeed(`blacktop-${Date.now()}`);
-    const allPlayers = getPool(categoryParam);
-    // Shuffle and take 6 for a 3v3 draft
-    const shuffled = [...allPlayers].sort(() => random("bt-shuffle") - 0.5);
-    const pool = shuffled.slice(0, BLACKTOP_POOL_SIZE);
+    const pool = [...getPool(poolId)].sort(() => random("bt-shuffle") - 0.5).slice(0, BLACKTOP_POOL_SIZE);
     if (pool.length < BLACKTOP_POOL_SIZE) {
       router.replace("/");
       return;
     }
-    const queue = [...pool];
-    const current = queue.shift()!;
-    setState({
-      pool,
-      queue,
-      current,
-      userBudget: BLACKTOP_BUDGET,
-      cpuBudget: BLACKTOP_BUDGET,
-      userRoster: emptyRoster(),
-      cpuRoster: emptyRoster(),
-      phase: "bidding",
-      history: [],
-    });
-  }, [categoryParam, router]);
+    setDraft(
+      createModeDraft({
+        category: poolId,
+        pool,
+        difficulty: DIFFICULTY,
+        rules: "blacktop",
+        userBudget: BLACKTOP_BUDGET,
+        cpuBudget: BLACKTOP_BUDGET,
+      })
+    );
+  }, [params, router, setDraft]);
 
-  const catRef = useRef(categoryParam);
-  catRef.current = categoryParam;
+  const done = draft?.phase === "done";
+  const series = useMemo(
+    () => (draft && done ? simulateBlacktopSeries(draft.userRoster, draft.cpuRoster, draft.category) : null),
+    [draft, done]
+  );
 
-  const bid = useCallback((amount: number) => {
-    setState((prev) => {
-      if (!prev || !prev.current || prev.phase !== "bidding") return prev;
-      const player = prev.current;
-      // CPU bids
-      const cpuDecision = getCpuBid({
-        player,
-        budget: prev.cpuBudget,
-        slotsRemaining: BLACKTOP_ROSTER_SIZE - filledCount(prev.cpuRoster),
-        opponentSlotsRemaining: BLACKTOP_ROSTER_SIZE - filledCount(prev.userRoster),
-        opponentBudget: prev.userBudget,
-        poolAvgRating: prev.pool.reduce((s, p) => s + p.rating, 0) / prev.pool.length,
-        cpuRoster: prev.cpuRoster,
-        category: catRef.current,
-        difficulty: "medium",
-      });
-      const cpuAmount = cpuDecision.passed ? 0 : cpuDecision.amount;
-      const result = resolveBid(amount, cpuAmount, cpuDecision.passed, random(`bt-tie-${prev.history.length}`));
+  if (!draft) {
+    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the court…</main>;
+  }
 
-      // Both passed — re-queue the player
-      if (result.winner === null) {
-        const queue = [...prev.queue, player];
-        const next = queue.shift() ?? null;
-        return { ...prev, queue, current: next };
-      }
-
-      const winner = result.winner;
-      const paid = result.paid;
-      const userBid = result.userBid;
-      const cpuBid = result.cpuBid;
-
-      const entry: RosterEntry = {
-        player,
-        paid,
-        userBid,
-        cpuBid,
-        ...(result.userPassed ? { userPassed: true as const } : {}),
-        ...(result.cpuPassed ? { cpuPassed: true as const } : {}),
-      };
-      let userRoster = prev.userRoster;
-      let cpuRoster = prev.cpuRoster;
-      let userBudget = prev.userBudget;
-      let cpuBudget = prev.cpuBudget;
-
-      if (winner === "user") {
-        userRoster = autoPlace(userRoster, entry);
-        userBudget -= paid;
-      } else {
-        cpuRoster = autoPlace(cpuRoster, entry);
-        cpuBudget -= paid;
-      }
-
-      const history = [...prev.history, { player, userBid, cpuBid, winner, paid, userPassed: result.userPassed }];
-
-      // Check if draft is done
-      const userFull = filledCount(userRoster) >= BLACKTOP_ROSTER_SIZE;
-      const cpuFull = filledCount(cpuRoster) >= BLACKTOP_ROSTER_SIZE;
-
-      if (userFull && cpuFull) {
-        return {
-          ...prev,
-          current: null,
-          userBudget,
-          cpuBudget,
-          userRoster: reoptimize(userRoster),
-          cpuRoster: reoptimize(cpuRoster),
-          phase: "done",
-          history,
-        };
-      }
-
-      // Auto-award remaining if one side is full
-      const queue = [...prev.queue];
-      if (userFull || cpuFull) {
-        const side = userFull ? "cpu" : "user";
-        while (queue.length > 0 && (side === "user" ? filledCount(userRoster) : filledCount(cpuRoster)) < BLACKTOP_ROSTER_SIZE) {
-          const p = queue.shift()!;
-          const autoEntry: RosterEntry = { player: p, paid: 0, userBid: 0, cpuBid: 0, auto: true };
-          if (side === "user") userRoster = autoPlace(userRoster, autoEntry);
-          else cpuRoster = autoPlace(cpuRoster, autoEntry);
-          history.push({ player: p, userBid: 0, cpuBid: 0, winner: side, paid: 0 });
-        }
-        return {
-          ...prev,
-          queue: [],
-          current: null,
-          userBudget,
-          cpuBudget,
-          userRoster: reoptimize(userRoster),
-          cpuRoster: reoptimize(cpuRoster),
-          phase: "done",
-          history,
-        };
-      }
-
-      // Next player
-      const next = queue.shift() ?? null;
-      return {
-        ...prev,
-        queue,
-        current: next,
-        userBudget,
-        cpuBudget,
-        userRoster,
-        cpuRoster,
-        phase: next ? "bidding" : "done",
-        history,
-      };
-    });
-  }, []);
-
-  const pass = useCallback(() => bid(-1), [bid]);
-
-  // Simulate series once draft is done
-  useEffect(() => {
-    if (!state || state.phase !== "done" || series) return;
-    const result = simulateBlacktopSeries(state.userRoster, state.cpuRoster, categoryParam);
-    setSeries(result);
-  }, [state, series, categoryParam]);
-
-  // Loading
-  if (!state) {
+  if (!done || !series) {
     return (
-      <>
-        <SiteHeader />
-        <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-4 px-4 py-10">
-          <p className="text-neutral-500">Setting up the court&hellip;</p>
-        </main>
-      </>
+      <DraftBoard
+        draft={draft}
+        categoryName={`🏀 Blacktop 3v3 · ${poolName(draft.category)}`}
+        onBid={bid}
+        onPass={pass}
+        onPlace={place}
+        top={
+          <div className="rounded-xl border border-cyan-500/25 bg-cyan-500/5 px-4 py-2.5 text-center text-xs text-cyan-300">
+            Guard · Wing · Big &mdash; $15 each, one game to 21. 1s inside the arc, 2s outside.
+          </div>
+        }
+      />
     );
   }
 
-  const last = state.history.length > 0 ? state.history[state.history.length - 1] : null;
+  const game = series.games[0];
+  const won = series.winner === "user";
+  const userStrength = blacktopTeamStrength(draft.userRoster, draft.category);
+  const cpuStrength = blacktopTeamStrength(draft.cpuRoster, draft.category);
+  const slotNames = rulesOf(draft).slotLabels.map((p) => BLACKTOP_POSITION_LABELS[p] ?? p);
 
   return (
-    <>
-      <SiteHeader />
-      <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-4 py-6">
-        {/* Header bar */}
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-teal-400">Blacktop 3v3</span>
-            <span className="ml-2 text-xs text-neutral-500">{cat}</span>
+    <ModeResults
+      draft={draft}
+      series={series}
+      seriesTitle="Game to 21"
+      gameLabel={() => "Final"}
+      resultText={won ? `YOU WIN ${game.userScore}-${game.cpuScore}!` : `YOU LOSE ${game.userScore}-${game.cpuScore}`}
+      userStrength={userStrength}
+      cpuStrength={cpuStrength}
+      save={
+        <ModeSaveIndicator
+          difficulty={DIFFICULTY}
+          params={{
+            mode: "blacktop",
+            category: draft.category,
+            userRoster: serializeModeRoster(draft.userRoster, slotNames),
+            cpuRoster: serializeModeRoster(draft.cpuRoster, slotNames),
+            userAvgRating: userStrength,
+            cpuAvgRating: cpuStrength,
+            seriesResult: "1-0",
+            userWon: won,
+            draftHistory: draft.history,
+          }}
+        />
+      }
+      actions={
+        <>
+          <div className="flex gap-2">
+            <ResultButton onClick={() => (window.location.href = `/blacktop?category=${draft.category}&t=${Date.now()}`)}>
+              Run it back
+            </ResultButton>
+            <ResultButton variant="secondary" onClick={() => (window.location.href = `/blacktop?t=${Date.now()}`)}>
+              New pool
+            </ResultButton>
           </div>
-          <div className="flex gap-4 text-sm font-bold">
-            <span className="text-amber-400">${state.userBudget}</span>
-            <span className="text-neutral-500">CPU ${state.cpuBudget}</span>
-          </div>
-        </div>
-
-        {/* Draft center */}
-        {state.phase === "bidding" && state.current && (
-          <div className="flex flex-col items-center gap-4">
-            {last && (
-              <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-center text-xs text-neutral-400">
-                {last.player.name}: you ${last.userBid}, CPU ${last.cpuBid} →{" "}
-                <span className={last.winner === "user" ? "font-bold text-amber-400" : "font-bold text-neutral-300"}>
-                  {last.winner === "user" ? "yours" : "CPU's"} for ${last.paid}
-                </span>
-              </p>
-            )}
-            <p className="text-xs text-neutral-500">
-              Player {state.history.length + 1} of {state.pool.length}
-            </p>
-            <PlayerCard player={state.current} showRating size="md" />
-            <BidInput
-              key={state.current.id}
-              budget={state.userBudget}
-              opponentBudget={state.cpuBudget}
-              disabled={false}
-              timed={false}
-              onSubmit={(amount) => bid(amount)}
-              onPass={() => pass()}
-            />
-          </div>
-        )}
-
-        {/* Rosters side by side — below the bidding */}
-        {state.phase !== "done" && (
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <h3 className="mb-1.5 text-xs font-bold text-neutral-400">Your Squad</h3>
-            {state.userRoster.map((entry, i) => (
-              <div
-                key={i}
-                className={`mb-1.5 rounded-xl border px-3 py-2 ${
-                  entry ? "border-neutral-800 bg-neutral-900/60" : "border-dashed border-neutral-800 bg-neutral-950/40"
-                }`}
-              >
-                <span className="block h-4 text-[10px] font-bold uppercase leading-4 text-neutral-600">
-                  {BLACKTOP_POSITION_LABELS[BLACKTOP_POSITIONS[i]]}
-                </span>
-                {entry ? (
-                  <div className="flex h-8 items-center gap-2">
-                    <PlayerSilhouette teams={entry.player.teams} number={entry.player.number} name={entry.player.name} className="h-8 w-8" />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-bold text-white">{entry.player.name}</p>
-                      <p className="text-[10px] text-neutral-500">${entry.paid}</p>
-                    </div>
-                    <span className="text-xs font-bold" style={{ color: getTier(entry.player.rating).color }}>
-                      {entry.player.rating}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="flex h-8 items-center">
-                    <p className="text-xs text-neutral-600">Open</p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          <div>
-            <h3 className="mb-1.5 text-xs font-bold text-neutral-400">CPU Squad</h3>
-            {state.cpuRoster.map((entry, i) => (
-              <div
-                key={i}
-                className={`mb-1.5 rounded-xl border px-3 py-2 ${
-                  entry ? "border-neutral-800 bg-neutral-900/60" : "border-dashed border-neutral-800 bg-neutral-950/40"
-                }`}
-              >
-                <span className="block h-4 text-[10px] font-bold uppercase leading-4 text-neutral-600">
-                  {BLACKTOP_POSITION_LABELS[BLACKTOP_POSITIONS[i]]}
-                </span>
-                {entry ? (
-                  <div className="flex h-8 items-center gap-2">
-                    <PlayerSilhouette teams={entry.player.teams} number={entry.player.number} name={entry.player.name} className="h-8 w-8" />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-bold text-white">{entry.player.name}</p>
-                      <p className="text-[10px] text-neutral-500">${entry.paid}</p>
-                    </div>
-                    <span className="text-xs font-bold" style={{ color: getTier(entry.player.rating).color }}>
-                      {entry.player.rating}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="flex h-8 items-center">
-                    <p className="text-xs text-neutral-600">Open</p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-        )}
-
-        {/* Results — same layout as the standard recap, scoring aside */}
-        {state.phase === "done" && series && (
-          <BlacktopRecap
-            category={categoryParam}
-            userRoster={state.userRoster}
-            cpuRoster={state.cpuRoster}
-            history={state.history}
-            series={series}
-          />
-        )}
-
-        {state.phase !== "done" && state.history.length > 0 && <SimpleDraftHistory history={state.history} />}
-      </main>
-    </>
+          <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
+            Home
+          </ResultButton>
+        </>
+      }
+    />
   );
 }

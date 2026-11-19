@@ -1,0 +1,268 @@
+"use client";
+
+import type { ReactNode } from "react";
+import BidInput from "@/components/BidInput";
+import CoinFlipAnimation from "@/components/CoinFlipAnimation";
+import Header from "@/components/Header";
+import PlayerCard from "@/components/PlayerCard";
+import PlayerSilhouette from "@/components/PlayerSilhouette";
+import RosterSlot from "@/components/RosterSlot";
+import { chemistryBonuses, teammatePairs } from "@/lib/chemistry";
+import { canUserBid, openSlots, rulesOf, type DraftState } from "@/lib/draft";
+import type { Player, Roster } from "@/lib/types";
+import { useScrollIntoView } from "@/lib/useScrollIntoView";
+
+interface DraftBoardProps {
+  draft: DraftState;
+  /** Shown under "Courtside GM" in the sticky budget header. */
+  categoryName: string;
+  onBid: (amount: number) => void;
+  onPass: () => void;
+  onPlace?: (slotIndex: number) => void;
+  /** Mode-specific strip above the board (Gauntlet tiers, Deficit banner…). */
+  top?: ReactNode;
+  /** Replaces the player card while bidding (Mystery hides the player). */
+  renderBiddingCard?: (player: Player) => ReactNode;
+  /** Shown between the player card and the bid pad (Mystery's hint shop). */
+  belowCard?: ReactNode;
+  /** Who the other side is; "CPU" unless this is a head-to-head match. */
+  opponent?: string;
+}
+
+function chemistryFor(roster: Roster, category: string) {
+  const bonuses = chemistryBonuses(roster, category);
+  const slots = new Set<number>();
+  teammatePairs(roster, category).forEach((info) => {
+    for (const s of info.slots) slots.add(s);
+  });
+  return { bonuses, slots };
+}
+
+/**
+ * The draft screen: sticky budgets, your roster, the player up for bid with
+ * the bid pad, and the CPU roster. The standard game and every alternative
+ * mode render this, so they share one look, one set of pick animations
+ * (bid reveal, coin flip, free transfers) and the same roster details
+ * (position penalties, chemistry).
+ */
+export default function DraftBoard({
+  draft,
+  categoryName,
+  onBid,
+  onPass,
+  onPlace,
+  top,
+  renderBiddingCard,
+  belowCard,
+  opponent = "CPU",
+}: DraftBoardProps) {
+  const rules = rulesOf(draft);
+  // After a bid resolves, keep the result (and the slot prompt) on screen.
+  const centerRef = useScrollIntoView<HTMLDivElement>(`${draft.phase}-${draft.history.length}`);
+
+  // Case B (2-3 zero-penalty slots to choose from) offers only those slots.
+  // Case C (no zero-penalty slot at all) offers every open slot, with each
+  // one's penalty shown. Case A never reaches "placing" — it's auto-placed.
+  const isPenaltyMode = draft.placementOptions !== null && draft.placementOptions.length === openSlots(draft.userRoster);
+
+  const userChem = chemistryFor(draft.userRoster, draft.category);
+  const cpuChem = chemistryFor(draft.cpuRoster, draft.category);
+
+  return (
+    <main className="mx-auto flex min-h-screen max-w-4xl flex-col">
+      <Header
+        userBudget={draft.userBudget}
+        cpuBudget={draft.cpuBudget}
+        userSlotsOpen={openSlots(draft.userRoster)}
+        cpuSlotsOpen={openSlots(draft.cpuRoster)}
+        categoryName={categoryName}
+        opponent={opponent}
+      />
+
+      <div className="flex flex-1 flex-col gap-6 px-4 py-6">
+        {top}
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
+          <div className="order-2 min-w-0 md:order-1">
+            <h2 className="mb-2 text-sm font-semibold text-neutral-400">Your Roster</h2>
+            <div className="flex flex-col gap-2">
+              {draft.userRoster.map((entry, i) => (
+                <RosterSlot
+                  key={i}
+                  entry={entry}
+                  index={i}
+                  slotLabel={rules.slotLabels[i]}
+                  slotPenalty={rules.penalty}
+                  placeable={draft.phase === "placing" && (draft.placementOptions?.includes(i) ?? false)}
+                  penalty={
+                    isPenaltyMode && draft.pendingEntry ? rules.penalty(draft.pendingEntry.player.positions, i) : undefined
+                  }
+                  chemistrySlots={userChem.slots}
+                  chemistryBonus={userChem.bonuses[i]}
+                  category={draft.category}
+                  onPlace={onPlace}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div ref={centerRef} className="order-1 flex min-w-0 flex-col items-center gap-4 md:order-2">
+            {draft.phase === "auto-awarding" && draft.autoAward ? (
+              <FreeAwardPanel autoAward={draft.autoAward} opponent={opponent} />
+            ) : draft.phase === "revealing" && draft.reveal ? (
+              <RevealPanel reveal={draft.reveal} opponent={opponent} />
+            ) : draft.phase === "placing" && draft.reveal ? (
+              // Keep the bids in view while you pick a slot, compact so the
+              // roster sits right underneath on a phone.
+              <RevealPanel reveal={draft.reveal} opponent={opponent} compact />
+            ) : draft.currentPlayer ? (
+              draft.phase === "bidding" && renderBiddingCard ? (
+                renderBiddingCard(draft.currentPlayer)
+              ) : (
+                <PlayerCard player={draft.currentPlayer} showRating size={draft.phase === "bidding" ? "md" : "lg"} />
+              )
+            ) : null}
+
+            {draft.phase === "bidding" && belowCard}
+
+            {draft.phase === "bidding" && (
+              <BidInput
+                key={draft.currentPlayer?.id}
+                budget={draft.userBudget}
+                opponentBudget={draft.cpuBudget}
+                disabled={!canUserBid(draft)}
+                disabledReason="You're out of budget — you'll automatically bid $0 on the rest (still winning any that go uncontested)."
+                onSubmit={onBid}
+                onPass={onPass}
+                timed={false}
+              />
+            )}
+
+            {draft.phase === "placing" && draft.pendingEntry && draft.placementOptions && (
+              <div className="flex w-full flex-col items-center gap-3">
+                <p className="animate-pop rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-center text-sm font-semibold text-amber-300">
+                  {isPenaltyMode
+                    ? `You won ${draft.pendingEntry.player.name}! No open slot is a natural fit — pick one (penalty shown, press 1-5).`
+                    : `You won ${draft.pendingEntry.player.name}! Choose a roster slot (press 1-5).`}
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div className="order-3 min-w-0">
+            <h2 className="mb-2 text-sm font-semibold text-neutral-400">{opponent === "CPU" ? "CPU Roster" : `${opponent}'s Roster`}</h2>
+            <div className="flex flex-col gap-2">
+              {draft.cpuRoster.map((entry, i) => (
+                <RosterSlot
+                  key={i}
+                  entry={entry}
+                  index={i}
+                  slotLabel={rules.slotLabels[i]}
+                  slotPenalty={rules.penalty}
+                  chemistrySlots={cpuChem.slots}
+                  chemistryBonus={cpuChem.bonuses[i]}
+                  category={draft.category}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+// Shown while the remaining pool is handed to whichever side still has
+// roster room, one player at a time.
+export function FreeAwardPanel({ autoAward, opponent = "CPU" }: { autoAward: NonNullable<DraftState["autoAward"]>; opponent?: string }) {
+  const { player, side } = autoAward;
+  const youReceive = side === "user";
+
+  return (
+    <div className="flex w-full flex-col items-center gap-3">
+      {/* Keyed so the card animation replays for each new player. */}
+      <PlayerCard key={player.id} player={player} showRating size="md" className="animate-pop" />
+      <p
+        className={`animate-pop rounded-xl border px-4 py-2 text-center text-sm font-semibold ${
+          youReceive
+            ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
+            : "border-neutral-700 bg-neutral-900 text-neutral-400"
+        }`}
+      >
+        {youReceive ? `You receive ${player.name} for free!` : `${opponent} receives ${player.name} for free!`}
+      </p>
+      <p className="text-xs text-neutral-600">
+        {youReceive ? `The ${opponent}'s roster is full` : "Your roster is full"} &mdash; the rest of the pool is being
+        assigned.
+      </p>
+    </div>
+  );
+}
+
+export function RevealPanel({
+  reveal,
+  compact = false,
+  opponent = "CPU",
+}: {
+  reveal: NonNullable<DraftState["reveal"]>;
+  compact?: boolean;
+  opponent?: string;
+}) {
+  const winnerText =
+    reveal.winner === "user"
+      ? "You win the bid!"
+      : reveal.winner === "cpu"
+        ? `${opponent} wins the bid.`
+        : reveal.userPassed && reveal.cpuPassed
+          ? "Both passed — back in the pool."
+          : "Tied — back in the pool.";
+
+  return (
+    <div
+      className={`flex w-full flex-col items-center rounded-2xl border border-neutral-800 bg-neutral-900 text-center ${
+        compact ? "gap-1.5 p-3" : "animate-pop gap-3 p-6"
+      }`}
+    >
+      <div className="flex items-center gap-2.5">
+        <PlayerSilhouette
+          teams={reveal.player.teams}
+          number={reveal.player.number}
+          name={reveal.player.name}
+          className="h-10 w-10"
+        />
+        <p className="text-sm text-neutral-400">{reveal.player.name}</p>
+      </div>
+      <div className="flex items-center gap-6">
+        <div>
+          <p className="text-xs text-neutral-500">You</p>
+          <p className="font-mono text-2xl font-bold text-white">{reveal.userPassed ? "Pass" : `$${reveal.userBid}`}</p>
+        </div>
+        <span className="text-neutral-600">vs</span>
+        <div>
+          <p className="max-w-[6rem] truncate text-xs text-neutral-500">{opponent}</p>
+          <p className="font-mono text-2xl font-bold text-white">{reveal.cpuPassed ? "Pass" : `$${reveal.cpuBid}`}</p>
+        </div>
+      </div>
+
+      {compact ? (
+        <p className={`text-sm font-bold ${reveal.winner === "user" ? "text-amber-400" : "text-red-400"}`}>
+          {winnerText}
+          {reveal.coinFlip ? " (coin flip)" : ""}
+        </p>
+      ) : reveal.coinFlip && reveal.winner ? (
+        <CoinFlipAnimation winner={reveal.winner} />
+      ) : (
+        <>
+          {reveal.tie && <p className="text-xs text-amber-400">No decision — back of the queue.</p>}
+          <p
+            className={`text-lg font-bold ${
+              reveal.winner === "user" ? "text-amber-400" : reveal.winner === "cpu" ? "text-red-400" : "text-neutral-400"
+            }`}
+          >
+            {winnerText}
+          </p>
+        </>
+      )}
+    </div>
+  );
+}

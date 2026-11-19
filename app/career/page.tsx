@@ -1,21 +1,21 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
-import BidInput from "@/components/BidInput";
+import DraftBoard from "@/components/draft/DraftBoard";
+import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
 import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerCard from "@/components/PlayerCard";
-import RosterSlot from "@/components/RosterSlot";
-import SiteHeader from "@/components/SiteHeader";
-import { getCpuBid, type CpuDifficulty } from "@/lib/cpu";
+import { chemistryBoost } from "@/lib/chemistry";
+import { DIFFICULTY_LABELS, type CpuDifficulty } from "@/lib/cpu";
+import { bestSlotForPosition, createModeDraft, reoptimizeRoster, rulesOf, type DraftState } from "@/lib/draft";
 import { serializeModeRoster } from "@/lib/modeSave";
-import { getPool } from "@/lib/pools";
-import { optimalAssignment, penaltyForSlot } from "@/lib/positionPenalty";
-import { setSeed, random } from "@/lib/rng";
+import { drawPool, getPool, isValidPoolId, poolName } from "@/lib/pools";
+import { pickRandomPool } from "@/lib/randomPool";
+import { random, setSeed } from "@/lib/rng";
 import { simulateSeries, teamStrength, type SeriesResult } from "@/lib/simulation";
-import type { Player, Roster, RosterEntry, Side } from "@/lib/types";
-import { ROSTER_SIZE, STARTING_BUDGET } from "@/lib/types";
+import { ROSTER_SIZE, type Roster } from "@/lib/types";
+import { useModeDraft } from "@/lib/useModeDraft";
 
 export default function CareerPage() {
   return (
@@ -26,410 +26,220 @@ export default function CareerPage() {
 }
 
 /**
- * Career Mode — draft your team once, then play a 5-game "season" against
- * increasingly tough CPU opponents. Your roster carries across all games.
- * Win the championship to complete the season.
- *
- * Season structure:
- * Game 1: vs Easy CPU (Regular Season)
- * Game 2: vs Easy CPU (Regular Season)
- * Game 3: vs Medium CPU (Playoffs — First Round)
- * Game 4: vs Medium CPU (Playoffs — Semis)
- * Game 5: vs Hard CPU (Playoffs — Finals)
+ * Career Mode — draft your team once, then take it through a 5-series season
+ * against tougher and tougher opponents. Lose in the playoffs and you're out.
  */
-
-const SEASON = [
-  { name: "Regular Season G1", difficulty: "easy" as CpuDifficulty },
-  { name: "Regular Season G2", difficulty: "easy" as CpuDifficulty },
-  { name: "First Round", difficulty: "medium" as CpuDifficulty },
-  { name: "Conference Finals", difficulty: "medium" as CpuDifficulty },
-  { name: "NBA Finals", difficulty: "hard" as CpuDifficulty },
+const DRAFT_DIFFICULTY: CpuDifficulty = "starter";
+const SEASON: { name: string; difficulty: CpuDifficulty }[] = [
+  { name: "Regular Season G1", difficulty: "pro" },
+  { name: "Regular Season G2", difficulty: "pro" },
+  { name: "First Round", difficulty: "starter" },
+  { name: "Conference Finals", difficulty: "all-star" },
+  { name: "NBA Finals", difficulty: "superstar" },
 ];
+const OPPONENT_POOLS = ["modern-day", "hall-of-fame", "fan-favorites", "all-stars", "champions", "goat-debate", "nba-75"];
 
-const POOLS = ["modern-day", "hall-of-fame", "fan-favorites", "all-stars", "champions", "goat-debate", "nba-75"];
-
-type CareerPhase = "drafting" | "pre-game" | "result" | "season-over";
-
-interface CareerState {
-  // Draft
-  pool: Player[];
-  queue: Player[];
-  current: Player | null;
-  userBudget: number;
-  cpuBudget: number;
-  userRoster: Roster;
-
-  // Season
-  phase: CareerPhase;
-  gameIndex: number; // 0-4
-  record: { wins: number; losses: number };
-  results: (SeriesResult & { opponentRoster: Roster; opponentPool: string })[];
-  eliminated: boolean;
-
-  // Draft history
-  draftHistory: { player: Player; userBid: number; cpuBid: number; winner: Side; paid: number }[];
+interface SeasonGame {
+  series: SeriesResult;
+  opponentRoster: Roster;
+  opponentPool: string;
 }
 
-function emptyRoster(): Roster { return Array(ROSTER_SIZE).fill(null); }
-function filledCount(roster: Roster): number { return roster.filter(Boolean).length; }
-
-function autoPlace(roster: Roster, entry: RosterEntry): Roster {
-  const next = [...roster];
-  const open = roster.map((s, i) => (s === null ? i : -1)).filter((i) => i >= 0);
-  if (open.length === 0) return next;
-  if (open.length === 1) { next[open[0]] = entry; return next; }
-  let best = open[0];
-  let bestP = Infinity;
-  for (const slot of open) {
-    const p = penaltyForSlot(entry.player.positions, slot);
-    if (p < bestP) { bestP = p; best = slot; }
-  }
-  next[best] = entry;
-  return next;
-}
-
-function reoptimize(roster: Roster): Roster {
-  const entries = roster.filter(Boolean) as RosterEntry[];
-  if (entries.length < 2) return roster;
-  const assignment = optimalAssignment(entries.map((e) => e.player));
-  const next: Roster = Array(ROSTER_SIZE).fill(null);
-  for (let slot = 0; slot < assignment.length; slot++) next[slot] = entries[assignment[slot]];
-  return next;
-}
-
-/** Build a CPU roster from a random pool. */
-function buildCpuRoster(poolId: string, difficulty: CpuDifficulty, seed: string): { roster: Roster; pool: string } {
+/** An opponent: five of a random 10-player draw — the tougher the tier, the closer to the top five. */
+function buildOpponent(poolId: string, difficulty: CpuDifficulty, seed: string): Roster {
   setSeed(seed);
-  const players = getPool(poolId);
-  const shuffled = [...players].sort(() => random("career-cpu") - 0.5).slice(0, 10);
-  // CPU "drafts" by picking the best 5 players sorted by rating
-  const sorted = [...shuffled].sort((a, b) => b.rating - a.rating);
-  const picked = difficulty === "hard" ? sorted.slice(0, 5) : difficulty === "medium" ? sorted.slice(1, 6) : sorted.slice(2, 7);
+  const sorted = [...getPool(poolId)].sort(() => random("career-cpu") - 0.5).slice(0, 10).sort((a, b) => b.rating - a.rating);
+  const skip = difficulty === "superstar" ? 0 : difficulty === "starter" || difficulty === "all-star" ? 1 : 2;
   const roster: Roster = Array(ROSTER_SIZE).fill(null);
-  const assignment = optimalAssignment(picked);
-  for (let i = 0; i < assignment.length; i++) {
-    const p = picked[assignment[i]];
-    roster[i] = { player: p, paid: 0, userBid: 0, cpuBid: 0 };
+  for (const player of sorted.slice(skip, skip + ROSTER_SIZE)) {
+    roster[bestSlotForPosition(player.positions, roster)] = { player, paid: 0, userBid: 0, cpuBid: 0 };
   }
-  return { roster, pool: poolId };
+  return reoptimizeRoster(roster);
+}
+
+const strength = (roster: Roster, category: string) => teamStrength(roster) + chemistryBoost(roster, category);
+
+function SeasonStrip({ games, current }: { games: SeasonGame[]; current: number }) {
+  return (
+    <div className="flex gap-1">
+      {SEASON.map((g, i) => {
+        const r = games[i];
+        return (
+          <div
+            key={g.name}
+            className={`flex-1 rounded-lg border px-1 py-1.5 text-center text-[9px] font-bold ${
+              r
+                ? r.series.winner === "user"
+                  ? "border-green-500/40 bg-green-500/10 text-green-400"
+                  : "border-red-500/40 bg-red-500/10 text-red-400"
+                : i === current
+                  ? "border-amber-500/40 bg-amber-500/10 text-amber-400"
+                  : "border-neutral-800 text-neutral-600"
+            }`}
+          >
+            {g.name.replace("Regular Season ", "RS ")}
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 function CareerInner() {
   const params = useSearchParams();
-  const startPool = params.get("category") ?? "modern-day";
-
-  const [state, setState] = useState<CareerState | null>(null);
-  const [currentSeries, setCurrentSeries] = useState<(SeriesResult & { opponentRoster: Roster; opponentPool: string }) | null>(null);
+  const { draft, setDraft, bid, pass, place } = useModeDraft(null);
+  const [games, setGames] = useState<SeasonGame[]>([]);
+  const [showing, setShowing] = useState<number | null>(null); // index of the series on screen
   const initRef = useRef(false);
 
-  // Initialize draft
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
+    const requested = params.get("category");
+    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
     setSeed(`career-${Date.now()}`);
-    const players = getPool(startPool);
-    const shuffled = [...players].sort(() => random("career-draft") - 0.5).slice(0, 10);
-    if (shuffled.length < 10) return;
-    const queue = [...shuffled];
-    const current = queue.shift()!;
-    setState({
-      pool: shuffled, queue, current,
-      userBudget: STARTING_BUDGET, cpuBudget: STARTING_BUDGET,
-      userRoster: emptyRoster(),
-      phase: "drafting", gameIndex: 0,
-      record: { wins: 0, losses: 0 }, results: [],
-      eliminated: false, draftHistory: [],
-    });
-  }, [startPool]);
+    setDraft(createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DRAFT_DIFFICULTY }));
+  }, [params, setDraft]);
 
-  const bid = useCallback((amount: number) => {
-    setState((prev) => {
-      if (!prev || !prev.current || prev.phase !== "drafting") return prev;
-      const player = prev.current;
-      const cpuDecision = getCpuBid({
-        player, budget: prev.cpuBudget,
-        slotsRemaining: ROSTER_SIZE - filledCount(prev.userRoster), // CPU uses same logic
-        opponentSlotsRemaining: ROSTER_SIZE - filledCount(prev.userRoster),
-        opponentBudget: prev.userBudget,
-        poolAvgRating: prev.pool.reduce((s, p) => s + p.rating, 0) / prev.pool.length,
-        cpuRoster: emptyRoster(), category: startPool, difficulty: "medium",
-      });
-      const cpuBid = cpuDecision.passed ? 0 : cpuDecision.amount;
+  const record = useMemo(
+    () => ({
+      wins: games.filter((g) => g.series.winner === "user").length,
+      losses: games.filter((g) => g.series.winner === "cpu").length,
+    }),
+    [games]
+  );
+  // Out after any playoff loss (game 3 on); the season ends after the Finals.
+  const eliminated = games.some((g, i) => i >= 2 && g.series.winner === "cpu");
+  const seasonOver = eliminated || games.length === SEASON.length;
+  const champion = games.length === SEASON.length && !eliminated && games[SEASON.length - 1].series.winner === "user";
 
-      let winner: Side;
-      let paid: number;
-      if (amount > cpuBid) { winner = "user"; paid = amount; }
-      else if (cpuBid > amount) { winner = "cpu"; paid = cpuBid; }
-      else { winner = random(`career-tie-${prev.draftHistory.length}`) < 0.5 ? "user" : "cpu"; paid = amount; }
+  if (!draft) {
+    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Starting your career…</main>;
+  }
 
-      const entry: RosterEntry = { player, paid, userBid: amount, cpuBid };
-      let userRoster = prev.userRoster;
-      let userBudget = prev.userBudget;
-      const cpuBudget = winner === "cpu" ? prev.cpuBudget - paid : prev.cpuBudget;
-
-      if (winner === "user") { userRoster = autoPlace(userRoster, entry); userBudget -= paid; }
-
-      const draftHistory = [...prev.draftHistory, { player, userBid: amount, cpuBid, winner, paid }];
-      const userFull = filledCount(userRoster) >= ROSTER_SIZE;
-
-      // If user roster is full, go to pre-game
-      if (userFull) {
-        return { ...prev, current: null, userBudget, cpuBudget,
-          userRoster: reoptimize(userRoster), phase: "pre-game" as const, draftHistory };
-      }
-
-      // Auto-award remaining to user if no more queue
-      const queue = [...prev.queue];
-      if (queue.length === 0 || draftHistory.length >= 10) {
-        // Fill remaining user slots with leftovers
-        const remaining = queue.filter(() => true);
-        for (const p of remaining) {
-          if (filledCount(userRoster) >= ROSTER_SIZE) break;
-          userRoster = autoPlace(userRoster, { player: p, paid: 0, userBid: 0, cpuBid: 0, auto: true });
-        }
-        return { ...prev, queue: [], current: null, userBudget, cpuBudget,
-          userRoster: reoptimize(userRoster), phase: "pre-game" as const, draftHistory };
-      }
-
-      const next = queue.shift() ?? null;
-      return { ...prev, queue, current: next, userBudget, cpuBudget, userRoster, draftHistory };
-    });
-  }, [startPool]);
-
-  const pass = useCallback(() => bid(-1), [bid]);
-
-  // Play the current season game
-  const playGame = useCallback(() => {
-    if (!state || state.phase !== "pre-game") return;
-    const game = SEASON[state.gameIndex];
-    const cpuPool = POOLS[Math.floor(random(`career-pool-${state.gameIndex}`) * POOLS.length)];
-    const { roster: cpuRoster } = buildCpuRoster(cpuPool, game.difficulty, `career-opp-${state.gameIndex}-${Date.now()}`);
-    const result = simulateSeries(state.userRoster, cpuRoster, undefined, `career-s${state.gameIndex}`);
-    const fullResult = { ...result, opponentRoster: cpuRoster, opponentPool: cpuPool };
-    setCurrentSeries(fullResult);
-
-    const wins = state.record.wins + (result.winner === "user" ? 1 : 0);
-    const losses = state.record.losses + (result.winner === "cpu" ? 1 : 0);
-    const isEliminated = result.winner === "cpu" && state.gameIndex >= 2; // Eliminated in playoffs
-    const seasonOver = state.gameIndex >= SEASON.length - 1 || isEliminated;
-
-    setState({
-      ...state,
-      phase: seasonOver ? "season-over" : "result",
-      record: { wins, losses },
-      results: [...state.results, fullResult],
-      gameIndex: state.gameIndex + 1,
-      eliminated: isEliminated,
-    });
-  }, [state]);
-
-  const nextGame = useCallback(() => {
-    setCurrentSeries(null);
-    setState((prev) => prev ? { ...prev, phase: "pre-game" } : prev);
-  }, []);
-
-  if (!state) {
+  if (draft.phase !== "done") {
     return (
-      <><SiteHeader />
-        <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center px-4 py-10">
-          <p className="text-neutral-500">Starting your career&hellip;</p>
-        </main>
-      </>
+      <DraftBoard
+        draft={draft}
+        categoryName={`📈 Career · ${poolName(draft.category)}`}
+        onBid={bid}
+        onPass={pass}
+        onPlace={place}
+        top={
+          <div className="rounded-xl border border-green-500/25 bg-green-500/5 px-4 py-2.5 text-center text-xs text-green-300">
+            Draft your roster for the season. This team plays all five series: two regular-season, three playoff rounds.
+          </div>
+        }
+      />
     );
   }
 
-  return (
-    <><SiteHeader />
-      <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-5 px-4 py-6">
-        {/* Header */}
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-green-400">Career Mode</span>
-            {state.phase !== "drafting" && (
-              <span className="ml-2 text-xs text-neutral-500">
-                {state.record.wins}W – {state.record.losses}L
-              </span>
-            )}
-          </div>
-          {state.phase === "drafting" && (
-            <span className="text-sm font-bold text-amber-400">${state.userBudget}</span>
-          )}
+  const done = draft as DraftState;
+
+  function playNext() {
+    const i = games.length;
+    const game = SEASON[i];
+    const opponentPool = OPPONENT_POOLS[Math.floor(Math.random() * OPPONENT_POOLS.length)];
+    const opponentRoster = buildOpponent(opponentPool, game.difficulty, `career-opp-${i}-${Date.now()}`);
+    const series = simulateSeries(done.userRoster, opponentRoster, done.category, `career-s${i}-${Date.now()}`);
+    setGames((g) => [...g, { series, opponentRoster, opponentPool }]);
+    setShowing(i);
+    window.scrollTo(0, 0);
+  }
+
+  // Before a series: the matchup and your lineup.
+  if (showing === null || showing !== games.length - 1) {
+    const next = SEASON[games.length];
+    return (
+      <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-4 py-10">
+        <SeasonStrip games={games} current={games.length} />
+        <div className="rounded-2xl border border-green-500/30 bg-green-500/5 px-6 py-5 text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-green-400">{next.name}</p>
+          <p className="mt-1 text-sm text-neutral-400">vs a {DIFFICULTY_LABELS[next.difficulty]} team</p>
+          <button
+            onClick={playNext}
+            className="mt-4 rounded-xl bg-amber-500 px-6 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
+          >
+            Play Series
+          </button>
         </div>
-
-        {/* Season progress bar */}
-        {state.phase !== "drafting" && (
-          <div className="flex gap-1">
-            {SEASON.map((game, i) => {
-              const result = state.results[i];
-              const isCurrent = i === state.gameIndex - (state.phase === "result" || state.phase === "season-over" ? 1 : 0);
-              return (
-                <div
-                  key={i}
-                  className={`flex-1 rounded-lg border px-2 py-1.5 text-center text-[9px] font-bold ${
-                    result
-                      ? result.winner === "user"
-                        ? "border-green-500/40 bg-green-500/10 text-green-400"
-                        : "border-red-500/40 bg-red-500/10 text-red-400"
-                      : isCurrent
-                        ? "border-amber-500/40 bg-amber-500/10 text-amber-400"
-                        : "border-neutral-800 text-neutral-600"
-                  }`}
-                >
-                  {game.name.replace("Regular Season ", "RS ")}
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Draft phase */}
-        {state.phase === "drafting" && state.current && (
-          <div className="flex flex-col items-center gap-4">
-            <p className="text-center text-sm text-neutral-400">
-              Draft your roster for the season. This team carries through all 5 games.
-            </p>
-            <p className="text-xs text-neutral-500">
-              Player {state.draftHistory.length + 1} of {state.pool.length}
-            </p>
-            <PlayerCard player={state.current} showRating size="md" />
-            <BidInput
-              key={state.current.id}
-              budget={state.userBudget}
-              opponentBudget={state.cpuBudget}
-              disabled={false}
-              timed={false}
-              onSubmit={(amount) => bid(amount)}
-              onPass={() => pass()}
-            />
-          </div>
-        )}
-
-        {/* Pre-game: show matchup and play button */}
-        {state.phase === "pre-game" && (
-          <div className="flex flex-col items-center gap-4">
-            <div className="rounded-2xl border border-green-500/30 bg-green-500/5 px-6 py-5 text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-green-400">
-                {SEASON[state.gameIndex].name}
-              </p>
-              <p className="mt-2 text-sm text-neutral-400">
-                vs {SEASON[state.gameIndex].difficulty.toUpperCase()} CPU
-              </p>
-              <button
-                onClick={playGame}
-                className="mt-4 rounded-xl bg-green-500 px-6 py-2.5 text-sm font-bold text-black transition hover:bg-green-400 active:scale-[0.98]"
-              >
-                Play Series
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Series result */}
-        {(state.phase === "result" || state.phase === "season-over") && currentSeries && (
-          <div className="flex flex-col items-center gap-4">
-            <div className={`rounded-2xl border px-6 py-5 text-center ${
-              currentSeries.winner === "user" ? "border-green-500/40 bg-green-500/5" : "border-red-500/40 bg-red-500/5"
-            }`}>
-              <p className="text-xs font-bold uppercase tracking-widest text-neutral-400">
-                {SEASON[state.gameIndex - 1]?.name}
-              </p>
-              <p className="mt-1 text-3xl font-extrabold text-white">
-                {currentSeries.userWins} – {currentSeries.cpuWins}
-              </p>
-              <p className={`mt-1 text-lg font-bold ${currentSeries.winner === "user" ? "text-green-400" : "text-red-400"}`}>
-                {currentSeries.winner === "user" ? "Series Win!" : "Series Loss"}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-2">
-              {currentSeries.games.map((g) => (
-                <div
-                  key={g.game}
-                  className={`rounded-xl border px-3 py-1.5 text-center ${
-                    g.userWin ? "border-green-500/40 bg-green-500/5" : "border-neutral-800 bg-neutral-900/40"
-                  }`}
-                >
-                  <p className="text-[9px] font-bold text-neutral-500">G{g.game}</p>
-                  <p className="font-mono text-xs font-bold text-white">{g.userScore}–{g.cpuScore}</p>
-                </div>
-              ))}
-            </div>
-
-            {state.phase === "result" && (
-              <button
-                onClick={nextGame}
-                className="rounded-xl bg-green-500 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-green-400"
-              >
-                Next: {SEASON[state.gameIndex]?.name}
-              </button>
-            )}
-
-            {state.phase === "season-over" && (
-              <div className="flex flex-col items-center gap-3">
-                {!state.eliminated && state.record.wins === SEASON.length ? (
-                  <p className="text-2xl font-extrabold text-amber-400">🏆 Champion! 🏆</p>
-                ) : state.eliminated ? (
-                  <p className="text-sm text-neutral-400">
-                    Eliminated in the {SEASON[state.gameIndex - 1]?.name}
-                  </p>
-                ) : (
-                  <p className="text-sm text-neutral-400">
-                    Season complete: {state.record.wins}W – {state.record.losses}L
-                  </p>
-                )}
-
-                {/* Save career result */}
-                {(() => {
-                  const lastResult = state.results[state.results.length - 1];
-                  const cpuRoster = lastResult?.opponentRoster ?? emptyRoster();
-                  return (
-                    <ModeSaveIndicator
-                      params={{
-                        mode: "career",
-                        category: startPool,
-                        userRoster: serializeModeRoster(state.userRoster, ["PG", "SG", "SF", "PF", "C"]),
-                        cpuRoster: serializeModeRoster(cpuRoster, ["PG", "SG", "SF", "PF", "C"]),
-                        userAvgRating: teamStrength(state.userRoster),
-                        cpuAvgRating: teamStrength(cpuRoster),
-                        seriesResult: `${state.record.wins}-${state.record.losses}`,
-                        userWon: !state.eliminated && state.record.wins === SEASON.length,
-                      }}
-                    />
-                  );
-                })()}
-
-                <div className="flex gap-3">
-                  <button
-                    // Full navigation: a same-route push keeps the finished draft mounted.
-                    onClick={() => { window.location.href = `/career?category=${startPool}&t=${Date.now()}`; }}
-                    className="rounded-xl bg-green-500 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-green-400"
-                  >
-                    New Season
-                  </button>
-                  <Link
-                    href="/"
-                    className="rounded-xl border border-neutral-700 bg-neutral-800 px-5 py-2.5 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"
-                  >
-                    Home
-                  </Link>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Your roster */}
         <div>
-          <h3 className="mb-1.5 text-xs font-bold text-neutral-400">
-            Your Roster {state.phase !== "drafting" && `(${state.record.wins}W – ${state.record.losses}L)`}
-          </h3>
+          <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-amber-400">
+            Your Squad &mdash; {strength(done.userRoster, done.category).toFixed(1)} · {record.wins}W–{record.losses}L
+          </h2>
           <div className="flex flex-col gap-1.5">
-            {state.userRoster.map((entry, i) => (
-              <RosterSlot key={i} entry={entry} index={i} />
-            ))}
+            {done.userRoster.map((e, i) =>
+              e ? <PlayerCard key={i} player={e.player} showRating slotIndex={i} size="row" /> : null
+            )}
           </div>
         </div>
       </main>
-    </>
+    );
+  }
+
+  // After a series: the standard results layout, against this opponent.
+  const current = games[showing];
+  const game = SEASON[showing];
+  const won = current.series.winner === "user";
+  const opponentName = `${poolName(current.opponentPool)} ${DIFFICULTY_LABELS[game.difficulty]}s`;
+  const shown: DraftState = { ...done, cpuRoster: current.opponentRoster };
+  const userStrength = strength(done.userRoster, done.category);
+  const oppStrength = strength(current.opponentRoster, current.opponentPool);
+  const labels = rulesOf(done).slotLabels as string[];
+
+  return (
+    <ModeResults
+      key={showing}
+      draft={shown}
+      series={current.series}
+      opponent={opponentName}
+      historyOpponent="CPU"
+      opponentDrafted={false}
+      seriesTitle={game.name}
+      userStrength={userStrength}
+      cpuStrength={oppStrength}
+      resultText={
+        seasonOver
+          ? champion
+            ? `🏆 CHAMPIONS! ${record.wins}-${record.losses} SEASON`
+            : eliminated
+              ? `ELIMINATED IN THE ${game.name.toUpperCase()}`
+              : `SEASON OVER · ${record.wins}-${record.losses}`
+          : won
+            ? `SERIES WIN ${current.series.userWins}-${current.series.cpuWins}`
+            : `SERIES LOSS ${current.series.userWins}-${current.series.cpuWins}`
+      }
+      status={<SeasonStrip games={games} current={games.length} />}
+      save={
+        seasonOver ? (
+          <ModeSaveIndicator
+            difficulty={DRAFT_DIFFICULTY}
+            params={{
+              mode: "career",
+              category: done.category,
+              userRoster: serializeModeRoster(done.userRoster, labels),
+              cpuRoster: serializeModeRoster(current.opponentRoster, labels),
+              userAvgRating: userStrength,
+              cpuAvgRating: oppStrength,
+              seriesResult: `${record.wins}-${record.losses}`,
+              userWon: champion,
+              draftHistory: done.history,
+            }}
+          />
+        ) : undefined
+      }
+      actions={
+        seasonOver ? (
+          <>
+            <ResultButton onClick={() => (window.location.href = `/career?t=${Date.now()}`)}>New season</ResultButton>
+            <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
+              Home
+            </ResultButton>
+          </>
+        ) : (
+          <ResultButton onClick={() => setShowing(null)}>Next: {SEASON[games.length].name} →</ResultButton>
+        )
+      }
+    />
   );
 }

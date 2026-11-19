@@ -1,0 +1,212 @@
+"use client";
+
+import { useEffect, type ReactNode } from "react";
+import DraftHighlights from "@/components/DraftHighlights";
+import DraftHistory from "@/components/DraftHistory";
+import PlayerCard from "@/components/PlayerCard";
+import SeriesResult from "@/components/SeriesResult";
+import { chemistryBonuses } from "@/lib/chemistry";
+import { rulesOf, type DraftState } from "@/lib/draft";
+import type { SeriesResult as SimSeries } from "@/lib/simulation";
+import type { RosterEntry, Side } from "@/lib/types";
+import { useSeriesRecap } from "@/lib/useSeriesRecap";
+
+type SeriesLike = Pick<SimSeries, "userWins" | "cpuWins" | "winner"> & {
+  games: { game: number; userScore: number; cpuScore: number; userWin: boolean }[];
+};
+
+interface ModeResultsProps {
+  /** The finished draft (phase "done"). */
+  draft: DraftState;
+  series: SeriesLike;
+  /** Heading over the games, e.g. "7-Game Series" or "Game to 21". */
+  seriesTitle?: string;
+  resultText?: string;
+  gameLabel?: (game: number) => string;
+  /** Final team strengths (after penalties and chemistry) from the mode's sim. */
+  userStrength: number;
+  cpuStrength: number;
+  /**
+   * The standard 7-game series result, for 5-man modes. Turns on the written
+   * recap (and its AI analysis button), which only knows 5-man lineups.
+   */
+  recapSeries?: SimSeries;
+  /** Overrides a slot's position label, e.g. to mark Full GM's star. */
+  positionLabel?: (side: Side, slotIndex: number, fallback: string) => string;
+  /** Mode status shown above the lineups (Gauntlet tier progress…). */
+  status?: ReactNode;
+  /** Extra sections after the games (a Gauntlet run log…). */
+  children?: ReactNode;
+  /** The save indicator for this mode. */
+  save?: ReactNode;
+  /** The buttons at the bottom (Run it back, New pool, Home…). */
+  actions: ReactNode;
+  /** Who the lineups and games are against. */
+  opponent?: string;
+  /** Who the draft was against, if not the same (Playoff Run). */
+  historyOpponent?: string;
+  /**
+   * False when the opponent's roster was built rather than drafted (Playoff
+   * Run, Career): their rows show no bids.
+   */
+  opponentDrafted?: boolean;
+}
+
+function baseRating(roster: (RosterEntry | null)[]): number {
+  const players = roster.filter(Boolean) as RosterEntry[];
+  return players.length ? players.reduce((s, e) => s + e.player.rating, 0) / players.length : 0;
+}
+
+/**
+ * The results screen, laid out like the standard one (app/results): final
+ * lineups with penalties and chemistry, the games and the final result, the
+ * recap, draft history and highlights. Every alternative mode uses it.
+ */
+export default function ModeResults({
+  draft,
+  series,
+  seriesTitle = "7-Game Series",
+  resultText,
+  gameLabel,
+  userStrength,
+  cpuStrength,
+  recapSeries,
+  positionLabel,
+  status,
+  children,
+  save,
+  actions,
+  opponent = "CPU",
+  historyOpponent,
+  opponentDrafted = true,
+}: ModeResultsProps) {
+  const rules = rulesOf(draft);
+  const won = series.winner === "user";
+
+  useEffect(() => {
+    const sweep = won && series.cpuWins === 0 && series.games.length > 1;
+    import("@/lib/sounds")
+      .then((s) => (sweep ? s.playSweep() : won ? s.playSeriesWin() : s.playSeriesLoss()))
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const recap = useSeriesRecap({
+    category: recapSeries ? draft.category : null,
+    userRoster: recapSeries ? draft.userRoster : null,
+    cpuRoster: recapSeries ? draft.cpuRoster : null,
+    series: recapSeries ?? null,
+  });
+
+  const userPlayers = draft.userRoster.filter(Boolean) as RosterEntry[];
+  const wonBids = draft.history
+    .filter((h) => h.winner === "user" && !h.userPassed && !h.autoAwarded && h.userBid > 0)
+    .map((h) => ({ player: h.player, bid: h.userBid }));
+
+  const squad = (side: Side) => {
+    const mine = side === "user";
+    const roster = mine ? draft.userRoster : draft.cpuRoster;
+    const chem = chemistryBonuses(roster, draft.category);
+    const base = baseRating(roster);
+    const final = mine ? userStrength : cpuStrength;
+    return (
+      <div className="min-w-0">
+        <h2
+          className={`mb-2 text-center text-sm font-semibold uppercase tracking-wide ${
+            mine ? "text-amber-400" : "text-neutral-400"
+          }`}
+        >
+          {mine ? "Your Squad" : `${opponent} Squad`} &mdash; {base.toFixed(1)}
+          {final.toFixed(1) !== base.toFixed(1) && (
+            <>
+              {" "}→{" "}
+              <span className={final > base ? "text-emerald-400" : "text-red-400"}>{final.toFixed(1)}</span>
+            </>
+          )}
+        </h2>
+        <div className="flex flex-col gap-1.5">
+          {roster.map((entry, i) =>
+            entry ? (
+              <PlayerCard
+                key={i}
+                player={entry.player}
+                showRating
+                yourBid={mine || opponentDrafted ? entry.userBid : undefined}
+                opponentBid={mine || opponentDrafted ? entry.cpuBid : undefined}
+                autoAssigned={entry.auto}
+                youPassed={entry.userPassed}
+                opponentPassed={entry.cpuPassed}
+                slotIndex={i}
+                positionLabel={positionLabel ? positionLabel(side, i, rules.slotLabels[i]) : rules.slotLabels[i]}
+                penalty={rules.penalty(entry.player.positions, i)}
+                chemistryBonus={chem[i] || undefined}
+                size="row"
+              />
+            ) : null
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-10 px-4 py-10">
+      {status}
+
+      <div>
+        <h1 className="text-center text-2xl font-extrabold text-white">Final Lineups</h1>
+        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {squad("user")}
+          {squad("cpu")}
+        </div>
+      </div>
+
+      <div>
+        <h2 className="mb-4 text-center text-2xl font-extrabold text-white">{seriesTitle}</h2>
+        <SeriesResult
+          series={series}
+          resultText={resultText}
+          gameLabel={gameLabel}
+          opponent={opponent}
+          narrative={recapSeries ? recap.text : undefined}
+          recapSource={recap.source}
+          recapLoading={recap.loading}
+          onRequestAIRecap={recapSeries ? recap.fetchAI : undefined}
+        />
+      </div>
+
+      {children}
+
+      <DraftHistory history={draft.history} opponent={historyOpponent ?? opponent} />
+
+      {save}
+
+      <DraftHighlights roster={userPlayers} wonBids={wonBids} />
+
+      <div className="mx-auto flex w-full max-w-sm flex-col gap-2">{actions}</div>
+    </main>
+  );
+}
+
+/** The standard results-page buttons, for modes to compose. */
+export function ResultButton({
+  onClick,
+  children,
+  variant = "primary",
+}: {
+  onClick: () => void;
+  children: ReactNode;
+  variant?: "primary" | "secondary" | "quiet";
+}) {
+  const cls =
+    variant === "primary"
+      ? "bg-amber-500 py-3 font-bold text-black hover:bg-amber-400"
+      : variant === "secondary"
+        ? "border border-amber-500/50 bg-amber-500/10 py-3 font-bold text-amber-300 hover:bg-amber-500/20"
+        : "border border-neutral-700 bg-neutral-800 py-2.5 text-sm font-bold text-neutral-400 hover:bg-neutral-700";
+  return (
+    <button onClick={onClick} className={`flex-1 rounded-xl transition active:scale-[0.98] ${cls}`}>
+      {children}
+    </button>
+  );
+}

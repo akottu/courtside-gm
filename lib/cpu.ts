@@ -90,6 +90,11 @@ interface CpuBidParams {
   category?: string;
   /** CPU difficulty — affects bidding aggressiveness and awareness. */
   difficulty?: CpuDifficulty;
+  /**
+   * Position penalty for this game's roster slots (Blacktop and Full GM have
+   * their own). Defaults to the standard 5-slot penalty.
+   */
+  slotPenalty?: (positions: string[], slotIndex: number) => number;
 }
 
 export interface CpuDecision {
@@ -99,7 +104,36 @@ export interface CpuDecision {
 
 const VALUE_MULTIPLIER = (STARTING_BUDGET / ROSTER_SIZE) * 1.667;
 
-export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaining, opponentBudget, poolAvgRating, cpuRoster, category, difficulty = "medium" }: CpuBidParams): CpuDecision {
+/** A mode's draft economy: what each side starts with, and how many slots it fills. */
+export interface CpuEconomy {
+  startingBudget: number;
+  rosterSize: number;
+}
+
+/**
+ * getCpuBid for any draft economy. The bidding AI (its values, floors and
+ * tier behaviour) is tuned in standard terms — $25 for 5 slots — so a mode
+ * with a different economy is translated into standard dollars and slots,
+ * bid on, and the bid scaled back. Standard games pass straight through.
+ */
+export function getCpuBidForEconomy(params: CpuBidParams, economy?: CpuEconomy): CpuDecision {
+  if (!economy || (economy.startingBudget === STARTING_BUDGET && economy.rosterSize === ROSTER_SIZE)) {
+    return getCpuBid(params);
+  }
+  const money = economy.startingBudget / STARTING_BUDGET;
+  const toStdSlots = (slots: number) => (slots <= 1 ? slots : Math.max(2, Math.round((slots * ROSTER_SIZE) / economy.rosterSize)));
+  const decision = getCpuBid({
+    ...params,
+    budget: params.budget / money,
+    opponentBudget: params.opponentBudget === undefined ? undefined : params.opponentBudget / money,
+    slotsRemaining: toStdSlots(params.slotsRemaining),
+    opponentSlotsRemaining: params.opponentSlotsRemaining === undefined ? undefined : toStdSlots(params.opponentSlotsRemaining),
+  });
+  if (decision.passed) return decision;
+  return { passed: false, amount: Math.max(0, Math.min(params.budget, Math.round(decision.amount * money))) };
+}
+
+export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaining, opponentBudget, poolAvgRating, cpuRoster, category, difficulty = "medium", slotPenalty = penaltyForSlot }: CpuBidParams): CpuDecision {
   if (slotsRemaining <= 0) return { passed: true, amount: 0 };
   if (budget <= 0) return { passed: false, amount: 0 };
 
@@ -169,7 +203,7 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
       // Find the best (lowest penalty) open slot for this player
       let bestPenalty = Infinity;
       for (const idx of openSlotIndexes) {
-        const pen = penaltyForSlot(player.positions, idx);
+        const pen = slotPenalty(player.positions, idx);
         if (pen < bestPenalty) bestPenalty = pen;
       }
       if (bestPenalty === 0) {
@@ -415,7 +449,7 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
       const openSlots: number[] = [];
       for (let i = 0; i < cpuRoster.length; i++) { if (!cpuRoster[i]) openSlots.push(i); }
       let bestPen = Infinity;
-      for (const idx of openSlots) { const p = penaltyForSlot(player.positions, idx); if (p < bestPen) bestPen = p; }
+      for (const idx of openSlots) { const p = slotPenalty(player.positions, idx); if (p < bestPen) bestPen = p; }
       if (bestPen === 0) bid *= 1.2;
       else if (bestPen >= 5) bid *= 0.4;
     }
@@ -457,7 +491,7 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
       const openSlots: number[] = [];
       for (let i = 0; i < cpuRoster.length; i++) { if (!cpuRoster[i]) openSlots.push(i); }
       let bestPen = Infinity;
-      for (const idx of openSlots) { const p = penaltyForSlot(player.positions, idx); if (p < bestPen) bestPen = p; }
+      for (const idx of openSlots) { const p = slotPenalty(player.positions, idx); if (p < bestPen) bestPen = p; }
       if (bestPen === 0) bid *= 1.25;
       else if (bestPen >= 3) bid *= 0.3; // Legend CPU almost never takes bad-fit players
     }

@@ -1,24 +1,21 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
-import BidInput from "@/components/BidInput";
+import DraftBoard from "@/components/draft/DraftBoard";
+import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
 import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
-import SimpleDraftHistory from "@/components/SimpleDraftHistory";
-import SiteHeader from "@/components/SiteHeader";
-import { getCpuBid } from "@/lib/cpu";
-import { resolveBid } from "@/lib/modeBid";
-import { getPool, poolName } from "@/lib/pools";
-import { pickRandomPool } from "@/lib/randomPool";
-import { setSeed, random } from "@/lib/rng";
+import { chemistryBoost } from "@/lib/chemistry";
+import { createModeDraft, rulesOf } from "@/lib/draft";
 import { serializeModeRoster } from "@/lib/modeSave";
-import { simulateSeries, teamStrength, type SeriesResult } from "@/lib/simulation";
+import { drawPool, isValidPoolId, poolName } from "@/lib/pools";
+import { pickRandomPool } from "@/lib/randomPool";
+import { setSeed } from "@/lib/rng";
+import { simulateSeries, teamStrength } from "@/lib/simulation";
 import { getTier } from "@/lib/tiers";
-import { optimalAssignment, penaltyForSlot } from "@/lib/positionPenalty";
-import type { Player, RosterEntry, Roster, Side } from "@/lib/types";
-import { ROSTER_SIZE, STARTING_BUDGET } from "@/lib/types";
+import type { Player } from "@/lib/types";
+import { useModeDraft } from "@/lib/useModeDraft";
 
 export default function MysteryPage() {
   return (
@@ -28,440 +25,202 @@ export default function MysteryPage() {
   );
 }
 
+const DIFFICULTY = "starter" as const;
+
 // ── Hint system ──────────────────────────────────────────────────
-// Each hint costs budget dollars and reveals one piece of info about the hidden player.
+// Each hint costs budget dollars and reveals one thing about the hidden player.
 const HINT_COSTS = {
-  position: 1,   // Reveals primary position (PG/SG/SF/PF/C)
-  era: 1,        // Reveals era (2020s, 1990s, etc.)
-  team: 1,       // Reveals primary team
-  tier: 2,       // Reveals tier (Bronze/Silver/Gold/Diamond)
-  rating: 3,     // Reveals exact rating number
+  position: 1, // primary position (PG/SG/SF/PF/C)
+  era: 1, // era (2020s, 1990s…)
+  team: 1, // primary team
+  tier: 2, // tier (Bronze/Silver/Gold/Diamond)
+  rating: 3, // exact rating
 } as const;
 
 type HintType = keyof typeof HINT_COSTS;
+type Hints = Record<HintType, boolean>;
+const NO_HINTS: Hints = { position: false, era: false, team: false, tier: false, rating: false };
 
-interface HintState {
-  position: boolean;
-  era: boolean;
-  team: boolean;
-  tier: boolean;
-  rating: boolean;
+function MysteryCard({ player, hints }: { player: Player; hints: Hints }) {
+  const tier = getTier(player.rating);
+  const none = !Object.values(hints).some(Boolean);
+  return (
+    <div className="w-full max-w-md rounded-2xl border-2 border-purple-500/40 bg-gradient-to-b from-purple-500/5 to-neutral-950 p-4">
+      <div className="flex items-center gap-3">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-neutral-900">
+          {hints.team ? (
+            <PlayerSilhouette
+              teams={[player.teams[0]]}
+              number={hints.rating || hints.tier ? player.number : 0}
+              name="?"
+              className="h-16 w-16 opacity-60"
+            />
+          ) : (
+            <span className="text-2xl">❓</span>
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-base font-bold leading-tight text-purple-300">Mystery Player</h3>
+          <div className="mt-1 flex flex-wrap gap-1">
+            {hints.position && <Chip>{player.positions[0]}</Chip>}
+            {hints.era && <Chip>{player.era}</Chip>}
+            {hints.team && <Chip>{player.teams[0]}</Chip>}
+            {hints.tier && !hints.rating && <Chip>{tier.name} tier</Chip>}
+            {none && <span className="text-xs text-neutral-600">No hints yet — buy some below.</span>}
+          </div>
+        </div>
+        <span className="shrink-0 text-2xl font-extrabold" style={{ color: hints.rating || hints.tier ? tier.color : "#525252" }}>
+          {hints.rating ? player.rating : "??"}
+        </span>
+      </div>
+    </div>
+  );
 }
 
-const NO_HINTS: HintState = { position: false, era: false, team: false, tier: false, rating: false };
-
-type Phase = "bidding" | "done";
-
-interface MysteryState {
-  pool: Player[];
-  queue: Player[];
-  current: Player | null;
-  currentHints: HintState;
-  userBudget: number;
-  cpuBudget: number;
-  userRoster: Roster;
-  cpuRoster: Roster;
-  phase: Phase;
-  history: { player: Player; userBid: number; cpuBid: number; winner: Side; paid: number }[];
-  hintsSpent: number; // total budget spent on hints
-}
-
-function emptyRoster(): Roster {
-  return Array(ROSTER_SIZE).fill(null);
-}
-
-function filledCount(roster: Roster): number {
-  return roster.filter(Boolean).length;
-}
-
-function autoPlace(roster: Roster, entry: RosterEntry): Roster {
-  const next = [...roster];
-  const open = roster.map((s, i) => (s === null ? i : -1)).filter((i) => i >= 0);
-  if (open.length === 0) return next;
-  if (open.length === 1) { next[open[0]] = entry; return next; }
-  // Pick lowest penalty slot
-  let best = open[0];
-  let bestP = Infinity;
-  for (const slot of open) {
-    const p = penaltyForSlot(entry.player.positions, slot);
-    if (p < bestP) { bestP = p; best = slot; }
-  }
-  next[best] = entry;
-  return next;
-}
-
-function reoptimize(roster: Roster): Roster {
-  const entries = roster.filter(Boolean) as RosterEntry[];
-  if (entries.length < 2) return roster;
-  const assignment = optimalAssignment(entries.map((e) => e.player));
-  const next: Roster = Array(ROSTER_SIZE).fill(null);
-  for (let slot = 0; slot < assignment.length; slot++) {
-    next[slot] = entries[assignment[slot]];
-  }
-  return next;
+function Chip({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[10px] font-medium text-purple-300">
+      {children}
+    </span>
+  );
 }
 
 function MysteryInner() {
   const router = useRouter();
   const params = useSearchParams();
-  const [categoryParam] = useState(() => params.get("category") ?? pickRandomPool());
-  const cat = poolName(categoryParam);
-
-  const [state, setState] = useState<MysteryState | null>(null);
-  const [series, setSeries] = useState<SeriesResult | null>(null);
+  const { draft, setDraft, bid, pass, place } = useModeDraft(null);
+  const [hints, setHints] = useState<Hints>(NO_HINTS);
+  const [hintsSpent, setHintsSpent] = useState(0);
   const initRef = useRef(false);
-  const catRef = useRef(categoryParam);
-  catRef.current = categoryParam;
 
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
+    const requested = params.get("category");
+    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
     setSeed(`mystery-${Date.now()}`);
-    const allPlayers = getPool(categoryParam);
-    const shuffled = [...allPlayers].sort(() => random("mys-shuffle") - 0.5);
-    const pool = shuffled.slice(0, 10);
-    if (pool.length < 10) { router.replace("/"); return; }
-    const queue = [...pool];
-    const current = queue.shift()!;
-    setState({
-      pool, queue, current, currentHints: { ...NO_HINTS },
-      userBudget: STARTING_BUDGET, cpuBudget: STARTING_BUDGET,
-      userRoster: emptyRoster(), cpuRoster: emptyRoster(),
-      phase: "bidding", history: [], hintsSpent: 0,
-    });
-  }, [categoryParam, router]);
+    const pool = drawPool(poolId);
+    if (pool.length < 10) {
+      router.replace("/");
+      return;
+    }
+    setDraft(createModeDraft({ category: poolId, pool, difficulty: DIFFICULTY }));
+  }, [params, router, setDraft]);
 
-  const buyHint = useCallback((hint: HintType) => {
-    setState((prev) => {
-      if (!prev || !prev.current || prev.phase !== "bidding") return prev;
-      if (prev.currentHints[hint]) return prev; // already bought
-      const cost = HINT_COSTS[hint];
-      if (prev.userBudget < cost) return prev;
-      return {
-        ...prev,
-        userBudget: prev.userBudget - cost,
-        currentHints: { ...prev.currentHints, [hint]: true },
-        hintsSpent: prev.hintsSpent + cost,
-      };
-    });
-  }, []);
-
-  const bid = useCallback((amount: number) => {
-    setState((prev) => {
-      if (!prev || !prev.current || prev.phase !== "bidding") return prev;
-      const player = prev.current;
-      // CPU always sees the player (unfair advantage — that's the mystery!)
-      const cpuDecision = getCpuBid({
-        player, budget: prev.cpuBudget,
-        slotsRemaining: ROSTER_SIZE - filledCount(prev.cpuRoster),
-        opponentSlotsRemaining: ROSTER_SIZE - filledCount(prev.userRoster),
-        opponentBudget: prev.userBudget,
-        poolAvgRating: prev.pool.reduce((s, p) => s + p.rating, 0) / prev.pool.length,
-        cpuRoster: prev.cpuRoster, category: catRef.current, difficulty: "medium",
-      });
-      const cpuAmount = cpuDecision.passed ? 0 : cpuDecision.amount;
-      const result = resolveBid(amount, cpuAmount, cpuDecision.passed, random(`mys-tie-${prev.history.length}`));
-
-      // Both passed — re-queue the player
-      if (result.winner === null) {
-        const queue = [...prev.queue, player];
-        const next = queue.shift() ?? null;
-        return { ...prev, queue, current: next, hints: NO_HINTS };
-      }
-
-      const winner = result.winner;
-      const paid = result.paid;
-      const userBid = result.userBid;
-      const cpuBid = result.cpuBid;
-
-      const entry: RosterEntry = { player, paid, userBid, cpuBid };
-      let userRoster = prev.userRoster;
-      let cpuRoster = prev.cpuRoster;
-      let userBudget = prev.userBudget;
-      let cpuBudget = prev.cpuBudget;
-
-      if (winner === "user") { userRoster = autoPlace(userRoster, entry); userBudget -= paid; }
-      else { cpuRoster = autoPlace(cpuRoster, entry); cpuBudget -= paid; }
-
-      const history = [...prev.history, { player, userBid, cpuBid, winner, paid }];
-      const userFull = filledCount(userRoster) >= ROSTER_SIZE;
-      const cpuFull = filledCount(cpuRoster) >= ROSTER_SIZE;
-
-      if (userFull && cpuFull) {
-        return { ...prev, current: null, currentHints: { ...NO_HINTS }, userBudget, cpuBudget,
-          userRoster: reoptimize(userRoster), cpuRoster: reoptimize(cpuRoster), phase: "done" as const, history, hintsSpent: prev.hintsSpent };
-      }
-
-      // Auto-award remaining
-      const queue = [...prev.queue];
-      if (userFull || cpuFull) {
-        const side = userFull ? "cpu" : "user";
-        while (queue.length > 0 && (side === "user" ? filledCount(userRoster) : filledCount(cpuRoster)) < ROSTER_SIZE) {
-          const p = queue.shift()!;
-          const autoEntry: RosterEntry = { player: p, paid: 0, userBid: 0, cpuBid: 0, auto: true };
-          if (side === "user") userRoster = autoPlace(userRoster, autoEntry);
-          else cpuRoster = autoPlace(cpuRoster, autoEntry);
-          history.push({ player: p, userBid: 0, cpuBid: 0, winner: side, paid: 0 });
-        }
-        return { ...prev, queue: [], current: null, currentHints: { ...NO_HINTS }, userBudget, cpuBudget,
-          userRoster: reoptimize(userRoster), cpuRoster: reoptimize(cpuRoster), phase: "done" as const, history, hintsSpent: prev.hintsSpent };
-      }
-
-      const next = queue.shift() ?? null;
-      return { ...prev, queue, current: next, currentHints: { ...NO_HINTS }, userBudget, cpuBudget,
-        userRoster, cpuRoster, phase: next ? "bidding" as const : "done" as const, history, hintsSpent: prev.hintsSpent };
-    });
-  }, []);
-
-  const pass = useCallback(() => bid(-1), [bid]);
-
+  // Hints belong to the player up for bid: a new player starts with none.
+  const currentId = draft?.currentPlayer?.id;
   useEffect(() => {
-    if (!state || state.phase !== "done" || series) return;
-    setSeries(simulateSeries(state.userRoster, state.cpuRoster, categoryParam));
-  }, [state, series, categoryParam]);
+    setHints(NO_HINTS);
+  }, [currentId]);
 
-  if (!state) {
-    return (
-      <><SiteHeader />
-        <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center px-4 py-10">
-          <p className="text-neutral-500">Shuffling the mystery deck&hellip;</p>
-        </main>
-      </>
-    );
+  const buyHint = useCallback(
+    (hint: HintType) => {
+      const cost = HINT_COSTS[hint];
+      if (!draft || draft.phase !== "bidding" || hints[hint] || draft.userBudget < cost) return;
+      setHints((h) => ({ ...h, [hint]: true }));
+      setHintsSpent((s) => s + cost);
+      setDraft((d) => (d ? { ...d, userBudget: d.userBudget - cost } : d));
+    },
+    [draft, hints, setDraft]
+  );
+
+  const done = draft?.phase === "done";
+  const series = useMemo(
+    () => (draft && done ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `mys-${draft.category}`) : null),
+    [draft, done]
+  );
+
+  if (!draft) {
+    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Shuffling the mystery deck…</main>;
   }
 
-  const last = state.history.length > 0 ? state.history[state.history.length - 1] : null;
-  const player = state.current;
-  const hints = state.currentHints;
-
-  return (
-    <><SiteHeader />
-      <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-5 px-4 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-purple-400">Mystery Draft</span>
-            <span className="ml-2 text-xs text-neutral-500">{cat}</span>
-          </div>
-          <div className="flex gap-4 text-sm font-bold">
-            <span className="text-amber-400">${state.userBudget}</span>
-            <span className="text-neutral-500">CPU ${state.cpuBudget}</span>
-          </div>
-        </div>
-
-        {/* Bidding phase */}
-        {state.phase === "bidding" && player && (
-          <div className="flex flex-col items-center gap-4">
-            {last && (
-              <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-center text-xs text-neutral-400">
-                That was <span className="font-bold text-white">{last.player.name}</span> ({last.player.rating}) →{" "}
-                <span className={last.winner === "user" ? "font-bold text-amber-400" : "font-bold text-neutral-300"}>
-                  {last.winner === "user" ? "yours" : "CPU's"} for ${last.paid}
-                </span>
-              </p>
-            )}
-            <p className="text-xs text-neutral-500">
-              Player {state.history.length + 1} of {state.pool.length} · Hints spent: ${state.hintsSpent}
+  if (!done || !series) {
+    return (
+      <DraftBoard
+        draft={draft}
+        categoryName={`❓ Mystery · ${poolName(draft.category)}`}
+        onBid={bid}
+        onPass={pass}
+        onPlace={place}
+        renderBiddingCard={(player) => <MysteryCard player={player} hints={hints} />}
+        belowCard={
+          <div className="w-full">
+            <p className="mb-1.5 text-center text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+              Buy hints · spent ${hintsSpent}
             </p>
-
-            {/* Mystery player card */}
-            <div className="w-full rounded-2xl border-2 border-purple-500/40 bg-gradient-to-b from-purple-500/5 to-neutral-950 p-5">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-purple-400">❓ Mystery Player</span>
-                {hints.rating ? (
-                  <span className="font-mono text-lg font-bold" style={{ color: getTier(player.rating).color }}>
-                    {player.rating}
-                  </span>
-                ) : hints.tier ? (
-                  <span className="text-sm font-bold" style={{ color: getTier(player.rating).color }}>
-                    {getTier(player.rating).name} Tier
-                  </span>
-                ) : (
-                  <span className="text-sm text-neutral-600">???</span>
-                )}
-              </div>
-
-              {/* Revealed hints */}
-              <div className="mt-3 flex flex-wrap gap-2">
-                {hints.position && (
-                  <span className="rounded-full bg-purple-500/20 px-3 py-1 text-xs font-bold text-purple-300">
-                    {player.positions[0]}
-                  </span>
-                )}
-                {hints.era && (
-                  <span className="rounded-full bg-purple-500/20 px-3 py-1 text-xs font-bold text-purple-300">
-                    {player.era}
-                  </span>
-                )}
-                {hints.team && (
-                  <span className="rounded-full bg-purple-500/20 px-3 py-1 text-xs font-bold text-purple-300">
-                    {player.teams[0]}
-                  </span>
-                )}
-                {!hints.position && !hints.era && !hints.team && !hints.tier && !hints.rating && (
-                  <span className="text-xs text-neutral-600">No hints revealed yet. Buy some below!</span>
-                )}
-              </div>
-
-              {/* Silhouette (shown only when team is revealed) */}
-              {hints.team && (
-                <div className="mt-3 flex justify-center">
-                  <PlayerSilhouette
-                    teams={[player.teams[0]]}
-                    number={hints.rating || hints.tier ? player.number : 0}
-                    name="?"
-                    className="h-16 w-16 opacity-50"
-                  />
-                </div>
-              )}
-            </div>
-
-            {/* Hint buttons */}
-            <div className="w-full">
-              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-neutral-500">Buy Hints</p>
-              <div className="grid grid-cols-5 gap-1.5">
-                {(Object.entries(HINT_COSTS) as [HintType, number][]).map(([hint, cost]) => (
-                  <button
-                    key={hint}
-                    onClick={() => buyHint(hint)}
-                    disabled={hints[hint] || state.userBudget < cost}
-                    className={`flex flex-col items-center rounded-lg border px-2 py-2 text-center transition ${
-                      hints[hint]
-                        ? "border-purple-500/40 bg-purple-500/10 text-purple-400"
-                        : state.userBudget < cost
-                          ? "border-neutral-900 opacity-30 text-neutral-600"
-                          : "border-neutral-700 text-neutral-400 hover:border-purple-500 hover:text-purple-300"
-                    }`}
-                  >
-                    <span className="text-[10px] font-bold capitalize">{hint}</span>
-                    <span className="text-[9px] text-neutral-600">{hints[hint] ? "✓" : `$${cost}`}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Bid input */}
-            <BidInput
-              key={player.id}
-              budget={state.userBudget}
-              opponentBudget={state.cpuBudget}
-              disabled={false}
-              timed={false}
-              onSubmit={(amount) => bid(amount)}
-              onPass={() => pass()}
-            />
-          </div>
-        )}
-
-        {/* Rosters */}
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <h3 className="mb-1.5 text-xs font-bold text-neutral-400">Your Roster</h3>
-            {state.userRoster.map((entry, i) => (
-              <RosterMiniSlot key={i} entry={entry} index={i} />
-            ))}
-          </div>
-          <div>
-            <h3 className="mb-1.5 text-xs font-bold text-neutral-400">CPU Roster</h3>
-            {state.cpuRoster.map((entry, i) => (
-              <RosterMiniSlot key={i} entry={entry} index={i} />
-            ))}
-          </div>
-        </div>
-
-        {/* Results */}
-        {state.phase === "done" && series && (
-          <div className="flex flex-col items-center gap-4">
-            <div className="rounded-2xl border border-purple-500/40 bg-purple-500/5 px-6 py-5 text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-purple-400">Best of 7</p>
-              <p className="mt-1 text-3xl font-extrabold text-white">
-                {series.userWins} – {series.cpuWins}
-              </p>
-              <p className={`mt-1 text-lg font-bold ${series.winner === "user" ? "text-amber-400" : "text-red-400"}`}>
-                {series.winner === "user" ? "You win!" : "CPU wins"}
-              </p>
-              <p className="mt-1 text-xs text-neutral-500">
-                You spent ${state.hintsSpent} on hints
-              </p>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-2">
-              {series.games.map((g) => (
-                <div
-                  key={g.game}
-                  className={`rounded-xl border px-3 py-1.5 text-center ${
-                    g.userWin ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+            <div className="grid grid-cols-5 gap-1.5">
+              {(Object.entries(HINT_COSTS) as [HintType, number][]).map(([hint, cost]) => (
+                <button
+                  key={hint}
+                  onClick={() => buyHint(hint)}
+                  disabled={hints[hint] || draft.userBudget < cost}
+                  className={`flex flex-col items-center rounded-lg border px-1 py-2 text-center transition ${
+                    hints[hint]
+                      ? "border-purple-500/40 bg-purple-500/10 text-purple-400"
+                      : draft.userBudget < cost
+                        ? "border-neutral-900 text-neutral-600 opacity-30"
+                        : "border-neutral-700 text-neutral-400 hover:border-purple-500 hover:text-purple-300"
                   }`}
                 >
-                  <p className="text-[9px] font-bold text-neutral-500">G{g.game}</p>
-                  <p className="font-mono text-xs font-bold text-white">{g.userScore}–{g.cpuScore}</p>
-                </div>
+                  <span className="text-[10px] font-bold capitalize">{hint}</span>
+                  <span className="text-[9px] text-neutral-600">{hints[hint] ? "✓" : `$${cost}`}</span>
+                </button>
               ))}
             </div>
-
-            {/* Save game */}
-            <ModeSaveIndicator
-              params={{
-                mode: "mystery",
-                category: categoryParam,
-                userRoster: serializeModeRoster(state.userRoster, ["PG", "SG", "SF", "PF", "C"]),
-                cpuRoster: serializeModeRoster(state.cpuRoster, ["PG", "SG", "SF", "PF", "C"]),
-                userAvgRating: teamStrength(state.userRoster),
-                cpuAvgRating: teamStrength(state.cpuRoster),
-                seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
-                userWon: series.winner === "user",
-              }}
-            />
-
-            <div className="flex gap-3">
-              <button
-                // Full navigation: a same-route push keeps the finished draft mounted.
-                onClick={() => { window.location.href = `/mystery?category=${categoryParam}&t=${Date.now()}`; }}
-                className="rounded-xl bg-purple-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-purple-400"
-              >
-                Play again
-              </button>
-              <Link
-                href="/"
-                className="rounded-xl border border-neutral-700 bg-neutral-800 px-5 py-2.5 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"
-              >
-                Home
-              </Link>
-            </div>
           </div>
-        )}
-
-        {state.history.length > 0 && <SimpleDraftHistory history={state.history} />}
-      </main>
-    </>
-  );
-}
-
-/** Compact roster slot for mystery mode (same as blacktop's). */
-function RosterMiniSlot({ entry, index }: { entry: RosterEntry | null; index: number }) {
-  const positions = ["PG", "SG", "SF", "PF", "C"];
-  if (!entry) {
-    return (
-      <div className="mb-1.5 rounded-xl border border-dashed border-neutral-800 bg-neutral-950/40 px-3 py-2">
-        <span className="block h-4 text-[10px] font-bold uppercase leading-4 text-neutral-700">{positions[index]}</span>
-        <div className="flex h-8 items-center">
-                    <p className="text-xs text-neutral-600">Open</p>
-                  </div>
-      </div>
+        }
+      />
     );
   }
+
+  const userStrength = teamStrength(draft.userRoster) + chemistryBoost(draft.userRoster, draft.category);
+  const cpuStrength = teamStrength(draft.cpuRoster) + chemistryBoost(draft.cpuRoster, draft.category);
+  const labels = rulesOf(draft).slotLabels as string[];
+  const won = series.winner === "user";
+
   return (
-    <div className="mb-1.5 rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2">
-      <span className="block h-4 text-[10px] font-bold uppercase leading-4 text-neutral-600">{positions[index]}</span>
-      <div className="flex h-8 items-center gap-2">
-        <PlayerSilhouette teams={entry.player.teams} number={entry.player.number} name={entry.player.name} className="h-8 w-8" />
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-xs font-bold text-white">{entry.player.name}</p>
-          <p className="text-[10px] text-neutral-500">${entry.paid}</p>
+    <ModeResults
+      draft={draft}
+      series={series}
+      userStrength={userStrength}
+      cpuStrength={cpuStrength}
+      recapSeries={series}
+      status={
+        <div className="rounded-xl border border-purple-500/30 bg-purple-500/5 px-4 py-2.5 text-center text-xs text-purple-300">
+          ❓ Mystery Draft · {poolName(draft.category)} · you spent <span className="font-bold">${hintsSpent}</span> on hints
         </div>
-        <span className="text-xs font-bold" style={{ color: getTier(entry.player.rating).color }}>
-          {entry.player.rating}
-        </span>
-      </div>
-    </div>
+      }
+      save={
+        <ModeSaveIndicator
+          difficulty={DIFFICULTY}
+          params={{
+            mode: "mystery",
+            category: draft.category,
+            userRoster: serializeModeRoster(draft.userRoster, labels),
+            cpuRoster: serializeModeRoster(draft.cpuRoster, labels),
+            userAvgRating: userStrength,
+            cpuAvgRating: cpuStrength,
+            seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
+            userWon: won,
+            draftHistory: draft.history,
+          }}
+        />
+      }
+      actions={
+        <>
+          <div className="flex gap-2">
+            <ResultButton onClick={() => (window.location.href = `/mystery?category=${draft.category}&t=${Date.now()}`)}>
+              Run it back
+            </ResultButton>
+            <ResultButton variant="secondary" onClick={() => (window.location.href = `/mystery?t=${Date.now()}`)}>
+              New pool
+            </ResultButton>
+          </div>
+          <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
+            Home
+          </ResultButton>
+        </>
+      }
+    />
   );
 }

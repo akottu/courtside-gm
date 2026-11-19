@@ -1,0 +1,107 @@
+/**
+ * Roster rules for the shared draft engine (lib/draft.ts).
+ *
+ * The standard game, every alternative mode and head-to-head all run the same
+ * bidding engine; what differs is the roster: how many slots, what each slot
+ * is called, what it costs a player to play out of position, and how the
+ * finished roster is rearranged into its best lineup. A DraftState names its
+ * rules by id (so it stays plain, serializable data); missing means standard.
+ */
+import {
+  BLACKTOP_POSITIONS,
+  BLACKTOP_ROSTER_SIZE,
+  blacktopPenalty,
+  optimalBlacktopAssignment,
+} from "./blacktop";
+import { GM_POSITIONS, GM_ROSTER_SIZE, gmPenalty, optimalGmAssignment } from "./fullGm";
+import { optimalAssignment, penaltyForSlot } from "./positionPenalty";
+import { ROSTER_POSITIONS, ROSTER_SIZE, type Player, type Roster, type RosterEntry } from "./types";
+
+export type DraftRulesId = "standard" | "blacktop" | "full-gm";
+
+export interface DraftRules {
+  id: DraftRulesId;
+  rosterSize: number;
+  /** Short label per slot, shown above the slot and on result rows. */
+  slotLabels: readonly string[];
+  /** Rating points lost by a player with these positions in this slot. */
+  penalty: (positions: string[], slotIndex: number) => number;
+  /**
+   * How to break a tie between equally good open slots while drafting.
+   * Standard keeps its original random pick; Full GM fills the lowest slot
+   * first so a 13-man bench builds top-down instead of scattering.
+   */
+  slotTieBreak: "random" | "first";
+  /** Rearranges a roster into its best lineup (run when the draft ends). */
+  reoptimize: (roster: Roster) => Roster;
+}
+
+/** Places entries by a slot → player-index assignment. */
+function placeBySlot(size: number, entries: RosterEntry[], slotToPlayer: number[]): Roster {
+  const next: Roster = Array(size).fill(null);
+  slotToPlayer.forEach((playerIdx, slot) => {
+    if (playerIdx >= 0 && playerIdx < entries.length && slot < size) next[slot] = entries[playerIdx];
+  });
+  return next;
+}
+
+function filled(roster: Roster): RosterEntry[] {
+  return roster.filter((e): e is RosterEntry => e !== null);
+}
+
+const STANDARD: DraftRules = {
+  id: "standard",
+  rosterSize: ROSTER_SIZE,
+  slotLabels: ROSTER_POSITIONS,
+  penalty: penaltyForSlot,
+  slotTieBreak: "random",
+  reoptimize(roster) {
+    const entries = filled(roster);
+    if (entries.length <= 1) return roster;
+    // optimalAssignment returns player index → slot.
+    const playerToSlot = optimalAssignment(entries.map((e) => ({ positions: e.player.positions })));
+    const next: Roster = roster.map(() => null);
+    entries.forEach((entry, i) => {
+      next[playerToSlot[i]] = entry;
+    });
+    return next;
+  },
+};
+
+const BLACKTOP: DraftRules = {
+  id: "blacktop",
+  rosterSize: BLACKTOP_ROSTER_SIZE,
+  slotLabels: BLACKTOP_POSITIONS,
+  penalty: blacktopPenalty,
+  slotTieBreak: "random",
+  reoptimize(roster) {
+    const entries = filled(roster);
+    if (entries.length <= 1) return roster;
+    // optimalBlacktopAssignment returns slot → player index.
+    return placeBySlot(BLACKTOP_ROSTER_SIZE, entries, optimalBlacktopAssignment(entries.map((e) => e.player as Player)));
+  },
+};
+
+const FULL_GM: DraftRules = {
+  id: "full-gm",
+  rosterSize: GM_ROSTER_SIZE,
+  slotLabels: GM_POSITIONS,
+  penalty: gmPenalty,
+  slotTieBreak: "first",
+  reoptimize(roster) {
+    const entries = filled(roster);
+    if (entries.length <= 1) return roster;
+    // optimalGmAssignment returns slot → player index (starters, then bench by rating).
+    return placeBySlot(GM_ROSTER_SIZE, entries, optimalGmAssignment(entries.map((e) => e.player)));
+  },
+};
+
+const RULES: Record<DraftRulesId, DraftRules> = {
+  standard: STANDARD,
+  blacktop: BLACKTOP,
+  "full-gm": FULL_GM,
+};
+
+export function getDraftRules(id: DraftRulesId | undefined | null): DraftRules {
+  return (id && RULES[id]) || STANDARD;
+}

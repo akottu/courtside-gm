@@ -18,11 +18,15 @@ interface RosterSlotProps {
   chemistryBonus?: number;
   /** Pool category — shows country code instead of team in international pool. */
   category?: string;
+  /** Slot label for modes with their own slots (Blacktop "G", Full GM "6th"). */
+  slotLabel?: string;
+  /** Position penalty function for modes with their own slots. */
+  slotPenalty?: (positions: string[], slotIndex: number) => number;
   onPlace?: (index: number) => void;
 }
 
-export default function RosterSlot({ entry, index, placeable = false, penalty, showRating = true, chemistrySlots, chemistryBonus, category, onPlace }: RosterSlotProps) {
-  const positionLabel = ROSTER_POSITIONS[index];
+export default function RosterSlot({ entry, index, placeable = false, penalty, showRating = true, chemistrySlots, chemistryBonus, category, slotLabel, slotPenalty: slotPenaltyFn = penaltyForSlot, onPlace }: RosterSlotProps) {
+  const positionLabel = slotLabel ?? ROSTER_POSITIONS[index];
 
   let slot;
   if (!entry) {
@@ -42,7 +46,7 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
       </div>
     );
   } else {
-    const slotPenalty = showRating ? penaltyForSlot(entry.player.positions, index) : 0;
+    const slotPenalty = showRating ? slotPenaltyFn(entry.player.positions, index) : 0;
     const effectiveRating = entry.player.rating - slotPenalty;
     const hasChemistry = chemistrySlots?.has(index) ?? false;
     const playerCountry = (entry.player as Player & { country?: string }).country;

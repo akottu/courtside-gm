@@ -1,10 +1,20 @@
 import RecapBadge from "@/components/RecapBadge";
 import type { SeriesResult as SeriesResultType } from "@/lib/simulation";
+
+/** The parts of a series every mode's simulation produces. */
+type SeriesLike = Pick<SeriesResultType, "userWins" | "cpuWins" | "winner"> & {
+  games: { game: number; userScore: number; cpuScore: number; userWin: boolean }[];
+};
 import type { RecapSource } from "@/lib/useSeriesRecap";
 
 interface SeriesResultProps {
-  series: SeriesResultType;
+  series: SeriesLike;
+  /** The recap paragraph. Leave it out to hide the recap box. */
   narrative?: string;
+  /** Replaces the "YOU WIN THE SERIES 4-2!" banner text. */
+  resultText?: string;
+  /** Replaces the "Game N" label on each row (Blacktop's single game is "Final"). */
+  gameLabel?: (game: number) => string;
   recapSource?: RecapSource;
   /** Who the other side is; "CPU" unless this is a head-to-head match. */
   opponent?: string;
@@ -14,7 +24,7 @@ interface SeriesResultProps {
   onRequestAIRecap?: () => void;
 }
 
-export default function SeriesResult({ series, narrative, recapSource, opponent = "CPU", recapLoading, onRequestAIRecap }: SeriesResultProps) {
+export default function SeriesResult({ series, narrative, resultText, gameLabel, recapSource, opponent = "CPU", recapLoading, onRequestAIRecap }: SeriesResultProps) {
   const userWonSeries = series.winner === "user";
 
   return (
@@ -28,7 +38,7 @@ export default function SeriesResult({ series, narrative, recapSource, opponent 
               g.userWin ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
             }`}
           >
-            <span className="text-sm font-medium text-neutral-400">Game {g.game}</span>
+            <span className="text-sm font-medium text-neutral-400">{gameLabel ? gameLabel(g.game) : `Game ${g.game}`}</span>
             <span className="font-mono text-sm text-white">
               Your Squad <strong className="text-base">{g.userScore}</strong> — {opponent === "CPU" ? "CPU Squad" : opponent}{" "}
               <strong className="text-base">{g.cpuScore}</strong>
@@ -47,12 +57,14 @@ export default function SeriesResult({ series, narrative, recapSource, opponent 
       >
         <p className="text-sm uppercase tracking-widest text-neutral-400">Final Result</p>
         <p className={`mt-1 text-3xl font-extrabold ${userWonSeries ? "text-amber-400" : "text-neutral-300"}`}>
-          {userWonSeries
-            ? `YOU WIN THE SERIES ${series.userWins}-${series.cpuWins}!`
-            : `YOU LOSE THE SERIES ${series.userWins}-${series.cpuWins}`}
+          {resultText ??
+            (userWonSeries
+              ? `YOU WIN THE SERIES ${series.userWins}-${series.cpuWins}!`
+              : `YOU LOSE THE SERIES ${series.userWins}-${series.cpuWins}`)}
         </p>
       </div>
 
+      {narrative !== undefined && (
       <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5">
         <div className="mb-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -71,6 +83,7 @@ export default function SeriesResult({ series, narrative, recapSource, opponent 
         </div>
         <p className="text-sm leading-relaxed text-neutral-300">{narrative}</p>
       </div>
+      )}
     </div>
   );
 }
