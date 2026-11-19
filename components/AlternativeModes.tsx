@@ -275,12 +275,13 @@ async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
 
   // Fetch all gauntlet games ordered by time so we can compute streaks
-  const { data: games } = await supabase
+  const { data: games, error } = await supabase
     .from("games")
-    .select("user_id, user_won, created_at")
+    .select("user_id, user_won, played_at")
     .eq("mode", "gauntlet")
-    .order("created_at", { ascending: true })
+    .order("played_at", { ascending: true })
     .limit(10000);
+  if (error) console.error("Gauntlet standings:", error.message);
   if (!games || games.length === 0) return [];
 
   // Group games by user in chronological order, compute longest streak
