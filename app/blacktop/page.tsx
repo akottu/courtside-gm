@@ -380,30 +380,13 @@ function BlacktopInner() {
         {state.phase === "done" && series && (
           <div className="flex flex-col items-center gap-4">
             <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 px-6 py-5 text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Best of 3</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Game to 21</p>
               <p className="mt-1 text-3xl font-extrabold text-white">
-                {series.userWins} – {series.cpuWins}
+                {series.games[0].userScore} – {series.games[0].cpuScore}
               </p>
               <p className={`mt-1 text-lg font-bold ${series.winner === "user" ? "text-amber-400" : "text-red-400"}`}>
                 {series.winner === "user" ? "You win!" : "CPU wins"}
               </p>
-            </div>
-
-            {/* Game scores */}
-            <div className="flex gap-3">
-              {series.games.map((g) => (
-                <div
-                  key={g.game}
-                  className={`rounded-xl border px-4 py-2 text-center ${
-                    g.userWin ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
-                  }`}
-                >
-                  <p className="text-[10px] font-bold text-neutral-500">Game {g.game}</p>
-                  <p className="font-mono text-sm font-bold text-white">
-                    {g.userScore}–{g.cpuScore}
-                  </p>
-                </div>
-              ))}
             </div>
 
             {/* Team strengths */}
