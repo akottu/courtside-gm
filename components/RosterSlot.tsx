@@ -14,7 +14,7 @@ interface RosterSlotProps {
   showRating?: boolean;
   /** Set of slot indexes that share a team with this slot (chemistry highlight). */
   chemistrySlots?: Set<number>;
-  /** The chemistry bonus this slot receives (e.g. 1.0 or 1.5). */
+  /** The chemistry bonus this slot receives (e.g. 1 or 2). */
   chemistryBonus?: number;
   /** Pool category — shows country code instead of team in international pool. */
   category?: string;

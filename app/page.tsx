@@ -1,5 +1,6 @@
 import ActivityFeed from "@/components/ActivityFeed";
 import DailyThemeCard from "@/components/DailyThemeCard";
+import DevNotesLink from "@/components/DevNotesLink";
 import GlobalChat from "@/components/GlobalChat";
 import MuteButton from "@/components/MuteButton";
 import OnboardingOverlay from "@/components/OnboardingOverlay";
@@ -44,6 +45,7 @@ export default function LandingPage() {
 
         <div className="flex flex-wrap items-center justify-center gap-2">
           <MuteButton />
+          <DevNotesLink />
           <a
             href="https://discord.gg/wt3gtgUxMe"
             target="_blank"

@@ -5,17 +5,18 @@ import type { Player, Roster } from "./types";
  * In the International Stars pool, same-country also triggers chemistry.
  * When both apply, the higher bonus wins (no stacking).
  *
- * - 2 matching: +1.0 each
- * - 3 matching: +1.5 each
- * - 4 matching: +2.0 each
- * - 5 matching: +3.0 each
+ * Whole numbers only, so the bonus reads cleanly on every card:
+ * - 2 matching: +1 each
+ * - 3 matching: +2 each (was +1.5)
+ * - 4 matching: +2 each
+ * - 5 matching: +3 each
+ * A bigger group still always adds more in total (3 × 2 < 4 × 2 < 5 × 3).
  */
 
 function bonusForCount(count: number): number {
-  if (count >= 5) return 3.0;
-  if (count >= 4) return 2.0;
-  if (count >= 3) return 1.5;
-  if (count >= 2) return 1.0;
+  if (count >= 5) return 3;
+  if (count >= 3) return 2;
+  if (count >= 2) return 1;
   return 0;
 }
 

@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/mystery`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
 
     // Info / profile
+    { url: `${base}/dev-notes`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: `${base}/profile`, lastModified: now, changeFrequency: "daily", priority: 0.5 },
     { url: `${base}/results`, lastModified: now, changeFrequency: "daily", priority: 0.5 },
     { url: `${base}/tournament`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },

@@ -19,7 +19,7 @@ interface PlayerCardProps {
   positionLabel?: string;
   /** Override the position penalty for modes with their own slot rules. */
   penalty?: number;
-  /** Chemistry bonus this player receives (e.g. 1.0, 1.5). */
+  /** Chemistry bonus this player receives (e.g. 1, 2). */
   chemistryBonus?: number;
   /** A small chip after the name on result rows (Full GM's ×2 star, ×0.8 bench…). */
   note?: { text: string; tone: "star" | "costar" | "plain" | "dim" };

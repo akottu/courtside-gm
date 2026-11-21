@@ -1,0 +1,96 @@
+/**
+ * Dev Notes: one entry per week (Sunday–Saturday), newest first, written for
+ * players from that week's commits. Internal work (build fixes, refactors,
+ * analytics, admin tools) is left out. Each item is [headline, detail].
+ *
+ * To add a week, put a new entry at the top. Its `id` (the week's Sunday)
+ * drives the unread dot on the home page's Dev Notes button.
+ */
+export type NoteItem = readonly [string, string];
+
+export interface DevNote {
+  /** The week's Sunday, YYYY-MM-DD. */
+  id: string;
+  range: string;
+  headline: string;
+  added: NoteItem[];
+  changed: NoteItem[];
+  fixed: NoteItem[];
+}
+
+export const DEV_NOTES: DevNote[] = [
+  {
+    id: "2026-11-15",
+    range: "Nov 15 – 21, 2026",
+    headline: "Six new ways to play, box scores for every game, and a sim that rewards the better draft.",
+    added: [
+      [
+        "Alternative modes",
+        "Blacktop (3v3, $15, first to 21), Full GM (13-man rosters, $100, a Star and two Co-Stars), Gauntlet (climb seven CPU tiers), Playoff Run (an 8-GM draft, then a bracket), Deficit (win on a smaller budget) and Mystery (hidden players, buy hints).",
+      ],
+      [
+        "Standings for every mode",
+        "Titles and Finals trips for Playoff Run, best streak for Gauntlet, total wins everywhere else. A loss never costs you a spot.",
+      ],
+      ["Box scores", "Tap any game in a series for the quarter line and every player's points, rebounds and assists."],
+      ["Full GM facilities", "Money left after the draft builds facilities that boost your whole team, up to +3."],
+      ["Seven CPU difficulties", "From Rookie to Legend, with a description of how each one bids."],
+      ["Live Draft History", "Every pick, bid and pass, under the board in every mode."],
+      ["Notifications", "A bell in the header for challenges, ready-ups and results."],
+      ["Direct challenges", "Challenge a GM from their profile or invite them by username."],
+      ["Global chat", "A chat bubble in the corner of the home page."],
+      ["More pools and rings", "Rivalry, movie and entertainment pools, and 42 avatar rings to unlock."],
+    ],
+    changed: [
+      [
+        "Less random series",
+        "The better-drafted team now wins much more often (a 5-point edge wins about 90% of series, up from 81%), and games follow a natural bell curve instead of wild swings.",
+      ],
+      ["Whole-number chemistry", "Three teammates from one franchise now give +2 each (was +1.5)."],
+      ["Smarter top CPUs", "Superstar, Hall of Fame and Legend never bid more than $1 over what you have left."],
+      ["Roster tabs on phones", "Switch between your roster and the CPU's during a draft."],
+      ["One recap everywhere", "Saved games open to the same full recap you see right after a draft."],
+      ["Draft Highlights", "Biggest Steal, MVP and Biggest Spend, with the MVP from the team that won the series."],
+      ["Ties and passes", "A tie goes back into the pool the first time, and a coin flip settles a second tie. Passing is a real pass in every mode."],
+      ["Auto-placement", "Players drop into their best open slot."],
+      ["Story Mode", "Career Mode has a new name. It's still coming soon."],
+    ],
+    fixed: [
+      ["Recap prices", "The opponent's lineup showed your bid instead of what they paid."],
+      ["Gauntlet streaks", "Runs weren't showing on the standings."],
+      ["Pass messages", "\"Both passed\" and re-queue messages were missing in some modes."],
+      ["Mobile rows", "Player rows no longer overflow or crowd their columns on small screens."],
+    ],
+  },
+  {
+    id: "2026-11-08",
+    range: "Nov 8 – 14, 2026",
+    headline: "Coins, unlockable pools, friends, and a bidding pad built for your thumb.",
+    added: [
+      ["Coins", "Earn them from games, missions and streaks; spend them on pools and cosmetics."],
+      ["Daily and weekly missions", "Fresh goals every day and every week, with coin rewards."],
+      ["Friends and profiles", "Add friends, and share your profile at courtsidegm.com/u/yourname."],
+      ["A lot more players", "New pools across eras, teams and awards, and the Modern Day pool grew from 97 players to 250."],
+      ["Number pad bidding", "A custom keypad with a slider, +/− and a smart MAX button."],
+      ["Sound effects", "Bids, reveals and wins all have sound (mute it from the home page)."],
+      ["Share cards", "Turn any result into an image of your lineup."],
+      ["Group games", "Fill empty seats with CPUs at their own difficulty, and let friends join as guests by name."],
+      ["Game pages", "Tap a game in Recent Games to see its full lineups and series."],
+      ["Onboarding", "A short walkthrough that drops new players straight into their first draft."],
+    ],
+    changed: [
+      ["Ratings pass", "Every pool reviewed; modern players match this season's top 100."],
+      ["Results layout", "Compact rows with each player's rating, position penalty and chemistry, and both rosters side by side on desktop."],
+      ["Draft History", "Losing bids now show, so you can see what the other side offered."],
+    ],
+    fixed: [
+      ["iPhone zoom", "Safari no longer zooms in when you type a bid."],
+      ["Weekly Challenge", "It was sometimes drafting from the wrong pool."],
+      ["Sign-in", "Expired sessions now refresh instead of failing."],
+      ["Guest joins", "Guests no longer get stuck on a stale screen after joining."],
+    ],
+  },
+];
+
+export const LATEST_DEV_NOTE_ID = DEV_NOTES[0].id;
+export const DEV_NOTES_SEEN_KEY = "csgm:dev-notes-seen";
