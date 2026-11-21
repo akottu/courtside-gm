@@ -4,6 +4,7 @@ import { useEffect, type ReactNode } from "react";
 import DraftHighlights from "@/components/DraftHighlights";
 import DraftHistory from "@/components/DraftHistory";
 import PlayerCard from "@/components/PlayerCard";
+import { draftBoxScores } from "@/lib/draftBoxScores";
 import SeriesResult from "@/components/SeriesResult";
 import { chemistryBonuses } from "@/lib/chemistry";
 import { rulesOf, type DraftState } from "@/lib/draft";
@@ -203,6 +204,7 @@ export default function ModeResults({
           recapSource={savedRecap ? (savedRecap.source ?? undefined) : recap.source}
           recapLoading={recap.loading}
           onRequestAIRecap={!savedRecap && recapSeries ? recap.fetchAI : undefined}
+          boxScores={draftBoxScores(draft, series.games)}
         />
       </div>
 

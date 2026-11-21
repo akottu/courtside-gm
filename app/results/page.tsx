@@ -11,6 +11,7 @@ import { createChallenge, completeChallenge } from "@/lib/challenges";
 import { POOL_CONDITIONS } from "@/lib/poolUnlocks";
 
 import PlayerCard from "@/components/PlayerCard";
+import { draftBoxScores } from "@/lib/draftBoxScores";
 import SeriesResult from "@/components/SeriesResult";
 import DraftHighlights from "@/components/DraftHighlights";
 import DraftHistory from "@/components/DraftHistory";
@@ -232,7 +233,14 @@ export default function ResultsPage() {
 
       <div>
         <h2 className="mb-4 text-center text-2xl font-extrabold text-white">7-Game Series</h2>
-        <SeriesResult series={series} narrative={recap.text} recapSource={recap.source} recapLoading={recap.loading} onRequestAIRecap={recap.fetchAI} />
+        <SeriesResult
+          series={series}
+          narrative={recap.text}
+          recapSource={recap.source}
+          recapLoading={recap.loading}
+          onRequestAIRecap={recap.fetchAI}
+          boxScores={draftBoxScores(draft, series.games)}
+        />
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <CopyScoreBlock
             series={series}

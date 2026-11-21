@@ -1,4 +1,9 @@
+"use client";
+
+import { useState } from "react";
+import BoxScore from "@/components/BoxScore";
 import RecapBadge from "@/components/RecapBadge";
+import { topScorer, type GameBox } from "@/lib/boxScore";
 import type { SeriesResult as SeriesResultType } from "@/lib/simulation";
 
 /** The parts of a series every mode's simulation produces. */
@@ -24,32 +29,77 @@ interface SeriesResultProps {
   recapLoading?: boolean;
   /** Call to request an AI-generated recap. */
   onRequestAIRecap?: () => void;
+  /** One per game (lib/boxScore). Rows open to show them when given. */
+  boxScores?: GameBox[];
 }
 
-export default function SeriesResult({ series, narrative, resultText, gameLabel, recapSource, opponent = "CPU", userLabel = "Your Squad", recapLoading, onRequestAIRecap }: SeriesResultProps) {
+const lastName = (name: string) => name.split(" ").slice(1).join(" ") || name;
+
+export default function SeriesResult({ series, narrative, resultText, gameLabel, recapSource, opponent = "CPU", userLabel = "Your Squad", recapLoading, onRequestAIRecap, boxScores }: SeriesResultProps) {
   const userWonSeries = series.winner === "user";
+  const oppLabel = opponent === "CPU" ? "CPU Squad" : opponent;
+  const [openGame, setOpenGame] = useState<number | null>(null);
 
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        {series.games.map((g, i) => (
-          <div
-            key={g.game}
-            style={{ animationDelay: `${i * 90}ms` }}
-            className={`animate-slide-in flex items-center justify-between rounded-xl border px-4 py-3 ${
-              g.userWin ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
-            }`}
-          >
-            <span className="text-sm font-medium text-neutral-400">{gameLabel ? gameLabel(g.game) : `Game ${g.game}`}</span>
-            <span className="font-mono text-sm text-white">
-              {userLabel} <strong className="text-base">{g.userScore}</strong> — {opponent === "CPU" ? "CPU Squad" : opponent}{" "}
-              <strong className="text-base">{g.cpuScore}</strong>
-            </span>
-            <span className={`text-lg font-bold ${g.userWin ? "text-emerald-400" : "text-red-500"}`}>
-              {g.userWin ? "✓" : "✗"}
-            </span>
-          </div>
-        ))}
+        {series.games.map((g, i) => {
+          const box = boxScores?.find((b) => b.game === g.game);
+          const open = box !== undefined && openGame === g.game;
+          const uTop = box ? topScorer(box.user) : null;
+          const cTop = box ? topScorer(box.cpu) : null;
+          const row = (
+            <>
+              <div className="flex items-center justify-between gap-2">
+                <span className="shrink-0 text-sm font-medium text-neutral-400">{gameLabel ? gameLabel(g.game) : `Game ${g.game}`}</span>
+                <span className="min-w-0 flex-1 text-center font-mono text-[13px] text-white sm:text-sm">
+                  <span className="whitespace-nowrap">
+                    {userLabel} <strong className="text-base">{g.userScore}</strong>
+                  </span>{" "}
+                  —{" "}
+                  <span className="whitespace-nowrap">
+                    {oppLabel} <strong className="text-base">{g.cpuScore}</strong>
+                  </span>
+                </span>
+                <span className={`shrink-0 text-lg font-bold ${g.userWin ? "text-emerald-400" : "text-red-500"}`}>
+                  {g.userWin ? "✓" : "✗"}
+                </span>
+              </div>
+              {uTop && cTop && (
+                <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-neutral-500">
+                  <span className="min-w-0 truncate">
+                    Top scorers: <span className="text-amber-300/90">{lastName(uTop.name)} {uTop.pts}</span>
+                    {" · "}
+                    <span className="text-neutral-300">{lastName(cTop.name)} {cTop.pts}</span>
+                  </span>
+                  <span className="shrink-0 font-semibold text-neutral-500">Box score {open ? "▴" : "▾"}</span>
+                </div>
+              )}
+            </>
+          );
+          return (
+            <div
+              key={g.game}
+              style={{ animationDelay: `${i * 90}ms` }}
+              className={`animate-slide-in overflow-hidden rounded-xl border ${
+                g.userWin ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+              }`}
+            >
+              {box ? (
+                <button
+                  onClick={() => setOpenGame(open ? null : g.game)}
+                  aria-expanded={open}
+                  className="w-full px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/50"
+                >
+                  {row}
+                </button>
+              ) : (
+                <div className="px-4 py-3">{row}</div>
+              )}
+              {open && box && <BoxScore box={box} userLabel={userLabel} oppLabel={oppLabel} />}
+            </div>
+          );
+        })}
       </div>
 
       <div

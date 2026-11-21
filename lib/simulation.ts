@@ -39,9 +39,10 @@ function projectedScore(strength: number): number {
 
 export function simulateGame(userStrength: number, cpuStrength: number, game: number, prefix = "sim"): GameResult {
   const userHomeCourt = USER_HOME_GAMES.has(game);
-  // Each team gets independent variance so blowouts can happen naturally
-  const userVariance = random(`${prefix}:user:${game}`) * 2 * SCORE_SPREAD - SCORE_SPREAD;
-  const cpuVariance = random(`${prefix}:cpu:${game}`) * 2 * SCORE_SPREAD - SCORE_SPREAD;
+  // Each team gets independent, normally distributed variance: most nights
+  // near the projection, the occasional big one either way.
+  const userVariance = scoreNoise(`${prefix}:user:${game}`);
+  const cpuVariance = scoreNoise(`${prefix}:cpu:${game}`);
   let userScore = Math.round(projectedScore(userStrength) + userVariance + (userHomeCourt ? HOME_COURT_BONUS : 0));
   let cpuScore = Math.round(projectedScore(cpuStrength) + cpuVariance + (!userHomeCourt ? HOME_COURT_BONUS : 0));
   if (userScore === cpuScore) {
@@ -58,24 +59,42 @@ export function simulateGame(userStrength: number, cpuStrength: number, game: nu
   };
 }
 
-// Each team's score varies by a uniform ±SCORE_SPREAD around its projection,
-// so the margin noise is triangular on [-2·SCORE_SPREAD, 2·SCORE_SPREAD].
-// Was ±11, which let clearly better teams lose too often (a +5 team won only
-// 81% of series, a +9 team 93%). At ±7: +1 → 64%, +3 → 80%, +5 → 91%,
-// +9 → 99%, so close drafts stay live but the better draft usually wins.
-// Shared by every mode (Full GM imports it; Blacktop goes through
-// seriesWinProbability).
-export const SCORE_SPREAD = 7;
+// Each team's score varies around its projection by a normal distribution
+// with this standard deviation (points). History: uniform ±11 let clearly
+// better teams lose too often (+5 won 81% of series, +9 93%); uniform ±7
+// fixed the odds but made every swing inside the range equally likely.
+// Normal σ = 4.5 keeps those odds (+1 → 63%, +3 → 79%, +5 → 90%,
+// +9 → 99%) with a natural shape: most games close to form, a rare blowout
+// or upset. Shared by every mode (Full GM uses scoreNoise; Blacktop goes
+// through seriesWinProbability).
+export const SCORE_SD = 4.5;
+
+/**
+ * One team's score swing for one game: normal(0, SCORE_SD) by Box–Muller
+ * from two draws of the stream, capped at ±3.5σ so a freak draw can't
+ * produce a silly score.
+ */
+export function scoreNoise(stream: string): number {
+  const u1 = 1 - random(stream); // (0, 1], so the log is finite
+  const u2 = random(stream);
+  const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+  return Math.max(-3.5, Math.min(3.5, z)) * SCORE_SD;
+}
+
+// Standard normal CDF (Abramowitz–Stegun 7.1.26 erf, error < 1.5e-7).
+function normalCdf(x: number): number {
+  const z = Math.abs(x) / Math.SQRT2;
+  const t = 1 / (1 + 0.3275911 * z);
+  const erf = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z);
+  return x >= 0 ? 0.5 * (1 + erf) : 0.5 * (1 - erf);
+}
 
 /** Chance the user wins one standard game (ignores the rare rounding tie). */
 function gameWinProbability(userStrength: number, cpuStrength: number, userHome: boolean): number {
   const edge =
     (userStrength - cpuStrength) * SCORE_STRENGTH_FACTOR + (userHome ? HOME_COURT_BONUS : -HOME_COURT_BONUS);
-  const w = 2 * SCORE_SPREAD;
-  if (edge >= w) return 1;
-  if (edge <= -w) return 0;
-  // P(noise > -edge) for a triangular distribution on [-w, w].
-  return edge >= 0 ? 1 - (w - edge) ** 2 / (2 * w * w) : (w + edge) ** 2 / (2 * w * w);
+  // The margin's noise is the difference of two team noises: normal(0, σ√2).
+  return normalCdf(edge / (SCORE_SD * Math.SQRT2));
 }
 
 /**

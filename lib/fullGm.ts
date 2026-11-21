@@ -14,7 +14,7 @@
  *   Next 2 → Co-Stars (1.5x multiplier)
  */
 
-import { SCORE_SPREAD } from "./simulation";
+import { scoreNoise } from "./simulation";
 import { chemistryBoost } from "./chemistry";
 import { random, restartStreams } from "./rng";
 import type { Player, RosterEntry } from "./types";
@@ -288,8 +288,8 @@ export function simulateGmGame(
   prefix = "gm"
 ): GmGameResult {
   const userHomeCourt = USER_HOME_GAMES.has(game);
-  const userVariance = random(`${prefix}:user:${game}`) * 2 * SCORE_SPREAD - SCORE_SPREAD;
-  const cpuVariance = random(`${prefix}:cpu:${game}`) * 2 * SCORE_SPREAD - SCORE_SPREAD;
+  const userVariance = scoreNoise(`${prefix}:user:${game}`);
+  const cpuVariance = scoreNoise(`${prefix}:cpu:${game}`);
   let userScore = Math.round(
     SCORE_BASE + userStrength * SCORE_STRENGTH_FACTOR + userVariance + (userHomeCourt ? HOME_COURT_BONUS : 0)
   );

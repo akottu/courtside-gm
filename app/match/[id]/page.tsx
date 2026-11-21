@@ -13,6 +13,7 @@ import PlayerCard from "@/components/PlayerCard";
 import RosterSlot from "@/components/RosterSlot";
 import LiveClock from "@/components/play/LiveClock";
 import SealedListForm from "@/components/SealedListForm";
+import { draftBoxScores } from "@/lib/draftBoxScores";
 import SeriesResult from "@/components/SeriesResult";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
@@ -597,7 +598,13 @@ function FinishedMatch({
         {view.series && match.status === "done" && (
           <div>
             <h2 className="mb-4 text-center text-2xl font-extrabold text-white">7-Game Series</h2>
-            <SeriesResult series={view.series} narrative={recap} recapSource={aiRecap ? "ai" : "template"} opponent={opp} />
+            <SeriesResult
+              series={view.series}
+              narrative={recap}
+              recapSource={aiRecap ? "ai" : "template"}
+              opponent={opp}
+              boxScores={draftBoxScores(s, view.series.games)}
+            />
           </div>
         )}
 
