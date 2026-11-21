@@ -60,7 +60,12 @@ export function simulateGame(userStrength: number, cpuStrength: number, game: nu
 
 // Each team's score varies by a uniform ±SCORE_SPREAD around its projection,
 // so the margin noise is triangular on [-2·SCORE_SPREAD, 2·SCORE_SPREAD].
-const SCORE_SPREAD = 11;
+// Was ±11, which let clearly better teams lose too often (a +5 team won only
+// 81% of series, a +9 team 93%). At ±7: +1 → 64%, +3 → 80%, +5 → 91%,
+// +9 → 99%, so close drafts stay live but the better draft usually wins.
+// Shared by every mode (Full GM imports it; Blacktop goes through
+// seriesWinProbability).
+export const SCORE_SPREAD = 7;
 
 /** Chance the user wins one standard game (ignores the rare rounding tie). */
 function gameWinProbability(userStrength: number, cpuStrength: number, userHome: boolean): number {
