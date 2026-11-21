@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import BidInput from "@/components/BidInput";
 import CoinFlipAnimation from "@/components/CoinFlipAnimation";
 import DraftHistory from "@/components/DraftHistory";
@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import PlayerCard from "@/components/PlayerCard";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import RosterSlot from "@/components/RosterSlot";
+import RosterTabs from "@/components/draft/RosterTabs";
 import { chemistryBonuses, teammatePairs } from "@/lib/chemistry";
 import { canUserBid, openSlots, rulesOf, type DraftState } from "@/lib/draft";
 import type { Player, Roster } from "@/lib/types";
@@ -66,6 +67,15 @@ export default function DraftBoard({
   // one's penalty shown. Case A never reaches "placing" — it's auto-placed.
   const isPenaltyMode = draft.placementOptions !== null && draft.placementOptions.length === openSlots(draft.userRoster);
 
+  // Phones show one roster at a time; desktop shows both beside the card.
+  const [rosterTab, setRosterTab] = useState<"mine" | "opp">("mine");
+  // A pick to place always brings your roster back into view.
+  useEffect(() => {
+    if (draft.phase === "placing") setRosterTab("mine");
+  }, [draft.phase]);
+  const oppRosterName = opponent === "CPU" ? "CPU Roster" : `${opponent}'s Roster`;
+  const filled = (roster: DraftState["userRoster"]) => roster.filter(Boolean).length;
+
   const userChem = chemistryFor(draft.userRoster, draft.category);
   const cpuChem = chemistryFor(draft.cpuRoster, draft.category);
 
@@ -84,8 +94,19 @@ export default function DraftBoard({
         {top}
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
-          <div className="order-2 min-w-0 md:order-1">
-            <h2 className="mb-2 text-sm font-semibold text-neutral-400">Your Roster</h2>
+          {/* Mobile: one roster at a time, switched with tabs */}
+          <RosterTabs
+            className="order-2"
+            value={rosterTab}
+            onChange={setRosterTab}
+            tabs={[
+              { id: "mine", label: "Your Roster", meta: `${filled(draft.userRoster)}/${draft.userRoster.length}`, activeClass: "bg-amber-500/15 text-amber-400" },
+              { id: "opp", label: oppRosterName, meta: `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`, activeClass: "bg-neutral-800 text-neutral-200" },
+            ]}
+          />
+
+          <div className={`order-3 min-w-0 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
+            <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">Your Roster</h2>
             <div className="flex flex-col gap-2">
               {draft.userRoster.map((entry, i) => (
                 <RosterSlot
@@ -150,8 +171,8 @@ export default function DraftBoard({
             )}
           </div>
 
-          <div className="order-3 min-w-0">
-            <h2 className="mb-2 text-sm font-semibold text-neutral-400">{opponent === "CPU" ? "CPU Roster" : `${opponent}'s Roster`}</h2>
+          <div className={`order-4 min-w-0 md:order-3 ${rosterTab !== "opp" ? "hidden md:block" : ""}`}>
+            <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">{oppRosterName}</h2>
             <div className="flex flex-col gap-2">
               {draft.cpuRoster.map((entry, i) => (
                 <RosterSlot

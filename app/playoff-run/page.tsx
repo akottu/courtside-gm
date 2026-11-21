@@ -1,5 +1,6 @@
 "use client";
 
+import RosterTabs from "@/components/draft/RosterTabs";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import BidInput from "@/components/BidInput";
@@ -362,6 +363,8 @@ function PlayoffRunInner() {
   const [state, setState] = useState<GroupState | null>(null);
   const [reveal, setReveal] = useState<GroupHistoryEntry | null>(null);
   const [results, setResults] = useState<GroupResults | null>(null);
+  // Phones show one panel at a time: your roster or the other 7 GMs.
+  const [rosterTab, setRosterTab] = useState<"mine" | "field">("mine");
   const initRef = useRef(false);
 
   const start = useCallback(() => {
@@ -467,8 +470,18 @@ function PlayoffRunInner() {
           />
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
-            <div className="order-2 min-w-0 md:order-1">
-              <h2 className="mb-2 text-sm font-semibold text-neutral-400">Your Roster</h2>
+            <RosterTabs
+              className="order-2"
+              value={rosterTab}
+              onChange={setRosterTab}
+              tabs={[
+                { id: "mine", label: "Your Roster", meta: `${me.roster.filter(Boolean).length}/${me.roster.length}`, activeClass: "bg-amber-500/15 text-amber-400" },
+                { id: "field", label: "The Field", meta: `${state.seats.length - 1} GMs`, activeClass: "bg-neutral-800 text-neutral-200" },
+              ]}
+            />
+
+            <div className={`order-3 min-w-0 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
+              <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">Your Roster</h2>
               <div className="flex flex-col gap-2">
                 {me.roster.map((entry, i) => (
                   <RosterSlot
@@ -505,8 +518,8 @@ function PlayoffRunInner() {
               )}
             </div>
 
-            <div className="order-3 min-w-0">
-              <h2 className="mb-2 text-sm font-semibold text-neutral-400">The Field</h2>
+            <div className={`order-4 min-w-0 md:order-3 ${rosterTab !== "field" ? "hidden md:block" : ""}`}>
+              <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">The Field</h2>
               <FieldPanel state={state} />
             </div>
           </div>
