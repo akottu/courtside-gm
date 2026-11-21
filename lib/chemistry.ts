@@ -1,3 +1,4 @@
+import { getPool } from "./pools";
 import type { Player, Roster } from "./types";
 
 /**
@@ -5,19 +6,38 @@ import type { Player, Roster } from "./types";
  * In the International Stars pool, same-country also triggers chemistry.
  * When both apply, the higher bonus wins (no stacking).
  *
- * Whole numbers only, so the bonus reads cleanly on every card:
- * - 2 matching: +1 each
- * - 3 matching: +2 each (was +1.5)
- * - 4 matching: +2 each
- * - 5 matching: +3 each
- * A bigger group still always adds more in total (3 × 2 < 4 × 2 < 5 × 3).
+ * Each player in a group of N from the same franchise gets +N: two teammates
+ * +2 each, three +3 each, up to thirteen in Full GM. The team's total grows
+ * with the square of the group (N players × N), so a real stack, which is
+ * rare and hard to assemble, is a serious edge. On a 5-man roster:
+ * 2 → +0.8 team strength, 3 → +1.8, 4 → +3.2, 5 → +5.0.
+ *
+ * Off in single-franchise pools (the team legends pools), where every roster
+ * is a full stack and the bonus would mean nothing.
  */
 
 function bonusForCount(count: number): number {
-  if (count >= 5) return 3;
-  if (count >= 3) return 2;
-  if (count >= 2) return 1;
-  return 0;
+  return count >= 2 ? count : 0;
+}
+
+const singleFranchise = new Map<string, boolean>();
+
+/** True when one franchise makes up nearly all of a pool (e.g. Lakers Legends). */
+function isSingleFranchisePool(category?: string): boolean {
+  if (!category) return false;
+  const known = singleFranchise.get(category);
+  if (known !== undefined) return known;
+  let single = false;
+  try {
+    const pool = getPool(category);
+    const counts = new Map<string, number>();
+    for (const p of pool) counts.set(p.teams[0], (counts.get(p.teams[0]) ?? 0) + 1);
+    single = pool.length > 0 && Math.max(...Array.from(counts.values())) / pool.length >= 0.9;
+  } catch {
+    single = false;
+  }
+  singleFranchise.set(category, single);
+  return single;
 }
 
 function groupBonuses(roster: Roster, keyFn: (p: Player) => string | undefined): number[] {
@@ -43,6 +63,8 @@ function groupBonuses(roster: Roster, keyFn: (p: Player) => string | undefined):
 
 /** Per-player chemistry bonus, keyed by roster slot index. */
 export function chemistryBonuses(roster: Roster, category?: string): number[] {
+  if (isSingleFranchisePool(category)) return roster.map(() => 0);
+
   // Team chemistry (always active)
   const teamBonuses = groupBonuses(roster, (p) => p.teams[0]);
 

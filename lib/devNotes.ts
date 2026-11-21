@@ -46,7 +46,10 @@ export const DEV_NOTES: DevNote[] = [
         "Less random series",
         "The better-drafted team now wins much more often (a 5-point edge wins about 90% of series, up from 81%), and games follow a natural bell curve instead of wild swings.",
       ],
-      ["Whole-number chemistry", "Three teammates from one franchise now give +2 each (was +1.5)."],
+      [
+        "Chemistry that rewards a real stack",
+        "Players from the same franchise now get +1 for each one on your roster: two give +2 each, three +3 each, five +5 each. Stacks are rare, so they're worth chasing. (Team legends pools skip chemistry, since every roster there is one franchise.)",
+      ],
       ["Smarter top CPUs", "Superstar, Hall of Fame and Legend never bid more than $1 over what you have left."],
       ["Roster tabs on phones", "Switch between your roster and the CPU's during a draft."],
       ["One recap everywhere", "Saved games open to the same full recap you see right after a draft."],
