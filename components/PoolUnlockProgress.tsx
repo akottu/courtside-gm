@@ -5,6 +5,7 @@ import { POOL_CONDITIONS, poolDisplayInfo, isPoolTierUnlocked, type PoolUnlockCo
 import { useWins } from "@/lib/useWins";
 import { useCoins } from "@/lib/useCoins";
 import { supabase } from "@/lib/supabase";
+import { POOL_GROUPS } from "@/lib/poolGroups";
 
 function LockIcon({ className }: { className?: string }) {
   return (
@@ -22,21 +23,8 @@ function CheckIcon({ className }: { className?: string }) {
   );
 }
 
-/** Ordered pool IDs per section — controls display order exactly. */
-const DISPLAY_GROUPS: { label: string; poolIds: string[] }[] = [
-  { label: "Starter", poolIds: ["modern-day", "fan-favorites", "highlight-reel", "clutch", "trash-talkers", "athletic-freaks"] },
-  { label: "Accolades", poolIds: ["all-stars", "hall-of-fame", "nba-75", "team-usa", "international", "retired-jerseys"] },
-  { label: "Awards", poolIds: ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"] },
-  { label: "Rings", poolIds: ["champions", "no-rings", "dynasty", "three-peat", "finals-mvps", "six-plus-rings"] },
-  { label: "By Era", poolIds: ["2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars", "1980s-stars", "1970s-stars", "1960s-stars", "pre-merger", "jordan-era", "spacing-era", "showtime-era", "physical-era"] },
-  { label: "Team Legends", poolIds: ["lakers-legends", "celtics-legends", "bulls-legends", "warriors-legends", "knicks-legends", "heat-legends", "sixers-legends", "rockets-legends", "suns-legends", "mavs-legends", "spurs-legends", "bucks-legends"] },
-  { label: "Positions", poolIds: ["pg-only", "sg-only", "sf-only", "pf-only", "c-only", "sixth-men", "guards-only", "wings", "big-men", "sharpshooters", "defenders", "versatile"] },
-
-  { label: "Career Paths", poolIds: ["journeymen", "one-team", "second-rounders", "undrafted", "number-one-picks", "second-act"] },
-  { label: "Jersey Numbers", poolIds: ["jersey-0", "jersey-1", "jersey-3", "jersey-5", "jersey-7", "jersey-11", "jersey-13", "jersey-21", "jersey-23", "jersey-24", "jersey-33", "jersey-34"] },
-  { label: "Analyst Lists", poolIds: ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25", "slam-75", "cbs-50", "athletic-75", "br-50", "fox-50", "statmuse-40"] },
-  { label: "Ultimate", poolIds: ["fifty-forty-ninety", "two-way", "floor-raisers", "goat-debate", "all-decades", "legends"] },
-];
+/** Same groups and order as the vs CPU pool browser. */
+const DISPLAY_GROUPS = POOL_GROUPS.map((g) => ({ label: g.label, poolIds: g.pools }));
 
 /** Map poolId → condition for quick lookup. */
 const CONDITIONS_BY_ID = new Map(POOL_CONDITIONS.map((c) => [c.poolId, c]));
