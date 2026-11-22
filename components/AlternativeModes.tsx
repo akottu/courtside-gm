@@ -16,7 +16,8 @@ import { supabase } from "@/lib/supabase";
  * Losses never cost a spot in any of them, so trying a mode is free.
  * Standings come from every row in public.games with that mode.
  *
- * No auto-rotation: the selected mode only changes when the player taps.
+ * Collapsed by default: only the tiles show until the player taps one, which
+ * opens that mode's panel; tapping the open mode again closes it.
  */
 
 interface ModeInfo {
@@ -48,7 +49,6 @@ function shuffleModes(): ModeInfo[] {
   return arr;
 }
 
-const STORAGE_KEY = "csgm:alt-mode";
 const TOP_N = 5;
 
 interface ModeLeaderRow {
@@ -107,41 +107,27 @@ export default function AlternativeModes() {
   // browser different orders (a hydration error). Tiles stay hidden until then.
   const [modes, setModes] = useState(MODES_SRC);
   const [shuffled, setShuffled] = useState(false);
-  const [modeId, setModeId] = useState(MODES_SRC[0].id);
+  // Nothing open until the player taps a mode; tapping it again closes it.
+  const [modeId, setModeId] = useState<string | null>(null);
   const [rows, setRows] = useState<ModeLeaderRow[] | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const mode = modes.find((m) => m.id === modeId) ?? modes[0];
+  const mode = modes.find((m) => m.id === modeId) ?? null;
 
-  // Shuffle the tiles, then restore the last mode the player looked at.
   useEffect(() => {
-    const order = shuffleModes();
-    let selected = order[0].id;
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved && order.some((m) => m.id === saved)) selected = saved;
-    } catch {
-      /* storage unavailable */
-    }
-    setModes(order);
-    setModeId(selected);
+    setModes(shuffleModes());
     setShuffled(true);
   }, []);
 
   function select(id: string) {
-    setModeId(id);
-    try {
-      localStorage.setItem(STORAGE_KEY, id);
-    } catch {
-      /* storage unavailable */
-    }
+    setModeId((current) => (current === id ? null : id));
   }
 
   useEffect(() => {
-    if (!shuffled) return;
+    if (!modeId) return;
     let active = true;
     setLoading(true);
-    void fetchModeLeaderboard(mode.id).then((r) => {
+    void fetchModeLeaderboard(modeId).then((r) => {
       if (!active) return;
       setRows(r);
       setLoading(false);
@@ -149,7 +135,7 @@ export default function AlternativeModes() {
     return () => {
       active = false;
     };
-  }, [mode.id, shuffled]);
+  }, [modeId]);
 
   return (
     <section className="w-full text-left">
@@ -158,12 +144,13 @@ export default function AlternativeModes() {
       {/* Mode tabs */}
       <div className={`grid grid-cols-6 gap-1 transition-opacity ${shuffled ? "opacity-100" : "opacity-0"}`} role="tablist">
         {modes.map((m) => {
-          const selected = m.id === mode.id;
+          const selected = m.id === mode?.id;
           return (
             <button
               key={m.id}
               role="tab"
               aria-selected={selected}
+              aria-expanded={selected}
               onClick={() => select(m.id)}
               className="flex flex-col items-center justify-center rounded-lg border px-1 py-2 text-center transition"
               style={{
@@ -183,106 +170,108 @@ export default function AlternativeModes() {
         })}
       </div>
 
-      {/* Selected mode panel */}
-      <div
-        className="mt-2 rounded-2xl border p-4"
-        style={{
-          borderColor: `${mode.color}40`,
-          background: `linear-gradient(135deg, ${mode.color}0d, transparent 60%)`,
-        }}
-      >
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="text-lg font-extrabold text-white">
-              <span className="mr-1.5">{mode.emoji}</span>
-              {mode.name}
-            </h2>
-            <p className="mt-0.5 text-xs font-medium" style={{ color: mode.color }}>
-              {mode.tagline}
-            </p>
-          </div>
-          <Link
-            href={mode.href}
-            className="shrink-0 rounded-xl px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-125"
-            style={{ background: `${mode.color}70` }}
-          >
-            Play
-          </Link>
-        </div>
-
-        <div className="mt-3 border-t border-neutral-800/50 pt-3">
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-            Standings · {STANDINGS_LABEL[mode.id] ?? "net wins"}
-          </p>
-          {loading ? (
-            <div className="flex flex-col gap-1.5">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-9 animate-pulse rounded-lg bg-neutral-900/70" />
-              ))}
+      {/* Selected mode panel: only once a mode is tapped */}
+      {mode && (
+        <div
+          className="mt-2 rounded-2xl border p-4"
+          style={{
+            borderColor: `${mode.color}40`,
+            background: `linear-gradient(135deg, ${mode.color}0d, transparent 60%)`,
+          }}
+        >
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="text-lg font-extrabold text-white">
+                <span className="mr-1.5">{mode.emoji}</span>
+                {mode.name}
+              </h2>
+              <p className="mt-0.5 text-xs font-medium" style={{ color: mode.color }}>
+                {mode.tagline}
+              </p>
             </div>
-          ) : !rows || rows.length === 0 ? (
-            <p className="py-4 text-center text-xs text-neutral-600">No games yet. Be the first on the board!</p>
-          ) : (
-            <ol className="flex flex-col gap-1">
-              {STAT_COLUMNS[mode.id] && (
-                <li className="flex items-center gap-2.5 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
-                  <span className="w-4 shrink-0" />
-                  <span className="flex-1">GM</span>
-                  {STAT_COLUMNS[mode.id].map((c) => (
-                    <span key={c.label} title={c.title} className="w-10 shrink-0 text-center sm:w-12">
-                      {c.label}
-                    </span>
-                  ))}
-                </li>
-              )}
-              {rows.map((row, i) => {
-                const isMe = user?.id === row.user_id;
-                return (
-                  <li key={row.user_id}>
-                    <Link
-                      href={`/profile/${row.user_id}`}
-                      className={`flex items-center gap-2.5 rounded-lg border px-3 py-1.5 transition hover:border-amber-500/50 ${
-                        isMe ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800/60 bg-neutral-900/30"
-                      }`}
-                    >
-                      <span className="w-4 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-500">{i + 1}</span>
-                      <Avatar name={row.display_name} url={row.avatar_url} size={22} />
-                      <span className="min-w-0 flex-1 truncate text-xs font-semibold text-white">
-                        {row.display_name}
-                        {isMe && <span className="ml-1 text-[9px] font-bold uppercase text-amber-400">you</span>}
+            <Link
+              href={mode.href}
+              className="shrink-0 rounded-xl px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-125"
+              style={{ background: `${mode.color}70` }}
+            >
+              Play
+            </Link>
+          </div>
+
+          <div className="mt-3 border-t border-neutral-800/50 pt-3">
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+              Standings · {STANDINGS_LABEL[mode.id] ?? "net wins"}
+            </p>
+            {loading ? (
+              <div className="flex flex-col gap-1.5">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="h-9 animate-pulse rounded-lg bg-neutral-900/70" />
+                ))}
+              </div>
+            ) : !rows || rows.length === 0 ? (
+              <p className="py-4 text-center text-xs text-neutral-600">No games yet. Be the first on the board!</p>
+            ) : (
+              <ol className="flex flex-col gap-1">
+                {STAT_COLUMNS[mode.id] && (
+                  <li className="flex items-center gap-2.5 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
+                    <span className="w-4 shrink-0" />
+                    <span className="flex-1">GM</span>
+                    {STAT_COLUMNS[mode.id].map((c) => (
+                      <span key={c.label} title={c.title} className="w-10 shrink-0 text-center sm:w-12">
+                        {c.label}
                       </span>
-                      {row.stats ? (
-                        row.stats.map((cell, ci) => (
+                    ))}
+                  </li>
+                )}
+                {rows.map((row, i) => {
+                  const isMe = user?.id === row.user_id;
+                  return (
+                    <li key={row.user_id}>
+                      <Link
+                        href={`/profile/${row.user_id}`}
+                        className={`flex items-center gap-2.5 rounded-lg border px-3 py-1.5 transition hover:border-amber-500/50 ${
+                          isMe ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800/60 bg-neutral-900/30"
+                        }`}
+                      >
+                        <span className="w-4 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-500">{i + 1}</span>
+                        <Avatar name={row.display_name} url={row.avatar_url} size={22} />
+                        <span className="min-w-0 flex-1 truncate text-xs font-semibold text-white">
+                          {row.display_name}
+                          {isMe && <span className="ml-1 text-[9px] font-bold uppercase text-amber-400">you</span>}
+                        </span>
+                        {row.stats ? (
+                          row.stats.map((cell, ci) => (
+                            <span
+                              key={ci}
+                              className={`w-10 shrink-0 text-center font-mono text-xs font-bold sm:w-12 ${
+                                cell.empty ? "text-neutral-600" : ci === 0 ? "text-amber-400" : "text-neutral-300"
+                              }`}
+                            >
+                              {cell.text}
+                            </span>
+                          ))
+                        ) : mode.id === "gauntlet" && row.best_streak != null ? (
+                          <span className="shrink-0 font-mono text-xs font-bold text-amber-400">
+                            🔥 {row.best_streak}
+                          </span>
+                        ) : (
                           <span
-                            key={ci}
-                            className={`w-10 shrink-0 text-center font-mono text-xs font-bold sm:w-12 ${
-                              cell.empty ? "text-neutral-600" : ci === 0 ? "text-amber-400" : "text-neutral-300"
+                            className={`shrink-0 font-mono text-xs font-bold ${
+                              row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"
                             }`}
                           >
-                            {cell.text}
+                            {row.net_wins > 0 ? "+" : ""}{row.net_wins}
                           </span>
-                        ))
-                      ) : mode.id === "gauntlet" && row.best_streak != null ? (
-                        <span className="shrink-0 font-mono text-xs font-bold text-amber-400">
-                          🔥 {row.best_streak}
-                        </span>
-                      ) : (
-                        <span
-                          className={`shrink-0 font-mono text-xs font-bold ${
-                            row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"
-                          }`}
-                        >
-                          {row.net_wins > 0 ? "+" : ""}{row.net_wins}
-                        </span>
-                      )}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
-          )}
+                        )}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }
