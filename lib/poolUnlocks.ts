@@ -13,6 +13,22 @@
 import { CATEGORIES } from "./categories";
 import { THEMES } from "./dailyThemes";
 import playersData from "@/data/players.json";
+import spaceJamPool from "@/data/pools/space-jam.json";
+import spaceJam2Pool from "@/data/pools/space-jam-2.json";
+import uncleDrewPool from "@/data/pools/uncle-drew.json";
+import likeMikePool from "@/data/pools/like-mike.json";
+import hustlePool from "@/data/pools/hustle.json";
+import blueChipsPool from "@/data/pools/blue-chips.json";
+import theAnalystsPool from "@/data/pools/the-analysts.json";
+import sneakerIconsPool from "@/data/pools/sneaker-icons.json";
+import playersWhoRapPool from "@/data/pools/players-who-rap.json";
+import dunkContestPool from "@/data/pools/dunk-contest.json";
+import twoKCoversPool from "@/data/pools/2k-covers.json";
+import nbaBrothersPool from "@/data/pools/nba-brothers.json";
+import nbaDadsAndSonsPool from "@/data/pools/nba-dads-and-sons.json";
+import leftHandedPool from "@/data/pools/left-handed.json";
+import underSixFeetPool from "@/data/pools/under-six-feet.json";
+import oneAndDonePool from "@/data/pools/one-and-done.json";
 import type { Player } from "./types";
 
 const ALL_PLAYERS = new Map((playersData as Player[]).map((p) => [p.id, p]));
@@ -104,6 +120,67 @@ function hasJerseyNumber(playerIds: number[], numbers: number[]): boolean {
     return p && numbers.includes(p.number);
   });
 }
+
+
+/**
+ * Player IDs in a themed pool, read straight from its data file (importing
+ * lib/pools here would be circular).
+ */
+const POOL_MEMBERS: Record<string, Set<number>> = {
+  "space-jam": new Set((spaceJamPool as { playerId: number }[]).map((e) => e.playerId)),
+  "space-jam-2": new Set((spaceJam2Pool as { playerId: number }[]).map((e) => e.playerId)),
+  "uncle-drew": new Set((uncleDrewPool as { playerId: number }[]).map((e) => e.playerId)),
+  "like-mike": new Set((likeMikePool as { playerId: number }[]).map((e) => e.playerId)),
+  "hustle": new Set((hustlePool as { playerId: number }[]).map((e) => e.playerId)),
+  "blue-chips": new Set((blueChipsPool as { playerId: number }[]).map((e) => e.playerId)),
+  "the-analysts": new Set((theAnalystsPool as { playerId: number }[]).map((e) => e.playerId)),
+  "sneaker-icons": new Set((sneakerIconsPool as { playerId: number }[]).map((e) => e.playerId)),
+  "players-who-rap": new Set((playersWhoRapPool as { playerId: number }[]).map((e) => e.playerId)),
+  "dunk-contest": new Set((dunkContestPool as { playerId: number }[]).map((e) => e.playerId)),
+  "2k-covers": new Set((twoKCoversPool as { playerId: number }[]).map((e) => e.playerId)),
+  "nba-brothers": new Set((nbaBrothersPool as { playerId: number }[]).map((e) => e.playerId)),
+  "nba-dads-and-sons": new Set((nbaDadsAndSonsPool as { playerId: number }[]).map((e) => e.playerId)),
+  "left-handed": new Set((leftHandedPool as { playerId: number }[]).map((e) => e.playerId)),
+  "under-six-feet": new Set((underSixFeetPool as { playerId: number }[]).map((e) => e.playerId)),
+  "one-and-done": new Set((oneAndDonePool as { playerId: number }[]).map((e) => e.playerId)),
+};
+
+/** How many roster players come from one or more themed pools. */
+function countInPools(playerIds: number[], poolIds: string[]): number {
+  return playerIds.filter((id) => poolIds.some((pool) => POOL_MEMBERS[pool]?.has(id))).length;
+}
+
+/** Rivalry pools: unlock by winning with a player from each side. */
+const RIVALRY_POOL_MAP: Record<string, [string, string, string]> = {
+  "lakers-vs-celtics": ["Lakers", "Celtics", "a Laker and a Celtic"],
+  "bulls-vs-pistons": ["Bulls", "Pistons", "a Bull and a Piston"],
+  "heat-vs-knicks": ["Heat", "Knicks", "a Heat player and a Knick"],
+  "warriors-vs-cavaliers": ["Warriors", "Cavaliers", "a Warrior and a Cavalier"],
+  "spurs-vs-lakers": ["Spurs", "Lakers", "a Spur and a Laker"],
+  "celtics-vs-sixers": ["Celtics", "76ers", "a Celtic and a Sixer"],
+};
+
+const MOVIE_POOLS = ["space-jam", "space-jam-2", "uncle-drew", "like-mike", "hustle", "blue-chips"];
+
+/** Themed pools: unlock by winning with enough players from that pool. */
+const MEMBER_POOL_RULES: [poolId: string, needed: number, description: string, cost: number][] = [
+  ["space-jam", 1, "Win with a Space Jam cast member", 500],
+  ["space-jam-2", 1, "Win with a Space Jam 2 cast member", 500],
+  ["uncle-drew", 1, "Win with an Uncle Drew cast member", 500],
+  ["like-mike", 1, "Win with a Like Mike cameo", 500],
+  ["hustle", 1, "Win with a Hustle cast member", 500],
+  ["blue-chips", 1, "Win with a Blue Chips cast member", 500],
+  ["the-analysts", 2, "Win with 2 future TV analysts", 500],
+  ["sneaker-icons", 2, "Win with 2 signature-shoe players", 500],
+  ["players-who-rap", 1, "Win with a player who raps", 500],
+  ["dunk-contest", 2, "Win with 2 dunk contest legends", 500],
+  ["2k-covers", 2, "Win with 2 2K cover athletes", 500],
+  ["nba-brothers", 1, "Win with a player whose brother made the NBA", 500],
+  ["nba-dads-and-sons", 1, "Win with a player from an NBA father-son pair", 500],
+  ["left-handed", 2, "Win with 2 lefties", 500],
+  ["under-six-feet", 1, "Win with a player under 6 feet", 500],
+  ["one-and-done", 2, "Win with 2 one-and-done players", 500],
+];
 
 // ── All pool conditions ────────────────────────────────────────────
 
@@ -243,6 +320,36 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   { poolId: "goat-debate", description: "Win 50 games", cost: 2000, winsRequired: 50 },
   { poolId: "all-decades", description: "Win 75 games", cost: 3000, winsRequired: 75 },
   { poolId: "legends",     description: "Win 100 games", cost: 5000, winsRequired: 100 },
+
+  // ── Rivalries: a player from each side ──
+  ...Object.entries(RIVALRY_POOL_MAP).map(([poolId, [a, b, who]]) => ({
+    poolId,
+    description: `Win with ${who}`,
+    cost: 750,
+    checkWin: (ids: number[]) => countFromTeam(ids, a) >= 1 && countFromTeam(ids, b) >= 1,
+  })),
+
+  // ── Movies, entertainment, showcase, family, fun: players from the pool ──
+  ...MEMBER_POOL_RULES.map(([poolId, needed, description, cost]) => ({
+    poolId,
+    description,
+    cost,
+    checkWin: (ids: number[]) => countInPools(ids, [poolId]) >= needed,
+  })),
+
+  // ── Fictional ──
+  {
+    poolId: "fictional-legends",
+    description: "Win with 2 basketball movie cast members",
+    cost: 1000,
+    checkWin: (ids: number[]) => countInPools(ids, MOVIE_POOLS) >= 2,
+  },
+  {
+    poolId: "rappers",
+    description: "Win with 2 players who rap",
+    cost: 1000,
+    checkWin: (ids: number[]) => countInPools(ids, ["players-who-rap"]) >= 2,
+  },
 ];
 
 /** Map for quick lookup. */

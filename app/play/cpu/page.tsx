@@ -10,6 +10,7 @@ import { useCoins } from "@/lib/useCoins";
 import { useWins } from "@/lib/useWins";
 import { supabase } from "@/lib/supabase";
 import { poolDisplayInfo, isPoolTierUnlocked, getPoolCost, getPoolCondition } from "@/lib/poolUnlocks";
+import PoolPlayersSheet from "@/components/PoolPlayersSheet";
 import { usePoolUnlockSync } from "@/lib/usePoolUnlockSync";
 import { dailyTheme } from "@/lib/dailyThemes";
 import type { CpuDifficulty } from "@/lib/cpu";
@@ -145,7 +146,36 @@ function LockIcon({ className }: { className?: string }) {
   );
 }
 
-function PoolCard({
+/**
+ * A pool tile plus its ⓘ button, which opens the pool's player list. Tapping
+ * a locked tile opens the list too, with what it takes to unlock.
+ */
+function PoolCard(props: Parameters<typeof PoolCardBody>[0]) {
+  const [showPlayers, setShowPlayers] = useState(false);
+  const locked = !isPoolTierUnlocked(props.poolId, props.wins, props.unlockedPools);
+  const fw = props.fullWidth ? "col-span-2 sm:col-span-3" : "";
+  return (
+    <div className={`relative ${fw}`}>
+      {locked ? (
+        <button onClick={() => setShowPlayers(true)} className="block h-full w-full text-left" aria-label={`See who unlocks ${poolDisplayInfo(props.poolId).name}`}>
+          <PoolCardBody {...props} />
+        </button>
+      ) : (
+        <PoolCardBody {...props} />
+      )}
+      <button
+        onClick={() => setShowPlayers(true)}
+        aria-label={`Players in ${poolDisplayInfo(props.poolId).name}`}
+        className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-neutral-500 transition hover:bg-neutral-800 hover:text-amber-400"
+      >
+        ⓘ
+      </button>
+      {showPlayers && <PoolPlayersSheet poolId={props.poolId} locked={locked} onClose={() => setShowPlayers(false)} />}
+    </div>
+  );
+}
+
+function PoolCardBody({
   poolId,
   wins,
   coins,
@@ -170,7 +200,7 @@ function PoolCard({
   const cost = getPoolCost(poolId);
   const purchased = cost === 0 || purchasedPools.includes(poolId);
   const canAfford = coins >= cost;
-  const fw = fullWidth ? "col-span-2 sm:col-span-3" : "";
+  const fw = "h-full w-full";
 
   // Tier locked — show condition
   if (!tierUnlocked) {
