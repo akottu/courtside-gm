@@ -50,7 +50,7 @@ import { displayName, HttpError } from "@/lib/apiServer";
 import { buildPrompt as buildRecapPrompt, recapPlayers, SYSTEM_HEAD_TO_HEAD, writeRecap } from "@/lib/recapAI";
 import { teamStrength } from "@/lib/simulation";
 import { categoryName } from "@/lib/stats";
-import { botOf, isBot, onlineBots, type Bot } from "@/lib/bots";
+import { botOf, botRoll, isBot, onlineBots, type Bot } from "@/lib/bots";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 // Head-to-head moves. Every write to a match happens here, with the service
@@ -314,6 +314,29 @@ async function resolveLists(db: SupabaseClient, id: string, turn: number): Promi
  * absent player. If the CPU would be playing both seats, nobody is left, and
  * the match is called off.
  */
+/**
+ * In an async game a bot takes its time like a person would: each move comes
+ * 5–15 minutes after the last thing that happened in the game. (Live games,
+ * and the CPU covering for an absent player, move at once.) Until then the
+ * bot tick (lib/botTick) comes back for it.
+ */
+export const BOT_ASYNC_DELAY_MIN = 5;
+export const BOT_ASYNC_DELAY_MAX = 15;
+
+function seatReady(m: MatchRow, uid: string | null, now = Date.now()): boolean {
+  if (!isBot(uid) || m.format === "live") return true;
+  const minutes = BOT_ASYNC_DELAY_MIN + botRoll(m.id, m.turn, m.state?.phase ?? "") * (BOT_ASYNC_DELAY_MAX - BOT_ASYNC_DELAY_MIN);
+  return now >= new Date(m.last_move_at).getTime() + minutes * 60_000;
+}
+
+/** After a bot's move in an async game, the other player hears it's their turn. */
+function tellOpponent(m: MatchRow, botId: string | null) {
+  if (!isBot(botId) || m.format === "live") return;
+  const opp = m.host_id === botId ? m.guest_id : m.host_id;
+  const name = m.host_id === botId ? m.host_name : m.guest_name;
+  if (opp) notify(opp, "your_turn", `${name ?? "Your opponent"} made a move`, "It's your turn", `/match/${m.id}`);
+}
+
 async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
   for (let step = 0; step < 12; step++) {
     const m = await loadMatch(db, id);
@@ -327,11 +350,16 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
     const s = m.state;
     if (s.phase === "placing") {
       if (!s.pendingSide || !cpu.includes(s.pendingSide)) return;
+      const placer = m[seat(s.pendingSide).id];
+      if (!seatReady(m, placer)) return;
       const patch = autoPlacePatch(m);
-      if (await writeMatch(db, m, patch)) await finishMatch(db, m, patch);
+      if (await writeMatch(db, m, patch)) {
+        await finishMatch(db, m, patch);
+        tellOpponent(m, placer);
+      }
       continue;
     }
-    const owed = sidesOwing(m).filter((side) => cpu.includes(side));
+    const owed = sidesOwing(m).filter((side) => cpu.includes(side) && seatReady(m, m[seat(side).id]));
     if (s.phase !== "bidding" || owed.length === 0) return;
     for (const side of owed) {
       const uid = m[seat(side).id];
@@ -346,6 +374,7 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
             })();
       const ins = await db.from("match_bids").insert(row);
       if (ins.error && ins.error.code !== "23505") throw new HttpError(500, ins.error.message);
+      if (!ins.error) tellOpponent(m, uid);
     }
     if (m.format === "sealed") await resolveLists(db, id, m.turn);
     else await resolveBids(db, id, m.turn);
@@ -892,9 +921,9 @@ export async function closeBotMatch(db: SupabaseClient, matchId: string): Promis
 }
 
 /**
- * Keeps a game with a bot in it moving when the other player has gone quiet:
- * the bot makes any move it owes, then calls time once the clock is out, as
- * a waiting player would.
+ * Keeps a game with a bot in it moving: the bot makes any move it owes once
+ * its thinking time is up, and calls time once the other player's clock is
+ * out, as a waiting player would.
  */
 export async function botNudge(db: SupabaseClient, matchId: string): Promise<void> {
   await playCpuSeats(db, matchId);

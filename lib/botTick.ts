@@ -93,17 +93,17 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
     }
   }
 
-  // 5. 1v1 games with a bot in them whose clock ran out: the bot moves and calls time.
-  const nowIso = new Date(now).toISOString();
+  // 5. 1v1 games with a bot in them: the bot makes its async moves once its
+  //    thinking time is up, and calls time on a player whose clock ran out.
   const botList = BOT_IDS.join(",");
-  const { data: stuck } = await db
+  const { data: going } = await db
     .from("matches")
     .select("id")
     .eq("status", "active")
-    .lt("round_deadline", nowIso)
     .or(`host_id.in.(${botList}),guest_id.in.(${botList})`)
-    .limit(20);
-  for (const m of stuck ?? []) await step(`nudged ${m.id}`, () => botNudge(db, m.id as string));
+    .order("last_move_at", { ascending: true })
+    .limit(40);
+  for (const m of going ?? []) await step(`nudged ${m.id}`, () => botNudge(db, m.id as string).then(() => undefined));
 
   // 6. Group games past their deadline.
   await step("closed expired groups", async () => {
