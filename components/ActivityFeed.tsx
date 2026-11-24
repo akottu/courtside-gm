@@ -120,6 +120,7 @@ export default function ActivityFeed() {
         if (g.mode === "mystery") return "Mystery";
         if (g.mode === "deficit") return "Deficit";
         if (g.mode === "nomination") return "Nomination";
+        if (g.mode === "sunk-cost") return "Sunk Cost";
         return "Standard";
       }
 

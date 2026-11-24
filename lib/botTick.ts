@@ -16,7 +16,7 @@ import type { GameModeId } from "./modes";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** The modes bots open games in, to get people playing them. (Not Mystery: they'd see the hidden players.) */
-const PROMOTED_MODES: GameModeId[] = ["blacktop", "full-gm", "deficit", "nomination"];
+const PROMOTED_MODES: GameModeId[] = ["blacktop", "full-gm", "deficit", "nomination", "sunk-cost"];
 const GROUP_MODES: GroupMode[] = ["gauntlet", "playoff-run"];
 
 export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<string[]> {

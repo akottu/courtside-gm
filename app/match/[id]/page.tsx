@@ -43,6 +43,7 @@ import { sealedPoolOf } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 import { usePresence } from "@/lib/usePresence";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
+import { useTabTitle } from "@/lib/useTabTitle";
 import { announcePlayed } from "@/lib/AchievementsContext";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 
@@ -87,6 +88,24 @@ export default function MatchPage({ params }: { params: { id: string } }) {
   );
 }
 
+/** "Full GM vs gabeh", "Full GM · waiting for an opponent", "Full GM vs gabeh · won 4-2". */
+function matchTabTitle(match: MatchRow | null, userId: string | null): string | null {
+  if (!match || !userId) return null;
+  const host = match.host_id === userId;
+  if (!host && match.guest_id !== userId) return null; // someone invited: keep the invite title
+  const mode = gameMode(matchMode(match)).name;
+  const opp = host ? match.guest_name : match.host_name;
+  if (match.status === "waiting") return `${mode} · waiting for an opponent`;
+  if (match.status === "cancelled") return `${mode} · cancelled`;
+  const vs = `${mode} vs ${opp ?? "opponent"}`;
+  if (match.status === "done" && match.series) {
+    const mine = host ? match.series.userWins : match.series.cpuWins;
+    const theirs = host ? match.series.cpuWins : match.series.userWins;
+    return `${vs} · ${mine > theirs ? "won" : "lost"} ${mine}-${theirs}`;
+  }
+  return vs;
+}
+
 function MatchPageInner({ params }: { params: { id: string } }) {
   const router = useRouter();
   const { enabled, loading: authLoading, user, signInWithGoogle } = useAuth();
@@ -102,6 +121,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   // Mystery: what your own hints revealed about the hidden player up for bid.
   const mystery = match?.mode === "mystery";
   const hints = useMatchHints(mystery ? params.id : null, user?.id ?? null, match?.turn ?? null, match?.version ?? null);
+  // The tab says what you're playing; the shared title stays for link previews and invitees.
+  useTabTitle(matchTabTitle(match, user?.id ?? null));
   // After a round resolves, keep the result and any slot prompt on screen.
   const centerRef = useScrollIntoView<HTMLDivElement>(
     match?.state ? `${match.turn}-${match.state.phase}-${match.state.history.length}` : null
@@ -403,6 +424,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   {last.winner === "user" ? "you won" : last.winner === "cpu" ? `${opp} won` : "tie, back in the pool"}
                   {last.coinFlip ? " (coin flip)" : ""}
                 </span>
+                {last.lostBid ? <span className="text-pink-400"> · {last.winner === "user" ? opp : "you"} still paid ${last.lostBid}</span> : null}
               </p>
             )}
 

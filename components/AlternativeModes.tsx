@@ -37,6 +37,7 @@ const MODES: ModeInfo[] = [
   { id: "deficit",     name: "Deficit",     emoji: "📉", color: "#22c55e", href: "/deficit",     tagline: "Win on a smaller budget" },
   { id: "mystery",     name: "Mystery",     emoji: "❓", color: "#a855f7", href: "/mystery",     tagline: "Players hidden · buy hints" },
   { id: "nomination",  name: "Nomination",  emoji: "🎯", color: "#f97316", href: "/nomination",  tagline: "Take turns picking who's up for bid" },
+  { id: "sunk-cost",   name: "Sunk Cost",   emoji: "💸", color: "#ec4899", href: "/sunk-cost",   tagline: "$50 · lose a bid, still pay it" },
   { id: "playoff-run", name: "Playoff",     emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "8 GMs · 3 rounds to a title" },
   { id: "gauntlet",    name: "Gauntlet",    emoji: "🔥", color: "#ef4444", href: "/gauntlet",    tagline: "Climb 7 tiers of tougher CPUs" },
 ];
@@ -92,6 +93,7 @@ const STANDINGS_LABEL: Record<string, string> = {
   blacktop: "total wins",
   "full-gm": "total wins",
   nomination: "total wins",
+  "sunk-cost": "total wins",
 };
 
 export default function AlternativeModes() {
@@ -127,7 +129,7 @@ export default function AlternativeModes() {
       <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">Alternative Modes</p>
 
       {/* Mode tabs */}
-      <div className="grid grid-cols-4 gap-1 sm:grid-cols-7" role="tablist">
+      <div className="grid grid-cols-4 gap-1 sm:grid-cols-8" role="tablist">
         {modes.map((m) => {
           const selected = m.id === mode?.id;
           return (
@@ -276,7 +278,7 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   // Deficit: wins, then the biggest budget gap won from, then fewer games
   if (modeId === "deficit") return fetchDeficitStandings();
   // Mystery, Blacktop, Full GM: wins, then fewer games
-  if (modeId === "mystery" || modeId === "blacktop" || modeId === "full-gm" || modeId === "nomination") return fetchWinsStandings(modeId);
+  if (modeId === "mystery" || modeId === "blacktop" || modeId === "full-gm" || modeId === "nomination" || modeId === "sunk-cost") return fetchWinsStandings(modeId);
 
   const { data, error } = await supabase.rpc("get_mode_leaderboard", { p_mode: modeId, p_limit: TOP_N });
   if (!error && data) {

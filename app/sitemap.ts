@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/career`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/mystery`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/nomination`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${base}/sunk-cost`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
 
     // Info / profile
     { url: `${base}/dev-notes`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },

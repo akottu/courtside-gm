@@ -12,7 +12,7 @@ import type { HistoryEntry } from "@/lib/draft";
 import { serializeDraftHistory, type SavedSeriesGame } from "@/lib/gameRecords";
 import type { RosterEntry } from "@/lib/types";
 
-export type GameMode = "blacktop" | "full-gm" | "gauntlet" | "playoff-run" | "career" | "mystery" | "deficit" | "nomination";
+export type GameMode = "blacktop" | "full-gm" | "gauntlet" | "playoff-run" | "career" | "mystery" | "deficit" | "nomination" | "sunk-cost";
 
 /** Minimal roster slot that any mode can produce. */
 export interface ModeRosterSlot {

@@ -292,6 +292,11 @@ export function RevealPanel({
       ) : (
         <>
           {reveal.tie && <p className="text-xs text-amber-400">No decision — back of the queue.</p>}
+          {reveal.lostBid ? (
+            <p className="text-xs font-semibold text-pink-400">
+              💸 {reveal.winner === "user" ? `${opponent} still pays` : "You still pay"} ${reveal.lostBid} (Sunk Cost)
+            </p>
+          ) : null}
           <p
             className={`text-lg font-bold ${
               reveal.winner === "user" ? "text-amber-400" : reveal.winner === "cpu" ? "text-red-400" : "text-neutral-400"

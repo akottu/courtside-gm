@@ -33,7 +33,7 @@ import { simulateSeries, teamStrength } from "./simulation";
 import type { Player } from "./types";
 
 /** The modes bots play, one game per mode per night. */
-export const BOT_MODES = ["deficit", "mystery", "blacktop", "full-gm", "nomination", "gauntlet", "playoff-run"] as const;
+export const BOT_MODES = ["deficit", "mystery", "blacktop", "full-gm", "nomination", "sunk-cost", "gauntlet", "playoff-run"] as const;
 export type BotMode = (typeof BOT_MODES)[number];
 
 /** Gauntlet ladder, as on app/gauntlet: five rounds per tier, Legend forever. */
@@ -152,9 +152,18 @@ export function playBotGame(mode: BotMode, botId: string, botSkill: CpuDifficult
 
   // The rest are standard 5-man drafts.
   const poolId = pickRandomPool();
-  const startBudget = mode === "deficit" ? 10 + Math.floor(random("deficit-budget") * 11) : undefined;
+  const sunk = mode === "sunk-cost";
+  const startBudget = mode === "deficit" ? 10 + Math.floor(random("deficit-budget") * 11) : sunk ? 50 : undefined;
   const cpuDifficulty: CpuDifficulty = mode === "gauntlet" ? gauntletTier(gauntletRound) : mode === "playoff-run" ? "all-star" : "starter";
-  const fresh = createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: cpuDifficulty, userBudget: startBudget, cpuBudget: 25 });
+  const created = createModeDraft({
+    category: poolId,
+    pool: drawPool(poolId),
+    difficulty: cpuDifficulty,
+    userBudget: startBudget,
+    cpuBudget: sunk ? 50 : 25,
+    ...(sunk ? { economyBudget: 50 } : {}),
+  });
+  const fresh = sunk ? { ...created, allPay: true } : created;
   const d = playBotDraft(mode === "nomination" ? startNomination(fresh, random("nominate-first") < 0.5 ? "user" : "cpu") : fresh, botSkill);
   const labels = [...rulesOf(d).slotLabels];
   const userStrength = standardStrength(d, "userRoster");

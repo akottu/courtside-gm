@@ -11,7 +11,7 @@ import SealedListForm from "@/components/SealedListForm";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { announcePlayed } from "@/lib/AchievementsContext";
-import { groupAction, getGuestSession, saveGuestSession, groupTurn, useGroup, type GroupMatchRow } from "@/lib/groupClient";
+import { groupAction, getGuestSession, saveGuestSession, groupTurn, useGroup, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
 import type { GroupResults, GroupState } from "@/lib/groupDraft";
 import { FORFEIT_AFTER_MS, LIVE_BID_SECONDS, LIVE_LIST_MINUTES } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
@@ -19,6 +19,7 @@ import { supabase } from "@/lib/supabase";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 import GroupGauntlet from "@/components/group/GroupGauntlet";
 import { hoursLabel } from "@/lib/groupGauntlet";
+import { useTabTitle } from "@/lib/useTabTitle";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
 import { chemistryBonuses, chemistryBoost } from "@/lib/chemistry";
@@ -72,6 +73,20 @@ export default function GroupPage({ params }: { params: { id: string } }) {
   );
 }
 
+/** "Gauntlet · lobby 3/8", "Playoff Run · in progress", "Gauntlet · finished 2nd". */
+function groupTabTitle(match: GroupMatchRow | null, members: GroupMemberRow[], userId: string | null): string | null {
+  if (!match || !userId || !members.some((m) => m.user_id === userId)) return null;
+  const mode = match.mode === "gauntlet" ? "Gauntlet" : "Playoff Run";
+  if (match.status === "waiting") return `${mode} · lobby ${members.length}/${match.size}`;
+  if (match.status === "cancelled") return `${mode} · cancelled`;
+  if (match.status === "done") {
+    const place = members.find((m) => m.user_id === userId)?.place;
+    const ord = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
+    return place ? `${mode} · finished ${ord(place)}` : `${mode} · final`;
+  }
+  return `${mode} · in progress`;
+}
+
 function GroupPageInner({
   params,
   guestSession,
@@ -90,6 +105,8 @@ function GroupPageInner({
     user?.id ?? null,
     !user ? guestSession : null,
   );
+  // The tab says what you're playing; the shared title stays for link previews and invitees.
+  useTabTitle(groupTabTitle(match, members, effectiveUserId));
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);

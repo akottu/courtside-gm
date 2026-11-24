@@ -19,7 +19,10 @@ import { random } from "./rng";
 import { simulateSeries, teamStrength, type SeriesResult } from "./simulation";
 import { STARTING_BUDGET, type Roster, type Side } from "./types";
 
-export type GameModeId = "standard" | "blacktop" | "full-gm" | "deficit" | "mystery" | "nomination";
+export type GameModeId = "standard" | "blacktop" | "full-gm" | "deficit" | "mystery" | "nomination" | "sunk-cost";
+
+/** Sunk Cost: $50 each, since lost bids are spent too. */
+export const SUNK_COST_BUDGET = 50;
 
 export interface GameModeDef {
   id: GameModeId;
@@ -46,6 +49,7 @@ export const GAME_MODES: GameModeDef[] = [
   { id: "deficit", name: "Deficit", emoji: "📉", color: "#22c55e", tagline: "One GM starts $5–15 short", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: true, available: true },
   { id: "mystery", name: "Mystery", emoji: "❓", color: "#a855f7", tagline: "Players hidden until they're won", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: false, available: true },
   { id: "nomination", name: "Nomination", emoji: "🎯", color: "#f97316", tagline: "Take turns picking who's up for bid", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: false, available: true },
+  { id: "sunk-cost", name: "Sunk Cost", emoji: "💸", color: "#ec4899", tagline: "$50 · lose a bid, still pay it", rules: "standard", budget: SUNK_COST_BUDGET, poolSize: 10, sealed: false, available: true },
 ];
 
 export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
@@ -111,7 +115,7 @@ export function createMatchDraft(modeId: GameModeId, category: string): DraftSta
   });
   // Nomination: a coin flip decides who puts the first player up.
   const draft = mode.id === "nomination" ? startNomination(fresh, random("nominate-first") < 0.5 ? "user" : "cpu") : fresh;
-  return { ...draft, humans: ["user", "cpu"] };
+  return { ...draft, humans: ["user", "cpu"], ...(mode.id === "sunk-cost" ? { allPay: true } : {}) };
 }
 
 /** Each side's starting budget, read back from a draft (for Deficit's handicap). */
