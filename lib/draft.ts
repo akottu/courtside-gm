@@ -1,3 +1,4 @@
+import { TRAIT_KIND, type XFactorState } from "./xfactor";
 import { drawFromPool } from "./categories";
 import { getBigRosterCpuBid, getCpuBidForEconomy, type CpuDifficulty } from "./cpu";
 import { getDraftRules, type DraftRules, type DraftRulesId } from "./draftRules";
@@ -107,6 +108,8 @@ export interface DraftState {
    * flip where only the winner pays.
    */
   allPay?: boolean;
+  /** X-Factor (Custom Games only): every pool player's trait and its chance per game (lib/xfactor). */
+  xfactor?: XFactorState;
 }
 
 export function rulesOf(state: Pick<DraftState, "rules">): DraftRules {
@@ -327,7 +330,15 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
     ? getBigRosterCpuBid(bidParams, { slotWeights: rules.slotWeights, remaining: [state.currentPlayer, ...state.queue] })
     : getCpuBidForEconomy(bidParams, { startingBudget: state.economyBudget ?? STARTING_BUDGET, rosterSize: rules.rosterSize });
   if (cpuDecision.passed) return { passed: true };
-  return state.allPay ? allPayShade(state, cpuDecision.amount, difficulty) : { passed: false, amount: cpuDecision.amount };
+  // X-Factor: a likely buff makes a player worth a bit more, a likely nerf less.
+  let amount = cpuDecision.amount;
+  const trait = state.xfactor?.traits[state.currentPlayer.id];
+  if (trait) {
+    const kind = TRAIT_KIND[trait.id];
+    const factor = kind === "buff" ? 1 + trait.chance * 0.004 : kind === "nerf" ? 1 - trait.chance * 0.006 : 1;
+    amount = Math.max(1, Math.min(state.cpuBudget, Math.round(amount * factor)));
+  }
+  return state.allPay ? allPayShade(state, amount, difficulty) : { passed: false, amount };
 }
 
 // The CPU game: the user's action against the CPU bidder.

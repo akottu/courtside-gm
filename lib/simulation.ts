@@ -1,3 +1,4 @@
+import type { XEvent } from "./xfactor";
 import { chemistryBoost } from "./chemistry";
 import { effectiveRating } from "./positionPenalty";
 import type { Roster } from "./types";
@@ -16,9 +17,11 @@ export interface SeriesResult {
   userWins: number;
   cpuWins: number;
   winner: "user" | "cpu";
+  /** X-Factor: the traits that fired in each game, from the user's side. */
+  xfactor?: XEvent[][];
 }
 
-const HOME_COURT_BONUS = 2;
+export const HOME_COURT_BONUS = 2;
 // 2-2-1-1-1 pattern: user hosts games 1, 2, 5, 7; CPU hosts 3, 4, 6.
 const USER_HOME_GAMES = new Set([1, 2, 5, 7]);
 

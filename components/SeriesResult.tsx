@@ -5,9 +5,10 @@ import BoxScore from "@/components/BoxScore";
 import RecapBadge from "@/components/RecapBadge";
 import { topScorer, type GameBox } from "@/lib/boxScore";
 import type { SeriesResult as SeriesResultType } from "@/lib/simulation";
+import { traitDef, type XEvent } from "@/lib/xfactor";
 
 /** The parts of a series every mode's simulation produces. */
-type SeriesLike = Pick<SeriesResultType, "userWins" | "cpuWins" | "winner"> & {
+type SeriesLike = Pick<SeriesResultType, "userWins" | "cpuWins" | "winner" | "xfactor"> & {
   games: { game: number; userScore: number; cpuScore: number; userWin: boolean }[];
 };
 import type { RecapSource } from "@/lib/useSeriesRecap";
@@ -34,6 +35,35 @@ interface SeriesResultProps {
 }
 
 const lastName = (name: string) => name.split(" ").slice(1).join(" ") || name;
+
+/** X-Factor: the traits that fired in one game, yours then theirs. */
+function XFactorLine({ events, opponent }: { events: XEvent[]; opponent: string }) {
+  return (
+    <div className="mt-1.5 flex flex-wrap gap-1">
+      {events.map((e, k) => {
+        const def = traitDef(e.trait);
+        // Green when it helped you: your buffs, their nerfs.
+        const good = (def?.kind === "buff") === (e.side === "user");
+        return (
+          <span
+            key={k}
+            title={def ? `${def.name}: ${def.text}` : undefined}
+            className={`rounded-full border px-1.5 py-px text-[10px] font-semibold ${
+              e.cancelled
+                ? "border-neutral-700 text-neutral-500 line-through"
+                : good
+                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                  : "border-red-500/30 bg-red-500/10 text-red-300"
+            }`}
+          >
+            {def?.emoji} {e.side === "cpu" ? `${opponent}: ` : ""}
+            {lastName(e.player)} {def?.name} {e.cancelled ? "" : `(${e.effect})`}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function SeriesResult({ series, narrative, resultText, gameLabel, recapSource, opponent = "CPU", userLabel = "Your Squad", recapLoading, onRequestAIRecap, boxScores }: SeriesResultProps) {
   const userWonSeries = series.winner === "user";
@@ -65,6 +95,7 @@ export default function SeriesResult({ series, narrative, resultText, gameLabel,
                   {g.userWin ? "✓" : "✗"}
                 </span>
               </div>
+              {series.xfactor?.[i] && series.xfactor[i].length > 0 && <XFactorLine events={series.xfactor[i]} opponent={oppLabel} />}
               {uTop && cTop && (
                 <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-neutral-500">
                   <span className="min-w-0 truncate">

@@ -2,7 +2,7 @@ import { randomUUID } from "crypto";
 import { notify } from "@/lib/notify";
 import { getPool, isValidPoolId, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
-import { gameMode, isGameMode, type GameModeId } from "@/lib/modes";
+import { gameMode, isGameMode, XFACTOR_MODES, type GameModeId } from "@/lib/modes";
 import { HINT_COSTS, isHintType, redactState, revealHint, type RevealedHints } from "@/lib/mystery";
 import { canUserPlayPool } from "@/lib/serverPoolCheck";
 import { sendEmailToUser } from "@/lib/sendEmail";
@@ -68,7 +68,7 @@ const MAX_OPEN_MATCHES = 20;
 const MAX_RETRIES = 5;
 
 export type MatchBody =
-  | { op: "create"; category?: string | null; format?: string; visibility?: string; mode?: string; shotClock?: number; inviteeId?: string }
+  | { op: "create"; category?: string | null; format?: string; visibility?: string; mode?: string; shotClock?: number; inviteeId?: string; xfactor?: boolean }
   | { op: "quick"; category?: string | null; format?: string; mode?: string; shotClock?: number }
   | { op: "decline"; id: string }
   | { op: "hint"; id: string; hint: string }
@@ -221,7 +221,8 @@ async function finishMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatc
   const hostWon = patch.series.winner === "user";
   const winnerCpu = hostWon ? (patch.host_cpu ?? match.host_cpu) : (patch.guest_cpu ?? match.guest_cpu);
   const winnerBot = isBot(hostWon ? match.host_id : match.guest_id);
-  if (!winnerCpu || winnerBot) {
+  // X-Factor games are for fun: never rated.
+  if (!match.xfactor && (!winnerCpu || winnerBot)) {
     await applyRatings(db, match, patch.series.winner === "user", { host: w.hostRatingChange, guest: w.guestRatingChange });
   }
   const { error } = await db.from("games").insert(w.games);
@@ -441,6 +442,8 @@ export async function handleMatch(db: SupabaseClient, userId: string, body: Matc
         if (mode.id !== "standard") row.mode = mode.id;
         if (shotClock) row.shot_clock = shotClock;
         if (inviteeId) row.invitee_id = inviteeId;
+        // X-Factor: Custom Games only (never a public Online game), and not Mystery.
+        if (body.xfactor === true && visibility === "private" && XFACTOR_MODES.includes(mode.id)) row.xfactor = true;
         let { data, error } = await db.from("matches").insert(row).select("id, code").single();
         // Before supabase/modes-and-challenges.sql has run: plain matches still work.
         if (error && /mode|shot_clock|invitee_id/.test(error.message) && mode.id === "standard" && !inviteeId) {

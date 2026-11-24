@@ -211,3 +211,39 @@ test("Nomination: sides alternate, unsold players wait their turn, drafts finish
     });
   }
 });
+
+test("X-Factor: every player gets a trait, series are seeded, and traits only move things a little", async () => {
+  const { createSoloModeDraft, simulateMatchSeries } = await import("../lib/modes");
+  const { TRAITS } = await import("../lib/xfactor");
+  const { resolveRound, settle, cpuActionFor, flipPerspective } = await import("../lib/draft");
+  let decidedByTraits = 0;
+  const n = 60;
+  for (let k = 0; k < n; k++) {
+    const s = seeded(`xf-test-${k}`, () => {
+      let d = createSoloModeDraft("standard", "all-decades", "starter", true);
+      const ids = [...d.queue, ...(d.currentPlayer ? [d.currentPlayer] : [])].map((p) => p.id);
+      assert.ok(ids.every((id) => d.xfactor!.traits[id]), "every pool player has a trait");
+      for (const t of Object.values(d.xfactor!.traits)) {
+        assert.ok(t.chance >= 10 && t.chance <= 50 && t.chance % 5 === 0);
+        assert.ok(TRAITS.some((x) => x.id === t.id));
+      }
+      for (let g = 0; g < 300 && d.phase !== "done"; g++) {
+        d = d.phase === "bidding" ? settle(resolveRound(d, cpuActionFor(flipPerspective(d), "starter"), cpuActionFor(d))) : settle(d);
+      }
+      return d;
+    });
+    const a = seeded(`xf-series-${k}`, () => simulateMatchSeries("standard", s));
+    const b = seeded(`xf-series-${k}`, () => simulateMatchSeries("standard", s));
+    assert.deepEqual(a, b, "same seed, same series");
+    const plain = seeded(`xf-series-${k}`, () => simulateMatchSeries("standard", { ...s, xfactor: { traits: {} } }));
+    if (plain.winner !== a.winner) decidedByTraits++;
+    // A carried Cold Streak never carries again.
+    a.xfactor!.forEach((g, i) => {
+      for (const e of g.filter((x) => x.effect === "−6, still cold")) {
+        const prev = a.xfactor![i - 1] ?? [];
+        assert.ok(prev.some((x) => x.playerId === e.playerId && x.effect === "−6"), "a still-cold game follows a fresh one");
+      }
+    });
+  }
+  assert.ok(decidedByTraits / n < 0.3, `traits decided ${decidedByTraits} of ${n} series`);
+});

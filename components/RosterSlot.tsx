@@ -1,4 +1,5 @@
 import PlayerSilhouette from "@/components/PlayerSilhouette";
+import TraitChip from "@/components/TraitChip";
 import { penaltyForSlot } from "@/lib/positionPenalty";
 import { teamAbbrev, countryCode } from "@/lib/chemistry";
 import { getTier } from "@/lib/tiers";
@@ -80,6 +81,7 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
             )}
           </div>
           <p className="text-xs text-neutral-500">{entry.player.positions.join("/")}</p>
+          <TraitChip playerId={entry.player.id} />
         </div>
         {/* Right side: bid + rating info stacked vertically, right-aligned */}
         <div className="flex shrink-0 items-center gap-2">

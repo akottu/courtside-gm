@@ -1,0 +1,81 @@
+/**
+ * X-Factor series for every 1v1 mode, using each mode's own strength formula
+ * and game sim (lib/xfactor has the traits). Called instead of the mode's
+ * plain series sim whenever a draft has X-Factor on.
+ */
+import { blacktopPenalty, blacktopTeamStrength, simulateBlacktopGame } from "./blacktop";
+import { chemistryBoost } from "./chemistry";
+import { rulesOf, type DraftState } from "./draft";
+import { facilityFor, gmPenalty, gmTeamStrength, simulateGmGame, type GmSeriesResult, designateStars } from "./fullGm";
+import { penaltyForSlot } from "./positionPenalty";
+import { random, restartStreams } from "./rng";
+import { seriesWinProbability, simulateGame, teamStrength, type SeriesResult } from "./simulation";
+import { playXFactorSeries } from "./xfactor";
+
+/** The series for a finished X-Factor draft. Must run inside the draft's seed. */
+export function xfactorSeries(state: DraftState, prefix: string): SeriesResult {
+  const rules = rulesOf(state).id;
+  const budget = state.economyBudget ?? 25;
+  const moneyLeft = { user: state.userBudget, cpu: state.cpuBudget };
+
+  if (rules === "blacktop") {
+    restartStreams(`${prefix}:`);
+    // One game: the winner is drawn with the series odds for that night's strengths.
+    const { games, events } = playXFactorSeries({
+      state,
+      prefix,
+      toWin: 1,
+      budget,
+      moneyLeft,
+      outOfPosition: (e, i) => blacktopPenalty(e.player.positions, i) > 0,
+      strength: (roster) => blacktopTeamStrength(roster, state.category),
+      playGame: (us, cs, game) => {
+        const userWin = random(`${prefix}:winner`) < seriesWinProbability(us, cs);
+        let r = simulateBlacktopGame(us, cs, game, prefix);
+        if (r.userWin !== userWin) r = { ...r, userScore: r.cpuScore, cpuScore: r.userScore, userWin };
+        return { ...r, userHomeCourt: false };
+      },
+    });
+    const won = games[0].userWin;
+    return { games, userWins: won ? 1 : 0, cpuWins: won ? 0 : 1, winner: won ? "user" : "cpu", xfactor: events };
+  }
+
+  if (rules === "full-gm") {
+    restartStreams(`${prefix}:`);
+    const { games, events } = playXFactorSeries({
+      state,
+      prefix,
+      toWin: 4,
+      budget,
+      moneyLeft,
+      outOfPosition: (e, i) => gmPenalty(e.player.positions, i) > 0,
+      strength: (roster, side) => gmTeamStrength(roster, state.category) + facilityFor(moneyLeft[side]).bonus,
+      playGame: (us, cs, game) => simulateGmGame(us, cs, game, prefix),
+    });
+    const userWins = games.filter((g) => g.userWin).length;
+    const result: GmSeriesResult & { xfactor: typeof events } = {
+      games,
+      userWins,
+      cpuWins: games.length - userWins,
+      winner: userWins === 4 ? "user" : "cpu",
+      userStars: designateStars(state.userRoster),
+      cpuStars: designateStars(state.cpuRoster),
+      xfactor: events,
+    };
+    return result;
+  }
+
+  restartStreams(`${prefix}:`);
+  const { games, events } = playXFactorSeries({
+    state,
+    prefix,
+    toWin: 4,
+    budget,
+    moneyLeft,
+    outOfPosition: (e, i) => penaltyForSlot(e.player.positions, i) > 0,
+    strength: (roster) => teamStrength(roster) + chemistryBoost(roster, state.category),
+    playGame: (us, cs, game) => simulateGame(us, cs, game, prefix),
+  });
+  const userWins = games.filter((g) => g.userWin).length;
+  return { games, userWins, cpuWins: games.length - userWins, winner: userWins === 4 ? "user" : "cpu", xfactor: events };
+}

@@ -7,6 +7,7 @@ import BotWait from "@/components/play/BotWait";
 import { FullGmDraftPanel, FullGmFrontOffice } from "@/components/draft/FullGmPanels";
 import NominationPicker, { NominatedBy, NominationWaiting } from "@/components/draft/NominationPicker";
 import { isBot } from "@/lib/bots";
+import { XFactorProvider } from "@/components/TraitChip";
 import { useRouter } from "next/navigation";
 import BidInput from "@/components/BidInput";
 import ChatPanel from "@/components/ChatPanel";
@@ -254,7 +255,29 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   const opp = view.opponentName;
 
   if (match.status === "done" || match.status === "forfeit") {
-    return <FinishedMatch match={match} userId={user.id} onRematch={() => void act({ op: "create", category: match.category, format: match.format, mode: matchMode(match), shotClock: match.shot_clock ?? undefined }, (d) => router.push(`/match/${d.id}`))} busy={busy} errorLine={errorLine} />;
+    return (
+      <XFactorProvider value={match.state?.xfactor}>
+        <FinishedMatch
+          match={match}
+          userId={user.id}
+          onRematch={() =>
+            void act(
+              {
+                op: "create",
+                category: match.category,
+                format: match.format,
+                mode: matchMode(match),
+                shotClock: match.shot_clock ?? undefined,
+                ...(match.xfactor ? { xfactor: true, visibility: "private" } : {}),
+              },
+              (d) => router.push(`/match/${d.id}`)
+            )
+          }
+          busy={busy}
+          errorLine={errorLine}
+        />
+      </XFactorProvider>
+    );
   }
 
   if (match.format === "sealed") {
@@ -357,6 +380,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   const last = lastResolved(s.history);
 
   return (
+    <XFactorProvider value={match.state?.xfactor}>
     <main className="mx-auto flex min-h-screen max-w-4xl flex-col">
       <Header
         userBudget={s.userBudget}
@@ -617,6 +641,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         </Link>
       </div>
     </main>
+    </XFactorProvider>
   );
 }
 
@@ -688,8 +713,10 @@ function FinishedMatch({
           <div className="flex flex-col gap-3">
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-              Head-to-head &middot; {gameMode(mode).name} &middot; {categoryName(match.category)}
+              Head-to-head &middot; {gameMode(mode).name}
+              {match.xfactor ? " · ✨ X-Factor" : ""} &middot; {categoryName(match.category)}
             </p>
+            {match.xfactor && <p className="mt-1 text-[11px] text-neutral-500">X-Factor games aren&rsquo;t rated.</p>}
             {change !== null && (
               <p className={`mt-1 font-mono text-sm font-bold ${change >= 0 ? "text-emerald-400" : "text-red-400"}`}>
                 {gameMode(mode).name} rating {change >= 0 ? "+" : ""}

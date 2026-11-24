@@ -11,7 +11,7 @@ import { CPU_TIER_IDS, type CpuDifficulty } from "@/lib/cpu";
 import { groupAction } from "@/lib/groupClient";
 import { matchAction } from "@/lib/matchClient";
 import { DEFAULT_GAUNTLET_HOURS, GAUNTLET_HOURS_OPTIONS, hoursLabel, isGauntletHours } from "@/lib/groupGauntlet";
-import { gameMode, isGameMode } from "@/lib/modes";
+import { gameMode, isGameMode, XFACTOR_MODES } from "@/lib/modes";
 import { LIVE_BID_SECONDS, SHOT_CLOCK_OPTIONS } from "@/lib/pvp";
 import { pickRandomPool } from "@/lib/randomPool";
 import { supabase } from "@/lib/supabase";
@@ -29,6 +29,7 @@ interface Saved {
   difficulty: CpuDifficulty;
   groupSize: number;
   gauntletHours: number;
+  xfactor: "off" | "on";
   pace: Pace;
   shotClock: number;
   bidding: Bidding;
@@ -87,6 +88,7 @@ export default function CustomGameSetup() {
   const [groupSize, setGroupSize] = useState(saved.groupSize ?? 4);
   const [gauntletHours, setGauntletHours] = useState<number>(isGauntletHours(saved.gauntletHours) ? saved.gauntletHours : DEFAULT_GAUNTLET_HOURS);
   const [pace, setPace] = useState<Pace>(saved.pace ?? "async");
+  const [xfactorPick, setXfactorPick] = useState<"off" | "on">(saved.xfactor === "on" ? "on" : "off");
   const [shotClock, setShotClock] = useState<number>(saved.shotClock ?? LIVE_BID_SECONDS);
   const [bidding, setBidding] = useState<Bidding>(saved.bidding ?? "rounds");
   const [category, setCategory] = useState<string>(saved.category ?? "random");
@@ -130,6 +132,9 @@ export default function CustomGameSetup() {
   const isGauntlet = mode === GAUNTLET_CHOICE;
   const def = isGroup ? null : gameMode(mode);
   const vsCpu = !isGroup && opponent === "cpu";
+  // X-Factor: any 1v1 mode but Mystery, in Custom Games only.
+  const xfactorAllowed = Boolean(def && XFACTOR_MODES.includes(def.id));
+  const xfactor = xfactorAllowed && xfactorPick === "on";
   // A Playoff Run drafts every GM from one pool; Gauntlet rounds are 1v1 drafts.
   const minPlayers = isGroup && !isGauntlet ? groupSize * 5 : (def?.poolSize ?? 10);
   const canSeal = (isGroup && !isGauntlet) || (def?.sealed ?? false);
@@ -140,7 +145,7 @@ export default function CustomGameSetup() {
     try {
       localStorage.setItem(
         CACHE_KEY,
-        JSON.stringify({ mode, opponent, difficulty, groupSize, gauntletHours, pace, shotClock, bidding, category, ...next })
+        JSON.stringify({ mode, opponent, difficulty, groupSize, gauntletHours, xfactor: xfactorPick, pace, shotClock, bidding, category, ...next })
       );
     } catch {
       /* storage unavailable */
@@ -155,6 +160,12 @@ export default function CustomGameSetup() {
     }
     const pool = category === "random" ? null : category;
 
+    // vs CPU with X-Factor: the any-mode X-Factor screen.
+    if (vsCpu && def && xfactor) {
+      const q = new URLSearchParams({ mode: def.id, category: pool ?? pickRandomPool(def.poolSize), diff: difficulty });
+      router.push(`/xfactor?${q.toString()}`);
+      return;
+    }
     // vs CPU: the single-player screen for the mode, with your pool and tier.
     if (vsCpu && def) {
       router.push(cpuRoute(def.id, pool ?? pickRandomPool(def.poolSize), difficulty));
@@ -182,6 +193,7 @@ export default function CustomGameSetup() {
           shotClock: pace === "live" ? shotClock : undefined,
           visibility: "private",
           inviteeId: opponent === "player" ? target?.id : undefined,
+          ...(xfactor ? { xfactor: true } : {}),
         });
     setBusy(false);
     if (!result.ok) {
@@ -194,8 +206,10 @@ export default function CustomGameSetup() {
   const ratedNote = isGroup
     ? `Rated as ${isGauntlet ? "Gauntlet" : "Playoff Run"} by where you finish among the people in it · fill empty seats with CPUs from the lobby`
     : vsCpu
-      ? "Practice against the CPU · not rated"
-      : `Rated as ${def!.name}`;
+      ? `Practice against the CPU · not rated${xfactor ? " · ✨ X-Factor" : ""}`
+      : xfactor
+        ? "✨ X-Factor games are for fun · not rated"
+        : `Rated as ${def!.name}`;
 
   const cta = busy
     ? "Creating…"
@@ -318,6 +332,21 @@ export default function CustomGameSetup() {
             ["rounds", "Round by round", "One player at a time; each is a surprise"],
             ["sealed", "Sealed list", "Bid on the whole pool in one turn"],
           ]}
+        />
+      )}
+
+      {xfactorAllowed && (
+        <Choice
+          label="X-Factor"
+          value={xfactorPick}
+          options={[
+            ["off", "Off", "Players as they are"],
+            ["on", "✨ On", "Every player gets a trait that may fire each game"],
+          ]}
+          onChange={(v) => {
+            setXfactorPick(v);
+            remember({ xfactor: v });
+          }}
         />
       )}
 

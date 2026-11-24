@@ -55,6 +55,8 @@ export interface MatchRow {
   mode?: GameModeId | null;
   /** Live only: seconds per bid (null = the 24s default). */
   shot_clock?: number | null;
+  /** X-Factor (Custom Games only): traits on every player; never rated. */
+  xfactor?: boolean | null;
   /** A direct challenge: only this player may join, and they can decline. */
   invitee_id?: string | null;
   format: MatchFormat;
@@ -212,6 +214,7 @@ export function flipSeries(series: SeriesResult): SeriesResult {
     userWins: series.cpuWins,
     cpuWins: series.userWins,
     winner: series.winner === "user" ? "cpu" : "user",
+    ...(series.xfactor ? { xfactor: series.xfactor.map((g) => g.map((e) => ({ ...e, side: e.side === "user" ? ("cpu" as const) : ("user" as const) }))) } : {}),
   };
 }
 

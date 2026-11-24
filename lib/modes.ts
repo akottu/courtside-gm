@@ -15,7 +15,10 @@ import { createModeDraft, startNomination, type DraftState } from "./draft";
 import type { DraftRulesId } from "./draftRules";
 import { facilityFor, GM_BUDGET, GM_POOL_SIZE, gmTeamStrength, simulateGmSeries } from "./fullGm";
 import { drawPool, getPool } from "./pools";
+import type { CpuDifficulty } from "./cpu";
 import { random } from "./rng";
+import { withXFactor } from "./xfactor";
+import { xfactorSeries } from "./xfactorSeries";
 import { simulateSeries, teamStrength, type SeriesResult } from "./simulation";
 import { STARTING_BUDGET, type Roster, type Side } from "./types";
 
@@ -54,6 +57,9 @@ export const GAME_MODES: GameModeDef[] = [
 
 export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
 
+/** Modes X-Factor works in (Custom Games only). Not Mystery: a hidden player's trait would give him away. */
+export const XFACTOR_MODES: GameModeId[] = ["standard", "blacktop", "full-gm", "deficit", "nomination", "sunk-cost"];
+
 /** The group modes, rated by finishing place among the humans in the group. */
 export const GROUP_RATED_MODES = [
   { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: "#eab308" },
@@ -91,7 +97,7 @@ export const DEFICIT_ELO_PER_DOLLAR = 5;
  * A head-to-head draft for a mode. Must run inside the match seed. In
  * Deficit a coin flip picks the side that starts short.
  */
-export function createMatchDraft(modeId: GameModeId, category: string): DraftState {
+export function createMatchDraft(modeId: GameModeId, category: string, xfactor = false): DraftState {
   const mode = gameMode(modeId);
   const pool =
     mode.id === "blacktop" || mode.id === "full-gm"
@@ -115,7 +121,20 @@ export function createMatchDraft(modeId: GameModeId, category: string): DraftSta
   });
   // Nomination: a coin flip decides who puts the first player up.
   const draft = mode.id === "nomination" ? startNomination(fresh, random("nominate-first") < 0.5 ? "user" : "cpu") : fresh;
-  return { ...draft, humans: ["user", "cpu"], ...(mode.id === "sunk-cost" ? { allPay: true } : {}) };
+  const full: DraftState = { ...draft, humans: ["user", "cpu"], ...(mode.id === "sunk-cost" ? { allPay: true } : {}) };
+  // X-Factor (Custom Games): every pool player gets a trait.
+  return xfactor ? withXFactor(full) : full;
+}
+
+/**
+ * A mode's draft against the CPU, for screens that play any mode (X-Factor
+ * Custom Games). Same setup as head-to-head; in Deficit you're the short side.
+ * Must run inside the game's seed.
+ */
+export function createSoloModeDraft(modeId: GameModeId, category: string, difficulty: CpuDifficulty, xfactor = false): DraftState {
+  let d: DraftState = { ...createMatchDraft(modeId, category, xfactor), difficulty, humans: ["user"] };
+  if (modeId === "deficit" && d.userBudget > d.cpuBudget) d = { ...d, userBudget: d.cpuBudget, cpuBudget: d.userBudget };
+  return d;
 }
 
 /** Each side's starting budget, read back from a draft (for Deficit's handicap). */
@@ -136,6 +155,7 @@ export function modeStrength(modeId: GameModeId, roster: Roster, category: strin
 /** The series for a finished draft, by the mode's own sim. Must run inside the match seed. */
 export function simulateMatchSeries(modeId: GameModeId, state: DraftState): SeriesResult {
   const mode = gameMode(modeId);
+  if (state.xfactor) return xfactorSeries(state, `pvp-${mode.id}`);
   if (mode.id === "blacktop") {
     const bt = simulateBlacktopSeries(state.userRoster, state.cpuRoster, state.category, "pvp-bt");
     // One game on a neutral court, in the shared series shape.

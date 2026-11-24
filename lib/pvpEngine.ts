@@ -76,7 +76,7 @@ export function joinPatch(match: MatchRow, userId: string, displayName: string):
   // The mode's own draft: roster size, budgets (Deficit picks a short side
   // by coin flip), pool size. Players are placed in their best open slot.
   const humans: Side[] = match.format === "sealed" ? [] : ["user", "cpu"];
-  const state = withSeed(seedOf(match), () => ({ ...createMatchDraft(matchMode(match), match.category), humans }));
+  const state = withSeed(seedOf(match), () => ({ ...createMatchDraft(matchMode(match), match.category, Boolean(match.xfactor)), humans }));
   return { status: "active", guest_id: userId, guest_name: displayName, state, turn: 0, host_bid_in: false, guest_bid_in: false };
 }
 
