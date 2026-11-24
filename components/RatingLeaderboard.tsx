@@ -17,8 +17,10 @@ interface RatingRow {
 }
 
 // One tab per rated mode, group modes included: how a game was played (async, live, sealed) doesn't matter.
-// Standard needs 10 rated games to make the board; the newer modes, 3.
-const minGames = (mode: string) => (mode === "standard" ? 10 : 3);
+// Every mode: 5 rated games to make the board, top 5 shown.
+const MIN_GAMES = 5;
+const TOP_N = 5;
+
 const FORMATS = RATING_BOARDS.map((m) => ({ key: m.id, label: m.short }));
 
 /** Top GMs by rating, with a tab for each rated game mode. */
@@ -34,7 +36,7 @@ export default function RatingLeaderboard() {
     setLoading(true);
 
     void (async () => {
-      // Top 10 by rating for this mode, among players with enough games
+      // Top 5 by rating for this mode, among players with enough games
       const { data } = await supabase
         .from("ratings")
         .select("user_id, rating, wins, losses")
@@ -45,8 +47,8 @@ export default function RatingLeaderboard() {
       if (cancelled || !data) return;
 
       const qualified = (data as { user_id: string; rating: number; wins: number; losses: number }[])
-        .filter((r) => r.wins + r.losses >= minGames(tab))
-        .slice(0, 10);
+        .filter((r) => r.wins + r.losses >= MIN_GAMES)
+        .slice(0, TOP_N);
 
       if (qualified.length === 0) {
         setRows([]);
@@ -113,7 +115,7 @@ export default function RatingLeaderboard() {
           <div className="h-20 animate-pulse rounded-lg bg-neutral-900/70" />
         ) : rows.length === 0 ? (
           <p className="py-3 text-center text-[10px] text-neutral-600">
-            No rated players yet (min {minGames(tab)} games)
+            No rated players yet (min {MIN_GAMES} games)
           </p>
         ) : (
           rows.map((r, i) => {
