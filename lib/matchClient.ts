@@ -30,7 +30,8 @@ export type MatchActionBody =
   | { op: "recap"; id: string }
   | { op: "calloff"; id: string }
   | { op: "resign"; id: string }
-  | { op: "leave"; id: string };
+  | { op: "leave"; id: string }
+  | { op: "bot_check"; id: string };
 
 /** Sends a move to the server route, signed with the current session. */
 export async function matchAction(

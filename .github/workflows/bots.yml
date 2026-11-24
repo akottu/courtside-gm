@@ -1,0 +1,13 @@
+# Keeps the bots (lib/bots) going when nobody has the site open: a pass every
+# half hour. Visitors' browsers also ping it, so this is only the backstop.
+name: Bots
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch: {}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: curl -fsS --max-time 90 https://www.courtsidegm.com/api/bots/tick || true

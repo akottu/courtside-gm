@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
+import BotWait from "@/components/play/BotWait";
+import { isBot } from "@/lib/bots";
 import { useRouter } from "next/navigation";
 import BidInput from "@/components/BidInput";
 import ChatPanel from "@/components/ChatPanel";
@@ -157,6 +159,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <Shell>
           <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Head-to-head &middot; {cat}</p>
           <h1 className="text-2xl font-extrabold text-white">Waiting for an opponent</h1>
+          <BotWait match={match} />
           <p className="text-sm text-neutral-400">
             {match.format === "live"
               ? `Live match: stay on this page. The draft starts the moment they join, with a ${shotClockOf(match)}-second clock on every player.`
@@ -673,7 +676,8 @@ function SeatNotice({ match, userId, opp }: { match: MatchRow; userId: string; o
   if (!side) return null;
   const host = side === "user";
   const meCpu = host ? match.host_cpu : match.guest_cpu;
-  const oppCpu = host ? match.guest_cpu : match.host_cpu;
+  // Bots always play their own seat; that's not a CPU covering for someone.
+  const oppCpu = (host ? match.guest_cpu : match.host_cpu) && !isBot(host ? match.guest_id : match.host_id);
   const myMisses = (host ? match.host_misses : match.guest_misses) ?? 0;
   const limit = missesToTakeover(match.format);
   const box = "w-full rounded-xl border px-4 py-2.5 text-center text-xs";

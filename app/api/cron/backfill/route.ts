@@ -5,22 +5,17 @@ import { currentChallenge } from "@/lib/challenge";
 import { getPool } from "@/lib/pools";
 import { setSeed, random } from "@/lib/rng";
 import { BOT_MODES, playBotGame } from "@/lib/botGames";
+import { BOTS } from "@/lib/bots";
+import { runBotTick } from "@/lib/botTick";
 import { closeExpiredGroups } from "@/lib/groupCron";
 import type { CpuDifficulty } from "@/lib/cpu";
 
 export const runtime = "nodejs";
 
 // Bot account IDs — must match supabase/bot-profiles.sql
-const BOT_IDS = [
-  "b0100000-0000-0000-0000-000000000001", // marcusr
-  "b0100000-0000-0000-0000-000000000002", // jalenw
-  "b0100000-0000-0000-0000-000000000003", // tylerb
-  "b0100000-0000-0000-0000-000000000004", // noahk
-  "b0100000-0000-0000-0000-000000000005", // devonj
-];
-
+const BOT_IDS = BOTS.map((b) => b.id);
 /** How well each bot drafts in the alternative modes (same order as BOT_IDS). */
-const BOT_SKILL: CpuDifficulty[] = ["superstar", "all-star", "starter", "all-star", "pro"];
+const BOT_SKILL: CpuDifficulty[] = BOTS.map((b) => b.skill);
 
 /**
  * Backfill leaderboards with bot entries if not enough humans played.
@@ -164,6 +159,13 @@ export async function GET(request: Request) {
     }
   } catch (e) {
     results.push(`alt modes error: ${(e as Error).message}`);
+  }
+
+  // ── The bots' activity (also run all day by /api/bots/tick) ──────
+  try {
+    results.push(...(await runBotTick(sb)));
+  } catch (e) {
+    results.push(`bot tick error: ${(e as Error).message}`);
   }
 
   // ── Group games whose clock ran out ──────────────────────────────

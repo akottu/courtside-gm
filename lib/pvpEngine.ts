@@ -1,3 +1,4 @@
+import type { CpuDifficulty } from "./cpu";
 import { cpuActionFor as engineCpuAction, pickSlotFromOptions, placeUserPick, resolveRound, rulesOf, settle, type BidAction, type DraftState } from "./draft";
 import { buildGameRecord, type NewGameRecord } from "./gameRecords";
 import { generateSeriesNarrative } from "./narrative";
@@ -124,22 +125,22 @@ export function placePatch(match: MatchRow, userId: string, slot: number): Match
  * What the CPU bids for a seat it's playing: the vs CPU logic for the
  * match's mode (roster size, budgets, Full GM pricing), from that seat.
  */
-export function cpuActionFor(match: MatchRow, side: Side): BidAction {
+export function cpuActionFor(match: MatchRow, side: Side, skill: CpuDifficulty = "all-star"): BidAction {
   const s = match.state;
   if (!s?.currentPlayer) return { passed: true };
   // The engine's CPU bids from the "cpu" side; flip to bid for the host.
   const view = side === "cpu" ? s : flipPerspective(s);
-  return engineCpuAction({ ...view, difficulty: "all-star" });
+  return engineCpuAction({ ...view, difficulty: skill });
 }
 
 /** A sealed list for a seat the CPU is playing: its bid on every player, as if each came up first. */
-export function cpuListFor(match: MatchRow, side: Side): SealedBid[] {
+export function cpuListFor(match: MatchRow, side: Side, skill: CpuDifficulty = "all-star"): SealedBid[] {
   const s = match.state;
   if (!s) return [];
   const view = side === "cpu" ? s : flipPerspective(s);
   const pool = sealedPoolOf(view);
   return pool.map((player) => {
-    const a = engineCpuAction({ ...view, currentPlayer: player, queue: pool.filter((p) => p !== player), difficulty: "all-star" });
+    const a = engineCpuAction({ ...view, currentPlayer: player, queue: pool.filter((p) => p !== player), difficulty: skill });
     return { player_id: player.id, passed: a.passed, amount: a.passed ? 0 : a.amount };
   });
 }

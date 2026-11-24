@@ -1,3 +1,4 @@
+import { isBot } from "./bots";
 import type { DraftState } from "./draft";
 import { flipPerspective } from "./draft";
 import type { SeriesResult } from "./simulation";
@@ -178,7 +179,7 @@ export function canCallOff(match: MatchRow, userId: string, now = Date.now()): b
   const opp: Side = side === "user" ? "cpu" : "user";
   if (owing.includes(side) || !owing.includes(opp)) return false;
   const oppMisses = opp === "user" ? match.host_misses : match.guest_misses;
-  const oppCpu = opp === "user" ? match.host_cpu : match.guest_cpu;
+  const oppCpu = (opp === "user" ? match.host_cpu : match.guest_cpu) && !isBot(opp === "user" ? match.host_id : match.guest_id);
   if ((oppMisses ?? 0) > 0 || oppCpu) return true;
   const idleSince = new Date(match.last_move_at).getTime();
   if (!match.round_deadline) return now - idleSince >= ASYNC_MOVE_MS;

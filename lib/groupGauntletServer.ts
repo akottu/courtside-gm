@@ -11,7 +11,7 @@
 import { createHash } from "crypto";
 import { HttpError } from "./apiServer";
 import { playBotDraft } from "./botGames";
-import { normalizeDifficulty } from "./cpu";
+import { normalizeDifficulty, type CpuDifficulty } from "./cpu";
 import type { DraftState } from "./draft";
 import {
   applyGauntletMove,
@@ -270,4 +270,31 @@ export async function gauntletRound(db: SupabaseClient, viewerId: string, body: 
     .maybeSingle();
   if (!data) throw new HttpError(404, "No round there.");
   return { draft: data.draft as DraftState, series: data.series as SeriesResult };
+}
+
+
+/**
+ * A bot plays its whole run in one go (lib/botTick calls this while it's
+ * online), at its own skill, through the same rounds as everyone else.
+ */
+export async function playBotRun(db: SupabaseClient, matchId: string, bot: { id: string; skill: CpuDifficulty }): Promise<boolean> {
+  const { match } = await loadGroup(db, matchId);
+  if (match.status !== "active" || match.mode !== "gauntlet" || !match.gauntlet) return false;
+  const entry = match.gauntlet.players.find((p) => p.userId === bot.id);
+  if (!entry || entry.status !== "playing") return false;
+  const seed = await groupSeedOf(db, match.id);
+  const logs: GauntletRoundLog[] = [];
+  let e = entry;
+  for (let round = roundsCleared(entry) + 1; round <= GAUNTLET_ROUNDS && e.status === "playing"; round++) {
+    const spec = match.gauntlet.rounds[round - 1];
+    const { draft, series, log } = withSeed(roundSeed(seed, round), () => {
+      const draft = playBotDraft(gauntletRoundDraft(spec), bot.skill);
+      return { draft, ...scoreGauntletRound(draft, round) };
+    });
+    await saveRound(db, match.id, bot.id, round, draft, series);
+    logs.push(log);
+    e = withRound(e, log);
+  }
+  await updateEntry(db, matchId, bot.id, (cur) => (cur.status === "playing" ? logs.reduce(withRound, cur) : cur));
+  return true;
 }
