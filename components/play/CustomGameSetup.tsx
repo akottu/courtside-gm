@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Avatar from "@/components/Avatar";
-import ModePicker, { PLAYOFF_CHOICE, type ModeChoice } from "@/components/play/ModePicker";
+import ModePicker, { GAUNTLET_CHOICE, isGroupChoice, type ModeChoice } from "@/components/play/ModePicker";
 import PoolPicker from "@/components/play/PoolPicker";
 import { Chips, Choice, Label, ShotClockPicker } from "@/components/play/SetupControls";
 import { useAuth } from "@/lib/AuthContext";
@@ -77,7 +77,8 @@ export default function CustomGameSetup() {
   const params = useSearchParams();
   const { loading, user, signInWithGoogle } = useAuth();
   const [saved] = useState(load);
-  const savedMode = saved.mode === PLAYOFF_CHOICE || (isGameMode(saved.mode) && gameMode(saved.mode).available) ? saved.mode : "standard";
+  const savedMode =
+    (saved.mode && isGroupChoice(saved.mode)) || (isGameMode(saved.mode) && gameMode(saved.mode).available) ? saved.mode : "standard";
   const [mode, setMode] = useState<ModeChoice>(savedMode ?? "standard");
   const [opponent, setOpponent] = useState<Opponent>(saved.opponent ?? "link");
   const [difficulty, setDifficulty] = useState<CpuDifficulty>(saved.difficulty ?? "starter");
@@ -103,7 +104,7 @@ export default function CustomGameSetup() {
         if (!data) return;
         setTarget(data as Target);
         setOpponent("player");
-        setMode((m) => (m === PLAYOFF_CHOICE ? "standard" : m));
+        setMode((m) => (isGroupChoice(m) ? "standard" : m));
       });
   }, [challengeId]);
 
@@ -122,12 +123,15 @@ export default function CustomGameSetup() {
     );
   }
 
-  const isGroup = mode === PLAYOFF_CHOICE;
+  const isGroup = isGroupChoice(mode);
+  const isGauntlet = mode === GAUNTLET_CHOICE;
   const def = isGroup ? null : gameMode(mode);
   const vsCpu = !isGroup && opponent === "cpu";
-  const minPlayers = isGroup ? groupSize * 5 : (def?.poolSize ?? 10);
-  const canSeal = isGroup || (def?.sealed ?? false);
-  const format = pace === "live" ? "live" : canSeal ? bidding : "rounds";
+  // A Playoff Run drafts every GM from one pool; Gauntlet rounds are 1v1 drafts.
+  const minPlayers = isGroup && !isGauntlet ? groupSize * 5 : (def?.poolSize ?? 10);
+  const canSeal = (isGroup && !isGauntlet) || (def?.sealed ?? false);
+  // Gauntlet runs are played on your own time, so there's no pace to pick.
+  const format = isGauntlet ? "rounds" : pace === "live" ? "live" : canSeal ? bidding : "rounds";
 
   function remember(next: Partial<Saved>) {
     try {
@@ -158,7 +162,9 @@ export default function CustomGameSetup() {
     const result = isGroup
       ? await groupAction({
           op: "create",
-          category: pool ?? pickRandomPool(groupSize * 5),
+          mode: isGauntlet ? "gauntlet" : "playoff-run",
+          // Gauntlet with no pool picked: a random pool each round.
+          category: isGauntlet ? pool : (pool ?? pickRandomPool(groupSize * 5)),
           size: groupSize,
           visibility: "private",
           format,
@@ -182,7 +188,7 @@ export default function CustomGameSetup() {
   }
 
   const ratedNote = isGroup
-    ? "Group games aren't rated yet · add CPUs to empty seats from the lobby"
+    ? `Rated as ${isGauntlet ? "Gauntlet" : "Playoff Run"} by where you finish among the people in it · fill empty seats with CPUs from the lobby`
     : vsCpu
       ? "Practice against the CPU · not rated"
       : `Rated as ${def!.name}`;
@@ -190,7 +196,7 @@ export default function CustomGameSetup() {
   const cta = busy
     ? "Creating…"
     : isGroup
-      ? "Create group & get invite link"
+      ? `Create ${isGauntlet ? "Gauntlet" : "Playoff Run"} & get invite link`
       : vsCpu
         ? `Play vs ${TIER_NAMES[difficulty]} CPU`
         : opponent === "player"
@@ -203,7 +209,7 @@ export default function CustomGameSetup() {
     <div className="flex w-full flex-col gap-4 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 text-left">
       <ModePicker
         value={mode}
-        includePlayoff
+        includeGroups
         onChange={(m) => {
           setMode(m);
           remember({ mode: m });
@@ -212,9 +218,9 @@ export default function CustomGameSetup() {
 
       {isGroup ? (
         <Chips
-          label={`How many GMs · pool of ${groupSize * 5}`}
+          label={isGauntlet ? "How many GMs" : `How many GMs · pool of ${groupSize * 5}`}
           value={groupSize}
-          options={[3, 4, 5, 6, 7, 8]}
+          options={[2, 3, 4, 5, 6, 7, 8]}
           onChange={(n) => {
             setGroupSize(n);
             remember({ groupSize: n });
@@ -251,7 +257,14 @@ export default function CustomGameSetup() {
         </>
       )}
 
-      {!vsCpu && (
+      {isGauntlet && (
+        <p className="-mt-1 rounded-xl border border-red-500/20 bg-red-500/5 px-3 py-2 text-[11px] leading-relaxed text-neutral-400">
+          Seven rounds, Rookie to Legend CPU, out at your first series lost. Everyone gets the same pool and the same CPU
+          each round, and plays on their own time within 48 hours.
+        </p>
+      )}
+
+      {!vsCpu && !isGauntlet && (
         <Choice
           label="Pace"
           value={pace}
@@ -277,7 +290,7 @@ export default function CustomGameSetup() {
         />
       )}
 
-      {!vsCpu && pace === "async" && canSeal && (
+      {!vsCpu && !isGauntlet && pace === "async" && canSeal && (
         <Choice
           label="Bidding"
           value={bidding}
@@ -299,6 +312,7 @@ export default function CustomGameSetup() {
           remember({ category: c });
         }}
         minPlayers={minPlayers}
+        randomNote={isGauntlet ? "A different random pool every round, the same for everyone" : undefined}
       />
 
       <p className="-mt-1 text-center text-[11px] text-neutral-500">{ratedNote}</p>

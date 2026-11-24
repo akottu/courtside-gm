@@ -2,52 +2,65 @@
 
 import { GAME_MODES, type GameModeId } from "@/lib/modes";
 
-/** Custom Game's group option: a Playoff Run with 3-8 human GMs. */
+/** Custom Game's group modes: a bracket of GMs, or everyone climbing the same CPU ladder. */
 export const PLAYOFF_CHOICE = "playoff-run" as const;
-export type ModeChoice = GameModeId | typeof PLAYOFF_CHOICE;
+export const GAUNTLET_CHOICE = "gauntlet" as const;
+export type GroupModeId = typeof PLAYOFF_CHOICE | typeof GAUNTLET_CHOICE;
+export type ModeChoice = GameModeId | GroupModeId;
 
-const PLAYOFF = { id: PLAYOFF_CHOICE, name: "Playoff Run", emoji: "🏆", color: "#eab308", tagline: "3–8 GMs · bracket", available: true };
+export const isGroupChoice = (m: ModeChoice): m is GroupModeId => m === PLAYOFF_CHOICE || m === GAUNTLET_CHOICE;
+
+const GROUP_MODES = [
+  { id: PLAYOFF_CHOICE, name: "Playoff Run", emoji: "🏆", color: "#eab308", tagline: "2–8 GMs · bracket · rated by how far you go", available: true },
+  { id: GAUNTLET_CHOICE, name: "Gauntlet", emoji: "🔥", color: "#ef4444", tagline: "2–8 GMs · same 7 CPU rounds · last one standing", available: true },
+];
+
+type Tile = { id: ModeChoice; name: string; emoji: string; color: string; tagline: string; available: boolean };
 
 /**
- * The game mode, first thing on Online and Custom Game. Ratings are kept per
- * mode, so this is what a game is rated as. Modes not playable head-to-head
- * yet show as "soon".
+ * The game mode, first thing on Online and Custom Game: Standard across the
+ * top, the alternative modes underneath. Ratings are kept per mode, so this
+ * is what a game is rated as.
  */
 export default function ModePicker({
   value,
   onChange,
-  includePlayoff = false,
+  includeGroups = false,
 }: {
   value: ModeChoice;
   onChange: (mode: ModeChoice) => void;
-  /** Custom Game only: Playoff Run, the group game. */
-  includePlayoff?: boolean;
+  /** Custom Game only: Playoff Run and Gauntlet, the group games. */
+  includeGroups?: boolean;
 }) {
-  const modes = [...GAME_MODES, ...(includePlayoff ? [PLAYOFF] : [])];
-  const selected = modes.find((m) => m.id === value);
+  const [standard, ...alternatives] = [...GAME_MODES, ...(includeGroups ? GROUP_MODES : [])] as Tile[];
+  const selected = [standard, ...alternatives].find((m) => m.id === value);
+
+  const tile = (m: Tile, wide = false) => {
+    const on = m.id === value;
+    return (
+      <button
+        key={m.id}
+        onClick={() => m.available && onChange(m.id)}
+        disabled={!m.available}
+        aria-pressed={on}
+        className={`flex items-center justify-center rounded-xl border text-center transition ${
+          wide ? "w-full gap-2 px-3 py-2.5" : "flex-col px-1 py-2"
+        } ${!m.available ? "cursor-not-allowed border-neutral-900 opacity-40" : on ? "" : "border-neutral-800 hover:border-neutral-700"}`}
+        style={on ? { borderColor: m.color, background: `${m.color}1f` } : undefined}
+      >
+        <span className={wide ? "text-base" : "text-sm"}>{m.emoji}</span>
+        <span className={`font-bold leading-tight ${wide ? "text-sm" : "mt-0.5 text-[11px]"} ${on ? "text-white" : "text-neutral-300"}`}>{m.name}</span>
+        {!m.available && <span className="text-[9px] font-semibold uppercase tracking-wider text-neutral-500">soon</span>}
+      </button>
+    );
+  };
+
   return (
     <div>
       <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Game mode</p>
-      <div className="grid grid-cols-3 gap-1.5">
-        {modes.map((m) => {
-          const on = m.id === value;
-          return (
-            <button
-              key={m.id}
-              onClick={() => m.available && onChange(m.id)}
-              disabled={!m.available}
-              aria-pressed={on}
-              className={`flex flex-col items-center rounded-xl border px-1 py-2 text-center transition ${
-                !m.available ? "cursor-not-allowed border-neutral-900 opacity-40" : on ? "" : "border-neutral-800 hover:border-neutral-700"
-              }`}
-              style={on ? { borderColor: m.color, background: `${m.color}1f` } : undefined}
-            >
-              <span className="text-sm">{m.emoji}</span>
-              <span className={`mt-0.5 text-[11px] font-bold leading-tight ${on ? "text-white" : "text-neutral-300"}`}>{m.name}</span>
-              {!m.available && <span className="text-[9px] font-semibold uppercase tracking-wider text-neutral-500">soon</span>}
-            </button>
-          );
-        })}
+      {tile(standard, true)}
+      <div className={`mt-1.5 grid gap-1.5 ${alternatives.length === 4 ? "grid-cols-4" : "grid-cols-3"}`}>
+        {alternatives.map((m) => tile(m))}
       </div>
       {selected && <p className="mt-1.5 text-center text-[11px] font-medium" style={{ color: selected.color }}>{selected.tagline}</p>}
     </div>

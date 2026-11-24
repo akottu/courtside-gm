@@ -5,6 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 import { useMyGroups, type GroupMatchRow } from "@/lib/groupClient";
+import { gauntletStandings, roundsCleared } from "@/lib/groupGauntlet";
 import { useMyMatches } from "@/lib/matchClient";
 import { isMyMove, viewFor, type MatchRow } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
@@ -32,11 +33,32 @@ function duelItem(m: MatchRow, userId: string): Item {
     : { ...base, text: `Waiting on ${opp}`, urgent: false, active: true };
 }
 
+function gauntletItem(g: GroupMatchRow & { myMove: boolean }, userId: string): Item {
+  const players = g.gauntlet?.players ?? [];
+  const n = players.length || g.size;
+  const base = { key: g.id, href: `/group/${g.id}`, sub: `Gauntlet · group of ${n}`, live: false, at: g.last_move_at };
+  if (g.status === "waiting") return { ...base, text: "Lobby filling up", urgent: false, active: true };
+  const me = players.find((p) => p.userId === userId);
+  if (g.status === "active") {
+    if (g.myMove && me) return { ...base, text: `Your round ${roundsCleared(me) + 1} is up`, urgent: true, active: true };
+    return { ...base, text: "Waiting on the others' runs", urgent: false, active: true };
+  }
+  const standings = gauntletStandings(players);
+  const mine = standings.find((p) => p.userId === userId);
+  return {
+    ...base,
+    text: mine?.place === 1 ? "You won the Gauntlet" : `${standings[0]?.name ?? "Someone"} won${mine ? ` · you were ${ordinal(mine.place)}` : ""}`,
+    urgent: false,
+    active: false,
+  };
+}
+
 function groupItem(g: GroupMatchRow & { myMove: boolean }, userId: string): Item {
+  if (g.mode === "gauntlet") return gauntletItem(g, userId);
   const n = g.state?.seats.length ?? g.size;
   const live = g.pace === "live";
   const style = g.format === "sealed" ? (live ? "Live sealed" : "Sealed list") : live ? "Live" : "Round by round";
-  const sub = `${categoryName(g.category)} · ${style} · group of ${n}`;
+  const sub = `Playoff Run · ${categoryName(g.category)} · ${style} · group of ${n}`;
   const base = { key: g.id, href: `/group/${g.id}`, sub, live, at: g.last_move_at };
   if (g.status === "waiting") return { ...base, text: "Lobby filling up", urgent: false, active: true };
   if (g.status === "active") {

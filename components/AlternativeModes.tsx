@@ -30,24 +30,15 @@ interface ModeInfo {
   tagline: string;
 }
 
-const MODES_SRC: ModeInfo[] = [
+// Same order as the rating tabs (lib/modes RATING_BOARDS).
+const MODES: ModeInfo[] = [
   { id: "blacktop",    name: "Blacktop",    emoji: "🏀", color: "#06b6d4", href: "/blacktop",    tagline: "3v3 · $15 budget · first to 21" },
   { id: "full-gm",     name: "Full GM",     emoji: "📋", color: "#3b82f6", href: "/full-gm",     tagline: "13-man roster · $100 budget" },
-  { id: "gauntlet",    name: "Gauntlet",    emoji: "🔥", color: "#ef4444", href: "/gauntlet",    tagline: "Climb 7 tiers of tougher CPUs" },
-  { id: "playoff-run", name: "Playoff",     emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "8 GMs · 3 rounds to a title" },
   { id: "deficit",     name: "Deficit",     emoji: "📉", color: "#22c55e", href: "/deficit",     tagline: "Win on a smaller budget" },
   { id: "mystery",     name: "Mystery",     emoji: "❓", color: "#a855f7", href: "/mystery",     tagline: "Players hidden · buy hints" },
+  { id: "playoff-run", name: "Playoff",     emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "8 GMs · 3 rounds to a title" },
+  { id: "gauntlet",    name: "Gauntlet",    emoji: "🔥", color: "#ef4444", href: "/gauntlet",    tagline: "Climb 7 tiers of tougher CPUs" },
 ];
-
-/** Shuffle on first load so the order is different each visit. */
-function shuffleModes(): ModeInfo[] {
-  const arr = [...MODES_SRC];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
 
 const TOP_N = 5;
 
@@ -103,21 +94,13 @@ const STANDINGS_LABEL: Record<string, string> = {
 
 export default function AlternativeModes() {
   const { user } = useAuth();
-  // Shuffled after mount: shuffling during render gives the server and the
-  // browser different orders (a hydration error). Tiles stay hidden until then.
-  const [modes, setModes] = useState(MODES_SRC);
-  const [shuffled, setShuffled] = useState(false);
+  const modes = MODES;
   // Nothing open until the player taps a mode; tapping it again closes it.
   const [modeId, setModeId] = useState<string | null>(null);
   const [rows, setRows] = useState<ModeLeaderRow[] | null>(null);
   const [loading, setLoading] = useState(true);
 
   const mode = modes.find((m) => m.id === modeId) ?? null;
-
-  useEffect(() => {
-    setModes(shuffleModes());
-    setShuffled(true);
-  }, []);
 
   function select(id: string) {
     setModeId((current) => (current === id ? null : id));
@@ -142,7 +125,7 @@ export default function AlternativeModes() {
       <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">Alternative Modes</p>
 
       {/* Mode tabs */}
-      <div className={`grid grid-cols-6 gap-1 transition-opacity ${shuffled ? "opacity-100" : "opacity-0"}`} role="tablist">
+      <div className="grid grid-cols-6 gap-1" role="tablist">
         {modes.map((m) => {
           const selected = m.id === mode?.id;
           return (

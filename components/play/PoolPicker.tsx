@@ -12,11 +12,18 @@ import { poolSize } from "@/lib/pools";
  * unlocked and bought, grouped like the pool browser and searchable. Pools
  * too small for the chosen mode (or group size) are left out.
  */
-export default function PoolPicker({ category, setCategory, minPlayers = 0 }: {
+export default function PoolPicker({
+  category,
+  setCategory,
+  minPlayers = 0,
+  randomNote = "Random pool from your unlocked collection, big enough for this mode",
+}: {
   category: string;
   setCategory: (c: string) => void;
   /** Hide pools with fewer players than this (the mode's pool size, or a group's). */
   minPlayers?: number;
+  /** What Random means here (Gauntlet: a different pool every round). */
+  randomNote?: string;
 }) {
   const { wins } = useWins();
   const { purchasedPools, unlockedPools } = useCoins();
@@ -65,7 +72,7 @@ export default function PoolPicker({ category, setCategory, minPlayers = 0 }: {
               }`}
             >
               <span className="text-sm font-bold text-amber-400">🎲 Random Pool</span>
-              <span className="text-[10px] text-neutral-500">Random pool from your unlocked collection, big enough for this mode</span>
+              <span className="text-[10px] text-neutral-500">{randomNote}</span>
             </button>
           )}
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import BackButton, { backTargetOf } from "@/components/play/BackButton";
 import ChatPanel from "@/components/ChatPanel";
 import InviteByName from "@/components/InviteByName";
 import LiveClock from "@/components/play/LiveClock";
@@ -16,6 +17,7 @@ import { FORFEIT_AFTER_MS, LIVE_BID_SECONDS, LIVE_LIST_MINUTES } from "@/lib/pvp
 import { categoryName } from "@/lib/stats";
 import { supabase } from "@/lib/supabase";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
+import GroupGauntlet from "@/components/group/GroupGauntlet";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
 import { chemistryBonuses, chemistryBoost } from "@/lib/chemistry";
@@ -152,6 +154,9 @@ function GroupPageInner({
   // --- Render logic ---
 
   // Spectators can view finished matches without signing in
+  if (!user && !guestSession && spectatorMatch?.status === "done" && spectatorMatch.mode === "gauntlet" && spectatorMatch.gauntlet) {
+    return <GroupGauntlet match={spectatorMatch} members={[]} userId="spectator" refresh={() => {}} />;
+  }
   if (!user && !guestSession && spectatorMatch?.status === "done" && spectatorMatch.results && spectatorMatch.state) {
     return <GroupResultsView match={spectatorMatch} state={spectatorMatch.state} results={spectatorMatch.results} userId="spectator" />;
   }
@@ -166,7 +171,9 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="flex flex-col items-center gap-5 py-12 text-center">
-          <h1 className="text-2xl font-extrabold text-white">You&rsquo;re invited to a group draft</h1>
+          <h1 className="text-2xl font-extrabold text-white">
+            You&rsquo;re invited to {spectatorMatch?.mode === "gauntlet" ? "a Gauntlet" : spectatorMatch ? "a Playoff Run" : "a group game"}
+          </h1>
           <p className="text-sm text-neutral-400">Jump in with a name, or sign in to save your stats.</p>
 
           {/* Guest join */}
@@ -213,7 +220,7 @@ function GroupPageInner({
         <div className="flex flex-col items-center gap-3 py-16 text-center">
           <h1 className="text-2xl font-extrabold text-white">{match ? "Match cancelled" : "Match not found"}</h1>
           {!match && error && error !== "not_found" && <p className="text-sm text-neutral-400">{error}</p>}
-          <Link href="/" className="font-semibold text-amber-400">Back home</Link>
+          <BackButton to={match ? backTargetOf(match) : "home"} />
         </div>
       </Shell>
     );
@@ -224,15 +231,28 @@ function GroupPageInner({
   const isHost = user ? match.host_id === user.id : false;
   const errorLine = actionError && <p className="text-center text-sm text-red-400">{actionError}</p>;
 
+  const gauntlet = match.mode === "gauntlet";
+
   if (match.status === "waiting") {
     const link = typeof window !== "undefined" ? window.location.href : "";
     return (
       <Shell>
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Group draft &middot; {cat}</p>
+          <p className={`text-xs font-bold uppercase tracking-widest ${gauntlet ? "text-red-400" : "text-amber-400"}`}>
+            {gauntlet
+              ? `🔥 Gauntlet · ${new Set(match.gauntlet?.rounds.map((r) => r.category)).size > 1 ? "a new pool each round" : cat}`
+              : `🏆 Playoff Run · ${cat}`}
+          </p>
           <h1 className="mt-1 text-2xl font-extrabold text-white">
             {members.length} of {match.size} GMs in
           </h1>
+          {gauntlet ? (
+            <p className="mt-1 text-sm text-neutral-400">
+              Seven rounds against the CPU, Rookie up to Legend, out at your first series lost. Everyone gets the same
+              pool and the same CPU each round and plays on their own time, with 48 hours from the start. Furthest run wins;
+              ratings move only between the people here.
+            </p>
+          ) : (
           <p className="mt-1 text-sm text-neutral-400">
             One shared pool of {match.size * 5}.{" "}
             {match.format === "sealed"
@@ -242,9 +262,10 @@ function GroupPageInner({
               : match.format === "live"
                 ? `Players come up one at a time, with a ${LIVE_BID_SECONDS}-second clock on each, so stay on this page.`
                 : `Players come up one at a time, with a day for everyone to bid on each. Come back whenever.`}{" "}
-            Then the teams play a seeded playoff bracket.
+            Then the teams play a seeded playoff bracket, and ratings move between the people here by how far they get.
             {match.visibility === "public" && " This lobby is listed in Online."}
           </p>
+          )}
         </div>
 
         <ul className="flex flex-col gap-1.5">
@@ -341,7 +362,7 @@ function GroupPageInner({
             {copied ? "Copied!" : "Copy invite link"}
           </button>
           {/* CPU adding is now done by clicking empty seats */}
-          {isHost && members.length >= 3 && (
+          {isHost && members.length >= 2 && (
             <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "start", id: match.id })}>
               Start{members.length < match.size ? ` with ${members.length}` : ""}
             </button>
@@ -358,11 +379,15 @@ function GroupPageInner({
           )}
         </div>
         <p className="text-center text-xs text-neutral-600">
-          The host starts the draft manually, or it auto-starts when every seat fills.
+          The host starts {gauntlet ? "the Gauntlet" : "the draft"} manually, or it auto-starts when every seat fills.
         </p>
         {errorLine}
       </Shell>
     );
+  }
+
+  if (gauntlet && match.gauntlet) {
+    return <GroupGauntlet match={match} members={members} userId={effectiveUserId ?? "spectator"} refresh={() => void refresh()} />;
   }
 
   // Finished games: show results to anyone with the link, even non-members
@@ -426,7 +451,7 @@ function GroupPageInner({
         {/* Host commissioner view: pool + bids */}
         {sealed && <HostBidView matchId={match.id} />}
 
-        <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
+        <BackButton to={backTargetOf(match)} className="mx-auto" />
       </Shell>
     );
   }
@@ -436,7 +461,7 @@ function GroupPageInner({
       <Shell>
         <div className="flex flex-col items-center gap-3 py-16 text-center">
           <h1 className="text-2xl font-extrabold text-white">This draft is already underway</h1>
-          <Link href="/" className="font-semibold text-amber-400">Back home</Link>
+          <BackButton to={backTargetOf(match)} />
         </div>
       </Shell>
     );
@@ -563,7 +588,7 @@ function GroupPageInner({
           {waitingOn.map((m) => m.name).join(", ")} (they pass on everyone)
         </button>
       )}
-      <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
+      <BackButton to={backTargetOf(match)} className="mx-auto" />
     </Shell>
   );
 }
@@ -802,7 +827,7 @@ function GroupResultsView({
 
       <DraftHistorySection state={state} me={me} />
 
-      <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
+      <BackButton to={backTargetOf(match)} className="mx-auto" />
     </Shell>
   );
 }

@@ -5,8 +5,9 @@
  * always agree.
  *
  * Ratings are per mode, however the game was played (async, live, sealed
- * lists, round by round). Gauntlet and Playoff Run are built around CPUs and
- * keep their own standings instead of a rating.
+ * lists, round by round). The two group modes, Playoff Run and Gauntlet, are
+ * rated too, by where each person finishes among the people in the group
+ * (lib/groupRatings); RATING_BOARDS lists all seven.
  */
 import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
 import { chemistryBoost } from "./chemistry";
@@ -47,6 +48,18 @@ export const GAME_MODES: GameModeDef[] = [
 ];
 
 export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
+
+/** The group modes, rated by finishing place among the humans in the group. */
+export const GROUP_RATED_MODES = [
+  { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: "#eab308" },
+  { id: "gauntlet", name: "Gauntlet", short: "Gauntlet", emoji: "🔥", color: "#ef4444" },
+] as const;
+
+/** Every rating a player has: the five 1v1 modes, then the two group modes. Keys match ratings.format. */
+export const RATING_BOARDS: { id: string; name: string; short: string; emoji: string; color: string }[] = [
+  ...GAME_MODES.filter((m) => m.available).map((m) => ({ id: m.id, name: m.name, short: m.name, emoji: m.emoji, color: m.color })),
+  ...GROUP_RATED_MODES,
+];
 
 export function isGameMode(id: unknown): id is GameModeId {
   return typeof id === "string" && (RATED_MODE_IDS as string[]).includes(id);

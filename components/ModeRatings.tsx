@@ -1,6 +1,6 @@
 "use client";
 
-import { GAME_MODES } from "@/lib/modes";
+import { RATING_BOARDS } from "@/lib/modes";
 import { ELO_START } from "@/lib/pvp";
 
 export interface RatingRow {
@@ -12,30 +12,34 @@ export interface RatingRow {
 
 /**
  * A player's rating in each rated game mode, however they played it (async,
- * live, sealed, round by round). Modes they haven't played show the starting
- * rating, dimmed. Old per-format rows (sealed/rounds/live/group) are ignored.
+ * live, sealed, round by round), plus the two group modes. Standard across
+ * the top, the rest underneath, like the mode picker. Modes they haven't
+ * played show the starting rating, dimmed. Old per-format rows
+ * (sealed/rounds/live/group) are ignored.
  */
 export default function ModeRatings({ ratings }: { ratings: RatingRow[] }) {
-  const played = GAME_MODES.filter((m) => ratings.some((r) => r.format === m.id));
+  const played = RATING_BOARDS.filter((m) => ratings.some((r) => r.format === m.id));
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-      {GAME_MODES.map((m) => {
+    <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+      {RATING_BOARDS.map((m, i) => {
         const r = ratings.find((x) => x.format === m.id);
         return (
           <div
             key={m.id}
-            className={`rounded-xl border px-3 py-2.5 text-center ${r ? "border-neutral-800 bg-neutral-900/40" : "border-neutral-900 bg-neutral-950/40"}`}
+            className={`min-w-0 rounded-xl border px-2 py-2.5 text-center ${i === 0 ? "col-span-3 sm:col-span-6" : ""} ${
+              r ? "border-neutral-800 bg-neutral-900/40" : "border-neutral-900 bg-neutral-950/40"
+            }`}
           >
             <p className="truncate text-[10px] font-bold uppercase tracking-wider" style={{ color: r ? m.color : "#525252" }}>
-              {m.emoji} {m.name}
+              {m.emoji} {i === 0 ? m.name : m.short}
             </p>
             <p className={`mt-0.5 font-mono text-xl font-extrabold ${r ? "text-white" : "text-neutral-700"}`}>{r ? r.rating : ELO_START}</p>
-            <p className="text-[10px] text-neutral-500">{r ? `${r.wins}-${r.losses}` : m.available ? "unrated" : "soon"}</p>
+            <p className="text-[10px] text-neutral-500">{r ? `${r.wins}-${r.losses}` : "unrated"}</p>
           </div>
         );
       })}
       {played.length === 0 && (
-        <p className="col-span-2 text-center text-[11px] text-neutral-600 sm:col-span-5">Play a rated head-to-head game to get your first rating.</p>
+        <p className="col-span-3 text-center text-[11px] text-neutral-600 sm:col-span-6">Play a rated game against people to get your first rating.</p>
       )}
     </div>
   );

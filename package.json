@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "tsx --test tests/pvp.test.ts tests/group.test.ts tests/recap.test.ts tests/challenge.test.ts tests/achievements.test.ts"
+    "test": "tsx --test tests/pvp.test.ts tests/group.test.ts tests/gauntlet.test.ts tests/recap.test.ts tests/challenge.test.ts tests/achievements.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.4.0",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import BackButton, { backTargetOf } from "@/components/play/BackButton";
 import BidInput from "@/components/BidInput";
 import PlayerCard from "@/components/PlayerCard";
 import RosterSlot from "@/components/RosterSlot";
@@ -279,7 +279,7 @@ export default function GroupRounds({
           )}
         </section>
       )}
-      <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 hover:text-amber-400">&larr; Home</Link>
+      <BackButton to={backTargetOf(match)} className="mx-auto" />
     </Shell>
   );
 }

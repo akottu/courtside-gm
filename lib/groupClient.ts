@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { groupOwing, type GroupLine, type GroupResults, type GroupState } from "./groupDraft";
+import { nextRound, type GauntletMove, type GauntletState } from "./groupGauntlet";
 import type { MatchFormat } from "./pvp";
 import { supabase } from "./supabase";
 import type { CategoryId } from "./types";
@@ -25,8 +26,13 @@ export interface GroupMatchRow {
   round_deadline: string | null;
   /** Custom deadline set by host (overrides default). */
   custom_deadline: string | null;
+  /** "playoff-run" (null on rows from before modes) or "gauntlet". */
+  mode: "playoff-run" | "gauntlet" | null;
+  /** Playoff Run's draft. */
   state: GroupState | null;
   results: GroupResults | null;
+  /** Gauntlet's rounds and everyone's runs. */
+  gauntlet: GauntletState | null;
   version: number;
   last_move_at: string;
   created_at: string;
@@ -47,7 +53,7 @@ export interface GroupMemberRow {
 }
 
 export type GroupActionBody =
-  | { op: "create"; category: string; size: number; visibility?: "private" | "public"; format: MatchFormat; hostPlays?: boolean; customDeadlineHours?: number }
+  | { op: "create"; mode?: "playoff-run" | "gauntlet"; category: string | null; size: number; visibility?: "private" | "public"; format: MatchFormat; hostPlays?: boolean; customDeadlineHours?: number }
   | { op: "quick"; category?: string | null; size: number; format: MatchFormat }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
@@ -60,15 +66,24 @@ export type GroupActionBody =
   | { op: "force"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
   | { op: "timeout"; id: string }
-  | { op: "place"; id: string; slot: number };
+  | { op: "place"; id: string; slot: number }
+  | { op: "gauntlet_play"; id: string }
+  | { op: "gauntlet_move"; id: string; round: number; version: number; move: GauntletMove }
+  | { op: "gauntlet_close"; id: string }
+  | { op: "gauntlet_round"; id: string; userId: string; round: number };
 
 /** The round in play in a round-by-round group (its draft history length). */
 export const groupTurn = (g: Pick<GroupMatchRow, "state">) => g.state?.history.length ?? 0;
 
 /** Whether this member still owes a move: a list (sealed) or a bid on the current player. */
 export function owesMove(g: GroupMatchRow, member: Pick<GroupMemberRow, "user_id" | "submitted" | "bid_turn"> & { cpu?: boolean }): boolean {
-  if (g.status !== "active" || !g.state) return false;
+  if (g.status !== "active") return false;
   if (member.cpu) return false; // the CPU bids for them
+  if (g.mode === "gauntlet") {
+    const entry = g.gauntlet?.players.find((p) => p.userId === member.user_id);
+    return Boolean(entry && nextRound(entry) !== null);
+  }
+  if (!g.state) return false;
   if (g.format === "sealed") return !member.submitted;
   const seat = g.state.seats.findIndex((s) => s.userId === member.user_id);
   return groupOwing(g.state).includes(seat) && member.bid_turn !== groupTurn(g);

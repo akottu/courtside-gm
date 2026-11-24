@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import BackButton, { backTargetOf } from "@/components/play/BackButton";
 import { useRouter } from "next/navigation";
 import BidInput from "@/components/BidInput";
 import ChatPanel from "@/components/ChatPanel";
@@ -131,7 +132,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <p className="text-sm text-neutral-400">
           {error && error !== "not_found" ? error : "It may have been cancelled, or it's between two other players."}
         </p>
-        <Link href="/" className="font-semibold text-amber-400">Back home</Link>
+        <BackButton to="home" />
       </Shell>
     );
   }
@@ -144,7 +145,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     return (
       <Shell>
         <h1 className="text-2xl font-extrabold text-white">Match cancelled</h1>
-        <Link href="/" className="font-semibold text-amber-400">Back home</Link>
+        <BackButton to={backTargetOf(match)} />
       </Shell>
     );
   }
@@ -186,9 +187,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               Cancel
             </button>
           </div>
-          <Link href="/" className="text-sm font-semibold text-neutral-500 hover:text-amber-400 transition">
-            ← Back to home
-          </Link>
+          <BackButton to={backTargetOf(match)} />
           {errorLine}
         </Shell>
       );
@@ -219,7 +218,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     return (
       <Shell>
         <h1 className="text-2xl font-extrabold text-white">This match is between other players</h1>
-        <Link href="/" className="font-semibold text-amber-400">Back home</Link>
+        <BackButton to={backTargetOf(match)} />
       </Shell>
     );
   }
@@ -313,11 +312,11 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <button
           className="text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-red-400 disabled:opacity-50"
           disabled={busy}
-          onClick={() => void act({ op: "leave", id: match.id }, () => router.push("/"))}
+          onClick={() => void act({ op: "leave", id: match.id }, () => router.push(backTargetOf(match) === "online" ? "/play/online" : "/play/friends"))}
         >
           Leave match (no penalty)
         </button>
-        <Link href="/play/online" className="rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-2 text-xs font-bold text-neutral-300 transition hover:bg-neutral-700">← Back to Online</Link>
+        <BackButton to={backTargetOf(match)} />
       </Shell>
     );
   }
@@ -632,8 +631,11 @@ function FinishedMatch({
             <ResultButton onClick={onRematch} disabled={busy}>
               New match
             </ResultButton>
-            <ResultButton variant="quiet" onClick={() => (window.location.href = "/play/online")}>
-              Online
+            <ResultButton
+              variant="quiet"
+              onClick={() => (window.location.href = backTargetOf(match) === "online" ? "/play/online" : "/play/friends")}
+            >
+              {backTargetOf(match) === "online" ? "Online" : "Custom Game"}
             </ResultButton>
           </>
         }

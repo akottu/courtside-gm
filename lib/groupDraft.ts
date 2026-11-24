@@ -25,7 +25,7 @@ import { ROSTER_SIZE, STARTING_BUDGET, type CategoryId, type Player, type Roster
  * called with the match seed set (see pvpEngine withSeed).
  */
 
-export const GROUP_MIN = 3;
+export const GROUP_MIN = 2;
 export const GROUP_MAX = 8;
 
 export interface GroupSeat {
@@ -458,7 +458,36 @@ export function playBracket(state: GroupState): GroupResults {
   return { seeds, teamRatings: ratings, rounds, champion, place };
 }
 
-/** One rating change per seat: every series played is an Elo game between its two GMs. */
+/**
+ * Finishing order for rating: further in the bracket is better, and between
+ * GMs who went out in the same round, the better point differential in the
+ * series they lost. Returns a place per seat (1 = champion; exact ties share).
+ */
+export function bracketPlaces(results: GroupResults): { place: number[]; pointDiff: number[] } {
+  const seats = results.place.length;
+  const exit = Array.from({ length: seats }, () => results.rounds.length);
+  const pointDiff = Array.from({ length: seats }, () => 0);
+  results.rounds.forEach((round, r) => {
+    for (const s of round) {
+      if (s.b === null || !s.series) continue;
+      const loser = s.winner === s.a ? s.b : s.a;
+      exit[loser] = r;
+      // Series scores are from a's side.
+      const diff = s.series.games.reduce((sum, g) => sum + g.userScore - g.cpuScore, 0);
+      pointDiff[loser] = loser === s.a ? diff : -diff;
+    }
+  });
+  const better = (x: number, y: number) => exit[y] - exit[x] || pointDiff[y] - pointDiff[x];
+  const order = Array.from({ length: seats }, (_, i) => i).sort(better);
+  const place = Array.from({ length: seats }, () => 0);
+  order.forEach((seat, i) => {
+    const prev = order[i - 1];
+    place[seat] = i > 0 && better(prev, seat) === 0 ? place[prev] : i + 1;
+  });
+  return { place, pointDiff };
+}
+
+/** One rating change per seat: every series played is an Elo game between its two GMs. (Old groups.) */
 export function groupRatingChanges(results: GroupResults, ratingOf: (seat: number) => number, k = 24): number[] {
   const out = results.place.map(() => 0);
   for (const round of results.rounds) {

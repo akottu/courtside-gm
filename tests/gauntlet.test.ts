@@ -1,0 +1,174 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import playersData from "../data/players.json";
+import { cpuActionFor, flipPerspective, pickSlotFromOptions, rulesOf, type DraftState } from "../lib/draft";
+import { createGroupDraft, bracketPlaces, playBracket, resolveGroupDraft, allPassList } from "../lib/groupDraft";
+import {
+  applyGauntletMove,
+  closeEntry,
+  GAUNTLET_ROUNDS,
+  gauntletRoundDraft,
+  gauntletStandings,
+  scoreGauntletRound,
+  tierOf,
+  withRound,
+  type GauntletEntry,
+  type GauntletMove,
+  type GauntletRoundLog,
+} from "../lib/groupGauntlet";
+import { isRatedId, placementRatingChanges } from "../lib/groupRatings";
+import { setSeed } from "../lib/rng";
+import type { CpuDifficulty } from "../lib/cpu";
+import type { Player } from "../lib/types";
+
+const P = playersData as Player[];
+const seeded = <T>(seed: string, fn: () => T): T => {
+  setSeed(seed);
+  try {
+    return fn();
+  } finally {
+    setSeed(null);
+  }
+};
+
+/** A GM's decision at a draft state, made the way a CPU of `skill` would from the user's side. */
+function decide(s: DraftState, skill: CpuDifficulty): GauntletMove {
+  if (s.phase === "placing") return { slot: pickSlotFromOptions(s.pendingEntry!.player.positions, s.placementOptions!, rulesOf(s)) };
+  const a = cpuActionFor(flipPerspective(s), skill);
+  return a.passed ? { pass: true } : { bid: Math.min(s.userBudget, Math.max(0, Math.round(a.amount))) };
+}
+
+/**
+ * Plays one round the way the server does: every move is its own request,
+ * with the round seed set fresh each time. Returns the moves made too.
+ */
+function playRoundLikeServer(seed: string, round: number, category: string, skill: CpuDifficulty) {
+  const spec = { category, difficulty: tierOf(round).difficulty };
+  let draft = seeded(seed, () => gauntletRoundDraft(spec));
+  const opening = draft;
+  const moves: GauntletMove[] = [];
+  for (let i = 0; i < 300 && draft.phase !== "done"; i++) {
+    const m = seeded(`${seed}:decide:${i}`, () => decide(draft, skill));
+    moves.push(m);
+    const frames = seeded(seed, () => applyGauntletMove(draft, m));
+    draft = frames[frames.length - 1];
+  }
+  const { series, log } = seeded(seed, () => scoreGauntletRound(draft, round));
+  return { opening, draft, series, log, moves };
+}
+
+test("a round played one request at a time finishes with full, legal rosters", () => {
+  for (let r = 1; r <= GAUNTLET_ROUNDS; r++) {
+    for (const skill of ["rookie", "starter", "legend"] as CpuDifficulty[]) {
+      const { draft, log } = playRoundLikeServer(`gnt-legal-${r}-${skill}`, r, "modern-day", skill);
+      assert.equal(draft.phase, "done");
+      assert.ok(draft.userRoster.every(Boolean) && draft.cpuRoster.every(Boolean), `round ${r}: rosters full`);
+      assert.ok(draft.userBudget >= 0 && draft.cpuBudget >= 0);
+      assert.equal(log.won, log.userWins === 4);
+    }
+  }
+});
+
+test("every GM gets the same pool and the same CPU in a round", () => {
+  const seed = "same-round-seed";
+  const a = playRoundLikeServer(seed, 4, "all-decades", "starter");
+  const b = playRoundLikeServer(seed, 4, "all-decades", "starter");
+  // Same decisions → same everything.
+  assert.deepEqual(a.draft, b.draft);
+  assert.deepEqual(a.series, b.series);
+  // A different GM still opens on the same pool, in the same order.
+  const c = playRoundLikeServer(seed, 4, "all-decades", "legend");
+  assert.deepEqual(c.opening.pool.map((p) => p.id), a.opening.pool.map((p) => p.id));
+  assert.deepEqual(c.opening.currentPlayer?.id, a.opening.currentPlayer?.id);
+  // And the CPU answers the same first bid the same way.
+  const first = (o: DraftState) => seeded(seed, () => applyGauntletMove(o, { bid: 3 }))[0].reveal;
+  assert.deepEqual(first(a.opening), first(c.opening));
+});
+
+test("moves that don't fit the draft are refused", () => {
+  const draft = seeded("bad-moves", () => gauntletRoundDraft({ category: "modern-day", difficulty: "rookie" }));
+  assert.equal(draft.phase, "bidding");
+  assert.throws(() => applyGauntletMove(draft, { bid: draft.userBudget + 1 }));
+  assert.throws(() => applyGauntletMove(draft, { bid: 1.5 }));
+  assert.throws(() => applyGauntletMove(draft, { bid: -1 }));
+  assert.throws(() => applyGauntletMove(draft, { slot: 0 }));
+});
+
+const entry = (id: string, logs: Partial<GauntletRoundLog>[], status?: GauntletEntry["status"]): GauntletEntry => {
+  let e: GauntletEntry = { userId: id, name: id, cpu: false, status: "playing", inRound: null, log: [] };
+  logs.forEach((l, i) => {
+    e = withRound(e, { round: i + 1, won: true, userWins: 4, cpuWins: 1, gap: 0, ...l });
+  });
+  return status ? { ...e, status } : e;
+};
+
+test("standings: rounds cleared, then games won in the series lost, then the team edge", () => {
+  const win = {};
+  const players = [
+    entry("out-r3-2wins", [win, win, { won: false, userWins: 2, cpuWins: 4, gap: 1 }]),
+    entry("out-r3-3wins", [win, win, { won: false, userWins: 3, cpuWins: 4, gap: -5 }]),
+    entry("out-r3-2wins-bigger-edge", [win, win, { won: false, userWins: 2, cpuWins: 4, gap: 3 }]),
+    entry("out-r5", [win, win, win, win, { won: false, userWins: 0, cpuWins: 4 }]),
+    entry("cleared-7-lost-3", Array.from({ length: 7 }, (_, i) => (i < 3 ? { cpuWins: 1 } : { cpuWins: 0 }))),
+    entry("cleared-7-lost-5", Array.from({ length: 7 }, (_, i) => (i < 5 ? { cpuWins: 1 } : { cpuWins: 0 }))),
+    closeEntry(entry("timed-out-r3", [win, win])),
+  ];
+  const order = gauntletStandings(players).map((s) => s.userId);
+  assert.deepEqual(order, [
+    "cleared-7-lost-3",
+    "cleared-7-lost-5",
+    "out-r5",
+    "out-r3-3wins",
+    "out-r3-2wins-bigger-edge",
+    "out-r3-2wins",
+    "timed-out-r3",
+  ]);
+  assert.equal(players.find((p) => p.userId === "cleared-7-lost-3")!.status, "cleared");
+  // Exact ties share a place.
+  const tied = gauntletStandings([entry("a", [{ won: false, userWins: 1, cpuWins: 4, gap: 2 }]), entry("b", [{ won: false, userWins: 1, cpuWins: 4, gap: 2 }])]);
+  assert.deepEqual(tied.map((t) => t.place), [1, 1]);
+});
+
+test("group ratings: humans only, by place, everyone moved a little differently", () => {
+  // Two equal humans: a normal 1v1 game.
+  assert.deepEqual(placementRatingChanges([{ rating: 1000, place: 1 }, { rating: 1000, place: 2 }]), [16, -16]);
+  // Alone (everyone else a CPU): nothing moves.
+  assert.deepEqual(placementRatingChanges([{ rating: 1000, place: 3 }]), [0]);
+  // A draw moves the lower-rated one up.
+  const [lo, hi] = placementRatingChanges([{ rating: 900, place: 2 }, { rating: 1100, place: 2 }]);
+  assert.ok(lo > 0 && hi < 0);
+  // Eight humans, all different ratings: changes roughly balance, first gains most, last loses most.
+  const field = [1180, 1000, 1240, 960, 1010, 1090, 900, 1050].map((rating, i) => ({ rating, place: i + 1 }));
+  const changes = placementRatingChanges(field);
+  assert.ok(Math.abs(changes.reduce((t, c) => t + c, 0)) <= field.length);
+  assert.ok(changes[0] > 0 && changes[7] < 0);
+  assert.equal(new Set(changes).size, changes.length, "no two GMs moved the same");
+  // Beating a stronger field pays more than beating a weaker one.
+  const vsStrong = placementRatingChanges([{ rating: 1000, place: 1 }, { rating: 1200, place: 2 }, { rating: 1200, place: 3 }])[0];
+  const vsWeak = placementRatingChanges([{ rating: 1000, place: 1 }, { rating: 800, place: 2 }, { rating: 800, place: 3 }])[0];
+  assert.ok(vsStrong > vsWeak);
+  assert.ok(isRatedId("2f1c6a1e-8d1b-4c39-9a51-3c1f0e2b7d44"));
+  assert.ok(!isRatedId("cpu-hard-2f1c6a1e-8d1b-4c39-9a51-3c1f0e2b7d44") && !isRatedId("guest-abc"));
+});
+
+test("Playoff Runs work with 2 GMs, and every group gets a full finishing order", () => {
+  for (let n = 2; n <= 8; n++) {
+    for (let k = 0; k < 6; k++) {
+      const { results } = seeded(`places-${n}-${k}`, () => {
+        const start = createGroupDraft("all-decades" as never, P, Array.from({ length: n }, (_, i) => ({ userId: `u${i}`, name: `GM ${i}` })));
+        const end = resolveGroupDraft(
+          start,
+          start.seats.map((_, seat) => (seat % 2 ? allPassList(start) : start.pool.map((p, i) => ({ player_id: p.id, passed: false, amount: (i + seat) % 4 }))))
+        );
+        assert.ok(end.seats.every((s) => s.roster.every(Boolean)), `${n} GMs: legal rosters`);
+        return { results: playBracket(end) };
+      });
+      const { place } = bracketPlaces(results);
+      assert.equal(place[results.champion], 1);
+      assert.equal(place.filter((p) => p === 1).length, 1);
+      // Never better than the bracket says: a semifinal loser can't finish above the runner-up.
+      for (let s = 0; s < n; s++) for (let t = 0; t < n; t++) if (results.place[s] < results.place[t]) assert.ok(place[s] < place[t]);
+      assert.ok(place.every((p) => p >= 1 && p <= n));
+    }
+  }
+});

@@ -5,7 +5,7 @@ import Link from "next/link";
 import Avatar from "@/components/Avatar";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
-import { GAME_MODES } from "@/lib/modes";
+import { RATING_BOARDS } from "@/lib/modes";
 
 interface RatingRow {
   user_id: string;
@@ -16,8 +16,10 @@ interface RatingRow {
   avatar_url: string | null;
 }
 
-// One tab per rated mode: how a game was played (async, live, sealed) doesn't matter.
-const FORMATS = GAME_MODES.filter((m) => m.available).map((m) => ({ key: m.id, label: m.name }));
+// One tab per rated mode, group modes included: how a game was played (async, live, sealed) doesn't matter.
+// Standard needs 10 rated games to make the board; the newer modes, 3.
+const minGames = (mode: string) => (mode === "standard" ? 10 : 3);
+const FORMATS = RATING_BOARDS.map((m) => ({ key: m.id, label: m.short }));
 
 /** Top GMs by rating, with a tab for each rated game mode. */
 export default function RatingLeaderboard() {
@@ -32,19 +34,18 @@ export default function RatingLeaderboard() {
     setLoading(true);
 
     void (async () => {
-      // Get top 5 by rating for this format, minimum 3 games played
+      // Top 10 by rating for this mode, among players with enough games
       const { data } = await supabase
         .from("ratings")
         .select("user_id, rating, wins, losses")
         .eq("format", tab)
         .order("rating", { ascending: false })
-        .limit(50);
+        .limit(200);
 
       if (cancelled || !data) return;
 
-      // Filter to players with at least 3 games, then take top 10
       const qualified = (data as { user_id: string; rating: number; wins: number; losses: number }[])
-        .filter((r) => r.wins + r.losses >= 3)
+        .filter((r) => r.wins + r.losses >= minGames(tab))
         .slice(0, 10);
 
       if (qualified.length === 0) {
@@ -90,12 +91,12 @@ export default function RatingLeaderboard() {
       <p className="text-[10px] font-bold uppercase tracking-widest text-amber-400">Top Rated GMs</p>
 
       {/* Tabs */}
-      <div className="mt-2 flex gap-1 rounded-lg bg-neutral-900 p-0.5">
+      <div className="mt-2 grid grid-cols-4 gap-1 rounded-lg bg-neutral-900 p-0.5 sm:grid-cols-7">
         {FORMATS.map((f) => (
           <button
             key={f.key}
             onClick={() => setTab(f.key)}
-            className={`flex-1 rounded-md py-1.5 text-center text-[10px] font-semibold transition ${
+            className={`min-w-0 truncate rounded-md px-1 py-1.5 text-center text-[10px] font-semibold transition ${
               tab === f.key
                 ? "bg-amber-500 text-black"
                 : "text-neutral-500 hover:text-white"
@@ -112,7 +113,7 @@ export default function RatingLeaderboard() {
           <div className="h-20 animate-pulse rounded-lg bg-neutral-900/70" />
         ) : rows.length === 0 ? (
           <p className="py-3 text-center text-[10px] text-neutral-600">
-            No rated players yet (min 3 games)
+            No rated players yet (min {minGames(tab)} games)
           </p>
         ) : (
           rows.map((r, i) => {
@@ -136,9 +137,6 @@ export default function RatingLeaderboard() {
                   </span>
                 </div>
                 <span className="font-mono text-xs font-bold text-amber-400">{r.rating}</span>
-                <span className="w-10 text-right text-[10px] text-neutral-500">
-                  {r.wins}-{r.losses}
-                </span>
               </Link>
             );
           })
