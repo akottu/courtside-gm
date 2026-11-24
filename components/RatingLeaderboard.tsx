@@ -93,7 +93,7 @@ export default function RatingLeaderboard() {
       <p className="text-[10px] font-bold uppercase tracking-widest text-amber-400">Top Rated GMs</p>
 
       {/* Tabs */}
-      <div className="mt-2 grid grid-cols-4 gap-1 rounded-lg bg-neutral-900 p-0.5 sm:grid-cols-7">
+      <div className="mt-2 grid grid-cols-4 gap-1 rounded-lg bg-neutral-900 p-0.5 sm:grid-cols-8">
         {FORMATS.map((f) => (
           <button
             key={f.key}

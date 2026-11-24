@@ -1,10 +1,22 @@
 import type { CpuDifficulty } from "./cpu";
-import { cpuActionFor as engineCpuAction, pickSlotFromOptions, placeUserPick, resolveRound, rulesOf, settle, type BidAction, type DraftState } from "./draft";
+import {
+  autoNomination,
+  cpuActionFor as engineCpuAction,
+  cpuNominationFor,
+  flipPerspective,
+  nominate,
+  pickSlotFromOptions,
+  placeUserPick,
+  resolveRound,
+  rulesOf,
+  settle,
+  type BidAction,
+  type DraftState,
+} from "./draft";
 import { buildGameRecord, type NewGameRecord } from "./gameRecords";
 import { generateSeriesNarrative } from "./narrative";
 import { createMatchDraft, DEFICIT_ELO_PER_DOLLAR, simulateMatchSeries, startingBudgets } from "./modes";
 import { eloChange, flipSeries, matchMode, personalizeRecap, sealedPoolOf, sideOf, type MatchRow, type SealedBid } from "./pvp";
-import { flipPerspective } from "./draft";
 import { setSeed } from "./rng";
 import { type SeriesResult } from "./simulation";
 import { type Player, type Side } from "./types";
@@ -164,10 +176,44 @@ const ZERO_BID: BidAction = { passed: false, amount: 0 };
 // themselves ($0 each; repeat ties go to the coin flip, so this ends).
 function playIdleRounds(state: DraftState): DraftState {
   let s = state;
-  for (let guard = 0; guard < 40 && s.phase === "bidding" && s.userBudget <= 0 && s.cpuBudget <= 0; guard++) {
-    s = settle(resolveRound(s, ZERO_BID, ZERO_BID));
+  for (let guard = 0; guard < 80 && s.userBudget <= 0 && s.cpuBudget <= 0; guard++) {
+    if (s.phase === "bidding") s = settle(resolveRound(s, ZERO_BID, ZERO_BID));
+    else if (s.phase === "nominating" && s.nomination) {
+      const p = autoNomination(s);
+      if (!p) break;
+      s = nominate(s, s.nomination.next, p.id);
+    } else break;
   }
   return s;
+}
+
+/** Nomination: this player puts `playerId` up for bid. */
+export function nominatePatch(match: MatchRow, userId: string, playerId: number): MatchPatch {
+  const side = sideOf(match, userId);
+  if (!side) throw new MatchRuleError("You're not in this match.");
+  const s = match.state;
+  if (match.status !== "active" || !s || s.phase !== "nominating" || !s.nomination) throw new MatchRuleError("It's not time to nominate.");
+  if (s.nomination.next !== side) throw new MatchRuleError("It's the other GM's turn to nominate.");
+  const next = nominate(s, side, playerId);
+  if (next === s) throw new MatchRuleError("That player can't be nominated right now.");
+  return { state: next };
+}
+
+/** Out of time to nominate: the best player who can be goes up, for whoever's turn it was. */
+export function autoNominatePatch(match: MatchRow): MatchPatch {
+  const s = match.state;
+  if (!s || s.phase !== "nominating" || !s.nomination) throw new MatchRuleError("It's not time to nominate.");
+  const p = autoNomination(s);
+  if (!p) throw new MatchRuleError("Nobody left to nominate.");
+  return { state: nominate(s, s.nomination.next, p.id) };
+}
+
+/** Who a CPU or bot seat nominates, from its own side. */
+export function cpuNominationIdFor(match: MatchRow, side: Side, skill: CpuDifficulty = "all-star"): number | null {
+  const s = match.state;
+  if (!s) return null;
+  const view = side === "cpu" ? s : flipPerspective(s);
+  return withSeed(seedOf(match), () => cpuNominationFor(view, skill)?.id ?? null);
 }
 
 // Must run inside withSeed: the series draws from the match's sim streams.

@@ -20,13 +20,13 @@ export interface RatingRow {
 export default function ModeRatings({ ratings }: { ratings: RatingRow[] }) {
   const played = RATING_BOARDS.filter((m) => ratings.some((r) => r.format === m.id));
   return (
-    <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+    <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
       {RATING_BOARDS.map((m, i) => {
         const r = ratings.find((x) => x.format === m.id);
         return (
           <div
             key={m.id}
-            className={`min-w-0 rounded-xl border px-2 py-2.5 text-center ${i === 0 ? "col-span-3 sm:col-span-6" : ""} ${
+            className={`min-w-0 rounded-xl border px-2 py-2.5 text-center ${i === 0 ? "col-span-4 sm:col-span-7" : ""} ${
               r ? "border-neutral-800 bg-neutral-900/40" : "border-neutral-900 bg-neutral-950/40"
             }`}
           >
@@ -39,7 +39,7 @@ export default function ModeRatings({ ratings }: { ratings: RatingRow[] }) {
         );
       })}
       {played.length === 0 && (
-        <p className="col-span-3 text-center text-[11px] text-neutral-600 sm:col-span-6">Play a rated game against people to get your first rating.</p>
+        <p className="col-span-4 text-center text-[11px] text-neutral-600 sm:col-span-7">Play a rated game against people to get your first rating.</p>
       )}
     </div>
   );

@@ -172,3 +172,42 @@ test("Playoff Runs work with 2 GMs, and every group gets a full finishing order"
     }
   }
 });
+
+test("Nomination: sides alternate, unsold players wait their turn, drafts finish", async () => {
+  const { createModeDraft, startNomination, nominate, nominatable, cpuNominationFor, resolveRound, settle, flipPerspective } = await import("../lib/draft");
+  const { drawPool } = await import("../lib/pools");
+  for (let k = 0; k < 40; k++) {
+    seeded(`nom-${k}`, () => {
+      let s = startNomination(createModeDraft({ category: "all-decades", pool: drawPool("all-decades"), difficulty: "starter" }), k % 2 ? "user" : "cpu");
+      assert.equal(s.phase, "nominating");
+      assert.equal(s.queue.length, 10);
+      let expected = s.nomination!.next;
+      for (let guard = 0; guard < 200 && s.phase !== "done"; guard++) {
+        if (s.phase === "nominating") {
+          assert.equal(s.nomination!.next, expected, "nominators alternate");
+          const side = s.nomination!.next;
+          const pick = side === "cpu" ? cpuNominationFor(s)! : cpuNominationFor(flipPerspective(s))!;
+          // A held player can't be picked while anyone else is left.
+          for (const id of s.nomination!.hold) {
+            if (s.queue.some((p) => !s.nomination!.hold.includes(p.id))) assert.ok(!nominatable(s).some((p) => p.id === id));
+          }
+          s = nominate(s, side, pick.id);
+          assert.equal(s.phase, "bidding");
+          assert.equal(s.currentPlayer!.id, pick.id);
+          expected = side === "user" ? "cpu" : "user";
+          // Can't nominate out of turn.
+          assert.equal(nominate({ ...s, phase: "nominating" }, side, s.queue[0]?.id ?? -1).phase, "nominating");
+        } else if (s.phase === "bidding") {
+          // Lots of mutual passes, to exercise the hold.
+          const a = guard % 3 === 0 ? { passed: true as const } : { passed: false as const, amount: guard % 4 };
+          const b = guard % 3 === 0 ? { passed: true as const } : { passed: false as const, amount: (guard + 1) % 4 };
+          const before = s.currentPlayer!.id;
+          s = settle(resolveRound(s, a, b));
+          if (s.phase === "nominating" && s.history[s.history.length - 1].winner === null) assert.ok(s.nomination!.hold.includes(before));
+        } else break;
+      }
+      assert.equal(s.phase, "done");
+      assert.ok(s.userRoster.every(Boolean) && s.cpuRoster.every(Boolean));
+    });
+  }
+});

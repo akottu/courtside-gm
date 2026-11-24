@@ -4,7 +4,7 @@ import { getDraftRules, type DraftRules, type DraftRulesId } from "./draftRules"
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
 import { random } from "./rng";
 
-export type DraftPhase = "bidding" | "revealing" | "placing" | "auto-awarding" | "done";
+export type DraftPhase = "nominating" | "bidding" | "revealing" | "placing" | "auto-awarding" | "done";
 
 // A bid submission is either a dollar amount, or an explicit pass. Passing
 // means "I don't want this player at all," which is stronger than bidding
@@ -91,6 +91,14 @@ export interface DraftState {
    * Blacktop $15). The CPU scales its bidding to it. Missing means $25.
    */
   economyBudget?: number;
+  /**
+   * Nomination mode only: the two sides take turns choosing who goes up for
+   * bid. `next` nominates next (during "nominating", it's their pick now);
+   * `by` nominated the player currently up; `hold` is players who just went
+   * unsold (a tie or both passing), who can't be nominated again until
+   * everyone else left has been.
+   */
+  nomination?: { next: Side; by: Side | null; hold: number[] };
 }
 
 export function rulesOf(state: Pick<DraftState, "rules">): DraftRules {
@@ -502,8 +510,94 @@ function drawNextPlayer(state: DraftState): DraftState {
     return awardFreePlayer({ ...state, queue }, userOpen === 0 ? "cpu" : "user");
   }
 
+  if (state.nomination) {
+    // Unsold players wait until everyone else left has had a turn.
+    const unsold = state.reveal?.winner === null && state.currentPlayer;
+    const hold = unsold ? [...state.nomination.hold.filter((id) => id !== state.currentPlayer!.id), state.currentPlayer!.id] : state.nomination.hold;
+    return {
+      ...state,
+      queue,
+      currentPlayer: null,
+      phase: "nominating",
+      reveal: null,
+      pendingEntry: null,
+      placementOptions: null,
+      autoAward: null,
+      nomination: { ...state.nomination, by: null, hold },
+    };
+  }
+
   const [next, ...rest] = queue;
   return { ...state, currentPlayer: next, queue: rest, phase: "bidding", reveal: null, pendingEntry: null, placementOptions: null, autoAward: null };
+}
+
+// ── Nomination mode ────────────────────────────────────────────────
+
+/** Turns a fresh draft into a Nomination draft: nobody's up yet, and `first` picks who is. */
+export function startNomination(state: DraftState, first: Side): DraftState {
+  const all = state.currentPlayer ? [state.currentPlayer, ...state.queue] : state.queue;
+  return { ...state, queue: all, currentPlayer: null, phase: "nominating", nomination: { next: first, by: null, hold: [] } };
+}
+
+/**
+ * Who can be nominated right now: everyone left, except players who just
+ * went unsold. Once only those are left, they're back in.
+ */
+export function nominatable(state: DraftState): Player[] {
+  if (!state.nomination) return [];
+  const fresh = state.queue.filter((p) => !state.nomination!.hold.includes(p.id));
+  return fresh.length > 0 ? fresh : state.queue;
+}
+
+/** `side` puts a player up for bid; the other side nominates next time. */
+export function nominate(state: DraftState, side: Side, playerId: number): DraftState {
+  if (state.phase !== "nominating" || !state.nomination || state.nomination.next !== side) return state;
+  const player = nominatable(state).find((p) => p.id === playerId);
+  if (!player) return state;
+  return {
+    ...state,
+    currentPlayer: player,
+    queue: state.queue.filter((p) => p.id !== playerId),
+    phase: "bidding",
+    nomination: {
+      next: side === "user" ? "cpu" : "user",
+      by: side,
+      hold: state.nomination.hold.filter((id) => id !== playerId),
+    },
+  };
+}
+
+/**
+ * Who the CPU side nominates. With at least as much money as its opponent it
+ * puts up the player it wants most; short on money, it puts up whoever the
+ * opponent wants most and it wants least, to drain their budget.
+ */
+export function cpuNominationFor(state: DraftState, difficulty: CpuDifficulty | undefined = state.difficulty): Player | null {
+  const options = nominatable(state);
+  if (options.length === 0) return null;
+  const valueOf = (s: DraftState, p: Player) => {
+    const a = cpuActionFor({ ...s, phase: "bidding", currentPlayer: p, queue: s.queue.filter((q) => q.id !== p.id) }, difficulty);
+    return a.passed ? 0 : a.amount + p.rating / 100;
+  };
+  const flipped = flipPerspective(state);
+  const rich = state.cpuBudget >= state.userBudget;
+  let best = options[0];
+  let bestScore = -Infinity;
+  for (const p of options) {
+    const mine = valueOf(state, p);
+    const theirs = valueOf(flipped, p);
+    const score = (rich ? mine + theirs * 0.3 : theirs - mine * 0.4) + random(`nominate:${p.id}`) * 0.5;
+    if (score > bestScore) {
+      bestScore = score;
+      best = p;
+    }
+  }
+  return best;
+}
+
+/** Out of time to nominate: the best-rated player who can be. */
+export function autoNomination(state: DraftState): Player | null {
+  return [...nominatable(state)].sort((a, b) => b.rating - a.rating)[0] ?? null;
 }
 
 // Called once the bid-reveal animation has finished playing.
@@ -603,6 +697,9 @@ export function flipPerspective(state: DraftState): DraftState {
     autoAward: state.autoAward ? { ...state.autoAward, side: side(state.autoAward.side) as Side } : null,
     history: state.history.map(reveal),
     humans: state.humans.map((h) => side(h) as Side),
+    ...(state.nomination
+      ? { nomination: { ...state.nomination, next: side(state.nomination.next) as Side, by: side(state.nomination.by) } }
+      : {}),
   };
 }
 

@@ -19,6 +19,9 @@ import {
   rulesOf,
   settle,
   submitUserAction,
+  cpuNominationFor,
+  nominate,
+  startNomination,
   type DraftState,
 } from "./draft";
 import { facilityFor, GM_BUDGET, GM_POOL_SIZE, GM_POSITION_LABELS, gmTeamStrength, simulateGmSeries } from "./fullGm";
@@ -30,7 +33,7 @@ import { simulateSeries, teamStrength } from "./simulation";
 import type { Player } from "./types";
 
 /** The modes bots play, one game per mode per night. */
-export const BOT_MODES = ["deficit", "mystery", "blacktop", "full-gm", "gauntlet", "playoff-run"] as const;
+export const BOT_MODES = ["deficit", "mystery", "blacktop", "full-gm", "nomination", "gauntlet", "playoff-run"] as const;
 export type BotMode = (typeof BOT_MODES)[number];
 
 /** Gauntlet ladder, as on app/gauntlet: five rounds per tier, Legend forever. */
@@ -47,7 +50,12 @@ export function playBotDraft(start: DraftState, botSkill: CpuDifficulty): DraftS
   for (let guard = 0; guard < 2000; guard++) {
     s = settle(s);
     if (s.phase === "done") break;
-    if (s.phase === "bidding") {
+    if (s.phase === "nominating" && s.nomination) {
+      // Nomination: the bot picks from its side; the CPU from its own.
+      const pick = s.nomination.next === "user" ? cpuNominationFor(flipPerspective(s), botSkill) : cpuNominationFor(s);
+      if (!pick) break;
+      s = nominate(s, s.nomination.next, pick.id);
+    } else if (s.phase === "bidding") {
       s = submitUserAction(s, cpuActionFor(flipPerspective(s), botSkill));
     } else if (s.phase === "placing" && s.pendingEntry && s.placementOptions) {
       s = placeUserPick(s, pickSlotFromOptions(s.pendingEntry.player.positions, s.placementOptions, rulesOf(s)));
@@ -146,10 +154,8 @@ export function playBotGame(mode: BotMode, botId: string, botSkill: CpuDifficult
   const poolId = pickRandomPool();
   const startBudget = mode === "deficit" ? 10 + Math.floor(random("deficit-budget") * 11) : undefined;
   const cpuDifficulty: CpuDifficulty = mode === "gauntlet" ? gauntletTier(gauntletRound) : mode === "playoff-run" ? "all-star" : "starter";
-  const d = playBotDraft(
-    createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: cpuDifficulty, userBudget: startBudget, cpuBudget: 25 }),
-    botSkill
-  );
+  const fresh = createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: cpuDifficulty, userBudget: startBudget, cpuBudget: 25 });
+  const d = playBotDraft(mode === "nomination" ? startNomination(fresh, random("nominate-first") < 0.5 ? "user" : "cpu") : fresh, botSkill);
   const labels = [...rulesOf(d).slotLabels];
   const userStrength = standardStrength(d, "userRoster");
   const cpuStrength = standardStrength(d, "cpuRoster");

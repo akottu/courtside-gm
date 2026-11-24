@@ -31,7 +31,8 @@ export type MatchActionBody =
   | { op: "calloff"; id: string }
   | { op: "resign"; id: string }
   | { op: "leave"; id: string }
-  | { op: "bot_check"; id: string };
+  | { op: "bot_check"; id: string }
+  | { op: "nominate"; id: string; playerId: number; passed: boolean; amount?: number };
 
 /** Sends a move to the server route, signed with the current session. */
 export async function matchAction(

@@ -59,7 +59,7 @@ export default function ModePicker({
     <div>
       <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Game mode</p>
       {tile(standard, true)}
-      <div className={`mt-1.5 grid gap-1.5 ${alternatives.length === 4 ? "grid-cols-4" : "grid-cols-3"}`}>
+      <div className={`mt-1.5 grid gap-1.5 ${alternatives.length === 6 ? "grid-cols-3" : "grid-cols-4"}`}>
         {alternatives.map((m) => tile(m))}
       </div>
       {selected && <p className="mt-1.5 text-center text-[11px] font-medium" style={{ color: selected.color }}>{selected.tagline}</p>}

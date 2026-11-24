@@ -33,7 +33,10 @@ import type { Side } from "@/lib/types";
 import {
   afterBidPatch,
   afterListPatch,
+  autoNominatePatch,
   autoPlacePatch,
+  cpuNominationIdFor,
+  nominatePatch,
   cpuActionFor,
   cpuListFor,
   deficitHandicap,
@@ -81,7 +84,8 @@ export type MatchBody =
   | { op: "calloff"; id: string }
   | { op: "resign"; id: string }
   | { op: "leave"; id: string }
-  | { op: "bot_check"; id: string };
+  | { op: "bot_check"; id: string }
+  | { op: "nominate"; id: string; playerId: number; passed: boolean; amount?: number };
 
 async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
   if (typeof id !== "string" || id.length > 64) throw new HttpError(400, "Bad match id.");
@@ -122,7 +126,7 @@ function withClock(match: MatchRow, patch: MatchPatch): Record<string, unknown> 
     return patch;
   }
   const phase = patch.state.phase;
-  const open = (patch.status ?? match.status) === "active" && (phase === "bidding" || phase === "placing");
+  const open = (patch.status ?? match.status) === "active" && (phase === "bidding" || phase === "placing" || phase === "nominating");
   // A live match doesn't start its clock until both players say they're ready.
   const ready = match.format !== "live" || ((patch.host_ready ?? match.host_ready) && (patch.guest_ready ?? match.guest_ready));
   const ms = match.format !== "live" ? ASYNC_MOVE_MS : phase === "placing" ? LIVE_PLACE_SECONDS * 1000 : shotClockOf(match) * 1000;
@@ -348,6 +352,23 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
       return;
     }
     const s = m.state;
+    if (s.phase === "nominating" && s.nomination) {
+      // A CPU or bot seat's turn to nominate: it puts a player up and bids on them in one move.
+      const nominator = s.nomination.next;
+      const uid = m[seat(nominator).id];
+      if (!cpu.includes(nominator) || !seatReady(m, uid)) return;
+      const skill = botOf(uid ?? "")?.skill ?? "all-star";
+      const pid = cpuNominationIdFor(m, nominator, skill);
+      if (pid === null) return;
+      const patch = nominatePatch(m, uid as string, pid);
+      if (!(await writeMatch(db, m, patch))) continue;
+      const after = { ...m, state: patch.state! };
+      const a = cpuActionFor(after, nominator, skill);
+      await db.from("match_bids").insert({ match_id: m.id, turn: m.turn, user_id: uid, passed: a.passed, amount: a.passed ? 0 : a.amount });
+      tellOpponent(m, uid);
+      await resolveBids(db, id, m.turn);
+      continue;
+    }
     if (s.phase === "placing") {
       if (!s.pendingSide || !cpu.includes(s.pendingSide)) return;
       const placer = m[seat(s.pendingSide).id];
@@ -544,12 +565,15 @@ export async function handleMatch(db: SupabaseClient, userId: string, body: Matc
       for (let i = 0; i < MAX_RETRIES; i++) {
         const match = await loadMatch(db, body.id);
         const phase = match.state?.phase;
-        if (match.status !== "active" || (phase !== "bidding" && phase !== "placing")) return { ok: true };
+        if (match.status !== "active" || (phase !== "bidding" && phase !== "placing" && phase !== "nominating")) return { ok: true };
         if (!sideOf(match, userId)) throw new HttpError(403, "You're not in this match.");
         if (!canCallTime(match, userId)) throw new HttpError(400, "The clock hasn't run out yet.");
         let patch: MatchPatch;
         if (phase === "placing") {
           patch = autoPlacePatch(match);
+        } else if (phase === "nominating") {
+          // Out of time to nominate: the best player left goes up; the bidding clock starts fresh.
+          patch = autoNominatePatch(match);
         } else if (match.format === "sealed") {
           const { data: rows } = await db.from("match_bids").select("user_id, list").eq("match_id", match.id).eq("turn", match.turn);
           const allPass = sealedPool(match.state!).map((p) => ({ player_id: p.id, passed: true, amount: 0 }));
@@ -602,6 +626,40 @@ export async function handleMatch(db: SupabaseClient, userId: string, body: Matc
         }
       }
       throw new HttpError(409, "Someone else just joined this match.");
+    }
+
+    case "nominate": {
+      // Nomination: put a player up for bid and bid on them, in one move.
+      const action: BidAction = body.passed ? { passed: true } : { passed: false, amount: Number(body.amount) };
+      let turn = 0;
+      let done = false;
+      for (let i = 0; i < MAX_RETRIES && !done; i++) {
+        const match = await loadMatch(db, body.id);
+        const patch = nominatePatch(match, userId, Number(body.playerId));
+        validateBid({ ...match, state: patch.state! }, userId, action);
+        turn = match.turn;
+        done = await writeMatch(db, match, patch);
+      }
+      if (!done) throw new HttpError(409, "The match changed. Try again.");
+      const ins = await db.from("match_bids").insert({
+        match_id: body.id,
+        turn,
+        user_id: userId,
+        passed: action.passed,
+        amount: action.passed ? 0 : action.amount,
+      });
+      if (ins.error && ins.error.code !== "23505") throw new HttpError(500, ins.error.message);
+      const match = await loadMatch(db, body.id);
+      if (match.format !== "live") {
+        const opponentId = userId === match.host_id ? match.guest_id : match.host_id;
+        const opponentCpu = userId === match.host_id ? match.guest_cpu : match.host_cpu;
+        const myName = (userId === match.host_id ? match.host_name : match.guest_name) ?? "Your opponent";
+        if (opponentId && !opponentCpu) notify(opponentId, "your_turn", `${myName} nominated a player`, "It's your turn to bid", `/match/${match.id}`);
+      }
+      await backInControl(db, body.id, userId);
+      await resolveBids(db, body.id, turn);
+      await playCpuSeats(db, body.id);
+      return { ok: true };
     }
 
     case "bid": {

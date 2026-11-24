@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import PlayerCard from "@/components/PlayerCard";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import RosterSlot from "@/components/RosterSlot";
+import NominationPicker, { NominatedBy, NominationWaiting } from "@/components/draft/NominationPicker";
 import RosterTabs from "@/components/draft/RosterTabs";
 import { chemistryBonuses, teammatePairs } from "@/lib/chemistry";
 import { canUserBid, openSlots, rulesOf, type DraftState } from "@/lib/draft";
@@ -29,6 +30,8 @@ interface DraftBoardProps {
   belowCard?: ReactNode;
   /** Who the other side is; "CPU" unless this is a head-to-head match. */
   opponent?: string;
+  /** Nomination mode: you put a player up for bid. */
+  onNominate?: (playerId: number) => void;
 }
 
 function chemistryFor(roster: Roster, category: string) {
@@ -57,6 +60,7 @@ export default function DraftBoard({
   renderBiddingCard,
   belowCard,
   opponent = "CPU",
+  onNominate,
 }: DraftBoardProps) {
   const rules = rulesOf(draft);
   // After a bid resolves, keep the result (and the slot prompt) on screen.
@@ -129,7 +133,13 @@ export default function DraftBoard({
           </div>
 
           <div ref={centerRef} className="order-1 flex min-w-0 flex-col items-center gap-4 md:order-2">
-            {draft.phase === "auto-awarding" && draft.autoAward ? (
+            {draft.phase === "nominating" && draft.nomination ? (
+              draft.nomination.next === "user" && onNominate ? (
+                <NominationPicker draft={draft} onPick={onNominate} />
+              ) : (
+                <NominationWaiting opponent={opponent} />
+              )
+            ) : draft.phase === "auto-awarding" && draft.autoAward ? (
               <FreeAwardPanel autoAward={draft.autoAward} opponent={opponent} />
             ) : draft.phase === "revealing" && draft.reveal ? (
               <RevealPanel reveal={draft.reveal} opponent={opponent} />
@@ -138,11 +148,14 @@ export default function DraftBoard({
               // roster sits right underneath on a phone.
               <RevealPanel reveal={draft.reveal} opponent={opponent} compact />
             ) : draft.currentPlayer ? (
-              draft.phase === "bidding" && renderBiddingCard ? (
+              <>
+              {draft.phase === "bidding" && <NominatedBy draft={draft} opponent={opponent} />}
+              {draft.phase === "bidding" && renderBiddingCard ? (
                 renderBiddingCard(draft.currentPlayer)
               ) : (
                 <PlayerCard player={draft.currentPlayer} showRating size={draft.phase === "bidding" ? "md" : "lg"} />
-              )
+              )}
+              </>
             ) : null}
 
             {draft.phase === "bidding" && belowCard}

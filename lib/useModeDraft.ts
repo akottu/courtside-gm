@@ -5,6 +5,8 @@ import {
   advanceAfterReveal,
   awardNextFreePlayer,
   canUserBid,
+  cpuNominationFor,
+  nominate as nominatePlayer,
   placeUserPick,
   submitUserAction,
   type DraftState,
@@ -14,6 +16,7 @@ import {
 const REVEAL_MS = 1700;
 const COIN_FLIP_MS = 3200;
 const FREE_AWARD_MS = 1600;
+const CPU_NOMINATE_MS = 1100;
 
 /**
  * Runs a CPU draft for an alternative mode on the shared engine: bid / pass
@@ -35,6 +38,23 @@ export function useModeDraft(initial: DraftState | null | (() => DraftState | nu
   const place = useCallback((slotIndex: number) => {
     setDraft((d) => (d ? placeUserPick(d, slotIndex) : d));
   }, []);
+
+  // Nomination mode: you put a player up; on its turn the CPU does, after a beat.
+  const nominate = useCallback((playerId: number) => {
+    setDraft((d) => (d ? nominatePlayer(d, "user", playerId) : d));
+  }, []);
+  const nominator = draft?.phase === "nominating" ? draft.nomination?.next : null;
+  useEffect(() => {
+    if (nominator !== "cpu") return;
+    const t = setTimeout(() => {
+      setDraft((d) => {
+        if (!d || d.phase !== "nominating" || d.nomination?.next !== "cpu") return d;
+        const pick = cpuNominationFor(d);
+        return pick ? nominatePlayer(d, "cpu", pick.id) : d;
+      });
+    }, CPU_NOMINATE_MS);
+    return () => clearTimeout(t);
+  }, [nominator, draft?.history.length]);
 
   const phase = draft?.phase;
   const reveal = draft?.reveal;
@@ -62,5 +82,5 @@ export function useModeDraft(initial: DraftState | null | (() => DraftState | nu
     if (phase === "bidding" && currentPlayer && !eligible) bid(0);
   }, [phase, currentPlayer, eligible, bid]);
 
-  return { draft, setDraft, bid, pass, place };
+  return { draft, setDraft, bid, pass, place, nominate };
 }

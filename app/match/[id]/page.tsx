@@ -5,6 +5,7 @@ import Link from "next/link";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
 import BotWait from "@/components/play/BotWait";
 import { FullGmDraftPanel, FullGmFrontOffice } from "@/components/draft/FullGmPanels";
+import NominationPicker, { NominatedBy, NominationWaiting } from "@/components/draft/NominationPicker";
 import { isBot } from "@/lib/bots";
 import { useRouter } from "next/navigation";
 import BidInput from "@/components/BidInput";
@@ -94,6 +95,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   const [actionError, setActionError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [rosterTab, setRosterTab] = useState<"mine" | "opp">("mine");
+  // Nomination: the player you've picked to put up, before you send it with your bid.
+  const [nominee, setNominee] = useState<{ turn: number; id: number } | null>(null);
   // Who has this match open: shown in live games so you know they're there.
   const here = usePresence(params.id, user?.id ?? null);
   // Mystery: what your own hints revealed about the hidden player up for bid.
@@ -403,8 +406,67 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               </p>
             )}
 
+            {s.phase === "nominating" && s.nomination && (() => {
+              const mine = s.nomination.next === "user";
+              const picked = mine && nominee && nominee.turn === match.turn ? s.queue.find((p) => p.id === nominee.id) ?? null : null;
+              const send = (passed: boolean, amount = 0) =>
+                void act({ op: "nominate", id: match.id, playerId: picked!.id, passed, amount }, () => setNominee(null));
+              return (
+                <>
+                  {match.format === "live" ? (
+                    <LiveClock
+                      key={match.round_deadline ?? "none"}
+                      deadline={match.round_deadline}
+                      onExpire={() => void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())}
+                    />
+                  ) : (
+                    <AsyncClock match={match} userId={user.id} label="Time to nominate" onTimeout={refresh} />
+                  )}
+                  {!mine ? (
+                    <NominationWaiting opponent={opp} />
+                  ) : !picked ? (
+                    <NominationPicker draft={s} disabled={busy} onPick={(id) => setNominee({ turn: match.turn, id })} />
+                  ) : (
+                    <>
+                      <p className="rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-0.5 text-[11px] font-semibold text-orange-300">
+                        🎯 You&rsquo;re putting up
+                      </p>
+                      <PlayerCard key={picked.id} player={picked} showRating size="md" />
+                      {s.userBudget < 1 ? (
+                        <button className={primaryBtn} disabled={busy} onClick={() => send(false, 0)}>
+                          Put {picked.name} up (you bid $0)
+                        </button>
+                      ) : (
+                        <BidInput
+                          key={`nom-${match.turn}-${picked.id}`}
+                          budget={s.userBudget}
+                          opponentBudget={s.cpuBudget}
+                          disabled={busy}
+                          disabledReason="Sending your nomination…"
+                          timed={false}
+                          onSubmit={(amount) => send(false, amount)}
+                          onPass={() => send(true)}
+                        />
+                      )}
+                      <button className="text-xs font-semibold text-neutral-500 hover:text-neutral-300" disabled={busy} onClick={() => setNominee(null)}>
+                        &larr; Pick someone else
+                      </button>
+                    </>
+                  )}
+                  <p className="text-[11px] text-neutral-600">
+                    {mine
+                      ? match.format === "live"
+                        ? "Run out of time and the best player left goes up for you."
+                        : `You have a day. Run out and ${opp} can call time: the best player left goes up for you.`
+                      : `Then ${opp} bids on them, and you bid too.`}
+                  </p>
+                </>
+              );
+            })()}
+
             {s.phase === "bidding" && s.currentPlayer && (
               <>
+                <NominatedBy draft={s} opponent={opp} />
                 {match.format === "live" ? (
                   <LiveClock
                     key={match.round_deadline ?? "none"}

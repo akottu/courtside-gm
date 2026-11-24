@@ -119,6 +119,7 @@ export default function ActivityFeed() {
         if (g.mode === "career") return "Story Mode";
         if (g.mode === "mystery") return "Mystery";
         if (g.mode === "deficit") return "Deficit";
+        if (g.mode === "nomination") return "Nomination";
         return "Standard";
       }
 

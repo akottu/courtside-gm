@@ -11,7 +11,7 @@
  */
 import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
 import { chemistryBoost } from "./chemistry";
-import { createModeDraft, type DraftState } from "./draft";
+import { createModeDraft, startNomination, type DraftState } from "./draft";
 import type { DraftRulesId } from "./draftRules";
 import { facilityFor, GM_BUDGET, GM_POOL_SIZE, gmTeamStrength, simulateGmSeries } from "./fullGm";
 import { drawPool, getPool } from "./pools";
@@ -19,7 +19,7 @@ import { random } from "./rng";
 import { simulateSeries, teamStrength, type SeriesResult } from "./simulation";
 import { STARTING_BUDGET, type Roster, type Side } from "./types";
 
-export type GameModeId = "standard" | "blacktop" | "full-gm" | "deficit" | "mystery";
+export type GameModeId = "standard" | "blacktop" | "full-gm" | "deficit" | "mystery" | "nomination";
 
 export interface GameModeDef {
   id: GameModeId;
@@ -45,6 +45,7 @@ export const GAME_MODES: GameModeDef[] = [
   { id: "full-gm", name: "Full GM", emoji: "📋", color: "#3b82f6", tagline: "13-man roster · $100", rules: "full-gm", budget: GM_BUDGET, poolSize: GM_POOL_SIZE, sealed: true, available: true },
   { id: "deficit", name: "Deficit", emoji: "📉", color: "#22c55e", tagline: "One GM starts $5–15 short", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: true, available: true },
   { id: "mystery", name: "Mystery", emoji: "❓", color: "#a855f7", tagline: "Players hidden until they're won", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: false, available: true },
+  { id: "nomination", name: "Nomination", emoji: "🎯", color: "#f97316", tagline: "Take turns picking who's up for bid", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: false, available: true },
 ];
 
 export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
@@ -99,7 +100,7 @@ export function createMatchDraft(modeId: GameModeId, category: string): DraftSta
     if (random("deficit-side") < 0.5) userBudget = short;
     else cpuBudget = short;
   }
-  const draft = createModeDraft({
+  const fresh = createModeDraft({
     category,
     pool,
     difficulty: "starter",
@@ -108,6 +109,8 @@ export function createMatchDraft(modeId: GameModeId, category: string): DraftSta
     cpuBudget,
     economyBudget: mode.budget,
   });
+  // Nomination: a coin flip decides who puts the first player up.
+  const draft = mode.id === "nomination" ? startNomination(fresh, random("nominate-first") < 0.5 ? "user" : "cpu") : fresh;
   return { ...draft, humans: ["user", "cpu"] };
 }
 
