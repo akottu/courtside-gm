@@ -57,7 +57,7 @@ export default function PlayButtons() {
         className="group flex w-full flex-col items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-4 text-center transition hover:border-amber-500 hover:bg-amber-500/20 active:scale-[0.98]"
       >
         <span className="text-xl font-extrabold text-amber-400 group-hover:text-amber-300">Quick Play</span>
-        <span className="mt-0.5 text-[11px] text-neutral-500">Random pool · vs CPU · instant game</span>
+        <span className="mt-0.5 text-[11px] text-neutral-500">Standard · random pool · vs CPU</span>
       </button>
 
       {/* Custom Game + Online */}
