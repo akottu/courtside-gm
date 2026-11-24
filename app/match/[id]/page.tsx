@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
 import BotWait from "@/components/play/BotWait";
+import { FullGmDraftPanel, FullGmFrontOffice } from "@/components/draft/FullGmPanels";
 import { isBot } from "@/lib/bots";
 import { useRouter } from "next/navigation";
 import BidInput from "@/components/BidInput";
@@ -342,6 +343,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         opponent={opp}
       />
       <div className="flex flex-1 flex-col gap-6 px-4 py-6">
+        {matchMode(match) === "full-gm" && <FullGmDraftPanel moneyLeft={s.userBudget} />}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
           {/* Mobile: tabbed roster switcher */}
           <div className="order-2 flex gap-1 md:hidden">
@@ -599,6 +601,7 @@ function FinishedMatch({
         cpuStrength={oppStrength}
         savedRecap={recap ? { text: recap, source: aiRecap ? "ai" : "template" } : null}
         status={
+          <div className="flex flex-col gap-3">
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
               Head-to-head &middot; {gameMode(mode).name} &middot; {categoryName(match.category)}
@@ -609,6 +612,8 @@ function FinishedMatch({
                 {change}
               </p>
             )}
+          </div>
+          {mode === "full-gm" && <FullGmFrontOffice draft={s} opponent={opp} />}
           </div>
         }
         actions={
