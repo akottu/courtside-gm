@@ -243,11 +243,11 @@ export interface Facility {
 
 export const FACILITY_TIERS: Facility[] = [
   { min: 0, name: "No facilities", bonus: 0 },
-  { min: 5, name: "Practice Gym", bonus: 0.5 },
-  { min: 10, name: "Training Staff", bonus: 1 },
-  { min: 20, name: "Performance Lab", bonus: 2 },
-  { min: 30, name: "Sports Science Center", bonus: 2.5 },
-  { min: 40, name: "Elite Campus", bonus: 3 },
+  { min: 5, name: "Practice Gym", bonus: 1 },
+  { min: 10, name: "Training Staff", bonus: 2 },
+  { min: 20, name: "Performance Lab", bonus: 3 },
+  { min: 30, name: "Sports Science Center", bonus: 4 },
+  { min: 40, name: "Elite Campus", bonus: 5 },
 ];
 
 /** The facility a team gets with this much money left. */

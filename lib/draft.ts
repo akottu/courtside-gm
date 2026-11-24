@@ -23,6 +23,8 @@ export interface RevealInfo {
   // True once this reveal was resolved by a forced coin flip (the second
   // time this player has hit a deadlock — tied bids or a mutual pass).
   coinFlip: boolean;
+  // Sunk Cost only: what the losing side spent on a bid it lost (all-pay).
+  lostBid?: number;
   // Sealed lists only: a bid this side had listed but could no longer
   // afford when the player came up, so it counted as a pass.
   userDropped?: number;
@@ -99,6 +101,12 @@ export interface DraftState {
    * everyone else left has been.
    */
   nomination?: { next: Side; by: Side | null; hold: number[] };
+  /**
+   * Sunk Cost: an all-pay auction. A bid you lose is still spent. A tie
+   * refunds both (the player goes to the back); a second tie is a coin
+   * flip where only the winner pays.
+   */
+  allPay?: boolean;
 }
 
 export function rulesOf(state: Pick<DraftState, "rules">): DraftRules {
@@ -264,6 +272,35 @@ function normalizeAction(action: BidAction, budget: number): { passed: boolean; 
 }
 
 /**
+ * Sunk Cost (all-pay): a lost bid is gone, so the CPU plays it like the
+ * textbook all-pay auction. It sizes up what the player is worth to itself
+ * (v, its normal bid) and to the opponent (w, the same estimate from their
+ * side). With the edge (v ≥ w) it bids at random up to w; without it, it
+ * usually sits out and otherwise bids at random up to v. So nobody can
+ * count on its bid, and it never throws good money after a player the other
+ * side wants more. Weaker CPUs play it looser and overpay.
+ */
+function allPayShade(state: DraftState, normal: number, difficulty: CpuDifficulty | undefined): BidAction {
+  const player = state.currentPlayer!;
+  const levels: Record<string, number> = { rookie: 0, easy: 0, pro: 1, starter: 2, medium: 2, "all-star": 3, superstar: 4, hard: 4, "hall-of-fame": 5, legend: 6 };
+  const level = levels[difficulty ?? "starter"] ?? 2;
+  const v = normal;
+  const theirs = cpuActionFor({ ...flipPerspective(state), allPay: false }, difficulty);
+  const w = theirs.passed ? 0 : theirs.amount;
+  const r1 = random(`allpay-go:${player.id}:${state.history.length}`);
+  const r2 = random(`allpay-amt:${player.id}:${state.history.length}`);
+  // Looser play at the low end: overbid a little and join fights it shouldn't.
+  const sloppy = (6 - level) / 6;
+  let amount: number;
+  if (w <= 0) amount = 1; // they don't want him: the cheapest win
+  else if (v >= w) amount = Math.ceil(r2 * w) + 1;
+  else if (r1 < v / w + sloppy * 0.3) amount = Math.ceil(r2 * v);
+  else return { passed: true };
+  amount = Math.round(amount * (1 + sloppy * 0.4));
+  return { passed: false, amount: Math.max(1, Math.min(amount, state.userBudget + 1, state.cpuBudget)) };
+}
+
+/**
  * What the CPU side bids on the current player. Bots that play as the user
  * use it on a flipped state (flipPerspective) with their own difficulty.
  */
@@ -289,7 +326,8 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
   const cpuDecision = rules.slotWeights
     ? getBigRosterCpuBid(bidParams, { slotWeights: rules.slotWeights, remaining: [state.currentPlayer, ...state.queue] })
     : getCpuBidForEconomy(bidParams, { startingBudget: state.economyBudget ?? STARTING_BUDGET, rosterSize: rules.rosterSize });
-  return cpuDecision.passed ? { passed: true } : { passed: false, amount: cpuDecision.amount };
+  if (cpuDecision.passed) return { passed: true };
+  return state.allPay ? allPayShade(state, cpuDecision.amount, difficulty) : { passed: false, amount: cpuDecision.amount };
 }
 
 // The CPU game: the user's action against the CPU bidder.
@@ -357,7 +395,10 @@ export function resolveRound(state: DraftState, userAction: BidAction, cpuAction
     amountPaid = cpuBid;
   }
 
-  const reveal: RevealInfo = { player, userBid, cpuBid, userPassed, cpuPassed, winner, amountPaid, tie, coinFlip };
+  // Sunk Cost: whoever was outbid still pays their bid (not on a coin flip,
+  // which only happens after a tie, and not on a pass).
+  const loserBid = state.allPay && winner !== null && !coinFlip ? (winner === "user" ? (cpuPassed ? 0 : cpuBid) : userPassed ? 0 : userBid) : 0;
+  const reveal: RevealInfo = { player, userBid, cpuBid, userPassed, cpuPassed, winner, amountPaid, tie, coinFlip, ...(loserBid > 0 ? { lostBid: loserBid } : {}) };
   const history = [...state.history, { ...reveal, round: state.history.length + 1, autoAwarded: false }];
 
   if (winner !== null) {
@@ -372,8 +413,8 @@ export function resolveRound(state: DraftState, userAction: BidAction, cpuAction
       ...(cpuPassed ? { cpuPassed: true as const } : {}),
     };
     const budgets = isUser
-      ? { userBudget: state.userBudget - amountPaid }
-      : { cpuBudget: state.cpuBudget - amountPaid };
+      ? { userBudget: state.userBudget - amountPaid, cpuBudget: state.cpuBudget - loserBid }
+      : { cpuBudget: state.cpuBudget - amountPaid, userBudget: state.userBudget - loserBid };
     const withRoster = (next: Roster) => (isUser ? { userRoster: next } : { cpuRoster: next });
 
     // Coin-flip wins: defer roster placement until the animation finishes
