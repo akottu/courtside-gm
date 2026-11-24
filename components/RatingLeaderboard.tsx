@@ -5,6 +5,7 @@ import Link from "next/link";
 import Avatar from "@/components/Avatar";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
+import { GAME_MODES } from "@/lib/modes";
 
 interface RatingRow {
   user_id: string;
@@ -15,17 +16,13 @@ interface RatingRow {
   avatar_url: string | null;
 }
 
-const FORMATS = [
-  { key: "sealed", label: "Sealed" },
-  { key: "rounds", label: "Rounds" },
-  { key: "live", label: "Live" },
-  { key: "group", label: "Group" },
-] as const;
+// One tab per rated mode: how a game was played (async, live, sealed) doesn't matter.
+const FORMATS = GAME_MODES.filter((m) => m.available).map((m) => ({ key: m.id, label: m.name }));
 
-/** Top 5 by PvP rating, with tabs for each format. */
+/** Top GMs by rating, with a tab for each rated game mode. */
 export default function RatingLeaderboard() {
   const { user } = useAuth();
-  const [tab, setTab] = useState<string>("sealed");
+  const [tab, setTab] = useState<string>("standard");
   const [rows, setRows] = useState<RatingRow[]>([]);
   const [loading, setLoading] = useState(true);
 

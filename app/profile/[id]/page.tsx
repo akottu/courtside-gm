@@ -1,5 +1,6 @@
 "use client";
 
+import ModeRatings from "@/components/ModeRatings";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
@@ -211,16 +212,7 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
             {(pvpRatings.length > 0) && (
               <section>
                 <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">Ratings</h2>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {pvpRatings.map((r) => (
-                    <StatTile
-                      key={r.format}
-                      label={r.format === "sealed" ? "Sealed list" : r.format === "rounds" ? "Round-by-round" : r.format === "group" ? "Group" : r.format}
-                      value={String(r.rating)}
-                      sub={`${r.wins}-${r.losses}`}
-                    />
-                  ))}
-                </div>
+                <ModeRatings ratings={pvpRatings} />
               </section>
             )}
 

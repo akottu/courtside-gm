@@ -1,5 +1,6 @@
 "use client";
 
+import { gameMode } from "@/lib/modes";
 import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
@@ -15,7 +16,7 @@ const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3
 function duelItem(m: MatchRow, userId: string): Item {
   const opp = viewFor(m, userId).opponentName;
   const live = m.format === "live";
-  const sub = `${categoryName(m.category)} · ${live ? "Live" : m.format === "sealed" ? "Sealed list" : "Round by round"}`;
+  const sub = `${gameMode(m.mode).name} · ${categoryName(m.category)} · ${live ? "Live" : m.format === "sealed" ? "Sealed list" : "Round by round"}`;
   const base = { key: m.id, href: `/match/${m.id}`, sub, live, at: m.last_move_at };
   if (m.status === "waiting") {
     return m.host_id === userId

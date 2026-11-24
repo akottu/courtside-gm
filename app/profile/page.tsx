@@ -1,5 +1,6 @@
 "use client";
 
+import ModeRatings from "@/components/ModeRatings";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
@@ -265,13 +266,9 @@ export default function ProfilePage() {
                     {(pvpGames.length > 0 || pvpRatings.length > 0) && (
                       <section>
                         <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">Head-to-Head</h2>
-                        {pvpRatings.length > 0 && (
-                          <div className="mb-3 grid grid-cols-2 gap-3">
-                            {pvpRatings.map((r) => (
-                              <StatTile key={r.format} label={r.format === "sealed" ? "Sealed list rating" : r.format === "rounds" ? "Round-by-round rating" : r.format === "group" ? "Group rating" : `${r.format} rating`} value={String(r.rating)} sub={`${r.wins}-${r.losses}`} />
-                            ))}
-                          </div>
-                        )}
+                        <div className="mb-3">
+                          <ModeRatings ratings={pvpRatings} />
+                        </div>
                         <ul className="flex flex-col gap-2">
                           {(showAllH2H ? headToHead : headToHead.slice(0, LIST_CAP)).map((rec) => (
                             <li key={rec.name} className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5">

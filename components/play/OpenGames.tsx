@@ -1,11 +1,12 @@
 "use client";
 
+import { gameMode } from "@/lib/modes";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
 import { groupAction } from "@/lib/groupClient";
 import { matchAction } from "@/lib/matchClient";
-import { ASYNC_LOBBY_MS, LIVE_LOBBY_MS } from "@/lib/pvp";
+import { ASYNC_LOBBY_MS, LIVE_LOBBY_MS, shotClockOf } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 import { supabase } from "@/lib/supabase";
 
@@ -43,7 +44,8 @@ export default function OpenGames() {
     const [duels, groups] = await Promise.all([
       supabase
         .from("matches")
-        .select("id, host_id, host_name, category, format, created_at")
+        // "*" rather than a column list: works before and after the modes migration.
+        .select("*")
         .eq("status", "waiting")
         .eq("visibility", "public")
         .gte("created_at", since)
@@ -77,7 +79,7 @@ export default function OpenGames() {
           host: d.host_name as string,
           category: d.category as string,
           live: d.format === "live",
-          label: d.format === "live" ? "1v1 · Live" : d.format === "sealed" ? "1v1 · Sealed list" : "1v1 · Round by round",
+          label: `${gameMode(d.mode as string | null).emoji} ${gameMode(d.mode as string | null).name} · ${d.format === "live" ? `Live · ${shotClockOf(d)}s` : d.format === "sealed" ? "Sealed list" : "Async"}`,
           seats: null,
           created: d.created_at as string,
         })),

@@ -1,0 +1,80 @@
+"use client";
+
+/** Small building blocks shared by the Online and Custom Game setup cards. */
+
+export function Label({ children }: { children: React.ReactNode }) {
+  return <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">{children}</p>;
+}
+
+/** A row of 2–3 large options, each with a one-line hint. */
+export function Choice<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: readonly (readonly [T, string, string])[];
+  onChange: (v: T) => void;
+}) {
+  return (
+    <div>
+      <Label>{label}</Label>
+      <div className={`grid gap-1.5 ${options.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+        {options.map(([v, title, hint]) => (
+          <button
+            key={v}
+            onClick={() => onChange(v)}
+            aria-pressed={value === v}
+            className={`rounded-xl border px-3 py-2 text-left transition ${
+              value === v ? "border-amber-500 bg-amber-500/10" : "border-neutral-800 hover:border-neutral-700"
+            }`}
+          >
+            <span className={`block text-sm font-bold ${value === v ? "text-amber-300" : "text-neutral-200"}`}>{title}</span>
+            <span className="block text-[11px] leading-snug text-neutral-500">{hint}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** A compact row of small numeric/text chips (shot clock, group size, CPU tier). */
+export function Chips<T extends string | number>({
+  label,
+  value,
+  options,
+  onChange,
+  render = (v) => String(v),
+}: {
+  label: string;
+  value: T;
+  options: readonly T[];
+  onChange: (v: T) => void;
+  render?: (v: T) => string;
+}) {
+  return (
+    <div>
+      <Label>{label}</Label>
+      <div className="flex gap-1.5">
+        {options.map((o) => (
+          <button
+            key={String(o)}
+            onClick={() => onChange(o)}
+            aria-pressed={value === o}
+            className={`h-9 min-w-0 flex-1 truncate rounded-lg border px-1 text-xs font-bold transition ${
+              value === o ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-neutral-800 text-neutral-500 hover:text-neutral-300"
+            }`}
+          >
+            {render(o)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function ShotClockPicker({ value, options, onChange }: { value: number; options: readonly number[]; onChange: (v: number) => void }) {
+  return <Chips label="Shot clock · per bid" value={value} options={options} onChange={onChange} render={(s) => `${s}s`} />;
+}

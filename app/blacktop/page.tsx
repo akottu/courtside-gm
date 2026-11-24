@@ -1,5 +1,6 @@
 "use client";
 
+import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
@@ -27,11 +28,13 @@ export default function BlacktopPage() {
   );
 }
 
-const DIFFICULTY = "starter" as const;
+const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 
 function BlacktopInner() {
   const router = useRouter();
   const params = useSearchParams();
+  // Custom games vs a CPU pass ?diff=; the mode's own default otherwise.
+  const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const initRef = useRef(false);
 
@@ -57,7 +60,7 @@ function BlacktopInner() {
         cpuBudget: BLACKTOP_BUDGET,
       })
     );
-  }, [params, router, setDraft]);
+  }, [params, router, setDraft, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(

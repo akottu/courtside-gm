@@ -1,26 +1,28 @@
 "use client";
 
-import ChallengeByName from "@/components/play/ChallengeByName";
-import CreateMatch from "@/components/play/CreateMatch";
+import { Suspense } from "react";
+import CustomGameSetup from "@/components/play/CustomGameSetup";
 import GmName from "@/components/play/GmName";
 import JoinByCode from "@/components/play/JoinByCode";
 import PageHeading from "@/components/play/PageHeading";
-// import Rankings from "@/components/play/Rankings";
+import PendingChallenges from "@/components/play/PendingChallenges";
 import YourGames from "@/components/play/YourGames";
 import SiteHeader from "@/components/SiteHeader";
 
-export default function FriendsPage() {
+/** Custom Game (route kept at /play/friends so old links and invites still work). */
+export default function CustomGamePage() {
   return (
     <>
       <SiteHeader />
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-7 px-5 py-10">
-        <PageHeading title="vs Friends" subtitle="Set it up, send the link. Only people with the link or code can join." />
+        <PageHeading title="Custom Game" subtitle="Any mode, any pool, any opponent: a friend, a player you challenge, or a CPU." />
+        <PendingChallenges />
         <YourGames scope="friends" hideWhenEmpty />
-        <ChallengeByName />
-        <CreateMatch audience="friends" />
+        <Suspense fallback={null}>
+          <CustomGameSetup />
+        </Suspense>
         <JoinByCode />
         <GmName />
-        {/* <Rankings /> — hidden until more online play */}
       </main>
     </>
   );

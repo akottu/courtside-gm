@@ -19,6 +19,10 @@ interface SealedListFormProps {
   tieRule?: string;
   /** Prefill with previous bids (for re-editing an existing submission). */
   initialBids?: SealedBid[] | null;
+  /** Your starting budget (the mode's, or Deficit's short one). */
+  budget?: number;
+  /** Players you need (the mode's roster size). */
+  rosterSize?: number;
 }
 
 /**
@@ -36,6 +40,8 @@ export default function SealedListForm({
   onSubmit,
   tieRule = "Ties go to the back of the line, then a coin flip.",
   initialBids,
+  budget = STARTING_BUDGET,
+  rosterSize = 5,
 }: SealedListFormProps) {
   const [lines, setLines] = useState<Record<number, Line>>(() => {
     if (initialBids && initialBids.length > 0) {
@@ -64,7 +70,7 @@ export default function SealedListForm({
 
   const total = pool.reduce((t, p) => t + (lineFor(p.id).passed ? 0 : lineFor(p.id).amount), 0);
   const bidCount = pool.filter((p) => !lineFor(p.id).passed).length;
-  const over = total > STARTING_BUDGET;
+  const over = total > budget;
 
   return (
     <div className="flex w-full flex-col gap-3">
@@ -78,7 +84,7 @@ export default function SealedListForm({
           <>
             Bid on every player at once. They come up <span className="font-semibold text-neutral-200">top to bottom</span>
             ; higher bid wins and pays their bid. If a player comes up and you can&rsquo;t afford what you listed, that
-            bid is dropped. {tieRule} You need 5 players and have ${STARTING_BUDGET}.
+            bid is dropped. {tieRule} You need {rosterSize} players and have ${budget}.
           </>
         )}
       </div>
@@ -125,14 +131,14 @@ export default function SealedListForm({
                     disabled={line.passed}
                     onChange={(e) => {
                       const n = Number(e.target.value.replace(/[^0-9]/g, "") || "0");
-                      set(p.id, { amount: Math.min(STARTING_BUDGET, n) });
+                      set(p.id, { amount: Math.min(budget, n) });
                     }}
                     className="h-8 w-11 rounded-lg border border-neutral-800 bg-neutral-950 text-center font-mono text-[16px] font-bold text-white focus:border-amber-500 focus:outline-none disabled:text-neutral-700"
                   />
                   <button
                     type="button"
                     aria-label={`Raise bid on ${p.name}`}
-                    disabled={line.passed || line.amount >= STARTING_BUDGET}
+                    disabled={line.passed || line.amount >= budget}
                     onClick={() => set(p.id, { amount: line.amount + 1 })}
                     className="h-8 w-8 rounded-lg border border-neutral-800 text-neutral-400 transition hover:border-neutral-600 disabled:opacity-30"
                   >

@@ -30,6 +30,13 @@ export type CpuDifficulty =
   | "medium"
   | "hard";
 
+export const CPU_TIER_IDS = ["rookie", "pro", "starter", "all-star", "superstar", "hall-of-fame", "legend"] as const;
+
+/** A difficulty from a URL parameter, or the fallback when it's missing or unknown. */
+export function parseDifficulty(value: string | null | undefined, fallback: CpuDifficulty): CpuDifficulty {
+  return (CPU_TIER_IDS as readonly string[]).includes(value ?? "") ? (value as CpuDifficulty) : fallback;
+}
+
 /** Normalize legacy difficulty names to new tier names. */
 export function normalizeDifficulty(d: CpuDifficulty): Exclude<CpuDifficulty, "easy" | "medium" | "hard"> {
   if (d === "easy") return "pro";

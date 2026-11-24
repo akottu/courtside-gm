@@ -13,19 +13,19 @@ import PlayerCard from "@/components/PlayerCard";
 import RosterSlot from "@/components/RosterSlot";
 import LiveClock from "@/components/play/LiveClock";
 import SealedListForm from "@/components/SealedListForm";
-import { draftBoxScores } from "@/lib/draftBoxScores";
-import SeriesResult from "@/components/SeriesResult";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
-import { openSlots, type HistoryEntry } from "@/lib/draft";
+import { openSlots, rulesOf, type HistoryEntry } from "@/lib/draft";
+import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import { gameMode, modeStrength, seriesTitle } from "@/lib/modes";
 import { matchAction, useMatch } from "@/lib/matchClient";
 import { generateSeriesNarrative } from "@/lib/narrative";
-import { penaltyForSlot } from "@/lib/positionPenalty";
 import {
   canCallOff,
   canCallTime,
   canClaimForfeit,
-  LIVE_BID_SECONDS,
+  shotClockOf,
+  matchMode,
   missesToTakeover,
   personalizeRecap,
   sideOf,
@@ -37,7 +37,6 @@ import { categoryName } from "@/lib/stats";
 import { usePresence } from "@/lib/usePresence";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
 import { announcePlayed } from "@/lib/AchievementsContext";
-import { teamStrength } from "@/lib/simulation";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -132,7 +131,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     );
   }
 
-  const cat = categoryName(match.category);
+  const cat = `${gameMode(matchMode(match)).name} · ${categoryName(match.category)}`;
   const isHost = match.host_id === user.id;
   const errorLine = actionError && <p className="text-sm text-red-400">{actionError}</p>;
 
@@ -154,7 +153,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           <h1 className="text-2xl font-extrabold text-white">Waiting for an opponent</h1>
           <p className="text-sm text-neutral-400">
             {match.format === "live"
-              ? `Live match: stay on this page. The draft starts the moment they join, with a ${LIVE_BID_SECONDS}-second clock on every player.`
+              ? `Live match: stay on this page. The draft starts the moment they join, with a ${shotClockOf(match)}-second clock on every player.`
               : match.visibility === "public"
                 ? "Your game is listed in Online for anyone to join. You can also send the link."
                 : "Send this link to a friend. The draft starts as soon as they join."}
@@ -199,7 +198,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           {match.format === "sealed"
             ? "Sealed list: you each bid on the whole pool in one turn, and the draft plays out once both lists are in."
             : match.format === "live"
-              ? `Live: you're both on now, bidding one player at a time with a ${LIVE_BID_SECONDS}-second clock. Run out of time and you pass.`
+              ? `Live: you're both on now, bidding one player at a time with a ${shotClockOf(match)}-second clock. Run out of time and you pass.`
               : "Round by round: bid on one player at a time, with a day per bid. The board updates live when you're both on."}
         </p>
         <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "join", id: match.id })}>
@@ -223,7 +222,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   const opp = view.opponentName;
 
   if (match.status === "done" || match.status === "forfeit") {
-    return <FinishedMatch match={match} userId={user.id} onRematch={() => void act({ op: "create", category: match.category, format: match.format }, (d) => router.push(`/match/${d.id}`))} busy={busy} errorLine={errorLine} />;
+    return <FinishedMatch match={match} userId={user.id} onRematch={() => void act({ op: "create", category: match.category, format: match.format, mode: matchMode(match), shotClock: match.shot_clock ?? undefined }, (d) => router.push(`/match/${d.id}`))} busy={busy} errorLine={errorLine} />;
   }
 
   if (match.format === "sealed") {
@@ -249,6 +248,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             busy={busy}
             submitted={view.myBidIn ? (myBid?.list ?? []) : null}
             onSubmit={(list) => void act({ op: "list", id: match.id, bids: list })}
+            budget={s.userBudget}
+            rosterSize={rulesOf(s).rosterSize}
           />
           {errorLine}
           {canClaimForfeit(match, user.id) && (
@@ -276,7 +277,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Live &middot; {cat}</p>
         <h1 className="text-2xl font-extrabold text-white">You vs {opp}</h1>
         <p className="text-sm text-neutral-400">
-          The {LIVE_BID_SECONDS}-second shot clock starts once you&rsquo;re both ready. Stay on this page.
+          The {shotClockOf(match)}-second shot clock starts once you&rsquo;re both ready. Stay on this page.
         </p>
         <div className="flex w-full flex-col gap-2">
           {[
@@ -318,6 +319,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
 
   const myPlacement = s.phase === "placing" && s.pendingSide === "user" && s.pendingEntry && s.placementOptions;
   const penaltyMode = myPlacement && s.placementOptions!.length === openSlots(s.userRoster);
+  // The mode's roster rules: slot names (and Full GM's weights), penalties.
+  const rules = rulesOf(s);
+  const slotLabelOf = (i: number) => (rules.slotNotes ? `${rules.slotLabels[i]} · ${rules.slotNotes[i]}` : rules.slotLabels[i]);
   const last = lastResolved(s.history);
 
   return (
@@ -359,8 +363,10 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   key={i}
                   entry={entry}
                   index={i}
+                  slotLabel={slotLabelOf(i)}
+                  slotPenalty={rules.penalty}
                   placeable={Boolean(myPlacement) && (s.placementOptions?.includes(i) ?? false) && !busy}
-                  penalty={penaltyMode && s.pendingEntry ? penaltyForSlot(s.pendingEntry.player.positions, i) : undefined}
+                  penalty={penaltyMode && s.pendingEntry ? rules.penalty(s.pendingEntry.player.positions, i) : undefined}
                   onPlace={(slot) => void act({ op: "place", id: match.id, slot })}
                 />
               ))}
@@ -493,7 +499,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             <h2 className="mb-2 hidden truncate text-sm font-semibold text-neutral-400 md:block">{opp}&rsquo;s Roster</h2>
             <div className="flex flex-col gap-2">
               {s.cpuRoster.map((entry, i) => (
-                <RosterSlot key={i} entry={entry} index={i} />
+                <RosterSlot key={i} entry={entry} index={i} slotLabel={slotLabelOf(i)} slotPenalty={rules.penalty} />
               ))}
             </div>
           </div>
@@ -546,102 +552,74 @@ function FinishedMatch({
     void matchAction({ op: "recap", id: match.id });
   }, [match.id, match.status, match.series]);
 
+  const mode = matchMode(match);
+  const moneyLeft = (side: "user" | "cpu") => (mode === "full-gm" ? (side === "user" ? s.userBudget : s.cpuBudget) : 0);
+  const userStrength = modeStrength(mode, s.userRoster, match.category, moneyLeft("user"));
+  const oppStrength = modeStrength(mode, s.cpuRoster, match.category, moneyLeft("cpu"));
+  const series = view.series;
+  const resultText =
+    match.status === "forfeit"
+      ? won
+        ? `${opp.toUpperCase()} FORFEITED · YOU WIN`
+        : `YOU FORFEITED TO ${opp.toUpperCase()}`
+      : series
+        ? `${won ? "YOU WIN" : "YOU LOSE"} ${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`
+        : undefined;
+
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-4 py-10">
-        <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-            Head-to-head &middot; {categoryName(match.category)}
-          </p>
-          <h1 className="mt-1 text-2xl font-extrabold text-white">
-            {match.status === "forfeit" ? (won ? `${opp} forfeited — you win` : `You forfeited to ${opp}`) : `You vs ${opp}`}
-          </h1>
-          {change !== null && (
-            <p className={`mt-1 font-mono text-sm font-bold ${change >= 0 ? "text-emerald-400" : "text-red-400"}`}>
-              Rating {change >= 0 ? "+" : ""}
-              {change}
+      <ModeResults
+        draft={s}
+        series={series ?? { games: [], userWins: 0, cpuWins: 0, winner: won ? "user" : "cpu" }}
+        seriesTitle={seriesTitle(mode)}
+        resultText={resultText}
+        opponent={opp}
+        userStrength={userStrength}
+        cpuStrength={oppStrength}
+        savedRecap={recap ? { text: recap, source: aiRecap ? "ai" : "template" } : null}
+        status={
+          <div className="text-center">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+              Head-to-head &middot; {gameMode(mode).name} &middot; {categoryName(match.category)}
             </p>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-          {[
-            { title: "Your Squad", roster: s.userRoster, mine: true },
-            { title: `${opp}'s Squad`, roster: s.cpuRoster, mine: false },
-          ].map(({ title, roster, mine }) => (
-            <div key={title}>
-              <h2
-                className={`mb-3 text-center text-sm font-semibold uppercase tracking-wide ${mine ? "text-amber-400" : "text-neutral-400"}`}
-              >
-                {title} &mdash; Avg: {teamStrength(roster).toFixed(1)}
-              </h2>
-              <div className="flex flex-col gap-1.5">
-                {roster.map((entry, i) =>
-                  entry ? (
-                    <PlayerCard
-                      key={i}
-                      player={entry.player}
-                      showRating
-                      yourBid={entry.paid}
-                      slotIndex={i}
-                      chemistryBonus={0}
-                      size="row"
-                    />
-                  ) : null
-                )}
+            {change !== null && (
+              <p className={`mt-1 font-mono text-sm font-bold ${change >= 0 ? "text-emerald-400" : "text-red-400"}`}>
+                {gameMode(mode).name} rating {change >= 0 ? "+" : ""}
+                {change}
+              </p>
+            )}
+          </div>
+        }
+        actions={
+          <>
+            {series && match.status === "done" && (
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <CopyScoreBlock series={series} userRoster={s.userRoster} category={match.category} opponent={opp} />
+                <ShareButton
+                  params={{
+                    k: "result",
+                    m: match.id,
+                    w: won ? 1 : 0,
+                    s: `${series.userWins}-${series.cpuWins}`,
+                    o: opp,
+                    c: match.category,
+                    p: lineupIds(s.userRoster),
+                  }}
+                  text={`${won ? "Beat" : "Lost to"} ${opp} ${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)} on Courtside GM. Think you can do better?`}
+                />
               </div>
-            </div>
-          ))}
-        </div>
-
-        {view.series && match.status === "done" && (
-          <div>
-            <h2 className="mb-4 text-center text-2xl font-extrabold text-white">7-Game Series</h2>
-            <SeriesResult
-              series={view.series}
-              narrative={recap}
-              recapSource={aiRecap ? "ai" : "template"}
-              opponent={opp}
-              boxScores={draftBoxScores(s, view.series.games)}
-            />
-          </div>
-        )}
-
-        {view.series && match.status === "done" && (
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <CopyScoreBlock
-              series={view.series}
-              userRoster={s.userRoster}
-              category={match.category}
-              opponent={opp}
-            />
-            <ShareButton
-              params={{
-                k: "result",
-                m: match.id,
-                w: won ? 1 : 0,
-                s: `${view.series.userWins}-${view.series.cpuWins}`,
-                o: opp,
-                c: match.category,
-                p: lineupIds(s.userRoster),
-              }}
-              text={`${won ? "Beat" : "Lost to"} ${opp} ${Math.max(view.series.userWins, view.series.cpuWins)}-${Math.min(view.series.userWins, view.series.cpuWins)} on Courtside GM. Think you can do better?`}
-            />
-          </div>
-        )}
-        {s.history.length > 0 && <DraftHistory history={s.history} opponent={opp} />}
-        {errorLine}
-
-        <div className="mx-auto flex w-full max-w-xs gap-3">
-          <Link href="/play/online" className={`${secondaryBtn} w-1/3 text-center`}>
-            Online
-          </Link>
-          <button className={`${primaryBtn} w-2/3`} disabled={busy} onClick={onRematch}>
-            New match
-          </button>
-        </div>
-      </main>
+            )}
+            {errorLine}
+            <ResultButton onClick={onRematch} disabled={busy}>
+              New match
+            </ResultButton>
+            <ResultButton variant="quiet" onClick={() => (window.location.href = "/play/online")}>
+              Online
+            </ResultButton>
+          </>
+        }
+      />
     </>
   );
 }

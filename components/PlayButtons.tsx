@@ -8,6 +8,7 @@ import { useMyMatches } from "@/lib/matchClient";
 import { useMyGroups } from "@/lib/groupClient";
 import { isMyMove } from "@/lib/pvp";
 import { pickRandomPool } from "@/lib/randomPool";
+import { usePendingChallenges } from "@/lib/usePendingChallenges";
 
 /**
  * Main play buttons: Quick Play (immediate CPU game), Custom Game (full setup),
@@ -18,6 +19,8 @@ export default function PlayButtons() {
   const { user } = useAuth();
   const { matches } = useMyMatches(user?.id ?? null);
   const { groups } = useMyGroups(user?.id ?? null);
+  // Challenges waiting on your answer count toward the Custom Game badge.
+  const { challenges } = usePendingChallenges();
 
   // Count urgent games
   let customUrgent = 0;
@@ -39,6 +42,8 @@ export default function PlayButtons() {
       }
     }
   }
+
+  customUrgent += challenges.length;
 
   function handleQuickPlay() {
     router.push(`/draft?category=${pickRandomPool()}`);
@@ -62,7 +67,7 @@ export default function PlayButtons() {
           className="group relative flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
         >
           <span className="text-base font-extrabold text-white group-hover:text-amber-400">Custom Game</span>
-          <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">Friends · CPU · Groups</span>
+          <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">Any mode · friends · CPU</span>
           {customUrgent > 0 && (
             <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-lg shadow-red-500/30">
               {customUrgent}
@@ -74,7 +79,7 @@ export default function PlayButtons() {
           className="group relative flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
         >
           <span className="text-base font-extrabold text-white group-hover:text-amber-400">Online</span>
-          <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">Rated 1v1 · Any pool</span>
+          <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">Rated 1v1 · Pick a mode</span>
           {onlineUrgent > 0 && (
             <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-lg shadow-red-500/30">
               {onlineUrgent}

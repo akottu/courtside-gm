@@ -1,6 +1,7 @@
 import type { DraftState } from "./draft";
 import { flipPerspective } from "./draft";
 import type { SeriesResult } from "./simulation";
+import type { GameModeId } from "./modes";
 import type { CategoryId, Side } from "./types";
 
 /**
@@ -19,8 +20,13 @@ export type MatchStatus = "waiting" | "active" | "done" | "forfeit" | "cancelled
 export type MatchFormat = "sealed" | "rounds" | "live";
 export type Visibility = "private" | "public";
 
-/** Live 1v1: seconds on the shot clock for each round. */
+/** Live 1v1: seconds on the shot clock for each round (the default). */
 export const LIVE_BID_SECONDS = 24;
+/** Shot clock choices for live games. */
+export const SHOT_CLOCK_OPTIONS = [12, 24, 45] as const;
+export function shotClockOf(match: Pick<MatchRow, "shot_clock">): number {
+  return SHOT_CLOCK_OPTIONS.includes(match.shot_clock as (typeof SHOT_CLOCK_OPTIONS)[number]) ? (match.shot_clock as number) : LIVE_BID_SECONDS;
+}
 /** Live 1v1: seconds to pick a roster slot for a player you won. */
 export const LIVE_PLACE_SECONDS = 8;
 /** Live group: minutes everyone has to lock in their list once it starts. */
@@ -44,6 +50,12 @@ export interface MatchRow {
   id: string;
   code: string;
   category: CategoryId;
+  /** The rated game mode (null on matches from before modes = standard). */
+  mode?: GameModeId | null;
+  /** Live only: seconds per bid (null = the 24s default). */
+  shot_clock?: number | null;
+  /** A direct challenge: only this player may join, and they can decline. */
+  invitee_id?: string | null;
   format: MatchFormat;
   visibility: Visibility;
   /** When the current move is due: the shot clock (live) or the daily clock (async). */
@@ -130,11 +142,19 @@ export function canClaimForfeit(match: MatchRow, userId: string, now = Date.now(
   return owing.includes(opponent) && !owing.includes(side) && now - new Date(match.last_move_at).getTime() >= FORFEIT_AFTER_MS;
 }
 
-/** Elo change for the first player, given scoreA = 1 (A won) or 0 (A lost). */
-export function eloChange(ratingA: number, ratingB: number, scoreA: 0 | 1, k = ELO_K): number {
-  const expectedA = 1 / (1 + Math.pow(10, (ratingB - ratingA) / 400));
+/**
+ * Elo change for the first player, given scoreA = 1 (A won) or 0 (A lost).
+ * `handicapA` (Elo points) is added to A's rating for the expected result
+ * only: Deficit's short side gets a negative one, so beating the odds pays
+ * more and losing costs less.
+ */
+export function eloChange(ratingA: number, ratingB: number, scoreA: 0 | 1, k = ELO_K, handicapA = 0): number {
+  const expectedA = 1 / (1 + Math.pow(10, (ratingB - (ratingA + handicapA)) / 400));
   return Math.round(k * (scoreA - expectedA));
 }
+
+/** The match's mode, defaulting older matches to Standard. */
+export const matchMode = (match: Pick<MatchRow, "mode">): GameModeId => match.mode ?? "standard";
 
 /** Missed clocks in a row before the CPU plays a seat: a day each async, seconds live. */
 export function missesToTakeover(format: MatchFormat): number {

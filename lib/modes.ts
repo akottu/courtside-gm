@@ -1,0 +1,133 @@
+/**
+ * The rated head-to-head game modes. One definition per mode — rules,
+ * budget, pool size, team strength and series sim — shared by the match
+ * server, the match screen, ratings, leaderboards and profiles, so they
+ * always agree.
+ *
+ * Ratings are per mode, however the game was played (async, live, sealed
+ * lists, round by round). Gauntlet and Playoff Run are built around CPUs and
+ * keep their own standings instead of a rating.
+ */
+import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
+import { chemistryBoost } from "./chemistry";
+import { createModeDraft, type DraftState } from "./draft";
+import type { DraftRulesId } from "./draftRules";
+import { facilityFor, GM_BUDGET, GM_POOL_SIZE, gmTeamStrength, simulateGmSeries } from "./fullGm";
+import { drawPool, getPool } from "./pools";
+import { random } from "./rng";
+import { simulateSeries, teamStrength, type SeriesResult } from "./simulation";
+import { STARTING_BUDGET, type Roster, type Side } from "./types";
+
+export type GameModeId = "standard" | "blacktop" | "full-gm" | "deficit" | "mystery";
+
+export interface GameModeDef {
+  id: GameModeId;
+  name: string;
+  emoji: string;
+  /** Accent color, matching the home page tiles. */
+  color: string;
+  tagline: string;
+  rules: DraftRulesId;
+  /** Full starting budget for each side (Deficit cuts one side's). */
+  budget: number;
+  /** Players drawn into a match's pool; a pool must have at least this many. */
+  poolSize: number;
+  /** Sealed lists work for this mode (Mystery hides players, so it doesn't). */
+  sealed: boolean;
+  /** Playable head-to-head yet. Mystery needs server-side hidden players first. */
+  available: boolean;
+}
+
+export const GAME_MODES: GameModeDef[] = [
+  { id: "standard", name: "Standard", emoji: "⭐", color: "#f59e0b", tagline: "5-man roster · $25 each", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: true, available: true },
+  { id: "blacktop", name: "Blacktop", emoji: "🏀", color: "#06b6d4", tagline: "3v3 · $15 · first to 21", rules: "blacktop", budget: BLACKTOP_BUDGET, poolSize: BLACKTOP_POOL_SIZE, sealed: true, available: true },
+  { id: "full-gm", name: "Full GM", emoji: "📋", color: "#3b82f6", tagline: "13-man roster · $100", rules: "full-gm", budget: GM_BUDGET, poolSize: GM_POOL_SIZE, sealed: true, available: true },
+  { id: "deficit", name: "Deficit", emoji: "📉", color: "#22c55e", tagline: "One GM starts $5–15 short", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: true, available: true },
+  { id: "mystery", name: "Mystery", emoji: "❓", color: "#a855f7", tagline: "Players hidden until they're won", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: false, available: false },
+];
+
+export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
+
+export function isGameMode(id: unknown): id is GameModeId {
+  return typeof id === "string" && (RATED_MODE_IDS as string[]).includes(id);
+}
+
+export function gameMode(id: string | null | undefined): GameModeDef {
+  return GAME_MODES.find((m) => m.id === id) ?? GAME_MODES[0];
+}
+
+/** Deficit: the short side's budget, $10–20 (seeded, so the server and replays agree). */
+export function deficitBudget(): number {
+  return 10 + Math.floor(random("deficit-budget") * 11);
+}
+
+/**
+ * Rating handicap for Deficit, in Elo points per dollar of budget gap. The
+ * short side is treated as this much weaker when computing the expected
+ * result, so beating the odds pays more and losing costs less. Equal-skill
+ * simulations put the real effect at ~4–6 points per dollar; tune with data.
+ */
+export const DEFICIT_ELO_PER_DOLLAR = 5;
+
+/**
+ * A head-to-head draft for a mode. Must run inside the match seed. In
+ * Deficit a coin flip picks the side that starts short.
+ */
+export function createMatchDraft(modeId: GameModeId, category: string): DraftState {
+  const mode = gameMode(modeId);
+  const pool =
+    mode.id === "blacktop" || mode.id === "full-gm"
+      ? [...getPool(category)].sort(() => random("pvp-pool") - 0.5).slice(0, mode.poolSize)
+      : drawPool(category);
+  let userBudget = mode.budget;
+  let cpuBudget = mode.budget;
+  if (mode.id === "deficit") {
+    const short = deficitBudget();
+    if (random("deficit-side") < 0.5) userBudget = short;
+    else cpuBudget = short;
+  }
+  const draft = createModeDraft({
+    category,
+    pool,
+    difficulty: "starter",
+    rules: mode.rules,
+    userBudget,
+    cpuBudget,
+    economyBudget: mode.budget,
+  });
+  return { ...draft, humans: ["user", "cpu"] };
+}
+
+/** Each side's starting budget, read back from a draft (for Deficit's handicap). */
+export function startingBudgets(state: DraftState): Record<Side, number> {
+  const spent = (side: Side) =>
+    (side === "user" ? state.userRoster : state.cpuRoster).reduce((sum, e) => sum + (e?.paid ?? 0), 0);
+  return { user: state.userBudget + spent("user"), cpu: state.cpuBudget + spent("cpu") };
+}
+
+/** Team strength as the mode's sim sees it (chemistry, Full GM weights and facilities). */
+export function modeStrength(modeId: GameModeId, roster: Roster, category: string, moneyLeft = 0): number {
+  const mode = gameMode(modeId);
+  if (mode.id === "blacktop") return blacktopTeamStrength(roster, category);
+  if (mode.id === "full-gm") return gmTeamStrength(roster, category) + facilityFor(moneyLeft).bonus;
+  return teamStrength(roster) + chemistryBoost(roster, category);
+}
+
+/** The series for a finished draft, by the mode's own sim. Must run inside the match seed. */
+export function simulateMatchSeries(modeId: GameModeId, state: DraftState): SeriesResult {
+  const mode = gameMode(modeId);
+  if (mode.id === "blacktop") {
+    const bt = simulateBlacktopSeries(state.userRoster, state.cpuRoster, state.category, "pvp-bt");
+    // One game on a neutral court, in the shared series shape.
+    return { ...bt, games: bt.games.map((g) => ({ ...g, userHomeCourt: false })) };
+  }
+  if (mode.id === "full-gm") {
+    return simulateGmSeries(state.userRoster, state.cpuRoster, "pvp-gm", state.category, { user: state.userBudget, cpu: state.cpuBudget });
+  }
+  return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp");
+}
+
+/** The game label in a series ("Game 3", or "The Game" for Blacktop's single game). */
+export function seriesTitle(modeId: GameModeId): string {
+  return modeId === "blacktop" ? "Game to 21" : "7-Game Series";
+}

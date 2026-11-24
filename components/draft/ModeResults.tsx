@@ -231,10 +231,12 @@ export function ResultButton({
   onClick,
   children,
   variant = "primary",
+  disabled = false,
 }: {
   onClick: () => void;
   children: ReactNode;
   variant?: "primary" | "secondary" | "quiet";
+  disabled?: boolean;
 }) {
   const cls =
     variant === "primary"
@@ -243,7 +245,7 @@ export function ResultButton({
         ? "border border-amber-500/50 bg-amber-500/10 py-3 font-bold text-amber-300 hover:bg-amber-500/20"
         : "border border-neutral-700 bg-neutral-800 py-2.5 text-sm font-bold text-neutral-400 hover:bg-neutral-700";
   return (
-    <button onClick={onClick} className={`flex-1 rounded-xl transition active:scale-[0.98] ${cls}`}>
+    <button onClick={onClick} disabled={disabled} className={`flex-1 rounded-xl transition active:scale-[0.98] disabled:opacity-50 ${cls}`}>
       {children}
     </button>
   );

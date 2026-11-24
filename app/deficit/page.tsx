@@ -1,20 +1,22 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useRef } from "react";
+import { useSearchParams } from "next/navigation";
+import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
 import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import { chemistryBoost } from "@/lib/chemistry";
 import { createModeDraft, rulesOf } from "@/lib/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { drawPool, poolName } from "@/lib/pools";
+import { drawPool, isValidPoolId, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { random, setSeed } from "@/lib/rng";
 import { simulateSeries, teamStrength } from "@/lib/simulation";
 import { useModeDraft } from "@/lib/useModeDraft";
 
 const CPU_BUDGET = 25;
-const DIFFICULTY = "starter" as const;
+const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 
 export default function DeficitPage() {
   return (
@@ -25,6 +27,9 @@ export default function DeficitPage() {
 }
 
 function DeficitInner() {
+  const params = useSearchParams();
+  // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
+  const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const startingBudget = useRef(CPU_BUDGET);
   const initRef = useRef(false);
@@ -35,11 +40,12 @@ function DeficitInner() {
     if (initRef.current) return;
     initRef.current = true;
     setSeed(`deficit-${Date.now()}`);
-    const poolId = pickRandomPool();
+    const requested = params.get("category");
+    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
     const userBudget = 10 + Math.floor(random("deficit-budget") * 11);
     startingBudget.current = userBudget;
     setDraft(createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY, userBudget, cpuBudget: CPU_BUDGET }));
-  }, [setDraft]);
+  }, [setDraft, params, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(

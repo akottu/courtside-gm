@@ -1,13 +1,12 @@
-import { getPool } from "./pools";
-import { createDraft, pickSlotFromOptions, placeUserPick, resolveRound, settle, type BidAction, type DraftState } from "./draft";
+import { cpuActionFor as engineCpuAction, pickSlotFromOptions, placeUserPick, resolveRound, rulesOf, settle, type BidAction, type DraftState } from "./draft";
 import { buildGameRecord, type NewGameRecord } from "./gameRecords";
-import { getCpuBid } from "./cpu";
 import { generateSeriesNarrative } from "./narrative";
-import { eloChange, flipSeries, personalizeRecap, sealedPoolOf, sideOf, type MatchRow, type SealedBid } from "./pvp";
+import { createMatchDraft, DEFICIT_ELO_PER_DOLLAR, simulateMatchSeries, startingBudgets } from "./modes";
+import { eloChange, flipSeries, matchMode, personalizeRecap, sealedPoolOf, sideOf, type MatchRow, type SealedBid } from "./pvp";
 import { flipPerspective } from "./draft";
 import { setSeed } from "./rng";
-import { simulateSeries, type SeriesResult } from "./simulation";
-import { ROSTER_SIZE, STARTING_BUDGET, type Player, type Side } from "./types";
+import { type SeriesResult } from "./simulation";
+import { type Player, type Side } from "./types";
 
 /**
  * The server's match rules as pure functions: given the current match row
@@ -60,11 +59,11 @@ function seedOf(match: MatchRow): string {
 export function joinPatch(match: MatchRow, userId: string, displayName: string): MatchPatch {
   if (match.status !== "waiting") throw new MatchRuleError("This match has already started.");
   if (match.host_id === userId) throw new MatchRuleError("You can't join your own match.");
-  // Round by round and live: each player picks the slot for anyone they win
-  // (when there's a real choice), like the CPU game. Sealed lists resolve in
-  // one go, so there every won player goes straight to their best slot.
+  if (match.invitee_id && match.invitee_id !== userId) throw new MatchRuleError("This challenge is for someone else.");
+  // The mode's own draft: roster size, budgets (Deficit picks a short side
+  // by coin flip), pool size. Players are placed in their best open slot.
   const humans: Side[] = match.format === "sealed" ? [] : ["user", "cpu"];
-  const state = withSeed(seedOf(match), () => createDraft(match.category, getPool(match.category), humans));
+  const state = withSeed(seedOf(match), () => ({ ...createMatchDraft(matchMode(match), match.category), humans }));
   return { status: "active", guest_id: userId, guest_name: displayName, state, turn: 0, host_bid_in: false, guest_bid_in: false };
 }
 
@@ -121,24 +120,27 @@ export function placePatch(match: MatchRow, userId: string, slot: number): Match
   return withSeed(seedOf(match), () => progressPatch(match, settle(placeUserPick(state, slot))));
 }
 
-/** What the CPU bids for a seat it's playing (the same logic as the vs CPU game). */
+/**
+ * What the CPU bids for a seat it's playing: the vs CPU logic for the
+ * match's mode (roster size, budgets, Full GM pricing), from that seat.
+ */
 export function cpuActionFor(match: MatchRow, side: Side): BidAction {
   const s = match.state;
   if (!s?.currentPlayer) return { passed: true };
-  const budget = side === "user" ? s.userBudget : s.cpuBudget;
-  const roster = side === "user" ? s.userRoster : s.cpuRoster;
-  const d = getCpuBid({ player: s.currentPlayer, budget, slotsRemaining: roster.filter((e) => e === null).length });
-  return d.passed ? { passed: true } : { passed: false, amount: Math.min(budget, Math.max(0, Math.round(d.amount))) };
+  // The engine's CPU bids from the "cpu" side; flip to bid for the host.
+  const view = side === "cpu" ? s : flipPerspective(s);
+  return engineCpuAction({ ...view, difficulty: "all-star" });
 }
 
-/** A sealed list for a seat the CPU is playing: its bid on every player, full budget. */
+/** A sealed list for a seat the CPU is playing: its bid on every player, as if each came up first. */
 export function cpuListFor(match: MatchRow, side: Side): SealedBid[] {
   const s = match.state;
   if (!s) return [];
-  const budget = side === "user" ? s.userBudget : s.cpuBudget;
-  return sealedPoolOf(s).map((player) => {
-    const d = getCpuBid({ player, budget, slotsRemaining: ROSTER_SIZE });
-    return { player_id: player.id, passed: d.passed, amount: d.passed ? 0 : Math.min(budget, Math.max(0, Math.round(d.amount))) };
+  const view = side === "cpu" ? s : flipPerspective(s);
+  const pool = sealedPoolOf(view);
+  return pool.map((player) => {
+    const a = engineCpuAction({ ...view, currentPlayer: player, queue: pool.filter((p) => p !== player), difficulty: "all-star" });
+    return { player_id: player.id, passed: a.passed, amount: a.passed ? 0 : a.amount };
   });
 }
 
@@ -151,7 +153,7 @@ export function autoPlacePatch(match: MatchRow): MatchPatch {
   const entry = state.pendingEntry;
   const options = state.placementOptions;
   return withSeed(seedOf(match), () =>
-    progressPatch(match, settle(placeUserPick(state, pickSlotFromOptions(entry.player.positions, options))))
+    progressPatch(match, settle(placeUserPick(state, pickSlotFromOptions(entry.player.positions, options, rulesOf(state)))))
   );
 }
 
@@ -171,7 +173,7 @@ function playIdleRounds(state: DraftState): DraftState {
 function progressPatch(match: MatchRow, settled: DraftState): MatchPatch {
   const next = playIdleRounds(settled);
   if (next.phase !== "done") return { state: next };
-  const series = simulateSeries(next.userRoster, next.cpuRoster);
+  const series = simulateMatchSeries(matchMode(match), next);
   return {
     state: next,
     status: "done",
@@ -186,6 +188,18 @@ export interface FinishWrites {
   games: NewGameRecord[];
 }
 
+/**
+ * Deficit's rating handicap for each seat: the short side counts as weaker
+ * by DEFICIT_ELO_PER_DOLLAR per dollar of gap (and the full side as
+ * stronger by the same), so an upset moves ratings more. Zero otherwise.
+ */
+export function deficitHandicap(match: MatchRow, state: DraftState | null): { host: number; guest: number } {
+  if (matchMode(match) !== "deficit" || !state) return { host: 0, guest: 0 };
+  const b = startingBudgets(state);
+  const gap = (b.user - b.cpu) * DEFICIT_ELO_PER_DOLLAR;
+  return { host: gap / 2, guest: -gap / 2 };
+}
+
 /** Ratings and both players' game rows for a finished match. */
 export function finishWrites(
   match: MatchRow,
@@ -195,8 +209,9 @@ export function finishWrites(
 ): FinishWrites {
   if (!match.guest_id) throw new MatchRuleError("No opponent.");
   const hostWon = series.winner === "user";
-  const hostRatingChange = eloChange(ratings.host, ratings.guest, hostWon ? 1 : 0);
-  const guestRatingChange = eloChange(ratings.guest, ratings.host, hostWon ? 0 : 1);
+  const h = deficitHandicap(match, final);
+  const hostRatingChange = eloChange(ratings.host, ratings.guest, hostWon ? 1 : 0, undefined, h.host);
+  const guestRatingChange = eloChange(ratings.guest, ratings.host, hostWon ? 0 : 1, undefined, h.guest);
 
   const guestView = flipPerspective(final);
   const guestSeries = flipSeries(series);
@@ -247,6 +262,7 @@ export function validateList(match: MatchRow, userId: string, list: unknown): { 
   if (!Array.isArray(list)) throw new MatchRuleError("Bad list.");
 
   const pool = sealedPool(match.state);
+  const budget = side === "user" ? match.state.userBudget : match.state.cpuBudget;
   const byId = new Map<number, SealedBid>();
   for (const raw of list as Record<string, unknown>[]) {
     const id = Number(raw?.player_id);
@@ -254,8 +270,8 @@ export function validateList(match: MatchRow, userId: string, list: unknown): { 
     const amount = passed ? 0 : Number(raw?.amount);
     if (!pool.some((p) => p.id === id)) throw new MatchRuleError("Your list has a player who isn't in this pool.");
     if (byId.has(id)) throw new MatchRuleError("Your list has a player twice.");
-    if (!passed && (!Number.isInteger(amount) || amount < 0 || amount > STARTING_BUDGET)) {
-      throw new MatchRuleError(`Each bid must be a whole number from $0 to $${STARTING_BUDGET}.`);
+    if (!passed && (!Number.isInteger(amount) || amount < 0 || amount > budget)) {
+      throw new MatchRuleError(`Each bid must be a whole number from $0 to $${budget}.`);
     }
     byId.set(id, { player_id: id, passed, amount });
   }

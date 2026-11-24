@@ -1,5 +1,6 @@
 "use client";
 
+import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
@@ -25,7 +26,7 @@ export default function MysteryPage() {
   );
 }
 
-const DIFFICULTY = "starter" as const;
+const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 
 // ── Hint system ──────────────────────────────────────────────────
 // Each hint costs budget dollars and reveals one thing about the hidden player.
@@ -88,6 +89,8 @@ function Chip({ children }: { children: React.ReactNode }) {
 function MysteryInner() {
   const router = useRouter();
   const params = useSearchParams();
+  // Custom games vs a CPU pass ?diff=; the mode's own default otherwise.
+  const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const [hints, setHints] = useState<Hints>(NO_HINTS);
   const [hintsSpent, setHintsSpent] = useState(0);
@@ -105,7 +108,7 @@ function MysteryInner() {
       return;
     }
     setDraft(createModeDraft({ category: poolId, pool, difficulty: DIFFICULTY }));
-  }, [params, router, setDraft]);
+  }, [params, router, setDraft, DIFFICULTY]);
 
   // Hints belong to the player up for bid: a new player starts with none.
   const currentId = draft?.currentPlayer?.id;

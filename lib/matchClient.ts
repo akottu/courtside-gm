@@ -5,8 +5,19 @@ import type { MatchRow, SealedBid } from "./pvp";
 import { supabase } from "./supabase";
 
 export type MatchActionBody =
-  | { op: "create"; category: string; format?: "sealed" | "rounds" | "live"; visibility?: "private" | "public" }
-  | { op: "quick"; category?: string | null; format?: "sealed" | "rounds" | "live" }
+  | {
+      op: "create";
+      /** Omit for a random pool sized for the mode. */
+      category?: string | null;
+      format?: "sealed" | "rounds" | "live";
+      visibility?: "private" | "public";
+      mode?: string;
+      shotClock?: number;
+      /** A direct challenge to this player. */
+      inviteeId?: string;
+    }
+  | { op: "quick"; format?: "rounds" | "live"; mode?: string; shotClock?: number }
+  | { op: "decline"; id: string }
   | { op: "timeout"; id: string }
   | { op: "list"; id: string; bids: { player_id: number; passed: boolean; amount: number }[] }
   | { op: "join"; id: string }

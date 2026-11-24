@@ -1,7 +1,9 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { notify } from "@/lib/notify";
-import { allPoolIds, isValidPoolId, poolName } from "@/lib/pools";
+import { getPool, isValidPoolId, poolName } from "@/lib/pools";
+import { pickRandomPool } from "@/lib/randomPool";
+import { gameMode, isGameMode, type GameModeId } from "@/lib/modes";
 import { canUserPlayPool } from "@/lib/serverPoolCheck";
 import { sendEmailToUser } from "@/lib/sendEmail";
 import { pvpTurnEmail } from "@/lib/emailTemplates";
@@ -16,10 +18,12 @@ import {
   cpuSides,
   eloChange,
   ELO_START,
-  LIVE_BID_SECONDS,
   LIVE_LOBBY_MS,
   LIVE_PLACE_SECONDS,
   makeJoinCode,
+  matchMode,
+  shotClockOf,
+  SHOT_CLOCK_OPTIONS,
   missesToTakeover,
   sideOf,
   sidesOwing,
@@ -32,6 +36,7 @@ import {
   autoPlacePatch,
   cpuActionFor,
   cpuListFor,
+  deficitHandicap,
   finishWrites,
   joinPatch,
   MatchRuleError,
@@ -64,8 +69,9 @@ const MAX_OPEN_MATCHES = 20;
 const MAX_RETRIES = 5;
 
 type Body =
-  | { op: "create"; category: string; format?: string; visibility?: string }
-  | { op: "quick"; category?: string | null; format?: string }
+  | { op: "create"; category?: string | null; format?: string; visibility?: string; mode?: string; shotClock?: number; inviteeId?: string }
+  | { op: "quick"; category?: string | null; format?: string; mode?: string; shotClock?: number }
+  | { op: "decline"; id: string }
   | { op: "timeout"; id: string }
   | { op: "list"; id: string; bids: unknown }
   | { op: "join"; id: string }
@@ -107,7 +113,7 @@ function withClock(match: MatchRow, patch: MatchPatch): Record<string, unknown> 
   const open = (patch.status ?? match.status) === "active" && (phase === "bidding" || phase === "placing");
   // A live match doesn't start its clock until both players say they're ready.
   const ready = match.format !== "live" || ((patch.host_ready ?? match.host_ready) && (patch.guest_ready ?? match.guest_ready));
-  const ms = match.format !== "live" ? ASYNC_MOVE_MS : phase === "placing" ? LIVE_PLACE_SECONDS * 1000 : LIVE_BID_SECONDS * 1000;
+  const ms = match.format !== "live" ? ASYNC_MOVE_MS : phase === "placing" ? LIVE_PLACE_SECONDS * 1000 : shotClockOf(match) * 1000;
   return { ...patch, round_deadline: open && ready ? new Date(Date.now() + ms).toISOString() : null };
 }
 
@@ -123,7 +129,8 @@ async function writeMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatch
   return (data ?? []).length === 1;
 }
 
-// Ratings are per format: a sealed-list win moves only the sealed rating.
+// Ratings are per game mode, however the game was played: a Blacktop win
+// moves only the Blacktop rating, whether it was async, live or sealed.
 async function applyRatings(
   db: SupabaseClient,
   match: MatchRow,
@@ -138,7 +145,7 @@ async function applyRatings(
     const cur = current.find((r) => r.user_id === user_id) ?? { rating: ELO_START, wins: 0, losses: 0 };
     return {
       user_id,
-      format: match.format,
+      format: matchMode(match),
       rating: cur.rating + change,
       wins: cur.wins + (won ? 1 : 0),
       losses: cur.losses + (won ? 0 : 1),
@@ -157,7 +164,7 @@ async function ratingRows(db: SupabaseClient, match: MatchRow) {
   const { data } = await db
     .from("ratings")
     .select("user_id, rating, wins, losses")
-    .eq("format", match.format)
+    .eq("format", matchMode(match))
     .in("user_id", [match.host_id, match.guest_id]);
   return (data ?? []) as { user_id: string; rating: number; wins: number; losses: number }[];
 }
@@ -217,6 +224,19 @@ async function finishMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatc
     notify(match.guest_id, "match_complete", won ? `You won ${result}!` : `You lost ${result}`, `vs ${match.host_name ?? "opponent"}`, `/match/${match.id}`);
   }
 }
+
+/** The requested mode, if it's one that can be played head-to-head yet. */
+function modeOf(id: unknown) {
+  const mode = gameMode(isGameMode(id) ? (id as GameModeId) : "standard");
+  if (!mode.available) throw new HttpError(400, `${mode.name} isn't playable head-to-head yet.`);
+  return mode;
+}
+
+/** Deficit: the host's handicap relative to the guest, for one-sided rating changes. */
+const handicapGap = (match: MatchRow) => {
+  const h = deficitHandicap(match, match.state);
+  return h.host - h.guest;
+};
 
 type SeatFields = { misses: "host_misses" | "guest_misses"; cpu: "host_cpu" | "guest_cpu"; id: "host_id" | "guest_id" };
 const seat = (side: Side): SeatFields =>
@@ -312,8 +332,16 @@ async function backInControl(db: SupabaseClient, id: string, userId: string): Pr
 async function handle(db: SupabaseClient, userId: string, body: Body): Promise<Record<string, unknown>> {
   switch (body.op) {
     case "create": {
-      if (!isValidPoolId(body.category)) throw new HttpError(400, "Unknown game type.");
-      if (!(await canUserPlayPool(db, userId, body.category))) throw new HttpError(403, "You haven't unlocked that pool yet.");
+      const mode = modeOf(body.mode);
+      // No pool given: a random one big enough for the mode (Online always is).
+      const randomPool = !body.category;
+      const category = body.category ?? pickRandomPool(mode.poolSize);
+      if (!isValidPoolId(category)) throw new HttpError(400, "Unknown pool.");
+      if (getPool(category).length < mode.poolSize) throw new HttpError(400, `${poolName(category)} is too small for ${mode.name}.`);
+      if (!randomPool && !(await canUserPlayPool(db, userId, category))) throw new HttpError(403, "You haven't unlocked that pool yet.");
+      const format = body.format === "rounds" || body.format === "live" ? body.format : "sealed";
+      if (format === "sealed" && !mode.sealed) throw new HttpError(400, `${mode.name} is played round by round.`);
+      const inviteeId = typeof body.inviteeId === "string" && body.inviteeId !== userId ? body.inviteeId : null;
       const { count } = await db
         .from("matches")
         .select("id", { count: "exact", head: true })
@@ -321,20 +349,39 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         .in("status", ["waiting", "active"]);
       if ((count ?? 0) >= MAX_OPEN_MATCHES) throw new HttpError(400, `You have ${MAX_OPEN_MATCHES} open matches. Finish some first.`);
       const name = await displayName(db, userId);
+      const visibility = inviteeId ? "private" : body.visibility === "public" ? "public" : "private";
+      const shotClock = format === "live" && SHOT_CLOCK_OPTIONS.includes(body.shotClock as never) ? body.shotClock : null;
       for (let attempt = 0; attempt < 4; attempt++) {
-        const format = body.format === "rounds" || body.format === "live" ? body.format : "sealed";
-        const visibility = body.visibility === "public" ? "public" : "private";
-        const { data, error } = await db
-          .from("matches")
-          .insert({ code: makeJoinCode(), category: body.category, format, visibility, host_id: userId, host_name: name })
-          .select("id, code")
-          .single();
+        const row: Record<string, unknown> = { code: makeJoinCode(), category, format, visibility, host_id: userId, host_name: name };
+        if (mode.id !== "standard") row.mode = mode.id;
+        if (shotClock) row.shot_clock = shotClock;
+        if (inviteeId) row.invitee_id = inviteeId;
+        let { data, error } = await db.from("matches").insert(row).select("id, code").single();
+        // Before supabase/modes-and-challenges.sql has run: plain matches still work.
+        if (error && /mode|shot_clock|invitee_id/.test(error.message) && mode.id === "standard" && !inviteeId) {
+          delete row.shot_clock;
+          ({ data, error } = await db.from("matches").insert(row).select("id, code").single());
+        }
         if (error?.code === "23505") continue; // join code collision: try another
-        if (error || !data) throw new HttpError(500, error?.message ?? "Couldn't create the match.");
+        if (error || !data) {
+          if (error && /mode|shot_clock|invitee_id/.test(error.message)) {
+            throw new HttpError(503, "Game modes and challenges need a quick database update first (supabase/modes-and-challenges.sql).");
+          }
+          throw new HttpError(500, error?.message ?? "Couldn't create the match.");
+        }
         const secret = await db.from("match_secrets").insert({ match_id: data.id, seed: randomUUID() });
         if (secret.error) {
           await db.from("matches").delete().eq("id", data.id);
           throw new HttpError(500, secret.error.message);
+        }
+        if (inviteeId) {
+          notify(
+            inviteeId,
+            "challenge",
+            `${name} challenged you`,
+            `${mode.name} · ${poolName(category)} · ${format === "live" ? "Live" : format === "sealed" ? "Sealed list" : "Async"}`,
+            `/match/${data.id}`
+          );
         }
         return { id: data.id, code: data.code };
       }
@@ -342,9 +389,10 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     }
 
     case "quick": {
-      // Join the oldest open public game that fits; otherwise open one.
-      const format = body.format === "rounds" || body.format === "live" ? body.format : "sealed";
-      if (body.category && !isValidPoolId(body.category)) throw new HttpError(400, "Unknown game type.");
+      // Online: join the oldest open public game of this mode and pace;
+      // otherwise open one. The pool is always random.
+      const mode = modeOf(body.mode);
+      const format = body.format === "live" ? "live" : "rounds";
       const since = new Date(Date.now() - (format === "live" ? LIVE_LOBBY_MS : ASYNC_LOBBY_MS)).toISOString();
       let q = db
         .from("matches")
@@ -356,9 +404,11 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         .gte("created_at", since)
         .order("created_at", { ascending: true })
         .limit(5);
-      if (body.category) q = q.eq("category", body.category);
-      const { data: open } = await q;
-      for (const row of open ?? []) {
+      q = mode.id === "standard" ? q.or("mode.is.null,mode.eq.standard") : q.eq("mode", mode.id);
+      const { data: open, error: openError } = await q;
+      // Before the modes migration, the mode filter errors: fall back to Standard only.
+      const rows = openError ? [] : (open ?? []);
+      for (const row of rows) {
         try {
           const joined = await handle(db, userId, { op: "join", id: row.id as string });
           return { ...joined, joined: true };
@@ -366,10 +416,19 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
           // Someone else got it first; try the next one.
         }
       }
-      const pools = allPoolIds();
-      const category = body.category ?? pools[Math.floor(Math.random() * pools.length)];
-      const created = await handle(db, userId, { op: "create", category, format, visibility: "public" });
+      const created = await handle(db, userId, { op: "create", category: null, format, visibility: "public", mode: mode.id, shotClock: body.shotClock });
       return { ...created, joined: false };
+    }
+
+    case "decline": {
+      // The challenged player turns it down; the challenger hears about it.
+      const match = await loadMatch(db, body.id);
+      if (match.invitee_id !== userId) throw new HttpError(403, "This challenge isn't yours to decline.");
+      if (match.status !== "waiting") return { ok: true };
+      if (!(await writeMatch(db, match, { status: "cancelled" }))) throw new HttpError(409, "The challenge changed. Refresh and try again.");
+      const name = await displayName(db, userId);
+      notify(match.host_id, "match_complete", `${name} declined your challenge`, `${gameMode(matchMode(match)).name} · ${poolName(match.category)}`, "/play/friends");
+      return { ok: true };
     }
 
     case "timeout": {
@@ -517,7 +576,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         throw new HttpError(409, "The match changed. Refresh and try again.");
       }
       const ratings = await ratingsOf(db, match);
-      const host = eloChange(ratings.host, ratings.guest, claimerIsHost ? 1 : 0);
+      const host = eloChange(ratings.host, ratings.guest, claimerIsHost ? 1 : 0, undefined, handicapGap(match));
       await applyRatings(db, match, claimerIsHost, { host, guest: -host });
       return { ok: true };
     }
@@ -544,7 +603,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       }
       const ratings = await ratingsOf(db, match);
       const hostWon = side !== "user";
-      const host = eloChange(ratings.host, ratings.guest, hostWon ? 1 : 0);
+      const host = eloChange(ratings.host, ratings.guest, hostWon ? 1 : 0, undefined, handicapGap(match));
       await applyRatings(db, match, hostWon, { host, guest: -host });
       return { ok: true };
     }

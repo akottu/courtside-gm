@@ -1,5 +1,6 @@
 "use client";
 
+import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
@@ -34,7 +35,7 @@ export default function FullGmPage() {
 }
 
 // Full GM is always played against an All-Star CPU.
-const DIFFICULTY = "all-star" as const;
+const DEFAULT_DIFFICULTY: CpuDifficulty = "all-star";
 const SLOT_NAMES = GM_POSITIONS.map((p) => GM_POSITION_LABELS[p]);
 
 /** A labelled line in the results' front-office card. */
@@ -139,6 +140,8 @@ function FacilitiesMeter({ moneyLeft }: { moneyLeft: number }) {
 function FullGmInner() {
   const router = useRouter();
   const params = useSearchParams();
+  // Custom games vs a CPU pass ?diff=; the mode's own default otherwise.
+  const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const initRef = useRef(false);
 
@@ -164,7 +167,7 @@ function FullGmInner() {
         cpuBudget: GM_BUDGET,
       })
     );
-  }, [params, router, setDraft]);
+  }, [params, router, setDraft, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(
