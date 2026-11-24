@@ -18,7 +18,9 @@ import { useAuth } from "@/lib/AuthContext";
 import { openSlots, rulesOf, type HistoryEntry } from "@/lib/draft";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
 import { gameMode, modeStrength, seriesTitle } from "@/lib/modes";
-import { matchAction, useMatch } from "@/lib/matchClient";
+import { matchAction, useMatch, useMatchHints } from "@/lib/matchClient";
+import MysteryCard, { HintShop } from "@/components/MysteryCard";
+import { hintsBought, type RevealedHints } from "@/lib/mystery";
 import { generateSeriesNarrative } from "@/lib/narrative";
 import {
   canCallOff,
@@ -90,6 +92,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   const [rosterTab, setRosterTab] = useState<"mine" | "opp">("mine");
   // Who has this match open: shown in live games so you know they're there.
   const here = usePresence(params.id, user?.id ?? null);
+  // Mystery: what your own hints revealed about the hidden player up for bid.
+  const mystery = match?.mode === "mystery";
+  const hints = useMatchHints(mystery ? params.id : null, user?.id ?? null, match?.turn ?? null, match?.version ?? null);
   // After a round resolves, keep the result and any slot prompt on screen.
   const centerRef = useScrollIntoView<HTMLDivElement>(
     match?.state ? `${match.turn}-${match.state.phase}-${match.state.history.length}` : null
@@ -405,7 +410,20 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 ) : (
                   <AsyncClock match={match} userId={user.id} label="Time to bid" onTimeout={refresh} />
                 )}
-                <PlayerCard key={s.currentPlayer.id} player={s.currentPlayer} showRating size="md" />
+                {mystery ? (
+                  <>
+                    <MysteryCard revealed={hints.revealed as RevealedHints} />
+                    <HintShop
+                      bought={hintsBought(hints.revealed as RevealedHints)}
+                      budget={s.userBudget}
+                      spent={hints.spent}
+                      disabled={busy || view.myBidIn}
+                      onBuy={(hint) => void act({ op: "hint", id: match.id, hint }).then(() => void hints.reload())}
+                    />
+                  </>
+                ) : (
+                  <PlayerCard key={s.currentPlayer.id} player={s.currentPlayer} showRating size="md" />
+                )}
                 {s.userBudget < 1 ? (
                   <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
                     You&rsquo;re out of budget, so you bid $0 automatically &mdash; you still get anyone {opp} passes on.

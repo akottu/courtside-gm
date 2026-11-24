@@ -4,6 +4,7 @@ import { notify } from "@/lib/notify";
 import { getPool, isValidPoolId, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { gameMode, isGameMode, type GameModeId } from "@/lib/modes";
+import { HINT_COSTS, isHintType, redactState, revealHint, type RevealedHints } from "@/lib/mystery";
 import { canUserPlayPool } from "@/lib/serverPoolCheck";
 import { sendEmailToUser } from "@/lib/sendEmail";
 import { pvpTurnEmail } from "@/lib/emailTemplates";
@@ -72,6 +73,7 @@ type Body =
   | { op: "create"; category?: string | null; format?: string; visibility?: string; mode?: string; shotClock?: number; inviteeId?: string }
   | { op: "quick"; category?: string | null; format?: string; mode?: string; shotClock?: number }
   | { op: "decline"; id: string }
+  | { op: "hint"; id: string; hint: string }
   | { op: "timeout"; id: string }
   | { op: "list"; id: string; bids: unknown }
   | { op: "join"; id: string }
@@ -92,8 +94,22 @@ async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
   if (!data) throw new HttpError(404, "Match not found.");
   const { data: secret } = await db.from("match_secrets").select("seed").eq("match_id", id).maybeSingle();
   if (!secret) throw new HttpError(500, "Match is missing its seed.");
-  return { ...(data as MatchRow), seed: secret.seed as string };
+  const match = { ...(data as MatchRow), seed: secret.seed as string };
+  // Mystery: the row holds a masked draft; the real one is kept per version.
+  if (isMystery(match) && match.state) {
+    const { data: real } = await db
+      .from("match_secret_states")
+      .select("state")
+      .eq("match_id", id)
+      .eq("version", match.version)
+      .maybeSingle();
+    if (!real) throw new HttpError(500, "Mystery match is missing its hidden draft.");
+    match.state = real.state as MatchRow["state"];
+  }
+  return match;
 }
+
+const isMystery = (match: Pick<MatchRow, "mode">) => match.mode === "mystery";
 
 /**
  * Whenever a write opens a new move (a bidding round, or the sealed lists),
@@ -118,15 +134,33 @@ function withClock(match: MatchRow, patch: MatchPatch): Record<string, unknown> 
 }
 
 /** Version-checked write. Returns false if someone else moved first. */
-async function writeMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatch): Promise<boolean> {
-  const { data, error } = await db
-    .from("matches")
-    .update({ ...withClock(match, patch), version: match.version + 1, last_move_at: new Date().toISOString() })
-    .eq("id", match.id)
-    .eq("version", match.version)
-    .select("id");
+async function writeMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatch, opts: { keepClock?: boolean } = {}): Promise<boolean> {
+  // keepClock: a change that isn't a move (buying a hint) leaves the clock running.
+  const update: Record<string, unknown> = {
+    ...(opts.keepClock ? patch : withClock(match, patch)),
+    version: match.version + 1,
+    ...(opts.keepClock ? {} : { last_move_at: new Date().toISOString() }),
+  };
+  const next = match.version + 1;
+
+  // Mystery: store the real draft for the next version first (that insert is
+  // the lock: a racing write can't insert the same version), then write the
+  // row players read with the draft masked while it's still in play.
+  const real = patch.state ?? match.state;
+  const hide = isMystery(match) && real !== null;
+  if (hide) {
+    const ins = await db.from("match_secret_states").insert({ match_id: match.id, version: next, state: real });
+    if (ins.error?.code === "23505") return false;
+    if (ins.error) throw new HttpError(500, ins.error.message);
+    const status = patch.status ?? match.status;
+    update.state = status === "active" ? redactState(real) : real;
+  }
+
+  const { data, error } = await db.from("matches").update(update).eq("id", match.id).eq("version", match.version).select("id");
   if (error) throw new HttpError(500, error.message);
-  return (data ?? []).length === 1;
+  const ok = (data ?? []).length === 1;
+  if (!ok && hide) await db.from("match_secret_states").delete().eq("match_id", match.id).eq("version", next);
+  return ok;
 }
 
 // Ratings are per game mode, however the game was played: a Blacktop win
@@ -418,6 +452,45 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       }
       const created = await handle(db, userId, { op: "create", category: null, format, visibility: "public", mode: mode.id, shotClock: body.shotClock });
       return { ...created, joined: false };
+    }
+
+    case "hint": {
+      // Mystery: spend budget to learn one thing about the player up for bid.
+      // The facts go where only the buyer can read them.
+      if (!isHintType(body.hint)) throw new HttpError(400, "Unknown hint.");
+      const hint = body.hint;
+      for (let i = 0; i < MAX_RETRIES; i++) {
+        const match = await loadMatch(db, body.id);
+        const side = sideOf(match, userId);
+        const s = match.state;
+        if (!side) throw new HttpError(403, "You're not in this match.");
+        if (!isMystery(match)) throw new HttpError(400, "Hints are only in Mystery.");
+        if (match.status !== "active" || !s || s.phase !== "bidding" || !s.currentPlayer) throw new HttpError(400, "There's no player up for bid.");
+        if (side === "user" ? match.host_bid_in : match.guest_bid_in) throw new HttpError(400, "You've already bid on this player.");
+        const cost = HINT_COSTS[hint];
+        const budget = side === "user" ? s.userBudget : s.cpuBudget;
+        if (budget < cost) throw new HttpError(400, `That hint costs $${cost}; you have $${budget}.`);
+        const { data: row } = await db
+          .from("match_hints")
+          .select("revealed, spent")
+          .eq("match_id", match.id)
+          .eq("user_id", userId)
+          .eq("turn", match.turn)
+          .maybeSingle();
+        const revealed = (row?.revealed ?? {}) as RevealedHints;
+        const fresh = revealHint(s.currentPlayer, hint);
+        if (Object.keys(fresh).every((k) => k in revealed)) return { ok: true }; // already known
+        const state = side === "user" ? { ...s, userBudget: s.userBudget - cost } : { ...s, cpuBudget: s.cpuBudget - cost };
+        if (await writeMatch(db, match, { state }, { keepClock: true })) {
+          const up = await db.from("match_hints").upsert(
+            { match_id: match.id, user_id: userId, turn: match.turn, revealed: { ...revealed, ...fresh }, spent: (row?.spent ?? 0) + cost, updated_at: new Date().toISOString() },
+            { onConflict: "match_id,user_id,turn" }
+          );
+          if (up.error) throw new HttpError(500, up.error.message);
+          return { ok: true };
+        }
+      }
+      throw new HttpError(409, "The match changed. Try again.");
     }
 
     case "decline": {

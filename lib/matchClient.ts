@@ -18,6 +18,7 @@ export type MatchActionBody =
     }
   | { op: "quick"; format?: "rounds" | "live"; mode?: string; shotClock?: number }
   | { op: "decline"; id: string }
+  | { op: "hint"; id: string; hint: string }
   | { op: "timeout"; id: string }
   | { op: "list"; id: string; bids: { player_id: number; passed: boolean; amount: number }[] }
   | { op: "join"; id: string }
@@ -153,4 +154,27 @@ export function useMyMatches(userId: string | null) {
   }, [userId, refresh]);
 
   return { matches, failed, refresh };
+}
+
+/**
+ * Mystery: what this player's hints revealed about the player up for bid on
+ * the current turn (readable only by them). Reloads when the match moves.
+ */
+export function useMatchHints(id: string | null, userId: string | null, turn: number | null, version: number | null) {
+  const [hints, setHints] = useState<{ revealed: Record<string, unknown>; spent: number }>({ revealed: {}, spent: 0 });
+  const load = useCallback(async () => {
+    if (!supabase || !id || !userId || turn === null) return;
+    const { data } = await supabase
+      .from("match_hints")
+      .select("revealed, spent")
+      .eq("match_id", id)
+      .eq("user_id", userId)
+      .eq("turn", turn)
+      .maybeSingle();
+    setHints({ revealed: (data?.revealed as Record<string, unknown>) ?? {}, spent: (data?.spent as number) ?? 0 });
+  }, [id, userId, turn]);
+  useEffect(() => {
+    void load();
+  }, [load, version]);
+  return { ...hints, reload: load };
 }

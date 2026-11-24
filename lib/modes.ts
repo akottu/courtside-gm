@@ -34,7 +34,7 @@ export interface GameModeDef {
   poolSize: number;
   /** Sealed lists work for this mode (Mystery hides players, so it doesn't). */
   sealed: boolean;
-  /** Playable head-to-head yet. Mystery needs server-side hidden players first. */
+  /** Playable head-to-head. (Mystery's hidden players are kept server-side; see lib/mystery.) */
   available: boolean;
 }
 
@@ -43,7 +43,7 @@ export const GAME_MODES: GameModeDef[] = [
   { id: "blacktop", name: "Blacktop", emoji: "🏀", color: "#06b6d4", tagline: "3v3 · $15 · first to 21", rules: "blacktop", budget: BLACKTOP_BUDGET, poolSize: BLACKTOP_POOL_SIZE, sealed: true, available: true },
   { id: "full-gm", name: "Full GM", emoji: "📋", color: "#3b82f6", tagline: "13-man roster · $100", rules: "full-gm", budget: GM_BUDGET, poolSize: GM_POOL_SIZE, sealed: true, available: true },
   { id: "deficit", name: "Deficit", emoji: "📉", color: "#22c55e", tagline: "One GM starts $5–15 short", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: true, available: true },
-  { id: "mystery", name: "Mystery", emoji: "❓", color: "#a855f7", tagline: "Players hidden until they're won", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: false, available: false },
+  { id: "mystery", name: "Mystery", emoji: "❓", color: "#a855f7", tagline: "Players hidden until they're won", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: false, available: true },
 ];
 
 export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
