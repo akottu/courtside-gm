@@ -28,6 +28,15 @@ import { ROSTER_SIZE, STARTING_BUDGET, type CategoryId, type Player, type Roster
 export const GROUP_MIN = 2;
 export const GROUP_MAX = 8;
 
+/**
+ * Online group lobbies (Playoff Run, Gauntlet): there's always one open per
+ * mode; it starts the moment its seats fill, and the next player to come
+ * along opens a new one. Playoff Runs online use sealed lists, with a week
+ * to get yours in; Gauntlet runs get a week too.
+ */
+export const ONLINE_GROUP_SIZE = 8;
+export const ONLINE_LIST_HOURS = 168;
+
 export interface GroupSeat {
   userId: string;
   name: string;

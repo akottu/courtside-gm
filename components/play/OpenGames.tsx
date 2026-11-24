@@ -53,10 +53,9 @@ export default function OpenGames() {
         .limit(40),
       supabase
         .from("group_matches")
-        .select("id, host_id, host_name, category, size, pace, format, created_at")
+        .select("*")
         .eq("status", "waiting")
         .eq("visibility", "public")
-        .gte("created_at", since)
         .order("created_at", { ascending: false })
         .limit(40),
     ]);
@@ -89,9 +88,12 @@ export default function OpenGames() {
           kind: "group" as const,
           id: g.id as string,
           host: g.host_name as string,
-          category: g.category as string,
+          category: g.mode === "gauntlet" ? "" : (g.category as string),
           live: g.pace === "live",
-          label: `Group of ${g.size} · ${g.format === "live" ? "Live" : g.format === "rounds" ? "Round by round" : g.pace === "live" ? "Live sealed" : "Sealed list"}`,
+          label:
+            g.mode === "gauntlet"
+              ? `🔥 Gauntlet · group of ${g.size}`
+              : `🏆 Playoff Run · group of ${g.size} · ${g.format === "live" ? "Live" : g.format === "rounds" ? "Round by round" : g.pace === "live" ? "Live sealed" : "Sealed list"}`,
           seats: `${counts.get(g.id as string) ?? 1}/${g.size}`,
           created: g.created_at as string,
         })),
@@ -140,7 +142,7 @@ export default function OpenGames() {
                   <span className="ml-2 text-xs font-normal text-neutral-500">{g.label}</span>
                 </span>
                 <span className="block truncate text-[11px] text-neutral-500">
-                  {categoryName(g.category)}
+                  {g.category ? categoryName(g.category) : "Random pools"}
                   {g.seats && ` · ${g.seats} seats`} · {ago(g.created)}
                 </span>
               </span>

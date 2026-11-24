@@ -48,7 +48,9 @@ export default function LiveClock({
   if (left === null) return null;
   const secs = left / 1000;
   const text =
-    secs >= 3600
+    secs >= 48 * 3600
+      ? `${Math.floor(secs / 86400)}d ${Math.floor((secs % 86400) / 3600)}h`
+      : secs >= 3600
       ? `${Math.floor(secs / 3600)}h ${String(Math.floor((secs % 3600) / 60)).padStart(2, "0")}m`
       : secs >= 60
         ? `${Math.floor(secs / 60)}:${String(Math.floor(secs % 60)).padStart(2, "0")}`

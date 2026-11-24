@@ -18,6 +18,7 @@ import { categoryName } from "@/lib/stats";
 import { supabase } from "@/lib/supabase";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 import GroupGauntlet from "@/components/group/GroupGauntlet";
+import { hoursLabel } from "@/lib/groupGauntlet";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
 import { chemistryBonuses, chemistryBoost } from "@/lib/chemistry";
@@ -235,6 +236,9 @@ function GroupPageInner({
 
   if (match.status === "waiting") {
     const link = typeof window !== "undefined" ? window.location.href : "";
+    // Online lobbies run themselves: nobody starts, cancels, kicks or adds CPUs.
+    const online = match.visibility === "public";
+    const runs = isHost && !online;
     return (
       <Shell>
         <div className="text-center">
@@ -249,7 +253,7 @@ function GroupPageInner({
           {gauntlet ? (
             <p className="mt-1 text-sm text-neutral-400">
               Seven rounds against the CPU, Rookie up to Legend, out at your first series lost. Everyone gets the same
-              pool and the same CPU each round and plays on their own time, with 48 hours from the start. Furthest run wins;
+              pool and the same CPU each round and plays on their own time, with {hoursLabel(match.gauntlet?.hours ?? 48)} from the start. Furthest run wins;
               ratings move only between the people here.
             </p>
           ) : (
@@ -258,12 +262,12 @@ function GroupPageInner({
             {match.format === "sealed"
               ? match.pace === "live"
                 ? `Everyone submits a sealed list, with ${LIVE_LIST_MINUTES} minutes to lock in once it starts, so stay on this page.`
-                : `Everyone submits a sealed list on the whole pool, with a day to get it in.`
+                : `Everyone submits a sealed list on the whole pool, with ${online ? "a week" : "a day"} to get it in.`
               : match.format === "live"
                 ? `Players come up one at a time, with a ${LIVE_BID_SECONDS}-second clock on each, so stay on this page.`
                 : `Players come up one at a time, with a day for everyone to bid on each. Come back whenever.`}{" "}
             Then the teams play a seeded playoff bracket, and ratings move between the people here by how far they get.
-            {match.visibility === "public" && " This lobby is listed in Online."}
+
           </p>
           )}
         </div>
@@ -284,8 +288,8 @@ function GroupPageInner({
                     {m.user_id === effectiveUserId && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}
                   </span>
                   <span className="flex items-center gap-2">
-                    {m.user_id === match.host_id && <span className="text-[11px] text-neutral-500">host</span>}
-                    {m.cpu && isHost && (
+                    {!online && m.user_id === match.host_id && <span className="text-[11px] text-neutral-500">host</span>}
+                    {m.cpu && runs && (
                       <span className="flex overflow-hidden rounded border border-neutral-700 text-[10px] font-bold leading-none">
                         {(["easy", "medium", "hard"] as const).map((d) => {
                           const cur = difficultyOf(m.user_id);
@@ -306,7 +310,7 @@ function GroupPageInner({
                         })}
                       </span>
                     )}
-                    {isHost && m.user_id !== effectiveUserId && (
+                    {runs && m.user_id !== effectiveUserId && (
                       <button
                         onClick={() => void act({ op: "kick", id: match.id, userId: m.user_id })}
                         disabled={busy}
@@ -325,11 +329,11 @@ function GroupPageInner({
               <li
                 key={`empty-${i}`}
                 className={`flex items-center justify-between rounded-xl border border-dashed border-neutral-800 px-4 py-2.5 text-sm text-neutral-600 ${
-                  isHost && isNextEmpty ? "cursor-pointer hover:border-neutral-600 hover:text-neutral-400 transition" : ""
+                  runs && isNextEmpty ? "cursor-pointer hover:border-neutral-600 hover:text-neutral-400 transition" : ""
                 }`}
-                onClick={isHost && isNextEmpty ? () => void act({ op: "add_cpu", id: match.id, difficulty: "medium" }) : undefined}
+                onClick={runs && isNextEmpty ? () => void act({ op: "add_cpu", id: match.id, difficulty: "medium" }) : undefined}
               >
-                <span className="font-semibold">{isHost && isNextEmpty ? "+ Add CPU" : "Open seat"}</span>
+                <span className="font-semibold">{runs && isNextEmpty ? "+ Add CPU" : "Open seat"}</span>
               </li>
             );
           })}
@@ -362,7 +366,7 @@ function GroupPageInner({
             {copied ? "Copied!" : "Copy invite link"}
           </button>
           {/* CPU adding is now done by clicking empty seats */}
-          {isHost && members.length >= 2 && (
+          {runs && members.length >= 2 && (
             <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "start", id: match.id })}>
               Start{members.length < match.size ? ` with ${members.length}` : ""}
             </button>
@@ -372,14 +376,16 @@ function GroupPageInner({
               Leave
             </button>
           )}
-          {isHost && (
+          {runs && (
             <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "cancel", id: match.id })}>
               Cancel
             </button>
           )}
         </div>
         <p className="text-center text-xs text-neutral-600">
-          The host starts {gauntlet ? "the Gauntlet" : "the draft"} manually, or it auto-starts when every seat fills.
+          {online
+            ? `An Online lobby: it starts the moment all ${match.size} seats fill, and a new one opens.`
+            : `The host starts ${gauntlet ? "the Gauntlet" : "the draft"} manually, or it auto-starts when every seat fills.`}
         </p>
         {errorLine}
       </Shell>

@@ -5,24 +5,22 @@ import { notify } from "@/lib/notify";
 import { allPoolIds, isValidPoolId, getPool } from "@/lib/pools";
 import { canUserPlayPool } from "@/lib/serverPoolCheck";
 import {
-  allPassList,
   createGroupDraft,
   GROUP_MAX,
   GROUP_MIN,
+  ONLINE_GROUP_SIZE,
+  ONLINE_LIST_HOURS,
   groupCurrentPlayer,
   groupOpenSlots,
   groupOwing,
-  bracketPlaces,
   groupToPlace,
   placeGroupPick,
   playBracket,
-  resolveGroupDraft,
   resolveGroupRound,
   startGroupRounds,
   validateGroupList,
   type GroupAction,
   type GroupLine,
-  type GroupResults,
   type GroupState,
 } from "@/lib/groupDraft";
 import {
@@ -37,21 +35,20 @@ import {
   type MatchFormat,
 } from "@/lib/pvp";
 import { getCpuBid, generateCpuSealedList } from "@/lib/cpu";
+import { DEFAULT_GAUNTLET_HOURS, isGauntletHours, ONLINE_GAUNTLET_HOURS } from "@/lib/groupGauntlet";
 import { gauntletClose, gauntletMove, gauntletPlay, gauntletRound, pickGauntletRounds, startGauntlet } from "@/lib/groupGauntletServer";
-import { GROUP_RATING_KEYS } from "@/lib/groupRatings";
 import {
   cpuDifficultyOf,
   groupModeOf,
   groupSeedOf as seedOf,
-  isCpuSeat,
   loadGroup as load,
   MAX_RETRIES,
-  settleGroup,
   writeGroup as write,
   type GroupRow,
   type MemberRow,
 } from "@/lib/groupServer";
 import { withSeed } from "@/lib/pvpEngine";
+import { rateGroup, resolve } from "@/lib/groupPlayoffServer";
 import { getAdminClient } from "@/lib/supabaseAdmin";
 import { ROSTER_SIZE } from "@/lib/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -67,7 +64,8 @@ export const dynamic = "force-dynamic";
 
 
 type Body =
-  | { op: "create"; mode?: string; category: string | null; size: number; visibility?: string; format?: string; pace?: string; hostPlays?: boolean; customDeadlineHours?: number }
+  | { op: "create"; mode?: string; category: string | null; size: number; visibility?: string; format?: string; pace?: string; hostPlays?: boolean; customDeadlineHours?: number; hours?: number }
+  | { op: "online_lobby"; mode: string; join?: boolean }
   | { op: "quick"; category?: string | null; size: number; format?: string; pace?: string }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
@@ -106,8 +104,8 @@ async function start(db: SupabaseClient, match: GroupRow, members: MemberRow[]):
     return rounds ? startGroupRounds(draft) : draft;
   });
   if (rounds) return write(db, match, { status: "active", state, size: members.length, round_deadline: roundClock(match) });
-  // Sealed: a day to get lists in (minutes, for the old live sealed groups).
-  const ms = match.pace === "live" ? LIVE_LIST_MINUTES * 60_000 : ASYNC_MOVE_MS;
+  // Sealed: a day to get lists in (a week in Online lobbies; minutes, for the old live sealed groups).
+  const ms = match.pace === "live" ? LIVE_LIST_MINUTES * 60_000 : match.visibility === "public" ? ONLINE_LIST_HOURS * 3600_000 : ASYNC_MOVE_MS;
   const ok = await write(db, match, { status: "active", state, size: members.length, list_deadline: new Date(Date.now() + ms).toISOString() });
   if (!ok) return false;
 
@@ -123,33 +121,6 @@ async function start(db: SupabaseClient, match: GroupRow, members: MemberRow[]):
     }
   }
   return true;
-}
-
-/**
- * Settles a finished Playoff Run, once, by whoever won the final write. The
- * humans are rated against each other by how far they got in the bracket,
- * with the point differential in the series they lost breaking ties.
- */
-async function rateGroup(
-  db: SupabaseClient,
-  match: GroupRow,
-  final: GroupState,
-  results: GroupResults,
-  cpuIds: Set<string> = new Set()
-): Promise<void> {
-  const fine = bracketPlaces(results);
-  await settleGroup(
-    db,
-    match,
-    final.seats.map((s, seat) => ({
-      userId: s.userId,
-      place: fine.place[seat],
-      shownPlace: results.place[seat],
-      // A seat the CPU was playing at the end can lose rating but never gain it.
-      cpuControlled: cpuIds.has(s.userId) && !isCpuSeat(s.userId),
-    })),
-    { ratingKey: GROUP_RATING_KEYS.playoff, label: "Playoff Run", winnerName: final.seats[results.champion]?.name ?? "Someone" }
-  );
 }
 
 /**
@@ -209,26 +180,79 @@ async function resolveRoundIfReady(db: SupabaseClient, id: string, firstTurn: nu
   }
 }
 
-/** Plays the draft and the bracket once every list is in (or forced), then rates it. */
-async function resolve(db: SupabaseClient, match: GroupRow, members: MemberRow[], force: boolean): Promise<void> {
-  const state = match.state;
-  if (match.status !== "active" || !state) return;
-  if (!force && !members.every((m) => m.submitted)) return;
-  const { data: rows } = await db.from("group_lists").select("user_id, list").eq("match_id", match.id);
-  const lists: GroupLine[][] = state.seats.map(
-    (seat) => ((rows ?? []).find((r) => r.user_id === seat.userId)?.list as GroupLine[] | undefined) ?? allPassList(state)
-  );
-  const seed = await seedOf(db, match.id);
-  const { final, results } = withSeed(seed, () => {
-    const final = resolveGroupDraft(state, lists);
-    return { final, results: playBracket(final) };
-  });
-  if (!(await write(db, match, { status: "done", state: final, results }))) return; // someone else resolved it
-  await rateGroup(db, match, final, results);
+/** Online lobbies run themselves: no host starting, cancelling, kicking or adding CPUs. */
+function hostRun(match: GroupRow) {
+  if (match.visibility === "public") throw new HttpError(400, "Online lobbies start on their own once every seat fills.");
 }
 
-async function handle(db: SupabaseClient, userId: string, body: Body): Promise<Record<string, unknown>> {
+/** The open Online lobby for a mode: its id, how many are in, and whether you are. */
+async function lobbyStatus(db: SupabaseClient, userId: string, id: string) {
+  const { data: members } = await db.from("group_members").select("user_id").eq("match_id", id);
+  const { data: row } = await db.from("group_matches").select("status, size").eq("id", id).maybeSingle();
+  return {
+    id,
+    joined: (members ?? []).length,
+    size: (row?.size as number | undefined) ?? ONLINE_GROUP_SIZE,
+    member: (members ?? []).some((m) => m.user_id === userId),
+    started: row?.status !== "waiting",
+  };
+}
+
+/**
+ * `trusted`: an internal call (Online's own lobbies), which picks a random
+ * pool for the player rather than one they chose, so skips the unlock check.
+ */
+async function handle(db: SupabaseClient, userId: string, body: Body, trusted = false): Promise<Record<string, unknown>> {
   switch (body.op) {
+    case "online_lobby": {
+      const mode = body.mode === "gauntlet" ? "gauntlet" : "playoff-run";
+      const { data: open } = await db
+        .from("group_matches")
+        .select("id")
+        .eq("status", "waiting")
+        .eq("visibility", "public")
+        .eq("mode", mode)
+        .eq("size", ONLINE_GROUP_SIZE)
+        .eq("format", mode === "gauntlet" ? "rounds" : "sealed")
+        .order("created_at", { ascending: true })
+        .limit(5);
+      const ids = (open ?? []).map((r) => r.id as string);
+      const { data: mine } = ids.length
+        ? await db.from("group_members").select("match_id").eq("user_id", userId).in("match_id", ids)
+        : { data: [] };
+      const already = (mine ?? [])[0]?.match_id as string | undefined;
+      if (already) return lobbyStatus(db, userId, already);
+      if (!body.join) {
+        return ids[0] ? lobbyStatus(db, userId, ids[0]) : { id: null, joined: 0, size: ONLINE_GROUP_SIZE, member: false, started: false };
+      }
+      for (const id of ids) {
+        try {
+          await handle(db, userId, { op: "join", id });
+          return lobbyStatus(db, userId, id);
+        } catch {
+          // Filled up a moment ago; try the next one.
+        }
+      }
+      // None open: this player opens the next one.
+      const pools = allPoolIds().filter((id) => getPool(id).length >= ONLINE_GROUP_SIZE * ROSTER_SIZE);
+      const created = await handle(
+        db,
+        userId,
+        {
+          op: "create",
+          mode,
+          category: mode === "gauntlet" ? null : pools[Math.floor(Math.random() * pools.length)],
+          size: ONLINE_GROUP_SIZE,
+          visibility: "public",
+          format: mode === "gauntlet" ? "rounds" : "sealed",
+          hostPlays: true,
+          hours: ONLINE_GAUNTLET_HOURS,
+        },
+        true
+      );
+      return lobbyStatus(db, userId, created.id as string);
+    }
+
     case "create": {
       const mode = body.mode === "gauntlet" ? "gauntlet" : "playoff-run";
       const size = Number(body.size);
@@ -236,14 +260,15 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
       const category = mode === "gauntlet" && !body.category ? null : body.category;
       if (category !== null) {
         if (!isValidPoolId(category)) throw new HttpError(400, "Unknown game type.");
-        if (!(await canUserPlayPool(db, userId, category))) throw new HttpError(403, "You haven't unlocked that pool yet.");
+        if (!trusted && !(await canUserPlayPool(db, userId, category))) throw new HttpError(403, "You haven't unlocked that pool yet.");
       }
       // A Playoff Run drafts everyone from one pool (5 players each); a Gauntlet's rounds are 1v1.
       const cap = mode === "gauntlet" ? GROUP_MAX : Math.min(GROUP_MAX, Math.floor(getPool(category!).length / ROSTER_SIZE));
       if (!Number.isInteger(size) || size < GROUP_MIN || size > cap) {
         throw new HttpError(400, mode === "gauntlet" ? `A Gauntlet takes ${GROUP_MIN} to ${GROUP_MAX} GMs.` : `This pool supports ${GROUP_MIN} to ${cap} GMs.`);
       }
-      const gauntlet = mode === "gauntlet" ? { rounds: pickGauntletRounds(category), players: [], deadline: null } : null;
+      const hours = isGauntletHours(body.hours) ? body.hours : DEFAULT_GAUNTLET_HOURS;
+      const gauntlet = mode === "gauntlet" ? { rounds: pickGauntletRounds(category), hours, players: [], deadline: null } : null;
       const name = await displayName(db, userId);
       const visibility = body.visibility === "public" ? "public" : "private";
       const format = formatOf(body);
@@ -315,7 +340,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
         return Math.floor(p.length / ROSTER_SIZE) >= size;
       });
       const category = body.category ?? pools[Math.floor(Math.random() * pools.length)];
-      const created = await handle(db, userId, { op: "create", category: category ?? null, size, visibility: "public", format });
+      const created = await handle(db, userId, { op: "create", category: category ?? null, size, visibility: "public", format }, !body.category);
       return { ...created, joined: false };
     }
 
@@ -368,6 +393,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     case "kick": {
       const { match, members } = await load(db, body.id);
       if (match.host_id !== userId) throw new HttpError(403, "Only the host can kick members.");
+      hostRun(match);
       if (match.status !== "waiting") throw new HttpError(400, "You can only kick before the draft starts.");
       if (body.userId === userId) throw new HttpError(400, "You can't kick yourself.");
       if (!members.some((m) => m.user_id === body.userId)) throw new HttpError(404, "That player isn't in this match.");
@@ -379,6 +405,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     case "start": {
       const { match, members } = await load(db, body.id);
       if (match.host_id !== userId) throw new HttpError(403, "Only the host can start the draft.");
+      hostRun(match);
       if (match.status !== "waiting") throw new HttpError(400, "This draft has already started.");
       if (members.length < GROUP_MIN) throw new HttpError(400, `You need at least ${GROUP_MIN} GMs to start.`);
       if (!(await start(db, match, members))) throw new HttpError(409, "Someone just joined. Try again.");
@@ -388,6 +415,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     case "cancel": {
       const { match } = await load(db, body.id);
       if (match.host_id !== userId || match.status !== "waiting") throw new HttpError(400, "Only the host can cancel, before the draft starts.");
+      hostRun(match);
       await write(db, match, { status: "cancelled" });
       return { ok: true };
     }
@@ -395,6 +423,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     case "add_cpu": {
       const { match, members } = await load(db, body.id);
       if (match.host_id !== userId) throw new HttpError(403, "Only the host can add CPUs.");
+      hostRun(match);
       if (match.status !== "waiting") throw new HttpError(400, "Draft has already started.");
       if (members.length >= match.size) throw new HttpError(400, "This match is full.");
       const difficulty = body.difficulty ?? "medium";
@@ -410,6 +439,7 @@ async function handle(db: SupabaseClient, userId: string, body: Body): Promise<R
     case "set_cpu_difficulty": {
       const { match, members } = await load(db, body.id);
       if (match.host_id !== userId) throw new HttpError(403, "Only the host can change CPU difficulty.");
+      hostRun(match);
       if (match.status !== "waiting") throw new HttpError(400, "Draft has already started.");
       const cpu = members.find((m) => m.user_id === body.userId && m.cpu);
       if (!cpu) throw new HttpError(404, "CPU not found.");
@@ -619,7 +649,7 @@ export async function POST(request: Request) {
       throw new HttpError(400, "Bad request.");
     }
     // Guests can only join/leave/bid/list/place — not create/start/cancel/kick
-    if (userId.startsWith("guest-") && ["create", "quick", "start", "cancel", "kick"].includes(body.op)) {
+    if (userId.startsWith("guest-") && ["create", "quick", "online_lobby", "start", "cancel", "kick"].includes(body.op)) {
       throw new HttpError(403, "Guests can't do that. Sign in to create or manage games.");
     }
     return NextResponse.json(await handle(db, userId, body));

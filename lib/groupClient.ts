@@ -53,7 +53,8 @@ export interface GroupMemberRow {
 }
 
 export type GroupActionBody =
-  | { op: "create"; mode?: "playoff-run" | "gauntlet"; category: string | null; size: number; visibility?: "private" | "public"; format: MatchFormat; hostPlays?: boolean; customDeadlineHours?: number }
+  | { op: "create"; mode?: "playoff-run" | "gauntlet"; category: string | null; size: number; visibility?: "private" | "public"; format: MatchFormat; hostPlays?: boolean; customDeadlineHours?: number; hours?: number }
+  | { op: "online_lobby"; mode: "playoff-run" | "gauntlet"; join?: boolean }
   | { op: "quick"; category?: string | null; size: number; format: MatchFormat }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }

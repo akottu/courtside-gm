@@ -10,6 +10,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { CPU_TIER_IDS, type CpuDifficulty } from "@/lib/cpu";
 import { groupAction } from "@/lib/groupClient";
 import { matchAction } from "@/lib/matchClient";
+import { DEFAULT_GAUNTLET_HOURS, GAUNTLET_HOURS_OPTIONS, hoursLabel, isGauntletHours } from "@/lib/groupGauntlet";
 import { gameMode, isGameMode } from "@/lib/modes";
 import { LIVE_BID_SECONDS, SHOT_CLOCK_OPTIONS } from "@/lib/pvp";
 import { pickRandomPool } from "@/lib/randomPool";
@@ -27,6 +28,7 @@ interface Saved {
   opponent: Opponent;
   difficulty: CpuDifficulty;
   groupSize: number;
+  gauntletHours: number;
   pace: Pace;
   shotClock: number;
   bidding: Bidding;
@@ -83,6 +85,7 @@ export default function CustomGameSetup() {
   const [opponent, setOpponent] = useState<Opponent>(saved.opponent ?? "link");
   const [difficulty, setDifficulty] = useState<CpuDifficulty>(saved.difficulty ?? "starter");
   const [groupSize, setGroupSize] = useState(saved.groupSize ?? 4);
+  const [gauntletHours, setGauntletHours] = useState<number>(isGauntletHours(saved.gauntletHours) ? saved.gauntletHours : DEFAULT_GAUNTLET_HOURS);
   const [pace, setPace] = useState<Pace>(saved.pace ?? "async");
   const [shotClock, setShotClock] = useState<number>(saved.shotClock ?? LIVE_BID_SECONDS);
   const [bidding, setBidding] = useState<Bidding>(saved.bidding ?? "rounds");
@@ -137,7 +140,7 @@ export default function CustomGameSetup() {
     try {
       localStorage.setItem(
         CACHE_KEY,
-        JSON.stringify({ mode, opponent, difficulty, groupSize, pace, shotClock, bidding, category, ...next })
+        JSON.stringify({ mode, opponent, difficulty, groupSize, gauntletHours, pace, shotClock, bidding, category, ...next })
       );
     } catch {
       /* storage unavailable */
@@ -163,6 +166,7 @@ export default function CustomGameSetup() {
       ? await groupAction({
           op: "create",
           mode: isGauntlet ? "gauntlet" : "playoff-run",
+          hours: isGauntlet ? gauntletHours : undefined,
           // Gauntlet with no pool picked: a random pool each round.
           category: isGauntlet ? pool : (pool ?? pickRandomPool(groupSize * 5)),
           size: groupSize,
@@ -258,10 +262,22 @@ export default function CustomGameSetup() {
       )}
 
       {isGauntlet && (
-        <p className="-mt-1 rounded-xl border border-red-500/20 bg-red-500/5 px-3 py-2 text-[11px] leading-relaxed text-neutral-400">
-          Seven rounds, Rookie to Legend CPU, out at your first series lost. Everyone gets the same pool and the same CPU
-          each round, and plays on their own time within 48 hours.
-        </p>
+        <>
+          <Chips
+            label="Time to play your runs"
+            value={gauntletHours}
+            options={[...GAUNTLET_HOURS_OPTIONS]}
+            render={(h) => hoursLabel(h)}
+            onChange={(h) => {
+              setGauntletHours(h);
+              remember({ gauntletHours: h });
+            }}
+          />
+          <p className="-mt-1 rounded-xl border border-red-500/20 bg-red-500/5 px-3 py-2 text-[11px] leading-relaxed text-neutral-400">
+            Seven rounds, Rookie to Legend CPU, out at your first series lost. Everyone gets the same pool and the same CPU
+            each round, and plays on their own time within {hoursLabel(gauntletHours)} of the start.
+          </p>
+        </>
       )}
 
       {!vsCpu && !isGauntlet && (

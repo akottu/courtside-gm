@@ -25,6 +25,8 @@ export interface GroupRow {
   host_id: string;
   host_plays: boolean;
   status: "waiting" | "active" | "done" | "cancelled";
+  /** "public" lobbies are Online's: they start when full, and nobody runs them. */
+  visibility: "private" | "public";
   pace: "async" | "live";
   format: MatchFormat;
   /** Rows from before modes read as a Playoff Run. */

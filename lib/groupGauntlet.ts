@@ -43,8 +43,13 @@ export const GAUNTLET_TIERS: { difficulty: CpuDifficulty; name: string; emoji: s
 
 export const GAUNTLET_ROUNDS = GAUNTLET_TIERS.length;
 
-/** Every GM has this long from the start to play their run. */
-export const GAUNTLET_DEADLINE_MS = 48 * 60 * 60 * 1000;
+/** How long GMs have from the start to play their runs: Custom Game picks one; Online is always a week. */
+export const GAUNTLET_HOURS_OPTIONS = [24, 48, 168] as const;
+export const DEFAULT_GAUNTLET_HOURS = 48;
+export const ONLINE_GAUNTLET_HOURS = 168;
+export const isGauntletHours = (h: unknown): h is (typeof GAUNTLET_HOURS_OPTIONS)[number] =>
+  (GAUNTLET_HOURS_OPTIONS as readonly unknown[]).includes(h);
+export const hoursLabel = (h: number) => (h === 168 ? "1 week" : h % 168 === 0 ? `${h / 168} weeks` : `${h} hours`);
 
 export interface GauntletRoundSpec {
   category: string;
@@ -75,6 +80,8 @@ export interface GauntletEntry {
 /** group_matches.gauntlet: the rounds (picked at create), then everyone's progress. */
 export interface GauntletState {
   rounds: GauntletRoundSpec[];
+  /** How long the runs stay open once it starts (48 on groups from before the choice). */
+  hours?: number;
   players: GauntletEntry[];
   /** ISO time the runs close. Set at start. */
   deadline: string | null;

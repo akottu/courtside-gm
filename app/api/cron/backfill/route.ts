@@ -5,6 +5,7 @@ import { currentChallenge } from "@/lib/challenge";
 import { getPool } from "@/lib/pools";
 import { setSeed, random } from "@/lib/rng";
 import { BOT_MODES, playBotGame } from "@/lib/botGames";
+import { closeExpiredGroups } from "@/lib/groupCron";
 import type { CpuDifficulty } from "@/lib/cpu";
 
 export const runtime = "nodejs";
@@ -29,6 +30,7 @@ const BOT_SKILL: CpuDifficulty[] = ["superstar", "all-star", "starter", "all-sta
  * - Weekly Challenge: fills up to 5 entries (top 5 earn coins)
  * - Alternative modes: one real bot game per mode per day, the bot rotating
  *   daily, so each mode's standings fill in gradually (lib/botGames)
+ * - Group games past their deadline get closed and settled (lib/groupCron)
  */
 export async function GET(request: Request) {
   const authHeader = request.headers.get("authorization");
@@ -162,6 +164,13 @@ export async function GET(request: Request) {
     }
   } catch (e) {
     results.push(`alt modes error: ${(e as Error).message}`);
+  }
+
+  // ── Group games whose clock ran out ──────────────────────────────
+  try {
+    results.push(...(await closeExpiredGroups(sb)));
+  } catch (e) {
+    results.push(`expired groups error: ${(e as Error).message}`);
   }
 
   return NextResponse.json({ ok: true, results });

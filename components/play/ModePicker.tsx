@@ -11,15 +11,15 @@ export type ModeChoice = GameModeId | GroupModeId;
 export const isGroupChoice = (m: ModeChoice): m is GroupModeId => m === PLAYOFF_CHOICE || m === GAUNTLET_CHOICE;
 
 const GROUP_MODES = [
-  { id: PLAYOFF_CHOICE, name: "Playoff Run", emoji: "🏆", color: "#eab308", tagline: "2–8 GMs · bracket · rated by how far you go", available: true },
-  { id: GAUNTLET_CHOICE, name: "Gauntlet", emoji: "🔥", color: "#ef4444", tagline: "2–8 GMs · same 7 CPU rounds · last one standing", available: true },
+  { id: PLAYOFF_CHOICE, name: "Playoff Run", emoji: "🏆", color: "#eab308", tagline: "Group draft · bracket · rated by how far you go", available: true },
+  { id: GAUNTLET_CHOICE, name: "Gauntlet", emoji: "🔥", color: "#ef4444", tagline: "Group · same 7 CPU rounds for all · last one standing", available: true },
 ];
 
 type Tile = { id: ModeChoice; name: string; emoji: string; color: string; tagline: string; available: boolean };
 
 /**
  * The game mode, first thing on Online and Custom Game: Standard across the
- * top, the alternative modes underneath. Ratings are kept per mode, so this
+ * top, the alternative modes (group modes last) underneath. Ratings are kept per mode, so this
  * is what a game is rated as.
  */
 export default function ModePicker({
@@ -29,7 +29,7 @@ export default function ModePicker({
 }: {
   value: ModeChoice;
   onChange: (mode: ModeChoice) => void;
-  /** Custom Game only: Playoff Run and Gauntlet, the group games. */
+  /** Playoff Run and Gauntlet, the group games. */
   includeGroups?: boolean;
 }) {
   const [standard, ...alternatives] = [...GAME_MODES, ...(includeGroups ? GROUP_MODES : [])] as Tile[];

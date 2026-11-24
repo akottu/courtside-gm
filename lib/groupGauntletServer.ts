@@ -16,7 +16,7 @@ import type { DraftState } from "./draft";
 import {
   applyGauntletMove,
   closeEntry,
-  GAUNTLET_DEADLINE_MS,
+  DEFAULT_GAUNTLET_HOURS,
   GAUNTLET_ROUNDS,
   gauntletDone,
   gauntletRoundDraft,
@@ -94,7 +94,7 @@ async function playCpuRun(db: SupabaseClient, matchId: string, seed: string, g: 
 export async function startGauntlet(db: SupabaseClient, match: GroupRow, members: MemberRow[]): Promise<boolean> {
   const seed = await groupSeedOf(db, match.id);
   const base = match.gauntlet ?? { rounds: pickGauntletRounds(match.category), players: [], deadline: null };
-  const deadline = new Date(Date.now() + GAUNTLET_DEADLINE_MS).toISOString();
+  const deadline = new Date(Date.now() + (base.hours ?? DEFAULT_GAUNTLET_HOURS) * 3600_000).toISOString();
   const g: GauntletState = { ...base, deadline, players: [] };
   for (const m of members) {
     const entry: GauntletEntry = { userId: m.user_id, name: m.name, cpu: m.cpu, status: "playing", inRound: null, log: [] };
