@@ -388,6 +388,7 @@ function GroupPageInner({
             : `The host starts ${gauntlet ? "the Gauntlet" : "the draft"} manually, or it auto-starts when every seat fills.`}
         </p>
         {errorLine}
+        <BackButton to={backTargetOf(match)} className="mx-auto" />
       </Shell>
     );
   }
