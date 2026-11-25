@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // Don't index internal API routes or auth callback
-        disallow: ["/api/", "/auth/"],
+        disallow: ["/api/", "/auth/", "/admin/"],
       },
     ],
     sitemap: "https://www.courtsidegm.com/sitemap.xml",

@@ -1,5 +1,6 @@
 "use client";
 
+import { trackDraftStarted } from "@/lib/track";
 import Icon from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 import { playTap, playPass as playPassSound } from "@/lib/sounds";
@@ -24,10 +25,19 @@ export default function BidInput({
   opponentBudget,
   disabled = false,
   disabledReason,
-  onSubmit,
-  onPass,
+  onSubmit: onSubmitProp,
+  onPass: onPassProp,
   timed = true,
 }: BidInputProps) {
+  // The first bid or pass of a draft counts it as started (lib/track).
+  const onSubmit = (amount: number) => {
+    trackDraftStarted();
+    onSubmitProp(amount);
+  };
+  const onPass = () => {
+    trackDraftStarted();
+    onPassProp();
+  };
   const [digits, setDigits] = useState("");
   const max = Math.max(0, budget);
   const amount = digits === "" ? 0 : Math.min(max, Number(digits));

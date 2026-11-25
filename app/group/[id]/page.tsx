@@ -1,5 +1,6 @@
 "use client";
 
+import { trackDraftFinished, trackShare } from "@/lib/track";
 import { PoolLabel } from "@/components/TeamBadge";
 import Icon, { IconText } from "@/components/Icon";
 import RatingLine from "@/components/RatingLine";
@@ -111,6 +112,10 @@ function GroupPageInner({
   );
   // The tab says what you're playing; the shared title stays for link previews and invitees.
   useTabTitle(groupTabTitle(match, members, effectiveUserId));
+  const groupDone = match?.status === "done" && members.some((m) => m.user_id === effectiveUserId);
+  useEffect(() => {
+    if (groupDone) trackDraftFinished();
+  }, [groupDone]);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -392,12 +397,13 @@ function GroupPageInner({
           )}
           <button
             className={isMember ? primaryBtn : secondaryBtn}
-            onClick={() =>
+            onClick={() => {
+              trackShare("invite");
               void navigator.clipboard?.writeText(link).then(() => {
                 setCopied(true);
                 setTimeout(() => setCopied(false), 2000);
-              })
-            }
+              });
+            }}
           >
             {copied ? "Copied!" : "Copy invite link"}
           </button>

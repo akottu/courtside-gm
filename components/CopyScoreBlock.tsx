@@ -1,5 +1,6 @@
 "use client";
 
+import { trackShare } from "@/lib/track";
 import Icon from "@/components/Icon";
 import { useState } from "react";
 import type { SeriesResult } from "@/lib/simulation";
@@ -88,6 +89,7 @@ export default function CopyScoreBlock(props: CopyScoreBlockProps) {
     const text = buildScoreBlock(props);
     try {
       await navigator.clipboard?.writeText(text);
+      trackShare("score");
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {

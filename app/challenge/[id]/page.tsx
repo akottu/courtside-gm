@@ -1,5 +1,6 @@
 "use client";
 
+import { trackShare } from "@/lib/track";
 import Icon, { IconText } from "@/components/Icon";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -223,6 +224,7 @@ function CopyLinkButton({ id }: { id: string }) {
     <button
       onClick={() => {
         void navigator.clipboard.writeText(url);
+        trackShare("challenge");
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
       }}

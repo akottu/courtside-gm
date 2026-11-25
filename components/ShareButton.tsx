@@ -1,5 +1,6 @@
 "use client";
 
+import { trackShare } from "@/lib/track";
 import { useState } from "react";
 
 const SITE = "https://www.courtsidegm.com";
@@ -28,6 +29,7 @@ export default function ShareButton({
     : `${SITE}/share?${new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)])).toString()}`;
 
   async function share() {
+    trackShare("score");
     const nav = typeof navigator !== "undefined" ? navigator : null;
     if (nav?.share) {
       try {

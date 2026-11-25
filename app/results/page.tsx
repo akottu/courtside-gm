@@ -1,5 +1,6 @@
 "use client";
 
+import { trackShare } from "@/lib/track";
 import { PoolLabel } from "@/components/TeamBadge";
 import Icon, { IconText } from "@/components/Icon";
 import { useEffect, useState } from "react";
@@ -127,6 +128,7 @@ export default function ResultsPage() {
       const url = `${window.location.origin}/challenge/${result.id}`;
       setChallengeUrl(url);
       void navigator.clipboard.writeText(url);
+      trackShare("challenge");
     }
     setChallengeCreating(false);
   }
@@ -227,7 +229,7 @@ export default function ResultsPage() {
           {user && draftPool && !challengeWeek && !beatMyLineupId && (
             challengeUrl ? (
               <button
-                onClick={() => { void navigator.clipboard.writeText(challengeUrl); }}
+                onClick={() => { void navigator.clipboard.writeText(challengeUrl); trackShare("challenge"); }}
                 className="rounded-xl border border-emerald-500/50 bg-emerald-500/10 px-4 py-2.5 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/20"
               >
                 Link copied! Tap to copy again

@@ -1,7 +1,8 @@
 "use client";
 
 import Icon, { EmojiIcon, IconText } from "@/components/Icon";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { trackDraftFinished } from "@/lib/track";
 import { splitRecap } from "@/lib/recapShared";
 import BoxScore from "@/components/BoxScore";
 import RecapBadge from "@/components/RecapBadge";
@@ -163,6 +164,11 @@ export default function SeriesResult({
   const userWonSeries = series.winner === "user";
   const oppLabel = opponent === "CPU" ? "CPU Squad" : opponent;
   const [openGame, setOpenGame] = useState<number | null>(null);
+  // A result showing ends the draft this browser started here (no-op for old results).
+  useEffect(() => {
+    trackDraftFinished({ won: userWonSeries });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // One game (Blacktop): the result is the headline and the box score sits open under it.
   const single = series.games.length === 1;
   const singleBox = single ? boxScores?.find((b) => b.game === series.games[0].game) : undefined;

@@ -1,5 +1,6 @@
 "use client";
 
+import { trackShare } from "@/lib/track";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
@@ -43,6 +44,7 @@ export default function UsernameEditor() {
   function handleCopy() {
     if (!username) return;
     void navigator.clipboard.writeText(`courtsidegm.com/u/${username}`);
+    trackShare("profile");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

@@ -1,5 +1,6 @@
 "use client";
 
+import { trackShare } from "@/lib/track";
 import { useState } from "react";
 import Avatar from "@/components/Avatar";
 import { useAuth } from "@/lib/AuthContext";
@@ -70,6 +71,7 @@ export default function InviteByName({
   async function handleInvite(targetId: string) {
     // Copy link to clipboard
     void navigator.clipboard?.writeText(matchLink);
+    trackShare("invite");
 
     // Send in-app notification to the target player
     const myName = displayName ?? "Someone";

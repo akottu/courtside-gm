@@ -12,6 +12,7 @@ import PlayerCard from "@/components/PlayerCard";
 import SiteHeader from "@/components/SiteHeader";
 import GroupGauntletLegacy from "@/components/group/GroupGauntletLegacy";
 import { announcePlayed } from "@/lib/AchievementsContext";
+import { trackDraftFinished } from "@/lib/track";
 import type { DraftState } from "@/lib/draft";
 import { groupAction, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
 import {
@@ -218,6 +219,9 @@ function RoundLockedIn({
   onStandings: () => void;
 }) {
   const { draft, log, round } = finished;
+  useEffect(() => {
+    trackDraftFinished();
+  }, []);
   const waiting = aliveEntries(g).filter((p) => !p.log.some((l) => l.round === round)).length;
   const closed = g.elimination.results.some((r) => r.round === round);
   return (

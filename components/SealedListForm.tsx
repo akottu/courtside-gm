@@ -1,5 +1,6 @@
 "use client";
 
+import { trackDraftStarted } from "@/lib/track";
 import { useState } from "react";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import type { SealedBid } from "@/lib/pvp";
@@ -179,9 +180,10 @@ export default function SealedListForm({
               </button>
               <button
                 disabled={busy}
-                onClick={() =>
-                  onSubmit(pool.map((p) => ({ player_id: p.id, passed: lines[p.id].passed, amount: lines[p.id].passed ? 0 : lines[p.id].amount })))
-                }
+                onClick={() => {
+                  trackDraftStarted();
+                  onSubmit(pool.map((p) => ({ player_id: p.id, passed: lines[p.id].passed, amount: lines[p.id].passed ? 0 : lines[p.id].amount })));
+                }}
                 className="flex-[2] rounded-xl bg-amber-500 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 disabled:opacity-50"
               >
                 {busy ? "Locking in…" : "Yes, lock it in"}

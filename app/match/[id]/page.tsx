@@ -1,5 +1,6 @@
 "use client";
 
+import { trackShare } from "@/lib/track";
 import { PoolLabel } from "@/components/TeamBadge";
 import Icon, { IconText } from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
@@ -211,6 +212,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             <button
               className={primaryBtn}
               onClick={() => {
+                trackShare("invite");
                 void navigator.clipboard?.writeText(link).then(() => {
                   setCopied(true);
                   setTimeout(() => setCopied(false), 2000);

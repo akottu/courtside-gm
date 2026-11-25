@@ -1,5 +1,6 @@
 "use client";
 
+import { trackShare } from "@/lib/track";
 import { useState } from "react";
 import { generateShareCard } from "@/lib/generateShareCard";
 import { poolDisplayInfo } from "@/lib/poolUnlocks";
@@ -29,6 +30,7 @@ export default function ShareCardButton({ roster, series, avgRating, category, p
         playerName,
       });
       if (!blob) return;
+      trackShare("card");
 
       const file = new File([blob], "courtside-gm-result.png", { type: "image/png" });
 
