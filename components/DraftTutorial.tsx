@@ -1,5 +1,6 @@
 "use client";
 
+import { EmojiIcon } from "@/components/Icon";
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "courtside-gm-tutorial-seen";
@@ -63,7 +64,7 @@ function Step({ emoji, title, children }: { num?: number; emoji: string; title: 
   return (
     <div className="flex gap-3">
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-base">
-        {emoji}
+        <EmojiIcon emoji={emoji} className="text-amber-400" />
       </div>
       <div>
         <p className="text-sm font-bold text-white">{title}</p>

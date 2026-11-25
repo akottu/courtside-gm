@@ -1,5 +1,6 @@
 "use client";
 
+import { IconText } from "@/components/Icon";
 import { gameMode } from "@/lib/modes";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -139,7 +140,7 @@ export default function OpenGames() {
                 <span className="block truncate text-sm font-semibold text-white">
                   {g.live && <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-red-500 align-middle" />}
                   {g.host}
-                  <span className="ml-2 text-xs font-normal text-neutral-500">{g.label}</span>
+                  <IconText className="ml-2 text-xs font-normal text-neutral-500" text={g.label} />
                 </span>
                 <span className="block truncate text-[11px] text-neutral-500">
                   {g.category ? categoryName(g.category) : "Random pools"}

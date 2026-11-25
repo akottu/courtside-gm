@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useState } from "react";
 
 /**
@@ -22,7 +23,7 @@ export default function RatingLine({ label, change, after }: { label: string; ch
         <>
           <span className="text-right font-mono text-neutral-500">{before}</span>
           <span aria-hidden className="text-center text-neutral-600">
-            &rarr;
+            <Icon name="arrow_forward" />
           </span>
           <span className="text-right font-mono font-bold text-white">{shown}</span>
         </>

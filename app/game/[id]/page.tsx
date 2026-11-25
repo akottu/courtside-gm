@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { IconText } from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
@@ -96,7 +97,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
         <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
           <p className="text-lg font-bold text-white">Game not found</p>
           <Link href="/" className="font-semibold text-amber-400">
-            &larr; Back home
+            <Icon name="arrow_back" /> Back home
           </Link>
         </main>
       </>
@@ -145,7 +146,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
         status={
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-neutral-500">
-              {categoryName(game.category)} · {MODE_LABELS[mode] ?? mode}
+              {categoryName(game.category)} · <IconText text={MODE_LABELS[mode] ?? mode} />
             </p>
             <p className="mt-1 text-xs text-neutral-600">
               {mine ? "" : `${ownerName} · `}

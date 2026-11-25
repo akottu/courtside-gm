@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { EmojiIcon, IconText } from "@/components/Icon";
 import RatingLine from "@/components/RatingLine";
 import { useCallback, useEffect, useRef, useState } from "react";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
@@ -189,7 +190,7 @@ export default function GroupGauntlet({
         }
         actions={
           <>
-            {more && <ResultButton onClick={() => void open()}>{busy ? "Loading…" : `Round ${round + 1} →`}</ResultButton>}
+            {more && <ResultButton onClick={() => void open()}><IconText text={busy ? "Loading…" : `Round ${round + 1} →`} /></ResultButton>}
             <ResultButton variant={more ? "quiet" : undefined} onClick={() => setFinished(null)}>
               Standings
             </ResultButton>
@@ -220,7 +221,7 @@ function RoundBanner({ round, category }: { round: number; category: string }) {
     <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
       <div className="mb-2 flex items-center justify-between gap-2">
         <span className="text-sm font-bold" style={{ color: tier.color }}>
-          {tier.emoji} Round {round} of {GAUNTLET_ROUNDS} · {tier.name}
+          <EmojiIcon emoji={tier.emoji} /> Round {round} of {GAUNTLET_ROUNDS} · {tier.name}
         </span>
         <span className="truncate text-xs text-neutral-500">{poolName(category)}</span>
       </div>
@@ -286,7 +287,7 @@ function Hub({
       <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col gap-5 px-4 py-10">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-red-400">
-            🔥 Gauntlet &middot; {g.players.length} GMs &middot; {new Set(g.rounds.map((r) => r.category)).size > 1 ? "a new pool each round" : poolName(g.rounds[0].category)}
+            <Icon name="local_fire_department" /> Gauntlet &middot; {g.players.length} GMs &middot; {new Set(g.rounds.map((r) => r.category)).size > 1 ? "a new pool each round" : poolName(g.rounds[0].category)}
           </p>
           {done ? (
             <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-red-500/60 bg-red-500/10 px-6 py-5">

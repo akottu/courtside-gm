@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
@@ -62,7 +63,7 @@ function NominationInner() {
 
   const banner = (
     <div className="rounded-xl border border-orange-500/20 bg-orange-500/5 px-4 py-2.5 text-center text-xs text-orange-200">
-      🎯 You and the CPU take turns picking who goes up for bid. Unsold players wait until the rest have gone up.
+      <Icon name="my_location" /> You and the CPU take turns picking who goes up for bid. Unsold players wait until the rest have gone up.
     </div>
   );
 

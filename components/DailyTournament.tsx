@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
@@ -119,7 +120,7 @@ export default function WeeklyTournament() {
 
           {/* Prize line */}
           <p className="mt-2 text-[10px] text-neutral-600">
-            🏆 {COINS.TOURNAMENT_1ST} · 🥈 {COINS.TOURNAMENT_2ND} · 🥉 {COINS.TOURNAMENT_3RD} · 4th-8th {COINS.TOURNAMENT_5TH} coins
+            <Icon name="trophy" className="text-amber-400" /> {COINS.TOURNAMENT_1ST} · <Icon name="military_tech" className="text-neutral-300" /> {COINS.TOURNAMENT_2ND} · <Icon name="military_tech" className="text-amber-700" /> {COINS.TOURNAMENT_3RD} · 4th-8th {COINS.TOURNAMENT_5TH} coins
           </p>
 
           {/* Enter button */}
@@ -152,14 +153,14 @@ export default function WeeklyTournament() {
           {tournament.status === "resolved" && (
             <div className="mt-3 space-y-1.5">
               {tournament.winner_name && (
-                <p className="text-center text-sm font-bold text-amber-400">🏆 {tournament.winner_name}</p>
+                <p className="text-center text-sm font-bold text-amber-400"><Icon name="trophy" /> {tournament.winner_name}</p>
               )}
               {tournament.group_match_id ? (
                 <Link
                   href={`/group/${tournament.group_match_id}`}
                   className="mt-2 block rounded-lg border border-purple-500/30 bg-purple-500/10 py-2.5 text-center text-xs font-semibold text-purple-300 hover:bg-purple-500/20 transition"
                 >
-                  View bracket, rosters &amp; results →
+                  View bracket, rosters &amp; results <Icon name="arrow_forward" />
                 </Link>
               ) : tournament.bracket ? (
                 <div className="space-y-1">
@@ -195,7 +196,7 @@ export default function WeeklyTournament() {
               <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Last Week&rsquo;s Tournament</p>
               <p className="mt-0.5 text-xs text-neutral-600">{previous.pool_name}</p>
             </div>
-            <p className="text-sm font-bold text-amber-400">🏆 {previous.winner_name}</p>
+            <p className="text-sm font-bold text-amber-400"><Icon name="trophy" /> {previous.winner_name}</p>
           </div>
         </div>
       )}

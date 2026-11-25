@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { IconText } from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
 import GameNav from "@/components/play/GameNav";
@@ -289,7 +290,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             </p>
             <h1 className="mt-1 text-2xl font-extrabold text-white">You vs {opp}</h1>
             <p className="mt-1 text-xs text-neutral-500">
-              {view.opponentBidIn ? `✓ ${opp} has locked in their list` : `${opp} hasn't submitted yet`}
+              <IconText text={view.opponentBidIn ? `✓ ${opp} has locked in their list` : `${opp} hasn't submitted yet`} />
             </p>
           </div>
           <AsyncClock match={match} userId={user.id} label="Lists due in" onTimeout={refresh} />
@@ -340,10 +341,10 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm"
             >
               <span className="font-semibold text-white">
-                <span className={p.present ? "text-emerald-400" : "text-neutral-600"}>{p.present ? "●" : "○"}</span> {p.who}
+                <IconText className={p.present ? "text-emerald-400" : "text-neutral-600"} text={p.present ? "●" : "○"} /> {p.who}
               </span>
               <span className={p.ready ? "font-bold text-emerald-400" : "text-neutral-500"}>
-                {p.ready ? "✓ Ready" : p.present ? "Not ready" : "Not on the page"}
+                <IconText text={p.ready ? "✓ Ready" : p.present ? "Not ready" : "Not on the page"} />
               </span>
             </div>
           ))}
@@ -444,7 +445,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               >
                 Last round: <span className="font-semibold text-neutral-200">{last.player.name}</span> &mdash; you{" "}
                 {last.userPassed ? "passed" : `$${last.userBid}`}, {opp} {last.cpuPassed ? "passed" : `$${last.cpuBid}`}
-                {" → "}
+                {" "}<Icon name="arrow_forward" />{" "}
                 <span className={last.winner === "user" ? "font-bold text-amber-400" : "font-bold text-neutral-300"}>
                   {last.winner === "user" ? "you won" : last.winner === "cpu" ? `${opp} won` : "tie, back in the pool"}
                   {last.coinFlip ? " (coin flip)" : ""}
@@ -476,7 +477,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   ) : (
                     <>
                       <p className="rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-0.5 text-[11px] font-semibold text-orange-300">
-                        🎯 You&rsquo;re putting up
+                        <Icon name="my_location" /> You&rsquo;re putting up
                       </p>
                       <PlayerCard key={picked.id} player={picked} showRating size="md" />
                       {s.userBudget < 1 ? (
@@ -496,7 +497,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                         />
                       )}
                       <button className="text-xs font-semibold text-neutral-500 hover:text-neutral-300" disabled={busy} onClick={() => setNominee(null)}>
-                        &larr; Pick someone else
+                        <Icon name="arrow_back" /> Pick someone else
                       </button>
                     </>
                   )}
@@ -565,13 +566,13 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   />
                 )}
                 <p className="text-xs text-neutral-500">
-                  {view.opponentBidIn ? `✓ ${opp} has bid` : `${opp} hasn't bid yet`}
+                  <IconText text={view.opponentBidIn ? `✓ ${opp} has bid` : `${opp} hasn't bid yet`} />
                   {match.format === "live" && (
                     <span className="ml-2">
                       {here.size > 1 ? (
-                        <span className="text-emerald-400">● {opp} is here</span>
+                        <IconText className="text-emerald-400" text={`● ${opp} is here`} />
                       ) : (
-                        <span className="text-neutral-600">○ {opp} isn&rsquo;t on the page</span>
+                        <IconText className="text-neutral-600" text={`○ ${opp} isn’t on the page`} />
                       )}
                     </span>
                   )}
@@ -713,7 +714,7 @@ function FinishedMatch({
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
               Head-to-head &middot; {gameMode(mode).name}
-              {match.xfactor ? " · ✨ X-Factor" : ""} &middot; {categoryName(match.category)}
+              {match.xfactor ? <> · <Icon name="star_shine" /> X-Factor</> : ""} &middot; {categoryName(match.category)}
             </p>
             {match.xfactor && <p className="mt-1 text-[11px] text-neutral-500">X-Factor games aren&rsquo;t rated.</p>}
             {change !== null && <RatingLine label={`${gameMode(mode).name} rating`} change={change} after={view.myRatingAfter} />}

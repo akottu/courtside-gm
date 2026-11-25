@@ -1,5 +1,6 @@
 "use client";
 
+import { EmojiIcon } from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useNotifications, type Notification } from "@/lib/useNotifications";
@@ -32,7 +33,7 @@ function NotifRow({ n, onRead }: { n: Notification; onRead: () => void }) {
         n.read ? "opacity-60" : "bg-amber-500/5"
       } hover:bg-neutral-800/60`}
     >
-      <span className="mt-0.5 text-base leading-none">{icon}</span>
+      <EmojiIcon emoji={icon} className="mt-0.5 text-base leading-none text-amber-400" />
       <div className="min-w-0 flex-1">
         <p className={`text-xs leading-snug ${n.read ? "text-neutral-400" : "text-white font-semibold"}`}>
           {n.title}

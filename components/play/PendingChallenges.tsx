@@ -1,5 +1,6 @@
 "use client";
 
+import { EmojiIcon } from "@/components/Icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { matchAction } from "@/lib/matchClient";
@@ -43,7 +44,7 @@ export default function PendingChallenges() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold text-white">{c.host_name}</p>
                 <p className="text-[11px] leading-snug text-neutral-500">
-                  challenged you · {mode.emoji} {mode.name} · {poolName(c.category)} ·{" "}
+                  challenged you · <EmojiIcon emoji={mode.emoji} /> {mode.name} · {poolName(c.category)} ·{" "}
                   {c.format === "live" ? "Live" : c.format === "sealed" ? "Sealed list" : "Async"}
                 </p>
               </div>

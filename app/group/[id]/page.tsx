@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { IconText } from "@/components/Icon";
 import RatingLine from "@/components/RatingLine";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
@@ -262,9 +263,13 @@ function GroupPageInner({
       <Shell>
         <div className="text-center">
           <p className={`text-xs font-bold uppercase tracking-widest ${gauntlet ? "text-red-400" : "text-amber-400"}`}>
-            {gauntlet
-              ? `🔥 Gauntlet · ${new Set(match.gauntlet?.rounds.map((r) => r.category)).size > 1 ? "a new pool each round" : cat}`
-              : `🏆 Playoff Run · ${cat}`}
+            <IconText
+              text={
+                gauntlet
+                  ? `🔥 Gauntlet · ${new Set(match.gauntlet?.rounds.map((r) => r.category)).size > 1 ? "a new pool each round" : cat}`
+                  : `🏆 Playoff Run · ${cat}`
+              }
+            />
           </p>
           <h1 className="mt-1 text-2xl font-extrabold text-white">
             {members.length} of {match.size} GMs in
@@ -325,7 +330,7 @@ function GroupPageInner({
                             </option>
                           ))}
                         </select>
-                        <span aria-hidden className="pointer-events-none absolute right-2 text-[9px] text-neutral-500">▼</span>
+                        <Icon name="keyboard_arrow_down" className="pointer-events-none absolute right-1.5 text-sm text-neutral-500" />
                       </label>
                     )}
                     {runs && m.user_id !== effectiveUserId && (
@@ -460,7 +465,7 @@ function GroupPageInner({
                 m.submitted || m.cpu ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" : "border-neutral-800 text-neutral-500"
               }`}
             >
-              {m.submitted || m.cpu ? "✓ " : ""}
+              {m.submitted || m.cpu ? <><Icon name="check" />{" "}</> : ""}
               {m.name}
             </span>
           ))}
@@ -569,7 +574,7 @@ function GroupPageInner({
               m.submitted ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" : "border-neutral-800 text-neutral-500"
             }`}
           >
-            {m.submitted ? "✓ " : ""}
+            {m.submitted ? <><Icon name="check" />{" "}</> : ""}
             {m.user_id === effectiveUserId ? "You" : m.name}
           </span>
         ))}
@@ -668,9 +673,9 @@ function HostBidView({ matchId }: { matchId: string }) {
             onClick={(e) => { e.stopPropagation(); void load(); }}
             className="text-[10px] text-neutral-500 hover:text-amber-400 transition"
           >
-            ↻ Refresh
+            <Icon name="refresh" /> Refresh
           </button>
-          <span className="text-neutral-500">{open ? "▲" : "▼"}</span>
+          <span className="text-neutral-500"><Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
         </div>
       </button>
       {open && (
@@ -809,7 +814,7 @@ function GroupResultsView({
                   {s.name}
                 </Link>
                 <span className="shrink-0 font-mono text-[11px] text-neutral-500">#{results.seeds.indexOf(s.seat) + 1}</span>
-                {!isCpu && <span className="shrink-0 font-mono text-[11px] text-amber-400">+{coins} 🪙</span>}
+                {!isCpu && <span className="shrink-0 font-mono text-[11px] text-amber-400">+{coins} <Icon name="toll" /></span>}
               </li>
             );
           })}
@@ -832,7 +837,7 @@ function GroupResultsView({
                     <span className="text-neutral-500"> — {base.toFixed(1)}</span>
                     {changed && (
                       <>
-                        <span className="text-neutral-600"> → </span>
+                        <span className="text-neutral-600"> <Icon name="arrow_forward" /> </span>
                         <span className={final > base ? "text-emerald-400" : "text-red-400"}>{final.toFixed(1)}</span>
                       </>
                     )}
@@ -879,7 +884,7 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
     <section className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
       <button onClick={() => setOpen((v) => !v)} className="flex w-full items-center justify-between px-5 py-4 text-left">
         <span className="text-sm font-bold uppercase tracking-widest text-amber-400">Draft history</span>
-        <span className="text-neutral-500">{open ? "▲" : "▼"}</span>
+        <span className="text-neutral-500"><Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
       </button>
       {open && (
         <div className="px-5 pb-5">
@@ -902,7 +907,7 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
                     <span className="text-neutral-600"> — everyone passed</span>
                   ) : (
                     <>
-                      {" → "}
+                      {" "}<Icon name="arrow_forward" />{" "}
                       <span className={h.winner === me ? "font-bold text-amber-400" : "text-white"}>
                         {h.winner === me ? "You" : state.seats[h.winner!].name}
                       </span>
@@ -919,7 +924,7 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
                             return `${name} $${b.amount}`;
                           });
                         if (others.length === 0) return null;
-                        return <span className="text-neutral-600"> · {others.join(", ")}</span>;
+                        return <span className="text-neutral-600"> · <IconText text={others.join(", ")} /></span>;
                       })()}
                     </>
                   )}

@@ -1,5 +1,7 @@
 "use client";
 
+import { ThemeMark } from "@/components/TeamBadge";
+import Icon from "@/components/Icon";
 import { cleanFillerName, trimFillers } from "@/lib/fillers";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -106,7 +108,7 @@ export default function DailyThemeCard() {
             Daily Draft
           </h2>
           <p className="mt-1 text-xl font-extrabold text-white">
-            <span className="mr-2">{theme.emoji}</span>
+            <ThemeMark theme={theme} className="mr-2" />
             {theme.name}
           </p>
           <p className="text-xs text-neutral-500">
@@ -140,7 +142,7 @@ export default function DailyThemeCard() {
         className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-neutral-800/50 px-3 py-1.5 text-[11px] font-semibold text-neutral-400 transition hover:text-neutral-300"
       >
         {expanded ? "Hide standings" : "View standings"}
-        <span className="text-[10px]">{expanded ? "▲" : "▼"}</span>
+        <span className="text-[10px]"><Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
       </button>
 
       {expanded && (

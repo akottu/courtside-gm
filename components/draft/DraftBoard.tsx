@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useState, type ReactNode } from "react";
 import BidInput from "@/components/BidInput";
 import CoinFlipAnimation from "@/components/CoinFlipAnimation";
@@ -20,7 +21,7 @@ import type { GameOrigin } from "@/lib/gameOrigin";
 interface DraftBoardProps {
   draft: DraftState;
   /** Shown under "Courtside GM" in the sticky budget header. */
-  categoryName: string;
+  categoryName: React.ReactNode;
   onBid: (amount: number) => void;
   onPass: () => void;
   onPlace?: (slotIndex: number) => void;
@@ -301,7 +302,7 @@ export function RevealPanel({
           {reveal.tie && <p className="text-xs text-amber-400">No decision — back of the queue.</p>}
           {reveal.lostBid ? (
             <p className="text-xs font-semibold text-pink-400">
-              💸 {reveal.winner === "user" ? `${opponent} still pays` : "You still pay"} ${reveal.lostBid} (Sunk Cost)
+              <Icon name="money_off" /> {reveal.winner === "user" ? `${opponent} still pays` : "You still pay"} ${reveal.lostBid} (Sunk Cost)
             </p>
           ) : null}
           <p

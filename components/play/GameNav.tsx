@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { ORIGIN_LINKS, useGameOrigin, type GameOrigin } from "@/lib/gameOrigin";
 
 /**
@@ -17,7 +18,7 @@ export default function GameNav({ origin }: { origin?: GameOrigin }) {
     <nav aria-label="Leave the draft" className="flex w-full max-w-sm gap-2">
       {from !== "home" && (
         <a href={back.href} className={btn}>
-          {from === "online" ? <>&larr; {back.label}</> : back.label}
+          {from === "online" ? <><Icon name="arrow_back" /> {back.label}</> : back.label}
         </a>
       )}
       <a href="/" className={btn}>

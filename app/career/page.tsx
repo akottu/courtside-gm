@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
@@ -238,7 +239,7 @@ function CareerInner() {
             </ResultButton>
           </>
         ) : (
-          <ResultButton onClick={() => setShowing(null)}>Next: {SEASON[games.length].name} →</ResultButton>
+          <ResultButton onClick={() => setShowing(null)}>Next: {SEASON[games.length].name} <Icon name="arrow_forward" /></ResultButton>
         )
       }
     />

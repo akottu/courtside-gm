@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 import { useChat, filterProfanity, type ChatMessage } from "@/lib/useChat";
 
@@ -55,7 +56,7 @@ export default function ChatPanel({ matchId, groupId, userId, displayName, isPub
           {/* Header */}
           <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-2">
             <span className="text-xs font-bold uppercase tracking-widest text-amber-400">Chat</span>
-            <button onClick={() => setOpen(false)} className="text-neutral-500 hover:text-white">✕</button>
+            <button onClick={() => setOpen(false)} className="text-neutral-500 hover:text-white" aria-label="Close"><Icon name="close" /></button>
           </div>
 
           {/* Messages */}
@@ -120,7 +121,7 @@ export default function ChatPanel({ matchId, groupId, userId, displayName, isPub
         onClick={() => setOpen((v) => !v)}
         className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-500 text-xl font-bold text-black shadow-lg transition hover:bg-amber-400 active:scale-95"
       >
-        {open ? "✕" : "💬"}
+        <Icon name={open ? "close" : "chat"} />
         {!open && unread > 0 && (
           <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
             {unread > 9 ? "9+" : unread}

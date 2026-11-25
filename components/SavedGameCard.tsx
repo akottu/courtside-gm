@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { splitRecap } from "@/lib/recapShared";
 import { useState } from "react";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
@@ -87,7 +88,7 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
           </span>
         </span>
 
-        <span className="shrink-0 text-neutral-600">{open ? "▲" : "▼"}</span>
+        <span className="shrink-0 text-neutral-600"><Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
       </button>
 
       {open && (
@@ -119,7 +120,7 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
                   <span className="font-mono text-neutral-200">
                     You {g.user_score} &mdash; CPU {g.cpu_score}
                   </span>
-                  <span className={g.user_win ? "text-emerald-400" : "text-red-500"}>{g.user_win ? "✓" : "✗"}</span>
+                  <span className={g.user_win ? "text-emerald-400" : "text-red-500"}><Icon name={g.user_win ? "check" : "close"} /></span>
                 </div>
               ))}
             </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
@@ -59,7 +60,7 @@ export default function OpenGamesAlert() {
           {count} open game{count !== 1 ? "s" : ""} — join now
         </span>
       </div>
-      <span className="text-xs font-semibold text-green-400">Join &rarr;</span>
+      <span className="text-xs font-semibold text-green-400">Join <Icon name="arrow_forward" /></span>
     </Link>
   );
 }

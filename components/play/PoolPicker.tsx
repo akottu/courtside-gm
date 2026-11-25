@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { IconText } from "@/components/Icon";
 import { useState } from "react";
 import { useCoins } from "@/lib/useCoins";
 import { useWins } from "@/lib/useWins";
@@ -55,8 +56,8 @@ export default function PoolPicker({
           open ? "border-amber-500 bg-amber-500/5 text-amber-300" : "border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:border-neutral-700"
         }`}
       >
-        <span>{selectedName}</span>
-        <span className="text-xs text-neutral-500">{open ? "▲" : "▼"}</span>
+        <IconText text={selectedName} />
+        <span className="text-xs text-neutral-500"><Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
       </button>
 
       {open && (
@@ -71,7 +72,7 @@ export default function PoolPicker({
                   : "border-amber-500/30 bg-amber-500/5 hover:border-amber-500 hover:bg-amber-500/10"
               }`}
             >
-              <span className="text-sm font-bold text-amber-400">🎲 Random Pool</span>
+              <span className="text-sm font-bold text-amber-400"><Icon name="casino" /> Random Pool</span>
               <span className="text-[10px] text-neutral-500">{randomNote}</span>
             </button>
           )}

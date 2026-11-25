@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { EmojiIcon } from "@/components/Icon";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
@@ -77,7 +78,7 @@ export default function OnboardingOverlay() {
 
         {/* Content */}
         <div className="mb-6 text-center">
-          <span className="mb-3 block text-4xl">{current.emoji}</span>
+          <span className="mb-3 block text-4xl"><EmojiIcon emoji={current.emoji} /></span>
           <h2 className="mb-2 text-xl font-extrabold text-white">{current.title}</h2>
           <p className="text-sm leading-relaxed text-neutral-400">{current.description}</p>
         </div>
@@ -97,7 +98,7 @@ export default function OnboardingOverlay() {
               onClick={playNow}
               className="flex-1 rounded-xl bg-amber-500 py-3 text-sm font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
             >
-              Play my first game →
+              Play my first game <Icon name="arrow_forward" />
             </button>
           ) : (
             <button

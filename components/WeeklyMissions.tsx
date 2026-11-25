@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
@@ -62,7 +63,7 @@ export default function DailyMissions() {
           <span className="text-sm font-bold text-emerald-400">Daily Missions</span>
           <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-400">3/3</span>
         </div>
-        <span className="text-xs text-neutral-500">▼</span>
+        <Icon name="keyboard_arrow_down" className="text-xs text-neutral-500" />
       </button>
     );
   }
@@ -88,7 +89,7 @@ export default function DailyMissions() {
             <span className={`h-5 w-5 flex-shrink-0 rounded text-center text-xs leading-5 font-bold ${
               completed ? "bg-emerald-500/30 text-emerald-400" : "bg-neutral-700 text-neutral-500"
             }`}>
-              {completed ? "✓" : ""}
+              {completed ? <Icon name="check" /> : ""}
             </span>
             <div className="min-w-0 flex-1">
               <p className={`text-xs font-bold ${completed ? "text-emerald-400" : "text-neutral-300"}`}>

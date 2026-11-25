@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { EmojiIcon } from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { useStreak } from "@/lib/useStreak";
@@ -87,7 +88,7 @@ export default function StreakAndMissions() {
       <div className="flex items-center gap-3 text-xs">
         {hasStreak ? (
           <span className="flex items-center gap-1 font-semibold text-amber-400">
-            <span>🔥</span> {streak} day streak
+            <Icon name="local_fire_department" /> {streak} day streak
           </span>
         ) : bestStreak > 0 ? (
           <span className="text-neutral-600">No streak — play today!</span>
@@ -101,8 +102,8 @@ export default function StreakAndMissions() {
             className={`font-semibold transition ${dailyCount === 3 ? "text-emerald-400" : "text-neutral-400 hover:text-neutral-300"}`}
           >
             Daily {dailyCount}/3
-            {dailyCount === 3 && " ✓"}
-            {dailyCount !== 3 && <span className="ml-1 text-[10px]">{expanded === "daily" ? "▲" : "▼"}</span>}
+            {dailyCount === 3 && <> <Icon name="check" /></>}
+            {dailyCount !== 3 && <span className="ml-1 text-[10px]"><Icon name={expanded === "daily" ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>}
           </button>
         )}
 
@@ -114,8 +115,8 @@ export default function StreakAndMissions() {
               className={`font-semibold transition ${weeklyCount === 3 ? "text-blue-400" : "text-neutral-400 hover:text-neutral-300"}`}
             >
               Weekly {weeklyCount}/3
-              {weeklyCount === 3 && " ✓"}
-              {weeklyCount !== 3 && <span className="ml-1 text-[10px]">{expanded === "weekly" ? "▲" : "▼"}</span>}
+              {weeklyCount === 3 && <> <Icon name="check" /></>}
+              {weeklyCount !== 3 && <span className="ml-1 text-[10px]"><Icon name={expanded === "weekly" ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>}
             </button>
           </>
         )}
@@ -145,12 +146,12 @@ function MissionList({ results, accent }: { results: MissionResult[]; accent: "e
             r.completed ? completedBg : "bg-neutral-900/60 text-neutral-400"
           }`}
         >
-          <span className="text-base">{r.mission.emoji}</span>
+          <span className="text-base"><EmojiIcon emoji={r.mission.emoji} /></span>
           <div className="flex-1">
             <span className="font-semibold">{r.mission.name}</span>
             <span className="ml-1.5 text-neutral-500">{r.mission.description}</span>
           </div>
-          {r.completed && <span className={checkColor}>✓</span>}
+          {r.completed && <Icon name="check" className={checkColor} />}
         </div>
       ))}
     </div>

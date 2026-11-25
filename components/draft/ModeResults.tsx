@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, type ReactNode } from "react";
 import DraftHighlights from "@/components/DraftHighlights";
 import DraftHistory from "@/components/DraftHistory";
@@ -151,7 +152,7 @@ export default function ModeResults({
           {mine ? userLabel : `${opponent} Squad`} &mdash; {base.toFixed(1)}
           {final.toFixed(1) !== base.toFixed(1) && (
             <>
-              {" "}→{" "}
+              {" "}<Icon name="arrow_forward" />{" "}
               <span className={final > base ? "text-emerald-400" : "text-red-400"}>{final.toFixed(1)}</span>
             </>
           )}

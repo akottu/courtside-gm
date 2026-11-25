@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
@@ -137,7 +138,7 @@ export default function SiteHeader() {
               </Link>
               {!coinsLoading && (
                 <span className="flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-400">
-                  🪙 {coins.toLocaleString()}
+                  <Icon name="toll" /> {coins.toLocaleString()}
                 </span>
               )}
               <NotificationBell />

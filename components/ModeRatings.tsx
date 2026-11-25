@@ -1,5 +1,6 @@
 "use client";
 
+import { EmojiIcon } from "@/components/Icon";
 import { RATING_BOARDS } from "@/lib/modes";
 import { ELO_START } from "@/lib/pvp";
 
@@ -31,7 +32,7 @@ export default function ModeRatings({ ratings }: { ratings: RatingRow[] }) {
             }`}
           >
             <p className="truncate text-[10px] font-bold uppercase tracking-wider" style={{ color: r ? m.color : "#525252" }}>
-              {m.emoji} {i === 0 ? m.name : m.short}
+              <EmojiIcon emoji={m.emoji} /> {i === 0 ? m.name : m.short}
             </p>
             <p className={`mt-0.5 font-mono text-xl font-extrabold ${r ? "text-white" : "text-neutral-700"}`}>{r ? r.rating : ELO_START}</p>
             <p className="text-[10px] text-neutral-500">{r ? `${r.wins}-${r.losses}` : "unrated"}</p>

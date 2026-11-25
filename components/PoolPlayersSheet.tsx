@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useMemo } from "react";
 import { getPool } from "@/lib/pools";
 import { getPoolCondition, getPoolCost, poolDisplayInfo } from "@/lib/poolUnlocks";
@@ -48,14 +49,14 @@ export default function PoolPlayersSheet({ poolId, locked, onClose }: { poolId: 
               {locked && cond?.description ? (
                 <>
                   {" · "}
-                  <span className="text-amber-400">🔒 {cond.description}</span>
-                  {cost > 0 && <span className="text-neutral-500"> · then 🪙 {cost.toLocaleString()}</span>}
+                  <span className="text-amber-400"><Icon name="lock" /> {cond.description}</span>
+                  {cost > 0 && <span className="text-neutral-500"> · then <Icon name="toll" /> {cost.toLocaleString()}</span>}
                 </>
               ) : null}
             </p>
           </div>
           <button onClick={onClose} aria-label="Close" className="shrink-0 rounded-full p-1.5 text-neutral-500 transition hover:bg-neutral-800 hover:text-white">
-            ✕
+            <Icon name="close" />
           </button>
         </div>
 

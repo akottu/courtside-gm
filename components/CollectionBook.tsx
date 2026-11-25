@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
@@ -93,7 +94,7 @@ export default function CollectionBook() {
             <span className="ml-2 text-xs text-neutral-600">{pct}%</span>
           </p>
         </div>
-        <span className="text-neutral-500">{expanded ? "▲" : "▼"}</span>
+        <span className="text-neutral-500"><Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
       </button>
 
       {/* Progress bar */}

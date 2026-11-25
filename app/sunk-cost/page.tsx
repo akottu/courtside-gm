@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
@@ -72,7 +73,7 @@ function SunkCostInner() {
 
   const banner = (
     <div className="rounded-xl border border-pink-500/20 bg-pink-500/5 px-4 py-2.5 text-center text-xs text-pink-200">
-      💸 $50 each, and a bid you lose is still spent. Ties refund both bids. Pick your fights.
+      <Icon name="money_off" /> $50 each, and a bid you lose is still spent. Ties refund both bids. Pick your fights.
     </div>
   );
 

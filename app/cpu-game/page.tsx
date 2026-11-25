@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import ModeBanner from "@/components/draft/ModeBanner";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
@@ -62,7 +63,7 @@ function CpuGameInner() {
 
   const banner = (
     <div className="rounded-xl border border-violet-500/20 bg-violet-500/5 px-4 py-2.5 text-center text-xs text-violet-200">
-      ✨ X-Factor is on: every player has a trait that may fire each game. Green helps, red hurts.
+      <Icon name="star_shine" /> X-Factor is on: every player has a trait that may fire each game. Green helps, red hurts.
     </div>
   );
 

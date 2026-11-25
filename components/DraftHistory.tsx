@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { IconText } from "@/components/Icon";
 import { useState } from "react";
 import type { HistoryEntry } from "@/lib/draft";
 import { getTier } from "@/lib/tiers";
@@ -63,7 +64,7 @@ export default function DraftHistory({ history, opponent = "CPU", self = "You", 
         aria-expanded={open}
       >
         <span className="text-sm font-bold uppercase tracking-widest text-amber-400">Draft History</span>
-        <span className="text-neutral-500">{open ? "▲" : "▼"}</span>
+        <span className="text-neutral-500"><Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
       </button>
       {open && (
         <div className="border-t border-neutral-800 px-2 py-3 sm:px-4">
@@ -123,8 +124,8 @@ export default function DraftHistory({ history, opponent = "CPU", self = "You", 
                     )}
                   </span>
                   <span className={`text-right text-xs ${o.cls}`}>
-                    <span className="sm:hidden">{o.short}</span>
-                    <span className="hidden sm:inline">{o.long}</span>
+                    <IconText className="sm:hidden" text={o.short} />
+                    <IconText className="hidden sm:inline" text={o.long} />
                   </span>
                 </div>
               );

@@ -1,3 +1,4 @@
+import { IconText } from "@/components/Icon";
 import Link from "next/link";
 
 interface HeaderProps {
@@ -5,7 +6,8 @@ interface HeaderProps {
   cpuBudget: number;
   userSlotsOpen: number;
   cpuSlotsOpen: number;
-  categoryName?: string;
+  /** A string (its emoji drawn as icons) or your own markup. */
+  categoryName?: React.ReactNode;
   /** Who the other side is; "CPU" unless this is a head-to-head match. */
   opponent?: string;
 }
@@ -22,7 +24,7 @@ export default function Header({ userBudget, cpuBudget, userSlotsOpen, cpuSlotsO
 
         <div className="text-center">
           <Link href="/" className="text-sm font-bold tracking-wide text-white transition hover:text-amber-400">Courtside GM</Link>
-          {categoryName && <p className="text-[11px] text-neutral-500">{categoryName}</p>}
+          {categoryName && <p className="text-[11px] text-neutral-500">{typeof categoryName === "string" ? <IconText text={categoryName} /> : categoryName}</p>}
         </div>
 
         <div className="flex flex-col items-end">

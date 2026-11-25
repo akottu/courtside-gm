@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
@@ -135,7 +136,7 @@ export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndica
       {coinsEarned && coinsEarned.total > 0 && (
         <div className="flex items-center gap-1.5 text-amber-400">
           <span className="text-sm font-bold">+{coinsEarned.total}</span>
-          <span className="text-[11px] text-amber-400/60">🪙</span>
+          <Icon name="toll" className="text-[11px] text-amber-400/60" />
           {coinsEarned.breakdown.length > 1 && (
             <span className="text-[10px] text-neutral-500">
               ({coinsEarned.breakdown.map((b) => `${b.label} +${b.amount}`).join(", ")})

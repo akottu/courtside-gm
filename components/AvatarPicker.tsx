@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useMemo, useState } from "react";
 import Avatar from "@/components/Avatar";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
@@ -180,7 +181,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                 >
                   <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-12 w-12" />
                   <span className="w-full truncate text-center text-[10px] text-neutral-400">
-                    {!achievementEarned ? "🔒 " : !purchased ? "🪙 " : ""}
+                    {!achievementEarned ? <><Icon name="lock" />{" "}</> : !purchased ? <><Icon name="toll" />{" "}</> : ""}
                     {p.name.split(" ").slice(-1)[0]}
                   </span>
                 </button>
@@ -217,7 +218,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   {displayName}
                 </span>
                 <span className="text-[10px] text-neutral-500">
-                  {!achievementEarned ? "🔒 " : !purchased ? `🪙 ${c.cost} ` : ""}
+                  {!achievementEarned ? <><Icon name="lock" />{" "}</> : !purchased ? <><Icon name="toll" /> {c.cost}{" "}</> : ""}
                   {c.label}
                 </span>
               </button>
@@ -251,7 +252,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
               >
                 <Avatar name={displayName} url={preview({ ring: id })} size={44} />
                 <span className="text-[10px] text-neutral-500">
-                  {!achievementEarned ? "🔒 " : !purchased ? `🪙 ${r.cost} ` : ""}
+                  {!achievementEarned ? <><Icon name="lock" />{" "}</> : !purchased ? <><Icon name="toll" /> {r.cost}{" "}</> : ""}
                   {r.label}
                 </span>
               </button>

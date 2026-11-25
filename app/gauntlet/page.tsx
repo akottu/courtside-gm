@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { EmojiIcon, IconText } from "@/components/Icon";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
@@ -29,7 +30,7 @@ const GAUNTLET_TIERS: { name: string; difficulty: CpuDifficulty; color: string; 
   { name: "Starter", difficulty: "starter", color: "text-amber-400", emoji: "🏀", rounds: 5 },
   { name: "All-Star", difficulty: "all-star", color: "text-amber-300", emoji: "⭐", rounds: 5 },
   { name: "Superstar", difficulty: "superstar", color: "text-red-400", emoji: "💫", rounds: 5 },
-  { name: "Hall of Fame", difficulty: "hall-of-fame", color: "text-red-500", emoji: "🏆", rounds: 5 },
+  { name: "Hall of Fame", difficulty: "hall-of-fame", color: "text-red-500", emoji: "🏛️", rounds: 5 },
   { name: "Legend", difficulty: "legend", color: "text-purple-400", emoji: "👑", rounds: Infinity },
 ];
 
@@ -100,7 +101,7 @@ function TierProgress({ round, poolId }: { round: number; poolId: string }) {
     <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
       <div className="mb-2 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-lg">{tier.emoji}</span>
+          <EmojiIcon emoji={tier.emoji} className={`text-lg ${tier.color}`} />
           <span className={`text-sm font-bold ${tier.color}`}>{tier.name} Tier</span>
           <span className="text-xs text-neutral-500">
             Round {roundInTier(round)}/{tier.rounds === Infinity ? "∞" : tier.rounds}
@@ -121,7 +122,7 @@ function TierProgress({ round, poolId }: { round: number; poolId: string }) {
       </div>
       <p className="mt-1.5 text-center text-xs text-neutral-500">
         {poolName(poolId)} Pool
-        {round > 1 && <> · 🔥 {wins(round - 1)}</>}
+        {round > 1 && <> · <Icon name="local_fire_department" /> {wins(round - 1)}</>}
       </p>
     </div>
   );
@@ -187,11 +188,11 @@ function GauntletInner() {
     return (
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 px-4 py-10">
         <div className="text-center">
-          <span className="text-4xl">🔥</span>
+          <span className="text-4xl text-red-400"><Icon name="local_fire_department" /></span>
           <h1 className="mt-2 text-2xl font-extrabold text-white">Gauntlet Run in Progress</h1>
           <p className="mt-2 text-sm text-neutral-400">
             <span className={t.color}>
-              {t.emoji} {t.name} Tier
+              <EmojiIcon emoji={t.emoji} /> {t.name} Tier
             </span>
             {" · "}Round {roundInTier(resumeOffer.round)}
             {" · "}
@@ -254,9 +255,9 @@ function GauntletInner() {
         }`}
       >
         <p className={`text-xs font-bold uppercase tracking-widest ${won ? "text-green-400" : "text-red-400"}`}>
-          {won ? `${tier.emoji} ${tier.name} Tier — Round ${roundInTier(run.round)} cleared` : "Eliminated"}
+          <IconText text={won ? `${tier.emoji} ${tier.name} Tier — Round ${roundInTier(run.round)} cleared` : "Eliminated"} />
         </p>
-        <p className="mt-1 text-lg font-bold text-white">🔥 {won ? `${wins(streak)} in a row` : `Final streak: ${wins(streak)}`}</p>
+        <p className="mt-1 text-lg font-bold text-white"><Icon name="local_fire_department" className="text-red-400" /> {won ? `${wins(streak)} in a row` : `Final streak: ${wins(streak)}`}</p>
         {won && (
           <p className="mt-1 text-xs text-neutral-500">
             Next: Round {run.round + 1} · <span className={nextTier.color}>{nextTier.name}</span> ·{" "}
@@ -269,11 +270,11 @@ function GauntletInner() {
           <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Tier Up!</p>
           <p className="mt-1 text-sm text-white">
             <span className={tier.color}>
-              {tier.emoji} {tier.name}
+              <EmojiIcon emoji={tier.emoji} /> {tier.name}
             </span>
-            {" → "}
+            {" "}<Icon name="arrow_forward" />{" "}
             <span className={nextTier.color}>
-              {nextTier.emoji} {nextTier.name}
+              <EmojiIcon emoji={nextTier.emoji} /> {nextTier.name}
             </span>
           </p>
         </div>
@@ -316,7 +317,7 @@ function GauntletInner() {
       actions={
         <>
           {won ? (
-            <ResultButton onClick={() => startRound(run.round + 1, run.results)}>Next Round →</ResultButton>
+            <ResultButton onClick={() => startRound(run.round + 1, run.results)}>Next Round <Icon name="arrow_forward" /></ResultButton>
           ) : (
             <ResultButton
               onClick={() => {

@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import ModePicker, { isGroupChoice, type GroupModeId, type ModeChoice } from "@/components/play/ModePicker";
@@ -121,7 +122,7 @@ export default function OnlineSetup() {
         ]}
       />
 
-      <p className="-mt-1 text-center text-[11px] text-neutral-500">🎲 Random pool · rated as {gameMode(mode).name}</p>
+      <p className="-mt-1 text-center text-[11px] text-neutral-500"><Icon name="casino" /> Random pool · rated as {gameMode(mode).name}</p>
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <button
@@ -220,7 +221,7 @@ function OnlineLobby({ mode }: { mode: GroupModeId }) {
         </p>
       </div>
       <p className="-mt-1 text-center text-[11px] text-neutral-500">
-        🎲 Random pool{gauntlet ? " each round" : ""} · rated as {gauntlet ? "Gauntlet" : "Playoff Run"}, against the other people in it
+        <Icon name="casino" /> Random pool{gauntlet ? " each round" : ""} · rated as {gauntlet ? "Gauntlet" : "Playoff Run"}, against the other people in it
       </p>
       <button
         onClick={() => void join()}

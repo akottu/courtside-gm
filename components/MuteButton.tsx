@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useState } from "react";
 import { isMuted, toggleMute } from "@/lib/sounds";
 
@@ -17,7 +18,7 @@ export default function MuteButton({ className = "" }: { className?: string }) {
       title={muted ? "Unmute sounds" : "Mute sounds"}
       aria-label={muted ? "Unmute sounds" : "Mute sounds"}
     >
-      {muted ? "🔇" : "🔊"}
+      <Icon name={muted ? "volume_off" : "volume_up"} />
     </button>
   );
 }

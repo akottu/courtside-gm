@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { DEV_NOTES_SEEN_KEY, LATEST_DEV_NOTE_ID } from "@/lib/devNotes";
@@ -19,7 +20,7 @@ export default function DevNotesLink() {
       href="/dev-notes"
       className="relative flex items-center gap-2 rounded-full border border-neutral-800 px-4 py-2 text-xs font-semibold text-neutral-400 transition hover:border-amber-500 hover:text-amber-400"
     >
-      <span aria-hidden="true">📝</span>
+      <Icon name="edit_note" />
       Dev Notes
       {unread && (
         <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-neutral-950">

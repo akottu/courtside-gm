@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { IconText } from "@/components/Icon";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useGame } from "@/lib/GameContext";
@@ -181,7 +182,7 @@ export default function ResultsPage() {
             <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-amber-400">
               Your Squad &mdash; {userBase.toFixed(1)}
               {userFinal !== userBase && (
-                <> →{" "}
+                <> <Icon name="arrow_forward" />{" "}
                   <span className={userFinal > userBase ? "text-emerald-400" : "text-red-400"}>
                     {userFinal.toFixed(1)}
                   </span>
@@ -212,7 +213,7 @@ export default function ResultsPage() {
             <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-neutral-400">
               CPU Squad &mdash; {cpuBase.toFixed(1)}
               {cpuFinal !== cpuBase && (
-                <> →{" "}
+                <> <Icon name="arrow_forward" />{" "}
                   <span className={cpuFinal > cpuBase ? "text-emerald-400" : "text-red-400"}>
                     {cpuFinal.toFixed(1)}
                   </span>
@@ -294,7 +295,7 @@ export default function ResultsPage() {
                 disabled={challengeCreating}
                 className="rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/20 disabled:opacity-50"
               >
-                {challengeCreating ? "Creating…" : "🔗 Challenge a friend"}
+                <IconText text={challengeCreating ? "Creating…" : "🔗 Challenge a friend"} />
               </button>
             )
           )}
@@ -303,7 +304,7 @@ export default function ResultsPage() {
               href={`/challenge/${beatMyLineupId}`}
               className="rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/20"
             >
-              See challenge results →
+              See challenge results <Icon name="arrow_forward" />
             </a>
           )}
         </div>

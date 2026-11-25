@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { EmojiIcon, IconText } from "@/components/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
@@ -145,7 +146,7 @@ export default function AlternativeModes() {
                 background: selected ? `${m.color}26` : "rgba(245, 158, 11, 0.04)",
               }}
             >
-              <span className="text-xs">{m.emoji}</span>
+              <EmojiIcon emoji={m.emoji} className="text-lg" style={{ color: m.color }} />
               <span
                 className="mt-0.5 text-[9px] font-bold leading-tight"
                 style={{ color: selected ? "#fff" : "#fbbf24" }}
@@ -169,7 +170,7 @@ export default function AlternativeModes() {
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <h2 className="text-lg font-extrabold text-white">
-                <span className="mr-1.5">{mode.emoji}</span>
+                <EmojiIcon emoji={mode.emoji} className="mr-1.5" />
                 {mode.name}
               </h2>
               <p className="mt-0.5 text-xs font-medium" style={{ color: mode.color }}>
@@ -205,7 +206,7 @@ export default function AlternativeModes() {
                     <span className="flex-1">GM</span>
                     {STAT_COLUMNS[mode.id].map((c) => (
                       <span key={c.label} title={c.title} className="w-10 shrink-0 text-center sm:w-12">
-                        {c.label}
+                        <IconText text={c.label} />
                       </span>
                     ))}
                   </li>
@@ -239,7 +240,7 @@ export default function AlternativeModes() {
                           ))
                         ) : mode.id === "gauntlet" && row.best_streak != null ? (
                           <span className="shrink-0 font-mono text-xs font-bold text-amber-400">
-                            🔥 {row.best_streak}
+                            <Icon name="local_fire_department" /> {row.best_streak}
                           </span>
                         ) : (
                           <span

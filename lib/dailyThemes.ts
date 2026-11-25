@@ -8,6 +8,8 @@ export interface DailyTheme {
   name: string;
   description: string;
   emoji: string;
+  /** Team pools: the team's three colours, for its badge (main, second, trim). */
+  colors?: [string, string, string];
   /** If true, this theme only appears in the daily rotation, not as a decade pool on the CPU page. */
   dailyOnly?: boolean;
 }
@@ -17,18 +19,18 @@ export interface DailyTheme {
  */
 export const THEMES: DailyTheme[] = [
   // Team legends
-  { id: "lakers-legends", name: "Lakers Legends", emoji: "💜", description: "Every player who wore the purple and gold." },
-  { id: "celtics-legends", name: "Celtics Legends", emoji: "☘️", description: "The banners hang heavy in Boston." },
-  { id: "bulls-legends", name: "Bulls Legends", emoji: "🐂", description: "From MJ to DRose — the best to wear the red." },
-  { id: "warriors-legends", name: "Warriors Legends", emoji: "🌉", description: "Dub Nation's finest, from Wilt to Steph." },
-  { id: "knicks-legends", name: "Knicks Legends", emoji: "🗽", description: "The best to play at MSG." },
-  { id: "heat-legends", name: "Heat Culture", emoji: "🔥", description: "The best of Heat culture." },
-  { id: "sixers-legends", name: "Sixers Legends", emoji: "🔔", description: "Trust the process — and the legends who came before it." },
-  { id: "rockets-legends", name: "Rockets Legends", emoji: "🚀", description: "Houston, we have legends." },
-  { id: "suns-legends", name: "Suns Legends", emoji: "☀️", description: "The Valley's finest — still chasing that ring." },
-  { id: "mavs-legends", name: "Mavericks Legends", emoji: "🐴", description: "Dallas's best, from Dirk to Luka." },
-  { id: "spurs-legends", name: "Spurs Legends", emoji: "⚙️", description: "Fundamental basketball — Duncan, Robinson, and the dynasty." },
-  { id: "bucks-legends", name: "Bucks Legends", emoji: "🦌", description: "From Kareem to Giannis — Milwaukee's finest." },
+  { id: "lakers-legends", name: "Lakers Legends", emoji: "💜", description: "Every player who wore the purple and gold.", colors: ["#552583", "#FDB927", "#FFFFFF"] },
+  { id: "celtics-legends", name: "Celtics Legends", emoji: "☘️", description: "The banners hang heavy in Boston.", colors: ["#007A33", "#BA9653", "#FFFFFF"] },
+  { id: "bulls-legends", name: "Bulls Legends", emoji: "🐂", description: "From MJ to DRose — the best to wear the red.", colors: ["#CE1141", "#000000", "#FFFFFF"] },
+  { id: "warriors-legends", name: "Warriors Legends", emoji: "🌉", description: "Dub Nation's finest, from Wilt to Steph.", colors: ["#1D428A", "#FFC72C", "#FFFFFF"] },
+  { id: "knicks-legends", name: "Knicks Legends", emoji: "🗽", description: "The best to play at MSG.", colors: ["#006BB6", "#F58426", "#BEC0C2"] },
+  { id: "heat-legends", name: "Heat Culture", emoji: "🔥", description: "The best of Heat culture.", colors: ["#98002E", "#F9A01B", "#000000"] },
+  { id: "sixers-legends", name: "Sixers Legends", emoji: "🔔", description: "Trust the process — and the legends who came before it.", colors: ["#006BB6", "#ED174C", "#FFFFFF"] },
+  { id: "rockets-legends", name: "Rockets Legends", emoji: "🚀", description: "Houston, we have legends.", colors: ["#CE1141", "#C4CED4", "#000000"] },
+  { id: "suns-legends", name: "Suns Legends", emoji: "☀️", description: "The Valley's finest — still chasing that ring.", colors: ["#1D1160", "#E56020", "#F9AD1B"] },
+  { id: "mavs-legends", name: "Mavericks Legends", emoji: "🐴", description: "Dallas's best, from Dirk to Luka.", colors: ["#00538C", "#B8C4CA", "#002B5E"] },
+  { id: "spurs-legends", name: "Spurs Legends", emoji: "⚙️", description: "Fundamental basketball — Duncan, Robinson, and the dynasty.", colors: ["#000000", "#C4CED4", "#FFFFFF"] },
+  { id: "bucks-legends", name: "Bucks Legends", emoji: "🦌", description: "From Kareem to Giannis — Milwaukee's finest.", colors: ["#00471B", "#EEE1C6", "#0077C0"] },
 
   // Accolade-based
   { id: "no-rings", name: "No Rings Club", emoji: "💍", description: "All-time greats who never won it all. Can you build a team that would?" },

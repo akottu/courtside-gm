@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { EmojiIcon, IconText } from "@/components/Icon";
 import { useState } from "react";
 import { splitRecap } from "@/lib/recapShared";
 import BoxScore from "@/components/BoxScore";
@@ -61,7 +62,7 @@ function XFactorSide({ label, events }: { label: string; events: XEvent[] }) {
                 title={def ? `${def.name}: ${def.text}${e.by ? ` (cancelled by ${e.by})` : ""}` : undefined}
                 className={`flex items-baseline gap-1.5 text-[12px] leading-snug ${e.cancelled ? "opacity-50" : ""}`}
               >
-                <span className="shrink-0">{def?.emoji}</span>
+                {def && <EmojiIcon emoji={def.emoji} className="shrink-0" />}
                 <span className="min-w-0 truncate">
                   <span className="font-semibold text-neutral-200">{lastName(e.player)}</span>{" "}
                   <span className={`text-neutral-500 ${e.cancelled ? "line-through" : ""}`}>{def?.name}</span>
@@ -95,7 +96,7 @@ function XFactorSummary({ games }: { games: XEvent[][] }) {
   const bad = all.length - good;
   return (
     <p className="mb-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12px] text-neutral-400">
-      <span className="font-semibold text-violet-300">✨ X-Factor this series</span>
+      <span className="font-semibold text-violet-300"><Icon name="star_shine" /> X-Factor this series</span>
       <span>
         <strong className="text-emerald-400">{good}</strong> helped you
       </span>
@@ -124,13 +125,13 @@ function Recap({ text, source, loading, onRequestAI }: { text: string; source?: 
               disabled={loading}
               className="shrink-0 rounded-full border border-neutral-700 px-3 py-1 text-[11px] font-semibold text-neutral-400 transition hover:border-amber-500/50 hover:text-amber-300 disabled:opacity-60"
             >
-              {loading ? "Writing…" : "✨ Rewrite with AI"}
+              <IconText text={loading ? "Writing…" : "✨ Rewrite with AI"} />
             </button>
           )}
         </div>
         <div className={loading ? "animate-pulse opacity-60" : ""}>
           {headline && (
-            <h3 className="font-recap text-2xl leading-tight tracking-wide text-white text-balance sm:text-3xl">{headline}</h3>
+            <h3 className="font-recap text-2xl font-semibold leading-tight tracking-wide text-white text-balance sm:text-3xl">{headline}</h3>
           )}
           <p className={`${headline ? "mt-3" : ""} text-[15px] leading-relaxed text-neutral-300`}>{body}</p>
         </div>
@@ -170,7 +171,7 @@ export default function SeriesResult({
       className={`animate-pop rounded-2xl border-2 p-6 text-center ${userWonSeries ? "border-amber-400 bg-amber-500/10" : "border-neutral-700 bg-neutral-900"}`}
     >
       <p className="text-sm uppercase tracking-widest text-neutral-400">Final Result</p>
-      <p className={`mt-1 text-3xl font-extrabold ${userWonSeries ? "text-amber-400" : "text-neutral-300"}`}>{headline}</p>
+      <p className={`mt-1 text-3xl font-extrabold ${userWonSeries ? "text-amber-400" : "text-neutral-300"}`}><IconText text={headline} /></p>
     </div>
   );
 
@@ -212,7 +213,7 @@ export default function SeriesResult({
                         {oppLabel} <strong className="text-base">{g.cpuScore}</strong>
                       </span>
                     </span>
-                    <span className={`shrink-0 text-lg font-bold ${g.userWin ? "text-emerald-400" : "text-red-500"}`}>{g.userWin ? "✓" : "✗"}</span>
+                    <span className={`shrink-0 text-lg font-bold ${g.userWin ? "text-emerald-400" : "text-red-500"}`}><Icon name={g.userWin ? "check" : "close"} /></span>
                   </div>
                   {uTop && cTop && (
                     <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-neutral-500">
@@ -226,7 +227,7 @@ export default function SeriesResult({
                           {lastName(cTop.name)} {cTop.pts}
                         </span>
                       </span>
-                      <span className="shrink-0 font-semibold text-neutral-500">Box score {open ? "▴" : "▾"}</span>
+                      <span className="shrink-0 font-semibold text-neutral-500">Box score <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
                     </div>
                   )}
                   {series.xfactor?.[i] && series.xfactor[i].length > 0 && <XFactorGame events={series.xfactor[i]} userLabel={userLabel} oppLabel={oppLabel} />}

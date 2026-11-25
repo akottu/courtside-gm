@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useState } from "react";
 import { useFriends } from "@/lib/useFriends";
 import { useAuth } from "@/lib/AuthContext";
@@ -46,7 +47,7 @@ export default function FriendButton({ targetId }: { targetId: string }) {
           onClick={() => setShowRemove(!showRemove)}
           className="flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-400 transition hover:bg-emerald-500/20"
         >
-          <span>✓</span> Friends
+          <Icon name="check" /> Friends
         </button>
         {showRemove && (
           <button

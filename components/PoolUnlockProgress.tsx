@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useState } from "react";
 import { POOL_CONDITIONS, poolDisplayInfo, isPoolTierUnlocked, type PoolUnlockCondition } from "@/lib/poolUnlocks";
 import { useWins } from "@/lib/useWins";
@@ -107,7 +108,7 @@ export default function PoolUnlockProgress() {
                             : "bg-amber-500/5 text-amber-400/50 cursor-not-allowed"
                         }`}
                       >
-                        🪙 {cond.cost}
+                        <Icon name="toll" /> {cond.cost}
                         <span className="truncate">{info.name}</span>
                       </button>
                     );

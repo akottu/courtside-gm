@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { IconText } from "@/components/Icon";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -43,7 +44,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
           <p className="text-lg font-bold text-white">Challenge not found</p>
           <p className="text-sm text-neutral-500">This link may have expired or is invalid.</p>
           <Link href="/" className="font-semibold text-amber-400 hover:text-amber-300">
-            ← Play on your own
+            <Icon name="arrow_back" /> Play on your own
           </Link>
         </main>
       </>
@@ -174,7 +175,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
         )}
 
         <Link href="/" className="text-sm font-semibold text-neutral-500 hover:text-amber-400 transition">
-          or just play on your own →
+          or just play on your own <Icon name="arrow_forward" />
         </Link>
       </main>
     </>
@@ -227,7 +228,7 @@ function CopyLinkButton({ id }: { id: string }) {
       }}
       className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/20"
     >
-      {copied ? "Copied! ✓" : "Copy challenge link"}
+      <IconText text={copied ? "Copied! ✓" : "Copy challenge link"} />
     </button>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
@@ -62,7 +63,7 @@ function DeficitInner() {
   const deficit = CPU_BUDGET - startingBudget.current;
   const banner = (
     <div className="rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-2.5 text-center text-xs text-red-300">
-      📉 You start with <span className="font-bold text-red-400">${startingBudget.current}</span> vs the CPU&rsquo;s{" "}
+      <Icon name="trending_down" /> You start with <span className="font-bold text-red-400">${startingBudget.current}</span> vs the CPU&rsquo;s{" "}
       <span className="font-bold text-neutral-300">${CPU_BUDGET}</span> &mdash;{" "}
       <span className="font-bold text-red-400">${deficit} deficit</span>
     </div>

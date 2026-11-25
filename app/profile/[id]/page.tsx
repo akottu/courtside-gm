@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import ModeRatings from "@/components/ModeRatings";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -127,7 +128,7 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
         <main className="mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center gap-4 text-center">
           <p className="text-lg font-bold text-white">Player not found</p>
           <Link href="/" className="font-semibold text-amber-400 hover:text-amber-300">
-            ← Back to the game
+            <Icon name="arrow_back" /> Back to the game
           </Link>
         </main>
       </>
@@ -162,7 +163,7 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
             {!isOwnProfile && <FriendButton targetId={params.id} />}
             {isOwnProfile && (
               <Link href="/profile" className="text-xs font-semibold text-amber-400 hover:text-amber-300">
-                Edit profile →
+                Edit profile <Icon name="arrow_forward" />
               </Link>
             )}
           </div>
@@ -233,7 +234,7 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
         )}
 
         <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 transition hover:text-amber-400">
-          ← Back to the game
+          <Icon name="arrow_back" /> Back to the game
         </Link>
       </main>
     </>

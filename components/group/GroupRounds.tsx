@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { IconText } from "@/components/Icon";
 import { useState } from "react";
 import GameNav from "@/components/play/GameNav";
 import { backTargetOf } from "@/components/play/BackButton";
@@ -238,7 +239,7 @@ export default function GroupRounds({
                               : "text-neutral-600"
                       }`}
                     >
-                      {status}
+                      <IconText text={status} />
                     </span>
                   </div>
                   <p className="mt-0.5 font-mono text-[11px] text-neutral-500">
@@ -268,7 +269,7 @@ export default function GroupRounds({
         <section className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
           <button onClick={() => setShowLog((v) => !v)} className="flex w-full items-center justify-between px-5 py-4 text-left">
             <span className="text-sm font-bold uppercase tracking-widest text-amber-400">Draft so far</span>
-            <span className="text-neutral-500">{showLog ? "▲" : "▼"}</span>
+            <span className="text-neutral-500"><Icon name={showLog ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
           </button>
           {showLog && (
             <ol className="flex flex-col gap-1 px-5 pb-5 text-xs text-neutral-400">

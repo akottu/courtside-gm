@@ -1,5 +1,6 @@
 "use client";
 
+import { EmojiIcon } from "@/components/Icon";
 import { GAME_MODES, type GameModeId } from "@/lib/modes";
 
 /** Custom Game's group modes: a bracket of GMs, or everyone climbing the same CPU ladder. */
@@ -48,7 +49,7 @@ export default function ModePicker({
         } ${!m.available ? "cursor-not-allowed border-neutral-900 opacity-40" : on ? "" : "border-neutral-800 hover:border-neutral-700"}`}
         style={on ? { borderColor: m.color, background: `${m.color}1f` } : undefined}
       >
-        <span className={wide ? "text-base" : "text-sm"}>{m.emoji}</span>
+        <EmojiIcon emoji={m.emoji} className={wide ? "text-xl" : "text-lg"} style={{ color: m.color }} />
         <span className={`font-bold leading-tight ${wide ? "text-sm" : "mt-0.5 text-[11px]"} ${on ? "text-white" : "text-neutral-300"}`}>{m.name}</span>
         {!m.available && <span className="text-[9px] font-semibold uppercase tracking-wider text-neutral-500">soon</span>}
       </button>

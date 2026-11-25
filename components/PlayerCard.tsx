@@ -1,4 +1,5 @@
 import PlayerSilhouette from "@/components/PlayerSilhouette";
+import { IconText } from "@/components/Icon";
 import TraitChip, { TraitNote } from "@/components/TraitChip";
 import { penaltyForSlot } from "@/lib/positionPenalty";
 import { getTier } from "@/lib/tiers";
@@ -94,7 +95,7 @@ export default function PlayerCard({
                         : "bg-neutral-800 text-neutral-500"
                 }`}
               >
-                {note.text}
+                <IconText text={note.text} />
               </span>
             )}
           </div>
@@ -221,7 +222,7 @@ export default function PlayerCard({
                   penalty > 0 ? "border-red-400/40 px-2 text-[11px] text-red-400" : "border-amber-400/40 text-amber-400"
                 }`}
               >
-                {penalty > 0 ? `${player.rating} → ${effectiveRating} (-${penalty})` : player.rating}
+                {penalty > 0 ? <IconText text={`${player.rating} → ${effectiveRating} (-${penalty})`} /> : player.rating}
               </span>
             )}
           </div>

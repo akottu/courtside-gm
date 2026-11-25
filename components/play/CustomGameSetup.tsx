@@ -1,5 +1,6 @@
 "use client";
 
+import { IconText } from "@/components/Icon";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Avatar from "@/components/Avatar";
@@ -341,7 +342,7 @@ export default function CustomGameSetup() {
           value={xfactorPick}
           options={[
             ["off", "Off", "Players as they are"],
-            ["on", "✨ On", "Every player gets a trait that may fire each game"],
+            ["on", "On", "Every player gets a trait that may fire each game"],
           ]}
           onChange={(v) => {
             setXfactorPick(v);
@@ -360,7 +361,7 @@ export default function CustomGameSetup() {
         randomNote={isGauntlet ? "A different random pool every round, the same for everyone" : undefined}
       />
 
-      <p className="-mt-1 text-center text-[11px] text-neutral-500">{ratedNote}</p>
+      <p className="-mt-1 text-center text-[11px] text-neutral-500"><IconText text={ratedNote} /></p>
 
       <button
         onClick={() => void create()}

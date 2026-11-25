@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import Link from "next/link";
 import AlternativeModes from "@/components/AlternativeModes";
 import { useRouter } from "next/navigation";
@@ -93,7 +94,7 @@ export default function PlayButtons() {
         href="/play/cpu"
         className="group flex w-full items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5 text-center transition hover:border-neutral-700 hover:text-neutral-300"
       >
-        <span className="text-xs font-semibold text-neutral-500 group-hover:text-neutral-300">Browse all pools · vs CPU →</span>
+        <span className="text-xs font-semibold text-neutral-500 group-hover:text-neutral-300">Browse all pools · vs CPU <Icon name="arrow_forward" /></span>
       </Link>
 
       {/* Alternative modes: tap a tile to see its standings */}
@@ -102,7 +103,7 @@ export default function PlayButtons() {
       {/* Story Mode — coming soon */}
       <div className="flex w-full items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
         <div className="flex items-center gap-2">
-          <span>📈</span>
+          <Icon name="trending_up" />
           <span className="text-sm font-bold text-neutral-400">Story Mode</span>
         </div>
         <span className="rounded-full border border-neutral-700 px-3 py-1 text-[10px] font-bold text-neutral-500">Coming soon</span>

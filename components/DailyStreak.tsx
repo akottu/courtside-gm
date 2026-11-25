@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useStreak } from "@/lib/useStreak";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -18,7 +19,7 @@ export default function DailyStreak({ size = "normal" }: { size?: "normal" | "co
     if (streak === 0) return null;
     return (
       <div className="flex items-center gap-1.5 rounded-full border border-amber-500/20 bg-amber-500/5 px-2.5 py-1">
-        <span className="text-sm">🔥</span>
+        <Icon name="local_fire_department" className="text-sm text-amber-400" />
         <span className="text-xs font-bold text-amber-400">{streak}</span>
       </div>
     );
@@ -28,7 +29,7 @@ export default function DailyStreak({ size = "normal" }: { size?: "normal" | "co
     <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-lg">🔥</span>
+          <Icon name="local_fire_department" className="text-lg text-amber-400" />
           <div>
             <p className="text-sm font-bold text-white">
               {streak > 0 ? (

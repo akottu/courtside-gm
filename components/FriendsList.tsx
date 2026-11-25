@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useState } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
@@ -48,8 +49,9 @@ function FriendCard({ f, onAccept, onDecline, onRemove, busy }: {
             onClick={onRemove}
             disabled={busy}
             className="text-[10px] text-neutral-600 hover:text-red-400 transition"
+            aria-label="Remove"
           >
-            ✕
+            <Icon name="close" />
           </button>
         )}
         {f.status === "accepted" && (
@@ -111,7 +113,7 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
             </span>
           )}
         </h2>
-        <span className="text-xs text-neutral-600">{expanded ? "▲" : "▼"}</span>
+        <span className="text-xs text-neutral-600"><Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
       </button>
 
       {expanded && (
@@ -135,7 +137,7 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
                       <Avatar name={r.display_name} url={r.avatar_url} size={24} />
                       <span className="flex-1 text-sm text-white">{r.display_name}</span>
                       {alreadyFriend ? (
-                        <span className="text-[10px] text-emerald-400 font-semibold">Friends ✓</span>
+                        <span className="text-[10px] text-emerald-400 font-semibold">Friends <Icon name="check" /></span>
                       ) : alreadyPending ? (
                         <span className="text-[10px] text-neutral-500 font-semibold">Pending</span>
                       ) : (

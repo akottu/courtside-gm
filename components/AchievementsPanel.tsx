@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useState } from "react";
 import { ACHIEVEMENT_COUNT, ACHIEVEMENTS, CATEGORY_ORDER, type AchievementCategory } from "@/lib/achievements";
 import { equipPatch, rewardLabel, useAchievements } from "@/lib/AchievementsContext";
@@ -34,7 +35,7 @@ export default function AchievementsPanel() {
                 <span className="text-sm font-semibold text-white">{cat}</span>
                 <span className="flex items-center gap-3 font-mono text-xs text-neutral-500">
                   {got}/{list.length}
-                  <span>{open ? "▲" : "▼"}</span>
+                  <span><Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
                 </span>
               </button>
               {open && (
@@ -47,7 +48,7 @@ export default function AchievementsPanel() {
                         className={`rounded-lg border px-3 py-2 ${at ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-900 bg-neutral-950 opacity-60"}`}
                       >
                         <p className={`text-xs font-bold ${at ? "text-white" : "text-neutral-400"}`}>
-                          {at ? "🏆 " : "🔒 "}
+                          <Icon name={at ? "trophy" : "lock"} className={at ? "text-amber-400" : ""} />{" "}
                           {a.name}
                         </p>
                         <p className="text-[11px] text-neutral-500">{a.description}</p>

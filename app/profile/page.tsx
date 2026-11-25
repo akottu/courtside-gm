@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import ModeRatings from "@/components/ModeRatings";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -320,7 +321,7 @@ export default function ProfilePage() {
             <NotificationPrefs />
 
             <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 transition hover:text-amber-400">
-              &larr; Back to the game
+              <Icon name="arrow_back" /> Back to the game
             </Link>
           </>
         )}

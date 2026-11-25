@@ -1,4 +1,5 @@
 import type { DraftState } from "@/lib/draft";
+import Icon from "@/components/Icon";
 import type { GameModeId } from "@/lib/modes";
 
 /** What's different about this mode, over the draft. Standard and Full GM (its own panel) have none. */
@@ -14,14 +15,14 @@ export default function ModeBanner({ modeId, draft }: { modeId: GameModeId; draf
   if (modeId === "nomination") {
     return (
       <div className={`${box} border-orange-500/20 bg-orange-500/5 text-orange-200`}>
-        🎯 You and the CPU take turns picking who goes up for bid. Unsold players wait until the rest have gone up.
+        <Icon name="my_location" /> You and the CPU take turns picking who goes up for bid. Unsold players wait until the rest have gone up.
       </div>
     );
   }
   if (modeId === "sunk-cost") {
     return (
       <div className={`${box} border-pink-500/20 bg-pink-500/5 text-pink-200`}>
-        💸 $50 each, and a bid you lose is still spent. Ties refund both bids. Pick your fights.
+        <Icon name="money_off" /> $50 each, and a bid you lose is still spent. Ties refund both bids. Pick your fights.
       </div>
     );
   }
@@ -32,7 +33,7 @@ export default function ModeBanner({ modeId, draft }: { modeId: GameModeId; draf
     const theirs = start(draft.cpuBudget, draft.cpuRoster);
     return (
       <div className={`${box} border-red-500/20 bg-red-500/5 text-red-300`}>
-        📉 You start with <span className="font-bold text-red-400">${mine}</span> vs the CPU&rsquo;s{" "}
+        <Icon name="trending_down" /> You start with <span className="font-bold text-red-400">${mine}</span> vs the CPU&rsquo;s{" "}
         <span className="font-bold text-neutral-300">${theirs}</span> &mdash;{" "}
         <span className="font-bold text-red-400">${theirs - mine} deficit</span>
       </div>

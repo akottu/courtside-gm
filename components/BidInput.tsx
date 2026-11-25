@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 import { playTap, playPass as playPassSound } from "@/lib/sounds";
 import CountdownTimer from "./CountdownTimer";
@@ -182,7 +183,7 @@ export default function BidInput({
           className={`${numpadBtn} h-12 bg-neutral-800 text-neutral-400 hover:bg-neutral-700`}
           aria-label="Backspace"
         >
-          ⌫
+          <Icon name="backspace" className="text-xl" />
         </button>
         <button
           type="button"

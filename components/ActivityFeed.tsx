@@ -1,5 +1,6 @@
 "use client";
 
+import { IconText } from "@/components/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
@@ -282,7 +283,7 @@ export default function ActivityFeed() {
           onClick={() => setExpanded(!expanded)}
           className="mt-2 w-full text-center text-[11px] font-semibold text-neutral-500 hover:text-neutral-300 transition"
         >
-          {expanded ? "Show less ▲" : `Show all ${rows.length} ▼`}
+          <IconText text={expanded ? "Show less ▲" : `Show all ${rows.length} ▼`} />
         </button>
       )}
     </div>

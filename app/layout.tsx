@@ -14,11 +14,11 @@ const geistSans = localFont({
   variable: "--font-geist-sans",
   weight: "100 900",
 });
-// The recap's headline face (SIL Open Font License, app/fonts/JuliusSansOne-OFL.txt).
+// The recap's headline face (SIL Open Font License, app/fonts/Cinzel-OFL.txt).
 const recapFont = localFont({
-  src: "./fonts/JuliusSansOne.woff2",
+  src: "./fonts/CinzelVF.woff2",
   variable: "--font-recap",
-  weight: "400",
+  weight: "400 900",
   display: "swap",
 });
 const geistMono = localFont({

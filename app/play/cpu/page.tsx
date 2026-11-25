@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Leaderboard from "@/components/Leaderboard";
@@ -136,7 +137,7 @@ function PoolCardBody({
       >
         <span className={`text-sm font-bold ${canAfford ? "text-neutral-300" : "text-neutral-500"}`}>{info.name}</span>
         <span className={`mt-1 flex items-center gap-1 text-[10px] font-bold ${canAfford ? "text-amber-400" : "text-neutral-600"}`}>
-          🪙 {cost.toLocaleString()}
+          <Icon name="toll" /> {cost.toLocaleString()}
         </span>
       </button>
     );
@@ -203,7 +204,7 @@ function CollapsibleGroup({ label, count, forceOpen = false, children }: {
       >
         {label}
         <span className="rounded-full bg-neutral-800 px-1.5 py-0.5 text-[9px] font-bold text-neutral-600">{count}</span>
-        <span className="text-[10px]">{open ? "▲" : "▼"}</span>
+        <span className="text-[10px]"><Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
       </button>
       {open && children}
     </div>
@@ -343,7 +344,7 @@ export default function CpuPage() {
               }}
               className="group col-span-2 flex flex-col items-center rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-4 text-center transition hover:border-amber-500 hover:bg-amber-500/10"
             >
-              <span className="text-lg font-bold text-amber-400 group-hover:text-amber-300">🎲 Random Pool</span>
+              <span className="text-lg font-bold text-amber-400 group-hover:text-amber-300"><Icon name="casino" /> Random Pool</span>
               <span className="text-[11px] text-neutral-500">Random pool from your unlocked collection</span>
             </button>
 
@@ -380,7 +381,7 @@ export default function CpuPage() {
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3 text-sm font-semibold text-neutral-400 transition hover:border-neutral-700 hover:text-neutral-300"
           >
             {showAll ? "Hide pools" : "Browse all pools"}
-            <span className="text-xs">{showAll ? "▲" : "▼"}</span>
+            <span className="text-xs"><Icon name={showAll ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
           </button>
         )}
 

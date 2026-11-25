@@ -37,7 +37,7 @@ export const GAUNTLET_TIERS: { difficulty: CpuDifficulty; name: string; emoji: s
   { difficulty: "starter", name: "Starter", emoji: "🏀", color: "#fbbf24" },
   { difficulty: "all-star", name: "All-Star", emoji: "⭐", color: "#fcd34d" },
   { difficulty: "superstar", name: "Superstar", emoji: "💫", color: "#f87171" },
-  { difficulty: "hall-of-fame", name: "Hall of Fame", emoji: "🏆", color: "#ef4444" },
+  { difficulty: "hall-of-fame", name: "Hall of Fame", emoji: "🏛️", color: "#ef4444" },
   { difficulty: "legend", name: "Legend", emoji: "👑", color: "#c084fc" },
 ];
 

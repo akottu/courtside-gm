@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -111,7 +112,7 @@ function MysteryInner() {
       recapSeries={series}
       status={
         <div className="rounded-xl border border-purple-500/30 bg-purple-500/5 px-4 py-2.5 text-center text-xs text-purple-300">
-          ❓ Mystery Draft · {poolName(draft.category)} · you spent <span className="font-bold">${hintsSpent}</span> on hints
+          <Icon name="help" /> Mystery Draft · {poolName(draft.category)} · you spent <span className="font-bold">${hintsSpent}</span> on hints
         </div>
       }
       save={

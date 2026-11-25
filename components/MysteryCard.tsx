@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import { HINT_COSTS, HINT_TYPES, type HintType, type RevealedHints } from "@/lib/mystery";
 
@@ -16,7 +17,7 @@ export default function MysteryCard({ revealed }: { revealed: RevealedHints }) {
           {revealed.team ? (
             <PlayerSilhouette teams={[revealed.team]} number={revealed.number ?? 0} name="?" className="h-16 w-16 opacity-60" />
           ) : (
-            <span className="text-2xl">❓</span>
+            <Icon name="help" className="text-2xl text-violet-300" />
           )}
         </div>
         <div className="min-w-0 flex-1">
@@ -84,7 +85,7 @@ export function HintShop({
               }`}
             >
               <span className="text-[10px] font-bold capitalize">{hint}</span>
-              <span className="text-[9px] text-neutral-600">{has ? "✓" : `$${cost}`}</span>
+              <span className="text-[9px] text-neutral-600">{has ? <Icon name="check" /> : `$${cost}`}</span>
             </button>
           );
         })}

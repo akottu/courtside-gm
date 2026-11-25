@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useState } from "react";
 import type { SeriesResult } from "@/lib/simulation";
 import type { Roster } from "@/lib/types";
@@ -101,12 +102,12 @@ export default function CopyScoreBlock(props: CopyScoreBlockProps) {
     >
       {copied ? (
         <>
-          <span className="text-emerald-400">✓</span>
+          <Icon name="check" className="text-emerald-400" />
           <span className="text-emerald-400">Copied! Paste it anywhere</span>
         </>
       ) : (
         <>
-          <span>📋</span>
+          <Icon name="content_copy" />
           <span>Copy score</span>
         </>
       )}
