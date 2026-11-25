@@ -138,8 +138,8 @@ function Recap({ text, source, loading, onRequestAI }: { text: string; source?: 
           )}
         </div>
         <div className={loading ? "animate-pulse opacity-60" : ""}>
-          <p className="max-w-[60ch] font-serif text-lg font-semibold leading-snug text-white sm:text-xl">{lede}</p>
-          {rest && <p className="mt-2.5 max-w-[68ch] text-[15px] leading-relaxed text-neutral-400">{rest}</p>}
+          <p className="font-recap text-xl font-semibold leading-snug tracking-[-0.01em] text-white [font-optical-sizing:auto] sm:text-2xl">{lede}</p>
+          {rest && <p className="mt-3 text-[15px] leading-relaxed text-neutral-400">{rest}</p>}
         </div>
       </div>
     </section>
