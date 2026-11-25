@@ -31,20 +31,22 @@ interface ModeInfo {
   color: string;
   href: string;
   tagline: string;
+  /** Who you play: "1v1" modes work vs the CPU and online; "Solo" runs are vs the CPU; "Group" is 3–8 GMs. */
+  kind: "1v1" | "Solo" | "Group";
 }
 
-// Same order as the rating tabs (lib/modes RATING_BOARDS).
+// 1v1 modes first (vs the CPU any time, rated online), then the solo runs, then the group mode.
 const MODES: ModeInfo[] = [
-  { id: "blacktop",    name: "Blacktop",    emoji: "🏀", color: "#06b6d4", href: "/blacktop",    tagline: "3v3 · $15 budget · first to 21" },
-  { id: "full-gm",     name: "Full GM",     emoji: "📋", color: "#3b82f6", href: "/full-gm",     tagline: "13-man roster · $100 budget" },
-  { id: "deficit",     name: "Deficit",     emoji: "📉", color: "#22c55e", href: "/deficit",     tagline: "Win on a smaller budget" },
-  { id: "mystery",     name: "Mystery",     emoji: "❓", color: "#a855f7", href: "/mystery",     tagline: "Players hidden · buy hints" },
-  { id: "nomination",  name: "Nomination",  emoji: "🎯", color: "#f97316", href: "/nomination",  tagline: "Take turns picking who's up for bid" },
-  { id: "sunk-cost",   name: "Sunk Cost",   emoji: "💸", color: "#ec4899", href: "/sunk-cost",   tagline: "$50 · lose a bid, still pay it" },
-  { id: "playoff-run", name: "Playoff",     emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "8 GMs · 3 rounds to a title" },
-  { id: "xfactor",     name: "X-Factor",    emoji: "✨", color: "#6366f1", href: "/x-factor",    tagline: "Every player has a trait that may swing a game" },
-  { id: "gauntlet",    name: "Gauntlet",    emoji: "🔥", color: "#ef4444", href: "/gauntlet",    tagline: "A tougher CPU every round · how far can you go?" },
-  { id: "group-gauntlet", name: "The Cut",  emoji: "✂️", color: "#14b8a6", href: "/play/friends?mode=gauntlet", tagline: "Group · lowest team score is cut each round · last one standing" },
+  { id: "blacktop",    name: "Blacktop",    emoji: "🏀", color: "#22d3ee", href: "/blacktop",    tagline: "3v3 · $15 each · one game to 21", kind: "1v1" },
+  { id: "full-gm",     name: "Full GM",     emoji: "📋", color: "#3b82f6", href: "/full-gm",     tagline: "13-man roster · $100 · leftover money builds facilities", kind: "1v1" },
+  { id: "deficit",     name: "Deficit",     emoji: "📉", color: "#22c55e", href: "/deficit",     tagline: "One GM starts $5–15 short", kind: "1v1" },
+  { id: "mystery",     name: "Mystery",     emoji: "❓", color: "#a855f7", href: "/mystery",     tagline: "Players hidden until they're won · buy hints", kind: "1v1" },
+  { id: "nomination",  name: "Nomination",  emoji: "🎯", color: "#f97316", href: "/nomination",  tagline: "Take turns picking who's up for bid", kind: "1v1" },
+  { id: "sunk-cost",   name: "Sunk Cost",   emoji: "💸", color: "#ec4899", href: "/sunk-cost",   tagline: "$50 · lose a bid, still pay it", kind: "1v1" },
+  { id: "xfactor",     name: "X-Factor",    emoji: "✨", color: "#818cf8", href: "/x-factor",    tagline: "Every player has a trait that may swing a game", kind: "1v1" },
+  { id: "gauntlet",    name: "Gauntlet",    emoji: "🔥", color: "#ef4444", href: "/gauntlet",    tagline: "A tougher CPU every round · how far can you go?", kind: "Solo" },
+  { id: "playoff-run", name: "Playoff Run", emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "Four rounds to a title, a fresh draft each round", kind: "Solo" },
+  { id: "group-gauntlet", name: "The Cut",  emoji: "✂️", color: "#2dd4bf", href: "/play/friends?mode=gauntlet", tagline: "Lowest team score is cut each round · last one standing", kind: "Group" },
 ];
 
 const TOP_N = 5;
@@ -110,7 +112,7 @@ const STANDINGS_LABEL: Record<string, string> = {
 };
 
 export default function AlternativeModes() {
-  const { user } = useAuth();
+  const { user, signInWithGoogle } = useAuth();
   const modes = MODES;
   // Nothing open until the player taps a mode; tapping it again closes it.
   const [modeId, setModeId] = useState<string | null>(null);
@@ -138,11 +140,13 @@ export default function AlternativeModes() {
   }, [modeId]);
 
   return (
-    <section className="w-full text-left">
-      <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">Alternative Modes</p>
+    <section aria-labelledby="modes-h" className="flex w-full flex-col gap-3 text-left">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="modes-h" className="text-[13px] font-bold uppercase tracking-[0.16em] text-neutral-400">Modes</h2>
+        <p className="text-[13px] text-neutral-400">Tap one for its standings</p>
+      </div>
 
-      {/* Mode tabs */}
-      <div className="grid grid-cols-5 gap-1" role="tablist">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))]" role="tablist">
         {modes.map((m) => {
           const selected = m.id === mode?.id;
           return (
@@ -152,19 +156,15 @@ export default function AlternativeModes() {
               aria-selected={selected}
               aria-expanded={selected}
               onClick={() => select(m.id)}
-              className="flex flex-col items-center justify-center rounded-lg border px-1 py-2 text-center transition"
-              style={{
-                borderColor: selected ? m.color : "rgba(245, 158, 11, 0.25)",
-                background: selected ? `${m.color}26` : "rgba(245, 158, 11, 0.04)",
-              }}
+              className={`flex min-h-[116px] flex-col gap-1.5 rounded-2xl border p-3.5 text-left transition sm:p-4 ${selected ? "" : "border-neutral-800 bg-[#121212] hover:border-neutral-600"}`}
+              style={selected ? { borderColor: m.color, background: `${m.color}1a` } : undefined}
             >
-              <EmojiIcon emoji={m.emoji} className="text-lg" style={{ color: m.color }} />
-              <span
-                className="mt-0.5 text-[9px] font-bold leading-tight"
-                style={{ color: selected ? "#fff" : "#fbbf24" }}
-              >
-                {m.name}
+              <span className="flex w-full items-center justify-between">
+                <EmojiIcon emoji={m.emoji} className="text-[26px]" style={{ color: m.color }} />
+                <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-neutral-400">{m.kind}</span>
               </span>
+              <span className="text-base font-extrabold text-white sm:text-[17px]">{m.name}</span>
+              <span className="text-xs leading-snug text-neutral-400 sm:text-[13px]">{m.tagline}</span>
             </button>
           );
         })}
@@ -172,30 +172,32 @@ export default function AlternativeModes() {
 
       {/* Selected mode panel: only once a mode is tapped */}
       {mode && (
-        <div
-          className="mt-2 rounded-2xl border p-4"
-          style={{
-            borderColor: `${mode.color}40`,
-            background: `linear-gradient(135deg, ${mode.color}0d, transparent 60%)`,
-          }}
-        >
+        <div className="rounded-[18px] border p-4 sm:p-5" style={{ borderColor: `${mode.color}55`, background: "#121212" }}>
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <h2 className="text-lg font-extrabold text-white">
-                <EmojiIcon emoji={mode.emoji} className="mr-1.5" />
+              <h3 className="flex items-center gap-2 text-lg font-extrabold text-white">
+                <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />
                 {mode.name}
-              </h2>
-              <p className="mt-0.5 text-xs font-medium" style={{ color: mode.color }}>
-                {mode.tagline}
-              </p>
+              </h3>
+              <p className="mt-0.5 text-sm text-neutral-400">{mode.tagline}</p>
             </div>
-            <Link
-              href={mode.href}
-              className="shrink-0 rounded-xl px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-125"
-              style={{ background: `${mode.color}70` }}
-            >
-              Play
-            </Link>
+            {mode.kind === "Group" && !user ? (
+              <button
+                onClick={() => void signInWithGoogle()}
+                className="inline-flex min-h-12 shrink-0 items-center rounded-[14px] px-5 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
+                style={{ background: mode.color }}
+              >
+                Sign in to play
+              </button>
+            ) : (
+              <Link
+                href={mode.href}
+                className="inline-flex min-h-12 shrink-0 items-center rounded-[14px] px-6 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
+                style={{ background: mode.color }}
+              >
+                Play
+              </Link>
+            )}
           </div>
 
           <div className="mt-3 border-t border-neutral-800/50 pt-3">

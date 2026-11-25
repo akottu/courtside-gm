@@ -7,6 +7,8 @@ import { useAuth } from "@/lib/AuthContext";
 import { gameCoins } from "@/lib/coins";
 import { saveModeGame, type ModeSaveParams } from "@/lib/modeSave";
 import { supabase } from "@/lib/supabase";
+import { saveLastSetup } from "@/lib/lastSetup";
+import { parseDifficulty } from "@/lib/cpu";
 
 type SaveStatus = "idle" | "saving" | "saved" | "error";
 
@@ -35,6 +37,13 @@ export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndica
   paramsRef.current = params;
   const diffRef = useRef(difficulty);
   diffRef.current = difficulty;
+
+  // The home page's Play button repeats this set-up.
+  useEffect(() => {
+    saveLastSetup({ mode: params.mode, category: params.category, difficulty: parseDifficulty(difficulty, "starter") });
+    // Once per finished game.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const save = useCallback(async (userId: string) => {
     if (!supabase) return;

@@ -10,6 +10,8 @@ import { gameCoins, COINS } from "@/lib/coins";
 import { currentDay, currentWeek, getMissions, getWeeklyMissions, checkMissions, weekStartUtc } from "@/lib/missions";
 import { checkPoolUnlocks } from "@/lib/poolUnlocks";
 import { supabase } from "@/lib/supabase";
+import { saveLastSetup } from "@/lib/lastSetup";
+import { parseDifficulty } from "@/lib/cpu";
 import type { GameRecord } from "@/lib/gameRecords";
 import type { HistoryEntry } from "@/lib/draft";
 import type { SeriesResult } from "@/lib/simulation";
@@ -52,6 +54,13 @@ type SaveStatus = "idle" | "saving" | "saved" | "error";
  * finishing the series is the save.
  */
 export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
+  // The home page's Play button repeats this set-up (not a weekly challenge or tournament entry).
+  useEffect(() => {
+    if (props.challengeWeek || props.tournamentEntry) return;
+    saveLastSetup({ mode: "standard", category: props.category, difficulty: parseDifficulty(props.difficulty, "starter") });
+    // Once per finished game.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const { enabled, loading, user, signInWithGoogle } = useAuth();
   const [status, setStatus] = useState<SaveStatus>("idle");
   const [message, setMessage] = useState<string | null>(null);

@@ -1,0 +1,67 @@
+"use client";
+
+import { parseDifficulty, type CpuDifficulty } from "./cpu";
+import { isValidPoolId } from "./pools";
+import { pickRandomPool } from "./randomPool";
+
+/**
+ * The last game set-up this browser played, so the home page's Play button
+ * can repeat it in one tap. Saved whenever a game finishes; head-to-head
+ * games are remembered as a CPU game in the same mode and pool, so Play
+ * never drops anyone straight into a rated game.
+ */
+export interface LastSetup {
+  /** A solo mode id: "standard", "blacktop", "full-gm", "deficit", "mystery", "nomination", "sunk-cost", "xfactor", "gauntlet", "playoff-run", "career". */
+  mode: string;
+  category: string | null;
+  difficulty: CpuDifficulty;
+  at: number;
+}
+
+const KEY = "cgm:last-setup";
+
+export function saveLastSetup(setup: Omit<LastSetup, "at">) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ ...setup, at: Date.now() }));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+export function loadLastSetup(): LastSetup | null {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw) as LastSetup;
+    if (typeof s.mode !== "string") return null;
+    return { ...s, difficulty: parseDifficulty(s.difficulty, "starter"), category: s.category && isValidPoolId(s.category) ? s.category : null };
+  } catch {
+    return null;
+  }
+}
+
+/** Saved games' modes (games.mode) as the solo mode they'd replay as. */
+export function soloModeOf(savedMode: string | undefined | null): string {
+  if (!savedMode || savedMode === "cpu" || savedMode === "pvp_async" || savedMode === "pvp_live") return "standard";
+  return savedMode;
+}
+
+/** Where a set-up plays. Modes that pick their own pools ignore `category`. */
+export function setupHref(s: Pick<LastSetup, "mode" | "category" | "difficulty">): string {
+  const q = new URLSearchParams();
+  if (s.category) q.set("category", s.category);
+  if (s.difficulty !== "starter") q.set("diff", s.difficulty);
+  const qs = q.toString() ? `?${q.toString()}` : "";
+  switch (s.mode) {
+    case "standard":
+      return s.category ? `/draft${qs}` : `/draft?category=${pickRandomPool()}`;
+    case "xfactor":
+      return `/x-factor${qs}`;
+    case "gauntlet":
+    case "playoff-run":
+    case "career":
+      return `/${s.mode}`;
+    default:
+      return `/${s.mode}${qs}`;
+  }
+}

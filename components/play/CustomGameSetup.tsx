@@ -87,7 +87,8 @@ export default function CustomGameSetup() {
   const urlMode = params.get("mode") as ModeChoice | null;
   const fromUrl = urlMode && (isGroupChoice(urlMode) || (isGameMode(urlMode) && gameMode(urlMode).available)) ? urlMode : null;
   const [mode, setMode] = useState<ModeChoice>(fromUrl ?? savedMode ?? "standard");
-  const [opponent, setOpponent] = useState<Opponent>(saved.opponent ?? "link");
+  // ?opponent=cpu (the home page's "Change mode, pool or CPU") starts on the CPU.
+  const [opponent, setOpponent] = useState<Opponent>(params.get("opponent") === "cpu" ? "cpu" : (saved.opponent ?? "link"));
   const [difficulty, setDifficulty] = useState<CpuDifficulty>(saved.difficulty ?? "starter");
   const [groupSize, setGroupSize] = useState(saved.groupSize ?? 4);
   const [gauntletHours, setGauntletHours] = useState<number>(isGauntletRoundHours(saved.gauntletHours) ? saved.gauntletHours : DEFAULT_GAUNTLET_ROUND_HOURS);

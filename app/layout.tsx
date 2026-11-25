@@ -8,6 +8,7 @@ import GaInternalTag from "@/components/GaInternalTag";
 import { AchievementsProvider } from "@/lib/AchievementsContext";
 import { AuthProvider } from "@/lib/AuthContext";
 import { GameProvider } from "@/lib/GameContext";
+import { SitePresenceProvider } from "@/lib/sitePresence";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -122,7 +123,9 @@ export default function RootLayout({
         />
         <AuthProvider>
           <AchievementsProvider>
-            <GameProvider>{children}</GameProvider>
+            <SitePresenceProvider>
+              <GameProvider>{children}</GameProvider>
+            </SitePresenceProvider>
           </AchievementsProvider>
         </AuthProvider>
         <Analytics />

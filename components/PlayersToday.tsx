@@ -43,8 +43,8 @@ export default function PlayersToday() {
   if (count === null || count === 0) return null;
 
   return (
-    <p className="flex items-center justify-center gap-1.5 text-xs text-neutral-500">
-      <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
+    <p className="flex items-center gap-2 text-[13px] text-neutral-400">
+      <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />
       {count} draft{count !== 1 ? "s" : ""} played today
     </p>
   );

@@ -2,6 +2,10 @@
 
 import { ThemeMark } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
+import { btnOutline } from "@/components/ui";
+
+const btnLight =
+  "inline-flex items-center justify-center rounded-xl bg-neutral-50 px-4 text-[15px] font-extrabold text-neutral-950 transition hover:bg-white active:scale-[0.98]";
 import { cleanFillerName, trimFillers } from "@/lib/fillers";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -101,49 +105,37 @@ export default function DailyThemeCard() {
   const mine = myRank > 0 ? entries[myRank - 1] : null;
 
   return (
-    <section className="w-full rounded-2xl border border-neutral-700 bg-gradient-to-b from-neutral-800/60 to-transparent p-5 text-left">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-neutral-400">
-            Daily Draft
-          </h2>
-          <p className="mt-1 text-xl font-extrabold text-white">
-            <ThemeMark theme={theme} className="mr-2" />
-            {theme.name}
-          </p>
-          <p className="text-xs text-neutral-500">
-            {theme.description}
-          </p>
-          <p className="mt-1 text-[11px] text-neutral-600">
-            {pool.length} players in today&rsquo;s pool &middot; resets at midnight ET
+    <section aria-labelledby="daily-h" className="flex w-full flex-col gap-2.5 rounded-[18px] border border-neutral-800 bg-[#121212] p-5 text-left">
+      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
+        <div className="min-w-0">
+          <h2 id="daily-h" className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Daily draft</h2>
+          <p className="mt-1.5 flex items-center gap-2.5 text-[22px] font-extrabold text-white">
+            <ThemeMark theme={theme} className="text-[26px]" />
+            <span className="min-w-0">{theme.name}</span>
           </p>
         </div>
-        <Link
-          href={`/draft?daily=${dateLabel}`}
-          className="shrink-0 rounded-xl border border-neutral-600 bg-neutral-800 px-4 py-2.5 text-sm font-bold text-neutral-200 transition hover:border-amber-500 hover:text-amber-300 active:scale-[0.98]"
-        >
-          {mine ? "Try again" : "Play"}
-        </Link>
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
+          <Icon name="schedule" /> resets midnight ET
+        </span>
       </div>
-
-      {mine && (
-        <p className="mt-3 text-sm text-neutral-300">
-          You&rsquo;re <span className="font-bold text-amber-400">{ordinal(myRank)}</span> &middot; team{" "}
-          {mine.avgRating.toFixed(1)}
-          {myRank <= 3 && (
-            <span className="ml-1.5 font-semibold text-amber-500/70">+{REWARDS[myRank - 1]} coins</span>
-          )}
+      {mine ? (
+        <p className="text-[15px] text-neutral-200">
+          You&rsquo;re <span className="font-bold text-amber-400">{ordinal(myRank)}</span> &middot; team {mine.avgRating.toFixed(1)}
+          {myRank <= 3 && <span className="ml-1.5 font-semibold text-amber-500/80">+{REWARDS[myRank - 1]} coins</span>}
+        </p>
+      ) : (
+        <p className="text-[15px] text-neutral-300">
+          {theme.description} &middot; {pool.length} players
         </p>
       )}
-
-      {/* Collapsible leaderboard */}
-      <button
-        onClick={() => setExpanded(!expanded)}
-        className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-neutral-800/50 px-3 py-1.5 text-[11px] font-semibold text-neutral-400 transition hover:text-neutral-300"
-      >
-        {expanded ? "Hide standings" : "View standings"}
-        <span className="text-[10px]"><Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
-      </button>
+      <div className="mt-1 flex gap-2">
+        <Link href={`/draft?daily=${dateLabel}`} className={`${btnLight} min-h-[46px] flex-1`}>
+          {mine ? "Try again" : "Play today’s draft"}
+        </Link>
+        <button onClick={() => setExpanded(!expanded)} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
+          Standings <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
+        </button>
+      </div>
 
       {expanded && (
         <div className="mt-3">

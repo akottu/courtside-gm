@@ -72,8 +72,8 @@ function AccountMenu({
         title={displayName ?? undefined}
         className="flex items-center gap-2 rounded-full transition hover:opacity-90"
       >
-        <Avatar name={displayName ?? null} url={avatarUrl ?? null} size={28} />
-        <span className="hidden max-w-[12ch] truncate text-xs font-semibold text-neutral-200 sm:inline">
+        <Avatar name={displayName ?? null} url={avatarUrl ?? null} size={32} />
+        <span className="hidden max-w-[14ch] truncate text-sm font-semibold text-neutral-200 sm:inline">
           {displayName}
         </span>
       </button>
@@ -120,8 +120,8 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-neutral-900 bg-[#0a0a0a]/85 backdrop-blur">
-      <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-2.5">
-        <Link href="/" className="text-sm font-bold tracking-wide text-neutral-400 transition hover:text-amber-400">
+      <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <Link href="/" className="text-[17px] font-bold tracking-tight text-neutral-200 transition hover:text-amber-400">
           Courtside GM
         </Link>
 
@@ -130,16 +130,10 @@ export default function SiteHeader() {
             <span className="h-8 w-24 animate-pulse rounded-full bg-neutral-900" />
           ) : user ? (
             <>
-              <Link
-                href="/profile"
-                className="hidden rounded-full border border-neutral-800 px-3 py-1.5 text-xs sm:inline-flex font-semibold text-neutral-300 transition hover:border-amber-500 hover:text-amber-400"
-              >
-                Profile
-              </Link>
               {!coinsLoading && (
-                <span className="flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-400">
+                <Link href="/profile" title="Coins" className="flex items-center gap-1.5 rounded-full bg-[#1f1708] px-3 py-1.5 font-mono text-sm font-bold text-amber-400">
                   <Icon name="toll" /> {coins.toLocaleString()}
-                </span>
+                </Link>
               )}
               <NotificationBell />
               <AccountMenu displayName={displayName} avatarUrl={avatarUrl} onSignOut={() => void signOut()} />
@@ -156,7 +150,7 @@ export default function SiteHeader() {
         </div>
       </div>
       {error && (
-        <p className="mx-auto max-w-4xl px-4 pb-2 text-[11px] text-red-400" role="status">
+        <p className="mx-auto max-w-[1120px] px-4 pb-2 text-[11px] text-red-400 sm:px-6" role="status">
           {error}
         </p>
       )}

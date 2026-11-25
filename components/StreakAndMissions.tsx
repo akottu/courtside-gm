@@ -84,22 +84,22 @@ export default function StreakAndMissions() {
   };
 
   return (
-    <div className="flex w-full flex-col items-center gap-2">
-      <div className="flex items-center gap-3 text-xs">
+    <div className="flex w-full flex-col items-start gap-2">
+      <div className="flex flex-wrap items-center gap-3 text-sm">
         {hasStreak ? (
-          <span className="flex items-center gap-1 font-semibold text-amber-400">
-            <Icon name="local_fire_department" /> {streak} day streak
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1f1708] px-3 py-1.5 font-bold text-amber-400">
+            <Icon name="local_fire_department" /> {streak}-day streak
           </span>
         ) : bestStreak > 0 ? (
-          <span className="text-neutral-600">No streak — play today!</span>
+          <span className="text-neutral-400">No streak going. Play today to start one.</span>
         ) : null}
 
-        {hasStreak && hasMissions && <span className="text-neutral-700">·</span>}
+        {hasMissions && <span className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">Missions</span>}
 
         {dailyCount !== null && (
           <button
             onClick={() => toggle("daily")}
-            className={`font-semibold transition ${dailyCount === 3 ? "text-emerald-400" : "text-neutral-400 hover:text-neutral-300"}`}
+            className={`min-h-9 rounded-full border border-neutral-800 px-3 font-semibold transition ${dailyCount === 3 ? "text-emerald-400" : "text-neutral-300 hover:text-white"}`}
           >
             Daily {dailyCount}/3
             {dailyCount === 3 && <> <Icon name="check" /></>}
@@ -109,10 +109,9 @@ export default function StreakAndMissions() {
 
         {weeklyCount !== null && (
           <>
-            <span className="text-neutral-700">·</span>
             <button
               onClick={() => toggle("weekly")}
-              className={`font-semibold transition ${weeklyCount === 3 ? "text-blue-400" : "text-neutral-400 hover:text-neutral-300"}`}
+              className={`min-h-9 rounded-full border border-neutral-800 px-3 font-semibold transition ${weeklyCount === 3 ? "text-blue-400" : "text-neutral-300 hover:text-white"}`}
             >
               Weekly {weeklyCount}/3
               {weeklyCount === 3 && <> <Icon name="check" /></>}
@@ -138,7 +137,7 @@ function MissionList({ results, accent }: { results: MissionResult[]; accent: "e
   const checkColor = accent === "emerald" ? "text-emerald-400" : "text-blue-400";
 
   return (
-    <div className="w-full max-w-sm space-y-1.5">
+    <div className="w-full max-w-md space-y-1.5">
       {results.map((r) => (
         <div
           key={r.mission.id}

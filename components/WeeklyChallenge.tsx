@@ -8,6 +8,7 @@ function ordinal(n: number): string {
 
 import { PoolLabel } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
+import { btnOutline, btnPrimary } from "@/components/ui";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import ChallengeStandings from "@/components/ChallengeStandings";
@@ -72,48 +73,39 @@ export default function WeeklyChallenge() {
   const mine = myRank > 0 && rows ? rows[myRank - 1] : null;
 
   return (
-    <section className="w-full rounded-2xl border border-amber-500/40 bg-gradient-to-b from-amber-500/10 to-transparent p-5 text-left">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h2 className="text-sm font-bold uppercase tracking-widest text-amber-400">Weekly Challenge</h2>
-          <p className="mt-1 text-xl font-extrabold text-white"><PoolLabel id={thisWeek.category} name={thisWeek.categoryName} /></p>
-          <p className="text-xs text-neutral-500">
-            Same draft for everyone &middot; stars only &middot; best try counts &middot; {timeLeft(thisWeek.endsAt, now)}
-          </p>
+    <section aria-labelledby="weekly-h" className="flex w-full flex-col gap-2.5 rounded-[18px] border border-[#3a2a0a] bg-[#140f05] p-5 text-left">
+      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
+        <div className="min-w-0">
+          <h2 id="weekly-h" className="text-xs font-bold uppercase tracking-[0.14em] text-amber-400">Weekly challenge</h2>
+          <p className="mt-1.5 text-[22px] font-extrabold text-white"><PoolLabel id={thisWeek.category} name={thisWeek.categoryName} /></p>
         </div>
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
+          <Icon name="schedule" /> {timeLeft(thisWeek.endsAt, now)}
+        </span>
+      </div>
+      {mine && tab === "this" ? (
+        <p className="text-[15px] text-neutral-200">
+          You&rsquo;re <span className="font-bold text-amber-400">{ordinal(myRank!)}</span> &middot; best {mine.user_won ? "win" : "loss"}{" "}
+          {mine.series_result}, team {mine.team_rating.toFixed(1)}
+          {mine.cpu_rating != null && <> vs CPU {Number(mine.cpu_rating).toFixed(1)}</>}
+        </p>
+      ) : (
+        <p className="text-[15px] text-neutral-300">Same draft for everyone &middot; stars only &middot; your best try counts &middot; top 5 earn coins</p>
+      )}
+      <div className="mt-1 flex gap-2">
         {loading ? null : user ? (
-          <Link
-            href={`/draft?challenge=${thisWeek.week}`}
-            className="shrink-0 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
-          >
+          <Link href={`/draft?challenge=${thisWeek.week}`} className={`${btnPrimary} min-h-[46px] flex-1`}>
             {mine ? "Try again" : "Play"}
           </Link>
         ) : (
-          <button
-            onClick={() => void signInWithGoogle()}
-            className="shrink-0 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
-          >
+          <button onClick={() => void signInWithGoogle()} className={`${btnPrimary} min-h-[46px] flex-1`}>
             Sign in to play
           </button>
         )}
+        <button onClick={() => setExpanded(!expanded)} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
+          Standings <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
+        </button>
       </div>
-
-      {mine && tab === "this" && (
-        <p className="mt-3 text-sm text-neutral-300">
-          You&rsquo;re <span className="font-bold text-amber-400">{ordinal(myRank!)}</span> &middot; best{" "}
-          {mine.user_won ? "win" : "loss"} {mine.series_result}, team {mine.team_rating.toFixed(1)}
-          {mine.cpu_rating != null && <> vs CPU {Number(mine.cpu_rating).toFixed(1)}</>}
-        </p>
-      )}
-
-      {/* Collapsible leaderboard */}
-      <button
-        onClick={() => setExpanded(!expanded)}
-        className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-neutral-800/50 px-3 py-1.5 text-[11px] font-semibold text-neutral-400 transition hover:text-neutral-300"
-      >
-        {expanded ? "Hide standings" : "View standings"}
-        <span className="text-[10px]"><Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
-      </button>
 
       {expanded && (
         <>

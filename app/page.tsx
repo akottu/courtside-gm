@@ -1,53 +1,108 @@
-import ActivityFeed from "@/components/ActivityFeed";
+"use client";
+
 import DailyThemeCard from "@/components/DailyThemeCard";
 import DevNotesLink from "@/components/DevNotesLink";
 import GlobalChat from "@/components/GlobalChat";
+import Icon from "@/components/Icon";
 import MuteButton from "@/components/MuteButton";
 import OnboardingOverlay from "@/components/OnboardingOverlay";
-import OpenGamesAlert from "@/components/OpenGamesAlert";
-import PlayButtons from "@/components/PlayButtons";
 import PlayersToday from "@/components/PlayersToday";
 import SiteHeader from "@/components/SiteHeader";
 import StreakAndMissions from "@/components/StreakAndMissions";
 import WeeklyChallenge from "@/components/WeeklyChallenge";
+import AlternativeModes from "@/components/AlternativeModes";
+import OnlineNowCard from "@/components/home/OnlineNowCard";
+import PlayCard from "@/components/home/PlayCard";
+import YourMoveCard, { useYourMoves } from "@/components/home/YourMoveCard";
+import { PageMain } from "@/components/ui";
+import { useAuth } from "@/lib/AuthContext";
 
-export default function LandingPage() {
+const STEPS = [
+  ["Bid blind", "Each player goes to the higher secret bid."],
+  ["Build five", "Fill PG to C; out of position costs rating."],
+  ["Win the series", "Best of seven, with a box score."],
+];
+
+/**
+ * Home: one Play button that repeats your last game, what's happening
+ * online, today's challenges, and every mode. Anything waiting on you sits
+ * on top.
+ */
+export default function HomePage() {
+  const { user, loading } = useAuth();
+  const { moves, online } = useYourMoves();
+
   return (
     <>
       <OnboardingOverlay />
       <SiteHeader />
-      <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-9 px-6 py-12 text-center">
-        <div>
-          <h1 className="bg-gradient-to-b from-amber-300 to-amber-600 bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl">
-            Courtside GM
-          </h1>
-          <p className="mt-3 text-lg text-neutral-400">Draft your squad. Outsmart the market.</p>
+      <PageMain className="gap-7 pt-7">
+        {!loading && !user ? (
+          <section className="flex flex-col gap-4">
+            <h1 className="text-[34px] font-extrabold leading-tight tracking-tight text-white sm:text-[44px]">
+              Draft your squad.
+              <br />
+              <span className="text-amber-500">Outsmart the market.</span>
+            </h1>
+            <p className="max-w-[60ch] text-base text-neutral-300">
+              Blind-bid on NBA legends with a $25 budget, build a five-man roster, then sim a best-of-seven series. A draft takes about five
+              minutes.
+            </p>
+            <ol className="grid gap-2.5 sm:grid-cols-3">
+              {STEPS.map(([title, text], i) => (
+                <li key={title} className="rounded-2xl border border-neutral-800 bg-[#121212] px-4 py-3">
+                  <p className="text-sm font-bold text-white">
+                    <span className="font-mono text-amber-400">{i + 1}</span> · {title}
+                  </p>
+                  <p className="mt-0.5 text-[13px] text-neutral-400">{text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : (
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-[28px]">
+              Draft your squad. <span className="text-amber-500">Outsmart the market.</span>
+            </h1>
+            <PlayersToday />
+          </div>
+        )}
+
+        <YourMoveCard moves={moves} />
+
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
+          <div className="min-w-0 lg:flex-[1.45]">
+            <PlayCard />
+          </div>
+          <div className="min-w-0 lg:flex-1">
+            <OnlineNowCard urgent={online} />
+          </div>
         </div>
 
-        <PlayersToday />
+        <section aria-labelledby="today-h" className="flex flex-col gap-3">
+          <h2 id="today-h" className="text-[13px] font-bold uppercase tracking-[0.16em] text-neutral-400">
+            Today
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            <WeeklyChallenge />
+            <DailyThemeCard />
+          </div>
+          <StreakAndMissions />
+        </section>
 
-        {/* Play buttons with notification badges for your-turn games */}
-        <PlayButtons />
+        <AlternativeModes />
 
-        <WeeklyChallenge />
-
-        <DailyThemeCard />
-
-        <OpenGamesAlert />
-
-        <StreakAndMissions />
-
-        <ActivityFeed />
-
-        <p className="text-xs text-neutral-600">
-          $25 budget &middot; 5 roster slots &middot; blind bids &middot; 7-game series
-        </p>
-
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          <MuteButton />
-          <DevNotesLink />
-        </div>
-      </main>
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-900 pt-3 text-[13px] text-neutral-400">
+          <span className="inline-flex items-center gap-2">
+            <Icon name="trending_up" /> Story Mode · coming soon
+          </span>
+          <span>$25 budget · 5 roster slots · blind bids · 7-game series</span>
+          <span className="flex items-center gap-2">
+            <MuteButton />
+            <DevNotesLink />
+          </span>
+        </footer>
+      </PageMain>
       <GlobalChat />
     </>
   );

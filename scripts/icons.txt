@@ -183,3 +183,14 @@ family_restroom
 back_hand
 vertical_align_bottom
 school
+
+# Redesign
+tune
+play_arrow
+smart_toy
+search
+add
+remove
+edit
+group_add
+login
