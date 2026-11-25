@@ -48,6 +48,7 @@ import { categoryName } from "@/lib/stats";
 import { usePresence } from "@/lib/usePresence";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
 import { useTabTitle } from "@/lib/useTabTitle";
+import { saveLastSetup } from "@/lib/lastSetup";
 import { announcePlayed } from "@/lib/AchievementsContext";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 
@@ -55,7 +56,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center gap-4 px-6 py-12 text-center">
+      <main className="mx-auto flex min-h-[70vh] w-full max-w-lg flex-col items-center justify-center gap-5 px-4 py-10 text-center sm:px-6">
         {children}
       </main>
     </>
@@ -63,9 +64,9 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 
 const primaryBtn =
-  "rounded-xl bg-amber-500 px-5 py-2.5 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98] disabled:opacity-50";
+  "inline-flex min-h-14 items-center justify-center rounded-[14px] bg-amber-500 px-6 text-lg font-extrabold text-neutral-950 transition hover:bg-amber-400 active:scale-[0.98] disabled:opacity-50";
 const secondaryBtn =
-  "rounded-xl border border-neutral-700 bg-neutral-800 px-5 py-2.5 font-bold text-neutral-300 transition hover:bg-neutral-700 disabled:opacity-50";
+  "inline-flex min-h-14 items-center justify-center rounded-[14px] border border-neutral-700 px-5 font-semibold text-neutral-200 transition hover:border-neutral-500 disabled:opacity-50";
 
 function lastResolved(history: HistoryEntry[]): HistoryEntry | null {
   for (let i = history.length - 1; i >= 0; i--) if (!history[i].autoAwarded) return history[i];
@@ -127,6 +128,12 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   const hints = useMatchHints(mystery ? params.id : null, user?.id ?? null, match?.turn ?? null, match?.version ?? null);
   // The tab says what you're playing; the shared title stays for link previews and invitees.
   useTabTitle(matchTabTitle(match, user?.id ?? null));
+  // A finished match becomes the home page's Play again: a CPU game in the same mode and pool.
+  useEffect(() => {
+    if (match?.status === "done" && user && (match.host_id === user.id || match.guest_id === user.id)) {
+      saveLastSetup({ mode: matchMode(match), category: match.category, difficulty: "starter" });
+    }
+  }, [match, user]);
   // After a round resolves, keep the result and any slot prompt on screen.
   const centerRef = useScrollIntoView<HTMLDivElement>(
     match?.state ? `${match.turn}-${match.state.phase}-${match.state.history.length}` : null
@@ -186,8 +193,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
       const link = typeof window !== "undefined" ? window.location.href : "";
       return (
         <Shell>
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Head-to-head &middot; {cat}</p>
-          <h1 className="text-2xl font-extrabold text-white">Waiting for an opponent</h1>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Head-to-head &middot; {cat}</p>
+          <h1 className="text-[28px] font-extrabold tracking-tight text-white">Waiting for an opponent</h1>
           <BotWait match={match} />
           <p className="text-sm text-neutral-400">
             {match.format === "live"
@@ -200,7 +207,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           <p className="text-xs text-neutral-500">
             or join code <span className="font-mono text-base font-bold tracking-widest text-amber-400">{match.code}</span>
           </p>
-          <div className="flex gap-3">
+          <div className="grid w-full grid-cols-[2fr_1fr] gap-2">
             <button
               className={primaryBtn}
               onClick={() => {
@@ -223,8 +230,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     }
     return (
       <Shell>
-        <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Head-to-head &middot; {cat}</p>
-        <h1 className="text-2xl font-extrabold text-white">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Head-to-head &middot; {cat}</p>
+        <h1 className="text-[28px] font-extrabold tracking-tight text-white">
           {match.visibility === "public" ? `${match.host_name}'s open game` : `${match.host_name} challenged you`}
         </h1>
         <p className="text-sm text-neutral-400">
@@ -328,47 +335,45 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     const oppHere = here.size > 1;
     return (
       <Shell>
-        <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Live &middot; {cat}</p>
-        <h1 className="text-2xl font-extrabold text-white">You vs {opp}</h1>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Live &middot; {cat}</p>
+        <h1 className="text-[28px] font-extrabold tracking-tight text-white">{oppHere ? `${opp} is here` : `You vs ${opp}`}</h1>
         <p className="text-sm text-neutral-400">
           The {shotClockOf(match)}-second shot clock starts once you&rsquo;re both ready. Stay on this page.
         </p>
-        <div className="flex w-full flex-col gap-2">
+        <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2.5">
           {[
             { who: "You", ready: view.myReady, present: true },
             { who: opp, ready: view.opponentReady, present: oppHere },
-          ].map((p) => (
-            <div
-              key={p.who}
-              className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm"
-            >
-              <span className="font-semibold text-white">
-                <IconText className={p.present ? "text-emerald-400" : "text-neutral-600"} text={p.present ? "●" : "○"} /> {p.who}
-              </span>
-              <span className={p.ready ? "font-bold text-emerald-400" : "text-neutral-500"}>
+          ].map((p, i) => (
+            <div key={p.who} className={`flex flex-col items-center gap-1.5 rounded-[18px] border px-2.5 py-4 ${p.ready ? "border-emerald-900 bg-[#0b1a10]" : i === 0 ? "border-amber-700 bg-[#1a1305]" : "border-neutral-800 bg-[#121212]"}`} style={{ order: i === 0 ? 0 : 2 }}>
+              <span className="max-w-full truncate text-[15px] font-bold text-white">{p.who}</span>
+              <span className={`inline-flex items-center gap-1 text-xs font-bold ${p.ready ? "text-emerald-300" : p.present ? "text-neutral-400" : "text-neutral-500"}`}>
                 <IconText text={p.ready ? "✓ Ready" : p.present ? "Not ready" : "Not on the page"} />
               </span>
             </div>
           ))}
+          <span className="text-[13px] font-extrabold text-neutral-500" style={{ order: 1 }}>
+            VS
+          </span>
         </div>
-        <div className="flex items-start justify-center gap-3">
-          <div className="flex flex-col items-center gap-1.5">
+        <div className="flex w-full flex-col gap-2">
+          <div className="grid w-full grid-cols-[1fr_2fr] gap-2">
             <button
               className={secondaryBtn}
               disabled={busy}
               onClick={() => void act({ op: "leave", id: match.id }, () => router.push(backTargetOf(match) === "online" ? "/play/online" : "/play/friends"))}
             >
-              Leave match
+              Leave
             </button>
-            <p className="text-[11px] text-neutral-500">No penalty before the draft starts</p>
+            {view.myReady ? (
+              <p className={`${primaryBtn} pointer-events-none opacity-60`}>Waiting for {opp}&hellip;</p>
+            ) : (
+              <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "ready", id: match.id })}>
+                I&rsquo;m ready
+              </button>
+            )}
           </div>
-          {view.myReady ? (
-            <p className={`${primaryBtn} pointer-events-none opacity-60`}>Waiting for {opp}&hellip;</p>
-          ) : (
-            <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "ready", id: match.id })}>
-              I&rsquo;m ready
-            </button>
-          )}
+          <p className="text-xs text-neutral-400">Leaving now has no rating penalty.</p>
         </div>
         {errorLine}
         <BackButton to={backTargetOf(match)} />
