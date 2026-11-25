@@ -32,7 +32,10 @@ test("recaps read cleanly from both sides and after personalizing", () => {
     const b = roster((i * 7 + 13) % 250);
     const series = simulateSeries(a, b);
     const raw = generateSeriesNarrative(series, a, b);
-    assert.ok(!/[.!?]\s+[a-z]/.test(raw), `lowercase sentence start: ${raw}`);
+    // First line is the headline ("Nance Jr. leads the sweep"); the story follows.
+    const [headline, ...rest] = raw.split("\n");
+    assert.ok(headline.split(" ").length <= 6 && !/[.!?]$/.test(headline), `headline: ${headline}`);
+    assert.ok(!/[.!?]\s+[a-z]/.test(rest.join("\n")), `lowercase sentence start: ${raw}`);
     for (const text of [raw, personalizeRecap(raw, "Alex K.")]) {
       assert.ok(!text.includes("{"), text);
       assert.ok(!/\s{2,}/.test(text), text);
