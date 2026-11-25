@@ -16,6 +16,7 @@ import PlayCard from "@/components/home/PlayCard";
 import YourMoveCard, { useYourMoves } from "@/components/home/YourMoveCard";
 import { PageMain } from "@/components/ui";
 import { useAuth } from "@/lib/AuthContext";
+import { useState } from "react";
 
 const STEPS = [
   ["Bid blind", "Each player goes to the higher secret bid."],
@@ -31,6 +32,15 @@ const STEPS = [
 export default function HomePage() {
   const { user, loading } = useAuth();
   const { moves, online } = useYourMoves();
+  // Side by side, the two standings open and close together so their rows line up.
+  // Stacked on a phone, each card opens on its own.
+  const [open, setOpen] = useState({ weekly: false, daily: false });
+  const toggleStandings = (which: "weekly" | "daily") =>
+    setOpen((o) => {
+      const next = !o[which];
+      const sideBySide = typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches;
+      return sideBySide ? { weekly: next, daily: next } : { ...o, [which]: next };
+    });
 
   return (
     <>
@@ -83,9 +93,9 @@ export default function HomePage() {
           <h2 id="today-h" className="text-[13px] font-bold uppercase tracking-[0.16em] text-neutral-400">
             Today
           </h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            <WeeklyChallenge />
-            <DailyThemeCard />
+          <div className="grid gap-4 md:grid-cols-2 md:gap-y-2.5">
+            <WeeklyChallenge expanded={open.weekly} onToggle={() => toggleStandings("weekly")} />
+            <DailyThemeCard expanded={open.daily} onToggle={() => toggleStandings("daily")} />
           </div>
           <StreakAndMissions />
         </section>

@@ -33,7 +33,18 @@ interface LeaderboardEntry {
   gameId: string;
 }
 
-const REWARDS = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD] as const;
+const REWARDS = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD, COINS.DAILY_4TH, COINS.DAILY_5TH] as const;
+const PAID = REWARDS.length;
+
+type Tab = "today" | "yesterday";
+
+/** Midnight Eastern at the start of the day `now` falls in. */
+function easternDayStart(now: Date): Date {
+  const inEastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
+  const diffMs = now.getTime() - inEastern.getTime();
+  inEastern.setHours(0, 0, 0, 0);
+  return new Date(inEastern.getTime() + diffMs);
+}
 
 function formatResult(result: string, won: boolean): string {
   const [hi, lo] = result.split("-");
@@ -44,35 +55,56 @@ function formatResult(result: string, won: boolean): string {
  * The daily themed draft card on the home page with integrated leaderboard.
  * Mirrors the WeeklyChallenge card structure.
  */
-export default function DailyThemeCard() {
+export default function DailyThemeCard({
+  expanded: expandedProp,
+  onToggle,
+}: {
+  /** When the home page lines this card up with the weekly one, it owns the open state. */
+  expanded?: boolean;
+  onToggle?: () => void;
+} = {}) {
   const router = useRouter();
   const { user } = useAuth();
   const { theme, dateLabel, pool } = useMemo(() => dailyTheme(), []);
-  const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
-  const [expanded, setExpanded] = useState(false);
+  // Yesterday's board: the theme of the day before today's midnight ET.
+  const yesterday = useMemo(() => {
+    const todayStart = easternDayStart(new Date());
+    return { todayStart, theme: dailyTheme(new Date(todayStart.getTime() - 12 * 3600_000)).theme };
+  }, []);
+  const [tab, setTab] = useState<Tab>("today");
+  const [entries, setEntries] = useState<LeaderboardEntry[] | null>(null);
+  const [ownExpanded, setOwnExpanded] = useState(false);
+  const expanded = expandedProp ?? ownExpanded;
+  const toggle = onToggle ?? (() => setOwnExpanded((v) => !v));
 
   useEffect(() => {
     if (!supabase) return;
     let cancelled = false;
+    setEntries(null);
 
     void (async () => {
-      const now = new Date();
-      const inEastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
-      const diffMs = now.getTime() - inEastern.getTime();
-      inEastern.setHours(0, 0, 0, 0);
-      const todayStart = new Date(inEastern.getTime() + diffMs);
+      const todayStart = easternDayStart(new Date());
+      const day = tab === "today" ? { themeId: theme.id, from: todayStart, to: null } : {
+        themeId: yesterday.theme.id,
+        from: new Date(easternDayStart(new Date(todayStart.getTime() - 12 * 3600_000)).getTime()),
+        to: todayStart,
+      };
 
-      const { data } = await supabase
+      let q = supabase
         .from("games")
         .select("id, user_id, user_avg_rating, series_result, user_won, profiles!inner(display_name, avatar_url, gm_title)")
-        .eq("category", theme.id)
+        .eq("category", day.themeId)
         .eq("user_won", true)
         .is("challenge_week", null)
-        .gte("played_at", todayStart.toISOString())
-        .order("user_avg_rating", { ascending: false })
-        .limit(30);
+        .gte("played_at", day.from.toISOString());
+      if (day.to) q = q.lt("played_at", day.to.toISOString());
+      const { data } = await q.order("user_avg_rating", { ascending: false }).limit(40);
 
-      if (cancelled || !data) return;
+      if (cancelled) return;
+      if (!data) {
+        setEntries([]);
+        return;
+      }
 
       const seen = new Set<string>();
       const top: LeaderboardEntry[] = [];
@@ -95,17 +127,27 @@ export default function DailyThemeCard() {
       }
 
       // Fillers only hold spots real players haven't taken yet.
-      setEntries(trimFillers(top, (e) => e.userId, 3).slice(0, 3));
+      setEntries(trimFillers(top, (e) => e.userId, PAID).slice(0, PAID));
     })();
 
     return () => { cancelled = true; };
-  }, [dateLabel, theme.id]);
+  }, [dateLabel, theme.id, tab, yesterday]);
 
-  const myRank = user && entries.length > 0 ? entries.findIndex((e) => e.userId === user.id) + 1 : 0;
-  const mine = myRank > 0 ? entries[myRank - 1] : null;
+  // "You're 3rd" always speaks about today, whichever board is showing.
+  const [todayEntries, setTodayEntries] = useState<LeaderboardEntry[]>([]);
+  useEffect(() => {
+    if (tab === "today" && entries) setTodayEntries(entries);
+  }, [tab, entries]);
+  const myRank = user ? todayEntries.findIndex((e) => e.userId === user.id) + 1 : 0;
+  const mine = myRank > 0 ? todayEntries[myRank - 1] : null;
 
   return (
-    <section aria-labelledby="daily-h" className="flex w-full flex-col gap-2.5 rounded-[18px] border border-neutral-800 bg-[#121212] p-5 text-left">
+    <section
+      aria-labelledby="daily-h"
+      className={`flex w-full flex-col gap-2.5 rounded-[18px] border border-neutral-800 bg-[#121212] p-5 text-left md:grid md:grid-rows-subgrid ${
+        expanded ? "md:row-span-6" : "md:row-span-3"
+      }`}
+    >
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
         <div className="min-w-0">
           <h2 id="daily-h" className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Daily draft</h2>
@@ -121,34 +163,54 @@ export default function DailyThemeCard() {
       {mine ? (
         <p className="text-[15px] text-neutral-200">
           You&rsquo;re <span className="font-bold text-amber-400">{ordinal(myRank)}</span> &middot; team {mine.avgRating.toFixed(1)}
-          {myRank <= 3 && <span className="ml-1.5 font-semibold text-amber-500/80">+{REWARDS[myRank - 1]} coins</span>}
+          {myRank <= PAID && <span className="ml-1.5 font-semibold text-amber-500/80">+{REWARDS[myRank - 1]} coins</span>}
         </p>
       ) : (
         <p className="text-[15px] text-neutral-300">
           {theme.description} &middot; {pool.length} players
         </p>
       )}
-      <div className="mt-1 flex gap-2">
+      <div className="mt-1 flex items-start gap-2">
         <Link href={`/draft?daily=${dateLabel}`} className={`${btnLight} min-h-[46px] flex-1`}>
           {mine ? "Try again" : "Play today’s draft"}
         </Link>
-        <button onClick={() => setExpanded(!expanded)} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
+        <button onClick={toggle} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
           Standings <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </button>
       </div>
 
       {expanded && (
-        <div className="mt-3">
-          <p className="mb-2 text-[11px] text-neutral-600">
-            Ranked by team rating &middot; wins only &middot; top 3 earn coins at midnight
+        <>
+          <div className="mt-3 flex flex-wrap gap-1 text-xs font-semibold md:self-end">
+            {(["today", "yesterday"] as const).map((t) => (
+              <button
+                key={t}
+                onClick={() => setTab(t)}
+                className={`rounded-full px-3 py-1 transition ${
+                  tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
+                }`}
+              >
+                {t === "today" ? "Today" : `Yesterday · ${yesterday.theme.name}`}
+              </button>
+            ))}
+          </div>
+          <p className="text-[11px] md:self-end text-neutral-600">
+            {tab === "today" ? "Live standings" : "Final standings"} &middot; ranked by team rating &middot; wins only &middot; top {PAID}{" "}
+            {tab === "today" ? "earn coins at midnight" : "earned coins"}
           </p>
 
-          {entries.length === 0 ? (
-            <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500">
-              Loading standings&hellip;
+          {entries === null ? (
+            <div className="flex flex-col gap-1.5 md:self-start">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="h-[54px] animate-pulse rounded-xl bg-neutral-900/70" />
+              ))}
+            </div>
+          ) : entries.length === 0 ? (
+            <p className="rounded-xl md:self-start border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500">
+              {tab === "today" ? "No wins yet today. Be the first on the board." : "Nobody won yesterday's draft."}
             </p>
           ) : (
-            <ol className="flex flex-col gap-1.5">
+            <ol className="flex flex-col gap-1.5 md:self-start">
               {entries.map((e, i) => {
                 const isMe = user?.id === e.userId;
                 return (
@@ -158,7 +220,7 @@ export default function DailyThemeCard() {
                       if ((ev.target as HTMLElement).closest("a")) return;
                       router.push(`/game/${e.gameId}`);
                     }}
-                    className={`flex items-center gap-3 rounded-xl border px-3 py-2 transition cursor-pointer ${
+                    className={`flex min-h-[54px] items-center gap-3 rounded-xl border px-3 py-2 transition cursor-pointer ${
                       isMe ? "border-amber-500/50 bg-amber-500/5 hover:border-amber-500/40" : "border-neutral-800 bg-neutral-900/40 hover:border-amber-500/40"
                     }`}
                   >
@@ -202,7 +264,7 @@ export default function DailyThemeCard() {
               })}
             </ol>
           )}
-        </div>
+        </>
       )}
     </section>
   );

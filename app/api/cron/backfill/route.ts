@@ -21,7 +21,7 @@ const BOT_SKILL: CpuDifficulty[] = BOTS.map((b) => b.skill);
  * Backfill leaderboards with bot entries if not enough humans played.
  * Runs nightly around 11:50 PM ET (before midnight reset).
  *
- * - Daily Draft: fills up to 3 entries (top 3 earn coins)
+ * - Daily Draft: fills up to 5 entries (top 5 earn coins)
  * - Weekly Challenge: fills up to 5 entries (top 5 earn coins)
  * - Alternative modes: one real bot game per mode per day, the bot rotating
  *   daily, so each mode's standings fill in gradually (lib/botGames)
@@ -61,7 +61,7 @@ export async function GET(request: Request) {
     // Filter out bots already in there
     for (const bid of BOT_IDS) humanIds.delete(bid);
     const dailyHumans = humanIds.size;
-    const dailyNeeded = Math.max(0, 3 - dailyHumans);
+    const dailyNeeded = Math.max(0, 5 - dailyHumans);
 
     if (dailyNeeded > 0) {
       const pool = getPool(theme.id);

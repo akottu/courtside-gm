@@ -27,12 +27,21 @@ type Tab = "this" | "last";
  * left, a play button (sign-in required), and live standings. "Last week"
  * shows the final standings of the week that just closed.
  */
-export default function WeeklyChallenge() {
+export default function WeeklyChallenge({
+  expanded: expandedProp,
+  onToggle,
+}: {
+  /** When the home page lines this card up with the daily one, it owns the open state. */
+  expanded?: boolean;
+  onToggle?: () => void;
+} = {}) {
   const { enabled, loading, user, signInWithGoogle } = useAuth();
   const [tab, setTab] = useState<Tab>("this");
   const [rows, setRows] = useState<ChallengeStandingRow[] | null>(null);
   const [failed, setFailed] = useState(false);
-  const [expanded, setExpanded] = useState(false);
+  const [ownExpanded, setOwnExpanded] = useState(false);
+  const expanded = expandedProp ?? ownExpanded;
+  const toggle = onToggle ?? (() => setOwnExpanded((v) => !v));
   const [now, setNow] = useState(() => new Date());
 
   const thisWeek = useMemo(() => currentChallenge(now), [now]);
@@ -73,7 +82,12 @@ export default function WeeklyChallenge() {
   const mine = myRank > 0 && rows ? rows[myRank - 1] : null;
 
   return (
-    <section aria-labelledby="weekly-h" className="flex w-full flex-col gap-2.5 rounded-[18px] border border-[#3a2a0a] bg-[#140f05] p-5 text-left">
+    <section
+      aria-labelledby="weekly-h"
+      className={`flex w-full flex-col gap-2.5 rounded-[18px] border border-[#3a2a0a] bg-[#140f05] p-5 text-left md:grid md:grid-rows-subgrid ${
+        expanded ? "md:row-span-6" : "md:row-span-3"
+      }`}
+    >
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
         <div className="min-w-0">
           <h2 id="weekly-h" className="text-xs font-bold uppercase tracking-[0.14em] text-amber-400">Weekly challenge</h2>
@@ -92,7 +106,7 @@ export default function WeeklyChallenge() {
       ) : (
         <p className="text-[15px] text-neutral-300">Same draft for everyone &middot; stars only &middot; your best try counts &middot; top 5 earn coins</p>
       )}
-      <div className="mt-1 flex gap-2">
+      <div className="mt-1 flex items-start gap-2">
         {loading ? null : user ? (
           <Link href={`/draft?challenge=${thisWeek.week}`} className={`${btnPrimary} min-h-[46px] flex-1`}>
             {mine ? "Try again" : "Play"}
@@ -102,14 +116,14 @@ export default function WeeklyChallenge() {
             Sign in to play
           </button>
         )}
-        <button onClick={() => setExpanded(!expanded)} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
+        <button onClick={toggle} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
           Standings <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </button>
       </div>
 
       {expanded && (
         <>
-          <div className="mt-3 mb-2 flex gap-1 text-xs font-semibold">
+          <div className="mt-3 flex flex-wrap gap-1 text-xs font-semibold md:self-end">
             {(["this", "last"] as const).map((t) => (
               <button
                 key={t}
@@ -122,25 +136,27 @@ export default function WeeklyChallenge() {
               </button>
             ))}
           </div>
-          <p className="mb-2 text-[11px] text-neutral-600">
+          <p className="text-[11px] text-neutral-600 md:self-end">
             {tab === "this" ? "Live standings" : "Final standings"} &middot; ranked by series result, then team rating, then fewest tries
             &middot; top 5 earn coins
           </p>
 
           {failed ? (
-            <p className="text-xs text-neutral-600">Standings are unavailable right now.</p>
+            <p className="text-xs text-neutral-600 md:self-start">Standings are unavailable right now.</p>
           ) : rows === null ? (
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5 md:self-start">
               {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="h-11 animate-pulse rounded-xl bg-neutral-900/70" />
+                <div key={i} className="h-[54px] animate-pulse rounded-xl bg-neutral-900/70" />
               ))}
             </div>
           ) : rows.length === 0 ? (
-            <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500">
+            <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500 md:self-start">
               {tab === "this" ? "No entries yet. Be the first on the board." : "Nobody played last week's challenge."}
             </p>
           ) : (
-            <ChallengeStandings rows={rows} meId={user?.id ?? null} limit={5} />
+            <div className="min-w-0 md:self-start">
+              <ChallengeStandings rows={rows} meId={user?.id ?? null} limit={5} />
+            </div>
           )}
         </>
       )}

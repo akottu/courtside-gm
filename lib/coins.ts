@@ -41,11 +41,13 @@ export const COINS = {
   TOURNAMENT_3RD: 150,   // 3rd-4th
   TOURNAMENT_5TH: 50,    // 5th-8th
 
-  // Daily draft leaderboard (top 3 by team rating, wins only)
+  // Daily draft leaderboard (top 5 by team rating, wins only)
   // Big incentive to play dailies and compete for the top spot
   DAILY_1ST: 500,
   DAILY_2ND: 250,
   DAILY_3RD: 100,
+  DAILY_4TH: 50,
+  DAILY_5TH: 25,
 
   // Weekly challenge leaderboard (top 5 by team rating, wins only)
   CHALLENGE_1ST: 1000,

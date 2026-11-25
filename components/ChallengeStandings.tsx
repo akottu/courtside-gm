@@ -30,7 +30,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
     return (
       <li
         key={row.user_id}
-        className={`flex items-center gap-3 rounded-xl border px-3 py-2 ${
+        className={`flex min-h-[54px] items-center gap-3 rounded-xl border px-3 py-2 ${
           isMe ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
         }`}
       >
