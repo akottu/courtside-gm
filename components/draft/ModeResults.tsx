@@ -7,6 +7,7 @@ import DraftHistory from "@/components/DraftHistory";
 import PlayerCard from "@/components/PlayerCard";
 import { draftBoxScores } from "@/lib/draftBoxScores";
 import SeriesResult from "@/components/SeriesResult";
+import { PoolLabel } from "@/components/TeamBadge";
 import { chemistryBonuses } from "@/lib/chemistry";
 import { rulesOf, type DraftState } from "@/lib/draft";
 import { designateStars, gmImpact } from "@/lib/fullGm";
@@ -143,20 +144,21 @@ export default function ModeResults({
     const base = baseRating(roster);
     const final = mine ? userStrength : cpuStrength;
     return (
-      <div className="min-w-0">
-        <h2
-          className={`mb-2 text-center text-sm font-semibold uppercase tracking-wide ${
-            mine ? "text-amber-400" : "text-neutral-400"
-          }`}
-        >
-          {mine ? userLabel : `${opponent} Squad`} &mdash; {base.toFixed(1)}
-          {final.toFixed(1) !== base.toFixed(1) && (
-            <>
-              {" "}<Icon name="arrow_forward" />{" "}
-              <span className={final > base ? "text-emerald-400" : "text-red-400"}>{final.toFixed(1)}</span>
-            </>
-          )}
-        </h2>
+      <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-[#121212] p-3 sm:p-4">
+        <h3 className="mb-2.5 flex items-baseline justify-between gap-2 px-1">
+          <span className={`text-xs font-bold uppercase tracking-[0.16em] ${mine ? "text-amber-400" : "text-neutral-400"}`}>
+            {mine ? userLabel : `${opponent} Squad`}
+          </span>
+          <span className="font-mono text-sm text-neutral-400">
+            {base.toFixed(1)}
+            {final.toFixed(1) !== base.toFixed(1) && (
+              <>
+                {" "}<Icon name="arrow_forward" />{" "}
+                <span className={`text-lg font-bold ${final > base ? "text-emerald-400" : "text-red-400"}`}>{final.toFixed(1)}</span>
+              </>
+            )}
+          </span>
+        </h3>
         <div className="flex flex-col gap-1.5">
           {roster.map((entry, i) =>
             entry ? (
@@ -184,40 +186,43 @@ export default function ModeResults({
   };
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-10 px-4 py-10">
-      {status}
+    <main className="mx-auto flex min-h-screen w-full max-w-[1040px] flex-col gap-8 px-4 py-6 sm:px-6 sm:py-8">
+      <SeriesResult
+        series={series}
+        resultText={resultText}
+        gameLabel={gameLabel}
+        opponent={opponent}
+        userLabel={userLabel}
+        narrative={savedRecap ? savedRecap.text : recapSeries ? recap.text : undefined}
+        recapSource={savedRecap ? (savedRecap.source ?? undefined) : recap.source}
+        recapLoading={recap.loading}
+        onRequestAIRecap={!savedRecap && recapSeries ? recap.fetchAI : undefined}
+        boxScores={draftBoxScores(draft, series.games)}
+        gamesTitle={rules.id === "blacktop" && series.games.length === 1 ? "Game to 21" : seriesTitle === "7-Game Series" ? "The series" : seriesTitle}
+        bannerExtra={
+          <>
+            <p className="flex flex-wrap items-center justify-center gap-x-1.5 text-[13px] text-neutral-300">
+              <PoolLabel id={draft.category} /> · vs {opponent}
+            </p>
+            <p className="text-[15px] text-neutral-200">
+              Team score <strong className="font-mono">{userStrength.toFixed(1)}</strong> vs <span className="font-mono">{cpuStrength.toFixed(1)}</span>
+            </p>
+          </>
+        }
+        afterBanner={status}
+      />
 
-      <div>
-        <h1 className="text-center text-2xl font-extrabold text-white">Final Lineups</h1>
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <section aria-labelledby="lineups-h" className="flex flex-col gap-3">
+        <h2 id="lineups-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+          Final lineups
+        </h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {squad("user")}
           {squad("cpu")}
         </div>
-      </div>
-
-      <div>
-        <h2 className="mb-4 text-center text-2xl font-extrabold text-white">
-          {rules.id === "blacktop" && series.games.length === 1 ? "Game to 21" : seriesTitle}
-        </h2>
-        <SeriesResult
-          series={series}
-          resultText={resultText}
-          gameLabel={gameLabel}
-          opponent={opponent}
-          userLabel={userLabel}
-          narrative={savedRecap ? savedRecap.text : recapSeries ? recap.text : undefined}
-          recapSource={savedRecap ? (savedRecap.source ?? undefined) : recap.source}
-          recapLoading={recap.loading}
-          onRequestAIRecap={!savedRecap && recapSeries ? recap.fetchAI : undefined}
-          boxScores={draftBoxScores(draft, series.games)}
-        />
-      </div>
+      </section>
 
       {children}
-
-      {historyView ?? <DraftHistory history={draft.history} opponent={historyOpponent ?? opponent} self={selfName} />}
-
-      {save}
 
       <DraftHighlights
         roster={userPlayers}
@@ -226,7 +231,11 @@ export default function ModeResults({
         winnerName={opponent}
       />
 
-      <div className="mx-auto flex w-full max-w-md flex-col gap-2">{actions}</div>
+      {historyView ?? <DraftHistory history={draft.history} opponent={historyOpponent ?? opponent} self={selfName} />}
+
+      {save}
+
+      <div className="flex w-full flex-col gap-2 border-t border-neutral-900 pt-5">{actions}</div>
     </main>
   );
 }
@@ -245,12 +254,12 @@ export function ResultButton({
 }) {
   const cls =
     variant === "primary"
-      ? "bg-amber-500 py-3 font-bold text-black hover:bg-amber-400"
+      ? "min-h-14 bg-amber-500 text-[17px] font-extrabold text-neutral-950 hover:bg-amber-400"
       : variant === "secondary"
-        ? "border border-amber-500/50 bg-amber-500/10 py-3 font-bold text-amber-300 hover:bg-amber-500/20"
-        : "border border-neutral-700 bg-neutral-800 py-2.5 text-sm font-bold text-neutral-400 hover:bg-neutral-700";
+        ? "min-h-14 border border-amber-700 font-bold text-amber-300 hover:border-amber-500"
+        : "min-h-12 border border-neutral-700 text-sm font-semibold text-neutral-200 hover:border-neutral-500";
   return (
-    <button onClick={onClick} disabled={disabled} className={`flex-1 rounded-xl transition active:scale-[0.98] disabled:opacity-50 ${cls}`}>
+    <button onClick={onClick} disabled={disabled} className={`flex flex-1 items-center justify-center gap-2 rounded-[14px] px-4 transition active:scale-[0.98] disabled:opacity-50 ${cls}`}>
       {children}
     </button>
   );
@@ -279,19 +288,20 @@ export function ResultActions({
       : onNewPool
         ? { label: "New pool", onClick: onNewPool }
         : null;
-  const base = "rounded-xl px-2 py-3 text-sm font-bold leading-tight transition active:scale-[0.98] disabled:opacity-50";
+  const base =
+    "flex min-h-14 items-center justify-center gap-2 rounded-[14px] px-2 text-sm font-bold leading-tight transition active:scale-[0.98] disabled:opacity-50 sm:text-[15px]";
   return (
-    <div className={`grid gap-2 ${middle ? "grid-cols-3" : "grid-cols-2"}`}>
-      <button onClick={onRunItBack} disabled={disabled} className={`${base} bg-amber-500 text-black hover:bg-amber-400`}>
-        Run it back
+    <div className={`grid gap-2.5 ${middle ? "grid-cols-[2fr_2fr_1fr]" : "grid-cols-[3fr_1fr]"}`}>
+      <button onClick={onRunItBack} disabled={disabled} className={`${base} bg-amber-500 font-extrabold text-neutral-950 hover:bg-amber-400`}>
+        <Icon name="replay" /> Run it back
       </button>
       {middle && (
-        <button onClick={middle.onClick} className={`${base} border border-amber-500/50 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20`}>
+        <button onClick={middle.onClick} className={`${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`}>
           {middle.label}
         </button>
       )}
-      <button onClick={go("/")} className={`${base} border border-neutral-700 bg-neutral-800 text-neutral-300 hover:bg-neutral-700`}>
-        Home
+      <button onClick={go("/")} className={`${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`}>
+        <Icon name="home" /> <span className="hidden sm:inline">Home</span>
       </button>
     </div>
   );

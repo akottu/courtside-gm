@@ -34,6 +34,12 @@ interface SeriesResultProps {
   onRequestAIRecap?: () => void;
   /** One per game (lib/boxScore). Rows open to show them when given. */
   boxScores?: GameBox[];
+  /** Lines inside the result banner, under the headline (mode and pool, team scores, rating change). */
+  bannerExtra?: React.ReactNode;
+  /** Shown right under the banner (a mode's status, e.g. Gauntlet progress). */
+  afterBanner?: React.ReactNode;
+  /** The heading over the games ("The series", "Game to 21"). */
+  gamesTitle?: string;
 }
 
 const lastName = (name: string) => name.split(" ").slice(1).join(" ") || name;
@@ -111,12 +117,11 @@ function XFactorSummary({ games }: { games: XEvent[][] }) {
 function Recap({ text, source, loading, onRequestAI }: { text: string; source?: RecapSource; loading?: boolean; onRequestAI?: () => void }) {
   const { headline, body } = splitRecap(text);
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/60">
-      <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-amber-400 to-amber-600/30" />
+    <section className="relative overflow-hidden rounded-[18px] border border-neutral-800 bg-[#121212]">
       <div className="px-5 py-5 sm:px-7 sm:py-6">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400">The Recap</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Recap</p>
             {source === "ai" && <RecapBadge source={source} />}
           </div>
           {onRequestAI && source !== "ai" && (
@@ -131,9 +136,9 @@ function Recap({ text, source, loading, onRequestAI }: { text: string; source?: 
         </div>
         <div className={loading ? "animate-pulse opacity-60" : ""}>
           {headline && (
-            <h3 className="font-recap text-2xl font-semibold leading-tight tracking-wide text-white text-balance sm:text-3xl">{headline}</h3>
+            <h3 className="font-recap text-2xl font-semibold leading-tight tracking-wide text-amber-100 text-balance sm:text-3xl">{headline}</h3>
           )}
-          <p className={`${headline ? "mt-3" : ""} text-[15px] leading-relaxed text-neutral-300`}>{body}</p>
+          <p className={`${headline ? "mt-3" : ""} text-base leading-relaxed text-neutral-300`}>{body}</p>
         </div>
       </div>
     </section>
@@ -151,6 +156,9 @@ export default function SeriesResult({
   recapLoading,
   onRequestAIRecap,
   boxScores,
+  bannerExtra,
+  afterBanner,
+  gamesTitle,
 }: SeriesResultProps) {
   const userWonSeries = series.winner === "user";
   const oppLabel = opponent === "CPU" ? "CPU Squad" : opponent;
@@ -167,19 +175,25 @@ export default function SeriesResult({
       : (resultText ??
         (userWonSeries ? `YOU WIN THE SERIES ${series.userWins}-${series.cpuWins}!` : `YOU LOSE THE SERIES ${series.userWins}-${series.cpuWins}`));
   const banner = (
-    <div
-      className={`animate-pop rounded-2xl border-2 p-6 text-center ${userWonSeries ? "border-amber-400 bg-amber-500/10" : "border-neutral-700 bg-neutral-900"}`}
+    <section
+      className={`animate-pop flex flex-col items-center gap-2.5 rounded-3xl border p-6 text-center sm:p-7 ${
+        userWonSeries ? "border-amber-700 bg-[#1a1305]" : "border-neutral-800 bg-[#121212]"
+      }`}
     >
-      <p className="text-sm uppercase tracking-widest text-neutral-400">Final Result</p>
-      <p className={`mt-1 text-3xl font-extrabold ${userWonSeries ? "text-amber-400" : "text-neutral-300"}`}><IconText text={headline} /></p>
-    </div>
+      <h1 className={`text-[34px] font-extrabold leading-none tracking-tight sm:text-[48px] ${userWonSeries ? "text-amber-400" : "text-neutral-200"}`}>
+        <IconText text={headline.replace(/!$/, "")} />
+      </h1>
+      {bannerExtra}
+    </section>
   );
-
   return (
     <div className="flex flex-col gap-6">
+      {banner}
+      {afterBanner}
+      {narrative !== undefined && <Recap text={narrative} source={recapSource} loading={recapLoading} onRequestAI={onRequestAIRecap} />}
+      {gamesTitle && <h2 className="-mb-3 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">{gamesTitle}</h2>}
       {single && singleBox ? (
         <>
-          {banner}
           <div className="animate-slide-in overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900/40">
             {series.xfactor?.[0] && series.xfactor[0].length > 0 && (
               <div className="border-b border-neutral-800 px-4 py-3">
@@ -257,12 +271,9 @@ export default function SeriesResult({
               );
             })}
           </div>
-
-          {banner}
         </>
       )}
 
-      {narrative !== undefined && <Recap text={narrative} source={recapSource} loading={recapLoading} onRequestAI={onRequestAIRecap} />}
     </div>
   );
 }

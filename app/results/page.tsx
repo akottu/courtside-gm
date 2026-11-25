@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon, { IconText } from "@/components/Icon";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -174,79 +175,21 @@ export default function ResultsPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-10 px-4 py-10">
+    <main className="mx-auto flex min-h-screen w-full max-w-[1040px] flex-col gap-8 px-4 py-6 sm:px-6 sm:py-8">
       <div>
-        <h1 className="text-center text-2xl font-extrabold text-white">Final Lineups</h1>
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div>
-            <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-amber-400">
-              Your Squad &mdash; {userBase.toFixed(1)}
-              {userFinal !== userBase && (
-                <> <Icon name="arrow_forward" />{" "}
-                  <span className={userFinal > userBase ? "text-emerald-400" : "text-red-400"}>
-                    {userFinal.toFixed(1)}
-                  </span>
-                </>
-              )}
-            </h2>
-            <div className="flex flex-col gap-1.5">
-              {draft.userRoster.map((entry, i) =>
-                entry ? (
-                  <PlayerCard
-                    key={i}
-                    player={entry.player}
-                    showRating
-                    yourBid={entry.paid}
-                    opponentBid={entry.cpuBid}
-                    autoAssigned={entry.auto}
-                    youPassed={entry.userPassed}
-                    opponentPassed={entry.cpuPassed}
-                    slotIndex={i}
-                    chemistryBonus={userChemBonuses[i] || undefined}
-                    size="row"
-                  />
-                ) : null
-              )}
-            </div>
-          </div>
-          <div>
-            <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-neutral-400">
-              CPU Squad &mdash; {cpuBase.toFixed(1)}
-              {cpuFinal !== cpuBase && (
-                <> <Icon name="arrow_forward" />{" "}
-                  <span className={cpuFinal > cpuBase ? "text-emerald-400" : "text-red-400"}>
-                    {cpuFinal.toFixed(1)}
-                  </span>
-                </>
-              )}
-            </h2>
-            <div className="flex flex-col gap-1.5">
-              {draft.cpuRoster.map((entry, i) =>
-                entry ? (
-                  <PlayerCard
-                    key={i}
-                    player={entry.player}
-                    showRating
-                    yourBid={entry.paid}
-                    opponentBid={entry.cpuBid}
-                    autoAssigned={entry.auto}
-                    youPassed={entry.userPassed}
-                    opponentPassed={entry.cpuPassed}
-                    slotIndex={i}
-                    chemistryBonus={cpuChemBonuses[i] || undefined}
-                    size="row"
-                  />
-                ) : null
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <h2 className="mb-4 text-center text-2xl font-extrabold text-white">7-Game Series</h2>
         <SeriesResult
           series={series}
+          gamesTitle="The series"
+          bannerExtra={
+            <>
+              <p className="flex flex-wrap items-center justify-center gap-x-1.5 text-[13px] text-neutral-300">
+                <PoolLabel id={category} /> · vs CPU
+              </p>
+              <p className="text-[15px] text-neutral-200">
+                Team score <strong className="font-mono">{userFinal.toFixed(1)}</strong> vs <span className="font-mono">{cpuFinal.toFixed(1)}</span>
+              </p>
+            </>
+          }
           narrative={recap.text}
           recapSource={recap.source}
           recapLoading={recap.loading}
@@ -310,6 +253,74 @@ export default function ResultsPage() {
         </div>
       </div>
 
+      <section aria-labelledby="lineups-h" className="flex flex-col gap-3">
+        <h2 id="lineups-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Final lineups</h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-[#121212] p-3 sm:p-4">
+            <h3 className="mb-2.5 px-1 text-xs font-bold uppercase tracking-[0.16em] text-amber-400">
+              Your Squad &mdash; {userBase.toFixed(1)}
+              {userFinal !== userBase && (
+                <> <Icon name="arrow_forward" />{" "}
+                  <span className={userFinal > userBase ? "text-emerald-400" : "text-red-400"}>
+                    {userFinal.toFixed(1)}
+                  </span>
+                </>
+              )}
+            </h3>
+            <div className="flex flex-col gap-1.5">
+              {draft.userRoster.map((entry, i) =>
+                entry ? (
+                  <PlayerCard
+                    key={i}
+                    player={entry.player}
+                    showRating
+                    yourBid={entry.paid}
+                    opponentBid={entry.cpuBid}
+                    autoAssigned={entry.auto}
+                    youPassed={entry.userPassed}
+                    opponentPassed={entry.cpuPassed}
+                    slotIndex={i}
+                    chemistryBonus={userChemBonuses[i] || undefined}
+                    size="row"
+                  />
+                ) : null
+              )}
+            </div>
+          </div>
+          <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-[#121212] p-3 sm:p-4">
+            <h3 className="mb-2.5 px-1 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+              CPU Squad &mdash; {cpuBase.toFixed(1)}
+              {cpuFinal !== cpuBase && (
+                <> <Icon name="arrow_forward" />{" "}
+                  <span className={cpuFinal > cpuBase ? "text-emerald-400" : "text-red-400"}>
+                    {cpuFinal.toFixed(1)}
+                  </span>
+                </>
+              )}
+            </h3>
+            <div className="flex flex-col gap-1.5">
+              {draft.cpuRoster.map((entry, i) =>
+                entry ? (
+                  <PlayerCard
+                    key={i}
+                    player={entry.player}
+                    showRating
+                    yourBid={entry.paid}
+                    opponentBid={entry.cpuBid}
+                    autoAssigned={entry.auto}
+                    youPassed={entry.userPassed}
+                    opponentPassed={entry.cpuPassed}
+                    slotIndex={i}
+                    chemistryBonus={cpuChemBonuses[i] || undefined}
+                    size="row"
+                  />
+                ) : null
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div>
         <DraftHistory history={draft.history} />
       </div>
@@ -341,7 +352,7 @@ export default function ResultsPage() {
       />
 
       {/* Action buttons */}
-      <div className="mx-auto flex w-full max-w-md flex-col gap-2">
+      <div className="flex w-full flex-col gap-2 border-t border-neutral-900 pt-5">
         {challengeWeek || dailyDate ? (
           <>
             <ResultButton onClick={handlePlayAgain}>Run it back</ResultButton>
