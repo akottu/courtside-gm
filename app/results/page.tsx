@@ -83,6 +83,13 @@ export default function ResultsPage() {
     userRoster: draft?.userRoster ?? null,
     cpuRoster: draft?.cpuRoster ?? null,
     series,
+    // What the page shows: penalties and chemistry both counted.
+    strengths: draft
+      ? {
+          user: teamStrength(draft.userRoster) + chemistryBoost(draft.userRoster, draft.category),
+          cpu: teamStrength(draft.cpuRoster) + chemistryBoost(draft.cpuRoster, draft.category),
+        }
+      : undefined,
   });
 
   // If this was a "Beat my lineup" challenge, submit the result

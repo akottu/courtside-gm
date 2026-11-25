@@ -2,7 +2,7 @@ import { randomUUID } from "crypto";
 import { notify } from "@/lib/notify";
 import { getPool, isValidPoolId, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
-import { gameMode, isGameMode, XFACTOR_MODES, type GameModeId } from "@/lib/modes";
+import { gameMode, isGameMode, modeStrength, XFACTOR_MODES, type GameModeId } from "@/lib/modes";
 import { HINT_COSTS, isHintType, redactState, revealHint, type RevealedHints } from "@/lib/mystery";
 import { canUserPlayPool } from "@/lib/serverPoolCheck";
 import { sendEmailToUser } from "@/lib/sendEmail";
@@ -53,7 +53,6 @@ import { displayName, HttpError } from "@/lib/apiServer";
 import { buildPrompt as buildRecapPrompt, recapPlayers, SYSTEM_HEAD_TO_HEAD, writeRecap } from "@/lib/recapAI";
 import { RECAP_FORMATS, recapFormatOf } from "@/lib/recapShared";
 import { draftBoxScores } from "@/lib/draftBoxScores";
-import { teamStrength } from "@/lib/simulation";
 import { categoryName } from "@/lib/stats";
 import { botOf, botRoll, isBot, onlineBots, type Bot } from "@/lib/bots";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -811,8 +810,9 @@ export async function handleMatch(db: SupabaseClient, userId: string, body: Matc
         SYSTEM_HEAD_TO_HEAD,
         buildRecapPrompt({
           category: categoryName(match.category),
-          a: { label: match.host_name, roster: a, avg: teamStrength(match.state.userRoster) },
-          b: { label: match.guest_name, roster: b, avg: teamStrength(match.state.cpuRoster) },
+          // The same team strength the results page shows (the mode's own formula), not the 5-man standard one.
+          a: { label: match.host_name, roster: a, avg: modeStrength(matchMode(match), match.state.userRoster, match.category, match.state.userBudget) },
+          b: { label: match.guest_name, roster: b, avg: modeStrength(matchMode(match), match.state.cpuRoster, match.category, match.state.cpuBudget) },
           games: series.games.map((g) => ({ game: g.game, a: g.userScore, b: g.cpuScore })),
           aWins: series.userWins,
           bWins: series.cpuWins,

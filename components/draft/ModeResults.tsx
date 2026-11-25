@@ -129,6 +129,7 @@ export default function ModeResults({
     userRoster: recapSeries ? draft.userRoster : null,
     cpuRoster: recapSeries ? draft.cpuRoster : null,
     series: recapSeries ?? null,
+    strengths: { user: userStrength, cpu: cpuStrength },
   });
 
   const userPlayers = draft.userRoster.filter(Boolean) as RosterEntry[];

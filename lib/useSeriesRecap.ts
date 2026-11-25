@@ -32,6 +32,8 @@ interface RecapInputs {
   userRoster: Roster | null;
   cpuRoster: Roster | null;
   series: SeriesResult | null;
+  /** The team strengths the results page shows; without them, the standard 5-man formula. */
+  strengths?: { user: number; cpu: number };
 }
 
 /**
@@ -40,7 +42,7 @@ interface RecapInputs {
  * The locally generated template recap is returned immediately. AI recap
  * is only fetched when fetchAI() is called (on-demand via button).
  */
-export function useSeriesRecap({ category, userRoster, cpuRoster, series }: RecapInputs): SeriesRecap {
+export function useSeriesRecap({ category, userRoster, cpuRoster, series, strengths }: RecapInputs): SeriesRecap {
   const template = useMemo(() => {
     if (!series || !userRoster || !cpuRoster) return "";
     return generateSeriesNarrative(series, userRoster, cpuRoster);
@@ -75,8 +77,8 @@ export function useSeriesRecap({ category, userRoster, cpuRoster, series }: Reca
       games: series.games.map((g) => ({ game: g.game, userScore: g.userScore, cpuScore: g.cpuScore })),
       userWins: series.userWins,
       cpuWins: series.cpuWins,
-      userAvg: Number(teamStrength(userRoster).toFixed(1)),
-      cpuAvg: Number(teamStrength(cpuRoster).toFixed(1)),
+      userAvg: Number((strengths?.user ?? teamStrength(userRoster)).toFixed(1)),
+      cpuAvg: Number((strengths?.cpu ?? teamStrength(cpuRoster)).toFixed(1)),
     };
 
     fetch("/api/recap", {
@@ -96,7 +98,7 @@ export function useSeriesRecap({ category, userRoster, cpuRoster, series }: Reca
         setSettled(true);
         setLoading(false);
       });
-  }, [series, userRoster, cpuRoster, category]);
+  }, [series, userRoster, cpuRoster, category, strengths?.user, strengths?.cpu]);
 
   return {
     text: aiText ?? template,

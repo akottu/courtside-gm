@@ -76,10 +76,10 @@ export function buildPrompt(s: SeriesForPrompt): string {
   const f = RECAP_FORMATS[recapFormatOf(s.a.roster)];
   const winner = s.aWins > s.bWins ? s.a.label : s.b.label;
   const rosters = [
-    `${s.a.label.toUpperCase()} ROSTER (average effective rating ${s.a.avg.toFixed(1)}):`,
+    `${s.a.label.toUpperCase()} ROSTER (team strength ${s.a.avg.toFixed(1)}, the number the game sim uses):`,
     rosterLines(s.a.roster),
     "",
-    `${s.b.label.toUpperCase()} ROSTER (average effective rating ${s.b.avg.toFixed(1)}):`,
+    `${s.b.label.toUpperCase()} ROSTER (team strength ${s.b.avg.toFixed(1)}, the number the game sim uses):`,
     rosterLines(s.b.roster),
     "",
   ];
