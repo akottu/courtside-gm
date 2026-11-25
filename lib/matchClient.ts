@@ -15,8 +15,6 @@ export type MatchActionBody =
       shotClock?: number;
       /** A direct challenge to this player. */
       inviteeId?: string;
-      /** X-Factor traits (Custom Games only; unrated). */
-      xfactor?: boolean;
     }
   | { op: "quick"; format?: "rounds" | "live"; mode?: string; shotClock?: number }
   | { op: "decline"; id: string }

@@ -266,9 +266,10 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 op: "create",
                 category: match.category,
                 format: match.format,
-                mode: matchMode(match),
+                // A match from when X-Factor was a setting rematches as the X-Factor mode.
+                mode: match.xfactor ? "xfactor" : matchMode(match),
                 shotClock: match.shot_clock ?? undefined,
-                ...(match.xfactor ? { xfactor: true, visibility: "private" } : {}),
+                ...(match.xfactor ? { visibility: "private" } : {}),
               },
               (d) => router.push(`/match/${d.id}`)
             )

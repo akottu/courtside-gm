@@ -22,7 +22,7 @@ import { xfactorSeries } from "./xfactorSeries";
 import { simulateSeries, teamStrength, type SeriesResult } from "./simulation";
 import { STARTING_BUDGET, type Roster, type Side } from "./types";
 
-export type GameModeId = "standard" | "blacktop" | "full-gm" | "deficit" | "mystery" | "nomination" | "sunk-cost";
+export type GameModeId = "standard" | "blacktop" | "full-gm" | "deficit" | "mystery" | "nomination" | "sunk-cost" | "xfactor";
 
 /** Sunk Cost: $50 each, since lost bids are spent too. */
 export const SUNK_COST_BUDGET = 50;
@@ -53,12 +53,11 @@ export const GAME_MODES: GameModeDef[] = [
   { id: "mystery", name: "Mystery", emoji: "❓", color: "#a855f7", tagline: "Players hidden until they're won", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: false, available: true },
   { id: "nomination", name: "Nomination", emoji: "🎯", color: "#f97316", tagline: "Take turns picking who's up for bid", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: false, available: true },
   { id: "sunk-cost", name: "Sunk Cost", emoji: "💸", color: "#ec4899", tagline: "$50 · lose a bid, still pay it", rules: "standard", budget: SUNK_COST_BUDGET, poolSize: 10, sealed: false, available: true },
+  { id: "xfactor", name: "X-Factor", emoji: "✨", color: "#6366f1", tagline: "Every player has a trait that may swing a game", rules: "standard", budget: STARTING_BUDGET, poolSize: 10, sealed: true, available: true },
 ];
 
 export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
 
-/** Modes X-Factor works in (Custom Games only). Not Mystery: a hidden player's trait would give him away. */
-export const XFACTOR_MODES: GameModeId[] = ["standard", "blacktop", "full-gm", "deficit", "nomination", "sunk-cost"];
 
 /** The group modes, rated by finishing place among the humans in the group. */
 export const GROUP_RATED_MODES = [
@@ -122,13 +121,14 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
   // Nomination: a coin flip decides who puts the first player up.
   const draft = mode.id === "nomination" ? startNomination(fresh, random("nominate-first") < 0.5 ? "user" : "cpu") : fresh;
   const full: DraftState = { ...draft, humans: ["user", "cpu"], ...(mode.id === "sunk-cost" ? { allPay: true } : {}) };
-  // X-Factor (Custom Games): every pool player gets a trait.
-  return xfactor ? withXFactor(full) : full;
+  // X-Factor: every pool player gets a trait. Its own mode since Nov 25 2026;
+  // `xfactor` is for matches from before, when it was a setting on any mode.
+  return xfactor || mode.id === "xfactor" ? withXFactor(full) : full;
 }
 
 /**
- * A mode's draft against the CPU, for screens that play any mode (X-Factor
- * Custom Games). Same setup as head-to-head; in Deficit you're the short side.
+ * A mode's draft against the CPU, for screens that play a mode through the
+ * head-to-head setup (X-Factor). Same setup as head-to-head; in Deficit you're the short side.
  * Must run inside the game's seed.
  */
 export function createSoloModeDraft(modeId: GameModeId, category: string, difficulty: CpuDifficulty, xfactor = false): DraftState {

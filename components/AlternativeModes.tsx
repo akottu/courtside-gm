@@ -42,6 +42,7 @@ const MODES: ModeInfo[] = [
   { id: "nomination",  name: "Nomination",  emoji: "🎯", color: "#f97316", href: "/nomination",  tagline: "Take turns picking who's up for bid" },
   { id: "sunk-cost",   name: "Sunk Cost",   emoji: "💸", color: "#ec4899", href: "/sunk-cost",   tagline: "$50 · lose a bid, still pay it" },
   { id: "playoff-run", name: "Playoff",     emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "8 GMs · 3 rounds to a title" },
+  { id: "xfactor",     name: "X-Factor",    emoji: "✨", color: "#6366f1", href: "/x-factor",    tagline: "Every player has a trait that may swing a game" },
   { id: "gauntlet",    name: "Survival",    emoji: "⏳", color: "#84cc16", href: "/survival",    tagline: "A tougher CPU every round · how long can you last?" },
   { id: "group-gauntlet", name: "Gauntlet", emoji: "🔥", color: "#ef4444", href: "/play/friends?mode=gauntlet", tagline: "Group · lowest team score out each round · last one standing" },
 ];
@@ -105,6 +106,7 @@ const STANDINGS_LABEL: Record<string, string> = {
   "full-gm": "total wins",
   nomination: "total wins",
   "sunk-cost": "total wins",
+  xfactor: "total wins",
 };
 
 export default function AlternativeModes() {
@@ -289,7 +291,7 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   // Deficit: wins, then the biggest budget gap won from, then fewer games
   if (modeId === "deficit") return fetchDeficitStandings();
   // Mystery, Blacktop, Full GM: wins, then fewer games
-  if (modeId === "mystery" || modeId === "blacktop" || modeId === "full-gm" || modeId === "nomination" || modeId === "sunk-cost") return fetchWinsStandings(modeId);
+  if (modeId === "mystery" || modeId === "blacktop" || modeId === "full-gm" || modeId === "nomination" || modeId === "sunk-cost" || modeId === "xfactor") return fetchWinsStandings(modeId);
 
   const { data, error } = await supabase.rpc("get_mode_leaderboard", { p_mode: modeId, p_limit: TOP_N });
   if (!error && data) {
