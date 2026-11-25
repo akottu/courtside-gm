@@ -33,7 +33,7 @@ function urgentGroup(g: GroupMatchRow & { myMove: boolean }): UrgentItem | null 
   return {
     key: g.id,
     href: `/group/${g.id}`,
-    label: g.mode === "gauntlet" ? "Gauntlet round due" : live ? `Live: ${cat} group` : g.format === "sealed" ? `List due: ${cat}` : `Bid due: ${cat}`,
+    label: g.mode === "gauntlet" ? "The Cut: round due" : live ? `Live: ${cat} group` : g.format === "sealed" ? `List due: ${cat}` : `Bid due: ${cat}`,
     live,
   };
 }

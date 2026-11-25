@@ -5,7 +5,7 @@
  * always agree.
  *
  * Ratings are per mode, however the game was played (async, live, sealed
- * lists, round by round). The two group modes, Playoff Run and Gauntlet, are
+ * lists, round by round). The two group modes, Playoff Run and The Cut, are
  * rated too, by where each person finishes among the people in the group
  * (lib/groupRatings); RATING_BOARDS lists all seven.
  */
@@ -62,7 +62,7 @@ export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
 /** The group modes, rated by finishing place among the humans in the group. */
 export const GROUP_RATED_MODES = [
   { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: "#eab308" },
-  { id: "gauntlet", name: "Gauntlet", short: "Gauntlet", emoji: "🔥", color: "#ef4444" },
+  { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: "#14b8a6" },
 ] as const;
 
 /** Every rating a player has: the five 1v1 modes, then the two group modes. Keys match ratings.format. */

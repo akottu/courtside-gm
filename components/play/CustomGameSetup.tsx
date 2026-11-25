@@ -197,7 +197,7 @@ export default function CustomGameSetup() {
   }
 
   const ratedNote = isGroup
-    ? `Rated as ${isGauntlet ? "Gauntlet" : "Playoff Run"} by where you finish among the people in it · fill empty seats with CPUs from the lobby`
+    ? `Rated as ${isGauntlet ? "The Cut" : "Playoff Run"} by where you finish among the people in it · fill empty seats with CPUs from the lobby`
     : vsCpu
       ? "Practice against the CPU · not rated"
       : `Rated as ${def!.name}`;
@@ -205,7 +205,7 @@ export default function CustomGameSetup() {
   const cta = busy
     ? "Creating…"
     : isGroup
-      ? `Create ${isGauntlet ? "Gauntlet" : "Playoff Run"} & get invite link`
+      ? `Create ${isGauntlet ? "The Cut" : "Playoff Run"} & get invite link`
       : vsCpu
         ? `Play vs ${TIER_NAMES[difficulty]} CPU`
         : opponent === "player"
@@ -278,9 +278,9 @@ export default function CustomGameSetup() {
               remember({ gauntletHours: h });
             }}
           />
-          <p className="-mt-1 rounded-xl border border-red-500/20 bg-red-500/5 px-3 py-2 text-[11px] leading-relaxed text-neutral-400">
-            Last GM standing. Each round everyone drafts the same pool against the same CPU, and the lowest team score goes
-            out (tied for last, more money left survives). The CPU climbs from Rookie to Legend as the field shrinks. A
+          <p className="-mt-1 rounded-xl border border-teal-500/20 bg-teal-500/5 px-3 py-2 text-[11px] leading-relaxed text-neutral-400">
+            Last GM standing. Each round everyone drafts the same pool against the same CPU, and the lowest team score is
+            cut (tied for last, more money left survives). The CPU climbs from Rookie to Legend as the field shrinks. A
             round moves on once everyone&rsquo;s played it, or after {roundHoursLabel(gauntletHours)}.
           </p>
         </>

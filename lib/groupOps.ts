@@ -264,7 +264,7 @@ export async function handleGroup(db: SupabaseClient, userId: string, body: Grou
       // A Playoff Run drafts everyone from one pool (5 players each); a Gauntlet's rounds are 1v1.
       const cap = mode === "gauntlet" ? GROUP_MAX : Math.min(GROUP_MAX, Math.floor(getPool(category!).length / ROSTER_SIZE));
       if (!Number.isInteger(size) || size < GROUP_MIN || size > cap) {
-        throw new HttpError(400, mode === "gauntlet" ? `A Gauntlet takes ${GROUP_MIN} to ${GROUP_MAX} GMs.` : `This pool supports ${GROUP_MIN} to ${cap} GMs.`);
+        throw new HttpError(400, mode === "gauntlet" ? `The Cut takes ${GROUP_MIN} to ${GROUP_MAX} GMs.` : `This pool supports ${GROUP_MIN} to ${cap} GMs.`);
       }
       // A Gauntlet's `hours` is how long each elimination round stays open.
       const roundHours = isGauntletRoundHours(body.hours) ? body.hours : DEFAULT_GAUNTLET_ROUND_HOURS;
@@ -362,7 +362,7 @@ export async function handleGroup(db: SupabaseClient, userId: string, body: Grou
       if (ins.error && ins.error.code !== "23505") throw new HttpError(500, ins.error.message);
       // Notify the host that someone joined their group
       if (match.host_id && match.host_id !== userId) {
-        notify(match.host_id, "group_invite", `${joinerName} joined your ${match.mode === "gauntlet" ? "Gauntlet" : "Playoff Run"}`, `${members.length + 1}/${match.size} GMs`, `/group/${match.id}`);
+        notify(match.host_id, "group_invite", `${joinerName} joined your ${match.mode === "gauntlet" ? "game of The Cut" : "Playoff Run"}`, `${members.length + 1}/${match.size} GMs`, `/group/${match.id}`);
       }
       // Bump the version so everyone's lobby refreshes, and start once full.
       // Host-only lobbies don't auto-start — the host manually starts.

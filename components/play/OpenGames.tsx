@@ -94,7 +94,7 @@ export default function OpenGames() {
           live: g.pace === "live",
           label:
             g.mode === "gauntlet"
-              ? `🔥 Gauntlet · group of ${g.size}`
+              ? `✂️ The Cut · group of ${g.size}`
               : `🏆 Playoff Run · group of ${g.size} · ${g.format === "live" ? "Live" : g.format === "rounds" ? "Round by round" : g.pace === "live" ? "Live sealed" : "Sealed list"}`,
           seats: `${counts.get(g.id as string) ?? 1}/${g.size}`,
           created: g.created_at as string,

@@ -77,10 +77,10 @@ export default function GroupPage({ params }: { params: { id: string } }) {
   );
 }
 
-/** "Gauntlet · lobby 3/8", "Playoff Run · in progress", "Gauntlet · finished 2nd". */
+/** "The Cut · lobby 3/8", "Playoff Run · in progress", "The Cut · finished 2nd". */
 function groupTabTitle(match: GroupMatchRow | null, members: GroupMemberRow[], userId: string | null): string | null {
   if (!match || !userId || !members.some((m) => m.user_id === userId)) return null;
-  const mode = match.mode === "gauntlet" ? "Gauntlet" : "Playoff Run";
+  const mode = match.mode === "gauntlet" ? "The Cut" : "Playoff Run";
   if (match.status === "waiting") return `${mode} · lobby ${members.length}/${match.size}`;
   if (match.status === "cancelled") return `${mode} · cancelled`;
   if (match.status === "done") {
@@ -194,7 +194,7 @@ function GroupPageInner({
       <Shell>
         <div className="flex flex-col items-center gap-5 py-12 text-center">
           <h1 className="text-2xl font-extrabold text-white">
-            You&rsquo;re invited to {spectatorMatch?.mode === "gauntlet" ? "a Gauntlet" : spectatorMatch ? "a Playoff Run" : "a group game"}
+            You&rsquo;re invited to {spectatorMatch?.mode === "gauntlet" ? "The Cut" : spectatorMatch ? "a Playoff Run" : "a group game"}
           </h1>
           <p className="text-sm text-neutral-400">Jump in with a name, or sign in to save your stats.</p>
 
@@ -263,10 +263,10 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="text-center">
-          <p className={`text-xs font-bold uppercase tracking-widest ${gauntlet ? "text-red-400" : "text-amber-400"}`}>
+          <p className={`text-xs font-bold uppercase tracking-widest ${gauntlet ? "text-teal-400" : "text-amber-400"}`}>
             {gauntlet ? (
               <>
-                <IconText text="🔥 Gauntlet · " />
+                <IconText text="✂️ The Cut · " />
                 {new Set(match.gauntlet?.rounds.map((r) => r.category)).size > 1 ? "a new pool each round" : <PoolLabel id={match.category} name={cat} />}
               </>
             ) : (
@@ -284,7 +284,7 @@ function GroupPageInner({
               {match.gauntlet?.elimination ? (
                 <>
                   Last GM standing. Each round everyone drafts the same pool against the same CPU, and the lowest team score
-                  goes out; tied for last, more money left survives. The CPU climbs from Rookie to Legend as the field
+                  is cut; tied for last, more money left survives. The CPU climbs from Rookie to Legend as the field
                   shrinks. Each round moves on once everyone&rsquo;s played it, or after {roundHoursLabel(match.gauntlet.elimination.roundHours)}.
                   Ratings move only between the people here.
                 </>
@@ -421,7 +421,7 @@ function GroupPageInner({
         <p className="text-center text-xs text-neutral-600">
           {online
             ? `An Online lobby: it starts the moment all ${match.size} seats fill, and a new one opens.`
-            : `The host starts ${gauntlet ? "the Gauntlet" : "the draft"} manually, or it auto-starts when every seat fills.`}
+            : `The host starts ${gauntlet ? "the first round" : "the draft"} manually, or it auto-starts when every seat fills.`}
         </p>
         {errorLine}
         <BackButton to={backTargetOf(match)} className="mx-auto" />

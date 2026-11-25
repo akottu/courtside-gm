@@ -129,11 +129,11 @@ export function seriesWinProbability(userStrength: number, cpuStrength: number):
  *   still resets for determinism).
  */
 /**
- * Survival plays with less night-to-night swing, so the better-drafted team
+ * The Gauntlet plays with less night-to-night swing, so the better-drafted team
  * wins far more often (+2 → ~82% of series, +4 → ~96%) while an upset is
  * still possible. Everything else uses the full swing.
  */
-export const SURVIVAL_NOISE_SCALE = 0.6;
+export const GAUNTLET_NOISE_SCALE = 0.6;
 
 export function simulateSeries(
   userRoster: Roster,

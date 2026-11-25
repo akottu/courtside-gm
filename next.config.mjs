@@ -7,9 +7,13 @@ const nextConfig = {
       // remember; sending both here (and not reusing /xfactor) avoids a loop.
       { source: "/xfactor", destination: "/x-factor", permanent: false },
       { source: "/cpu-game", destination: "/x-factor", permanent: false },
-      // The single-player streak mode is Survival now; Gauntlet is the group mode.
-      { source: "/gauntlet", destination: "/survival", permanent: true },
+      // /survival was the solo Gauntlet's name for an hour on Nov 25 2026, with a
+      // permanent /gauntlet → /survival redirect that browsers may remember, so
+      // /survival shows the Gauntlet page in place (see rewrites; a redirect back would loop).
     ];
+  },
+  async rewrites() {
+    return [{ source: "/survival", destination: "/gauntlet" }];
   },
 };
 

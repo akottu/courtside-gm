@@ -121,6 +121,8 @@ album
 movie
 height
 
+content_cut
+
 # Pool marks
 hotel_class
 groups

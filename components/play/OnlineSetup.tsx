@@ -215,13 +215,13 @@ function OnlineLobby({ mode }: { mode: GroupModeId }) {
         </div>
         <p className="mt-2 text-[11px] leading-relaxed text-neutral-400">
           {gauntlet
-            ? `Starts the moment ${size} GMs are in. Last GM standing: each round everyone drafts the same pool against the same CPU, the lowest team score goes out, and you get ${roundHoursLabel(ONLINE_GAUNTLET_ROUND_HOURS)} per round.`
+            ? `Starts the moment ${size} GMs are in. Last GM standing: each round everyone drafts the same pool against the same CPU, the lowest team score is cut, and you get ${roundHoursLabel(ONLINE_GAUNTLET_ROUND_HOURS)} per round.`
             : `Starts the moment ${size} GMs are in. Everyone submits a sealed list on one shared pool, with ${hoursLabel(ONLINE_LIST_HOURS)} to get it in, then the teams play a bracket.`}{" "}
           A new lobby opens as soon as this one fills.
         </p>
       </div>
       <p className="-mt-1 text-center text-[11px] text-neutral-500">
-        <Icon name="casino" /> Random pool{gauntlet ? " each round" : ""} · rated as {gauntlet ? "Gauntlet" : "Playoff Run"}, against the other people in it
+        <Icon name="casino" /> Random pool{gauntlet ? " each round" : ""} · rated as {gauntlet ? "The Cut" : "Playoff Run"}, against the other people in it
       </p>
       <button
         onClick={() => void join()}

@@ -24,7 +24,7 @@ const MODE_LABELS: Record<string, string> = {
   pvp_live: "Head-to-head · Live",
   blacktop: "🏀 Blacktop 3v3",
   "full-gm": "📋 Full GM",
-  gauntlet: "⏳ Survival",
+  gauntlet: "🔥 Gauntlet",
   "playoff-run": "🏆 Playoff Run",
   career: "📈 Story Mode",
   mystery: "❓ Mystery",
@@ -36,7 +36,7 @@ function playAgainHref(game: GameRecord): string | null {
   const mode = game.mode ?? "cpu";
   if (mode === "cpu") return `/draft?category=${game.category}&replay=1`;
   if (mode === "blacktop" || mode === "full-gm" || mode === "mystery" || mode === "nomination" || mode === "sunk-cost") return `/${mode}?category=${game.category}`;
-  if (mode === "gauntlet") return "/survival";
+  if (mode === "gauntlet") return "/gauntlet";
   if (mode === "deficit" || mode === "playoff-run" || mode === "career") return `/${mode}`;
   return null;
 }

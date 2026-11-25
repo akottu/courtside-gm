@@ -115,7 +115,7 @@ export default function ActivityFeed() {
         if (g.mode === "pvp_async") return "Async";
         if (g.mode === "blacktop") return "Blacktop";
         if (g.mode === "full-gm") return "Full GM";
-        if (g.mode === "gauntlet") return "Survival";
+        if (g.mode === "gauntlet") return "Gauntlet";
         if (g.mode === "playoff-run") return "Playoff Run";
         if (g.mode === "career") return "Story Mode";
         if (g.mode === "mystery") return "Mystery";

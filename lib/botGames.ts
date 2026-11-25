@@ -36,7 +36,7 @@ import type { Player } from "./types";
 export const BOT_MODES = ["deficit", "mystery", "blacktop", "full-gm", "nomination", "sunk-cost", "gauntlet", "playoff-run"] as const;
 export type BotMode = (typeof BOT_MODES)[number];
 
-/** Survival ladder (saved as mode "gauntlet"), as on app/survival: five rounds per tier, Legend forever. */
+/** Gauntlet ladder, as on app/gauntlet: five rounds per tier, Legend forever. */
 const GAUNTLET_TIERS: CpuDifficulty[] = ["rookie", "pro", "starter", "all-star", "superstar", "hall-of-fame", "legend"];
 const gauntletTier = (round: number): CpuDifficulty => GAUNTLET_TIERS[Math.min(Math.floor((round - 1) / 5), GAUNTLET_TIERS.length - 1)];
 

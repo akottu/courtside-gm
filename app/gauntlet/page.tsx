@@ -13,24 +13,23 @@ import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
 import { drawPool, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed } from "@/lib/rng";
-import { simulateSeries, SURVIVAL_NOISE_SCALE, teamStrength } from "@/lib/simulation";
+import { simulateSeries, GAUNTLET_NOISE_SCALE, teamStrength } from "@/lib/simulation";
 import { useModeDraft } from "@/lib/useModeDraft";
 
-export default function SurvivalPage() {
+export default function GauntletPage() {
   return (
     <Suspense fallback={null}>
-      <SurvivalInner />
+      <GauntletInner />
     </Suspense>
   );
 }
 
-// Survival (the single-player streak mode, called Gauntlet before Nov 25 2026):
-// a fresh draft every round against a tougher CPU, until you lose a series.
-// Games are still saved as mode "gauntlet" so streaks carry over and the
-// games.mode check constraint doesn't need to change.
+// Gauntlet, the single-player streak mode: a fresh draft every round against
+// a tougher CPU, until you lose a series. (The group elimination mode, also
+// stored as "gauntlet" in group_matches, is shown as The Cut.)
 
 // ── 7 tiers, 5 rounds each; Legend runs until you lose ─────
-const SURVIVAL_TIERS: { name: string; difficulty: CpuDifficulty; color: string; emoji: string; rounds: number }[] = [
+const GAUNTLET_TIERS: { name: string; difficulty: CpuDifficulty; color: string; emoji: string; rounds: number }[] = [
   { name: "Rookie", difficulty: "rookie", color: "text-green-400", emoji: "🌱", rounds: 5 },
   { name: "Pro", difficulty: "pro", color: "text-green-300", emoji: "⚡", rounds: 5 },
   { name: "Starter", difficulty: "starter", color: "text-amber-400", emoji: "🏀", rounds: 5 },
@@ -42,18 +41,18 @@ const SURVIVAL_TIERS: { name: string; difficulty: CpuDifficulty; color: string; 
 
 function tierIndexForRound(round: number): number {
   let acc = 0;
-  for (let i = 0; i < SURVIVAL_TIERS.length; i++) {
-    acc += SURVIVAL_TIERS[i].rounds === Infinity ? Infinity : SURVIVAL_TIERS[i].rounds;
+  for (let i = 0; i < GAUNTLET_TIERS.length; i++) {
+    acc += GAUNTLET_TIERS[i].rounds === Infinity ? Infinity : GAUNTLET_TIERS[i].rounds;
     if (round <= acc) return i;
   }
-  return SURVIVAL_TIERS.length - 1;
+  return GAUNTLET_TIERS.length - 1;
 }
 
-const tierForRound = (round: number) => SURVIVAL_TIERS[tierIndexForRound(round)];
+const tierForRound = (round: number) => GAUNTLET_TIERS[tierIndexForRound(round)];
 
 function roundInTier(round: number): number {
   let acc = 0;
-  for (const tier of SURVIVAL_TIERS) {
+  for (const tier of GAUNTLET_TIERS) {
     if (tier.rounds === Infinity || round <= acc + tier.rounds) return round - acc;
     acc += tier.rounds;
   }
@@ -118,7 +117,7 @@ function TierProgress({ round, poolId }: { round: number; poolId: string }) {
         </span>
       </div>
       <div className="flex gap-1">
-        {SURVIVAL_TIERS.map((t, i) => (
+        {GAUNTLET_TIERS.map((t, i) => (
           <div
             key={t.name}
             title={t.name}
@@ -134,7 +133,7 @@ function TierProgress({ round, poolId }: { round: number; poolId: string }) {
   );
 }
 
-function SurvivalInner() {
+function GauntletInner() {
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const [run, setRun] = useState<SavedRun | null>(null);
   const [resumeOffer, setResumeOffer] = useState<SavedRun | null>(null);
@@ -166,7 +165,7 @@ function SurvivalInner() {
   const series = useMemo(
     () =>
       draft && done && round
-        ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `gnt-r${round}`, { noiseScale: SURVIVAL_NOISE_SCALE })
+        ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `gnt-r${round}`, { noiseScale: GAUNTLET_NOISE_SCALE })
         : null,
     [draft, done, round]
   );
@@ -197,8 +196,8 @@ function SurvivalInner() {
     return (
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 px-4 py-10">
         <div className="text-center">
-          <span className="text-4xl text-lime-400"><Icon name="hourglass_top" /></span>
-          <h1 className="mt-2 text-2xl font-extrabold text-white">Survival Run in Progress</h1>
+          <span className="text-4xl text-red-400"><Icon name="local_fire_department" /></span>
+          <h1 className="mt-2 text-2xl font-extrabold text-white">Gauntlet Run in Progress</h1>
           <p className="mt-2 text-sm text-neutral-400">
             <span className={t.color}>
               <EmojiIcon emoji={t.emoji} /> {t.name} Tier
@@ -230,14 +229,14 @@ function SurvivalInner() {
   }
 
   if (!draft || !run) {
-    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up Survival…</main>;
+    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the Gauntlet…</main>;
   }
 
   if (!done || !series) {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={`⏳ Survival · Round ${run.round}`}
+        categoryName={`🔥 Gauntlet · Round ${run.round}`}
         onBid={bid}
         onPass={pass}
         onPlace={place}
@@ -310,7 +309,7 @@ function SurvivalInner() {
         <ModeSaveIndicator
           difficulty={tier.difficulty}
           params={{
-            mode: "gauntlet", // Survival's saved games keep the old id
+            mode: "gauntlet",
             category: draft.category,
             userRoster: serializeModeRoster(draft.userRoster, labels),
             cpuRoster: serializeModeRoster(draft.cpuRoster, labels),

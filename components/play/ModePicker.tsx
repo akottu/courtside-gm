@@ -13,7 +13,7 @@ export const isGroupChoice = (m: ModeChoice): m is GroupModeId => m === PLAYOFF_
 
 const GROUP_MODES = [
   { id: PLAYOFF_CHOICE, name: "Playoff Run", emoji: "🏆", color: "#eab308", tagline: "Group draft · bracket · rated by how far you go", available: true },
-  { id: GAUNTLET_CHOICE, name: "Gauntlet", emoji: "🔥", color: "#ef4444", tagline: "Group · lowest team score out each round · last one standing", available: true },
+  { id: GAUNTLET_CHOICE, name: "The Cut", emoji: "✂️", color: "#14b8a6", tagline: "Group · lowest team score is cut each round · last one standing", available: true },
 ];
 
 type Tile = { id: ModeChoice; name: string; emoji: string; color: string; tagline: string; available: boolean };

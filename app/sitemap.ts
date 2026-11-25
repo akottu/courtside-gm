@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Game modes
     { url: `${base}/blacktop`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/full-gm`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${base}/survival`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${base}/gauntlet`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/playoff-run`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/career`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/mystery`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },

@@ -37,7 +37,7 @@ function duelItem(m: MatchRow, userId: string): Item {
 function gauntletItem(g: GroupMatchRow & { myMove: boolean }, userId: string): Item {
   const players = g.gauntlet?.players ?? [];
   const n = players.length || g.size;
-  const base = { key: g.id, href: `/group/${g.id}`, sub: `Gauntlet · group of ${n}`, live: false, at: g.last_move_at };
+  const base = { key: g.id, href: `/group/${g.id}`, sub: `The Cut · group of ${n}`, live: false, at: g.last_move_at };
   if (g.status === "waiting") return { ...base, text: "Lobby filling up", urgent: false, active: true };
   const me = players.find((p) => p.userId === userId);
   if (g.status === "active") {
@@ -50,7 +50,7 @@ function gauntletItem(g: GroupMatchRow & { myMove: boolean }, userId: string): I
   const mine = standings.find((p) => p.userId === userId);
   return {
     ...base,
-    text: mine?.place === 1 ? "You won the Gauntlet" : `${standings[0]?.name ?? "Someone"} won${mine ? ` · you were ${ordinal(mine.place)}` : ""}`,
+    text: mine?.place === 1 ? "You won The Cut" : `${standings[0]?.name ?? "Someone"} won${mine ? ` · you were ${ordinal(mine.place)}` : ""}`,
     urgent: false,
     active: false,
   };

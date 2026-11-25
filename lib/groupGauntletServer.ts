@@ -181,7 +181,7 @@ export async function advanceElimination(db: SupabaseClient, id: string): Promis
         db,
         match,
         standings.map((s) => ({ userId: s.userId, place: s.place, played: s.log.some((l) => !l.forfeit) })),
-        { ratingKey: GROUP_RATING_KEYS.gauntlet, label: "Gauntlet", winnerName: top ? `${top.name} (last one standing)` : "Nobody" }
+        { ratingKey: GROUP_RATING_KEYS.gauntlet, label: "The Cut", winnerName: top ? `${top.name} (last one standing)` : "Nobody" }
       );
       return;
     }
@@ -200,14 +200,14 @@ function notifyRoundOpen(match: GroupRow, g: GauntletState) {
   notifyMany(
     left.filter((p) => !p.cpu).map((p) => p.userId),
     "your_turn",
-    `Gauntlet round ${g.elimination.round} is open`,
-    `${left.length} GMs left. Lowest team score goes out.`,
+    `The Cut: round ${g.elimination.round} is open`,
+    `${left.length} GMs left. Lowest team score is cut.`,
     `/group/${match.id}`
   );
 }
 
 function requireGauntlet(match: GroupRow): GauntletState {
-  if (match.mode !== "gauntlet" || !match.gauntlet) throw new HttpError(400, "This isn't a Gauntlet group.");
+  if (match.mode !== "gauntlet" || !match.gauntlet) throw new HttpError(400, "This isn't a game of The Cut.");
   return match.gauntlet;
 }
 
@@ -276,14 +276,14 @@ async function playable(db: SupabaseClient, id: string, userId: string) {
   const { match } = await loadGroup(db, id);
   const g = requireGauntlet(match);
   const entry = g.players.find((p) => p.userId === userId);
-  if (!entry) throw new HttpError(403, "You're not in this Gauntlet.");
-  if (match.status !== "active") throw new HttpError(400, "This Gauntlet isn't running.");
+  if (!entry) throw new HttpError(403, "You're not in this game.");
+  if (match.status !== "active") throw new HttpError(400, "This game isn't running.");
   if (deadlinePassed(g)) {
     await finishGauntlet(db, id);
     throw new HttpError(400, isElimination(g) ? "Time's up on this round." : "Time's up on this Gauntlet.");
   }
   const round = roundToPlay(g, entry);
-  if (round === null) throw new HttpError(400, isElimination(g) ? (entry.status === "playing" ? "You've played this round. Waiting on the others." : "You're out of this Gauntlet.") : "Your run is over.");
+  if (round === null) throw new HttpError(400, isElimination(g) ? (entry.status === "playing" ? "You've played this round. Waiting on the others." : "You've been cut from this one.") : "Your run is over.");
   return { match, g, entry, round };
 }
 
@@ -370,7 +370,7 @@ export async function gauntletRound(db: SupabaseClient, viewerId: string, body: 
   const round = Number(body.round);
   const viewer = g.players.find((p) => p.userId === viewerId);
   const done = match.status === "done";
-  if (!done && !viewer) throw new HttpError(403, "You're not in this Gauntlet.");
+  if (!done && !viewer) throw new HttpError(403, "You're not in this game.");
   const seen = (e: GauntletEntry | undefined) => Boolean(e?.log.some((l: GauntletRoundLog) => l.round === round && !l.forfeit));
   const closed = isElimination(g) && g.elimination.results.some((r) => r.round === round);
   if (!done && !closed && target !== viewerId && !seen(viewer)) throw new HttpError(403, "Play this round yourself to see how others did in it.");

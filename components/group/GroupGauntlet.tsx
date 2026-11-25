@@ -55,8 +55,8 @@ export default function GroupGauntlet(props: Props) {
 type G = GauntletState & { elimination: EliminationInfo };
 
 /**
- * Last GM standing. Each round everyone still in drafts the same pool against
- * the same CPU; the lowest team score goes out. Every bid goes to the server
+ * The Cut (stored as the "gauntlet" group mode): last GM standing. Each round everyone still in drafts the same pool against
+ * the same CPU; the lowest team score is cut. Every bid goes to the server
  * (lib/groupGauntletServer), which sends back the draft up to your next
  * decision; the reveals play back here at the usual pace.
  */
@@ -127,7 +127,7 @@ function EliminationGauntlet({ match, members, userId, refresh }: Props) {
     return (
       <DraftBoard
         draft={playing.draft}
-        categoryName={<><Icon name="local_fire_department" /> Gauntlet · Round {playing.round}</>}
+        categoryName={<><Icon name="content_cut" /> The Cut · Round {playing.round}</>}
         opponent={`${tier.name} CPU`}
         onBid={(amount) => void move({ bid: amount })}
         onPass={() => void move({ pass: true })}
@@ -174,7 +174,7 @@ function RoundBanner({ g, round }: { g: G; round: number }) {
         <PoolLabel id={g.rounds[round - 1]?.category ?? g.rounds[0].category} className="text-xs text-neutral-500" />
       </div>
       <p className="mt-1.5 text-[11px] leading-snug text-neutral-500">
-        {left} GMs left. Everyone drafts this same pool against this same CPU; the lowest team score goes out.
+        {left} GMs left. Everyone drafts this same pool against this same CPU; the lowest team score is cut.
         Tied for last, more money left survives.
       </p>
     </div>
@@ -214,9 +214,9 @@ function RoundLockedIn({
           </div>
           <p className="mt-3 text-sm text-neutral-400">
             {closed || match.status === "done"
-              ? "The round is closed. See who went out in the standings."
+              ? "The round is closed. See who was cut in the standings."
               : waiting > 0
-                ? `Waiting on ${waiting} more GM${waiting === 1 ? "" : "s"}. The lowest score goes out when everyone's in.`
+                ? `Waiting on ${waiting} more GM${waiting === 1 ? "" : "s"}. The lowest score is cut when everyone's in.`
                 : "Everyone's in. Closing the round…"}
           </p>
         </div>
@@ -276,7 +276,7 @@ function Hub({
 
   let heading: string;
   if (toPlay !== null) heading = `Round ${toPlay}: ${eliminationRoundTier(g, toPlay).name} CPU`;
-  else if (me?.status === "out") heading = `You're out · ${ordinal(mine?.place ?? 0)}`;
+  else if (me?.status === "out") heading = `You were cut · ${ordinal(mine?.place ?? 0)}`;
   else if (me) heading = `Round ${el.round} locked in`;
   else heading = `Round ${el.round} · ${left.length} GMs left`;
 
@@ -285,19 +285,19 @@ function Hub({
       <SiteHeader />
       <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col gap-5 px-4 py-10">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-red-400">
-            <Icon name="local_fire_department" /> Gauntlet &middot; {g.players.length} GMs &middot;{" "}
+          <p className="text-xs font-bold uppercase tracking-widest text-teal-400">
+            <Icon name="content_cut" /> The Cut &middot; {g.players.length} GMs &middot;{" "}
             {el.randomPools ? "a new pool each round" : <PoolLabel id={g.rounds[0].category} />}
           </p>
           {done ? (
-            <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-red-500/60 bg-red-500/10 px-6 py-5">
+            <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-teal-500/60 bg-teal-500/10 px-6 py-5">
               <p className="text-xs uppercase tracking-widest text-neutral-400">Last one standing</p>
-              <p className="mt-1 text-3xl font-extrabold text-red-300">{winner ? (winner.userId === userId ? "You!" : winner.name) : "Nobody"}</p>
+              <p className="mt-1 text-3xl font-extrabold text-teal-300">{winner ? (winner.userId === userId ? "You!" : winner.name) : "Nobody"}</p>
               <p className="mt-1 text-sm text-neutral-400">
                 {el.results.length} round{el.results.length === 1 ? "" : "s"}
                 {mine && winner?.userId !== userId && ` · you finished ${ordinal(mine.place)}`}
               </p>
-              {myRating && <RatingLine label="Gauntlet rating" change={myRating.change} after={myRating.after} />}
+              {myRating && <RatingLine label="The Cut rating" change={myRating.change} after={myRating.after} />}
             </div>
           ) : (
             <>
@@ -308,8 +308,8 @@ function Hub({
                   <>
                     {" · "}
                     {lastResult.tie
-                      ? `nobody went out in round ${lastResult.round} (dead even for last)`
-                      : `${lastResult.out.map(nameOf).join(", ")} went out in round ${lastResult.round}${lastResult.forfeit ? " (out of time)" : ""}`}
+                      ? `nobody was cut in round ${lastResult.round} (dead even for last)`
+                      : `${lastResult.out.map(nameOf).join(", ")} ${lastResult.out.length === 1 && lastResult.out[0] !== userId ? "was" : "were"} cut in round ${lastResult.round}${lastResult.forfeit ? " (out of time)" : ""}`}
                   </>
                 )}
               </p>
@@ -328,19 +328,19 @@ function Hub({
             <button
               onClick={onPlay}
               disabled={busy}
-              className="rounded-xl bg-red-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-red-400 disabled:opacity-50"
+              className="rounded-xl bg-teal-500 px-6 py-3 text-sm font-bold text-black transition hover:bg-teal-400 disabled:opacity-50"
             >
               {busy ? "Loading…" : me?.inRound === toPlay ? `Resume round ${toPlay}` : `Play round ${toPlay}`}
             </button>
             <p className="text-center text-[11px] text-neutral-500">
-              <PoolLabel id={g.rounds[toPlay - 1].category} /> · one shot · lowest team score goes out
+              <PoolLabel id={g.rounds[toPlay - 1].category} /> · one shot · lowest team score is cut
             </p>
           </div>
         )}
         {error && <p className="text-center text-sm text-red-400">{error}</p>}
 
         <section>
-          <h2 className="mb-2 text-center text-sm font-bold uppercase tracking-widest text-red-400">Standings</h2>
+          <h2 className="mb-2 text-center text-sm font-bold uppercase tracking-widest text-teal-400">Standings</h2>
           <ol className="flex flex-col gap-1.5">
             <li className="flex items-center gap-2 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
               <span className="w-8 shrink-0">Place</span>
@@ -354,7 +354,7 @@ function Hub({
               return (
                 <li
                   key={s.userId}
-                  className={`rounded-xl border px-3 py-2.5 ${s.userId === userId ? "border-red-500/50 bg-red-500/5" : "border-neutral-800 bg-neutral-900/40"} ${s.status === "out" ? "opacity-70" : ""}`}
+                  className={`rounded-xl border px-3 py-2.5 ${s.userId === userId ? "border-teal-500/50 bg-teal-500/5" : "border-neutral-800 bg-neutral-900/40"} ${s.status === "out" ? "opacity-70" : ""}`}
                 >
                   <div className="flex items-center gap-2">
                     <span className="w-8 shrink-0 font-mono text-xs font-bold text-neutral-500">{stillIn ? "—" : ordinal(s.place)}</span>
@@ -407,7 +407,7 @@ function Hub({
             })}
           </ol>
           <p className="mt-2 text-center text-[11px] leading-relaxed text-neutral-600">
-            Each round the lowest team score goes out. Tied for last, more money left survives; still dead even, nobody goes
+            Each round the lowest team score is cut. Tied for last, more money left survives; still dead even, nobody goes
             out. Miss a round&rsquo;s deadline and you&rsquo;re out. The CPU gets tougher as the field shrinks. Tap a
             score to see that team.
             {done ? "" : " Ratings move only between the people here, by where you finish."}
@@ -424,7 +424,7 @@ function statusLine(g: G, e: GauntletEntry): string {
   if (e.status === "cleared") return "Last one standing";
   if (e.status === "out") {
     const l = e.log.find((x) => x.round === e.outRound);
-    return l?.forfeit ? `Out of time in R${e.outRound}` : `Out in R${e.outRound}`;
+    return l?.forfeit ? `Out of time in R${e.outRound}` : `Cut in R${e.outRound}`;
   }
   const r = g.elimination.round;
   if (e.log.some((l) => l.round === r)) return `Locked in R${r}`;
