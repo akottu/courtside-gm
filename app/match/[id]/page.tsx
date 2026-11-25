@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon, { IconText } from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
@@ -714,7 +715,7 @@ function FinishedMatch({
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
               Head-to-head &middot; {gameMode(mode).name}
-              {match.xfactor ? <> · <Icon name="star_shine" /> X-Factor</> : ""} &middot; {categoryName(match.category)}
+              {match.xfactor ? <> · <Icon name="star_shine" /> X-Factor</> : ""} &middot; <PoolLabel id={match.category} name={categoryName(match.category)} />
             </p>
             {match.xfactor && <p className="mt-1 text-[11px] text-neutral-500">X-Factor games aren&rsquo;t rated.</p>}
             {change !== null && <RatingLine label={`${gameMode(mode).name} rating`} change={change} after={view.myRatingAfter} />}

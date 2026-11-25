@@ -1,5 +1,7 @@
 "use client";
 
+import { IconText } from "@/components/Icon";
+import { PoolLabel } from "@/components/TeamBadge";
 import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -16,7 +18,7 @@ import {
 } from "@/lib/blacktop";
 import { createModeDraft, rulesOf } from "@/lib/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { getPool, isValidPoolId, poolName } from "@/lib/pools";
+import { getPool, isValidPoolId } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { random, setSeed } from "@/lib/rng";
 import { useModeDraft } from "@/lib/useModeDraft";
@@ -78,7 +80,7 @@ function BlacktopInner() {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={`🏀 Blacktop 3v3 · ${poolName(draft.category)}`}
+        categoryName={<><IconText text="🏀 Blacktop 3v3 · " /><PoolLabel id={draft.category} /></>}
         onBid={bid}
         onPass={pass}
         onPlace={place}

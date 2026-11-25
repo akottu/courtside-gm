@@ -1,5 +1,7 @@
 "use client";
 
+import { IconText } from "@/components/Icon";
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
 import ModeBanner from "@/components/draft/ModeBanner";
 import { Suspense, useEffect, useMemo, useRef } from "react";
@@ -12,7 +14,7 @@ import { useTabTitle } from "@/lib/useTabTitle";
 import { XFactorProvider } from "@/components/TraitChip";
 import { parseDifficulty } from "@/lib/cpu";
 import { createSoloModeDraft, gameMode, isGameMode, modeStrength, XFACTOR_MODES, type GameModeId } from "@/lib/modes";
-import { isValidPoolId, poolName } from "@/lib/pools";
+import { isValidPoolId } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed } from "@/lib/rng";
 import { useModeDraft } from "@/lib/useModeDraft";
@@ -72,7 +74,7 @@ function CpuGameInner() {
       <XFactorProvider value={draft.xfactor}>
         <DraftBoard
           draft={draft}
-          categoryName={`${mode.emoji} ${mode.name} · ${poolName(draft.category)} · ✨ X-Factor`}
+          categoryName={<><IconText text={`${mode.emoji} ${mode.name} · `} /><PoolLabel id={draft.category} /><IconText text=" · ✨ X-Factor" /></>}
           onBid={bid}
           onPass={pass}
           onPlace={place}

@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon, { IconText } from "@/components/Icon";
 import RatingLine from "@/components/RatingLine";
 import { useEffect, useState, useCallback } from "react";
@@ -263,13 +264,17 @@ function GroupPageInner({
       <Shell>
         <div className="text-center">
           <p className={`text-xs font-bold uppercase tracking-widest ${gauntlet ? "text-red-400" : "text-amber-400"}`}>
-            <IconText
-              text={
-                gauntlet
-                  ? `🔥 Gauntlet · ${new Set(match.gauntlet?.rounds.map((r) => r.category)).size > 1 ? "a new pool each round" : cat}`
-                  : `🏆 Playoff Run · ${cat}`
-              }
-            />
+            {gauntlet ? (
+              <>
+                <IconText text="🔥 Gauntlet · " />
+                {new Set(match.gauntlet?.rounds.map((r) => r.category)).size > 1 ? "a new pool each round" : <PoolLabel id={match.category} name={cat} />}
+              </>
+            ) : (
+              <>
+                <IconText text="🏆 Playoff Run · " />
+                <PoolLabel id={match.category} name={cat} />
+              </>
+            )}
           </p>
           <h1 className="mt-1 text-2xl font-extrabold text-white">
             {members.length} of {match.size} GMs in
@@ -439,7 +444,7 @@ function GroupPageInner({
       <Shell wide>
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-            Group draft &middot; {cat} &middot; {match.size} GMs &middot; you&rsquo;re hosting
+            Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs &middot; you&rsquo;re hosting
           </p>
           <h1 className="mt-1 text-2xl font-extrabold text-white">
             {sealed ? `${members.length - waiting.length} of ${members.length} lists in` : "Draft in progress"}
@@ -535,7 +540,7 @@ function GroupPageInner({
     <Shell>
       <div className="text-center">
         <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-          Group draft &middot; {cat} &middot; {match.size} GMs
+          Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs
         </p>
         <h1 className="mt-1 text-2xl font-extrabold text-white">Submit your sealed list</h1>
       </div>
@@ -760,7 +765,7 @@ function GroupResultsView({
     <Shell wide>
       <div className="text-center">
         <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-          Group draft &middot; {categoryName(match.category)} &middot; {state.seats.length} GMs
+          Group draft &middot; <PoolLabel id={match.category} name={categoryName(match.category)} /> &middot; {state.seats.length} GMs
         </p>
         <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-amber-400 bg-amber-500/10 px-6 py-5">
           <p className="text-xs uppercase tracking-widest text-neutral-400">Champion</p>

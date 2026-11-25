@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
 import { splitRecap } from "@/lib/recapShared";
 import { useState } from "react";
@@ -74,9 +75,9 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
         </span>
 
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-bold text-white">
-            {categoryName(game.category)}
-            {game.opponent_name && <span className="font-semibold text-neutral-400"> &middot; vs {game.opponent_name}</span>}
+          <span className="flex min-w-0 items-center text-sm font-bold text-white">
+            <PoolLabel id={game.category} name={categoryName(game.category)} />
+            {game.opponent_name && <span className="ml-1 min-w-0 shrink-0 truncate font-semibold text-neutral-400">&middot; vs {game.opponent_name}</span>}
           </span>
           <span className="block text-[11px] text-neutral-500">{formatDate(game.played_at)}</span>
         </span>

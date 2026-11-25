@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolMark } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
 import { useState } from "react";
 import { POOL_CONDITIONS, poolDisplayInfo, isPoolTierUnlocked, type PoolUnlockCondition } from "@/lib/poolUnlocks";
@@ -12,14 +13,6 @@ function LockIcon({ className }: { className?: string }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className={className ?? "h-4 w-4"}>
       <path fillRule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clipRule="evenodd" />
-    </svg>
-  );
-}
-
-function CheckIcon({ className }: { className?: string }) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className={className ?? "h-4 w-4"}>
-      <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
     </svg>
   );
 }
@@ -88,7 +81,7 @@ export default function PoolUnlockProgress() {
                         key={cond.poolId}
                         className="flex items-center justify-center gap-1 rounded-lg bg-emerald-500/10 px-1.5 py-1.5 text-[10px] font-semibold text-emerald-400 text-center truncate"
                       >
-                        <CheckIcon className="h-3 w-3 shrink-0" />
+                        <PoolMark id={cond.poolId} className="shrink-0" />
                         <span className="truncate">{info.name}</span>
                       </span>
                     );

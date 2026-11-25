@@ -1,5 +1,7 @@
 "use client";
 
+import { IconText } from "@/components/Icon";
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -122,7 +124,7 @@ function CareerInner() {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={`📈 Story Mode · ${poolName(draft.category)}`}
+        categoryName={<><IconText text="📈 Story Mode · " /><PoolLabel id={draft.category} /></>}
         onBid={bid}
         onPass={pass}
         onPlace={place}

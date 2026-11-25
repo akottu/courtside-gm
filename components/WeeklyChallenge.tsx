@@ -6,6 +6,7 @@ function ordinal(n: number): string {
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
 
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -75,7 +76,7 @@ export default function WeeklyChallenge() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-sm font-bold uppercase tracking-widest text-amber-400">Weekly Challenge</h2>
-          <p className="mt-1 text-xl font-extrabold text-white">{thisWeek.categoryName}</p>
+          <p className="mt-1 text-xl font-extrabold text-white"><PoolLabel id={thisWeek.category} name={thisWeek.categoryName} /></p>
           <p className="text-xs text-neutral-500">
             Same draft for everyone &middot; stars only &middot; best try counts &middot; {timeLeft(thisWeek.endsAt, now)}
           </p>

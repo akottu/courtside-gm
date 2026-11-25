@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import { IconText } from "@/components/Icon";
 import { gameMode } from "@/lib/modes";
 import { useCallback, useEffect, useState } from "react";
@@ -142,9 +143,9 @@ export default function OpenGames() {
                   {g.host}
                   <IconText className="ml-2 text-xs font-normal text-neutral-500" text={g.label} />
                 </span>
-                <span className="block truncate text-[11px] text-neutral-500">
-                  {g.category ? categoryName(g.category) : "Random pools"}
-                  {g.seats && ` · ${g.seats} seats`} · {ago(g.created)}
+                <span className="flex min-w-0 items-center text-[11px] text-neutral-500">
+                  <PoolLabel id={g.category ?? "random"} name={g.category ? categoryName(g.category) : "Random pools"} />
+                  <span className="shrink-0 whitespace-pre">{g.seats ? ` · ${g.seats} seats` : ""} · {ago(g.created)}</span>
                 </span>
               </span>
               <button

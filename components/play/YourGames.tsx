@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import { gameMode } from "@/lib/modes";
 import { useState } from "react";
 import Link from "next/link";
@@ -10,14 +11,14 @@ import { useMyMatches } from "@/lib/matchClient";
 import { isMyMove, viewFor, type MatchRow } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 
-type Item = { key: string; href: string; text: string; sub: string; urgent: boolean; live: boolean; active: boolean; at: string };
+type Item = { key: string; href: string; text: string; sub: React.ReactNode; urgent: boolean; live: boolean; active: boolean; at: string };
 
 const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
 
 function duelItem(m: MatchRow, userId: string): Item {
   const opp = viewFor(m, userId).opponentName;
   const live = m.format === "live";
-  const sub = `${gameMode(m.mode).name} · ${categoryName(m.category)} · ${live ? "Live" : m.format === "sealed" ? "Sealed list" : "Round by round"}`;
+  const sub = <>{gameMode(m.mode).name} · <PoolLabel id={m.category} name={categoryName(m.category)} /> · {live ? "Live" : m.format === "sealed" ? "Sealed list" : "Round by round"}</>;
   const base = { key: m.id, href: `/match/${m.id}`, sub, live, at: m.last_move_at };
   if (m.status === "waiting") {
     return m.host_id === userId
@@ -58,7 +59,7 @@ function groupItem(g: GroupMatchRow & { myMove: boolean }, userId: string): Item
   const n = g.state?.seats.length ?? g.size;
   const live = g.pace === "live";
   const style = g.format === "sealed" ? (live ? "Live sealed" : "Sealed list") : live ? "Live" : "Round by round";
-  const sub = `Playoff Run · ${categoryName(g.category)} · ${style} · group of ${n}`;
+  const sub = <>Playoff Run · <PoolLabel id={g.category} name={categoryName(g.category)} /> · {style} · group of {n}</>;
   const base = { key: g.id, href: `/group/${g.id}`, sub, live, at: g.last_move_at };
   if (g.status === "waiting") return { ...base, text: "Lobby filling up", urgent: false, active: true };
   if (g.status === "active") {

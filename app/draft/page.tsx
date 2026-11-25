@@ -1,9 +1,8 @@
 "use client";
 
-import { ThemeMark } from "@/components/TeamBadge";
+import { PoolLabel } from "@/components/TeamBadge";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { poolName } from "@/lib/pools";
 import { canUserBid } from "@/lib/draft";
 import { useGame } from "@/lib/GameContext";
 import DraftBoard from "@/components/draft/DraftBoard";
@@ -200,10 +199,10 @@ function DraftPageInner() {
   }
 
   const catName = isDailyDraft
-    ? <><ThemeMark theme={dailyInfo!.theme} /> {dailyInfo!.theme.name}</>
+    ? <PoolLabel id={dailyInfo!.theme.id} name={dailyInfo!.theme.name} />
     : isBeatMyLineup
       ? "Beat My Lineup"
-      : poolName(validCategory!);
+      : <PoolLabel id={validCategory!} />;
 
   return (
     <>

@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon, { EmojiIcon, IconText } from "@/components/Icon";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DraftBoard from "@/components/draft/DraftBoard";
@@ -121,7 +122,7 @@ function TierProgress({ round, poolId }: { round: number; poolId: string }) {
         ))}
       </div>
       <p className="mt-1.5 text-center text-xs text-neutral-500">
-        {poolName(poolId)} Pool
+        <PoolLabel id={poolId} name={`${poolName(poolId)} Pool`} />
         {round > 1 && <> · <Icon name="local_fire_department" /> {wins(round - 1)}</>}
       </p>
     </div>
@@ -341,7 +342,7 @@ function GauntletInner() {
             {run.results.map((r) => (
               <div key={r.round} className="flex items-center justify-between text-xs">
                 <span className="text-neutral-400">
-                  R{r.round} · {poolName(r.poolId)} ·{" "}
+                  R{r.round} · <PoolLabel id={r.poolId} /> ·{" "}
                   <span className={DIFFICULTY_COLORS[r.difficulty] ?? "text-neutral-400"}>{r.tierName}</span>
                 </span>
                 <span className={r.series.winner === "user" ? "font-bold text-green-400" : "font-bold text-red-400"}>

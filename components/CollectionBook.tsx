@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
@@ -111,7 +112,7 @@ export default function CollectionBook() {
             const poolPct = pool.total > 0 ? Math.round((pool.collected / pool.total) * 100) : 0;
             return (
               <div key={pool.poolId} className="flex items-center gap-2">
-                <span className="w-24 truncate text-[11px] font-semibold text-neutral-400">{pool.name}</span>
+                <PoolLabel id={pool.poolId} name={pool.name} className="w-32 shrink-0 text-[11px] font-semibold text-neutral-400" />
                 <div className="flex-1">
                   <div className="h-1 w-full overflow-hidden rounded-full bg-neutral-800">
                     <div

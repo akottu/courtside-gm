@@ -1,5 +1,7 @@
 "use client";
 
+import { IconText } from "@/components/Icon";
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
 import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -12,7 +14,7 @@ import MysteryCard, { HintShop } from "@/components/MysteryCard";
 import { chemistryBoost } from "@/lib/chemistry";
 import { createModeDraft, rulesOf } from "@/lib/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { drawPool, isValidPoolId, poolName } from "@/lib/pools";
+import { drawPool, isValidPoolId } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed } from "@/lib/rng";
 import { simulateSeries, teamStrength } from "@/lib/simulation";
@@ -88,7 +90,7 @@ function MysteryInner() {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={`❓ Mystery · ${poolName(draft.category)}`}
+        categoryName={<><IconText text="❓ Mystery · " /><PoolLabel id={draft.category} /></>}
         onBid={bid}
         onPass={pass}
         onPlace={place}
@@ -112,7 +114,7 @@ function MysteryInner() {
       recapSeries={series}
       status={
         <div className="rounded-xl border border-purple-500/30 bg-purple-500/5 px-4 py-2.5 text-center text-xs text-purple-300">
-          <Icon name="help" /> Mystery Draft · {poolName(draft.category)} · you spent <span className="font-bold">${hintsSpent}</span> on hints
+          <Icon name="help" /> Mystery Draft · <PoolLabel id={draft.category} /> · you spent <span className="font-bold">${hintsSpent}</span> on hints
         </div>
       }
       save={

@@ -1,6 +1,7 @@
 "use client";
 
-import Icon, { IconText } from "@/components/Icon";
+import Icon from "@/components/Icon";
+import { PoolLabel } from "@/components/TeamBadge";
 import { useState } from "react";
 import { useCoins } from "@/lib/useCoins";
 import { useWins } from "@/lib/useWins";
@@ -39,8 +40,6 @@ export default function PoolPicker({
     .map((c) => c.poolId);
   const playableSet = new Set(playable);
 
-  const selectedName = category === "random" ? "🎲 Random Pool" : poolDisplayInfo(category).name;
-
   function pick(id: string) {
     setCategory(id);
     setOpen(false);
@@ -56,7 +55,7 @@ export default function PoolPicker({
           open ? "border-amber-500 bg-amber-500/5 text-amber-300" : "border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:border-neutral-700"
         }`}
       >
-        <IconText text={selectedName} />
+        <PoolLabel id={category} name={category === "random" ? "Random Pool" : poolDisplayInfo(category).name} />
         <span className="text-xs text-neutral-500"><Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
       </button>
 
@@ -104,11 +103,11 @@ export default function PoolPicker({
                     <button
                       key={id}
                       onClick={() => pick(id)}
-                      className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition text-center truncate ${
+                      className={`flex min-w-0 items-center justify-center rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition ${
                         category === id ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-neutral-700 text-neutral-400 hover:text-neutral-200"
                       }`}
                     >
-                      {poolDisplayInfo(id).name}
+                      <PoolLabel id={id} name={poolDisplayInfo(id).name} className="gap-1" />
                     </button>
                   ))}
                 </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon, { EmojiIcon, IconText } from "@/components/Icon";
 import RatingLine from "@/components/RatingLine";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -223,7 +224,7 @@ function RoundBanner({ round, category }: { round: number; category: string }) {
         <span className="text-sm font-bold" style={{ color: tier.color }}>
           <EmojiIcon emoji={tier.emoji} /> Round {round} of {GAUNTLET_ROUNDS} · {tier.name}
         </span>
-        <span className="truncate text-xs text-neutral-500">{poolName(category)}</span>
+        <PoolLabel id={category} className="text-xs text-neutral-500" />
       </div>
       <Pips cleared={round - 1} current={round} />
       <p className="mt-1.5 text-center text-[11px] text-neutral-500">
@@ -287,7 +288,7 @@ function Hub({
       <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col gap-5 px-4 py-10">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-red-400">
-            <Icon name="local_fire_department" /> Gauntlet &middot; {g.players.length} GMs &middot; {new Set(g.rounds.map((r) => r.category)).size > 1 ? "a new pool each round" : poolName(g.rounds[0].category)}
+            <Icon name="local_fire_department" /> Gauntlet &middot; {g.players.length} GMs &middot; {new Set(g.rounds.map((r) => r.category)).size > 1 ? "a new pool each round" : <PoolLabel id={g.rounds[0].category} />}
           </p>
           {done ? (
             <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-red-500/60 bg-red-500/10 px-6 py-5">
@@ -322,7 +323,7 @@ function Hub({
               {busy ? "Loading…" : me.inRound === next ? `Resume round ${next}` : `Play round ${next}`}
             </button>
             <p className="text-center text-[11px] text-neutral-500">
-              {poolName(g.rounds[next - 1].category)} · one shot per round · out at your first series lost
+              <PoolLabel id={g.rounds[next - 1].category} /> · one shot per round · out at your first series lost
             </p>
           </div>
         )}

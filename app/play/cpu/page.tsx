@@ -3,6 +3,7 @@
 import Icon from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { PoolLabel } from "@/components/TeamBadge";
 import Leaderboard from "@/components/Leaderboard";
 import PageHeading from "@/components/play/PageHeading";
 import SiteHeader from "@/components/SiteHeader";
@@ -114,7 +115,7 @@ function PoolCardBody({
   if (!tierUnlocked) {
     return (
       <div className={`flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/30 px-3 py-3.5 text-center opacity-40 ${fw}`}>
-        <span className="text-sm font-bold text-neutral-500">{info.name}</span>
+        <PoolLabel id={poolId} name={info.name} className="text-sm font-bold text-neutral-500" />
         <span className="mt-1 flex items-center gap-1 text-[10px] text-neutral-600">
           <LockIcon className="h-3 w-3" />
           {cond?.description && <span className="ml-0.5">{cond.description}</span>}
@@ -135,7 +136,7 @@ function PoolCardBody({
             : "border-neutral-800 bg-neutral-900/30 opacity-50 cursor-not-allowed"
         } ${fw}`}
       >
-        <span className={`text-sm font-bold ${canAfford ? "text-neutral-300" : "text-neutral-500"}`}>{info.name}</span>
+        <PoolLabel id={poolId} name={info.name} className={`text-sm font-bold ${canAfford ? "text-neutral-300" : "text-neutral-500"}`} />
         <span className={`mt-1 flex items-center gap-1 text-[10px] font-bold ${canAfford ? "text-amber-400" : "text-neutral-600"}`}>
           <Icon name="toll" /> {cost.toLocaleString()}
         </span>
@@ -149,7 +150,7 @@ function PoolCardBody({
       href={`/draft?category=${poolId}${diffParam}`}
       className={`group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900 ${fw}`}
     >
-      <span className={`text-sm font-bold text-white group-hover:text-amber-400 ${fullWidth ? "text-base" : ""}`}>{info.name}</span>
+      <PoolLabel id={poolId} name={info.name} className={`text-sm font-bold text-white group-hover:text-amber-400 ${fullWidth ? "text-base" : ""}`} />
       {fullWidth && info.description && (
         <span className="mt-0.5 text-[11px] text-neutral-500">{info.description}</span>
       )}
@@ -355,7 +356,7 @@ export default function CpuPage() {
                 className="group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
               >
                 <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Daily</span>
-                <span className="mt-0.5 text-sm font-bold text-white group-hover:text-amber-400">{daily.theme.name}</span>
+                <PoolLabel id={daily.theme.id} name={daily.theme.name} className="mt-0.5 text-sm font-bold text-white group-hover:text-amber-400" />
               </Link>
             )}
 
@@ -366,7 +367,7 @@ export default function CpuPage() {
                 className="group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
               >
                 <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent</span>
-                <span className="mt-0.5 text-sm font-bold text-white group-hover:text-amber-400">{poolDisplayInfo(lastPlayed).name}</span>
+                <PoolLabel id={lastPlayed} name={poolDisplayInfo(lastPlayed).name} className="mt-0.5 text-sm font-bold text-white group-hover:text-amber-400" />
               </Link>
             ) : !daily ? null : (
               <PoolCard poolId="all-stars" wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} diffParam={diffParam} onPurchase={handlePurchase} />

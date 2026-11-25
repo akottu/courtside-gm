@@ -1,11 +1,11 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import { EmojiIcon } from "@/components/Icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { matchAction } from "@/lib/matchClient";
 import { gameMode } from "@/lib/modes";
-import { poolName } from "@/lib/pools";
 import { usePendingChallenges } from "@/lib/usePendingChallenges";
 
 /** Challenges waiting on your answer, at the top of Custom Game. */
@@ -44,7 +44,7 @@ export default function PendingChallenges() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold text-white">{c.host_name}</p>
                 <p className="text-[11px] leading-snug text-neutral-500">
-                  challenged you · <EmojiIcon emoji={mode.emoji} /> {mode.name} · {poolName(c.category)} ·{" "}
+                  challenged you · <EmojiIcon emoji={mode.emoji} /> {mode.name} · <PoolLabel id={c.category} /> ·{" "}
                   {c.format === "live" ? "Live" : c.format === "sealed" ? "Sealed list" : "Async"}
                 </p>
               </div>

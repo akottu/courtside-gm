@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
 import { useEffect, useMemo } from "react";
 import { getPool } from "@/lib/pools";
@@ -42,7 +43,7 @@ export default function PoolPlayersSheet({ poolId, locked, onClose }: { poolId: 
       >
         <div className="flex items-start justify-between gap-3 border-b border-neutral-800 px-5 pb-3 pt-4">
           <div className="min-w-0">
-            <h2 className="text-lg font-bold text-white">{info.name}</h2>
+            <h2 className="text-lg font-bold text-white"><PoolLabel id={poolId} name={info.name} /></h2>
             {info.description && <p className="mt-0.5 text-xs text-neutral-500">{info.description}</p>}
             <p className="mt-1.5 text-[11px] text-neutral-400">
               {players.length} players

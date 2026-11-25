@@ -1,5 +1,7 @@
 "use client";
 
+import { IconText } from "@/components/Icon";
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
@@ -12,7 +14,7 @@ import { chemistryBoost } from "@/lib/chemistry";
 import { createModeDraft, rulesOf } from "@/lib/draft";
 import { SUNK_COST_BUDGET } from "@/lib/modes";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { drawPool, isValidPoolId, poolName } from "@/lib/pools";
+import { drawPool, isValidPoolId } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed } from "@/lib/rng";
 import { simulateSeries, teamStrength } from "@/lib/simulation";
@@ -81,7 +83,7 @@ function SunkCostInner() {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={`💸 Sunk Cost · ${poolName(draft.category)}`}
+        categoryName={<><IconText text="💸 Sunk Cost · " /><PoolLabel id={draft.category} /></>}
         onBid={bid}
         onPass={pass}
         onPlace={place}

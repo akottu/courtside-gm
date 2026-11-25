@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon, { IconText } from "@/components/Icon";
 import { useState } from "react";
 import GameNav from "@/components/play/GameNav";
@@ -87,7 +88,7 @@ export default function GroupRounds({
     <Shell>
       <div className="text-center">
         <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-          Group draft &middot; {categoryName(match.category)} &middot; {state.seats.length} GMs &middot;{" "}
+          Group draft &middot; <PoolLabel id={match.category} name={categoryName(match.category)} /> &middot; {state.seats.length} GMs &middot;{" "}
           {live ? "Live" : "Round by round"}
         </p>
         <h1 className="mt-1 text-2xl font-extrabold text-white">

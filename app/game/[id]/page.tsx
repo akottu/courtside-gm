@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon, { IconText } from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -146,7 +147,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
         status={
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-neutral-500">
-              {categoryName(game.category)} · <IconText text={MODE_LABELS[mode] ?? mode} />
+              <PoolLabel id={game.category} name={categoryName(game.category)} /> · <IconText text={MODE_LABELS[mode] ?? mode} />
             </p>
             <p className="mt-1 text-xs text-neutral-600">
               {mine ? "" : `${ownerName} · `}

@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon, { IconText } from "@/components/Icon";
 import RosterTabs from "@/components/draft/RosterTabs";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -32,7 +33,7 @@ import {
   type GroupState,
 } from "@/lib/groupDraft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { getPool, poolName } from "@/lib/pools";
+import { getPool } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed } from "@/lib/rng";
 import { teamStrength, type SeriesResult } from "@/lib/simulation";
@@ -457,7 +458,7 @@ function PlayoffRunInner() {
               <Link href="/" className="text-sm font-bold tracking-wide text-white transition hover:text-amber-400">
                 Courtside GM
               </Link>
-              <p className="text-[11px] text-neutral-500"><Icon name="trophy" /> Playoff Run · {poolName(state.category)}</p>
+              <p className="text-[11px] text-neutral-500"><Icon name="trophy" /> Playoff Run · <PoolLabel id={state.category} /></p>
             </div>
             <div className="flex flex-col items-end">
               <span className="text-xs text-neutral-500">7 CPU GMs</span>

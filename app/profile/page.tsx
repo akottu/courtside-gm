@@ -1,5 +1,6 @@
 "use client";
 
+import { PoolLabel } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
 import ModeRatings from "@/components/ModeRatings";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
@@ -251,7 +252,7 @@ export default function ProfilePage() {
                       <ul className="flex flex-col gap-2">
                         {(showAllCategories ? stats.byCategory : stats.byCategory.slice(0, LIST_CAP)).map((rec) => (
                           <li key={rec.category} className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-2.5">
-                            <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{rec.name}</span>
+                            <span className="flex min-w-0 flex-1"><PoolLabel id={rec.category} name={rec.name} className="text-sm font-semibold text-white" /></span>
                             <span className="w-12 shrink-0 text-right font-mono text-sm text-neutral-300">{rec.wins}&ndash;{rec.losses}</span>
                             <span className="w-14 shrink-0 text-right font-mono text-sm text-neutral-500">{rec.winPct}%</span>
                           </li>
