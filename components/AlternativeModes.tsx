@@ -86,6 +86,11 @@ const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
   ],
 };
 
+const GAUNTLET_COLUMNS = [{ label: "Streak", title: "Best streak" }];
+
+/** Every board has column names: its own, or Wins (Streak for Gauntlet). */
+const columnsFor = (modeId: string) => STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" ? GAUNTLET_COLUMNS : WINS_COLUMNS);
+
 const STANDINGS_LABEL: Record<string, string> = {
   gauntlet: "best streak",
   "playoff-run": "deepest runs",
@@ -200,17 +205,15 @@ export default function AlternativeModes() {
               <p className="py-4 text-center text-xs text-neutral-600">No games yet. Be the first on the board!</p>
             ) : (
               <ol className="flex flex-col gap-1">
-                {STAT_COLUMNS[mode.id] && (
-                  <li className="flex items-center gap-2.5 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
-                    <span className="w-4 shrink-0" />
-                    <span className="flex-1">GM</span>
-                    {STAT_COLUMNS[mode.id].map((c) => (
-                      <span key={c.label} title={c.title} className="w-10 shrink-0 text-center sm:w-12">
-                        <IconText text={c.label} />
-                      </span>
-                    ))}
-                  </li>
-                )}
+                <li className="flex items-center gap-2.5 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
+                  <span className="w-4 shrink-0" />
+                  <span className="flex-1">GM</span>
+                  {columnsFor(mode.id).map((c) => (
+                    <span key={c.label} title={c.title} className="w-10 shrink-0 text-center sm:w-12">
+                      <IconText text={c.label} />
+                    </span>
+                  ))}
+                </li>
                 {rows.map((row, i) => {
                   const isMe = user?.id === row.user_id;
                   return (
@@ -239,12 +242,12 @@ export default function AlternativeModes() {
                             </span>
                           ))
                         ) : mode.id === "gauntlet" && row.best_streak != null ? (
-                          <span className="shrink-0 font-mono text-xs font-bold text-amber-400">
+                          <span className="w-10 shrink-0 text-center font-mono text-xs font-bold text-amber-400 sm:w-12">
                             <Icon name="local_fire_department" /> {row.best_streak}
                           </span>
                         ) : (
                           <span
-                            className={`shrink-0 font-mono text-xs font-bold ${
+                            className={`w-10 shrink-0 text-center font-mono text-xs font-bold sm:w-12 ${
                               row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"
                             }`}
                           >

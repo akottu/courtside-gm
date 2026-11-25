@@ -801,6 +801,12 @@ function GroupResultsView({
       <section>
         <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-amber-400">Standings</h2>
         <ol className="flex flex-col gap-1.5">
+          <li className="flex items-center gap-3 px-4 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
+            <span className="w-9 shrink-0">Place</span>
+            <span className="flex-1">GM</span>
+            <span className="shrink-0">Seed</span>
+            <span className="w-14 shrink-0 text-right">Coins</span>
+          </li>
           {standings.map((s) => {
             const coins = s.place === 1 ? 700 : s.place === 2 && state.seats.length >= 4 ? 200 : 100;
             const isCpu = s.userId.startsWith("cpu-");
@@ -814,7 +820,7 @@ function GroupResultsView({
                   {s.name}
                 </Link>
                 <span className="shrink-0 font-mono text-[11px] text-neutral-500">#{results.seeds.indexOf(s.seat) + 1}</span>
-                {!isCpu && <span className="shrink-0 font-mono text-[11px] text-amber-400">+{coins} <Icon name="toll" /></span>}
+                <span className="w-14 shrink-0 text-right font-mono text-[11px] text-amber-400">{isCpu ? "" : <>+{coins} <Icon name="toll" /></>}</span>
               </li>
             );
           })}

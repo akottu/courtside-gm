@@ -331,6 +331,12 @@ function Hub({
         <section>
           <h2 className="mb-2 text-center text-sm font-bold uppercase tracking-widest text-red-400">Standings</h2>
           <ol className="flex flex-col gap-1.5">
+            <li className="flex items-center gap-2 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
+              <span className="w-8 shrink-0">Place</span>
+              <span className="flex-1">GM</span>
+              <span className="shrink-0">Run</span>
+              {done && <span className="w-10 shrink-0 text-right">Rating</span>}
+            </li>
             {standings.map((s) => {
               const delta = done && !s.cpu ? change(s.userId) : null;
               return (
@@ -345,10 +351,9 @@ function Hub({
                       {s.cpu && <span className="ml-1.5 text-[10px] font-bold uppercase text-neutral-500">cpu</span>}
                     </span>
                     <span className="shrink-0 text-[11px] text-neutral-400">{statusLine(s)}</span>
-                    {delta !== null && (
-                      <span className={`shrink-0 font-mono text-[11px] font-bold ${delta >= 0 ? "text-emerald-400" : "text-red-400"}`}>
-                        {delta >= 0 ? "+" : ""}
-                        {delta}
+                    {done && (
+                      <span className={`w-10 shrink-0 text-right font-mono text-[11px] font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}>
+                        {delta === null ? "" : `${delta >= 0 ? "+" : ""}${delta}`}
                       </span>
                     )}
                   </div>

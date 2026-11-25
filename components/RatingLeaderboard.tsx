@@ -118,7 +118,14 @@ export default function RatingLeaderboard() {
             No rated players yet (min {MIN_GAMES} games)
           </p>
         ) : (
-          rows.map((r, i) => {
+          [
+            <div key="head" className="flex items-center gap-2.5 px-1 -mx-1 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
+              <span className="w-5 shrink-0" />
+              <span className="w-6 shrink-0" />
+              <span className="flex-1">GM</span>
+              <span>Rating</span>
+            </div>,
+            ...rows.map((r, i) => {
             const isMe = r.user_id === user?.id;
             return (
               <Link
@@ -141,7 +148,8 @@ export default function RatingLeaderboard() {
                 <span className="font-mono text-xs font-bold text-amber-400">{r.rating}</span>
               </Link>
             );
-          })
+          }),
+          ]
         )}
       </div>
     </div>
