@@ -9,8 +9,8 @@ import { ONLINE_GROUP_SIZE, ONLINE_LIST_HOURS } from "@/lib/groupDraft";
 import { hoursLabel, ONLINE_GAUNTLET_HOURS } from "@/lib/groupGauntlet";
 import { matchAction } from "@/lib/matchClient";
 import { gameMode, isGameMode, type GameModeId } from "@/lib/modes";
-import { LIVE_BID_SECONDS, SHOT_CLOCK_OPTIONS } from "@/lib/pvp";
-import { Choice, ShotClockPicker } from "@/components/play/SetupControls";
+import { LIVE_BID_SECONDS } from "@/lib/pvp";
+import { Choice } from "@/components/play/SetupControls";
 
 type Pace = "async" | "live";
 
@@ -20,7 +20,6 @@ const CACHE_KEY = "csgm:online-settings";
 interface Saved {
   mode: ModeChoice;
   pace: Pace;
-  shotClock: number;
 }
 
 function load(): Partial<Saved> {
@@ -47,7 +46,8 @@ export default function OnlineSetup() {
     saved.mode && (isGroupChoice(saved.mode) || (isGameMode(saved.mode) && gameMode(saved.mode).available)) ? saved.mode : "standard"
   );
   const [pace, setPace] = useState<Pace>(saved.pace ?? "async");
-  const [shotClock, setShotClock] = useState<number>(saved.shotClock ?? LIVE_BID_SECONDS);
+  // Online live games always use the standard shot clock (Custom Game lets you pick).
+  const shotClock = LIVE_BID_SECONDS;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -70,7 +70,7 @@ export default function OnlineSetup() {
 
   function remember(next: Partial<Saved>) {
     try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ mode, pace, shotClock, ...next }));
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ mode, pace, ...next }));
     } catch {
       /* storage unavailable */
     }
@@ -120,17 +120,6 @@ export default function OnlineSetup() {
           ["live", "Live", `Both on now; ${shotClock}s shot clock per bid`],
         ]}
       />
-
-      {pace === "live" && (
-        <ShotClockPicker
-          value={shotClock}
-          options={SHOT_CLOCK_OPTIONS}
-          onChange={(v) => {
-            setShotClock(v);
-            remember({ shotClock: v });
-          }}
-        />
-      )}
 
       <p className="-mt-1 text-center text-[11px] text-neutral-500">🎲 Random pool · rated as {gameMode(mode).name}</p>
 
