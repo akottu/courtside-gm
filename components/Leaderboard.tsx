@@ -87,9 +87,9 @@ export default function Leaderboard() {
   if (!isSupabaseConfigured || failed) return null;
 
   return (
-    <section className="w-full">
-      <h2 className="mb-1 text-sm font-bold uppercase tracking-widest text-amber-400">Leaderboard</h2>
-      <p className="mb-3 text-xs text-neutral-600">
+    <section aria-labelledby="cpu-board-h" className="w-full rounded-[18px] border border-neutral-800 bg-[#121212] p-4 sm:p-[18px]">
+      <h2 id="cpu-board-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Top GMs vs CPU</h2>
+      <p className="mb-3 mt-1 text-[13px] text-neutral-400">
         Top 5 by net wins vs CPU
       </p>
 

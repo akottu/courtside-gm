@@ -5,13 +5,14 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { PoolLabel } from "@/components/TeamBadge";
 import Leaderboard from "@/components/Leaderboard";
-import PageHeading from "@/components/play/PageHeading";
+import { btnPrimary, card, PageHeader, PageMain, playCard, SectionLabel } from "@/components/ui";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { useCoins } from "@/lib/useCoins";
 import { useWins } from "@/lib/useWins";
 import { supabase } from "@/lib/supabase";
-import { poolDisplayInfo, isPoolTierUnlocked, getPoolCost, getPoolCondition } from "@/lib/poolUnlocks";
+import { poolDisplayInfo, isPoolTierUnlocked, isPoolUnlocked, getPoolCost, getPoolCondition, POOL_CONDITIONS } from "@/lib/poolUnlocks";
+import { poolSize } from "@/lib/pools";
 import PoolPlayersSheet from "@/components/PoolPlayersSheet";
 import { POOL_GROUPS } from "@/lib/poolGroups";
 import { usePoolUnlockSync } from "@/lib/usePoolUnlockSync";
@@ -21,14 +22,14 @@ import { pickRandomPool } from "@/lib/randomPool";
 
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";
 
-const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: string; color: string; desc: string }[] = [
-  { value: "rookie",       label: "Rookie",    full: "Rookie",       mult: "0.25×", color: "bg-green-500",  desc: "Genuinely bad at drafting: overpays for role players and lets stars slip." },
-  { value: "pro",          label: "Pro",       full: "Pro",          mult: "0.5×",  color: "bg-green-400",  desc: "Loose and cheap. Underbids, with only basic awareness." },
-  { value: "starter",      label: "Starter",   full: "Starter",      mult: "1×",    color: "bg-amber-500",  desc: "The standard opponent. Fair prices, no tricks." },
-  { value: "all-star",     label: "All-Star",  full: "All-Star",     mult: "1.5×",  color: "bg-amber-400",  desc: "Reads the pool and starts counter-bidding on the best players." },
-  { value: "superstar",    label: "Superstar", full: "Superstar",    mult: "2×",    color: "bg-red-500",    desc: "Passes strategically and bullies your budget." },
-  { value: "hall-of-fame", label: "HOF",       full: "Hall of Fame", mult: "3×",    color: "bg-red-600",    desc: "Tight counter-bids, and hunts teammate chemistry." },
-  { value: "legend",       label: "Legend",    full: "Legend",       mult: "4×",    color: "bg-purple-500", desc: "Near-perfect. Reads your budget and bids just past it." },
+const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: string; color: string; desc: string }[] = [ // color: the ladder bar
+  { value: "rookie",       label: "Rookie",    full: "Rookie",       mult: "0.25×", color: "#4ade80",  desc: "Genuinely bad at drafting: overpays for role players and lets stars slip." },
+  { value: "pro",          label: "Pro",       full: "Pro",          mult: "0.5×",  color: "#86efac",  desc: "Loose and cheap. Underbids, with only basic awareness." },
+  { value: "starter",      label: "Starter",   full: "Starter",      mult: "1×",    color: "#fbbf24",  desc: "The standard opponent. Fair prices, no tricks." },
+  { value: "all-star",     label: "All-Star",  full: "All-Star",     mult: "1.5×",  color: "#fcd34d",  desc: "Reads the pool and starts counter-bidding on the best players." },
+  { value: "superstar",    label: "Superstar", full: "Superstar",    mult: "2×",    color: "#f87171",    desc: "Passes strategically and bullies your budget." },
+  { value: "hall-of-fame", label: "HOF",       full: "Hall of Fame", mult: "3×",    color: "#ef4444",    desc: "Tight counter-bids, and hunts teammate chemistry." },
+  { value: "legend",       label: "Legend",    full: "Legend",       mult: "4×",    color: "#c084fc", desc: "Near-perfect. Reads your budget and bids just past it." },
 ];
 
 const VALID_DIFFS = new Set(CPU_TIERS.map((t) => t.value));
@@ -75,9 +76,9 @@ function PoolCard(props: Parameters<typeof PoolCardBody>[0]) {
       <button
         onClick={() => setShowPlayers(true)}
         aria-label={`Players in ${poolDisplayInfo(props.poolId).name}`}
-        className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-neutral-500 transition hover:bg-neutral-800 hover:text-amber-400"
+        className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-neutral-500 transition hover:bg-neutral-800 hover:text-amber-400"
       >
-        ⓘ
+        <Icon name="info" />
       </button>
       {showPlayers && <PoolPlayersSheet poolId={props.poolId} locked={locked} onClose={() => setShowPlayers(false)} />}
     </div>
@@ -114,11 +115,11 @@ function PoolCardBody({
   // Tier locked — show condition
   if (!tierUnlocked) {
     return (
-      <div className={`flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/30 px-3 py-3.5 text-center opacity-40 ${fw}`}>
-        <PoolLabel id={poolId} name={info.name} className="text-sm font-bold text-neutral-500" />
-        <span className="mt-1 flex items-center gap-1 text-[10px] text-neutral-600">
-          <LockIcon className="h-3 w-3" />
-          {cond?.description && <span className="ml-0.5">{cond.description}</span>}
+      <div className={`flex min-h-[76px] flex-col gap-1.5 rounded-[18px] border border-neutral-900 bg-[#0d0d0d] p-3.5 pr-10 ${fw}`}>
+        <PoolLabel id={poolId} name={info.name} className="text-[15px] font-bold text-neutral-400" />
+        <span className="flex items-center gap-1.5 text-xs text-neutral-400">
+          <LockIcon className="h-3 w-3 shrink-0" />
+          {cond?.description && <span>{cond.description}</span>}
         </span>
       </div>
     );
@@ -130,15 +131,13 @@ function PoolCardBody({
       <button
         onClick={() => canAfford && onPurchase?.(poolId, cost)}
         disabled={!canAfford}
-        className={`flex flex-col items-center justify-center rounded-xl border px-3 py-3.5 text-center transition ${
-          canAfford
-            ? "border-amber-500/30 bg-amber-500/5 hover:border-amber-500 hover:bg-amber-500/10 cursor-pointer"
-            : "border-neutral-800 bg-neutral-900/30 opacity-50 cursor-not-allowed"
+        className={`flex min-h-[76px] flex-col items-start gap-1.5 rounded-[18px] border border-dashed p-3.5 pr-10 text-left transition ${
+          canAfford ? "cursor-pointer border-amber-700 bg-[#140f05] hover:border-amber-500" : "cursor-not-allowed border-neutral-800 bg-[#0d0d0d]"
         } ${fw}`}
       >
-        <PoolLabel id={poolId} name={info.name} className={`text-sm font-bold ${canAfford ? "text-neutral-300" : "text-neutral-500"}`} />
-        <span className={`mt-1 flex items-center gap-1 text-[10px] font-bold ${canAfford ? "text-amber-400" : "text-neutral-600"}`}>
-          <Icon name="toll" /> {cost.toLocaleString()}
+        <PoolLabel id={poolId} name={info.name} className={`text-[15px] font-bold ${canAfford ? "text-white" : "text-neutral-400"}`} />
+        <span className={`flex items-center gap-1.5 text-xs font-bold ${canAfford ? "text-amber-400" : "text-neutral-400"}`}>
+          <Icon name="toll" /> {canAfford ? `Unlock for ${cost.toLocaleString()}` : `${cost.toLocaleString()} to unlock`}
         </span>
       </button>
     );
@@ -148,74 +147,26 @@ function PoolCardBody({
   return (
     <Link
       href={`/draft?category=${poolId}${diffParam}`}
-      className={`group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900 ${fw}`}
+      className={`group flex min-h-[76px] flex-col gap-1.5 rounded-[18px] border border-neutral-800 bg-[#121212] p-3.5 pr-10 transition hover:border-amber-500 ${fw}`}
     >
-      <PoolLabel id={poolId} name={info.name} className={`text-sm font-bold text-white group-hover:text-amber-400 ${fullWidth ? "text-base" : ""}`} />
-      {fullWidth && info.description && (
-        <span className="mt-0.5 text-[11px] text-neutral-500">{info.description}</span>
-      )}
+      <PoolLabel id={poolId} name={info.name} className={`text-[15px] font-bold text-white group-hover:text-amber-300 ${fullWidth ? "text-base" : ""}`} />
+      <span className="text-xs text-neutral-400">{fullWidth && info.description ? info.description : `${poolSize(poolId)} players`}</span>
     </Link>
   );
 }
 
-const POOL_GROUPS_CACHE_KEY = "cgm-pool-groups-open";
-
-function loadOpenGroups(): Set<string> {
-  try {
-    const raw = localStorage.getItem(POOL_GROUPS_CACHE_KEY);
-    if (raw) return new Set(JSON.parse(raw) as string[]);
-  } catch { /* noop */ }
-  return new Set();
-}
-
-function saveOpenGroups(open: Set<string>) {
-  try { const arr: string[] = []; open.forEach((v) => arr.push(v)); localStorage.setItem(POOL_GROUPS_CACHE_KEY, JSON.stringify(arr)); } catch { /* noop */ }
-}
-
-function CollapsibleGroup({ label, count, forceOpen = false, children }: {
-  label: string;
-  count: number;
-  /** Force open during search — ignores cache */
-  forceOpen?: boolean;
-  children: React.ReactNode;
-}) {
-  const [open, setOpen] = useState(() => {
-    if (forceOpen) return true;
-    return loadOpenGroups().has(label);
-  });
-  // Force open during search
-  useEffect(() => { if (forceOpen) setOpen(true); }, [forceOpen]);
-
-  function toggle() {
-    const next = !open;
-    setOpen(next);
-    if (!forceOpen) {
-      const groups = loadOpenGroups();
-      if (next) groups.add(label);
-      else groups.delete(label);
-      saveOpenGroups(groups);
-    }
-  }
-
-  return (
-    <div className="w-full">
-      <button
-        onClick={toggle}
-        className="mb-2 flex w-full items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-neutral-500 transition hover:text-neutral-300"
-      >
-        {label}
-        <span className="rounded-full bg-neutral-800 px-1.5 py-0.5 text-[9px] font-bold text-neutral-600">{count}</span>
-        <span className="text-[10px]"><Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
-      </button>
-      {open && children}
-    </div>
-  );
-}
+const POOL_GROUP_KEY = "cgm-pool-group";
 
 export default function CpuPage() {
   usePoolUnlockSync(); // Retroactively unlock pools from past wins
   const [cpuDiff, setCpuDiff] = useState<CpuDifficulty>("starter");
-  const [showAll, setShowAll] = useState(false);
+  const [group, setGroup] = useState<string>(POOL_CATEGORIES[0].label);
+  function pickGroup(label: string) {
+    setGroup(label);
+    try {
+      localStorage.setItem(POOL_GROUP_KEY, label);
+    } catch {}
+  }
   const [search, setSearch] = useState("");
   const [lastPlayed, setLastPlayed] = useState<string | null>(null);
   const [purchasing, setPurchasing] = useState(false);
@@ -225,7 +176,13 @@ export default function CpuPage() {
   const diffParam = cpuDiff !== "starter" ? `&diff=${cpuDiff}` : "";
 
   // Load saved difficulty on mount
-  useEffect(() => { setCpuDiff(getSavedDifficulty()); }, []);
+  useEffect(() => {
+    setCpuDiff(getSavedDifficulty());
+    try {
+      const g = localStorage.getItem(POOL_GROUP_KEY);
+      if (g && POOL_CATEGORIES.some((c) => c.label === g)) setGroup(g);
+    } catch {}
+  }, []);
 
   async function handlePurchase(poolId: string, cost: number) {
     if (!supabase || !user || purchasing) return;
@@ -283,20 +240,36 @@ export default function CpuPage() {
 
   const isSearching = searchLower.length > 0;
 
+  const unlockedCount = POOL_CONDITIONS.filter((c) => isPoolUnlocked(c.poolId, wins, purchasedPools, unlockedPools)).length;
+  const shownGroups = isSearching ? filteredCategories : POOL_CATEGORIES.filter((g) => g.label === group);
+  const sel = Math.max(0, CPU_TIERS.findIndex((t) => t.value === cpuDiff));
+  const tier = CPU_TIERS[sel];
+
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10">
-        <PageHeading title="vs CPU" subtitle="Pick a player pool and start bidding." />
+      <PageMain>
+        <PageHeader
+          title="vs CPU"
+          subtitle="Practice any time. Tougher CPUs pay more coins."
+          right={
+            <Link href="/play/friends?opponent=cpu" className="inline-flex items-center gap-2 text-sm text-neutral-300 hover:text-white">
+              <Icon name="star" className="text-amber-500" /> Standard draft · $25 · 5 slots · <span className="font-semibold text-amber-400">other modes</span>
+            </Link>
+          }
+        />
 
-        {/* CPU difficulty: a ladder of 7 tiers, filled up to the one picked */}
-        {(() => {
-          const sel = Math.max(0, CPU_TIERS.findIndex((t) => t.value === cpuDiff));
-          const tier = CPU_TIERS[sel];
-          return (
-            <div className="w-full max-w-md">
-              <p className="mb-2 text-center text-[11px] font-bold uppercase tracking-widest text-neutral-500">CPU difficulty</p>
-              <div className="grid grid-cols-7 items-end gap-1.5" role="radiogroup" aria-label="CPU difficulty">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+          <div className="flex min-w-0 flex-col gap-6 lg:flex-[2.2]">
+            <section aria-labelledby="cpu-h" className={`${card} flex flex-col gap-3.5 p-4 sm:p-5`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <SectionLabel id="cpu-h">CPU</SectionLabel>
+                <p className="text-sm text-neutral-300">
+                  <span className="font-bold" style={{ color: tier.color }}>{tier.full}</span> · {tier.desc} ·{" "}
+                  <span className="font-mono font-bold text-amber-400">{tier.mult} coins</span>
+                </p>
+              </div>
+              <div className="flex gap-1.5 sm:gap-2" role="radiogroup" aria-label="CPU difficulty">
                 {CPU_TIERS.map((t, i) => (
                   <button
                     key={t.value}
@@ -307,129 +280,108 @@ export default function CpuPage() {
                       setCpuDiff(t.value);
                       saveDifficulty(t.value);
                     }}
-                    className="group flex min-w-0 flex-col items-center gap-1.5"
+                    className={`flex min-h-[84px] min-w-0 flex-1 flex-col items-center justify-end gap-1.5 rounded-xl border px-1 py-2.5 transition ${
+                      i === sel ? "bg-[#1f1708]" : "border-neutral-800 bg-[#121212] hover:border-neutral-600"
+                    }`}
+                    style={i === sel ? { borderColor: t.color } : undefined}
                   >
-                    <span
-                      className={`w-full rounded-md transition-all ${
-                        i <= sel ? t.color : "bg-neutral-800 group-hover:bg-neutral-700"
-                      } ${i === sel ? "ring-2 ring-white/60 ring-offset-2 ring-offset-[#0a0a0a]" : i < sel ? "opacity-60" : ""}`}
-                      style={{ height: 10 + i * 5 }}
-                    />
-                    <span
-                      className={`whitespace-nowrap text-[9px] font-semibold sm:text-[11px] ${
-                        i === sel ? "text-white" : "text-neutral-500 group-hover:text-neutral-300"
-                      }`}
-                    >
-                      {t.label}
-                    </span>
+                    <span className="w-[70%] rounded-md" style={{ height: 10 + i * 6, background: t.color, opacity: i <= sel ? 1 : 0.3 }} />
+                    <span className={`truncate text-[10px] font-bold sm:text-xs ${i === sel ? "text-white" : "text-neutral-400"}`}>{t.label}</span>
                   </button>
                 ))}
               </div>
-              <p className="mt-3 text-center text-sm">
-                <span className="font-bold text-white">{tier.full}</span>
-                <span className="ml-1.5 font-semibold text-amber-400">{tier.mult} coins</span>
-              </p>
-              <p className="mt-0.5 text-center text-xs text-neutral-500">{tier.desc}</p>
-            </div>
-          );
-        })()}
+            </section>
 
-        {/* Quick picks — always visible */}
-        {!isSearching && (
-          <div className="grid w-full grid-cols-2 gap-2">
-            {/* Random Pool — full width */}
-            <button
-              onClick={() => {
-                const pool = pickRandomPool();
-                window.location.href = `/draft?category=${pool}${diffParam}`;
-              }}
-              className="group col-span-2 flex flex-col items-center rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-4 text-center transition hover:border-amber-500 hover:bg-amber-500/10"
-            >
-              <span className="text-lg font-bold text-amber-400 group-hover:text-amber-300"><Icon name="casino" /> Random Pool</span>
-              <span className="text-[11px] text-neutral-500">Random pool from your unlocked collection</span>
-            </button>
-
-            {/* Daily Draft */}
-            {daily && (
-              <Link
-                href={`/draft?daily=${daily.dateLabel}`}
-                className="group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
-              >
-                <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Daily</span>
-                <PoolLabel id={daily.theme.id} name={daily.theme.name} className="mt-0.5 text-sm font-bold text-white group-hover:text-amber-400" />
-              </Link>
+            {!isSearching && (
+              <section aria-labelledby="quick-h" className="flex flex-col gap-3">
+                <SectionLabel id="quick-h">Quick pick</SectionLabel>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <div className={`${playCard} flex min-h-[132px] flex-col justify-between gap-3.5 p-4`}>
+                    <span className="flex items-center gap-2.5 text-xl font-extrabold text-white">
+                      <Icon name="casino" className="text-amber-400" /> Random pool
+                    </span>
+                    <button
+                      onClick={() => {
+                        window.location.href = `/draft?category=${pickRandomPool()}${diffParam}`;
+                      }}
+                      className={btnPrimary}
+                    >
+                      <Icon name="play_arrow" /> Play
+                    </button>
+                  </div>
+                  {daily && (
+                    <Link href={`/draft?daily=${daily.dateLabel}`} className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-amber-500`}>
+                      <SectionLabel as="p">Today&rsquo;s daily</SectionLabel>
+                      <PoolLabel id={daily.theme.id} name={daily.theme.name} className="text-lg font-extrabold text-white" />
+                      <span className="text-[13px] text-neutral-400">Same pool for everyone today</span>
+                    </Link>
+                  )}
+                  {lastPlayed ? (
+                    <Link href={`/draft?category=${lastPlayed}${diffParam}`} className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-amber-500`}>
+                      <SectionLabel as="p">Last played</SectionLabel>
+                      <PoolLabel id={lastPlayed} name={poolDisplayInfo(lastPlayed).name} className="text-lg font-extrabold text-white" />
+                      <span className="text-[13px] text-neutral-400">Play it again</span>
+                    </Link>
+                  ) : (
+                    <PoolCard poolId="all-stars" wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} diffParam={diffParam} onPurchase={handlePurchase} />
+                  )}
+                </div>
+              </section>
             )}
 
-            {/* Last played pool */}
-            {lastPlayed ? (
-              <Link
-                href={`/draft?category=${lastPlayed}${diffParam}`}
-                className="group flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
-              >
-                <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent</span>
-                <PoolLabel id={lastPlayed} name={poolDisplayInfo(lastPlayed).name} className="mt-0.5 text-sm font-bold text-white group-hover:text-amber-400" />
-              </Link>
-            ) : !daily ? null : (
-              <PoolCard poolId="all-stars" wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} diffParam={diffParam} onPurchase={handlePurchase} />
-            )}
-          </div>
-        )}
-
-        {/* Browse all pools toggle */}
-        {!isSearching && (
-          <button
-            onClick={() => setShowAll(!showAll)}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3 text-sm font-semibold text-neutral-400 transition hover:border-neutral-700 hover:text-neutral-300"
-          >
-            {showAll ? "Hide pools" : "Browse all pools"}
-            <span className="text-xs"><Icon name={showAll ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
-          </button>
-        )}
-
-        {/* Full pool browser */}
-        {(showAll || isSearching) && (
-          <>
-            <div className="relative w-full">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500"
-              >
-                <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clipRule="evenodd" />
-              </svg>
-              <input
-                type="text"
-                placeholder="Search pools..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 py-2.5 pl-9 pr-3 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
-              />
-            </div>
-
-            {filteredCategories.map((cat) => (
-              <CollapsibleGroup
-                key={cat.label}
-                label={cat.label}
-                count={cat.pools.length}
-                forceOpen={isSearching}
-              >
-                <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
-                  {cat.pools.map((poolId) => (
-                    <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} diffParam={diffParam} onPurchase={handlePurchase} />
+            <section aria-labelledby="pools-h" className="flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <SectionLabel id="pools-h">
+                  All pools · {unlockedCount} of {POOL_CONDITIONS.length} unlocked
+                </SectionLabel>
+                <label className="flex min-h-11 flex-[0_1_300px] items-center gap-2 rounded-xl border border-neutral-800 bg-[#0d0d0d] px-3.5 text-neutral-400 focus-within:border-amber-500/60">
+                  <Icon name="search" />
+                  <span className="sr-only">Search pools</span>
+                  <input
+                    type="search"
+                    placeholder="Search pools"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="min-w-0 flex-1 bg-transparent text-[16px] text-white placeholder-neutral-500 outline-none"
+                  />
+                </label>
+              </div>
+              {!isSearching && (
+                <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Pool groups">
+                  {POOL_CATEGORIES.map((g) => (
+                    <button
+                      key={g.label}
+                      role="tab"
+                      aria-selected={g.label === group}
+                      onClick={() => pickGroup(g.label)}
+                      className={`min-h-10 shrink-0 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-semibold transition ${
+                        g.label === group ? "border-amber-500 bg-[#1f1708] text-amber-400" : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
+                      }`}
+                    >
+                      {g.label}
+                    </button>
                   ))}
                 </div>
-              </CollapsibleGroup>
-            ))}
+              )}
+              {shownGroups.map((cat) => (
+                <div key={cat.label} className="flex flex-col gap-2">
+                  {isSearching && <p className="text-xs font-semibold text-neutral-400">{cat.label}</p>}
+                  <div className="grid gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">
+                    {cat.pools.map((poolId) => (
+                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} diffParam={diffParam} onPurchase={handlePurchase} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+              {isSearching && filteredCategories.length === 0 && <p className="text-sm text-neutral-400">No pools match &ldquo;{search}&rdquo;</p>}
+            </section>
+          </div>
 
-            {isSearching && filteredCategories.length === 0 && (
-              <p className="text-sm text-neutral-500">No pools match &ldquo;{search}&rdquo;</p>
-            )}
-          </>
-        )}
-
-        <Leaderboard />
-      </main>
+          <aside className="min-w-0 lg:sticky lg:top-20 lg:flex-1">
+            <Leaderboard />
+          </aside>
+        </div>
+      </PageMain>
     </>
   );
 }
