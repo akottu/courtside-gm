@@ -1,5 +1,5 @@
 import PlayerSilhouette from "@/components/PlayerSilhouette";
-import TraitChip from "@/components/TraitChip";
+import TraitChip, { TraitNote } from "@/components/TraitChip";
 import { penaltyForSlot } from "@/lib/positionPenalty";
 import { getTier } from "@/lib/tiers";
 import { ROSTER_POSITIONS } from "@/lib/types";
@@ -155,9 +155,7 @@ export default function PlayerCard({
           <p className="text-xs leading-snug text-neutral-400">
             {player.positions.join("/")} &middot; {player.era}
           </p>
-          <div className="mt-0.5">
-            <TraitChip playerId={player.id} full />
-          </div>
+          <TraitNote playerId={player.id} className="mt-1.5" />
           {player.accolades.length > 0 && (
             <div className="mt-1 flex flex-wrap gap-1">
               {player.accolades.map((a) => (

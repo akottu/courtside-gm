@@ -21,8 +21,8 @@ export function useTrait(playerId: number) {
   return t && def ? { ...def, chance: t.chance } : null;
 }
 
-/** "🔥 Hot Hand 30%"; `full` adds what it does. */
-export default function TraitChip({ playerId, full = false }: { playerId: number; full?: boolean }) {
+/** "🔥 Hot Hand 30%", for tight spots (roster slots, list rows); hover for what it does. */
+export default function TraitChip({ playerId }: { playerId: number }) {
   const t = useTrait(playerId);
   if (!t) return null;
   const tone = t.kind === "buff" ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" : "border-red-500/40 bg-red-500/10 text-red-300";
@@ -33,8 +33,30 @@ export default function TraitChip({ playerId, full = false }: { playerId: number
     >
       <span>{t.emoji}</span>
       <span className="truncate">
-        {t.name} {t.chance}%{full ? ` · ${t.text}` : ""}
+        {t.name} {t.chance}%
       </span>
     </span>
+  );
+}
+
+/**
+ * The trait in full, for the player up for bid: name and odds on one line,
+ * what it does underneath. Wraps instead of cutting off.
+ */
+export function TraitNote({ playerId, className = "" }: { playerId: number; className?: string }) {
+  const t = useTrait(playerId);
+  if (!t) return null;
+  const buff = t.kind === "buff";
+  return (
+    <div
+      className={`rounded-md border-l-2 px-2 py-1 ${buff ? "border-emerald-400/70 bg-emerald-500/[0.07]" : "border-red-400/70 bg-red-500/[0.07]"} ${className}`}
+    >
+      <p className={`flex items-baseline gap-1.5 text-[12px] font-semibold leading-tight ${buff ? "text-emerald-300" : "text-red-300"}`}>
+        <span aria-hidden>{t.emoji}</span>
+        <span className="min-w-0">{t.name}</span>
+        <span className="ml-auto shrink-0 pl-1 text-[10px] font-medium text-neutral-500">{t.chance}% a game</span>
+      </p>
+      <p className="mt-0.5 text-[11px] leading-snug text-neutral-400">{t.text}</p>
+    </div>
   );
 }

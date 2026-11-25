@@ -36,32 +36,76 @@ interface SeriesResultProps {
 
 const lastName = (name: string) => name.split(" ").slice(1).join(" ") || name;
 
-/** X-Factor: the traits that fired in one game, yours then theirs. */
-function XFactorLine({ events, opponent }: { events: XEvent[]; opponent: string }) {
+/** Green when it helped you (your buffs, their nerfs); grey when it was cancelled. */
+const helpedUser = (e: XEvent) => (traitDef(e.trait)?.kind === "buff") === (e.side === "user");
+/** "-6" → "−6". */
+const effectText = (e: XEvent) => e.effect.replace(/(^|\s)-(?=\d)/g, "$1−");
+
+/** One side's traits that fired in a game. */
+function XFactorSide({ label, events }: { label: string; events: XEvent[] }) {
   return (
-    <div className="mt-1.5 flex flex-wrap gap-1">
-      {events.map((e, k) => {
-        const def = traitDef(e.trait);
-        // Green when it helped you: your buffs, their nerfs.
-        const good = (def?.kind === "buff") === (e.side === "user");
-        return (
-          <span
-            key={k}
-            title={def ? `${def.name}: ${def.text}` : undefined}
-            className={`rounded-full border px-1.5 py-px text-[10px] font-semibold ${
-              e.cancelled
-                ? "border-neutral-700 text-neutral-500 line-through"
-                : good
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                  : "border-red-500/30 bg-red-500/10 text-red-300"
-            }`}
-          >
-            {def?.emoji} {e.side === "cpu" ? `${opponent}: ` : ""}
-            {lastName(e.player)} {def?.name} {e.cancelled ? "" : `(${e.effect})`}
-          </span>
-        );
-      })}
+    // On phones the sides stack, so an empty one is left out.
+    <div className={`min-w-0 ${events.length === 0 ? "hidden sm:block" : ""}`}>
+      <p className="mb-1 truncate text-[10px] font-bold uppercase tracking-wider text-neutral-500">{label}</p>
+      {events.length === 0 ? (
+        <p className="text-[12px] text-neutral-600">Nothing fired</p>
+      ) : (
+        <div className="flex flex-col gap-0.5">
+          {events.map((e, k) => {
+            const def = traitDef(e.trait);
+            const good = helpedUser(e);
+            return (
+              <div
+                key={k}
+                title={def ? `${def.name}: ${def.text}${e.by ? ` (cancelled by ${e.by})` : ""}` : undefined}
+                className={`flex items-baseline gap-1.5 text-[12px] leading-snug ${e.cancelled ? "opacity-50" : ""}`}
+              >
+                <span className="shrink-0">{def?.emoji}</span>
+                <span className="min-w-0 truncate">
+                  <span className="font-semibold text-neutral-200">{lastName(e.player)}</span>{" "}
+                  <span className={`text-neutral-500 ${e.cancelled ? "line-through" : ""}`}>{def?.name}</span>
+                </span>
+                <span
+                  className={`ml-auto shrink-0 text-right font-semibold ${
+                    e.cancelled ? "text-neutral-500" : good ? "text-emerald-400" : "text-red-400"
+                  }`}
+                >
+                  {e.cancelled ? "cancelled" : effectText(e)}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
+  );
+}
+
+/** X-Factor: the traits that fired in one game, yours beside theirs. */
+function XFactorGame({ events, userLabel, oppLabel }: { events: XEvent[]; userLabel: string; oppLabel: string }) {
+  return (
+    <div className="mt-2.5 grid gap-x-6 gap-y-2 border-t border-white/5 pt-2.5 sm:grid-cols-2">
+      <XFactorSide label={userLabel} events={events.filter((e) => e.side === "user")} />
+      <XFactorSide label={oppLabel} events={events.filter((e) => e.side === "cpu")} />
+    </div>
+  );
+}
+
+/** One line over the games: how the traits broke across the series. */
+function XFactorSummary({ games }: { games: XEvent[][] }) {
+  const all = games.flat().filter((e) => !e.cancelled);
+  const good = all.filter(helpedUser).length;
+  const bad = all.length - good;
+  return (
+    <p className="mb-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12px] text-neutral-400">
+      <span className="font-semibold text-violet-300">✨ X-Factor this series</span>
+      <span>
+        <strong className="text-emerald-400">{good}</strong> helped you
+      </span>
+      <span>
+        <strong className="text-red-400">{bad}</strong> hurt you
+      </span>
+    </p>
   );
 }
 
@@ -73,6 +117,7 @@ export default function SeriesResult({ series, narrative, resultText, gameLabel,
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
+        {series.xfactor && series.xfactor.some((g) => g.length > 0) && <XFactorSummary games={series.xfactor} />}
         {series.games.map((g, i) => {
           const box = boxScores?.find((b) => b.game === g.game);
           const open = box !== undefined && openGame === g.game;
@@ -95,7 +140,6 @@ export default function SeriesResult({ series, narrative, resultText, gameLabel,
                   {g.userWin ? "✓" : "✗"}
                 </span>
               </div>
-              {series.xfactor?.[i] && series.xfactor[i].length > 0 && <XFactorLine events={series.xfactor[i]} opponent={oppLabel} />}
               {uTop && cTop && (
                 <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-neutral-500">
                   <span className="min-w-0 truncate">
@@ -106,6 +150,7 @@ export default function SeriesResult({ series, narrative, resultText, gameLabel,
                   <span className="shrink-0 font-semibold text-neutral-500">Box score {open ? "▴" : "▾"}</span>
                 </div>
               )}
+              {series.xfactor?.[i] && series.xfactor[i].length > 0 && <XFactorGame events={series.xfactor[i]} userLabel={userLabel} oppLabel={oppLabel} />}
             </>
           );
           return (

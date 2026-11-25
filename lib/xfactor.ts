@@ -48,7 +48,12 @@ export interface XEvent {
   effect: string;
   /** Cancelled by another trait (Coach on the Floor, Momentum Killer, Bad Vibes). */
   cancelled?: boolean;
+  /** Who cancelled it: "Brown's Momentum Killer". */
+  by?: string;
 }
+
+/** "Jaylen Brown" → "Brown". */
+const surname = (name: string) => name.split(" ").slice(1).join(" ") || name;
 
 export const TRAITS: TraitDef[] = [
   // Player buffs
@@ -65,15 +70,15 @@ export const TRAITS: TraitDef[] = [
   { id: "old-friends", name: "Old Friends", emoji: "🤝", kind: "buff", text: "Team +1.5 per teammate who shared a team with him" },
   { id: "era-brothers", name: "Era Brothers", emoji: "🕰️", kind: "buff", text: "Team +1 per teammate from his era" },
   { id: "alpha", name: "Alpha", emoji: "👑", kind: "buff", text: "Team +3 if he's your best player" },
-  { id: "coach-on-floor", name: "Coach on the Floor", emoji: "🧠", kind: "buff", text: "Cancels one nerf on your team" },
+  { id: "coach-on-floor", name: "Coach on the Floor", emoji: "🧠", kind: "buff", text: "Cancels one nerf on his team" },
   { id: "sixth-man", name: "Sixth Man", emoji: "🔄", kind: "buff", text: "Your lowest-rated player +10" },
   { id: "frugal", name: "Frugal", emoji: "💸", kind: "buff", text: "Team +1 for every eighth of your budget left" },
   // Buffs that hit the opponent
-  { id: "lockdown", name: "Lockdown", emoji: "🛡️", kind: "buff", text: "Their best player −8" },
-  { id: "trash-talker", name: "Trash Talker", emoji: "🗣️", kind: "buff", text: "Their lowest-rated player −10" },
-  { id: "rim-protector", name: "Rim Protector", emoji: "🚫", kind: "buff", text: "Their best big (C/PF) −6" },
-  { id: "momentum-killer", name: "Momentum Killer", emoji: "🧯", kind: "buff", text: "Cancels one of their buffs" },
-  { id: "hostile-crowd", name: "Hostile Crowd", emoji: "🏟️", kind: "buff", text: "Their team −1.5 in your home games" },
+  { id: "lockdown", name: "Lockdown", emoji: "🛡️", kind: "buff", text: "Opponent's best player −8" },
+  { id: "trash-talker", name: "Trash Talker", emoji: "🗣️", kind: "buff", text: "Opponent's lowest-rated player −10" },
+  { id: "rim-protector", name: "Rim Protector", emoji: "🚫", kind: "buff", text: "Opponent's best big (C/PF) −6" },
+  { id: "momentum-killer", name: "Momentum Killer", emoji: "🧯", kind: "buff", text: "Cancels one of the opponent's buffs" },
+  { id: "hostile-crowd", name: "Hostile Crowd", emoji: "🏟️", kind: "buff", text: "Opponent −1.5 in your home games" },
   // Player nerfs
   { id: "crashing-out", name: "Crashing Out", emoji: "💥", kind: "nerf", text: "−12 to his rating" },
   { id: "injury-prone", name: "Injury Prone", emoji: "🚑", kind: "nerf", text: "Sits out: a 60-rated sub plays" },
@@ -91,11 +96,11 @@ export const TRAITS: TraitDef[] = [
   { id: "too-many-cooks", name: "Too Many Cooks", emoji: "🍳", kind: "nerf", text: "Team −1.5 per other teammate rated 90+" },
   { id: "ball-hog", name: "Ball Hog", emoji: "🔒", kind: "nerf", text: "He's +5, every teammate −3" },
   { id: "no-spacing", name: "No Spacing", emoji: "🧱", kind: "nerf", text: "Team −2 if he's out of position" },
-  { id: "bad-vibes", name: "Bad Vibes", emoji: "🌧️", kind: "nerf", text: "Cancels one buff on your team" },
+  { id: "bad-vibes", name: "Bad Vibes", emoji: "🌧️", kind: "nerf", text: "Cancels one buff on his team" },
   { id: "wild-card", name: "Wild Card", emoji: "🎲", kind: "nerf", text: "Team +4 or −4, coin flip" },
   // Rivalry and conditional nerfs
-  { id: "old-rival", name: "Old Rival", emoji: "⚔️", kind: "nerf", text: "−8 if they have a player from one of his teams" },
-  { id: "star-struck", name: "Star-Struck", emoji: "👀", kind: "nerf", text: "−6 if their best player is rated higher" },
+  { id: "old-rival", name: "Old Rival", emoji: "⚔️", kind: "nerf", text: "−8 if the opponent has a player from one of his old teams" },
+  { id: "star-struck", name: "Star-Struck", emoji: "👀", kind: "nerf", text: "−6 if the opponent's best player is rated higher" },
   { id: "fast-break-liability", name: "Fast Break Liability", emoji: "🏃", kind: "nerf", text: "−8 against a team with more guards" },
 ];
 
@@ -194,16 +199,28 @@ export function xfactorGame(
   //    Killer (one of their buffs), Bad Vibes (one of your buffs). Each
   //    cancels the strongest-looking one it can.
   const cancelled = new Set<Fired>();
-  const cancelOne = (pred: (f: Fired) => boolean) => {
-    const target = fired.find((f) => !cancelled.has(f) && pred(f));
-    if (target) cancelled.add(target);
+  /** Canceller → what it cancelled, and the other way round. */
+  const target = new Map<Fired, Fired>();
+  const cancelledBy = new Map<Fired, Fired>();
+  const cancelOne = (by: Fired, pred: (f: Fired) => boolean) => {
+    const t = fired.find((f) => !cancelled.has(f) && pred(f));
+    if (!t) return;
+    cancelled.add(t);
+    target.set(by, t);
+    cancelledBy.set(t, by);
   };
   for (const f of fired) {
     if (cancelled.has(f)) continue;
-    if (f.def.id === "coach-on-floor") cancelOne((g) => g.side === f.side && g.def.kind === "nerf");
-    if (f.def.id === "momentum-killer") cancelOne((g) => g.side !== f.side && g.def.kind === "buff" && g.def.id !== "momentum-killer");
-    if (f.def.id === "bad-vibes") cancelOne((g) => g.side === f.side && g.def.kind === "buff" && g !== f);
+    if (f.def.id === "coach-on-floor") cancelOne(f, (g) => g.side === f.side && g.def.kind === "nerf");
+    if (f.def.id === "momentum-killer") cancelOne(f, (g) => g.side !== f.side && g.def.kind === "buff" && g.def.id !== "momentum-killer");
+    if (f.def.id === "bad-vibes") cancelOne(f, (g) => g.side === f.side && g.def.kind === "buff" && g !== f);
   }
+  const traitOf = (f: Fired) => `${surname(f.entry.player.name)}'s ${f.def.name}`;
+  /** A canceller's line: what it cancelled, or nothing to show if there was nothing to cancel. */
+  const cancels = (f: Fired) => {
+    const t = target.get(f);
+    return t ? `cancels ${traitOf(t)}` : null;
+  };
 
   // 3. Effects.
   const ironMen = (side: Side) =>
@@ -257,7 +274,7 @@ export function xfactorGame(
         break;
       }
       case "alpha": if (isBest) apply(() => (team(side, 3), "team +3")); break;
-      case "coach-on-floor": apply(() => "cancels a nerf"); break;
+      case "coach-on-floor": apply(() => cancels(f)); break;
       case "sixth-man": {
         const w = worst(mine);
         if (w) apply(() => (one(side, w.i, 10), `${w.e.player.name.split(" ").slice(-1)[0]} +10`));
@@ -283,7 +300,7 @@ export function xfactorGame(
         if (big) apply(() => (one(other(side), big.i, -6), `${big.e.player.name.split(" ").slice(-1)[0]} −6`));
         break;
       }
-      case "momentum-killer": apply(() => "cancels their buff"); break;
+      case "momentum-killer": apply(() => cancels(f)); break;
       case "hostile-crowd": if (home(side)) apply(() => (team(other(side), -1.5), "their team −1.5")); break;
       case "crashing-out": apply(() => (one(side, slot, -12), "−12")); break;
       case "injury-prone": apply(() => { if (ironMen(side).has(slot)) return null; sat[side].add(slot); return "sat out"; }); break;
@@ -309,7 +326,7 @@ export function xfactorGame(
       }
       case "ball-hog": apply(() => { one(side, slot, 5); team(side, -3, slot); return "+5, teammates −3"; }); break;
       case "no-spacing": if (ctx.outOfPosition(entry, slot)) apply(() => (team(side, -2), "team −2")); break;
-      case "bad-vibes": apply(() => "cancels your buff"); break;
+      case "bad-vibes": apply(() => cancels(f)); break;
       case "wild-card": apply(() => { const up = random(`${prefix}:xf-wild:${side}:${p.id}:g${ctx.game}`) < 0.5; team(side, up ? 4 : -4); return up ? "team +4" : "team −4"; }); break;
       case "old-rival": if (filled(theirs).some((x) => shareTeam(x.e.player, p))) apply(() => (one(side, slot, -8), "−8")); break;
       case "star-struck": { const b = best(theirs); if (b && b.e.player.rating > p.rating) apply(() => (one(side, slot, -6), "−6")); break; }
@@ -319,7 +336,8 @@ export function xfactorGame(
         break;
       }
     }
-    if (effect) events.push({ side, playerId: p.id, player: p.name, trait: def.id, effect, ...(effect === "cancelled" ? { cancelled: true } : {}) });
+    const by = cancelledBy.get(f);
+    if (effect) events.push({ side, playerId: p.id, player: p.name, trait: def.id, effect, ...(effect === "cancelled" ? { cancelled: true, ...(by ? { by: traitOf(by) } : {}) } : {}) });
   }
   return { delta, sat, events, cold };
 }
