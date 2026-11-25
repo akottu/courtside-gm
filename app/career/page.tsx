@@ -232,7 +232,7 @@ function CareerInner() {
       actions={
         seasonOver ? (
           <>
-            <ResultButton onClick={() => (window.location.href = `/career?t=${Date.now()}`)}>New season</ResultButton>
+            <ResultButton onClick={() => (window.location.href = `/career?t=${Date.now()}`)}>Run it back</ResultButton>
             <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
               Home
             </ResultButton>

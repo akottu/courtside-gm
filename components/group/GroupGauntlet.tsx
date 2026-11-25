@@ -138,6 +138,7 @@ export default function GroupGauntlet({
         onBid={(amount) => void move({ bid: amount })}
         onPass={() => void move({ pass: true })}
         onPlace={(slot) => void move({ slot })}
+        origin={backTargetOf(match)}
         top={
           <div className="flex flex-col gap-2">
             <RoundBanner round={playing.round} category={spec.category} />

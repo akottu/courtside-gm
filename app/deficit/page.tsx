@@ -4,7 +4,8 @@ import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
 import DraftBoard from "@/components/draft/DraftBoard";
-import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
+import { rerunUrl, useGameOrigin } from "@/lib/gameOrigin";
 import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import { chemistryBoost } from "@/lib/chemistry";
 import { createModeDraft, rulesOf } from "@/lib/draft";
@@ -31,6 +32,7 @@ function DeficitInner() {
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
   const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
+  const origin = useGameOrigin();
   const startingBudget = useRef(CPU_BUDGET);
   const initRef = useRef(false);
 
@@ -116,12 +118,11 @@ function DeficitInner() {
         />
       }
       actions={
-        <>
-          <ResultButton onClick={() => (window.location.href = `/deficit?t=${Date.now()}`)}>New deficit</ResultButton>
-          <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
-            Home
-          </ResultButton>
-        </>
+        <ResultActions
+          origin={origin}
+          onRunItBack={() => (window.location.href = rerunUrl(draft.category))}
+          onNewPool={() => (window.location.href = rerunUrl(null))}
+        />
       }
     />
   );

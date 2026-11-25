@@ -12,6 +12,7 @@ import { designateStars, gmImpact } from "@/lib/fullGm";
 import type { SeriesResult as SimSeries } from "@/lib/simulation";
 import type { RosterEntry, Side } from "@/lib/types";
 import { useSeriesRecap, type RecapSource } from "@/lib/useSeriesRecap";
+import { ORIGIN_LINKS, type GameOrigin } from "@/lib/gameOrigin";
 
 export type PlayerNote = { text: string; tone: "star" | "costar" | "plain" | "dim" };
 
@@ -193,7 +194,9 @@ export default function ModeResults({
       </div>
 
       <div>
-        <h2 className="mb-4 text-center text-2xl font-extrabold text-white">{seriesTitle}</h2>
+        <h2 className="mb-4 text-center text-2xl font-extrabold text-white">
+          {rules.id === "blacktop" && series.games.length === 1 ? "Game to 21" : seriesTitle}
+        </h2>
         <SeriesResult
           series={series}
           resultText={resultText}
@@ -221,7 +224,7 @@ export default function ModeResults({
         winnerName={opponent}
       />
 
-      <div className="mx-auto flex w-full max-w-sm flex-col gap-2">{actions}</div>
+      <div className="mx-auto flex w-full max-w-md flex-col gap-2">{actions}</div>
     </main>
   );
 }
@@ -248,5 +251,46 @@ export function ResultButton({
     <button onClick={onClick} disabled={disabled} className={`flex-1 rounded-xl transition active:scale-[0.98] disabled:opacity-50 ${cls}`}>
       {children}
     </button>
+  );
+}
+
+/**
+ * The buttons under every results screen, in one row: Run it back, the way
+ * back to where the game started (New Custom Game, Back to Online; New pool
+ * for games started from home), and Home.
+ */
+export function ResultActions({
+  onRunItBack,
+  onNewPool,
+  origin,
+  disabled = false,
+}: {
+  onRunItBack: () => void;
+  onNewPool?: () => void;
+  origin: GameOrigin;
+  disabled?: boolean;
+}) {
+  const go = (href: string) => () => (window.location.href = href);
+  const middle =
+    origin !== "home"
+      ? { label: ORIGIN_LINKS[origin].label, onClick: go(ORIGIN_LINKS[origin].href) }
+      : onNewPool
+        ? { label: "New pool", onClick: onNewPool }
+        : null;
+  const base = "rounded-xl px-2 py-3 text-sm font-bold leading-tight transition active:scale-[0.98] disabled:opacity-50";
+  return (
+    <div className={`grid gap-2 ${middle ? "grid-cols-3" : "grid-cols-2"}`}>
+      <button onClick={onRunItBack} disabled={disabled} className={`${base} bg-amber-500 text-black hover:bg-amber-400`}>
+        Run it back
+      </button>
+      {middle && (
+        <button onClick={middle.onClick} className={`${base} border border-amber-500/50 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20`}>
+          {middle.label}
+        </button>
+      )}
+      <button onClick={go("/")} className={`${base} border border-neutral-700 bg-neutral-800 text-neutral-300 hover:bg-neutral-700`}>
+        Home
+      </button>
+    </div>
   );
 }

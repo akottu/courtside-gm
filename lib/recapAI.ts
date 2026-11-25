@@ -1,6 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { effectiveRating } from "./positionPenalty";
-import { ROSTER_POSITIONS, type Roster } from "./types";
+import { RECAP_FORMATS, recapFormatOf, type RecapBoxLine, type RecapPlayer } from "./recapShared";
 
 // Server-only: the API key never reaches the browser. Shared by the CPU-game
 // recap route and head-to-head matches.
@@ -13,31 +12,7 @@ const MODEL = "claude-sonnet-5-5";
 const MAX_TOKENS = 1500;
 const REQUEST_TIMEOUT_MS = 15_000;
 
-export interface RecapPlayer {
-  name: string;
-  positionAssigned: string;
-  positions: string;
-  rating: number;
-  effectiveRating: number;
-  paid: number;
-}
-
-export function recapPlayers(roster: Roster): RecapPlayer[] {
-  return roster.flatMap((entry, slotIndex) =>
-    entry
-      ? [
-          {
-            name: entry.player.name,
-            positionAssigned: ROSTER_POSITIONS[slotIndex],
-            positions: entry.player.positions.join("/"),
-            rating: entry.player.rating,
-            effectiveRating: effectiveRating(entry.player.rating, entry.player.positions, slotIndex),
-            paid: entry.paid,
-          },
-        ]
-      : []
-  );
-}
+export { recapPlayers, type RecapPlayer } from "./recapShared";
 
 export function rosterLines(roster: RecapPlayer[]): string {
   return roster
@@ -52,7 +27,7 @@ export function rosterLines(roster: RecapPlayer[]): string {
 
 const RULES = [
   "- 4 to 6 sentences, one paragraph, no headings, no bullet points, no preamble.",
-  "- Explain WHY the series went the way it did: name the players who decided it, and call out any",
+  "- Explain WHY it went the way it did: name the players who decided it, and call out any",
   "  player who was played out of position and what it cost.",
   "- Use the real scorelines and game numbers given. Never invent a statistic, award, or event that",
   "  isn't in the data — no made-up point totals, rebounds, or injuries.",
@@ -61,7 +36,7 @@ const RULES = [
 
 /** The CPU game: written to the player as "you", against "the CPU". */
 export const SYSTEM_VS_CPU = [
-  "You write short recaps of simulated basketball series for a drafting game.",
+  "You write short recaps of simulated basketball series and games for a drafting game.",
   "",
   "Rules:",
   RULES[0],
@@ -71,7 +46,7 @@ export const SYSTEM_VS_CPU = [
 
 /** Head-to-head: one recap both GMs read, so it names both and takes no side. */
 export const SYSTEM_HEAD_TO_HEAD = [
-  "You write short recaps of simulated basketball series for a drafting game.",
+  "You write short recaps of simulated basketball series and games for a drafting game.",
   "Two people drafted against each other; both will read this same recap.",
   "",
   "Rules:",
@@ -89,19 +64,41 @@ export interface SeriesForPrompt {
   games: { game: number; a: number; b: number }[];
   aWins: number;
   bWins: number;
+  /** Single games (Blacktop): each side's box score, so the recap can name who scored. */
+  box?: { a: RecapBoxLine[]; b: RecapBoxLine[] };
 }
 
+const boxLines = (lines: RecapBoxLine[]) => lines.map((l) => `- ${l.name}: ${l.pts} pts, ${l.reb} reb, ${l.ast} ast`).join("\n");
+
 export function buildPrompt(s: SeriesForPrompt): string {
+  const f = RECAP_FORMATS[recapFormatOf(s.a.roster)];
   const winner = s.aWins > s.bWins ? s.a.label : s.b.label;
-  return [
-    `Category: ${s.category}. Each side drafted five players with a $25 budget in a blind-bid auction, then played a best-of-seven series.`,
-    "",
+  const rosters = [
     `${s.a.label.toUpperCase()} ROSTER (average effective rating ${s.a.avg.toFixed(1)}):`,
     rosterLines(s.a.roster),
     "",
     `${s.b.label.toUpperCase()} ROSTER (average effective rating ${s.b.avg.toFixed(1)}):`,
     rosterLines(s.b.roster),
     "",
+  ];
+  if (f.single) {
+    const g = s.games[0];
+    return [
+      `Category: ${s.category}. Each side drafted ${f.words} players with a $${f.budget} budget in a blind-bid auction, then played ONE half-court game, first to 21 (slots: G guard, W wing, B big). It is a single game, not a series: never mention a series, other games, or games won.`,
+      "",
+      ...rosters,
+      `FINAL: ${s.a.label} ${g.a}, ${s.b.label} ${g.b}. ${winner} won.`,
+      ...(s.box
+        ? ["", `${s.a.label.toUpperCase()} BOX SCORE:`, boxLines(s.box.a), "", `${s.b.label.toUpperCase()} BOX SCORE:`, boxLines(s.box.b), "", "You may use these box-score numbers; invent no others."]
+        : []),
+      "",
+      "Write the recap of the game in 3 to 5 sentences.",
+    ].join("\n");
+  }
+  return [
+    `Category: ${s.category}. Each side drafted ${f.words} players with a $${f.budget} budget in a blind-bid auction, then played a best-of-seven series.`,
+    "",
+    ...rosters,
     "SERIES:",
     ...s.games.map((g) => `- Game ${g.game}: ${s.a.label} ${g.a}, ${s.b.label} ${g.b}`),
     "",

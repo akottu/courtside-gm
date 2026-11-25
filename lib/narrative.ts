@@ -1,8 +1,9 @@
-import { positionDistance, positionPenalty } from "./positionPenalty";
+import { topScorer } from "./boxScore";
+import { getDraftRules, type DraftRules } from "./draftRules";
+import { draftBoxScores } from "./draftBoxScores";
 import { teamStrength } from "./simulation";
 import type { GameResult, SeriesResult } from "./simulation";
 import * as T from "./recapTemplates";
-import { ROSTER_POSITIONS } from "./types";
 import type { Player, Roster, Side } from "./types";
 
 const CLOSE_GAME_MARGIN = 5;
@@ -67,15 +68,19 @@ interface Mismatch {
 
 // Flags roster slots where the player is playing significantly out of
 // position (e.g. a center at point guard), worst mismatch first.
-function findMismatches(roster: Roster): Mismatch[] {
+function findMismatches(roster: Roster, rules: DraftRules): Mismatch[] {
   const out: Mismatch[] = [];
   roster.forEach((entry, idx) => {
     if (!entry) return;
-    const distance = positionDistance(entry.player.positions, ROSTER_POSITIONS[idx]);
-    const penalty = positionPenalty(distance);
+    const penalty = rules.penalty(entry.player.positions, idx);
     if (penalty >= SIGNIFICANT_PENALTY_THRESHOLD) out.push({ idx, player: entry.player, penalty });
   });
   return out.sort((a, b) => b.penalty - a.penalty);
+}
+
+/** The mode's roster rules, from the roster's size (5 standard, 3 Blacktop, 13 Full GM). */
+function rulesFor(roster: Roster): DraftRules {
+  return getDraftRules(roster.length === 3 ? "blacktop" : roster.length === 13 ? "full-gm" : "standard");
 }
 
 const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven"];
@@ -113,6 +118,8 @@ const BARGAIN_MIN_RATING = 85;
 const BARGAIN_MAX_PAID = 3;
 
 export function generateSeriesNarrative(series: SeriesResult, userRoster: Roster, cpuRoster: Roster): string {
+  const rules = rulesFor(userRoster);
+  if (rules.id === "blacktop" && series.games.length === 1) return generateGameNarrative(series, userRoster, cpuRoster);
   const rand = recapRandom(series, userRoster, cpuRoster);
   const pick = (bank: string[]) => bank[Math.floor(rand() * bank.length)];
 
@@ -159,8 +166,8 @@ export function generateSeriesNarrative(series: SeriesResult, userRoster: Roster
   else sentences.push(say(T.FLOW_TRADED));
 
   // 3. Positional mismatch callout: a concrete cause worth naming on its own.
-  const m = findMismatches(loserRoster)[0];
-  if (m) sentences.push(say(T.MISMATCH, { mp: m.player.name, mpos: m.player.positions.join("/"), slot: ROSTER_POSITIONS[m.idx] }));
+  const m = findMismatches(loserRoster, rules)[0];
+  if (m) sentences.push(say(T.MISMATCH, { mp: m.player.name, mpos: m.player.positions.join("/"), slot: rules.slotLabels[m.idx] }));
 
   // 4. A notable blowout earlier in the series, if there was one.
   const earlierBlowout = series.games
@@ -192,9 +199,111 @@ export function generateSeriesNarrative(series: SeriesResult, userRoster: Roster
   // 7. Closing: the losing side's best player, and the final tally.
   if (loserStar) sentences.push(say(isSweep && rand() < 0.5 ? T.CLOSING_SWEEP : T.CLOSING));
 
-  // Capitalize sentence starts, including ones inside a line ("... {W} wins").
+  return finish(sentences);
+}
+
+/** Capitalize sentence starts, including ones inside a line ("... {W} wins"). */
+function finish(sentences: string[]): string {
   return sentences
     .map(capitalize)
     .join(" ")
     .replace(/([.!?]\s+)([a-z])/g, (_, gap: string, c: string) => gap + c.toUpperCase());
+}
+
+// ── One game to 21 (Blacktop) ───────────────────────────────────────
+
+const BLACKTOP_SLOT_NAMES: Record<string, string> = { G: "guard", W: "wing", B: "big" };
+
+const GAME_LEAD = [
+  "{top} ({tpos}) carried {W} with {pts} points.",
+  "{top} ({tpos}) was the difference, scoring {pts} for {W}.",
+  "{W} leaned on {top} ({tpos}), and he answered with {pts} points.",
+  "{top} ({tpos}) put up {pts} to lead {W}.",
+  "{pts} points from {top} ({tpos}) set the pace for {W}.",
+];
+const GAME_CLOSE = [
+  "It came down to the last bucket, {W} winning {score}.",
+  "{W} survived a one-possession finish, {score}.",
+  "Neither side could pull away until {W} closed it out, {score}.",
+  "{L} was a bucket away, but {W} got to 21 first, {score}.",
+];
+const GAME_BLOWOUT = [
+  "It was over early: {W} cruised, {score}.",
+  "{W} was never in danger, winning {score}.",
+  "{L} never got going and fell {score}.",
+  "{W} ran {L} off the court, {score}.",
+];
+const GAME_NORMAL = [
+  "{W} built a cushion and held it, winning {score}.",
+  "{W} pulled away late to take it {score}.",
+  "{W} took control midway through and won {score}.",
+  "{W} kept {L} at arm's length, {score}.",
+];
+const GAME_UPSET = [
+  "{W} did it with the lesser roster on paper.",
+  "On paper {L} had the better three; on the court it didn't matter.",
+];
+const GAME_TALENT = [
+  "{Wp} three was simply better, man for man.",
+  "{W} won the draft, then won the game.",
+];
+const GAME_MISMATCH = [
+  "{mp} ({mpos}) was out of place at {slot}, and {Lp} lineup paid for it.",
+  "Playing {mp} ({mpos}) at {slot} cost {L} more than it could afford.",
+];
+const GAME_LOSER = [
+  "{lp} ({lpos}) scored {lpts} for {L}, but it wasn't enough.",
+  "{lp} ({lpos}) kept {L} in it with {lpts}.",
+  "{lp} ({lpos}) had {lpts} for {L} in a losing effort.",
+];
+
+/** A recap of a single Blacktop game to 21, from its box score. */
+export function generateGameNarrative(series: SeriesResult, userRoster: Roster, cpuRoster: Roster): string {
+  const rules = getDraftRules("blacktop");
+  const rand = recapRandom(series, userRoster, cpuRoster);
+  const pick = (bank: string[]) => bank[Math.floor(rand() * bank.length)];
+  const game = series.games[0];
+  const winner: Side = game.userWin ? "user" : "cpu";
+  const loser: Side = winner === "user" ? "cpu" : "user";
+  const winnerRoster = winner === "user" ? userRoster : cpuRoster;
+  const loserRoster = winner === "user" ? cpuRoster : userRoster;
+  const box = draftBoxScores({ userRoster, cpuRoster, rules: "blacktop" }, [game])[0];
+  const winBox = winner === "user" ? box.user : box.cpu;
+  const loseBox = winner === "user" ? box.cpu : box.user;
+
+  const vars: Record<string, string> = {
+    W: squadLabel(winner),
+    L: squadLabel(loser),
+    Wp: squadLabel(winner, true),
+    Lp: squadLabel(loser, true),
+    score: scoreline(game),
+  };
+  const say = (bank: string[], extra: Record<string, string> = {}) => fill(pick(bank), { ...vars, ...extra });
+  const positionsOf = (roster: Roster, name: string) => roster.find((e) => e?.player.name === name)?.player.positions.join("/") ?? "";
+  const sentences: string[] = [];
+
+  const top = topScorer(winBox);
+  if (top) sentences.push(say(GAME_LEAD, { top: top.name, tpos: positionsOf(winnerRoster, top.name), pts: String(top.pts) }));
+
+  const margin = Math.abs(game.userScore - game.cpuScore);
+  sentences.push(say(margin <= 2 ? GAME_CLOSE : margin >= 8 ? GAME_BLOWOUT : GAME_NORMAL));
+
+  const avg = (r: Roster) => {
+    const ps = r.filter(Boolean).map((e) => e!.player.rating);
+    return ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : 0;
+  };
+  const gap = avg(winnerRoster) - avg(loserRoster);
+  if (gap <= -3) sentences.push(say(GAME_UPSET));
+  else if (gap >= 6) sentences.push(say(GAME_TALENT));
+
+  const m = findMismatches(loserRoster, rules)[0];
+  if (m) {
+    const label = rules.slotLabels[m.idx];
+    sentences.push(say(GAME_MISMATCH, { mp: m.player.name, mpos: m.player.positions.join("/"), slot: BLACKTOP_SLOT_NAMES[label] ?? label }));
+  }
+
+  const theirs = topScorer(loseBox);
+  if (theirs && theirs.pts > 0) sentences.push(say(GAME_LOSER, { lp: theirs.name, lpos: positionsOf(loserRoster, theirs.name), lpts: String(theirs.pts) }));
+
+  return finish(sentences);
 }

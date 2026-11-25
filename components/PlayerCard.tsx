@@ -136,11 +136,12 @@ export default function PlayerCard({
 
     return (
       <div
-        className={`flex w-full max-w-md items-center gap-3 rounded-2xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 p-3 ${
+        className={`w-full max-w-md rounded-2xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 p-3 ${
           showRating ? "" : "border-neutral-800"
         } ${className}`}
         style={borderStyle}
       >
+      <div className="flex items-center gap-3">
         {/* Jersey — full height left column */}
         <PlayerSilhouette
           teams={player.teams}
@@ -155,7 +156,6 @@ export default function PlayerCard({
           <p className="text-xs leading-snug text-neutral-400">
             {player.positions.join("/")} &middot; {player.era}
           </p>
-          <TraitNote playerId={player.id} className="mt-1.5" />
           {player.accolades.length > 0 && (
             <div className="mt-1 flex flex-wrap gap-1">
               {player.accolades.map((a) => (
@@ -181,6 +181,9 @@ export default function PlayerCard({
             </span>
           </div>
         )}
+      </div>
+        {/* X-Factor: across the bottom of the card, so it never squeezes the name or rating. */}
+        <TraitNote playerId={player.id} className="mt-2.5" />
       </div>
     );
   }

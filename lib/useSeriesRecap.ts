@@ -3,10 +3,10 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { CATEGORIES } from "./categories";
 import { generateSeriesNarrative } from "./narrative";
-import { effectiveRating } from "./positionPenalty";
+import { draftBoxScores } from "./draftBoxScores";
+import { RECAP_FORMATS, recapFormatOf, recapPlayers } from "./recapShared";
 import { teamStrength } from "./simulation";
 import type { SeriesResult } from "./simulation";
-import { ROSTER_POSITIONS } from "./types";
 import type { CategoryId, Roster } from "./types";
 
 export type RecapSource = "ai" | "template";
@@ -32,23 +32,6 @@ interface RecapInputs {
   userRoster: Roster | null;
   cpuRoster: Roster | null;
   series: SeriesResult | null;
-}
-
-function serializeForPrompt(roster: Roster) {
-  return roster.flatMap((entry, slotIndex) =>
-    entry
-      ? [
-          {
-            name: entry.player.name,
-            positionAssigned: ROSTER_POSITIONS[slotIndex],
-            positions: entry.player.positions.join("/"),
-            rating: entry.player.rating,
-            effectiveRating: effectiveRating(entry.player.rating, entry.player.positions, slotIndex),
-            paid: entry.paid,
-          },
-        ]
-      : []
-  );
 }
 
 /**
@@ -77,10 +60,18 @@ export function useSeriesRecap({ category, userRoster, cpuRoster, series }: Reca
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), CLIENT_TIMEOUT_MS);
 
+    const format = recapFormatOf(userRoster);
+    // A single game (Blacktop) sends its box score, so the recap can say who scored.
+    const box = RECAP_FORMATS[format].single
+      ? draftBoxScores({ userRoster, cpuRoster, rules: format }, series.games.slice(0, 1))[0]
+      : null;
+    const lines = (t: { lines: { name: string; pts: number; reb: number; ast: number }[] }) =>
+      t.lines.map(({ name, pts, reb, ast }) => ({ name, pts, reb, ast }));
     const payload = {
       category: CATEGORIES.find((c) => c.id === category)?.name ?? category,
-      userRoster: serializeForPrompt(userRoster),
-      cpuRoster: serializeForPrompt(cpuRoster),
+      userRoster: recapPlayers(userRoster),
+      cpuRoster: recapPlayers(cpuRoster),
+      ...(box ? { box: { user: lines(box.user), cpu: lines(box.cpu) } } : {}),
       games: series.games.map((g) => ({ game: g.game, userScore: g.userScore, cpuScore: g.cpuScore })),
       userWins: series.userWins,
       cpuWins: series.cpuWins,

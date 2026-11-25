@@ -14,6 +14,8 @@ import { chemistryBonuses, teammatePairs } from "@/lib/chemistry";
 import { canUserBid, openSlots, rulesOf, type DraftState } from "@/lib/draft";
 import type { Player, Roster } from "@/lib/types";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
+import GameNav from "@/components/play/GameNav";
+import type { GameOrigin } from "@/lib/gameOrigin";
 
 interface DraftBoardProps {
   draft: DraftState;
@@ -32,6 +34,8 @@ interface DraftBoardProps {
   opponent?: string;
   /** Nomination mode: you put a player up for bid. */
   onNominate?: (playerId: number) => void;
+  /** Where the game came from, for the buttons under the bid pad; solo games read it from the URL. */
+  origin?: GameOrigin;
 }
 
 function chemistryFor(roster: Roster, category: string) {
@@ -61,6 +65,7 @@ export default function DraftBoard({
   belowCard,
   opponent = "CPU",
   onNominate,
+  origin,
 }: DraftBoardProps) {
   const rules = rulesOf(draft);
   // After a bid resolves, keep the result (and the slot prompt) on screen.
@@ -182,6 +187,8 @@ export default function DraftBoard({
                 </p>
               </div>
             )}
+
+            <GameNav origin={origin} />
           </div>
 
           <div className={`order-4 min-w-0 md:order-3 ${rosterTab !== "opp" ? "hidden md:block" : ""}`}>

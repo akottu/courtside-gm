@@ -5,6 +5,7 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import Link from "next/link";
 import BidInput from "@/components/BidInput";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import GameNav from "@/components/play/GameNav";
 import VisualBracket from "@/components/group/VisualBracket";
 import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import PlayerCard from "@/components/PlayerCard";
@@ -512,6 +513,7 @@ function PlayoffRunInner() {
                     onPass={() => act({ passed: true, amount: 0 })}
                     timed={false}
                   />
+                  <GameNav />
                 </>
               ) : (
                 <p className="py-10 text-sm text-neutral-500">The CPU GMs are finishing the draft…</p>
@@ -619,7 +621,7 @@ function PlayoffRunInner() {
       }
       actions={
         <>
-          <ResultButton onClick={start}>New run</ResultButton>
+          <ResultButton onClick={start}>Run it back</ResultButton>
           <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
             Home
           </ResultButton>

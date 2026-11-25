@@ -4,7 +4,8 @@ import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
 import DraftBoard from "@/components/draft/DraftBoard";
-import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
+import { rerunUrl, useGameOrigin } from "@/lib/gameOrigin";
 import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import { chemistryBoost } from "@/lib/chemistry";
 import { createModeDraft, rulesOf, startNomination } from "@/lib/draft";
@@ -35,6 +36,7 @@ function NominationInner() {
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
   const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place, nominate } = useModeDraft(null);
+  const origin = useGameOrigin();
   const initRef = useRef(false);
 
   // Set up after mount so the server render and the first client render agree.
@@ -110,12 +112,11 @@ function NominationInner() {
         />
       }
       actions={
-        <>
-          <ResultButton onClick={() => (window.location.href = `/nomination?t=${Date.now()}`)}>New nomination draft</ResultButton>
-          <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
-            Home
-          </ResultButton>
-        </>
+        <ResultActions
+          origin={origin}
+          onRunItBack={() => (window.location.href = rerunUrl(draft.category))}
+          onNewPool={() => (window.location.href = rerunUrl(null))}
+        />
       }
     />
   );

@@ -65,11 +65,7 @@ function XFactorSide({ label, events }: { label: string; events: XEvent[] }) {
                   <span className="font-semibold text-neutral-200">{lastName(e.player)}</span>{" "}
                   <span className={`text-neutral-500 ${e.cancelled ? "line-through" : ""}`}>{def?.name}</span>
                 </span>
-                <span
-                  className={`ml-auto shrink-0 text-right font-semibold ${
-                    e.cancelled ? "text-neutral-500" : good ? "text-emerald-400" : "text-red-400"
-                  }`}
-                >
+                <span className={`ml-auto shrink-0 text-right font-semibold ${e.cancelled ? "text-neutral-500" : good ? "text-emerald-400" : "text-red-400"}`}>
                   {e.cancelled ? "cancelled" : effectText(e)}
                 </span>
               </div>
@@ -82,9 +78,9 @@ function XFactorSide({ label, events }: { label: string; events: XEvent[] }) {
 }
 
 /** X-Factor: the traits that fired in one game, yours beside theirs. */
-function XFactorGame({ events, userLabel, oppLabel }: { events: XEvent[]; userLabel: string; oppLabel: string }) {
+function XFactorGame({ events, userLabel, oppLabel, flush = false }: { events: XEvent[]; userLabel: string; oppLabel: string; flush?: boolean }) {
   return (
-    <div className="mt-2.5 grid gap-x-6 gap-y-2 border-t border-white/5 pt-2.5 sm:grid-cols-2">
+    <div className={`grid gap-x-6 gap-y-2 sm:grid-cols-2 ${flush ? "" : "mt-2.5 border-t border-white/5 pt-2.5"}`}>
       <XFactorSide label={userLabel} events={events.filter((e) => e.side === "user")} />
       <XFactorSide label={oppLabel} events={events.filter((e) => e.side === "cpu")} />
     </div>
@@ -109,109 +105,170 @@ function XFactorSummary({ games }: { games: XEvent[][] }) {
   );
 }
 
-export default function SeriesResult({ series, narrative, resultText, gameLabel, recapSource, opponent = "CPU", userLabel = "Your Squad", recapLoading, onRequestAIRecap, boxScores }: SeriesResultProps) {
-  const userWonSeries = series.winner === "user";
-  const oppLabel = opponent === "CPU" ? "CPU Squad" : opponent;
-  const [openGame, setOpenGame] = useState<number | null>(null);
+/**
+ * Splits a recap into its first sentence (the lede) and the rest. Won't split
+ * inside initials ("P.J. Tucker") or after Jr./Sr.
+ */
+function splitLede(text: string): [string, string] {
+  const t = text.trim();
+  const m = /^(.+?(?<![A-Z]|\bJr|\bSr|\bSt)[.!?])\s+(?=["A-Z0-9])/.exec(t);
+  return m ? [m[1], t.slice(m[0].length)] : [t, ""];
+}
 
+/** The written recap: the first sentence as a headline-sized lede, the rest as the story. */
+function Recap({ text, source, loading, onRequestAI }: { text: string; source?: RecapSource; loading?: boolean; onRequestAI?: () => void }) {
+  const [lede, rest] = splitLede(text);
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        {series.xfactor && series.xfactor.some((g) => g.length > 0) && <XFactorSummary games={series.xfactor} />}
-        {series.games.map((g, i) => {
-          const box = boxScores?.find((b) => b.game === g.game);
-          const open = box !== undefined && openGame === g.game;
-          const uTop = box ? topScorer(box.user) : null;
-          const cTop = box ? topScorer(box.cpu) : null;
-          const row = (
-            <>
-              <div className="flex items-center justify-between gap-2">
-                <span className="shrink-0 text-sm font-medium text-neutral-400">{gameLabel ? gameLabel(g.game) : `Game ${g.game}`}</span>
-                <span className="min-w-0 flex-1 text-center font-mono text-[13px] text-white sm:text-sm">
-                  <span className="whitespace-nowrap">
-                    {userLabel} <strong className="text-base">{g.userScore}</strong>
-                  </span>{" "}
-                  —{" "}
-                  <span className="whitespace-nowrap">
-                    {oppLabel} <strong className="text-base">{g.cpuScore}</strong>
-                  </span>
-                </span>
-                <span className={`shrink-0 text-lg font-bold ${g.userWin ? "text-emerald-400" : "text-red-500"}`}>
-                  {g.userWin ? "✓" : "✗"}
-                </span>
-              </div>
-              {uTop && cTop && (
-                <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-neutral-500">
-                  <span className="min-w-0 truncate">
-                    Top scorers: <span className="text-amber-300/90">{lastName(uTop.name)} {uTop.pts}</span>
-                    {" · "}
-                    <span className="text-neutral-300">{lastName(cTop.name)} {cTop.pts}</span>
-                  </span>
-                  <span className="shrink-0 font-semibold text-neutral-500">Box score {open ? "▴" : "▾"}</span>
-                </div>
-              )}
-              {series.xfactor?.[i] && series.xfactor[i].length > 0 && <XFactorGame events={series.xfactor[i]} userLabel={userLabel} oppLabel={oppLabel} />}
-            </>
-          );
-          return (
-            <div
-              key={g.game}
-              style={{ animationDelay: `${i * 90}ms` }}
-              className={`animate-slide-in overflow-hidden rounded-xl border ${
-                g.userWin ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
-              }`}
-            >
-              {box ? (
-                <button
-                  onClick={() => setOpenGame(open ? null : g.game)}
-                  aria-expanded={open}
-                  className="w-full px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/50"
-                >
-                  {row}
-                </button>
-              ) : (
-                <div className="px-4 py-3">{row}</div>
-              )}
-              {open && box && <BoxScore box={box} userLabel={userLabel} oppLabel={oppLabel} />}
-            </div>
-          );
-        })}
-      </div>
-
-      <div
-        className={`animate-pop rounded-2xl border-2 p-6 text-center ${
-          userWonSeries ? "border-amber-400 bg-amber-500/10" : "border-neutral-700 bg-neutral-900"
-        }`}
-      >
-        <p className="text-sm uppercase tracking-widest text-neutral-400">Final Result</p>
-        <p className={`mt-1 text-3xl font-extrabold ${userWonSeries ? "text-amber-400" : "text-neutral-300"}`}>
-          {resultText ??
-            (userWonSeries
-              ? `YOU WIN THE SERIES ${series.userWins}-${series.cpuWins}!`
-              : `YOU LOSE THE SERIES ${series.userWins}-${series.cpuWins}`)}
-        </p>
-      </div>
-
-      {narrative !== undefined && (
-      <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5">
-        <div className="mb-2 flex items-center justify-between">
+    <section className="relative overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/60">
+      <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-amber-400 to-amber-600/30" />
+      <div className="px-5 py-5 sm:px-7 sm:py-6">
+        <div className="mb-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">The Recap</p>
-            {recapSource === "ai" && <RecapBadge source={recapSource} />}
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400">The Recap</p>
+            {source === "ai" && <RecapBadge source={source} />}
           </div>
-          {onRequestAIRecap && recapSource !== "ai" && (
+          {onRequestAI && source !== "ai" && (
             <button
-              onClick={onRequestAIRecap}
-              disabled={recapLoading}
-              className="rounded-lg border border-neutral-700 bg-neutral-800 px-3 py-1 text-[11px] font-semibold text-neutral-400 transition hover:border-amber-500/50 hover:text-amber-300 disabled:opacity-50"
+              onClick={onRequestAI}
+              disabled={loading}
+              className="shrink-0 rounded-full border border-neutral-700 px-3 py-1 text-[11px] font-semibold text-neutral-400 transition hover:border-amber-500/50 hover:text-amber-300 disabled:opacity-60"
             >
-              {recapLoading ? "Analyzing…" : "✨ AI Analysis"}
+              {loading ? "Writing…" : "✨ Rewrite with AI"}
             </button>
           )}
         </div>
-        <p className="text-sm leading-relaxed text-neutral-300">{narrative}</p>
+        <div className={loading ? "animate-pulse opacity-60" : ""}>
+          <p className="max-w-[60ch] font-serif text-lg font-semibold leading-snug text-white sm:text-xl">{lede}</p>
+          {rest && <p className="mt-2.5 max-w-[68ch] text-[15px] leading-relaxed text-neutral-400">{rest}</p>}
+        </div>
       </div>
+    </section>
+  );
+}
+
+export default function SeriesResult({
+  series,
+  narrative,
+  resultText,
+  gameLabel,
+  recapSource,
+  opponent = "CPU",
+  userLabel = "Your Squad",
+  recapLoading,
+  onRequestAIRecap,
+  boxScores,
+}: SeriesResultProps) {
+  const userWonSeries = series.winner === "user";
+  const oppLabel = opponent === "CPU" ? "CPU Squad" : opponent;
+  const [openGame, setOpenGame] = useState<number | null>(null);
+  // One game (Blacktop): the result is the headline and the box score sits open under it.
+  const single = series.games.length === 1;
+  const singleBox = single ? boxScores?.find((b) => b.game === series.games[0].game) : undefined;
+  const g0 = series.games[0];
+  // A single game reads as its score ("YOU WIN 22-20!"), never a 1-0 series tally.
+  const singleText = g0 && (userWonSeries ? `YOU WIN ${g0.userScore}-${g0.cpuScore}!` : `YOU LOSE ${g0.userScore}-${g0.cpuScore}`);
+  const headline =
+    single && (!resultText || /\b[01]-[01]\b/.test(resultText))
+      ? singleText
+      : (resultText ??
+        (userWonSeries ? `YOU WIN THE SERIES ${series.userWins}-${series.cpuWins}!` : `YOU LOSE THE SERIES ${series.userWins}-${series.cpuWins}`));
+  const banner = (
+    <div
+      className={`animate-pop rounded-2xl border-2 p-6 text-center ${userWonSeries ? "border-amber-400 bg-amber-500/10" : "border-neutral-700 bg-neutral-900"}`}
+    >
+      <p className="text-sm uppercase tracking-widest text-neutral-400">Final Result</p>
+      <p className={`mt-1 text-3xl font-extrabold ${userWonSeries ? "text-amber-400" : "text-neutral-300"}`}>{headline}</p>
+    </div>
+  );
+
+  return (
+    <div className="flex flex-col gap-6">
+      {single && singleBox ? (
+        <>
+          {banner}
+          <div className="animate-slide-in overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900/40">
+            {series.xfactor?.[0] && series.xfactor[0].length > 0 && (
+              <div className="border-b border-neutral-800 px-4 py-3">
+                <XFactorGame events={series.xfactor[0]} userLabel={userLabel} oppLabel={oppLabel} flush />
+              </div>
+            )}
+            <div className="pt-3">
+              <BoxScore box={singleBox} userLabel={userLabel} oppLabel={oppLabel} />
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="flex flex-col gap-2">
+            {series.xfactor && series.xfactor.some((g) => g.length > 0) && <XFactorSummary games={series.xfactor} />}
+            {series.games.map((g, i) => {
+              const box = boxScores?.find((b) => b.game === g.game);
+              const open = box !== undefined && openGame === g.game;
+              const uTop = box ? topScorer(box.user) : null;
+              const cTop = box ? topScorer(box.cpu) : null;
+              const row = (
+                <>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="shrink-0 text-sm font-medium text-neutral-400">{gameLabel ? gameLabel(g.game) : `Game ${g.game}`}</span>
+                    <span className="min-w-0 flex-1 text-center font-mono text-[13px] text-white sm:text-sm">
+                      <span className="whitespace-nowrap">
+                        {userLabel} <strong className="text-base">{g.userScore}</strong>
+                      </span>{" "}
+                      —{" "}
+                      <span className="whitespace-nowrap">
+                        {oppLabel} <strong className="text-base">{g.cpuScore}</strong>
+                      </span>
+                    </span>
+                    <span className={`shrink-0 text-lg font-bold ${g.userWin ? "text-emerald-400" : "text-red-500"}`}>{g.userWin ? "✓" : "✗"}</span>
+                  </div>
+                  {uTop && cTop && (
+                    <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-neutral-500">
+                      <span className="min-w-0 truncate">
+                        Top scorers:{" "}
+                        <span className="text-amber-300/90">
+                          {lastName(uTop.name)} {uTop.pts}
+                        </span>
+                        {" · "}
+                        <span className="text-neutral-300">
+                          {lastName(cTop.name)} {cTop.pts}
+                        </span>
+                      </span>
+                      <span className="shrink-0 font-semibold text-neutral-500">Box score {open ? "▴" : "▾"}</span>
+                    </div>
+                  )}
+                  {series.xfactor?.[i] && series.xfactor[i].length > 0 && <XFactorGame events={series.xfactor[i]} userLabel={userLabel} oppLabel={oppLabel} />}
+                </>
+              );
+              return (
+                <div
+                  key={g.game}
+                  style={{ animationDelay: `${i * 90}ms` }}
+                  className={`animate-slide-in overflow-hidden rounded-xl border ${
+                    g.userWin ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+                  }`}
+                >
+                  {box ? (
+                    <button
+                      onClick={() => setOpenGame(open ? null : g.game)}
+                      aria-expanded={open}
+                      className="w-full px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/50"
+                    >
+                      {row}
+                    </button>
+                  ) : (
+                    <div className="px-4 py-3">{row}</div>
+                  )}
+                  {open && box && <BoxScore box={box} userLabel={userLabel} oppLabel={oppLabel} />}
+                </div>
+              );
+            })}
+          </div>
+
+          {banner}
+        </>
       )}
+
+      {narrative !== undefined && <Recap text={narrative} source={recapSource} loading={recapLoading} onRequestAI={onRequestAIRecap} />}
     </div>
   );
 }

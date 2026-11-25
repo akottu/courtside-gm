@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { buildPrompt as buildSeriesPrompt, SYSTEM_VS_CPU, writeRecap, type RecapPlayer } from "@/lib/recapAI";
+import { RECAP_FORMATS, type RecapBoxLine } from "@/lib/recapShared";
 
 // The Anthropic SDK needs Node APIs, and the key must never reach the browser,
 // so this stays a server-side Node route. It is the one piece of the game that
@@ -49,9 +50,11 @@ interface RecapRequest {
   cpuWins: number;
   userAvg: number;
   cpuAvg: number;
+  box?: { user: RecapBoxLine[]; cpu: RecapBoxLine[] };
 }
 
-const ROSTER_SIZE = 5;
+/** Standard 5, Blacktop 3, Full GM 13. */
+const ROSTER_SIZES = new Set(Object.values(RECAP_FORMATS).map((f) => f.size));
 const MAX_GAMES = 7;
 
 function str(v: unknown, max: number): string | null {
@@ -69,7 +72,7 @@ function parsePlayer(v: unknown): RecapPlayer | null {
   if (typeof v !== "object" || v === null) return null;
   const r = v as Record<string, unknown>;
   const name = str(r.name, 60);
-  const positionAssigned = str(r.positionAssigned, 4);
+  const positionAssigned = str(r.positionAssigned, 5);
   const positions = str(r.positions, 20);
   const rating = num(r.rating, 0, 100);
   const effectiveRating = num(r.effectiveRating, 0, 100);
@@ -80,7 +83,7 @@ function parsePlayer(v: unknown): RecapPlayer | null {
 }
 
 function parseRoster(v: unknown): RecapPlayer[] | null {
-  if (!Array.isArray(v) || v.length !== ROSTER_SIZE) return null;
+  if (!Array.isArray(v) || !ROSTER_SIZES.has(v.length)) return null;
   const out: RecapPlayer[] = [];
   for (const entry of v) {
     const player = parsePlayer(entry);
@@ -101,7 +104,7 @@ function parseRequest(v: unknown): RecapRequest | null {
   const cpuWins = num(r.cpuWins, 0, 4);
   const userAvg = num(r.userAvg, 0, 100);
   const cpuAvg = num(r.cpuAvg, 0, 100);
-  if (category === null || !userRoster || !cpuRoster) return null;
+  if (category === null || !userRoster || !cpuRoster || userRoster.length !== cpuRoster.length) return null;
   if (userWins === null || cpuWins === null || userAvg === null || cpuAvg === null) return null;
   if (!Array.isArray(r.games) || r.games.length === 0 || r.games.length > MAX_GAMES) return null;
 
@@ -116,7 +119,33 @@ function parseRequest(v: unknown): RecapRequest | null {
     games.push({ game, userScore, cpuScore });
   }
 
-  return { category, userRoster, cpuRoster, games, userWins, cpuWins, userAvg, cpuAvg };
+  const box = parseBox(r.box, userRoster.length);
+  return { category, userRoster, cpuRoster, games, userWins, cpuWins, userAvg, cpuAvg, ...(box ? { box } : {}) };
+}
+
+function parseBoxLines(v: unknown, size: number): RecapBoxLine[] | null {
+  if (!Array.isArray(v) || v.length > size) return null;
+  const out: RecapBoxLine[] = [];
+  for (const entry of v) {
+    if (typeof entry !== "object" || entry === null) return null;
+    const l = entry as Record<string, unknown>;
+    const name = str(l.name, 60);
+    const pts = num(l.pts, 0, 200);
+    const reb = num(l.reb, 0, 100);
+    const ast = num(l.ast, 0, 100);
+    if (name === null || pts === null || reb === null || ast === null) return null;
+    out.push({ name, pts, reb, ast });
+  }
+  return out;
+}
+
+/** The optional single-game box score; a malformed one is dropped, not fatal. */
+function parseBox(v: unknown, size: number): RecapRequest["box"] | null {
+  if (typeof v !== "object" || v === null) return null;
+  const b = v as Record<string, unknown>;
+  const user = parseBoxLines(b.user, size);
+  const cpu = parseBoxLines(b.cpu, size);
+  return user && cpu ? { user, cpu } : null;
 }
 
 function buildPrompt(req: RecapRequest): string {
@@ -127,6 +156,7 @@ function buildPrompt(req: RecapRequest): string {
     games: req.games.map((g) => ({ game: g.game, a: g.userScore, b: g.cpuScore })),
     aWins: req.userWins,
     bWins: req.cpuWins,
+    ...(req.box ? { box: { a: req.box.user, b: req.box.cpu } } : {}),
   });
 }
 

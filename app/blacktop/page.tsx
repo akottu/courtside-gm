@@ -4,7 +4,8 @@ import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
-import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
+import { rerunUrl, useGameOrigin } from "@/lib/gameOrigin";
 import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import {
   BLACKTOP_BUDGET,
@@ -36,6 +37,7 @@ function BlacktopInner() {
   // Custom games vs a CPU pass ?diff=; the mode's own default otherwise.
   const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
+  const origin = useGameOrigin();
   const initRef = useRef(false);
 
   // 3v3: six players from the pool (three per team), $15 each.
@@ -122,19 +124,11 @@ function BlacktopInner() {
         />
       }
       actions={
-        <>
-          <div className="flex gap-2">
-            <ResultButton onClick={() => (window.location.href = `/blacktop?category=${draft.category}&t=${Date.now()}`)}>
-              Run it back
-            </ResultButton>
-            <ResultButton variant="secondary" onClick={() => (window.location.href = `/blacktop?t=${Date.now()}`)}>
-              New pool
-            </ResultButton>
-          </div>
-          <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
-            Home
-          </ResultButton>
-        </>
+        <ResultActions
+          origin={origin}
+          onRunItBack={() => (window.location.href = rerunUrl(draft.category))}
+          onNewPool={() => (window.location.href = rerunUrl(null))}
+        />
       }
     />
   );

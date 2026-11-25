@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
+import GameNav from "@/components/play/GameNav";
 import BotWait from "@/components/play/BotWait";
 import { FullGmDraftPanel, FullGmFrontOffice } from "@/components/draft/FullGmPanels";
 import NominationPicker, { NominatedBy, NominationWaiting } from "@/components/draft/NominationPicker";
@@ -22,7 +23,7 @@ import SealedListForm from "@/components/SealedListForm";
 import SiteHeader from "@/components/SiteHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { openSlots, rulesOf, type HistoryEntry } from "@/lib/draft";
-import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
 import { gameMode, modeStrength, seriesTitle } from "@/lib/modes";
 import { matchAction, useMatch, useMatchHints } from "@/lib/matchClient";
 import MysteryCard, { HintShop } from "@/components/MysteryCard";
@@ -584,6 +585,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 )}
               </>
             )}
+            {(s.phase === "bidding" || s.phase === "nominating") && <GameNav origin={backTargetOf(match)} />}
 
             {s.phase === "placing" && s.pendingEntry && match.round_deadline && (
               match.format === "live" ? (
@@ -747,15 +749,7 @@ function FinishedMatch({
               </div>
             )}
             {errorLine}
-            <ResultButton onClick={onRematch} disabled={busy}>
-              New match
-            </ResultButton>
-            <ResultButton
-              variant="quiet"
-              onClick={() => (window.location.href = backTargetOf(match) === "online" ? "/play/online" : "/play/friends")}
-            >
-              {backTargetOf(match) === "online" ? "Online" : "Custom Game"}
-            </ResultButton>
+            <ResultActions origin={backTargetOf(match)} onRunItBack={onRematch} disabled={busy} />
           </>
         }
       />

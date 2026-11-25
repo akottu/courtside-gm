@@ -20,6 +20,8 @@ import CopyScoreBlock from "@/components/CopyScoreBlock";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 import ShareCardButton from "@/components/ShareCardButton";
 import type { RosterEntry } from "@/lib/types";
+import { ResultActions, ResultButton } from "@/components/draft/ModeResults";
+import { useGameOrigin } from "@/lib/gameOrigin";
 
 function SignInNudge() {
   const { signInWithGoogle } = useAuth();
@@ -38,6 +40,7 @@ function SignInNudge() {
 
 export default function ResultsPage() {
   const router = useRouter();
+  const origin = useGameOrigin();
   const { user, displayName, avatarUrl } = useAuth();
   const { draft, series, challengeWeek, dailyDate, beatMyLineupId, draftPool, resetGame } = useGame();
   const isTournament = false; // Tournament now uses its own /tournament page
@@ -126,7 +129,8 @@ export default function ResultsPage() {
     const t = Date.now();
     if (challengeWeek) window.location.href = `/draft?challenge=${challengeWeek}&t=${t}`;
     else if (dailyDate) window.location.href = `/draft?daily=${dailyDate}&t=${t}`;
-    else window.location.href = `/draft?category=${category}&replay=1&t=${t}`;
+    // From Custom Game, the same CPU level and the way back carry over.
+    else window.location.href = `/draft?category=${category}&replay=1${origin === "custom" ? `&diff=${draft?.difficulty ?? "starter"}&from=custom` : ""}&t=${t}`;
   }
 
   function handleHome() {
@@ -329,37 +333,17 @@ export default function ResultsPage() {
       />
 
       {/* Action buttons */}
-      <div className="mx-auto flex w-full max-w-sm flex-col gap-2">
-        {!challengeWeek && !dailyDate && (
-          <div className="flex gap-2">
-            <button
-              onClick={handlePlayAgain}
-              className="flex-1 rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
-            >
-              Run it back
-            </button>
-            <button
-              onClick={handleNewPool}
-              className="flex-1 rounded-xl border border-amber-500/50 bg-amber-500/10 py-3 font-bold text-amber-300 transition hover:bg-amber-500/20 active:scale-[0.98]"
-            >
-              New pool
-            </button>
-          </div>
+      <div className="mx-auto flex w-full max-w-md flex-col gap-2">
+        {challengeWeek || dailyDate ? (
+          <>
+            <ResultButton onClick={handlePlayAgain}>Run it back</ResultButton>
+            <ResultButton variant="quiet" onClick={handleHome}>
+              Home
+            </ResultButton>
+          </>
+        ) : (
+          <ResultActions origin={origin} onRunItBack={handlePlayAgain} onNewPool={handleNewPool} />
         )}
-        {(challengeWeek || dailyDate) && (
-          <button
-            onClick={handlePlayAgain}
-            className="w-full rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
-          >
-            {challengeWeek ? "Try Again" : "Play Again"}
-          </button>
-        )}
-        <button
-          onClick={handleHome}
-          className="w-full rounded-xl border border-neutral-700 bg-neutral-800 py-2.5 text-sm font-bold text-neutral-400 transition hover:bg-neutral-700 active:scale-[0.98]"
-        >
-          Home
-        </button>
       </div>
     </main>
   );

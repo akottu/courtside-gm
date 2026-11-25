@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import GameNav from "@/components/play/GameNav";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
 import BidInput from "@/components/BidInput";
 import PlayerCard from "@/components/PlayerCard";
@@ -207,6 +208,7 @@ export default function GroupRounds({
               </p>
             </>
           )}
+          <GameNav origin={backTargetOf(match)} />
           {errorLine}
         </div>
 

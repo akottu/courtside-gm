@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "X-Factor Draft",
-  description: "Every player comes with a trait — a buff or a nerf with a chance to fire each game. Custom Games only.",
+  title: "Custom Game vs CPU",
+  description: "A Custom Game against the CPU, in any mode, with X-Factor traits on.",
   robots: { index: false },
 };
 

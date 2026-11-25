@@ -7,7 +7,7 @@ import { HINT_COSTS, isHintType, redactState, revealHint, type RevealedHints } f
 import { canUserPlayPool } from "@/lib/serverPoolCheck";
 import { sendEmailToUser } from "@/lib/sendEmail";
 import { pvpTurnEmail } from "@/lib/emailTemplates";
-import type { BidAction } from "@/lib/draft";
+import type { BidAction, DraftState } from "@/lib/draft";
 import {
   ASYNC_LOBBY_MS,
   ASYNC_MOVE_MS,
@@ -51,6 +51,8 @@ import {
 import type { SealedBid } from "@/lib/pvp";
 import { displayName, HttpError } from "@/lib/apiServer";
 import { buildPrompt as buildRecapPrompt, recapPlayers, SYSTEM_HEAD_TO_HEAD, writeRecap } from "@/lib/recapAI";
+import { RECAP_FORMATS, recapFormatOf } from "@/lib/recapShared";
+import { draftBoxScores } from "@/lib/draftBoxScores";
 import { teamStrength } from "@/lib/simulation";
 import { categoryName } from "@/lib/stats";
 import { botOf, botRoll, isBot, onlineBots, type Bot } from "@/lib/bots";
@@ -413,6 +415,14 @@ async function backInControl(db: SupabaseClient, id: string, userId: string): Pr
     if (!m[f.cpu] && !m[f.misses]) return;
     if (await writeMatch(db, m, { [f.cpu]: false, [f.misses]: 0 } as MatchPatch)) return;
   }
+}
+
+/** Blacktop's one game: the box score, so the AI recap can say who scored. */
+function singleGameBox(state: DraftState, games: { game: number; userScore: number; cpuScore: number }[]) {
+  if (!RECAP_FORMATS[recapFormatOf(state.userRoster)].single || games.length !== 1) return {};
+  const box = draftBoxScores(state, games)[0];
+  const lines = (t: typeof box.user) => t.lines.map(({ name, pts, reb, ast }) => ({ name, pts, reb, ast }));
+  return { box: { a: lines(box.user), b: lines(box.cpu) } };
 }
 
 export async function handleMatch(db: SupabaseClient, userId: string, body: MatchBody): Promise<Record<string, unknown>> {
@@ -798,6 +808,7 @@ export async function handleMatch(db: SupabaseClient, userId: string, body: Matc
           games: series.games.map((g) => ({ game: g.game, a: g.userScore, b: g.cpuScore })),
           aWins: series.userWins,
           bWins: series.cpuWins,
+          ...singleGameBox(match.state, series.games),
         }),
         "match-recap"
       );

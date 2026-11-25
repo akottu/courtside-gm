@@ -156,7 +156,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
         actions={
           <>
             {mine && again && (
-              <ResultButton onClick={() => (window.location.href = again)}>Play this again</ResultButton>
+              <ResultButton onClick={() => (window.location.href = again)}>Run it back</ResultButton>
             )}
             <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
               Home

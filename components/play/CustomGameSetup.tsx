@@ -63,7 +63,7 @@ interface Target {
 
 /** Where a CPU game of each mode is played (they're the single-player screens). */
 function cpuRoute(mode: string, category: string, difficulty: CpuDifficulty): string {
-  const q = `?category=${encodeURIComponent(category)}&diff=${difficulty}`;
+  const q = `?category=${encodeURIComponent(category)}&diff=${difficulty}&from=custom`;
   return mode === "standard" ? `/draft${q}` : `/${mode}${q}`;
 }
 
@@ -160,10 +160,10 @@ export default function CustomGameSetup() {
     }
     const pool = category === "random" ? null : category;
 
-    // vs CPU with X-Factor: the any-mode X-Factor screen.
+    // vs CPU with X-Factor on: the any-mode CPU game screen.
     if (vsCpu && def && xfactor) {
-      const q = new URLSearchParams({ mode: def.id, category: pool ?? pickRandomPool(def.poolSize), diff: difficulty });
-      router.push(`/xfactor?${q.toString()}`);
+      const q = new URLSearchParams({ mode: def.id, category: pool ?? pickRandomPool(def.poolSize), diff: difficulty, from: "custom" });
+      router.push(`/cpu-game?${q.toString()}`);
       return;
     }
     // vs CPU: the single-player screen for the mode, with your pool and tier.

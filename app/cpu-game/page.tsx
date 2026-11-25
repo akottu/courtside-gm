@@ -4,7 +4,9 @@ import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
 import { FullGmDraftPanel, FullGmFrontOffice } from "@/components/draft/FullGmPanels";
-import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
+import { rerunUrl, useGameOrigin } from "@/lib/gameOrigin";
+import { useTabTitle } from "@/lib/useTabTitle";
 import { XFactorProvider } from "@/components/TraitChip";
 import { parseDifficulty } from "@/lib/cpu";
 import { createSoloModeDraft, gameMode, isGameMode, modeStrength, XFACTOR_MODES, type GameModeId } from "@/lib/modes";
@@ -14,10 +16,10 @@ import { setSeed } from "@/lib/rng";
 import { useModeDraft } from "@/lib/useModeDraft";
 import { xfactorSeries } from "@/lib/xfactorSeries";
 
-export default function XFactorPage() {
+export default function CpuGamePage() {
   return (
     <Suspense fallback={null}>
-      <XFactorInner />
+      <CpuGameInner />
     </Suspense>
   );
 }
@@ -27,13 +29,16 @@ export default function XFactorPage() {
  * carries a trait that may fire each game. Practice only — not saved to the
  * standings, since the traits add luck.
  */
-function XFactorInner() {
+function CpuGameInner() {
   const params = useSearchParams();
   const requestedMode = params.get("mode");
   const modeId: GameModeId = isGameMode(requestedMode) && XFACTOR_MODES.includes(requestedMode) ? requestedMode : "standard";
   const mode = gameMode(modeId);
   const difficulty = parseDifficulty(params.get("diff"), "starter");
   const { draft, setDraft, bid, pass, place, nominate } = useModeDraft(null);
+  const origin = useGameOrigin();
+  // The tab names the mode; X-Factor is only a setting on it.
+  useTabTitle(`${mode.name} vs CPU`);
   const seedRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -56,7 +61,7 @@ function XFactorInner() {
 
   const banner = (
     <div className="rounded-xl border border-violet-500/20 bg-violet-500/5 px-4 py-2.5 text-center text-xs text-violet-200">
-      ✨ X-Factor · {mode.emoji} {mode.name}: every player has a trait that may fire each game. Green helps, red hurts.
+      ✨ X-Factor is on: every player has a trait that may fire each game. Green helps, red hurts.
     </div>
   );
 
@@ -65,7 +70,7 @@ function XFactorInner() {
       <XFactorProvider value={draft.xfactor}>
         <DraftBoard
           draft={draft}
-          categoryName={`✨ X-Factor · ${mode.name} · ${poolName(draft.category)}`}
+          categoryName={`${mode.emoji} ${mode.name} · ${poolName(draft.category)} · ✨ X-Factor`}
           onBid={bid}
           onPass={pass}
           onPlace={place}
@@ -97,19 +102,10 @@ function XFactorInner() {
           <div className="flex flex-col gap-3">
             {banner}
             {modeId === "full-gm" && <FullGmFrontOffice draft={draft} opponent="CPU" />}
-            <p className="text-center text-[11px] text-neutral-500">X-Factor games are for fun: they don&rsquo;t count toward standings.</p>
+            <p className="text-center text-[11px] text-neutral-500">With X-Factor on, this game doesn&rsquo;t count toward standings.</p>
           </div>
         }
-        actions={
-          <>
-            <ResultButton onClick={() => (window.location.href = `/xfactor?mode=${modeId}&diff=${difficulty}&t=${Date.now()}`)}>
-              New X-Factor game
-            </ResultButton>
-            <ResultButton variant="quiet" onClick={() => (window.location.href = "/play/friends")}>
-              Custom Game
-            </ResultButton>
-          </>
-        }
+        actions={<ResultActions origin={origin} onRunItBack={() => (window.location.href = rerunUrl(draft.category))} />}
       />
     </XFactorProvider>
   );

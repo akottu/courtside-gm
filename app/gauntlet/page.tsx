@@ -324,7 +324,7 @@ function GauntletInner() {
                 startRound(1, []);
               }}
             >
-              Try again
+              Run it back
             </ResultButton>
           )}
           <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
