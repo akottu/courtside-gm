@@ -21,7 +21,7 @@ import { categoryName } from "@/lib/stats";
 import { supabase } from "@/lib/supabase";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 import GroupGauntlet from "@/components/group/GroupGauntlet";
-import { GAUNTLET_TIERS, hoursLabel } from "@/lib/groupGauntlet";
+import { GAUNTLET_TIERS, hoursLabel, roundHoursLabel } from "@/lib/groupGauntlet";
 import { cpuSeatTier, type CpuTier } from "@/lib/cpu";
 import { useTabTitle } from "@/lib/useTabTitle";
 import GroupRounds from "@/components/group/GroupRounds";
@@ -281,9 +281,20 @@ function GroupPageInner({
           </h1>
           {gauntlet ? (
             <p className="mt-1 text-sm text-neutral-400">
-              Seven rounds against the CPU, Rookie up to Legend, out at your first series lost. Everyone gets the same
-              pool and the same CPU each round and plays on their own time, with {hoursLabel(match.gauntlet?.hours ?? 48)} from the start. Furthest run wins;
-              ratings move only between the people here.
+              {match.gauntlet?.elimination ? (
+                <>
+                  Last GM standing. Each round everyone drafts the same pool against the same CPU, and the lowest team score
+                  goes out; tied for last, more money left survives. The CPU climbs from Rookie to Legend as the field
+                  shrinks. Each round moves on once everyone&rsquo;s played it, or after {roundHoursLabel(match.gauntlet.elimination.roundHours)}.
+                  Ratings move only between the people here.
+                </>
+              ) : (
+                <>
+                  Seven rounds against the CPU, Rookie up to Legend, out at your first series lost. Everyone gets the same
+                  pool and the same CPU each round and plays on their own time, with {hoursLabel(match.gauntlet?.hours ?? 48)} from the start. Furthest run wins;
+                  ratings move only between the people here.
+                </>
+              )}
             </p>
           ) : (
           <p className="mt-1 text-sm text-neutral-400">

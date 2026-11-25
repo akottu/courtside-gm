@@ -6,7 +6,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 import { useMyGroups, type GroupMatchRow } from "@/lib/groupClient";
-import { gauntletStandings, roundsCleared } from "@/lib/groupGauntlet";
+import { roundToPlay, standingsOf } from "@/lib/groupGauntlet";
 import { useMyMatches } from "@/lib/matchClient";
 import { isMyMove, viewFor, type MatchRow } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
@@ -41,10 +41,12 @@ function gauntletItem(g: GroupMatchRow & { myMove: boolean }, userId: string): I
   if (g.status === "waiting") return { ...base, text: "Lobby filling up", urgent: false, active: true };
   const me = players.find((p) => p.userId === userId);
   if (g.status === "active") {
-    if (g.myMove && me) return { ...base, text: `Your round ${roundsCleared(me) + 1} is up`, urgent: true, active: true };
-    return { ...base, text: "Waiting on the others' runs", urgent: false, active: true };
+    const round = g.gauntlet && me ? roundToPlay(g.gauntlet, me) : null;
+    if (g.myMove && me && round !== null) return { ...base, text: `Your round ${round} is up`, urgent: true, active: true };
+    if (me && me.status === "out") return { ...base, text: "You're out · still going", urgent: false, active: true };
+    return { ...base, text: g.gauntlet?.elimination ? "Waiting on the others" : "Waiting on the others' runs", urgent: false, active: true };
   }
-  const standings = gauntletStandings(players);
+  const standings = g.gauntlet ? standingsOf(g.gauntlet) : [];
   const mine = standings.find((p) => p.userId === userId);
   return {
     ...base,

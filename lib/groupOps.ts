@@ -34,7 +34,7 @@ import {
   type MatchFormat,
 } from "@/lib/pvp";
 import { DIFFICULTY_LABELS, getCpuBid, generateCpuSealedList } from "@/lib/cpu";
-import { DEFAULT_GAUNTLET_HOURS, isGauntletHours, ONLINE_GAUNTLET_HOURS } from "@/lib/groupGauntlet";
+import { DEFAULT_GAUNTLET_ROUND_HOURS, isGauntletRoundHours, ONLINE_GAUNTLET_ROUND_HOURS } from "@/lib/groupGauntlet";
 import { gauntletClose, gauntletMove, gauntletPlay, gauntletRound, pickGauntletRounds, startGauntlet } from "@/lib/groupGauntletServer";
 import {
   cpuDifficultyOf,
@@ -266,8 +266,17 @@ export async function handleGroup(db: SupabaseClient, userId: string, body: Grou
       if (!Number.isInteger(size) || size < GROUP_MIN || size > cap) {
         throw new HttpError(400, mode === "gauntlet" ? `A Gauntlet takes ${GROUP_MIN} to ${GROUP_MAX} GMs.` : `This pool supports ${GROUP_MIN} to ${cap} GMs.`);
       }
-      const hours = isGauntletHours(body.hours) ? body.hours : DEFAULT_GAUNTLET_HOURS;
-      const gauntlet = mode === "gauntlet" ? { rounds: pickGauntletRounds(category), hours, players: [], deadline: null } : null;
+      // A Gauntlet's `hours` is how long each elimination round stays open.
+      const roundHours = isGauntletRoundHours(body.hours) ? body.hours : DEFAULT_GAUNTLET_ROUND_HOURS;
+      const gauntlet =
+        mode === "gauntlet"
+          ? {
+              rounds: pickGauntletRounds(category),
+              players: [],
+              deadline: null,
+              elimination: { round: 1, roundHours, randomPools: !category, field: 0, results: [] },
+            }
+          : null;
       const name = await displayName(db, userId);
       const visibility = body.visibility === "public" ? "public" : "private";
       const format = formatOf(body);
@@ -653,7 +662,7 @@ export async function openOnlineLobby(db: SupabaseClient, mode: GroupMode, hostI
       visibility: "public",
       format: mode === "gauntlet" ? "rounds" : "sealed",
       hostPlays: true,
-      hours: ONLINE_GAUNTLET_HOURS,
+      hours: ONLINE_GAUNTLET_ROUND_HOURS,
     },
     true
   );

@@ -11,7 +11,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { CPU_TIER_IDS, type CpuDifficulty } from "@/lib/cpu";
 import { groupAction } from "@/lib/groupClient";
 import { matchAction } from "@/lib/matchClient";
-import { DEFAULT_GAUNTLET_HOURS, GAUNTLET_HOURS_OPTIONS, hoursLabel, isGauntletHours } from "@/lib/groupGauntlet";
+import { DEFAULT_GAUNTLET_ROUND_HOURS, GAUNTLET_ROUND_HOURS_OPTIONS, isGauntletRoundHours, roundHoursLabel } from "@/lib/groupGauntlet";
 import { gameMode, isGameMode, XFACTOR_MODES } from "@/lib/modes";
 import { LIVE_BID_SECONDS, SHOT_CLOCK_OPTIONS } from "@/lib/pvp";
 import { pickRandomPool } from "@/lib/randomPool";
@@ -87,7 +87,7 @@ export default function CustomGameSetup() {
   const [opponent, setOpponent] = useState<Opponent>(saved.opponent ?? "link");
   const [difficulty, setDifficulty] = useState<CpuDifficulty>(saved.difficulty ?? "starter");
   const [groupSize, setGroupSize] = useState(saved.groupSize ?? 4);
-  const [gauntletHours, setGauntletHours] = useState<number>(isGauntletHours(saved.gauntletHours) ? saved.gauntletHours : DEFAULT_GAUNTLET_HOURS);
+  const [gauntletHours, setGauntletHours] = useState<number>(isGauntletRoundHours(saved.gauntletHours) ? saved.gauntletHours : DEFAULT_GAUNTLET_ROUND_HOURS);
   const [pace, setPace] = useState<Pace>(saved.pace ?? "async");
   const [xfactorPick, setXfactorPick] = useState<"off" | "on">(saved.xfactor === "on" ? "on" : "off");
   const [shotClock, setShotClock] = useState<number>(saved.shotClock ?? LIVE_BID_SECONDS);
@@ -279,18 +279,19 @@ export default function CustomGameSetup() {
       {isGauntlet && (
         <>
           <Chips
-            label="Time to play your runs"
+            label="Time to play each round"
             value={gauntletHours}
-            options={[...GAUNTLET_HOURS_OPTIONS]}
-            render={(h) => hoursLabel(h)}
+            options={[...GAUNTLET_ROUND_HOURS_OPTIONS]}
+            render={(h) => (h === 24 ? "1 day" : h === 1 ? "1 hour" : `${h} hours`)}
             onChange={(h) => {
               setGauntletHours(h);
               remember({ gauntletHours: h });
             }}
           />
           <p className="-mt-1 rounded-xl border border-red-500/20 bg-red-500/5 px-3 py-2 text-[11px] leading-relaxed text-neutral-400">
-            Seven rounds, Rookie to Legend CPU, out at your first series lost. Everyone gets the same pool and the same CPU
-            each round, and plays on their own time within {hoursLabel(gauntletHours)} of the start.
+            Last GM standing. Each round everyone drafts the same pool against the same CPU, and the lowest team score goes
+            out (tied for last, more money left survives). The CPU climbs from Rookie to Legend as the field shrinks. A
+            round moves on once everyone&rsquo;s played it, or after {roundHoursLabel(gauntletHours)}.
           </p>
         </>
       )}

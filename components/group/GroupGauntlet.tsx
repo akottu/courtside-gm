@@ -1,33 +1,32 @@
 "use client";
 
-import { PoolLabel } from "@/components/TeamBadge";
-import Icon, { EmojiIcon, IconText } from "@/components/Icon";
-import RatingLine from "@/components/RatingLine";
 import { useCallback, useEffect, useRef, useState } from "react";
+import Icon, { EmojiIcon } from "@/components/Icon";
+import { PoolLabel } from "@/components/TeamBadge";
+import RatingLine from "@/components/RatingLine";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
 import DraftBoard from "@/components/draft/DraftBoard";
-import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import { ResultButton } from "@/components/draft/ModeResults";
 import LiveClock from "@/components/play/LiveClock";
 import PlayerCard from "@/components/PlayerCard";
 import SiteHeader from "@/components/SiteHeader";
+import GroupGauntletLegacy from "@/components/group/GroupGauntletLegacy";
 import { announcePlayed } from "@/lib/AchievementsContext";
-import { DIFFICULTY_LABELS } from "@/lib/cpu";
 import type { DraftState } from "@/lib/draft";
 import { groupAction, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
 import {
-  GAUNTLET_ROUNDS,
-  gauntletStandings,
+  aliveEntries,
+  eliminationRoundTier,
+  eliminationStandings,
   gauntletStrength,
-  nextRound,
-  roundsCleared,
-  tierOf,
+  isElimination,
+  roundToPlay,
+  type EliminationInfo,
   type GauntletEntry,
   type GauntletMove,
   type GauntletRoundLog,
   type GauntletState,
 } from "@/lib/groupGauntlet";
-import { poolName } from "@/lib/pools";
-import type { SeriesResult } from "@/lib/simulation";
 
 // Same pacing as the single-player screens (lib/useModeDraft).
 const REVEAL_MS = 1700;
@@ -37,6 +36,7 @@ const AUTO_BID_MS = 500;
 
 const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const money = (n: number | undefined) => `$${n ?? 0}`;
 
 function frameDelay(s: DraftState): number {
   if (s.phase === "revealing") return s.reveal?.coinFlip ? COIN_FLIP_MS : REVEAL_MS;
@@ -44,34 +44,27 @@ function frameDelay(s: DraftState): number {
   return AUTO_BID_MS;
 }
 
-interface Finished {
-  round: number;
-  draft: DraftState;
-  series: SeriesResult;
-  log: GauntletRoundLog;
+type Props = { match: GroupMatchRow; members: GroupMemberRow[]; userId: string; refresh: () => void };
+
+/** Group Gauntlet: the elimination format, or the old ladder for groups started before it. */
+export default function GroupGauntlet(props: Props) {
+  if (!isElimination(props.match.gauntlet)) return <GroupGauntletLegacy {...props} />;
+  return <EliminationGauntlet {...props} />;
 }
 
+type G = GauntletState & { elimination: EliminationInfo };
+
 /**
- * A Group Gauntlet once it's started: the standings, your next round, and
- * the round itself. Every bid goes to the server (lib/groupGauntletServer),
- * which sends back the draft up to your next decision; the reveals play back
- * here at the usual pace.
+ * Last GM standing. Each round everyone still in drafts the same pool against
+ * the same CPU; the lowest team score goes out. Every bid goes to the server
+ * (lib/groupGauntletServer), which sends back the draft up to your next
+ * decision; the reveals play back here at the usual pace.
  */
-export default function GroupGauntlet({
-  match,
-  members,
-  userId,
-  refresh,
-}: {
-  match: GroupMatchRow;
-  members: GroupMemberRow[];
-  userId: string;
-  refresh: () => void;
-}) {
-  const g = match.gauntlet!;
+function EliminationGauntlet({ match, members, userId, refresh }: Props) {
+  const g = match.gauntlet as G;
   const me = g.players.find((p) => p.userId === userId) ?? null;
   const [playing, setPlaying] = useState<{ round: number; draft: DraftState; version: number } | null>(null);
-  const [finished, setFinished] = useState<Finished | null>(null);
+  const [finished, setFinished] = useState<{ round: number; draft: DraftState; log: GauntletRoundLog } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const busyRef = useRef(false);
@@ -104,11 +97,10 @@ export default function GroupGauntlet({
       if (!res.ok) {
         busyRef.current = false;
         setError(res.error);
-        // Out of sync (another tab, a double tap): pick the draft back up from the server.
         if (/out of date|Start the round|Reload/.test(res.error)) void open();
         return;
       }
-      const data = res.data as { frames: DraftState[]; version: number; series?: SeriesResult; log?: GauntletRoundLog };
+      const data = res.data as { frames: DraftState[]; version: number; log?: GauntletRoundLog };
       for (let i = 0; i < data.frames.length; i++) {
         const frame = data.frames[i];
         setPlaying({ round: playing.round, draft: frame, version: data.version });
@@ -120,9 +112,8 @@ export default function GroupGauntlet({
         if (i < data.frames.length - 1) await sleep(frameDelay(frame));
       }
       busyRef.current = false;
-      if (data.series && data.log) {
-        const last = data.frames[data.frames.length - 1];
-        setFinished({ round: playing.round, draft: last, series: data.series, log: data.log });
+      if (data.log) {
+        setFinished({ round: playing.round, draft: data.frames[data.frames.length - 1], log: data.log });
         setPlaying(null);
         refresh();
         window.scrollTo(0, 0);
@@ -132,19 +123,19 @@ export default function GroupGauntlet({
   );
 
   if (playing) {
-    const spec = g.rounds[playing.round - 1];
+    const tier = eliminationRoundTier(g, playing.round);
     return (
       <DraftBoard
         draft={playing.draft}
-        categoryName={`🔥 Gauntlet · Round ${playing.round}`}
-        opponent={`${tierOf(playing.round).name} CPU`}
+        categoryName={<><Icon name="local_fire_department" /> Gauntlet · Round {playing.round}</>}
+        opponent={`${tier.name} CPU`}
         onBid={(amount) => void move({ bid: amount })}
         onPass={() => void move({ pass: true })}
         onPlace={(slot) => void move({ slot })}
         origin={backTargetOf(match)}
         top={
           <div className="flex flex-col gap-2">
-            <RoundBanner round={playing.round} category={spec.category} />
+            <RoundBanner g={g} round={playing.round} />
             {error && <p className="text-center text-xs text-red-400">{error}</p>}
           </div>
         }
@@ -153,52 +144,7 @@ export default function GroupGauntlet({
   }
 
   if (finished) {
-    const { draft, series, log, round } = finished;
-    const tier = tierOf(round);
-    const won = log.won;
-    const entry = g.players.find((p) => p.userId === userId);
-    const more = won && round < GAUNTLET_ROUNDS && match.status === "active";
-    return (
-      <ModeResults
-        key={round}
-        draft={draft}
-        series={series}
-        userStrength={gauntletStrength(draft.userRoster, draft.category)}
-        cpuStrength={gauntletStrength(draft.cpuRoster, draft.category)}
-        recapSeries={series}
-        opponent={`${tier.name} CPU`}
-        resultText={
-          won
-            ? round === GAUNTLET_ROUNDS
-              ? `GAUNTLET CLEARED · ${series.userWins}-${series.cpuWins}!`
-              : `ROUND ${round} CLEARED · ${series.userWins}-${series.cpuWins}!`
-            : `OUT IN ROUND ${round} · ${series.userWins}-${series.cpuWins}`
-        }
-        status={
-          <div className="flex flex-col gap-3">
-            <RoundBanner round={round} category={draft.category} />
-            <div className={`rounded-2xl border px-5 py-3 text-center ${won ? "border-green-500/40 bg-green-500/5" : "border-red-500/40 bg-red-500/5"}`}>
-              <p className={`text-xs font-bold uppercase tracking-widest ${won ? "text-green-400" : "text-red-400"}`}>
-                {won ? (round === GAUNTLET_ROUNDS ? "All seven rounds cleared" : `${tier.name} round cleared`) : "Your run is over"}
-              </p>
-              <p className="mt-1 text-sm text-neutral-300">
-                {won && round < GAUNTLET_ROUNDS
-                  ? `Next: Round ${round + 1} · ${tierOf(round + 1).name} CPU`
-                  : `${roundsCleared(entry ?? { log: [] })} of ${GAUNTLET_ROUNDS} rounds cleared · standings update as everyone finishes`}
-              </p>
-            </div>
-          </div>
-        }
-        actions={
-          <>
-            {more && <ResultButton onClick={() => void open()}><IconText text={busy ? "Loading…" : `Round ${round + 1} →`} /></ResultButton>}
-            <ResultButton variant={more ? "quiet" : undefined} onClick={() => setFinished(null)}>
-              Standings
-            </ResultButton>
-          </>
-        }
-      />
-    );
+    return <RoundLockedIn g={g} match={match} finished={finished} onStandings={() => setFinished(null)} />;
   }
 
   return (
@@ -216,34 +162,75 @@ export default function GroupGauntlet({
   );
 }
 
-function RoundBanner({ round, category }: { round: number; category: string }) {
-  const tier = tierOf(round);
+function RoundBanner({ g, round }: { g: G; round: number }) {
+  const tier = eliminationRoundTier(g, round);
+  const left = aliveEntries(g).length;
   return (
     <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
-      <div className="mb-2 flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2">
         <span className="text-sm font-bold" style={{ color: tier.color }}>
-          <EmojiIcon emoji={tier.emoji} /> Round {round} of {GAUNTLET_ROUNDS} · {tier.name}
+          <EmojiIcon emoji={tier.emoji} /> Round {round} · {tier.name} CPU
         </span>
-        <PoolLabel id={category} className="text-xs text-neutral-500" />
+        <PoolLabel id={g.rounds[round - 1]?.category ?? g.rounds[0].category} className="text-xs text-neutral-500" />
       </div>
-      <Pips cleared={round - 1} current={round} />
-      <p className="mt-1.5 text-center text-[11px] text-neutral-500">
-        Same pool and same {DIFFICULTY_LABELS[tier.difficulty] ?? tier.name} CPU for everyone in the group
+      <p className="mt-1.5 text-[11px] leading-snug text-neutral-500">
+        {left} GMs left. Everyone drafts this same pool against this same CPU; the lowest team score goes out.
+        Tied for last, more money left survives.
       </p>
     </div>
   );
 }
 
-function Pips({ cleared, current }: { cleared: number; current: number }) {
+function RoundLockedIn({
+  g,
+  match,
+  finished,
+  onStandings,
+}: {
+  g: G;
+  match: GroupMatchRow;
+  finished: { round: number; draft: DraftState; log: GauntletRoundLog };
+  onStandings: () => void;
+}) {
+  const { draft, log, round } = finished;
+  const waiting = aliveEntries(g).filter((p) => !p.log.some((l) => l.round === round)).length;
+  const closed = g.elimination.results.some((r) => r.round === round);
   return (
-    <div className="flex gap-1">
-      {Array.from({ length: GAUNTLET_ROUNDS }, (_, i) => (
-        <div
-          key={i}
-          className={`h-1.5 flex-1 rounded-full ${i + 1 === current ? "bg-amber-500" : i < cleared ? "bg-green-500/60" : "bg-neutral-800"}`}
-        />
-      ))}
-    </div>
+    <>
+      <SiteHeader />
+      <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col gap-5 px-4 py-10">
+        <RoundBanner g={g} round={round} />
+        <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 px-5 py-4 text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Round {round} locked in</p>
+          <div className="mt-2 flex items-end justify-center gap-8">
+            <div>
+              <p className="font-mono text-4xl font-extrabold tabular-nums text-white">{(log.score ?? 0).toFixed(1)}</p>
+              <p className="text-[11px] uppercase tracking-wider text-neutral-500">Team score</p>
+            </div>
+            <div>
+              <p className="font-mono text-4xl font-extrabold tabular-nums text-neutral-300">{money(log.moneyLeft)}</p>
+              <p className="text-[11px] uppercase tracking-wider text-neutral-500">Money left</p>
+            </div>
+          </div>
+          <p className="mt-3 text-sm text-neutral-400">
+            {closed || match.status === "done"
+              ? "The round is closed. See who went out in the standings."
+              : waiting > 0
+                ? `Waiting on ${waiting} more GM${waiting === 1 ? "" : "s"}. The lowest score goes out when everyone's in.`
+                : "Everyone's in. Closing the round…"}
+          </p>
+        </div>
+        <section>
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Your team</p>
+          <div className="flex flex-col gap-1">
+            {draft.userRoster.map((e, i) => (e ? <PlayerCard key={i} player={e.player} showRating yourBid={e.paid} slotIndex={i} size="row" /> : null))}
+          </div>
+        </section>
+        <div className="flex justify-center">
+          <ResultButton onClick={onStandings}>Standings</ResultButton>
+        </div>
+      </main>
+    </>
   );
 }
 
@@ -259,7 +246,7 @@ function Hub({
   onExpire,
 }: {
   match: GroupMatchRow;
-  g: GauntletState;
+  g: G;
   me: GauntletEntry | null;
   members: GroupMemberRow[];
   userId: string;
@@ -269,18 +256,29 @@ function Hub({
   onExpire: () => void;
 }) {
   const done = match.status === "done";
-  const standings = gauntletStandings(g.players);
+  const el = g.elimination;
+  const standings = eliminationStandings(g.players, g.elimination.results.length);
   const mine = standings.find((s) => s.userId === userId);
-  const next = me ? nextRound(me) : null;
-  const winner = standings[0];
+  const toPlay = me ? roundToPlay(g, me) : null;
+  const winner = standings.find((s) => s.status === "cleared");
+  const left = aliveEntries(g);
   const [detail, setDetail] = useState<{ userId: string; round: number } | null>(null);
   const change = (id: string) => members.find((m) => m.user_id === id)?.rating_change ?? null;
   const myMember = members.find((m) => m.user_id === userId);
   const myRating = done && myMember?.rating_change != null ? { change: myMember.rating_change, after: myMember.rating_after } : null;
-  // You can open a round once you've played it yourself, or anything once it's over.
+  const rounds = done ? el.results.length : el.round;
+  const roundOver = (round: number) => done || el.results.some((r) => r.round === round);
+  // A round's teams open up once you've played it yourself, or once it's closed.
   const canSee = (id: string, round: number) =>
-    userId !== "spectator" &&
-    (done || id === userId || Boolean(me?.log.some((l) => l.round === round && !l.forfeit)));
+    userId !== "spectator" && (roundOver(round) || id === userId || Boolean(me?.log.some((l) => l.round === round && !l.forfeit)));
+  const lastResult = el.results.at(-1);
+  const nameOf = (id: string) => (id === userId ? "You" : g.players.find((p) => p.userId === id)?.name ?? "A GM");
+
+  let heading: string;
+  if (toPlay !== null) heading = `Round ${toPlay}: ${eliminationRoundTier(g, toPlay).name} CPU`;
+  else if (me?.status === "out") heading = `You're out · ${ordinal(mine?.place ?? 0)}`;
+  else if (me) heading = `Round ${el.round} locked in`;
+  else heading = `Round ${el.round} · ${left.length} GMs left`;
 
   return (
     <>
@@ -288,42 +286,54 @@ function Hub({
       <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col gap-5 px-4 py-10">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-red-400">
-            <Icon name="local_fire_department" /> Gauntlet &middot; {g.players.length} GMs &middot; {new Set(g.rounds.map((r) => r.category)).size > 1 ? "a new pool each round" : <PoolLabel id={g.rounds[0].category} />}
+            <Icon name="local_fire_department" /> Gauntlet &middot; {g.players.length} GMs &middot;{" "}
+            {el.randomPools ? "a new pool each round" : <PoolLabel id={g.rounds[0].category} />}
           </p>
           {done ? (
             <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-red-500/60 bg-red-500/10 px-6 py-5">
               <p className="text-xs uppercase tracking-widest text-neutral-400">Last one standing</p>
-              <p className="mt-1 text-3xl font-extrabold text-red-300">{winner?.userId === userId ? "You!" : winner?.name}</p>
+              <p className="mt-1 text-3xl font-extrabold text-red-300">{winner ? (winner.userId === userId ? "You!" : winner.name) : "Nobody"}</p>
               <p className="mt-1 text-sm text-neutral-400">
-                {winner && `${roundsCleared(winner)} of ${GAUNTLET_ROUNDS} rounds`}
+                {el.results.length} round{el.results.length === 1 ? "" : "s"}
                 {mine && winner?.userId !== userId && ` · you finished ${ordinal(mine.place)}`}
               </p>
               {myRating && <RatingLine label="Gauntlet rating" change={myRating.change} after={myRating.after} />}
             </div>
           ) : (
-            <h1 className="mt-1 text-2xl font-extrabold text-white">
-              {next !== null ? `Round ${next}: ${tierOf(next).name} CPU` : me ? "Your run is in" : "Gauntlet in progress"}
-            </h1>
+            <>
+              <h1 className="mt-1 text-2xl font-extrabold text-white">{heading}</h1>
+              <p className="mt-1 text-sm text-neutral-400">
+                {left.length} GMs left
+                {lastResult && (
+                  <>
+                    {" · "}
+                    {lastResult.tie
+                      ? `nobody went out in round ${lastResult.round} (dead even for last)`
+                      : `${lastResult.out.map(nameOf).join(", ")} went out in round ${lastResult.round}${lastResult.forfeit ? " (out of time)" : ""}`}
+                  </>
+                )}
+              </p>
+            </>
           )}
         </div>
 
         {!done && g.deadline && (
           <div className="-mt-2 flex justify-center">
-            <LiveClock key={g.deadline} small label="Runs close in" warnAt={3600} deadline={g.deadline} onExpire={onExpire} />
+            <LiveClock key={g.deadline} small label={`Round ${el.round} closes in`} warnAt={3600} deadline={g.deadline} onExpire={onExpire} />
           </div>
         )}
 
-        {!done && me && next !== null && (
+        {!done && toPlay !== null && (
           <div className="flex flex-col items-center gap-2">
             <button
               onClick={onPlay}
               disabled={busy}
               className="rounded-xl bg-red-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-red-400 disabled:opacity-50"
             >
-              {busy ? "Loading…" : me.inRound === next ? `Resume round ${next}` : `Play round ${next}`}
+              {busy ? "Loading…" : me?.inRound === toPlay ? `Resume round ${toPlay}` : `Play round ${toPlay}`}
             </button>
             <p className="text-center text-[11px] text-neutral-500">
-              <PoolLabel id={g.rounds[next - 1].category} /> · one shot per round · out at your first series lost
+              <PoolLabel id={g.rounds[toPlay - 1].category} /> · one shot · lowest team score goes out
             </p>
           </div>
         )}
@@ -335,23 +345,24 @@ function Hub({
             <li className="flex items-center gap-2 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
               <span className="w-8 shrink-0">Place</span>
               <span className="flex-1">GM</span>
-              <span className="shrink-0">Run</span>
+              <span className="shrink-0">Status</span>
               {done && <span className="w-10 shrink-0 text-right">Rating</span>}
             </li>
             {standings.map((s) => {
               const delta = done && !s.cpu ? change(s.userId) : null;
+              const stillIn = s.status === "playing";
               return (
                 <li
                   key={s.userId}
-                  className={`rounded-xl border px-3 py-2.5 ${s.userId === userId ? "border-red-500/50 bg-red-500/5" : "border-neutral-800 bg-neutral-900/40"}`}
+                  className={`rounded-xl border px-3 py-2.5 ${s.userId === userId ? "border-red-500/50 bg-red-500/5" : "border-neutral-800 bg-neutral-900/40"} ${s.status === "out" ? "opacity-70" : ""}`}
                 >
                   <div className="flex items-center gap-2">
-                    <span className="w-8 shrink-0 font-mono text-xs font-bold text-neutral-500">{ordinal(s.place)}</span>
+                    <span className="w-8 shrink-0 font-mono text-xs font-bold text-neutral-500">{stillIn ? "—" : ordinal(s.place)}</span>
                     <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
                       {s.userId === userId ? "You" : s.name}
                       {s.cpu && <span className="ml-1.5 text-[10px] font-bold uppercase text-neutral-500">cpu</span>}
                     </span>
-                    <span className="shrink-0 text-[11px] text-neutral-400">{statusLine(s)}</span>
+                    <span className="shrink-0 text-[11px] text-neutral-400">{statusLine(g, s)}</span>
                     {done && (
                       <span className={`w-10 shrink-0 text-right font-mono text-[11px] font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}>
                         {delta === null ? "" : `${delta >= 0 ? "+" : ""}${delta}`}
@@ -359,42 +370,46 @@ function Hub({
                     )}
                   </div>
                   <div className="mt-1.5 flex gap-1 pl-10">
-                    {Array.from({ length: GAUNTLET_ROUNDS }, (_, i) => {
+                    {Array.from({ length: rounds }, (_, i) => {
                       const round = i + 1;
                       const l = s.log.find((x) => x.round === round);
-                      const live = !l && s.inRound === round && s.status === "playing";
-                      const open = l && !l.forfeit && canSee(s.userId, round);
+                      const live = !l && stillIn && round === el.round && !done;
+                      const visible = l && !l.forfeit && canSee(s.userId, round);
+                      const wentOut = s.outRound === round;
                       return (
                         <button
                           key={round}
-                          disabled={!open}
+                          disabled={!visible}
                           onClick={() => setDetail(detail?.userId === s.userId && detail.round === round ? null : { userId: s.userId, round })}
-                          title={`Round ${round} · ${tierOf(round).name}`}
-                          className={`flex h-6 min-w-0 flex-1 items-center justify-center rounded text-[10px] font-bold ${
+                          title={`Round ${round} · ${eliminationRoundTier(g, round).name} CPU`}
+                          className={`flex h-6 min-w-0 flex-1 items-center justify-center rounded font-mono text-[10px] font-bold tabular-nums ${
                             l
-                              ? l.won
-                                ? "bg-green-500/20 text-green-300"
-                                : "bg-red-500/20 text-red-300"
+                              ? wentOut
+                                ? "bg-red-500/20 text-red-300"
+                                : roundOver(round)
+                                  ? "bg-green-500/20 text-green-300"
+                                  : "bg-neutral-700/50 text-neutral-200"
                               : live
                                 ? "animate-pulse bg-amber-500/20 text-amber-300"
                                 : "bg-neutral-800/60 text-neutral-700"
-                          } ${open ? "ring-1 ring-transparent hover:ring-neutral-500" : ""} ${
+                          } ${visible ? "ring-1 ring-transparent hover:ring-neutral-500" : ""} ${
                             detail?.userId === s.userId && detail.round === round ? "ring-neutral-300" : ""
                           }`}
                         >
-                          {l ? (l.forfeit ? "—" : `${l.userWins}-${l.cpuWins}`) : live ? "…" : round}
+                          {l ? (l.forfeit ? "—" : visible ? (l.score ?? 0).toFixed(1) : "✓") : live ? "…" : ""}
                         </button>
                       );
                     })}
                   </div>
-                  {detail?.userId === s.userId && <RoundDetail matchId={match.id} userId={s.userId} round={detail.round} />}
+                  {detail?.userId === s.userId && <RoundDetail matchId={match.id} g={g} userId={s.userId} round={detail.round} log={s.log.find((x) => x.round === detail.round)} />}
                 </li>
               );
             })}
           </ol>
           <p className="mt-2 text-center text-[11px] leading-relaxed text-neutral-600">
-            More rounds cleared ranks higher. Out in the same round: more games won in that series, then the bigger team
-            edge over the CPU. Tap a round you&rsquo;ve played to see anyone&rsquo;s team in it.
+            Each round the lowest team score goes out. Tied for last, more money left survives; still dead even, nobody goes
+            out. Miss a round&rsquo;s deadline and you&rsquo;re out. The CPU gets tougher as the field shrinks. Tap a
+            score to see that team.
             {done ? "" : " Ratings move only between the people here, by where you finish."}
           </p>
         </section>
@@ -405,18 +420,19 @@ function Hub({
   );
 }
 
-function statusLine(e: GauntletEntry): string {
-  const cleared = roundsCleared(e);
-  if (e.status === "cleared") return "Cleared all 7";
+function statusLine(g: G, e: GauntletEntry): string {
+  if (e.status === "cleared") return "Last one standing";
   if (e.status === "out") {
-    const out = e.log.find((l) => !l.won);
-    return out?.forfeit ? `Ran out of time in R${out.round}` : `Out in R${out?.round ?? cleared + 1}`;
+    const l = e.log.find((x) => x.round === e.outRound);
+    return l?.forfeit ? `Out of time in R${e.outRound}` : `Out in R${e.outRound}`;
   }
-  return e.inRound ? `Playing R${e.inRound}` : cleared ? `${cleared} cleared` : "Not started";
+  const r = g.elimination.round;
+  if (e.log.some((l) => l.round === r)) return `Locked in R${r}`;
+  return e.inRound === r ? `Playing R${r}` : "Still in";
 }
 
-function RoundDetail({ matchId, userId, round }: { matchId: string; userId: string; round: number }) {
-  const [data, setData] = useState<{ draft: DraftState; series: SeriesResult } | null>(null);
+function RoundDetail({ matchId, g, userId, round, log }: { matchId: string; g: G; userId: string; round: number; log?: GauntletRoundLog }) {
+  const [data, setData] = useState<{ draft: DraftState } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -425,7 +441,7 @@ function RoundDetail({ matchId, userId, round }: { matchId: string; userId: stri
     setError(null);
     void groupAction({ op: "gauntlet_round", id: matchId, userId, round }).then((res) => {
       if (cancelled) return;
-      if (res.ok) setData(res.data as unknown as { draft: DraftState; series: SeriesResult });
+      if (res.ok) setData(res.data as unknown as { draft: DraftState });
       else setError(res.error);
     });
     return () => {
@@ -435,8 +451,8 @@ function RoundDetail({ matchId, userId, round }: { matchId: string; userId: stri
 
   if (error) return <p className="mt-2 text-center text-xs text-red-400">{error}</p>;
   if (!data) return <p className="mt-2 text-center text-xs text-neutral-500">Loading round {round}…</p>;
-  const { draft, series } = data;
-  const tier = tierOf(round);
+  const { draft } = data;
+  const tier = eliminationRoundTier(g, round);
   const side = (label: string, roster: DraftState["userRoster"], strength: number) => (
     <div className="min-w-0">
       <p className="mb-1 truncate text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
@@ -450,18 +466,13 @@ function RoundDetail({ matchId, userId, round }: { matchId: string; userId: stri
   return (
     <div className="mt-3 flex flex-col gap-3 border-t border-neutral-800 pt-3">
       <p className="text-center text-xs text-neutral-400">
-        Round {round} · {poolName(draft.category)} · vs {tier.name} CPU ·{" "}
-        <span className={series.winner === "user" ? "font-bold text-green-400" : "font-bold text-red-400"}>
-          {series.userWins}-{series.cpuWins}
-        </span>
+        Round {round} · <PoolLabel id={draft.category} /> · vs {tier.name} CPU · score{" "}
+        <span className="font-bold text-white">{(log?.score ?? 0).toFixed(1)}</span> · {money(log?.moneyLeft)} left
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         {side("Team", draft.userRoster, gauntletStrength(draft.userRoster, draft.category))}
         {side(`${tier.name} CPU`, draft.cpuRoster, gauntletStrength(draft.cpuRoster, draft.category))}
       </div>
-      <p className="text-center font-mono text-[10px] text-neutral-500">
-        {series.games.map((gm) => `${gm.userScore}-${gm.cpuScore}`).join(" · ")}
-      </p>
     </div>
   );
 }

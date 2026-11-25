@@ -247,3 +247,91 @@ test("X-Factor: every player gets a trait, series are seeded, and traits only mo
   }
   assert.ok(decidedByTraits / n < 0.3, `traits decided ${decidedByTraits} of ${n} series`);
 });
+
+// --- Elimination Gauntlet (Nov 25 2026 on) ---
+
+import {
+  eliminationStandings,
+  eliminationTier,
+  resolveEliminationRound,
+  type GauntletState,
+} from "../lib/groupGauntlet";
+
+function field(n: number): GauntletState {
+  return {
+    rounds: [{ category: "modern-day", difficulty: "rookie" }],
+    players: Array.from({ length: n }, (_, i) => ({ userId: `u${i}`, name: `GM ${i}`, cpu: false, status: "playing" as const, inRound: null, log: [] })),
+    deadline: null,
+    elimination: { round: 1, roundHours: 24, randomPools: false, field: n, results: [] },
+  };
+}
+
+function play(g: GauntletState, scores: Record<string, [number, number]>): GauntletState {
+  const round = g.elimination!.round;
+  return {
+    ...g,
+    players: g.players.map((p) =>
+      scores[p.userId] ? { ...p, log: [...p.log, { round, won: true, userWins: 0, cpuWins: 0, gap: 0, score: scores[p.userId][0], moneyLeft: scores[p.userId][1] }] } : p
+    ),
+  };
+}
+
+const opts = (deadlinePassed = false) => ({ now: 0, deadlinePassed, pickPool: () => "all-stars" });
+
+test("elimination: the lowest team score goes out; a round waits for everyone still in", () => {
+  let g = field(3);
+  g = play(g, { u0: [85, 0], u1: [80, 3] });
+  assert.equal(resolveEliminationRound(g, opts()), null, "u2 hasn't played");
+  g = play(g, { u2: [90, 1] });
+  const r = resolveEliminationRound(g, opts())!;
+  assert.deepEqual(r.result.out, ["u1"]);
+  assert.equal(r.done, false);
+  assert.equal(r.gauntlet.elimination!.round, 2);
+  assert.equal(r.gauntlet.players.find((p) => p.userId === "u1")!.status, "out");
+});
+
+test("elimination: tied for last, more money left survives; dead even, nobody goes out", () => {
+  const money = resolveEliminationRound(play(field(3), { u0: [80, 2], u1: [80, 5], u2: [90, 0] }), opts())!;
+  assert.deepEqual(money.result.out, ["u0"]);
+  const even = resolveEliminationRound(play(field(3), { u0: [80, 2], u1: [80, 2], u2: [90, 0] }), opts())!;
+  assert.deepEqual(even.result.out, []);
+  assert.ok(even.result.tie);
+  assert.equal(even.gauntlet.players.filter((p) => p.status === "playing").length, 3);
+  // The final two dead even: play another round at the same tier.
+  const final = resolveEliminationRound(play(field(2), { u0: [88, 1], u1: [88, 1] }), opts())!;
+  assert.equal(final.done, false);
+  assert.equal(final.gauntlet.rounds[1].difficulty, "legend", "sudden death stays at the final tier");
+});
+
+test("elimination: missing the deadline puts you out; everyone missing ends it with no winner", () => {
+  const g = play(field(3), { u0: [70, 0] });
+  const r = resolveEliminationRound(g, opts(true))!;
+  assert.deepEqual(r.result.out.sort(), ["u1", "u2"]);
+  assert.ok(r.result.forfeit);
+  assert.ok(r.done);
+  assert.equal(r.gauntlet.players.find((p) => p.userId === "u0")!.status, "cleared", "the one who played wins");
+  const none = resolveEliminationRound(field(2), opts(true))!;
+  assert.ok(none.done);
+  assert.ok(none.gauntlet.players.every((p) => p.status === "out"));
+  assert.deepEqual(eliminationStandings(none.gauntlet.players).map((p) => p.place), [1, 1]);
+});
+
+test("elimination: eight GMs take seven rounds, Rookie up to Legend, with a full finishing order", () => {
+  let g = field(8);
+  const tiers: string[] = [];
+  for (let k = 0; k < 20; k++) {
+    tiers.push(g.rounds[g.elimination!.round - 1].difficulty);
+    const alive = g.players.filter((p) => p.status === "playing");
+    g = play(g, Object.fromEntries(alive.map((p) => [p.userId, [Number(p.userId.slice(1)) + 70, 0] as [number, number]])));
+    const r = resolveEliminationRound(g, opts())!;
+    g = r.gauntlet;
+    if (r.done) break;
+  }
+  assert.equal(g.elimination!.results.length, 7);
+  assert.equal(eliminationTier(8, 8).difficulty, "rookie");
+  assert.equal(eliminationTier(2, 8).difficulty, "legend");
+  assert.deepEqual(tiers, ["rookie", "pro", "starter", "all-star", "superstar", "hall-of-fame", "legend"]);
+  const places = eliminationStandings(g.players);
+  assert.deepEqual(places.map((p) => p.userId), ["u7", "u6", "u5", "u4", "u3", "u2", "u1", "u0"]);
+  assert.deepEqual(places.map((p) => p.place), [1, 2, 3, 4, 5, 6, 7, 8]);
+});

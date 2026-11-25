@@ -10,23 +10,32 @@
  */
 import { createHash } from "crypto";
 import { HttpError } from "./apiServer";
+import { notifyMany } from "./notify";
 import { playBotDraft } from "./botGames";
 import { normalizeDifficulty, type CpuDifficulty } from "./cpu";
 import type { DraftState } from "./draft";
 import {
+  aliveEntries,
   applyGauntletMove,
   closeEntry,
   DEFAULT_GAUNTLET_HOURS,
+  eliminationStandings,
+  eliminationTier,
+  isElimination,
+  resolveEliminationRound,
+  roundToPlay,
+  scoreEliminationRound,
+  withEliminationRound,
   GAUNTLET_ROUNDS,
   gauntletDone,
   gauntletRoundDraft,
   gauntletStandings,
   isGauntletMove,
-  nextRound,
   roundsCleared,
   scoreGauntletRound,
   tierOf,
   withRound,
+  type EliminationInfo,
   type GauntletEntry,
   type GauntletRoundLog,
   type GauntletRoundSpec,
@@ -67,10 +76,11 @@ function playRound(seed: string, round: number, draft: DraftState) {
   return withSeed(roundSeed(seed, round), () => scoreGauntletRound(draft, round));
 }
 
-async function saveRound(db: SupabaseClient, matchId: string, userId: string, round: number, draft: DraftState, series: SeriesResult) {
+async function saveRound(db: SupabaseClient, matchId: string, userId: string, round: number, draft: DraftState, series: SeriesResult | null) {
   const { error } = await db
     .from("group_gauntlet_rounds")
-    .upsert({ match_id: matchId, user_id: userId, round, draft, series }, { onConflict: "match_id,user_id,round" });
+    // Elimination rounds have no series; the column is required, so an empty object stands in.
+    .upsert({ match_id: matchId, user_id: userId, round, draft, series: series ?? {} }, { onConflict: "match_id,user_id,round" });
   if (error) console.warn("[gauntlet] couldn't save round:", error.message);
 }
 
@@ -90,10 +100,28 @@ async function playCpuRun(db: SupabaseClient, matchId: string, seed: string, g: 
   return e;
 }
 
-/** Starts a Gauntlet group: everyone in, CPU seats' runs played, 48 hours on the clock. */
+/** Starts a Gauntlet group: everyone in, the first round open (CPU seats play it straight away). */
 export async function startGauntlet(db: SupabaseClient, match: GroupRow, members: MemberRow[]): Promise<boolean> {
   const seed = await groupSeedOf(db, match.id);
   const base = match.gauntlet ?? { rounds: pickGauntletRounds(match.category), players: [], deadline: null };
+  if (base.elimination) {
+    const field = members.length;
+    const elimination: EliminationInfo = { ...base.elimination, round: 1, field, results: [] };
+    const rounds = [...base.rounds];
+    rounds[0] = { ...rounds[0], difficulty: eliminationTier(field, field).difficulty };
+    const deadline = new Date(Date.now() + elimination.roundHours * 3600_000).toISOString();
+    let g: GauntletState = {
+      ...base,
+      rounds,
+      deadline,
+      elimination,
+      players: members.map((m) => ({ userId: m.user_id, name: m.name, cpu: m.cpu, status: "playing", inRound: null, log: [] })),
+    };
+    g = await playCpuSeatsRound(db, match.id, seed, g);
+    if (!(await writeGroup(db, match, { status: "active", gauntlet: g, size: members.length, round_deadline: deadline }))) return false;
+    await advanceElimination(db, match.id);
+    return true;
+  }
   const deadline = new Date(Date.now() + (base.hours ?? DEFAULT_GAUNTLET_HOURS) * 3600_000).toISOString();
   const g: GauntletState = { ...base, deadline, players: [] };
   for (const m of members) {
@@ -101,6 +129,81 @@ export async function startGauntlet(db: SupabaseClient, match: GroupRow, members
     g.players.push(m.cpu ? await playCpuRun(db, match.id, seed, g, entry) : entry);
   }
   return writeGroup(db, match, { status: "active", gauntlet: g, size: members.length, round_deadline: deadline });
+}
+
+/** CPU seats still in play the open elimination round, at their own skill. */
+async function playCpuSeatsRound(db: SupabaseClient, matchId: string, seed: string, g: GauntletState): Promise<GauntletState> {
+  if (!isElimination(g)) return g;
+  const round = g.elimination.round;
+  const spec = g.rounds[round - 1];
+  const players: GauntletEntry[] = [];
+  for (const p of g.players) {
+    if (!p.cpu || roundToPlay(g, p) === null) {
+      players.push(p);
+      continue;
+    }
+    const skill = normalizeDifficulty(cpuDifficultyOf(p.userId));
+    const { draft, log } = withSeed(roundSeed(seed, round), () => {
+      const draft = playBotDraft(gauntletRoundDraft(spec), skill);
+      return { draft, log: scoreEliminationRound(draft, round) };
+    });
+    await saveRound(db, matchId, p.userId, round, draft, null);
+    players.push(withEliminationRound(p, log));
+  }
+  return { ...g, players };
+}
+
+/**
+ * Closes the open elimination round if it's ready (everyone still in has
+ * played it, or its deadline passed), opens the next one, and keeps going
+ * while CPU seats are the only ones left to play. Settles the group when one
+ * GM is left. Safe to call any time; does nothing if the round isn't ready.
+ */
+export async function advanceElimination(db: SupabaseClient, id: string): Promise<void> {
+  for (let i = 0; i < MAX_RETRIES + 20; i++) {
+    const { match } = await loadGroup(db, id);
+    if (match.status !== "active" || !match.gauntlet || !isElimination(match.gauntlet)) return;
+    const g = match.gauntlet;
+    const resolved = resolveEliminationRound(g, {
+      now: Date.now(),
+      deadlinePassed: deadlinePassed(g),
+      pickPool: () => {
+        const pools = viablePools(10);
+        return pools[Math.floor(Math.random() * pools.length)] ?? "modern-day";
+      },
+    });
+    if (!resolved) return;
+    if (resolved.done) {
+      if (!(await writeGroup(db, match, { status: "done", gauntlet: resolved.gauntlet, round_deadline: null }))) continue;
+      const standings = eliminationStandings(resolved.gauntlet.players);
+      const top = standings.find((s) => s.status === "cleared");
+      await settleGroup(
+        db,
+        match,
+        standings.map((s) => ({ userId: s.userId, place: s.place, played: s.log.some((l) => !l.forfeit) })),
+        { ratingKey: GROUP_RATING_KEYS.gauntlet, label: "Gauntlet", winnerName: top ? `${top.name} (last one standing)` : "Nobody" }
+      );
+      return;
+    }
+    const seed = await groupSeedOf(db, match.id);
+    const next = await playCpuSeatsRound(db, match.id, seed, resolved.gauntlet);
+    if (!(await writeGroup(db, match, { gauntlet: next, round_deadline: next.deadline }))) continue;
+    notifyRoundOpen(match, next);
+    // Loop: the new round may already be complete (CPU seats only), or not.
+  }
+}
+
+/** Tells everyone still in (but not CPU seats) that the next round is open. Best effort. */
+function notifyRoundOpen(match: GroupRow, g: GauntletState) {
+  if (!isElimination(g)) return;
+  const left = aliveEntries(g);
+  notifyMany(
+    left.filter((p) => !p.cpu).map((p) => p.userId),
+    "your_turn",
+    `Gauntlet round ${g.elimination.round} is open`,
+    `${left.length} GMs left. Lowest team score goes out.`,
+    `/group/${match.id}`
+  );
 }
 
 function requireGauntlet(match: GroupRow): GauntletState {
@@ -117,7 +220,8 @@ async function updateEntry(db: SupabaseClient, id: string, userId: string, updat
     const g = requireGauntlet(match);
     const next = { ...g, players: g.players.map((p) => (p.userId === userId ? update(p) : p)) };
     if (await writeGroup(db, match, { gauntlet: next })) {
-      if (gauntletDone(next)) await finishGauntlet(db, id);
+      if (isElimination(next)) await advanceElimination(db, id);
+      else if (gauntletDone(next)) await finishGauntlet(db, id);
       return next;
     }
   }
@@ -130,6 +234,7 @@ export async function finishGauntlet(db: SupabaseClient, id: string): Promise<vo
     const { match } = await loadGroup(db, id);
     if (match.status !== "active") return;
     const g = requireGauntlet(match);
+    if (isElimination(g)) return advanceElimination(db, id);
     if (!gauntletDone(g) && !deadlinePassed(g)) return;
     const players = g.players.map(closeEntry);
     const standings = gauntletStandings(players);
@@ -175,10 +280,10 @@ async function playable(db: SupabaseClient, id: string, userId: string) {
   if (match.status !== "active") throw new HttpError(400, "This Gauntlet isn't running.");
   if (deadlinePassed(g)) {
     await finishGauntlet(db, id);
-    throw new HttpError(400, "Time's up on this Gauntlet.");
+    throw new HttpError(400, isElimination(g) ? "Time's up on this round." : "Time's up on this Gauntlet.");
   }
-  const round = nextRound(entry);
-  if (round === null) throw new HttpError(400, "Your run is over.");
+  const round = roundToPlay(g, entry);
+  if (round === null) throw new HttpError(400, isElimination(g) ? (entry.status === "playing" ? "You've played this round. Waiting on the others." : "You're out of this Gauntlet.") : "Your run is over.");
   return { match, g, entry, round };
 }
 
@@ -235,6 +340,13 @@ export async function gauntletMove(
   if ((saved ?? []).length !== 1) throw new HttpError(409, "Your draft is out of date. Reload.");
   if (!done) return { frames, version: run.version + 1 };
 
+  if (isElimination(match.gauntlet!)) {
+    const log = scoreEliminationRound(final, round);
+    await saveRound(db, match.id, userId, round, final, null);
+    await updateEntry(db, body.id, userId, (e) => withEliminationRound(e, log));
+    const { match: after } = await loadGroup(db, body.id);
+    return { frames, version: run.version + 1, log, gauntlet: after.gauntlet };
+  }
   const { series, log } = playRound(seed, round, final);
   await saveRound(db, match.id, userId, round, final, series);
   const next = await updateEntry(db, body.id, userId, (e) => withRound(e, log));
@@ -260,7 +372,8 @@ export async function gauntletRound(db: SupabaseClient, viewerId: string, body: 
   const done = match.status === "done";
   if (!done && !viewer) throw new HttpError(403, "You're not in this Gauntlet.");
   const seen = (e: GauntletEntry | undefined) => Boolean(e?.log.some((l: GauntletRoundLog) => l.round === round && !l.forfeit));
-  if (!done && target !== viewerId && !seen(viewer)) throw new HttpError(403, "Play this round yourself to see how others did in it.");
+  const closed = isElimination(g) && g.elimination.results.some((r) => r.round === round);
+  if (!done && !closed && target !== viewerId && !seen(viewer)) throw new HttpError(403, "Play this round yourself to see how others did in it.");
   const { data } = await db
     .from("group_gauntlet_rounds")
     .select("draft, series")
@@ -269,7 +382,8 @@ export async function gauntletRound(db: SupabaseClient, viewerId: string, body: 
     .eq("round", round)
     .maybeSingle();
   if (!data) throw new HttpError(404, "No round there.");
-  return { draft: data.draft as DraftState, series: data.series as SeriesResult };
+  const series = data.series && (data.series as { games?: unknown }).games ? (data.series as SeriesResult) : null;
+  return { draft: data.draft as DraftState, series };
 }
 
 
@@ -283,6 +397,20 @@ export async function playBotRun(db: SupabaseClient, matchId: string, bot: { id:
   const entry = match.gauntlet.players.find((p) => p.userId === bot.id);
   if (!entry || entry.status !== "playing") return false;
   const seed = await groupSeedOf(db, match.id);
+  if (isElimination(match.gauntlet)) {
+    // Elimination: the bot plays only the open round, like everyone else.
+    const g = match.gauntlet;
+    const round = roundToPlay(g, entry);
+    if (round === null) return false;
+    const spec = g.rounds[round - 1];
+    const { draft, log } = withSeed(roundSeed(seed, round), () => {
+      const draft = playBotDraft(gauntletRoundDraft(spec), bot.skill);
+      return { draft, log: scoreEliminationRound(draft, round) };
+    });
+    await saveRound(db, match.id, bot.id, round, draft, null);
+    await updateEntry(db, matchId, bot.id, (cur) => (roundToPlay(g, cur) === round ? withEliminationRound(cur, log) : cur));
+    return true;
+  }
   const logs: GauntletRoundLog[] = [];
   let e = entry;
   for (let round = roundsCleared(entry) + 1; round <= GAUNTLET_ROUNDS && e.status === "playing"; round++) {

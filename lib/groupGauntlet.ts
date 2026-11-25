@@ -1,5 +1,18 @@
 /**
- * Group Gauntlet: 2–8 GMs climb the same seven-round CPU ladder, one round
+ * Group Gauntlet: last GM standing. Every round, everyone still in drafts
+ * the same pool against the same seeded CPU, and the lowest team score goes
+ * out (a tie for last goes to whoever kept more money; still dead even, and
+ * nobody goes out that round). The CPU climbs from Rookie to Legend as the
+ * field shrinks, so eight GMs make seven rounds. No series is simulated: the
+ * team score is the whole result, so it's purely a bidding contest.
+ *
+ * Rounds move together. A round closes as soon as everyone still in has
+ * played it, or at its deadline, when anyone who hasn't played it is out.
+ *
+ * Groups created before Nov 25 2026 (no `elimination` on the state) keep the
+ * old rules, documented below and still supported until they finish:
+ *
+ * Legacy: 2–8 GMs climb the same seven-round CPU ladder, one round
  * per tier from Rookie to Legend, out at the first series lost. Every GM gets
  * the same pool and the same seeded CPU in each round, so the only thing that
  * differs between two runs is the decisions each GM made.
@@ -51,6 +64,14 @@ export const isGauntletHours = (h: unknown): h is (typeof GAUNTLET_HOURS_OPTIONS
   (GAUNTLET_HOURS_OPTIONS as readonly unknown[]).includes(h);
 export const hoursLabel = (h: number) => (h === 168 ? "1 week" : h % 168 === 0 ? `${h / 168} weeks` : `${h} hours`);
 
+/** How long each elimination round stays open: Custom Game picks one; Online is a day. */
+export const GAUNTLET_ROUND_HOURS_OPTIONS = [1, 12, 24] as const;
+export const DEFAULT_GAUNTLET_ROUND_HOURS = 24;
+export const ONLINE_GAUNTLET_ROUND_HOURS = 24;
+export const isGauntletRoundHours = (h: unknown): h is (typeof GAUNTLET_ROUND_HOURS_OPTIONS)[number] =>
+  (GAUNTLET_ROUND_HOURS_OPTIONS as readonly unknown[]).includes(h);
+export const roundHoursLabel = (h: number) => (h === 24 ? "a day" : h === 1 ? "an hour" : `${h} hours`);
+
 export interface GauntletRoundSpec {
   category: string;
   difficulty: CpuDifficulty;
@@ -65,6 +86,9 @@ export interface GauntletRoundLog {
   gap: number;
   /** Out of time before finishing this round: ranks below anyone who played it. */
   forfeit?: true;
+  /** Elimination rounds: the team score (chemistry included) and the money left over. */
+  score?: number;
+  moneyLeft?: number;
 }
 
 export interface GauntletEntry {
@@ -75,6 +99,31 @@ export interface GauntletEntry {
   /** The round this GM has a draft open in, if any. */
   inRound: number | null;
   log: GauntletRoundLog[];
+  /** Elimination: the round they went out in. */
+  outRound?: number;
+}
+
+/** One closed elimination round: who went out, or nobody on a dead-even tie for last. */
+export interface EliminationResult {
+  round: number;
+  out: string[];
+  /** Out for not playing the round in time. */
+  forfeit: boolean;
+  /** Tied for last on score and money left, so nobody went out. */
+  tie: boolean;
+}
+
+/** The elimination format's progress (absent on legacy groups). */
+export interface EliminationInfo {
+  /** The round being played now, or the last one once it's over. */
+  round: number;
+  /** How long each round stays open. */
+  roundHours: number;
+  /** A new pool every round, or one pool throughout. */
+  randomPools: boolean;
+  /** How many GMs started, which sets the CPU ladder. */
+  field: number;
+  results: EliminationResult[];
 }
 
 /** group_matches.gauntlet: the rounds (picked at create), then everyone's progress. */
@@ -83,8 +132,9 @@ export interface GauntletState {
   /** How long the runs stay open once it starts (48 on groups from before the choice). */
   hours?: number;
   players: GauntletEntry[];
-  /** ISO time the runs close. Set at start. */
+  /** ISO time the runs close (legacy) or the current round closes (elimination). Set at start. */
   deadline: string | null;
+  elimination?: EliminationInfo;
 }
 
 export type GauntletMove = { bid: number } | { pass: true } | { slot: number };
@@ -220,3 +270,162 @@ export function gauntletStandings(players: GauntletEntry[]): (GauntletEntry & { 
 }
 
 export const gauntletDone = (g: GauntletState) => g.players.every((p) => p.status !== "playing");
+
+// ---------------------------------------------------------------------------
+// Elimination format
+// ---------------------------------------------------------------------------
+
+export const isElimination = (g: Pick<GauntletState, "elimination"> | null | undefined): g is GauntletState & { elimination: EliminationInfo } =>
+  Boolean(g?.elimination);
+
+/** The CPU tier with `alive` GMs left out of `field`: Rookie for the full field, Legend for the final two. */
+export function eliminationTier(alive: number, field: number) {
+  const top = GAUNTLET_TIERS.length - 1;
+  const i = field <= 2 ? top : Math.round(((field - alive) * top) / (field - 2));
+  return GAUNTLET_TIERS[Math.min(Math.max(i, 0), top)];
+}
+
+export const aliveEntries = (g: GauntletState) => g.players.filter((p) => p.status === "playing");
+
+/** The round this GM still has to play, or null (done with it, or out). Works for both formats. */
+export function roundToPlay(g: GauntletState, e: GauntletEntry): number | null {
+  if (!isElimination(g)) return nextRound(e);
+  if (e.status !== "playing") return null;
+  const r = g.elimination.round;
+  return e.log.some((l) => l.round === r) ? null : r;
+}
+
+/** A finished elimination draft's log line. */
+export function scoreEliminationRound(draft: DraftState, round: number): GauntletRoundLog {
+  const score = gauntletStrength(draft.userRoster, draft.category);
+  const gap = score - gauntletStrength(draft.cpuRoster, draft.category);
+  return {
+    round,
+    won: true,
+    userWins: 0,
+    cpuWins: 0,
+    gap: Number(gap.toFixed(2)),
+    score: Number(score.toFixed(2)),
+    moneyLeft: draft.userBudget,
+  };
+}
+
+/** An elimination entry with this round played. */
+export function withEliminationRound(e: GauntletEntry, log: GauntletRoundLog): GauntletEntry {
+  const next = [...e.log.filter((l) => l.round !== log.round), log].sort((a, b) => a.round - b.round);
+  return { ...e, log: next, inRound: null };
+}
+
+/**
+ * Closes the current round if it's ready: everyone still in has played it, or
+ * its deadline has passed. Returns null if it isn't ready. `pickPool` gives the
+ * next round's pool when pools change every round.
+ *
+ * Rules: anyone who didn't play in time is out (and nobody else that round).
+ * Otherwise the lowest team score is out; tied for last, more money left
+ * survives; still dead even, nobody goes out and the next round is played at
+ * the same CPU tier. The last one standing wins. If everyone left forfeits,
+ * they all go out together and the Gauntlet ends without a winner.
+ */
+export function resolveEliminationRound(
+  g: GauntletState,
+  opts: { now: number; deadlinePassed: boolean; pickPool: () => string }
+): { gauntlet: GauntletState; done: boolean; result: EliminationResult } | null {
+  if (!isElimination(g)) return null;
+  const el = g.elimination;
+  const round = el.round;
+  const alive = aliveEntries(g);
+  const played = alive.filter((p) => p.log.some((l) => l.round === round && !l.forfeit));
+  const missing = alive.filter((p) => !played.includes(p));
+  if (missing.length && !opts.deadlinePassed) return null;
+
+  let out: string[];
+  let forfeit = false;
+  let tie = false;
+  if (missing.length) {
+    out = missing.map((p) => p.userId);
+    forfeit = true;
+  } else {
+    const key = (p: GauntletEntry) => {
+      const l = p.log.find((x) => x.round === round)!;
+      return [l.score ?? 0, l.moneyLeft ?? 0];
+    };
+    const sorted = [...played].sort((a, b) => key(a)[0] - key(b)[0] || key(a)[1] - key(b)[1]);
+    const [low, next] = sorted;
+    const same = next && Math.abs(key(low)[0] - key(next)[0]) < 1e-9 && key(low)[1] === key(next)[1];
+    if (alive.length < 2) out = [];
+    else if (same) {
+      out = [];
+      tie = true;
+    } else out = [low.userId];
+  }
+
+  const result: EliminationResult = { round, out, forfeit, tie };
+  let players = g.players.map((p) => {
+    if (!out.includes(p.userId)) return { ...p, inRound: null };
+    const log = forfeit ? withEliminationRound(p, { round, won: false, userWins: 0, cpuWins: 0, gap: 0, forfeit: true }).log : p.log;
+    return { ...p, log, status: "out" as const, outRound: round, inRound: null };
+  });
+  const left = players.filter((p) => p.status === "playing");
+  const done = left.length <= 1;
+  if (done) {
+    players = players.map((p) => (p.status === "playing" ? { ...p, status: "cleared" as const } : p));
+    return {
+      gauntlet: { ...g, players, deadline: null, elimination: { ...el, results: [...el.results, result] } },
+      done,
+      result,
+    };
+  }
+
+  const tier = eliminationTier(left.length, el.field);
+  const rounds = [...g.rounds];
+  const category = el.randomPools ? rounds[round]?.category ?? opts.pickPool() : rounds[0].category;
+  rounds[round] = { category, difficulty: tier.difficulty };
+  return {
+    gauntlet: {
+      ...g,
+      rounds,
+      players,
+      deadline: new Date(opts.now + el.roundHours * 3600_000).toISOString(),
+      elimination: { ...el, round: round + 1, results: [...el.results, result] },
+    },
+    done,
+    result,
+  };
+}
+
+/** The tier of an elimination round (the one stored on its spec). */
+export const eliminationRoundTier = (g: GauntletState, round: number) =>
+  GAUNTLET_TIERS.find((t) => t.difficulty === g.rounds[round - 1]?.difficulty) ?? tierOf(round);
+
+/**
+ * Sort key, larger is better: the winner, then those still in (by their score
+ * in the last closed round, so an open round's scores don't leak), then by how
+ * late they went out.
+ */
+function eliminationKey(e: GauntletEntry, closed: number): number[] {
+  if (e.status === "cleared") return [3, 0, 0];
+  if (e.status === "playing") {
+    const last = [...e.log].reverse().find((l) => !l.forfeit && l.round <= closed);
+    return [2, 0, last?.score ?? 0];
+  }
+  const l = e.log.find((x) => x.round === e.outRound);
+  return [1, e.outRound ?? 0, l?.forfeit ? -1 : l?.score ?? 0];
+}
+
+/** Elimination standings, best first, with places (GMs out together share one). */
+export function eliminationStandings(players: GauntletEntry[], closedRounds = Infinity): (GauntletEntry & { place: number })[] {
+  const key = (e: GauntletEntry) => eliminationKey(e, closedRounds);
+  const sorted = [...players].sort((a, b) => compareKeys(key(a), key(b)));
+  const out: (GauntletEntry & { place: number })[] = [];
+  sorted.forEach((e, i) => {
+    const prev = out[i - 1];
+    const tied = prev && prev.status === "out" && e.status === "out" && compareKeys(key(prev), key(e)) === 0;
+    out.push({ ...e, place: tied ? prev.place : i + 1 });
+  });
+  return out;
+}
+
+/** Standings for either format. */
+export const standingsOf = (g: GauntletState) =>
+  isElimination(g) ? eliminationStandings(g.players, g.elimination.results.length) : gauntletStandings(g.players);

@@ -7,7 +7,7 @@ import ModePicker, { isGroupChoice, type GroupModeId, type ModeChoice } from "@/
 import { useAuth } from "@/lib/AuthContext";
 import { groupAction } from "@/lib/groupClient";
 import { ONLINE_GROUP_SIZE, ONLINE_LIST_HOURS } from "@/lib/groupDraft";
-import { hoursLabel, ONLINE_GAUNTLET_HOURS } from "@/lib/groupGauntlet";
+import { hoursLabel, ONLINE_GAUNTLET_ROUND_HOURS, roundHoursLabel } from "@/lib/groupGauntlet";
 import { matchAction } from "@/lib/matchClient";
 import { gameMode, isGameMode, type GameModeId } from "@/lib/modes";
 import { LIVE_BID_SECONDS } from "@/lib/pvp";
@@ -215,7 +215,7 @@ function OnlineLobby({ mode }: { mode: GroupModeId }) {
         </div>
         <p className="mt-2 text-[11px] leading-relaxed text-neutral-400">
           {gauntlet
-            ? `Starts the moment ${size} GMs are in. Then everyone gets the same seven CPU rounds, Rookie to Legend, and ${hoursLabel(ONLINE_GAUNTLET_HOURS)} to play their run.`
+            ? `Starts the moment ${size} GMs are in. Last GM standing: each round everyone drafts the same pool against the same CPU, the lowest team score goes out, and you get ${roundHoursLabel(ONLINE_GAUNTLET_ROUND_HOURS)} per round.`
             : `Starts the moment ${size} GMs are in. Everyone submits a sealed list on one shared pool, with ${hoursLabel(ONLINE_LIST_HOURS)} to get it in, then the teams play a bracket.`}{" "}
           A new lobby opens as soon as this one fills.
         </p>

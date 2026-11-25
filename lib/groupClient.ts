@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { groupOwing, type GroupLine, type GroupResults, type GroupState } from "./groupDraft";
-import { nextRound, type GauntletMove, type GauntletState } from "./groupGauntlet";
+import { roundToPlay, type GauntletMove, type GauntletState } from "./groupGauntlet";
 import type { CpuTier } from "./cpu";
 import type { MatchFormat } from "./pvp";
 import { supabase } from "./supabase";
@@ -85,7 +85,7 @@ export function owesMove(g: GroupMatchRow, member: Pick<GroupMemberRow, "user_id
   if (member.cpu) return false; // the CPU bids for them
   if (g.mode === "gauntlet") {
     const entry = g.gauntlet?.players.find((p) => p.userId === member.user_id);
-    return Boolean(entry && nextRound(entry) !== null);
+    return Boolean(g.gauntlet && entry && roundToPlay(g.gauntlet, entry) !== null);
   }
   if (!g.state) return false;
   if (g.format === "sealed") return !member.submitted;
