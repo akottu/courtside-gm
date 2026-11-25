@@ -118,6 +118,62 @@ const BARGAIN_MIN_RATING = 85;
 const BARGAIN_MAX_PAID = 3;
 
 export function generateSeriesNarrative(series: SeriesResult, userRoster: Roster, cpuRoster: Roster): string {
+  return `${seriesHeadline(series, userRoster, cpuRoster)}\n${seriesBody(series, userRoster, cpuRoster)}`;
+}
+
+/** "Rose wins Game 7": a few words over the recap, naming the winner's star. Never says who "you" are, so it reads for both GMs. */
+function seriesHeadline(series: SeriesResult, userRoster: Roster, cpuRoster: Roster): string {
+  const rand = recapRandom(series, cpuRoster, userRoster); // its own draw, so the body's wording doesn't shift
+  const pick = (bank: string[]) => bank[Math.floor(rand() * bank.length)];
+  const winner: Side = series.winner;
+  const winnerRoster = winner === "user" ? userRoster : cpuRoster;
+  const loserRoster = winner === "user" ? cpuRoster : userRoster;
+  const single = series.games.length === 1;
+  let starName = topPlayers(winnerRoster, 1)[0]?.name ?? "";
+  const game = series.games[0];
+  if (single) {
+    const box = draftBoxScores({ userRoster, cpuRoster, rules: "blacktop" }, [game])[0];
+    starName = topScorer(winner === "user" ? box.user : box.cpu)?.name ?? starName;
+  }
+  const vars = {
+    Star: surname(starName),
+    games: capitalize(NUMBER_WORDS[series.games.length] ?? String(series.games.length)),
+    score: single ? `${Math.max(game.userScore, game.cpuScore)}-${Math.min(game.userScore, game.cpuScore)}` : "",
+  };
+  let bank: string[];
+  if (single) {
+    const margin = Math.abs(game.userScore - game.cpuScore);
+    bank = margin <= 2 ? HEAD_GAME_CLOSE : margin >= 8 ? HEAD_GAME_BLOWOUT : HEAD_GAME;
+  } else {
+    const gap = teamStrength(winnerRoster) - teamStrength(loserRoster);
+    if (Math.min(series.userWins, series.cpuWins) === 0) bank = HEAD_SWEEP;
+    else if (gap < 0) bank = HEAD_UPSET;
+    else if (wasComeback(series.games, winner)) bank = HEAD_COMEBACK;
+    else if (series.games.length === 7) bank = HEAD_SEVEN;
+    else if (gap >= 8) bank = HEAD_DOMINANT;
+    else bank = HEAD_SERIES;
+  }
+  return fill(pick(bank), vars);
+}
+
+/** "Jaylen Brown" → "Brown"; keeps suffixes ("Porter Jr."). */
+function surname(name: string): string {
+  const parts = name.split(" ");
+  if (parts.length > 2 && /^(Jr\.?|Sr\.?|II|III|IV)$/.test(parts[parts.length - 1])) return parts.slice(-2).join(" ");
+  return parts.length > 1 ? parts.slice(1).join(" ") : name;
+}
+
+const HEAD_SWEEP = ["{Star} leads the sweep", "Four and done", "A clean sweep", "{Star} sweeps it", "Brooms out"];
+const HEAD_SEVEN = ["Survived in seven", "{Star} wins Game 7", "Seven games deep", "{Star} closes it in seven"];
+const HEAD_UPSET = ["Upset in {games}", "{Star} spoils the script", "The underdog bites", "Paper lies"];
+const HEAD_COMEBACK = ["{Star} leads the comeback", "Back from the brink", "Down, not out"];
+const HEAD_DOMINANT = ["Never in doubt", "{Star} and company roll", "No contest"];
+const HEAD_SERIES = ["{Star} delivers", "{Star} carries the load", "{Star} takes over", "Done in {games}", "{Star} answers the bell"];
+const HEAD_GAME_CLOSE = ["Survived by a bucket", "{Star} edges it {score}", "Down to the last bucket"];
+const HEAD_GAME_BLOWOUT = ["No contest", "{Star} runs the park", "{Star} rolls {score}"];
+const HEAD_GAME = ["{Star} owns the blacktop", "{Star} takes it {score}", "{Star} gets to 21 first"];
+
+function seriesBody(series: SeriesResult, userRoster: Roster, cpuRoster: Roster): string {
   const rules = rulesFor(userRoster);
   if (rules.id === "blacktop" && series.games.length === 1) return generateGameNarrative(series, userRoster, cpuRoster);
   const rand = recapRandom(series, userRoster, cpuRoster);

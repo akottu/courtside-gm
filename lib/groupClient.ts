@@ -50,6 +50,8 @@ export interface GroupMemberRow {
   cpu: boolean;
   place: number | null;
   rating_change: number | null;
+  /** The rating this member ended on (supabase/rating-after.sql; absent on older games). */
+  rating_after?: number | null;
   joined_at: string;
 }
 
@@ -241,7 +243,7 @@ export function useGroup(id: string | null, userId: string | null, guestSession?
     if (!data) return;
     const { data: m } = await supabase
       .from("group_members")
-      .select("user_id, name, submitted, bid_turn, misses, cpu, place, rating_change, joined_at")
+      .select("*")
       .eq("match_id", id)
       .order("joined_at", { ascending: true });
     const row = data as GroupMatchRow;

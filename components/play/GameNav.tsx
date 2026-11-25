@@ -17,7 +17,7 @@ export default function GameNav({ origin }: { origin?: GameOrigin }) {
     <nav aria-label="Leave the draft" className="flex w-full max-w-sm gap-2">
       {from !== "home" && (
         <a href={back.href} className={btn}>
-          {back.label}
+          {from === "online" ? <>&larr; {back.label}</> : back.label}
         </a>
       )}
       <a href="/" className={btn}>

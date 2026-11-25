@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import GameNav from "@/components/play/GameNav";
-import BackButton, { backTargetOf } from "@/components/play/BackButton";
+import { backTargetOf } from "@/components/play/BackButton";
 import BidInput from "@/components/BidInput";
 import PlayerCard from "@/components/PlayerCard";
 import RosterSlot from "@/components/RosterSlot";
@@ -281,7 +281,6 @@ export default function GroupRounds({
           )}
         </section>
       )}
-      <BackButton to={backTargetOf(match)} className="mx-auto" />
     </Shell>
   );
 }

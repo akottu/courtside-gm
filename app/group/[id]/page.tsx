@@ -1,5 +1,6 @@
 "use client";
 
+import RatingLine from "@/components/RatingLine";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
@@ -416,7 +417,16 @@ function GroupPageInner({
 
   // Finished games: show results to anyone with the link, even non-members
   if (match.status === "done" && match.results && match.state) {
-    return <GroupResultsView match={match} state={match.state} results={match.results} userId={effectiveUserId ?? "spectator"} />;
+    const mine = members.find((m) => m.user_id === effectiveUserId);
+    return (
+      <GroupResultsView
+        match={match}
+        state={match.state}
+        results={match.results}
+        userId={effectiveUserId ?? "spectator"}
+        rating={mine?.rating_change != null ? { change: mine.rating_change, after: mine.rating_after } : null}
+      />
+    );
   }
 
   if (!isMember && isHost && match.state) {
@@ -724,11 +734,14 @@ function GroupResultsView({
   state,
   results,
   userId,
+  rating = null,
 }: {
   match: GroupMatchRow;
   state: GroupState;
   results: GroupResults;
   userId: string;
+  /** Your Playoff Run rating change, if this game was rated. */
+  rating?: { change: number; after?: number | null } | null;
 }) {
   // Finished group drafts count toward achievements.
   useEffect(() => {
@@ -753,6 +766,7 @@ function GroupResultsView({
           {me >= 0 && results.champion !== me && (
             <p className="mt-1 text-sm text-neutral-400">You finished {ordinal(results.place[me])}</p>
           )}
+          {rating && <RatingLine label="Playoff Run rating" change={rating.change} after={rating.after} />}
         </div>
       </div>
 

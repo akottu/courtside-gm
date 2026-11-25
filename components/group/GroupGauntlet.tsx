@@ -1,5 +1,6 @@
 "use client";
 
+import RatingLine from "@/components/RatingLine";
 import { useCallback, useEffect, useRef, useState } from "react";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
 import DraftBoard from "@/components/draft/DraftBoard";
@@ -272,6 +273,8 @@ function Hub({
   const winner = standings[0];
   const [detail, setDetail] = useState<{ userId: string; round: number } | null>(null);
   const change = (id: string) => members.find((m) => m.user_id === id)?.rating_change ?? null;
+  const myMember = members.find((m) => m.user_id === userId);
+  const myRating = done && myMember?.rating_change != null ? { change: myMember.rating_change, after: myMember.rating_after } : null;
   // You can open a round once you've played it yourself, or anything once it's over.
   const canSee = (id: string, round: number) =>
     userId !== "spectator" &&
@@ -293,6 +296,7 @@ function Hub({
                 {winner && `${roundsCleared(winner)} of ${GAUNTLET_ROUNDS} rounds`}
                 {mine && winner?.userId !== userId && ` · you finished ${ordinal(mine.place)}`}
               </p>
+              {myRating && <RatingLine label="Gauntlet rating" change={myRating.change} after={myRating.after} />}
             </div>
           ) : (
             <h1 className="mt-1 text-2xl font-extrabold text-white">

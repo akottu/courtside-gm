@@ -194,6 +194,14 @@ async function applyRatings(
     .from("matches")
     .update({ host_rating_change: changes.host, guest_rating_change: changes.guest })
     .eq("id", match.id);
+  // Where each rating ended up, for "1015 → 1000 (−15)". Separate, so a
+  // database without supabase/rating-after.sql still records the changes.
+  const after = (id: string) => rows.find((r) => r.user_id === id)?.rating ?? null;
+  const { error: afterError } = await db
+    .from("matches")
+    .update({ host_rating_after: after(match.host_id), guest_rating_after: after(match.guest_id as string) })
+    .eq("id", match.id);
+  if (afterError) console.warn("[match] couldn't record ratings after (run supabase/rating-after.sql):", afterError.message);
 }
 
 async function ratingRows(db: SupabaseClient, match: MatchRow) {

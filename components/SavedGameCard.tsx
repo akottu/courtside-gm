@@ -1,5 +1,6 @@
 "use client";
 
+import { splitRecap } from "@/lib/recapShared";
 import { useState } from "react";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import RecapBadge from "@/components/RecapBadge";
@@ -130,7 +131,15 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
                 <h4 className="text-xs font-bold uppercase tracking-widest text-neutral-400">Recap</h4>
                 <RecapBadge source={game.recap_source} />
               </div>
-              <p className="text-xs leading-relaxed text-neutral-400">{game.recap_text}</p>
+              {(() => {
+                const { headline, body } = splitRecap(game.recap_text);
+                return (
+                  <>
+                    {headline && <p className="mb-1 font-recap text-sm tracking-wide text-white">{headline}</p>}
+                    <p className="text-xs leading-relaxed text-neutral-400">{body}</p>
+                  </>
+                );
+              })()}
             </div>
           )}
         </div>

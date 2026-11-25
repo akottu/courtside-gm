@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
 import GameNav from "@/components/play/GameNav";
+import RatingLine from "@/components/RatingLine";
 import BotWait from "@/components/play/BotWait";
 import { FullGmDraftPanel, FullGmFrontOffice } from "@/components/draft/FullGmPanels";
 import NominationPicker, { NominatedBy, NominationWaiting } from "@/components/draft/NominationPicker";
@@ -317,10 +317,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               {opp} hasn&rsquo;t submitted in 3 days &mdash; claim the win
             </button>
           )}
+          <GameNav origin={backTargetOf(match)} />
           <MatchExits match={match} userId={user.id} opp={opp} busy={busy} act={act} />
-          <Link href="/play/online" className="mx-auto rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-2 text-xs font-bold text-neutral-300 transition hover:bg-neutral-700">
-            ← Back to Online
-          </Link>
         </main>
       </>
     );
@@ -585,7 +583,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 )}
               </>
             )}
-            {(s.phase === "bidding" || s.phase === "nominating") && <GameNav origin={backTargetOf(match)} />}
+            <GameNav origin={backTargetOf(match)} />
 
             {s.phase === "placing" && s.pendingEntry && match.round_deadline && (
               match.format === "live" ? (
@@ -638,9 +636,6 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         </div>
 
         {s.history.length > 0 && <DraftHistory history={s.history} opponent={opp} />}
-        <Link href="/play/online" className="mx-auto rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-2 text-xs font-bold text-neutral-300 transition hover:bg-neutral-700">
-          ← Back to Online
-        </Link>
       </div>
     </main>
     </XFactorProvider>
@@ -719,12 +714,7 @@ function FinishedMatch({
               {match.xfactor ? " · ✨ X-Factor" : ""} &middot; {categoryName(match.category)}
             </p>
             {match.xfactor && <p className="mt-1 text-[11px] text-neutral-500">X-Factor games aren&rsquo;t rated.</p>}
-            {change !== null && (
-              <p className={`mt-1 font-mono text-sm font-bold ${change >= 0 ? "text-emerald-400" : "text-red-400"}`}>
-                {gameMode(mode).name} rating {change >= 0 ? "+" : ""}
-                {change}
-              </p>
-            )}
+            {change !== null && <RatingLine label={`${gameMode(mode).name} rating`} change={change} after={view.myRatingAfter} />}
           </div>
           {mode === "full-gm" && <FullGmFrontOffice draft={s} opponent={opp} />}
           </div>
@@ -732,7 +722,8 @@ function FinishedMatch({
         actions={
           <>
             {series && match.status === "done" && (
-              <div className="flex flex-wrap items-center justify-center gap-3">
+              // Sharing sits apart from the way out, so the two rows don't read as one group.
+              <div className="mb-8 flex flex-wrap items-center justify-center gap-3">
                 <CopyScoreBlock series={series} userRoster={s.userRoster} category={match.category} opponent={opp} />
                 <ShareButton
                   params={{

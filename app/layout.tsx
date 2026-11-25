@@ -14,11 +14,11 @@ const geistSans = localFont({
   variable: "--font-geist-sans",
   weight: "100 900",
 });
-// The recap's headline face (SIL Open Font License, app/fonts/Fraunces-OFL.txt).
-const fraunces = localFont({
-  src: "./fonts/FrauncesVF.woff2",
+// The recap's headline face (SIL Open Font License, app/fonts/JuliusSansOne-OFL.txt).
+const recapFont = localFont({
+  src: "./fonts/JuliusSansOne.woff2",
   variable: "--font-recap",
-  weight: "100 900",
+  weight: "400",
   display: "swap",
 });
 const geistMono = localFont({
@@ -114,7 +114,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased bg-[#0a0a0a] text-white`}
+        className={`${geistSans.variable} ${geistMono.variable} ${recapFont.variable} antialiased bg-[#0a0a0a] text-white`}
       >
         <script
           type="application/ld+json"

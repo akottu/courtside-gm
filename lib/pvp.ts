@@ -88,6 +88,9 @@ export interface MatchRow {
   winner_id: string | null;
   host_rating_change: number | null;
   guest_rating_change: number | null;
+  /** The rating each side ended on (supabase/rating-after.sql; absent on older games). */
+  host_rating_after?: number | null;
+  guest_rating_after?: number | null;
   version: number;
   last_move_at: string;
   created_at: string;
@@ -230,6 +233,7 @@ export function viewFor(match: MatchRow, userId: string) {
     myBidIn: flip ? match.guest_bid_in : match.host_bid_in,
     opponentBidIn: flip ? match.host_bid_in : match.guest_bid_in,
     myRatingChange: flip ? match.guest_rating_change : match.host_rating_change,
+    myRatingAfter: (flip ? match.guest_rating_after : match.host_rating_after) ?? null,
     myReady: flip ? match.guest_ready : match.host_ready,
     opponentReady: flip ? match.host_ready : match.guest_ready,
   };

@@ -26,7 +26,9 @@ export function rosterLines(roster: RecapPlayer[]): string {
 }
 
 const RULES = [
-  "- 4 to 6 sentences, one paragraph, no headings, no bullet points, no preamble.",
+  "- First line: a short, punchy headline of 2 to 5 words (like 'Rose Wins Game 7' or 'Upset in Six'),",
+  "  no period, no quotes, no markdown. Then a new line and the recap: 3 to 5 sentences in one paragraph,",
+  "  no bullet points, no preamble. The recap shouldn't repeat the headline.",
   "- Explain WHY it went the way it did: name the players who decided it, and call out any",
   "  player who was played out of position and what it cost.",
   "- Use the real scorelines and game numbers given. Never invent a statistic, award, or event that",

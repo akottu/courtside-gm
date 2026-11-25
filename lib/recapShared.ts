@@ -51,3 +51,24 @@ export function recapPlayers(roster: Roster): RecapPlayer[] {
 
 /** A box-score line for the prompt (single games only). */
 export type RecapBoxLine = Pick<BoxLine, "name" | "pts" | "reb" | "ast">;
+
+/**
+ * A recap's headline and story. Recaps are stored as "Headline\nStory";
+ * older ones are one paragraph with no headline.
+ */
+export function splitRecap(text: string): { headline: string | null; body: string } {
+  const t = text.trim();
+  const nl = t.indexOf("\n");
+  if (nl > 0) {
+    const first = t
+      .slice(0, nl)
+      .replace(/^(#+\s*|\*\*|headline:\s*)/i, "")
+      .replace(/\*\*$/, "")
+      .replace(/^["“]|["”]$/g, "")
+      .trim();
+    const body = t.slice(nl + 1).trim();
+    // A real headline is short and isn't a full sentence.
+    if (first && body && first.split(/\s+/).length <= 9 && !/[.!?]$/.test(first)) return { headline: first, body };
+  }
+  return { headline: null, body: t };
+}

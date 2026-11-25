@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { splitRecap } from "@/lib/recapShared";
 import BoxScore from "@/components/BoxScore";
 import RecapBadge from "@/components/RecapBadge";
 import { topScorer, type GameBox } from "@/lib/boxScore";
@@ -105,19 +106,9 @@ function XFactorSummary({ games }: { games: XEvent[][] }) {
   );
 }
 
-/**
- * Splits a recap into its first sentence (the lede) and the rest. Won't split
- * inside initials ("P.J. Tucker") or after Jr./Sr.
- */
-function splitLede(text: string): [string, string] {
-  const t = text.trim();
-  const m = /^(.+?(?<![A-Z]|\bJr|\bSr|\bSt)[.!?])\s+(?=["A-Z0-9])/.exec(t);
-  return m ? [m[1], t.slice(m[0].length)] : [t, ""];
-}
-
-/** The written recap: the first sentence as a headline-sized lede, the rest as the story. */
+/** The written recap: a short headline over the story. */
 function Recap({ text, source, loading, onRequestAI }: { text: string; source?: RecapSource; loading?: boolean; onRequestAI?: () => void }) {
-  const [lede, rest] = splitLede(text);
+  const { headline, body } = splitRecap(text);
   return (
     <section className="relative overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/60">
       <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-amber-400 to-amber-600/30" />
@@ -138,8 +129,10 @@ function Recap({ text, source, loading, onRequestAI }: { text: string; source?: 
           )}
         </div>
         <div className={loading ? "animate-pulse opacity-60" : ""}>
-          <p className="font-recap text-xl font-semibold leading-snug tracking-[-0.01em] text-white [font-optical-sizing:auto] sm:text-2xl">{lede}</p>
-          {rest && <p className="mt-3 text-[15px] leading-relaxed text-neutral-400">{rest}</p>}
+          {headline && (
+            <h3 className="font-recap text-2xl leading-tight tracking-wide text-white text-balance sm:text-3xl">{headline}</h3>
+          )}
+          <p className={`${headline ? "mt-3" : ""} text-[15px] leading-relaxed text-neutral-300`}>{body}</p>
         </div>
       </div>
     </section>
