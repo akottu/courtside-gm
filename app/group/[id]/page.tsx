@@ -359,12 +359,9 @@ function GroupPageInner({
 
         <InviteByName matchLink={link} matchCode={match.code} />
 
-        <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 text-center">
-          <p className="break-all font-mono text-xs text-neutral-300">{link}</p>
-          <p className="mt-2 text-xs text-neutral-500">
-            join code <span className="font-mono text-base font-bold tracking-widest text-amber-400">{match.code}</span>
-          </p>
-        </div>
+        <p className="text-center text-xs text-neutral-500">
+          or join code <span className="font-mono text-base font-bold tracking-widest text-amber-400">{match.code}</span>
+        </p>
 
         <div className="flex flex-wrap justify-center gap-3">
           {!isMember && (effectiveUserId || guestSession) && (

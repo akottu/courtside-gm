@@ -195,12 +195,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 : "Send this link to a friend. The draft starts as soon as they join."}
           </p>
           <InviteByName matchLink={link} matchCode={match.code} />
-          <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 p-4">
-            <p className="break-all font-mono text-xs text-neutral-300">{link}</p>
-            <p className="mt-2 text-xs text-neutral-500">
-              or join code <span className="font-mono text-base font-bold tracking-widest text-amber-400">{match.code}</span>
-            </p>
-          </div>
+          <p className="text-xs text-neutral-500">
+            or join code <span className="font-mono text-base font-bold tracking-widest text-amber-400">{match.code}</span>
+          </p>
           <div className="flex gap-3">
             <button
               className={primaryBtn}
@@ -211,7 +208,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 });
               }}
             >
-              {copied ? "Copied!" : "Copy link"}
+              {copied ? "Copied!" : "Copy invite link"}
             </button>
             <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "cancel", id: match.id })}>
               Cancel
@@ -351,21 +348,26 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             </div>
           ))}
         </div>
-        {view.myReady ? (
-          <p className="text-sm text-neutral-400">Waiting for {opp}&hellip;</p>
-        ) : (
-          <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "ready", id: match.id })}>
-            I&rsquo;m ready
-          </button>
-        )}
+        <div className="flex items-start justify-center gap-3">
+          <div className="flex flex-col items-center gap-1.5">
+            <button
+              className={secondaryBtn}
+              disabled={busy}
+              onClick={() => void act({ op: "leave", id: match.id }, () => router.push(backTargetOf(match) === "online" ? "/play/online" : "/play/friends"))}
+            >
+              Leave match
+            </button>
+            <p className="text-[11px] text-neutral-500">No penalty before the draft starts</p>
+          </div>
+          {view.myReady ? (
+            <p className={`${primaryBtn} pointer-events-none opacity-60`}>Waiting for {opp}&hellip;</p>
+          ) : (
+            <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "ready", id: match.id })}>
+              I&rsquo;m ready
+            </button>
+          )}
+        </div>
         {errorLine}
-        <button
-          className="text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-red-400 disabled:opacity-50"
-          disabled={busy}
-          onClick={() => void act({ op: "leave", id: match.id }, () => router.push(backTargetOf(match) === "online" ? "/play/online" : "/play/friends"))}
-        >
-          Leave match (no penalty)
-        </button>
         <BackButton to={backTargetOf(match)} />
       </Shell>
     );
