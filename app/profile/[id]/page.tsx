@@ -138,16 +138,16 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-4 py-8">
-        <div className="flex items-center gap-4">
-          <Avatar name={profile.display_name} url={profile.avatar_url} size={56} />
+      <main className="mx-auto flex min-h-screen w-full max-w-[1120px] flex-col gap-7 px-4 pb-16 pt-6 sm:px-6">
+        <div className="flex flex-wrap items-center gap-5">
+          <Avatar name={profile.display_name} url={profile.avatar_url} size={88} />
           <div className="min-w-0">
-            <h1 className="text-2xl font-extrabold text-white">
+            <h1 className="text-[30px] font-extrabold tracking-tight text-white sm:text-[34px]">
               <GmLabel name={profile.display_name} style={profile.avatar_url} />
             </h1>
             {profile.gm_title && (
               <div>
-                <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">{profile.gm_title}</p>
+                <p className="text-base font-bold text-amber-200">&ldquo;{profile.gm_title}&rdquo;</p>
                 {profile.gm_title_reason && (profile.gm_title_reason as string).length < 80 && !/keeping to|distinctive|1-3 words|actually,/i.test(profile.gm_title_reason as string) && (
                   <p className="text-[10px] italic text-neutral-600">{profile.gm_title_reason}</p>
                 )}
@@ -212,13 +212,13 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
 
             {(pvpRatings.length > 0) && (
               <section>
-                <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">Ratings</h2>
+                <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Ratings by mode</h2>
                 <ModeRatings ratings={pvpRatings} />
               </section>
             )}
 
             <section>
-              <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">Recent Games</h2>
+              <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Recent games</h2>
               <ul className="flex flex-col gap-2">
                 {(games ?? []).slice(0, showAllGames ? undefined : LIST_CAP).map((game) => (
                   <SavedGameCard key={game.id} game={game} />
