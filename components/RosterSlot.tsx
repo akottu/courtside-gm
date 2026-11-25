@@ -42,7 +42,7 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
         {penalty ? `Place here (-${penalty})` : "Place here"}
       </button>
     ) : (
-      <div className="w-full rounded-xl border-2 border-dashed border-neutral-800 px-3 py-3 text-sm text-neutral-600">
+      <div className="flex min-h-[52px] w-full items-center rounded-xl border border-dashed border-neutral-800 px-3 text-sm text-neutral-500">
         Open slot
       </div>
     );
@@ -56,10 +56,10 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
       : entry.player.teams[0] ? teamAbbrev(entry.player.teams[0]) : null;
 
     slot = (
-      <div className={`flex w-full items-center gap-2.5 rounded-xl border-2 px-2.5 py-2 ${
+      <div className={`flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border px-2.5 py-2 ${
         hasChemistry
           ? "border-emerald-500/40 bg-emerald-500/5"
-          : "border-neutral-800 bg-neutral-900"
+          : "border-neutral-800 bg-[#141414]"
       }`}>
         <PlayerSilhouette
           teams={entry.player.teams}
@@ -80,7 +80,7 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
               </span>
             )}
           </div>
-          <p className="text-xs text-neutral-500">{entry.player.positions.join("/")}</p>
+          <p className="text-xs text-neutral-400">{entry.player.positions.join("/")}</p>
           <TraitChip playerId={entry.player.id} />
         </div>
         {/* Right side: bid + rating info stacked vertically, right-aligned */}
@@ -111,7 +111,7 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
 
   return (
     <div className="flex flex-col gap-1">
-      <span className="pl-1 text-[10px] font-bold uppercase tracking-wider text-neutral-600">{positionLabel}</span>
+      <span className="pl-1 text-[11px] font-bold uppercase tracking-wider text-neutral-400">{positionLabel}</span>
       {slot}
     </div>
   );
