@@ -92,10 +92,6 @@ export default function DraftBoard({
   // "Player 7 of 10" while there's a player up.
   const drafted = filled(draft.userRoster) + filled(draft.cpuRoster);
   const progress = draft.currentPlayer && draft.phase !== "nominating" ? `Player ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}` : undefined;
-  // Who's still to come, best first so the order stays a surprise. Not in
-  // Mystery (players are hidden) or Nomination (you see them all to pick from).
-  const showComing = !renderBiddingCard && !draft.nomination && draft.queue.length > 0 && (draft.phase === "bidding" || draft.phase === "revealing" || draft.phase === "placing");
-  const coming = showComing ? [...draft.queue].sort((a, b) => b.rating - a.rating) : [];
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-[1180px] flex-col">
@@ -219,24 +215,6 @@ export default function DraftBoard({
             </div>
           </div>
         </div>
-
-        {coming.length > 0 && (
-          <section aria-labelledby="coming-h" className="flex flex-col gap-2.5">
-            <h2 id="coming-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
-              Still to come · {coming.length} more, best first (order&rsquo;s a surprise)
-            </h2>
-            <ul className="-mx-1 flex gap-2.5 overflow-x-auto px-1 pb-1">
-              {coming.map((p) => (
-                <li key={p.id} className="flex min-w-[128px] shrink-0 flex-col gap-0.5 rounded-xl border border-neutral-800 bg-[#121212] px-3 py-2.5">
-                  <span className="whitespace-nowrap text-[13px] font-bold text-white">{p.name}</span>
-                  <span className="text-xs text-neutral-400">
-                    {p.positions.join("/")} · <span className="font-mono font-bold text-amber-400">{p.rating}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
 
         {/* Every pick so far, latest first: who went where and for what, including passes and re-queues. */}
         {draft.history.length > 0 && <DraftHistory history={draft.history} opponent={opponent} defaultOpen newestFirst />}

@@ -144,71 +144,14 @@ export default function BidInput({
         </div>
       </div>
 
-      {/* Slider with +/- */}
-      <div className="mb-3 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setDigits((prev) => { const v = Math.max(0, (prev === "" ? 0 : Number(prev)) - 1); return v === 0 ? "" : String(v); })}
-          className="h-11 w-11 shrink-0 rounded-xl border border-neutral-700 text-lg font-bold text-neutral-200 hover:bg-neutral-800 active:scale-95"
-          aria-label="Decrease bid"
-        >
-          −
-        </button>
-        <input
-          type="range"
-          min={0}
-          max={max}
-          value={amount}
-          onChange={(e) => {
-            const v = Math.min(max, Math.max(0, Math.round(Number(e.target.value))));
-            setDigits(v === 0 ? "" : String(v));
-          }}
-          className="w-full accent-amber-500"
-        />
-        <button
-          type="button"
-          onClick={() => setDigits((prev) => { const v = Math.min(max, (prev === "" ? 0 : Number(prev)) + 1); return String(v); })}
-          className="h-11 w-11 shrink-0 rounded-xl border border-neutral-700 text-lg font-bold text-neutral-200 hover:bg-neutral-800 active:scale-95"
-          aria-label="Increase bid"
-        >
-          +
-        </button>
-      </div>
-
-      {/* Desktop: quick amounts (type a number for anything else) */}
-      <div className="hidden grid-cols-4 gap-2 md:grid">
-        {[1, 3, 5].map((n) => (
-          <button
-            key={n}
-            type="button"
-            disabled={n > max}
-            onClick={() => {
-              playTap();
-              setDigits(String(Math.min(n, max)));
-            }}
-            className="min-h-11 rounded-xl border border-neutral-700 font-mono text-sm font-bold text-neutral-100 transition hover:border-neutral-500 disabled:opacity-30"
-          >
-            ${n}
-          </button>
-        ))}
-        <button
-          type="button"
-          onClick={tapMax}
-          title={`Bid $${maxBid} to guarantee the win`}
-          className="min-h-11 rounded-xl border border-amber-700 font-mono text-sm font-bold text-amber-400 transition hover:border-amber-500"
-        >
-          Max ${maxBid}
-        </button>
-      </div>
-
-      {/* Phones: the number pad */}
-      <div className="grid grid-cols-3 gap-1.5 md:hidden">
+      {/* The number pad, on every screen: tap or type the amount. */}
+      <div className="grid grid-cols-3 gap-1.5">
         {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
           <button
             key={n}
             type="button"
             onClick={() => tapDigit(String(n))}
-            className={`${numpadBtn} h-12 bg-neutral-800 text-white hover:bg-neutral-700`}
+            className={`${numpadBtn} h-12 bg-neutral-800 text-white hover:bg-neutral-700 md:h-11`}
           >
             {n}
           </button>
@@ -216,7 +159,7 @@ export default function BidInput({
         <button
           type="button"
           onClick={tapBackspace}
-          className={`${numpadBtn} h-12 bg-neutral-800 text-neutral-400 hover:bg-neutral-700`}
+          className={`${numpadBtn} h-12 bg-neutral-800 text-neutral-400 hover:bg-neutral-700 md:h-11`}
           aria-label="Backspace"
         >
           <Icon name="backspace" className="text-xl" />
@@ -224,22 +167,22 @@ export default function BidInput({
         <button
           type="button"
           onClick={() => tapDigit("0")}
-          className={`${numpadBtn} h-12 bg-neutral-800 text-white hover:bg-neutral-700`}
+          className={`${numpadBtn} h-12 bg-neutral-800 text-white hover:bg-neutral-700 md:h-11`}
         >
           0
         </button>
         <button
           type="button"
           onClick={tapMax}
-          className={`${numpadBtn} h-12 bg-[#1f1708] text-sm font-extrabold text-amber-400 hover:bg-[#2a1f0a]`}
-          title={`Bid $${maxBid} to guarantee the win`}
+          className={`${numpadBtn} h-12 bg-[#1f1708] text-base font-extrabold text-amber-400 hover:bg-[#2a1f0a] md:h-11`}
+          title={`Bid $${maxBid}, enough to guarantee the win`}
         >
-          Max ${maxBid}
+          Max
         </button>
       </div>
 
       <p className="mt-2.5 text-center text-xs text-neutral-400">
-        Budget ${max} · Max ${maxBid} guarantees the win<span className="hidden md:inline"> · type a number, Enter to bid, P to pass</span>
+        Budget ${max} · Max guarantees the win<span className="hidden md:inline"> · type a number, Enter to bid, P to pass</span>
       </p>
 
       {/* Action buttons */}
