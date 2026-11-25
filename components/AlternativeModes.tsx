@@ -10,12 +10,14 @@ import { supabase } from "@/lib/supabase";
 /**
  * Alternative Modes on the home page: six mode tiles act as tabs. Tapping a
  * tile shows that mode's Play button and its all-time top 5:
- *   - Gauntlet: longest win streak
+ *   - Survival: longest win streak (saved as games.mode "gauntlet")
+ *   - Gauntlet (the group mode): Gauntlet rating
  *   - Playoff: titles, then finals, semis and runs
  *   - Deficit: wins, then the biggest budget gap won from
  *   - Mystery, Blacktop, Full GM, Nomination: total wins
  * Losses never cost a spot in any of them, so trying a mode is free.
- * Standings come from every row in public.games with that mode.
+ * Standings come from every row in public.games with that mode (Gauntlet's
+ * from public.ratings).
  *
  * Collapsed by default: only the tiles show until the player taps one, which
  * opens that mode's panel; tapping the open mode again closes it.
@@ -40,7 +42,8 @@ const MODES: ModeInfo[] = [
   { id: "nomination",  name: "Nomination",  emoji: "🎯", color: "#f97316", href: "/nomination",  tagline: "Take turns picking who's up for bid" },
   { id: "sunk-cost",   name: "Sunk Cost",   emoji: "💸", color: "#ec4899", href: "/sunk-cost",   tagline: "$50 · lose a bid, still pay it" },
   { id: "playoff-run", name: "Playoff",     emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "8 GMs · 3 rounds to a title" },
-  { id: "gauntlet",    name: "Gauntlet",    emoji: "🔥", color: "#ef4444", href: "/gauntlet",    tagline: "Climb 7 tiers of tougher CPUs" },
+  { id: "gauntlet",    name: "Survival",    emoji: "⏳", color: "#84cc16", href: "/survival",    tagline: "A tougher CPU every round · how long can you last?" },
+  { id: "group-gauntlet", name: "Gauntlet", emoji: "🔥", color: "#ef4444", href: "/play/friends?mode=gauntlet", tagline: "Group · lowest team score out each round · last one standing" },
 ];
 
 const TOP_N = 5;
@@ -52,7 +55,7 @@ interface ModeLeaderRow {
   wins: number;
   losses: number;
   net_wins: number;
-  /** Gauntlet only: longest consecutive-win streak. */
+  /** Survival only: longest consecutive-win streak. */
   best_streak?: number;
   /** Modes with a column table (Playoff, Deficit): one cell per STAT_COLUMNS entry. */
   stats?: StatCell[];
@@ -71,6 +74,7 @@ interface StatCell {
 const WINS_COLUMNS = [{ label: "Wins", title: "Games won" }];
 
 const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
+  "group-gauntlet": [{ label: "Rating", title: "Gauntlet rating" }],
   "playoff-run": [
     { label: "🏆", title: "Championships" },
     { label: "Finals", title: "Finals appearances" },
@@ -88,11 +92,12 @@ const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
 
 const GAUNTLET_COLUMNS = [{ label: "Streak", title: "Best streak" }];
 
-/** Every board has column names: its own, or Wins (Streak for Gauntlet). */
+/** Every board has column names: its own, or Wins (Streak for Survival). */
 const columnsFor = (modeId: string) => STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" ? GAUNTLET_COLUMNS : WINS_COLUMNS);
 
 const STANDINGS_LABEL: Record<string, string> = {
   gauntlet: "best streak",
+  "group-gauntlet": "Gauntlet rating",
   "playoff-run": "deepest runs",
   deficit: "total wins",
   mystery: "total wins",
@@ -135,7 +140,7 @@ export default function AlternativeModes() {
       <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">Alternative Modes</p>
 
       {/* Mode tabs */}
-      <div className="grid grid-cols-4 gap-1 sm:grid-cols-8" role="tablist">
+      <div className="grid grid-cols-5 gap-1" role="tablist">
         {modes.map((m) => {
           const selected = m.id === mode?.id;
           return (
@@ -275,8 +280,10 @@ export default function AlternativeModes() {
 async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
 
-  // Gauntlet: rank by longest consecutive win streak
+  // Survival (saved as "gauntlet"): rank by longest consecutive win streak
   if (modeId === "gauntlet") return fetchGauntletStreaks();
+  // Gauntlet, the group mode: its rating
+  if (modeId === "group-gauntlet") return fetchRatingStandings("gauntlet");
   // Playoff: titles, then finals, semis and runs as tiebreakers
   if (modeId === "playoff-run") return fetchPlayoffStandings();
   // Deficit: wins, then the biggest budget gap won from, then fewer games
@@ -330,7 +337,7 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   }));
 }
 
-/** Gauntlet leaderboard: longest consecutive win streak per user. */
+/** Survival leaderboard: longest consecutive win streak per user. */
 async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
 
@@ -493,6 +500,23 @@ async function fetchDeficitStandings(): Promise<ModeLeaderRow[]> {
       ],
     }));
 
+  return withProfiles(top);
+}
+
+/** A group mode's top GMs by rating (at least one game in it). */
+async function fetchRatingStandings(format: string): Promise<ModeLeaderRow[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("ratings")
+    .select("user_id, rating, wins, losses")
+    .eq("format", format)
+    .order("rating", { ascending: false })
+    .limit(50);
+  if (error) console.error(`${format} ratings:`, error.message);
+  const top = ((data ?? []) as { user_id: string; rating: number; wins: number; losses: number }[])
+    .filter((r) => r.wins + r.losses > 0)
+    .slice(0, TOP_N)
+    .map((r) => ({ user_id: r.user_id, wins: r.wins, losses: r.losses, net_wins: r.wins - r.losses, stats: [{ text: String(Math.round(r.rating)), empty: false }] }));
   return withProfiles(top);
 }
 

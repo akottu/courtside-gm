@@ -40,12 +40,12 @@ function projectedScore(strength: number): number {
   return SCORE_BASE + strength * SCORE_STRENGTH_FACTOR;
 }
 
-export function simulateGame(userStrength: number, cpuStrength: number, game: number, prefix = "sim"): GameResult {
+export function simulateGame(userStrength: number, cpuStrength: number, game: number, prefix = "sim", noiseScale = 1): GameResult {
   const userHomeCourt = USER_HOME_GAMES.has(game);
   // Each team gets independent, normally distributed variance: most nights
   // near the projection, the occasional big one either way.
-  const userVariance = scoreNoise(`${prefix}:user:${game}`);
-  const cpuVariance = scoreNoise(`${prefix}:cpu:${game}`);
+  const userVariance = scoreNoise(`${prefix}:user:${game}`) * noiseScale;
+  const cpuVariance = scoreNoise(`${prefix}:cpu:${game}`) * noiseScale;
   let userScore = Math.round(projectedScore(userStrength) + userVariance + (userHomeCourt ? HOME_COURT_BONUS : 0));
   let cpuScore = Math.round(projectedScore(cpuStrength) + cpuVariance + (!userHomeCourt ? HOME_COURT_BONUS : 0));
   if (userScore === cpuScore) {
@@ -128,7 +128,20 @@ export function seriesWinProbability(userStrength: number, cpuStrength: number):
  *   its own random draws. Default "sim" for 1v1 games (where restartStreams
  *   still resets for determinism).
  */
-export function simulateSeries(userRoster: Roster, cpuRoster: Roster, category?: string, streamPrefix?: string): SeriesResult {
+/**
+ * Survival plays with less night-to-night swing, so the better-drafted team
+ * wins far more often (+2 → ~82% of series, +4 → ~96%) while an upset is
+ * still possible. Everything else uses the full swing.
+ */
+export const SURVIVAL_NOISE_SCALE = 0.6;
+
+export function simulateSeries(
+  userRoster: Roster,
+  cpuRoster: Roster,
+  category?: string,
+  streamPrefix?: string,
+  opts: { noiseScale?: number } = {}
+): SeriesResult {
   const prefix = streamPrefix ?? "sim";
   if (!streamPrefix) {
     // 1v1 game: restart streams for determinism (same seed → same result).
@@ -144,7 +157,7 @@ export function simulateSeries(userRoster: Roster, cpuRoster: Roster, category?:
   let game = 1;
 
   while (userWins < 4 && cpuWins < 4 && game <= 7) {
-    const result = simulateGame(userStrength, cpuStrength, game, prefix);
+    const result = simulateGame(userStrength, cpuStrength, game, prefix, opts.noiseScale ?? 1);
     games.push(result);
     if (result.userWin) userWins++;
     else cpuWins++;

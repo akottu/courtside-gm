@@ -83,7 +83,10 @@ export default function CustomGameSetup() {
   const [saved] = useState(load);
   const savedMode =
     (saved.mode && isGroupChoice(saved.mode)) || (isGameMode(saved.mode) && gameMode(saved.mode).available) ? saved.mode : "standard";
-  const [mode, setMode] = useState<ModeChoice>(savedMode ?? "standard");
+  // ?mode=gauntlet (and any other mode id) preselects the mode, e.g. from the home page's Gauntlet card.
+  const urlMode = params.get("mode") as ModeChoice | null;
+  const fromUrl = urlMode && (isGroupChoice(urlMode) || (isGameMode(urlMode) && gameMode(urlMode).available)) ? urlMode : null;
+  const [mode, setMode] = useState<ModeChoice>(fromUrl ?? savedMode ?? "standard");
   const [opponent, setOpponent] = useState<Opponent>(saved.opponent ?? "link");
   const [difficulty, setDifficulty] = useState<CpuDifficulty>(saved.difficulty ?? "starter");
   const [groupSize, setGroupSize] = useState(saved.groupSize ?? 4);
