@@ -1,13 +1,15 @@
 "use client";
 
 import { PoolLabel } from "@/components/TeamBadge";
-import Icon, { EmojiIcon, IconText } from "@/components/Icon";
+import Icon from "@/components/Icon";
+import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
+import { useTabTitle } from "@/lib/useTabTitle";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
 import ModeSaveIndicator from "@/components/ModeSaveIndicator";
 import { chemistryBoost } from "@/lib/chemistry";
-import { DIFFICULTY_COLORS, DIFFICULTY_LABELS, type CpuDifficulty } from "@/lib/cpu";
+import { DIFFICULTY_LABELS, type CpuDifficulty } from "@/lib/cpu";
 import { createModeDraft, rulesOf } from "@/lib/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
 import { drawPool, poolName } from "@/lib/pools";
@@ -99,44 +101,203 @@ function clearRun() {
 
 const wins = (n: number) => `${n} win${n === 1 ? "" : "s"}`;
 
+// Tier colours as hex, for the ladder bars (the tier table keeps text classes).
+const TIER_HEX: Record<string, string> = {
+  Rookie: "#4ade80",
+  Pro: "#86efac",
+  Starter: "#fbbf24",
+  "All-Star": "#fcd34d",
+  Superstar: "#f87171",
+  "Hall of Fame": "#ef4444",
+  Legend: "#c084fc",
+};
+
+const BEST_KEY = "cgm-gauntlet-best";
+
+function loadBest(): number {
+  try {
+    return Number(localStorage.getItem(BEST_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+function saveBest(n: number) {
+  try {
+    if (n > loadBest()) localStorage.setItem(BEST_KEY, String(n));
+  } catch {}
+}
+
+/** The seven tiers, the one you're in lit up, rounds cleared as pips. */
+function Climb({ round, compact = false }: { round: number; compact?: boolean }) {
+  const now = tierIndexForRound(round);
+  const inTier = roundInTier(round);
+  return (
+    <ol aria-label="The climb" className={`m-0 flex list-none p-0 ${compact ? "gap-1.5" : "flex-wrap gap-2"}`}>
+      {GAUNTLET_TIERS.map((t, i) => {
+        const hex = TIER_HEX[t.name];
+        const done = i < now;
+        const current = i === now;
+        const endless = t.rounds === Infinity;
+        if (compact)
+          return (
+            <li key={t.name} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+              <span className="h-1.5 w-full rounded-full" style={{ background: done || current ? hex : "#262626" }} />
+              <span className={`truncate text-[11px] font-bold ${current ? "text-white" : "text-neutral-500"}`}>{t.name === "Hall of Fame" ? "HOF" : t.name}</span>
+            </li>
+          );
+        return (
+          <li
+            key={t.name}
+            aria-current={current ? "step" : undefined}
+            className={`flex min-w-0 flex-[1_1_120px] flex-col gap-2 rounded-[14px] border p-3 ${current ? "bg-[#1a1505]" : "border-neutral-800 bg-[#121212]"}`}
+            style={current ? { borderColor: hex } : undefined}
+          >
+            <span className="text-[13px] font-extrabold" style={{ color: done || current ? hex : "#a3a3a3" }}>
+              {t.name}
+            </span>
+            <span className="flex gap-[3px]" aria-hidden>
+              {endless ? (
+                <span className="h-1.5 flex-1 rounded-full" style={{ background: current ? hex : "repeating-linear-gradient(90deg,#262626 0 10px,transparent 10px 14px)" }} />
+              ) : (
+                Array.from({ length: t.rounds }, (_, k) => (
+                  <span
+                    key={k}
+                    className="h-1.5 flex-1 rounded-full"
+                    style={{ background: done || (current && k < inTier - 1) ? hex : current && k === inTier - 1 ? "#fafafa" : "#262626" }}
+                  />
+                ))
+              )}
+            </span>
+            <span className="text-[11px] text-neutral-400">
+              {done ? "cleared" : current ? (endless ? `round ${inTier}` : `round ${inTier} of ${t.rounds}`) : endless ? "forever" : `${t.rounds} rounds`}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** Above the draft board: where this round sits in the run. */
 function TierProgress({ round, poolId }: { round: number; poolId: string }) {
   const tier = tierForRound(round);
-  const tierIdx = tierIndexForRound(round);
   return (
-    <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
-      <div className="mb-2 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <EmojiIcon emoji={tier.emoji} className={`text-lg ${tier.color}`} />
-          <span className={`text-sm font-bold ${tier.color}`}>{tier.name} Tier</span>
-          <span className="text-xs text-neutral-500">
-            Round {roundInTier(round)}/{tier.rounds === Infinity ? "∞" : tier.rounds}
+    <div className={`${card} flex flex-col gap-3 px-4 py-3`}>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+        <span className="inline-flex items-center gap-2 font-bold text-red-300">
+          <Icon name="local_fire_department" className="text-red-400" />
+          Round {round}
+          <span className="font-normal text-neutral-400">
+            · {wins(round - 1)} so far
           </span>
-        </div>
-        <span className={`text-xs font-bold ${DIFFICULTY_COLORS[tier.difficulty] ?? "text-neutral-400"}`}>
-          {DIFFICULTY_LABELS[tier.difficulty] ?? tier.difficulty} CPU
+        </span>
+        <span className="text-neutral-400">
+          <span className="font-bold" style={{ color: TIER_HEX[tier.name] }}>{DIFFICULTY_LABELS[tier.difficulty] ?? tier.name} CPU</span> ·{" "}
+          <PoolLabel id={poolId} className="inline-flex max-w-[220px] align-bottom" />
         </span>
       </div>
-      <div className="flex gap-1">
-        {GAUNTLET_TIERS.map((t, i) => (
-          <div
-            key={t.name}
-            title={t.name}
-            className={`h-1.5 flex-1 rounded-full ${i === tierIdx ? "bg-amber-500" : i < tierIdx ? "bg-green-500/60" : "bg-neutral-800"}`}
-          />
-        ))}
-      </div>
-      <p className="mt-1.5 text-center text-xs text-neutral-500">
-        <PoolLabel id={poolId} name={`${poolName(poolId)} Pool`} />
-        {round > 1 && <> · <Icon name="local_fire_department" /> {wins(round - 1)}</>}
-      </p>
+      <Climb round={round} compact />
     </div>
+  );
+}
+
+/** Between runs: your streak, the climb, and the button to play the next round. */
+function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onNewRun: (() => void) | null }) {
+  const [best, setBest] = useState(0);
+  useEffect(() => setBest(loadBest()), []);
+  const tier = tierForRound(run.round);
+  const streak = run.round - 1;
+  const recent = [...run.results].reverse().slice(0, 5);
+  return (
+    <PageMain className="max-w-[1040px]">
+      <PageHeader title={null} />
+      <section className="flex flex-wrap items-center gap-5 rounded-[24px] border border-red-900 bg-[#170909] p-6">
+        <div className="min-w-0 flex-[1_1_380px]">
+          <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-red-300">
+            <Icon name="local_fire_department" className="text-red-500" /> Gauntlet{streak > 0 ? " · your run" : ""}
+          </p>
+          <h1 className="mt-2 text-[34px] font-extrabold tracking-tight text-white sm:text-[40px]">
+            {streak > 0 ? (
+              <>
+                <span className="font-mono text-red-300">{streak}</span> {streak === 1 ? "win" : "wins"} in a row
+              </>
+            ) : (
+              "How far can you go?"
+            )}
+          </h1>
+          <p className="mt-1.5 text-[15px] text-neutral-200">
+            {streak > 0 ? `Next: round ${run.round} vs ${aOrAn(DIFFICULTY_LABELS[tier.difficulty] ?? tier.name)} CPU` : "A fresh draft every round against a tougher CPU. Lose one series and the run is over."}
+            {best > 0 && ` · best ever: ${best}`}
+          </p>
+        </div>
+        <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
+          <button
+            onClick={onPlay}
+            className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-red-500 text-xl font-extrabold text-white transition hover:bg-red-400 active:scale-[0.98]"
+          >
+            <Icon name="play_arrow" className="text-2xl" /> {streak > 0 ? `Play round ${run.round}` : "Start a run"}
+          </button>
+          <p className="text-center text-[13px] text-neutral-300">Random pool · one series lost ends the run</p>
+          {onNewRun && (
+            <button onClick={onNewRun} className="min-h-10 text-sm font-semibold text-neutral-400 hover:text-white">
+              Start over from round 1
+            </button>
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="climb-h" className="flex flex-col gap-2.5">
+        <SectionLabel id="climb-h">The climb</SectionLabel>
+        <Climb round={run.round} />
+      </section>
+
+      <div className="flex flex-wrap items-start gap-5">
+        {recent.length > 0 && (
+          <section aria-labelledby="log-h" className={`${card} min-w-0 flex-[1_1_420px] p-[18px]`}>
+            <div className="flex items-baseline justify-between">
+              <SectionLabel id="log-h">Run so far</SectionLabel>
+              {run.results.length > recent.length && <span className="text-[13px] text-neutral-400">last {recent.length} of {run.results.length}</span>}
+            </div>
+            <RunLog results={recent} />
+          </section>
+        )}
+        <section aria-labelledby="odds-h" className={`${card} flex min-w-0 flex-[1_1_280px] flex-col gap-2 p-[18px]`}>
+          <SectionLabel id="odds-h">How it&rsquo;s decided</SectionLabel>
+          <p className="text-sm leading-relaxed text-neutral-300">
+            Each round is a 7-game series. The better-drafted team usually wins: 2 points of team score is about an 83% series, 4 points about 95%.
+          </p>
+          <p className="text-sm leading-relaxed text-neutral-300">Five rounds per tier, then Legend for as long as you last.</p>
+        </section>
+      </div>
+    </PageMain>
+  );
+}
+
+const aOrAn = (w: string) => (/^[aeiou]/i.test(w) ? `an ${w}` : `a ${w}`);
+
+function RunLog({ results }: { results: RoundResult[] }) {
+  return (
+    <ul className="mt-2 list-none p-0">
+      {results.map((r) => (
+        <li key={r.round} className="flex items-center gap-3 border-b border-[#1c1c1c] py-2.5 text-sm last:border-0">
+          <span className="w-8 font-mono text-neutral-400">R{r.round}</span>
+          <PoolLabel id={r.poolId} className="min-w-0 flex-1" />
+          <span className="w-[84px] text-neutral-400">{r.tierName}</span>
+          <span className={`w-10 text-right font-mono font-bold ${r.series.winner === "user" ? "text-green-300" : "text-red-300"}`}>
+            {r.series.userWins}-{r.series.cpuWins}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 function GauntletInner() {
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const [run, setRun] = useState<SavedRun | null>(null);
-  const [resumeOffer, setResumeOffer] = useState<SavedRun | null>(null);
+  // The hub shows before a run starts (or resumes); null once a round is drafting.
+  const [hub, setHub] = useState<{ run: SavedRun; resumed: boolean } | null>(null);
   const recordedRound = useRef<number | null>(null);
 
   const startRound = useCallback(
@@ -145,6 +306,7 @@ function GauntletInner() {
       const poolId = pickRandomPool();
       setDraft(createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: tierForRound(round).difficulty }));
       setRun({ round, results });
+      setHub(null);
       recordedRound.current = null;
       window.scrollTo(0, 0);
     },
@@ -154,9 +316,8 @@ function GauntletInner() {
   // localStorage is read after mount so the server and client renders agree.
   useEffect(() => {
     const saved = loadRun();
-    if (saved) setResumeOffer(saved);
-    else startRound(1, []);
-  }, [startRound]);
+    setHub(saved ? { run: saved, resumed: true } : { run: { round: 1, results: [] }, resumed: false });
+  }, []);
 
   const done = draft?.phase === "done";
   const round = run?.round ?? 0;
@@ -187,56 +348,40 @@ function GauntletInner() {
       },
     ];
     setRun({ round: run.round, results });
-    if (series.winner === "user") saveRun({ round: run.round + 1, results });
-    else clearRun();
+    if (series.winner === "user") {
+      saveRun({ round: run.round + 1, results });
+      saveBest(run.round);
+    } else clearRun();
   }, [series, run, draft]);
 
-  if (resumeOffer && !run) {
-    const t = tierForRound(resumeOffer.round);
+  useTabTitle(hub ? (hub.run.round > 1 ? `Gauntlet · Round ${hub.run.round}` : "Gauntlet") : run ? `Gauntlet · Round ${run.round}` : null);
+
+  if (hub) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 px-4 py-10">
-        <div className="text-center">
-          <span className="text-4xl text-red-400"><Icon name="local_fire_department" /></span>
-          <h1 className="mt-2 text-2xl font-extrabold text-white">Gauntlet Run in Progress</h1>
-          <p className="mt-2 text-sm text-neutral-400">
-            <span className={t.color}>
-              <EmojiIcon emoji={t.emoji} /> {t.name} Tier
-            </span>
-            {" · "}Round {roundInTier(resumeOffer.round)}
-            {" · "}
-            {wins(resumeOffer.round - 1)}
-          </p>
-        </div>
-        <div className="flex gap-3">
-          <button
-            onClick={() => startRound(resumeOffer.round, resumeOffer.results)}
-            className="rounded-xl bg-amber-500 px-6 py-3 text-sm font-bold text-black transition hover:bg-amber-400"
-          >
-            Resume Run
-          </button>
-          <button
-            onClick={() => {
-              clearRun();
-              startRound(1, []);
-            }}
-            className="rounded-xl border border-neutral-700 bg-neutral-800 px-6 py-3 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"
-          >
-            New Run
-          </button>
-        </div>
-      </main>
+      <GauntletHub
+        run={hub.run}
+        onPlay={() => startRound(hub.run.round, hub.run.results)}
+        onNewRun={
+          hub.resumed
+            ? () => {
+                clearRun();
+                setHub({ run: { round: 1, results: [] }, resumed: false });
+              }
+            : null
+        }
+      />
     );
   }
 
   if (!draft || !run) {
-    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the Gauntlet…</main>;
+    return <main className="flex min-h-[60vh] items-center justify-center text-neutral-500">Setting up the Gauntlet…</main>;
   }
 
   if (!done || !series) {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={`🔥 Gauntlet · Round ${run.round}`}
+        categoryName={`Gauntlet · Round ${run.round}`}
         onBid={bid}
         onPass={pass}
         onPlace={place}
@@ -256,35 +401,30 @@ function GauntletInner() {
 
   const status = (
     <div className="flex flex-col gap-3">
-      <TierProgress round={run.round} poolId={draft.category} />
-      <div
-        className={`rounded-2xl border px-6 py-4 text-center ${
-          won ? "border-green-500/40 bg-green-500/5" : "border-red-500/40 bg-red-500/5"
-        }`}
-      >
-        <p className={`text-xs font-bold uppercase tracking-widest ${won ? "text-green-400" : "text-red-400"}`}>
-          <IconText text={won ? `${tier.emoji} ${tier.name} Tier — Round ${roundInTier(run.round)} cleared` : "Eliminated"} />
+      <div className={`${card} flex flex-wrap items-center justify-between gap-3 px-4 py-3`}>
+        <p className="inline-flex items-center gap-2 text-[15px] font-bold text-white">
+          <Icon name="local_fire_department" className="text-red-400" />
+          {won ? `${wins(streak)} in a row` : `Final streak: ${wins(streak)}`}
         </p>
-        <p className="mt-1 text-lg font-bold text-white"><Icon name="local_fire_department" className="text-red-400" /> {won ? `${wins(streak)} in a row` : `Final streak: ${wins(streak)}`}</p>
-        {won && (
-          <p className="mt-1 text-xs text-neutral-500">
-            Next: Round {run.round + 1} · <span className={nextTier.color}>{nextTier.name}</span> ·{" "}
-            {DIFFICULTY_LABELS[nextTier.difficulty]} CPU
-          </p>
-        )}
+        <p className="text-sm text-neutral-400">
+          {won ? (
+            <>
+              Next: round {run.round + 1} vs{" "}
+              <span className="font-bold" style={{ color: TIER_HEX[nextTier.name] }}>
+                {DIFFICULTY_LABELS[nextTier.difficulty]} CPU
+              </span>
+            </>
+          ) : (
+            <>Lost in round {run.round} · {tier.name} tier</>
+          )}
+        </p>
       </div>
       {tierUp && (
-        <div className="rounded-xl border border-amber-500/40 bg-amber-500/5 px-4 py-3 text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Tier Up!</p>
-          <p className="mt-1 text-sm text-white">
-            <span className={tier.color}>
-              <EmojiIcon emoji={tier.emoji} /> {tier.name}
-            </span>
-            {" "}<Icon name="arrow_forward" />{" "}
-            <span className={nextTier.color}>
-              <EmojiIcon emoji={nextTier.emoji} /> {nextTier.name}
-            </span>
-          </p>
+        <div className="flex items-center justify-center gap-2 rounded-[18px] border border-amber-500/40 bg-[#1a1305] px-4 py-3 text-sm font-bold">
+          <span className="text-xs uppercase tracking-[0.16em] text-amber-400">Tier up</span>
+          <span style={{ color: TIER_HEX[tier.name] }}>{tier.name}</span>
+          <Icon name="arrow_forward" className="text-neutral-400" />
+          <span style={{ color: TIER_HEX[nextTier.name] }}>{nextTier.name}</span>
         </div>
       )}
     </div>
@@ -336,29 +476,22 @@ function GauntletInner() {
               Run it back
             </ResultButton>
           )}
+          {!won && (
+            <ResultButton variant="quiet" onClick={() => setHub({ run: { round: 1, results: [] }, resumed: false })}>
+              The climb
+            </ResultButton>
+          )}
           <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
             Home
           </ResultButton>
         </>
       }
     >
-      {run.results.length > 0 && (
-        <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 px-5 py-4">
-          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-400">Run so far</p>
-          <div className="flex flex-col gap-1">
-            {run.results.map((r) => (
-              <div key={r.round} className="flex items-center justify-between text-xs">
-                <span className="text-neutral-400">
-                  R{r.round} · <PoolLabel id={r.poolId} /> ·{" "}
-                  <span className={DIFFICULTY_COLORS[r.difficulty] ?? "text-neutral-400"}>{r.tierName}</span>
-                </span>
-                <span className={r.series.winner === "user" ? "font-bold text-green-400" : "font-bold text-red-400"}>
-                  {r.series.userWins}–{r.series.cpuWins}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+      {run.results.length > 1 && (
+        <section aria-labelledby="runlog-h" className={`${card} px-5 py-4`}>
+          <SectionLabel id="runlog-h">Run so far</SectionLabel>
+          <RunLog results={[...run.results].reverse()} />
+        </section>
       )}
     </ModeResults>
   );

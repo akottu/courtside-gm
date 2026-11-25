@@ -24,9 +24,22 @@ export const btnTeal =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-[14px] bg-teal-400 px-5 text-[15px] font-extrabold text-teal-950 transition hover:bg-teal-300 active:scale-[0.98] disabled:opacity-50";
 
 /** The small, tracked-out label over a section. */
-export function SectionLabel({ children, className = "", as: As = "h2", id }: { children: React.ReactNode; className?: string; as?: "h2" | "h3" | "p"; id?: string }) {
+export function SectionLabel({
+  children,
+  className = "",
+  as: As = "h2",
+  id,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  as?: "h2" | "h3" | "p";
+  id?: string;
+}) {
   return (
-    <As id={id} className={`text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 ${className}`}>
+    <As
+      id={id}
+      className={`text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 ${className}`}
+    >
       {children}
     </As>
   );
@@ -47,30 +60,63 @@ export function PageHeader({
   return (
     <div className="flex flex-col gap-3">
       {back && (
-        <Link href={back.href} className="inline-flex min-h-8 items-center gap-1.5 self-start text-sm font-semibold text-neutral-400 hover:text-white">
+        <Link
+          href={back.href}
+          className="inline-flex min-h-8 items-center gap-1.5 self-start text-sm font-semibold text-neutral-400 hover:text-white"
+        >
           <Icon name="arrow_back" /> {back.label}
         </Link>
       )}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-[34px]">{title}</h1>
-          {subtitle && <p className="mt-1.5 text-[15px] text-neutral-400">{subtitle}</p>}
+      {(title || right) && (
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="min-w-0">
+            {title && (
+              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-[34px]">
+                {title}
+              </h1>
+            )}
+            {subtitle && (
+              <p className="mt-1.5 text-[15px] text-neutral-400">{subtitle}</p>
+            )}
+          </div>
+          {right}
         </div>
-        {right}
-      </div>
+      )}
     </div>
   );
 }
 
 /** The page body: the redesign's width and gutters. */
-export function PageMain({ children, className = "", wide = false }: { children: React.ReactNode; className?: string; wide?: boolean }) {
-  return <main className={`mx-auto flex w-full ${wide ? "max-w-[1180px]" : "max-w-[1120px]"} flex-col gap-6 px-4 pb-16 pt-5 sm:px-6 ${className}`}>{children}</main>;
+export function PageMain({
+  children,
+  className = "",
+  wide = false,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  wide?: boolean;
+}) {
+  return (
+    <main
+      className={`mx-auto flex w-full ${wide ? "max-w-[1180px]" : "max-w-[1120px]"} flex-col gap-6 px-4 pb-16 pt-5 sm:px-6 ${className}`}
+    >
+      {children}
+    </main>
+  );
 }
 
 /** A green dot and a line, for live counts. */
-export function LiveDot({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+export function LiveDot({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
-    <span className={`inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 ${className}`}>
+    <span
+      className={`inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 ${className}`}
+    >
       <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden />
       {children}
     </span>
@@ -78,6 +124,14 @@ export function LiveDot({ children, className = "" }: { children: React.ReactNod
 }
 
 /** An icon in a mode's colour. */
-export function ModeIcon({ icon, color, className = "" }: { icon: IconName; color: string; className?: string }) {
+export function ModeIcon({
+  icon,
+  color,
+  className = "",
+}: {
+  icon: IconName;
+  color: string;
+  className?: string;
+}) {
   return <Icon name={icon} className={className} style={{ color }} />;
 }
