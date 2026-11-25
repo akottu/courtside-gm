@@ -1,25 +1,28 @@
 "use client";
 
-import Icon from "@/components/Icon";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import ModePicker, { isGroupChoice, type GroupModeId, type ModeChoice } from "@/components/play/ModePicker";
+import Icon, { EmojiIcon } from "@/components/Icon";
+import { modeInfo } from "@/components/home/modeInfo";
+import { type GroupModeId } from "@/components/play/ModePicker";
+import { btnTeal, onlineCard } from "@/components/ui";
 import { useAuth } from "@/lib/AuthContext";
-import { groupAction } from "@/lib/groupClient";
-import { ONLINE_GROUP_SIZE, ONLINE_LIST_HOURS } from "@/lib/groupDraft";
+import { ONLINE_LIST_HOURS } from "@/lib/groupDraft";
 import { hoursLabel, ONLINE_GAUNTLET_ROUND_HOURS, roundHoursLabel } from "@/lib/groupGauntlet";
 import { matchAction } from "@/lib/matchClient";
-import { gameMode, isGameMode, type GameModeId } from "@/lib/modes";
+import { GAME_MODES, gameMode, isGameMode, type GameModeId } from "@/lib/modes";
 import { LIVE_BID_SECONDS } from "@/lib/pvp";
-import { Choice } from "@/components/play/SetupControls";
+import { useOnlineLobby } from "@/lib/useOnline";
 
 type Pace = "async" | "live";
+
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 // Online remembers its own choices, separate from Custom Game.
 const CACHE_KEY = "csgm:online-settings";
 
 interface Saved {
-  mode: ModeChoice;
+  mode: string;
   pace: Pace;
 }
 
@@ -32,40 +35,31 @@ function load(): Partial<Saved> {
 }
 
 /**
- * Online: rated games against people you don't know yet, with a random
- * pool (pools don't change ratings, modes do). The 1v1 modes: pick the pace;
- * Quick match joins the oldest open game of that mode and pace, or opens one
- * that shows up for others. The group modes (Playoff Run, Gauntlet): there's
- * always one open lobby per mode; it starts when its seats fill, and the next
- * one opens.
+ * Online's 1v1 finder: rated games against people you don't know yet, with a
+ * random pool (pools don't change ratings, modes do). Pick the mode and pace;
+ * Find joins the oldest open game that fits, or opens one that shows up for
+ * others. The group modes have their own lobby cards (LobbyCard).
  */
 export default function OnlineSetup() {
   const router = useRouter();
   const { loading, user, signInWithGoogle } = useAuth();
   const [saved] = useState(load);
-  const [mode, setMode] = useState<ModeChoice>(
-    saved.mode && (isGroupChoice(saved.mode) || (isGameMode(saved.mode) && gameMode(saved.mode).available)) ? saved.mode : "standard"
-  );
+  const [mode, setMode] = useState<GameModeId>(saved.mode && isGameMode(saved.mode) && gameMode(saved.mode).available ? saved.mode : "standard");
   const [pace, setPace] = useState<Pace>(saved.pace ?? "async");
   // Online live games always use the standard shot clock (Custom Game lets you pick).
   const shotClock = LIVE_BID_SECONDS;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const group = isGroupChoice(mode) ? mode : null;
-
   if (loading) return null;
   if (!user) {
     return (
-      <div className="w-full rounded-2xl border border-neutral-800 bg-neutral-900/40 px-5 py-6 text-center">
-        <p className="text-sm text-neutral-400">Sign in to play people online.</p>
-        <button
-          onClick={() => void signInWithGoogle()}
-          className="mt-3 rounded-xl bg-amber-500 px-4 py-2 text-sm font-bold text-black transition hover:bg-amber-400"
-        >
-          Sign in with Google
+      <section className={`${onlineCard} flex w-full flex-col gap-3 p-5 text-center sm:p-[22px]`}>
+        <p className="text-[15px] text-neutral-200">Rated games against real GMs, in every mode. Sign in to play.</p>
+        <button onClick={() => void signInWithGoogle()} className={`${btnTeal} mx-auto`}>
+          Sign in to play online
         </button>
-      </div>
+      </section>
     );
   }
 
@@ -84,8 +78,8 @@ export default function OnlineSetup() {
     const clock = pace === "live" ? shotClock : undefined;
     const result =
       kind === "quick"
-        ? await matchAction({ op: "quick", mode: mode as GameModeId, format, shotClock: clock })
-        : await matchAction({ op: "create", mode: mode as GameModeId, format, shotClock: clock, visibility: "public" });
+        ? await matchAction({ op: "quick", mode, format, shotClock: clock })
+        : await matchAction({ op: "create", mode, format, shotClock: clock, visibility: "public" });
     setBusy(false);
     if (!result.ok) {
       setError(result.error);
@@ -94,143 +88,111 @@ export default function OnlineSetup() {
     router.push(`/match/${result.data.id as string}`);
   }
 
+  const def = gameMode(mode);
   return (
-    <div className="flex w-full flex-col gap-4 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 text-left">
-      <ModePicker
-        value={mode}
-        includeGroups
-        onChange={(m: ModeChoice) => {
-          setMode(m);
-          remember({ mode: m });
-        }}
-      />
-
-      {group ? (
-        <OnlineLobby mode={group} />
-      ) : (
-      <>
-      <Choice
-        label="Pace"
-        value={pace}
-        onChange={(v) => {
-          setPace(v);
-          remember({ pace: v });
-        }}
-        options={[
-          ["async", "Async", "A day per move, like Words with Friends"],
-          ["live", "Live", `Both on now; ${shotClock}s shot clock per bid`],
-        ]}
-      />
-
-      <p className="-mt-1 text-center text-[11px] text-neutral-500"><Icon name="casino" /> Random pool · rated as {gameMode(mode).name}</p>
-
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <button
-          onClick={() => void run("quick")}
-          disabled={busy}
-          className="rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 disabled:opacity-50 sm:flex-[2]"
-        >
-          {busy ? "Finding a game…" : "Quick match"}
-        </button>
-        <button
-          onClick={() => void run("create")}
-          disabled={busy}
-          className="rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-2.5 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700 disabled:opacity-50 sm:flex-1"
-        >
-          Open a new game
-        </button>
+    <section aria-labelledby="find-h" className={`${onlineCard} flex w-full flex-col gap-4 p-5 text-left sm:p-[22px]`}>
+      <h2 id="find-h" className="text-xl font-extrabold text-white">
+        Find a 1v1
+      </h2>
+      <div role="group" aria-label="Mode" className="flex flex-wrap gap-2">
+        {GAME_MODES.filter((m) => m.available).map((m) => {
+          const on = m.id === mode;
+          return (
+            <button
+              key={m.id}
+              aria-pressed={on}
+              onClick={() => {
+                setMode(m.id);
+                remember({ mode: m.id });
+              }}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-bold transition ${
+                on ? "text-white" : "border-[#1f2d2d] bg-[#0f1717] text-neutral-300 hover:border-[#2f4545]"
+              }`}
+              style={on ? { borderColor: m.color, background: `${m.color}1f` } : undefined}
+            >
+              <EmojiIcon emoji={m.emoji} style={{ color: m.color }} /> {m.name}
+            </button>
+          );
+        })}
       </div>
-      <p className="-mt-2 text-center text-[11px] text-neutral-600">Quick match joins the oldest open game that fits, or opens one for you.</p>
+      <div className="flex flex-wrap items-center gap-3">
+        <div role="group" aria-label="Pace" className="inline-flex rounded-xl border border-[#1f2d2d] bg-[#0f1717] p-1">
+          {(["live", "async"] as const).map((p) => (
+            <button
+              key={p}
+              aria-pressed={pace === p}
+              onClick={() => {
+                setPace(p);
+                remember({ pace: p });
+              }}
+              className={`min-h-10 rounded-[9px] px-4 text-sm font-bold transition ${pace === p ? "bg-teal-900 text-teal-50" : "text-neutral-400 hover:text-white"}`}
+            >
+              {p === "live" ? `Live · ${shotClock}s` : "Async · a day a move"}
+            </button>
+          ))}
+        </div>
+        <p className="text-[13px] text-neutral-400">
+          <Icon name="casino" /> Random pool · rated as {def.name}
+        </p>
+      </div>
+      <button onClick={() => void run("quick")} disabled={busy} className={`${btnTeal} min-h-[60px] text-xl`}>
+        <Icon name="bolt" /> {busy ? "Finding a game…" : `Find a ${def.name} game`}
+      </button>
+      <p className="-mt-1 text-center text-xs text-neutral-400">
+        Joins the oldest open game that fits, or opens one others can join.{" "}
+        <button onClick={() => void run("create")} disabled={busy} className="font-semibold text-teal-300 underline-offset-2 hover:underline">
+          Open a new game instead
+        </button>
+      </p>
       {error && <p className="text-xs text-red-400">{error}</p>}
-      </>
-      )}
-    </div>
+    </section>
   );
 }
 
-interface Lobby {
-  id: string | null;
-  joined: number;
-  size: number;
-  member: boolean;
-  started: boolean;
-}
-
-/**
- * The open Online lobby for a group mode: how full it is, and a button to
- * take a seat (or go to the one you're in). Joining when there's no lobby
- * opens the next one.
- */
-function OnlineLobby({ mode }: { mode: GroupModeId }) {
-  const router = useRouter();
-  const [lobby, setLobby] = useState<Lobby | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const gauntlet = mode === "gauntlet";
-
-  const load = useCallback(async () => {
-    const res = await groupAction({ op: "online_lobby", mode });
-    if (res.ok) setLobby(res.data as unknown as Lobby);
-  }, [mode]);
-
-  useEffect(() => {
-    setLobby(null);
-    void load();
-    const t = setInterval(() => void load(), 15_000);
-    return () => clearInterval(t);
-  }, [load]);
-
-  async function join() {
-    if (lobby?.member && lobby.id) {
-      router.push(`/group/${lobby.id}`);
-      return;
-    }
-    setBusy(true);
-    setError(null);
-    const res = await groupAction({ op: "online_lobby", mode, join: true });
-    setBusy(false);
-    if (!res.ok) {
-      setError(res.error);
-      return;
-    }
-    router.push(`/group/${(res.data as unknown as Lobby).id}`);
-  }
-
-  const size = lobby?.size ?? ONLINE_GROUP_SIZE;
-  const joined = lobby?.joined ?? 0;
+/** The open Online lobby for a group mode: seats filling up, and a button to take one. */
+export function LobbyCard({ mode }: { mode: GroupModeId }) {
+  const { user, signInWithGoogle } = useAuth();
+  const { lobby, size, joined, join, busy, error } = useOnlineLobby(mode);
+  const cut = mode === "gauntlet";
+  const info = modeInfo(cut ? "cut" : "playoff-run");
   return (
-    <div className="flex flex-col gap-3">
-      <div className="rounded-xl border border-neutral-800 bg-neutral-950/50 px-4 py-3">
-        <div className="flex items-baseline justify-between">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-neutral-500">Open lobby</p>
-          <p className="font-mono text-sm font-bold text-white">
-            {lobby ? joined : "–"}
-            <span className="text-neutral-500">/{size}</span>
-          </p>
+    <article className={`${onlineCard} flex flex-col gap-3 p-[18px]`}>
+      <div className="flex items-start justify-between gap-2.5">
+        <div className="flex items-center gap-2.5">
+          <Icon name={info.icon} className="text-[26px]" style={{ color: info.color }} />
+          <div>
+            <h3 className="text-lg font-extrabold text-white">{info.name} lobby</h3>
+            <p className="text-[13px] text-neutral-400">{cut ? "Lowest team score is cut each round" : "One pool, sealed lists, then a bracket"}</p>
+          </div>
         </div>
-        <div className="mt-2 flex gap-1">
+        {user && (
+          <span className="font-mono text-[15px] font-bold text-teal-300">
+            {lobby ? joined : "–"}/{size}
+          </span>
+        )}
+      </div>
+      {user && (
+        <div className="flex flex-wrap gap-1.5" role="img" aria-label={`${joined} of ${size} seats taken`}>
           {Array.from({ length: size }, (_, i) => (
-            <div key={i} className={`h-1.5 flex-1 rounded-full ${i < joined ? (gauntlet ? "bg-red-500" : "bg-yellow-500") : "bg-neutral-800"}`} />
+            <span key={i} className={`h-7 w-7 rounded-full ${i < joined ? "border-2 border-teal-400 bg-teal-900" : "border-2 border-dashed border-[#2a3a3a]"}`} />
           ))}
         </div>
-        <p className="mt-2 text-[11px] leading-relaxed text-neutral-400">
-          {gauntlet
-            ? `Starts the moment ${size} GMs are in. Last GM standing: each round everyone drafts the same pool against the same CPU, the lowest team score is cut, and you get ${roundHoursLabel(ONLINE_GAUNTLET_ROUND_HOURS)} per round.`
-            : `Starts the moment ${size} GMs are in. Everyone submits a sealed list on one shared pool, with ${hoursLabel(ONLINE_LIST_HOURS)} to get it in, then the teams play a bracket.`}{" "}
-          A new lobby opens as soon as this one fills.
-        </p>
-      </div>
-      <p className="-mt-1 text-center text-[11px] text-neutral-500">
-        <Icon name="casino" /> Random pool{gauntlet ? " each round" : ""} · rated as {gauntlet ? "The Cut" : "Playoff Run"}, against the other people in it
+      )}
+      <p className="text-[13px] text-neutral-300">
+        {cut
+          ? `${cap(roundHoursLabel(ONLINE_GAUNTLET_ROUND_HOURS))} per round · a random pool each round · starts the moment it fills`
+          : `${hoursLabel(ONLINE_LIST_HOURS)} to send your list · rated by where you finish · starts the moment it fills`}
       </p>
-      <button
-        onClick={() => void join()}
-        disabled={busy}
-        className="rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 disabled:opacity-50"
-      >
-        {busy ? "Joining…" : lobby?.member ? `You're in · go to the lobby` : lobby?.id ? `Join the lobby (${joined}/${size})` : "Open the next lobby"}
-      </button>
+      {user ? (
+        <button onClick={() => void join()} disabled={busy} className={btnTeal}>
+          {busy ? "Joining…" : lobby?.member ? "You're in · open the lobby" : lobby?.id ? "Join · rated" : "Open the next lobby"}
+        </button>
+      ) : (
+        <button onClick={() => void signInWithGoogle()} className={btnTeal}>
+          Sign in to play
+        </button>
+      )}
       {error && <p className="text-xs text-red-400">{error}</p>}
-    </div>
+    </article>
   );
 }

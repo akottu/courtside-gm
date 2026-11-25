@@ -89,19 +89,19 @@ export default function RatingLeaderboard() {
   if (!user) return null;
 
   return (
-    <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-amber-400">Top Rated GMs</p>
+    <div className="w-full rounded-[18px] border border-neutral-800 bg-[#121212] p-4 sm:p-[18px]">
+      <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Top rated</h2>
 
       {/* Tabs */}
-      <div className="mt-2 grid grid-cols-3 gap-1 rounded-lg bg-neutral-900 p-0.5 sm:grid-cols-9">
+      <div className="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Mode">
         {FORMATS.map((f) => (
           <button
             key={f.key}
             onClick={() => setTab(f.key)}
-            className={`min-w-0 truncate rounded-md px-1 py-1.5 text-center text-[10px] font-semibold transition ${
-              tab === f.key
-                ? "bg-amber-500 text-black"
-                : "text-neutral-500 hover:text-white"
+            role="tab"
+            aria-selected={tab === f.key}
+            className={`min-h-9 rounded-full border px-3 text-xs font-semibold transition ${
+              tab === f.key ? "border-teal-400 bg-teal-400/10 text-teal-200" : "border-neutral-800 text-neutral-400 hover:text-white"
             }`}
           >
             {f.label}
@@ -110,16 +110,16 @@ export default function RatingLeaderboard() {
       </div>
 
       {/* Leaderboard */}
-      <div className="mt-2 space-y-1.5">
+      <div className="mt-3 space-y-1.5">
         {loading ? (
           <div className="h-20 animate-pulse rounded-lg bg-neutral-900/70" />
         ) : rows.length === 0 ? (
-          <p className="py-3 text-center text-[10px] text-neutral-600">
+          <p className="py-3 text-center text-xs text-neutral-400">
             No rated players yet (min {MIN_GAMES} games)
           </p>
         ) : (
           [
-            <div key="head" className="flex items-center gap-2.5 px-1 -mx-1 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
+            <div key="head" className="flex items-center gap-2.5 px-1 -mx-1 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
               <span className="w-5 shrink-0" />
               <span className="w-6 shrink-0" />
               <span className="flex-1">GM</span>
@@ -131,7 +131,7 @@ export default function RatingLeaderboard() {
               <Link
                 key={r.user_id}
                 href={`/profile/${r.user_id}`}
-                className={`flex items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50 ${
+                className={`flex min-h-10 items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50 ${
                   isMe ? "bg-amber-500/5" : ""
                 }`}
               >
@@ -139,13 +139,13 @@ export default function RatingLeaderboard() {
                   {i + 1}
                 </span>
                 <Avatar name={r.display_name} url={r.avatar_url} size={24} />
-                <div className="min-w-0 flex-1 text-xs">
+                <div className="min-w-0 flex-1 text-sm">
                   <span className={`font-bold ${isMe ? "text-amber-400" : "text-neutral-200"}`}>
                     {r.display_name}
                     {isMe && <span className="ml-1 text-[9px] text-amber-400/60">you</span>}
                   </span>
                 </div>
-                <span className="font-mono text-xs font-bold text-amber-400">{r.rating}</span>
+                <span className="font-mono text-sm font-bold text-teal-300">{r.rating}</span>
               </Link>
             );
           }),
