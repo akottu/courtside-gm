@@ -3,7 +3,7 @@
 /** Small building blocks shared by the Online and Custom Game setup cards. */
 
 export function Label({ children }: { children: React.ReactNode }) {
-  return <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">{children}</p>;
+  return <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">{children}</p>;
 }
 
 /** A row of 2–3 large options, each with a one-line hint. */
@@ -21,18 +21,18 @@ export function Choice<T extends string>({
   return (
     <div>
       <Label>{label}</Label>
-      <div className={`grid gap-1.5 ${options.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+      <div className={`grid gap-2 ${options.length === 2 ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-3"}`}>
         {options.map(([v, title, hint]) => (
           <button
             key={v}
             onClick={() => onChange(v)}
             aria-pressed={value === v}
-            className={`rounded-xl border px-3 py-2 text-left transition ${
-              value === v ? "border-amber-500 bg-amber-500/10" : "border-neutral-800 hover:border-neutral-700"
+            className={`min-h-[52px] rounded-xl border px-3.5 py-2.5 text-left transition ${
+              value === v ? "border-amber-500 bg-[#1f1708]" : "border-neutral-800 bg-[#0d0d0d] hover:border-neutral-600"
             }`}
           >
-            <span className={`block text-sm font-bold ${value === v ? "text-amber-300" : "text-neutral-200"}`}>{title}</span>
-            <span className="block text-[11px] leading-snug text-neutral-500">{hint}</span>
+            <span className={`block text-[15px] font-bold ${value === v ? "text-amber-400" : "text-neutral-100"}`}>{title}</span>
+            <span className="block text-xs leading-snug text-neutral-400">{hint}</span>
           </button>
         ))}
       </div>
@@ -57,14 +57,14 @@ export function Chips<T extends string | number>({
   return (
     <div>
       <Label>{label}</Label>
-      <div className="flex gap-1.5">
+      <div className="flex gap-2">
         {options.map((o) => (
           <button
             key={String(o)}
             onClick={() => onChange(o)}
             aria-pressed={value === o}
-            className={`h-9 min-w-0 flex-1 truncate rounded-lg border px-1 text-xs font-bold transition ${
-              value === o ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-neutral-800 text-neutral-500 hover:text-neutral-300"
+            className={`min-h-11 min-w-0 flex-1 truncate rounded-xl border px-1 text-[13px] font-bold transition ${
+              value === o ? "border-amber-500 bg-[#1f1708] text-amber-400" : "border-neutral-800 bg-[#0d0d0d] text-neutral-300 hover:border-neutral-600"
             }`}
           >
             {render(o)}

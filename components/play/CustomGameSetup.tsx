@@ -1,6 +1,8 @@
 "use client";
 
 import { IconText } from "@/components/Icon";
+import { PoolLabel } from "@/components/TeamBadge";
+import { btnPrimary } from "@/components/ui";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Avatar from "@/components/Avatar";
@@ -76,7 +78,7 @@ function cpuRoute(mode: string, category: string, difficulty: CpuDifficulty): st
  * people are rated by mode (groups aren't rated yet); games against a CPU
  * are practice.
  */
-export default function CustomGameSetup() {
+export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } = {}) {
   const router = useRouter();
   const params = useSearchParams();
   const { loading, user, signInWithGoogle } = useAuth();
@@ -120,14 +122,15 @@ export default function CustomGameSetup() {
   if (loading) return null;
   if (!user) {
     return (
-      <div className="w-full rounded-2xl border border-neutral-800 bg-neutral-900/40 px-5 py-6 text-center">
-        <p className="text-sm text-neutral-400">Sign in to set up a custom game.</p>
-        <button
-          onClick={() => void signInWithGoogle()}
-          className="mt-3 rounded-xl bg-amber-500 px-4 py-2 text-sm font-bold text-black transition hover:bg-amber-400"
-        >
-          Sign in with Google
+      <div className="flex w-full flex-col gap-4 rounded-[22px] border border-amber-700 bg-[#1a1305] p-5 text-center sm:p-6">
+        <p className="text-[15px] text-neutral-200">Sign in to set up a custom game against a friend or a GM you pick.</p>
+        <button onClick={() => void signInWithGoogle()} className={`${btnPrimary} mx-auto`}>
+          Sign in to play
         </button>
+        <p className="text-sm text-neutral-400">
+          Just want to practice? <a href="/play/cpu" className="font-semibold text-amber-400">Play the CPU</a>, no sign-in needed.
+        </p>
+        {aside && <div className="mx-auto w-full max-w-sm border-t border-[#3a2a0a] pt-4 text-left">{aside}</div>}
       </div>
     );
   }
@@ -215,139 +218,189 @@ export default function CustomGameSetup() {
             : "Send challenge"
           : "Create & get invite link";
 
+  const modeName = isGroup ? (isGauntlet ? "The Cut" : "Playoff Run") : def!.name;
+  const summary: [string, React.ReactNode][] = [
+    ["Mode", modeName],
+    isGroup
+      ? ["GMs", `${groupSize}`]
+      : ["Opponent", opponent === "cpu" ? `CPU · ${TIER_NAMES[difficulty]}` : opponent === "player" ? (target ? target.display_name : "Pick someone") : "Anyone with the link"],
+    ...(isGauntlet ? [["Each round", roundHoursLabel(gauntletHours)] as [string, React.ReactNode]] : []),
+    ...(!vsCpu && !isGauntlet ? [["Pace", pace === "live" ? `Live · ${shotClock}s` : "Async · a day a move"] as [string, React.ReactNode]] : []),
+    ...(!vsCpu && !isGauntlet && pace === "async" && canSeal ? [["Bidding", bidding === "sealed" ? "Sealed list" : "Round by round"] as [string, React.ReactNode]] : []),
+    ["Pool", <PoolLabel key="pool" id={category} name={category === "random" ? (isGauntlet ? "New pool each round" : "Random pool") : undefined} />],
+  ];
+
+  const step = (n: number, title: string, body: React.ReactNode) => (
+    <section className="flex flex-col gap-3.5 rounded-[18px] border border-neutral-800 bg-[#121212] p-4 sm:p-5">
+      <h2 className="flex items-center gap-2.5 text-lg font-extrabold text-white">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-800 font-mono text-sm text-amber-400">{n}</span>
+        {title}
+      </h2>
+      {body}
+    </section>
+  );
+
   return (
-    <div className="flex w-full flex-col gap-4 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 text-left">
-      <ModePicker
-        value={mode}
-        includeGroups
-        onChange={(m) => {
-          setMode(m);
-          remember({ mode: m });
-        }}
-      />
-
-      {isGroup ? (
-        <Chips
-          label={isGauntlet ? "How many GMs" : `How many GMs · pool of ${groupSize * 5}`}
-          value={groupSize}
-          options={[2, 3, 4, 5, 6, 7, 8]}
-          onChange={(n) => {
-            setGroupSize(n);
-            remember({ groupSize: n });
-          }}
-        />
-      ) : (
-        <>
-          <Choice
-            label="Opponent"
-            value={opponent}
-            onChange={(v) => {
-              setOpponent(v);
-              remember({ opponent: v });
+    <div className="flex w-full flex-col gap-6 text-left lg:flex-row lg:items-start">
+      <div className="flex min-w-0 flex-col gap-4 lg:flex-[2]">
+        {step(
+          1,
+          "Mode",
+          <ModePicker
+            value={mode}
+            includeGroups
+            onChange={(m) => {
+              setMode(m);
+              remember({ mode: m });
             }}
-            options={[
-              ["link", "Invite link", "Anyone with the link or code"],
-              ["player", "A player", "Challenge someone by name"],
-              ["cpu", "CPU", "Practice at any difficulty"],
-            ]}
           />
-          {opponent === "player" && <PlayerSearch target={target} onPick={setTarget} meId={user.id} />}
-          {opponent === "cpu" && (
-            <Chips
-              label="CPU difficulty"
-              value={difficulty}
-              options={CPU_TIER_IDS as unknown as CpuDifficulty[]}
-              render={(d) => TIER_NAMES[d] ?? d}
-              onChange={(d) => {
-                setDifficulty(d);
-                remember({ difficulty: d });
-              }}
-            />
+        )}
+
+        {step(
+          2,
+          isGroup ? "Group" : "Opponent",
+          isGroup ? (
+            <>
+              <Chips
+                label={isGauntlet ? "How many GMs" : `How many GMs · pool of ${groupSize * 5}`}
+                value={groupSize}
+                options={[2, 3, 4, 5, 6, 7, 8]}
+                onChange={(n) => {
+                  setGroupSize(n);
+                  remember({ groupSize: n });
+                }}
+              />
+              {isGauntlet && (
+                <>
+                  <Chips
+                    label="Time to play each round"
+                    value={gauntletHours}
+                    options={[...GAUNTLET_ROUND_HOURS_OPTIONS]}
+                    render={(h) => (h === 24 ? "1 day" : h === 1 ? "1 hour" : `${h} hours`)}
+                    onChange={(h) => {
+                      setGauntletHours(h);
+                      remember({ gauntletHours: h });
+                    }}
+                  />
+                  <p className="rounded-xl border border-teal-500/20 bg-teal-500/5 px-3.5 py-2.5 text-[13px] leading-relaxed text-neutral-300">
+                    Last GM standing. Each round everyone drafts the same pool against the same CPU, and the lowest team score is cut (tied
+                    for last, more money left survives). The CPU climbs from Rookie to Legend as the field shrinks. A round moves on once
+                    everyone&rsquo;s played it, or after {roundHoursLabel(gauntletHours)}.
+                  </p>
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              <Choice
+                label="Who you're playing"
+                value={opponent}
+                onChange={(v) => {
+                  setOpponent(v);
+                  remember({ opponent: v });
+                }}
+                options={[
+                  ["link", "Anyone with the link", "Rated · send it to a friend"],
+                  ["player", "Challenge a GM", "Rated · they get notified"],
+                  ["cpu", "A CPU", "Practice · Rookie to Legend"],
+                ]}
+              />
+              {opponent === "player" && <PlayerSearch target={target} onPick={setTarget} meId={user.id} />}
+              {opponent === "cpu" && (
+                <Chips
+                  label="CPU difficulty"
+                  value={difficulty}
+                  options={CPU_TIER_IDS as unknown as CpuDifficulty[]}
+                  render={(d) => TIER_NAMES[d] ?? d}
+                  onChange={(d) => {
+                    setDifficulty(d);
+                    remember({ difficulty: d });
+                  }}
+                />
+              )}
+            </>
+          )
+        )}
+
+        {!vsCpu && !isGauntlet &&
+          step(
+            3,
+            "Rules",
+            <div className="grid gap-4 md:grid-cols-2">
+              <Choice
+                label="Pace"
+                value={pace}
+                onChange={(v) => {
+                  setPace(v);
+                  remember({ pace: v });
+                }}
+                options={[
+                  ["async", "Async", "A day per move"],
+                  ["live", "Live", isGroup ? "Everyone on now" : `Both on now · shot clock`],
+                ]}
+              />
+              {pace === "live" && !isGroup ? (
+                <ShotClockPicker
+                  value={shotClock}
+                  options={SHOT_CLOCK_OPTIONS}
+                  onChange={(v) => {
+                    setShotClock(v);
+                    remember({ shotClock: v });
+                  }}
+                />
+              ) : pace === "async" && canSeal ? (
+                <Choice
+                  label="Bidding"
+                  value={bidding}
+                  onChange={(v) => {
+                    setBidding(v);
+                    remember({ bidding: v });
+                  }}
+                  options={[
+                    ["rounds", "Round by round", "One player at a time"],
+                    ["sealed", "Sealed list", "Rank them all up front"],
+                  ]}
+                />
+              ) : null}
+            </div>
           )}
-        </>
-      )}
 
-      {isGauntlet && (
-        <>
-          <Chips
-            label="Time to play each round"
-            value={gauntletHours}
-            options={[...GAUNTLET_ROUND_HOURS_OPTIONS]}
-            render={(h) => (h === 24 ? "1 day" : h === 1 ? "1 hour" : `${h} hours`)}
-            onChange={(h) => {
-              setGauntletHours(h);
-              remember({ gauntletHours: h });
+        {step(
+          !vsCpu && !isGauntlet ? 4 : 3,
+          "Pool",
+          <PoolPicker
+            category={category}
+            setCategory={(c) => {
+              setCategory(c);
+              remember({ category: c });
             }}
+            minPlayers={minPlayers}
+            randomNote={isGauntlet ? "A different random pool every round, the same for everyone" : undefined}
           />
-          <p className="-mt-1 rounded-xl border border-teal-500/20 bg-teal-500/5 px-3 py-2 text-[11px] leading-relaxed text-neutral-400">
-            Last GM standing. Each round everyone drafts the same pool against the same CPU, and the lowest team score is
-            cut (tied for last, more money left survives). The CPU climbs from Rookie to Legend as the field shrinks. A
-            round moves on once everyone&rsquo;s played it, or after {roundHoursLabel(gauntletHours)}.
-          </p>
-        </>
-      )}
+        )}
+      </div>
 
-      {!vsCpu && !isGauntlet && (
-        <Choice
-          label="Pace"
-          value={pace}
-          onChange={(v) => {
-            setPace(v);
-            remember({ pace: v });
-          }}
-          options={[
-            ["async", "Async", "A day per move, like Words with Friends"],
-            ["live", "Live", isGroup ? "Everyone on now, on the clock" : `Both on now; ${shotClock}s shot clock per bid`],
-          ]}
-        />
-      )}
-
-      {!vsCpu && !isGroup && pace === "live" && (
-        <ShotClockPicker
-          value={shotClock}
-          options={SHOT_CLOCK_OPTIONS}
-          onChange={(v) => {
-            setShotClock(v);
-            remember({ shotClock: v });
-          }}
-        />
-      )}
-
-      {!vsCpu && !isGauntlet && pace === "async" && canSeal && (
-        <Choice
-          label="Bidding"
-          value={bidding}
-          onChange={(v) => {
-            setBidding(v);
-            remember({ bidding: v });
-          }}
-          options={[
-            ["rounds", "Round by round", "One player at a time; each is a surprise"],
-            ["sealed", "Sealed list", "Bid on the whole pool in one turn"],
-          ]}
-        />
-      )}
-
-      <PoolPicker
-        category={category}
-        setCategory={(c) => {
-          setCategory(c);
-          remember({ category: c });
-        }}
-        minPlayers={minPlayers}
-        randomNote={isGauntlet ? "A different random pool every round, the same for everyone" : undefined}
-      />
-
-      <p className="-mt-1 text-center text-[11px] text-neutral-500"><IconText text={ratedNote} /></p>
-
-      <button
-        onClick={() => void create()}
-        disabled={busy}
-        className="rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 disabled:opacity-50"
-      >
-        {cta}
-      </button>
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      <aside aria-labelledby="sum-h" className="flex min-w-0 flex-col gap-1.5 rounded-[22px] border border-amber-700 bg-[#1a1305] p-5 lg:sticky lg:top-20 lg:flex-1">
+        <h2 id="sum-h" className="text-xs font-bold uppercase tracking-[0.16em] text-amber-400">
+          Your game
+        </h2>
+        <dl className="flex flex-col">
+          {summary.map(([k, v]) => (
+            <div key={k} className="flex items-center justify-between gap-3 border-b border-[#2a2008] py-2.5 text-sm">
+              <dt className="text-neutral-400">{k}</dt>
+              <dd className="min-w-0 truncate text-right font-bold text-white">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <button onClick={() => void create()} disabled={busy} className={`${btnPrimary} mt-3 min-h-14 text-base`}>
+          {cta}
+        </button>
+        <p className="mt-1 text-center text-xs text-neutral-300">
+          <IconText text={ratedNote} />
+        </p>
+        {error && <p className="text-xs text-red-400">{error}</p>}
+        {aside && <div className="mt-3 border-t border-[#3a2a0a] pt-3.5">{aside}</div>}
+      </aside>
     </div>
   );
 }

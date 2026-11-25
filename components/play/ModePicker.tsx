@@ -12,8 +12,8 @@ export type ModeChoice = GameModeId | GroupModeId;
 export const isGroupChoice = (m: ModeChoice): m is GroupModeId => m === PLAYOFF_CHOICE || m === GAUNTLET_CHOICE;
 
 const GROUP_MODES = [
-  { id: PLAYOFF_CHOICE, name: "Playoff Run", emoji: "🏆", color: "#eab308", tagline: "Group draft · bracket · rated by how far you go", available: true },
-  { id: GAUNTLET_CHOICE, name: "The Cut", emoji: "✂️", color: "#14b8a6", tagline: "Group · lowest team score is cut each round · last one standing", available: true },
+  { id: PLAYOFF_CHOICE, name: "Playoff Run", emoji: "🏆", color: "#eab308", tagline: "One pool · a bracket · rated by how far you go", available: true },
+  { id: GAUNTLET_CHOICE, name: "The Cut", emoji: "✂️", color: "#14b8a6", tagline: "Lowest team score is cut each round · last one standing", available: true },
 ];
 
 type Tile = { id: ModeChoice; name: string; emoji: string; color: string; tagline: string; available: boolean };
@@ -33,10 +33,10 @@ export default function ModePicker({
   /** Playoff Run and Gauntlet, the group games. */
   includeGroups?: boolean;
 }) {
-  const [standard, ...alternatives] = [...GAME_MODES, ...(includeGroups ? GROUP_MODES : [])] as Tile[];
-  const selected = [standard, ...alternatives].find((m) => m.id === value);
+  const oneVsOne = GAME_MODES as Tile[];
+  const groups = includeGroups ? (GROUP_MODES as Tile[]) : [];
 
-  const tile = (m: Tile, wide = false) => {
+  const tile = (m: Tile) => {
     const on = m.id === value;
     return (
       <button
@@ -44,26 +44,30 @@ export default function ModePicker({
         onClick={() => m.available && onChange(m.id)}
         disabled={!m.available}
         aria-pressed={on}
-        className={`flex items-center justify-center rounded-xl border text-center transition ${
-          wide ? "w-full gap-2 px-3 py-2.5" : "flex-col px-1 py-2"
-        } ${!m.available ? "cursor-not-allowed border-neutral-900 opacity-40" : on ? "" : "border-neutral-800 hover:border-neutral-700"}`}
-        style={on ? { borderColor: m.color, background: `${m.color}1f` } : undefined}
+        className={`flex min-h-[104px] flex-col items-start gap-1.5 rounded-2xl border p-3.5 text-left transition ${
+          !m.available ? "cursor-not-allowed border-neutral-900 opacity-40" : on ? "" : "border-neutral-800 bg-[#121212] hover:border-neutral-600"
+        }`}
+        style={on ? { borderColor: m.color, background: `${m.color}1a` } : undefined}
       >
-        <EmojiIcon emoji={m.emoji} className={wide ? "text-xl" : "text-lg"} style={{ color: m.color }} />
-        <span className={`font-bold leading-tight ${wide ? "text-sm" : "mt-0.5 text-[11px]"} ${on ? "text-white" : "text-neutral-300"}`}>{m.name}</span>
-        {!m.available && <span className="text-[9px] font-semibold uppercase tracking-wider text-neutral-500">soon</span>}
+        <span className="flex w-full items-center justify-between">
+          <EmojiIcon emoji={m.emoji} className="text-2xl" style={{ color: m.color }} />
+        </span>
+        <span className="text-base font-extrabold text-white">{m.name}</span>
+        <span className="text-xs leading-snug text-neutral-400">{m.available ? m.tagline : "Coming soon"}</span>
       </button>
     );
   };
 
   return (
-    <div>
-      <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Game mode</p>
-      {tile(standard, true)}
-      <div className={`mt-1.5 grid gap-1.5 ${alternatives.length === 6 ? "grid-cols-3" : "grid-cols-4"}`}>
-        {alternatives.map((m) => tile(m))}
-      </div>
-      {selected && <p className="mt-1.5 text-center text-[11px] font-medium" style={{ color: selected.color }}>{selected.tagline}</p>}
+    <div className="flex flex-col gap-3">
+      {includeGroups && <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">1v1</p>}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))]">{oneVsOne.map((m) => tile(m))}</div>
+      {groups.length > 0 && (
+        <>
+          <p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Group · 2–8 GMs</p>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))]">{groups.map((m) => tile(m))}</div>
+        </>
+      )}
     </div>
   );
 }
