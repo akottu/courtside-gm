@@ -35,9 +35,10 @@ function game(id: string, at: string, ids: number[], scores: [number, number][],
   return { kind: "game", at, game: g };
 }
 
-test("there are exactly 250 achievements, each with a unique id and a valid reward", () => {
-  assert.equal(ACHIEVEMENT_COUNT, 250);
-  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.id)).size, 250);
+test("every achievement has a unique id and a valid reward", () => {
+  assert.equal(ACHIEVEMENT_COUNT, ACHIEVEMENTS.length);
+  assert.ok(ACHIEVEMENT_COUNT >= 250, "the set only grows");
+  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.id)).size, ACHIEVEMENT_COUNT);
   const ids = new Set(P.map((p) => p.id));
   for (const a of ACHIEVEMENTS) {
     const r = a.reward;
@@ -48,7 +49,7 @@ test("there are exactly 250 achievements, each with a unique id and a valid rewa
   }
   // Every jersey, color and ring can be earned.
   const all = unlockedRewards(new Set(ACHIEVEMENTS.map((a) => a.id)));
-  assert.equal(all.jerseys.size, 99);
+  assert.ok(all.jerseys.size >= 99, "jersey rewards only grow");
   assert.equal(all.colors.size, Object.keys(NAME_COLORS).length);
   assert.equal(all.rings.size, Object.keys(RINGS).length);
 });

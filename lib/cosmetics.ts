@@ -214,6 +214,7 @@ export const RINGS: Record<string, Ring> = {
   inferno: { label: "Inferno", css: "conic-gradient(#DC2626,#F97316,#FACC15,#F97316,#DC2626)", cost: 1500 },
   black_ice: { label: "Black Ice", css: "linear-gradient(135deg,#0F172A,#38BDF8,#0F172A)", cost: 1500 },
   magma: { label: "Magma", css: "linear-gradient(135deg,#7F1D1D,#EF4444,#FCD34D)", cost: 1500 },
+  spirit: { label: "Team Spirit", css: "conic-gradient(#552583,#FDB927,#007A33,#CE1141,#1D428A,#552583)", cost: 1500 },
   // --- 2000 ---
   diamond: { label: "Diamond", css: "conic-gradient(#A5F3FC,#E0E7FF,#F0ABFC,#A5F3FC,#BAE6FD,#A5F3FC)", cost: 2000 },
   emerald: { label: "Emerald", css: "linear-gradient(135deg,#059669,#34D399,#065F46)", cost: 2000 },

@@ -72,10 +72,12 @@ function playMatch(seed: string, category: string, hostP: Policy, guestP: Policy
 }
 
 // Baseline re-recorded for data-only changes: the NBA 75 pool, then jersey teams
-// and numbers (game outcomes verified identical both times).
+// and numbers (game outcomes verified identical both times). Re-recorded again
+// on Nov 25 2026 after three weeks of deliberate changes: new pools (more games
+// per run), the ratings passes, CPU bidding floors and tiers, and chemistry.
 test("CPU games are unchanged by the two-sided engine (golden digest)", () => {
   const out = execSync("npx tsx tests/golden.ts", { encoding: "utf8" }).trim();
-  assert.equal(out, "300 games digest 9d392c90691fe3a369fea5254c3f54c07289b30785f596e9b966c2d0a065e87f");
+  assert.equal(out, "480 games digest 6fbd1be082842cbb0f9cbe9362f9a903ad63daae262b29f0f6f104dd8312eb16");
 });
 
 test("full matches finish with legal rosters and budgets, in every game type", () => {
@@ -102,30 +104,19 @@ test("full matches finish with legal rosters and budgets, in every game type", (
   assert.ok(hostWins > 0 && hostWins < 125, "both sides can win");
 });
 
-test("round by round, winners pick their slot, and running out of time auto-places", () => {
-  let sawPlacing = 0;
+test("round by round, every player won is placed automatically: no one ever picks a slot", () => {
+  // Manual slot picking was removed on Nov 16 2026; each win goes straight to
+  // its lowest-penalty slot and rosters are re-optimised at the end.
   for (let i = 0; i < 30; i++) {
     let m = apply(newMatch(`place-${i}`), joinPatch(newMatch(`place-${i}`), GUEST, "Sam"));
     for (let g = 0; g < 80 && m.status === "active"; g++) {
       const s = m.state!;
-      if (s.phase === "placing") {
-        sawPlacing++;
-        assert.deepEqual(sidesOwing(m), [s.pendingSide], "only the winner owes a move while placing");
-        const options = s.placementOptions!;
-        const before = (s.pendingSide === "user" ? s.userRoster : s.cpuRoster).filter(Boolean).length;
-        m = apply(m, autoPlacePatch(m));
-        const placed = m.state!.history.length >= s.history.length;
-        assert.ok(placed);
-        const side = s.pendingSide === "user" ? m.state!.userRoster : m.state!.cpuRoster;
-        assert.equal(side.filter(Boolean).length, before + 1);
-        assert.ok(options.some((o) => side[o]?.player.id === s.pendingEntry!.player.id), "auto-placed into one of the offered slots");
-        continue;
-      }
+      assert.notEqual(s.phase, "placing", "no placing phase");
       m = apply(m, afterBidPatch(m, s.userBudget > 0 ? { passed: false, amount: Math.min(s.userBudget, (g * 7) % 6) } : null, s.cpuBudget > 0 ? { passed: false, amount: Math.min(s.cpuBudget, (g * 5) % 6) } : null));
     }
     assert.equal(m.status, "done");
+    assert.ok(m.state!.userRoster.every(Boolean) && m.state!.cpuRoster.every(Boolean), "both rosters full");
   }
-  assert.ok(sawPlacing > 10, "slot choices actually come up");
 });
 
 test("sealed lists never wait on a slot choice", () => {

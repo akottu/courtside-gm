@@ -695,9 +695,6 @@ add("Roster building", "all-wings", "Wing Span", "Win with a roster of all natur
 add("Upsets", "upset-15", "Impossible Odds", "Beat a team rated 15+ points higher.", gw((x) => gap(x) >= 15));
 add("Upsets", "giant-killer-25", "Giant Slayer", "Win 25 series as the lower-rated team.", (e, t) =>
   won(e) && isGame(e) && gap(e.game) > 0 && t.lowerRatedWins >= 25);
-add("Milestones", "played-100", "Centurion", "Play 100 series.", (e, t) => isGame(e) && t.played >= 100);
-add("Milestones", "played-250", "Quarter Thousand", "Play 250 series.", (e, t) => isGame(e) && t.played >= 250);
-add("Milestones", "won-25", "Silver Status", "Win 25 series.", (e, t) => won(e) && t.won >= 25);
 add("Milestones", "won-750", "Elite GM", "Win 750 series.", (e, t) => won(e) && t.won >= 750);
 
 // --- Final batch to hit 500 ---
