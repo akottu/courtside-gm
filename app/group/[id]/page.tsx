@@ -18,7 +18,8 @@ import { categoryName } from "@/lib/stats";
 import { supabase } from "@/lib/supabase";
 import ShareButton, { lineupIds } from "@/components/ShareButton";
 import GroupGauntlet from "@/components/group/GroupGauntlet";
-import { hoursLabel } from "@/lib/groupGauntlet";
+import { GAUNTLET_TIERS, hoursLabel } from "@/lib/groupGauntlet";
+import { cpuSeatTier, type CpuTier } from "@/lib/cpu";
 import { useTabTitle } from "@/lib/useTabTitle";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
@@ -293,39 +294,38 @@ function GroupPageInner({
           {Array.from({ length: match.size }).map((_, i) => {
             const m = members[i];
             if (m) {
-              const difficultyOf = (uid: string) =>
-                uid.startsWith("cpu-easy-") ? "easy" : uid.startsWith("cpu-hard-") ? "hard" : "medium";
+              const tier = m.cpu ? cpuSeatTier(m.user_id) : null;
+              const tierInfo = GAUNTLET_TIERS.find((t) => t.difficulty === tier);
               return (
                 <li
                   key={m.user_id}
-                  className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-2.5 text-sm text-white"
+                  className="flex items-center justify-between gap-2 rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-2.5 text-sm text-white"
                 >
-                  <span className="font-semibold">
-                    {m.name}
+                  <span className="min-w-0 truncate font-semibold">
+                    {/* The host picks the level beside the name, so it isn't repeated in it. */}
+                    {m.cpu && runs ? m.name.replace(/\s*\(.*\)$/, "") : m.name}
                     {m.user_id === effectiveUserId && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>}
                   </span>
-                  <span className="flex items-center gap-2">
+                  <span className="flex shrink-0 items-center gap-2">
                     {!online && m.user_id === match.host_id && <span className="text-[11px] text-neutral-500">host</span>}
-                    {m.cpu && runs && (
-                      <span className="flex overflow-hidden rounded border border-neutral-700 text-[10px] font-bold leading-none">
-                        {(["easy", "medium", "hard"] as const).map((d) => {
-                          const cur = difficultyOf(m.user_id);
-                          const active = cur === d;
-                          return (
-                            <button
-                              key={d}
-                              disabled={busy}
-                              onClick={() => void act({ op: "set_cpu_difficulty", id: match.id, userId: m.user_id, difficulty: d })}
-                              className={`px-1.5 py-1 transition ${active
-                                ? d === "easy" ? "bg-green-600 text-white" : d === "hard" ? "bg-red-600 text-white" : "bg-amber-600 text-white"
-                                : "bg-neutral-800/60 text-neutral-600 hover:text-neutral-400"
-                              }`}
-                            >
-                              {d === "easy" ? "E" : d === "medium" ? "M" : "H"}
-                            </button>
-                          );
-                        })}
-                      </span>
+                    {m.cpu && runs && tier && (
+                      <label className="relative flex items-center">
+                        <span className="sr-only">{m.name.replace(/\s*\(.*\)$/, "")} level</span>
+                        <select
+                          value={tier}
+                          disabled={busy}
+                          onChange={(e) => void act({ op: "set_cpu_difficulty", id: match.id, userId: m.user_id, difficulty: e.target.value as CpuTier })}
+                          style={{ color: tierInfo?.color }}
+                          className="cursor-pointer appearance-none rounded-lg border border-neutral-700 bg-neutral-800/80 py-1 pl-2 pr-6 text-xs font-bold outline-none transition hover:border-neutral-500 focus-visible:border-amber-400 disabled:opacity-60"
+                        >
+                          {GAUNTLET_TIERS.map((t) => (
+                            <option key={t.difficulty} value={t.difficulty} className="bg-neutral-900 text-white">
+                              {t.emoji} {t.name}
+                            </option>
+                          ))}
+                        </select>
+                        <span aria-hidden className="pointer-events-none absolute right-2 text-[9px] text-neutral-500">▼</span>
+                      </label>
                     )}
                     {runs && m.user_id !== effectiveUserId && (
                       <button
@@ -348,7 +348,7 @@ function GroupPageInner({
                 className={`flex items-center justify-between rounded-xl border border-dashed border-neutral-800 px-4 py-2.5 text-sm text-neutral-600 ${
                   runs && isNextEmpty ? "cursor-pointer hover:border-neutral-600 hover:text-neutral-400 transition" : ""
                 }`}
-                onClick={runs && isNextEmpty ? () => void act({ op: "add_cpu", id: match.id, difficulty: "medium" }) : undefined}
+                onClick={runs && isNextEmpty ? () => void act({ op: "add_cpu", id: match.id }) : undefined}
               >
                 <span className="font-semibold">{runs && isNextEmpty ? "+ Add CPU" : "Open seat"}</span>
               </li>

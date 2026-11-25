@@ -4,7 +4,7 @@
  * group (ratings, places, coins, notifications). Service role only.
  */
 import { HttpError } from "./apiServer";
-import type { CpuDifficulty } from "./cpu";
+import { cpuSeatTier, CPU_TIER_IDS, type CpuDifficulty, type CpuTier } from "./cpu";
 import type { GroupState } from "./groupDraft";
 import type { GauntletState } from "./groupGauntlet";
 import { isRatedId, placementRatingChanges } from "./groupRatings";
@@ -54,12 +54,16 @@ export interface MemberRow {
 
 export const groupModeOf = (m: Pick<GroupRow, "mode">): GroupMode => (m.mode === "gauntlet" ? "gauntlet" : "playoff-run");
 
-/** Extract CPU difficulty from its user_id (e.g. "cpu-hard-<uuid>" → "hard"). */
-export function cpuDifficultyOf(userId: string): CpuDifficulty {
-  if (userId.startsWith("cpu-easy-")) return "easy";
-  if (userId.startsWith("cpu-hard-")) return "hard";
-  return "medium";
-}
+/** The tiers a group's CPU seat can play at, weakest first (the same seven as the CPU game). */
+export type GroupCpuTier = CpuTier;
+export const DEFAULT_GROUP_CPU_TIER: GroupCpuTier = "starter";
+export const isGroupCpuTier = (d: unknown): d is GroupCpuTier => (CPU_TIER_IDS as readonly unknown[]).includes(d);
+
+/** A CPU seat's tier, from its user_id. */
+export const cpuDifficultyOf = (userId: string): CpuDifficulty => cpuSeatTier(userId);
+
+/** "cpu-<tier>-<uuid>" → "<uuid>". */
+export const cpuSeatUuid = (userId: string) => userId.replace(/^cpu-(rookie|pro|starter|all-star|superstar|hall-of-fame|legend|easy|medium|hard)-/, "");
 
 export const isCpuSeat = (userId: string) => userId.startsWith("cpu-");
 

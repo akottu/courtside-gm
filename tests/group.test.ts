@@ -4,6 +4,7 @@ import playersData from "../data/players.json";
 import { CATEGORIES } from "../lib/categories";
 import {
   allPassList,
+  bracketPlaces,
   createGroupDraft,
   groupRatingChanges,
   maxGroupSize,
@@ -21,6 +22,7 @@ import {
   type GroupState,
 } from "../lib/groupDraft";
 import { setSeed } from "../lib/rng";
+import { CPU_TIER_IDS, cpuSeatTier, generateCpuSealedList } from "../lib/cpu";
 import { STARTING_BUDGET, type Player } from "../lib/types";
 
 const P = playersData as Player[];
@@ -221,4 +223,30 @@ test("sealed group drafts are unchanged by the round-by-round refactor (golden d
   const { execSync } = require("node:child_process") as typeof import("node:child_process");
   const out = execSync("npx tsx tests/groupGolden.ts", { encoding: "utf8" }).trim();
   assert.equal(out, "120 group drafts digest 603fcf65190e1bb64854cb861e9e400932acc4ab4d8204f78e31b191e53460ec");
+});
+
+test("group CPU seats have the seven CPU tiers, and old easy/medium/hard seats still read", () => {
+  const uuid = "2f1c6a1e-8d1b-4c39-9a51-3c1f0e2b7d44";
+  for (const t of CPU_TIER_IDS) assert.equal(cpuSeatTier(`cpu-${t}-${uuid}`), t);
+  assert.equal(cpuSeatTier(`cpu-easy-${uuid}`), "pro");
+  assert.equal(cpuSeatTier(`cpu-medium-${uuid}`), "starter");
+  assert.equal(cpuSeatTier(`cpu-hard-${uuid}`), "superstar");
+});
+
+test("higher CPU tiers do better in sealed group drafts", () => {
+  // Rookie, Starter and Legend in one group, many times over, rotating seats.
+  const tiers = ["rookie", "starter", "legend"] as const;
+  const place = [0, 0, 0];
+  const N = 300;
+  for (let k = 0; k < N; k++) {
+    seeded(`tiers-${k}`, () => {
+      const order = tiers.map((_, i) => (i + k) % tiers.length);
+      const start = createGroupDraft(CATEGORIES[k % CATEGORIES.length].id, P, members(3));
+      const lists = start.seats.map((_, seat) => generateCpuSealedList(start, seat, tiers[order[seat]]));
+      for (const l of lists) validateGroupList(start, l);
+      const pl = bracketPlaces(playBracket(resolveGroupDraft(start, lists))).place;
+      order.forEach((ti, seat) => (place[ti] += pl[seat]));
+    });
+  }
+  assert.ok(place[0] > place[1] && place[1] > place[2], `average places ${place.map((p) => (p / N).toFixed(2))}`);
 });

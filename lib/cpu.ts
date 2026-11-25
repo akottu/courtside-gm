@@ -31,6 +31,16 @@ export type CpuDifficulty =
   | "hard";
 
 export const CPU_TIER_IDS = ["rookie", "pro", "starter", "all-star", "superstar", "hall-of-fame", "legend"] as const;
+export type CpuTier = (typeof CPU_TIER_IDS)[number];
+
+/**
+ * A group CPU seat's tier, from its user_id ("cpu-<tier>-<uuid>"). Seats made
+ * before the seven tiers say easy, medium or hard (Pro, Starter, Superstar).
+ */
+export function cpuSeatTier(userId: string): CpuTier {
+  const tier = [...CPU_TIER_IDS, "easy", "medium", "hard"].find((t) => userId.startsWith(`cpu-${t}-`));
+  return normalizeDifficulty((tier as CpuDifficulty | undefined) ?? "starter");
+}
 
 /** A difficulty from a URL parameter, or the fallback when it's missing or unknown. */
 export function parseDifficulty(value: string | null | undefined, fallback: CpuDifficulty): CpuDifficulty {
@@ -532,6 +542,32 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
   return { passed: false, amount: capToOpponent(Math.round(bid), difficulty, opponentBudget, opponentSlotsRemaining) };
 }
 
+/** How a CPU tier writes its sealed list. */
+export interface SealedStyle {
+  /** Multiplier on players clearly above the pool average, and on the rest. */
+  star: number;
+  role: number;
+  /** Price players more steadily (0.9x–1.3x instead of 0.7x–1.5x) and skip the lowballs. */
+  steady?: boolean;
+  /** Bids this much on the players it should pass on, buying scrubs it doesn't need. */
+  scrubBid?: number;
+}
+
+/**
+ * The seven tiers. Measured over seeded 8-GM sealed drafts, each tier wins
+ * more often than the one below it (scratch sims, not shipped): buying
+ * scrubs and spending early lose, leaning money onto the stars wins.
+ */
+export const SEALED_STYLES: Record<Exclude<CpuDifficulty, "easy" | "medium" | "hard">, SealedStyle> = {
+  rookie: { star: 1, role: 1.3, scrubBid: 3 },
+  pro: { star: 1, role: 1, scrubBid: 2 },
+  starter: { star: 1, role: 1 },
+  "all-star": { star: 1.2, role: 0.85 },
+  superstar: { star: 1.4, role: 0.75 },
+  "hall-of-fame": { star: 1.7, role: 0.6, steady: true },
+  legend: { star: 2, role: 0.5, steady: true },
+};
+
 /**
  * Generates a full sealed bid list for a CPU seat.
  *
@@ -543,6 +579,10 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
  * Each CPU gets unique random values via a per-seat stream prefix.
  */
 export function generateCpuSealedList(state: GroupState, seatIndex: number, difficulty: CpuDifficulty = "medium"): GroupLine[] {
+  return sealedListWith(state, seatIndex, SEALED_STYLES[normalizeDifficulty(difficulty)]);
+}
+
+export function sealedListWith(state: GroupState, seatIndex: number, style: SealedStyle): GroupLine[] {
   const pool = state.pool;
   const avgRating = pool.reduce((sum, p) => sum + p.rating, 0) / pool.length;
   const numGMs = state.seats.length;
@@ -550,11 +590,14 @@ export function generateCpuSealedList(state: GroupState, seatIndex: number, diff
   const r = (tag: string) => random(`sealed:${seatIndex}:${tag}`);
 
   const VALUE_MUL = (STARTING_BUDGET / ROSTER_SIZE) * 1.667;
+  const { star, role, steady = false, scrubBid } = style;
+  const scrub = (player: Player): GroupLine =>
+    scrubBid ? { player_id: player.id, passed: false, amount: scrubBid } : { player_id: player.id, passed: true, amount: 0 };
 
   return pool.map((player) => {
     // Base value from rating
     const trueValue = (player.rating / 100) * VALUE_MUL;
-    const variance = 1 + (r(`v:${player.id}`) * 0.8 - 0.3); // 0.7x to 1.5x
+    const variance = steady ? 1 + (r(`v:${player.id}`) * 0.4 - 0.1) : 1 + (r(`v:${player.id}`) * 0.8 - 0.3); // 0.9x to 1.3x, else 0.7x to 1.5x
     let bid = trueValue * variance;
 
     // Pool-quality awareness: bid more on players above average
@@ -567,30 +610,16 @@ export function generateCpuSealedList(state: GroupState, seatIndex: number, diff
     bid *= competitionFactor;
 
     // Pass on genuinely bad players (below avg by a lot)
-    if (player.rating < avgRating - 8 && r(`pass:${player.id}`) < 0.6) {
-      return { player_id: player.id, passed: true, amount: 0 };
-    }
-    if (player.rating < avgRating - 4 && r(`pass2:${player.id}`) < 0.25) {
-      return { player_id: player.id, passed: true, amount: 0 };
-    }
+    if (player.rating < avgRating - 8 && r(`pass:${player.id}`) < 0.6) return scrub(player);
+    if (player.rating < avgRating - 4 && r(`pass2:${player.id}`) < 0.25) return scrub(player);
 
-    // Difficulty adjustments
-    if (difficulty === "easy") {
-      bid *= 0.5 + r(`diff:${player.id}`) * 0.3; // underbids significantly
-      // Easy CPUs pass on more players
-      if (player.rating < avgRating && r(`epass:${player.id}`) < 0.3) {
-        return { player_id: player.id, passed: true, amount: 0 };
-      }
-    } else if (difficulty === "hard") {
-      // Hard CPUs bid smarter: higher on stars, lower on role players
-      if (aboveAvg > 0.5) bid *= 1.3;
-      else bid *= 0.8;
-    }
+    // The tier's style.
+    bid *= aboveAvg > 0.5 ? star : role;
 
     // Personality variance: occasional splurge or lowball
     if (player.rating >= 92 && r(`splurge:${player.id}`) < 0.2) {
       bid *= 1.4 + r(`splurge2:${player.id}`) * 0.5; // superstar splurge
-    } else if (player.rating < 80 && r(`low:${player.id}`) < 0.15) {
+    } else if (!steady && player.rating < 80 && r(`low:${player.id}`) < 0.15) {
       bid *= 0.4; // meh, lowball
     }
 

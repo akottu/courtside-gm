@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { groupOwing, type GroupLine, type GroupResults, type GroupState } from "./groupDraft";
 import { nextRound, type GauntletMove, type GauntletState } from "./groupGauntlet";
+import type { CpuTier } from "./cpu";
 import type { MatchFormat } from "./pvp";
 import { supabase } from "./supabase";
 import type { CategoryId } from "./types";
@@ -61,8 +62,8 @@ export type GroupActionBody =
   | { op: "start"; id: string }
   | { op: "cancel"; id: string }
   | { op: "kick"; id: string; userId: string }
-  | { op: "add_cpu"; id: string; difficulty?: "easy" | "medium" | "hard" }
-  | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: "easy" | "medium" | "hard" }
+  | { op: "add_cpu"; id: string; difficulty?: CpuTier }
+  | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: CpuTier }
   | { op: "list"; id: string; bids: GroupLine[] }
   | { op: "force"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }

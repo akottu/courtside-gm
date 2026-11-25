@@ -33,11 +33,15 @@ import {
   missesToTakeover,
   type MatchFormat,
 } from "@/lib/pvp";
-import { getCpuBid, generateCpuSealedList } from "@/lib/cpu";
+import { DIFFICULTY_LABELS, getCpuBid, generateCpuSealedList } from "@/lib/cpu";
 import { DEFAULT_GAUNTLET_HOURS, isGauntletHours, ONLINE_GAUNTLET_HOURS } from "@/lib/groupGauntlet";
 import { gauntletClose, gauntletMove, gauntletPlay, gauntletRound, pickGauntletRounds, startGauntlet } from "@/lib/groupGauntletServer";
 import {
   cpuDifficultyOf,
+  cpuSeatUuid,
+  DEFAULT_GROUP_CPU_TIER,
+  isGroupCpuTier,
+  type GroupCpuTier,
   groupModeOf,
   type GroupMode,
   groupSeedOf as seedOf,
@@ -52,6 +56,9 @@ import { rateGroup, resolve } from "@/lib/groupPlayoffServer";
 import { ROSTER_SIZE } from "@/lib/types";
 import { onlineBots, type Bot } from "@/lib/bots";
 import type { SupabaseClient } from "@supabase/supabase-js";
+
+/** "CPU 3 (Hall of Fame)". */
+const cpuName = (num: number, tier: GroupCpuTier) => `CPU ${num} (${DIFFICULTY_LABELS[tier]})`;
 
 // Group matches. Same model as /api/match: every write is checked and made
 // here with the service role, and lists and bids are readable only by their
@@ -70,8 +77,8 @@ export type GroupBody =
   | { op: "start"; id: string }
   | { op: "cancel"; id: string }
   | { op: "kick"; id: string; userId: string }
-  | { op: "add_cpu"; id: string; difficulty?: "easy" | "medium" | "hard" }
-  | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: "easy" | "medium" | "hard" }
+  | { op: "add_cpu"; id: string; difficulty?: GroupCpuTier }
+  | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: GroupCpuTier }
   | { op: "list"; id: string; bids: unknown }
   | { op: "force"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
@@ -418,12 +425,12 @@ export async function handleGroup(db: SupabaseClient, userId: string, body: Grou
       hostRun(match);
       if (match.status !== "waiting") throw new HttpError(400, "Draft has already started.");
       if (members.length >= match.size) throw new HttpError(400, "This match is full.");
-      const difficulty = body.difficulty ?? "medium";
-      const cpuCount = members.filter((m) => m.cpu).length;
-      const diffLabel = difficulty === "easy" ? "Easy" : difficulty === "hard" ? "Hard" : "Med";
-      const cpuName = `CPU ${cpuCount + 1} (${diffLabel})`;
-      const cpuId = `cpu-${difficulty}-${randomUUID()}`;
-      await db.from("group_members").insert({ match_id: match.id, user_id: cpuId, name: cpuName, cpu: true });
+      const tier = body.difficulty === undefined ? DEFAULT_GROUP_CPU_TIER : body.difficulty;
+      if (!isGroupCpuTier(tier)) throw new HttpError(400, "Unknown CPU level.");
+      // Numbered past the highest CPU here, so a kicked seat's number isn't reused.
+      const num = Math.max(0, ...members.map((m) => Number(m.cpu ? m.name.match(/^CPU (\d+)/)?.[1] ?? 0 : 0))) + 1;
+      const cpuId = `cpu-${tier}-${randomUUID()}`;
+      await db.from("group_members").insert({ match_id: match.id, user_id: cpuId, name: cpuName(num, tier), cpu: true });
       await write(db, match, {});
       return { ok: true };
     }
@@ -435,15 +442,12 @@ export async function handleGroup(db: SupabaseClient, userId: string, body: Grou
       if (match.status !== "waiting") throw new HttpError(400, "Draft has already started.");
       const cpu = members.find((m) => m.user_id === body.userId && m.cpu);
       if (!cpu) throw new HttpError(404, "CPU not found.");
-      const difficulty = body.difficulty;
-      // Extract the CPU number from the old name (e.g. "CPU 3 (Med)" → 3)
-      const num = cpu.name.match(/^CPU (\d+)/)?.[1] ?? "1";
-      const diffLabel = difficulty === "easy" ? "Easy" : difficulty === "hard" ? "Hard" : "Med";
-      const newName = `CPU ${num} (${diffLabel})`;
-      // Build new user_id with updated difficulty prefix, keeping the UUID
-      const uuid = body.userId.replace(/^cpu-(easy|medium|hard)-/, "");
-      const newId = `cpu-${difficulty}-${uuid}`;
-      await db.from("group_members").update({ user_id: newId, name: newName }).eq("match_id", match.id).eq("user_id", body.userId);
+      const tier = body.difficulty;
+      if (!isGroupCpuTier(tier)) throw new HttpError(400, "Unknown CPU level.");
+      // Keep the CPU's number (e.g. "CPU 3 (Starter)" → 3) and its UUID; the tier is in both its name and id.
+      const num = Number(cpu.name.match(/^CPU (\d+)/)?.[1] ?? 1);
+      const newId = `cpu-${tier}-${cpuSeatUuid(body.userId)}`;
+      await db.from("group_members").update({ user_id: newId, name: cpuName(num, tier) }).eq("match_id", match.id).eq("user_id", body.userId);
       await write(db, match, {});
       return { ok: true };
     }
