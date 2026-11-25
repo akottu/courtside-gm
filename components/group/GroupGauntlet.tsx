@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Icon, { EmojiIcon } from "@/components/Icon";
+import Icon from "@/components/Icon";
 import { PoolLabel } from "@/components/TeamBadge";
 import RatingLine from "@/components/RatingLine";
-import BackButton, { backTargetOf } from "@/components/play/BackButton";
+import { backTargetOf } from "@/components/play/BackButton";
+import { btnTeal, card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import DraftBoard from "@/components/draft/DraftBoard";
-import { ResultButton } from "@/components/draft/ModeResults";
 import LiveClock from "@/components/play/LiveClock";
 import PlayerCard from "@/components/PlayerCard";
 import SiteHeader from "@/components/SiteHeader";
@@ -18,6 +18,7 @@ import {
   aliveEntries,
   eliminationRoundTier,
   eliminationStandings,
+  GAUNTLET_TIERS,
   gauntletStrength,
   isElimination,
   roundToPlay,
@@ -33,6 +34,12 @@ const REVEAL_MS = 1700;
 const COIN_FLIP_MS = 3200;
 const FREE_AWARD_MS = 1600;
 const AUTO_BID_MS = 500;
+
+const BACK = {
+  online: { href: "/play/online", label: "Online" },
+  custom: { href: "/play/friends", label: "Custom Game" },
+  home: { href: "/", label: "Home" },
+} as const;
 
 const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -127,7 +134,7 @@ function EliminationGauntlet({ match, members, userId, refresh }: Props) {
     return (
       <DraftBoard
         draft={playing.draft}
-        categoryName={<><Icon name="content_cut" /> The Cut · Round {playing.round}</>}
+        categoryName={`The Cut · Round ${playing.round}`}
         opponent={`${tier.name} CPU`}
         onBid={(amount) => void move({ bid: amount })}
         onPass={() => void move({ pass: true })}
@@ -166,18 +173,36 @@ function RoundBanner({ g, round }: { g: G; round: number }) {
   const tier = eliminationRoundTier(g, round);
   const left = aliveEntries(g).length;
   return (
-    <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-bold" style={{ color: tier.color }}>
-          <EmojiIcon emoji={tier.emoji} /> Round {round} · {tier.name} CPU
+    <div className={`${card} flex flex-col gap-2 px-4 py-3`}>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+        <span className="inline-flex items-center gap-2 font-bold text-teal-300">
+          <Icon name="content_cut" /> Round {round}
+          <span className="font-normal text-neutral-400">· {left} GMs left</span>
         </span>
-        <PoolLabel id={g.rounds[round - 1]?.category ?? g.rounds[0].category} className="text-xs text-neutral-500" />
+        <span className="text-neutral-400">
+          <span className="font-bold" style={{ color: tier.color }}>{tier.name} CPU</span> ·{" "}
+          <PoolLabel id={g.rounds[round - 1]?.category ?? g.rounds[0].category} className="inline-flex max-w-[220px] align-bottom" />
+        </span>
       </div>
-      <p className="mt-1.5 text-[11px] leading-snug text-neutral-500">
-        {left} GMs left. Everyone drafts this same pool against this same CPU; the lowest team score is cut.
-        Tied for last, more money left survives.
+      <p className="text-xs leading-snug text-neutral-400">
+        Everyone drafts this same pool against this same CPU. Lowest team score is cut; tied for last, more money left survives.
       </p>
     </div>
+  );
+}
+
+/** The CPU tiers, lit up to this round's. */
+function TierLadder({ g, round }: { g: G; round: number }) {
+  const now = GAUNTLET_TIERS.findIndex((t) => t.name === eliminationRoundTier(g, round).name);
+  return (
+    <ol aria-label="CPU tiers" className="m-0 mt-2 flex list-none gap-1.5 p-0">
+      {GAUNTLET_TIERS.map((t, i) => (
+        <li key={t.name} aria-current={i === now ? "step" : undefined} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
+          <span className="h-1.5 w-full rounded-full" style={{ background: i <= now ? t.color : "#262626" }} />
+          <span className={`truncate text-[11px] font-bold ${i === now ? "text-white" : "hidden text-neutral-500 sm:block"}`}>{t.name === "Hall of Fame" ? "HOF" : t.name}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -198,38 +223,38 @@ function RoundLockedIn({
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col gap-5 px-4 py-10">
+      <PageMain className="max-w-[720px]">
         <RoundBanner g={g} round={round} />
-        <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 px-5 py-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Round {round} locked in</p>
-          <div className="mt-2 flex items-end justify-center gap-8">
+        <section className="rounded-[22px] border border-teal-800 bg-[#071514] px-5 py-5 text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-300">Round {round} locked in</p>
+          <div className="mt-3 flex items-end justify-center gap-10">
             <div>
-              <p className="font-mono text-4xl font-extrabold tabular-nums text-white">{(log.score ?? 0).toFixed(1)}</p>
-              <p className="text-[11px] uppercase tracking-wider text-neutral-500">Team score</p>
+              <p className="font-mono text-[40px] font-extrabold leading-none tabular-nums text-white">{(log.score ?? 0).toFixed(1)}</p>
+              <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Team score</p>
             </div>
             <div>
-              <p className="font-mono text-4xl font-extrabold tabular-nums text-neutral-300">{money(log.moneyLeft)}</p>
-              <p className="text-[11px] uppercase tracking-wider text-neutral-500">Money left</p>
+              <p className="font-mono text-[40px] font-extrabold leading-none tabular-nums text-neutral-300">{money(log.moneyLeft)}</p>
+              <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Money left</p>
             </div>
           </div>
-          <p className="mt-3 text-sm text-neutral-400">
+          <p className="mt-4 text-[15px] text-neutral-300">
             {closed || match.status === "done"
               ? "The round is closed. See who was cut in the standings."
               : waiting > 0
                 ? `Waiting on ${waiting} more GM${waiting === 1 ? "" : "s"}. The lowest score is cut when everyone's in.`
                 : "Everyone's in. Closing the round…"}
           </p>
-        </div>
-        <section>
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Your team</p>
+        </section>
+        <section aria-labelledby="team-h" className="flex flex-col gap-2">
+          <SectionLabel id="team-h">Your team</SectionLabel>
           <div className="flex flex-col gap-1">
             {draft.userRoster.map((e, i) => (e ? <PlayerCard key={i} player={e.player} showRating yourBid={e.paid} slotIndex={i} size="row" /> : null))}
           </div>
         </section>
-        <div className="flex justify-center">
-          <ResultButton onClick={onStandings}>Standings</ResultButton>
-        </div>
-      </main>
+        <button onClick={onStandings} className={`${btnTeal} w-full`}>
+          Standings
+        </button>
+      </PageMain>
     </>
   );
 }
@@ -280,123 +305,142 @@ function Hub({
   else if (me) heading = `Round ${el.round} locked in`;
   else heading = `Round ${el.round} · ${left.length} GMs left`;
 
+  const back = BACK[backTargetOf(match)];
+  const sub = (
+    <>
+      {left.length} GM{left.length === 1 ? "" : "s"} left
+      {lastResult && (
+        <>
+          {" · "}
+          {lastResult.tie
+            ? `nobody was cut in round ${lastResult.round} (dead even for last)`
+            : `${lastResult.out.map(nameOf).join(", ")} ${lastResult.out.length === 1 && lastResult.out[0] !== userId ? "was" : "were"} cut in round ${lastResult.round}${lastResult.forfeit ? " (out of time)" : ""}`}
+        </>
+      )}
+    </>
+  );
+  const waitingOn = aliveEntries(g).filter((p) => !p.log.some((l) => l.round === el.round)).length;
+
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col gap-5 px-4 py-10">
-        <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-teal-400">
-            <Icon name="content_cut" /> The Cut &middot; {g.players.length} GMs &middot;{" "}
-            {el.randomPools ? "a new pool each round" : <PoolLabel id={g.rounds[0].category} />}
-          </p>
-          {done ? (
-            <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-teal-500/60 bg-teal-500/10 px-6 py-5">
-              <p className="text-xs uppercase tracking-widest text-neutral-400">Last one standing</p>
-              <p className="mt-1 text-3xl font-extrabold text-teal-300">{winner ? (winner.userId === userId ? "You!" : winner.name) : "Nobody"}</p>
-              <p className="mt-1 text-sm text-neutral-400">
-                {el.results.length} round{el.results.length === 1 ? "" : "s"}
-                {mine && winner?.userId !== userId && ` · you finished ${ordinal(mine.place)}`}
-              </p>
-              {myRating && <RatingLine label="The Cut rating" change={myRating.change} after={myRating.after} />}
-            </div>
-          ) : (
-            <>
-              <h1 className="mt-1 text-2xl font-extrabold text-white">{heading}</h1>
-              <p className="mt-1 text-sm text-neutral-400">
-                {left.length} GMs left
-                {lastResult && (
-                  <>
-                    {" · "}
-                    {lastResult.tie
-                      ? `nobody was cut in round ${lastResult.round} (dead even for last)`
-                      : `${lastResult.out.map(nameOf).join(", ")} ${lastResult.out.length === 1 && lastResult.out[0] !== userId ? "was" : "were"} cut in round ${lastResult.round}${lastResult.forfeit ? " (out of time)" : ""}`}
-                  </>
-                )}
-              </p>
-            </>
-          )}
-        </div>
-
-        {!done && g.deadline && (
-          <div className="-mt-2 flex justify-center">
-            <LiveClock key={g.deadline} small label={`Round ${el.round} closes in`} warnAt={3600} deadline={g.deadline} onExpire={onExpire} />
-          </div>
-        )}
-
-        {!done && toPlay !== null && (
-          <div className="flex flex-col items-center gap-2">
-            <button
-              onClick={onPlay}
-              disabled={busy}
-              className="rounded-xl bg-teal-500 px-6 py-3 text-sm font-bold text-black transition hover:bg-teal-400 disabled:opacity-50"
-            >
-              {busy ? "Loading…" : me?.inRound === toPlay ? `Resume round ${toPlay}` : `Play round ${toPlay}`}
-            </button>
-            <p className="text-center text-[11px] text-neutral-500">
-              <PoolLabel id={g.rounds[toPlay - 1].category} /> · one shot · lowest team score is cut
+      <PageMain className="max-w-[1040px]">
+        <PageHeader title={null} back={back} />
+        <section className="flex flex-wrap items-center gap-6 rounded-[24px] border border-teal-800 bg-[#071514] p-6">
+          <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-2">
+            <p className="inline-flex flex-wrap items-center gap-x-2 text-[13px] font-bold uppercase tracking-[0.14em] text-teal-400">
+              <Icon name="content_cut" /> The Cut · {g.players.length} GMs ·{" "}
+              {el.randomPools ? "new pool each round" : <PoolLabel id={g.rounds[0].category} className="inline-flex normal-case tracking-normal" />}
             </p>
+            {done ? (
+              <>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Last one standing</p>
+                <h1 className="text-[34px] font-extrabold tracking-tight text-teal-200 sm:text-[36px]">
+                  {winner ? (winner.userId === userId ? "You!" : winner.name) : "Nobody"}
+                </h1>
+                <p className="text-[15px] text-[#cbd5d5]">
+                  {el.results.length} round{el.results.length === 1 ? "" : "s"}
+                  {mine && winner?.userId !== userId && ` · you finished ${ordinal(mine.place)}`}
+                </p>
+                {myRating && <RatingLine label="The Cut rating" change={myRating.change} after={myRating.after} />}
+              </>
+            ) : (
+              <>
+                <h1 className="text-[30px] font-extrabold tracking-tight text-white sm:text-[36px]">{heading}</h1>
+                <p className="text-[15px] text-[#cbd5d5]">{sub}</p>
+                <TierLadder g={g} round={el.round} />
+              </>
+            )}
           </div>
-        )}
+          {!done && (
+            <div className="flex min-w-0 flex-[1_1_280px] flex-col items-stretch gap-2.5">
+              {g.deadline && (
+                <LiveClock key={g.deadline} small label={`Round ${el.round} closes in`} warnAt={3600} deadline={g.deadline} onExpire={onExpire} />
+              )}
+              {toPlay !== null ? (
+                <>
+                  <button
+                    onClick={onPlay}
+                    disabled={busy}
+                    className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-teal-400 text-xl font-extrabold text-teal-950 transition hover:bg-teal-300 active:scale-[0.98] disabled:opacity-50"
+                  >
+                    <Icon name="play_arrow" className="text-2xl" />
+                    {busy ? "Loading…" : me?.inRound === toPlay ? `Resume round ${toPlay}` : `Play round ${toPlay}`}
+                  </button>
+                  <p className="text-center text-[13px] text-[#cbd5d5]">
+                    <PoolLabel id={g.rounds[toPlay - 1].category} className="inline-flex max-w-[200px] align-bottom" /> · one shot · lowest team score is cut
+                  </p>
+                </>
+              ) : (
+                me?.status === "playing" && (
+                  <p className="text-center text-[15px] text-[#cbd5d5]">
+                    {waitingOn > 0 ? `Waiting on ${waitingOn} more GM${waitingOn === 1 ? "" : "s"}.` : "Everyone's in. Closing the round…"}
+                  </p>
+                )
+              )}
+            </div>
+          )}
+        </section>
         {error && <p className="text-center text-sm text-red-400">{error}</p>}
 
-        <section>
-          <h2 className="mb-2 text-center text-sm font-bold uppercase tracking-widest text-teal-400">Standings</h2>
-          <ol className="flex flex-col gap-1.5">
-            <li className="flex items-center gap-2 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
-              <span className="w-8 shrink-0">Place</span>
-              <span className="flex-1">GM</span>
-              <span className="shrink-0">Status</span>
-              {done && <span className="w-10 shrink-0 text-right">Rating</span>}
-            </li>
+        <section aria-labelledby="st-h" className="flex flex-col gap-2.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <SectionLabel id="st-h">Standings</SectionLabel>
+            <p className="text-[13px] text-neutral-400">Team score each round · tap one to see the team</p>
+          </div>
+          <ol className="m-0 flex list-none flex-col gap-2 p-0">
             {standings.map((s) => {
               const delta = done && !s.cpu ? change(s.userId) : null;
               const stillIn = s.status === "playing";
+              const isMe = s.userId === userId;
               return (
                 <li
                   key={s.userId}
-                  className={`rounded-xl border px-3 py-2.5 ${s.userId === userId ? "border-teal-500/50 bg-teal-500/5" : "border-neutral-800 bg-neutral-900/40"} ${s.status === "out" ? "opacity-70" : ""}`}
+                  className={`flex flex-col gap-2 rounded-2xl border px-3.5 py-3 ${isMe ? "border-teal-400 bg-[#0b1a18]" : "border-neutral-800 bg-[#121212]"} ${s.status === "out" ? "opacity-70" : ""}`}
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="w-8 shrink-0 font-mono text-xs font-bold text-neutral-500">{stillIn ? "—" : ordinal(s.place)}</span>
-                    <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
-                      {s.userId === userId ? "You" : s.name}
-                      {s.cpu && <span className="ml-1.5 text-[10px] font-bold uppercase text-neutral-500">cpu</span>}
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-[34px] shrink-0 font-mono text-[13px] font-bold text-neutral-400">{stillIn ? "—" : ordinal(s.place)}</span>
+                    <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-white">
+                      {isMe ? "You" : s.name}
+                      {s.cpu && <span className="ml-1.5 text-[11px] font-bold text-neutral-400">CPU</span>}
                     </span>
-                    <span className="shrink-0 text-[11px] text-neutral-400">{statusLine(g, s)}</span>
+                    <span className={`shrink-0 text-[13px] ${s.status === "out" ? "text-red-300" : s.status === "cleared" ? "font-bold text-teal-300" : "text-neutral-300"}`}>
+                      {isMe && toPlay !== null && !done ? "Your turn" : statusLine(g, s)}
+                    </span>
                     {done && (
-                      <span className={`w-10 shrink-0 text-right font-mono text-[11px] font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}>
+                      <span className={`w-10 shrink-0 text-right font-mono text-[13px] font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}>
                         {delta === null ? "" : `${delta >= 0 ? "+" : ""}${delta}`}
                       </span>
                     )}
                   </div>
-                  <div className="mt-1.5 flex gap-1 pl-10">
+                  <div aria-label="Team score by round" className="flex gap-1.5 pl-[44px]">
                     {Array.from({ length: rounds }, (_, i) => {
                       const round = i + 1;
                       const l = s.log.find((x) => x.round === round);
                       const live = !l && stillIn && round === el.round && !done;
                       const visible = l && !l.forfeit && canSee(s.userId, round);
                       const wentOut = s.outRound === round;
+                      const open = detail?.userId === s.userId && detail.round === round;
                       return (
                         <button
                           key={round}
                           disabled={!visible}
-                          onClick={() => setDetail(detail?.userId === s.userId && detail.round === round ? null : { userId: s.userId, round })}
+                          aria-pressed={visible ? open : undefined}
+                          onClick={() => setDetail(open ? null : { userId: s.userId, round })}
                           title={`Round ${round} · ${eliminationRoundTier(g, round).name} CPU`}
-                          className={`flex h-6 min-w-0 flex-1 items-center justify-center rounded font-mono text-[10px] font-bold tabular-nums ${
+                          className={`flex h-[30px] min-w-0 flex-1 items-center justify-center rounded-lg font-mono text-xs font-bold tabular-nums ${
                             l
                               ? wentOut
-                                ? "bg-red-500/20 text-red-300"
-                                : roundOver(round)
-                                  ? "bg-green-500/20 text-green-300"
-                                  : "bg-neutral-700/50 text-neutral-200"
+                                ? "bg-[#3a1212] text-red-300"
+                                : roundOver(round) && !l.forfeit && visible
+                                  ? "bg-[#0f2a26] text-teal-100"
+                                  : "bg-neutral-800 text-neutral-300"
                               : live
-                                ? "animate-pulse bg-amber-500/20 text-amber-300"
-                                : "bg-neutral-800/60 text-neutral-700"
-                          } ${visible ? "ring-1 ring-transparent hover:ring-neutral-500" : ""} ${
-                            detail?.userId === s.userId && detail.round === round ? "ring-neutral-300" : ""
-                          }`}
+                                ? "bg-[#2a2208] text-amber-400"
+                                : "bg-[#141414]"
+                          } ${visible ? "ring-1 ring-transparent hover:ring-neutral-500" : ""} ${open ? "!ring-neutral-200" : ""}`}
                         >
-                          {l ? (l.forfeit ? "—" : visible ? (l.score ?? 0).toFixed(1) : "✓") : live ? "…" : ""}
+                          {l ? (l.forfeit ? "—" : visible ? (l.score ?? 0).toFixed(1) : <Icon name="check" />) : live ? "…" : ""}
                         </button>
                       );
                     })}
@@ -406,16 +450,26 @@ function Hub({
               );
             })}
           </ol>
-          <p className="mt-2 text-center text-[11px] leading-relaxed text-neutral-600">
-            Each round the lowest team score is cut. Tied for last, more money left survives; still dead even, nobody goes
-            out. Miss a round&rsquo;s deadline and you&rsquo;re out. The CPU gets tougher as the field shrinks. Tap a
-            score to see that team.
-            {done ? "" : " Ratings move only between the people here, by where you finish."}
-          </p>
         </section>
 
-        <BackButton to={backTargetOf(match)} className="mx-auto" />
-      </main>
+        <section className={`${card} grid gap-4 p-[18px] [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]`}>
+          <div>
+            <SectionLabel as="p">Who&rsquo;s cut</SectionLabel>
+            <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">Lowest team score each round. Tied for last, more money left survives.</p>
+          </div>
+          <div>
+            <SectionLabel as="p">Dead even</SectionLabel>
+            <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">Same score and same money: nobody&rsquo;s cut, play the next round. A tie in the final is sudden death.</p>
+          </div>
+          <div>
+            <SectionLabel as="p">Out of time</SectionLabel>
+            <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">
+              Not played when the round closes and you&rsquo;re cut. The CPU gets tougher as the field shrinks.
+              {done ? "" : " Ratings move only between the people here."}
+            </p>
+          </div>
+        </section>
+      </PageMain>
     </>
   );
 }

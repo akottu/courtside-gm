@@ -12,7 +12,7 @@ import { chemistryBoost } from "@/lib/chemistry";
 import { DIFFICULTY_LABELS, type CpuDifficulty } from "@/lib/cpu";
 import { createModeDraft, rulesOf } from "@/lib/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { drawPool, poolName } from "@/lib/pools";
+import { drawPool } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed } from "@/lib/rng";
 import { simulateSeries, GAUNTLET_NOISE_SCALE, teamStrength } from "@/lib/simulation";
