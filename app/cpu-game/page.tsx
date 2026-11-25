@@ -1,5 +1,6 @@
 "use client";
 
+import ModeBanner from "@/components/draft/ModeBanner";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
@@ -77,8 +78,9 @@ function CpuGameInner() {
           onNominate={modeId === "nomination" ? nominate : undefined}
           top={
             <div className="flex flex-col gap-2">
-              {banner}
+              <ModeBanner modeId={modeId} draft={draft} />
               {modeId === "full-gm" && <FullGmDraftPanel moneyLeft={draft.userBudget} />}
+              {banner}
             </div>
           }
         />
