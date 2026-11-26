@@ -15,11 +15,14 @@ const geistSans = localFont({
   variable: "--font-geist-sans",
   weight: "100 900",
 });
-// The recap's headline face (SIL Open Font License, app/fonts/Cinzel-OFL.txt).
+// The recap's headline face: Barlow Condensed, a broadcast-style condensed
+// sans with full accented Latin (SIL Open Font License, app/fonts/BarlowCondensed-OFL.txt).
 const recapFont = localFont({
-  src: "./fonts/CinzelVF.woff2",
+  src: [
+    { path: "./fonts/BarlowCondensed-SemiBold.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/BarlowCondensed-Bold.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-recap",
-  weight: "400 900",
   display: "swap",
 });
 const geistMono = localFont({

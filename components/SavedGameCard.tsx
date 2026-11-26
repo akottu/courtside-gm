@@ -143,7 +143,11 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
                 const { headline, body } = splitRecap(game.recap_text);
                 return (
                   <>
-                    {headline && <p className="mb-1 font-recap text-sm tracking-wide text-white">{headline}</p>}
+                    {headline && (
+                      <p className="mb-1 font-recap text-base font-semibold uppercase tracking-[0.02em] text-white">
+                        {headline}
+                      </p>
+                    )}
                     <p className="text-xs leading-relaxed text-neutral-400">{body}</p>
                   </>
                 );

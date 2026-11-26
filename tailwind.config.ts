@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        recap: ["var(--font-recap)", "Georgia", "serif"],
+        recap: ["var(--font-recap)", "Arial Narrow", "system-ui", "sans-serif"],
       },
       colors: {
         background: "var(--background)",

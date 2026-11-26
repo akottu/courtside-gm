@@ -161,7 +161,7 @@ function Recap({
         </div>
         <div className={loading ? "animate-pulse opacity-60" : ""}>
           {headline && (
-            <h3 className="font-recap text-2xl font-semibold leading-tight tracking-wide text-amber-100 text-balance sm:text-3xl">
+            <h3 className="font-recap text-[28px] font-bold uppercase leading-[1.05] tracking-[0.01em] text-amber-100 text-balance sm:text-[38px]">
               {headline}
             </h3>
           )}
