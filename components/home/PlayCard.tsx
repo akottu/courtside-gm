@@ -23,17 +23,14 @@ function RecentChip({ s }: { s: Setup }) {
   return (
     <Link
       href={setupHref(s)}
-      className="flex min-h-11 min-w-0 items-center gap-2 rounded-xl border border-amber-900/60 bg-black/20 px-3 text-sm font-semibold text-neutral-200 transition hover:border-amber-600 hover:text-white"
+      className="flex min-h-14 min-w-0 items-center gap-2.5 rounded-xl border border-amber-900/60 bg-black/20 px-3 py-2 transition hover:border-amber-600"
     >
-      <Icon name={info.icon} className="shrink-0 text-base" style={{ color: info.color }} />
-      <span className="truncate">
-        {info.name}
-        {!RUNS.has(s.mode) && (
-          <span className="font-normal text-neutral-400">
-            {" "}
-            &middot; {s.category ? <PoolLabel id={s.category} /> : "Random pool"}
-          </span>
-        )}
+      <Icon name={info.icon} className="shrink-0 text-lg" style={{ color: info.color }} />
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-semibold text-neutral-100">{info.name}</span>
+        <span className="block truncate text-xs text-neutral-400">
+          {RUNS.has(s.mode) ? "Picks its own pools" : s.category ? <PoolLabel id={s.category} /> : "Random pool"}
+        </span>
       </span>
     </Link>
   );
