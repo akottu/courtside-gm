@@ -26,7 +26,9 @@ export const LIVE_BID_SECONDS = 24;
 /** Shot clock choices for live games. */
 export const SHOT_CLOCK_OPTIONS = [12, 24, 45] as const;
 export function shotClockOf(match: Pick<MatchRow, "shot_clock">): number {
-  return SHOT_CLOCK_OPTIONS.includes(match.shot_clock as (typeof SHOT_CLOCK_OPTIONS)[number]) ? (match.shot_clock as number) : LIVE_BID_SECONDS;
+  return SHOT_CLOCK_OPTIONS.includes(match.shot_clock as (typeof SHOT_CLOCK_OPTIONS)[number])
+    ? (match.shot_clock as number)
+    : LIVE_BID_SECONDS;
 }
 /** Live 1v1: seconds to pick a roster slot for a player you won. */
 export const LIVE_PLACE_SECONDS = 8;
@@ -147,7 +149,11 @@ export function canClaimForfeit(match: MatchRow, userId: string, now = Date.now(
   if (!side || match.status !== "active") return false;
   const owing = sidesOwing(match);
   const opponent: Side = side === "user" ? "cpu" : "user";
-  return owing.includes(opponent) && !owing.includes(side) && now - new Date(match.last_move_at).getTime() >= FORFEIT_AFTER_MS;
+  return (
+    owing.includes(opponent) &&
+    !owing.includes(side) &&
+    now - new Date(match.last_move_at).getTime() >= FORFEIT_AFTER_MS
+  );
 }
 
 /**
@@ -186,7 +192,8 @@ export function canCallOff(match: MatchRow, userId: string, now = Date.now()): b
   const opp: Side = side === "user" ? "cpu" : "user";
   if (owing.includes(side) || !owing.includes(opp)) return false;
   const oppMisses = opp === "user" ? match.host_misses : match.guest_misses;
-  const oppCpu = (opp === "user" ? match.host_cpu : match.guest_cpu) && !isBot(opp === "user" ? match.host_id : match.guest_id);
+  const oppCpu =
+    (opp === "user" ? match.host_cpu : match.guest_cpu) && !isBot(opp === "user" ? match.host_id : match.guest_id);
   if ((oppMisses ?? 0) > 0 || oppCpu) return true;
   const idleSince = new Date(match.last_move_at).getTime();
   if (!match.round_deadline) return now - idleSince >= ASYNC_MOVE_MS;
@@ -217,7 +224,13 @@ export function flipSeries(series: SeriesResult): SeriesResult {
     userWins: series.cpuWins,
     cpuWins: series.userWins,
     winner: series.winner === "user" ? "cpu" : "user",
-    ...(series.xfactor ? { xfactor: series.xfactor.map((g) => g.map((e) => ({ ...e, side: e.side === "user" ? ("cpu" as const) : ("user" as const) }))) } : {}),
+    ...(series.xfactor
+      ? {
+          xfactor: series.xfactor.map((g) =>
+            g.map((e) => ({ ...e, side: e.side === "user" ? ("cpu" as const) : ("user" as const) })),
+          ),
+        }
+      : {}),
   };
 }
 

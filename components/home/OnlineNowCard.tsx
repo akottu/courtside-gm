@@ -45,12 +45,19 @@ export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
         <h2 id="online-h" className="flex items-center gap-2 text-lg font-extrabold text-white">
           Online now
           {urgent > 0 && (
-            <span className="rounded-full bg-red-500 px-2 py-0.5 text-[11px] font-bold text-white" title="Games waiting on you">
+            <span
+              className="rounded-full bg-red-500 px-2 py-0.5 text-[11px] font-bold text-white"
+              title="Games waiting on you"
+            >
               {urgent} your move
             </span>
           )}
         </h2>
-        {online !== null && online > 0 && <LiveDot className="text-[13px]">{online} GM{online === 1 ? "" : "s"} online</LiveDot>}
+        {online !== null && online > 0 && (
+          <LiveDot className="text-[13px]">
+            {online} GM{online === 1 ? "" : "s"} online
+          </LiveDot>
+        )}
       </div>
       {user ? (
         <ul className="flex flex-col gap-2">
@@ -61,7 +68,9 @@ export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
           ))}
         </ul>
       ) : (
-        <p className="text-[15px] text-neutral-300">Rated 1v1 games in every mode, plus group lobbies that start the moment they fill.</p>
+        <p className="text-[15px] text-neutral-300">
+          Rated 1v1 games in every mode, plus group lobbies that start the moment they fill.
+        </p>
       )}
       {user ? (
         <Link

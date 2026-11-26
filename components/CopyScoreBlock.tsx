@@ -41,9 +41,7 @@ function ratingStars(avg: number): string {
 }
 
 function seriesEmoji(series: SeriesResult): string {
-  return series.games
-    .map((g) => (g.userWin ? "🟩" : "🟥"))
-    .join("");
+  return series.games.map((g) => (g.userWin ? "🟩" : "🟥")).join("");
 }
 
 export function buildScoreBlock({

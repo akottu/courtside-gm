@@ -121,7 +121,6 @@ function hasJerseyNumber(playerIds: number[], numbers: number[]): boolean {
   });
 }
 
-
 /**
  * Player IDs in a themed pool, read straight from its data file (importing
  * lib/pools here would be circular).
@@ -131,7 +130,7 @@ const POOL_MEMBERS: Record<string, Set<number>> = {
   "space-jam-2": new Set((spaceJam2Pool as { playerId: number }[]).map((e) => e.playerId)),
   "uncle-drew": new Set((uncleDrewPool as { playerId: number }[]).map((e) => e.playerId)),
   "like-mike": new Set((likeMikePool as { playerId: number }[]).map((e) => e.playerId)),
-  "hustle": new Set((hustlePool as { playerId: number }[]).map((e) => e.playerId)),
+  hustle: new Set((hustlePool as { playerId: number }[]).map((e) => e.playerId)),
   "blue-chips": new Set((blueChipsPool as { playerId: number }[]).map((e) => e.playerId)),
   "the-analysts": new Set((theAnalystsPool as { playerId: number }[]).map((e) => e.playerId)),
   "sneaker-icons": new Set((sneakerIconsPool as { playerId: number }[]).map((e) => e.playerId)),
@@ -194,79 +193,199 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   { poolId: "athletic-freaks", description: "Free to unlock", cost: 100 },
 
   // Accolades — 500 each (easy roster checks)
-  { poolId: "all-stars", description: "Win with 3 All-Stars", cost: 500,
-    checkWin: (ids) => countByAccolade(ids, /All-Star/i) >= 3 },
-  { poolId: "hall-of-fame", description: "Win with 3 Hall of Famers", cost: 500,
-    checkWin: (ids) => countInCategory(ids, "hall-of-fame") >= 3 },
-  { poolId: "champions", description: "Win with 3 champions", cost: 500,
-    checkWin: (ids) => countByAccolade(ids, /\bChampion\b/) >= 3 },
-  { poolId: "nba-75", description: "Win with 3 NBA 75 players", cost: 750,
-    checkWin: (ids) => countInCategory(ids, "nba-75") >= 3 },
-  { poolId: "international", description: "Win with 3 international players", cost: 500,
-    checkWin: (ids) => countInCategory(ids, "international") >= 3 },
-  { poolId: "retired-jerseys", description: "Win with 3 retired jersey players", cost: 500,
-    checkWin: (ids) => countInCategory(ids, "retired-jerseys") >= 3 },
-  { poolId: "team-usa", description: "Win with 3 Team USA players", cost: 500,
-    checkWin: (ids) => countInCategory(ids, "team-usa") >= 3 },
+  {
+    poolId: "all-stars",
+    description: "Win with 3 All-Stars",
+    cost: 500,
+    checkWin: (ids) => countByAccolade(ids, /All-Star/i) >= 3,
+  },
+  {
+    poolId: "hall-of-fame",
+    description: "Win with 3 Hall of Famers",
+    cost: 500,
+    checkWin: (ids) => countInCategory(ids, "hall-of-fame") >= 3,
+  },
+  {
+    poolId: "champions",
+    description: "Win with 3 champions",
+    cost: 500,
+    checkWin: (ids) => countByAccolade(ids, /\bChampion\b/) >= 3,
+  },
+  {
+    poolId: "nba-75",
+    description: "Win with 3 NBA 75 players",
+    cost: 750,
+    checkWin: (ids) => countInCategory(ids, "nba-75") >= 3,
+  },
+  {
+    poolId: "international",
+    description: "Win with 3 international players",
+    cost: 500,
+    checkWin: (ids) => countInCategory(ids, "international") >= 3,
+  },
+  {
+    poolId: "retired-jerseys",
+    description: "Win with 3 retired jersey players",
+    cost: 500,
+    checkWin: (ids) => countInCategory(ids, "retired-jerseys") >= 3,
+  },
+  {
+    poolId: "team-usa",
+    description: "Win with 3 Team USA players",
+    cost: 500,
+    checkWin: (ids) => countInCategory(ids, "team-usa") >= 3,
+  },
 
   // Awards — 500-750
-  { poolId: "mvps", description: "Win with an MVP", cost: 750,
-    checkWin: (ids) => countByAccolade(ids, /MVP/) >= 1 },
-  { poolId: "all-nba", description: "Win with an All-NBA player", cost: 500,
-    checkWin: (ids) => countByAccolade(ids, /All-NBA/i) >= 1 },
-  { poolId: "all-defense", description: "Win with a defender", cost: 500,
-    checkWin: (ids) => countByAccolade(ids, /Defen|DPOY/i) >= 1 },
+  { poolId: "mvps", description: "Win with an MVP", cost: 750, checkWin: (ids) => countByAccolade(ids, /MVP/) >= 1 },
+  {
+    poolId: "all-nba",
+    description: "Win with an All-NBA player",
+    cost: 500,
+    checkWin: (ids) => countByAccolade(ids, /All-NBA/i) >= 1,
+  },
+  {
+    poolId: "all-defense",
+    description: "Win with a defender",
+    cost: 500,
+    checkWin: (ids) => countByAccolade(ids, /Defen|DPOY/i) >= 1,
+  },
   { poolId: "roty", description: "Win 5 games", cost: 500, winsRequired: 5 },
-  { poolId: "dpoy", description: "Win with a DPOY", cost: 750,
-    checkWin: (ids) => countByAccolade(ids, /Defensive P|DPOY/i) >= 1 },
-  { poolId: "scoring-champs", description: "Win with a scoring champ", cost: 750,
-    checkWin: (ids) => countByAccolade(ids, /Scor|PPG/i) >= 1 },
+  {
+    poolId: "dpoy",
+    description: "Win with a DPOY",
+    cost: 750,
+    checkWin: (ids) => countByAccolade(ids, /Defensive P|DPOY/i) >= 1,
+  },
+  {
+    poolId: "scoring-champs",
+    description: "Win with a scoring champ",
+    cost: 750,
+    checkWin: (ids) => countByAccolade(ids, /Scor|PPG/i) >= 1,
+  },
 
   // Rings — 500 to 1500
-  { poolId: "no-rings", description: "Win with 0 champions", cost: 500,
-    checkWin: (ids) => countByAccolade(ids, /\bChampion\b/) === 0 },
-  { poolId: "dynasty", description: "Win with 3 dynasty players", cost: 750,
-    checkWin: (ids) => countInCategory(ids, "dynasty") >= 3 },
-  { poolId: "three-peat", description: "Win with 3 players with 3+ rings", cost: 750,
-    checkWin: (ids) => countByProp(ids, (p) => (p as unknown as { rings?: number }).rings !== undefined && (p as unknown as { rings?: number }).rings! >= 3) >= 3 },
-  { poolId: "finals-mvps", description: "Win with a Finals MVP", cost: 750,
-    checkWin: (ids) => countByAccolade(ids, /Finals MVP/i) >= 1 },
+  {
+    poolId: "no-rings",
+    description: "Win with 0 champions",
+    cost: 500,
+    checkWin: (ids) => countByAccolade(ids, /\bChampion\b/) === 0,
+  },
+  {
+    poolId: "dynasty",
+    description: "Win with 3 dynasty players",
+    cost: 750,
+    checkWin: (ids) => countInCategory(ids, "dynasty") >= 3,
+  },
+  {
+    poolId: "three-peat",
+    description: "Win with 3 players with 3+ rings",
+    cost: 750,
+    checkWin: (ids) =>
+      countByProp(
+        ids,
+        (p) =>
+          (p as unknown as { rings?: number }).rings !== undefined && (p as unknown as { rings?: number }).rings! >= 3,
+      ) >= 3,
+  },
+  {
+    poolId: "finals-mvps",
+    description: "Win with a Finals MVP",
+    cost: 750,
+    checkWin: (ids) => countByAccolade(ids, /Finals MVP/i) >= 1,
+  },
   { poolId: "six-plus-rings", description: "Win 50 games", cost: 1500, winsRequired: 50 },
 
   // Positions — 250 for individual, 500 for combo, 750 for style
-  { poolId: "pg-only", description: "Win with 3 point guards", cost: 250,
-    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "PG") >= 3 },
-  { poolId: "sg-only", description: "Win with 3 shooting guards", cost: 250,
-    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "SG") >= 3 },
-  { poolId: "sf-only", description: "Win with 3 small forwards", cost: 250,
-    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "SF") >= 3 },
-  { poolId: "pf-only", description: "Win with 3 power forwards", cost: 250,
-    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "PF") >= 3 },
-  { poolId: "c-only", description: "Win with 3 centers", cost: 250,
-    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "C") >= 3 },
-  { poolId: "sixth-men", description: "Win with a 6th Man winner", cost: 500,
-    checkWin: (ids) => countByAccolade(ids, /6MOY|6th Man|Sixth Man/i) >= 1 },
-  { poolId: "guards-only", description: "Win with 3 guards", cost: 500,
-    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "PG" || p.positions[0] === "SG") >= 3 },
-  { poolId: "wings", description: "Win with 3 wings", cost: 500,
-    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "SF") >= 3 },
-  { poolId: "big-men", description: "Win with 3 centers or power forwards", cost: 500,
-    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "C" || p.positions[0] === "PF") >= 3 },
-  { poolId: "sharpshooters", description: "Win with a 3-Point Contest winner", cost: 750,
-    checkWin: (ids) => countByAccolade(ids, /3.?P(oin)?t|Shoot/i) >= 1 },
-  { poolId: "defenders", description: "Win with 3 defenders", cost: 750,
-    checkWin: (ids) => countByAccolade(ids, /Defen|DPOY|Block|Steal/i) >= 3 },
+  {
+    poolId: "pg-only",
+    description: "Win with 3 point guards",
+    cost: 250,
+    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "PG") >= 3,
+  },
+  {
+    poolId: "sg-only",
+    description: "Win with 3 shooting guards",
+    cost: 250,
+    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "SG") >= 3,
+  },
+  {
+    poolId: "sf-only",
+    description: "Win with 3 small forwards",
+    cost: 250,
+    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "SF") >= 3,
+  },
+  {
+    poolId: "pf-only",
+    description: "Win with 3 power forwards",
+    cost: 250,
+    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "PF") >= 3,
+  },
+  {
+    poolId: "c-only",
+    description: "Win with 3 centers",
+    cost: 250,
+    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "C") >= 3,
+  },
+  {
+    poolId: "sixth-men",
+    description: "Win with a 6th Man winner",
+    cost: 500,
+    checkWin: (ids) => countByAccolade(ids, /6MOY|6th Man|Sixth Man/i) >= 1,
+  },
+  {
+    poolId: "guards-only",
+    description: "Win with 3 guards",
+    cost: 500,
+    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "PG" || p.positions[0] === "SG") >= 3,
+  },
+  {
+    poolId: "wings",
+    description: "Win with 3 wings",
+    cost: 500,
+    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "SF") >= 3,
+  },
+  {
+    poolId: "big-men",
+    description: "Win with 3 centers or power forwards",
+    cost: 500,
+    checkWin: (ids) => countByProp(ids, (p) => p.positions[0] === "C" || p.positions[0] === "PF") >= 3,
+  },
+  {
+    poolId: "sharpshooters",
+    description: "Win with a 3-Point Contest winner",
+    cost: 750,
+    checkWin: (ids) => countByAccolade(ids, /3.?P(oin)?t|Shoot/i) >= 1,
+  },
+  {
+    poolId: "defenders",
+    description: "Win with 3 defenders",
+    cost: 750,
+    checkWin: (ids) => countByAccolade(ids, /Defen|DPOY|Block|Steal/i) >= 3,
+  },
   { poolId: "versatile", description: "Win 20 games", cost: 750, winsRequired: 20 },
 
   // Career Paths — 500-750
-  { poolId: "one-team", description: "Win with 3 one-team players", cost: 500,
-    checkWin: (ids) => countByProp(ids, (p) => p.teams.length === 1) >= 3 },
-  { poolId: "journeymen", description: "Win with 3 players who played for 4+ teams", cost: 500,
-    checkWin: (ids) => countByProp(ids, (p) => p.teams.length >= 4) >= 3 },
+  {
+    poolId: "one-team",
+    description: "Win with 3 one-team players",
+    cost: 500,
+    checkWin: (ids) => countByProp(ids, (p) => p.teams.length === 1) >= 3,
+  },
+  {
+    poolId: "journeymen",
+    description: "Win with 3 players who played for 4+ teams",
+    cost: 500,
+    checkWin: (ids) => countByProp(ids, (p) => p.teams.length >= 4) >= 3,
+  },
   { poolId: "undrafted", description: "Win 10 games", cost: 750, winsRequired: 10 },
   { poolId: "second-rounders", description: "Win 10 games", cost: 750, winsRequired: 10 },
-  { poolId: "second-act", description: "Win with 3 players who played for 2+ teams", cost: 500,
-    checkWin: (ids) => countByProp(ids, (p) => p.teams.length >= 2) >= 3 },
+  {
+    poolId: "second-act",
+    description: "Win with 3 players who played for 2+ teams",
+    cost: 500,
+    checkWin: (ids) => countByProp(ids, (p) => p.teams.length >= 2) >= 3,
+  },
   { poolId: "number-one-picks", description: "Win 15 games", cost: 750, winsRequired: 15 },
 
   // Analyst Lists — all 1000 (standardized)
@@ -299,7 +418,7 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   { poolId: "1980s-stars", description: "Win 5 games", cost: 500, winsRequired: 5 },
   { poolId: "1970s-stars", description: "Win 10 games", cost: 500, winsRequired: 10 },
   { poolId: "1960s-stars", description: "Win 10 games", cost: 500, winsRequired: 10 },
-  { poolId: "pre-merger",  description: "Win 15 games", cost: 500, winsRequired: 15 },
+  { poolId: "pre-merger", description: "Win 15 games", cost: 500, winsRequired: 15 },
   { poolId: "jordan-era", description: "Win 5 games", cost: 500, winsRequired: 5 },
   { poolId: "spacing-era", description: "Win 3 games", cost: 500, winsRequired: 3 },
   { poolId: "showtime-era", description: "Win 10 games", cost: 500, winsRequired: 10 },
@@ -319,7 +438,7 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   { poolId: "floor-raisers", description: "Win 25 games", cost: 1500, winsRequired: 25 },
   { poolId: "goat-debate", description: "Win 50 games", cost: 2000, winsRequired: 50 },
   { poolId: "all-decades", description: "Win 75 games", cost: 3000, winsRequired: 75 },
-  { poolId: "legends",     description: "Win 100 games", cost: 5000, winsRequired: 100 },
+  { poolId: "legends", description: "Win 100 games", cost: 5000, winsRequired: 100 },
 
   // ── Rivalries: a player from each side ──
   ...Object.entries(RIVALRY_POOL_MAP).map(([poolId, [a, b, who]]) => ({
@@ -362,7 +481,7 @@ const ALL_UNLOCK_POOL_IDS = new Set(POOL_CONDITIONS.map((c) => c.poolId));
 
 /** Human-friendly display names for pools that don't appear in CATEGORIES or THEMES. */
 export const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
-  "legends": { name: "All Legends", description: "Every legends pool combined — the biggest talent pool" },
+  legends: { name: "All Legends", description: "Every legends pool combined — the biggest talent pool" },
   "goat-debate": { name: "GOAT Debate", description: "The consensus top 15 of all time" },
   "floor-raisers": { name: "Floor Raisers", description: "Solo carry artists who elevated teams" },
   "two-way": { name: "Two-Way Monsters", description: "Elite on both ends of the floor" },
@@ -373,36 +492,36 @@ export const POOL_DISPLAY: Record<string, { name: string; description?: string }
   "fifty-forty-ninety": { name: "50-40-90 Club", description: "Ultra-efficient scorers" },
   "fan-favorites": { name: "Fan Favorites", description: "The most beloved players across eras" },
   "highlight-reel": { name: "Highlight Reel", description: "Dunkers and showmen" },
-  "clutch": { name: "Clutch", description: "Buzzer beaters and late-game killers" },
+  clutch: { name: "Clutch", description: "Buzzer beaters and late-game killers" },
   "trash-talkers": { name: "Trash Talkers", description: "The biggest personalities in NBA history" },
   "athletic-freaks": { name: "Athletic Freaks", description: "Physical specimens and athletic marvels" },
-  "mvps": { name: "MVPs", description: "League MVP winners — the best of the best" },
+  mvps: { name: "MVPs", description: "League MVP winners — the best of the best" },
   "all-nba": { name: "All-NBA", description: "All-NBA selections and perennial All-Stars" },
   "all-defense": { name: "All-Defense", description: "Elite defenders — All-Defense, blocks, steals leaders" },
-  "roty": { name: "ROTYs", description: "Every Rookie of the Year winner" },
-  "dpoy": { name: "DPOYs", description: "Defensive Player of the Year winners and All-Defense selections" },
+  roty: { name: "ROTYs", description: "Every Rookie of the Year winner" },
+  dpoy: { name: "DPOYs", description: "Defensive Player of the Year winners and All-Defense selections" },
   "scoring-champs": { name: "Scoring Champs", description: "Scoring title winners and 20+ PPG scorers" },
   "team-usa": { name: "Team USA", description: "American All-Stars who represented the red, white and blue" },
   "three-peat": { name: "Three-Peat Club", description: "Players with 3+ rings from dynasty teams" },
   "finals-mvps": { name: "Finals MVPs", description: "The greatest performers on the biggest stage" },
   "six-plus-rings": { name: "Hand of Rings", description: "The most decorated champions of all time" },
   "no-rings": { name: "No Rings", description: "All-time greats who never won a championship" },
-  "dynasty": { name: "Dynasties", description: "Players from the greatest team runs in history" },
+  dynasty: { name: "Dynasties", description: "Players from the greatest team runs in history" },
   "big-men": { name: "Big Men Only", description: "Centers and power forwards — the paint is theirs" },
   "guards-only": { name: "Guards Only", description: "Point guards and shooting guards — backcourt battle" },
-  "wings": { name: "Wings Only", description: "Small forwards — the most versatile position" },
+  wings: { name: "Wings Only", description: "Small forwards — the most versatile position" },
   "pg-only": { name: "PG Only", description: "Point guards only — floor generals" },
   "sg-only": { name: "SG Only", description: "Shooting guards only — bucket getters" },
   "sf-only": { name: "SF Only", description: "Small forwards only — do-it-all wings" },
   "pf-only": { name: "PF Only", description: "Power forwards only — stretch and bang" },
   "c-only": { name: "C Only", description: "Centers only — rim protectors and paint beasts" },
-  "versatile": { name: "Versatile", description: "Players who played 3+ positions" },
-  "sharpshooters": { name: "Sharpshooters", description: "Elite shooters and scoring champs" },
-  "defenders": { name: "Defenders", description: "DPOY winners and All-Defense selections" },
+  versatile: { name: "Versatile", description: "Players who played 3+ positions" },
+  sharpshooters: { name: "Sharpshooters", description: "Elite shooters and scoring champs" },
+  defenders: { name: "Defenders", description: "DPOY winners and All-Defense selections" },
   "sixth-men": { name: "Sixth Men", description: "The best bench players in NBA history" },
   "one-team": { name: "One-Team Legends", description: "Lifers who never left their franchise" },
-  "journeymen": { name: "Journeymen", description: "Stars who played for 4+ teams" },
-  "undrafted": { name: "Undrafted", description: "Undrafted players who defied the odds" },
+  journeymen: { name: "Journeymen", description: "Stars who played for 4+ teams" },
+  undrafted: { name: "Undrafted", description: "Undrafted players who defied the odds" },
   "second-rounders": { name: "2nd Rounders", description: "Drafted in the 2nd round — overlooked gems" },
   "second-act": { name: "Second Act", description: "Stars who became iconic on a new team or bloomed late" },
   "number-one-picks": { name: "#1 Picks", description: "Every #1 overall pick — from generational to bust" },
@@ -438,7 +557,7 @@ export const POOL_DISPLAY: Record<string, { name: string; description?: string }
   "space-jam-2": { name: "Space Jam 2", description: "A New Legacy — the 2021 squad" },
   "uncle-drew": { name: "Uncle Drew", description: "Get buckets — the 2018 movie cast" },
   "like-mike": { name: "Like Mike", description: "NBA cameos from the 2002 classic" },
-  "hustle": { name: "Hustle", description: "NBA stars from the 2022 Adam Sandler film" },
+  hustle: { name: "Hustle", description: "NBA stars from the 2022 Adam Sandler film" },
   "blue-chips": { name: "Blue Chips", description: "Blue-chip recruits — the 1994 movie and beyond" },
   // Entertainment
   "the-analysts": { name: "The Analysts", description: "NBA players who became TV commentators and analysts" },
@@ -455,8 +574,11 @@ export const POOL_DISPLAY: Record<string, { name: string; description?: string }
   "under-six-feet": { name: "Under 6 Feet", description: "Small guards who proved size doesn't matter" },
   "one-and-done": { name: "One-and-Done", description: "Players who left college after just one year" },
   // Fictional
-  "fictional-legends": { name: "Fictional Legends", description: "Movie characters — Monstars, Uncle Drew, Bo Cruz and more" },
-  "rappers": { name: "Rappers", description: "Musicians who ball — J. Cole, Drake, 2 Chainz and more" },
+  "fictional-legends": {
+    name: "Fictional Legends",
+    description: "Movie characters — Monstars, Uncle Drew, Bo Cruz and more",
+  },
+  rappers: { name: "Rappers", description: "Musicians who ball — J. Cole, Drake, 2 Chainz and more" },
 };
 
 /** Get pool display info (name, emoji, description) from categories or themes. */
@@ -488,7 +610,12 @@ export function isPoolTierUnlocked(poolId: string, wins: number, unlockedPools: 
 }
 
 /** Check if a pool is fully playable: condition met AND purchased (or free). */
-export function isPoolUnlocked(poolId: string, wins: number, purchasedPools: string[] = [], unlockedPools: string[] = []): boolean {
+export function isPoolUnlocked(
+  poolId: string,
+  wins: number,
+  purchasedPools: string[] = [],
+  unlockedPools: string[] = [],
+): boolean {
   if (!ALL_UNLOCK_POOL_IDS.has(poolId)) return true;
   if (!isPoolTierUnlocked(poolId, wins, unlockedPools)) return false;
   // Free pools

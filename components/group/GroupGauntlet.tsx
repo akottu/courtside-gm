@@ -101,7 +101,13 @@ function EliminationGauntlet({ match, members, userId, refresh }: Props) {
       if (!playing || busyRef.current) return;
       busyRef.current = true;
       setError(null);
-      const res = await groupAction({ op: "gauntlet_move", id: match.id, round: playing.round, version: playing.version, move: m });
+      const res = await groupAction({
+        op: "gauntlet_move",
+        id: match.id,
+        round: playing.round,
+        version: playing.version,
+        move: m,
+      });
       if (!res.ok) {
         busyRef.current = false;
         setError(res.error);
@@ -127,7 +133,7 @@ function EliminationGauntlet({ match, members, userId, refresh }: Props) {
         window.scrollTo(0, 0);
       }
     },
-    [match.id, open, playing, refresh]
+    [match.id, open, playing, refresh],
   );
 
   if (playing) {
@@ -181,12 +187,19 @@ function RoundBanner({ g, round }: { g: G; round: number }) {
           <span className="font-normal text-neutral-400">· {left} GMs left</span>
         </span>
         <span className="text-neutral-400">
-          <span className="font-bold" style={{ color: tier.color }}>{tier.name} CPU</span> ·{" "}
-          <PoolLabel id={g.rounds[round - 1]?.category ?? g.rounds[0].category} className="inline-flex max-w-[220px] align-bottom" />
+          <span className="font-bold" style={{ color: tier.color }}>
+            {tier.name} CPU
+          </span>{" "}
+          ·{" "}
+          <PoolLabel
+            id={g.rounds[round - 1]?.category ?? g.rounds[0].category}
+            className="inline-flex max-w-[220px] align-bottom"
+          />
         </span>
       </div>
       <p className="text-xs leading-snug text-neutral-400">
-        Everyone drafts this same pool against this same CPU. Lowest team score is cut; tied for last, more money left survives.
+        Everyone drafts this same pool against this same CPU. Lowest team score is cut; tied for last, more money left
+        survives.
       </p>
     </div>
   );
@@ -198,9 +211,17 @@ function TierLadder({ g, round }: { g: G; round: number }) {
   return (
     <ol aria-label="CPU tiers" className="m-0 mt-2 flex list-none gap-1.5 p-0">
       {GAUNTLET_TIERS.map((t, i) => (
-        <li key={t.name} aria-current={i === now ? "step" : undefined} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
+        <li
+          key={t.name}
+          aria-current={i === now ? "step" : undefined}
+          className="flex min-w-0 flex-1 flex-col items-center gap-1.5"
+        >
           <span className="h-1.5 w-full rounded-full" style={{ background: i <= now ? t.color : "#262626" }} />
-          <span className={`truncate text-[11px] font-bold ${i === now ? "text-white" : "hidden text-neutral-500 sm:block"}`}>{t.name === "Hall of Fame" ? "HOF" : t.name}</span>
+          <span
+            className={`truncate text-[11px] font-bold ${i === now ? "text-white" : "hidden text-neutral-500 sm:block"}`}
+          >
+            {t.name === "Hall of Fame" ? "HOF" : t.name}
+          </span>
         </li>
       ))}
     </ol>
@@ -233,11 +254,15 @@ function RoundLockedIn({
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-300">Round {round} locked in</p>
           <div className="mt-3 flex items-end justify-center gap-10">
             <div>
-              <p className="font-mono text-[40px] font-extrabold leading-none tabular-nums text-white">{(log.score ?? 0).toFixed(1)}</p>
+              <p className="font-mono text-[40px] font-extrabold leading-none tabular-nums text-white">
+                {(log.score ?? 0).toFixed(1)}
+              </p>
               <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Team score</p>
             </div>
             <div>
-              <p className="font-mono text-[40px] font-extrabold leading-none tabular-nums text-neutral-300">{money(log.moneyLeft)}</p>
+              <p className="font-mono text-[40px] font-extrabold leading-none tabular-nums text-neutral-300">
+                {money(log.moneyLeft)}
+              </p>
               <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Money left</p>
             </div>
           </div>
@@ -252,7 +277,9 @@ function RoundLockedIn({
         <section aria-labelledby="team-h" className="flex flex-col gap-2">
           <SectionLabel id="team-h">Your team</SectionLabel>
           <div className="flex flex-col gap-1">
-            {draft.userRoster.map((e, i) => (e ? <PlayerCard key={i} player={e.player} showRating yourBid={e.paid} slotIndex={i} size="row" /> : null))}
+            {draft.userRoster.map((e, i) =>
+              e ? <PlayerCard key={i} player={e.player} showRating yourBid={e.paid} slotIndex={i} size="row" /> : null,
+            )}
           </div>
         </section>
         <button onClick={onStandings} className={`${btnTeal} w-full`}>
@@ -294,14 +321,16 @@ function Hub({
   const [detail, setDetail] = useState<{ userId: string; round: number } | null>(null);
   const change = (id: string) => members.find((m) => m.user_id === id)?.rating_change ?? null;
   const myMember = members.find((m) => m.user_id === userId);
-  const myRating = done && myMember?.rating_change != null ? { change: myMember.rating_change, after: myMember.rating_after } : null;
+  const myRating =
+    done && myMember?.rating_change != null ? { change: myMember.rating_change, after: myMember.rating_after } : null;
   const rounds = done ? el.results.length : el.round;
   const roundOver = (round: number) => done || el.results.some((r) => r.round === round);
   // A round's teams open up once you've played it yourself, or once it's closed.
   const canSee = (id: string, round: number) =>
-    userId !== "spectator" && (roundOver(round) || id === userId || Boolean(me?.log.some((l) => l.round === round && !l.forfeit)));
+    userId !== "spectator" &&
+    (roundOver(round) || id === userId || Boolean(me?.log.some((l) => l.round === round && !l.forfeit)));
   const lastResult = el.results.at(-1);
-  const nameOf = (id: string) => (id === userId ? "You" : g.players.find((p) => p.userId === id)?.name ?? "A GM");
+  const nameOf = (id: string) => (id === userId ? "You" : (g.players.find((p) => p.userId === id)?.name ?? "A GM"));
 
   let heading: string;
   if (toPlay !== null) heading = `Round ${toPlay}: ${eliminationRoundTier(g, toPlay).name} CPU`;
@@ -334,7 +363,11 @@ function Hub({
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-2">
             <p className="inline-flex flex-wrap items-center gap-x-2 text-[13px] font-bold uppercase tracking-[0.14em] text-teal-400">
               <Icon name="content_cut" /> The Cut · {g.players.length} GMs ·{" "}
-              {el.randomPools ? "new pool each round" : <PoolLabel id={g.rounds[0].category} className="inline-flex normal-case tracking-normal" />}
+              {el.randomPools ? (
+                "new pool each round"
+              ) : (
+                <PoolLabel id={g.rounds[0].category} className="inline-flex normal-case tracking-normal" />
+              )}
             </p>
             {done ? (
               <>
@@ -359,7 +392,14 @@ function Hub({
           {!done && (
             <div className="flex min-w-0 flex-[1_1_280px] flex-col items-stretch gap-2.5">
               {g.deadline && (
-                <LiveClock key={g.deadline} small label={`Round ${el.round} closes in`} warnAt={3600} deadline={g.deadline} onExpire={onExpire} />
+                <LiveClock
+                  key={g.deadline}
+                  small
+                  label={`Round ${el.round} closes in`}
+                  warnAt={3600}
+                  deadline={g.deadline}
+                  onExpire={onExpire}
+                />
               )}
               {toPlay !== null ? (
                 <>
@@ -372,13 +412,16 @@ function Hub({
                     {busy ? "Loading…" : me?.inRound === toPlay ? `Resume round ${toPlay}` : `Play round ${toPlay}`}
                   </button>
                   <p className="text-center text-[13px] text-[#cbd5d5]">
-                    <PoolLabel id={g.rounds[toPlay - 1].category} className="inline-flex max-w-[200px] align-bottom" /> · one shot · lowest team score is cut
+                    <PoolLabel id={g.rounds[toPlay - 1].category} className="inline-flex max-w-[200px] align-bottom" />{" "}
+                    · one shot · lowest team score is cut
                   </p>
                 </>
               ) : (
                 me?.status === "playing" && (
                   <p className="text-center text-[15px] text-[#cbd5d5]">
-                    {waitingOn > 0 ? `Waiting on ${waitingOn} more GM${waitingOn === 1 ? "" : "s"}.` : "Everyone's in. Closing the round…"}
+                    {waitingOn > 0
+                      ? `Waiting on ${waitingOn} more GM${waitingOn === 1 ? "" : "s"}.`
+                      : "Everyone's in. Closing the round…"}
                   </p>
                 )
               )}
@@ -403,16 +446,22 @@ function Hub({
                   className={`flex flex-col gap-2 rounded-2xl border px-3.5 py-3 ${isMe ? "border-teal-400 bg-[#0b1a18]" : "border-neutral-800 bg-[#121212]"} ${s.status === "out" ? "opacity-70" : ""}`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="w-[34px] shrink-0 font-mono text-[13px] font-bold text-neutral-400">{stillIn ? "—" : ordinal(s.place)}</span>
+                    <span className="w-[34px] shrink-0 font-mono text-[13px] font-bold text-neutral-400">
+                      {stillIn ? "—" : ordinal(s.place)}
+                    </span>
                     <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-white">
                       {isMe ? "You" : s.name}
                       {s.cpu && <span className="ml-1.5 text-[11px] font-bold text-neutral-400">CPU</span>}
                     </span>
-                    <span className={`shrink-0 text-[13px] ${s.status === "out" ? "text-red-300" : s.status === "cleared" ? "font-bold text-teal-300" : "text-neutral-300"}`}>
+                    <span
+                      className={`shrink-0 text-[13px] ${s.status === "out" ? "text-red-300" : s.status === "cleared" ? "font-bold text-teal-300" : "text-neutral-300"}`}
+                    >
                       {isMe && toPlay !== null && !done ? "Your turn" : statusLine(g, s)}
                     </span>
                     {done && (
-                      <span className={`w-10 shrink-0 text-right font-mono text-[13px] font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}>
+                      <span
+                        className={`w-10 shrink-0 text-right font-mono text-[13px] font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}
+                      >
                         {delta === null ? "" : `${delta >= 0 ? "+" : ""}${delta}`}
                       </span>
                     )}
@@ -444,12 +493,32 @@ function Hub({
                                 : "bg-[#141414]"
                           } ${visible ? "ring-1 ring-transparent hover:ring-neutral-500" : ""} ${open ? "!ring-neutral-200" : ""}`}
                         >
-                          {l ? (l.forfeit ? "—" : visible ? (l.score ?? 0).toFixed(1) : <Icon name="check" />) : live ? "…" : ""}
+                          {l ? (
+                            l.forfeit ? (
+                              "—"
+                            ) : visible ? (
+                              (l.score ?? 0).toFixed(1)
+                            ) : (
+                              <Icon name="check" />
+                            )
+                          ) : live ? (
+                            "…"
+                          ) : (
+                            ""
+                          )}
                         </button>
                       );
                     })}
                   </div>
-                  {detail?.userId === s.userId && <RoundDetail matchId={match.id} g={g} userId={s.userId} round={detail.round} log={s.log.find((x) => x.round === detail.round)} />}
+                  {detail?.userId === s.userId && (
+                    <RoundDetail
+                      matchId={match.id}
+                      g={g}
+                      userId={s.userId}
+                      round={detail.round}
+                      log={s.log.find((x) => x.round === detail.round)}
+                    />
+                  )}
                 </li>
               );
             })}
@@ -459,11 +528,15 @@ function Hub({
         <section className={`${card} grid gap-4 p-[18px] [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]`}>
           <div>
             <SectionLabel as="p">Who&rsquo;s cut</SectionLabel>
-            <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">Lowest team score each round. Tied for last, more money left survives.</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">
+              Lowest team score each round. Tied for last, more money left survives.
+            </p>
           </div>
           <div>
             <SectionLabel as="p">Dead even</SectionLabel>
-            <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">Same score and same money: nobody&rsquo;s cut, play the next round. A tie in the final is sudden death.</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">
+              Same score and same money: nobody&rsquo;s cut, play the next round. A tie in the final is sudden death.
+            </p>
           </div>
           <div>
             <SectionLabel as="p">Out of time</SectionLabel>
@@ -489,7 +562,19 @@ function statusLine(g: G, e: GauntletEntry): string {
   return e.inRound === r ? `Playing R${r}` : "Still in";
 }
 
-function RoundDetail({ matchId, g, userId, round, log }: { matchId: string; g: G; userId: string; round: number; log?: GauntletRoundLog }) {
+function RoundDetail({
+  matchId,
+  g,
+  userId,
+  round,
+  log,
+}: {
+  matchId: string;
+  g: G;
+  userId: string;
+  round: number;
+  log?: GauntletRoundLog;
+}) {
   const [data, setData] = useState<{ draft: DraftState } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -517,7 +602,9 @@ function RoundDetail({ matchId, g, userId, round, log }: { matchId: string; g: G
         {label} <span className="text-neutral-600">· {strength.toFixed(1)}</span>
       </p>
       <div className="flex flex-col gap-1">
-        {roster.map((e, i) => (e ? <PlayerCard key={i} player={e.player} showRating yourBid={e.paid} slotIndex={i} size="row" /> : null))}
+        {roster.map((e, i) =>
+          e ? <PlayerCard key={i} player={e.player} showRating yourBid={e.paid} slotIndex={i} size="row" /> : null,
+        )}
       </div>
     </div>
   );

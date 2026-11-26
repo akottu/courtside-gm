@@ -69,9 +69,20 @@ export function optimalBlacktopAssignment(players: Player[]): number[] {
   if (n === 0) return [];
   if (n === 1) return [0]; // only one option
 
-  const perms = n === 2 ? [[0, 1], [1, 0]] : [
-    [0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0],
-  ];
+  const perms =
+    n === 2
+      ? [
+          [0, 1],
+          [1, 0],
+        ]
+      : [
+          [0, 1, 2],
+          [0, 2, 1],
+          [1, 0, 2],
+          [1, 2, 0],
+          [2, 0, 1],
+          [2, 1, 0],
+        ];
 
   let bestPerm = perms[0];
   let bestScore = -Infinity;
@@ -138,7 +149,7 @@ export function simulateBlacktopGame(
   userStrength: number,
   cpuStrength: number,
   game: number,
-  prefix = "bt"
+  prefix = "bt",
 ): BlacktopGameResult {
   let userScore = 0;
   let cpuScore = 0;
@@ -188,7 +199,7 @@ export function simulateBlacktopSeries(
   userRoster: (RosterEntry | null)[],
   cpuRoster: (RosterEntry | null)[],
   category?: string,
-  streamPrefix?: string
+  streamPrefix?: string,
 ): BlacktopSeriesResult {
   const prefix = streamPrefix ?? "bt";
   if (!streamPrefix) {

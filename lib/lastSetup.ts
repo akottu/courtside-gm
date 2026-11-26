@@ -34,7 +34,11 @@ export function loadLastSetup(): LastSetup | null {
     if (!raw) return null;
     const s = JSON.parse(raw) as LastSetup;
     if (typeof s.mode !== "string") return null;
-    return { ...s, difficulty: parseDifficulty(s.difficulty, "starter"), category: s.category && isValidPoolId(s.category) ? s.category : null };
+    return {
+      ...s,
+      difficulty: parseDifficulty(s.difficulty, "starter"),
+      category: s.category && isValidPoolId(s.category) ? s.category : null,
+    };
   } catch {
     return null;
   }

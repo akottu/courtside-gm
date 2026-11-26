@@ -106,14 +106,18 @@ export default function ModeResults({
   const won = series.winner === "user";
 
   // Full GM rosters always show each player's impact multiplier.
-  const gmStars = rules.id === "full-gm" ? { user: designateStars(draft.userRoster), cpu: designateStars(draft.cpuRoster) } : null;
+  const gmStars =
+    rules.id === "full-gm" ? { user: designateStars(draft.userRoster), cpu: designateStars(draft.cpuRoster) } : null;
   const noteFor =
     rowNote ??
     (gmStars
       ? (side: Side, i: number): PlayerNote => {
           const { multiplier, role } = gmImpact(i, gmStars[side]);
           const text = `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}`;
-          return { text, tone: role === "star" ? "star" : role === "costar" ? "costar" : multiplier >= 0.6 ? "plain" : "dim" };
+          return {
+            text,
+            tone: role === "star" ? "star" : role === "costar" ? "costar" : multiplier >= 0.6 ? "plain" : "dim",
+          };
         }
       : undefined);
 
@@ -136,7 +140,6 @@ export default function ModeResults({
 
   const userPlayers = draft.userRoster.filter(Boolean) as RosterEntry[];
 
-
   const squad = (side: Side) => {
     const mine = side === "user";
     const roster = mine ? draft.userRoster : draft.cpuRoster;
@@ -146,15 +149,20 @@ export default function ModeResults({
     return (
       <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-[#121212] p-3 sm:p-4">
         <h3 className="mb-2.5 flex items-baseline justify-between gap-2 px-1">
-          <span className={`text-xs font-bold uppercase tracking-[0.16em] ${mine ? "text-amber-400" : "text-neutral-400"}`}>
+          <span
+            className={`text-xs font-bold uppercase tracking-[0.16em] ${mine ? "text-amber-400" : "text-neutral-400"}`}
+          >
             {mine ? userLabel : `${opponent} Squad`}
           </span>
           <span className="font-mono text-sm text-neutral-400">
             {base.toFixed(1)}
             {final.toFixed(1) !== base.toFixed(1) && (
               <>
-                {" "}<Icon name="arrow_forward" />{" "}
-                <span className={`text-lg font-bold ${final > base ? "text-emerald-400" : "text-red-400"}`}>{final.toFixed(1)}</span>
+                {" "}
+                <Icon name="arrow_forward" />{" "}
+                <span className={`text-lg font-bold ${final > base ? "text-emerald-400" : "text-red-400"}`}>
+                  {final.toFixed(1)}
+                </span>
               </>
             )}
           </span>
@@ -178,7 +186,7 @@ export default function ModeResults({
                 note={noteFor?.(side, i)}
                 size="row"
               />
-            ) : null
+            ) : null,
           )}
         </div>
       </div>
@@ -198,14 +206,21 @@ export default function ModeResults({
         recapLoading={recap.loading}
         onRequestAIRecap={!savedRecap && recapSeries ? recap.fetchAI : undefined}
         boxScores={draftBoxScores(draft, series.games)}
-        gamesTitle={rules.id === "blacktop" && series.games.length === 1 ? "Game to 21" : seriesTitle === "7-Game Series" ? "The series" : seriesTitle}
+        gamesTitle={
+          rules.id === "blacktop" && series.games.length === 1
+            ? "Game to 21"
+            : seriesTitle === "7-Game Series"
+              ? "The series"
+              : seriesTitle
+        }
         bannerExtra={
           <>
             <p className="flex flex-wrap items-center justify-center gap-x-1.5 text-[13px] text-neutral-300">
               <PoolLabel id={draft.category} /> · vs {opponent}
             </p>
             <p className="text-[15px] text-neutral-200">
-              Team score <strong className="font-mono">{userStrength.toFixed(1)}</strong> vs <span className="font-mono">{cpuStrength.toFixed(1)}</span>
+              Team score <strong className="font-mono">{userStrength.toFixed(1)}</strong> vs{" "}
+              <span className="font-mono">{cpuStrength.toFixed(1)}</span>
             </p>
           </>
         }
@@ -259,7 +274,11 @@ export function ResultButton({
         ? "min-h-14 border border-amber-700 font-bold text-amber-300 hover:border-amber-500"
         : "min-h-12 border border-neutral-700 text-sm font-semibold text-neutral-200 hover:border-neutral-500";
   return (
-    <button onClick={onClick} disabled={disabled} className={`flex flex-1 items-center justify-center gap-2 rounded-[14px] px-4 transition active:scale-[0.98] disabled:opacity-50 ${cls}`}>
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      className={`flex flex-1 items-center justify-center gap-2 rounded-[14px] px-4 transition active:scale-[0.98] disabled:opacity-50 ${cls}`}
+    >
       {children}
     </button>
   );
@@ -292,15 +311,25 @@ export function ResultActions({
     "flex min-h-14 items-center justify-center gap-2 rounded-[14px] px-2 text-sm font-bold leading-tight transition active:scale-[0.98] disabled:opacity-50 sm:text-[15px]";
   return (
     <div className={`grid gap-2.5 ${middle ? "grid-cols-[2fr_2fr_1fr]" : "grid-cols-[3fr_1fr]"}`}>
-      <button onClick={onRunItBack} disabled={disabled} className={`${base} bg-amber-500 font-extrabold text-neutral-950 hover:bg-amber-400`}>
+      <button
+        onClick={onRunItBack}
+        disabled={disabled}
+        className={`${base} bg-amber-500 font-extrabold text-neutral-950 hover:bg-amber-400`}
+      >
         <Icon name="replay" /> Run it back
       </button>
       {middle && (
-        <button onClick={middle.onClick} className={`${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`}>
+        <button
+          onClick={middle.onClick}
+          className={`${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`}
+        >
           {middle.label}
         </button>
       )}
-      <button onClick={go("/")} className={`${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`}>
+      <button
+        onClick={go("/")}
+        className={`${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`}
+      >
         <Icon name="home" /> <span className="hidden sm:inline">Home</span>
       </button>
     </div>

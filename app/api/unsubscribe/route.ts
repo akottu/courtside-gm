@@ -20,10 +20,7 @@ export async function GET(req: NextRequest) {
 
   const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-  const { error } = await supabase
-    .from("profiles")
-    .update({ email_daily: false })
-    .eq("id", uid);
+  const { error } = await supabase.from("profiles").update({ email_daily: false }).eq("id", uid);
 
   if (error) {
     return new NextResponse("Something went wrong. Try turning off emails from your profile page.", { status: 500 });

@@ -55,7 +55,8 @@ function XFactorInner() {
     return xfactorSeries(draft, "xf");
   }, [draft, done]);
 
-  if (!draft) return <main className="flex min-h-screen items-center justify-center text-neutral-500">Handing out traits…</main>;
+  if (!draft)
+    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Handing out traits…</main>;
 
   const banner = (
     <div className="rounded-xl border border-indigo-500/25 bg-indigo-500/5 px-4 py-2.5 text-center text-xs text-indigo-200">
@@ -68,7 +69,12 @@ function XFactorInner() {
       <XFactorProvider value={draft.xfactor}>
         <DraftBoard
           draft={draft}
-          categoryName={<><IconText text="✨ X-Factor · " /><PoolLabel id={draft.category} /></>}
+          categoryName={
+            <>
+              <IconText text="✨ X-Factor · " />
+              <PoolLabel id={draft.category} />
+            </>
+          }
           onBid={bid}
           onPass={pass}
           onPlace={place}
@@ -90,7 +96,9 @@ function XFactorInner() {
         userStrength={userStrength}
         cpuStrength={cpuStrength}
         recapSeries={series}
-        resultText={won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`}
+        resultText={
+          won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`
+        }
         status={banner}
         save={
           <ModeSaveIndicator

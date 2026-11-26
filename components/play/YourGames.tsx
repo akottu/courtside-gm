@@ -11,14 +11,28 @@ import { useMyMatches } from "@/lib/matchClient";
 import { isMyMove, viewFor, type MatchRow } from "@/lib/pvp";
 import { categoryName } from "@/lib/stats";
 
-type Item = { key: string; href: string; text: string; sub: React.ReactNode; urgent: boolean; live: boolean; active: boolean; at: string };
+type Item = {
+  key: string;
+  href: string;
+  text: string;
+  sub: React.ReactNode;
+  urgent: boolean;
+  live: boolean;
+  active: boolean;
+  at: string;
+};
 
 const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
 
 function duelItem(m: MatchRow, userId: string): Item {
   const opp = viewFor(m, userId).opponentName;
   const live = m.format === "live";
-  const sub = <>{gameMode(m.mode).name} · <PoolLabel id={m.category} name={categoryName(m.category)} /> · {live ? "Live" : m.format === "sealed" ? "Sealed list" : "Round by round"}</>;
+  const sub = (
+    <>
+      {gameMode(m.mode).name} · <PoolLabel id={m.category} name={categoryName(m.category)} /> ·{" "}
+      {live ? "Live" : m.format === "sealed" ? "Sealed list" : "Round by round"}
+    </>
+  );
   const base = { key: m.id, href: `/match/${m.id}`, sub, live, at: m.last_move_at };
   if (m.status === "waiting") {
     return m.host_id === userId
@@ -27,7 +41,12 @@ function duelItem(m: MatchRow, userId: string): Item {
   }
   if (m.status === "done" || m.status === "forfeit") {
     const won = m.winner_id === userId;
-    return { ...base, text: `${won ? "Won" : "Lost"} vs ${opp}${m.status === "forfeit" ? " (forfeit)" : ""}`, urgent: false, active: false };
+    return {
+      ...base,
+      text: `${won ? "Won" : "Lost"} vs ${opp}${m.status === "forfeit" ? " (forfeit)" : ""}`,
+      urgent: false,
+      active: false,
+    };
   }
   return isMyMove(m, userId)
     ? { ...base, text: live ? `Live now vs ${opp}` : `Your move vs ${opp}`, urgent: true, active: true }
@@ -42,15 +61,24 @@ function gauntletItem(g: GroupMatchRow & { myMove: boolean }, userId: string): I
   const me = players.find((p) => p.userId === userId);
   if (g.status === "active") {
     const round = g.gauntlet && me ? roundToPlay(g.gauntlet, me) : null;
-    if (g.myMove && me && round !== null) return { ...base, text: `Your round ${round} is up`, urgent: true, active: true };
+    if (g.myMove && me && round !== null)
+      return { ...base, text: `Your round ${round} is up`, urgent: true, active: true };
     if (me && me.status === "out") return { ...base, text: "You're out · still going", urgent: false, active: true };
-    return { ...base, text: g.gauntlet?.elimination ? "Waiting on the others" : "Waiting on the others' runs", urgent: false, active: true };
+    return {
+      ...base,
+      text: g.gauntlet?.elimination ? "Waiting on the others" : "Waiting on the others' runs",
+      urgent: false,
+      active: true,
+    };
   }
   const standings = g.gauntlet ? standingsOf(g.gauntlet) : [];
   const mine = standings.find((p) => p.userId === userId);
   return {
     ...base,
-    text: mine?.place === 1 ? "You won The Cut" : `${standings[0]?.name ?? "Someone"} won${mine ? ` · you were ${ordinal(mine.place)}` : ""}`,
+    text:
+      mine?.place === 1
+        ? "You won The Cut"
+        : `${standings[0]?.name ?? "Someone"} won${mine ? ` · you were ${ordinal(mine.place)}` : ""}`,
     urgent: false,
     active: false,
   };
@@ -61,13 +89,28 @@ function groupItem(g: GroupMatchRow & { myMove: boolean }, userId: string): Item
   const n = g.state?.seats.length ?? g.size;
   const live = g.pace === "live";
   const style = g.format === "sealed" ? (live ? "Live sealed" : "Sealed list") : live ? "Live" : "Round by round";
-  const sub = <>Playoff Run · <PoolLabel id={g.category} name={categoryName(g.category)} /> · {style} · group of {n}</>;
+  const sub = (
+    <>
+      Playoff Run · <PoolLabel id={g.category} name={categoryName(g.category)} /> · {style} · group of {n}
+    </>
+  );
   const base = { key: g.id, href: `/group/${g.id}`, sub, live, at: g.last_move_at };
   if (g.status === "waiting") return { ...base, text: "Lobby filling up", urgent: false, active: true };
   if (g.status === "active") {
     const sealed = g.format === "sealed";
-    if (g.myMove) return { ...base, text: sealed ? "Your list is due" : live ? "Live now" : "Your bid is due", urgent: true, active: true };
-    return { ...base, text: sealed ? "Waiting on the others' lists" : "Waiting on the others' bids", urgent: false, active: true };
+    if (g.myMove)
+      return {
+        ...base,
+        text: sealed ? "Your list is due" : live ? "Live now" : "Your bid is due",
+        urgent: true,
+        active: true,
+      };
+    return {
+      ...base,
+      text: sealed ? "Waiting on the others' lists" : "Waiting on the others' bids",
+      urgent: false,
+      active: true,
+    };
   }
   const seat = g.state?.seats.findIndex((s) => s.userId === userId) ?? -1;
   const place = seat >= 0 ? g.results?.place[seat] : undefined;
@@ -106,7 +149,9 @@ export default function YourGames({
     ...matches.filter((m) => inScope(m.visibility)).map((m) => duelItem(m, user.id)),
     ...groups.filter((g) => inScope(g.visibility)).map((g) => groupItem(g, user.id)),
   ];
-  const active = items.filter((i) => i.active).sort((a, b) => Number(b.urgent) - Number(a.urgent) || b.at.localeCompare(a.at));
+  const active = items
+    .filter((i) => i.active)
+    .sort((a, b) => Number(b.urgent) - Number(a.urgent) || b.at.localeCompare(a.at));
   const completed = items.filter((i) => !i.active).sort((a, b) => b.at.localeCompare(a.at));
   if (active.length === 0 && completed.length === 0 && hideWhenEmpty) return null;
   const due = active.filter((i) => i.urgent).length;
@@ -117,12 +162,17 @@ export default function YourGames({
       <h2 className="mb-2 text-sm font-bold uppercase tracking-widest text-amber-400">
         {title}
         {due > 0 && (
-          <span className="ml-2 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-black">{due} your move</span>
+          <span className="ml-2 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-black">
+            {due} your move
+          </span>
         )}
       </h2>
       <div className="mb-2 flex gap-1">
         <button
-          onClick={() => { setTab("active"); setShowAll(false); }}
+          onClick={() => {
+            setTab("active");
+            setShowAll(false);
+          }}
           className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
             tab === "active" ? "bg-amber-500/20 text-amber-300" : "text-neutral-500 hover:text-neutral-300"
           }`}
@@ -130,7 +180,10 @@ export default function YourGames({
           Active{active.length > 0 ? ` (${active.length})` : ""}
         </button>
         <button
-          onClick={() => { setTab("completed"); setShowAll(false); }}
+          onClick={() => {
+            setTab("completed");
+            setShowAll(false);
+          }}
           className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
             tab === "completed" ? "bg-amber-500/20 text-amber-300" : "text-neutral-500 hover:text-neutral-300"
           }`}
@@ -153,8 +206,12 @@ export default function YourGames({
                 } ${i.active ? "" : "opacity-70"}`}
               >
                 <span className="min-w-0">
-                  <span className={`block truncate text-sm font-semibold ${i.urgent ? "text-amber-300" : "text-neutral-200"}`}>
-                    {i.live && i.active && <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-red-500 align-middle" />}
+                  <span
+                    className={`block truncate text-sm font-semibold ${i.urgent ? "text-amber-300" : "text-neutral-200"}`}
+                  >
+                    {i.live && i.active && (
+                      <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-red-500 align-middle" />
+                    )}
                     {i.text}
                   </span>
                   <span className="block truncate text-[11px] text-neutral-500">{i.sub}</span>

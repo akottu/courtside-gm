@@ -126,7 +126,12 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   const here = usePresence(params.id, user?.id ?? null);
   // Mystery: what your own hints revealed about the hidden player up for bid.
   const mystery = match?.mode === "mystery";
-  const hints = useMatchHints(mystery ? params.id : null, user?.id ?? null, match?.turn ?? null, match?.version ?? null);
+  const hints = useMatchHints(
+    mystery ? params.id : null,
+    user?.id ?? null,
+    match?.turn ?? null,
+    match?.version ?? null,
+  );
   // The tab says what you're playing; the shared title stays for link previews and invitees.
   useTabTitle(matchTabTitle(match, user?.id ?? null));
   // A finished match becomes the home page's Play again: a CPU game in the same mode and pool.
@@ -137,7 +142,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   }, [match, user]);
   // After a round resolves, keep the result and any slot prompt on screen.
   const centerRef = useScrollIntoView<HTMLDivElement>(
-    match?.state ? `${match.turn}-${match.state.phase}-${match.state.history.length}` : null
+    match?.state ? `${match.turn}-${match.state.phase}-${match.state.history.length}` : null,
   );
 
   async function act(body: Parameters<typeof matchAction>[0], after?: (data: Record<string, unknown>) => void) {
@@ -150,8 +155,18 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     void refresh();
   }
 
-  if (!enabled) return <Shell><p className="text-neutral-400">Head-to-head needs accounts, which aren&rsquo;t set up here.</p></Shell>;
-  if (authLoading) return <Shell><p className="text-neutral-500">Checking your account&hellip;</p></Shell>;
+  if (!enabled)
+    return (
+      <Shell>
+        <p className="text-neutral-400">Head-to-head needs accounts, which aren&rsquo;t set up here.</p>
+      </Shell>
+    );
+  if (authLoading)
+    return (
+      <Shell>
+        <p className="text-neutral-500">Checking your account&hellip;</p>
+      </Shell>
+    );
   if (!user) {
     return (
       <Shell>
@@ -163,7 +178,12 @@ function MatchPageInner({ params }: { params: { id: string } }) {
       </Shell>
     );
   }
-  if (loading && !match) return <Shell><p className="text-neutral-500">Loading the match&hellip;</p></Shell>;
+  if (loading && !match)
+    return (
+      <Shell>
+        <p className="text-neutral-500">Loading the match&hellip;</p>
+      </Shell>
+    );
   if (!match) {
     return (
       <Shell>
@@ -206,7 +226,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           </p>
           <InviteByName matchLink={link} />
           <p className="text-xs text-neutral-500">
-            or join code <span className="font-mono text-base font-bold tracking-widest text-amber-400">{match.code}</span>
+            or join code{" "}
+            <span className="font-mono text-base font-bold tracking-widest text-amber-400">{match.code}</span>
           </p>
           <div className="grid w-full grid-cols-[2fr_1fr] gap-2">
             <button
@@ -280,7 +301,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 shotClock: match.shot_clock ?? undefined,
                 ...(match.xfactor ? { visibility: "private" } : {}),
               },
-              (d) => router.push(`/match/${d.id}`)
+              (d) => router.push(`/match/${d.id}`),
             )
           }
           busy={busy}
@@ -296,12 +317,12 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <SiteHeader />
         <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-4 px-4 py-8">
           <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-              Sealed list &middot; {cat}
-            </p>
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Sealed list &middot; {cat}</p>
             <h1 className="mt-1 text-2xl font-extrabold text-white">You vs {opp}</h1>
             <p className="mt-1 text-xs text-neutral-500">
-              <IconText text={view.opponentBidIn ? `✓ ${opp} has locked in their list` : `${opp} hasn't submitted yet`} />
+              <IconText
+                text={view.opponentBidIn ? `✓ ${opp} has locked in their list` : `${opp} hasn't submitted yet`}
+              />
             </p>
           </div>
           <AsyncClock match={match} userId={user.id} label="Lists due in" onTimeout={refresh} />
@@ -338,7 +359,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     return (
       <Shell>
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Live &middot; {cat}</p>
-        <h1 className="text-[28px] font-extrabold tracking-tight text-white">{oppHere ? `${opp} is here` : `You vs ${opp}`}</h1>
+        <h1 className="text-[28px] font-extrabold tracking-tight text-white">
+          {oppHere ? `${opp} is here` : `You vs ${opp}`}
+        </h1>
         <p className="text-sm text-neutral-400">
           The {shotClockOf(match)}-second shot clock starts once you&rsquo;re both ready. Stay on this page.
         </p>
@@ -347,9 +370,15 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             { who: "You", ready: view.myReady, present: true },
             { who: opp, ready: view.opponentReady, present: oppHere },
           ].map((p, i) => (
-            <div key={p.who} className={`flex flex-col items-center gap-1.5 rounded-[18px] border px-2.5 py-4 ${p.ready ? "border-emerald-900 bg-[#0b1a10]" : i === 0 ? "border-amber-700 bg-[#1a1305]" : "border-neutral-800 bg-[#121212]"}`} style={{ order: i === 0 ? 0 : 2 }}>
+            <div
+              key={p.who}
+              className={`flex flex-col items-center gap-1.5 rounded-[18px] border px-2.5 py-4 ${p.ready ? "border-emerald-900 bg-[#0b1a10]" : i === 0 ? "border-amber-700 bg-[#1a1305]" : "border-neutral-800 bg-[#121212]"}`}
+              style={{ order: i === 0 ? 0 : 2 }}
+            >
               <span className="max-w-full truncate text-[15px] font-bold text-white">{p.who}</span>
-              <span className={`inline-flex items-center gap-1 text-xs font-bold ${p.ready ? "text-emerald-300" : p.present ? "text-neutral-400" : "text-neutral-500"}`}>
+              <span
+                className={`inline-flex items-center gap-1 text-xs font-bold ${p.ready ? "text-emerald-300" : p.present ? "text-neutral-400" : "text-neutral-500"}`}
+              >
                 <IconText text={p.ready ? "✓ Ready" : p.present ? "Not ready" : "Not on the page"} />
               </span>
             </div>
@@ -363,7 +392,11 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             <button
               className={secondaryBtn}
               disabled={busy}
-              onClick={() => void act({ op: "leave", id: match.id }, () => router.push(backTargetOf(match) === "online" ? "/play/online" : "/play/friends"))}
+              onClick={() =>
+                void act({ op: "leave", id: match.id }, () =>
+                  router.push(backTargetOf(match) === "online" ? "/play/online" : "/play/friends"),
+                )
+              }
             >
               Leave
             </button>
@@ -387,89 +420,170 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   const penaltyMode = myPlacement && s.placementOptions!.length === openSlots(s.userRoster);
   // The mode's roster rules: slot names (and Full GM's weights), penalties.
   const rules = rulesOf(s);
-  const slotLabelOf = (i: number) => (rules.slotNotes ? `${rules.slotLabels[i]} · ${rules.slotNotes[i]}` : rules.slotLabels[i]);
+  const slotLabelOf = (i: number) =>
+    rules.slotNotes ? `${rules.slotLabels[i]} · ${rules.slotNotes[i]}` : rules.slotLabels[i];
   const last = lastResolved(s.history);
 
   return (
     <XFactorProvider value={match.state?.xfactor}>
-    <main className="mx-auto flex min-h-screen max-w-4xl flex-col">
-      <Header
-        userBudget={s.userBudget}
-        cpuBudget={s.cpuBudget}
-        userSlotsOpen={openSlots(s.userRoster)}
-        cpuSlotsOpen={openSlots(s.cpuRoster)}
-        categoryName={`vs ${opp} · ${cat}${match.format === "live" ? " · Live" : ""}`}
-        opponent={opp}
-      />
-      <div className="flex flex-1 flex-col gap-6 px-4 py-6">
-        {matchMode(match) === "full-gm" && <FullGmDraftPanel moneyLeft={s.userBudget} />}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
-          {/* Mobile: tabbed roster switcher */}
-          <div className="order-2 flex gap-1 md:hidden">
-            <button
-              onClick={() => setRosterTab("mine")}
-              className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition ${
-                rosterTab === "mine" ? "bg-amber-500/15 text-amber-400" : "text-neutral-500 hover:text-neutral-300"
-              }`}
-            >
-              Your Roster
-            </button>
-            <button
-              onClick={() => setRosterTab("opp")}
-              className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition ${
-                rosterTab === "opp" ? "bg-neutral-800 text-neutral-200" : "text-neutral-500 hover:text-neutral-300"
-              }`}
-            >
-              {opp}&rsquo;s Roster
-            </button>
-          </div>
-          <div className={`order-3 min-w-0 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
-            <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">Your Roster</h2>
-            <div className="flex flex-col gap-2">
-              {s.userRoster.map((entry, i) => (
-                <RosterSlot
-                  key={i}
-                  entry={entry}
-                  index={i}
-                  slotLabel={slotLabelOf(i)}
-                  slotPenalty={rules.penalty}
-                  placeable={Boolean(myPlacement) && (s.placementOptions?.includes(i) ?? false) && !busy}
-                  penalty={penaltyMode && s.pendingEntry ? rules.penalty(s.pendingEntry.player.positions, i) : undefined}
-                  onPlace={(slot) => void act({ op: "place", id: match.id, slot })}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div ref={centerRef} className="order-1 flex flex-col items-center gap-4 md:order-2">
-            <SeatNotice match={match} userId={user.id} opp={opp} />
-            {last && (
-              <p
-                key={s.history.length}
-                className={`animate-pop w-full rounded-xl border px-3 py-2 text-center ${
-                  s.phase === "placing"
-                    ? "border-amber-500/40 bg-amber-500/5 text-sm text-neutral-300"
-                    : "border-neutral-800 bg-neutral-900/60 text-xs text-neutral-400"
+      <main className="mx-auto flex min-h-screen max-w-4xl flex-col">
+        <Header
+          userBudget={s.userBudget}
+          cpuBudget={s.cpuBudget}
+          userSlotsOpen={openSlots(s.userRoster)}
+          cpuSlotsOpen={openSlots(s.cpuRoster)}
+          categoryName={`vs ${opp} · ${cat}${match.format === "live" ? " · Live" : ""}`}
+          opponent={opp}
+        />
+        <div className="flex flex-1 flex-col gap-6 px-4 py-6">
+          {matchMode(match) === "full-gm" && <FullGmDraftPanel moneyLeft={s.userBudget} />}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
+            {/* Mobile: tabbed roster switcher */}
+            <div className="order-2 flex gap-1 md:hidden">
+              <button
+                onClick={() => setRosterTab("mine")}
+                className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition ${
+                  rosterTab === "mine" ? "bg-amber-500/15 text-amber-400" : "text-neutral-500 hover:text-neutral-300"
                 }`}
               >
-                Last round: <span className="font-semibold text-neutral-200">{last.player.name}</span> &mdash; you{" "}
-                {last.userPassed ? "passed" : `$${last.userBid}`}, {opp} {last.cpuPassed ? "passed" : `$${last.cpuBid}`}
-                {" "}<Icon name="arrow_forward" />{" "}
-                <span className={last.winner === "user" ? "font-bold text-amber-400" : "font-bold text-neutral-300"}>
-                  {last.winner === "user" ? "you won" : last.winner === "cpu" ? `${opp} won` : "tie, back in the pool"}
-                  {last.coinFlip ? " (coin flip)" : ""}
-                </span>
-                {last.lostBid ? <span className="text-pink-400"> · {last.winner === "user" ? opp : "you"} still paid ${last.lostBid}</span> : null}
-              </p>
-            )}
+                Your Roster
+              </button>
+              <button
+                onClick={() => setRosterTab("opp")}
+                className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition ${
+                  rosterTab === "opp" ? "bg-neutral-800 text-neutral-200" : "text-neutral-500 hover:text-neutral-300"
+                }`}
+              >
+                {opp}&rsquo;s Roster
+              </button>
+            </div>
+            <div className={`order-3 min-w-0 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
+              <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">Your Roster</h2>
+              <div className="flex flex-col gap-2">
+                {s.userRoster.map((entry, i) => (
+                  <RosterSlot
+                    key={i}
+                    entry={entry}
+                    index={i}
+                    slotLabel={slotLabelOf(i)}
+                    slotPenalty={rules.penalty}
+                    placeable={Boolean(myPlacement) && (s.placementOptions?.includes(i) ?? false) && !busy}
+                    penalty={
+                      penaltyMode && s.pendingEntry ? rules.penalty(s.pendingEntry.player.positions, i) : undefined
+                    }
+                    onPlace={(slot) => void act({ op: "place", id: match.id, slot })}
+                  />
+                ))}
+              </div>
+            </div>
 
-            {s.phase === "nominating" && s.nomination && (() => {
-              const mine = s.nomination.next === "user";
-              const picked = mine && nominee && nominee.turn === match.turn ? s.queue.find((p) => p.id === nominee.id) ?? null : null;
-              const send = (passed: boolean, amount = 0) =>
-                void act({ op: "nominate", id: match.id, playerId: picked!.id, passed, amount }, () => setNominee(null));
-              return (
+            <div ref={centerRef} className="order-1 flex flex-col items-center gap-4 md:order-2">
+              <SeatNotice match={match} userId={user.id} opp={opp} />
+              {last && (
+                <p
+                  key={s.history.length}
+                  className={`animate-pop w-full rounded-xl border px-3 py-2 text-center ${
+                    s.phase === "placing"
+                      ? "border-amber-500/40 bg-amber-500/5 text-sm text-neutral-300"
+                      : "border-neutral-800 bg-neutral-900/60 text-xs text-neutral-400"
+                  }`}
+                >
+                  Last round: <span className="font-semibold text-neutral-200">{last.player.name}</span> &mdash; you{" "}
+                  {last.userPassed ? "passed" : `$${last.userBid}`}, {opp}{" "}
+                  {last.cpuPassed ? "passed" : `$${last.cpuBid}`} <Icon name="arrow_forward" />{" "}
+                  <span className={last.winner === "user" ? "font-bold text-amber-400" : "font-bold text-neutral-300"}>
+                    {last.winner === "user"
+                      ? "you won"
+                      : last.winner === "cpu"
+                        ? `${opp} won`
+                        : "tie, back in the pool"}
+                    {last.coinFlip ? " (coin flip)" : ""}
+                  </span>
+                  {last.lostBid ? (
+                    <span className="text-pink-400">
+                      {" "}
+                      · {last.winner === "user" ? opp : "you"} still paid ${last.lostBid}
+                    </span>
+                  ) : null}
+                </p>
+              )}
+
+              {s.phase === "nominating" &&
+                s.nomination &&
+                (() => {
+                  const mine = s.nomination.next === "user";
+                  const picked =
+                    mine && nominee && nominee.turn === match.turn
+                      ? (s.queue.find((p) => p.id === nominee.id) ?? null)
+                      : null;
+                  const send = (passed: boolean, amount = 0) =>
+                    void act({ op: "nominate", id: match.id, playerId: picked!.id, passed, amount }, () =>
+                      setNominee(null),
+                    );
+                  return (
+                    <>
+                      {match.format === "live" ? (
+                        <LiveClock
+                          key={match.round_deadline ?? "none"}
+                          deadline={match.round_deadline}
+                          onExpire={() => void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())}
+                        />
+                      ) : (
+                        <AsyncClock match={match} userId={user.id} label="Time to nominate" onTimeout={refresh} />
+                      )}
+                      {!mine ? (
+                        <NominationWaiting opponent={opp} />
+                      ) : !picked ? (
+                        <NominationPicker
+                          draft={s}
+                          disabled={busy}
+                          onPick={(id) => setNominee({ turn: match.turn, id })}
+                        />
+                      ) : (
+                        <>
+                          <p className="rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-0.5 text-[11px] font-semibold text-orange-300">
+                            <Icon name="my_location" /> You&rsquo;re putting up
+                          </p>
+                          <PlayerCard key={picked.id} player={picked} showRating size="md" />
+                          {s.userBudget < 1 ? (
+                            <button className={primaryBtn} disabled={busy} onClick={() => send(false, 0)}>
+                              Put {picked.name} up (you bid $0)
+                            </button>
+                          ) : (
+                            <BidInput
+                              key={`nom-${match.turn}-${picked.id}`}
+                              budget={s.userBudget}
+                              opponentBudget={s.cpuBudget}
+                              disabled={busy}
+                              disabledReason="Sending your nomination…"
+                              timed={false}
+                              onSubmit={(amount) => send(false, amount)}
+                              onPass={() => send(true)}
+                            />
+                          )}
+                          <button
+                            className="text-xs font-semibold text-neutral-500 hover:text-neutral-300"
+                            disabled={busy}
+                            onClick={() => setNominee(null)}
+                          >
+                            <Icon name="arrow_back" /> Pick someone else
+                          </button>
+                        </>
+                      )}
+                      <p className="text-[11px] text-neutral-600">
+                        {mine
+                          ? match.format === "live"
+                            ? "Run out of time and the best player left goes up for you."
+                            : `You have a day. Run out and ${opp} can call time: the best player left goes up for you.`
+                          : `Then ${opp} bids on them, and you bid too.`}
+                      </p>
+                    </>
+                  );
+                })()}
+
+              {s.phase === "bidding" && s.currentPlayer && (
                 <>
+                  <NominatedBy draft={s} opponent={opp} />
                   {match.format === "live" ? (
                     <LiveClock
                       key={match.round_deadline ?? "none"}
@@ -477,179 +591,134 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       onExpire={() => void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())}
                     />
                   ) : (
-                    <AsyncClock match={match} userId={user.id} label="Time to nominate" onTimeout={refresh} />
+                    <AsyncClock match={match} userId={user.id} label="Time to bid" onTimeout={refresh} />
                   )}
-                  {!mine ? (
-                    <NominationWaiting opponent={opp} />
-                  ) : !picked ? (
-                    <NominationPicker draft={s} disabled={busy} onPick={(id) => setNominee({ turn: match.turn, id })} />
-                  ) : (
+                  {mystery ? (
                     <>
-                      <p className="rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-0.5 text-[11px] font-semibold text-orange-300">
-                        <Icon name="my_location" /> You&rsquo;re putting up
-                      </p>
-                      <PlayerCard key={picked.id} player={picked} showRating size="md" />
-                      {s.userBudget < 1 ? (
-                        <button className={primaryBtn} disabled={busy} onClick={() => send(false, 0)}>
-                          Put {picked.name} up (you bid $0)
-                        </button>
-                      ) : (
-                        <BidInput
-                          key={`nom-${match.turn}-${picked.id}`}
-                          budget={s.userBudget}
-                          opponentBudget={s.cpuBudget}
-                          disabled={busy}
-                          disabledReason="Sending your nomination…"
-                          timed={false}
-                          onSubmit={(amount) => send(false, amount)}
-                          onPass={() => send(true)}
-                        />
-                      )}
-                      <button className="text-xs font-semibold text-neutral-500 hover:text-neutral-300" disabled={busy} onClick={() => setNominee(null)}>
-                        <Icon name="arrow_back" /> Pick someone else
-                      </button>
+                      <MysteryCard revealed={hints.revealed as RevealedHints} />
+                      <HintShop
+                        bought={hintsBought(hints.revealed as RevealedHints)}
+                        budget={s.userBudget}
+                        spent={hints.spent}
+                        disabled={busy || view.myBidIn}
+                        onBuy={(hint) => void act({ op: "hint", id: match.id, hint }).then(() => void hints.reload())}
+                      />
                     </>
+                  ) : (
+                    <PlayerCard key={s.currentPlayer.id} player={s.currentPlayer} showRating size="md" />
                   )}
-                  <p className="text-[11px] text-neutral-600">
-                    {mine
-                      ? match.format === "live"
-                        ? "Run out of time and the best player left goes up for you."
-                        : `You have a day. Run out and ${opp} can call time: the best player left goes up for you.`
-                      : `Then ${opp} bids on them, and you bid too.`}
+                  {s.userBudget < 1 ? (
+                    <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
+                      You&rsquo;re out of budget, so you bid $0 automatically &mdash; you still get anyone {opp} passes
+                      on.
+                    </p>
+                  ) : view.myBidIn ? (
+                    <div className="w-full rounded-xl border border-amber-500/40 bg-amber-500/5 px-4 py-3 text-center">
+                      <p className="text-sm font-semibold text-amber-300">
+                        Locked in: {myBid ? (myBid.passed ? "pass" : `$${myBid.amount}`) : "your bid"}
+                      </p>
+                      <p className="mt-1 text-xs text-neutral-500">
+                        {match.format === "live"
+                          ? `Waiting for ${opp}, or the clock.`
+                          : `Waiting for ${opp}. You can close this page — the match will be here when you come back.`}
+                      </p>
+                    </div>
+                  ) : (
+                    <BidInput
+                      key={`${match.turn}-${s.currentPlayer.id}`}
+                      budget={s.userBudget}
+                      opponentBudget={s.cpuBudget}
+                      disabled={busy}
+                      disabledReason="Sending your bid…"
+                      timed={false}
+                      onSubmit={(amount) => void act({ op: "bid", id: match.id, passed: false, amount })}
+                      onPass={() => void act({ op: "bid", id: match.id, passed: true })}
+                    />
+                  )}
+                  <p className="text-xs text-neutral-500">
+                    <IconText text={view.opponentBidIn ? `✓ ${opp} has bid` : `${opp} hasn't bid yet`} />
+                    {match.format === "live" && (
+                      <span className="ml-2">
+                        {here.size > 1 ? (
+                          <IconText className="text-emerald-400" text={`● ${opp} is here`} />
+                        ) : (
+                          <IconText className="text-neutral-600" text={`○ ${opp} isn’t on the page`} />
+                        )}
+                      </span>
+                    )}
                   </p>
+                  {!view.myBidIn && (
+                    <p className="-mt-2 text-[11px] text-neutral-600">
+                      {match.format === "live"
+                        ? "If the clock runs out before you bid, you pass."
+                        : `You have a day per bid. Run out and ${opp} can call time, which counts as a pass.`}
+                    </p>
+                  )}
                 </>
-              );
-            })()}
+              )}
+              <GameNav origin={backTargetOf(match)} />
 
-            {s.phase === "bidding" && s.currentPlayer && (
-              <>
-                <NominatedBy draft={s} opponent={opp} />
-                {match.format === "live" ? (
+              {s.phase === "placing" &&
+                s.pendingEntry &&
+                match.round_deadline &&
+                (match.format === "live" ? (
                   <LiveClock
-                    key={match.round_deadline ?? "none"}
+                    key={match.round_deadline}
+                    label={myPlacement ? "Time to place" : `${opp} is placing`}
                     deadline={match.round_deadline}
                     onExpire={() => void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())}
                   />
                 ) : (
-                  <AsyncClock match={match} userId={user.id} label="Time to bid" onTimeout={refresh} />
-                )}
-                {mystery ? (
-                  <>
-                    <MysteryCard revealed={hints.revealed as RevealedHints} />
-                    <HintShop
-                      bought={hintsBought(hints.revealed as RevealedHints)}
-                      budget={s.userBudget}
-                      spent={hints.spent}
-                      disabled={busy || view.myBidIn}
-                      onBuy={(hint) => void act({ op: "hint", id: match.id, hint }).then(() => void hints.reload())}
-                    />
-                  </>
-                ) : (
-                  <PlayerCard key={s.currentPlayer.id} player={s.currentPlayer} showRating size="md" />
-                )}
-                {s.userBudget < 1 ? (
-                  <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
-                    You&rsquo;re out of budget, so you bid $0 automatically &mdash; you still get anyone {opp} passes on.
-                  </p>
-                ) : view.myBidIn ? (
-                  <div className="w-full rounded-xl border border-amber-500/40 bg-amber-500/5 px-4 py-3 text-center">
-                    <p className="text-sm font-semibold text-amber-300">
-                      Locked in: {myBid ? (myBid.passed ? "pass" : `$${myBid.amount}`) : "your bid"}
-                    </p>
-                    <p className="mt-1 text-xs text-neutral-500">
-                      {match.format === "live"
-                        ? `Waiting for ${opp}, or the clock.`
-                        : `Waiting for ${opp}. You can close this page — the match will be here when you come back.`}
-                    </p>
-                  </div>
-                ) : (
-                  <BidInput
-                    key={`${match.turn}-${s.currentPlayer.id}`}
-                    budget={s.userBudget}
-                    opponentBudget={s.cpuBudget}
-                    disabled={busy}
-                    disabledReason="Sending your bid…"
-                    timed={false}
-                    onSubmit={(amount) => void act({ op: "bid", id: match.id, passed: false, amount })}
-                    onPass={() => void act({ op: "bid", id: match.id, passed: true })}
+                  <AsyncClock
+                    match={match}
+                    userId={user.id}
+                    label={myPlacement ? "Time to place" : `${opp} is placing`}
+                    onTimeout={refresh}
                   />
-                )}
-                <p className="text-xs text-neutral-500">
-                  <IconText text={view.opponentBidIn ? `✓ ${opp} has bid` : `${opp} hasn't bid yet`} />
-                  {match.format === "live" && (
-                    <span className="ml-2">
-                      {here.size > 1 ? (
-                        <IconText className="text-emerald-400" text={`● ${opp} is here`} />
-                      ) : (
-                        <IconText className="text-neutral-600" text={`○ ${opp} isn’t on the page`} />
-                      )}
-                    </span>
-                  )}
-                </p>
-                {!view.myBidIn && (
-                  <p className="-mt-2 text-[11px] text-neutral-600">
-                    {match.format === "live"
-                      ? "If the clock runs out before you bid, you pass."
-                      : `You have a day per bid. Run out and ${opp} can call time, which counts as a pass.`}
+                ))}
+              {s.phase === "placing" &&
+                s.pendingEntry &&
+                (myPlacement ? (
+                  <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-center text-sm font-semibold text-amber-300">
+                    {penaltyMode
+                      ? `You won ${s.pendingEntry.player.name}! No open slot is a natural fit — pick one (penalty shown).`
+                      : `You won ${s.pendingEntry.player.name}! Choose a roster slot.`}
                   </p>
-                )}
-              </>
-            )}
-            <GameNav origin={backTargetOf(match)} />
+                ) : (
+                  <p className="rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
+                    {opp} won {s.pendingEntry.player.name} and is choosing a slot&hellip;
+                  </p>
+                ))}
 
-            {s.phase === "placing" && s.pendingEntry && match.round_deadline && (
-              match.format === "live" ? (
-                <LiveClock
-                  key={match.round_deadline}
-                  label={myPlacement ? "Time to place" : `${opp} is placing`}
-                  deadline={match.round_deadline}
-                  onExpire={() => void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())}
-                />
-              ) : (
-                <AsyncClock match={match} userId={user.id} label={myPlacement ? "Time to place" : `${opp} is placing`} onTimeout={refresh} />
-              )
-            )}
-            {s.phase === "placing" && s.pendingEntry && (
-              myPlacement ? (
-                <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-center text-sm font-semibold text-amber-300">
-                  {penaltyMode
-                    ? `You won ${s.pendingEntry.player.name}! No open slot is a natural fit — pick one (penalty shown).`
-                    : `You won ${s.pendingEntry.player.name}! Choose a roster slot.`}
-                </p>
-              ) : (
-                <p className="rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
-                  {opp} won {s.pendingEntry.player.name} and is choosing a slot&hellip;
-                </p>
-              )
-            )}
+              {errorLine}
 
-            {errorLine}
+              {canClaimForfeit(match, user.id) && (
+                <button
+                  className="text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-amber-400"
+                  disabled={busy}
+                  onClick={() => void act({ op: "forfeit", id: match.id })}
+                >
+                  {opp} hasn&rsquo;t moved in 3 days &mdash; claim the win
+                </button>
+              )}
+              <MatchExits match={match} userId={user.id} opp={opp} busy={busy} act={act} />
+            </div>
 
-            {canClaimForfeit(match, user.id) && (
-              <button
-                className="text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-amber-400"
-                disabled={busy}
-                onClick={() => void act({ op: "forfeit", id: match.id })}
-              >
-                {opp} hasn&rsquo;t moved in 3 days &mdash; claim the win
-              </button>
-            )}
-            <MatchExits match={match} userId={user.id} opp={opp} busy={busy} act={act} />
-          </div>
-
-          <div className={`order-4 min-w-0 md:order-3 ${rosterTab !== "opp" ? "hidden md:block" : ""}`}>
-            <h2 className="mb-2 hidden truncate text-sm font-semibold text-neutral-400 md:block">{opp}&rsquo;s Roster</h2>
-            <div className="flex flex-col gap-2">
-              {s.cpuRoster.map((entry, i) => (
-                <RosterSlot key={i} entry={entry} index={i} slotLabel={slotLabelOf(i)} slotPenalty={rules.penalty} />
-              ))}
+            <div className={`order-4 min-w-0 md:order-3 ${rosterTab !== "opp" ? "hidden md:block" : ""}`}>
+              <h2 className="mb-2 hidden truncate text-sm font-semibold text-neutral-400 md:block">
+                {opp}&rsquo;s Roster
+              </h2>
+              <div className="flex flex-col gap-2">
+                {s.cpuRoster.map((entry, i) => (
+                  <RosterSlot key={i} entry={entry} index={i} slotLabel={slotLabelOf(i)} slotPenalty={rules.penalty} />
+                ))}
+              </div>
             </div>
           </div>
-        </div>
 
-        {s.history.length > 0 && <DraftHistory history={s.history} opponent={opp} />}
-      </div>
-    </main>
+          {s.history.length > 0 && <DraftHistory history={s.history} opponent={opp} />}
+        </div>
+      </main>
     </XFactorProvider>
   );
 }
@@ -720,15 +789,25 @@ function FinishedMatch({
         savedRecap={recap ? { text: recap, source: aiRecap ? "ai" : "template" } : null}
         status={
           <div className="flex flex-col gap-3">
-          <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-              Head-to-head &middot; {gameMode(mode).name}
-              {match.xfactor ? <> · <Icon name="star_shine" /> X-Factor</> : ""} &middot; <PoolLabel id={match.category} name={categoryName(match.category)} />
-            </p>
-            {match.xfactor && <p className="mt-1 text-[11px] text-neutral-500">X-Factor games aren&rsquo;t rated.</p>}
-            {change !== null && <RatingLine label={`${gameMode(mode).name} rating`} change={change} after={view.myRatingAfter} />}
-          </div>
-          {mode === "full-gm" && <FullGmFrontOffice draft={s} opponent={opp} />}
+            <div className="text-center">
+              <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+                Head-to-head &middot; {gameMode(mode).name}
+                {match.xfactor ? (
+                  <>
+                    {" "}
+                    · <Icon name="star_shine" /> X-Factor
+                  </>
+                ) : (
+                  ""
+                )}{" "}
+                &middot; <PoolLabel id={match.category} name={categoryName(match.category)} />
+              </p>
+              {match.xfactor && <p className="mt-1 text-[11px] text-neutral-500">X-Factor games aren&rsquo;t rated.</p>}
+              {change !== null && (
+                <RatingLine label={`${gameMode(mode).name} rating`} change={change} after={view.myRatingAfter} />
+              )}
+            </div>
+            {mode === "full-gm" && <FullGmFrontOffice draft={s} opponent={opp} />}
           </div>
         }
         actions={
@@ -765,7 +844,17 @@ function FinishedMatch({
  * waiting calls time automatically (the late player passes); the late player
  * can still move until then.
  */
-function AsyncClock({ match, userId, label, onTimeout }: { match: MatchRow; userId: string; label: string; onTimeout: () => Promise<void> | void }) {
+function AsyncClock({
+  match,
+  userId,
+  label,
+  onTimeout,
+}: {
+  match: MatchRow;
+  userId: string;
+  label: string;
+  onTimeout: () => Promise<void> | void;
+}) {
   if (!match.round_deadline) return null;
   return (
     <div className="-mt-1 flex justify-center">
@@ -776,7 +865,8 @@ function AsyncClock({ match, userId, label, onTimeout }: { match: MatchRow; user
         warnAt={3600}
         deadline={match.round_deadline}
         onExpire={() => {
-          if (canCallTime(match, userId)) void matchAction({ op: "timeout", id: match.id }).then(() => void onTimeout());
+          if (canCallTime(match, userId))
+            void matchAction({ op: "timeout", id: match.id }).then(() => void onTimeout());
         }}
       />
     </div>
@@ -811,7 +901,8 @@ function SeatNotice({ match, userId, opp }: { match: MatchRow; userId: string; o
   if (myMisses > 0) {
     return (
       <p className={`${box} border-amber-500/40 bg-amber-500/10 text-amber-200`}>
-        You ran out of time {myMisses === 1 ? "once" : `${myMisses} times`} in a row. Miss {limit - myMisses} more and the CPU plays for you.
+        You ran out of time {myMisses === 1 ? "once" : `${myMisses} times`} in a row. Miss {limit - myMisses} more and
+        the CPU plays for you.
       </p>
     );
   }
@@ -838,22 +929,36 @@ function MatchExits({
   return (
     <div className="mt-3 flex flex-col items-center gap-2">
       {canCallOff(match, userId) && (
-        <button className={`${btn} border-neutral-700 bg-neutral-800 text-neutral-300 hover:bg-neutral-700`} disabled={busy} onClick={() => void act({ op: "calloff", id: match.id })}>
+        <button
+          className={`${btn} border-neutral-700 bg-neutral-800 text-neutral-300 hover:bg-neutral-700`}
+          disabled={busy}
+          onClick={() => void act({ op: "calloff", id: match.id })}
+        >
           {opp} went quiet — call it off (no rating change)
         </button>
       )}
       {confirmResign ? (
         <div className="flex items-center gap-2">
           <span className="text-xs text-neutral-400">Resign? It counts as a loss.</span>
-          <button className={`${btn} border-red-500/40 bg-red-500/10 text-red-400 hover:bg-red-500/20`} disabled={busy} onClick={() => void act({ op: "resign", id: match.id })}>
+          <button
+            className={`${btn} border-red-500/40 bg-red-500/10 text-red-400 hover:bg-red-500/20`}
+            disabled={busy}
+            onClick={() => void act({ op: "resign", id: match.id })}
+          >
             Resign
           </button>
-          <button className={`${btn} border-neutral-700 bg-neutral-800 text-neutral-300 hover:bg-neutral-700`} onClick={() => setConfirmResign(false)}>
+          <button
+            className={`${btn} border-neutral-700 bg-neutral-800 text-neutral-300 hover:bg-neutral-700`}
+            onClick={() => setConfirmResign(false)}
+          >
             Keep playing
           </button>
         </div>
       ) : (
-        <button className={`${btn} border-neutral-700 bg-neutral-800 text-neutral-400 hover:text-red-400 hover:border-red-500/40`} onClick={() => setConfirmResign(true)}>
+        <button
+          className={`${btn} border-neutral-700 bg-neutral-800 text-neutral-400 hover:text-red-400 hover:border-red-500/40`}
+          onClick={() => setConfirmResign(true)}
+        >
           Resign
         </button>
       )}

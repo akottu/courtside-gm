@@ -46,7 +46,11 @@ async function loadEvents(uid: string): Promise<AchievementEvent[] | null> {
   const games = await fetchUserGames(supabase, uid);
   if (!games.ok) return null;
   const events: AchievementEvent[] = games.games.map((game) => ({ kind: "game", at: game.played_at, game }));
-  const { data: mem } = await supabase.from("group_members").select("match_id, place").eq("user_id", uid).not("place", "is", null);
+  const { data: mem } = await supabase
+    .from("group_members")
+    .select("match_id, place")
+    .eq("user_id", uid)
+    .not("place", "is", null);
   const ids = (mem ?? []).map((m) => m.match_id as string);
   if (ids.length) {
     const { data: groups } = await supabase
@@ -60,7 +64,14 @@ async function loadEvents(uid: string): Promise<AchievementEvent[] | null> {
       const seeds = ((gm.results as { seeds?: number[] } | null)?.seeds ?? []) as number[];
       const place = (mem ?? []).find((m) => m.match_id === gm.id)?.place as number;
       if (seat < 0 || !place) continue;
-      events.push({ kind: "group", at: gm.last_move_at as string, id: gm.id as string, size: seats.length, place, seed: seeds.indexOf(seat) + 1 });
+      events.push({
+        kind: "group",
+        at: gm.last_move_at as string,
+        id: gm.id as string,
+        size: seats.length,
+        place,
+        seed: seeds.indexOf(seat) + 1,
+      });
     }
   }
   return events;
@@ -95,7 +106,10 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
       if (seen === null) {
         if (ids.length > 0) setSummary(ids.length);
       } else {
-        const fresh = ids.filter((id) => !seen!.has(id)).map((id) => achievementById.get(id)!).filter(Boolean);
+        const fresh = ids
+          .filter((id) => !seen!.has(id))
+          .map((id) => achievementById.get(id)!)
+          .filter(Boolean);
         if (fresh.length) setToasts((t) => [...t, ...fresh]);
       }
       try {
@@ -132,7 +146,7 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
       const next = { ...style, ...patch };
       return setAvatar(buildStyle(next) ?? "none");
     },
-    [style, setAvatar]
+    [style, setAvatar],
   );
 
   const rewards = useMemo(() => unlockedRewards(unlocked ?? new Set<string>()), [unlocked]);
@@ -186,7 +200,10 @@ export function RewardPreview({ reward, size = 40 }: { reward: Reward; size?: nu
   }
   if (reward.kind === "ring") {
     return (
-      <span className="inline-block rounded-full" style={{ width: size, height: size, background: RINGS[reward.id]?.css, padding: 4 }}>
+      <span
+        className="inline-block rounded-full"
+        style={{ width: size, height: size, background: RINGS[reward.id]?.css, padding: 4 }}
+      >
         <span className="block h-full w-full rounded-full bg-neutral-900" />
       </span>
     );
@@ -226,11 +243,7 @@ function Toasts({
   // clicks on children. Instead we use a semi-transparent backdrop that itself
   // is the dismiss-all target: tap anywhere outside a toast to dismiss all.
   return (
-    <div
-      className="fixed inset-0 z-[9999]"
-      onClick={onDismissAll}
-      role="presentation"
-    >
+    <div className="fixed inset-0 z-[9999]" onClick={onDismissAll} role="presentation">
       <div className="absolute inset-x-0 bottom-4 flex flex-col items-center gap-2 px-4">
         {summary !== null && (
           <div
@@ -242,7 +255,11 @@ function Toasts({
               Your past games already unlocked {summary} of {ACHIEVEMENT_COUNT}.
             </p>
             <div className="mt-3 flex items-center gap-3">
-              <Link href="/profile#achievements" onClick={onDismissAll} className="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-black">
+              <Link
+                href="/profile#achievements"
+                onClick={onDismissAll}
+                className="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-black"
+              >
                 See them &amp; equip
               </Link>
               <button onClick={onDismissAll} className="text-xs font-semibold text-neutral-500">
@@ -254,7 +271,10 @@ function Toasts({
         {shown.map((a) => (
           <button
             key={a.id}
-            onClick={(e) => { e.stopPropagation(); onDismiss(a.id); }}
+            onClick={(e) => {
+              e.stopPropagation();
+              onDismiss(a.id);
+            }}
             className="flex w-full max-w-sm animate-pop items-center gap-3 rounded-2xl border border-amber-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur transition active:scale-[0.98] hover:border-amber-500"
           >
             {a.reward ? (
@@ -262,7 +282,9 @@ function Toasts({
                 <RewardPreview reward={a.reward} size={36} />
               </span>
             ) : (
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-xl">🏆</span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-xl">
+                🏆
+              </span>
             )}
             <div className="min-w-0 flex-1 text-left">
               <p className="text-[11px] font-bold uppercase tracking-widest text-amber-400">Unlocked</p>

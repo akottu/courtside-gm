@@ -26,7 +26,10 @@ export default function RosterTabs<T extends string>({
   className?: string;
 }) {
   return (
-    <div className={`flex gap-1 rounded-xl border border-neutral-800 bg-neutral-900/50 p-1 md:hidden ${className}`} role="tablist">
+    <div
+      className={`flex gap-1 rounded-xl border border-neutral-800 bg-neutral-900/50 p-1 md:hidden ${className}`}
+      role="tablist"
+    >
       {tabs.map((t) => (
         <button
           key={t.id}

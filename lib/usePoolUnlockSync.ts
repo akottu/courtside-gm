@@ -22,11 +22,7 @@ export function usePoolUnlockSync() {
 
     void (async () => {
       // Fetch current unlocked pools
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("unlocked_pools")
-        .eq("id", user.id)
-        .single();
+      const { data: profile } = await supabase.from("profiles").select("unlocked_pools").eq("id", user.id).single();
 
       const alreadyUnlocked = (profile?.unlocked_pools as string[]) ?? [];
 
@@ -54,9 +50,7 @@ export function usePoolUnlockSync() {
       if (allNewPools.size === 0) return;
 
       // Update profile with newly discovered unlocks
-      void Promise.resolve(
-        supabase.rpc("unlock_pools", { pool_ids: Array.from(allNewPools) })
-      ).catch(() => {});
+      void Promise.resolve(supabase.rpc("unlock_pools", { pool_ids: Array.from(allNewPools) })).catch(() => {});
     })();
   }, [user]);
 }

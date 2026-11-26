@@ -1,7 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import playersData from "../data/players.json";
-import { ACHIEVEMENT_COUNT, ACHIEVEMENTS, evaluateAchievements, unlockedRewards, type AchievementEvent } from "../lib/achievements";
+import {
+  ACHIEVEMENT_COUNT,
+  ACHIEVEMENTS,
+  evaluateAchievements,
+  unlockedRewards,
+  type AchievementEvent,
+} from "../lib/achievements";
 import { NAME_COLORS, RINGS, buildStyle, parseStyle } from "../lib/cosmetics";
 import type { GameRecord } from "../lib/gameRecords";
 import type { Player } from "../lib/types";
@@ -9,10 +15,25 @@ import type { Player } from "../lib/types";
 const P = playersData as Player[];
 const POS = ["PG", "SG", "SF", "PF", "C"];
 
-function game(id: string, at: string, ids: number[], scores: [number, number][], extra: Partial<GameRecord> = {}): AchievementEvent {
+function game(
+  id: string,
+  at: string,
+  ids: number[],
+  scores: [number, number][],
+  extra: Partial<GameRecord> = {},
+): AchievementEvent {
   const roster = ids.map((pid, i) => {
     const p = P.find((x) => x.id === pid)!;
-    return { player_id: pid, name: p.name, rating: p.rating, position_assigned: POS[i], bid_amount: 5, effective_rating: p.rating, team: p.teams[0], number: p.number };
+    return {
+      player_id: pid,
+      name: p.name,
+      rating: p.rating,
+      position_assigned: POS[i],
+      bid_amount: 5,
+      effective_rating: p.rating,
+      team: p.teams[0],
+      number: p.number,
+    };
   });
   const wins = scores.filter(([a, b]) => a > b).length;
   const g = {
@@ -26,7 +47,13 @@ function game(id: string, at: string, ids: number[], scores: [number, number][],
     series_result: `${Math.max(wins, scores.length - wins)}-${Math.min(wins, scores.length - wins)}`,
     user_won: wins === 4,
     draft_history: [],
-    series_log: scores.map(([a, b], i) => ({ game: i + 1, user_score: a, cpu_score: b, user_win: a > b, user_home_court: true })),
+    series_log: scores.map(([a, b], i) => ({
+      game: i + 1,
+      user_score: a,
+      cpu_score: b,
+      user_win: a > b,
+      user_home_court: true,
+    })),
     recap_text: null,
     recap_source: null,
     played_at: at,
@@ -55,10 +82,30 @@ test("every achievement has a unique id and a valid reward", () => {
 });
 
 test("replaying games unlocks the right achievements at the right moment", () => {
-  const legends = [...P].sort((a, b) => b.rating - a.rating).slice(0, 5).map((p) => p.id);
-  const sweep = game("g1", "2026-11-01T00:00:00Z", legends, [[110, 100], [120, 95], [101, 100], [130, 99]]);
-  const loss = game("g2", "2026-11-02T00:00:00Z", legends, [[90, 100], [95, 100], [99, 100], [80, 100]]);
-  const comeback = game("g3", "2026-11-03T00:00:00Z", legends, [[90, 100], [95, 100], [110, 100], [111, 100], [112, 100], [113, 100]]);
+  const legends = [...P]
+    .sort((a, b) => b.rating - a.rating)
+    .slice(0, 5)
+    .map((p) => p.id);
+  const sweep = game("g1", "2026-11-01T00:00:00Z", legends, [
+    [110, 100],
+    [120, 95],
+    [101, 100],
+    [130, 99],
+  ]);
+  const loss = game("g2", "2026-11-02T00:00:00Z", legends, [
+    [90, 100],
+    [95, 100],
+    [99, 100],
+    [80, 100],
+  ]);
+  const comeback = game("g3", "2026-11-03T00:00:00Z", legends, [
+    [90, 100],
+    [95, 100],
+    [110, 100],
+    [111, 100],
+    [112, 100],
+    [113, 100],
+  ]);
   const u = evaluateAchievements([comeback, loss, sweep]); // order shouldn't matter
   assert.equal(u.get("played-1"), sweep.at);
   assert.equal(u.get("won-1"), sweep.at);

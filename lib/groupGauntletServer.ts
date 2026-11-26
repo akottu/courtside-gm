@@ -76,16 +76,32 @@ function playRound(seed: string, round: number, draft: DraftState) {
   return withSeed(roundSeed(seed, round), () => scoreGauntletRound(draft, round));
 }
 
-async function saveRound(db: SupabaseClient, matchId: string, userId: string, round: number, draft: DraftState, series: SeriesResult | null) {
+async function saveRound(
+  db: SupabaseClient,
+  matchId: string,
+  userId: string,
+  round: number,
+  draft: DraftState,
+  series: SeriesResult | null,
+) {
   const { error } = await db
     .from("group_gauntlet_rounds")
     // Elimination rounds have no series; the column is required, so an empty object stands in.
-    .upsert({ match_id: matchId, user_id: userId, round, draft, series: series ?? {} }, { onConflict: "match_id,user_id,round" });
+    .upsert(
+      { match_id: matchId, user_id: userId, round, draft, series: series ?? {} },
+      { onConflict: "match_id,user_id,round" },
+    );
   if (error) console.warn("[gauntlet] couldn't save round:", error.message);
 }
 
 /** A CPU seat plays its whole run at the start, at its own skill. */
-async function playCpuRun(db: SupabaseClient, matchId: string, seed: string, g: GauntletState, entry: GauntletEntry): Promise<GauntletEntry> {
+async function playCpuRun(
+  db: SupabaseClient,
+  matchId: string,
+  seed: string,
+  g: GauntletState,
+  entry: GauntletEntry,
+): Promise<GauntletEntry> {
   const skill = normalizeDifficulty(cpuDifficultyOf(entry.userId));
   let e = entry;
   for (let round = 1; round <= GAUNTLET_ROUNDS && e.status === "playing"; round++) {
@@ -115,24 +131,46 @@ export async function startGauntlet(db: SupabaseClient, match: GroupRow, members
       rounds,
       deadline,
       elimination,
-      players: members.map((m) => ({ userId: m.user_id, name: m.name, cpu: m.cpu, status: "playing", inRound: null, log: [] })),
+      players: members.map((m) => ({
+        userId: m.user_id,
+        name: m.name,
+        cpu: m.cpu,
+        status: "playing",
+        inRound: null,
+        log: [],
+      })),
     };
     g = await playCpuSeatsRound(db, match.id, seed, g);
-    if (!(await writeGroup(db, match, { status: "active", gauntlet: g, size: members.length, round_deadline: deadline }))) return false;
+    if (
+      !(await writeGroup(db, match, { status: "active", gauntlet: g, size: members.length, round_deadline: deadline }))
+    )
+      return false;
     await advanceElimination(db, match.id);
     return true;
   }
   const deadline = new Date(Date.now() + (base.hours ?? DEFAULT_GAUNTLET_HOURS) * 3600_000).toISOString();
   const g: GauntletState = { ...base, deadline, players: [] };
   for (const m of members) {
-    const entry: GauntletEntry = { userId: m.user_id, name: m.name, cpu: m.cpu, status: "playing", inRound: null, log: [] };
+    const entry: GauntletEntry = {
+      userId: m.user_id,
+      name: m.name,
+      cpu: m.cpu,
+      status: "playing",
+      inRound: null,
+      log: [],
+    };
     g.players.push(m.cpu ? await playCpuRun(db, match.id, seed, g, entry) : entry);
   }
   return writeGroup(db, match, { status: "active", gauntlet: g, size: members.length, round_deadline: deadline });
 }
 
 /** CPU seats still in play the open elimination round, at their own skill. */
-async function playCpuSeatsRound(db: SupabaseClient, matchId: string, seed: string, g: GauntletState): Promise<GauntletState> {
+async function playCpuSeatsRound(
+  db: SupabaseClient,
+  matchId: string,
+  seed: string,
+  g: GauntletState,
+): Promise<GauntletState> {
   if (!isElimination(g)) return g;
   const round = g.elimination.round;
   const spec = g.rounds[round - 1];
@@ -174,14 +212,19 @@ export async function advanceElimination(db: SupabaseClient, id: string): Promis
     });
     if (!resolved) return;
     if (resolved.done) {
-      if (!(await writeGroup(db, match, { status: "done", gauntlet: resolved.gauntlet, round_deadline: null }))) continue;
+      if (!(await writeGroup(db, match, { status: "done", gauntlet: resolved.gauntlet, round_deadline: null })))
+        continue;
       const standings = eliminationStandings(resolved.gauntlet.players);
       const top = standings.find((s) => s.status === "cleared");
       await settleGroup(
         db,
         match,
         standings.map((s) => ({ userId: s.userId, place: s.place, played: s.log.some((l) => !l.forfeit) })),
-        { ratingKey: GROUP_RATING_KEYS.gauntlet, label: "The Cut", winnerName: top ? `${top.name} (last one standing)` : "Nobody" }
+        {
+          ratingKey: GROUP_RATING_KEYS.gauntlet,
+          label: "The Cut",
+          winnerName: top ? `${top.name} (last one standing)` : "Nobody",
+        },
       );
       return;
     }
@@ -202,7 +245,7 @@ function notifyRoundOpen(match: GroupRow, g: GauntletState) {
     "your_turn",
     `The Cut: round ${g.elimination.round} is open`,
     `${left.length} GMs left. Lowest team score is cut.`,
-    `/group/${match.id}`
+    `/group/${match.id}`,
   );
 }
 
@@ -214,7 +257,12 @@ function requireGauntlet(match: GroupRow): GauntletState {
 const deadlinePassed = (g: GauntletState) => Boolean(g.deadline) && Date.now() >= new Date(g.deadline!).getTime();
 
 /** Applies `update` to one GM's entry, retrying on a lost version race. Finishes the group if that was the last run. */
-async function updateEntry(db: SupabaseClient, id: string, userId: string, update: (e: GauntletEntry) => GauntletEntry): Promise<GauntletState> {
+async function updateEntry(
+  db: SupabaseClient,
+  id: string,
+  userId: string,
+  update: (e: GauntletEntry) => GauntletEntry,
+): Promise<GauntletState> {
   for (let i = 0; i < MAX_RETRIES + 10; i++) {
     const { match } = await loadGroup(db, id);
     const g = requireGauntlet(match);
@@ -248,7 +296,7 @@ export async function finishGauntlet(db: SupabaseClient, id: string): Promise<vo
         ratingKey: GROUP_RATING_KEYS.gauntlet,
         label: "Gauntlet",
         winnerName: top ? `${top.name} (${roundsCleared(top)}/${GAUNTLET_ROUNDS} rounds)` : "Someone",
-      }
+      },
     );
     return;
   }
@@ -283,7 +331,15 @@ async function playable(db: SupabaseClient, id: string, userId: string) {
     throw new HttpError(400, isElimination(g) ? "Time's up on this round." : "Time's up on this Gauntlet.");
   }
   const round = roundToPlay(g, entry);
-  if (round === null) throw new HttpError(400, isElimination(g) ? (entry.status === "playing" ? "You've played this round. Waiting on the others." : "You've been cut from this one.") : "Your run is over.");
+  if (round === null)
+    throw new HttpError(
+      400,
+      isElimination(g)
+        ? entry.status === "playing"
+          ? "You've played this round. Waiting on the others."
+          : "You've been cut from this one."
+        : "Your run is over.",
+    );
   return { match, g, entry, round };
 }
 
@@ -298,7 +354,10 @@ export async function gauntletPlay(db: SupabaseClient, userId: string, id: strin
   const version = (run?.version ?? 0) + 1;
   const { error } = await db
     .from("group_gauntlet_runs")
-    .upsert({ match_id: match.id, user_id: userId, round, draft, version, updated_at: new Date().toISOString() }, { onConflict: "match_id,user_id" });
+    .upsert(
+      { match_id: match.id, user_id: userId, round, draft, version, updated_at: new Date().toISOString() },
+      { onConflict: "match_id,user_id" },
+    );
   if (error) throw new HttpError(500, error.message);
   if (entry.inRound !== round) await updateEntry(db, id, userId, (e) => ({ ...e, inRound: round }));
   return { round, draft, version };
@@ -311,7 +370,7 @@ export async function gauntletPlay(db: SupabaseClient, userId: string, id: strin
 export async function gauntletMove(
   db: SupabaseClient,
   userId: string,
-  body: { id: string; round: unknown; version: unknown; move: unknown }
+  body: { id: string; round: unknown; version: unknown; move: unknown },
 ): Promise<Record<string, unknown>> {
   if (!isGauntletMove(body.move)) throw new HttpError(400, "Bad move.");
   const { match, round } = await playable(db, body.id, userId);
@@ -363,7 +422,11 @@ export async function gauntletClose(db: SupabaseClient, id: string): Promise<voi
  * once you've played it yourself (so nobody scouts a round ahead), or
  * anything once the Gauntlet is over.
  */
-export async function gauntletRound(db: SupabaseClient, viewerId: string, body: { id: string; userId: unknown; round: unknown }) {
+export async function gauntletRound(
+  db: SupabaseClient,
+  viewerId: string,
+  body: { id: string; userId: unknown; round: unknown },
+) {
   const { match } = await loadGroup(db, body.id);
   const g = requireGauntlet(match);
   const target = String(body.userId);
@@ -371,9 +434,11 @@ export async function gauntletRound(db: SupabaseClient, viewerId: string, body: 
   const viewer = g.players.find((p) => p.userId === viewerId);
   const done = match.status === "done";
   if (!done && !viewer) throw new HttpError(403, "You're not in this game.");
-  const seen = (e: GauntletEntry | undefined) => Boolean(e?.log.some((l: GauntletRoundLog) => l.round === round && !l.forfeit));
+  const seen = (e: GauntletEntry | undefined) =>
+    Boolean(e?.log.some((l: GauntletRoundLog) => l.round === round && !l.forfeit));
   const closed = isElimination(g) && g.elimination.results.some((r) => r.round === round);
-  if (!done && !closed && target !== viewerId && !seen(viewer)) throw new HttpError(403, "Play this round yourself to see how others did in it.");
+  if (!done && !closed && target !== viewerId && !seen(viewer))
+    throw new HttpError(403, "Play this round yourself to see how others did in it.");
   const { data } = await db
     .from("group_gauntlet_rounds")
     .select("draft, series")
@@ -386,12 +451,15 @@ export async function gauntletRound(db: SupabaseClient, viewerId: string, body: 
   return { draft: data.draft as DraftState, series };
 }
 
-
 /**
  * A bot plays its whole run in one go (lib/botTick calls this while it's
  * online), at its own skill, through the same rounds as everyone else.
  */
-export async function playBotRun(db: SupabaseClient, matchId: string, bot: { id: string; skill: CpuDifficulty }): Promise<boolean> {
+export async function playBotRun(
+  db: SupabaseClient,
+  matchId: string,
+  bot: { id: string; skill: CpuDifficulty },
+): Promise<boolean> {
   const { match } = await loadGroup(db, matchId);
   if (match.status !== "active" || match.mode !== "gauntlet" || !match.gauntlet) return false;
   const entry = match.gauntlet.players.find((p) => p.userId === bot.id);
@@ -408,7 +476,9 @@ export async function playBotRun(db: SupabaseClient, matchId: string, bot: { id:
       return { draft, log: scoreEliminationRound(draft, round) };
     });
     await saveRound(db, match.id, bot.id, round, draft, null);
-    await updateEntry(db, matchId, bot.id, (cur) => (roundToPlay(g, cur) === round ? withEliminationRound(cur, log) : cur));
+    await updateEntry(db, matchId, bot.id, (cur) =>
+      roundToPlay(g, cur) === round ? withEliminationRound(cur, log) : cur,
+    );
     return true;
   }
   const logs: GauntletRoundLog[] = [];

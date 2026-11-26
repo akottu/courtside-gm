@@ -9,7 +9,13 @@ import { useFriends, type FriendRow } from "@/lib/useFriends";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
 
-function FriendCard({ f, onAccept, onDecline, onRemove, busy }: {
+function FriendCard({
+  f,
+  onAccept,
+  onDecline,
+  onRemove,
+  busy,
+}: {
   f: FriendRow;
   onAccept?: () => void;
   onDecline?: () => void;
@@ -54,9 +60,7 @@ function FriendCard({ f, onAccept, onDecline, onRemove, busy }: {
             <Icon name="close" />
           </button>
         )}
-        {f.status === "accepted" && (
-          <ChallengeButton targetId={f.friend_id} />
-        )}
+        {f.status === "accepted" && <ChallengeButton targetId={f.friend_id} />}
       </div>
     </div>
   );
@@ -71,7 +75,9 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
   const { friends, incoming, outgoing, acceptRequest, declineRequest, removeFriend, sendRequest } = useFriends();
   const [busy, setBusy] = useState(false);
   const [search, setSearch] = useState("");
-  const [searchResults, setSearchResults] = useState<{ id: string; display_name: string; avatar_url: string | null }[]>([]);
+  const [searchResults, setSearchResults] = useState<{ id: string; display_name: string; avatar_url: string | null }[]>(
+    [],
+  );
   const [expanded, setExpanded] = useState(defaultExpanded);
 
   if (!user) return null;
@@ -101,10 +107,7 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
 
   return (
     <section className="w-full">
-      <button
-        onClick={() => setExpanded(!expanded)}
-        className="flex w-full items-center justify-between"
-      >
+      <button onClick={() => setExpanded(!expanded)} className="flex w-full items-center justify-between">
         <h2 className="text-sm font-bold uppercase tracking-widest text-amber-400">
           Friends{friends.length > 0 ? ` (${friends.length})` : ""}
           {incoming.length > 0 && (
@@ -113,7 +116,9 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
             </span>
           )}
         </h2>
-        <span className="text-xs text-neutral-600"><Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
+        <span className="text-xs text-neutral-600">
+          <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
+        </span>
       </button>
 
       {expanded && (
@@ -131,13 +136,16 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
               <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-xl border border-neutral-700 bg-neutral-900 shadow-xl">
                 {searchResults.map((r) => {
                   const alreadyFriend = friends.some((f) => f.friend_id === r.id);
-                  const alreadyPending = outgoing.some((f) => f.friend_id === r.id) || incoming.some((f) => f.friend_id === r.id);
+                  const alreadyPending =
+                    outgoing.some((f) => f.friend_id === r.id) || incoming.some((f) => f.friend_id === r.id);
                   return (
                     <div key={r.id} className="flex items-center gap-2 px-3 py-2 hover:bg-neutral-800/50">
                       <Avatar name={r.display_name} url={r.avatar_url} size={24} />
                       <span className="flex-1 text-sm text-white">{r.display_name}</span>
                       {alreadyFriend ? (
-                        <span className="text-[10px] text-emerald-400 font-semibold">Friends <Icon name="check" /></span>
+                        <span className="text-[10px] text-emerald-400 font-semibold">
+                          Friends <Icon name="check" />
+                        </span>
                       ) : alreadyPending ? (
                         <span className="text-[10px] text-neutral-500 font-semibold">Pending</span>
                       ) : (
@@ -166,8 +174,16 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
                     key={f.friendship_id}
                     f={f}
                     busy={busy}
-                    onAccept={async () => { setBusy(true); await acceptRequest(f.friendship_id); setBusy(false); }}
-                    onDecline={async () => { setBusy(true); await declineRequest(f.friendship_id); setBusy(false); }}
+                    onAccept={async () => {
+                      setBusy(true);
+                      await acceptRequest(f.friendship_id);
+                      setBusy(false);
+                    }}
+                    onDecline={async () => {
+                      setBusy(true);
+                      await declineRequest(f.friendship_id);
+                      setBusy(false);
+                    }}
                   />
                 ))}
               </div>
@@ -182,7 +198,11 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
                   key={f.friendship_id}
                   f={f}
                   busy={busy}
-                  onRemove={async () => { setBusy(true); await removeFriend(f.friendship_id); setBusy(false); }}
+                  onRemove={async () => {
+                    setBusy(true);
+                    await removeFriend(f.friendship_id);
+                    setBusy(false);
+                  }}
                 />
               ))}
             </div>

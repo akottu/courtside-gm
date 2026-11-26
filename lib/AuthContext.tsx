@@ -71,11 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const loadProfile = useCallback(async (current: User) => {
     if (!supabase) return;
 
-    const { data, error: selectError } = await supabase
-      .from("profiles")
-      .select("*")
-      .eq("id", current.id)
-      .maybeSingle();
+    const { data, error: selectError } = await supabase.from("profiles").select("*").eq("id", current.id).maybeSingle();
 
     if (data) {
       const p = data as Profile;
@@ -204,7 +200,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (data) setProfile(data as Profile);
       return null;
     },
-    [user]
+    [user],
   );
 
   const setAvatar = useCallback(
@@ -221,7 +217,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (data) setProfile(data as Profile);
       return null;
     },
-    [user]
+    [user],
   );
 
   const signOut = useCallback(async () => {

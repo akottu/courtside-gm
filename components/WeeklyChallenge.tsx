@@ -90,8 +90,12 @@ export default function WeeklyChallenge({
     >
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
         <div className="min-w-0">
-          <h2 id="weekly-h" className="text-xs font-bold uppercase tracking-[0.14em] text-amber-400">Weekly challenge</h2>
-          <p className="mt-1.5 text-[22px] font-extrabold text-white"><PoolLabel id={thisWeek.category} name={thisWeek.categoryName} /></p>
+          <h2 id="weekly-h" className="text-xs font-bold uppercase tracking-[0.14em] text-amber-400">
+            Weekly challenge
+          </h2>
+          <p className="mt-1.5 text-[22px] font-extrabold text-white">
+            <PoolLabel id={thisWeek.category} name={thisWeek.categoryName} />
+          </p>
         </div>
         <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
           <Icon name="schedule" /> {timeLeft(thisWeek.endsAt, now)}
@@ -99,12 +103,14 @@ export default function WeeklyChallenge({
       </div>
       {mine && tab === "this" ? (
         <p className="text-[15px] text-neutral-200">
-          You&rsquo;re <span className="font-bold text-amber-400">{ordinal(myRank!)}</span> &middot; best {mine.user_won ? "win" : "loss"}{" "}
-          {mine.series_result}, team {mine.team_rating.toFixed(1)}
+          You&rsquo;re <span className="font-bold text-amber-400">{ordinal(myRank!)}</span> &middot; best{" "}
+          {mine.user_won ? "win" : "loss"} {mine.series_result}, team {mine.team_rating.toFixed(1)}
           {mine.cpu_rating != null && <> vs CPU {Number(mine.cpu_rating).toFixed(1)}</>}
         </p>
       ) : (
-        <p className="text-[15px] text-neutral-300">Same draft for everyone &middot; stars only &middot; your best try counts &middot; top 5 earn coins</p>
+        <p className="text-[15px] text-neutral-300">
+          Same draft for everyone &middot; stars only &middot; your best try counts &middot; top 5 earn coins
+        </p>
       )}
       <div className="mt-1 flex items-start gap-2">
         {loading ? null : user ? (
@@ -137,8 +143,8 @@ export default function WeeklyChallenge({
             ))}
           </div>
           <p className="text-[11px] text-neutral-600 md:self-end">
-            {tab === "this" ? "Live standings" : "Final standings"} &middot; ranked by series result, then team rating, then fewest tries
-            &middot; top 5 earn coins
+            {tab === "this" ? "Live standings" : "Final standings"} &middot; ranked by series result, then team rating,
+            then fewest tries &middot; top 5 earn coins
           </p>
 
           {failed ? (

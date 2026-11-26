@@ -35,17 +35,11 @@ function NotifRow({ n, onRead }: { n: Notification; onRead: () => void }) {
     >
       <EmojiIcon emoji={icon} className="mt-0.5 text-base leading-none text-amber-400" />
       <div className="min-w-0 flex-1">
-        <p className={`text-xs leading-snug ${n.read ? "text-neutral-400" : "text-white font-semibold"}`}>
-          {n.title}
-        </p>
-        {n.body && (
-          <p className="mt-0.5 text-[10px] leading-snug text-neutral-500">{n.body}</p>
-        )}
+        <p className={`text-xs leading-snug ${n.read ? "text-neutral-400" : "text-white font-semibold"}`}>{n.title}</p>
+        {n.body && <p className="mt-0.5 text-[10px] leading-snug text-neutral-500">{n.body}</p>}
         <p className="mt-0.5 text-[10px] text-neutral-600">{timeAgo(n.created_at)}</p>
       </div>
-      {!n.read && (
-        <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-400" />
-      )}
+      {!n.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-400" />}
     </div>
   );
 
@@ -129,9 +123,7 @@ export default function NotificationBell() {
 
           <div className="max-h-80 overflow-y-auto">
             {notifications.length === 0 ? (
-              <p className="px-3 py-6 text-center text-xs text-neutral-600">
-                No notifications yet
-              </p>
+              <p className="px-3 py-6 text-center text-xs text-neutral-600">No notifications yet</p>
             ) : (
               notifications.map((n) => (
                 <NotifRow

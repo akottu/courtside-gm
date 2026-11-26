@@ -75,7 +75,8 @@ export default function DraftBoard({
   // Case B (2-3 zero-penalty slots to choose from) offers only those slots.
   // Case C (no zero-penalty slot at all) offers every open slot, with each
   // one's penalty shown. Case A never reaches "placing" — it's auto-placed.
-  const isPenaltyMode = draft.placementOptions !== null && draft.placementOptions.length === openSlots(draft.userRoster);
+  const isPenaltyMode =
+    draft.placementOptions !== null && draft.placementOptions.length === openSlots(draft.userRoster);
 
   // Phones show one roster at a time; desktop shows both beside the card.
   const [rosterTab, setRosterTab] = useState<"mine" | "opp">("mine");
@@ -91,7 +92,10 @@ export default function DraftBoard({
 
   // "Player 7 of 10" while there's a player up.
   const drafted = filled(draft.userRoster) + filled(draft.cpuRoster);
-  const progress = draft.currentPlayer && draft.phase !== "nominating" ? `Player ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}` : undefined;
+  const progress =
+    draft.currentPlayer && draft.phase !== "nominating"
+      ? `Player ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
+      : undefined;
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-[1180px] flex-col">
@@ -115,13 +119,25 @@ export default function DraftBoard({
             value={rosterTab}
             onChange={setRosterTab}
             tabs={[
-              { id: "mine", label: "Your Roster", meta: `${filled(draft.userRoster)}/${draft.userRoster.length}`, activeClass: "bg-amber-500/15 text-amber-400" },
-              { id: "opp", label: oppRosterName, meta: `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`, activeClass: "bg-neutral-800 text-neutral-200" },
+              {
+                id: "mine",
+                label: "Your Roster",
+                meta: `${filled(draft.userRoster)}/${draft.userRoster.length}`,
+                activeClass: "bg-amber-500/15 text-amber-400",
+              },
+              {
+                id: "opp",
+                label: oppRosterName,
+                meta: `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`,
+                activeClass: "bg-neutral-800 text-neutral-200",
+              },
             ]}
           />
 
           <div className={`order-3 min-w-0 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
-            <h2 className="mb-2.5 hidden text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 md:block">Your roster</h2>
+            <h2 className="mb-2.5 hidden text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 md:block">
+              Your roster
+            </h2>
             <div className="flex flex-col gap-2">
               {draft.userRoster.map((entry, i) => (
                 <RosterSlot
@@ -132,7 +148,9 @@ export default function DraftBoard({
                   slotPenalty={rules.penalty}
                   placeable={draft.phase === "placing" && (draft.placementOptions?.includes(i) ?? false)}
                   penalty={
-                    isPenaltyMode && draft.pendingEntry ? rules.penalty(draft.pendingEntry.player.positions, i) : undefined
+                    isPenaltyMode && draft.pendingEntry
+                      ? rules.penalty(draft.pendingEntry.player.positions, i)
+                      : undefined
                   }
                   chemistrySlots={userChem.slots}
                   chemistryBonus={userChem.bonuses[i]}
@@ -160,12 +178,12 @@ export default function DraftBoard({
               <RevealPanel reveal={draft.reveal} opponent={opponent} compact />
             ) : draft.currentPlayer ? (
               <>
-              {draft.phase === "bidding" && <NominatedBy draft={draft} opponent={opponent} />}
-              {draft.phase === "bidding" && renderBiddingCard ? (
-                renderBiddingCard(draft.currentPlayer)
-              ) : (
-                <PlayerCard player={draft.currentPlayer} showRating size={draft.phase === "bidding" ? "md" : "lg"} />
-              )}
+                {draft.phase === "bidding" && <NominatedBy draft={draft} opponent={opponent} />}
+                {draft.phase === "bidding" && renderBiddingCard ? (
+                  renderBiddingCard(draft.currentPlayer)
+                ) : (
+                  <PlayerCard player={draft.currentPlayer} showRating size={draft.phase === "bidding" ? "md" : "lg"} />
+                )}
               </>
             ) : null}
 
@@ -198,7 +216,9 @@ export default function DraftBoard({
           </div>
 
           <div className={`order-4 min-w-0 md:order-3 ${rosterTab !== "opp" ? "hidden md:block" : ""}`}>
-            <h2 className="mb-2.5 hidden text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 md:block">{oppRosterName}</h2>
+            <h2 className="mb-2.5 hidden text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 md:block">
+              {oppRosterName}
+            </h2>
             <div className="flex flex-col gap-2">
               {draft.cpuRoster.map((entry, i) => (
                 <RosterSlot
@@ -217,7 +237,9 @@ export default function DraftBoard({
         </div>
 
         {/* Every pick so far, latest first: who went where and for what, including passes and re-queues. */}
-        {draft.history.length > 0 && <DraftHistory history={draft.history} opponent={opponent} defaultOpen newestFirst />}
+        {draft.history.length > 0 && (
+          <DraftHistory history={draft.history} opponent={opponent} defaultOpen newestFirst />
+        )}
       </div>
     </main>
   );
@@ -225,7 +247,13 @@ export default function DraftBoard({
 
 // Shown while the remaining pool is handed to whichever side still has
 // roster room, one player at a time.
-export function FreeAwardPanel({ autoAward, opponent = "CPU" }: { autoAward: NonNullable<DraftState["autoAward"]>; opponent?: string }) {
+export function FreeAwardPanel({
+  autoAward,
+  opponent = "CPU",
+}: {
+  autoAward: NonNullable<DraftState["autoAward"]>;
+  opponent?: string;
+}) {
   const { player, side } = autoAward;
   const youReceive = side === "user";
 
@@ -307,12 +335,17 @@ export function RevealPanel({
           {reveal.tie && <p className="text-xs text-amber-400">No decision — back of the queue.</p>}
           {reveal.lostBid ? (
             <p className="text-xs font-semibold text-pink-400">
-              <Icon name="money_off" /> {reveal.winner === "user" ? `${opponent} still pays` : "You still pay"} ${reveal.lostBid} (Sunk Cost)
+              <Icon name="money_off" /> {reveal.winner === "user" ? `${opponent} still pays` : "You still pay"} $
+              {reveal.lostBid} (Sunk Cost)
             </p>
           ) : null}
           <p
             className={`text-lg font-bold ${
-              reveal.winner === "user" ? "text-amber-400" : reveal.winner === "cpu" ? "text-red-400" : "text-neutral-400"
+              reveal.winner === "user"
+                ? "text-amber-400"
+                : reveal.winner === "cpu"
+                  ? "text-red-400"
+                  : "text-neutral-400"
             }`}
           >
             {winnerText}

@@ -56,7 +56,17 @@ export interface GroupMemberRow {
 }
 
 export type GroupActionBody =
-  | { op: "create"; mode?: "playoff-run" | "gauntlet"; category: string | null; size: number; visibility?: "private" | "public"; format: MatchFormat; hostPlays?: boolean; customDeadlineHours?: number; hours?: number }
+  | {
+      op: "create";
+      mode?: "playoff-run" | "gauntlet";
+      category: string | null;
+      size: number;
+      visibility?: "private" | "public";
+      format: MatchFormat;
+      hostPlays?: boolean;
+      customDeadlineHours?: number;
+      hours?: number;
+    }
   | { op: "online_lobby"; mode: "playoff-run" | "gauntlet"; join?: boolean }
   | { op: "quick"; category?: string | null; size: number; format: MatchFormat }
   | { op: "join"; id: string }
@@ -80,7 +90,10 @@ export type GroupActionBody =
 export const groupTurn = (g: Pick<GroupMatchRow, "state">) => g.state?.history.length ?? 0;
 
 /** Whether this member still owes a move: a list (sealed) or a bid on the current player. */
-export function owesMove(g: GroupMatchRow, member: Pick<GroupMemberRow, "user_id" | "submitted" | "bid_turn"> & { cpu?: boolean }): boolean {
+export function owesMove(
+  g: GroupMatchRow,
+  member: Pick<GroupMemberRow, "user_id" | "submitted" | "bid_turn"> & { cpu?: boolean },
+): boolean {
   if (g.status !== "active") return false;
   if (member.cpu) return false; // the CPU bids for them
   if (g.mode === "gauntlet") {
@@ -110,7 +123,7 @@ export function saveGuestSession(matchId: string, session: { guestId: string; gu
 }
 
 export async function groupAction(
-  body: GroupActionBody
+  body: GroupActionBody,
 ): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; error: string }> {
   const headers: Record<string, string> = { "content-type": "application/json" };
 
@@ -162,7 +175,11 @@ async function fetchAsHost(id: string): Promise<{ match: GroupMatchRow; members:
 }
 
 /** A group match, its members, and the viewer's own list, kept live. */
-export function useGroup(id: string | null, userId: string | null, guestSession?: { guestId: string; guestToken: string } | null) {
+export function useGroup(
+  id: string | null,
+  userId: string | null,
+  guestSession?: { guestId: string; guestToken: string } | null,
+) {
   const [match, setMatch] = useState<GroupMatchRow | null>(null);
   const [members, setMembers] = useState<GroupMemberRow[]>([]);
   const [myList, setMyList] = useState<GroupLine[] | null>(null);
@@ -196,7 +213,11 @@ export function useGroup(id: string | null, userId: string | null, guestSession?
         setError(res.status === 404 ? "not_found" : "Failed to load match.");
         return;
       }
-      const data = await res.json() as { match: GroupMatchRow; members: GroupMemberRow[]; myList?: GroupLine[] | null };
+      const data = (await res.json()) as {
+        match: GroupMatchRow;
+        members: GroupMemberRow[];
+        myList?: GroupLine[] | null;
+      };
       setLoading(false);
       setError(null);
       setMatch(data.match);
@@ -275,7 +296,7 @@ export function useGroup(id: string | null, userId: string | null, guestSession?
       .eq("match_id", id)
       .eq("user_id", userId)
       .maybeSingle();
-    setMyList(((list?.list as GroupLine[] | undefined) ?? null));
+    setMyList((list?.list as GroupLine[] | undefined) ?? null);
   }, [id, userId]);
 
   const refresh = useCallback(() => {
@@ -299,8 +320,16 @@ export function useGroup(id: string | null, userId: string | null, guestSession?
     try {
       channel = client
         .channel(`group-${id}-${Date.now()}`)
-        .on("postgres_changes", { event: "*", schema: "public", table: "group_matches", filter: `id=eq.${id}` }, () => void refresh())
-        .on("postgres_changes", { event: "*", schema: "public", table: "group_members", filter: `match_id=eq.${id}` }, () => void refresh())
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "group_matches", filter: `id=eq.${id}` },
+          () => void refresh(),
+        )
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "group_members", filter: `match_id=eq.${id}` },
+          () => void refresh(),
+        )
         .subscribe();
     } catch {
       // Realtime failed — polling still works
@@ -341,8 +370,11 @@ export function useMyGroups(userId: string | null) {
     setGroups(
       ((data ?? []) as GroupMatchRow[]).map((g) => {
         const me = (mine ?? []).find((m) => m.match_id === g.id);
-        return { ...g, myMove: me ? owesMove(g, me as Pick<GroupMemberRow, "user_id" | "submitted" | "bid_turn">) : false };
-      })
+        return {
+          ...g,
+          myMove: me ? owesMove(g, me as Pick<GroupMemberRow, "user_id" | "submitted" | "bid_turn">) : false,
+        };
+      }),
     );
   }, [userId]);
 

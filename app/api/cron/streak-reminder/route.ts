@@ -50,9 +50,7 @@ export async function GET(request: Request) {
   }
 
   // Get their emails from notifiable_users (opted-in only)
-  const { data: notifiable } = await supabase
-    .from("notifiable_users")
-    .select("id, email");
+  const { data: notifiable } = await supabase.from("notifiable_users").select("id, email");
   const emailMap = new Map((notifiable ?? []).map((u) => [u.id as string, u.email as string]));
 
   const resend = new Resend(resendKey);

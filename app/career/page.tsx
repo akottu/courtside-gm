@@ -40,7 +40,15 @@ const SEASON: { name: string; difficulty: CpuDifficulty }[] = [
   { name: "Conference Finals", difficulty: "all-star" },
   { name: "NBA Finals", difficulty: "superstar" },
 ];
-const OPPONENT_POOLS = ["modern-day", "hall-of-fame", "fan-favorites", "all-stars", "champions", "goat-debate", "nba-75"];
+const OPPONENT_POOLS = [
+  "modern-day",
+  "hall-of-fame",
+  "fan-favorites",
+  "all-stars",
+  "champions",
+  "goat-debate",
+  "nba-75",
+];
 
 interface SeasonGame {
   series: SeriesResult;
@@ -51,7 +59,10 @@ interface SeasonGame {
 /** An opponent: five of a random 10-player draw — the tougher the tier, the closer to the top five. */
 function buildOpponent(poolId: string, difficulty: CpuDifficulty, seed: string): Roster {
   setSeed(seed);
-  const sorted = [...getPool(poolId)].sort(() => random("career-cpu") - 0.5).slice(0, 10).sort((a, b) => b.rating - a.rating);
+  const sorted = [...getPool(poolId)]
+    .sort(() => random("career-cpu") - 0.5)
+    .slice(0, 10)
+    .sort((a, b) => b.rating - a.rating);
   const skip = difficulty === "superstar" ? 0 : difficulty === "starter" || difficulty === "all-star" ? 1 : 2;
   const roster: Roster = Array(ROSTER_SIZE).fill(null);
   for (const player of sorted.slice(skip, skip + ROSTER_SIZE)) {
@@ -109,7 +120,7 @@ function CareerInner() {
       wins: games.filter((g) => g.series.winner === "user").length,
       losses: games.filter((g) => g.series.winner === "cpu").length,
     }),
-    [games]
+    [games],
   );
   // Out after any playoff loss (game 3 on); the season ends after the Finals.
   const eliminated = games.some((g, i) => i >= 2 && g.series.winner === "cpu");
@@ -117,14 +128,21 @@ function CareerInner() {
   const champion = games.length === SEASON.length && !eliminated && games[SEASON.length - 1].series.winner === "user";
 
   if (!draft) {
-    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Starting your career…</main>;
+    return (
+      <main className="flex min-h-screen items-center justify-center text-neutral-500">Starting your career…</main>
+    );
   }
 
   if (draft.phase !== "done") {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={<><IconText text="📈 Story Mode · " /><PoolLabel id={draft.category} /></>}
+        categoryName={
+          <>
+            <IconText text="📈 Story Mode · " />
+            <PoolLabel id={draft.category} />
+          </>
+        }
         onBid={bid}
         onPass={pass}
         onPlace={place}
@@ -172,7 +190,7 @@ function CareerInner() {
           </h2>
           <div className="flex flex-col gap-1.5">
             {done.userRoster.map((e, i) =>
-              e ? <PlayerCard key={i} player={e.player} showRating slotIndex={i} size="row" /> : null
+              e ? <PlayerCard key={i} player={e.player} showRating slotIndex={i} size="row" /> : null,
             )}
           </div>
         </div>
@@ -227,7 +245,7 @@ function CareerInner() {
               seriesResult: `${record.wins}-${record.losses}`,
               userWon: champion,
               draftHistory: historyOf(done.history),
-            seriesLog: seriesLogOf(current.series),
+              seriesLog: seriesLogOf(current.series),
             }}
           />
         ) : undefined
@@ -241,7 +259,9 @@ function CareerInner() {
             </ResultButton>
           </>
         ) : (
-          <ResultButton onClick={() => setShowing(null)}>Next: {SEASON[games.length].name} <Icon name="arrow_forward" /></ResultButton>
+          <ResultButton onClick={() => setShowing(null)}>
+            Next: {SEASON[games.length].name} <Icon name="arrow_forward" />
+          </ResultButton>
         )
       }
     />

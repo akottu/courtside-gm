@@ -76,7 +76,8 @@ export default function GroupRounds({
     return m ? owesMove(match, m) : true;
   });
   const lastBid = [...state.history].reverse().find((h) => h.how !== "free");
-  const filled = (seat: number) => state.seats[seat].roster.filter(Boolean).length + (state.seats[seat].pending?.length ?? 0);
+  const filled = (seat: number) =>
+    state.seats[seat].roster.filter(Boolean).length + (state.seats[seat].pending?.length ?? 0);
   const toPlace = me >= 0 ? groupToPlace(state, me) : null;
   const options = me >= 0 ? groupPlacementOptions(state, me) : [];
   const openCount = mine ? mine.roster.filter((e) => e === null).length : 0;
@@ -88,11 +89,13 @@ export default function GroupRounds({
     <Shell>
       <div className="text-center">
         <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-          Group draft &middot; <PoolLabel id={match.category} name={categoryName(match.category)} /> &middot; {state.seats.length} GMs &middot;{" "}
-          {live ? "Live" : "Round by round"}
+          Group draft &middot; <PoolLabel id={match.category} name={categoryName(match.category)} /> &middot;{" "}
+          {state.seats.length} GMs &middot; {live ? "Live" : "Round by round"}
         </p>
         <h1 className="mt-1 text-2xl font-extrabold text-white">
-          {player ? `Player ${state.history.filter((h) => h.how !== "requeued").length + 1} of ${state.pool.length}` : "Wrapping up…"}
+          {player
+            ? `Player ${state.history.filter((h) => h.how !== "requeued").length + 1} of ${state.pool.length}`
+            : "Wrapping up…"}
         </h1>
       </div>
 
@@ -126,7 +129,8 @@ export default function GroupRounds({
           )}
           {myMember?.cpu ? (
             <p className="w-full rounded-xl border border-sky-500/40 bg-sky-500/10 px-4 py-2.5 text-center text-xs text-sky-200">
-              You missed {missesToTakeover(match.format)} bids in a row, so the CPU has been bidding for you. Bid to take your seat back.
+              You missed {missesToTakeover(match.format)} bids in a row, so the CPU has been bidding for you. Bid to
+              take your seat back.
             </p>
           ) : (myMember?.misses ?? 0) > 0 ? (
             <p className="w-full rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-center text-xs text-amber-200">
@@ -141,7 +145,9 @@ export default function GroupRounds({
               <span className="md:hidden"> below</span>
               {player && bidders.includes(me) && mine.budget > 0 ? ", then bid on the next player." : "."}
               {(mine.pending?.length ?? 0) > 1 && (
-                <span className="block text-xs font-normal text-amber-200/70">{mine.pending!.length - 1} more to place after this one</span>
+                <span className="block text-xs font-normal text-amber-200/70">
+                  {mine.pending!.length - 1} more to place after this one
+                </span>
               )}
             </p>
           )}
@@ -221,7 +227,15 @@ export default function GroupRounds({
               const m = memberOf(i);
               const bidding = bidders.includes(i);
               const owes = m ? owesMove(match, m) : false;
-              const status = !bidding ? "full" : m?.cpu ? "CPU playing" : seat.budget <= 0 ? "$0 auto" : owes ? "thinking…" : "✓ in";
+              const status = !bidding
+                ? "full"
+                : m?.cpu
+                  ? "CPU playing"
+                  : seat.budget <= 0
+                    ? "$0 auto"
+                    : owes
+                      ? "thinking…"
+                      : "✓ in";
               return (
                 <li
                   key={seat.userId}
@@ -245,7 +259,9 @@ export default function GroupRounds({
                   </div>
                   <p className="mt-0.5 font-mono text-[11px] text-neutral-500">
                     ${seat.budget} left &middot; {filled(i)}/5
-                    {seat.pending?.length ? <span className="font-sans text-amber-400/80"> &middot; {seat.pending.length} to place</span> : null}
+                    {seat.pending?.length ? (
+                      <span className="font-sans text-amber-400/80"> &middot; {seat.pending.length} to place</span>
+                    ) : null}
                     {seat.roster.some(Boolean) && (
                       <span className="font-sans">
                         {" · "}
@@ -268,9 +284,14 @@ export default function GroupRounds({
 
       {state.history.length > 0 && (
         <section className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
-          <button onClick={() => setShowLog((v) => !v)} className="flex w-full items-center justify-between px-5 py-4 text-left">
+          <button
+            onClick={() => setShowLog((v) => !v)}
+            className="flex w-full items-center justify-between px-5 py-4 text-left"
+          >
             <span className="text-sm font-bold uppercase tracking-widest text-amber-400">Draft so far</span>
-            <span className="text-neutral-500"><Icon name={showLog ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
+            <span className="text-neutral-500">
+              <Icon name={showLog ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
+            </span>
           </button>
           {showLog && (
             <ol className="flex flex-col gap-1 px-5 pb-5 text-xs text-neutral-400">

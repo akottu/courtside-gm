@@ -13,11 +13,26 @@ const SHIELD = "M50 5 L89 17 L89 49 Q89 79 50 95 Q11 79 11 49 L11 17 Z";
  * A team crest drawn from three colours: the shield in the main colour, a
  * sash in the second, trimmed in the third. 1em square, like an icon.
  */
-export function TeamBadge({ colors, className = "", title }: { colors: [string, string, string]; className?: string; title?: string }) {
+export function TeamBadge({
+  colors,
+  className = "",
+  title,
+}: {
+  colors: [string, string, string];
+  className?: string;
+  title?: string;
+}) {
   const clip = useId();
   const [main, second, trim] = colors;
   return (
-    <svg viewBox="0 0 100 100" width="1em" height="1em" className={`inline-block shrink-0 align-[-0.14em] ${className}`} role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
+    <svg
+      viewBox="0 0 100 100"
+      width="1em"
+      height="1em"
+      className={`inline-block shrink-0 align-[-0.14em] ${className}`}
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+    >
       {title && <title>{title}</title>}
       <defs>
         <clipPath id={clip}>
@@ -38,9 +53,24 @@ export function TeamBadge({ colors, className = "", title }: { colors: [string, 
 /** A small jersey with a number on it, for the jersey-number pools. */
 export function NumberJersey({ number, className = "" }: { number: string; className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" width="1em" height="1em" className={`inline-block shrink-0 align-[-0.14em] ${className}`} aria-hidden>
+    <svg
+      viewBox="0 0 100 100"
+      width="1em"
+      height="1em"
+      className={`inline-block shrink-0 align-[-0.14em] ${className}`}
+      aria-hidden
+    >
       <path d={JERSEY_PATH} fill="#3F3F46" stroke="#A1A1AA" strokeWidth="4" strokeLinejoin="round" />
-      <text x="50" y="62" textAnchor="middle" dominantBaseline="middle" fontSize={number.length > 1 ? 34 : 40} fontWeight="900" fill="#FFFFFF" fontFamily="ui-sans-serif, system-ui, sans-serif">
+      <text
+        x="50"
+        y="62"
+        textAnchor="middle"
+        dominantBaseline="middle"
+        fontSize={number.length > 1 ? 34 : 40}
+        fontWeight="900"
+        fill="#FFFFFF"
+        fontFamily="ui-sans-serif, system-ui, sans-serif"
+      >
         {number}
       </text>
     </svg>
@@ -48,10 +78,27 @@ export function NumberJersey({ number, className = "" }: { number: string; class
 }
 
 /** A rivalry's crest: the shield split down the middle between the two teams. */
-export function SplitBadge({ left, right, className = "", title }: { left: [string, string, string]; right: [string, string, string]; className?: string; title?: string }) {
+export function SplitBadge({
+  left,
+  right,
+  className = "",
+  title,
+}: {
+  left: [string, string, string];
+  right: [string, string, string];
+  className?: string;
+  title?: string;
+}) {
   const clip = useId();
   return (
-    <svg viewBox="0 0 100 100" width="1em" height="1em" className={`inline-block shrink-0 align-[-0.14em] ${className}`} role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
+    <svg
+      viewBox="0 0 100 100"
+      width="1em"
+      height="1em"
+      className={`inline-block shrink-0 align-[-0.14em] ${className}`}
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+    >
       {title && <title>{title}</title>}
       <defs>
         <clipPath id={clip}>
@@ -74,9 +121,25 @@ export function SplitBadge({ left, right, className = "", title }: { left: [stri
 /** A position written on a small tag, for the position-only pools. */
 export function PositionTag({ text, className = "" }: { text: string; className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" width="1em" height="1em" className={`inline-block shrink-0 align-[-0.14em] ${className}`} aria-hidden>
+    <svg
+      viewBox="0 0 100 100"
+      width="1em"
+      height="1em"
+      className={`inline-block shrink-0 align-[-0.14em] ${className}`}
+      aria-hidden
+    >
       <rect x="2" y="10" width="96" height="80" rx="18" fill="#E4E4E7" />
-      <text x="50" y="54" textAnchor="middle" dominantBaseline="middle" fontSize={text.length > 1 ? 54 : 62} fontWeight="900" fill="#18181B" fontFamily="ui-sans-serif, system-ui, sans-serif" letterSpacing="-2">
+      <text
+        x="50"
+        y="54"
+        textAnchor="middle"
+        dominantBaseline="middle"
+        fontSize={text.length > 1 ? 54 : 62}
+        fontWeight="900"
+        fill="#18181B"
+        fontFamily="ui-sans-serif, system-ui, sans-serif"
+        letterSpacing="-2"
+      >
         {text}
       </text>
     </svg>
@@ -101,7 +164,17 @@ export function PoolMark({ id, className = "", title }: { id: string; className?
 }
 
 /** A pool's mark and name on one line; the name truncates rather than wraps. */
-export function PoolLabel({ id, name, className = "", markClassName = "" }: { id: string; name?: string; className?: string; markClassName?: string }) {
+export function PoolLabel({
+  id,
+  name,
+  className = "",
+  markClassName = "",
+}: {
+  id: string;
+  name?: string;
+  className?: string;
+  markClassName?: string;
+}) {
   const label = name ?? (id === "random" ? "Random Pool" : poolName(id));
   return (
     <span className={`inline-flex min-w-0 max-w-full items-center gap-1.5 align-bottom ${className}`}>
@@ -112,6 +185,12 @@ export function PoolLabel({ id, name, className = "", markClassName = "" }: { id
 }
 
 /** The mark for a daily pool. */
-export function ThemeMark({ theme, className = "" }: { theme: Pick<DailyTheme, "id" | "emoji" | "colors" | "name">; className?: string }) {
+export function ThemeMark({
+  theme,
+  className = "",
+}: {
+  theme: Pick<DailyTheme, "id" | "emoji" | "colors" | "name">;
+  className?: string;
+}) {
   return <PoolMark id={theme.id} className={className} title={theme.name} />;
 }

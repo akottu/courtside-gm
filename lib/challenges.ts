@@ -31,7 +31,7 @@ export async function createChallenge(
   category: string,
   pool: Player[],
   userRoster: Roster,
-  series: SeriesResult
+  series: SeriesResult,
 ): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   if (!supabase) return { ok: false, error: "Not connected" };
 
@@ -56,15 +56,11 @@ export async function createChallenge(
 
 /** Fetch a challenge by ID. */
 export async function fetchChallenge(
-  id: string
+  id: string,
 ): Promise<{ ok: true; challenge: Challenge } | { ok: false; error: string }> {
   if (!supabase) return { ok: false, error: "Not connected" };
 
-  const { data, error } = await supabase
-    .from("challenges")
-    .select("*")
-    .eq("id", id)
-    .single();
+  const { data, error } = await supabase.from("challenges").select("*").eq("id", id).single();
 
   if (error || !data) return { ok: false, error: error?.message ?? "Not found" };
   return { ok: true, challenge: data as Challenge };
@@ -77,7 +73,7 @@ export async function completeChallenge(
   challengerName: string,
   challengerAvatar: string | null,
   challengerRoster: Roster,
-  challengerSeries: SeriesResult
+  challengerSeries: SeriesResult,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (!supabase) return { ok: false, error: "Not connected" };
 

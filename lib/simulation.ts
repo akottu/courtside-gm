@@ -40,7 +40,13 @@ function projectedScore(strength: number): number {
   return SCORE_BASE + strength * SCORE_STRENGTH_FACTOR;
 }
 
-export function simulateGame(userStrength: number, cpuStrength: number, game: number, prefix = "sim", noiseScale = 1): GameResult {
+export function simulateGame(
+  userStrength: number,
+  cpuStrength: number,
+  game: number,
+  prefix = "sim",
+  noiseScale = 1,
+): GameResult {
   const userHomeCourt = USER_HOME_GAMES.has(game);
   // Each team gets independent, normally distributed variance: most nights
   // near the projection, the occasional big one either way.
@@ -88,14 +94,15 @@ export function scoreNoise(stream: string): number {
 function normalCdf(x: number): number {
   const z = Math.abs(x) / Math.SQRT2;
   const t = 1 / (1 + 0.3275911 * z);
-  const erf = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z);
+  const erf =
+    1 -
+    ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z);
   return x >= 0 ? 0.5 * (1 + erf) : 0.5 * (1 - erf);
 }
 
 /** Chance the user wins one standard game (ignores the rare rounding tie). */
 function gameWinProbability(userStrength: number, cpuStrength: number, userHome: boolean): number {
-  const edge =
-    (userStrength - cpuStrength) * SCORE_STRENGTH_FACTOR + (userHome ? HOME_COURT_BONUS : -HOME_COURT_BONUS);
+  const edge = (userStrength - cpuStrength) * SCORE_STRENGTH_FACTOR + (userHome ? HOME_COURT_BONUS : -HOME_COURT_BONUS);
   // The margin's noise is the difference of two team noises: normal(0, σ√2).
   return normalCdf(edge / (SCORE_SD * Math.SQRT2));
 }
@@ -140,7 +147,7 @@ export function simulateSeries(
   cpuRoster: Roster,
   category?: string,
   streamPrefix?: string,
-  opts: { noiseScale?: number } = {}
+  opts: { noiseScale?: number } = {},
 ): SeriesResult {
   const prefix = streamPrefix ?? "sim";
   if (!streamPrefix) {

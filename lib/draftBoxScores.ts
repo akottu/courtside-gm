@@ -14,7 +14,7 @@ type Games = { game: number; userScore: number; cpuScore: number }[];
 export function draftBoxScores(
   draft: Pick<DraftState, "userRoster" | "cpuRoster" | "rules">,
   games: Games,
-  slotLabels?: readonly string[]
+  slotLabels?: readonly string[],
 ): GameBox[] {
   const rules = rulesOf(draft as DraftState);
   const labels = slotLabels ?? rules.slotLabels;
@@ -23,7 +23,12 @@ export function draftBoxScores(
     const stars = designateStars(roster);
     return roster.map((_, i) => gmImpact(i, stars).multiplier);
   };
-  const team = (roster: (RosterEntry | null)[]) => ({ roster, slotLabels: labels, penalty: rules.penalty, weights: weights(roster) });
+  const team = (roster: (RosterEntry | null)[]) => ({
+    roster,
+    slotLabels: labels,
+    penalty: rules.penalty,
+    weights: weights(roster),
+  });
   const blacktop = rules.id === "blacktop";
   return seriesBoxScores(games, team(draft.userRoster), team(draft.cpuRoster), {
     quarters: !blacktop,

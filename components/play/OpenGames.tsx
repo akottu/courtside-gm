@@ -13,14 +13,26 @@ function splitLabel(label: string): { emoji: string; text: string } {
 }
 
 /** One waiting game, as a row with a Play/Join button. */
-export function OpenGameRow({ g, onJoin, busy, compact = false }: { g: OpenGame; onJoin: () => void; busy: boolean; compact?: boolean }) {
+export function OpenGameRow({
+  g,
+  onJoin,
+  busy,
+  compact = false,
+}: {
+  g: OpenGame;
+  onJoin: () => void;
+  busy: boolean;
+  compact?: boolean;
+}) {
   const { emoji, text } = splitLabel(g.label);
   const [modeName, ...details] = text.split(" · ");
   return (
     <li className="flex items-center gap-3 rounded-[14px] border border-[#1f2d2d] bg-[#111a1a] px-3 py-2.5">
       <EmojiIcon emoji={emoji} className="shrink-0 text-[22px]" />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-bold text-white">{g.kind === "group" ? `${modeName} lobby` : `${g.host} · ${modeName}`}</span>
+        <span className="block truncate text-sm font-bold text-white">
+          {g.kind === "group" ? `${modeName} lobby` : `${g.host} · ${modeName}`}
+        </span>
         <span className="flex min-w-0 items-center text-xs text-neutral-400">
           {compact ? (
             <span className="truncate">

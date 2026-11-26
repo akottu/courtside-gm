@@ -23,7 +23,13 @@ export default function OnlinePage() {
         <PageHeader
           title="Online"
           subtitle="Rated games against real GMs. Every mode keeps its own rating."
-          right={online !== null && online > 0 ? <LiveDot>{online} GM{online === 1 ? "" : "s"} online now</LiveDot> : undefined}
+          right={
+            online !== null && online > 0 ? (
+              <LiveDot>
+                {online} GM{online === 1 ? "" : "s"} online now
+              </LiveDot>
+            ) : undefined
+          }
         />
         <YourGames scope="online" hideWhenEmpty />
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
@@ -42,7 +48,13 @@ export default function OnlinePage() {
             {user && (
               <aside aria-labelledby="mine-h" className={`${card} p-4 sm:p-[18px]`}>
                 <SectionLabel id="mine-h">Your ratings</SectionLabel>
-                <div className="mt-2">{ratings ? <ModeRatings ratings={ratings} variant="list" /> : <div className="h-20 animate-pulse rounded-lg bg-neutral-900" />}</div>
+                <div className="mt-2">
+                  {ratings ? (
+                    <ModeRatings ratings={ratings} variant="list" />
+                  ) : (
+                    <div className="h-20 animate-pulse rounded-lg bg-neutral-900" />
+                  )}
+                </div>
               </aside>
             )}
             <RatingLeaderboard />

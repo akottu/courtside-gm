@@ -25,7 +25,12 @@ const STANDARD_SLOTS = ["PG", "SG", "SF", "PF", "C"];
 
 export interface RebuiltGame {
   draft: DraftState;
-  series: { games: { game: number; userScore: number; cpuScore: number; userWin: boolean }[]; userWins: number; cpuWins: number; winner: Side };
+  series: {
+    games: { game: number; userScore: number; cpuScore: number; userWin: boolean }[];
+    userWins: number;
+    cpuWins: number;
+    winner: Side;
+  };
   userStrength: number;
   cpuStrength: number;
 }
@@ -40,14 +45,22 @@ export function rulesForMode(mode: string | undefined): DraftRulesId {
  * A Player for a saved slot: the live player data for positions, era and
  * accolades, with the rating, team and number as they were in that game.
  */
-function playerFor(id: number, name: string, rating: number, team: string | null, number: number | null, fallbackPosition?: string): Player {
+function playerFor(
+  id: number,
+  name: string,
+  rating: number,
+  team: string | null,
+  number: number | null,
+  fallbackPosition?: string,
+): Player {
   const live = PLAYERS.get(id);
   const teams = live ? (team ? [team, ...live.teams.filter((t) => t !== team)] : live.teams) : team ? [team] : [];
   return {
     id,
     name: name || live?.name || "Player",
     number: number ?? live?.number ?? 0,
-    positions: live?.positions ?? (fallbackPosition && STANDARD_SLOTS.includes(fallbackPosition) ? [fallbackPosition] : []),
+    positions:
+      live?.positions ?? (fallbackPosition && STANDARD_SLOTS.includes(fallbackPosition) ? [fallbackPosition] : []),
     era: live?.era ?? "",
     teams,
     rating,

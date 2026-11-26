@@ -25,8 +25,12 @@ export default function NominationPicker({
   return (
     <div className="flex w-full flex-col gap-2">
       <div className="rounded-xl border border-orange-500/40 bg-orange-500/10 px-4 py-2.5 text-center">
-        <p className="text-sm font-bold text-orange-300"><Icon name="my_location" /> Your nomination</p>
-        <p className="text-[11px] text-neutral-400">Pick who goes up for bid next. You&rsquo;ll bid on them right after.</p>
+        <p className="text-sm font-bold text-orange-300">
+          <Icon name="my_location" /> Your nomination
+        </p>
+        <p className="text-[11px] text-neutral-400">
+          Pick who goes up for bid next. You&rsquo;ll bid on them right after.
+        </p>
       </div>
       <div className="flex max-h-[26rem] flex-col gap-1.5 overflow-y-auto pr-0.5">
         {byRating.map((p) => (
@@ -60,7 +64,9 @@ export default function NominationPicker({
 export function NominationWaiting({ opponent }: { opponent: string }) {
   return (
     <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-6 text-center">
-      <p className="animate-pulse text-sm font-semibold text-neutral-300"><Icon name="my_location" /> {opponent} is choosing who goes up for bid…</p>
+      <p className="animate-pulse text-sm font-semibold text-neutral-300">
+        <Icon name="my_location" /> {opponent} is choosing who goes up for bid…
+      </p>
     </div>
   );
 }

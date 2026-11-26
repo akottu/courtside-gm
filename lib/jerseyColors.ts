@@ -4,7 +4,13 @@ import { colorsForPlayer, type TeamColors } from "./teamColors";
 
 function hexToRgb(hex: string): [number, number, number] {
   const clean = hex.replace("#", "");
-  const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
+  const full =
+    clean.length === 3
+      ? clean
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : clean;
   const n = parseInt(full, 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
@@ -49,9 +55,7 @@ function bodyColor({ primary }: TeamColors): string {
 }
 
 // A sleeveless basketball jersey: straps, a scooped neck, armholes, flat hem.
-export const JERSEY_PATH =
-  "M31 12 L41 12 Q50 27 59 12 L69 12 Q69 29 80 33 L80 88 Q50 92 20 88 L20 33 Q31 29 31 12 Z";
-
+export const JERSEY_PATH = "M31 12 L41 12 Q50 27 59 12 L69 12 Q69 29 80 33 L80 88 Q50 92 20 88 L20 33 Q31 29 31 12 Z";
 
 export interface JerseyLook {
   body: string;

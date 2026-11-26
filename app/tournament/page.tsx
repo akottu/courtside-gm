@@ -57,37 +57,46 @@ export default function TournamentPage() {
 
           // Extract user's previous bids if they already submitted
           if (user && data.tournament?.entries) {
-            const myEntry = (data.tournament.entries as { user_id: string; bids?: { playerId: number; amount: number }[] }[])
-              .find((e) => e.user_id === user.id);
+            const myEntry = (
+              data.tournament.entries as { user_id: string; bids?: { playerId: number; amount: number }[] }[]
+            ).find((e) => e.user_id === user.id);
             if (myEntry?.bids) {
-              setPreviousBids(myEntry.bids.map((b) => ({
-                player_id: b.playerId,
-                passed: b.amount === 0,
-                amount: b.amount,
-              })));
+              setPreviousBids(
+                myEntry.bids.map((b) => ({
+                  player_id: b.playerId,
+                  passed: b.amount === 0,
+                  amount: b.amount,
+                })),
+              );
             }
           }
         }
-      } catch { /* silent */ }
+      } catch {
+        /* silent */
+      }
       if (!cancelled) setLoading(false);
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [user]);
 
   // Convert TourneyPlayer[] to Player[] for SealedListForm (hide ratings by setting them all to 0)
-  const poolForForm: Player[] = useMemo(() =>
-    players.map((p) => ({
-      id: p.id,
-      name: p.name,
-      number: p.number,
-      rating: 0, // Hidden — the form won't show ratings when they're 0
-      positions: p.positions,
-      teams: p.teams,
-      era: p.era,
-      accolades: p.accolades ?? [],
-      categories: p.categories ?? [],
-    })),
-  [players]);
+  const poolForForm: Player[] = useMemo(
+    () =>
+      players.map((p) => ({
+        id: p.id,
+        name: p.name,
+        number: p.number,
+        rating: 0, // Hidden — the form won't show ratings when they're 0
+        positions: p.positions,
+        teams: p.teams,
+        era: p.era,
+        accolades: p.accolades ?? [],
+        categories: p.categories ?? [],
+      })),
+    [players],
+  );
 
   async function handleSubmit(list: SealedBid[]) {
     if (!user || !supabase) return;
@@ -96,7 +105,11 @@ export default function TournamentPage() {
 
     const { getAccessToken } = await import("@/lib/getAccessToken");
     const token = await getAccessToken();
-    if (!token) { setError("Not signed in"); setSubmitting(false); return; }
+    if (!token) {
+      setError("Not signed in");
+      setSubmitting(false);
+      return;
+    }
 
     try {
       const res = await fetch("/api/tournament", {
@@ -140,7 +153,9 @@ export default function TournamentPage() {
         <SiteHeader />
         <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10">
           <div className="text-center">
-            <p className="text-4xl text-neutral-500"><Icon name="lock" /></p>
+            <p className="text-4xl text-neutral-500">
+              <Icon name="lock" />
+            </p>
             <h1 className="mt-3 text-2xl font-extrabold text-white">Bids Locked In!</h1>
             <p className="mt-2 text-sm text-neutral-400">{poolName}</p>
           </div>
@@ -153,7 +168,11 @@ export default function TournamentPage() {
 
           <div className="flex w-full gap-3">
             <button
-              onClick={() => { setSubmitResult(null); setSubmitted(null); setPreviousBids(submitted); }}
+              onClick={() => {
+                setSubmitResult(null);
+                setSubmitted(null);
+                setPreviousBids(submitted);
+              }}
               className="flex-1 rounded-xl border border-neutral-700 bg-neutral-800 py-3 text-sm font-bold text-neutral-300 transition hover:bg-neutral-700"
             >
               Adjust Bids
@@ -176,7 +195,9 @@ export default function TournamentPage() {
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10">
         <div className="text-center">
           <h1 className="text-2xl font-extrabold text-white">Weekly Tournament</h1>
-          <p className="mt-1 text-sm text-neutral-400">{poolName} · {entryCount}/8 entered</p>
+          <p className="mt-1 text-sm text-neutral-400">
+            {poolName} · {entryCount}/8 entered
+          </p>
           <p className="mt-1 text-xs text-neutral-600">Ratings hidden · bids due Sunday midnight EST</p>
         </div>
 
@@ -194,7 +215,9 @@ export default function TournamentPage() {
 
         {status !== "open" && (
           <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-4 text-center">
-            <p className="text-sm text-neutral-400">This week&rsquo;s tournament is {status === "resolved" ? "complete" : "full"}.</p>
+            <p className="text-sm text-neutral-400">
+              This week&rsquo;s tournament is {status === "resolved" ? "complete" : "full"}.
+            </p>
           </div>
         )}
 

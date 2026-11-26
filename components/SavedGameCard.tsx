@@ -77,19 +77,23 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
         <span className="min-w-0 flex-1">
           <span className="flex min-w-0 items-center text-sm font-bold text-white">
             <PoolLabel id={game.category} name={categoryName(game.category)} />
-            {game.opponent_name && <span className="ml-1 min-w-0 shrink-0 truncate font-semibold text-neutral-400">&middot; vs {game.opponent_name}</span>}
+            {game.opponent_name && (
+              <span className="ml-1 min-w-0 shrink-0 truncate font-semibold text-neutral-400">
+                &middot; vs {game.opponent_name}
+              </span>
+            )}
           </span>
           <span className="block text-[11px] text-neutral-500">{formatDate(game.played_at)}</span>
         </span>
 
         <span className="shrink-0 text-right">
           <span className="block font-mono text-sm font-bold text-neutral-200">{game.series_result}</span>
-          <span className="block text-[11px] text-neutral-500">
-            avg {Number(game.user_avg_rating).toFixed(1)}
-          </span>
+          <span className="block text-[11px] text-neutral-500">avg {Number(game.user_avg_rating).toFixed(1)}</span>
         </span>
 
-        <span className="shrink-0 text-neutral-600"><Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
+        <span className="shrink-0 text-neutral-600">
+          <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
+        </span>
       </button>
 
       {open && (
@@ -121,7 +125,9 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
                   <span className="font-mono text-neutral-200">
                     You {g.user_score} &mdash; CPU {g.cpu_score}
                   </span>
-                  <span className={g.user_win ? "text-emerald-400" : "text-red-500"}><Icon name={g.user_win ? "check" : "close"} /></span>
+                  <span className={g.user_win ? "text-emerald-400" : "text-red-500"}>
+                    <Icon name={g.user_win ? "check" : "close"} />
+                  </span>
                 </div>
               ))}
             </div>

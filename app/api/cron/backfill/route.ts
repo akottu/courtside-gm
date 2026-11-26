@@ -130,7 +130,13 @@ export async function GET(request: Request) {
     for (let m = 0; m < BOT_MODES.length; m++) {
       const mode = BOT_MODES[m];
       // Already ran today (the cron retried)? Skip this mode.
-      const { data: recent } = await sb.from("games").select("id").eq("mode", mode).in("user_id", BOT_IDS).gte("played_at", since).limit(1);
+      const { data: recent } = await sb
+        .from("games")
+        .select("id")
+        .eq("mode", mode)
+        .in("user_id", BOT_IDS)
+        .gte("played_at", since)
+        .limit(1);
       if (recent && recent.length > 0) {
         results.push(`${mode}: bot already played today`);
         continue;
@@ -142,7 +148,13 @@ export async function GET(request: Request) {
       // Gauntlet: the bot's next round is its current streak + 1.
       let gauntletRound = 1;
       if (mode === "gauntlet") {
-        const { data: past } = await sb.from("games").select("user_won").eq("mode", "gauntlet").eq("user_id", botId).order("played_at", { ascending: false }).limit(50);
+        const { data: past } = await sb
+          .from("games")
+          .select("user_won")
+          .eq("mode", "gauntlet")
+          .eq("user_id", botId)
+          .order("played_at", { ascending: false })
+          .limit(50);
         const streak = (past ?? []).findIndex((g) => !g.user_won);
         gauntletRound = 1 + (streak === -1 ? (past ?? []).length : streak);
       }
@@ -183,13 +195,7 @@ export async function GET(request: Request) {
  * The bot always "wins" (user_won: true) since we only backfill winning entries
  * on the leaderboard. Team ratings are randomized but realistic (78-88 range).
  */
-function generateFakeGame(
-  botId: string,
-  category: string,
-  poolSize: number,
-  seed: string,
-  challengeWeek?: string
-) {
+function generateFakeGame(botId: string, category: string, poolSize: number, seed: string, challengeWeek?: string) {
   setSeed(seed);
 
   // Random team rating between 78 and 88 (realistic winning range)

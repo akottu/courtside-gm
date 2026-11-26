@@ -101,7 +101,7 @@ export function serializeRoster(roster: Roster): SavedRosterSlot[] {
             number: entry.player.number ?? null,
           },
         ]
-      : []
+      : [],
   );
 }
 
@@ -198,7 +198,7 @@ export const GAME_HISTORY_FETCH_LIMIT = 500;
 
 export async function fetchUserGames(
   client: SupabaseClient,
-  userId: string
+  userId: string,
 ): Promise<{ ok: true; games: GameRecord[] } | { ok: false; error: string }> {
   const { data, error } = await client
     .from("games")
@@ -228,7 +228,7 @@ export const LEADERBOARD_MIN_GAMES = 1;
 export const LEADERBOARD_SIZE = 10;
 
 export async function fetchLeaderboard(
-  client: SupabaseClient
+  client: SupabaseClient,
 ): Promise<{ ok: true; rows: LeaderboardRow[] } | { ok: false; error: string }> {
   const { data, error } = await client.rpc("get_leaderboard", {
     p_min_games: LEADERBOARD_MIN_GAMES,
@@ -245,7 +245,7 @@ export async function fetchLeaderboard(
     losses: Number(row.losses),
     win_pct: Number(row.win_pct),
     avg_team_rating: Number(row.avg_team_rating),
-    net_wins: Number((row as unknown as Record<string, unknown>).net_wins ?? (Number(row.wins) - Number(row.losses))),
+    net_wins: Number((row as unknown as Record<string, unknown>).net_wins ?? Number(row.wins) - Number(row.losses)),
   }));
   return { ok: true, rows: rows.filter((r) => !isFiller(r.user_id)) };
 }
@@ -273,7 +273,7 @@ const CHALLENGE_PAID_SLOTS = 5;
 
 export async function fetchChallengeStandings(
   client: SupabaseClient,
-  week: string
+  week: string,
 ): Promise<{ ok: true; rows: ChallengeStandingRow[] } | { ok: false; error: string }> {
   const { data, error } = await client.rpc("get_challenge_leaderboard", {
     p_week: week,

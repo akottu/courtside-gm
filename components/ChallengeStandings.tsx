@@ -5,7 +5,13 @@ import Avatar from "@/components/Avatar";
 import { COINS } from "@/lib/coins";
 import type { ChallengeStandingRow } from "@/lib/gameRecords";
 
-const CHALLENGE_REWARDS = [COINS.CHALLENGE_1ST, COINS.CHALLENGE_2ND, COINS.CHALLENGE_3RD, COINS.CHALLENGE_4TH, COINS.CHALLENGE_5TH];
+const CHALLENGE_REWARDS = [
+  COINS.CHALLENGE_1ST,
+  COINS.CHALLENGE_2ND,
+  COINS.CHALLENGE_3RD,
+  COINS.CHALLENGE_4TH,
+  COINS.CHALLENGE_5TH,
+];
 
 function formatResult(row: ChallengeStandingRow): string {
   // series_result is winner-first; show it from this player's side.
@@ -48,9 +54,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
             <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
           )}
         </Link>
-        <span className="hidden shrink-0 text-[11px] text-neutral-600 sm:inline">
-          best on try {row.tries_to_best}
-        </span>
+        <span className="hidden shrink-0 text-[11px] text-neutral-600 sm:inline">best on try {row.tries_to_best}</span>
         <span
           className={`w-14 shrink-0 text-right font-mono text-xs font-bold ${
             row.user_won ? "text-emerald-400" : "text-red-400"
@@ -58,7 +62,10 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
         >
           {formatResult(row)}
         </span>
-        <span className="flex w-14 shrink-0 flex-col items-end leading-tight" title="Your team rating vs the CPU team you faced">
+        <span
+          className="flex w-14 shrink-0 flex-col items-end leading-tight"
+          title="Your team rating vs the CPU team you faced"
+        >
           <span className="font-mono text-sm font-bold text-amber-400">{Number(row.team_rating).toFixed(1)}</span>
           {rank <= 5 ? (
             <span className="font-mono text-[10px] text-amber-500/60">+{CHALLENGE_REWARDS[rank - 1]}</span>

@@ -33,7 +33,7 @@ export function useCoins(): CoinState {
       .single();
 
     if (data) {
-      setCoins(data.coins as number ?? 0);
+      setCoins((data.coins as number) ?? 0);
       setPurchasedPools((data.purchased_pools as string[]) ?? []);
       setPurchasedCosmetics((data.purchased_cosmetics as string[]) ?? []);
       setUnlockedPools((data.unlocked_pools as string[]) ?? []);

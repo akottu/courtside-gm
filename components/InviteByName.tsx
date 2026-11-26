@@ -21,11 +21,7 @@ interface SearchResult {
  * Friends appear first, then other players. "Invite" copies the link
  * AND sends an in-app notification to the target player.
  */
-export default function InviteByName({
-  matchLink,
-}: {
-  matchLink: string;
-}) {
+export default function InviteByName({ matchLink }: { matchLink: string }) {
   const { user, displayName } = useAuth();
   const { friends } = useFriends();
   const { sendNotification } = useNotifications();
@@ -76,13 +72,7 @@ export default function InviteByName({
     const myName = displayName ?? "Someone";
     // Extract match path from full URL for the link
     const path = matchLink.replace(/^https?:\/\/[^/]+/, "");
-    void sendNotification(
-      targetId,
-      "match_invite",
-      `${myName} invited you to a draft`,
-      "Tap to join the game",
-      path
-    );
+    void sendNotification(targetId, "match_invite", `${myName} invited you to a draft`, "Tap to join the game", path);
 
     setInvited((prev) => new Set(prev).add(targetId));
     setTimeout(() => {
@@ -107,10 +97,7 @@ export default function InviteByName({
         {results.length > 0 && query.trim().length >= 2 && (
           <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-xl border border-neutral-700 bg-neutral-900 shadow-xl overflow-hidden">
             {results.map((r) => (
-              <div
-                key={r.id}
-                className="flex w-full items-center gap-2.5 px-3 py-2 hover:bg-neutral-800/50"
-              >
+              <div key={r.id} className="flex w-full items-center gap-2.5 px-3 py-2 hover:bg-neutral-800/50">
                 <Avatar name={r.display_name} url={r.avatar_url} size={26} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-white">
@@ -119,9 +106,7 @@ export default function InviteByName({
                       <span className="ml-1.5 text-[9px] font-bold text-emerald-400/60 uppercase">Friend</span>
                     )}
                   </p>
-                  {r.username && (
-                    <p className="truncate text-[10px] text-neutral-500">@{r.username}</p>
-                  )}
+                  {r.username && <p className="truncate text-[10px] text-neutral-500">@{r.username}</p>}
                 </div>
                 <button
                   onClick={() => void handleInvite(r.id)}

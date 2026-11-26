@@ -11,7 +11,14 @@ import { useAuth } from "@/lib/AuthContext";
 import { useCoins } from "@/lib/useCoins";
 import { useWins } from "@/lib/useWins";
 import { supabase } from "@/lib/supabase";
-import { poolDisplayInfo, isPoolTierUnlocked, isPoolUnlocked, getPoolCost, getPoolCondition, POOL_CONDITIONS } from "@/lib/poolUnlocks";
+import {
+  poolDisplayInfo,
+  isPoolTierUnlocked,
+  isPoolUnlocked,
+  getPoolCost,
+  getPoolCondition,
+  POOL_CONDITIONS,
+} from "@/lib/poolUnlocks";
 import { poolSize } from "@/lib/pools";
 import PoolPlayersSheet from "@/components/PoolPlayersSheet";
 import { POOL_GROUPS } from "@/lib/poolGroups";
@@ -22,14 +29,64 @@ import { pickRandomPool } from "@/lib/randomPool";
 
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";
 
-const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: string; color: string; desc: string }[] = [ // color: the ladder bar
-  { value: "rookie",       label: "Rookie",    full: "Rookie",       mult: "0.25×", color: "#4ade80",  desc: "Genuinely bad at drafting: overpays for role players and lets stars slip." },
-  { value: "pro",          label: "Pro",       full: "Pro",          mult: "0.5×",  color: "#86efac",  desc: "Loose and cheap. Underbids, with only basic awareness." },
-  { value: "starter",      label: "Starter",   full: "Starter",      mult: "1×",    color: "#fbbf24",  desc: "The standard opponent. Fair prices, no tricks." },
-  { value: "all-star",     label: "All-Star",  full: "All-Star",     mult: "1.5×",  color: "#fcd34d",  desc: "Reads the pool and starts counter-bidding on the best players." },
-  { value: "superstar",    label: "Superstar", full: "Superstar",    mult: "2×",    color: "#f87171",    desc: "Passes strategically and bullies your budget." },
-  { value: "hall-of-fame", label: "HOF",       full: "Hall of Fame", mult: "3×",    color: "#ef4444",    desc: "Tight counter-bids, and hunts teammate chemistry." },
-  { value: "legend",       label: "Legend",    full: "Legend",       mult: "4×",    color: "#c084fc", desc: "Near-perfect. Reads your budget and bids just past it." },
+const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: string; color: string; desc: string }[] = [
+  // color: the ladder bar
+  {
+    value: "rookie",
+    label: "Rookie",
+    full: "Rookie",
+    mult: "0.25×",
+    color: "#4ade80",
+    desc: "Genuinely bad at drafting: overpays for role players and lets stars slip.",
+  },
+  {
+    value: "pro",
+    label: "Pro",
+    full: "Pro",
+    mult: "0.5×",
+    color: "#86efac",
+    desc: "Loose and cheap. Underbids, with only basic awareness.",
+  },
+  {
+    value: "starter",
+    label: "Starter",
+    full: "Starter",
+    mult: "1×",
+    color: "#fbbf24",
+    desc: "The standard opponent. Fair prices, no tricks.",
+  },
+  {
+    value: "all-star",
+    label: "All-Star",
+    full: "All-Star",
+    mult: "1.5×",
+    color: "#fcd34d",
+    desc: "Reads the pool and starts counter-bidding on the best players.",
+  },
+  {
+    value: "superstar",
+    label: "Superstar",
+    full: "Superstar",
+    mult: "2×",
+    color: "#f87171",
+    desc: "Passes strategically and bullies your budget.",
+  },
+  {
+    value: "hall-of-fame",
+    label: "HOF",
+    full: "Hall of Fame",
+    mult: "3×",
+    color: "#ef4444",
+    desc: "Tight counter-bids, and hunts teammate chemistry.",
+  },
+  {
+    value: "legend",
+    label: "Legend",
+    full: "Legend",
+    mult: "4×",
+    color: "#c084fc",
+    desc: "Near-perfect. Reads your budget and bids just past it.",
+  },
 ];
 
 const VALID_DIFFS = new Set(CPU_TIERS.map((t) => t.value));
@@ -43,7 +100,9 @@ function getSavedDifficulty(): CpuDifficulty {
 }
 
 function saveDifficulty(d: CpuDifficulty) {
-  try { localStorage.setItem(CPU_DIFF_KEY, d); } catch {}
+  try {
+    localStorage.setItem(CPU_DIFF_KEY, d);
+  } catch {}
 }
 
 const POOL_CATEGORIES = POOL_GROUPS;
@@ -51,7 +110,11 @@ const POOL_CATEGORIES = POOL_GROUPS;
 function LockIcon({ className }: { className?: string }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className={className ?? "h-4 w-4"}>
-      <path fillRule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clipRule="evenodd" />
+      <path
+        fillRule="evenodd"
+        d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z"
+        clipRule="evenodd"
+      />
     </svg>
   );
 }
@@ -67,7 +130,11 @@ function PoolCard(props: Parameters<typeof PoolCardBody>[0]) {
   return (
     <div className={`relative ${fw}`}>
       {locked ? (
-        <button onClick={() => setShowPlayers(true)} className="block h-full w-full text-left" aria-label={`See who unlocks ${poolDisplayInfo(props.poolId).name}`}>
+        <button
+          onClick={() => setShowPlayers(true)}
+          className="block h-full w-full text-left"
+          aria-label={`See who unlocks ${poolDisplayInfo(props.poolId).name}`}
+        >
           <PoolCardBody {...props} />
         </button>
       ) : (
@@ -115,7 +182,9 @@ function PoolCardBody({
   // Tier locked — show condition
   if (!tierUnlocked) {
     return (
-      <div className={`flex min-h-[76px] flex-col gap-1.5 rounded-[18px] border border-neutral-900 bg-[#0d0d0d] p-3.5 pr-10 ${fw}`}>
+      <div
+        className={`flex min-h-[76px] flex-col gap-1.5 rounded-[18px] border border-neutral-900 bg-[#0d0d0d] p-3.5 pr-10 ${fw}`}
+      >
         <PoolLabel id={poolId} name={info.name} className="text-[15px] font-bold text-neutral-400" />
         <span className="flex items-center gap-1.5 text-xs text-neutral-400">
           <LockIcon className="h-3 w-3 shrink-0" />
@@ -132,12 +201,21 @@ function PoolCardBody({
         onClick={() => canAfford && onPurchase?.(poolId, cost)}
         disabled={!canAfford}
         className={`flex min-h-[76px] flex-col items-start gap-1.5 rounded-[18px] border border-dashed p-3.5 pr-10 text-left transition ${
-          canAfford ? "cursor-pointer border-amber-700 bg-[#140f05] hover:border-amber-500" : "cursor-not-allowed border-neutral-800 bg-[#0d0d0d]"
+          canAfford
+            ? "cursor-pointer border-amber-700 bg-[#140f05] hover:border-amber-500"
+            : "cursor-not-allowed border-neutral-800 bg-[#0d0d0d]"
         } ${fw}`}
       >
-        <PoolLabel id={poolId} name={info.name} className={`text-[15px] font-bold ${canAfford ? "text-white" : "text-neutral-400"}`} />
-        <span className={`flex items-center gap-1.5 text-xs font-bold ${canAfford ? "text-amber-400" : "text-neutral-400"}`}>
-          <Icon name="toll" /> {canAfford ? `Unlock for ${cost.toLocaleString()}` : `${cost.toLocaleString()} to unlock`}
+        <PoolLabel
+          id={poolId}
+          name={info.name}
+          className={`text-[15px] font-bold ${canAfford ? "text-white" : "text-neutral-400"}`}
+        />
+        <span
+          className={`flex items-center gap-1.5 text-xs font-bold ${canAfford ? "text-amber-400" : "text-neutral-400"}`}
+        >
+          <Icon name="toll" />{" "}
+          {canAfford ? `Unlock for ${cost.toLocaleString()}` : `${cost.toLocaleString()} to unlock`}
         </span>
       </button>
     );
@@ -149,8 +227,14 @@ function PoolCardBody({
       href={`/draft?category=${poolId}${diffParam}`}
       className={`group flex min-h-[76px] flex-col gap-1.5 rounded-[18px] border border-neutral-800 bg-[#121212] p-3.5 pr-10 transition hover:border-amber-500 ${fw}`}
     >
-      <PoolLabel id={poolId} name={info.name} className={`text-[15px] font-bold text-white group-hover:text-amber-300 ${fullWidth ? "text-base" : ""}`} />
-      <span className="text-xs text-neutral-400">{fullWidth && info.description ? info.description : `${poolSize(poolId)} players`}</span>
+      <PoolLabel
+        id={poolId}
+        name={info.name}
+        className={`text-[15px] font-bold text-white group-hover:text-amber-300 ${fullWidth ? "text-base" : ""}`}
+      />
+      <span className="text-xs text-neutral-400">
+        {fullWidth && info.description ? info.description : `${poolSize(poolId)} players`}
+      </span>
     </Link>
   );
 }
@@ -196,7 +280,11 @@ export default function CpuPage() {
 
   // Get today's daily theme
   const daily = useMemo(() => {
-    try { return dailyTheme(); } catch { return null; }
+    try {
+      return dailyTheme();
+    } catch {
+      return null;
+    }
   }, []);
 
   // Fetch user's most recently played pool
@@ -218,7 +306,9 @@ export default function CpuPage() {
           }
         }
       });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [user, daily?.theme.id]);
 
   // Search filtering
@@ -240,9 +330,14 @@ export default function CpuPage() {
 
   const isSearching = searchLower.length > 0;
 
-  const unlockedCount = POOL_CONDITIONS.filter((c) => isPoolUnlocked(c.poolId, wins, purchasedPools, unlockedPools)).length;
+  const unlockedCount = POOL_CONDITIONS.filter((c) =>
+    isPoolUnlocked(c.poolId, wins, purchasedPools, unlockedPools),
+  ).length;
   const shownGroups = isSearching ? filteredCategories : POOL_CATEGORIES.filter((g) => g.label === group);
-  const sel = Math.max(0, CPU_TIERS.findIndex((t) => t.value === cpuDiff));
+  const sel = Math.max(
+    0,
+    CPU_TIERS.findIndex((t) => t.value === cpuDiff),
+  );
   const tier = CPU_TIERS[sel];
 
   return (
@@ -253,8 +348,12 @@ export default function CpuPage() {
           title="vs CPU"
           subtitle="Practice any time. Tougher CPUs pay more coins."
           right={
-            <Link href="/play/friends?opponent=cpu" className="inline-flex items-center gap-2 text-sm text-neutral-300 hover:text-white">
-              <Icon name="star" className="text-amber-500" /> Standard draft · $25 · 5 slots · <span className="font-semibold text-amber-400">other modes</span>
+            <Link
+              href="/play/friends?opponent=cpu"
+              className="inline-flex items-center gap-2 text-sm text-neutral-300 hover:text-white"
+            >
+              <Icon name="star" className="text-amber-500" /> Standard draft · $25 · 5 slots ·{" "}
+              <span className="font-semibold text-amber-400">other modes</span>
             </Link>
           }
         />
@@ -265,8 +364,10 @@ export default function CpuPage() {
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <SectionLabel id="cpu-h">CPU</SectionLabel>
                 <p className="text-sm text-neutral-300">
-                  <span className="font-bold" style={{ color: tier.color }}>{tier.full}</span> · {tier.desc} ·{" "}
-                  <span className="font-mono font-bold text-amber-400">{tier.mult} coins</span>
+                  <span className="font-bold" style={{ color: tier.color }}>
+                    {tier.full}
+                  </span>{" "}
+                  · {tier.desc} · <span className="font-mono font-bold text-amber-400">{tier.mult} coins</span>
                 </p>
               </div>
               <div className="flex gap-1.5 sm:gap-2" role="radiogroup" aria-label="CPU difficulty">
@@ -285,8 +386,15 @@ export default function CpuPage() {
                     }`}
                     style={i === sel ? { borderColor: t.color } : undefined}
                   >
-                    <span className="w-[70%] rounded-md" style={{ height: 10 + i * 6, background: t.color, opacity: i <= sel ? 1 : 0.3 }} />
-                    <span className={`truncate text-[10px] font-bold sm:text-xs ${i === sel ? "text-white" : "text-neutral-400"}`}>{t.label}</span>
+                    <span
+                      className="w-[70%] rounded-md"
+                      style={{ height: 10 + i * 6, background: t.color, opacity: i <= sel ? 1 : 0.3 }}
+                    />
+                    <span
+                      className={`truncate text-[10px] font-bold sm:text-xs ${i === sel ? "text-white" : "text-neutral-400"}`}
+                    >
+                      {t.label}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -310,20 +418,42 @@ export default function CpuPage() {
                     </button>
                   </div>
                   {daily && (
-                    <Link href={`/draft?daily=${daily.dateLabel}`} className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-amber-500`}>
+                    <Link
+                      href={`/draft?daily=${daily.dateLabel}`}
+                      className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-amber-500`}
+                    >
                       <SectionLabel as="p">Today&rsquo;s daily</SectionLabel>
-                      <PoolLabel id={daily.theme.id} name={daily.theme.name} className="text-lg font-extrabold text-white" />
+                      <PoolLabel
+                        id={daily.theme.id}
+                        name={daily.theme.name}
+                        className="text-lg font-extrabold text-white"
+                      />
                       <span className="text-[13px] text-neutral-400">Same pool for everyone today</span>
                     </Link>
                   )}
                   {lastPlayed ? (
-                    <Link href={`/draft?category=${lastPlayed}${diffParam}`} className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-amber-500`}>
+                    <Link
+                      href={`/draft?category=${lastPlayed}${diffParam}`}
+                      className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-amber-500`}
+                    >
                       <SectionLabel as="p">Last played</SectionLabel>
-                      <PoolLabel id={lastPlayed} name={poolDisplayInfo(lastPlayed).name} className="text-lg font-extrabold text-white" />
+                      <PoolLabel
+                        id={lastPlayed}
+                        name={poolDisplayInfo(lastPlayed).name}
+                        className="text-lg font-extrabold text-white"
+                      />
                       <span className="text-[13px] text-neutral-400">Play it again</span>
                     </Link>
                   ) : (
-                    <PoolCard poolId="all-stars" wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} diffParam={diffParam} onPurchase={handlePurchase} />
+                    <PoolCard
+                      poolId="all-stars"
+                      wins={wins}
+                      coins={coins}
+                      purchasedPools={purchasedPools}
+                      unlockedPools={unlockedPools}
+                      diffParam={diffParam}
+                      onPurchase={handlePurchase}
+                    />
                   )}
                 </div>
               </section>
@@ -355,7 +485,9 @@ export default function CpuPage() {
                       aria-selected={g.label === group}
                       onClick={() => pickGroup(g.label)}
                       className={`min-h-10 shrink-0 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-semibold transition ${
-                        g.label === group ? "border-amber-500 bg-[#1f1708] text-amber-400" : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
+                        g.label === group
+                          ? "border-amber-500 bg-[#1f1708] text-amber-400"
+                          : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
                       }`}
                     >
                       {g.label}
@@ -368,12 +500,23 @@ export default function CpuPage() {
                   {isSearching && <p className="text-xs font-semibold text-neutral-400">{cat.label}</p>}
                   <div className="grid gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">
                     {cat.pools.map((poolId) => (
-                      <PoolCard key={poolId} poolId={poolId} wins={wins} coins={coins} purchasedPools={purchasedPools} unlockedPools={unlockedPools} diffParam={diffParam} onPurchase={handlePurchase} />
+                      <PoolCard
+                        key={poolId}
+                        poolId={poolId}
+                        wins={wins}
+                        coins={coins}
+                        purchasedPools={purchasedPools}
+                        unlockedPools={unlockedPools}
+                        diffParam={diffParam}
+                        onPurchase={handlePurchase}
+                      />
                     ))}
                   </div>
                 </div>
               ))}
-              {isSearching && filteredCategories.length === 0 && <p className="text-sm text-neutral-400">No pools match &ldquo;{search}&rdquo;</p>}
+              {isSearching && filteredCategories.length === 0 && (
+                <p className="text-sm text-neutral-400">No pools match &ldquo;{search}&rdquo;</p>
+              )}
             </section>
           </div>
 

@@ -37,7 +37,11 @@ export default function GlobalChat() {
 
   // Load last-read timestamp from localStorage
   useEffect(() => {
-    try { lastReadRef.current = localStorage.getItem("cgm-chat-last-read"); } catch { /* noop */ }
+    try {
+      lastReadRef.current = localStorage.getItem("cgm-chat-last-read");
+    } catch {
+      /* noop */
+    }
   }, []);
 
   // Load initial messages
@@ -66,7 +70,9 @@ export default function GlobalChat() {
         }
       }
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Subscribe to new messages via Realtime
@@ -85,11 +91,13 @@ export default function GlobalChat() {
             if (next.length > 200) return next.slice(-200);
             return next;
           });
-        }
+        },
       )
       .subscribe();
 
-    return () => { supabase!.removeChannel(channel); };
+    return () => {
+      supabase!.removeChannel(channel);
+    };
   }, []);
 
   // Track unread when closed, auto-scroll when open
@@ -110,7 +118,11 @@ export default function GlobalChat() {
       if (current.length > 0) {
         const latest = current[current.length - 1].created_at;
         lastReadRef.current = latest;
-        try { localStorage.setItem("cgm-chat-last-read", latest); } catch { /* noop */ }
+        try {
+          localStorage.setItem("cgm-chat-last-read", latest);
+        } catch {
+          /* noop */
+        }
       }
       setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
     }
@@ -149,7 +161,9 @@ export default function GlobalChat() {
               <span className="text-xs font-bold uppercase tracking-widest text-amber-400">Global Chat</span>
               <span className="text-[10px] text-neutral-600">{messages.length}</span>
             </div>
-            <button onClick={() => setOpen(false)} className="text-neutral-500 hover:text-white" aria-label="Close"><Icon name="close" /></button>
+            <button onClick={() => setOpen(false)} className="text-neutral-500 hover:text-white" aria-label="Close">
+              <Icon name="close" />
+            </button>
           </div>
 
           {/* Messages */}
@@ -169,14 +183,10 @@ export default function GlobalChat() {
                           <span className="text-[9px] text-neutral-700">{formatTime(msg.created_at)}</span>
                         </div>
                       )}
-                      {isMe && (
-                        <span className="mb-0.5 text-[9px] text-neutral-700">{formatTime(msg.created_at)}</span>
-                      )}
+                      {isMe && <span className="mb-0.5 text-[9px] text-neutral-700">{formatTime(msg.created_at)}</span>}
                       <div
                         className={`max-w-[85%] rounded-xl px-3 py-1.5 text-sm ${
-                          isMe
-                            ? "bg-amber-500/20 text-amber-200"
-                            : "bg-neutral-800 text-neutral-300"
+                          isMe ? "bg-amber-500/20 text-amber-200" : "bg-neutral-800 text-neutral-300"
                         }`}
                       >
                         {msg.message}

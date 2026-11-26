@@ -67,7 +67,13 @@ export const TRAITS: TraitDef[] = [
   { id: "rookie-leap", name: "Rookie Leap", emoji: "🌟", kind: "buff", text: "+4 in Game 1, +2 more each game" },
   // Team buffs
   { id: "floor-general", name: "Floor General", emoji: "📣", kind: "buff", text: "Whole team +2" },
-  { id: "old-friends", name: "Old Friends", emoji: "🤝", kind: "buff", text: "Team +1.5 per teammate who shared a team with him" },
+  {
+    id: "old-friends",
+    name: "Old Friends",
+    emoji: "🤝",
+    kind: "buff",
+    text: "Team +1.5 per teammate who shared a team with him",
+  },
   { id: "era-brothers", name: "Era Brothers", emoji: "🕰️", kind: "buff", text: "Team +1 per teammate from his era" },
   { id: "alpha", name: "Alpha", emoji: "👑", kind: "buff", text: "Team +3 if he's your best player" },
   { id: "coach-on-floor", name: "Coach on the Floor", emoji: "🧠", kind: "buff", text: "Cancels one nerf on his team" },
@@ -77,7 +83,13 @@ export const TRAITS: TraitDef[] = [
   { id: "lockdown", name: "Lockdown", emoji: "🛡️", kind: "buff", text: "Opponent's best player −8" },
   { id: "trash-talker", name: "Trash Talker", emoji: "🗣️", kind: "buff", text: "Opponent's lowest-rated player −10" },
   { id: "rim-protector", name: "Rim Protector", emoji: "🚫", kind: "buff", text: "Opponent's best big (C/PF) −6" },
-  { id: "momentum-killer", name: "Momentum Killer", emoji: "🧯", kind: "buff", text: "Cancels one of the opponent's buffs" },
+  {
+    id: "momentum-killer",
+    name: "Momentum Killer",
+    emoji: "🧯",
+    kind: "buff",
+    text: "Cancels one of the opponent's buffs",
+  },
   { id: "hostile-crowd", name: "Hostile Crowd", emoji: "🏟️", kind: "buff", text: "Opponent −1.5 in your home games" },
   // Player nerfs
   { id: "crashing-out", name: "Crashing Out", emoji: "💥", kind: "nerf", text: "−12 to his rating" },
@@ -86,22 +98,58 @@ export const TRAITS: TraitDef[] = [
   { id: "slow-starter", name: "Slow Starter", emoji: "😴", kind: "nerf", text: "−10 in Games 1–2" },
   { id: "choker", name: "Choker", emoji: "😰", kind: "nerf", text: "−12 in Games 5–7" },
   { id: "bad-traveler", name: "Bad Traveler", emoji: "✈️", kind: "nerf", text: "−8 in road games" },
-  { id: "overpaid", name: "Overpaid", emoji: "🤑", kind: "nerf", text: "−10 if you paid a fifth of your budget or more" },
+  {
+    id: "overpaid",
+    name: "Overpaid",
+    emoji: "🤑",
+    kind: "nerf",
+    text: "−10 if you paid a fifth of your budget or more",
+  },
   { id: "cold-streak", name: "Cold Streak", emoji: "🥶", kind: "nerf", text: "−6, and it sticks the next game" },
   { id: "old-legs", name: "Old Legs", emoji: "🧓", kind: "nerf", text: "−2 per game after Game 3" },
   { id: "distracted", name: "Distracted", emoji: "📱", kind: "nerf", text: "−8 after two wins in a row" },
   // Team nerfs
   { id: "locker-room-cancer", name: "Locker Room Cancer", emoji: "☣️", kind: "nerf", text: "Whole team −2" },
-  { id: "out-of-era", name: "Out of His Era", emoji: "⌛", kind: "nerf", text: "Team −2 if no teammate shares his era" },
-  { id: "too-many-cooks", name: "Too Many Cooks", emoji: "🍳", kind: "nerf", text: "Team −1.5 per other teammate rated 90+" },
+  {
+    id: "out-of-era",
+    name: "Out of His Era",
+    emoji: "⌛",
+    kind: "nerf",
+    text: "Team −2 if no teammate shares his era",
+  },
+  {
+    id: "too-many-cooks",
+    name: "Too Many Cooks",
+    emoji: "🍳",
+    kind: "nerf",
+    text: "Team −1.5 per other teammate rated 90+",
+  },
   { id: "ball-hog", name: "Ball Hog", emoji: "🔒", kind: "nerf", text: "He's +5, every teammate −3" },
   { id: "no-spacing", name: "No Spacing", emoji: "🧱", kind: "nerf", text: "Team −2 if he's out of position" },
   { id: "bad-vibes", name: "Bad Vibes", emoji: "🌧️", kind: "nerf", text: "Cancels one buff on his team" },
   { id: "wild-card", name: "Wild Card", emoji: "🎲", kind: "nerf", text: "Team +4 or −4, coin flip" },
   // Rivalry and conditional nerfs
-  { id: "old-rival", name: "Old Rival", emoji: "⚔️", kind: "nerf", text: "−8 if the opponent has a player from one of his old teams" },
-  { id: "star-struck", name: "Star-Struck", emoji: "👀", kind: "nerf", text: "−6 if the opponent's best player is rated higher" },
-  { id: "fast-break-liability", name: "Fast Break Liability", emoji: "🏃", kind: "nerf", text: "−8 against a team with more guards" },
+  {
+    id: "old-rival",
+    name: "Old Rival",
+    emoji: "⚔️",
+    kind: "nerf",
+    text: "−8 if the opponent has a player from one of his old teams",
+  },
+  {
+    id: "star-struck",
+    name: "Star-Struck",
+    emoji: "👀",
+    kind: "nerf",
+    text: "−6 if the opponent's best player is rated higher",
+  },
+  {
+    id: "fast-break-liability",
+    name: "Fast Break Liability",
+    emoji: "🏃",
+    kind: "nerf",
+    text: "−8 against a team with more guards",
+  },
 ];
 
 const byId = new Map(TRAITS.map((t) => [t.id, t]));
@@ -153,7 +201,8 @@ interface Fired {
 }
 
 const other = (s: Side): Side => (s === "user" ? "cpu" : "user");
-const filled = (r: Roster) => r.map((e, i) => ({ e, i })).filter((x): x is { e: RosterEntry; i: number } => Boolean(x.e));
+const filled = (r: Roster) =>
+  r.map((e, i) => ({ e, i })).filter((x): x is { e: RosterEntry; i: number } => Boolean(x.e));
 const best = (r: Roster) => filled(r).sort((a, b) => b.e.player.rating - a.e.player.rating)[0];
 const worst = (r: Roster) => filled(r).sort((a, b) => a.e.player.rating - b.e.player.rating)[0];
 const shareTeam = (a: Player, b: Player) => a.teams.some((t) => b.teams.includes(t));
@@ -167,7 +216,7 @@ export function xfactorGame(
   rosters: Record<Side, Roster>,
   xf: XFactorState,
   ctx: GameContext,
-  prefix: string
+  prefix: string,
 ): { delta: Record<Side, number[]>; sat: Record<Side, Set<number>>; events: XEvent[]; cold: Set<number> } {
   const delta: Record<Side, number[]> = { user: rosters.user.map(() => 0), cpu: rosters.cpu.map(() => 0) };
   const sat: Record<Side, Set<number>> = { user: new Set(), cpu: new Set() };
@@ -191,7 +240,8 @@ export function xfactorGame(
       const def = t && traitDef(t.id);
       if (!def) return;
       const carried = def.id === "cold-streak" && ctx.coldCarry.has(e.player.id);
-      if (carried || random(`${prefix}:xf:${side}:${e.player.id}:g${ctx.game}`) * 100 < t.chance) fired.push({ side, entry: e, slot: i, def });
+      if (carried || random(`${prefix}:xf:${side}:${e.player.id}:g${ctx.game}`) * 100 < t.chance)
+        fired.push({ side, entry: e, slot: i, def });
     });
   }
 
@@ -212,7 +262,8 @@ export function xfactorGame(
   for (const f of fired) {
     if (cancelled.has(f)) continue;
     if (f.def.id === "coach-on-floor") cancelOne(f, (g) => g.side === f.side && g.def.kind === "nerf");
-    if (f.def.id === "momentum-killer") cancelOne(f, (g) => g.side !== f.side && g.def.kind === "buff" && g.def.id !== "momentum-killer");
+    if (f.def.id === "momentum-killer")
+      cancelOne(f, (g) => g.side !== f.side && g.def.kind === "buff" && g.def.id !== "momentum-killer");
     if (f.def.id === "bad-vibes") cancelOne(f, (g) => g.side === f.side && g.def.kind === "buff" && g !== f);
   }
   const traitOf = (f: Fired) => `${surname(f.entry.player.name)}'s ${f.def.name}`;
@@ -254,15 +305,37 @@ export function xfactorGame(
     };
 
     switch (def.id) {
-      case "hot-hand": apply(() => (one(side, slot, 10), "+10")); break;
-      case "sniper": apply(() => (one(side, slot, 8), "+8")); break;
-      case "ice-water": if (ctx.game >= 5) apply(() => (one(side, slot, 15), "+15")); break;
-      case "iron-man": apply(() => (one(side, slot, 4), "+4, nerf-proof")); break;
-      case "home-cookin": if (home(side)) apply(() => (one(side, slot, 8), "+8 at home")); break;
-      case "contract-year": if (entry.paid <= ctx.budget * 0.08) apply(() => (one(side, slot, 10), "+10")); break;
-      case "chip-on-shoulder": if (lastWon(side) === false) apply(() => (one(side, slot, 12), "+12")); break;
-      case "rookie-leap": apply(() => { const n = 4 + 2 * (ctx.game - 1); one(side, slot, n); return fmt(n); }); break;
-      case "floor-general": apply(() => (team(side, 2), "team +2")); break;
+      case "hot-hand":
+        apply(() => (one(side, slot, 10), "+10"));
+        break;
+      case "sniper":
+        apply(() => (one(side, slot, 8), "+8"));
+        break;
+      case "ice-water":
+        if (ctx.game >= 5) apply(() => (one(side, slot, 15), "+15"));
+        break;
+      case "iron-man":
+        apply(() => (one(side, slot, 4), "+4, nerf-proof"));
+        break;
+      case "home-cookin":
+        if (home(side)) apply(() => (one(side, slot, 8), "+8 at home"));
+        break;
+      case "contract-year":
+        if (entry.paid <= ctx.budget * 0.08) apply(() => (one(side, slot, 10), "+10"));
+        break;
+      case "chip-on-shoulder":
+        if (lastWon(side) === false) apply(() => (one(side, slot, 12), "+12"));
+        break;
+      case "rookie-leap":
+        apply(() => {
+          const n = 4 + 2 * (ctx.game - 1);
+          one(side, slot, n);
+          return fmt(n);
+        });
+        break;
+      case "floor-general":
+        apply(() => (team(side, 2), "team +2"));
+        break;
       case "old-friends": {
         const n = mates.filter((m) => shareTeam(m.e.player, p)).length;
         if (n > 0) apply(() => (team(side, 1.5 * n), `team ${fmt(1.5 * n)}`));
@@ -273,8 +346,12 @@ export function xfactorGame(
         if (n > 0) apply(() => (team(side, n), `team ${fmt(n)}`));
         break;
       }
-      case "alpha": if (isBest) apply(() => (team(side, 3), "team +3")); break;
-      case "coach-on-floor": apply(() => cancels(f)); break;
+      case "alpha":
+        if (isBest) apply(() => (team(side, 3), "team +3"));
+        break;
+      case "coach-on-floor":
+        apply(() => cancels(f));
+        break;
       case "sixth-man": {
         const w = worst(mine);
         if (w) apply(() => (one(side, w.i, 10), `${w.e.player.name.split(" ").slice(-1)[0]} +10`));
@@ -296,40 +373,103 @@ export function xfactorGame(
         break;
       }
       case "rim-protector": {
-        const big = filled(theirs).filter((x) => BIGS.has(x.e.player.positions[0])).sort((a, b) => b.e.player.rating - a.e.player.rating)[0];
+        const big = filled(theirs)
+          .filter((x) => BIGS.has(x.e.player.positions[0]))
+          .sort((a, b) => b.e.player.rating - a.e.player.rating)[0];
         if (big) apply(() => (one(other(side), big.i, -6), `${big.e.player.name.split(" ").slice(-1)[0]} −6`));
         break;
       }
-      case "momentum-killer": apply(() => cancels(f)); break;
-      case "hostile-crowd": if (home(side)) apply(() => (team(other(side), -1.5), "their team −1.5")); break;
-      case "crashing-out": apply(() => (one(side, slot, -12), "−12")); break;
-      case "injury-prone": apply(() => { if (ironMen(side).has(slot)) return null; sat[side].add(slot); return "sat out"; }); break;
-      case "ego": if (!isBest) apply(() => (one(side, slot, -8), "−8")); break;
-      case "slow-starter": if (ctx.game <= 2) apply(() => (one(side, slot, -10), "−10")); break;
-      case "choker": if (ctx.game >= 5) apply(() => (one(side, slot, -12), "−12")); break;
-      case "bad-traveler": if (!home(side)) apply(() => (one(side, slot, -8), "−8 on the road")); break;
-      case "overpaid": if (entry.paid >= ctx.budget * 0.2) apply(() => (one(side, slot, -10), "−10")); break;
+      case "momentum-killer":
+        apply(() => cancels(f));
+        break;
+      case "hostile-crowd":
+        if (home(side)) apply(() => (team(other(side), -1.5), "their team −1.5"));
+        break;
+      case "crashing-out":
+        apply(() => (one(side, slot, -12), "−12"));
+        break;
+      case "injury-prone":
+        apply(() => {
+          if (ironMen(side).has(slot)) return null;
+          sat[side].add(slot);
+          return "sat out";
+        });
+        break;
+      case "ego":
+        if (!isBest) apply(() => (one(side, slot, -8), "−8"));
+        break;
+      case "slow-starter":
+        if (ctx.game <= 2) apply(() => (one(side, slot, -10), "−10"));
+        break;
+      case "choker":
+        if (ctx.game >= 5) apply(() => (one(side, slot, -12), "−12"));
+        break;
+      case "bad-traveler":
+        if (!home(side)) apply(() => (one(side, slot, -8), "−8 on the road"));
+        break;
+      case "overpaid":
+        if (entry.paid >= ctx.budget * 0.2) apply(() => (one(side, slot, -10), "−10"));
+        break;
       case "cold-streak": {
         // Sticks for one more game, then it's over (a carried game doesn't carry again).
         const carried = ctx.coldCarry.has(p.id);
-        apply(() => { if (!carried) cold.add(p.id); one(side, slot, -6); return carried ? "−6, still cold" : "−6"; });
+        apply(() => {
+          if (!carried) cold.add(p.id);
+          one(side, slot, -6);
+          return carried ? "−6, still cold" : "−6";
+        });
         break;
       }
-      case "old-legs": if (ctx.game > 3) apply(() => { const n = -2 * (ctx.game - 3); one(side, slot, n); return fmt(n); }); break;
-      case "distracted": if (twoStraight(side)) apply(() => (one(side, slot, -8), "−8")); break;
-      case "locker-room-cancer": apply(() => (team(side, -2), "team −2")); break;
-      case "out-of-era": if (!mates.some((m) => m.e.player.era === p.era)) apply(() => (team(side, -2), "team −2")); break;
+      case "old-legs":
+        if (ctx.game > 3)
+          apply(() => {
+            const n = -2 * (ctx.game - 3);
+            one(side, slot, n);
+            return fmt(n);
+          });
+        break;
+      case "distracted":
+        if (twoStraight(side)) apply(() => (one(side, slot, -8), "−8"));
+        break;
+      case "locker-room-cancer":
+        apply(() => (team(side, -2), "team −2"));
+        break;
+      case "out-of-era":
+        if (!mates.some((m) => m.e.player.era === p.era)) apply(() => (team(side, -2), "team −2"));
+        break;
       case "too-many-cooks": {
         const n = mates.filter((m) => m.e.player.rating >= 90).length;
         if (n > 0) apply(() => (team(side, -1.5 * n), `team ${fmt(-1.5 * n)}`));
         break;
       }
-      case "ball-hog": apply(() => { one(side, slot, 5); team(side, -3, slot); return "+5, teammates −3"; }); break;
-      case "no-spacing": if (ctx.outOfPosition(entry, slot)) apply(() => (team(side, -2), "team −2")); break;
-      case "bad-vibes": apply(() => cancels(f)); break;
-      case "wild-card": apply(() => { const up = random(`${prefix}:xf-wild:${side}:${p.id}:g${ctx.game}`) < 0.5; team(side, up ? 4 : -4); return up ? "team +4" : "team −4"; }); break;
-      case "old-rival": if (filled(theirs).some((x) => shareTeam(x.e.player, p))) apply(() => (one(side, slot, -8), "−8")); break;
-      case "star-struck": { const b = best(theirs); if (b && b.e.player.rating > p.rating) apply(() => (one(side, slot, -6), "−6")); break; }
+      case "ball-hog":
+        apply(() => {
+          one(side, slot, 5);
+          team(side, -3, slot);
+          return "+5, teammates −3";
+        });
+        break;
+      case "no-spacing":
+        if (ctx.outOfPosition(entry, slot)) apply(() => (team(side, -2), "team −2"));
+        break;
+      case "bad-vibes":
+        apply(() => cancels(f));
+        break;
+      case "wild-card":
+        apply(() => {
+          const up = random(`${prefix}:xf-wild:${side}:${p.id}:g${ctx.game}`) < 0.5;
+          team(side, up ? 4 : -4);
+          return up ? "team +4" : "team −4";
+        });
+        break;
+      case "old-rival":
+        if (filled(theirs).some((x) => shareTeam(x.e.player, p))) apply(() => (one(side, slot, -8), "−8"));
+        break;
+      case "star-struck": {
+        const b = best(theirs);
+        if (b && b.e.player.rating > p.rating) apply(() => (one(side, slot, -6), "−6"));
+        break;
+      }
       case "fast-break-liability": {
         const guards = (r: Roster) => filled(r).filter((x) => GUARDS.has(x.e.player.positions[0])).length;
         if (guards(theirs) > guards(mine)) apply(() => (one(side, slot, -8), "−8"));
@@ -337,7 +477,15 @@ export function xfactorGame(
       }
     }
     const by = cancelledBy.get(f);
-    if (effect) events.push({ side, playerId: p.id, player: p.name, trait: def.id, effect, ...(effect === "cancelled" ? { cancelled: true, ...(by ? { by: traitOf(by) } : {}) } : {}) });
+    if (effect)
+      events.push({
+        side,
+        playerId: p.id,
+        player: p.name,
+        trait: def.id,
+        effect,
+        ...(effect === "cancelled" ? { cancelled: true, ...(by ? { by: traitOf(by) } : {}) } : {}),
+      });
   }
   return { delta, sat, events, cold };
 }
@@ -377,7 +525,12 @@ export function playXFactorSeries<G extends { userWin: boolean }>(opts: {
   let userWins = 0;
   let cpuWins = 0;
   for (let game = 1; userWins < toWin && cpuWins < toWin && game <= 2 * toWin - 1; game++) {
-    const r = xfactorGame({ user: state.userRoster, cpu: state.cpuRoster }, xf, { game, history, coldCarry, budget: opts.budget, moneyLeft: opts.moneyLeft, outOfPosition: opts.outOfPosition }, prefix);
+    const r = xfactorGame(
+      { user: state.userRoster, cpu: state.cpuRoster },
+      xf,
+      { game, history, coldCarry, budget: opts.budget, moneyLeft: opts.moneyLeft, outOfPosition: opts.outOfPosition },
+      prefix,
+    );
     const us = opts.strength(adjustRoster(state.userRoster, r.delta.user, r.sat.user), "user");
     const cs = opts.strength(adjustRoster(state.cpuRoster, r.delta.cpu, r.sat.cpu), "cpu");
     const result = opts.playGame(us, cs, game);

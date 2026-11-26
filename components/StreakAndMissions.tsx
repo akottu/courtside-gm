@@ -69,7 +69,9 @@ export default function StreakAndMissions() {
       const weeklyChecked = checkMissions(weeklyMissions, weekGames);
       setWeeklyResults(weeklyChecked.map((r, i) => ({ mission: weeklyMissions[i], completed: r.completed })));
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [user, dailyMissions, weeklyMissions]);
 
   if (!user) return null;
@@ -94,7 +96,9 @@ export default function StreakAndMissions() {
           <span className="text-neutral-400">No streak going. Play today to start one.</span>
         ) : null}
 
-        {hasMissions && <span className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">Missions</span>}
+        {hasMissions && (
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">Missions</span>
+        )}
 
         {dailyCount !== null && (
           <button
@@ -102,8 +106,17 @@ export default function StreakAndMissions() {
             className={`min-h-9 rounded-full border border-neutral-800 px-3 font-semibold transition ${dailyCount === 3 ? "text-emerald-400" : "text-neutral-300 hover:text-white"}`}
           >
             Daily {dailyCount}/3
-            {dailyCount === 3 && <> <Icon name="check" /></>}
-            {dailyCount !== 3 && <span className="ml-1 text-[10px]"><Icon name={expanded === "daily" ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>}
+            {dailyCount === 3 && (
+              <>
+                {" "}
+                <Icon name="check" />
+              </>
+            )}
+            {dailyCount !== 3 && (
+              <span className="ml-1 text-[10px]">
+                <Icon name={expanded === "daily" ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
+              </span>
+            )}
           </button>
         )}
 
@@ -114,20 +127,25 @@ export default function StreakAndMissions() {
               className={`min-h-9 rounded-full border border-neutral-800 px-3 font-semibold transition ${weeklyCount === 3 ? "text-blue-400" : "text-neutral-300 hover:text-white"}`}
             >
               Weekly {weeklyCount}/3
-              {weeklyCount === 3 && <> <Icon name="check" /></>}
-              {weeklyCount !== 3 && <span className="ml-1 text-[10px]"><Icon name={expanded === "weekly" ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>}
+              {weeklyCount === 3 && (
+                <>
+                  {" "}
+                  <Icon name="check" />
+                </>
+              )}
+              {weeklyCount !== 3 && (
+                <span className="ml-1 text-[10px]">
+                  <Icon name={expanded === "weekly" ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
+                </span>
+              )}
             </button>
           </>
         )}
       </div>
 
-      {expanded === "daily" && dailyResults && (
-        <MissionList results={dailyResults} accent="emerald" />
-      )}
+      {expanded === "daily" && dailyResults && <MissionList results={dailyResults} accent="emerald" />}
 
-      {expanded === "weekly" && weeklyResults && (
-        <MissionList results={weeklyResults} accent="blue" />
-      )}
+      {expanded === "weekly" && weeklyResults && <MissionList results={weeklyResults} accent="blue" />}
     </div>
   );
 }
@@ -145,7 +163,9 @@ function MissionList({ results, accent }: { results: MissionResult[]; accent: "e
             r.completed ? completedBg : "bg-neutral-900/60 text-neutral-400"
           }`}
         >
-          <span className="text-base"><EmojiIcon emoji={r.mission.emoji} /></span>
+          <span className="text-base">
+            <EmojiIcon emoji={r.mission.emoji} />
+          </span>
           <div className="flex-1">
             <span className="font-semibold">{r.mission.name}</span>
             <span className="ml-1.5 text-neutral-500">{r.mission.description}</span>

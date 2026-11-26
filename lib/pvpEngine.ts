@@ -16,7 +16,16 @@ import {
 import { buildGameRecord, type NewGameRecord } from "./gameRecords";
 import { generateSeriesNarrative } from "./narrative";
 import { createMatchDraft, DEFICIT_ELO_PER_DOLLAR, simulateMatchSeries, startingBudgets } from "./modes";
-import { eloChange, flipSeries, matchMode, personalizeRecap, sealedPoolOf, sideOf, type MatchRow, type SealedBid } from "./pvp";
+import {
+  eloChange,
+  flipSeries,
+  matchMode,
+  personalizeRecap,
+  sealedPoolOf,
+  sideOf,
+  type MatchRow,
+  type SealedBid,
+} from "./pvp";
 import { setSeed } from "./rng";
 import { type SeriesResult } from "./simulation";
 import { type Player, type Side } from "./types";
@@ -27,7 +36,6 @@ import { type Player, type Side } from "./types";
  * here, so the whole flow can be tested without a database. The route in
  * app/api/match does the reads, the version-checked writes, and auth.
  */
-
 
 export type MatchPatch = Partial<
   Pick<
@@ -76,8 +84,19 @@ export function joinPatch(match: MatchRow, userId: string, displayName: string):
   // The mode's own draft: roster size, budgets (Deficit picks a short side
   // by coin flip), pool size. Players are placed in their best open slot.
   const humans: Side[] = match.format === "sealed" ? [] : ["user", "cpu"];
-  const state = withSeed(seedOf(match), () => ({ ...createMatchDraft(matchMode(match), match.category, Boolean(match.xfactor)), humans }));
-  return { status: "active", guest_id: userId, guest_name: displayName, state, turn: 0, host_bid_in: false, guest_bid_in: false };
+  const state = withSeed(seedOf(match), () => ({
+    ...createMatchDraft(matchMode(match), match.category, Boolean(match.xfactor)),
+    humans,
+  }));
+  return {
+    status: "active",
+    guest_id: userId,
+    guest_name: displayName,
+    state,
+    turn: 0,
+    host_bid_in: false,
+    guest_bid_in: false,
+  };
 }
 
 export function validateBid(match: MatchRow, userId: string, action: BidAction): Side {
@@ -86,7 +105,8 @@ export function validateBid(match: MatchRow, userId: string, action: BidAction):
   if (!side) throw new MatchRuleError("You're not in this match.");
   if (match.status !== "active" || !match.state) throw new MatchRuleError("This match isn't in progress.");
   if (match.state.phase !== "bidding") throw new MatchRuleError("It's not time to bid.");
-  if ((side === "user" ? match.host_bid_in : match.guest_bid_in)) throw new MatchRuleError("You've already bid this round.");
+  if (side === "user" ? match.host_bid_in : match.guest_bid_in)
+    throw new MatchRuleError("You've already bid this round.");
   if ((side === "user" ? match.state.userBudget : match.state.cpuBudget) <= 0) {
     throw new MatchRuleError("You're out of budget, so you bid $0 automatically.");
   }
@@ -103,11 +123,7 @@ export function validateBid(match: MatchRow, userId: string, action: BidAction):
  * After a bid lands: if both bids for this turn are in, resolve the round and
  * settle until the next decision; otherwise just mark this side as in.
  */
-export function afterBidPatch(
-  match: MatchRow,
-  hostBid: BidAction | null,
-  guestBid: BidAction | null
-): MatchPatch {
+export function afterBidPatch(match: MatchRow, hostBid: BidAction | null, guestBid: BidAction | null): MatchPatch {
   if (!match.state) throw new MatchRuleError("This match isn't in progress.");
   // A broke side's $0 is implied: it can't choose anything else.
   hostBid = hostBid ?? (match.state.userBudget <= 0 ? ZERO_BID : null);
@@ -129,7 +145,8 @@ export function placePatch(match: MatchRow, userId: string, slot: number): Match
   if (!side || !state) throw new MatchRuleError("You're not in this match.");
   if (match.status !== "active" || state.phase !== "placing") throw new MatchRuleError("Nothing to place right now.");
   if (state.pendingSide !== side) throw new MatchRuleError("It's your opponent's pick to place.");
-  if (!Number.isInteger(slot) || !state.placementOptions?.includes(slot)) throw new MatchRuleError("That slot isn't an option.");
+  if (!Number.isInteger(slot) || !state.placementOptions?.includes(slot))
+    throw new MatchRuleError("That slot isn't an option.");
   return withSeed(seedOf(match), () => progressPatch(match, settle(placeUserPick(state, slot))));
 }
 
@@ -152,7 +169,12 @@ export function cpuListFor(match: MatchRow, side: Side, skill: CpuDifficulty = "
   const view = side === "cpu" ? s : flipPerspective(s);
   const pool = sealedPoolOf(view);
   return pool.map((player) => {
-    const a = engineCpuAction({ ...view, currentPlayer: player, queue: pool.filter((p) => p !== player), difficulty: skill });
+    const a = engineCpuAction({
+      ...view,
+      currentPlayer: player,
+      queue: pool.filter((p) => p !== player),
+      difficulty: skill,
+    });
     return { player_id: player.id, passed: a.passed, amount: a.passed ? 0 : a.amount };
   });
 }
@@ -166,7 +188,10 @@ export function autoPlacePatch(match: MatchRow): MatchPatch {
   const entry = state.pendingEntry;
   const options = state.placementOptions;
   return withSeed(seedOf(match), () =>
-    progressPatch(match, settle(placeUserPick(state, pickSlotFromOptions(entry.player.positions, options, rulesOf(state)))))
+    progressPatch(
+      match,
+      settle(placeUserPick(state, pickSlotFromOptions(entry.player.positions, options, rulesOf(state)))),
+    ),
   );
 }
 
@@ -192,7 +217,8 @@ export function nominatePatch(match: MatchRow, userId: string, playerId: number)
   const side = sideOf(match, userId);
   if (!side) throw new MatchRuleError("You're not in this match.");
   const s = match.state;
-  if (match.status !== "active" || !s || s.phase !== "nominating" || !s.nomination) throw new MatchRuleError("It's not time to nominate.");
+  if (match.status !== "active" || !s || s.phase !== "nominating" || !s.nomination)
+    throw new MatchRuleError("It's not time to nominate.");
   if (s.nomination.next !== side) throw new MatchRuleError("It's the other GM's turn to nominate.");
   const next = nominate(s, side, playerId);
   if (next === s) throw new MatchRuleError("That player can't be nominated right now.");
@@ -252,7 +278,7 @@ export function finishWrites(
   match: MatchRow,
   final: DraftState,
   series: SeriesResult,
-  ratings: { host: number; guest: number }
+  ratings: { host: number; guest: number },
 ): FinishWrites {
   if (!match.guest_id) throw new MatchRuleError("No opponent.");
   const hostWon = series.winner === "user";
@@ -305,7 +331,8 @@ export function validateList(match: MatchRow, userId: string, list: unknown): { 
   if (match.status !== "active" || !match.state || match.state.phase !== "bidding") {
     throw new MatchRuleError("This match isn't taking lists.");
   }
-  if (side === "user" ? match.host_bid_in : match.guest_bid_in) throw new MatchRuleError("You've already submitted your list.");
+  if (side === "user" ? match.host_bid_in : match.guest_bid_in)
+    throw new MatchRuleError("You've already submitted your list.");
   if (!Array.isArray(list)) throw new MatchRuleError("Bad list.");
 
   const pool = sealedPool(match.state);
@@ -363,7 +390,11 @@ export function resolveSealed(state: DraftState, hostList: SealedBid[], guestLis
 }
 
 /** After a list lands: resolve the draft once both are in, else mark this side in. */
-export function afterListPatch(match: MatchRow, hostList: SealedBid[] | null, guestList: SealedBid[] | null): MatchPatch {
+export function afterListPatch(
+  match: MatchRow,
+  hostList: SealedBid[] | null,
+  guestList: SealedBid[] | null,
+): MatchPatch {
   if (!match.state) throw new MatchRuleError("This match isn't in progress.");
   if (!hostList || !guestList) return { host_bid_in: hostList !== null, guest_bid_in: guestList !== null };
   const state = match.state;

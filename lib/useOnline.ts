@@ -66,7 +66,10 @@ export function useOpenGames() {
     const counts = new Map<string, number>();
     const myGroupIds = new Set<string>();
     if (groupIds.length) {
-      const { data: members } = await supabase.from("group_members").select("match_id, user_id").in("match_id", groupIds);
+      const { data: members } = await supabase
+        .from("group_members")
+        .select("match_id, user_id")
+        .in("match_id", groupIds);
       for (const m of members ?? []) {
         counts.set(m.match_id as string, (counts.get(m.match_id as string) ?? 0) + 1);
         if ((m.user_id as string) === user.id) myGroupIds.add(m.match_id as string);
@@ -87,7 +90,12 @@ export function useOpenGames() {
           created: d.created_at as string,
         })),
       ...(groups.data ?? [])
-        .filter((g) => g.host_id !== user.id && !myGroupIds.has(g.id as string) && fresh(g.created_at as string, g.pace === "live"))
+        .filter(
+          (g) =>
+            g.host_id !== user.id &&
+            !myGroupIds.has(g.id as string) &&
+            fresh(g.created_at as string, g.pace === "live"),
+        )
         .map((g) => ({
           kind: "group" as const,
           id: g.id as string,
@@ -115,7 +123,8 @@ export function useOpenGames() {
   async function join(g: OpenGame) {
     setBusy(g.id);
     setError(null);
-    const result = g.kind === "group" ? await groupAction({ op: "join", id: g.id }) : await matchAction({ op: "join", id: g.id });
+    const result =
+      g.kind === "group" ? await groupAction({ op: "join", id: g.id }) : await matchAction({ op: "join", id: g.id });
     setBusy(null);
     if (!result.ok) {
       setError(result.error);

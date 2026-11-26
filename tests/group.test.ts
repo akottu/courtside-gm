@@ -41,7 +41,12 @@ const listFor = (state: GroupState, seat: number, f: (rating: number, i: number)
     return v === "pass" ? { player_id: p.id, passed: true, amount: 0 } : { player_id: p.id, passed: false, amount: v };
   });
 
-function play(seed: string, category: string, n: number, style: (seat: number) => (r: number, i: number) => number | "pass") {
+function play(
+  seed: string,
+  category: string,
+  n: number,
+  style: (seat: number) => (r: number, i: number) => number | "pass",
+) {
   return seeded(seed, () => {
     const start = createGroupDraft(category as any, P, members(n));
     const lists = start.seats.map((_, seat) => listFor(start, seat, style(seat)));
@@ -51,7 +56,8 @@ function play(seed: string, category: string, n: number, style: (seat: number) =
 }
 
 const styles = [
-  (seat: number) => (r: number, i: number) => ((i + seat) % 5 === 0 ? "pass" : Math.max(0, Math.floor(r / 12) - ((i + seat) % 4))),
+  (seat: number) => (r: number, i: number) =>
+    (i + seat) % 5 === 0 ? "pass" : Math.max(0, Math.floor(r / 12) - ((i + seat) % 4)),
   (seat: number) => (r: number, i: number) => (seat % 2 ? Math.floor(r / 20) : i < 3 ? 9 : "pass"),
   () => () => 1, // everyone bids $1 on everything: ties everywhere
   () => () => "pass" as const, // everyone passes everything
@@ -68,10 +74,12 @@ test("group drafts finish with legal rosters for 3-8 GMs in every game type", ()
         const { start, end, results } = play(`g-${c.id}-${n}-${k}`, c.id, n, styles[k]);
         assert.equal(start.pool.length, n * 5);
         assert.ok(end.done);
-        const ids = end.seats.flatMap((s) => s.roster.map((e) => {
-          assert.ok(e, "every roster full");
-          return e!.player.id;
-        }));
+        const ids = end.seats.flatMap((s) =>
+          s.roster.map((e) => {
+            assert.ok(e, "every roster full");
+            return e!.player.id;
+          }),
+        );
         assert.equal(new Set(ids).size, n * 5, "each player drafted exactly once");
         for (const s of end.seats) {
           assert.ok(s.budget >= 0);
@@ -108,18 +116,32 @@ test("everyone passing: back of the line once, then priority takes them for $0",
 });
 
 test("bracket seeding and byes", () => {
-  for (const [n, byes] of [[3, 1], [4, 0], [5, 3], [6, 2], [7, 1], [8, 0]] as const) {
+  for (const [n, byes] of [
+    [3, 1],
+    [4, 0],
+    [5, 3],
+    [6, 2],
+    [7, 1],
+    [8, 0],
+  ] as const) {
     const { results } = play(`b-${n}`, "all-decades", n, styles[0]);
     const first = results.rounds[0];
     assert.equal(first.filter((s) => s.b === null).length, byes, `${n} GMs -> ${byes} byes`);
     // Byes go to the top seeds.
     const byeSeats = first.filter((s) => s.b === null).map((s) => s.a);
-    assert.deepEqual(byeSeats.map((s) => results.seeds.indexOf(s)).sort(), Array.from({ length: byes }, (_, i) => i));
+    assert.deepEqual(
+      byeSeats.map((s) => results.seeds.indexOf(s)).sort(),
+      Array.from({ length: byes }, (_, i) => i),
+    );
     // Higher seed is always side a (home court).
-    for (const s of results.rounds.flat()) if (s.b !== null) assert.ok(results.seeds.indexOf(s.a) < results.seeds.indexOf(s.b));
+    for (const s of results.rounds.flat())
+      if (s.b !== null) assert.ok(results.seeds.indexOf(s.a) < results.seeds.indexOf(s.b));
     // Seeds ordered by team rating.
     const r = results.seeds.map((s) => results.teamRatings[s]);
-    assert.deepEqual(r, [...r].sort((x, y) => y - x));
+    assert.deepEqual(
+      r,
+      [...r].sort((x, y) => y - x),
+    );
   }
 });
 
@@ -133,7 +155,10 @@ test("group matches replay identically from the seed", () => {
 test("ratings are zero-sum across the group", () => {
   const { results } = play("elo", "modern-day", 6, styles[0]);
   const changes = groupRatingChanges(results, () => 1000);
-  assert.equal(changes.reduce((t, c) => t + c, 0), 0);
+  assert.equal(
+    changes.reduce((t, c) => t + c, 0),
+    0,
+  );
   assert.ok(changes[results.champion] > 0);
 });
 
@@ -143,13 +168,25 @@ test("lists are validated against the pool", () => {
   assert.equal(validateGroupList(start, good).length, 15);
   assert.throws(() => validateGroupList(start, good.slice(1)));
   assert.throws(() => validateGroupList(start, [...good.slice(1), good[0], good[0]]));
-  assert.throws(() => validateGroupList(start, good.map((b, i) => (i ? b : { ...b, amount: 99 }))));
-  assert.equal(allPassList(start).every((l) => l.passed), true);
+  assert.throws(() =>
+    validateGroupList(
+      start,
+      good.map((b, i) => (i ? b : { ...b, amount: 99 })),
+    ),
+  );
+  assert.equal(
+    allPassList(start).every((l) => l.passed),
+    true,
+  );
 });
 
 // Plays the same lists one player at a time, the way the server does for a
 // round-by-round group: each round, only GMs who owe a bid send one.
-function playRounds(start: GroupState, lists: GroupLine[][], skip: (seat: number, round: number) => boolean = () => false) {
+function playRounds(
+  start: GroupState,
+  lists: GroupLine[][],
+  skip: (seat: number, round: number) => boolean = () => false,
+) {
   let s = startGroupRounds(start);
   for (let guard = 0; guard < 500 && !s.done; guard++) {
     // Winners slot their players before they bid again (last option offered).
@@ -165,7 +202,10 @@ function playRounds(start: GroupState, lists: GroupLine[][], skip: (seat: number
     for (const seat of groupOwing(s)) {
       if (skip(seat, s.history.length)) continue;
       const line = lists[seat].find((l) => l.player_id === player.id)!;
-      actions[seat] = line.passed || line.amount > s.seats[seat].budget ? { passed: true, amount: 0 } : { passed: false, amount: line.amount };
+      actions[seat] =
+        line.passed || line.amount > s.seats[seat].budget
+          ? { passed: true, amount: 0 }
+          : { passed: false, amount: line.amount };
     }
     s = resolveGroupRound(s, actions);
   }

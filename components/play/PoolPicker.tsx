@@ -35,9 +35,9 @@ export default function PoolPicker({
   const searchLower = search.toLowerCase().trim();
 
   // Build list of playable pools
-  const playable = POOL_CONDITIONS
-    .filter((c) => isPoolUnlocked(c.poolId, wins, purchasedPools, unlockedPools))
-    .map((c) => c.poolId);
+  const playable = POOL_CONDITIONS.filter((c) => isPoolUnlocked(c.poolId, wins, purchasedPools, unlockedPools)).map(
+    (c) => c.poolId,
+  );
   const playableSet = new Set(playable);
 
   function pick(id: string) {
@@ -52,11 +52,15 @@ export default function PoolPicker({
       <button
         onClick={() => setOpen(!open)}
         className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-sm font-semibold transition ${
-          open ? "border-amber-500 bg-amber-500/5 text-amber-300" : "border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:border-neutral-700"
+          open
+            ? "border-amber-500 bg-amber-500/5 text-amber-300"
+            : "border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:border-neutral-700"
         }`}
       >
         <PoolLabel id={category} name={category === "random" ? "Random Pool" : poolDisplayInfo(category).name} />
-        <span className="text-xs text-neutral-500"><Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
+        <span className="text-xs text-neutral-500">
+          <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
+        </span>
       </button>
 
       {open && (
@@ -71,7 +75,9 @@ export default function PoolPicker({
                   : "border-amber-500/30 bg-amber-500/5 hover:border-amber-500 hover:bg-amber-500/10"
               }`}
             >
-              <span className="text-sm font-bold text-amber-400"><Icon name="casino" /> Random Pool</span>
+              <span className="text-sm font-bold text-amber-400">
+                <Icon name="casino" /> Random Pool
+              </span>
               <span className="text-[10px] text-neutral-500">{randomNote}</span>
             </button>
           )}
@@ -104,7 +110,9 @@ export default function PoolPicker({
                       key={id}
                       onClick={() => pick(id)}
                       className={`flex min-w-0 items-center justify-center rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition ${
-                        category === id ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-neutral-700 text-neutral-400 hover:text-neutral-200"
+                        category === id
+                          ? "border-amber-500 bg-amber-500/10 text-amber-300"
+                          : "border-neutral-700 text-neutral-400 hover:text-neutral-200"
                       }`}
                     >
                       <PoolLabel id={id} name={poolDisplayInfo(id).name} className="gap-1" />

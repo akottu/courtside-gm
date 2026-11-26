@@ -48,7 +48,12 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
   // 2. Now and then an online bot opens a game in one of the alternative modes.
   for (const bot of online) {
     if (!botDue(bot, "open", 0.6, 0.6, now)) continue;
-    const { data: mine } = await db.from("matches").select("id").eq("host_id", bot.id).gte("created_at", new Date(win.start).toISOString()).limit(1);
+    const { data: mine } = await db
+      .from("matches")
+      .select("id")
+      .eq("host_id", bot.id)
+      .gte("created_at", new Date(win.start).toISOString())
+      .limit(1);
     if ((mine ?? []).length > 0) continue; // already opened one this window
     const mode = PROMOTED_MODES[Math.floor(botRoll(bot.id, "mode", win.index) * PROMOTED_MODES.length)];
     const format = botRoll(bot.id, "format", win.index) < 0.5 ? "live" : "rounds";
@@ -73,10 +78,17 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
   }
 
   // 4. Started Online groups: online bots play their Gauntlet runs and send their sealed lists.
-  const { data: seats } = await db.from("group_members").select("match_id, user_id, submitted").in("user_id", Array.from(onlineIds));
+  const { data: seats } = await db
+    .from("group_members")
+    .select("match_id, user_id, submitted")
+    .in("user_id", Array.from(onlineIds));
   const ids = Array.from(new Set((seats ?? []).map((s) => s.match_id as string)));
   if (ids.length) {
-    const { data: groups } = await db.from("group_matches").select("id, mode, format, status, gauntlet").in("id", ids).eq("status", "active");
+    const { data: groups } = await db
+      .from("group_matches")
+      .select("id, mode, format, status, gauntlet")
+      .in("id", ids)
+      .eq("status", "active");
     for (const g of (groups ?? []) as Pick<GroupRow, "id" | "mode" | "format" | "status" | "gauntlet">[]) {
       for (const bot of online) {
         const seat = (seats ?? []).find((s) => s.match_id === g.id && s.user_id === bot.id);

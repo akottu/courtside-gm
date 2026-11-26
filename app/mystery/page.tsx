@@ -73,24 +73,34 @@ function MysteryInner() {
       setHintsSpent((s) => s + cost);
       setDraft((d) => (d ? { ...d, userBudget: d.userBudget - cost } : d));
     },
-    [draft, hints, setDraft]
+    [draft, hints, setDraft],
   );
 
   const done = draft?.phase === "done";
   const series = useMemo(
-    () => (draft && done ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `mys-${draft.category}`) : null),
-    [draft, done]
+    () =>
+      draft && done ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `mys-${draft.category}`) : null,
+    [draft, done],
   );
 
   if (!draft) {
-    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Shuffling the mystery deck…</main>;
+    return (
+      <main className="flex min-h-screen items-center justify-center text-neutral-500">
+        Shuffling the mystery deck…
+      </main>
+    );
   }
 
   if (!done || !series) {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={<><IconText text="❓ Mystery · " /><PoolLabel id={draft.category} /></>}
+        categoryName={
+          <>
+            <IconText text="❓ Mystery · " />
+            <PoolLabel id={draft.category} />
+          </>
+        }
         onBid={bid}
         onPass={pass}
         onPlace={place}
@@ -114,7 +124,8 @@ function MysteryInner() {
       recapSeries={series}
       status={
         <div className="rounded-xl border border-purple-500/30 bg-purple-500/5 px-4 py-2.5 text-center text-xs text-purple-300">
-          <Icon name="help" /> Mystery Draft · <PoolLabel id={draft.category} /> · you spent <span className="font-bold">${hintsSpent}</span> on hints
+          <Icon name="help" /> Mystery Draft · <PoolLabel id={draft.category} /> · you spent{" "}
+          <span className="font-bold">${hintsSpent}</span> on hints
         </div>
       }
       save={

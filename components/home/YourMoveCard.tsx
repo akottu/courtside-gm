@@ -65,7 +65,10 @@ export default function YourMoveCard({ moves }: { moves: Move[] }) {
   const top = moves[0];
   const info = modeInfo(top.mode);
   return (
-    <section aria-labelledby="move-h" className="flex flex-wrap items-center gap-3 rounded-[18px] border border-red-500/40 bg-[#1a0b0b] p-4 sm:p-5">
+    <section
+      aria-labelledby="move-h"
+      className="flex flex-wrap items-center gap-3 rounded-[18px] border border-red-500/40 bg-[#1a0b0b] p-4 sm:p-5"
+    >
       <Icon name={info.icon} className="shrink-0 text-[28px]" style={{ color: info.color }} />
       <div className="min-w-0 flex-1">
         <h2 id="move-h" className="text-xs font-bold uppercase tracking-[0.16em] text-red-300">
@@ -77,11 +80,17 @@ export default function YourMoveCard({ moves }: { moves: Move[] }) {
       </div>
       <div className="flex shrink-0 gap-2">
         {moves.length > 1 && (
-          <Link href="/play/friends" className="inline-flex min-h-12 items-center rounded-[14px] border border-neutral-700 px-4 text-sm font-semibold text-neutral-200 hover:border-neutral-500">
+          <Link
+            href="/play/friends"
+            className="inline-flex min-h-12 items-center rounded-[14px] border border-neutral-700 px-4 text-sm font-semibold text-neutral-200 hover:border-neutral-500"
+          >
             All {moves.length}
           </Link>
         )}
-        <Link href={top.href} className="inline-flex min-h-12 items-center rounded-[14px] bg-red-500 px-5 text-[15px] font-extrabold text-white transition hover:bg-red-400">
+        <Link
+          href={top.href}
+          className="inline-flex min-h-12 items-center rounded-[14px] bg-red-500 px-5 text-[15px] font-extrabold text-white transition hover:bg-red-400"
+        >
           Continue
         </Link>
       </div>

@@ -144,7 +144,8 @@ const ALL_MISSIONS: Mission[] = [
     name: "Legend Status",
     description: "Win in a Legends pool",
     emoji: "👑",
-    check: (games) => games.some((g) => g.user_won && ["hall-of-fame", "all-stars", "champions", "nba-75"].includes(g.category)),
+    check: (games) =>
+      games.some((g) => g.user_won && ["hall-of-fame", "all-stars", "champions", "nba-75"].includes(g.category)),
   },
   {
     id: "decade-win",
@@ -179,14 +180,24 @@ const ALL_MISSIONS: Mission[] = [
     name: "Expert Approved",
     description: "Win in an analyst list pool",
     emoji: "📋",
-    check: (games) => games.some((g) => g.user_won && ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25"].includes(g.category)),
+    check: (games) =>
+      games.some(
+        (g) =>
+          g.user_won &&
+          ["nick-wright-50", "simmons-pyramid", "espn-100", "ringer-top-40", "backpicks-goat", "hoopshype-25"].includes(
+            g.category,
+          ),
+      ),
   },
   {
     id: "awards-win",
     name: "Hardware",
     description: "Win in an awards pool",
     emoji: "🏅",
-    check: (games) => games.some((g) => g.user_won && ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"].includes(g.category)),
+    check: (games) =>
+      games.some(
+        (g) => g.user_won && ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"].includes(g.category),
+      ),
   },
 
   // --- HEAD-TO-HEAD ---
@@ -230,7 +241,7 @@ export function getMissions(day: string): Mission[] {
   // Fisher-Yates with seeded random
   let seed = hash;
   for (let i = indices.length - 1; i > 0; i--) {
-    seed = ((seed * 1103515245 + 12345) & 0x7fffffff);
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
     const j = seed % (i + 1);
     [indices[i], indices[j]] = [indices[j], indices[i]];
   }
@@ -474,7 +485,7 @@ export function getWeeklyMissions(week: string): Mission[] {
   const indices = ALL_WEEKLY_MISSIONS.map((_, i) => i);
   let seed = hash;
   for (let i = indices.length - 1; i > 0; i--) {
-    seed = ((seed * 1103515245 + 12345) & 0x7fffffff);
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
     const j = seed % (i + 1);
     [indices[i], indices[j]] = [indices[j], indices[i]];
   }

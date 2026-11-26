@@ -15,7 +15,12 @@ export default function MysteryCard({ revealed }: { revealed: RevealedHints }) {
       <div className="flex items-center gap-3">
         <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-neutral-900">
           {revealed.team ? (
-            <PlayerSilhouette teams={[revealed.team]} number={revealed.number ?? 0} name="?" className="h-16 w-16 opacity-60" />
+            <PlayerSilhouette
+              teams={[revealed.team]}
+              number={revealed.number ?? 0}
+              name="?"
+              className="h-16 w-16 opacity-60"
+            />
           ) : (
             <Icon name="help" className="text-2xl text-violet-300" />
           )}

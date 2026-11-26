@@ -49,23 +49,37 @@ function DeficitInner() {
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
     const userBudget = 10 + Math.floor(random("deficit-budget") * 11);
     startingBudget.current = userBudget;
-    setDraft(createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY, userBudget, cpuBudget: CPU_BUDGET }));
+    setDraft(
+      createModeDraft({
+        category: poolId,
+        pool: drawPool(poolId),
+        difficulty: DIFFICULTY,
+        userBudget,
+        cpuBudget: CPU_BUDGET,
+      }),
+    );
   }, [setDraft, params, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(
-    () => (draft && done ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `deficit-${draft.category}`) : null),
-    [draft, done]
+    () =>
+      draft && done
+        ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `deficit-${draft.category}`)
+        : null,
+    [draft, done],
   );
 
   if (!draft) {
-    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the deficit…</main>;
+    return (
+      <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the deficit…</main>
+    );
   }
 
   const deficit = CPU_BUDGET - startingBudget.current;
   const banner = (
     <div className="rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-2.5 text-center text-xs text-red-300">
-      <Icon name="trending_down" /> You start with <span className="font-bold text-red-400">${startingBudget.current}</span> vs the CPU&rsquo;s{" "}
+      <Icon name="trending_down" /> You start with{" "}
+      <span className="font-bold text-red-400">${startingBudget.current}</span> vs the CPU&rsquo;s{" "}
       <span className="font-bold text-neutral-300">${CPU_BUDGET}</span> &mdash;{" "}
       <span className="font-bold text-red-400">${deficit} deficit</span>
     </div>
@@ -75,7 +89,12 @@ function DeficitInner() {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={<><IconText text="📉 Deficit · " /><PoolLabel id={draft.category} /></>}
+        categoryName={
+          <>
+            <IconText text="📉 Deficit · " />
+            <PoolLabel id={draft.category} />
+          </>
+        }
         onBid={bid}
         onPass={pass}
         onPlace={place}

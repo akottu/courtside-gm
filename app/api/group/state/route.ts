@@ -4,7 +4,7 @@ import { getAdminClient } from "@/lib/supabaseAdmin";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const NO_CACHE = { "Cache-Control": "no-store, no-cache, must-revalidate", "Pragma": "no-cache" };
+const NO_CACHE = { "Cache-Control": "no-store, no-cache, must-revalidate", Pragma: "no-cache" };
 
 /**
  * POST /api/group/state
@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
   const db = getAdminClient();
   if (!db) return NextResponse.json({ error: "Not available." }, { status: 503 });
 
-  const body = await request.json().catch(() => null) as { matchId?: string } | null;
+  const body = (await request.json().catch(() => null)) as { matchId?: string } | null;
   const matchId = body?.matchId;
   if (!matchId) return NextResponse.json({ error: "Missing match id." }, { status: 400 });
 
@@ -51,11 +51,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Fetch match
-  const { data: match } = await db
-    .from("group_matches")
-    .select("*")
-    .eq("id", matchId)
-    .single();
+  const { data: match } = await db.from("group_matches").select("*").eq("id", matchId).single();
 
   if (!match) {
     return NextResponse.json({ error: "Match not found." }, { status: 404 });
@@ -88,7 +84,10 @@ export async function POST(request: NextRequest) {
     if (listRow) myList = listRow.list;
   }
 
-  return NextResponse.json({ match, members: members ?? [], myList, _debug: { memberCount: members?.length ?? 0 } }, {
-    headers: NO_CACHE,
-  });
+  return NextResponse.json(
+    { match, members: members ?? [], myList, _debug: { memberCount: members?.length ?? 0 } },
+    {
+      headers: NO_CACHE,
+    },
+  );
 }

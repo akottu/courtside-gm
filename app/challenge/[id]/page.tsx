@@ -67,7 +67,8 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
     // Determine who "won" the challenge: compare series result, then team rating
     const creatorScore = (creatorWon ? 100 : 0) + (challenge.creator_team_rating ?? 0);
     const challengerScore = (challengerWon ? 100 : 0) + (challenge.challenger_team_rating ?? 0);
-    const challengeWinner = creatorScore > challengerScore ? "creator" : challengerScore > creatorScore ? "challenger" : "tie";
+    const challengeWinner =
+      creatorScore > challengerScore ? "creator" : challengerScore > creatorScore ? "challenger" : "tie";
 
     return (
       <>
@@ -146,9 +147,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
               <p className="text-[11px] text-neutral-500">vs CPU</p>
             </div>
           </div>
-          <p className="mt-3 text-sm text-neutral-300">
-            Can you draft a better squad from the same player pool?
-          </p>
+          <p className="mt-3 text-sm text-neutral-300">Can you draft a better squad from the same player pool?</p>
         </div>
 
         {isCreator ? (
@@ -166,10 +165,13 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
             </button>
             {!user && (
               <p className="text-xs text-neutral-500">
-                <button onClick={() => void signInWithGoogle()} className="text-amber-400 hover:text-amber-300 underline underline-offset-2">
+                <button
+                  onClick={() => void signInWithGoogle()}
+                  className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
+                >
                   Sign in
-                </button>
-                {" "}to save your result to the leaderboard
+                </button>{" "}
+                to save your result to the leaderboard
               </p>
             )}
           </div>

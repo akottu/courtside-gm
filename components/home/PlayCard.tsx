@@ -64,11 +64,19 @@ export default function PlayCard() {
   const ready = setup !== null || first;
 
   return (
-    <section aria-labelledby="play-h" className={`${playCard} flex min-w-0 flex-col gap-4 p-5 sm:gap-[18px] sm:p-[26px]`}>
+    <section
+      aria-labelledby="play-h"
+      className={`${playCard} flex min-w-0 flex-col gap-4 p-5 sm:gap-[18px] sm:p-[26px]`}
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-400">{first ? "Your first draft" : "Play again"}</p>
-          <h2 id="play-h" className="mt-2 flex items-center gap-2.5 text-[26px] font-extrabold tracking-tight text-white sm:text-[30px]">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-400">
+            {first ? "Your first draft" : "Play again"}
+          </p>
+          <h2
+            id="play-h"
+            className="mt-2 flex items-center gap-2.5 text-[26px] font-extrabold tracking-tight text-white sm:text-[30px]"
+          >
             <Icon name={info.icon} style={{ color: info.color }} />
             {info.name}
           </h2>
@@ -84,7 +92,9 @@ export default function PlayCard() {
           </p>
         </div>
         {!first && setup && (
-          <span className="hidden shrink-0 rounded-full border border-neutral-700 px-2.5 py-1 text-xs text-neutral-400 sm:inline">Your last setup</span>
+          <span className="hidden shrink-0 rounded-full border border-neutral-700 px-2.5 py-1 text-xs text-neutral-400 sm:inline">
+            Your last setup
+          </span>
         )}
       </div>
       <Link
@@ -115,7 +125,11 @@ export default function PlayCard() {
           </>
         )}
       </div>
-      {!user && <p className="text-sm text-neutral-300">No sign-in needed. Sign in to save games, earn coins and play people.</p>}
+      {!user && (
+        <p className="text-sm text-neutral-300">
+          No sign-in needed. Sign in to save games, earn coins and play people.
+        </p>
+      )}
     </section>
   );
 }

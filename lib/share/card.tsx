@@ -17,8 +17,24 @@ export type CardData =
   | { kind: "duel-final"; winner: string; loser: string; score: string; category: string; lineup: number[] }
   | { kind: "result"; won: boolean; score: string; opponent: string; category: string; lineup: number[] }
   | { kind: "challenge"; rank: number; of: number; score: string; rating: string; category: string; lineup: number[] }
-  | { kind: "group-final"; place: number; size: number; category: string; lineup: number[]; champion?: string; who?: string }
-  | { kind: "beat-my-lineup"; creator: string; won: boolean; score: string; rating: string; category: string; lineup: number[] };
+  | {
+      kind: "group-final";
+      place: number;
+      size: number;
+      category: string;
+      lineup: number[];
+      champion?: string;
+      who?: string;
+    }
+  | {
+      kind: "beat-my-lineup";
+      creator: string;
+      won: boolean;
+      score: string;
+      rating: string;
+      category: string;
+      lineup: number[];
+    };
 
 const PLAYERS = playersData as Player[];
 const AMBER = "#f59e0b";
@@ -44,11 +60,11 @@ const SHARED = new Set(
   Object.entries(
     PLAYERS.filter((p) => p.rating >= STAR).reduce<Record<string, number>>(
       (acc, p) => ({ ...acc, [surname(p.name)]: (acc[surname(p.name)] ?? 0) + 1 }),
-      {}
-    )
+      {},
+    ),
   )
     .filter(([, n]) => n > 1)
-    .map(([s]) => s)
+    .map(([s]) => s),
 );
 function lastName(name: string) {
   if (KNOWN_AS[name]) return KNOWN_AS[name];
@@ -71,9 +87,12 @@ function Jersey({
   mystery?: boolean;
   shadow?: boolean;
 }) {
-  const { body, trim, number: numberColor, inner } = mystery
-    ? { body: "#262626", trim: "#737373", number: "#737373", inner: undefined }
-    : jerseyColors(teams, name);
+  const {
+    body,
+    trim,
+    number: numberColor,
+    inner,
+  } = mystery ? { body: "#262626", trim: "#737373", number: "#737373", inner: undefined } : jerseyColors(teams, name);
   return (
     <div style={{ display: "flex", position: "relative", width: size, height: size }}>
       <svg width={size} height={size} viewBox="0 0 100 100" style={{ position: "absolute", top: 0, left: 0 }}>
@@ -103,13 +122,17 @@ function Jersey({
 }
 
 function Lineup({ ids, size = 150, category = "" }: { ids: number[]; size?: number; category?: string }) {
-  const players = (ids.map((id) => PLAYERS.find((p) => p.id === id)).filter(Boolean) as Player[]).map((p) => asInPool(p, category));
+  const players = (ids.map((id) => PLAYERS.find((p) => p.id === id)).filter(Boolean) as Player[]).map((p) =>
+    asInPool(p, category),
+  );
   return (
     <div style={{ display: "flex", gap: 4, marginLeft: -22 }}>
       {players.slice(0, 5).map((p) => (
         <div key={p.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", width: size + 16 }}>
           <Jersey teams={p.teams} name={p.name} number={String(p.number)} size={size} />
-          <div style={{ display: "flex", marginTop: -size * 0.06, fontSize: 30, fontWeight: 800, color: "#e5e5e5" }}>{lastName(p.name)}</div>
+          <div style={{ display: "flex", marginTop: -size * 0.06, fontSize: 30, fontWeight: 800, color: "#e5e5e5" }}>
+            {lastName(p.name)}
+          </div>
         </div>
       ))}
     </div>
@@ -132,7 +155,17 @@ function Frame({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-      <div style={{ position: "absolute", right: 72, bottom: 44, display: "flex", fontSize: 26, fontWeight: 500, color: "#737373" }}>
+      <div
+        style={{
+          position: "absolute",
+          right: 72,
+          bottom: 44,
+          display: "flex",
+          fontSize: 26,
+          fontWeight: 500,
+          color: "#737373",
+        }}
+      >
         courtsidegm.com
       </div>
     </div>
@@ -140,20 +173,52 @@ function Frame({ children }: { children: React.ReactNode }) {
 }
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <div style={{ display: "flex", fontSize: 28, fontWeight: 800, letterSpacing: 4, color: AMBER, textTransform: "uppercase" }}>{children}</div>
+  <div
+    style={{
+      display: "flex",
+      fontSize: 28,
+      fontWeight: 800,
+      letterSpacing: 4,
+      color: AMBER,
+      textTransform: "uppercase",
+    }}
+  >
+    {children}
+  </div>
 );
 const Big = ({ children, size = 92 }: { children: React.ReactNode; size?: number }) => (
-  <div style={{ display: "flex", marginTop: 14, fontSize: size, fontWeight: 900, lineHeight: 1.02, letterSpacing: -2 }}>{children}</div>
+  <div style={{ display: "flex", marginTop: 14, fontSize: size, fontWeight: 900, lineHeight: 1.02, letterSpacing: -2 }}>
+    {children}
+  </div>
 );
 const Sub = ({ children }: { children: React.ReactNode }) => (
   <div style={{ display: "flex", marginTop: 18, fontSize: 38, fontWeight: 500, color: "#a3a3a3" }}>{children}</div>
 );
 // The font subset has no arrow glyph, so the arrow is drawn.
 const Cta = ({ children }: { children: React.ReactNode }) => (
-  <div style={{ position: "absolute", left: 72, bottom: 44, display: "flex", alignItems: "center", gap: 10, fontSize: 34, fontWeight: 800, color: AMBER }}>
+  <div
+    style={{
+      position: "absolute",
+      left: 72,
+      bottom: 44,
+      display: "flex",
+      alignItems: "center",
+      gap: 10,
+      fontSize: 34,
+      fontWeight: 800,
+      color: AMBER,
+    }}
+  >
     {children}
     <svg width="34" height="34" viewBox="0 0 24 24">
-      <path d="M5 12h14M13 6l6 6-6 6" stroke={AMBER} strokeWidth={2.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M5 12h14M13 6l6 6-6 6"
+        stroke={AMBER}
+        strokeWidth={2.8}
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   </div>
 );
@@ -242,7 +307,10 @@ function Card(d: CardData) {
         <Frame>
           <div style={{ display: "flex", flex: 1, alignItems: "center" }}>
             <div style={{ display: "flex", flexDirection: "column", width: 760 }}>
-              <Label>{group ? `${d.size}-GM draft` : "Head-to-head"}{d.live ? " · Live" : ""}</Label>
+              <Label>
+                {group ? `${d.size}-GM draft` : "Head-to-head"}
+                {d.live ? " · Live" : ""}
+              </Label>
               <Big size={96}>{group ? `${d.host} wants you in the draft` : `${d.host} challenged you`}</Big>
               <Sub>
                 {catName(d.category)} · {group ? `${d.filled ?? 1} of ${d.size} seats filled` : formatName(d.format)}
@@ -270,7 +338,9 @@ function Card(d: CardData) {
     case "result":
       return (
         <Frame>
-          <Label>{catName(d.category)} · vs {d.opponent}</Label>
+          <Label>
+            {catName(d.category)} · vs {d.opponent}
+          </Label>
           <Big size={110}>{`${d.won ? "Won" : "Lost"} ${d.score}`}</Big>
           <div style={{ display: "flex", marginTop: 6 }}>
             <Lineup ids={d.lineup} category={d.category} size={190} />
@@ -293,9 +363,15 @@ function Card(d: CardData) {
     case "group-final":
       return (
         <Frame>
-          <Label>{d.size}-GM draft · {catName(d.category)}</Label>
+          <Label>
+            {d.size}-GM draft · {catName(d.category)}
+          </Label>
           <Big size={d.who ? 92 : 104}>
-            {d.who ? `${d.who} won a ${d.size}-GM draft` : d.place === 1 ? `Won a ${d.size}-GM draft` : `Finished ${ordinal(d.place)} of ${d.size}`}
+            {d.who
+              ? `${d.who} won a ${d.size}-GM draft`
+              : d.place === 1
+                ? `Won a ${d.size}-GM draft`
+                : `Finished ${ordinal(d.place)} of ${d.size}`}
           </Big>
           {d.place !== 1 && d.champion ? <Sub>{`${d.champion} took the title`}</Sub> : null}
           <div style={{ display: "flex", marginTop: d.place !== 1 && d.champion ? 0 : 10 }}>
@@ -350,7 +426,14 @@ export function cardFromParams(q: URLSearchParams): CardData {
   const clip = (s: string | null, n = 24) => (s ?? "").replace(/[\u0000-\u001f]/g, "").slice(0, n);
   switch (q.get("k")) {
     case "result":
-      return { kind: "result", won: q.get("w") === "1", score: clip(q.get("s"), 5), opponent: clip(q.get("o")) || "CPU", category: cat, lineup };
+      return {
+        kind: "result",
+        won: q.get("w") === "1",
+        score: clip(q.get("s"), 5),
+        opponent: clip(q.get("o")) || "CPU",
+        category: cat,
+        lineup,
+      };
     case "challenge":
       return {
         kind: "challenge",
@@ -382,7 +465,8 @@ export function randomTrio(): number[] {
   while (picked.length < 3 && picked.length < legends.length) {
     const p = legends[Math.floor(Math.random() * legends.length)];
     // Distinct players, and no two jerseys of the same team side by side.
-    if (!picked.some((q) => q.id === p.id || jerseyColors(q.teams, q.name).body === jerseyColors(p.teams, p.name).body)) picked.push(p);
+    if (!picked.some((q) => q.id === p.id || jerseyColors(q.teams, q.name).body === jerseyColors(p.teams, p.name).body))
+      picked.push(p);
   }
   return picked.map((p) => p.id);
 }

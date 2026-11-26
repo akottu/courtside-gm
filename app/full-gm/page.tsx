@@ -67,7 +67,7 @@ function FullGmInner() {
         rules: "full-gm",
         userBudget: GM_BUDGET,
         cpuBudget: GM_BUDGET,
-      })
+      }),
     );
   }, [params, router, setDraft, DIFFICULTY]);
 
@@ -75,26 +75,34 @@ function FullGmInner() {
   const series = useMemo(
     () =>
       draft && done
-        ? simulateGmSeries(draft.userRoster, draft.cpuRoster, undefined, draft.category, { user: draft.userBudget, cpu: draft.cpuBudget })
+        ? simulateGmSeries(draft.userRoster, draft.cpuRoster, undefined, draft.category, {
+            user: draft.userBudget,
+            cpu: draft.cpuBudget,
+          })
         : null,
-    [draft, done]
+    [draft, done],
   );
 
   if (!draft) {
-    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Building the front office…</main>;
+    return (
+      <main className="flex min-h-screen items-center justify-center text-neutral-500">Building the front office…</main>
+    );
   }
 
   if (!done || !series) {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={<><IconText text="📋 Full GM · " /><PoolLabel id={draft.category} /></>}
+        categoryName={
+          <>
+            <IconText text="📋 Full GM · " />
+            <PoolLabel id={draft.category} />
+          </>
+        }
         onBid={bid}
         onPass={pass}
         onPlace={place}
-        top={
-          <FullGmDraftPanel moneyLeft={draft.userBudget} />
-        }
+        top={<FullGmDraftPanel moneyLeft={draft.userBudget} />}
       />
     );
   }
@@ -109,9 +117,7 @@ function FullGmInner() {
       series={series}
       userStrength={userStrength}
       cpuStrength={cpuStrength}
-      status={
-        <FullGmFrontOffice draft={draft} opponent="CPU" />
-      }
+      status={<FullGmFrontOffice draft={draft} opponent="CPU" />}
       save={
         <ModeSaveIndicator
           difficulty={DIFFICULTY}

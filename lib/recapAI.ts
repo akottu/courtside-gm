@@ -19,7 +19,9 @@ export function rosterLines(roster: RecapPlayer[]): string {
     .map((p) => {
       const penalty = p.rating - p.effectiveRating;
       const outOfPosition =
-        penalty > 0 ? ` — natural ${p.positions}, so playing ${p.positionAssigned} costs him ${penalty} (${p.effectiveRating} effective)` : "";
+        penalty > 0
+          ? ` — natural ${p.positions}, so playing ${p.positionAssigned} costs him ${penalty} (${p.effectiveRating} effective)`
+          : "";
       return `- ${p.positionAssigned}: ${p.name}, rated ${p.rating}, bought for $${p.paid}${outOfPosition}`;
     })
     .join("\n");
@@ -70,7 +72,8 @@ export interface SeriesForPrompt {
   box?: { a: RecapBoxLine[]; b: RecapBoxLine[] };
 }
 
-const boxLines = (lines: RecapBoxLine[]) => lines.map((l) => `- ${l.name}: ${l.pts} pts, ${l.reb} reb, ${l.ast} ast`).join("\n");
+const boxLines = (lines: RecapBoxLine[]) =>
+  lines.map((l) => `- ${l.name}: ${l.pts} pts, ${l.reb} reb, ${l.ast} ast`).join("\n");
 
 export function buildPrompt(s: SeriesForPrompt): string {
   const f = RECAP_FORMATS[recapFormatOf(s.a.roster)];
@@ -91,7 +94,16 @@ export function buildPrompt(s: SeriesForPrompt): string {
       ...rosters,
       `FINAL: ${s.a.label} ${g.a}, ${s.b.label} ${g.b}. ${winner} won.`,
       ...(s.box
-        ? ["", `${s.a.label.toUpperCase()} BOX SCORE:`, boxLines(s.box.a), "", `${s.b.label.toUpperCase()} BOX SCORE:`, boxLines(s.box.b), "", "You may use these box-score numbers; invent no others."]
+        ? [
+            "",
+            `${s.a.label.toUpperCase()} BOX SCORE:`,
+            boxLines(s.box.a),
+            "",
+            `${s.b.label.toUpperCase()} BOX SCORE:`,
+            boxLines(s.box.b),
+            "",
+            "You may use these box-score numbers; invent no others.",
+          ]
         : []),
       "",
       "Write the recap of the game in 3 to 5 sentences.",
@@ -144,7 +156,10 @@ export async function writeRecap(system: string, prompt: string, tag: string): P
   } catch (error) {
     // Rate limits, timeouts, exhausted credit, a bad key — all of it degrades
     // to the template recap. Logged because the player never sees it.
-    console.warn(`[${tag}] generation failed, falling back to template:`, error instanceof Error ? error.message : error);
+    console.warn(
+      `[${tag}] generation failed, falling back to template:`,
+      error instanceof Error ? error.message : error,
+    );
     return null;
   }
 }

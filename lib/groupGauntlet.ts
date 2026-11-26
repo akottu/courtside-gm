@@ -150,7 +150,9 @@ export function nextRound(e: GauntletEntry): number | null {
 
 /** The round's opening draft. Must run inside the round's seed. */
 export function gauntletRoundDraft(spec: GauntletRoundSpec): DraftState {
-  return settleForUser(createModeDraft({ category: spec.category, pool: drawPool(spec.category), difficulty: spec.difficulty }));
+  return settleForUser(
+    createModeDraft({ category: spec.category, pool: drawPool(spec.category), difficulty: spec.difficulty }),
+  );
 }
 
 /**
@@ -164,7 +166,8 @@ function stepsToDecision(state: DraftState): DraftState[] {
   for (let guard = 0; guard < 200; guard++) {
     if (s.phase === "revealing") s = advanceAfterReveal(s);
     else if (s.phase === "auto-awarding") s = awardNextFreePlayer(s);
-    else if (s.phase === "bidding" && s.currentPlayer && !canUserBid(s)) s = submitUserAction(s, { passed: false, amount: 0 });
+    else if (s.phase === "bidding" && s.currentPlayer && !canUserBid(s))
+      s = submitUserAction(s, { passed: false, amount: 0 });
     else break;
     frames.push(s);
   }
@@ -183,7 +186,8 @@ function settleForUser(state: DraftState): DraftState {
 export function applyGauntletMove(state: DraftState, move: GauntletMove): DraftState[] {
   let s: DraftState;
   if ("slot" in move) {
-    if (state.phase !== "placing" || !state.placementOptions?.includes(move.slot)) throw new Error("That slot isn't open.");
+    if (state.phase !== "placing" || !state.placementOptions?.includes(move.slot))
+      throw new Error("That slot isn't open.");
     s = placeUserPick(state, move.slot);
   } else {
     if (state.phase !== "bidding" || !state.currentPlayer) throw new Error("Nothing to bid on right now.");
@@ -207,7 +211,8 @@ export const isGauntletMove = (m: unknown): m is GauntletMove => {
 };
 
 /** Team strength as the series sees it. */
-export const gauntletStrength = (roster: Roster, category: string) => teamStrength(roster) + chemistryBoost(roster, category);
+export const gauntletStrength = (roster: Roster, category: string) =>
+  teamStrength(roster) + chemistryBoost(roster, category);
 
 /** The series for a finished round and its log line. Must run inside the round's series seed. */
 export function scoreGauntletRound(draft: DraftState, round: number): { series: SeriesResult; log: GauntletRoundLog } {
@@ -215,7 +220,13 @@ export function scoreGauntletRound(draft: DraftState, round: number): { series: 
   const gap = gauntletStrength(draft.userRoster, draft.category) - gauntletStrength(draft.cpuRoster, draft.category);
   return {
     series,
-    log: { round, won: series.winner === "user", userWins: series.userWins, cpuWins: series.cpuWins, gap: Number(gap.toFixed(2)) },
+    log: {
+      round,
+      won: series.winner === "user",
+      userWins: series.userWins,
+      cpuWins: series.cpuWins,
+      gap: Number(gap.toFixed(2)),
+    },
   };
 }
 
@@ -275,8 +286,9 @@ export const gauntletDone = (g: GauntletState) => g.players.every((p) => p.statu
 // Elimination format
 // ---------------------------------------------------------------------------
 
-export const isElimination = (g: Pick<GauntletState, "elimination"> | null | undefined): g is GauntletState & { elimination: EliminationInfo } =>
-  Boolean(g?.elimination);
+export const isElimination = (
+  g: Pick<GauntletState, "elimination"> | null | undefined,
+): g is GauntletState & { elimination: EliminationInfo } => Boolean(g?.elimination);
 
 /** The CPU tier with `alive` GMs left out of `field`: Rookie for the full field, Legend for the final two. */
 export function eliminationTier(alive: number, field: number) {
@@ -329,7 +341,7 @@ export function withEliminationRound(e: GauntletEntry, log: GauntletRoundLog): G
  */
 export function resolveEliminationRound(
   g: GauntletState,
-  opts: { now: number; deadlinePassed: boolean; pickPool: () => string }
+  opts: { now: number; deadlinePassed: boolean; pickPool: () => string },
 ): { gauntlet: GauntletState; done: boolean; result: EliminationResult } | null {
   if (!isElimination(g)) return null;
   const el = g.elimination;
@@ -363,7 +375,9 @@ export function resolveEliminationRound(
   const result: EliminationResult = { round, out, forfeit, tie };
   let players = g.players.map((p) => {
     if (!out.includes(p.userId)) return { ...p, inRound: null };
-    const log = forfeit ? withEliminationRound(p, { round, won: false, userWins: 0, cpuWins: 0, gap: 0, forfeit: true }).log : p.log;
+    const log = forfeit
+      ? withEliminationRound(p, { round, won: false, userWins: 0, cpuWins: 0, gap: 0, forfeit: true }).log
+      : p.log;
     return { ...p, log, status: "out" as const, outRound: round, inRound: null };
   });
   const left = players.filter((p) => p.status === "playing");
@@ -379,7 +393,7 @@ export function resolveEliminationRound(
 
   const tier = eliminationTier(left.length, el.field);
   const rounds = [...g.rounds];
-  const category = el.randomPools ? rounds[round]?.category ?? opts.pickPool() : rounds[0].category;
+  const category = el.randomPools ? (rounds[round]?.category ?? opts.pickPool()) : rounds[0].category;
   rounds[round] = { category, difficulty: tier.difficulty };
   return {
     gauntlet: {
@@ -410,11 +424,14 @@ function eliminationKey(e: GauntletEntry, closed: number): number[] {
     return [2, 0, last?.score ?? 0];
   }
   const l = e.log.find((x) => x.round === e.outRound);
-  return [1, e.outRound ?? 0, l?.forfeit ? -1 : l?.score ?? 0];
+  return [1, e.outRound ?? 0, l?.forfeit ? -1 : (l?.score ?? 0)];
 }
 
 /** Elimination standings, best first, with places (GMs out together share one). */
-export function eliminationStandings(players: GauntletEntry[], closedRounds = Infinity): (GauntletEntry & { place: number })[] {
+export function eliminationStandings(
+  players: GauntletEntry[],
+  closedRounds = Infinity,
+): (GauntletEntry & { place: number })[] {
   const key = (e: GauntletEntry) => eliminationKey(e, closedRounds);
   const sorted = [...players].sort((a, b) => compareKeys(key(a), key(b)));
   const out: (GauntletEntry & { place: number })[] = [];

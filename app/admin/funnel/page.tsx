@@ -24,7 +24,9 @@ export default function FunnelPage() {
     setError(null);
     void (async () => {
       const { data } = await client.auth.getSession();
-      const res = await fetch(`/api/admin/funnel?days=${days}`, { headers: { authorization: `Bearer ${data.session?.access_token ?? ""}` } });
+      const res = await fetch(`/api/admin/funnel?days=${days}`, {
+        headers: { authorization: `Bearer ${data.session?.access_token ?? ""}` },
+      });
       const body = await res.json().catch(() => ({ error: "Couldn't read the report." }));
       if (cancelled) return;
       if (!res.ok) setError(body.error ?? "Couldn't load the report.");
@@ -101,14 +103,17 @@ export default function FunnelPage() {
                       </span>
                     </div>
                     <span className="h-2 overflow-hidden rounded-full bg-neutral-800">
-                      <span className="block h-full rounded-full bg-amber-500" style={{ width: s.of ? `${(s.n / s.of) * 100}%` : 0 }} />
+                      <span
+                        className="block h-full rounded-full bg-amber-500"
+                        style={{ width: s.of ? `${(s.n / s.of) * 100}%` : 0 }}
+                      />
                     </span>
                   </li>
                 ))}
               </ol>
               <p className="text-sm text-neutral-400">
-                Came back within 7 days: <span className="font-mono text-white">{f.cameBackWeek}</span> of the {f.weekCohort} who arrived at least a week ago (
-                {pct(f.cameBackWeek, f.weekCohort)}).
+                Came back within 7 days: <span className="font-mono text-white">{f.cameBackWeek}</span> of the{" "}
+                {f.weekCohort} who arrived at least a week ago ({pct(f.cameBackWeek, f.weekCohort)}).
               </p>
             </section>
 
@@ -123,11 +128,19 @@ export default function FunnelPage() {
               </section>
               <section aria-labelledby="ref-h" className={`${card} p-5`}>
                 <SectionLabel id="ref-h">Where new visitors came from</SectionLabel>
-                <Table head={["Source", "Visitors"]} rows={report.referrers.map((r) => [r.host, r.visitors])} empty="No new visitors yet." />
+                <Table
+                  head={["Source", "Visitors"]}
+                  rows={report.referrers.map((r) => [r.host, r.visitors])}
+                  empty="No new visitors yet."
+                />
                 <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Devices</p>
-                <p className="mt-1 text-sm text-neutral-300">{report.devices.map((d) => `${d.device} ${d.visitors}`).join(" · ") || "–"}</p>
+                <p className="mt-1 text-sm text-neutral-300">
+                  {report.devices.map((d) => `${d.device} ${d.visitors}`).join(" · ") || "–"}
+                </p>
                 <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Shares</p>
-                <p className="mt-1 text-sm text-neutral-300">{report.shares.map((s) => `${s.what} ${s.count}`).join(" · ") || "–"}</p>
+                <p className="mt-1 text-sm text-neutral-300">
+                  {report.shares.map((s) => `${s.what} ${s.count}`).join(" · ") || "–"}
+                </p>
               </section>
             </div>
 
@@ -135,7 +148,15 @@ export default function FunnelPage() {
               <SectionLabel id="daily-h">By day (Eastern)</SectionLabel>
               <Table
                 head={["Day", "Visitors", "New", "Back", "Started", "Finished", "Shared"]}
-                rows={report.daily.map((d) => [d.day, d.visitors, d.newVisitors, d.returning, d.started, d.finished, d.shared])}
+                rows={report.daily.map((d) => [
+                  d.day,
+                  d.visitors,
+                  d.newVisitors,
+                  d.returning,
+                  d.started,
+                  d.finished,
+                  d.shared,
+                ])}
                 empty="Nothing yet."
               />
             </section>

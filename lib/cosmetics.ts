@@ -145,9 +145,16 @@ function teamGradient(team: string): string {
 
 export const NAME_COLORS: Record<string, NameColor> = {
   // --- 200 (franchise colors) ---
-  ...Object.fromEntries(FRANCHISES.map((f) => [f.id, { label: f.team, css: teamGradient(f.team), gradient: true, cost: 200 }])),
+  ...Object.fromEntries(
+    FRANCHISES.map((f) => [f.id, { label: f.team, css: teamGradient(f.team), gradient: true, cost: 200 }]),
+  ),
   // --- 500 ---
-  COMEBACK: { label: "Comeback Orange", css: "linear-gradient(90deg,#F97316,#FDBA74,#EA580C)", gradient: true, cost: 500 },
+  COMEBACK: {
+    label: "Comeback Orange",
+    css: "linear-gradient(90deg,#F97316,#FDBA74,#EA580C)",
+    gradient: true,
+    cost: 500,
+  },
   DEVOTION: { label: "Devotion Pink", css: "#F472B6", cost: 500 },
   FROST: { label: "Frost Blue", css: "linear-gradient(90deg,#7DD3FC,#E0F2FE,#38BDF8)", gradient: true, cost: 500 },
   TOXIC: { label: "Toxic Green", css: "#4ADE80", cost: 500 },
@@ -158,9 +165,19 @@ export const NAME_COLORS: Record<string, NameColor> = {
   SUNSET: { label: "Sunset", css: "linear-gradient(90deg,#F97316,#EC4899,#8B5CF6)", gradient: true, cost: 750 },
   BLAZE: { label: "Blaze", css: "linear-gradient(90deg,#EF4444,#F59E0B,#EF4444)", gradient: true, cost: 750 },
   // --- 1000 ---
-  GOLD: { label: "Championship gold", css: "linear-gradient(90deg,#F5D06F,#FFF1B8,#E0A526)", gradient: true, cost: 1000 },
+  GOLD: {
+    label: "Championship gold",
+    css: "linear-gradient(90deg,#F5D06F,#FFF1B8,#E0A526)",
+    gradient: true,
+    cost: 1000,
+  },
   // --- 2000 ---
-  PRISM: { label: "Prism", css: "linear-gradient(90deg,#F87171,#FBBF24,#34D399,#60A5FA,#C084FC)", gradient: true, cost: 2000 },
+  PRISM: {
+    label: "Prism",
+    css: "linear-gradient(90deg,#F87171,#FBBF24,#34D399,#60A5FA,#C084FC)",
+    gradient: true,
+    cost: 2000,
+  },
 };
 
 /** Inline style for a GM's name in their chosen color (empty if none). */

@@ -42,14 +42,28 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
   );
 }
 
-function Picture({ name, url, size, className = "" }: { name: string | null; url: string | null; size: number; className?: string }) {
+function Picture({
+  name,
+  url,
+  size,
+  className = "",
+}: {
+  name: string | null;
+  url: string | null;
+  size: number;
+  className?: string;
+}) {
   const label = name ?? "GM";
   const dimension = { width: size, height: size };
 
   const legend = jerseyAvatarPlayer(url);
   if (legend) {
     return (
-      <span style={dimension} className={`inline-block shrink-0 ${className}`} title={`${label} · ${legend.name} #${legend.number}`}>
+      <span
+        style={dimension}
+        className={`inline-block shrink-0 ${className}`}
+        title={`${label} · ${legend.name} #${legend.number}`}
+      >
         <PlayerSilhouette teams={legend.teams} number={legend.number} name={legend.name} className="h-full w-full" />
       </span>
     );

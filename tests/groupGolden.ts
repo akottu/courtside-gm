@@ -14,12 +14,18 @@ for (const c of CATEGORIES) {
   for (let size = 3; size <= 8; size++) {
     for (let k = 0; k < 4; k++) {
       setSeed(`gg-${c.id}-${size}-${k}`);
-      const start = createGroupDraft(c.id, P, Array.from({ length: size }, (_, i) => ({ userId: `u${i}`, name: `GM ${i}` })));
+      const start = createGroupDraft(
+        c.id,
+        P,
+        Array.from({ length: size }, (_, i) => ({ userId: `u${i}`, name: `GM ${i}` })),
+      );
       const lists: GroupLine[][] = start.seats.map((_, seat) =>
         start.pool.map((p, i) => {
           const v = (p.rating * 3 + i * 7 + seat * 11 + k) % 13;
-          return v < 3 + k ? { player_id: p.id, passed: true, amount: 0 } : { player_id: p.id, passed: false, amount: k === 3 ? 1 : v % 9 };
-        })
+          return v < 3 + k
+            ? { player_id: p.id, passed: true, amount: 0 }
+            : { player_id: p.id, passed: false, amount: k === 3 ? 1 : v % 9 };
+        }),
       );
       const end = resolveGroupDraft(start, lists);
       const results = playBracket(end);

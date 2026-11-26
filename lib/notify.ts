@@ -6,13 +6,7 @@ import { getAdminClient } from "@/lib/supabaseAdmin";
  * Safe to call from any server-side route; silently no-ops if the
  * table isn't there yet or the insert fails.
  */
-export function notify(
-  userId: string,
-  type: string,
-  title: string,
-  body?: string | null,
-  link?: string | null
-): void {
+export function notify(userId: string, type: string, title: string, body?: string | null, link?: string | null): void {
   const db = getAdminClient();
   if (!db || !userId) return;
   void db
@@ -29,7 +23,7 @@ export function notifyMany(
   type: string,
   title: string,
   body?: string | null,
-  link?: string | null
+  link?: string | null,
 ): void {
   const db = getAdminClient();
   if (!db || userIds.length === 0) return;
@@ -40,5 +34,8 @@ export function notifyMany(
     body: body ?? null,
     link: link ?? null,
   }));
-  void db.from("in_app_notifications").insert(rows).then(null, () => {});
+  void db
+    .from("in_app_notifications")
+    .insert(rows)
+    .then(null, () => {});
 }

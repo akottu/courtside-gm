@@ -21,7 +21,11 @@ while (true) {
   // If we've navigated to results, we're done.
   if (page.url().includes("/results")) break;
 
-  const autoText = await page.locator("text=/drafting the rest automatically/").first().isVisible().catch(() => false);
+  const autoText = await page
+    .locator("text=/drafting the rest automatically/")
+    .first()
+    .isVisible()
+    .catch(() => false);
   if (autoText) {
     sawAutoAdvanceMessage = true;
     // No interaction needed — just wait for it to progress on its own.
@@ -29,7 +33,11 @@ while (true) {
     continue;
   }
 
-  const lockInVisible = await page.locator("text=Lock In Bid").first().isVisible().catch(() => false);
+  const lockInVisible = await page
+    .locator("text=Lock In Bid")
+    .first()
+    .isVisible()
+    .catch(() => false);
   if (lockInVisible) {
     // Bid aggressively to fill the user's roster quickly.
     const input = page.locator('input[type="text"]');
@@ -40,7 +48,11 @@ while (true) {
     continue;
   }
 
-  const placeHereVisible = await page.locator("text=Place here").first().isVisible().catch(() => false);
+  const placeHereVisible = await page
+    .locator("text=Place here")
+    .first()
+    .isVisible()
+    .catch(() => false);
   if (placeHereVisible) {
     await page.locator("text=Place here").first().click();
     await page.waitForTimeout(300);
@@ -55,7 +67,11 @@ console.log(`Reached /results after ${rounds} polling rounds.`);
 console.log("Saw auto-advance ('drafting the rest automatically') message:", sawAutoAdvanceMessage);
 console.log("Final URL:", page.url());
 
-const resultsVisible = await page.locator("text=Final Lineups").first().isVisible().catch(() => false);
+const resultsVisible = await page
+  .locator("text=Final Lineups")
+  .first()
+  .isVisible()
+  .catch(() => false);
 console.log("Results page rendered ('Final Lineups' visible):", resultsVisible);
 
 console.log("\nConsole/page errors:", errors.length ? errors : "none");

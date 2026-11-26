@@ -69,7 +69,7 @@ export function useNotifications() {
           .on(
             "postgres_changes",
             { event: "INSERT", schema: "public", table: "in_app_notifications", filter: `user_id=eq.${user.id}` },
-            () => void refresh()
+            () => void refresh(),
           )
           .subscribe();
       } catch {
@@ -99,7 +99,7 @@ export function useNotifications() {
     async (targetId: string, type: string, title: string, body?: string, link?: string) => {
       await notifAction({ op: "send", targetId, type, title, body, link });
     },
-    []
+    [],
   );
 
   return { notifications, unread, loading, refresh, markRead, sendNotification };

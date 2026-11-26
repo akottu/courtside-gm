@@ -3,9 +3,31 @@ import { test } from "node:test";
 import { execSync } from "node:child_process";
 import type { BidAction } from "../lib/draft";
 import { flipPerspective } from "../lib/draft";
-import { afterBidPatch, afterListPatch, autoPlacePatch, cpuActionFor, cpuListFor, finishWrites, joinPatch, MatchRuleError, placePatch, sealedPool, validateBid, validateList } from "../lib/pvpEngine";
+import {
+  afterBidPatch,
+  afterListPatch,
+  autoPlacePatch,
+  cpuActionFor,
+  cpuListFor,
+  finishWrites,
+  joinPatch,
+  MatchRuleError,
+  placePatch,
+  sealedPool,
+  validateBid,
+  validateList,
+} from "../lib/pvpEngine";
 import type { SealedBid } from "../lib/pvp";
-import { canCallOff, canClaimForfeit, eloChange, isMyMove, missesToTakeover, sidesOwing, viewFor, type MatchRow } from "../lib/pvp";
+import {
+  canCallOff,
+  canClaimForfeit,
+  eloChange,
+  isMyMove,
+  missesToTakeover,
+  sidesOwing,
+  viewFor,
+  type MatchRow,
+} from "../lib/pvp";
 import { CATEGORIES } from "../lib/categories";
 import { STARTING_BUDGET } from "../lib/types";
 
@@ -14,18 +36,46 @@ const GUEST = "guest-2";
 
 function newMatch(seed: string, category = "hall-of-fame", format: "rounds" | "sealed" = "rounds"): MatchRow {
   return {
-    id: "m1", code: "ABCDEF", category: category as any, format, visibility: "private", round_deadline: null, seed, host_id: HOST, guest_id: null,
-    host_name: "Anish", guest_name: null, status: "waiting", state: null, turn: 0,
-    host_bid_in: false, guest_bid_in: false, host_ready: false, guest_ready: false, host_misses: 0, guest_misses: 0, host_cpu: false, guest_cpu: false, series: null, winner_id: null,
-    host_rating_change: null, guest_rating_change: null, version: 0,
-    last_move_at: new Date().toISOString(), created_at: new Date().toISOString(),
+    id: "m1",
+    code: "ABCDEF",
+    category: category as any,
+    format,
+    visibility: "private",
+    round_deadline: null,
+    seed,
+    host_id: HOST,
+    guest_id: null,
+    host_name: "Anish",
+    guest_name: null,
+    status: "waiting",
+    state: null,
+    turn: 0,
+    host_bid_in: false,
+    guest_bid_in: false,
+    host_ready: false,
+    guest_ready: false,
+    host_misses: 0,
+    guest_misses: 0,
+    host_cpu: false,
+    guest_cpu: false,
+    series: null,
+    winner_id: null,
+    host_rating_change: null,
+    guest_rating_change: null,
+    version: 0,
+    last_move_at: new Date().toISOString(),
+    created_at: new Date().toISOString(),
   };
 }
 const apply = (m: MatchRow, patch: object): MatchRow => ({ ...m, ...patch, version: m.version + 1 });
 
 type Policy = (budget: number, rating: number, turn: number) => BidAction;
-const aggressive: Policy = (b, r, t) => ({ passed: false, amount: Math.min(b, Math.max(0, Math.floor(r / 12) - (t % 3))) });
-const thrifty: Policy = (b, r, t) => (t % 4 === 0 && b > 0 ? { passed: true } : { passed: false, amount: Math.min(b, Math.floor(r / 25)) });
+const aggressive: Policy = (b, r, t) => ({
+  passed: false,
+  amount: Math.min(b, Math.max(0, Math.floor(r / 12) - (t % 3))),
+});
+const thrifty: Policy = (b, r, t) =>
+  t % 4 === 0 && b > 0 ? { passed: true } : { passed: false, amount: Math.min(b, Math.floor(r / 25)) };
 
 /** Plays a whole match the way the route would, bid order alternating. */
 function playMatch(seed: string, category: string, hostP: Policy, guestP: Policy) {
@@ -112,7 +162,14 @@ test("round by round, every player won is placed automatically: no one ever pick
     for (let g = 0; g < 80 && m.status === "active"; g++) {
       const s = m.state!;
       assert.notEqual(s.phase, "placing", "no placing phase");
-      m = apply(m, afterBidPatch(m, s.userBudget > 0 ? { passed: false, amount: Math.min(s.userBudget, (g * 7) % 6) } : null, s.cpuBudget > 0 ? { passed: false, amount: Math.min(s.cpuBudget, (g * 5) % 6) } : null));
+      m = apply(
+        m,
+        afterBidPatch(
+          m,
+          s.userBudget > 0 ? { passed: false, amount: Math.min(s.userBudget, (g * 7) % 6) } : null,
+          s.cpuBudget > 0 ? { passed: false, amount: Math.min(s.cpuBudget, (g * 5) % 6) } : null,
+        ),
+      );
     }
     assert.equal(m.status, "done");
     assert.ok(m.state!.userRoster.every(Boolean) && m.state!.cpuRoster.every(Boolean), "both rosters full");
@@ -176,7 +233,10 @@ test("each player sees the match from their own side", () => {
   const m = playMatch("views", "modern-day", aggressive, thrifty);
   const host = viewFor(m, HOST);
   const guest = viewFor(m, GUEST);
-  assert.deepEqual(guest.state!.userRoster.map((e) => e!.player.id), m.state!.cpuRoster.map((e) => e!.player.id));
+  assert.deepEqual(
+    guest.state!.userRoster.map((e) => e!.player.id),
+    m.state!.cpuRoster.map((e) => e!.player.id),
+  );
   assert.equal(guest.state!.userBudget, m.state!.cpuBudget);
   assert.equal(host.series!.winner === "user", guest.series!.winner === "cpu");
   assert.equal(guest.opponentName, "Anish");
@@ -228,12 +288,20 @@ test("sealed: the whole draft resolves once both lists are in", () => {
   for (const cat of CATEGORIES) {
     for (let i = 0; i < 25; i++) {
       let m = sealedMatch(`sealed-${cat.id}-${i}`, cat.id);
-      const host = validateList(m, HOST, listOf(m, (r, j) => ((r + j + i) % 4 === 0 ? "pass" : Math.floor(r / 10) - (j % 4)))).list;
+      const host = validateList(
+        m,
+        HOST,
+        listOf(m, (r, j) => ((r + j + i) % 4 === 0 ? "pass" : Math.floor(r / 10) - (j % 4))),
+      ).list;
       const p1 = afterListPatch(m, host, null);
       assert.deepEqual(Object.keys(p1).sort(), ["guest_bid_in", "host_bid_in"], "a lone list reveals nothing");
       m = apply(m, p1);
       assert.throws(() => validateList(m, HOST, host), MatchRuleError, "can't resubmit");
-      const guest = validateList(m, GUEST, listOf(m, (r, j) => (j % 3 === 0 ? 9 : Math.floor(r / 20)))).list;
+      const guest = validateList(
+        m,
+        GUEST,
+        listOf(m, (r, j) => (j % 3 === 0 ? 9 : Math.floor(r / 20))),
+      ).list;
       m = apply(m, afterListPatch(m, host, guest));
       assert.equal(m.status, "done");
       const s = m.state!;
@@ -284,12 +352,42 @@ test("sealed: lists are validated and resolution is reproducible", () => {
   const good = listOf(m, () => 2);
   assert.throws(() => validateList(m, HOST, good.slice(1)), MatchRuleError, "must cover the whole pool");
   assert.throws(() => validateList(m, HOST, [...good.slice(1), good[1]]), MatchRuleError, "no duplicates");
-  assert.throws(() => validateList(m, HOST, good.map((b, i) => (i === 0 ? { ...b, amount: 26 } : b))), MatchRuleError);
-  assert.throws(() => validateList(m, HOST, good.map((b, i) => (i === 0 ? { ...b, player_id: -5 } : b))), MatchRuleError);
+  assert.throws(
+    () =>
+      validateList(
+        m,
+        HOST,
+        good.map((b, i) => (i === 0 ? { ...b, amount: 26 } : b)),
+      ),
+    MatchRuleError,
+  );
+  assert.throws(
+    () =>
+      validateList(
+        m,
+        HOST,
+        good.map((b, i) => (i === 0 ? { ...b, player_id: -5 } : b)),
+      ),
+    MatchRuleError,
+  );
   assert.throws(() => validateBid(m, HOST, { passed: true }), MatchRuleError, "no round bids in a sealed match");
   assert.throws(() => validateList(newMatch("x"), HOST, good), MatchRuleError);
-  const a = apply(m, afterListPatch(m, good, listOf(m, () => 2)));
-  const b = apply(m, afterListPatch(m, good, listOf(m, () => 2)));
+  const a = apply(
+    m,
+    afterListPatch(
+      m,
+      good,
+      listOf(m, () => 2),
+    ),
+  );
+  const b = apply(
+    m,
+    afterListPatch(
+      m,
+      good,
+      listOf(m, () => 2),
+    ),
+  );
   assert.deepEqual(a.state, b.state);
   assert.deepEqual(a.series, b.series);
   const w = finishWrites(a, a.state!, a.series!, { host: 1000, guest: 1000 });
@@ -321,7 +419,12 @@ test("live: round-by-round bidding rules, and a timed-out round counts as passes
       m = apply(m, autoPlacePatch(m)); // the placer's clock ran out too
       continue;
     }
-    m = apply(m, afterBidPatch(m, s.userBudget > 0 ? { passed: false, amount: Math.min(s.userBudget, 2) } : null, { passed: true }));
+    m = apply(
+      m,
+      afterBidPatch(m, s.userBudget > 0 ? { passed: false, amount: Math.min(s.userBudget, 2) } : null, {
+        passed: true,
+      }),
+    );
   }
   assert.equal(m.status, "done");
 });
@@ -339,7 +442,14 @@ test("the CPU can play either seat to the end of a match with legal moves", () =
       }
       const cpu = cpuActionFor(m, "cpu");
       if (!cpu.passed) assert.ok(cpu.amount >= 0 && cpu.amount <= s.cpuBudget, "CPU bid within budget");
-      m = apply(m, afterBidPatch(m, s.userBudget > 0 ? { passed: false, amount: Math.min(s.userBudget, g % 4) } : null, s.cpuBudget > 0 ? cpu : null));
+      m = apply(
+        m,
+        afterBidPatch(
+          m,
+          s.userBudget > 0 ? { passed: false, amount: Math.min(s.userBudget, g % 4) } : null,
+          s.cpuBudget > 0 ? cpu : null,
+        ),
+      );
     }
     assert.equal(m.status, "done");
   }
@@ -355,12 +465,21 @@ test("calling it off: only when the other side is the one holding it up and has 
   assert.equal(missesToTakeover("live"), 3);
   const base = apply(newMatch("calloff"), joinPatch(newMatch("calloff"), GUEST, "Sam"));
   // Host has bid; guest owes.
-  const m = { ...base, host_bid_in: true, round_deadline: new Date(Date.now() + 3600e3).toISOString(), last_move_at: new Date().toISOString() };
+  const m = {
+    ...base,
+    host_bid_in: true,
+    round_deadline: new Date(Date.now() + 3600e3).toISOString(),
+    last_move_at: new Date().toISOString(),
+  };
   assert.equal(canCallOff(m, HOST), false, "guest still has time");
   assert.equal(canCallOff({ ...m, guest_misses: 1 }, HOST), true, "guest already missed a clock");
   assert.equal(canCallOff({ ...m, guest_cpu: true }, HOST), true, "CPU is playing for the guest");
   assert.equal(canCallOff({ ...m, guest_misses: 1 }, GUEST), false, "the late player can't call it off");
-  assert.equal(canCallOff({ ...m, round_deadline: new Date(Date.now() - 1000).toISOString() }, HOST), true, "guest's clock ran out");
+  assert.equal(
+    canCallOff({ ...m, round_deadline: new Date(Date.now() - 1000).toISOString() }, HOST),
+    true,
+    "guest's clock ran out",
+  );
   // Matches from before clocks: a day of silence.
   const old = { ...m, round_deadline: null, last_move_at: new Date(Date.now() - 25 * 3600e3).toISOString() };
   assert.equal(canCallOff(old, HOST), true);

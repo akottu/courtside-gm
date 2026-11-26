@@ -14,8 +14,24 @@ export interface FunnelReport {
   newVisitors: number;
   returningVisitors: number;
   /** Of new visitors in the window: how many did each step (any time after arriving). */
-  funnel: { arrived: number; started: number; finished: number; shared: number; cameBack: number; cameBackWeek: number; weekCohort: number };
-  daily: { day: string; visitors: number; newVisitors: number; returning: number; started: number; finished: number; shared: number }[];
+  funnel: {
+    arrived: number;
+    started: number;
+    finished: number;
+    shared: number;
+    cameBack: number;
+    cameBackWeek: number;
+    weekCohort: number;
+  };
+  daily: {
+    day: string;
+    visitors: number;
+    newVisitors: number;
+    returning: number;
+    started: number;
+    finished: number;
+    shared: number;
+  }[];
   places: { place: string; started: number; finished: number }[];
   referrers: { host: string; visitors: number }[];
   devices: { device: string; visitors: number }[];
@@ -65,14 +81,26 @@ export function buildFunnelReport(rows: FunnelRow[], days: number, now = Date.no
     shared: newCohort.filter(([v]) => has(v, "shared")).length,
     cameBack: newCohort.filter(([v]) => has(v, "came_back")).length,
     weekCohort: weekCohort.length,
-    cameBackWeek: weekCohort.filter(([v, f]) => (cameBackAt.get(v) ?? []).some((t) => t - f.at <= 7 * 86_400_000)).length,
+    cameBackWeek: weekCohort.filter(([v, f]) => (cameBackAt.get(v) ?? []).some((t) => t - f.at <= 7 * 86_400_000))
+      .length,
   };
 
   const visitorsSet = new Set(inWindow.map((r) => r.vid));
   const newSet = new Set(newCohort.map(([v]) => v));
 
-  const byDay = new Map<string, { v: Set<string>; n: Set<string>; ret: Set<string>; started: number; finished: number; shared: number }>();
-  for (let t = now; t >= since; t -= 86_400_000) byDay.set(dayKey(new Date(t).toISOString()), { v: new Set(), n: new Set(), ret: new Set(), started: 0, finished: 0, shared: 0 });
+  const byDay = new Map<
+    string,
+    { v: Set<string>; n: Set<string>; ret: Set<string>; started: number; finished: number; shared: number }
+  >();
+  for (let t = now; t >= since; t -= 86_400_000)
+    byDay.set(dayKey(new Date(t).toISOString()), {
+      v: new Set(),
+      n: new Set(),
+      ret: new Set(),
+      started: 0,
+      finished: 0,
+      shared: 0,
+    });
   for (const r of inWindow) {
     const d = byDay.get(dayKey(r.at));
     if (!d) continue;
@@ -118,11 +146,28 @@ export function buildFunnelReport(rows: FunnelRow[], days: number, now = Date.no
     returningVisitors: new Set(inWindow.filter((r) => r.event === "came_back").map((r) => r.vid)).size,
     funnel,
     daily: Array.from(byDay.entries())
-      .map(([day, d]) => ({ day, visitors: d.v.size, newVisitors: d.n.size, returning: d.ret.size, started: d.started, finished: d.finished, shared: d.shared }))
+      .map(([day, d]) => ({
+        day,
+        visitors: d.v.size,
+        newVisitors: d.n.size,
+        returning: d.ret.size,
+        started: d.started,
+        finished: d.finished,
+        shared: d.shared,
+      }))
       .sort((a, b) => b.day.localeCompare(a.day)),
-    places: Array.from(placeMap.entries()).map(([place, p]) => ({ place, ...p })).sort((a, b) => b.started - a.started),
-    referrers: Array.from(refMap.entries()).map(([host, visitors]) => ({ host, visitors })).sort((a, b) => b.visitors - a.visitors).slice(0, 8),
-    devices: Array.from(devMap.entries()).map(([device, s]) => ({ device, visitors: s.size })).sort((a, b) => b.visitors - a.visitors),
-    shares: Array.from(shareMap.entries()).map(([what, count]) => ({ what, count })).sort((a, b) => b.count - a.count),
+    places: Array.from(placeMap.entries())
+      .map(([place, p]) => ({ place, ...p }))
+      .sort((a, b) => b.started - a.started),
+    referrers: Array.from(refMap.entries())
+      .map(([host, visitors]) => ({ host, visitors }))
+      .sort((a, b) => b.visitors - a.visitors)
+      .slice(0, 8),
+    devices: Array.from(devMap.entries())
+      .map(([device, s]) => ({ device, visitors: s.size }))
+      .sort((a, b) => b.visitors - a.visitors),
+    shares: Array.from(shareMap.entries())
+      .map(([what, count]) => ({ what, count }))
+      .sort((a, b) => b.count - a.count),
   };
 }

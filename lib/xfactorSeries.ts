@@ -77,5 +77,11 @@ export function xfactorSeries(state: DraftState, prefix: string): SeriesResult {
     playGame: (us, cs, game) => simulateGame(us, cs, game, prefix),
   });
   const userWins = games.filter((g) => g.userWin).length;
-  return { games, userWins, cpuWins: games.length - userWins, winner: userWins === 4 ? "user" : "cpu", xfactor: events };
+  return {
+    games,
+    userWins,
+    cpuWins: games.length - userWins,
+    winner: userWins === 4 ? "user" : "cpu",
+    xfactor: events,
+  };
 }

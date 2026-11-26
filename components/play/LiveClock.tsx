@@ -51,10 +51,10 @@ export default function LiveClock({
     secs >= 48 * 3600
       ? `${Math.floor(secs / 86400)}d ${Math.floor((secs % 86400) / 3600)}h`
       : secs >= 3600
-      ? `${Math.floor(secs / 3600)}h ${String(Math.floor((secs % 3600) / 60)).padStart(2, "0")}m`
-      : secs >= 60
-        ? `${Math.floor(secs / 60)}:${String(Math.floor(secs % 60)).padStart(2, "0")}`
-        : `${secs.toFixed(1)}s`;
+        ? `${Math.floor(secs / 3600)}h ${String(Math.floor((secs % 3600) / 60)).padStart(2, "0")}m`
+        : secs >= 60
+          ? `${Math.floor(secs / 60)}:${String(Math.floor(secs % 60)).padStart(2, "0")}`
+          : `${secs.toFixed(1)}s`;
   const warn = secs <= warnAt;
 
   return (
@@ -62,7 +62,9 @@ export default function LiveClock({
       <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-500">{label}</span>
       <span
         className={`mt-1 rounded-full border font-mono font-bold ${small ? "px-3 py-0.5 text-sm" : "px-4 py-1 text-xl"} ${
-          warn ? "animate-pulse border-red-500/60 bg-red-500/10 text-red-300" : "border-amber-500/50 bg-amber-500/10 text-amber-300"
+          warn
+            ? "animate-pulse border-red-500/60 bg-red-500/10 text-red-300"
+            : "border-amber-500/50 bg-amber-500/10 text-amber-300"
         }`}
       >
         {left === 0 ? "Time!" : text}

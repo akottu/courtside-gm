@@ -50,8 +50,19 @@ export async function groupCard(id: string): Promise<CardData> {
     .maybeSingle();
   if (!g) return { kind: "default" };
   if (g.status === "waiting") {
-    const { count } = await db.from("group_members").select("user_id", { count: "exact", head: true }).eq("match_id", id);
-    return { kind: "invite", host: g.host_name, category: g.category, format: "sealed", size: g.size, filled: count ?? 1, live: g.pace === "live" };
+    const { count } = await db
+      .from("group_members")
+      .select("user_id", { count: "exact", head: true })
+      .eq("match_id", id);
+    return {
+      kind: "invite",
+      host: g.host_name,
+      category: g.category,
+      format: "sealed",
+      size: g.size,
+      filled: count ?? 1,
+      live: g.pace === "live",
+    };
   }
   if (g.status === "done" && g.state && g.results) {
     const state = g.state as GroupState;
@@ -71,7 +82,9 @@ export async function groupCard(id: string): Promise<CardData> {
 
 export function inviteTitle(card: CardData): string {
   if (card.kind === "invite") {
-    return card.size ? `${card.host} wants you in a ${card.size}-GM draft` : `${card.host} challenged you on Courtside GM`;
+    return card.size
+      ? `${card.host} wants you in a ${card.size}-GM draft`
+      : `${card.host} challenged you on Courtside GM`;
   }
   if (card.kind === "duel-final") return `${card.winner} beat ${card.loser} ${card.score}`;
   if (card.kind === "group-final" && card.who) return `${card.who} won a ${card.size}-GM draft`;

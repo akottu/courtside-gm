@@ -28,7 +28,7 @@ export default function OpenGamesAlert() {
         .eq("visibility", "public")
         .gte("created_at", since);
 
-      let joinable = (matches ?? []);
+      let joinable = matches ?? [];
 
       if (uid) {
         // Exclude matches the user created or is already in
@@ -41,7 +41,9 @@ export default function OpenGamesAlert() {
       }
     })();
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [user, authLoading]);
 
   if (!ready || count === 0) return null;
@@ -60,7 +62,9 @@ export default function OpenGamesAlert() {
           {count} open game{count !== 1 ? "s" : ""} — join now
         </span>
       </div>
-      <span className="text-xs font-semibold text-green-400">Join <Icon name="arrow_forward" /></span>
+      <span className="text-xs font-semibold text-green-400">
+        Join <Icon name="arrow_forward" />
+      </span>
     </Link>
   );
 }

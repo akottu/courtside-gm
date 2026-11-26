@@ -5,7 +5,13 @@ import { buildFunnelReport, type FunnelRow } from "../lib/funnelReport";
 const DAY = 86_400_000;
 const NOW = Date.parse("2026-11-25T17:00:00Z");
 const at = (daysAgo: number) => new Date(NOW - daysAgo * DAY).toISOString();
-const row = (vid: string, event: string, daysAgo: number, props: Record<string, unknown> = {}): FunnelRow => ({ at: at(daysAgo), vid, event, props, device: "phone" });
+const row = (vid: string, event: string, daysAgo: number, props: Record<string, unknown> = {}): FunnelRow => ({
+  at: at(daysAgo),
+  vid,
+  event,
+  props,
+  device: "phone",
+});
 
 test("funnel counts new visitors through each step and a week's return", () => {
   const rows: FunnelRow[] = [
@@ -26,10 +32,21 @@ test("funnel counts new visitors through each step and a week's return", () => {
     row("d", "draft_started", 1, { place: "cpu" }),
   ];
   const r = buildFunnelReport(rows, 14, NOW);
-  assert.deepEqual(r.funnel, { arrived: 3, started: 2, finished: 1, shared: 1, cameBack: 1, weekCohort: 2, cameBackWeek: 1 });
+  assert.deepEqual(r.funnel, {
+    arrived: 3,
+    started: 2,
+    finished: 1,
+    shared: 1,
+    cameBack: 1,
+    weekCohort: 2,
+    cameBackWeek: 1,
+  });
   assert.equal(r.visitors, 4);
   assert.equal(r.newVisitors, 3);
-  assert.deepEqual(r.places.find((p) => p.place === "cpu"), { place: "cpu", started: 2, finished: 1 });
+  assert.deepEqual(
+    r.places.find((p) => p.place === "cpu"),
+    { place: "cpu", started: 2, finished: 1 },
+  );
   assert.equal(r.referrers[0].host, "direct");
   assert.equal(r.referrers.find((x) => x.host === "reddit.com")?.visitors, 1);
   assert.equal(r.daily.length, 15);

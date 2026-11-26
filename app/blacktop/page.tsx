@@ -62,25 +62,32 @@ function BlacktopInner() {
         rules: "blacktop",
         userBudget: BLACKTOP_BUDGET,
         cpuBudget: BLACKTOP_BUDGET,
-      })
+      }),
     );
   }, [params, router, setDraft, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(
     () => (draft && done ? simulateBlacktopSeries(draft.userRoster, draft.cpuRoster, draft.category) : null),
-    [draft, done]
+    [draft, done],
   );
 
   if (!draft) {
-    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the court…</main>;
+    return (
+      <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the court…</main>
+    );
   }
 
   if (!done || !series) {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={<><IconText text="🏀 Blacktop 3v3 · " /><PoolLabel id={draft.category} /></>}
+        categoryName={
+          <>
+            <IconText text="🏀 Blacktop 3v3 · " />
+            <PoolLabel id={draft.category} />
+          </>
+        }
         onBid={bid}
         onPass={pass}
         onPlace={place}
