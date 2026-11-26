@@ -1,6 +1,8 @@
 # Courtside GM: Fixes & Restructure Plan
 
-Status: **PLAN ONLY. Nothing has been changed yet.** Each phase needs approval before work starts.
+Status: **Phase 1 in progress** (branch `phase-1-safety-net`). Each phase needs approval before work starts.
+
+> **Line numbers may be stale.** 50 commits (about 14k lines) landed on `main` between the review and the start of Phase 1. Re-verify every finding against the current code before acting on it.
 
 Source: a full read-only codebase review done on 2026-11-21: UI layer, application/API code, database/config/tooling, and overall architecture. Key findings were spot-checked against the code. File paths below refer to the **current** layout (`lib/`, `supabase/`, etc.).
 
@@ -148,14 +150,14 @@ These are live risks today, independent of the restructure. Verify each one agai
 
 ## Phase 1: Safety net and cleanup
 
-- [ ] **1.1 Fix the 4 failing tests:**
+- [x] **1.1 Fix the 4 failing tests.** Already fixed on `main` before Phase 1 started: 54/54 pass.
   - `tests/achievements.test.ts:38` expects 250 achievements; the code now has 1021.
   - The group golden digest is stale after the chemistry and noise changes.
   - The CPU golden digest is stale for the same reason.
   - "round by round… slot choices actually come up" fails.
-- [ ] **1.2 Run `npm ci`.** Local `node_modules` is out of sync with the lockfile, so `resend` and `@next/third-parties` are missing and 4 tsc errors appear.
-- [ ] **1.3 Add CI** (GitHub Actions) that runs lint, typecheck and test on every push and PR.
-- [ ] **1.4 Tooling:**
+- [x] **1.2 Run `npm ci`.** Done; tsc is clean. Local `node_modules` is out of sync with the lockfile, so `resend` and `@next/third-parties` are missing and 4 tsc errors appear.
+- [x] **1.3 Add CI** (GitHub Actions) that runs lint, typecheck and test on every push and PR. Done in `.github/workflows/ci.yml`; it also runs `build`.
+- [x] **1.4 Tooling.** Done, except that the one-time Prettier reformat of the codebase is pending a decision, so `format:check` is not in CI yet.
   - Add a `typecheck` script (`tsc --noEmit`).
   - Add Prettier and a `format` script.
   - Change the `test` script to a glob: `tsx --test 'tests/**/*.test.ts'`. Today new test files are silently skipped.
@@ -164,7 +166,7 @@ These are live risks today, independent of the restructure. Verify each one agai
   - Add `playwright` to devDependencies. It is used by `scripts/verify-*.mjs` but not declared.
   - Add `NEXT_PUBLIC_GA_ID` to `.env.local.example` (it is used in `app/layout.tsx:122`).
   - Turn the `react-hooks/exhaustive-deps` warnings into errors, and fix the 11 warnings: `lib/GameContext.tsx` ×9, `app/draft/page.tsx:121`, `components/GlobalChat.tsx:112`.
-- [ ] **1.5 Delete unused code** (verified: zero imports):
+- [x] **1.5 Delete unused code.** Done in commit "Remove unused components and modules"; restore any file with `git checkout <commit>^ -- <path>`. The commented-out Rankings code was already gone. Original list (verified: zero imports):
   - Components:
     - `components/BestTeamToday.tsx`
     - `components/DailyTournament.tsx`
@@ -177,7 +179,10 @@ These are live risks today, independent of the restructure. Verify each one agai
   - Logic files: `lib/featuredMode.ts`, `lib/syntheticPlayers.ts`, `lib/profileUrl.ts`
   - Commented-out code, for example `app/play/friends/page.tsx:8,23`
   - The unused `matchCode` prop in `components/InviteByName.tsx:27`
-- [ ] **1.6 Decide on the `/career` and `/tournament` pages** (see Decisions).
+- [ ] **1.6 Decide on the `/career` and `/tournament` pages.** The user wants both removed, to come back once the features are built. Findings, 2026-11-25:
+  - `/career` is "Story Mode – coming soon". The home page and `PlayButtons` show a coming-soon label. Old Story Mode games link to it (`app/game/[id]/page.tsx:40`), and "last setup" can route there (`lib/lastSetup.ts:62`). The `career` mode is in `GameMode` and the DB mode check.
+  - `/tournament` is still fed in the background: `components/GameSaveIndicator.tsx:227` POSTs every finished game to `/api/tournament`.
+  - Open: remove only the sitemap entries, or also the pages and their background code?
 
 ---
 
