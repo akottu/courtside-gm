@@ -31,6 +31,9 @@ export default function GlobalChat() {
   const bottomRef = useRef<HTMLDivElement>(null);
   const prevCount = useRef(0);
   const lastReadRef = useRef<string | null>(null);
+  // Latest messages for effects that should run only when `open` changes.
+  const messagesRef = useRef<ChatMessage[]>(messages);
+  messagesRef.current = messages;
 
   // Load last-read timestamp from localStorage
   useEffect(() => {
@@ -103,8 +106,9 @@ export default function GlobalChat() {
     if (open) {
       setUnread(0);
       // Mark all current messages as read
-      if (messages.length > 0) {
-        const latest = messages[messages.length - 1].created_at;
+      const current = messagesRef.current;
+      if (current.length > 0) {
+        const latest = current[current.length - 1].created_at;
         lastReadRef.current = latest;
         try { localStorage.setItem("cgm-chat-last-read", latest); } catch { /* noop */ }
       }

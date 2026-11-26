@@ -118,7 +118,7 @@ function DraftPageInner() {
     const difficulty: CpuDifficulty = challenge ? "superstar" : baseDifficulty;
     initializedRef.current = true;
     startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly, difficulty, scrubsOnly);
-  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, scrubsOnly, wins, winsLoading, purchasedPools, unlockedPools, coinsLoading, searchParams]);
+  }, [beatMyLineupParam, startChallengeDraft, validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, scrubsOnly, wins, winsLoading, purchasedPools, unlockedPools, coinsLoading, searchParams]);
 
   useEffect(() => {
     if (draft?.phase === "revealing" && draft.reveal) {

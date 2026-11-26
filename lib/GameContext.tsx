@@ -67,7 +67,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     d.difficulty = difficulty;
     setDraftPool(d.pool);
     setDraft(d);
-  }, []);
+  }, [setDraft]);
 
   const startDailyDraft = useCallback((dateLabel: string, themeId: string, pool: Player[]) => {
     setSeed(null);
@@ -78,7 +78,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setSeries(null);
     setDraftPool(pool);
     setDraft(createDraftFromPool(themeId, pool));
-  }, []);
+  }, [setDraft]);
 
   const startChallengeDraft = useCallback((challengeId: string, category: string, pool: Player[]) => {
     setSeed(null);
@@ -89,27 +89,27 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setSeries(null);
     setDraftPool(pool);
     setDraft(createDraftFromPool(category, pool, ["user"], true));
-  }, []);
+  }, [setDraft]);
 
   const submitUserBid = useCallback((amount: number) => {
     setDraft((prev) => (prev ? submitUserAction(prev, { passed: false, amount }) : prev));
-  }, []);
+  }, [setDraft]);
 
   const submitUserPass = useCallback(() => {
     setDraft((prev) => (prev ? submitUserAction(prev, { passed: true }) : prev));
-  }, []);
+  }, [setDraft]);
 
   const advanceReveal = useCallback(() => {
     setDraft((prev) => (prev ? advanceAfterReveal(prev) : prev));
-  }, []);
+  }, [setDraft]);
 
   const advanceFreeAward = useCallback(() => {
     setDraft((prev) => (prev ? awardNextFreePlayer(prev) : prev));
-  }, []);
+  }, [setDraft]);
 
   const placePick = useCallback((slotIndex: number) => {
     setDraft((prev) => (prev ? placeUserPick(prev, slotIndex) : prev));
-  }, []);
+  }, [setDraft]);
 
   const finishDraftAndSimulate = useCallback((currentDraft?: DraftState | null): SeriesResult | null => {
     // Accept the draft directly from the caller so there's no ref/state timing issue.
@@ -129,7 +129,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setCategory(null);
     setDraft(null);
     setSeries(null);
-  }, []);
+  }, [setDraft]);
 
   return (
     <GameContext.Provider
