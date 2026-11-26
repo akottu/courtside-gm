@@ -102,7 +102,7 @@ These are live risks today, independent of the restructure. Verify each one agai
 - [ ] **0.4 The profile update policy is too broad.**
   - Problem: `supabase/schema.sql:137`. Users can update any column of their own profile row, including `coins`, `purchased_*`, `unlocked_pools`, `streak_*`, `gm_title` and `username`.
   - Fix: column-level `grant update (display_name, avatar_url, email_notifications)`, or move these fields to a table that only the server writes.
-- [ ] **0.5 `guest_tokens` has no RLS** (`supabase/guest-tokens.sql`).
+- [x] **0.5 `guest_tokens` has no RLS** (`supabase/guest-tokens.sql`). **Status:** the production audit shows RLS is already on, with no policies; nothing to do.
   - Fix: enable RLS with no policies, so only the server can use the table.
 - [x] **0.6 Notification spoofing and possible XSS.** **Status:** Done: `invite` op only, server-built wording and same-site link; the bell only follows same-site paths.
   - Problem: the `send` op in `app/api/notifications/route.ts:62-83` lets any user send any title, body and `link` to any user. `components/NotificationBell.tsx:53` renders `link` in `<Link href>`, which allows `javascript:` URLs.
@@ -131,7 +131,7 @@ These are live risks today, independent of the restructure. Verify each one agai
 - [x] **0.11 A host who also plays can see sealed bids.** **Status:** Done: the view is refused and hidden while the host is playing.
   - Problem: `app/api/group/host-view/route.ts:36` checks only `host_id`. When `host_plays` is set (`group/route.ts:94`), the host can read all bids and then resubmit their own list, because the list is upserted (`group/route.ts:538`).
   - Fix: reject the request when the host is seated, or until all lists are in.
-- [ ] **0.12 Database policy holes.** **Status:** waiting on the production audit query; then the part B lockdown SQL.
+- [ ] **0.12 Database policy holes.** **Status:** lockdown written in `supabase/phase0-lockdown.sql` from the 2026-11-25 production audit; run it after deploy. It covers tournaments, challenges (column grants), friendships, profile columns, and a new finding: production let anyone read live round-by-round group bids. Deferred, low risk: public read of profiles and games (coins and email setting visible), chat display-name spoofing, and `get_friends(for_user)`.
   - `daily-tournament.sql:26-32`: any authenticated user can UPDATE any tournament, and INSERT is `with check (true)`. Fix: drop both policies; the server uses the service role.
   - `challenges.sql:39-42`: the claimer can rewrite any column. Fix: claim through an RPC, or limit the columns.
   - `friendships.sql:33`: the UPDATE policy has no WITH CHECK, so a requester can accept their own request. Fix: add a WITH CHECK. Also, `get_friends(for_user)` returns anyone's friend list.
