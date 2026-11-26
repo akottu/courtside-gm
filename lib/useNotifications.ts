@@ -95,12 +95,10 @@ export function useNotifications() {
     }
   }, []);
 
-  const sendNotification = useCallback(
-    async (targetId: string, type: string, title: string, body?: string, link?: string) => {
-      await notifAction({ op: "send", targetId, type, title, body, link });
-    },
-    [],
-  );
+  /** Invite a player to a match or group draft the signed-in user is in. */
+  const sendInvite = useCallback(async (targetId: string, path: string) => {
+    await notifAction({ op: "invite", targetId, path });
+  }, []);
 
-  return { notifications, unread, loading, refresh, markRead, sendNotification };
+  return { notifications, unread, loading, refresh, markRead, sendInvite };
 }

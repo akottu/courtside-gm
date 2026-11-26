@@ -43,7 +43,8 @@ function NotifRow({ n, onRead }: { n: Notification; onRead: () => void }) {
     </div>
   );
 
-  if (n.link) {
+  // Only same-site paths: never "//host", "javascript:" or other schemes.
+  if (n.link && /^\/(?!\/)/.test(n.link)) {
     return (
       <Link href={n.link} onClick={onRead} className="block">
         {inner}
