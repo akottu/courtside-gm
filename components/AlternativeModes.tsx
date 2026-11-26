@@ -45,7 +45,7 @@ const MODES: ModeInfo[] = [
   { id: "sunk-cost",   name: "Sunk Cost",   emoji: "💸", color: "#ec4899", href: "/sunk-cost",   tagline: "$50 · lose a bid, still pay it", kind: "1v1" },
   { id: "xfactor",     name: "X-Factor",    emoji: "✨", color: "#818cf8", href: "/x-factor",    tagline: "Every player has a trait that may swing a game", kind: "1v1" },
   { id: "gauntlet",    name: "Gauntlet",    emoji: "🔥", color: "#ef4444", href: "/gauntlet",    tagline: "A tougher CPU every round · how far can you go?", kind: "Solo" },
-  { id: "playoff-run", name: "Playoff Run", emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "Four rounds to a title, a fresh draft each round", kind: "Solo" },
+  { id: "playoff-run", name: "Playoff Run", emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "8 GMs draft from one 40-player pool · then a bracket", kind: "Solo" },
   { id: "group-gauntlet", name: "The Cut",  emoji: "✂️", color: "#2dd4bf", href: "/play/friends?mode=gauntlet", tagline: "Lowest team score is cut each round · last one standing", kind: "Group" },
 ];
 

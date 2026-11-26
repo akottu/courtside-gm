@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Playoff Run — 4-Round NBA Bracket",
-  description: "Draft your way through a 4-round playoff bracket from the First Round to the NBA Finals. Difficulty escalates each round.",
+  title: "Playoff Run",
+  description: "Eight GMs blind-bid on one 40-player pool, then every team is seeded into an 8-team bracket of best-of-seven series.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
