@@ -13,7 +13,7 @@ import WeeklyChallenge from "@/components/WeeklyChallenge";
 import AlternativeModes from "@/components/AlternativeModes";
 import OnlineNowCard from "@/components/home/OnlineNowCard";
 import PlayCard from "@/components/home/PlayCard";
-import FeaturedPlayer from "@/components/home/FeaturedPlayer";
+import GmOfTheDay from "@/components/home/GmOfTheDay";
 import DailyPoll from "@/components/home/DailyPoll";
 import YourMoveCard, { useYourMoves } from "@/components/home/YourMoveCard";
 import { PageMain } from "@/components/ui";
@@ -82,9 +82,9 @@ export default function HomePage() {
 
         <YourMoveCard moves={moves} />
 
-        {/* Player of the day and the daily poll: at the top on a wide screen, under Play on a phone. */}
+        {/* Featured GM and the daily poll: at the top on a wide screen, under Play on a phone. */}
         <div className="hidden gap-4 md:grid md:grid-cols-2">
-          <FeaturedPlayer />
+          <GmOfTheDay />
           <DailyPoll />
         </div>
 
@@ -98,7 +98,7 @@ export default function HomePage() {
         </div>
 
         <div className="grid gap-4 md:hidden">
-          <FeaturedPlayer />
+          <GmOfTheDay />
           <DailyPoll />
         </div>
 
