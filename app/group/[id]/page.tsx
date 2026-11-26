@@ -597,7 +597,7 @@ function GroupPageInner({
         )}
 
         {/* Host commissioner view: pool + bids */}
-        {sealed && <HostBidView matchId={match.id} />}
+        {sealed && !match.host_plays && <HostBidView matchId={match.id} />}
 
         <BackButton to={backTargetOf(match)} className="mx-auto" />
       </Shell>

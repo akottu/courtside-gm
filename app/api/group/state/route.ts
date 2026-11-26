@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
   }
 
   return NextResponse.json(
-    { match, members: members ?? [], myList, _debug: { memberCount: members?.length ?? 0 } },
+    { match, members: members ?? [], myList },
     {
       headers: NO_CACHE,
     },

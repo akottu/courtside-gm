@@ -28,12 +28,16 @@ export async function POST(request: NextRequest) {
   // Verify this user is the host
   const { data: match } = await db
     .from("group_matches")
-    .select("id, host_id, status, state")
+    .select("id, host_id, host_plays, status, state")
     .eq("id", body.matchId)
     .single();
 
   if (!match) return NextResponse.json({ error: "Match not found." }, { status: 404 });
   if (match.host_id !== userId) return NextResponse.json({ error: "Only the host can view bids." }, { status: 403 });
+  // A host who is also playing must not see the other players' sealed bids.
+  if (match.host_plays) {
+    return NextResponse.json({ error: "Bids stay hidden while you're playing." }, { status: 403 });
+  }
   if (match.status !== "active") return NextResponse.json({ error: "Match is not active." }, { status: 400 });
 
   // Fetch all submitted lists
