@@ -44,6 +44,7 @@ const CPU_MODES: { id: string; tagline: string }[] = [
   { id: "second-price", tagline: "Top bid wins, but pays the runner-up's bid" },
   { id: "sealed-list", tagline: "Hand in every bid before it starts, then watch it play out" },
   { id: "package-deal", tagline: "One bid buys a pair · six become your best five" },
+  { id: "falling-price", tagline: "The price ticks down live · first to grab him gets him" },
 ];
 type CpuModeId = (typeof CPU_MODES)[number]["id"];
 

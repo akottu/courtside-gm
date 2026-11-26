@@ -169,11 +169,10 @@ const MODES: ModeInfo[] = [
     name: "Falling Price",
     emoji: "⌛",
     color: ALT_MODE_COLOR,
-    href: "#",
+    href: "/falling-price",
     tagline: "The price ticks down live · first GM to grab him gets him",
     kind: "1v1",
-    plays: [],
-    soon: true,
+    plays: ["CPU"],
   },
   {
     id: "package-deal",

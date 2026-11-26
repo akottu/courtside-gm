@@ -31,6 +31,8 @@ interface DraftBoardProps {
   renderBiddingCard?: (player: Player) => ReactNode;
   /** Shown between the player card and the bid pad (Mystery's hint shop). */
   belowCard?: ReactNode;
+  /** Replaces the bid pad while bidding (Falling Price's ticking price). */
+  bidControls?: ReactNode;
   /** Who the other side is; "CPU" unless this is a head-to-head match. */
   opponent?: string;
   /** Nomination mode: you put a player up for bid. */
@@ -64,6 +66,7 @@ export default function DraftBoard({
   top,
   renderBiddingCard,
   belowCard,
+  bidControls,
   opponent = "CPU",
   onNominate,
   origin,
@@ -189,7 +192,9 @@ export default function DraftBoard({
 
             {draft.phase === "bidding" && belowCard}
 
-            {draft.phase === "bidding" && (
+            {draft.phase === "bidding" && bidControls}
+
+            {draft.phase === "bidding" && !bidControls && (
               <BidInput
                 key={draft.currentPlayer?.id}
                 budget={draft.userBudget}
