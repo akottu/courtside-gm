@@ -6,6 +6,7 @@ import Link from "next/link";
 import Avatar from "@/components/Avatar";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
+import { ALT_MODE_COLOR } from "@/lib/modes";
 
 /**
  * Alternative Modes on the home page: six mode tiles act as tabs. Tapping a
@@ -34,7 +35,7 @@ interface ModeInfo {
   /** Who you play: "1v1" modes work vs the CPU and online; "Solo" runs are vs the CPU; "Group" is 3–8 GMs. */
   kind: "1v1" | "Solo" | "Group";
   /** Where it can be played, shown on the tile (many modes are more than one kind of game). */
-  plays: ("CPU" | "Online" | "Friends")[];
+  plays: ("Solo" | "CPU" | "Online" | "Friends")[];
   /** Not built yet: shown greyed out with a Soon tag. */
   soon?: boolean;
 }
@@ -47,7 +48,7 @@ const MODES: ModeInfo[] = [
     id: "blacktop",
     name: "Blacktop",
     emoji: "🏀",
-    color: "#22d3ee",
+    color: ALT_MODE_COLOR,
     href: "/blacktop",
     tagline: "3v3 · $15 each · one game to 21",
     kind: "1v1",
@@ -57,7 +58,7 @@ const MODES: ModeInfo[] = [
     id: "full-gm",
     name: "Full GM",
     emoji: "📋",
-    color: "#3b82f6",
+    color: ALT_MODE_COLOR,
     href: "/full-gm",
     tagline: "13-man roster · $100 · leftover money builds facilities",
     kind: "1v1",
@@ -67,7 +68,7 @@ const MODES: ModeInfo[] = [
     id: "deficit",
     name: "Deficit",
     emoji: "📉",
-    color: "#22c55e",
+    color: ALT_MODE_COLOR,
     href: "/deficit",
     tagline: "One GM starts $5–15 short",
     kind: "1v1",
@@ -77,7 +78,7 @@ const MODES: ModeInfo[] = [
     id: "mystery",
     name: "Mystery",
     emoji: "❓",
-    color: "#a855f7",
+    color: ALT_MODE_COLOR,
     href: "/mystery",
     tagline: "Players hidden until they're won · buy hints",
     kind: "1v1",
@@ -87,7 +88,7 @@ const MODES: ModeInfo[] = [
     id: "nomination",
     name: "Nomination",
     emoji: "🎯",
-    color: "#f97316",
+    color: ALT_MODE_COLOR,
     href: "/nomination",
     tagline: "Take turns picking who's up for bid",
     kind: "1v1",
@@ -97,7 +98,7 @@ const MODES: ModeInfo[] = [
     id: "sunk-cost",
     name: "Sunk Cost",
     emoji: "💸",
-    color: "#ec4899",
+    color: ALT_MODE_COLOR,
     href: "/sunk-cost",
     tagline: "$50 · lose a bid, still pay it",
     kind: "1v1",
@@ -107,7 +108,7 @@ const MODES: ModeInfo[] = [
     id: "xfactor",
     name: "X-Factor",
     emoji: "✨",
-    color: "#818cf8",
+    color: ALT_MODE_COLOR,
     href: "/x-factor",
     tagline: "Every player has a trait that may swing a game",
     kind: "1v1",
@@ -117,17 +118,17 @@ const MODES: ModeInfo[] = [
     id: "gauntlet",
     name: "Gauntlet",
     emoji: "🔥",
-    color: "#ef4444",
+    color: ALT_MODE_COLOR,
     href: "/gauntlet",
     tagline: "A tougher CPU every round · how far can you go?",
     kind: "Solo",
-    plays: ["CPU"],
+    plays: ["Solo"],
   },
   {
     id: "playoff-run",
     name: "Playoff Run",
     emoji: "🏆",
-    color: "#eab308",
+    color: ALT_MODE_COLOR,
     href: "/playoff-run",
     tagline: "8 GMs draft from one 40-player pool · then a bracket",
     kind: "Solo",
@@ -137,7 +138,7 @@ const MODES: ModeInfo[] = [
     id: "group-gauntlet",
     name: "The Cut",
     emoji: "✂️",
-    color: "#2dd4bf",
+    color: ALT_MODE_COLOR,
     href: "/play/friends?mode=gauntlet",
     tagline: "Lowest team score is cut each round · last one standing",
     kind: "Group",
@@ -147,9 +148,42 @@ const MODES: ModeInfo[] = [
     id: "sealed-list",
     name: "Sealed List",
     emoji: "📝",
-    color: "#a3a3a3",
+    color: ALT_MODE_COLOR,
     href: "#",
     tagline: "Hand in every bid before it starts · then watch it play out",
+    kind: "1v1",
+    plays: [],
+    soon: true,
+  },
+  {
+    id: "second-price",
+    name: "Second Price",
+    emoji: "2️⃣",
+    color: ALT_MODE_COLOR,
+    href: "#",
+    tagline: "Top bid wins, but pays the runner-up's bid",
+    kind: "1v1",
+    plays: [],
+    soon: true,
+  },
+  {
+    id: "falling-price",
+    name: "Falling Price",
+    emoji: "⌛",
+    color: ALT_MODE_COLOR,
+    href: "#",
+    tagline: "The price ticks down live · first GM to grab him gets him",
+    kind: "1v1",
+    plays: [],
+    soon: true,
+  },
+  {
+    id: "package-deal",
+    name: "Package Deal",
+    emoji: "🔗",
+    color: ALT_MODE_COLOR,
+    href: "#",
+    tagline: "Players come up in pairs · one bid buys both",
     kind: "1v1",
     plays: [],
     soon: true,

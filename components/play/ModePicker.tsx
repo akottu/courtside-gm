@@ -1,7 +1,7 @@
 "use client";
 
 import { EmojiIcon } from "@/components/Icon";
-import { GAME_MODES, type GameModeId } from "@/lib/modes";
+import { ALT_MODE_COLOR, GAME_MODES, type GameModeId } from "@/lib/modes";
 
 /** Custom Game's group modes: a bracket of GMs, or everyone climbing the same CPU ladder. */
 export const PLAYOFF_CHOICE = "playoff-run" as const;
@@ -16,7 +16,7 @@ const GROUP_MODES = [
     id: PLAYOFF_CHOICE,
     name: "Playoff Run",
     emoji: "🏆",
-    color: "#eab308",
+    color: ALT_MODE_COLOR,
     tagline: "One pool · a bracket · rated by how far you go",
     available: true,
   },
@@ -24,7 +24,7 @@ const GROUP_MODES = [
     id: GAUNTLET_CHOICE,
     name: "The Cut",
     emoji: "✂️",
-    color: "#14b8a6",
+    color: ALT_MODE_COLOR,
     tagline: "Lowest team score is cut each round · last one standing",
     available: true,
   },

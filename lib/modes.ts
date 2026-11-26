@@ -22,6 +22,14 @@ import { xfactorSeries } from "./xfactorSeries";
 import { simulateSeries, teamStrength, type SeriesResult } from "./simulation";
 import { STARTING_BUDGET, type Roster, type Side } from "./types";
 
+/**
+ * Mode colours: Standard keeps the amber it shares with the main Play button;
+ * every alternative mode shares one violet, so a mode's colour says "Standard"
+ * or "a twist" and never borrows teal (online), red (your move) or green (wins).
+ */
+export const STANDARD_MODE_COLOR = "#f59e0b";
+export const ALT_MODE_COLOR = "#a78bfa";
+
 export type GameModeId =
   "standard" | "blacktop" | "full-gm" | "deficit" | "mystery" | "nomination" | "sunk-cost" | "xfactor";
 
@@ -51,7 +59,7 @@ export const GAME_MODES: GameModeDef[] = [
     id: "standard",
     name: "Standard",
     emoji: "⭐",
-    color: "#f59e0b",
+    color: STANDARD_MODE_COLOR,
     tagline: "5-man roster · $25 each",
     rules: "standard",
     budget: STARTING_BUDGET,
@@ -63,7 +71,7 @@ export const GAME_MODES: GameModeDef[] = [
     id: "blacktop",
     name: "Blacktop",
     emoji: "🏀",
-    color: "#06b6d4",
+    color: ALT_MODE_COLOR,
     tagline: "3v3 · $15 · first to 21",
     rules: "blacktop",
     budget: BLACKTOP_BUDGET,
@@ -75,7 +83,7 @@ export const GAME_MODES: GameModeDef[] = [
     id: "full-gm",
     name: "Full GM",
     emoji: "📋",
-    color: "#3b82f6",
+    color: ALT_MODE_COLOR,
     tagline: "13-man roster · $100",
     rules: "full-gm",
     budget: GM_BUDGET,
@@ -87,7 +95,7 @@ export const GAME_MODES: GameModeDef[] = [
     id: "deficit",
     name: "Deficit",
     emoji: "📉",
-    color: "#22c55e",
+    color: ALT_MODE_COLOR,
     tagline: "One GM starts $5–15 short",
     rules: "standard",
     budget: STARTING_BUDGET,
@@ -99,7 +107,7 @@ export const GAME_MODES: GameModeDef[] = [
     id: "mystery",
     name: "Mystery",
     emoji: "❓",
-    color: "#a855f7",
+    color: ALT_MODE_COLOR,
     tagline: "Players hidden until they're won",
     rules: "standard",
     budget: STARTING_BUDGET,
@@ -111,7 +119,7 @@ export const GAME_MODES: GameModeDef[] = [
     id: "nomination",
     name: "Nomination",
     emoji: "🎯",
-    color: "#f97316",
+    color: ALT_MODE_COLOR,
     tagline: "Take turns picking who's up for bid",
     rules: "standard",
     budget: STARTING_BUDGET,
@@ -123,7 +131,7 @@ export const GAME_MODES: GameModeDef[] = [
     id: "sunk-cost",
     name: "Sunk Cost",
     emoji: "💸",
-    color: "#ec4899",
+    color: ALT_MODE_COLOR,
     tagline: "$50 · lose a bid, still pay it",
     rules: "standard",
     budget: SUNK_COST_BUDGET,
@@ -135,7 +143,7 @@ export const GAME_MODES: GameModeDef[] = [
     id: "xfactor",
     name: "X-Factor",
     emoji: "✨",
-    color: "#6366f1",
+    color: ALT_MODE_COLOR,
     tagline: "Every player has a trait that may swing a game",
     rules: "standard",
     budget: STARTING_BUDGET,
@@ -149,8 +157,8 @@ export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
 
 /** The group modes, rated by finishing place among the humans in the group. */
 export const GROUP_RATED_MODES = [
-  { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: "#eab308" },
-  { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: "#14b8a6" },
+  { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: ALT_MODE_COLOR },
+  { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: ALT_MODE_COLOR },
 ] as const;
 
 /** Every rating a player has: the five 1v1 modes, then the two group modes. Keys match ratings.format. */

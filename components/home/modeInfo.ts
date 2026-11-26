@@ -1,19 +1,20 @@
 import type { IconName } from "@/lib/iconPaths";
+import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "@/lib/modes";
 
 /** Name, icon and colour for every mode a game can be played in, solo runs and groups included. */
 export const MODE_INFO: Record<string, { name: string; icon: IconName; color: string }> = {
-  standard: { name: "Standard", icon: "star", color: "#f59e0b" },
-  blacktop: { name: "Blacktop", icon: "sports_basketball", color: "#22d3ee" },
-  "full-gm": { name: "Full GM", icon: "assignment", color: "#3b82f6" },
-  deficit: { name: "Deficit", icon: "trending_down", color: "#22c55e" },
-  mystery: { name: "Mystery", icon: "help", color: "#a855f7" },
-  nomination: { name: "Nomination", icon: "my_location", color: "#f97316" },
-  "sunk-cost": { name: "Sunk Cost", icon: "money_off", color: "#ec4899" },
-  xfactor: { name: "X-Factor", icon: "star_shine", color: "#818cf8" },
-  gauntlet: { name: "Gauntlet", icon: "local_fire_department", color: "#ef4444" },
-  "playoff-run": { name: "Playoff Run", icon: "trophy", color: "#eab308" },
-  career: { name: "Story Mode", icon: "trending_up", color: "#a3a3a3" },
-  cut: { name: "The Cut", icon: "content_cut", color: "#2dd4bf" },
+  standard: { name: "Standard", icon: "star", color: STANDARD_MODE_COLOR },
+  blacktop: { name: "Blacktop", icon: "sports_basketball", color: ALT_MODE_COLOR },
+  "full-gm": { name: "Full GM", icon: "assignment", color: ALT_MODE_COLOR },
+  deficit: { name: "Deficit", icon: "trending_down", color: ALT_MODE_COLOR },
+  mystery: { name: "Mystery", icon: "help", color: ALT_MODE_COLOR },
+  nomination: { name: "Nomination", icon: "my_location", color: ALT_MODE_COLOR },
+  "sunk-cost": { name: "Sunk Cost", icon: "money_off", color: ALT_MODE_COLOR },
+  xfactor: { name: "X-Factor", icon: "star_shine", color: ALT_MODE_COLOR },
+  gauntlet: { name: "Gauntlet", icon: "local_fire_department", color: ALT_MODE_COLOR },
+  "playoff-run": { name: "Playoff Run", icon: "trophy", color: ALT_MODE_COLOR },
+  career: { name: "Story Mode", icon: "trending_up", color: ALT_MODE_COLOR },
+  cut: { name: "The Cut", icon: "content_cut", color: ALT_MODE_COLOR },
 };
 
 export const modeInfo = (id: string | null | undefined) => MODE_INFO[id ?? "standard"] ?? MODE_INFO.standard;
