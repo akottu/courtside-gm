@@ -149,11 +149,10 @@ const MODES: ModeInfo[] = [
     name: "Sealed List",
     emoji: "📝",
     color: ALT_MODE_COLOR,
-    href: "#",
+    href: "/sealed-list",
     tagline: "Hand in every bid before it starts · then watch it play out",
     kind: "1v1",
-    plays: [],
-    soon: true,
+    plays: ["CPU"],
   },
   {
     id: "second-price",

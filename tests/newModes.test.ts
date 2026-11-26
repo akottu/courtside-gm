@@ -15,7 +15,7 @@ const seeded = <T>(seed: string, fn: () => T): T => {
 
 const secondPrice = (): DraftState =>
   seeded("sp", () => ({
-    ...createModeDraft({ category: "modern-day", pool: drawPool("modern-day") }),
+    ...createModeDraft({ category: "modern-day", pool: drawPool("modern-day"), difficulty: "starter" }),
     secondPrice: true,
   }));
 
@@ -47,7 +47,9 @@ test("Second Price: a tie still goes to the back of the line", () => {
 });
 
 test("Without the flag, the winner pays their own bid", () => {
-  const plain = seeded("sp5", () => createModeDraft({ category: "modern-day", pool: drawPool("modern-day") }));
+  const plain = seeded("sp5", () =>
+    createModeDraft({ category: "modern-day", pool: drawPool("modern-day"), difficulty: "starter" }),
+  );
   const s = seeded("sp6", () => resolveRound(plain, { passed: false, amount: 9 }, { passed: false, amount: 4 }));
   assert.equal(s.reveal?.amountPaid, 9);
 });
