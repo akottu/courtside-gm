@@ -279,17 +279,6 @@ async function finishMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatc
     void db.rpc("award_coins_server", { uid: g.user_id, amount }).then(null, () => {});
   }
 
-  // Fire-and-forget: regenerate AI titles for both players
-  for (const g of w.games) {
-    if (g.user_id) {
-      void fetch(new URL("/api/generate-title", process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: g.user_id }),
-      }).catch(() => {});
-    }
-  }
-
   // Notify both players the match is done
   const series = patch.series;
   const result = `${series.userWins}-${series.cpuWins}`;
@@ -1036,7 +1025,7 @@ export async function handleMatch(
 /** Fire-and-forget email to notify a player it's their turn */
 async function notifyTurn(opponentId: string, myName: string, matchId: string, category: string): Promise<void> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com";
-  await sendEmailToUser(opponentId, ({ displayName }) =>
+  await sendEmailToUser(opponentId, ({ displayName, userId }) =>
     pvpTurnEmail({
       displayName,
       opponentName: myName,
@@ -1044,6 +1033,7 @@ async function notifyTurn(opponentId: string, myName: string, matchId: string, c
       matchType: "match",
       poolName: poolName(category) ?? category,
       siteUrl,
+      userId,
     }),
   );
 }

@@ -1,4 +1,5 @@
 import "server-only";
+import { unsubscribeUrl } from "@/lib/unsubscribe";
 
 interface DailyEmailData {
   displayName: string;
@@ -28,7 +29,7 @@ export function dailyThemeEmail(data: DailyEmailData): { subject: string; html: 
     siteUrl,
     userId,
   } = data;
-  const unsubUrl = userId ? `${siteUrl}/api/unsubscribe?uid=${encodeURIComponent(userId)}` : `${siteUrl}/profile`;
+  const unsubUrl = userId ? unsubscribeUrl(siteUrl, userId) : `${siteUrl}/profile`;
 
   const subject = `${themeEmoji} ${themeDescription}`;
 
@@ -122,7 +123,7 @@ function ordinal(n: number): string {
 // ---------------------------------------------------------------------------
 
 function emailWrap(displayName: string, siteUrl: string, body: string, userId?: string): string {
-  const unsubUrl = userId ? `${siteUrl}/api/unsubscribe?uid=${encodeURIComponent(userId)}` : `${siteUrl}/profile`;
+  const unsubUrl = userId ? unsubscribeUrl(siteUrl, userId) : `${siteUrl}/profile`;
 
   return `<!DOCTYPE html>
 <html lang="en">
