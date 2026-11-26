@@ -20,15 +20,32 @@ import {
   getPoolCondition,
   POOL_CONDITIONS,
 } from "@/lib/poolUnlocks";
-import { poolSize } from "@/lib/pools";
+import { isValidPoolId, poolSize } from "@/lib/pools";
 import PoolPlayersSheet from "@/components/PoolPlayersSheet";
 import { POOL_GROUPS } from "@/lib/poolGroups";
 import { usePoolUnlockSync } from "@/lib/usePoolUnlockSync";
 import { dailyTheme } from "@/lib/dailyThemes";
 import type { CpuDifficulty } from "@/lib/cpu";
 import { pickRandomPool } from "@/lib/randomPool";
+import { setupHref } from "@/lib/lastSetup";
+import { GAME_MODES } from "@/lib/modes";
+import { modeInfo } from "@/components/home/modeInfo";
 
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";
+const CPU_MODE_KEY = "cgm-cpu-mode";
+
+/** The modes a pool can be played in against one CPU, with the line under the picker. */
+const CPU_MODES = GAME_MODES.filter((m) => m.available).map((m) => ({
+  id: m.id,
+  tagline: m.id === "standard" ? "5 slots · $25 each · best-of-7" : m.tagline,
+}));
+type CpuModeId = (typeof CPU_MODES)[number]["id"];
+
+/** Runs pick their own pools and CPUs, so they open straight away. */
+const RUNS = [
+  { id: "gauntlet", href: "/gauntlet", tagline: "A tougher CPU every round" },
+  { id: "playoff-run", href: "/playoff-run", tagline: "8 GMs, one pool, then a bracket" },
+];
 
 const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: string; color: string; desc: string }[] = [
   // color: the ladder bar
@@ -159,7 +176,7 @@ function PoolCardBody({
   coins,
   purchasedPools,
   unlockedPools,
-  diffParam,
+  hrefFor,
   fullWidth,
   onPurchase,
 }: {
@@ -168,7 +185,8 @@ function PoolCardBody({
   coins: number;
   purchasedPools: string[];
   unlockedPools: string[];
-  diffParam: string;
+  /** Where tapping a pool goes: the chosen mode, this pool, the chosen CPU. */
+  hrefFor: (poolId: string) => string;
   fullWidth?: boolean;
   onPurchase?: (poolId: string, cost: number) => void;
 }) {
@@ -225,7 +243,7 @@ function PoolCardBody({
   // Purchased — playable
   return (
     <Link
-      href={`/draft?category=${poolId}${diffParam}`}
+      href={hrefFor(poolId)}
       className={`group flex min-h-[76px] flex-col gap-1.5 rounded-[18px] border border-neutral-800 bg-[#121212] p-3.5 pr-10 transition hover:border-amber-500 ${fw}`}
     >
       <PoolLabel
@@ -258,7 +276,26 @@ export default function CpuPage() {
   const { user } = useAuth();
   const { wins } = useWins();
   const { coins, purchasedPools, unlockedPools, refresh: refreshCoins } = useCoins();
-  const diffParam = cpuDiff !== "starter" ? `&diff=${cpuDiff}` : "";
+  const [mode, setMode] = useState<CpuModeId>("standard");
+  useEffect(() => {
+    try {
+      const m = localStorage.getItem(CPU_MODE_KEY);
+      if (m && CPU_MODES.some((c) => c.id === m)) setMode(m as CpuModeId);
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+  const pickMode = (m: CpuModeId) => {
+    setMode(m);
+    try {
+      localStorage.setItem(CPU_MODE_KEY, m);
+    } catch {
+      /* storage unavailable */
+    }
+  };
+  // A first pool to suggest: All-Stars once it's open to you, else Modern Day.
+  const starterPool = isPoolUnlocked("all-stars", wins, purchasedPools, unlockedPools) ? "all-stars" : "modern-day";
+  const hrefFor = (poolId: string) => setupHref({ mode, category: poolId, difficulty: cpuDiff });
 
   // Load saved difficulty on mount
   useEffect(() => {
@@ -297,15 +334,13 @@ export default function CpuPage() {
       .select("category")
       .eq("user_id", user.id)
       .order("played_at", { ascending: false })
-      .limit(1)
+      .limit(25)
       .then(({ data }) => {
-        if (!cancelled && data?.[0]) {
-          const cat = data[0].category as string;
-          // Don't show if it's modern-day (already at top) or today's daily
-          if (cat !== "modern-day" && cat !== daily?.theme.id) {
-            setLastPlayed(cat);
-          }
-        }
+        if (cancelled || !data) return;
+        // Your most recent real pool: the daily has its own card, and
+        // challenge and daily themes aren't pools you can pick.
+        const cat = data.map((g) => g.category as string).find((c) => c && c !== daily?.theme.id && isValidPoolId(c));
+        if (cat) setLastPlayed(cat);
       });
     return () => {
       cancelled = true;
@@ -345,22 +380,51 @@ export default function CpuPage() {
     <>
       <SiteHeader />
       <PageMain>
-        <PageHeader
-          title="vs CPU"
-          subtitle="Practice any time. Tougher CPUs pay more coins."
-          right={
-            <Link
-              href="/play/friends?opponent=cpu"
-              className="inline-flex items-center gap-2 text-sm text-neutral-300 hover:text-white"
-            >
-              <Icon name="star" className="text-amber-500" /> Standard draft · $25 · 5 slots ·{" "}
-              <span className="font-semibold text-amber-400">other modes</span>
-            </Link>
-          }
-        />
+        <PageHeader title="vs CPU" subtitle="Practice any time, in any mode. Tougher CPUs pay more coins." />
 
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
           <div className="flex min-w-0 flex-col gap-6 lg:flex-[2.2]">
+            <section aria-labelledby="mode-h" className={`${card} flex flex-col gap-3.5 p-4 sm:p-5`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <SectionLabel id="mode-h">Mode</SectionLabel>
+                <p className="text-sm text-neutral-300">{CPU_MODES.find((m) => m.id === mode)?.tagline}</p>
+              </div>
+              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Mode">
+                {CPU_MODES.map((m) => {
+                  const info = modeInfo(m.id);
+                  const on = m.id === mode;
+                  return (
+                    <button
+                      key={m.id}
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => pickMode(m.id)}
+                      className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition ${
+                        on ? "bg-[#1f1708] text-white" : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
+                      }`}
+                      style={on ? { borderColor: info.color } : undefined}
+                    >
+                      <Icon name={info.icon} style={{ color: info.color }} /> {info.name}
+                    </button>
+                  );
+                })}
+                {RUNS.map((r) => {
+                  const info = modeInfo(r.id);
+                  return (
+                    <Link
+                      key={r.id}
+                      href={r.href}
+                      title={r.tagline}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-dashed border-neutral-800 px-3.5 text-sm font-semibold text-neutral-300 transition hover:border-neutral-600"
+                    >
+                      <Icon name={info.icon} style={{ color: info.color }} /> {info.name}
+                      <Icon name="arrow_forward" className="text-neutral-500" />
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+
             <section aria-labelledby="cpu-h" className={`${card} flex flex-col gap-3.5 p-4 sm:p-5`}>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <SectionLabel id="cpu-h">CPU</SectionLabel>
@@ -411,7 +475,7 @@ export default function CpuPage() {
                     </span>
                     <button
                       onClick={() => {
-                        window.location.href = `/draft?category=${pickRandomPool()}${diffParam}`;
+                        window.location.href = hrefFor(pickRandomPool());
                       }}
                       className={btnPrimary}
                     >
@@ -434,7 +498,7 @@ export default function CpuPage() {
                   )}
                   {lastPlayed ? (
                     <Link
-                      href={`/draft?category=${lastPlayed}${diffParam}`}
+                      href={hrefFor(lastPlayed)}
                       className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-amber-500`}
                     >
                       <SectionLabel as="p">Last played</SectionLabel>
@@ -446,15 +510,20 @@ export default function CpuPage() {
                       <span className="text-[13px] text-neutral-400">Play it again</span>
                     </Link>
                   ) : (
-                    <PoolCard
-                      poolId="all-stars"
-                      wins={wins}
-                      coins={coins}
-                      purchasedPools={purchasedPools}
-                      unlockedPools={unlockedPools}
-                      diffParam={diffParam}
-                      onPurchase={handlePurchase}
-                    />
+                    <Link
+                      href={hrefFor(starterPool)}
+                      className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-amber-500`}
+                    >
+                      <SectionLabel as="p">Good place to start</SectionLabel>
+                      <PoolLabel
+                        id={starterPool}
+                        name={poolDisplayInfo(starterPool).name}
+                        className="text-lg font-extrabold text-white"
+                      />
+                      <span className="text-[13px] text-neutral-400">
+                        {starterPool === "all-stars" ? "Names everyone knows" : "Today\u2019s league"}
+                      </span>
+                    </Link>
                   )}
                 </div>
               </section>
@@ -508,7 +577,7 @@ export default function CpuPage() {
                         coins={coins}
                         purchasedPools={purchasedPools}
                         unlockedPools={unlockedPools}
-                        diffParam={diffParam}
+                        hrefFor={hrefFor}
                         onPurchase={handlePurchase}
                       />
                     ))}

@@ -150,10 +150,15 @@ export default function PlayCard() {
       )}
       <div className="mt-auto flex flex-wrap gap-2">
         {user ? (
-          <Link href="/play/friends" className={btnOutline}>
-            <Icon name="tune" /> Custom game
-            <span className="font-normal text-neutral-400">&middot; any mode, pool, friend or CPU</span>
-          </Link>
+          <>
+            <Link href="/play/cpu" className={btnOutline}>
+              <Icon name="smart_toy" /> Practice vs CPU
+            </Link>
+            <Link href="/play/friends" className={btnOutline}>
+              <Icon name="tune" /> Custom game
+              <span className="font-normal text-neutral-400">&middot; friends or online</span>
+            </Link>
+          </>
         ) : (
           <>
             <Link href="/play/cpu" className={btnOutline}>
