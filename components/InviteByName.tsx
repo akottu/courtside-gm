@@ -25,7 +25,6 @@ export default function InviteByName({
   matchLink,
 }: {
   matchLink: string;
-  matchCode?: string;
 }) {
   const { user, displayName } = useAuth();
   const { friends } = useFriends();

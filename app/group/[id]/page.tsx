@@ -383,7 +383,7 @@ function GroupPageInner({
           })}
         </ul>
 
-        <InviteByName matchLink={link} matchCode={match.code} />
+        <InviteByName matchLink={link} />
 
         <p className="text-center text-xs text-neutral-500">
           or join code <span className="font-mono text-base font-bold tracking-widest text-amber-400">{match.code}</span>

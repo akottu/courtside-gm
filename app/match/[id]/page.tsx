@@ -204,7 +204,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 ? "Your game is listed in Online for anyone to join. You can also send the link."
                 : "Send this link to a friend. The draft starts as soon as they join."}
           </p>
-          <InviteByName matchLink={link} matchCode={match.code} />
+          <InviteByName matchLink={link} />
           <p className="text-xs text-neutral-500">
             or join code <span className="font-mono text-base font-bold tracking-widest text-amber-400">{match.code}</span>
           </p>
