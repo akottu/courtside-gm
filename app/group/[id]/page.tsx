@@ -70,12 +70,13 @@ export default function GroupPage({ params }: { params: { id: string } }) {
 
   const effectiveUserId = chatUser?.id ?? guestSession?.guestId ?? null;
   const effectiveName = chatUser ? chatName : (guestSession?.name ?? "Guest");
-  const { match: chatMatch } = useGroup(params.id, chatUser?.id ?? null, !chatUser ? guestSession : null);
+  const { match: chatMatch, rejoinCode } = useGroup(params.id, chatUser?.id ?? null, !chatUser ? guestSession : null);
   const showChat = Boolean(chatMatch && effectiveUserId);
 
   return (
     <>
       <GroupPageInner params={params} guestSession={guestSession} onGuestJoined={setGuestSession} />
+      {!chatUser && guestSession && rejoinCode && <GuestRejoinCode code={rejoinCode} />}
       {showChat && (
         <ChatPanel
           groupId={params.id}
@@ -85,6 +86,19 @@ export default function GroupPage({ params }: { params: { id: string } }) {
         />
       )}
     </>
+  );
+}
+
+/** Shown to guests the whole game: name + this code rejoins from any device. */
+function GuestRejoinCode({ code }: { code: string }) {
+  return (
+    <div
+      className="fixed bottom-3 left-3 z-40 rounded-xl border border-neutral-700 bg-neutral-900/95 px-3 py-2 text-left shadow-lg"
+      title="To rejoin from another device, enter your name and this code"
+    >
+      <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Rejoin code</p>
+      <p className="font-mono text-sm font-bold tracking-[0.2em] text-amber-400">{code}</p>
+    </div>
   );
 }
 
@@ -132,6 +146,8 @@ function GroupPageInner({
   const [guestName, setGuestName] = useState("");
   const [guestJoining, setGuestJoining] = useState(false);
   const [guestError, setGuestError] = useState<string | null>(null);
+  const [guestCode, setGuestCode] = useState("");
+  const [needsCode, setNeedsCode] = useState(false);
   const [adjusting, setAdjusting] = useState(false);
   // no longer need global cpuDifficulty state — difficulty is set per CPU after adding
 
@@ -179,10 +195,15 @@ function GroupPageInner({
       const res = await fetch("/api/group/guest", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ matchId: params.id, guestName: guestName.trim() }),
+        body: JSON.stringify({
+          matchId: params.id,
+          guestName: guestName.trim(),
+          ...(guestCode.trim() ? { rejoinCode: guestCode.trim() } : {}),
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
+        if (data.needsCode) setNeedsCode(true);
         setGuestError(data.error ?? "Couldn't join.");
         return;
       }
@@ -263,12 +284,25 @@ function GroupPageInner({
               maxLength={20}
               className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center text-[16px] font-semibold text-white placeholder-neutral-600 focus:border-amber-500 focus:outline-none"
             />
+            {needsCode && (
+              <input
+                type="text"
+                aria-label="Rejoin code"
+                value={guestCode}
+                onChange={(e) => setGuestCode(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && void handleGuestJoin()}
+                placeholder="Rejoin code"
+                maxLength={8}
+                autoCapitalize="characters"
+                className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center font-mono text-[16px] font-semibold uppercase tracking-[0.2em] text-white placeholder-neutral-600 focus:border-amber-500 focus:outline-none"
+              />
+            )}
             <button
               onClick={() => void handleGuestJoin()}
               disabled={guestJoining || guestName.trim().length < 2}
               className={primaryBtn}
             >
-              {guestJoining ? "Joining…" : "Join as Guest"}
+              {guestJoining ? "Joining…" : needsCode ? "Rejoin" : "Join as Guest"}
             </button>
             {guestError && <p className="text-xs text-red-400">{guestError}</p>}
           </div>

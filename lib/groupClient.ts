@@ -186,6 +186,8 @@ export function useGroup(
   const [myBid, setMyBid] = useState<{ turn: number; passed: boolean; amount: number } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  /** Guests only: the code that lets them rejoin from another device. */
+  const [rejoinCode, setRejoinCode] = useState<string | null>(null);
 
   const isGuest = Boolean(guestSession);
   const effectiveUserId = guestSession?.guestId ?? userId;
@@ -217,8 +219,10 @@ export function useGroup(
         match: GroupMatchRow;
         members: GroupMemberRow[];
         myList?: GroupLine[] | null;
+        rejoinCode?: string;
       };
       setLoading(false);
+      if (data.rejoinCode) setRejoinCode(data.rejoinCode);
       setError(null);
       setMatch(data.match);
       setMembers(data.members);
@@ -341,7 +345,7 @@ export function useGroup(
     };
   }, [id, effectiveUserId, isGuest, refresh]);
 
-  return { match, members, myList, myBid, loading, error, refresh };
+  return { match, members, myList, myBid, loading, error, refresh, rejoinCode };
 }
 
 /** The viewer's group matches (via their memberships), newest activity first. */

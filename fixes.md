@@ -125,7 +125,7 @@ These are live risks today, independent of the restructure. Verify each one agai
     - Use an HMAC-signed token.
     - Make the change with POST, and add a `List-Unsubscribe` header.
     - Pass `userId` to the templates.
-- [ ] **0.10 Guests can be taken over by name.** **Status:** waiting on a decision. The user wants guests to be able to rejoin from any device.
+- [x] **0.10 Guests can be taken over by name.** **Status:** Done (user chose option A). Rejoining needs name + a 6-character rejoin code shown to the guest during the game (`lib/guestCode.ts`, derived from the guest id, no DB change). A failed token insert now fails the join.
   - Problem: `app/api/group/guest/route.ts:43-66` returns a guest's existing token to anyone who knows the match ID and the guest's name. A failed token insert at line 87 is only logged.
   - Fix: allow rejoin only with the stored token or a device secret, and make a failed insert throw.
 - [x] **0.11 A host who also plays can see sealed bids.** **Status:** Done: the view is refused and hidden while the host is playing.
