@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { authedUser, HttpError } from "@/lib/apiServer";
 import { buildFunnelReport, type FunnelRow } from "@/lib/funnelReport";
 import { getAdminClient } from "@/lib/supabaseAdmin";
+import { pollFor } from "@/lib/dailyPoll";
 
 export const dynamic = "force-dynamic";
 
@@ -33,5 +34,19 @@ export async function GET(request: Request) {
     rows.push(...((data ?? []) as FunnelRow[]));
     if (!data || data.length < 1000) break;
   }
-  return NextResponse.json(buildFunnelReport(rows, days));
+  // Daily poll results, people only (bots never write votes).
+  const pollSince = new Date(Date.now() - days * 86_400_000).toLocaleDateString("en-CA", {
+    timeZone: "America/New_York",
+  });
+  const { data: votes } = await db.from("poll_votes").select("poll, choice").gte("poll", pollSince).limit(100000);
+  const byPoll = new Map<string, [number, number]>();
+  for (const v of votes ?? []) {
+    const c = byPoll.get(v.poll as string) ?? [0, 0];
+    c[v.choice === 1 ? 1 : 0]++;
+    byPoll.set(v.poll as string, c);
+  }
+  const polls = Array.from(byPoll.entries())
+    .sort((a, b) => (a[0] < b[0] ? 1 : -1))
+    .map(([day, people]) => ({ day, options: pollFor(day).options, people }));
+  return NextResponse.json({ ...buildFunnelReport(rows, days), polls });
 }

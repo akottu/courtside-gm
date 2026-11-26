@@ -5,6 +5,9 @@ import SiteHeader from "@/components/SiteHeader";
 import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import { useAuth } from "@/lib/AuthContext";
 import type { FunnelReport } from "@/lib/funnelReport";
+import { modeInfo } from "@/components/home/modeInfo";
+
+type PollRow = { day: string; options: [string, string]; people: [number, number] };
 import { supabase } from "@/lib/supabase";
 
 const RANGES = [7, 14, 30, 90];
@@ -14,7 +17,7 @@ const pct = (n: number, of: number) => (of > 0 ? `${Math.round((n / of) * 100)}%
 export default function FunnelPage() {
   const { user, loading } = useAuth();
   const [days, setDays] = useState(14);
-  const [report, setReport] = useState<FunnelReport | null>(null);
+  const [report, setReport] = useState<(FunnelReport & { polls?: PollRow[] }) | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -30,7 +33,7 @@ export default function FunnelPage() {
       const body = await res.json().catch(() => ({ error: "Couldn't read the report." }));
       if (cancelled) return;
       if (!res.ok) setError(body.error ?? "Couldn't load the report.");
-      else setReport(body as FunnelReport);
+      else setReport(body as FunnelReport & { polls?: PollRow[] });
     })();
     return () => {
       cancelled = true;
@@ -158,6 +161,21 @@ export default function FunnelPage() {
                   d.shared,
                 ])}
                 empty="Nothing yet."
+              />
+            </section>
+
+            <section aria-labelledby="polls-h" className={`${card} p-5`}>
+              <SectionLabel id="polls-h">Daily polls (people only)</SectionLabel>
+              <Table
+                head={["Day", "Option A", "Votes", "Option B", "Votes"]}
+                rows={(report.polls ?? []).map((p) => [
+                  p.day,
+                  modeInfo(p.options[0]).name,
+                  `${p.people[0]} (${pct(p.people[0], p.people[0] + p.people[1])})`,
+                  modeInfo(p.options[1]).name,
+                  `${p.people[1]} (${pct(p.people[1], p.people[0] + p.people[1])})`,
+                ])}
+                empty="No votes yet (run supabase/daily-poll.sql if you haven't)."
               />
             </section>
           </>

@@ -8,7 +8,7 @@ function ordinal(n: number): string {
 
 import { PoolLabel } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
-import { btnOutline, btnPrimary } from "@/components/ui";
+import { btnOutline, btnWeekly } from "@/components/ui";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import ChallengeStandings from "@/components/ChallengeStandings";
@@ -99,14 +99,14 @@ export default function WeeklyChallenge({
   return (
     <section
       aria-labelledby="weekly-h"
-      className={`flex w-full flex-col gap-2.5 rounded-[18px] border border-[#3a2a0a] bg-[#140f05] p-5 text-left md:grid md:grid-rows-subgrid ${
+      className={`flex w-full flex-col gap-2.5 rounded-[18px] border border-sky-900/60 bg-[#08121a] p-5 text-left md:grid md:grid-rows-subgrid ${
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
         <div className="min-w-0">
-          <h2 id="weekly-h" className="text-xs font-bold uppercase tracking-[0.14em] text-amber-400">
-            Weekly challenge{past && <span className="text-amber-400/60"> &middot; last week</span>}
+          <h2 id="weekly-h" className="text-xs font-bold uppercase tracking-[0.14em] text-sky-300">
+            Weekly challenge{past && <span className="text-sky-300/60"> &middot; last week</span>}
           </h2>
           <p className="mt-1.5 text-[22px] font-extrabold text-white">
             <PoolLabel id={shownWeek.category} name={shownWeek.categoryName} />
@@ -126,7 +126,7 @@ export default function WeeklyChallenge({
       </div>
       {mine ? (
         <p className="text-[15px] text-neutral-200">
-          {past ? "You finished" : "You\u2019re"} <span className="font-bold text-amber-400">{ordinal(myRank)}</span>{" "}
+          {past ? "You finished" : "You\u2019re"} <span className="font-bold text-sky-300">{ordinal(myRank)}</span>{" "}
           &middot; best {mine.user_won ? "win" : "loss"} {mine.series_result}, team{" "}
           {Number(mine.team_rating).toFixed(1)}
           {myRank <= REWARDS.length && (
@@ -142,11 +142,11 @@ export default function WeeklyChallenge({
       )}
       <div className="mt-1 flex items-start gap-2">
         {loading ? null : user ? (
-          <Link href={`/draft?challenge=${thisWeek.week}`} className={`${btnPrimary} min-h-[46px] flex-1`}>
+          <Link href={`/draft?challenge=${thisWeek.week}`} className={`${btnWeekly} min-h-[46px] flex-1`}>
             {past ? "Play this week’s" : mine ? "Try again" : "Play"}
           </Link>
         ) : (
-          <button onClick={() => void signInWithGoogle()} className={`${btnPrimary} min-h-[46px] flex-1`}>
+          <button onClick={() => void signInWithGoogle()} className={`${btnWeekly} min-h-[46px] flex-1`}>
             Sign in to play
           </button>
         )}

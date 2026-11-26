@@ -2,10 +2,8 @@
 
 import { ThemeMark } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
-import { btnOutline } from "@/components/ui";
+import { btnDaily, btnOutline } from "@/components/ui";
 
-const btnLight =
-  "inline-flex items-center justify-center rounded-xl bg-neutral-50 px-4 text-[15px] font-extrabold text-neutral-950 transition hover:bg-white active:scale-[0.98]";
 import { cleanFillerName, trimFillers } from "@/lib/fillers";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -154,14 +152,14 @@ export default function DailyThemeCard({
   return (
     <section
       aria-labelledby="daily-h"
-      className={`flex w-full flex-col gap-2.5 rounded-[18px] border border-neutral-800 bg-[#121212] p-5 text-left md:grid md:grid-rows-subgrid ${
+      className={`flex w-full flex-col gap-2.5 rounded-[18px] border border-emerald-900/60 bg-[#08140f] p-5 text-left md:grid md:grid-rows-subgrid ${
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
         <div className="min-w-0">
-          <h2 id="daily-h" className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">
-            Daily draft{past && <span className="text-neutral-500"> &middot; yesterday</span>}
+          <h2 id="daily-h" className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
+            Daily draft{past && <span className="text-emerald-300/60"> &middot; yesterday</span>}
           </h2>
           <p className="mt-1.5 flex items-center gap-2.5 text-[22px] font-extrabold text-white">
             <ThemeMark theme={shownTheme} className="text-[26px]" />
@@ -182,7 +180,7 @@ export default function DailyThemeCard({
       </div>
       {mine ? (
         <p className="text-[15px] text-neutral-200">
-          {past ? "You finished" : "You\u2019re"} <span className="font-bold text-amber-400">{ordinal(myRank)}</span>{" "}
+          {past ? "You finished" : "You\u2019re"} <span className="font-bold text-emerald-300">{ordinal(myRank)}</span>{" "}
           &middot; team {mine.avgRating.toFixed(1)}
           {myRank <= PAID && (
             <span className="ml-1.5 font-semibold text-amber-500/80">+{REWARDS[myRank - 1]} coins</span>
@@ -198,7 +196,7 @@ export default function DailyThemeCard({
         </p>
       )}
       <div className="mt-1 flex items-start gap-2">
-        <Link href={`/draft?daily=${dateLabel}`} className={`${btnLight} min-h-[46px] flex-1`}>
+        <Link href={`/draft?daily=${dateLabel}`} className={`${btnDaily} min-h-[46px] flex-1`}>
           {mine && !past ? "Try again" : "Play today’s draft"}
         </Link>
         <button onClick={toggle} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>

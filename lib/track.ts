@@ -61,7 +61,8 @@ export function trackingEnabled(): boolean {
   return true;
 }
 
-function visitorId(): string {
+/** This browser's anonymous id (also used to count one poll vote per browser). */
+export function visitorId(): string {
   let id = get(VID_KEY);
   if (!id) {
     id =

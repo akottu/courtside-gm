@@ -77,3 +77,16 @@ test("Package Deal: six pairs, three a side, and six become the best five", asyn
     assert.ok(!ids.has(cut!.player.id));
   }
 });
+
+test("Daily poll: two different modes a day, and the bots always split evenly", async () => {
+  const { pollFor, botVotes, shownCounts } = await import("../lib/dailyPoll");
+  for (let d = 1; d <= 28; d++) {
+    const day = `2026-12-${String(d).padStart(2, "0")}`;
+    const [a, b] = pollFor(day).options;
+    assert.notEqual(a, b);
+    assert.equal(botVotes(day) % 2, 0);
+    const [x, y] = shownCounts(day, [0, 0]);
+    assert.equal(x, y);
+  }
+  assert.deepEqual(pollFor("2026-12-01"), pollFor("2026-12-01"));
+});
