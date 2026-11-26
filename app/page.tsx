@@ -107,8 +107,8 @@ export default function HomePage() {
             Today
           </h2>
           <div className="grid gap-4 md:grid-cols-2 md:gap-y-2.5">
-            <WeeklyChallenge expanded={open.weekly} onToggle={() => toggleStandings("weekly")} />
             <DailyThemeCard expanded={open.daily} onToggle={() => toggleStandings("daily")} />
+            <WeeklyChallenge expanded={open.weekly} onToggle={() => toggleStandings("weekly")} />
           </div>
           <StreakAndMissions />
         </section>
