@@ -1,6 +1,6 @@
 # Courtside GM: Fixes & Restructure Plan
 
-Status: **Phase 1 done** (PR #5). **Phase 0 in progress** (branch `phase-0-security`, built on Phase 1). Order agreed: Phase 0, then Phase 2. Each phase needs approval before work starts.
+Status: **Phases 0 and 1 done** (PRs #5, #6; lockdown SQL run). **Phase 2 in progress** (branch `phase-2-standards`). Each phase needs approval before work starts.
 
 > **Line numbers may be stale.** 50 commits (about 14k lines) landed on `main` between the review and the start of Phase 1. Re-verify every finding against the current code before acting on it.
 
@@ -188,13 +188,13 @@ These are live risks today, independent of the restructure. Verify each one agai
 
 ## Phase 2: Standards and documentation
 
-- [ ] **2.1 `docs/standards/architecture-standards.md`:**
+- [x] **2.1 `docs/standards/architecture-standards.md`:**
   - The layers and allowed dependencies (table above).
   - Server vs. browser boundaries.
   - Trust: the server decides game results, coins and progression.
   - Secrets and configuration rules: one config module, no `process.env` elsewhere.
   - Where new code goes, plus a decision guide.
-- [ ] **2.2 `docs/standards/coding-standards.md`:**
+- [x] **2.2 `docs/standards/coding-standards.md`:**
   - TypeScript strictness: no `any`; consider `noUncheckedIndexedAccess` and `noUnusedLocals`.
   - Naming, file size limits, and one concept per file.
   - Error handling: no silent `.catch(() => {})`.
@@ -205,7 +205,7 @@ These are live risks today, independent of the restructure. Verify each one agai
   - Every `eslint-disable` needs a reason comment.
   - Testing expectations.
   - Use the "schema scripts" terminology.
-- [ ] **2.3 `docs/standards/react-standards.md`:**
+- [x] **2.3 `docs/standards/react-standards.md`:**
   - Function components only.
   - Server components by default; use `"use client"` only where needed.
   - Pages are server components that render a client "view" component, and export `metadata`.
@@ -216,14 +216,14 @@ These are live risks today, independent of the restructure. Verify each one agai
   - Accessibility: every input has a label, and modals are real dialogs (role, Escape, focus trap). No `window.prompt`.
   - Styling: Tailwind theme tokens only, with no hardcoded hex colors or arbitrary font sizes, and a z-index scale.
   - Pages never import other pages.
-- [ ] **2.4 Root `CLAUDE.md`** (about 100 lines):
+- [x] **2.4 Root `CLAUDE.md`** (about 100 lines):
   - The app's purpose.
   - Tech stack and commands.
   - The layer map and dependency rules.
   - The terminology rule.
   - Links to the standards, `db/DESIGN.md` and the per-layer CLAUDE.md files.
-- [ ] **2.5 Rewrite `README.md`:** what the app is, setup, environment variables and links to the docs. Replace the create-next-app boilerplate.
-- [ ] **2.6 `docs/standards/violations.md`:** a checklist of the current violations, taken from Phases 4–6.
+- [x] **2.5 Rewrite `README.md`:** what the app is, setup, environment variables and links to the docs. Replace the create-next-app boilerplate.
+- [x] **2.6 `docs/standards/violations.md`:** a checklist of the current violations, taken from Phases 4–6.
 
 ---
 
@@ -372,8 +372,8 @@ These are the biggest changes. Do them one at a time.
 
 ## Phase 6: UI quality
 
-- [ ] **6.1 Add the error, loading and not-found routes.** Add a root `error.tsx`, `global-error.tsx`, `not-found.tsx` and `loading.tsx`.
-  - They replace the 8 `<Suspense fallback={null}>` blank screens.
+- [ ] **6.1 Add the error, loading and not-found routes.** Root `error.tsx`, `global-error.tsx` and `not-found.tsx` now exist on `main` (2026-11-28). Still to add: `loading.tsx`, and route-level `error.tsx` for the game and group pages.
+  - The blank `<Suspense fallback={null}>` screens are already gone (pages now use `PageSkeleton`).
   - They also replace the 11 hand-rolled loading and not-found screens; use `<CenteredMessage>`.
 - [ ] **6.2 Add shared hooks:**
   - **`useAsync`/`useQuery` with cancellation** for the 16 effects that can show stale data. For example:
