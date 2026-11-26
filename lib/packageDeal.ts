@@ -10,15 +10,15 @@
  */
 import { chemistryBoost } from "./chemistry";
 import { createModeDraft, type DraftState } from "./draft";
-import { getDraftRules } from "./draftRules";
+import { penaltyForSlot } from "./positionPenalty";
 import { getPool } from "./pools";
 import { random } from "./rng";
 import { teamStrength } from "./simulation";
 import type { CpuDifficulty } from "./cpu";
 import type { Player, Roster, RosterEntry } from "./types";
 
-/** Pairs in the pool: three a side, plus two spare for passes. */
-export const PACKAGE_PAIRS = 8;
+/** Pairs in the pool: three a side. */
+export const PACKAGE_PAIRS = 6;
 /** Stand-in ids for pairs, far above any real player id. */
 const PAIR_ID_BASE = 900_000;
 
@@ -83,7 +83,7 @@ export function createPackageDraft(poolId: string, difficulty: CpuDifficulty): D
 export function expandPackageRoster(
   state: Pick<DraftState, "packages" | "category">,
   roster: Roster,
-): { roster: Roster; cut: Player | null } {
+): { roster: Roster; cut: RosterEntry | null } {
   const six: RosterEntry[] = [];
   for (const entry of roster) {
     if (!entry) continue;
@@ -96,16 +96,48 @@ export function expandPackageRoster(
     six.push({ ...entry, player: pair[0], paid: first });
     six.push({ ...entry, player: pair[1], paid: entry.paid - first });
   }
-  const standard = getDraftRules("standard");
-  const lineup = (entries: RosterEntry[]): Roster =>
-    standard.reoptimize([...entries, ...Array(Math.max(0, 5 - entries.length)).fill(null)].slice(0, 5));
   if (six.length <= 5) return { roster: lineup(six), cut: null };
 
-  let best: { roster: Roster; cut: Player; score: number } | null = null;
+  let best: { roster: Roster; cut: RosterEntry; score: number } | null = null;
   for (let drop = 0; drop < six.length; drop++) {
     const five = lineup(six.filter((_, i) => i !== drop));
     const score = teamStrength(five) + chemistryBoost(five, state.category);
-    if (!best || score > best.score) best = { roster: five, cut: six[drop].player, score };
+    if (!best || score > best.score) best = { roster: five, cut: six[drop], score };
   }
   return { roster: best!.roster, cut: best!.cut };
+}
+
+/**
+ * Up to five players in their best positions on a five-slot roster: every
+ * way of seating them, keeping the least total position penalty. Works on a
+ * partial roster too (two players don't have to sit at PG and SG).
+ */
+function lineup(entries: RosterEntry[]): Roster {
+  const players = entries.slice(0, 5);
+  let best: number[] = [];
+  let bestPenalty = Infinity;
+  const used = new Set<number>();
+  const seat: number[] = [];
+  const search = (i: number, total: number) => {
+    if (total >= bestPenalty) return;
+    if (i === players.length) {
+      bestPenalty = total;
+      best = [...seat];
+      return;
+    }
+    for (let slot = 0; slot < 5; slot++) {
+      if (used.has(slot)) continue;
+      used.add(slot);
+      seat.push(slot);
+      search(i + 1, total + penaltyForSlot(players[i].player.positions, slot));
+      seat.pop();
+      used.delete(slot);
+    }
+  };
+  search(0, 0);
+  const roster: Roster = Array(5).fill(null);
+  best.forEach((slot, i) => {
+    roster[slot] = players[i];
+  });
+  return roster;
 }

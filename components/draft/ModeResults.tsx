@@ -67,6 +67,8 @@ interface ModeResultsProps {
    * Run, Career): their rows show no bids.
    */
   opponentDrafted?: boolean;
+  /** A player each side drafted who doesn't play (Package Deal's cut), shown under its lineup. */
+  benched?: { user?: RosterEntry | null; cpu?: RosterEntry | null; label: string };
 }
 
 function baseRating(roster: (RosterEntry | null)[]): number {
@@ -96,6 +98,7 @@ export default function ModeResults({
   actions,
   opponent = "CPU",
   historyOpponent,
+  benched,
   opponentDrafted = true,
   savedRecap,
   userLabel = "Your Squad",
@@ -187,6 +190,17 @@ export default function ModeResults({
                 size="row"
               />
             ) : null,
+          )}
+          {benched?.[side] && (
+            <div className="mt-1 opacity-60">
+              <PlayerCard
+                player={benched[side]!.player}
+                showRating
+                yourBid={mine || opponentDrafted ? benched[side]!.paid : undefined}
+                positionLabel={benched.label}
+                size="row"
+              />
+            </div>
           )}
         </div>
       </div>

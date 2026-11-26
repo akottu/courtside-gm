@@ -54,11 +54,11 @@ test("Without the flag, the winner pays their own bid", () => {
   assert.equal(s.reveal?.amountPaid, 9);
 });
 
-test("Package Deal: eight pairs, three a side, and six become the best five", async () => {
+test("Package Deal: six pairs, three a side, and six become the best five", async () => {
   const { createPackageDraft, expandPackageRoster, pairOf } = await import("../lib/packageDeal");
   const { settle, submitUserAction } = await import("../lib/draft");
   let s = seeded("pd", () => createPackageDraft("modern-day", "starter"));
-  assert.equal(s.pool.length, 8);
+  assert.equal(s.pool.length, 6);
   assert.equal(s.userRoster.length, 3);
   assert.ok(pairOf(s, s.currentPlayer!.id));
   s = seeded("pd-run", () => {
@@ -74,6 +74,6 @@ test("Package Deal: eight pairs, three a side, and six become the best five", as
     assert.equal(five.filter(Boolean).length, 5);
     assert.ok(cut);
     const ids = new Set(five.map((e) => e!.player.id));
-    assert.ok(!ids.has(cut!.id));
+    assert.ok(!ids.has(cut!.player.id));
   }
 });

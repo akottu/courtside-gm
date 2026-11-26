@@ -13,6 +13,9 @@ import NominationPicker, { NominatedBy, NominationWaiting } from "@/components/d
 import RosterTabs from "@/components/draft/RosterTabs";
 import { chemistryBonuses, teammatePairs } from "@/lib/chemistry";
 import { canUserBid, openSlots, rulesOf, type DraftState } from "@/lib/draft";
+import { getDraftRules } from "@/lib/draftRules";
+import type { RosterEntry } from "@/lib/types";
+import { expandPackageRoster } from "@/lib/packageDeal";
 import type { Player, Roster } from "@/lib/types";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
 import GameNav from "@/components/play/GameNav";
@@ -90,8 +93,16 @@ export default function DraftBoard({
   const oppRosterName = opponent === "CPU" ? "CPU Roster" : `${opponent}'s Roster`;
   const filled = (roster: DraftState["userRoster"]) => roster.filter(Boolean).length;
 
-  const userChem = chemistryFor(draft.userRoster, draft.category);
-  const cpuChem = chemistryFor(draft.cpuRoster, draft.category);
+  // Package Deal drafts pairs, but you see players: your best five so far in
+  // their positions, and the sixth who'd be cut.
+  const pkg = draft.packages
+    ? { user: expandPackageRoster(draft, draft.userRoster), cpu: expandPackageRoster(draft, draft.cpuRoster) }
+    : null;
+  const shownRules = pkg ? getDraftRules("standard") : rules;
+  const userShown = pkg ? pkg.user.roster : draft.userRoster;
+  const cpuShown = pkg ? pkg.cpu.roster : draft.cpuRoster;
+  const userChem = chemistryFor(userShown, draft.category);
+  const cpuChem = chemistryFor(cpuShown, draft.category);
 
   // "Player 7 of 10" while there's a player up.
   const drafted = filled(draft.userRoster) + filled(draft.cpuRoster);
@@ -106,8 +117,8 @@ export default function DraftBoard({
         progress={progress}
         userBudget={draft.userBudget}
         cpuBudget={draft.cpuBudget}
-        userSlotsOpen={openSlots(draft.userRoster)}
-        cpuSlotsOpen={openSlots(draft.cpuRoster)}
+        userSlotsOpen={openSlots(draft.userRoster) * (pkg ? 2 : 1)}
+        cpuSlotsOpen={openSlots(draft.cpuRoster) * (pkg ? 2 : 1)}
         categoryName={categoryName}
         opponent={opponent}
       />
@@ -125,13 +136,15 @@ export default function DraftBoard({
               {
                 id: "mine",
                 label: "Your Roster",
-                meta: `${filled(draft.userRoster)}/${draft.userRoster.length}`,
+                meta: pkg
+                  ? `${filled(draft.userRoster) * 2}/6`
+                  : `${filled(draft.userRoster)}/${draft.userRoster.length}`,
                 activeClass: "bg-amber-500/15 text-amber-400",
               },
               {
                 id: "opp",
                 label: oppRosterName,
-                meta: `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`,
+                meta: pkg ? `${filled(draft.cpuRoster) * 2}/6` : `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`,
                 activeClass: "bg-neutral-800 text-neutral-200",
               },
             ]}
@@ -142,13 +155,17 @@ export default function DraftBoard({
               Your roster
             </h2>
             <div className="flex flex-col gap-2">
-              {draft.userRoster.map((entry, i) => (
+              {userShown.map((entry, i) => (
                 <RosterSlot
                   key={i}
                   entry={entry}
                   index={i}
-                  slotLabel={rules.slotNotes ? `${rules.slotLabels[i]} · ${rules.slotNotes[i]}` : rules.slotLabels[i]}
-                  slotPenalty={rules.penalty}
+                  slotLabel={
+                    shownRules.slotNotes
+                      ? `${shownRules.slotLabels[i]} · ${shownRules.slotNotes[i]}`
+                      : shownRules.slotLabels[i]
+                  }
+                  slotPenalty={shownRules.penalty}
                   placeable={draft.phase === "placing" && (draft.placementOptions?.includes(i) ?? false)}
                   penalty={
                     isPenaltyMode && draft.pendingEntry
@@ -161,6 +178,7 @@ export default function DraftBoard({
                   onPlace={onPlace}
                 />
               ))}
+              {pkg && <CutSlot entry={pkg.user.cut} category={draft.category} />}
             </div>
           </div>
 
@@ -225,18 +243,23 @@ export default function DraftBoard({
               {oppRosterName}
             </h2>
             <div className="flex flex-col gap-2">
-              {draft.cpuRoster.map((entry, i) => (
+              {cpuShown.map((entry, i) => (
                 <RosterSlot
                   key={i}
                   entry={entry}
                   index={i}
-                  slotLabel={rules.slotNotes ? `${rules.slotLabels[i]} · ${rules.slotNotes[i]}` : rules.slotLabels[i]}
-                  slotPenalty={rules.penalty}
+                  slotLabel={
+                    shownRules.slotNotes
+                      ? `${shownRules.slotLabels[i]} · ${shownRules.slotNotes[i]}`
+                      : shownRules.slotLabels[i]
+                  }
+                  slotPenalty={shownRules.penalty}
                   chemistrySlots={cpuChem.slots}
                   chemistryBonus={cpuChem.bonuses[i]}
                   category={draft.category}
                 />
               ))}
+              {pkg && <CutSlot entry={pkg.cpu.cut} category={draft.category} />}
             </div>
           </div>
         </div>
@@ -365,6 +388,25 @@ export function RevealPanel({
           </p>
         </>
       )}
+    </div>
+  );
+}
+
+/** Package Deal's sixth spot: whoever would sit out if the draft ended now. */
+function CutSlot({ entry, category }: { entry: RosterEntry | null; category: string }) {
+  if (entry) {
+    return (
+      <div className="opacity-55">
+        <RosterSlot entry={entry} index={5} slotLabel="Cut · sits out" slotPenalty={() => 0} category={category} />
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="pl-1 text-[11px] font-bold uppercase tracking-wider text-neutral-400">Cut · sits out</span>
+      <div className="rounded-xl border border-dashed border-neutral-800 px-4 py-3 text-sm text-neutral-600">
+        The weakest fit of six
+      </div>
     </div>
   );
 }

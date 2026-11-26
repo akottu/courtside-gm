@@ -140,12 +140,13 @@ function PackageDealInner() {
       resultText={
         won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`
       }
+      benched={{ user: final.youCut, cpu: final.cpuCut, label: "Cut" }}
       status={
         <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 px-4 py-2.5 text-center text-xs text-violet-200">
           <Icon name="link" /> Six players became five:{" "}
           {final.youCut ? (
             <>
-              you cut <span className="font-semibold text-white">{final.youCut.name}</span>
+              you cut <span className="font-semibold text-white">{final.youCut.player.name}</span>
             </>
           ) : (
             "you kept everyone"
@@ -153,7 +154,7 @@ function PackageDealInner() {
           {" · "}
           {final.cpuCut ? (
             <>
-              the CPU cut <span className="font-semibold text-white">{final.cpuCut.name}</span>
+              the CPU cut <span className="font-semibold text-white">{final.cpuCut.player.name}</span>
             </>
           ) : (
             "the CPU kept everyone"
