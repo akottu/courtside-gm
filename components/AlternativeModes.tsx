@@ -209,6 +209,8 @@ interface StatCell {
   text: string;
   /** Dimmed when the GM has nothing here yet. */
   empty: boolean;
+  /** The column the board is ranked by (amber); the first column unless set. */
+  main?: boolean;
 }
 
 /**
@@ -228,9 +230,10 @@ const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
   mystery: WINS_COLUMNS,
   blacktop: WINS_COLUMNS,
   "full-gm": WINS_COLUMNS,
+  // Ranked by wins first; the biggest gap won from sits beside it as the tiebreak.
   deficit: [
-    { label: "Wins", title: "Series won" },
     { label: "Best", title: "Biggest budget gap won from" },
+    { label: "Wins", title: "Series won" },
   ],
 };
 
@@ -364,14 +367,14 @@ export default function AlternativeModes() {
                 className="inline-flex min-h-12 shrink-0 items-center rounded-[14px] px-6 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
                 style={{ background: mode.color }}
               >
-                Play
+                {mode.kind === "Group" ? "Play" : "Play vs CPU"}
               </Link>
             )}
           </div>
 
           <div className="mt-3 border-t border-neutral-800/50 pt-3">
             <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-              Standings · {STANDINGS_LABEL[mode.id] ?? "net wins"}
+              Standings{mode.kind === "Group" ? "" : " vs CPU"} · {STANDINGS_LABEL[mode.id] ?? "net wins"}
             </p>
             {loading ? (
               <div className="flex flex-col gap-1.5">
@@ -415,7 +418,11 @@ export default function AlternativeModes() {
                             <span
                               key={ci}
                               className={`w-10 shrink-0 text-center font-mono text-xs font-bold sm:w-12 ${
-                                cell.empty ? "text-neutral-600" : ci === 0 ? "text-amber-400" : "text-neutral-300"
+                                cell.empty
+                                  ? "text-neutral-600"
+                                  : (cell.main ?? ci === 0)
+                                    ? "text-amber-400"
+                                    : "text-neutral-300"
                               }`}
                             >
                               {cell.text}
@@ -708,8 +715,8 @@ async function fetchDeficitStandings(): Promise<ModeLeaderRow[]> {
     .map(({ best, ...t }) => ({
       ...t,
       stats: [
-        { text: String(t.wins), empty: t.wins === 0 },
         { text: best > 0 ? `$${best}` : "–", empty: best === 0 },
+        { text: String(t.wins), empty: t.wins === 0, main: true },
       ],
     }));
 

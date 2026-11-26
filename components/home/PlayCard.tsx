@@ -23,7 +23,7 @@ function RecentChip({ s }: { s: Setup }) {
   return (
     <Link
       href={setupHref(s)}
-      className="inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-xl border border-amber-900/60 bg-black/20 px-3 text-sm font-semibold text-neutral-200 transition hover:border-amber-600 hover:text-white"
+      className="flex min-h-11 min-w-0 items-center gap-2 rounded-xl border border-amber-900/60 bg-black/20 px-3 text-sm font-semibold text-neutral-200 transition hover:border-amber-600 hover:text-white"
     >
       <Icon name={info.icon} className="shrink-0 text-base" style={{ color: info.color }} />
       <span className="truncate">
@@ -95,7 +95,7 @@ export default function PlayCard() {
   const run = RUNS.has(s.mode);
   const ready = setup !== null || first;
   // Recent set-ups other than the one the big button plays.
-  const others = recent.filter((r) => !sameSetup(r, s)).slice(0, 3);
+  const others = recent.filter((r) => !sameSetup(r, s)).slice(0, 4);
 
   return (
     <section
@@ -141,7 +141,7 @@ export default function PlayCard() {
       {others.length > 0 && (
         <div className="flex min-w-0 flex-col gap-2">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-500">Recent</p>
-          <div className="flex min-w-0 flex-wrap gap-2">
+          <div className="grid min-w-0 grid-cols-2 gap-2">
             {others.map((r) => (
               <RecentChip key={`${r.mode}-${r.category}-${r.difficulty}`} s={r} />
             ))}

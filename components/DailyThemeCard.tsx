@@ -221,15 +221,10 @@ export default function DailyThemeCard({
               </button>
             ))}
           </div>
-          {/* The rules line is for the live board; a finished board speaks for itself. Kept as an
-              empty row so the two cards' standings still line up. */}
-          <p className={`text-[11px] text-neutral-600 md:self-end ${past ? "hidden md:block" : ""}`}>
-            {!past && (
-              <>
-                Live standings &middot; ranked by team rating &middot; wins only &middot; top {PAID} earn coins at
-                midnight
-              </>
-            )}
+          {/* How the board is ranked; the live board also says what it pays. */}
+          <p className="text-[11px] text-neutral-600 md:self-end">
+            {past ? "Ranked" : "Live standings · ranked"} by team rating · wins only
+            {!past && ` · top ${PAID} earn coins at midnight`}
           </p>
 
           {entries === null ? (

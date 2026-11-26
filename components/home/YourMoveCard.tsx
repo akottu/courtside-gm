@@ -81,7 +81,7 @@ export default function YourMoveCard({ moves }: { moves: Move[] }) {
       <div className="flex shrink-0 gap-2">
         {moves.length > 1 && (
           <Link
-            href="/play/friends"
+            href="/play/online"
             className="inline-flex min-h-12 items-center rounded-[14px] border border-neutral-700 px-4 text-sm font-semibold text-neutral-200 hover:border-neutral-500"
           >
             All {moves.length}

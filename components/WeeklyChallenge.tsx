@@ -170,15 +170,10 @@ export default function WeeklyChallenge({
               </button>
             ))}
           </div>
-          {/* The rules line is for the live board; a finished one speaks for itself. Kept as an
-              empty row so the two cards' standings still line up. */}
-          <p className={`text-[11px] text-neutral-600 md:self-end ${past ? "hidden md:block" : ""}`}>
-            {!past && (
-              <>
-                Live standings &middot; ranked by series result, then team rating, then fewest tries &middot; top 5 earn
-                coins
-              </>
-            )}
+          {/* How the board is ranked; the live board also says what it pays. */}
+          <p className="text-[11px] text-neutral-600 md:self-end">
+            {past ? "Ranked" : "Live standings · ranked"} by series result, then team rating, then fewest tries
+            {!past && " · top 5 earn coins"}
           </p>
 
           {failed ? (

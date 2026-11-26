@@ -6,15 +6,14 @@ import OpenGames from "@/components/play/OpenGames";
 import RatingLeaderboard from "@/components/RatingLeaderboard";
 import ModeRatings, { useRatings } from "@/components/ModeRatings";
 import YourGames from "@/components/play/YourGames";
+import PendingChallenges from "@/components/play/PendingChallenges";
 import SiteHeader from "@/components/SiteHeader";
-import { card, LiveDot, PageHeader, PageMain, SectionLabel } from "@/components/ui";
+import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import { useAuth } from "@/lib/AuthContext";
-import { useOnlineCount } from "@/lib/sitePresence";
 
 /** Online: rated games against real GMs, 1v1 or in a group lobby. */
 export default function OnlinePage() {
   const { user } = useAuth();
-  const online = useOnlineCount();
   const ratings = useRatings(user?.id ?? null);
   return (
     <>
@@ -22,16 +21,10 @@ export default function OnlinePage() {
       <PageMain>
         <PageHeader
           title="Online"
-          subtitle="Rated games against real GMs. Every mode keeps its own rating."
-          right={
-            online !== null && online > 0 ? (
-              <LiveDot>
-                {online} GM{online === 1 ? "" : "s"} online now
-              </LiveDot>
-            ) : undefined
-          }
+          subtitle="Rated games against real GMs and friends. Every mode keeps its own rating."
         />
-        <YourGames scope="online" hideWhenEmpty />
+        <PendingChallenges />
+        <YourGames scope="all" hideWhenEmpty />
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
           <div className="flex min-w-0 flex-col gap-6 lg:flex-[2]">
             <OnlineSetup />

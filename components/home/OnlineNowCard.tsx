@@ -3,10 +3,9 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import { OpenGameRow } from "@/components/play/OpenGames";
-import { LiveDot, onlineCard } from "@/components/ui";
+import { onlineCard } from "@/components/ui";
 import { modeInfo } from "@/components/home/modeInfo";
 import { useAuth } from "@/lib/AuthContext";
-import { useOnlineCount } from "@/lib/sitePresence";
 import { useOnlineLobby, useOpenGames } from "@/lib/useOnline";
 
 function LobbyRow({ mode }: { mode: "gauntlet" | "playoff-run" }) {
@@ -35,7 +34,6 @@ function LobbyRow({ mode }: { mode: "gauntlet" | "playoff-run" }) {
 /** Who's online, the group lobbies filling up, a couple of people waiting for a 1v1, and the way in. */
 export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
   const { user, signInWithGoogle } = useAuth();
-  const online = useOnlineCount();
   const { games, join, busy } = useOpenGames();
   const duels = (games ?? []).filter((g) => g.kind === "duel").slice(0, 2);
 
@@ -53,11 +51,6 @@ export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
             </span>
           )}
         </h2>
-        {online !== null && online > 0 && (
-          <LiveDot className="text-[13px]">
-            {online} GM{online === 1 ? "" : "s"} online
-          </LiveDot>
-        )}
       </div>
       {user ? (
         <ul className="flex flex-col gap-2">
