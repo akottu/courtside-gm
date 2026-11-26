@@ -8,7 +8,7 @@ import { getPool } from "@/lib/pools";
 import { withSeed } from "@/lib/pvpEngine";
 import { THEMES } from "@/lib/dailyThemes";
 import { CATEGORIES } from "@/lib/categories";
-import type { CategoryId, Player } from "@/lib/types";
+import { STARTING_BUDGET, type CategoryId, type Player } from "@/lib/types";
 
 export const runtime = "nodejs";
 
@@ -38,6 +38,25 @@ const CPU_NAMES = [
 interface SealedBid {
   playerId: number;
   amount: number;
+}
+
+/**
+ * Keep only well-formed bids on players in this week's pool: whole-dollar
+ * amounts from 0 to the starting budget, one bid per player.
+ */
+function sanitizeBids(raw: unknown[], poolId: string): SealedBid[] {
+  const valid = new Set(getPool(poolId as CategoryId).map((p) => p.id));
+  const seen = new Set<number>();
+  const bids: SealedBid[] = [];
+  for (const b of raw) {
+    if (!b || typeof b !== "object") continue;
+    const { playerId, amount } = b as Record<string, unknown>;
+    if (typeof playerId !== "number" || !valid.has(playerId) || seen.has(playerId)) continue;
+    if (typeof amount !== "number" || !Number.isInteger(amount) || amount < 0 || amount > STARTING_BUDGET) continue;
+    seen.add(playerId);
+    bids.push({ playerId, amount });
+  }
+  return bids;
 }
 
 interface TournamentEntry {
@@ -381,9 +400,9 @@ export async function POST(request: Request) {
   if (authError || !authData.user) return NextResponse.json({ error: "Session expired" }, { status: 401 });
   const userId = authData.user.id;
 
-  let body: { bids: SealedBid[] } | undefined;
+  let body: { bids: unknown[] } | undefined;
   try {
-    body = (await request.json()) as { bids: SealedBid[] };
+    body = (await request.json()) as { bids: unknown[] };
   } catch {
     return NextResponse.json({ error: "Bad request" }, { status: 400 });
   }
@@ -393,6 +412,7 @@ export async function POST(request: Request) {
 
   const week = currentWeek();
   const poolInfo = weekPool(week);
+  const bids = sanitizeBids(body.bids.slice(0, 500), poolInfo.id);
 
   let { data: tournament } = await supabase.from("daily_tournaments").select("*").eq("date", week).single();
 
@@ -424,7 +444,7 @@ export async function POST(request: Request) {
     user_id: userId,
     display_name: (profile?.display_name as string) ?? "GM",
     avatar_url: (profile?.avatar_url as string) ?? null,
-    bids: body.bids,
+    bids,
     joined_at: new Date().toISOString(),
   };
 
