@@ -26,7 +26,8 @@ export type GameMode =
   | "second-price"
   | "sealed-list"
   | "package-deal"
-  | "falling-price";
+  | "falling-price"
+  | "downhill";
 
 /** Minimal roster slot that any mode can produce. */
 export interface ModeRosterSlot {

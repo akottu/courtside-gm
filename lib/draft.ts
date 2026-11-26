@@ -113,6 +113,12 @@ export interface DraftState {
    * runner-up's bid. Winning against a pass costs $1 (or nothing on a $0 bid).
    */
   secondPrice?: boolean;
+  /**
+   * Downhill: every bid must be lower than that side's last bid ($0 is always
+   * allowed; passing doesn't count). Holds each side's last bid, null before
+   * its first.
+   */
+  downhill?: { user: number | null; cpu: number | null };
   /** Package Deal: each stand-in player id's real pair of players (lib/packageDeal). */
   packages?: Record<number, [Player, Player]>;
   /** X-Factor (Custom Games only): every pool player's trait and its chance per game (lib/xfactor). */
@@ -377,6 +383,8 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
     amount = Math.max(1, Math.min(state.cpuBudget, Math.round(amount * factor)));
   }
   if (state.allPay) return allPayShade(state, amount, difficulty);
+  // Downhill: the CPU can't go above its own last bid either.
+  if (state.downhill) return { passed: false, amount: Math.min(amount, downhillCap(state, "cpu")) };
   // Second Price: you only pay the other bid, so the best play is to bid what
   // a player is really worth. The CPU's normal bid is shaded below that, so
   // it bids a bit more here.
@@ -391,15 +399,44 @@ export function submitUserAction(state: DraftState, action: BidAction): DraftSta
   return resolveRound(state, action, cpuActionFor(state));
 }
 
+/** Downhill: the most a side may bid now (one under its last real bid; $0 always works). */
+export function downhillCap(state: Pick<DraftState, "downhill">, side: Side): number {
+  const last = state.downhill?.[side];
+  return last === null || last === undefined ? Infinity : Math.max(0, last - 1);
+}
+
+function downhillClamp(state: DraftState, side: Side, action: BidAction): BidAction {
+  if (!state.downhill || action.passed) return action;
+  return { passed: false, amount: Math.min(action.amount, downhillCap(state, side)) };
+}
+
 // Resolves one blind round from both sides' actions. Head-to-head calls this
 // directly (on the server, once both bids are in); the CPU game calls it
 // through submitUserAction.
 export function resolveRound(state: DraftState, userAction: BidAction, cpuAction: BidAction): DraftState {
+  const next = resolveBids(state, userAction, cpuAction);
+  if (!state.downhill || next === state) return next;
+  // Downhill: a real bid becomes that side's new ceiling; passes and $0 bids don't count.
+  const last = (side: Side, action: BidAction, budget: number) => {
+    const a = downhillClamp(state, side, action);
+    const amount = a.passed ? 0 : Math.min(a.amount, budget);
+    return amount > 0 ? amount : (state.downhill?.[side] ?? null);
+  };
+  return {
+    ...next,
+    downhill: {
+      user: last("user", userAction, state.userBudget),
+      cpu: last("cpu", cpuAction, state.cpuBudget),
+    },
+  };
+}
+
+function resolveBids(state: DraftState, userAction: BidAction, cpuAction: BidAction): DraftState {
   if (state.phase !== "bidding" || !state.currentPlayer) return state;
   const player = state.currentPlayer;
 
-  const u = normalizeAction(userAction, state.userBudget);
-  const c = normalizeAction(cpuAction, state.cpuBudget);
+  const u = normalizeAction(downhillClamp(state, "user", userAction), state.userBudget);
+  const c = normalizeAction(downhillClamp(state, "cpu", cpuAction), state.cpuBudget);
   const userPassed = u.passed;
   const userBid = u.bid;
   const cpuPassed = c.passed;

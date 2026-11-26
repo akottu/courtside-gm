@@ -184,6 +184,16 @@ const MODES: ModeInfo[] = [
     kind: "1v1",
     plays: ["CPU"],
   },
+  {
+    id: "downhill",
+    name: "Downhill",
+    emoji: "🪜",
+    color: ALT_MODE_COLOR,
+    href: "/downhill",
+    tagline: "Every bid must be lower than your last one",
+    kind: "1v1",
+    plays: ["CPU"],
+  },
 ];
 
 const TOP_N = 5;
@@ -254,6 +264,7 @@ const STANDINGS_LABEL: Record<string, string> = {
   "sealed-list": "total wins",
   "package-deal": "total wins",
   "falling-price": "total wins",
+  downhill: "total wins",
 };
 
 export default function AlternativeModes() {
@@ -486,6 +497,7 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
     modeId === "sealed-list" ||
     modeId === "package-deal" ||
     modeId === "falling-price" ||
+    modeId === "downhill" ||
     modeId === "xfactor"
   )
     return fetchWinsStandings(modeId);

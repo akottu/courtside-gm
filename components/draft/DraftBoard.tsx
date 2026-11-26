@@ -12,7 +12,7 @@ import RosterSlot from "@/components/RosterSlot";
 import NominationPicker, { NominatedBy, NominationWaiting } from "@/components/draft/NominationPicker";
 import RosterTabs from "@/components/draft/RosterTabs";
 import { chemistryBonuses, teammatePairs } from "@/lib/chemistry";
-import { canUserBid, openSlots, rulesOf, type DraftState } from "@/lib/draft";
+import { canUserBid, downhillCap, openSlots, rulesOf, type DraftState } from "@/lib/draft";
 import { getDraftRules } from "@/lib/draftRules";
 import type { RosterEntry } from "@/lib/types";
 import { expandPackageRoster } from "@/lib/packageDeal";
@@ -215,7 +215,7 @@ export default function DraftBoard({
             {draft.phase === "bidding" && !bidControls && (
               <BidInput
                 key={draft.currentPlayer?.id}
-                budget={draft.userBudget}
+                budget={draft.downhill ? Math.min(draft.userBudget, downhillCap(draft, "user")) : draft.userBudget}
                 opponentBudget={draft.cpuBudget}
                 disabled={!canUserBid(draft)}
                 disabledReason="You're out of budget — you'll automatically bid $0 on the rest (still winning any that go uncontested)."

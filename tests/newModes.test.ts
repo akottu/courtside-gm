@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createModeDraft, resolveRound, type DraftState } from "../lib/draft";
+import { createModeDraft, resolveRound, settle, type DraftState } from "../lib/draft";
 import { drawPool } from "../lib/pools";
 import { setSeed } from "../lib/rng";
 
@@ -89,4 +89,26 @@ test("Daily poll: two different modes a day, and the bots always split evenly", 
     assert.equal(x, y);
   }
   assert.deepEqual(pollFor("2026-12-01"), pollFor("2026-12-01"));
+});
+
+test("Downhill: each real bid caps the next one; $0 and passes don't count", async () => {
+  const { downhillCap } = await import("../lib/draft");
+  let s: DraftState = seeded("dh", () => ({
+    ...createModeDraft({ category: "modern-day", pool: drawPool("modern-day"), difficulty: "starter" }),
+    downhill: { user: null, cpu: null },
+  }));
+  assert.equal(downhillCap(s, "user"), Infinity);
+  s = seeded("dh1", () => resolveRound(s, { passed: false, amount: 6 }, { passed: false, amount: 3 }));
+  assert.equal(downhillCap(s, "user"), 5);
+  assert.equal(downhillCap(s, "cpu"), 2);
+  // Over the cap is held to the cap.
+  const before = s;
+  s = seeded("dh2", () => resolveRound(settle(s), { passed: false, amount: 9 }, { passed: true }));
+  assert.equal(s.reveal?.userBid, 5);
+  assert.equal(downhillCap(s, "user"), 4);
+  // A pass and a $0 bid leave it alone.
+  s = seeded("dh3", () => resolveRound(settle(s), { passed: true }, { passed: false, amount: 0 }));
+  assert.equal(downhillCap(s, "user"), 4);
+  assert.equal(downhillCap(s, "cpu"), 2);
+  assert.ok(before);
 });

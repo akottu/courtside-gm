@@ -42,6 +42,7 @@ const MODE_LABELS: Record<string, string> = {
   "sealed-list": "📝 Sealed List",
   "package-deal": "🔗 Package Deal",
   "falling-price": "⌛ Falling Price",
+  downhill: "🪜 Downhill",
 };
 
 /** Where "Play again" goes for each mode. */
@@ -59,6 +60,7 @@ function playAgainHref(game: GameRecord): string | null {
       "sealed-list",
       "package-deal",
       "falling-price",
+      "downhill",
     ].includes(mode)
   )
     return `/${mode}?category=${game.category}`;

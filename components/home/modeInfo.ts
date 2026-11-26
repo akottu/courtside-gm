@@ -19,6 +19,7 @@ export const MODE_INFO: Record<string, { name: string; icon: IconName; color: st
   "sealed-list": { name: "Sealed List", icon: "edit_note", color: ALT_MODE_COLOR },
   "package-deal": { name: "Package Deal", icon: "link", color: ALT_MODE_COLOR },
   "falling-price": { name: "Falling Price", icon: "hourglass_bottom", color: ALT_MODE_COLOR },
+  downhill: { name: "Downhill", icon: "stairs", color: ALT_MODE_COLOR },
 };
 
 export const modeInfo = (id: string | null | undefined) => MODE_INFO[id ?? "standard"] ?? MODE_INFO.standard;

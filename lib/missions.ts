@@ -39,6 +39,7 @@ const ALT_MODES = new Set([
   "sealed-list",
   "package-deal",
   "falling-price",
+  "downhill",
 ]);
 const isAltMode = (g: GameRecord) => ALT_MODES.has(g.mode ?? "");
 const isPvp = (g: GameRecord) => g.mode === "pvp_async" || g.mode === "pvp_live";
