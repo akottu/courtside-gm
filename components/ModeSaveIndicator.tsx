@@ -1,10 +1,10 @@
 "use client";
 
+import { postAsUser } from "@/lib/getAccessToken";
 import Icon from "@/components/Icon";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
-import { gameCoins } from "@/lib/coins";
 import { saveModeGame, type ModeSaveParams } from "@/lib/modeSave";
 import { supabase } from "@/lib/supabase";
 import { saveLastSetup } from "@/lib/lastSetup";
@@ -56,22 +56,14 @@ export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndica
     if (result.ok) {
       setStatus("saved");
 
-      // Award coins
-      const coinResult = gameCoins({
-        won: p.userWon,
-        isPvp: false,
-        seriesResult: p.seriesResult,
+      // Coins and the daily streak are decided on the server.
+      void postAsUser<{ total: number; breakdown: { label: string; amount: number }[] }>("/api/games/rewards", {
+        gameId: result.id,
+        flow: "mode",
         difficulty: diffRef.current,
+      }).then((r) => {
+        if (r.ok) setCoinsEarned({ total: r.total, breakdown: r.breakdown });
       });
-      setCoinsEarned(coinResult);
-      void Promise.resolve(supabase.rpc("award_coins", { amount: coinResult.total })).catch(() => {});
-
-      // Fire-and-forget: update daily streak
-      void (async () => {
-        try {
-          await supabase.rpc("update_daily_streak", { p_user_id: userId });
-        } catch {}
-      })();
     } else {
       setStatus("error");
       setMessage(result.error);

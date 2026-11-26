@@ -19,6 +19,29 @@ export async function authedUser(db: SupabaseClient, request: Request) {
   return data.user;
 }
 
+/** Signed in AND listed in the `admins` table, or a 401/403 HttpError. */
+export async function requireAdmin(db: SupabaseClient, request: Request) {
+  const user = await authedUser(db, request);
+  const { data: admin } = await db.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
+  if (!admin) throw new HttpError(403, "Not an admin.");
+  return user;
+}
+
+/**
+ * Vercel Cron sends `Authorization: Bearer <CRON_SECRET>`. Returns an error
+ * response when the request isn't from Vercel Cron, or null when it is. A
+ * missing CRON_SECRET is a misconfiguration and refuses every request rather
+ * than leaving the job open to anyone.
+ */
+export function cronAuthError(request: Request): Response | null {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return Response.json({ error: "CRON_SECRET is not set." }, { status: 500 });
+  if (request.headers.get("authorization") !== `Bearer ${secret}`) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  return null;
+}
+
 export async function displayName(db: SupabaseClient, userId: string): Promise<string> {
   const { data } = await db.from("profiles").select("display_name").eq("id", userId).maybeSingle();
   return (data?.display_name as string | undefined) || "GM";

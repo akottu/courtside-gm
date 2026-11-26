@@ -204,10 +204,5 @@ export async function settleGroup(
       `${shown === 1 ? "" : `${opts.winnerName} took 1st`}${rated}`.replace(/^ · /, "") || undefined,
       `/group/${match.id}`,
     );
-    void fetch(new URL("/api/generate-title", process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com"), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId: f.userId }),
-    }).catch(() => {});
   }
 }

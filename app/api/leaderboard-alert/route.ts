@@ -1,72 +1,62 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { authedUser, HttpError } from "@/lib/apiServer";
+import { getAdminClient } from "@/lib/supabaseAdmin";
 import { sendEmailToUser } from "@/lib/sendEmail";
 import { challengeLeaderboardEmail } from "@/lib/emailTemplates";
 import { currentChallenge } from "@/lib/challenge";
+import { currentDay } from "@/lib/missions";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 /**
- * Called after a game save to check if any player dropped in rankings.
- * POST { userId: string } — the user who just played (they may have displaced someone).
+ * Called after a signed-in player saves a game. If that game put them in the
+ * weekly challenge's top 5, email the players at ranks 4-6 that their spot
+ * may have changed. Each player gets at most one of these emails per day
+ * (Eastern), tracked in the email_sends table.
  */
 export async function POST(request: Request) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) return NextResponse.json({ ok: false }, { status: 500 });
+  const db = getAdminClient();
+  if (!db) return NextResponse.json({ ok: false }, { status: 500 });
 
-  let body: { userId: string } | undefined;
+  let userId: string;
   try {
-    body = (await request.json()) as { userId: string };
-  } catch {
-    return NextResponse.json({ ok: false }, { status: 400 });
+    userId = (await authedUser(db, request)).id;
+  } catch (e) {
+    const status = e instanceof HttpError ? e.status : 500;
+    return NextResponse.json({ ok: false }, { status });
   }
 
-  const userId = body?.userId;
-  if (!userId) return NextResponse.json({ ok: false }, { status: 400 });
-
-  const supabase = createClient(url, serviceKey);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com";
-
-  // --- CPU Leaderboard ---
-  // Get current top 5 + anyone who was previously top 5
-  const { data: lbRows } = await supabase.rpc("get_leaderboard", { p_min_games: 5, p_limit: 10 });
-  if (lbRows) {
-    const currentTop5 = (lbRows as { user_id: string }[]).slice(0, 5);
-    // CPU leaderboard alerts would need a previous-rank cache table.
-    // For now, challenge leaderboard alerts are more actionable.
-    void currentTop5;
-  }
-
-  // --- Weekly Challenge Leaderboard ---
   const challenge = currentChallenge();
-  const { data: standings } = await supabase.rpc("get_challenge_leaderboard", { p_week: challenge.week });
+  const { data: standings } = await db.rpc("get_challenge_leaderboard", { p_week: challenge.week });
+  const rows = (standings as { user_id: string }[] | null) ?? [];
+  const userRank = rows.findIndex((r) => r.user_id === userId) + 1;
+  if (userRank < 1 || userRank > 5) return NextResponse.json({ ok: true, sent: 0 });
 
-  if (standings && (standings as unknown[]).length > 0) {
-    const rows = standings as { user_id: string }[];
-    const currentRanks = new Map(rows.map((r, i) => [r.user_id, i + 1]));
+  const day = currentDay();
+  let sent = 0;
+  for (let i = 0; i < Math.min(rows.length, 6); i++) {
+    const row = rows[i];
+    const rank = i + 1;
+    if (rank < 4 || row.user_id === userId) continue;
 
-    // If the user who just played entered the top 5, notify anyone they displaced
-    const userRank = currentRanks.get(userId);
-    if (userRank && userRank <= 5) {
-      // Notify users at rank 4-6 that their position may have changed
-      rows.forEach((row, i) => {
-        const rank = i + 1;
-        if (row.user_id === userId) return;
-        if (rank >= 4 && rank <= 6) {
-          void sendEmailToUser(row.user_id, ({ displayName }) =>
-            challengeLeaderboardEmail({
-              displayName,
-              challengeName: challenge.categoryName,
-              previousRank: rank - 1,
-              currentRank: rank > 5 ? null : rank,
-              siteUrl,
-            }),
-          ).catch(() => {});
-        }
-      });
-    }
+    // Claim today's alert for this player; a duplicate key means they already got one.
+    const { error } = await db.from("email_sends").insert({ user_id: row.user_id, kind: "leaderboard_alert", day });
+    if (error) continue;
+
+    const ok = await sendEmailToUser(row.user_id, ({ displayName, userId: recipient }) =>
+      challengeLeaderboardEmail({
+        displayName,
+        challengeName: challenge.categoryName,
+        previousRank: rank - 1,
+        currentRank: rank > 5 ? null : rank,
+        siteUrl,
+        userId: recipient,
+      }),
+    );
+    if (ok) sent++;
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, sent });
 }

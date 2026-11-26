@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/supabaseAdmin";
+import { rejoinCode } from "@/lib/guestCode";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -85,7 +86,7 @@ export async function POST(request: NextRequest) {
   }
 
   return NextResponse.json(
-    { match, members: members ?? [], myList, _debug: { memberCount: members?.length ?? 0 } },
+    { match, members: members ?? [], myList, ...(guestId ? { rejoinCode: rejoinCode(guestId) } : {}) },
     {
       headers: NO_CACHE,
     },

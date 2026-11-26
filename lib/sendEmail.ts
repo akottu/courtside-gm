@@ -1,6 +1,7 @@
 import "server-only";
 import { Resend } from "resend";
 import { createServiceClient } from "@/lib/supabaseServer";
+import { unsubscribeHeaders } from "@/lib/unsubscribe";
 
 let resendInstance: Resend | null = null;
 
@@ -18,7 +19,7 @@ function getResend(): Resend | null {
  */
 export async function sendEmailToUser(
   userId: string,
-  emailFn: (data: { displayName: string; email: string }) => { subject: string; html: string },
+  emailFn: (data: { displayName: string; email: string; userId: string }) => { subject: string; html: string },
 ): Promise<boolean> {
   try {
     const resend = getResend();
@@ -39,6 +40,7 @@ export async function sendEmailToUser(
     const { subject, html } = emailFn({
       displayName: user.display_name as string,
       email: user.email as string,
+      userId,
     });
 
     const fromAddress = process.env.RESEND_FROM ?? "Courtside GM <updates@courtsidegm.com>";
@@ -47,6 +49,7 @@ export async function sendEmailToUser(
       to: user.email as string,
       subject,
       html,
+      headers: unsubscribeHeaders(process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com", userId),
     });
 
     if (error) {

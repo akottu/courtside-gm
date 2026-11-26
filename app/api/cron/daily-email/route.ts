@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { cronAuthError } from "@/lib/apiServer";
+import { unsubscribeHeaders } from "@/lib/unsubscribe";
 import { Resend } from "resend";
 import { createServiceClient } from "@/lib/supabaseServer";
 import { notifyMany } from "@/lib/notify";
@@ -11,11 +13,8 @@ export const runtime = "nodejs";
 // Vercel Cron sends a GET request. Protect it with CRON_SECRET so
 // random visitors can't trigger a mass-email.
 export async function GET(request: Request) {
-  const authHeader = request.headers.get("authorization");
-  const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denied = cronAuthError(request);
+  if (denied) return denied;
 
   const resendKey = process.env.RESEND_API_KEY;
   if (!resendKey) {
@@ -105,6 +104,7 @@ export async function GET(request: Request) {
       challengeTimeLeft: remaining,
       challengeRank: rankByUser.get(user.id as string) ?? null,
       siteUrl,
+      userId: user.id as string,
     });
 
     try {
@@ -113,6 +113,7 @@ export async function GET(request: Request) {
         to: user.email as string,
         subject,
         html,
+        headers: unsubscribeHeaders(siteUrl, user.id as string),
       });
 
       if (sendError) {

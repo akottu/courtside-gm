@@ -1,6 +1,6 @@
 # Courtside GM: Fixes & Restructure Plan
 
-Status: **Phase 1 in progress** (branch `phase-1-safety-net`). Each phase needs approval before work starts.
+Status: **Phase 1 done** (PR #5). **Phase 0 in progress** (branch `phase-0-security`, built on Phase 1). Order agreed: Phase 0, then Phase 2. Each phase needs approval before work starts.
 
 > **Line numbers may be stale.** 50 commits (about 14k lines) landed on `main` between the review and the start of Phase 1. Re-verify every finding against the current code before acting on it.
 
@@ -87,51 +87,51 @@ Dependencies point downward only. The UI never touches the database. The domain 
 
 These are live risks today, independent of the restructure. Verify each one against production first.
 
-- [ ] **0.1 The admin route is effectively public.**
+- [x] **0.1 The admin route is effectively public.** **Status:** Done: uses the `admins` table, like /admin/funnel.
   - Problem: `app/api/admin/regen-titles/route.ts:57` only compares `body.adminEmail` to an email hardcoded in the source.
   - Fix: verify the Bearer JWT, check the user ID against an `ADMIN_USER_IDS` env var, and remove the email from the code. The `CREATOR_ID` and `SYSTEM` prompt are duplicated with `generate-title`; dedupe them later in Phase 5.
-- [ ] **0.2 Anyone can create coins.**
+- [x] **0.2 Anyone can create coins.** **Status:** Code done: `/api/games/rewards` + `coin_awards` ledger (once per award, 5000/day cap, 30-minute window). Lockdown SQL (part B) pending.
   - Problem: `supabase/coins.sql:35-58`. `award_coins(amount)` and `award_coins_server(uid, amount)` are SECURITY DEFINER with the default PUBLIC execute permission. The browser calls `award_coins` with the amount it computed itself (`components/GameSaveIndicator.tsx:112,129,154`).
   - Fix:
     - `revoke all ... from public` on both functions.
     - Grant `award_coins_server` to `service_role` only.
     - Award coins server-side only.
-- [ ] **0.3 Purchases trust a price from the client.**
+- [x] **0.3 Purchases trust a price from the client.** **Status:** Code done: `/api/purchase` looks up prices and checks pool eligibility. Cosmetic achievement checks are still browser-side (follow-up). Lockdown SQL (part B) pending.
   - Problem: `purchase_pool(pool_id, cost)` and `purchase_cosmetic(cosmetic_id, cost)` accept `cost` from the browser, so a cost of 0 or a negative cost works.
   - Fix: look up prices on the server, and revoke from public.
 - [ ] **0.4 The profile update policy is too broad.**
   - Problem: `supabase/schema.sql:137`. Users can update any column of their own profile row, including `coins`, `purchased_*`, `unlocked_pools`, `streak_*`, `gm_title` and `username`.
   - Fix: column-level `grant update (display_name, avatar_url, email_notifications)`, or move these fields to a table that only the server writes.
-- [ ] **0.5 `guest_tokens` has no RLS** (`supabase/guest-tokens.sql`).
+- [x] **0.5 `guest_tokens` has no RLS** (`supabase/guest-tokens.sql`). **Status:** the production audit shows RLS is already on, with no policies; nothing to do.
   - Fix: enable RLS with no policies, so only the server can use the table.
-- [ ] **0.6 Notification spoofing and possible XSS.**
+- [x] **0.6 Notification spoofing and possible XSS.** **Status:** Done: `invite` op only, server-built wording and same-site link; the bell only follows same-site paths.
   - Problem: the `send` op in `app/api/notifications/route.ts:62-83` lets any user send any title, body and `link` to any user. `components/NotificationBell.tsx:53` renders `link` in `<Link href>`, which allows `javascript:` URLs.
   - Fix:
     - Build notifications on the server.
     - Allow only relative links.
     - Whitelist `type` values.
     - Cap field lengths.
-- [ ] **0.7 The cron secret check is optional.**
+- [x] **0.7 The cron secret check is optional.** **Status:** Done. User confirmed `CRON_SECRET` is set in Vercel.
   - Problem: `if (cronSecret && ...)` in `app/api/cron/daily-email/route.ts:16`, `streak-reminder/route.ts:15` and `backfill/route.ts:36`. When `CRON_SECRET` is unset, anyone can trigger the jobs.
   - Fix: return 401 (or 500) when the secret is missing.
-- [ ] **0.8 Unauthenticated endpoints.**
+- [x] **0.8 Unauthenticated endpoints.** **Status:** Done. Per the user, at most once a day each: leaderboard alerts are deduped per recipient per day (`email_sends`), and the public generate-title route is gone. Titles regenerate nightly at midnight Eastern (`/api/cron/gm-titles`).
   - `app/api/leaderboard-alert/route.ts:25-66`: no auth, and it takes `userId` from the body, so it can be used to spam emails.
     - Fix: require a JWT, and dedupe alerts per user per day.
   - `app/api/generate-title/route.ts:139-148`: accepts any `userId`.
     - Fix: require a JWT, plus an internal secret header for the server-to-server calls from `match/route.ts:200` and `group/route.ts:252`.
-- [ ] **0.9 The unsubscribe link is unsafe and never sent.**
+- [x] **0.9 The unsubscribe link is unsafe and never sent.** **Status:** Done. Also fixed: unsubscribe set `email_daily`, but sending checks `email_notifications`, so it never worked.
   - Problem: `app/api/unsubscribe/route.ts:15-26` changes state on a GET with no token. No caller passes `userId` into the email templates (`lib/emailTemplates.ts:21,117`), so the one-click link is never rendered.
   - Fix:
     - Use an HMAC-signed token.
     - Make the change with POST, and add a `List-Unsubscribe` header.
     - Pass `userId` to the templates.
-- [ ] **0.10 Guests can be taken over by name.**
+- [x] **0.10 Guests can be taken over by name.** **Status:** Done (user chose option A). Rejoining needs name + a 6-character rejoin code shown to the guest during the game (`lib/guestCode.ts`, derived from the guest id, no DB change). A failed token insert now fails the join.
   - Problem: `app/api/group/guest/route.ts:43-66` returns a guest's existing token to anyone who knows the match ID and the guest's name. A failed token insert at line 87 is only logged.
   - Fix: allow rejoin only with the stored token or a device secret, and make a failed insert throw.
-- [ ] **0.11 A host who also plays can see sealed bids.**
+- [x] **0.11 A host who also plays can see sealed bids.** **Status:** Done: the view is refused and hidden while the host is playing.
   - Problem: `app/api/group/host-view/route.ts:36` checks only `host_id`. When `host_plays` is set (`group/route.ts:94`), the host can read all bids and then resubmit their own list, because the list is upserted (`group/route.ts:538`).
   - Fix: reject the request when the host is seated, or until all lists are in.
-- [ ] **0.12 Database policy holes.**
+- [ ] **0.12 Database policy holes.** **Status:** lockdown written in `supabase/phase0-lockdown.sql` from the 2026-11-25 production audit; run it after deploy. It covers tournaments, challenges (column grants), friendships, profile columns, and a new finding: production let anyone read live round-by-round group bids. Deferred, low risk: public read of profiles and games (coins and email setting visible), chat display-name spoofing, and `get_friends(for_user)`.
   - `daily-tournament.sql:26-32`: any authenticated user can UPDATE any tournament, and INSERT is `with check (true)`. Fix: drop both policies; the server uses the service role.
   - `challenges.sql:39-42`: the claimer can rewrite any column. Fix: claim through an RPC, or limit the columns.
   - `friendships.sql:33`: the UPDATE policy has no WITH CHECK, so a requester can accept their own request. Fix: add a WITH CHECK. Also, `get_friends(for_user)` returns anyone's friend list.
@@ -141,7 +141,7 @@ These are live risks today, independent of the restructure. Verify each one agai
 - [ ] **0.13 SECURITY DEFINER functions without a fixed `search_path`.**
   - Functions: all of `coins.sql` and `friendships.sql`; `usernames.sql` (`change_username`, `get_profile_by_username`); `mode-leaderboard.sql`.
   - Fix: add `set search_path = ''`. Also clamp the limit and revoke public on `get_mode_leaderboard`.
-- [ ] **0.14 Unvalidated input and over-exposed data.**
+- [x] **0.14 Unvalidated input and over-exposed data.** **Status:** Done: bids validated against the week's pool; `_debug` removed. `group/state` still selects `*` (all columns are game-visible).
   - `app/api/tournament/route.ts:357,398` stores `body.bids` as-is. Fix: validate the shape, cap the count, and require integer amounts.
   - `app/api/group/state/route.ts` selects `*` and returns `_debug` (line 91). Fix: select only the needed columns, and remove `_debug`.
 - [ ] **0.15 Game results are trusted from the client.** `lib/gameRecords.ts:181` and `lib/modeSave.ts:105` insert client-computed `user_won` and ratings, and these feed the leaderboards. The full fix is in Phase 5.1.
@@ -157,7 +157,7 @@ These are live risks today, independent of the restructure. Verify each one agai
   - "round by round… slot choices actually come up" fails.
 - [x] **1.2 Run `npm ci`.** Done; tsc is clean. Local `node_modules` is out of sync with the lockfile, so `resend` and `@next/third-parties` are missing and 4 tsc errors appear.
 - [x] **1.3 Add CI** (GitHub Actions) that runs lint, typecheck and test on every push and PR. Done in `.github/workflows/ci.yml`; it also runs `build`.
-- [x] **1.4 Tooling.** Done, except that the one-time Prettier reformat of the codebase is pending a decision, so `format:check` is not in CI yet.
+- [x] **1.4 Tooling.** Done, including the one-time Prettier reformat; `format:check` runs in CI.
   - Add a `typecheck` script (`tsc --noEmit`).
   - Add Prettier and a `format` script.
   - Change the `test` script to a glob: `tsx --test 'tests/**/*.test.ts'`. Today new test files are silently skipped.
@@ -179,7 +179,7 @@ These are live risks today, independent of the restructure. Verify each one agai
   - Logic files: `lib/featuredMode.ts`, `lib/syntheticPlayers.ts`, `lib/profileUrl.ts`
   - Commented-out code, for example `app/play/friends/page.tsx:8,23`
   - The unused `matchCode` prop in `components/InviteByName.tsx:27`
-- [ ] **1.6 Decide on the `/career` and `/tournament` pages.** The user wants both removed, to come back once the features are built. Findings, 2026-11-25:
+- [x] **1.6 `/career` and `/tournament`:** removed from the sitemap only; the pages stay until the features ship. The user wants both removed, to come back once the features are built. Findings, 2026-11-25:
   - `/career` is "Story Mode – coming soon". The home page and `PlayButtons` show a coming-soon label. Old Story Mode games link to it (`app/game/[id]/page.tsx:40`), and "last setup" can route there (`lib/lastSetup.ts:62`). The `career` mode is in `GameMode` and the DB mode check.
   - `/tournament` is still fed in the background: `components/GameSaveIndicator.tsx:227` POSTs every finished game to `/api/tournament`.
   - Open: remove only the sitemap entries, or also the pages and their background code?

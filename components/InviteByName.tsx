@@ -22,9 +22,9 @@ interface SearchResult {
  * AND sends an in-app notification to the target player.
  */
 export default function InviteByName({ matchLink }: { matchLink: string }) {
-  const { user, displayName } = useAuth();
+  const { user } = useAuth();
   const { friends } = useFriends();
-  const { sendNotification } = useNotifications();
+  const { sendInvite } = useNotifications();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [invited, setInvited] = useState<Set<string>>(new Set());
@@ -68,11 +68,8 @@ export default function InviteByName({ matchLink }: { matchLink: string }) {
     void navigator.clipboard?.writeText(matchLink);
     trackShare("invite");
 
-    // Send in-app notification to the target player
-    const myName = displayName ?? "Someone";
-    // Extract match path from full URL for the link
-    const path = matchLink.replace(/^https?:\/\/[^/]+/, "");
-    void sendNotification(targetId, "match_invite", `${myName} invited you to a draft`, "Tap to join the game", path);
+    // In-app invite; the server writes the wording and link.
+    void sendInvite(targetId, new URL(matchLink).pathname);
 
     setInvited((prev) => new Set(prev).add(targetId));
     setTimeout(() => {

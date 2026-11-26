@@ -1,38 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { getAdminClient } from "@/lib/supabaseAdmin";
+import { verifyUnsubscribe } from "@/lib/unsubscribe";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 /**
- * One-click unsubscribe: GET /api/unsubscribe?uid=<userId>
+ * Email unsubscribe: /api/unsubscribe?uid=<userId>&sig=<signature>
  *
- * Sets email_daily=false on the user's profile. No auth needed —
- * the uid in the email is enough (CAN-SPAM requires one-click).
- * Returns a simple HTML confirmation page.
+ * The signature (lib/unsubscribe.ts) proves the link came from an email we
+ * sent that user, so nobody can unsubscribe someone else.
+ *
+ * GET shows a confirmation page with a button, so link scanners and preview
+ * bots that open the link don't unsubscribe anyone. POST unsubscribes; mail
+ * apps' built-in "Unsubscribe" button (List-Unsubscribe-Post) uses it.
  */
-export async function GET(req: NextRequest) {
+
+function params(req: NextRequest): { uid: string; sig: string } | null {
   const uid = req.nextUrl.searchParams.get("uid");
+  const sig = req.nextUrl.searchParams.get("sig");
+  if (!uid || !sig || !verifyUnsubscribe(uid, sig)) return null;
+  return { uid, sig };
+}
 
-  if (!uid || !supabaseUrl || !supabaseServiceKey) {
-    return new NextResponse("Missing parameters", { status: 400 });
-  }
-
-  const supabase = createClient(supabaseUrl, supabaseServiceKey);
-
-  const { error } = await supabase.from("profiles").update({ email_daily: false }).eq("id", uid);
-
-  if (error) {
-    return new NextResponse("Something went wrong. Try turning off emails from your profile page.", { status: 500 });
-  }
-
-  // Return a simple branded confirmation page
+function page(title: string, body: string, status = 200): NextResponse {
+  const profileUrl = `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com"}/profile`;
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Unsubscribed — Courtside GM</title>
+  <meta name="robots" content="noindex">
+  <title>${title} — Courtside GM</title>
   <style>
     body { margin:0; padding:0; background:#0a0a0a; color:#fff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; display:flex; align-items:center; justify-content:center; min-height:100vh; }
     .card { text-align:center; max-width:400px; padding:40px 24px; }
@@ -40,18 +39,43 @@ export async function GET(req: NextRequest) {
     p { font-size:15px; color:#a3a3a3; line-height:1.6; margin:0 0 24px; }
     a { color:#f59e0b; text-decoration:none; font-weight:600; }
     a:hover { text-decoration:underline; }
+    button { background:#f59e0b; color:#0a0a0a; border:0; border-radius:8px; padding:12px 24px; font-size:15px; font-weight:700; cursor:pointer; }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>Courtside GM</h1>
-    <p>You've been unsubscribed from email notifications. You won't receive any more emails from us.</p>
-    <p>Changed your mind? You can turn emails back on from <a href="${process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.courtsidegm.com"}/profile">your profile</a>.</p>
+    ${body.replace("{profile}", `<a href="${profileUrl}">your profile</a>`)}
   </div>
 </body>
 </html>`;
+  return new NextResponse(html, { status, headers: { "Content-Type": "text/html; charset=utf-8" } });
+}
 
-  return new NextResponse(html, {
-    headers: { "Content-Type": "text/html" },
-  });
+const INVALID = "<p>This unsubscribe link isn't valid. You can turn emails off from {profile}.</p>";
+
+export async function GET(req: NextRequest) {
+  const p = params(req);
+  if (!p) return page("Unsubscribe", INVALID, 400);
+  const action = `/api/unsubscribe?uid=${encodeURIComponent(p.uid)}&sig=${encodeURIComponent(p.sig)}`;
+  return page(
+    "Unsubscribe",
+    `<p>Stop all emails from Courtside GM?</p>
+    <form method="post" action="${action}"><button type="submit">Unsubscribe</button></form>`,
+  );
+}
+
+export async function POST(req: NextRequest) {
+  const p = params(req);
+  if (!p) return page("Unsubscribe", INVALID, 400);
+  const db = getAdminClient();
+  if (!db) return page("Unsubscribe", "<p>Something went wrong. Try turning off emails from {profile}.</p>", 500);
+
+  const { error } = await db.from("profiles").update({ email_notifications: false }).eq("id", p.uid);
+  if (error) return page("Unsubscribe", "<p>Something went wrong. Try turning off emails from {profile}.</p>", 500);
+
+  return page(
+    "Unsubscribed",
+    "<p>You've been unsubscribed. You won't receive any more emails from us.</p><p>Changed your mind? Turn emails back on from {profile}.</p>",
+  );
 }
