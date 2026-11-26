@@ -26,7 +26,19 @@ interface RosterSlotProps {
   onPlace?: (index: number) => void;
 }
 
-export default function RosterSlot({ entry, index, placeable = false, penalty, showRating = true, chemistrySlots, chemistryBonus, category, slotLabel, slotPenalty: slotPenaltyFn = penaltyForSlot, onPlace }: RosterSlotProps) {
+export default function RosterSlot({
+  entry,
+  index,
+  placeable = false,
+  penalty,
+  showRating = true,
+  chemistrySlots,
+  chemistryBonus,
+  category,
+  slotLabel,
+  slotPenalty: slotPenaltyFn = penaltyForSlot,
+  onPlace,
+}: RosterSlotProps) {
   const positionLabel = slotLabel ?? ROSTER_POSITIONS[index];
 
   let slot;
@@ -51,16 +63,19 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
     const effectiveRating = entry.player.rating - slotPenalty;
     const hasChemistry = chemistrySlots?.has(index) ?? false;
     const playerCountry = (entry.player as Player & { country?: string }).country;
-    const badge = category === "international" && playerCountry
-      ? countryCode(playerCountry)
-      : entry.player.teams[0] ? teamAbbrev(entry.player.teams[0]) : null;
+    const badge =
+      category === "international" && playerCountry
+        ? countryCode(playerCountry)
+        : entry.player.teams[0]
+          ? teamAbbrev(entry.player.teams[0])
+          : null;
 
     slot = (
-      <div className={`flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border px-2.5 py-2 ${
-        hasChemistry
-          ? "border-emerald-500/40 bg-emerald-500/5"
-          : "border-neutral-800 bg-[#141414]"
-      }`}>
+      <div
+        className={`flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border px-2.5 py-2 ${
+          hasChemistry ? "border-emerald-500/40 bg-emerald-500/5" : "border-neutral-800 bg-[#141414]"
+        }`}
+      >
         <PlayerSilhouette
           teams={entry.player.teams}
           number={entry.player.number}
@@ -71,11 +86,11 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
           <div className="flex items-center gap-1.5">
             <p className="truncate text-sm font-semibold text-white">{entry.player.name}</p>
             {badge && (
-              <span className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold leading-none ${
-                hasChemistry
-                  ? "bg-emerald-500/20 text-emerald-400"
-                  : "bg-neutral-800 text-neutral-500"
-              }`}>
+              <span
+                className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold leading-none ${
+                  hasChemistry ? "bg-emerald-500/20 text-emerald-400" : "bg-neutral-800 text-neutral-500"
+                }`}
+              >
                 {badge}
               </span>
             )}
@@ -88,9 +103,7 @@ export default function RosterSlot({ entry, index, placeable = false, penalty, s
           <span className="font-mono text-xs text-amber-400">${entry.paid}</span>
           {showRating ? (
             <div className="flex items-center gap-1">
-              {slotPenalty > 0 && (
-                <span className="text-[10px] font-bold text-red-400">−{slotPenalty}</span>
-              )}
+              {slotPenalty > 0 && <span className="text-[10px] font-bold text-red-400">−{slotPenalty}</span>}
               {hasChemistry && chemistryBonus ? (
                 <span className="text-[10px] font-bold text-emerald-400">+{chemistryBonus}</span>
               ) : null}

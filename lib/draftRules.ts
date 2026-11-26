@@ -7,12 +7,7 @@
  * finished roster is rearranged into its best lineup. A DraftState names its
  * rules by id (so it stays plain, serializable data); missing means standard.
  */
-import {
-  BLACKTOP_POSITIONS,
-  BLACKTOP_ROSTER_SIZE,
-  blacktopPenalty,
-  optimalBlacktopAssignment,
-} from "./blacktop";
+import { BLACKTOP_POSITIONS, BLACKTOP_ROSTER_SIZE, blacktopPenalty, optimalBlacktopAssignment } from "./blacktop";
 import { GM_POSITIONS, GM_ROSTER_SIZE, GM_SLOT_WEIGHTS, gmPenalty, optimalGmAssignment } from "./fullGm";
 import { optimalAssignment, penaltyForSlot } from "./positionPenalty";
 import { ROSTER_POSITIONS, ROSTER_SIZE, type Player, type Roster, type RosterEntry } from "./types";
@@ -82,7 +77,11 @@ const BLACKTOP: DraftRules = {
     const entries = filled(roster);
     if (entries.length <= 1) return roster;
     // optimalBlacktopAssignment returns slot → player index.
-    return placeBySlot(BLACKTOP_ROSTER_SIZE, entries, optimalBlacktopAssignment(entries.map((e) => e.player as Player)));
+    return placeBySlot(
+      BLACKTOP_ROSTER_SIZE,
+      entries,
+      optimalBlacktopAssignment(entries.map((e) => e.player as Player)),
+    );
   },
 };
 

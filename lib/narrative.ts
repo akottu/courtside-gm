@@ -168,7 +168,13 @@ const HEAD_SEVEN = ["Survived in seven", "{Star} wins Game 7", "Seven games deep
 const HEAD_UPSET = ["Upset in {games}", "{Star} spoils the script", "The underdog bites", "Paper lies"];
 const HEAD_COMEBACK = ["{Star} leads the comeback", "Back from the brink", "Down, not out"];
 const HEAD_DOMINANT = ["Never in doubt", "{Star} and company roll", "No contest"];
-const HEAD_SERIES = ["{Star} delivers", "{Star} carries the load", "{Star} takes over", "Done in {games}", "{Star} answers the bell"];
+const HEAD_SERIES = [
+  "{Star} delivers",
+  "{Star} carries the load",
+  "{Star} takes over",
+  "Done in {games}",
+  "{Star} answers the bell",
+];
 const HEAD_GAME_CLOSE = ["Survived by a bucket", "{Star} edges it {score}", "Down to the last bucket"];
 const HEAD_GAME_BLOWOUT = ["No contest", "{Star} runs the park", "{Star} rolls {score}"];
 const HEAD_GAME = ["{Star} owns the blacktop", "{Star} takes it {score}", "{Star} gets to 21 first"];
@@ -198,7 +204,8 @@ function seriesBody(series: SeriesResult, userRoster: Roster, cpuRoster: Roster)
     games: NUMBER_WORDS[series.games.length] ?? String(series.games.length),
   };
   if (winnerStars[0]) Object.assign(vars, { s1: label(winnerStars[0]), n1: winnerStars[0].name });
-  if (winnerStars[1]) Object.assign(vars, { s2: label(winnerStars[1]), n2: winnerStars[1].name, unit: unitLabel(winnerStars) });
+  if (winnerStars[1])
+    Object.assign(vars, { s2: label(winnerStars[1]), n2: winnerStars[1].name, unit: unitLabel(winnerStars) });
   if (loserStar) Object.assign(vars, { star: label(loserStar), starN: loserStar.name });
   const say = (bank: string[], extra: Record<string, string> = {}) => fill(pick(bank), { ...vars, ...extra });
 
@@ -223,7 +230,10 @@ function seriesBody(series: SeriesResult, userRoster: Roster, cpuRoster: Roster)
 
   // 3. Positional mismatch callout: a concrete cause worth naming on its own.
   const m = findMismatches(loserRoster, rules)[0];
-  if (m) sentences.push(say(T.MISMATCH, { mp: m.player.name, mpos: m.player.positions.join("/"), slot: rules.slotLabels[m.idx] }));
+  if (m)
+    sentences.push(
+      say(T.MISMATCH, { mp: m.player.name, mpos: m.player.positions.join("/"), slot: rules.slotLabels[m.idx] }),
+    );
 
   // 4. A notable blowout earlier in the series, if there was one.
   const earlierBlowout = series.games
@@ -232,7 +242,11 @@ function seriesBody(series: SeriesResult, userRoster: Roster, cpuRoster: Roster)
     .sort((a, b) => Math.abs(b.userScore - b.cpuScore) - Math.abs(a.userScore - a.cpuScore))[0];
   if (earlierBlowout) {
     sentences.push(
-      say(T.BLOWOUT, { B: squadLabel(earlierBlowout.userWin ? "user" : "cpu"), g: String(earlierBlowout.game), score: scoreline(earlierBlowout) })
+      say(T.BLOWOUT, {
+        B: squadLabel(earlierBlowout.userWin ? "user" : "cpu"),
+        g: String(earlierBlowout.game),
+        score: scoreline(earlierBlowout),
+      }),
     );
   }
 
@@ -250,7 +264,8 @@ function seriesBody(series: SeriesResult, userRoster: Roster, cpuRoster: Roster)
     // Skip the top star the opener already named.
     .filter((e) => e.player.id !== winnerStars[0]?.id)
     .sort((a, b) => b.player.rating - a.player.rating)[0];
-  if (bargain && sentences.length < 6) sentences.push(say(T.BARGAIN, { bp: label(bargain.player), bpaid: String(bargain.paid) }));
+  if (bargain && sentences.length < 6)
+    sentences.push(say(T.BARGAIN, { bp: label(bargain.player), bpaid: String(bargain.paid) }));
 
   // 7. Closing: the losing side's best player, and the final tally.
   if (loserStar) sentences.push(say(isSweep && rand() < 0.5 ? T.CLOSING_SWEEP : T.CLOSING));
@@ -299,10 +314,7 @@ const GAME_UPSET = [
   "{W} did it with the lesser roster on paper.",
   "On paper {L} had the better three; on the court it didn't matter.",
 ];
-const GAME_TALENT = [
-  "{Wp} three was simply better, man for man.",
-  "{W} won the draft, then won the game.",
-];
+const GAME_TALENT = ["{Wp} three was simply better, man for man.", "{W} won the draft, then won the game."];
 const GAME_MISMATCH = [
   "{mp} ({mpos}) was out of place at {slot}, and {Lp} lineup paid for it.",
   "Playing {mp} ({mpos}) at {slot} cost {L} more than it could afford.",
@@ -335,11 +347,13 @@ export function generateGameNarrative(series: SeriesResult, userRoster: Roster, 
     score: scoreline(game),
   };
   const say = (bank: string[], extra: Record<string, string> = {}) => fill(pick(bank), { ...vars, ...extra });
-  const positionsOf = (roster: Roster, name: string) => roster.find((e) => e?.player.name === name)?.player.positions.join("/") ?? "";
+  const positionsOf = (roster: Roster, name: string) =>
+    roster.find((e) => e?.player.name === name)?.player.positions.join("/") ?? "";
   const sentences: string[] = [];
 
   const top = topScorer(winBox);
-  if (top) sentences.push(say(GAME_LEAD, { top: top.name, tpos: positionsOf(winnerRoster, top.name), pts: String(top.pts) }));
+  if (top)
+    sentences.push(say(GAME_LEAD, { top: top.name, tpos: positionsOf(winnerRoster, top.name), pts: String(top.pts) }));
 
   const margin = Math.abs(game.userScore - game.cpuScore);
   sentences.push(say(margin <= 2 ? GAME_CLOSE : margin >= 8 ? GAME_BLOWOUT : GAME_NORMAL));
@@ -355,11 +369,20 @@ export function generateGameNarrative(series: SeriesResult, userRoster: Roster, 
   const m = findMismatches(loserRoster, rules)[0];
   if (m) {
     const label = rules.slotLabels[m.idx];
-    sentences.push(say(GAME_MISMATCH, { mp: m.player.name, mpos: m.player.positions.join("/"), slot: BLACKTOP_SLOT_NAMES[label] ?? label }));
+    sentences.push(
+      say(GAME_MISMATCH, {
+        mp: m.player.name,
+        mpos: m.player.positions.join("/"),
+        slot: BLACKTOP_SLOT_NAMES[label] ?? label,
+      }),
+    );
   }
 
   const theirs = topScorer(loseBox);
-  if (theirs && theirs.pts > 0) sentences.push(say(GAME_LOSER, { lp: theirs.name, lpos: positionsOf(loserRoster, theirs.name), lpts: String(theirs.pts) }));
+  if (theirs && theirs.pts > 0)
+    sentences.push(
+      say(GAME_LOSER, { lp: theirs.name, lpos: positionsOf(loserRoster, theirs.name), lpts: String(theirs.pts) }),
+    );
 
   return finish(sentences);
 }

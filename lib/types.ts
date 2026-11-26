@@ -44,8 +44,8 @@ export interface PoolEntry {
   number: number;
   positions: string[];
   era: string;
-  team: string;       // primary team for this pool
-  teams: string[];    // all teams (for chemistry)
+  team: string; // primary team for this pool
+  teams: string[]; // all teams (for chemistry)
   rating: number;
   accolades: string[];
   country: string;

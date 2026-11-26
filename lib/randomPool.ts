@@ -11,7 +11,11 @@ let _viablePools: string[] | null = null;
 export function viablePools(minPlayers = 10): string[] {
   if (_viablePools && minPlayers === 10) return _viablePools;
   const pools = allPoolIds().filter((id) => {
-    try { return getPool(id).length >= minPlayers; } catch { return false; }
+    try {
+      return getPool(id).length >= minPlayers;
+    } catch {
+      return false;
+    }
   });
   if (minPlayers === 10) _viablePools = pools;
   return pools;

@@ -3,7 +3,10 @@
  * Guards against the AI returning reasoning text instead of just the nickname.
  */
 export function parseGmTitle(raw: string): { parsedTitle: string | null; parsedReason: string | null } {
-  const lines = raw.split("\n").map((l) => l.trim()).filter(Boolean);
+  const lines = raw
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
   let candidate = (lines[0] ?? "").replace(/^["']|["'.]$/g, "").trim();
 
   // If the first line is too long (>30 chars), it's probably reasoning, not a title.
@@ -31,11 +34,11 @@ export function parseGmTitle(raw: string): { parsedTitle: string | null; parsedR
 
     // Reject if it looks like AI reasoning / meta-commentary
     const looksLikeReasoning =
-      reason.length > 100 ||                          // Way too long
-      reason.split(/\s+/).length > 20 ||              // More than 20 words
+      reason.length > 100 || // Way too long
+      reason.split(/\s+/).length > 20 || // More than 20 words
       /keeping to|distinctive style|1-3 words|format:|actually,/i.test(reason) || // Meta-commentary
-      /\bi chose\b|\bi picked\b|\blet me\b|\bhere'?s\b/i.test(reason) ||         // AI self-reference
-      reason.includes(candidate);                       // Repeats the title — probably reasoning
+      /\bi chose\b|\bi picked\b|\blet me\b|\bhere'?s\b/i.test(reason) || // AI self-reference
+      reason.includes(candidate); // Repeats the title — probably reasoning
 
     if (!looksLikeReasoning && reason.length > 5) {
       // Capitalize first letter

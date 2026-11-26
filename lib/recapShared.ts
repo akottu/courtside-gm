@@ -45,7 +45,7 @@ export function recapPlayers(roster: Roster): RecapPlayer[] {
             paid: entry.paid,
           },
         ]
-      : []
+      : [],
   );
 }
 

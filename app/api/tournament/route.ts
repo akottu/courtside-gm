@@ -17,10 +17,22 @@ const BUDGET = 25;
 const TOURNAMENT_POOL_SIZE = 40;
 
 const CPU_NAMES = [
-  "Jordan M.", "Marcus T.", "Chris W.", "Darius J.",
-  "Malik R.", "Tyler B.", "Brandon K.", "Jaylen H.",
-  "Devon P.", "Andre S.", "Isaiah C.", "Nate L.",
-  "Cameron D.", "Xavier G.", "Khalil F.", "Ryan A.",
+  "Jordan M.",
+  "Marcus T.",
+  "Chris W.",
+  "Darius J.",
+  "Malik R.",
+  "Tyler B.",
+  "Brandon K.",
+  "Jaylen H.",
+  "Devon P.",
+  "Andre S.",
+  "Isaiah C.",
+  "Nate L.",
+  "Cameron D.",
+  "Xavier G.",
+  "Khalil F.",
+  "Ryan A.",
 ];
 
 interface SealedBid {
@@ -32,12 +44,11 @@ interface TournamentEntry {
   user_id: string;
   display_name: string;
   avatar_url: string | null;
-  bids: SealedBid[];         // Raw bids — not resolved until all 8 are in
-  team_rating?: number;      // Only populated after resolution
+  bids: SealedBid[]; // Raw bids — not resolved until all 8 are in
+  team_rating?: number; // Only populated after resolution
   joined_at: string;
   is_cpu?: boolean;
 }
-
 
 function currentWeek(): string {
   const now = new Date();
@@ -50,9 +61,18 @@ function currentWeek(): string {
 
 function weekPool(week: string): { id: string; name: string } {
   const POOLS = [
-    "modern-day", "all-stars", "hall-of-fame", "champions",
-    "2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars",
-    "lakers-legends", "celtics-legends", "warriors-legends", "bulls-legends",
+    "modern-day",
+    "all-stars",
+    "hall-of-fame",
+    "champions",
+    "2020s-stars",
+    "2010s-stars",
+    "2000s-stars",
+    "1990s-stars",
+    "lakers-legends",
+    "celtics-legends",
+    "warriors-legends",
+    "bulls-legends",
   ];
   let hash = 0;
   for (let i = 0; i < week.length; i++) {
@@ -72,7 +92,7 @@ function seededPool(poolId: string, week: string): Player[] {
   let seed = 0;
   for (let i = 0; i < week.length; i++) seed = ((seed << 5) - seed + week.charCodeAt(i)) | 0;
   for (let i = shuffled.length - 1; i > 0; i--) {
-    seed = ((seed * 1103515245 + 12345) & 0x7fffffff);
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
     const j = seed % (i + 1);
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
@@ -131,8 +151,14 @@ function cpuEntry(players: Player[], idx: number): TournamentEntry {
 
 const ELO_START = 1200;
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-async function resolveTournament(db: any, tournamentId: string, poolId: string, week: string, rawEntries: TournamentEntry[]) {
+async function resolveTournament(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  db: any,
+  tournamentId: string,
+  poolId: string,
+  week: string,
+  rawEntries: TournamentEntry[],
+) {
   // Fill with CPUs if < 8
   const entries = [...rawEntries];
   const pool = seededPool(poolId, week);
@@ -206,7 +232,9 @@ async function resolveTournament(db: any, tournamentId: string, poolId: string, 
   const { data: listRows } = await db.from("group_lists").select("user_id, list").eq("match_id", matchId);
   const allPassList = draft.pool.map((p) => ({ player_id: p.id, passed: true, amount: 0 }));
   const lists: GroupLine[][] = draft.seats.map(
-    (seat) => ((listRows ?? []).find((r: { user_id: string }) => r.user_id === seat.userId)?.list as GroupLine[] | undefined) ?? allPassList
+    (seat) =>
+      ((listRows ?? []).find((r: { user_id: string }) => r.user_id === seat.userId)?.list as GroupLine[] | undefined) ??
+      allPassList,
   );
 
   const { final, results } = withSeed(seed, () => {
@@ -265,7 +293,7 @@ async function resolveTournament(db: any, tournamentId: string, poolId: string, 
   const cur = (id: string) =>
     (current ?? []).find((r: { user_id: string }) => r.user_id === id) ?? { rating: ELO_START, wins: 0, losses: 0 };
   const changes = groupRatingChanges(results, (seat) => cur(ids[seat]).rating as number).map((c, seat) =>
-    cpuIds.has(ids[seat]) ? Math.min(0, c) : c
+    cpuIds.has(ids[seat]) ? Math.min(0, c) : c,
   );
   const upserts = ids.map((id, seat) => {
     const c = cur(id);
@@ -281,7 +309,10 @@ async function resolveTournament(db: any, tournamentId: string, poolId: string, 
   });
   for (const u of upserts) {
     if (u.user_id.startsWith("cpu-")) continue;
-    void db.from("ratings").upsert(u, { onConflict: "user_id,format" }).then(null, () => {});
+    void db
+      .from("ratings")
+      .upsert(u, { onConflict: "user_id,format" })
+      .then(null, () => {});
   }
 
   // Notify all human entrants that the tournament is done
@@ -291,7 +322,7 @@ async function resolveTournament(db: any, tournamentId: string, poolId: string, 
     "challenge_available",
     `Weekly Tournament finished — ${champion.name} won!`,
     "Check results and see how you placed",
-    matchId ? `/group/${matchId}` : undefined
+    matchId ? `/group/${matchId}` : undefined,
   );
 }
 
@@ -303,11 +334,7 @@ export async function GET() {
   const week = currentWeek();
   const pool = weekPool(week);
 
-  let { data: tournament } = await supabase
-    .from("daily_tournaments")
-    .select("*")
-    .eq("date", week)
-    .single();
+  let { data: tournament } = await supabase.from("daily_tournaments").select("*").eq("date", week).single();
 
   if (!tournament) {
     // Seed with 6 CPUs
@@ -323,18 +350,22 @@ export async function GET() {
   }
 
   const players = seededPool(pool.id, week).map((p) => ({
-    id: p.id, name: p.name, number: p.number, rating: p.rating,
-    positions: p.positions, teams: p.teams, era: p.era,
+    id: p.id,
+    name: p.name,
+    number: p.number,
+    rating: p.rating,
+    positions: p.positions,
+    teams: p.teams,
+    era: p.era,
   }));
 
   // Last week
   const weekNum = parseInt(week.split("W")[1]);
-  const lastWeek = week.replace(`W${String(weekNum).padStart(2, "0")}`, `W${String(Math.max(1, weekNum - 1)).padStart(2, "0")}`);
-  const { data: previous } = await supabase
-    .from("daily_tournaments")
-    .select("*")
-    .eq("date", lastWeek)
-    .single();
+  const lastWeek = week.replace(
+    `W${String(weekNum).padStart(2, "0")}`,
+    `W${String(Math.max(1, weekNum - 1)).padStart(2, "0")}`,
+  );
+  const { data: previous } = await supabase.from("daily_tournaments").select("*").eq("date", lastWeek).single();
 
   return NextResponse.json({ tournament, previous: previous ?? null, pool, players, week });
 }
@@ -351,7 +382,9 @@ export async function POST(request: Request) {
   const userId = authData.user.id;
 
   let body: { bids: SealedBid[] } | undefined;
-  try { body = (await request.json()) as { bids: SealedBid[] }; } catch {
+  try {
+    body = (await request.json()) as { bids: SealedBid[] };
+  } catch {
     return NextResponse.json({ error: "Bad request" }, { status: 400 });
   }
   if (!body?.bids || !Array.isArray(body.bids)) {
@@ -361,11 +394,7 @@ export async function POST(request: Request) {
   const week = currentWeek();
   const poolInfo = weekPool(week);
 
-  let { data: tournament } = await supabase
-    .from("daily_tournaments")
-    .select("*")
-    .eq("date", week)
-    .single();
+  let { data: tournament } = await supabase.from("daily_tournaments").select("*").eq("date", week).single();
 
   if (!tournament) {
     const tournamentPool = seededPool(poolInfo.id, week);

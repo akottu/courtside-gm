@@ -18,7 +18,7 @@ function getResend(): Resend | null {
  */
 export async function sendEmailToUser(
   userId: string,
-  emailFn: (data: { displayName: string; email: string }) => { subject: string; html: string }
+  emailFn: (data: { displayName: string; email: string }) => { subject: string; html: string },
 ): Promise<boolean> {
   try {
     const resend = getResend();

@@ -12,7 +12,12 @@ export function describeRound(h: GroupHistoryEntry, state: GroupState, me: numbe
     .filter((b) => !b.passed || b.dropped !== undefined)
     .map((b) => (b.dropped !== undefined ? `${n(b.seat)} $${b.dropped} dropped` : `${n(b.seat)} $${b.amount}`))
     .join(", ");
-  const how = h.how === "priority" ? (h.amountPaid === 0 && !bids ? " (everyone passed twice → priority)" : " (tie → priority)") : "";
+  const how =
+    h.how === "priority"
+      ? h.amountPaid === 0 && !bids
+        ? " (everyone passed twice → priority)"
+        : " (tie → priority)"
+      : "";
   const late = h.bids.filter((b) => b.timedOut).map((b) => n(b.seat));
   const lateNote = late.length ? ` · out of time: ${late.join(", ")}` : "";
   return `${h.player.name} → ${n(h.winner!)} for $${h.amountPaid}${how}${bids ? ` · ${bids}` : ""}${lateNote}`;

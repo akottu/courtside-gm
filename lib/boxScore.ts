@@ -110,7 +110,9 @@ function teamBox(team: BoxTeam, score: number, key: string, opts: BoxOptions): T
 
   if (players.length === 0) return { lines: [], quarters: null, pts: score, reb: 0, ast: 0 };
 
-  const eff = players.map(({ e, slot }) => e.player.rating - (team.penalty ? team.penalty(e.player.positions, slot) : 0));
+  const eff = players.map(
+    ({ e, slot }) => e.player.rating - (team.penalty ? team.penalty(e.player.positions, slot) : 0),
+  );
   const mean = eff.reduce((a, b) => a + b, 0) / eff.length;
   const minutes = players.map(({ slot }) => Math.max(0.08, team.weights?.[slot] ?? 1));
   const pos = players.map(({ e }) => e.player.positions[0] ?? "SF");
@@ -122,10 +124,22 @@ function teamBox(team: BoxTeam, score: number, key: string, opts: BoxOptions): T
   const blacktop = opts.scale === "blacktop";
   const teamReb = blacktop ? 7 + Math.floor(r() * 7) : 38 + Math.floor(r() * 15);
   const teamAst = blacktop ? 3 + Math.floor(r() * 5) : 19 + Math.floor(r() * 11);
-  const reb = apportion(teamReb, players.map((_, i) => minutes[i] * (REB_LEAN[pos[i]] ?? 1) * (0.5 + r())));
-  const ast = apportion(teamAst, players.map((_, i) => minutes[i] * (AST_LEAN[pos[i]] ?? 1) * (0.5 + r())));
+  const reb = apportion(
+    teamReb,
+    players.map((_, i) => minutes[i] * (REB_LEAN[pos[i]] ?? 1) * (0.5 + r())),
+  );
+  const ast = apportion(
+    teamAst,
+    players.map((_, i) => minutes[i] * (AST_LEAN[pos[i]] ?? 1) * (0.5 + r())),
+  );
 
-  const quarters = opts.quarters === false ? null : apportion(score, [0, 1, 2, 3].map(() => 0.8 + 0.4 * r()));
+  const quarters =
+    opts.quarters === false
+      ? null
+      : apportion(
+          score,
+          [0, 1, 2, 3].map(() => 0.8 + 0.4 * r()),
+        );
 
   return {
     lines: players.map(({ e, slot }, i) => ({
@@ -149,7 +163,7 @@ export function seriesBoxScores(
   games: { game: number; userScore: number; cpuScore: number }[],
   user: BoxTeam,
   cpu: BoxTeam,
-  opts: BoxOptions = {}
+  opts: BoxOptions = {},
 ): GameBox[] {
   const u = rosterKey(user.roster);
   const c = rosterKey(cpu.roster);

@@ -19,7 +19,18 @@ import playersData from "@/data/players.json";
 import type { Player } from "@/lib/types";
 import type { CpuDifficulty } from "@/lib/cpu";
 
-const CPU_DIFFICULTIES = new Set<string>(["rookie", "pro", "starter", "all-star", "superstar", "hall-of-fame", "legend", "easy", "medium", "hard"]);
+const CPU_DIFFICULTIES = new Set<string>([
+  "rookie",
+  "pro",
+  "starter",
+  "all-star",
+  "superstar",
+  "hall-of-fame",
+  "legend",
+  "easy",
+  "medium",
+  "hard",
+]);
 
 // How long each free end-of-draft transfer stays on screen. Long enough to
 // read the name off the card, short enough that five of them don't drag.
@@ -49,11 +60,23 @@ function DraftPageInner() {
   const { loading: authLoading, user } = useAuth();
   const { wins, loading: winsLoading } = useWins();
   const { purchasedPools, unlockedPools, loading: coinsLoading } = useCoins();
-  const { draft, submitUserBid, submitUserPass, advanceReveal, advanceFreeAward, placePick, finishDraftAndSimulate, startDraft, startDailyDraft, startChallengeDraft } = useGame();
+  const {
+    draft,
+    submitUserBid,
+    submitUserPass,
+    advanceReveal,
+    advanceFreeAward,
+    placePick,
+    finishDraftAndSimulate,
+    startDraft,
+    startDailyDraft,
+    startChallengeDraft,
+  } = useGame();
   const [simulated, setSimulated] = useState(false);
   const initializedRef = useRef(false);
 
-  const validCategory = (!dailyParam && !beatMyLineupParam && categoryParam && isValidPoolId(categoryParam)) ? categoryParam : undefined;
+  const validCategory =
+    !dailyParam && !beatMyLineupParam && categoryParam && isValidPoolId(categoryParam) ? categoryParam : undefined;
 
   // Reset refs when search params change (e.g. Play Again with &t= bust).
   const paramsKey = searchParams.toString();
@@ -71,11 +94,17 @@ function DraftPageInner() {
     if (beatMyLineupParam) {
       initializedRef.current = true;
       void fetchChallenge(beatMyLineupParam).then((r) => {
-        if (!r.ok) { router.replace("/"); return; }
+        if (!r.ok) {
+          router.replace("/");
+          return;
+        }
         const allPlayers = playersData as Player[];
         const playerMap = new Map(allPlayers.map((p) => [p.id, p]));
         const pool = (r.challenge.pool as number[]).map((id) => playerMap.get(id)).filter(Boolean) as Player[];
-        if (pool.length < 10) { router.replace("/"); return; }
+        if (pool.length < 10) {
+          router.replace("/");
+          return;
+        }
         startChallengeDraft(beatMyLineupParam, r.challenge.category, pool);
       });
       return;
@@ -106,19 +135,46 @@ function DraftPageInner() {
     }
     // Pool unlock check — skip for weekly challenges and replays (user just played this pool)
     const isReplay = searchParams.get("replay") === "1";
-    if (!challenge && !isReplay && !winsLoading && !coinsLoading && !isPoolUnlocked(validCategory, wins, purchasedPools, unlockedPools)) {
+    if (
+      !challenge &&
+      !isReplay &&
+      !winsLoading &&
+      !coinsLoading &&
+      !isPoolUnlocked(validCategory, wins, purchasedPools, unlockedPools)
+    ) {
       router.replace("/play/cpu");
       return;
     }
     // Wait for wins/coins to load before starting a non-challenge/non-replay draft
     if (!challenge && !isReplay && (winsLoading || coinsLoading)) return;
     const diffParam = searchParams.get("diff");
-    const baseDifficulty: CpuDifficulty = diffParam && CPU_DIFFICULTIES.has(diffParam) ? (diffParam as CpuDifficulty) : "starter";
+    const baseDifficulty: CpuDifficulty =
+      diffParam && CPU_DIFFICULTIES.has(diffParam) ? (diffParam as CpuDifficulty) : "starter";
     // Weekly challenge is always a Superstar CPU (the old "hard")
     const difficulty: CpuDifficulty = challenge ? "superstar" : baseDifficulty;
     initializedRef.current = true;
     startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly, difficulty, scrubsOnly);
-  }, [validCategory, challengeValid, challenge, dailyParam, authLoading, user, router, startDraft, startDailyDraft, starsOnly, scrubsOnly, wins, winsLoading, purchasedPools, unlockedPools, coinsLoading, searchParams]);
+  }, [
+    beatMyLineupParam,
+    startChallengeDraft,
+    validCategory,
+    challengeValid,
+    challenge,
+    dailyParam,
+    authLoading,
+    user,
+    router,
+    startDraft,
+    startDailyDraft,
+    starsOnly,
+    scrubsOnly,
+    wins,
+    winsLoading,
+    purchasedPools,
+    unlockedPools,
+    coinsLoading,
+    searchParams,
+  ]);
 
   useEffect(() => {
     if (draft?.phase === "revealing" && draft.reveal) {
@@ -192,17 +248,17 @@ function DraftPageInner() {
   if (!validCategory && !isDailyDraft && !isBeatMyLineup) return null;
   if (!draft) {
     return (
-      <main className="flex min-h-screen items-center justify-center text-neutral-500">
-        Setting up the draft…
-      </main>
+      <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the draft…</main>
     );
   }
 
-  const catName = isDailyDraft
-    ? <PoolLabel id={dailyInfo!.theme.id} name={dailyInfo!.theme.name} />
-    : isBeatMyLineup
-      ? "Beat My Lineup"
-      : <PoolLabel id={validCategory!} />;
+  const catName = isDailyDraft ? (
+    <PoolLabel id={dailyInfo!.theme.id} name={dailyInfo!.theme.name} />
+  ) : isBeatMyLineup ? (
+    "Beat My Lineup"
+  ) : (
+    <PoolLabel id={validCategory!} />
+  );
 
   return (
     <>

@@ -7,7 +7,13 @@
  *
  * Used by the nightly backfill cron (app/api/cron/backfill).
  */
-import { BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, BLACKTOP_POSITION_LABELS, blacktopTeamStrength, simulateBlacktopSeries } from "./blacktop";
+import {
+  BLACKTOP_BUDGET,
+  BLACKTOP_POOL_SIZE,
+  BLACKTOP_POSITION_LABELS,
+  blacktopTeamStrength,
+  simulateBlacktopSeries,
+} from "./blacktop";
 import { chemistryBoost } from "./chemistry";
 import type { CpuDifficulty } from "./cpu";
 import {
@@ -33,12 +39,22 @@ import { simulateSeries, teamStrength } from "./simulation";
 import type { Player } from "./types";
 
 /** The modes bots play, one game per mode per night. */
-export const BOT_MODES = ["deficit", "mystery", "blacktop", "full-gm", "nomination", "sunk-cost", "gauntlet", "playoff-run"] as const;
+export const BOT_MODES = [
+  "deficit",
+  "mystery",
+  "blacktop",
+  "full-gm",
+  "nomination",
+  "sunk-cost",
+  "gauntlet",
+  "playoff-run",
+] as const;
 export type BotMode = (typeof BOT_MODES)[number];
 
 /** Gauntlet ladder, as on app/gauntlet: five rounds per tier, Legend forever. */
 const GAUNTLET_TIERS: CpuDifficulty[] = ["rookie", "pro", "starter", "all-star", "superstar", "hall-of-fame", "legend"];
-const gauntletTier = (round: number): CpuDifficulty => GAUNTLET_TIERS[Math.min(Math.floor((round - 1) / 5), GAUNTLET_TIERS.length - 1)];
+const gauntletTier = (round: number): CpuDifficulty =>
+  GAUNTLET_TIERS[Math.min(Math.floor((round - 1) / 5), GAUNTLET_TIERS.length - 1)];
 
 /**
  * Runs a whole draft with the bot in the user's seat: its bid is what the CPU
@@ -65,8 +81,10 @@ export function playBotDraft(start: DraftState, botSkill: CpuDifficulty): DraftS
 }
 
 const shuffled = (players: Player[], stream: string) => [...players].sort(() => random(stream) - 0.5);
-const scoreLine = (s: { userWins: number; cpuWins: number }) => `${Math.max(s.userWins, s.cpuWins)}-${Math.min(s.userWins, s.cpuWins)}`;
-const standardStrength = (d: DraftState, side: "userRoster" | "cpuRoster") => teamStrength(d[side]) + chemistryBoost(d[side], d.category);
+const scoreLine = (s: { userWins: number; cpuWins: number }) =>
+  `${Math.max(s.userWins, s.cpuWins)}-${Math.min(s.userWins, s.cpuWins)}`;
+const standardStrength = (d: DraftState, side: "userRoster" | "cpuRoster") =>
+  teamStrength(d[side]) + chemistryBoost(d[side], d.category);
 
 export interface BotGameRow {
   user_id: string;
@@ -95,7 +113,7 @@ function row(
   cpuStrength: number,
   seriesResult: string,
   won: boolean,
-  series: Parameters<typeof seriesLogOf>[0]
+  series: Parameters<typeof seriesLogOf>[0],
 ): BotGameRow {
   return {
     user_id: botId,
@@ -118,7 +136,13 @@ function row(
  * One finished game of `mode` for a bot. `gauntletRound` is the bot's next
  * Gauntlet round (its current streak + 1). Returns null if no pool fits.
  */
-export function playBotGame(mode: BotMode, botId: string, botSkill: CpuDifficulty, seed: string, gauntletRound = 1): BotGameRow | null {
+export function playBotGame(
+  mode: BotMode,
+  botId: string,
+  botSkill: CpuDifficulty,
+  seed: string,
+  gauntletRound = 1,
+): BotGameRow | null {
   setSeed(seed);
 
   if (mode === "blacktop") {
@@ -126,13 +150,30 @@ export function playBotGame(mode: BotMode, botId: string, botSkill: CpuDifficult
     const pool = shuffled(getPool(poolId), "bt-shuffle").slice(0, BLACKTOP_POOL_SIZE);
     if (pool.length < BLACKTOP_POOL_SIZE) return null;
     const d = playBotDraft(
-      createModeDraft({ category: poolId, pool, difficulty: "starter", rules: "blacktop", userBudget: BLACKTOP_BUDGET, cpuBudget: BLACKTOP_BUDGET }),
-      botSkill
+      createModeDraft({
+        category: poolId,
+        pool,
+        difficulty: "starter",
+        rules: "blacktop",
+        userBudget: BLACKTOP_BUDGET,
+        cpuBudget: BLACKTOP_BUDGET,
+      }),
+      botSkill,
     );
     const series = simulateBlacktopSeries(d.userRoster, d.cpuRoster, d.category, `bot-bt-${seed}`);
     const labels = rulesOf(d).slotLabels.map((p) => BLACKTOP_POSITION_LABELS[p] ?? p);
     const won = series.winner === "user";
-    return row(botId, mode, d, labels, blacktopTeamStrength(d.userRoster, d.category), blacktopTeamStrength(d.cpuRoster, d.category), "1-0", won, series);
+    return row(
+      botId,
+      mode,
+      d,
+      labels,
+      blacktopTeamStrength(d.userRoster, d.category),
+      blacktopTeamStrength(d.cpuRoster, d.category),
+      "1-0",
+      won,
+      series,
+    );
   }
 
   if (mode === "full-gm") {
@@ -140,10 +181,20 @@ export function playBotGame(mode: BotMode, botId: string, botSkill: CpuDifficult
     const pool = shuffled(getPool(poolId), "gm-shuffle").slice(0, GM_POOL_SIZE);
     if (pool.length < GM_POOL_SIZE) return null;
     const d = playBotDraft(
-      createModeDraft({ category: poolId, pool, difficulty: "all-star", rules: "full-gm", userBudget: GM_BUDGET, cpuBudget: GM_BUDGET }),
-      botSkill
+      createModeDraft({
+        category: poolId,
+        pool,
+        difficulty: "all-star",
+        rules: "full-gm",
+        userBudget: GM_BUDGET,
+        cpuBudget: GM_BUDGET,
+      }),
+      botSkill,
     );
-    const series = simulateGmSeries(d.userRoster, d.cpuRoster, `bot-gm-${seed}`, d.category, { user: d.userBudget, cpu: d.cpuBudget });
+    const series = simulateGmSeries(d.userRoster, d.cpuRoster, `bot-gm-${seed}`, d.category, {
+      user: d.userBudget,
+      cpu: d.cpuBudget,
+    });
     const labels = rulesOf(d).slotLabels.map((p) => GM_POSITION_LABELS[p] ?? p);
     const userStrength = gmTeamStrength(d.userRoster, d.category) + facilityFor(d.userBudget).bonus;
     const cpuStrength = gmTeamStrength(d.cpuRoster, d.category) + facilityFor(d.cpuBudget).bonus;
@@ -154,7 +205,8 @@ export function playBotGame(mode: BotMode, botId: string, botSkill: CpuDifficult
   const poolId = pickRandomPool();
   const sunk = mode === "sunk-cost";
   const startBudget = mode === "deficit" ? 10 + Math.floor(random("deficit-budget") * 11) : sunk ? 50 : undefined;
-  const cpuDifficulty: CpuDifficulty = mode === "gauntlet" ? gauntletTier(gauntletRound) : mode === "playoff-run" ? "all-star" : "starter";
+  const cpuDifficulty: CpuDifficulty =
+    mode === "gauntlet" ? gauntletTier(gauntletRound) : mode === "playoff-run" ? "all-star" : "starter";
   const created = createModeDraft({
     category: poolId,
     pool: drawPool(poolId),
@@ -164,7 +216,10 @@ export function playBotGame(mode: BotMode, botId: string, botSkill: CpuDifficult
     ...(sunk ? { economyBudget: 50 } : {}),
   });
   const fresh = sunk ? { ...created, allPay: true } : created;
-  const d = playBotDraft(mode === "nomination" ? startNomination(fresh, random("nominate-first") < 0.5 ? "user" : "cpu") : fresh, botSkill);
+  const d = playBotDraft(
+    mode === "nomination" ? startNomination(fresh, random("nominate-first") < 0.5 ? "user" : "cpu") : fresh,
+    botSkill,
+  );
   const labels = [...rulesOf(d).slotLabels];
   const userStrength = standardStrength(d, "userRoster");
   const cpuStrength = standardStrength(d, "cpuRoster");
@@ -183,7 +238,17 @@ export function playBotGame(mode: BotMode, botId: string, botSkill: CpuDifficult
   }
 
   const series = simulateSeries(d.userRoster, d.cpuRoster, d.category, `bot-${mode}-${seed}`);
-  const game = row(botId, mode, d, labels, userStrength, cpuStrength, scoreLine(series), series.winner === "user", series);
+  const game = row(
+    botId,
+    mode,
+    d,
+    labels,
+    userStrength,
+    cpuStrength,
+    scoreLine(series),
+    series.winner === "user",
+    series,
+  );
   if (startBudget !== undefined) game.start_budget = startBudget;
   return game;
 }

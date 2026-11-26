@@ -50,22 +50,32 @@ function NominationInner() {
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
     const first = random("nominate-first") < 0.5 ? "user" : "cpu";
-    setDraft(startNomination(createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY }), first));
+    setDraft(
+      startNomination(createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY }), first),
+    );
   }, [setDraft, params, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(
-    () => (draft && done ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `nomination-${draft.category}`) : null),
-    [draft, done]
+    () =>
+      draft && done
+        ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `nomination-${draft.category}`)
+        : null,
+    [draft, done],
   );
 
   if (!draft) {
-    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the nominations…</main>;
+    return (
+      <main className="flex min-h-screen items-center justify-center text-neutral-500">
+        Setting up the nominations…
+      </main>
+    );
   }
 
   const banner = (
     <div className="rounded-xl border border-orange-500/20 bg-orange-500/5 px-4 py-2.5 text-center text-xs text-orange-200">
-      <Icon name="my_location" /> You and the CPU take turns picking who goes up for bid. Unsold players wait until the rest have gone up.
+      <Icon name="my_location" /> You and the CPU take turns picking who goes up for bid. Unsold players wait until the
+      rest have gone up.
     </div>
   );
 
@@ -73,7 +83,12 @@ function NominationInner() {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={<><IconText text="🎯 Nomination · " /><PoolLabel id={draft.category} /></>}
+        categoryName={
+          <>
+            <IconText text="🎯 Nomination · " />
+            <PoolLabel id={draft.category} />
+          </>
+        }
         onBid={bid}
         onPass={pass}
         onPlace={place}
@@ -95,7 +110,9 @@ function NominationInner() {
       userStrength={userStrength}
       cpuStrength={cpuStrength}
       recapSeries={series}
-      resultText={won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`}
+      resultText={
+        won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`
+      }
       status={banner}
       save={
         <ModeSaveIndicator

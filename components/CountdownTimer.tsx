@@ -35,9 +35,7 @@ export default function CountdownTimer({ seconds, onExpire, label }: CountdownTi
 
   return (
     <div className="flex flex-col items-center gap-1">
-      {label && (
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-neutral-500">{label}</span>
-      )}
+      {label && <span className="text-[10px] font-semibold uppercase tracking-wider text-neutral-500">{label}</span>}
       <div
         className={`rounded-full border-2 px-4 py-1 font-mono text-2xl font-black tabular-nums transition-colors duration-200 ${
           urgent

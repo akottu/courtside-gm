@@ -39,60 +39,88 @@ export function useFriends() {
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    if (!supabase || !user) { setLoading(false); return; }
+    if (!supabase || !user) {
+      setLoading(false);
+      return;
+    }
     const { data } = await supabase.rpc("get_friends");
     setAll((data as FriendRow[] | null) ?? []);
     setLoading(false);
   }, [user]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    void load();
+  }, [load]);
 
   const friends = all.filter((f) => f.status === "accepted");
   const incoming = all.filter((f) => f.status === "pending" && f.addressee_id === user?.id);
   const outgoing = all.filter((f) => f.status === "pending" && f.requester_id === user?.id);
 
-  const sendRequest = useCallback(async (targetId: string) => {
-    if (!supabase) return null;
-    const { data } = await supabase.rpc("send_friend_request", { target_id: targetId });
-    // Notify the target about the friend request
-    const myName = user?.user_metadata?.display_name ?? user?.user_metadata?.full_name ?? "Someone";
-    void sendNotif(targetId, "friend_request", `${myName} sent you a friend request`, undefined, "/profile");
-    await load();
-    return data as { status: string; id?: string; error?: string } | null;
-  }, [load, user]);
-
-  const acceptRequest = useCallback(async (friendshipId: string) => {
-    if (!supabase) return;
-    // Find who sent the request so we can notify them
-    const req = all.find((f) => f.friendship_id === friendshipId);
-    await supabase.rpc("accept_friend_request", { friendship_id: friendshipId });
-    if (req) {
+  const sendRequest = useCallback(
+    async (targetId: string) => {
+      if (!supabase) return null;
+      const { data } = await supabase.rpc("send_friend_request", { target_id: targetId });
+      // Notify the target about the friend request
       const myName = user?.user_metadata?.display_name ?? user?.user_metadata?.full_name ?? "Someone";
-      void sendNotif(req.friend_id, "friend_request", `${myName} accepted your friend request`, undefined, "/profile");
-    }
-    await load();
-  }, [load, all, user]);
+      void sendNotif(targetId, "friend_request", `${myName} sent you a friend request`, undefined, "/profile");
+      await load();
+      return data as { status: string; id?: string; error?: string } | null;
+    },
+    [load, user],
+  );
 
-  const declineRequest = useCallback(async (friendshipId: string) => {
-    if (!supabase) return;
-    await supabase.rpc("decline_friend_request", { friendship_id: friendshipId });
-    await load();
-  }, [load]);
+  const acceptRequest = useCallback(
+    async (friendshipId: string) => {
+      if (!supabase) return;
+      // Find who sent the request so we can notify them
+      const req = all.find((f) => f.friendship_id === friendshipId);
+      await supabase.rpc("accept_friend_request", { friendship_id: friendshipId });
+      if (req) {
+        const myName = user?.user_metadata?.display_name ?? user?.user_metadata?.full_name ?? "Someone";
+        void sendNotif(
+          req.friend_id,
+          "friend_request",
+          `${myName} accepted your friend request`,
+          undefined,
+          "/profile",
+        );
+      }
+      await load();
+    },
+    [load, all, user],
+  );
 
-  const removeFriend = useCallback(async (friendshipId: string) => {
-    if (!supabase) return;
-    await supabase.rpc("remove_friend", { friendship_id: friendshipId });
-    await load();
-  }, [load]);
+  const declineRequest = useCallback(
+    async (friendshipId: string) => {
+      if (!supabase) return;
+      await supabase.rpc("decline_friend_request", { friendship_id: friendshipId });
+      await load();
+    },
+    [load],
+  );
+
+  const removeFriend = useCallback(
+    async (friendshipId: string) => {
+      if (!supabase) return;
+      await supabase.rpc("remove_friend", { friendship_id: friendshipId });
+      await load();
+    },
+    [load],
+  );
 
   /** Get the friendship status with a specific user */
-  const statusWith = useCallback((targetId: string): { status: "none" | "pending_incoming" | "pending_outgoing" | "accepted"; friendshipId?: string } => {
-    const f = all.find((r) => r.friend_id === targetId);
-    if (!f) return { status: "none" };
-    if (f.status === "accepted") return { status: "accepted", friendshipId: f.friendship_id };
-    if (f.requester_id === user?.id) return { status: "pending_outgoing", friendshipId: f.friendship_id };
-    return { status: "pending_incoming", friendshipId: f.friendship_id };
-  }, [all, user?.id]);
+  const statusWith = useCallback(
+    (
+      targetId: string,
+    ): { status: "none" | "pending_incoming" | "pending_outgoing" | "accepted"; friendshipId?: string } => {
+      const f = all.find((r) => r.friend_id === targetId);
+      if (!f) return { status: "none" };
+      if (f.status === "accepted") return { status: "accepted", friendshipId: f.friendship_id };
+      if (f.requester_id === user?.id) return { status: "pending_outgoing", friendshipId: f.friendship_id };
+      return { status: "pending_incoming", friendshipId: f.friendship_id };
+    },
+    [all, user?.id],
+  );
 
   return {
     friends,

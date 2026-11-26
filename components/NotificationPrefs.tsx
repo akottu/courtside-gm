@@ -34,10 +34,7 @@ export default function NotificationPrefs() {
     if (!supabase || !user || saving) return;
     const next = !enabled;
     setSaving(true);
-    const { error } = await supabase
-      .from("profiles")
-      .update({ email_notifications: next })
-      .eq("id", user.id);
+    const { error } = await supabase.from("profiles").update({ email_notifications: next }).eq("id", user.id);
     if (!error) setEnabled(next);
     setSaving(false);
   }, [user, enabled, saving]);

@@ -38,14 +38,14 @@ export default function DraftHighlights({ roster, budget = 25, winnerRoster, win
   const mvpPool = winnerRoster && winnerRoster.length > 0 ? winnerRoster : roster;
   const mvpIsTheirs = mvpPool !== roster;
   const mvp = mvpPool.reduce((best, e) =>
-    e.player.rating > best.player.rating || (e.player.rating === best.player.rating && e.paid < best.paid) ? e : best
+    e.player.rating > best.player.rating || (e.player.rating === best.player.rating && e.paid < best.paid) ? e : best,
   );
   // The steal is someone other than the MVP, so the tiles name different players.
   const stealPool = roster.length > 1 ? roster.filter((e) => e !== mvp) : roster;
   const steal = stealPool.reduce((best, e) => (value(e, budget) > value(best, budget) ? e : best));
   // Most money paid; among equal spends the weakest player is the bigger overpay.
   const bigSpend = roster.reduce((top, e) =>
-    e.paid > top.paid || (e.paid === top.paid && e.player.rating < top.player.rating) ? e : top
+    e.paid > top.paid || (e.paid === top.paid && e.player.rating < top.player.rating) ? e : top,
   );
   const spentNothing = bigSpend.paid === 0;
 
@@ -59,18 +59,30 @@ export default function DraftHighlights({ roster, budget = 25, winnerRoster, win
 
   return (
     <div className="mx-auto w-full max-w-md">
-      <h3 className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">Draft Highlights</h3>
+      <h3 className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">
+        Draft Highlights
+      </h3>
       <div className="grid grid-cols-3 gap-2">
         {tile(
           "Biggest Steal",
           lastName(steal.player.name) ?? "",
           "text-emerald-400",
-          `${steal.player.rating} OVR · ${steal.auto ? "free" : `$${steal.paid}`}`
+          `${steal.player.rating} OVR · ${steal.auto ? "free" : `$${steal.paid}`}`,
         )}
-        {tile("MVP", lastName(mvp.player.name) ?? "", "text-amber-400", `${mvp.player.rating} OVR · $${mvp.paid}${mvpIsTheirs ? ` · ${winnerName ?? "CPU"}` : ""}`)}
+        {tile(
+          "MVP",
+          lastName(mvp.player.name) ?? "",
+          "text-amber-400",
+          `${mvp.player.rating} OVR · $${mvp.paid}${mvpIsTheirs ? ` · ${winnerName ?? "CPU"}` : ""}`,
+        )}
         {spentNothing
           ? tile("Biggest Spend", "None", "text-neutral-500", "all free")
-          : tile("Biggest Spend", lastName(bigSpend.player.name) ?? "", "text-red-400", `${bigSpend.player.rating} OVR · $${bigSpend.paid}`)}
+          : tile(
+              "Biggest Spend",
+              lastName(bigSpend.player.name) ?? "",
+              "text-red-400",
+              `${bigSpend.player.rating} OVR · $${bigSpend.paid}`,
+            )}
       </div>
     </div>
   );

@@ -67,7 +67,9 @@ export function useStreak(): StreakData {
         setData({ streak: 0, bestStreak: 0, lastDate: null, loading: false });
       }
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [user]);
 
   return data;

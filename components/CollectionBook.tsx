@@ -47,7 +47,7 @@ function computeCollection(games: GameRecord[]): CollectionStats {
   }
 
   // Sort by completion % descending
-  byPool.sort((a, b) => (b.collected / b.total) - (a.collected / a.total));
+  byPool.sort((a, b) => b.collected / b.total - a.collected / a.total);
 
   return {
     totalCollected: collected.size,
@@ -65,16 +65,15 @@ export default function CollectionBook() {
     if (!user || !supabase) return;
     let cancelled = false;
     (async () => {
-      const { data } = await supabase
-        .from("games")
-        .select("user_roster")
-        .eq("user_id", user.id);
+      const { data } = await supabase.from("games").select("user_roster").eq("user_id", user.id);
       if (!cancelled) setGames((data ?? []) as GameRecord[]);
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [user]);
 
-  const stats = useMemo(() => games ? computeCollection(games) : null, [games]);
+  const stats = useMemo(() => (games ? computeCollection(games) : null), [games]);
 
   if (!user || !stats) return null;
   if (stats.totalCollected === 0) return null;
@@ -83,10 +82,7 @@ export default function CollectionBook() {
 
   return (
     <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
-      <button
-        onClick={() => setExpanded(!expanded)}
-        className="flex w-full items-center justify-between"
-      >
+      <button onClick={() => setExpanded(!expanded)} className="flex w-full items-center justify-between">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Collection</p>
           <p className="mt-1 text-sm font-bold text-white">
@@ -95,15 +91,14 @@ export default function CollectionBook() {
             <span className="ml-2 text-xs text-neutral-600">{pct}%</span>
           </p>
         </div>
-        <span className="text-neutral-500"><Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
+        <span className="text-neutral-500">
+          <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
+        </span>
       </button>
 
       {/* Progress bar */}
       <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-neutral-800">
-        <div
-          className="h-full rounded-full bg-amber-500 transition-all"
-          style={{ width: `${pct}%` }}
-        />
+        <div className="h-full rounded-full bg-amber-500 transition-all" style={{ width: `${pct}%` }} />
       </div>
 
       {expanded && (
@@ -112,7 +107,11 @@ export default function CollectionBook() {
             const poolPct = pool.total > 0 ? Math.round((pool.collected / pool.total) * 100) : 0;
             return (
               <div key={pool.poolId} className="flex items-center gap-2">
-                <PoolLabel id={pool.poolId} name={pool.name} className="w-32 shrink-0 text-[11px] font-semibold text-neutral-400" />
+                <PoolLabel
+                  id={pool.poolId}
+                  name={pool.name}
+                  className="w-32 shrink-0 text-[11px] font-semibold text-neutral-400"
+                />
                 <div className="flex-1">
                   <div className="h-1 w-full overflow-hidden rounded-full bg-neutral-800">
                     <div

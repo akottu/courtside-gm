@@ -15,7 +15,13 @@ import type { GameRecord } from "@/lib/gameRecords";
 function formatDate(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+  return d.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
 }
 
 const MODE_LABELS: Record<string, string> = {
@@ -35,7 +41,8 @@ const MODE_LABELS: Record<string, string> = {
 function playAgainHref(game: GameRecord): string | null {
   const mode = game.mode ?? "cpu";
   if (mode === "cpu") return `/draft?category=${game.category}&replay=1`;
-  if (mode === "blacktop" || mode === "full-gm" || mode === "mystery" || mode === "nomination" || mode === "sunk-cost") return `/${mode}?category=${game.category}`;
+  if (mode === "blacktop" || mode === "full-gm" || mode === "mystery" || mode === "nomination" || mode === "sunk-cost")
+    return `/${mode}?category=${game.category}`;
   if (mode === "gauntlet") return "/gauntlet";
   if (mode === "deficit" || mode === "playoff-run" || mode === "career") return `/${mode}`;
   return null;
@@ -109,20 +116,25 @@ export default function GamePage({ params }: { params: { id: string } }) {
   const mode = game.mode ?? "cpu";
   const isPvp = mode === "pvp_async" || mode === "pvp_live";
   const mine = user?.id === game.user_id;
-  const opponent = isPvp ? game.opponent_name ?? "Opponent" : "CPU";
+  const opponent = isPvp ? (game.opponent_name ?? "Opponent") : "CPU";
   const subject = mine ? "YOU" : ownerName.toUpperCase();
   const { series } = rebuilt;
   const score = `${series.userWins}-${series.cpuWins}`;
 
   let seriesTitle = "7-Game Series";
-  let resultText = series.winner === "user" ? `${subject} WIN${mine ? "" : "S"} THE SERIES ${score}!` : `${subject} LOSE${mine ? "" : "S"} THE SERIES ${score}`;
+  let resultText =
+    series.winner === "user"
+      ? `${subject} WIN${mine ? "" : "S"} THE SERIES ${score}!`
+      : `${subject} LOSE${mine ? "" : "S"} THE SERIES ${score}`;
   if (mode === "blacktop") {
     const g = series.games[0];
     seriesTitle = "Game to 21";
     resultText = `${subject} ${series.winner === "user" ? (mine ? "WIN" : "WINS") : mine ? "LOSE" : "LOSES"}${g ? ` ${g.userScore}-${g.cpuScore}` : ""}`;
   } else if (mode === "playoff-run") {
     seriesTitle = "Playoff Run";
-    resultText = game.user_won ? "🏆 CHAMPIONS!" : `ELIMINATED · ${game.series_result.split("-")[0]} ROUND${game.series_result.startsWith("1-") ? "" : "S"} WON`;
+    resultText = game.user_won
+      ? "🏆 CHAMPIONS!"
+      : `ELIMINATED · ${game.series_result.split("-")[0]} ROUND${game.series_result.startsWith("1-") ? "" : "S"} WON`;
   } else if (mode === "career") {
     seriesTitle = "Season";
     resultText = game.user_won ? `🏆 CHAMPIONS · ${game.series_result} SEASON` : `SEASON OVER · ${game.series_result}`;
@@ -148,7 +160,8 @@ export default function GamePage({ params }: { params: { id: string } }) {
         status={
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-neutral-500">
-              <PoolLabel id={game.category} name={categoryName(game.category)} /> · <IconText text={MODE_LABELS[mode] ?? mode} />
+              <PoolLabel id={game.category} name={categoryName(game.category)} /> ·{" "}
+              <IconText text={MODE_LABELS[mode] ?? mode} />
             </p>
             <p className="mt-1 text-xs text-neutral-600">
               {mine ? "" : `${ownerName} · `}
@@ -158,9 +171,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
         }
         actions={
           <>
-            {mine && again && (
-              <ResultButton onClick={() => (window.location.href = again)}>Run it back</ResultButton>
-            )}
+            {mine && again && <ResultButton onClick={() => (window.location.href = again)}>Run it back</ResultButton>}
             <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
               Home
             </ResultButton>

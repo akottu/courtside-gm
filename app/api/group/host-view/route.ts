@@ -37,10 +37,7 @@ export async function POST(request: NextRequest) {
   if (match.status !== "active") return NextResponse.json({ error: "Match is not active." }, { status: 400 });
 
   // Fetch all submitted lists
-  const { data: lists } = await db
-    .from("group_lists")
-    .select("user_id, list")
-    .eq("match_id", body.matchId);
+  const { data: lists } = await db.from("group_lists").select("user_id, list").eq("match_id", body.matchId);
 
   // Fetch members to map user_id to name
   const { data: members } = await db

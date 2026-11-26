@@ -44,7 +44,9 @@ export default function OnlineSetup() {
   const router = useRouter();
   const { loading, user, signInWithGoogle } = useAuth();
   const [saved] = useState(load);
-  const [mode, setMode] = useState<GameModeId>(saved.mode && isGameMode(saved.mode) && gameMode(saved.mode).available ? saved.mode : "standard");
+  const [mode, setMode] = useState<GameModeId>(
+    saved.mode && isGameMode(saved.mode) && gameMode(saved.mode).available ? saved.mode : "standard",
+  );
   const [pace, setPace] = useState<Pace>(saved.pace ?? "async");
   // Online live games always use the standard shot clock (Custom Game lets you pick).
   const shotClock = LIVE_BID_SECONDS;
@@ -140,7 +142,11 @@ export default function OnlineSetup() {
       </button>
       <p className="-mt-1 text-center text-xs text-neutral-400">
         Joins the oldest open game that fits, or opens one others can join.{" "}
-        <button onClick={() => void run("create")} disabled={busy} className="font-semibold text-teal-300 underline-offset-2 hover:underline">
+        <button
+          onClick={() => void run("create")}
+          disabled={busy}
+          className="font-semibold text-teal-300 underline-offset-2 hover:underline"
+        >
           Open a new game instead
         </button>
       </p>
@@ -162,7 +168,9 @@ export function LobbyCard({ mode }: { mode: GroupModeId }) {
           <Icon name={info.icon} className="text-[26px]" style={{ color: info.color }} />
           <div>
             <h3 className="text-lg font-extrabold text-white">{info.name} lobby</h3>
-            <p className="text-[13px] text-neutral-400">{cut ? "Lowest team score is cut each round" : "One pool, sealed lists, then a bracket"}</p>
+            <p className="text-[13px] text-neutral-400">
+              {cut ? "Lowest team score is cut each round" : "One pool, sealed lists, then a bracket"}
+            </p>
           </div>
         </div>
         {user && (
@@ -174,7 +182,10 @@ export function LobbyCard({ mode }: { mode: GroupModeId }) {
       {user && (
         <div className="flex flex-wrap gap-1.5" role="img" aria-label={`${joined} of ${size} seats taken`}>
           {Array.from({ length: size }, (_, i) => (
-            <span key={i} className={`h-7 w-7 rounded-full ${i < joined ? "border-2 border-teal-400 bg-teal-900" : "border-2 border-dashed border-[#2a3a3a]"}`} />
+            <span
+              key={i}
+              className={`h-7 w-7 rounded-full ${i < joined ? "border-2 border-teal-400 bg-teal-900" : "border-2 border-dashed border-[#2a3a3a]"}`}
+            />
           ))}
         </div>
       )}
@@ -185,7 +196,13 @@ export function LobbyCard({ mode }: { mode: GroupModeId }) {
       </p>
       {user ? (
         <button onClick={() => void join()} disabled={busy} className={btnTeal}>
-          {busy ? "Joining…" : lobby?.member ? "You're in · open the lobby" : lobby?.id ? "Join · rated" : "Open the next lobby"}
+          {busy
+            ? "Joining…"
+            : lobby?.member
+              ? "You're in · open the lobby"
+              : lobby?.id
+                ? "Join · rated"
+                : "Open the next lobby"}
         </button>
       ) : (
         <button onClick={() => void signInWithGoogle()} className={btnTeal}>

@@ -20,11 +20,15 @@ interface DraftHistoryProps {
 function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boolean; dropped?: number }) {
   if (dropped !== undefined)
     return (
-      <span title={`Listed $${dropped}, but couldn't afford it by then`} className="rounded-full bg-red-900/40 px-1.5 py-0.5 text-xs text-red-400 line-through">
+      <span
+        title={`Listed $${dropped}, but couldn't afford it by then`}
+        className="rounded-full bg-red-900/40 px-1.5 py-0.5 text-xs text-red-400 line-through"
+      >
         ${dropped}
       </span>
     );
-  if (passed) return <span className="rounded-full bg-neutral-700/60 px-1.5 py-0.5 text-xs text-neutral-400">pass</span>;
+  if (passed)
+    return <span className="rounded-full bg-neutral-700/60 px-1.5 py-0.5 text-xs text-neutral-400">pass</span>;
   if (amount === 0)
     return <span className="rounded-full bg-neutral-700/60 px-1.5 py-0.5 text-xs text-neutral-300">$0</span>;
   return (
@@ -35,14 +39,27 @@ function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boole
 function outcome(entry: HistoryEntry, opp: string, self: string): { short: string; long: string; cls: string } {
   if (entry.autoAwarded) {
     const receiver = entry.winner === "user" ? self : opp;
-    return { short: "Free", long: `Free → ${receiver}`, cls: entry.winner === "user" ? "text-green-400/70" : "text-neutral-500" };
+    return {
+      short: "Free",
+      long: `Free → ${receiver}`,
+      cls: entry.winner === "user" ? "text-green-400/70" : "text-neutral-500",
+    };
   }
   if (entry.coinFlip && entry.winner) {
     const won = entry.winner === "user";
-    return { short: "🪙", long: `🪙 Flip → ${won ? self : opp}`, cls: `font-semibold ${won ? "text-green-400" : "text-red-400"}` };
+    return {
+      short: "🪙",
+      long: `🪙 Flip → ${won ? self : opp}`,
+      cls: `font-semibold ${won ? "text-green-400" : "text-red-400"}`,
+    };
   }
   if (entry.tie) return { short: "↩", long: "↩ Re-queued", cls: "text-yellow-500" };
-  if (entry.winner === "user") return { short: "✓", long: `✓ ${self === "You" ? "You win" : `${self} wins`}`, cls: "font-semibold text-green-400" };
+  if (entry.winner === "user")
+    return {
+      short: "✓",
+      long: `✓ ${self === "You" ? "You win" : `${self} wins`}`,
+      cls: "font-semibold text-green-400",
+    };
   if (entry.winner === "cpu") return { short: "✗", long: `✗ ${opp} wins`, cls: "font-semibold text-red-400" };
   return { short: "—", long: "—", cls: "text-neutral-500" };
 }
@@ -52,7 +69,13 @@ function outcome(entry: HistoryEntry, opp: string, self: string): { short: strin
 const GRID =
   "grid grid-cols-[1.5rem_1.75rem_minmax(0,1fr)_2.75rem_2.75rem_2rem] items-center gap-1.5 sm:grid-cols-[1.75rem_2rem_minmax(0,1fr)_3.25rem_1.25rem_3.25rem_7.5rem] sm:gap-2";
 
-export default function DraftHistory({ history, opponent = "CPU", self = "You", defaultOpen = false, newestFirst = false }: DraftHistoryProps) {
+export default function DraftHistory({
+  history,
+  opponent = "CPU",
+  self = "You",
+  defaultOpen = false,
+  newestFirst = false,
+}: DraftHistoryProps) {
   const [open, setOpen] = useState(defaultOpen);
   const rows = newestFirst ? [...history].reverse() : history;
 
@@ -64,11 +87,15 @@ export default function DraftHistory({ history, opponent = "CPU", self = "You", 
         aria-expanded={open}
       >
         <span className="text-sm font-bold uppercase tracking-widest text-amber-400">Draft History</span>
-        <span className="text-neutral-500"><Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
+        <span className="text-neutral-500">
+          <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
+        </span>
       </button>
       {open && (
         <div className="border-t border-neutral-800 px-2 py-3 sm:px-4">
-          <div className={`${GRID} px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-neutral-600 sm:px-3`}>
+          <div
+            className={`${GRID} px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-neutral-600 sm:px-3`}
+          >
             <span className="text-center">#</span>
             <span className="text-center">Ovr</span>
             <span>Player</span>

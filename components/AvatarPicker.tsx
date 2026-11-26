@@ -35,7 +35,12 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
   // Which achievement unlocks each reward — stores both name and description.
   const unlockerOf = useMemo(() => {
     const m = new Map<string, { name: string; description: string }>();
-    for (const a of ACHIEVEMENTS) if (a.reward) m.set(`${a.reward.kind}:${a.reward.kind === "jersey" ? a.reward.playerId : a.reward.id}`, { name: a.name, description: a.description });
+    for (const a of ACHIEVEMENTS)
+      if (a.reward)
+        m.set(`${a.reward.kind}:${a.reward.kind === "jersey" ? a.reward.playerId : a.reward.id}`, {
+          name: a.name,
+          description: a.description,
+        });
     return m;
   }, []);
 
@@ -48,7 +53,9 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
 
   const jerseys = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = q ? AVATAR_PLAYERS.filter((p) => p.name.toLowerCase().includes(q) || p.teams[0]?.toLowerCase().includes(q)) : AVATAR_PLAYERS;
+    const list = q
+      ? AVATAR_PLAYERS.filter((p) => p.name.toLowerCase().includes(q) || p.teams[0]?.toLowerCase().includes(q))
+      : AVATAR_PLAYERS;
     // Earned first, then the rest.
     return [...list].sort((a, b) => Number(rewards.jerseys.has(b.id)) - Number(rewards.jerseys.has(a.id)));
   }, [query, rewards.jerseys]);
@@ -114,7 +121,10 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           </div>
         </div>
         {!alwaysOpen && (
-          <button onClick={() => setOpen(false)} className="text-xs font-semibold text-neutral-500 hover:text-neutral-300">
+          <button
+            onClick={() => setOpen(false)}
+            className="text-xs font-semibold text-neutral-500 hover:text-neutral-300"
+          >
             Done
           </button>
         )}
@@ -144,12 +154,20 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         <>
           <div className="mt-3 flex flex-wrap gap-2">
             {providerAvatarUrl && (
-              <button className={`${tile(style.avatar === providerAvatarUrl)} flex-row px-3`} disabled={saving} onClick={() => void wear({ avatar: providerAvatarUrl })}>
+              <button
+                className={`${tile(style.avatar === providerAvatarUrl)} flex-row px-3`}
+                disabled={saving}
+                onClick={() => void wear({ avatar: providerAvatarUrl })}
+              >
                 <Avatar name={displayName} url={providerAvatarUrl} size={24} />
                 <span className="text-xs text-neutral-300">My photo</span>
               </button>
             )}
-            <button className={`${tile(style.avatar === NO_AVATAR)} flex-row px-3`} disabled={saving} onClick={() => void wear({ avatar: NO_AVATAR })}>
+            <button
+              className={`${tile(style.avatar === NO_AVATAR)} flex-row px-3`}
+              disabled={saving}
+              onClick={() => void wear({ avatar: NO_AVATAR })}
+            >
               <Avatar name={displayName} url={NO_AVATAR} size={24} />
               <span className="text-xs text-neutral-300">Initials</span>
             </button>
@@ -167,7 +185,9 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
               const purchased = isPurchased(`jersey:${p.id}`);
               const owned = achievementEarned && purchased;
               const canBuy = achievementEarned && !purchased && coins >= COINS.JERSEY_COST;
-              const tip = tipFor(`jersey:${p.id}`, owned) || (owned ? "" : !achievementEarned ? `Win a series with ${p.name}` : `🪙 ${COINS.JERSEY_COST} to unlock`);
+              const tip =
+                tipFor(`jersey:${p.id}`, owned) ||
+                (owned ? "" : !achievementEarned ? `Win a series with ${p.name}` : `🪙 ${COINS.JERSEY_COST} to unlock`);
               return (
                 <button
                   key={p.id}
@@ -176,12 +196,23 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   disabled={saving || buying || (!owned && !canBuy)}
                   onClick={() => {
                     if (owned) void wear({ avatar: jerseyAvatarValue(p) });
-                    else if (canBuy) void buyAndWear(`jersey:${p.id}`, COINS.JERSEY_COST, { avatar: jerseyAvatarValue(p) });
+                    else if (canBuy)
+                      void buyAndWear(`jersey:${p.id}`, COINS.JERSEY_COST, { avatar: jerseyAvatarValue(p) });
                   }}
                 >
                   <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-12 w-12" />
                   <span className="w-full truncate text-center text-[10px] text-neutral-400">
-                    {!achievementEarned ? <><Icon name="lock" />{" "}</> : !purchased ? <><Icon name="toll" />{" "}</> : ""}
+                    {!achievementEarned ? (
+                      <>
+                        <Icon name="lock" />{" "}
+                      </>
+                    ) : !purchased ? (
+                      <>
+                        <Icon name="toll" />{" "}
+                      </>
+                    ) : (
+                      ""
+                    )}
                     {p.name.split(" ").slice(-1)[0]}
                   </span>
                 </button>
@@ -193,7 +224,11 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
 
       {tab === "color" && (
         <div className="mt-3 grid max-h-80 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3">
-          <button className={`${tile(!style.color)} items-start px-3 py-2`} disabled={saving} onClick={() => void wear({ color: undefined })}>
+          <button
+            className={`${tile(!style.color)} items-start px-3 py-2`}
+            disabled={saving}
+            onClick={() => void wear({ color: undefined })}
+          >
             <span className="text-sm font-bold text-white">{displayName}</span>
             <span className="text-[10px] text-neutral-500">Plain white</span>
           </button>
@@ -218,7 +253,17 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   {displayName}
                 </span>
                 <span className="text-[10px] text-neutral-500">
-                  {!achievementEarned ? <><Icon name="lock" />{" "}</> : !purchased ? <><Icon name="toll" /> {c.cost}{" "}</> : ""}
+                  {!achievementEarned ? (
+                    <>
+                      <Icon name="lock" />{" "}
+                    </>
+                  ) : !purchased ? (
+                    <>
+                      <Icon name="toll" /> {c.cost}{" "}
+                    </>
+                  ) : (
+                    ""
+                  )}
                   {c.label}
                 </span>
               </button>
@@ -252,7 +297,17 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
               >
                 <Avatar name={displayName} url={preview({ ring: id })} size={44} />
                 <span className="text-[10px] text-neutral-500">
-                  {!achievementEarned ? <><Icon name="lock" />{" "}</> : !purchased ? <><Icon name="toll" /> {r.cost}{" "}</> : ""}
+                  {!achievementEarned ? (
+                    <>
+                      <Icon name="lock" />{" "}
+                    </>
+                  ) : !purchased ? (
+                    <>
+                      <Icon name="toll" /> {r.cost}{" "}
+                    </>
+                  ) : (
+                    ""
+                  )}
                   {r.label}
                 </span>
               </button>
@@ -263,13 +318,26 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
 
       {tab === "title" && (
         <div className="mt-3 flex max-h-80 flex-col gap-1.5 overflow-y-auto pr-1">
-          <p className="text-[11px] text-neutral-600">Any achievement you&rsquo;ve unlocked can be worn as a title under your name.</p>
-          <button className={`${tile(!style.title)} items-start px-3 py-2`} disabled={saving} onClick={() => void wear({ title: undefined })}>
+          <p className="text-[11px] text-neutral-600">
+            Any achievement you&rsquo;ve unlocked can be worn as a title under your name.
+          </p>
+          <button
+            className={`${tile(!style.title)} items-start px-3 py-2`}
+            disabled={saving}
+            onClick={() => void wear({ title: undefined })}
+          >
             <span className="text-xs text-neutral-300">No title</span>
           </button>
-          {titles.length === 0 && <p className="py-3 text-center text-xs text-neutral-600">Unlock an achievement to earn your first title.</p>}
+          {titles.length === 0 && (
+            <p className="py-3 text-center text-xs text-neutral-600">Unlock an achievement to earn your first title.</p>
+          )}
           {titles.map((a) => (
-            <button key={a.id} className={`${tile(style.title === a.id)} items-start px-3 py-2 text-left`} disabled={saving} onClick={() => void wear({ title: a.id })}>
+            <button
+              key={a.id}
+              className={`${tile(style.title === a.id)} items-start px-3 py-2 text-left`}
+              disabled={saving}
+              onClick={() => void wear({ title: a.id })}
+            >
               <span className="text-xs font-bold uppercase tracking-wide text-neutral-200">{a.name}</span>
               <span className="text-[10px] text-neutral-500">{a.description}</span>
             </button>

@@ -56,7 +56,8 @@ export function trackingEnabled(): boolean {
   if (adminSession || get(OPT_OUT_KEY) === "1") return false;
   const host = window.location.hostname;
   if (host === "localhost" || host === "127.0.0.1" || host.endsWith(".local")) return false;
-  if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent)) return false;
+  if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent))
+    return false;
   return true;
 }
 
@@ -95,7 +96,12 @@ export function track(event: FunnelEvent, props: Props = {}) {
   try {
     const blob = new Blob([body], { type: "application/json" });
     if (!navigator.sendBeacon?.("/api/track", blob)) {
-      void fetch("/api/track", { method: "POST", body, headers: { "content-type": "application/json" }, keepalive: true }).catch(() => {});
+      void fetch("/api/track", {
+        method: "POST",
+        body,
+        headers: { "content-type": "application/json" },
+        keepalive: true,
+      }).catch(() => {});
     }
   } catch {}
   try {
@@ -135,7 +141,12 @@ export function trackVisit() {
   set(LAST_KEY, String(today));
   const days = today - Number(firstRaw);
   const known = isNew && Boolean(get("cgm-tutorial-seen") || get("cgm-gauntlet-run") || get("cgm-last-setup"));
-  track("visit", { place: placeOf(window.location.pathname), new_visitor: isNew, known_before_tracking: known, referrer: referrerHost() });
+  track("visit", {
+    place: placeOf(window.location.pathname),
+    new_visitor: isNew,
+    known_before_tracking: known,
+    referrer: referrerHost(),
+  });
   if (days > 0) track("came_back", { days });
 }
 

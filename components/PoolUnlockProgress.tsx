@@ -12,7 +12,11 @@ import { POOL_GROUPS } from "@/lib/poolGroups";
 function LockIcon({ className }: { className?: string }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className={className ?? "h-4 w-4"}>
-      <path fillRule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clipRule="evenodd" />
+      <path
+        fillRule="evenodd"
+        d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z"
+        clipRule="evenodd"
+      />
     </svg>
   );
 }
@@ -41,7 +45,9 @@ export default function PoolUnlockProgress() {
       <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-neutral-500">Pool Unlocks</h2>
       <div className="flex flex-col gap-3">
         {DISPLAY_GROUPS.map((group) => {
-          const conditions = group.poolIds.map((id) => CONDITIONS_BY_ID.get(id)).filter(Boolean) as PoolUnlockCondition[];
+          const conditions = group.poolIds
+            .map((id) => CONDITIONS_BY_ID.get(id))
+            .filter(Boolean) as PoolUnlockCondition[];
           if (conditions.length === 0) return null;
           const purchasedCount = conditions.filter((c) => {
             const unlocked = isPoolTierUnlocked(c.poolId, wins, unlockedPools);
@@ -53,9 +59,7 @@ export default function PoolUnlockProgress() {
             <div
               key={group.label}
               className={`rounded-xl border px-4 py-3 ${
-                allPurchased
-                  ? "border-amber-500/30 bg-amber-500/5"
-                  : "border-neutral-800 bg-neutral-900/30"
+                allPurchased ? "border-amber-500/30 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/30"
               }`}
             >
               <div className="flex items-center justify-between">

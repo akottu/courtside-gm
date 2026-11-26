@@ -30,7 +30,9 @@ function SignInNudge() {
   const { signInWithGoogle } = useAuth();
   return (
     <div className="mx-auto w-full max-w-sm rounded-xl border border-amber-500/30 bg-amber-500/5 px-5 py-4 text-center">
-      <p className="text-sm font-semibold text-amber-300">Sign in to save your stats and compete in the weekly challenge</p>
+      <p className="text-sm font-semibold text-amber-300">
+        Sign in to save your stats and compete in the weekly challenge
+      </p>
       <button
         onClick={() => void signInWithGoogle()}
         className="mt-3 rounded-lg bg-amber-500 px-4 py-2 text-sm font-bold text-black transition hover:bg-amber-400"
@@ -52,7 +54,6 @@ export default function ResultsPage() {
   const [challengeSubmitted, setChallengeSubmitted] = useState(false);
   const [savedGameId, setSavedGameId] = useState<string | null>(null);
 
-
   // Once the game is saved, silently update the URL so refresh loads /game/<id>
   useEffect(() => {
     if (savedGameId) {
@@ -72,7 +73,7 @@ export default function ResultsPage() {
     } else {
       import("@/lib/sounds").then((s) => s.playSeriesLoss()).catch(() => {});
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -99,14 +100,7 @@ export default function ResultsPage() {
   useEffect(() => {
     if (!beatMyLineupId || !draft || !series || !user || challengeSubmitted) return;
     setChallengeSubmitted(true);
-    void completeChallenge(
-      beatMyLineupId,
-      user.id,
-      displayName ?? "Challenger",
-      avatarUrl,
-      draft.userRoster,
-      series
-    );
+    void completeChallenge(beatMyLineupId, user.id, displayName ?? "Challenger", avatarUrl, draft.userRoster, series);
   }, [beatMyLineupId, draft, series, user, displayName, avatarUrl, challengeSubmitted]);
 
   if (!draft || !series) return null;
@@ -122,7 +116,7 @@ export default function ResultsPage() {
       category,
       draftPool,
       draft.userRoster,
-      series
+      series,
     );
     if (result.ok) {
       const url = `${window.location.origin}/challenge/${result.id}`;
@@ -141,7 +135,8 @@ export default function ResultsPage() {
     if (challengeWeek) window.location.href = `/draft?challenge=${challengeWeek}&t=${t}`;
     else if (dailyDate) window.location.href = `/draft?daily=${dailyDate}&t=${t}`;
     // From Custom Game, the same CPU level and the way back carry over.
-    else window.location.href = `/draft?category=${category}&replay=1${origin === "custom" ? `&diff=${draft?.difficulty ?? "starter"}&from=custom` : ""}&t=${t}`;
+    else
+      window.location.href = `/draft?category=${category}&replay=1${origin === "custom" ? `&diff=${draft?.difficulty ?? "starter"}&from=custom` : ""}&t=${t}`;
   }
 
   function handleHome() {
@@ -154,8 +149,11 @@ export default function ResultsPage() {
   const userChem = chemistryBoost(draft.userRoster, category);
   const cpuChem = chemistryBoost(draft.cpuRoster, category);
   // Raw base = average of player ratings with no penalties or chemistry
-  const userBase = draft.userRoster.filter(Boolean).reduce((s, e) => s + e!.player.rating, 0) / draft.userRoster.filter(Boolean).length;
-  const cpuBase = draft.cpuRoster.filter(Boolean).reduce((s, e) => s + e!.player.rating, 0) / draft.cpuRoster.filter(Boolean).length;
+  const userBase =
+    draft.userRoster.filter(Boolean).reduce((s, e) => s + e!.player.rating, 0) /
+    draft.userRoster.filter(Boolean).length;
+  const cpuBase =
+    draft.cpuRoster.filter(Boolean).reduce((s, e) => s + e!.player.rating, 0) / draft.cpuRoster.filter(Boolean).length;
   // Final = base - penalties + chemistry
   const userFinal = userAvg + userChem;
   const cpuFinal = cpuAvg + cpuChem;
@@ -168,9 +166,7 @@ export default function ResultsPage() {
   // Random new pool for "Try a new pool" button
   function handleNewPool() {
     // Pick a random pool that the user has access to (for "New pool" button)
-    const unlocked = POOL_CONDITIONS
-      .map((c) => c.poolId)
-      .filter((id) => id !== category && id !== "modern-day");
+    const unlocked = POOL_CONDITIONS.map((c) => c.poolId).filter((id) => id !== category && id !== "modern-day");
     const pick = unlocked.length > 0 ? unlocked[Math.floor(Math.random() * unlocked.length)] : "modern-day";
     const t = Date.now();
     window.location.href = `/draft?category=${pick}&t=${t}`;
@@ -188,7 +184,8 @@ export default function ResultsPage() {
                 <PoolLabel id={category} /> · vs CPU
               </p>
               <p className="text-[15px] text-neutral-200">
-                Team score <strong className="font-mono">{userFinal.toFixed(1)}</strong> vs <span className="font-mono">{cpuFinal.toFixed(1)}</span>
+                Team score <strong className="font-mono">{userFinal.toFixed(1)}</strong> vs{" "}
+                <span className="font-mono">{cpuFinal.toFixed(1)}</span>
               </p>
             </>
           }
@@ -226,10 +223,16 @@ export default function ResultsPage() {
               text={`${series.winner === "user" ? "Won" : "Lost"} ${series.userWins}-${series.cpuWins} on Courtside GM. Beat my lineup:`}
             />
           )}
-          {user && draftPool && !challengeWeek && !beatMyLineupId && (
-            challengeUrl ? (
+          {user &&
+            draftPool &&
+            !challengeWeek &&
+            !beatMyLineupId &&
+            (challengeUrl ? (
               <button
-                onClick={() => { void navigator.clipboard.writeText(challengeUrl); trackShare("challenge"); }}
+                onClick={() => {
+                  void navigator.clipboard.writeText(challengeUrl);
+                  trackShare("challenge");
+                }}
                 className="rounded-xl border border-emerald-500/50 bg-emerald-500/10 px-4 py-2.5 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/20"
               >
                 Link copied! Tap to copy again
@@ -242,8 +245,7 @@ export default function ResultsPage() {
               >
                 <IconText text={challengeCreating ? "Creating…" : "🔗 Challenge a friend"} />
               </button>
-            )
-          )}
+            ))}
           {beatMyLineupId && (
             <a
               href={`/challenge/${beatMyLineupId}`}
@@ -256,13 +258,17 @@ export default function ResultsPage() {
       </div>
 
       <section aria-labelledby="lineups-h" className="flex flex-col gap-3">
-        <h2 id="lineups-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Final lineups</h2>
+        <h2 id="lineups-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+          Final lineups
+        </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-[#121212] p-3 sm:p-4">
             <h3 className="mb-2.5 px-1 text-xs font-bold uppercase tracking-[0.16em] text-amber-400">
               Your Squad &mdash; {userBase.toFixed(1)}
               {userFinal !== userBase && (
-                <> <Icon name="arrow_forward" />{" "}
+                <>
+                  {" "}
+                  <Icon name="arrow_forward" />{" "}
                   <span className={userFinal > userBase ? "text-emerald-400" : "text-red-400"}>
                     {userFinal.toFixed(1)}
                   </span>
@@ -285,7 +291,7 @@ export default function ResultsPage() {
                     chemistryBonus={userChemBonuses[i] || undefined}
                     size="row"
                   />
-                ) : null
+                ) : null,
               )}
             </div>
           </div>
@@ -293,7 +299,9 @@ export default function ResultsPage() {
             <h3 className="mb-2.5 px-1 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
               CPU Squad &mdash; {cpuBase.toFixed(1)}
               {cpuFinal !== cpuBase && (
-                <> <Icon name="arrow_forward" />{" "}
+                <>
+                  {" "}
+                  <Icon name="arrow_forward" />{" "}
                   <span className={cpuFinal > cpuBase ? "text-emerald-400" : "text-red-400"}>
                     {cpuFinal.toFixed(1)}
                   </span>
@@ -316,7 +324,7 @@ export default function ResultsPage() {
                     chemistryBonus={cpuChemBonuses[i] || undefined}
                     size="row"
                   />
-                ) : null
+                ) : null,
               )}
             </div>
           </div>
@@ -342,9 +350,7 @@ export default function ResultsPage() {
         onSaved={setSavedGameId}
       />
 
-      {!user && (
-        <SignInNudge />
-      )}
+      {!user && <SignInNudge />}
 
       {/* Draft Highlights */}
       <DraftHighlights

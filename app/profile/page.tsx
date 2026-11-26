@@ -37,7 +37,9 @@ function StatTile({ label, value, sub }: { label: string; value: string; sub?: s
 }
 
 export default function ProfilePage() {
-  useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const { enabled, loading: authLoading, user, profile, displayName, avatarUrl, signInWithGoogle } = useAuth();
   const [games, setGames] = useState<GameRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -51,7 +53,11 @@ export default function ProfilePage() {
     if (result.ok) setGames(result.games);
     else setError(result.error);
     // Fetch gm_title and reason
-    const { data: profile } = await supabase.from("profiles").select("gm_title, gm_title_reason").eq("id", userId).single();
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("gm_title, gm_title_reason")
+      .eq("id", userId)
+      .single();
     if (profile?.gm_title) setGmTitle(profile.gm_title);
     if (profile?.gm_title_reason) setGmTitleReason(profile.gm_title_reason as string);
   }, []);
@@ -84,7 +90,9 @@ export default function ProfilePage() {
       .from("ratings")
       .select("format, rating, wins, losses")
       .eq("user_id", user.id)
-      .then(({ data }) => setPvpRatings((data ?? []) as { format: string; rating: number; wins: number; losses: number }[]));
+      .then(({ data }) =>
+        setPvpRatings((data ?? []) as { format: string; rating: number; wins: number; losses: number }[]),
+      );
   }, [user]);
 
   const headToHead = useMemo(() => {
@@ -104,8 +112,8 @@ export default function ProfilePage() {
       <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
         <h1 className="text-2xl font-extrabold text-white">Profiles are unavailable</h1>
         <p className="text-sm text-neutral-400">
-          This build has no Supabase credentials configured, so games aren&rsquo;t being saved. The game against the
-          CPU still works.
+          This build has no Supabase credentials configured, so games aren&rsquo;t being saved. The game against the CPU
+          still works.
         </p>
         <Link href="/" className="font-semibold text-amber-400 hover:text-amber-300">
           Back to the game
@@ -144,19 +152,21 @@ export default function ProfilePage() {
                 {gmTitle && (
                   <div>
                     <p className="text-base font-bold text-amber-200">&ldquo;{gmTitle}&rdquo;</p>
-                    {gmTitleReason && gmTitleReason.length < 80 && !/keeping to|distinctive|1-3 words|actually,/i.test(gmTitleReason) && (
-                      <p className="text-xs italic text-neutral-400">
-                        {gmTitleReason
-                          .replace(/\bThey've\b/g, "You've")
-                          .replace(/\bthey've\b/g, "you've")
-                          .replace(/\bThey\b/g, "You")
-                          .replace(/\bthey\b/g, "you")
-                          .replace(/\bTheir\b/g, "Your")
-                          .replace(/\btheir\b/g, "your")
-                          .replace(/\bThem\b/g, "You")
-                          .replace(/\bthem\b/g, "you")}
-                      </p>
-                    )}
+                    {gmTitleReason &&
+                      gmTitleReason.length < 80 &&
+                      !/keeping to|distinctive|1-3 words|actually,/i.test(gmTitleReason) && (
+                        <p className="text-xs italic text-neutral-400">
+                          {gmTitleReason
+                            .replace(/\bThey've\b/g, "You've")
+                            .replace(/\bthey've\b/g, "you've")
+                            .replace(/\bThey\b/g, "You")
+                            .replace(/\bthey\b/g, "you")
+                            .replace(/\bTheir\b/g, "Your")
+                            .replace(/\btheir\b/g, "your")
+                            .replace(/\bThem\b/g, "You")
+                            .replace(/\bthem\b/g, "you")}
+                        </p>
+                      )}
                   </div>
                 )}
                 <p className="mt-1 text-[13px] text-neutral-400">
@@ -164,7 +174,9 @@ export default function ProfilePage() {
                   {pvpGames.length > 0 && ` · ${pvpGames.length} head-to-head`}
                 </p>
                 {profile?.username && (
-                  <p className="text-xs text-neutral-400">courtsidegm.com/u/<span className="text-neutral-200">{profile.username}</span></p>
+                  <p className="text-xs text-neutral-400">
+                    courtsidegm.com/u/<span className="text-neutral-200">{profile.username}</span>
+                  </p>
                 )}
               </div>
             </div>
@@ -177,10 +189,20 @@ export default function ProfilePage() {
                   aria-selected={profileTab === t}
                   onClick={() => setProfileTab(t)}
                   className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-semibold transition ${
-                    profileTab === t ? "border-amber-500 bg-[#1f1708] text-amber-400" : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
+                    profileTab === t
+                      ? "border-amber-500 bg-[#1f1708] text-amber-400"
+                      : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
                   }`}
                 >
-                  {t === "stats" ? "Stats" : t === "history" ? "History" : t === "friends" ? "Friends" : t === "customize" ? "Customize" : "Pools"}
+                  {t === "stats"
+                    ? "Stats"
+                    : t === "history"
+                      ? "History"
+                      : t === "friends"
+                        ? "Friends"
+                        : t === "customize"
+                          ? "Customize"
+                          : "Pools"}
                 </button>
               ))}
             </div>
@@ -230,7 +252,10 @@ export default function ProfilePage() {
                     <p className="max-w-xs text-sm text-neutral-500">
                       Finish a series and it&rsquo;ll show up here automatically.
                     </p>
-                    <Link href="/" className="rounded-xl bg-amber-500 px-5 py-2.5 font-bold text-black transition hover:bg-amber-400">
+                    <Link
+                      href="/"
+                      className="rounded-xl bg-amber-500 px-5 py-2.5 font-bold text-black transition hover:bg-amber-400"
+                    >
                       Draft a squad
                     </Link>
                   </div>
@@ -238,37 +263,81 @@ export default function ProfilePage() {
                   <>
                     {pvpRatings.length > 0 && (
                       <section className="flex flex-col gap-2.5">
-                        <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Ratings by mode</h2>
+                        <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+                          Ratings by mode
+                        </h2>
                         <ModeRatings ratings={pvpRatings} />
                       </section>
                     )}
 
                     {/* CPU vs GMs toggle */}
-                    <div role="tablist" aria-label="Record" className="flex gap-1 self-start rounded-xl border border-neutral-800 bg-[#0d0d0d] p-1">
-                      <button role="tab" aria-selected={statsTab === "cpu"} onClick={() => setStatsTab("cpu")} className={`min-h-9 rounded-lg px-4 text-sm font-semibold transition ${statsTab === "cpu" ? "bg-amber-500 text-neutral-950" : "text-neutral-400 hover:text-white"}`}>vs CPU</button>
-                      <button role="tab" aria-selected={statsTab === "pvp"} onClick={() => setStatsTab("pvp")} className={`min-h-9 rounded-lg px-4 text-sm font-semibold transition ${statsTab === "pvp" ? "bg-amber-500 text-neutral-950" : "text-neutral-400 hover:text-white"}`}>vs GMs</button>
+                    <div
+                      role="tablist"
+                      aria-label="Record"
+                      className="flex gap-1 self-start rounded-xl border border-neutral-800 bg-[#0d0d0d] p-1"
+                    >
+                      <button
+                        role="tab"
+                        aria-selected={statsTab === "cpu"}
+                        onClick={() => setStatsTab("cpu")}
+                        className={`min-h-9 rounded-lg px-4 text-sm font-semibold transition ${statsTab === "cpu" ? "bg-amber-500 text-neutral-950" : "text-neutral-400 hover:text-white"}`}
+                      >
+                        vs CPU
+                      </button>
+                      <button
+                        role="tab"
+                        aria-selected={statsTab === "pvp"}
+                        onClick={() => setStatsTab("pvp")}
+                        className={`min-h-9 rounded-lg px-4 text-sm font-semibold transition ${statsTab === "pvp" ? "bg-amber-500 text-neutral-950" : "text-neutral-400 hover:text-white"}`}
+                      >
+                        vs GMs
+                      </button>
                     </div>
 
                     <section className="-mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                       <StatTile label="Record" value={`${stats.wins}-${stats.losses}`} sub={`${stats.winPct}% wins`} />
-                      <StatTile label="Current Streak" value={`${stats.streak.type === "win" ? "W" : "L"}${stats.streak.count}`} sub={stats.streak.type === "win" ? "wins in a row" : "losses in a row"} />
+                      <StatTile
+                        label="Current Streak"
+                        value={`${stats.streak.type === "win" ? "W" : "L"}${stats.streak.count}`}
+                        sub={stats.streak.type === "win" ? "wins in a row" : "losses in a row"}
+                      />
                       <StatTile label="Avg Team Rating" value={stats.avgTeamRating.toFixed(1)} sub="across all games" />
-                      <StatTile label="Best Team" value={stats.bestTeam ? stats.bestTeam.avgRating.toFixed(1) : "—"} sub={stats.bestTeam ? stats.bestTeam.categoryName : undefined} />
+                      <StatTile
+                        label="Best Team"
+                        value={stats.bestTeam ? stats.bestTeam.avgRating.toFixed(1) : "—"}
+                        sub={stats.bestTeam ? stats.bestTeam.categoryName : undefined}
+                      />
                     </section>
 
                     <section className="rounded-[18px] border border-neutral-800 bg-[#121212] p-4 sm:p-[18px]">
                       <h2 className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">By pool</h2>
                       <ul className="flex flex-col">
                         {(showAllCategories ? stats.byCategory : stats.byCategory.slice(0, LIST_CAP)).map((rec) => (
-                          <li key={rec.category} className="flex min-h-11 items-center justify-between border-b border-neutral-900 last:border-0">
-                            <span className="flex min-w-0 flex-1"><PoolLabel id={rec.category} name={rec.name} className="text-sm font-semibold text-white" /></span>
-                            <span className="w-12 shrink-0 text-right font-mono text-sm text-neutral-300">{rec.wins}&ndash;{rec.losses}</span>
-                            <span className="w-14 shrink-0 text-right font-mono text-sm text-neutral-400">{rec.winPct}%</span>
+                          <li
+                            key={rec.category}
+                            className="flex min-h-11 items-center justify-between border-b border-neutral-900 last:border-0"
+                          >
+                            <span className="flex min-w-0 flex-1">
+                              <PoolLabel
+                                id={rec.category}
+                                name={rec.name}
+                                className="text-sm font-semibold text-white"
+                              />
+                            </span>
+                            <span className="w-12 shrink-0 text-right font-mono text-sm text-neutral-300">
+                              {rec.wins}&ndash;{rec.losses}
+                            </span>
+                            <span className="w-14 shrink-0 text-right font-mono text-sm text-neutral-400">
+                              {rec.winPct}%
+                            </span>
                           </li>
                         ))}
                       </ul>
                       {stats.byCategory.length > LIST_CAP && (
-                        <button onClick={() => setShowAllCategories((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
+                        <button
+                          onClick={() => setShowAllCategories((v) => !v)}
+                          className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition"
+                        >
                           {showAllCategories ? "Show less" : `Show all ${stats.byCategory.length}`}
                         </button>
                       )}
@@ -276,17 +345,27 @@ export default function ProfilePage() {
 
                     {(pvpGames.length > 0 || pvpRatings.length > 0) && (
                       <section className="rounded-[18px] border border-neutral-800 bg-[#121212] p-4 sm:p-[18px]">
-                        <h2 className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Head-to-head</h2>
+                        <h2 className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+                          Head-to-head
+                        </h2>
                         <ul className="flex flex-col gap-2">
                           {(showAllH2H ? headToHead : headToHead.slice(0, LIST_CAP)).map((rec) => (
-                            <li key={rec.name} className="flex min-h-11 items-center justify-between border-b border-neutral-900 last:border-0">
+                            <li
+                              key={rec.name}
+                              className="flex min-h-11 items-center justify-between border-b border-neutral-900 last:border-0"
+                            >
                               <span className="text-sm font-semibold text-white">vs {rec.name}</span>
-                              <span className="font-mono text-sm text-neutral-300">{rec.wins}-{rec.losses}</span>
+                              <span className="font-mono text-sm text-neutral-300">
+                                {rec.wins}-{rec.losses}
+                              </span>
                             </li>
                           ))}
                         </ul>
                         {headToHead.length > LIST_CAP && (
-                          <button onClick={() => setShowAllH2H((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
+                          <button
+                            onClick={() => setShowAllH2H((v) => !v)}
+                            className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition"
+                          >
                             {showAllH2H ? "Show less" : `Show all ${headToHead.length}`}
                           </button>
                         )}
@@ -297,11 +376,13 @@ export default function ProfilePage() {
               </>
             )}
 
-            {profileTab === "history" && (
-              games === null && !error ? (
+            {profileTab === "history" &&
+              (games === null && !error ? (
                 <p className="py-10 text-center text-sm text-neutral-500">Loading your games&hellip;</p>
               ) : (games ?? []).length === 0 ? (
-                <p className="py-10 text-center text-sm text-neutral-500">No games yet. Play a draft to see your history here.</p>
+                <p className="py-10 text-center text-sm text-neutral-500">
+                  No games yet. Play a draft to see your history here.
+                </p>
               ) : (
                 <section>
                   <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
@@ -316,13 +397,15 @@ export default function ProfilePage() {
                     ))}
                   </ul>
                   {(games ?? []).length > 20 && (
-                    <button onClick={() => setShowAllGames((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
+                    <button
+                      onClick={() => setShowAllGames((v) => !v)}
+                      className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition"
+                    >
                       {showAllGames ? "Show less" : `Show all ${(games ?? []).length}`}
                     </button>
                   )}
                 </section>
-              )
-            )}
+              ))}
 
             {/* Account setting, independent of the tabs */}
             <NotificationPrefs />

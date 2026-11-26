@@ -70,9 +70,7 @@ export function chemistryBonuses(roster: Roster, category?: string): number[] {
 
   // Country chemistry (active in international pool)
   if (category === "international") {
-    const countryBonuses = groupBonuses(roster, (p) =>
-      (p as Player & { country?: string }).country
-    );
+    const countryBonuses = groupBonuses(roster, (p) => (p as Player & { country?: string }).country);
     // Take the max of team and country per slot
     return teamBonuses.map((tb, i) => Math.max(tb, countryBonuses[i]));
   }
@@ -91,7 +89,10 @@ export function chemistryBoost(roster: Roster, category?: string): number {
  * Finds connections for a roster. Returns a map of group label → slot info
  * for any group with 2+ players. Includes both team and country (for intl pool).
  */
-export function teammatePairs(roster: Roster, category?: string): Map<string, { team: string; count: number; slots: number[] }> {
+export function teammatePairs(
+  roster: Roster,
+  category?: string,
+): Map<string, { team: string; count: number; slots: number[] }> {
   const result = new Map<string, { team: string; count: number; slots: number[] }>();
 
   // Team connections
@@ -133,45 +134,45 @@ export function teammatePairs(roster: Roster, category?: string): Map<string, { 
 /** Short team abbreviation for display (e.g. "Lakers" → "LAL"). */
 const TEAM_ABBREVS: Record<string, string> = {
   "76ers": "PHI",
-  "Bobcats": "CHA",
+  Bobcats: "CHA",
   "Bobcats/Hornets": "CHA",
-  "Braves": "LAC",
-  "Bucks": "MIL",
-  "Bullets": "WAS",
+  Braves: "LAC",
+  Bucks: "MIL",
+  Bullets: "WAS",
   "Bullets/Wizards": "WAS",
-  "Bulls": "CHI",
-  "Cavaliers": "CLE",
-  "Celtics": "BOS",
-  "Clippers": "LAC",
-  "Grizzlies": "MEM",
-  "Hawks": "ATL",
-  "Heat": "MIA",
-  "Hornets": "CHA",
+  Bulls: "CHI",
+  Cavaliers: "CLE",
+  Celtics: "BOS",
+  Clippers: "LAC",
+  Grizzlies: "MEM",
+  Hawks: "ATL",
+  Heat: "MIA",
+  Hornets: "CHA",
   "Hornets/Pelicans": "NOP",
-  "Jazz": "UTA",
-  "Kings": "SAC",
-  "Knicks": "NYK",
-  "Lakers": "LAL",
-  "Magic": "ORL",
-  "Mavericks": "DAL",
-  "Nationals": "SYR",
-  "Nets": "BKN",
-  "Nuggets": "DEN",
-  "Pacers": "IND",
-  "Pelicans": "NOP",
-  "Pistons": "DET",
-  "Raptors": "TOR",
-  "Rockets": "HOU",
-  "Royals": "SAC",
-  "Spurs": "SAS",
-  "Suns": "PHX",
-  "SuperSonics": "SEA",
+  Jazz: "UTA",
+  Kings: "SAC",
+  Knicks: "NYK",
+  Lakers: "LAL",
+  Magic: "ORL",
+  Mavericks: "DAL",
+  Nationals: "SYR",
+  Nets: "BKN",
+  Nuggets: "DEN",
+  Pacers: "IND",
+  Pelicans: "NOP",
+  Pistons: "DET",
+  Raptors: "TOR",
+  Rockets: "HOU",
+  Royals: "SAC",
+  Spurs: "SAS",
+  Suns: "PHX",
+  SuperSonics: "SEA",
   "SuperSonics/Thunder": "OKC",
-  "Thunder": "OKC",
-  "Timberwolves": "MIN",
+  Thunder: "OKC",
+  Timberwolves: "MIN",
   "Trail Blazers": "POR",
-  "Warriors": "GSW",
-  "Wizards": "WAS",
+  Warriors: "GSW",
+  Wizards: "WAS",
 };
 
 export function teamAbbrev(teamName: string): string {
@@ -180,13 +181,33 @@ export function teamAbbrev(teamName: string): string {
 
 /** Country code for display in the International pool. */
 const COUNTRY_CODES: Record<string, string> = {
-  Canada: "CAN", Serbia: "SRB", France: "FRA", Australia: "AUS",
-  Lithuania: "LTU", Spain: "ESP", Turkey: "TUR", Germany: "GER",
-  Slovenia: "SVN", Latvia: "LAT", Croatia: "CRO", Greece: "GRE",
-  Nigeria: "NGA", Jamaica: "JAM", China: "CHN", Argentina: "ARG",
-  Montenegro: "MNE", Congo: "COG", Finland: "FIN", Cameroon: "CMR",
-  Italy: "ITA", Senegal: "SEN", "New Zealand": "NZL", Sudan: "SDN",
-  Romania: "ROU", Russia: "RUS", "U.S. Virgin Islands": "VIR",
+  Canada: "CAN",
+  Serbia: "SRB",
+  France: "FRA",
+  Australia: "AUS",
+  Lithuania: "LTU",
+  Spain: "ESP",
+  Turkey: "TUR",
+  Germany: "GER",
+  Slovenia: "SVN",
+  Latvia: "LAT",
+  Croatia: "CRO",
+  Greece: "GRE",
+  Nigeria: "NGA",
+  Jamaica: "JAM",
+  China: "CHN",
+  Argentina: "ARG",
+  Montenegro: "MNE",
+  Congo: "COG",
+  Finland: "FIN",
+  Cameroon: "CMR",
+  Italy: "ITA",
+  Senegal: "SEN",
+  "New Zealand": "NZL",
+  Sudan: "SDN",
+  Romania: "ROU",
+  Russia: "RUS",
+  "U.S. Virgin Islands": "VIR",
 };
 export function countryCode(country: string): string {
   return COUNTRY_CODES[country] ?? country.slice(0, 3).toUpperCase();
@@ -196,7 +217,11 @@ export function countryCode(country: string): string {
  * Check if adding a player to a roster would create chemistry.
  * Used by CPU bidding to value same-team players higher.
  */
-export function wouldCreateChemistry(player: { teams: string[]; country?: string }, roster: Roster, category?: string): { hasTeammate: boolean; teammateCount: number } {
+export function wouldCreateChemistry(
+  player: { teams: string[]; country?: string },
+  roster: Roster,
+  category?: string,
+): { hasTeammate: boolean; teammateCount: number } {
   const team = player.teams[0];
   let teamCount = 0;
   if (team) {

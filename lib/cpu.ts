@@ -58,9 +58,16 @@ export function normalizeDifficulty(d: CpuDifficulty): Exclude<CpuDifficulty, "e
 /** Numeric level 0-6 for comparison operators in bidding logic. */
 function difficultyLevel(d: CpuDifficulty): number {
   const levels: Record<string, number> = {
-    rookie: 0, pro: 1, starter: 2, "all-star": 3,
-    superstar: 4, "hall-of-fame": 5, legend: 6,
-    easy: 1, medium: 2, hard: 4,
+    rookie: 0,
+    pro: 1,
+    starter: 2,
+    "all-star": 3,
+    superstar: 4,
+    "hall-of-fame": 5,
+    legend: 6,
+    easy: 1,
+    medium: 2,
+    hard: 4,
   };
   return levels[d] ?? 2;
 }
@@ -141,7 +148,12 @@ const READS_BUDGET = new Set<CpuDifficulty>(["superstar", "hall-of-fame", "legen
  * has left wins outright, so anything above that is wasted. When the
  * opponent's roster is full they can't bid at all, so $0 wins.
  */
-function capToOpponent(amount: number, difficulty: CpuDifficulty | undefined, opponentBudget?: number, opponentSlotsRemaining?: number): number {
+function capToOpponent(
+  amount: number,
+  difficulty: CpuDifficulty | undefined,
+  opponentBudget?: number,
+  opponentSlotsRemaining?: number,
+): number {
   if (!difficulty || !READS_BUDGET.has(normalizeDifficulty(difficulty)) || opponentBudget === undefined) return amount;
   if (opponentSlotsRemaining !== undefined && opponentSlotsRemaining <= 0) return 0;
   return Math.min(amount, Math.max(0, Math.floor(opponentBudget)) + 1);
@@ -152,20 +164,36 @@ export function getCpuBidForEconomy(params: CpuBidParams, economy?: CpuEconomy):
     return getCpuBid(params);
   }
   const money = economy.startingBudget / STARTING_BUDGET;
-  const toStdSlots = (slots: number) => (slots <= 1 ? slots : Math.max(2, Math.round((slots * ROSTER_SIZE) / economy.rosterSize)));
+  const toStdSlots = (slots: number) =>
+    slots <= 1 ? slots : Math.max(2, Math.round((slots * ROSTER_SIZE) / economy.rosterSize));
   const decision = getCpuBid({
     ...params,
     budget: params.budget / money,
     opponentBudget: params.opponentBudget === undefined ? undefined : params.opponentBudget / money,
     slotsRemaining: toStdSlots(params.slotsRemaining),
-    opponentSlotsRemaining: params.opponentSlotsRemaining === undefined ? undefined : toStdSlots(params.opponentSlotsRemaining),
+    opponentSlotsRemaining:
+      params.opponentSlotsRemaining === undefined ? undefined : toStdSlots(params.opponentSlotsRemaining),
   });
   if (decision.passed) return decision;
   const amount = Math.max(0, Math.min(params.budget, Math.round(decision.amount * money)));
-  return { passed: false, amount: capToOpponent(amount, params.difficulty, params.opponentBudget, params.opponentSlotsRemaining) };
+  return {
+    passed: false,
+    amount: capToOpponent(amount, params.difficulty, params.opponentBudget, params.opponentSlotsRemaining),
+  };
 }
 
-export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaining, opponentBudget, poolAvgRating, cpuRoster, category, difficulty = "medium", slotPenalty = penaltyForSlot }: CpuBidParams): CpuDecision {
+export function getCpuBid({
+  player,
+  budget,
+  slotsRemaining,
+  opponentSlotsRemaining,
+  opponentBudget,
+  poolAvgRating,
+  cpuRoster,
+  category,
+  difficulty = "medium",
+  slotPenalty = penaltyForSlot,
+}: CpuBidParams): CpuDecision {
   if (slotsRemaining <= 0) return { passed: true, amount: 0 };
   if (budget <= 0) return { passed: false, amount: 0 };
 
@@ -177,10 +205,7 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
   // --- Minimum bid floors ---
   // The CPU should NEVER let a good player go for free. These floors
   // prevent the "$0 on everything" exploit.
-  const minBid = player.rating >= 92 ? 3
-    : player.rating >= 87 ? 2
-    : player.rating >= 80 ? 1
-    : 0;
+  const minBid = player.rating >= 92 ? 3 : player.rating >= 87 ? 2 : player.rating >= 80 ? 1 : 0;
 
   // --- Strategic pass ---
   // Only pass on genuinely bad players, and rarely.
@@ -400,16 +425,16 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
     else if (aboveAvg < -3) bid *= 0.7;
 
     // Light counter-bidding
-    const humanGuess = player.rating >= 90 ? Math.ceil(perSlot * 1.2)
-      : player.rating >= 85 ? Math.ceil(perSlot * 0.7)
-      : Math.ceil(perSlot * 0.35);
+    const humanGuess =
+      player.rating >= 90
+        ? Math.ceil(perSlot * 1.2)
+        : player.rating >= 85
+          ? Math.ceil(perSlot * 0.7)
+          : Math.ceil(perSlot * 0.35);
     bid = Math.max(bid, humanGuess);
 
     // Slightly higher min floors
-    const asMinBid = player.rating >= 92 ? 4
-      : player.rating >= 87 ? 3
-      : player.rating >= 82 ? 1
-      : 0;
+    const asMinBid = player.rating >= 92 ? 4 : player.rating >= 87 ? 3 : player.rating >= 82 ? 1 : 0;
     bid = Math.max(bid, Math.min(asMinBid, budget));
   } else if (level <= 4) {
     // ── SUPERSTAR: strategic passing, budget bullying (old "hard") ─
@@ -423,9 +448,12 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
       return { passed: true, amount: 0 };
     }
 
-    const humanLikelyBid = player.rating >= 93 ? Math.ceil(perSlot * 1.5)
-      : player.rating >= 88 ? Math.ceil(perSlot * 0.9)
-      : Math.ceil(perSlot * 0.5);
+    const humanLikelyBid =
+      player.rating >= 93
+        ? Math.ceil(perSlot * 1.5)
+        : player.rating >= 88
+          ? Math.ceil(perSlot * 0.9)
+          : Math.ceil(perSlot * 0.5);
     bid = Math.max(bid, humanLikelyBid + 1);
 
     const aboveAvg = player.rating - avg;
@@ -438,12 +466,18 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
       bid = Math.min(bid, perSlot * 1.3);
     }
 
-    const ssMinBid = player.rating >= 95 ? 6
-      : player.rating >= 93 ? 5
-      : player.rating >= 90 ? 4
-      : player.rating >= 87 ? 3
-      : player.rating >= 83 ? 2
-      : 0;
+    const ssMinBid =
+      player.rating >= 95
+        ? 6
+        : player.rating >= 93
+          ? 5
+          : player.rating >= 90
+            ? 4
+            : player.rating >= 87
+              ? 3
+              : player.rating >= 83
+                ? 2
+                : 0;
     bid = Math.max(bid, Math.min(ssMinBid, budget));
   } else if (level <= 5) {
     // ── HALL OF FAME: tighter counters, chemistry hunting ──────────
@@ -459,9 +493,12 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
     }
 
     // Tight counter-bidding
-    const humanLikelyBid = player.rating >= 93 ? Math.ceil(perSlot * 1.8)
-      : player.rating >= 88 ? Math.ceil(perSlot * 1.1)
-      : Math.ceil(perSlot * 0.6);
+    const humanLikelyBid =
+      player.rating >= 93
+        ? Math.ceil(perSlot * 1.8)
+        : player.rating >= 88
+          ? Math.ceil(perSlot * 1.1)
+          : Math.ceil(perSlot * 0.6);
     bid = Math.max(bid, humanLikelyBid + 1);
 
     const aboveAvg = player.rating - avg;
@@ -479,19 +516,30 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
     // Position priority
     if (cpuRoster) {
       const openSlots: number[] = [];
-      for (let i = 0; i < cpuRoster.length; i++) { if (!cpuRoster[i]) openSlots.push(i); }
+      for (let i = 0; i < cpuRoster.length; i++) {
+        if (!cpuRoster[i]) openSlots.push(i);
+      }
       let bestPen = Infinity;
-      for (const idx of openSlots) { const p = slotPenalty(player.positions, idx); if (p < bestPen) bestPen = p; }
+      for (const idx of openSlots) {
+        const p = slotPenalty(player.positions, idx);
+        if (p < bestPen) bestPen = p;
+      }
       if (bestPen === 0) bid *= 1.2;
       else if (bestPen >= 5) bid *= 0.4;
     }
 
-    const hofMinBid = player.rating >= 95 ? 7
-      : player.rating >= 93 ? 6
-      : player.rating >= 90 ? 5
-      : player.rating >= 87 ? 4
-      : player.rating >= 83 ? 2
-      : 0;
+    const hofMinBid =
+      player.rating >= 95
+        ? 7
+        : player.rating >= 93
+          ? 6
+          : player.rating >= 90
+            ? 5
+            : player.rating >= 87
+              ? 4
+              : player.rating >= 83
+                ? 2
+                : 0;
     bid = Math.max(bid, Math.min(hofMinBid, budget));
   } else {
     // ── LEGEND: near-perfect play, reads your budget ───────────────
@@ -506,9 +554,12 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
 
     // Budget-reading counter-bid: estimates opponent's per-slot spend and goes just above.
     const oppAvail = oppPerSlot;
-    const readBid = player.rating >= 93 ? Math.ceil(oppAvail * 0.6) + 2
-      : player.rating >= 88 ? Math.ceil(oppAvail * 0.4) + 1
-      : Math.ceil(oppAvail * 0.25) + 1;
+    const readBid =
+      player.rating >= 93
+        ? Math.ceil(oppAvail * 0.6) + 2
+        : player.rating >= 88
+          ? Math.ceil(oppAvail * 0.4) + 1
+          : Math.ceil(oppAvail * 0.25) + 1;
     bid = Math.max(bid, readBid);
 
     const aboveAvg = player.rating - avg;
@@ -521,20 +572,31 @@ export function getCpuBid({ player, budget, slotsRemaining, opponentSlotsRemaini
       const { hasTeammate, teammateCount } = wouldCreateChemistry(player, cpuRoster, category);
       if (hasTeammate) bid *= teammateCount >= 2 ? 1.5 : 1.3;
       const openSlots: number[] = [];
-      for (let i = 0; i < cpuRoster.length; i++) { if (!cpuRoster[i]) openSlots.push(i); }
+      for (let i = 0; i < cpuRoster.length; i++) {
+        if (!cpuRoster[i]) openSlots.push(i);
+      }
       let bestPen = Infinity;
-      for (const idx of openSlots) { const p = slotPenalty(player.positions, idx); if (p < bestPen) bestPen = p; }
+      for (const idx of openSlots) {
+        const p = slotPenalty(player.positions, idx);
+        if (p < bestPen) bestPen = p;
+      }
       if (bestPen === 0) bid *= 1.25;
       else if (bestPen >= 3) bid *= 0.3; // Legend CPU almost never takes bad-fit players
     }
 
     // Brutal min floors
-    const legendMinBid = player.rating >= 95 ? 8
-      : player.rating >= 93 ? 7
-      : player.rating >= 90 ? 5
-      : player.rating >= 87 ? 4
-      : player.rating >= 83 ? 3
-      : 1;
+    const legendMinBid =
+      player.rating >= 95
+        ? 8
+        : player.rating >= 93
+          ? 7
+          : player.rating >= 90
+            ? 5
+            : player.rating >= 87
+              ? 4
+              : player.rating >= 83
+                ? 3
+                : 1;
     bid = Math.max(bid, Math.min(legendMinBid, budget));
   }
 
@@ -578,7 +640,11 @@ export const SEALED_STYLES: Record<Exclude<CpuDifficulty, "easy" | "medium" | "h
  *
  * Each CPU gets unique random values via a per-seat stream prefix.
  */
-export function generateCpuSealedList(state: GroupState, seatIndex: number, difficulty: CpuDifficulty = "medium"): GroupLine[] {
+export function generateCpuSealedList(
+  state: GroupState,
+  seatIndex: number,
+  difficulty: CpuDifficulty = "medium",
+): GroupLine[] {
   return sealedListWith(state, seatIndex, SEALED_STYLES[normalizeDifficulty(difficulty)]);
 }
 
@@ -592,7 +658,9 @@ export function sealedListWith(state: GroupState, seatIndex: number, style: Seal
   const VALUE_MUL = (STARTING_BUDGET / ROSTER_SIZE) * 1.667;
   const { star, role, steady = false, scrubBid } = style;
   const scrub = (player: Player): GroupLine =>
-    scrubBid ? { player_id: player.id, passed: false, amount: scrubBid } : { player_id: player.id, passed: true, amount: 0 };
+    scrubBid
+      ? { player_id: player.id, passed: false, amount: scrubBid }
+      : { player_id: player.id, passed: true, amount: 0 };
 
   return pool.map((player) => {
     // Base value from rating
@@ -643,8 +711,16 @@ export function sealedListWith(state: GroupState, seatIndex: number, style: Seal
 
 /** How hard each tier bids relative to a player's fair share of its money. */
 const BIG_ROSTER_AGGRESSION: Record<string, number> = {
-  rookie: 0.55, pro: 0.75, starter: 0.95, "all-star": 1.1, superstar: 1.2, "hall-of-fame": 1.3, legend: 1.35,
-  easy: 0.75, medium: 0.95, hard: 1.2,
+  rookie: 0.55,
+  pro: 0.75,
+  starter: 0.95,
+  "all-star": 1.1,
+  superstar: 1.2,
+  "hall-of-fame": 1.3,
+  legend: 1.35,
+  easy: 0.75,
+  medium: 0.95,
+  hard: 1.2,
 };
 
 export interface BigRosterContext {
@@ -713,7 +789,16 @@ export function getBigRosterCpuBid(params: CpuBidParams, ctx: BigRosterContext):
   }
 
   // Last open slot: the money has nothing else to buy.
-  if (slotsRemaining === 1) bid = Math.max(bid, Math.min(budget, opponentBudget !== undefined ? opponentBudget + 1 : budget));
+  if (slotsRemaining === 1)
+    bid = Math.max(bid, Math.min(budget, opponentBudget !== undefined ? opponentBudget + 1 : budget));
 
-  return { passed: false, amount: capToOpponent(Math.max(0, Math.min(budget, Math.round(bid))), difficulty, opponentBudget, params.opponentSlotsRemaining) };
+  return {
+    passed: false,
+    amount: capToOpponent(
+      Math.max(0, Math.min(budget, Math.round(bid))),
+      difficulty,
+      opponentBudget,
+      params.opponentSlotsRemaining,
+    ),
+  };
 }

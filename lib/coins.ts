@@ -18,8 +18,8 @@ export const COINS = {
   PVP_LOSS: 100,
 
   // Bonuses (added on top of win/loss)
-  SWEEP_BONUS: 50,       // 4-0 win
-  GAME7_WIN_BONUS: 75,   // Win in 7 games
+  SWEEP_BONUS: 50, // 4-0 win
+  GAME7_WIN_BONUS: 75, // Win in 7 games
 
   // Daily Missions
   MISSION_COMPLETE: 50,
@@ -30,16 +30,16 @@ export const COINS = {
   ALL_WEEKLY_MISSIONS_BONUS: 300, // Extra bonus for completing all 3 weekly
 
   // Streaks
-  STREAK_DAY: 25,        // Per day of streak maintained
+  STREAK_DAY: 25, // Per day of streak maintained
 
   // Cosmetic costs
-  JERSEY_COST: 150,      // Per jersey avatar
+  JERSEY_COST: 150, // Per jersey avatar
 
   // Tournament placement
   TOURNAMENT_1ST: 500,
   TOURNAMENT_2ND: 300,
-  TOURNAMENT_3RD: 150,   // 3rd-4th
-  TOURNAMENT_5TH: 50,    // 5th-8th
+  TOURNAMENT_3RD: 150, // 3rd-4th
+  TOURNAMENT_5TH: 50, // 5th-8th
 
   // Daily draft leaderboard (top 5 by team rating, wins only)
   // Big incentive to play dailies and compete for the top spot
@@ -96,15 +96,11 @@ export function gameCoins(opts: {
   const multiplier = opts.isPvp ? 1 : (DIFFICULTY_MULTIPLIER[opts.difficulty ?? "medium"] ?? 1);
 
   // Base reward (multiplied by difficulty)
-  const rawBase = opts.isPvp
-    ? (opts.won ? COINS.PVP_WIN : COINS.PVP_LOSS)
-    : (opts.won ? COINS.CPU_WIN : COINS.CPU_LOSS);
+  const rawBase = opts.isPvp ? (opts.won ? COINS.PVP_WIN : COINS.PVP_LOSS) : opts.won ? COINS.CPU_WIN : COINS.CPU_LOSS;
   const base = Math.round(rawBase * multiplier);
-  const diffLabel = !opts.isPvp && opts.difficulty && multiplier !== 1
-    ? ` (${multiplier}x)`
-    : "";
+  const diffLabel = !opts.isPvp && opts.difficulty && multiplier !== 1 ? ` (${multiplier}x)` : "";
   breakdown.push({
-    label: opts.isPvp ? (opts.won ? "PvP Win" : "PvP Loss") : (opts.won ? `Win${diffLabel}` : `Loss${diffLabel}`),
+    label: opts.isPvp ? (opts.won ? "PvP Win" : "PvP Loss") : opts.won ? `Win${diffLabel}` : `Loss${diffLabel}`,
     amount: base,
   });
 

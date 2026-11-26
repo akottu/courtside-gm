@@ -50,18 +50,12 @@ export default function DailyStreak({ size = "normal" }: { size?: "normal" | "co
         {streak > 0 && (
           <div className="flex gap-0.5">
             {Array.from({ length: Math.min(streak, 7) }).map((_, i) => (
-              <div
-                key={i}
-                className="h-5 w-1.5 rounded-full bg-amber-500"
-                style={{ opacity: 0.4 + (i / 7) * 0.6 }}
-              />
+              <div key={i} className="h-5 w-1.5 rounded-full bg-amber-500" style={{ opacity: 0.4 + (i / 7) * 0.6 }} />
             ))}
           </div>
         )}
       </div>
-      {streak === 0 && (
-        <p className="mt-1 text-[11px] text-neutral-600">Play a game today to start a new streak!</p>
-      )}
+      {streak === 0 && <p className="mt-1 text-[11px] text-neutral-600">Play a game today to start a new streak!</p>}
     </div>
   );
 }

@@ -109,7 +109,9 @@ export async function POST(request: Request) {
       `TAKEN (do not use any of these): ${takenTitles.join(", ")}`,
       "",
       "Generate their GM nickname.",
-    ].filter(Boolean).join("\n");
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     const title = await writeRecap(SYSTEM, prompt, "gm-title");
 

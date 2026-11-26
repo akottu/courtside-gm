@@ -31,7 +31,9 @@ export function Choice<T extends string>({
               value === v ? "border-amber-500 bg-[#1f1708]" : "border-neutral-800 bg-[#0d0d0d] hover:border-neutral-600"
             }`}
           >
-            <span className={`block text-[15px] font-bold ${value === v ? "text-amber-400" : "text-neutral-100"}`}>{title}</span>
+            <span className={`block text-[15px] font-bold ${value === v ? "text-amber-400" : "text-neutral-100"}`}>
+              {title}
+            </span>
             <span className="block text-xs leading-snug text-neutral-400">{hint}</span>
           </button>
         ))}
@@ -64,7 +66,9 @@ export function Chips<T extends string | number>({
             onClick={() => onChange(o)}
             aria-pressed={value === o}
             className={`min-h-11 min-w-0 flex-1 truncate rounded-xl border px-1 text-[13px] font-bold transition ${
-              value === o ? "border-amber-500 bg-[#1f1708] text-amber-400" : "border-neutral-800 bg-[#0d0d0d] text-neutral-300 hover:border-neutral-600"
+              value === o
+                ? "border-amber-500 bg-[#1f1708] text-amber-400"
+                : "border-neutral-800 bg-[#0d0d0d] text-neutral-300 hover:border-neutral-600"
             }`}
           >
             {render(o)}
@@ -75,6 +79,16 @@ export function Chips<T extends string | number>({
   );
 }
 
-export function ShotClockPicker({ value, options, onChange }: { value: number; options: readonly number[]; onChange: (v: number) => void }) {
-  return <Chips label="Shot clock · per bid" value={value} options={options} onChange={onChange} render={(s) => `${s}s`} />;
+export function ShotClockPicker({
+  value,
+  options,
+  onChange,
+}: {
+  value: number;
+  options: readonly number[];
+  onChange: (v: number) => void;
+}) {
+  return (
+    <Chips label="Shot clock · per bid" value={value} options={options} onChange={onChange} render={(s) => `${s}s`} />
+  );
 }

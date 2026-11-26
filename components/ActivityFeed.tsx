@@ -75,7 +75,9 @@ export default function ActivityFeed() {
       const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
       const { data } = await supabase
         .from("games")
-        .select("id, user_id, category, series_result, user_won, mode, opponent_name, played_at, challenge_week, profiles!inner(display_name, avatar_url)")
+        .select(
+          "id, user_id, category, series_result, user_won, mode, opponent_name, played_at, challenge_week, profiles!inner(display_name, avatar_url)",
+        )
         .gte("played_at", sevenDaysAgo)
         .order("played_at", { ascending: false })
         .limit(100);
@@ -102,7 +104,11 @@ export default function ActivityFeed() {
 
       // Get today's daily theme for labeling
       let todaysDailyId: string | null = null;
-      try { todaysDailyId = dailyTheme()?.theme.id ?? null; } catch { /* */ }
+      try {
+        todaysDailyId = dailyTheme()?.theme.id ?? null;
+      } catch {
+        /* */
+      }
 
       function gameTypeLabel(g: RecentGame): string {
         if (g.challenge_week) return "Weekly Challenge";
@@ -138,13 +144,14 @@ export default function ActivityFeed() {
 
         if (isPvp) {
           // Find both rows for this match to get host (first created) and guest
-          const matchRows = parsed.filter((p) =>
-            p.opponent_name === g.display_name || (p.display_name === g.display_name && p.opponent_name === g.opponent_name)
+          const matchRows = parsed.filter(
+            (p) =>
+              p.opponent_name === g.display_name ||
+              (p.display_name === g.display_name && p.opponent_name === g.opponent_name),
           );
           // The earliest played_at is the host's row
-          const hostRow = matchRows.length > 1
-            ? matchRows.sort((a, b) => a.played_at.localeCompare(b.played_at))[0]
-            : g;
+          const hostRow =
+            matchRows.length > 1 ? matchRows.sort((a, b) => a.played_at.localeCompare(b.played_at))[0] : g;
           const hostWins = hostRow.user_won ? w : l;
           const guestWins = hostRow.user_won ? l : w;
 
@@ -194,7 +201,9 @@ export default function ActivityFeed() {
       // Also fetch recent group games
       const { data: groupData } = await supabase
         .from("group_matches")
-        .select("id, host_id, category, size, status, created_at, profiles!group_matches_host_id_fkey(display_name, avatar_url)")
+        .select(
+          "id, host_id, category, size, status, created_at, profiles!group_matches_host_id_fkey(display_name, avatar_url)",
+        )
         .eq("status", "done")
         .gte("created_at", sevenDaysAgo)
         .order("created_at", { ascending: false })
@@ -228,7 +237,9 @@ export default function ActivityFeed() {
       setRows(merged.slice(0, 50));
     })();
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [user]);
 
   if (!user || rows.length === 0) return null;
@@ -242,7 +253,11 @@ export default function ActivityFeed() {
         {visible.map((r) => {
           if (r.kind === "group") {
             return (
-              <Link key={r.id} href={r.groupLink ?? `/group/${r.id}`} className="flex items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50">
+              <Link
+                key={r.id}
+                href={r.groupLink ?? `/group/${r.id}`}
+                className="flex items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50"
+              >
                 <Avatar name={r.leftName} url={r.leftAvatar} size={24} />
                 <div className="min-w-0 flex-1 text-xs">
                   <span className="font-bold text-neutral-200">{r.leftName}</span>
@@ -256,20 +271,24 @@ export default function ActivityFeed() {
           }
           const leftWon = r.leftScore > r.rightScore;
           return (
-            <Link key={r.id} href={`/game/${r.id}`} className="flex items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50">
+            <Link
+              key={r.id}
+              href={`/game/${r.id}`}
+              className="flex items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50"
+            >
               <Avatar name={r.leftName} url={r.leftAvatar} size={24} />
               <div className="min-w-0 flex-1 text-xs">
-                <span className="font-bold text-neutral-200">
-                  {r.leftName}
-                </span>
+                <span className="font-bold text-neutral-200">{r.leftName}</span>
                 <span className={`font-semibold ${leftWon ? "text-emerald-400" : "text-red-400"}`}>
-                  {" "}{r.leftScore}-{r.rightScore}{" "}
+                  {" "}
+                  {r.leftScore}-{r.rightScore}{" "}
                 </span>
                 <span className={r.kind === "pvp" ? "font-bold text-neutral-300" : "text-neutral-500"}>
                   {r.rightName}
                 </span>
                 <span className="text-neutral-600">
-                  {" "}· {r.gameTypeLabel}
+                  {" "}
+                  · {r.gameTypeLabel}
                   {r.modeLabel && <> · {r.modeLabel}</>}
                 </span>
               </div>

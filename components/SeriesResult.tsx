@@ -74,7 +74,9 @@ function XFactorSide({ label, events }: { label: string; events: XEvent[] }) {
                   <span className="font-semibold text-neutral-200">{lastName(e.player)}</span>{" "}
                   <span className={`text-neutral-500 ${e.cancelled ? "line-through" : ""}`}>{def?.name}</span>
                 </span>
-                <span className={`ml-auto shrink-0 text-right font-semibold ${e.cancelled ? "text-neutral-500" : good ? "text-emerald-400" : "text-red-400"}`}>
+                <span
+                  className={`ml-auto shrink-0 text-right font-semibold ${e.cancelled ? "text-neutral-500" : good ? "text-emerald-400" : "text-red-400"}`}
+                >
                   {e.cancelled ? "cancelled" : effectText(e)}
                 </span>
               </div>
@@ -87,7 +89,17 @@ function XFactorSide({ label, events }: { label: string; events: XEvent[] }) {
 }
 
 /** X-Factor: the traits that fired in one game, yours beside theirs. */
-function XFactorGame({ events, userLabel, oppLabel, flush = false }: { events: XEvent[]; userLabel: string; oppLabel: string; flush?: boolean }) {
+function XFactorGame({
+  events,
+  userLabel,
+  oppLabel,
+  flush = false,
+}: {
+  events: XEvent[];
+  userLabel: string;
+  oppLabel: string;
+  flush?: boolean;
+}) {
   return (
     <div className={`grid gap-x-6 gap-y-2 sm:grid-cols-2 ${flush ? "" : "mt-2.5 border-t border-white/5 pt-2.5"}`}>
       <XFactorSide label={userLabel} events={events.filter((e) => e.side === "user")} />
@@ -103,7 +115,9 @@ function XFactorSummary({ games }: { games: XEvent[][] }) {
   const bad = all.length - good;
   return (
     <p className="mb-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12px] text-neutral-400">
-      <span className="font-semibold text-violet-300"><Icon name="star_shine" /> X-Factor this series</span>
+      <span className="font-semibold text-violet-300">
+        <Icon name="star_shine" /> X-Factor this series
+      </span>
       <span>
         <strong className="text-emerald-400">{good}</strong> helped you
       </span>
@@ -115,7 +129,17 @@ function XFactorSummary({ games }: { games: XEvent[][] }) {
 }
 
 /** The written recap: a short headline over the story. */
-function Recap({ text, source, loading, onRequestAI }: { text: string; source?: RecapSource; loading?: boolean; onRequestAI?: () => void }) {
+function Recap({
+  text,
+  source,
+  loading,
+  onRequestAI,
+}: {
+  text: string;
+  source?: RecapSource;
+  loading?: boolean;
+  onRequestAI?: () => void;
+}) {
   const { headline, body } = splitRecap(text);
   return (
     <section className="relative overflow-hidden rounded-[18px] border border-neutral-800 bg-[#121212]">
@@ -137,7 +161,9 @@ function Recap({ text, source, loading, onRequestAI }: { text: string; source?: 
         </div>
         <div className={loading ? "animate-pulse opacity-60" : ""}>
           {headline && (
-            <h3 className="font-recap text-2xl font-semibold leading-tight tracking-wide text-amber-100 text-balance sm:text-3xl">{headline}</h3>
+            <h3 className="font-recap text-2xl font-semibold leading-tight tracking-wide text-amber-100 text-balance sm:text-3xl">
+              {headline}
+            </h3>
           )}
           <p className={`${headline ? "mt-3" : ""} text-base leading-relaxed text-neutral-300`}>{body}</p>
         </div>
@@ -174,19 +200,24 @@ export default function SeriesResult({
   const singleBox = single ? boxScores?.find((b) => b.game === series.games[0].game) : undefined;
   const g0 = series.games[0];
   // A single game reads as its score ("YOU WIN 22-20!"), never a 1-0 series tally.
-  const singleText = g0 && (userWonSeries ? `YOU WIN ${g0.userScore}-${g0.cpuScore}!` : `YOU LOSE ${g0.userScore}-${g0.cpuScore}`);
+  const singleText =
+    g0 && (userWonSeries ? `YOU WIN ${g0.userScore}-${g0.cpuScore}!` : `YOU LOSE ${g0.userScore}-${g0.cpuScore}`);
   const headline =
     single && (!resultText || /\b[01]-[01]\b/.test(resultText))
       ? singleText
       : (resultText ??
-        (userWonSeries ? `YOU WIN THE SERIES ${series.userWins}-${series.cpuWins}!` : `YOU LOSE THE SERIES ${series.userWins}-${series.cpuWins}`));
+        (userWonSeries
+          ? `YOU WIN THE SERIES ${series.userWins}-${series.cpuWins}!`
+          : `YOU LOSE THE SERIES ${series.userWins}-${series.cpuWins}`));
   const banner = (
     <section
       className={`animate-pop flex flex-col items-center gap-2.5 rounded-3xl border p-6 text-center sm:p-7 ${
         userWonSeries ? "border-amber-700 bg-[#1a1305]" : "border-neutral-800 bg-[#121212]"
       }`}
     >
-      <h1 className={`text-[34px] font-extrabold leading-none tracking-tight sm:text-[48px] ${userWonSeries ? "text-amber-400" : "text-neutral-200"}`}>
+      <h1
+        className={`text-[34px] font-extrabold leading-none tracking-tight sm:text-[48px] ${userWonSeries ? "text-amber-400" : "text-neutral-200"}`}
+      >
         <IconText text={headline.replace(/!$/, "")} />
       </h1>
       {bannerExtra}
@@ -196,8 +227,12 @@ export default function SeriesResult({
     <div className="flex flex-col gap-6">
       {banner}
       {afterBanner}
-      {narrative !== undefined && <Recap text={narrative} source={recapSource} loading={recapLoading} onRequestAI={onRequestAIRecap} />}
-      {gamesTitle && <h2 className="-mb-3 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">{gamesTitle}</h2>}
+      {narrative !== undefined && (
+        <Recap text={narrative} source={recapSource} loading={recapLoading} onRequestAI={onRequestAIRecap} />
+      )}
+      {gamesTitle && (
+        <h2 className="-mb-3 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">{gamesTitle}</h2>
+      )}
       {single && singleBox ? (
         <>
           <div className="animate-slide-in overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900/40">
@@ -223,7 +258,9 @@ export default function SeriesResult({
               const row = (
                 <>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="shrink-0 text-sm font-medium text-neutral-400">{gameLabel ? gameLabel(g.game) : `Game ${g.game}`}</span>
+                    <span className="shrink-0 text-sm font-medium text-neutral-400">
+                      {gameLabel ? gameLabel(g.game) : `Game ${g.game}`}
+                    </span>
                     <span className="min-w-0 flex-1 text-center font-mono text-[13px] text-white sm:text-sm">
                       <span className="whitespace-nowrap">
                         {userLabel} <strong className="text-base">{g.userScore}</strong>
@@ -233,7 +270,9 @@ export default function SeriesResult({
                         {oppLabel} <strong className="text-base">{g.cpuScore}</strong>
                       </span>
                     </span>
-                    <span className={`shrink-0 text-lg font-bold ${g.userWin ? "text-emerald-400" : "text-red-500"}`}><Icon name={g.userWin ? "check" : "close"} /></span>
+                    <span className={`shrink-0 text-lg font-bold ${g.userWin ? "text-emerald-400" : "text-red-500"}`}>
+                      <Icon name={g.userWin ? "check" : "close"} />
+                    </span>
                   </div>
                   {uTop && cTop && (
                     <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-neutral-500">
@@ -247,10 +286,14 @@ export default function SeriesResult({
                           {lastName(cTop.name)} {cTop.pts}
                         </span>
                       </span>
-                      <span className="shrink-0 font-semibold text-neutral-500">Box score <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
+                      <span className="shrink-0 font-semibold text-neutral-500">
+                        Box score <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
+                      </span>
                     </div>
                   )}
-                  {series.xfactor?.[i] && series.xfactor[i].length > 0 && <XFactorGame events={series.xfactor[i]} userLabel={userLabel} oppLabel={oppLabel} />}
+                  {series.xfactor?.[i] && series.xfactor[i].length > 0 && (
+                    <XFactorGame events={series.xfactor[i]} userLabel={userLabel} oppLabel={oppLabel} />
+                  )}
                 </>
               );
               return (
@@ -279,7 +322,6 @@ export default function SeriesResult({
           </div>
         </>
       )}
-
     </div>
   );
 }

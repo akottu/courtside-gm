@@ -26,10 +26,19 @@ export const GM_POOL_SIZE = 26; // 13 per team
 
 /** Position labels for 13-man roster slots */
 export const GM_POSITIONS = [
-  "PG", "SG", "SF", "PF", "C",    // Starters
-  "6th", "7th", "8th",             // Key reserves
-  "9th", "10th", "11th",           // Deep bench
-  "12th", "13th",                  // End of bench
+  "PG",
+  "SG",
+  "SF",
+  "PF",
+  "C", // Starters
+  "6th",
+  "7th",
+  "8th", // Key reserves
+  "9th",
+  "10th",
+  "11th", // Deep bench
+  "12th",
+  "13th", // End of bench
 ] as const;
 
 export const GM_POSITION_LABELS: Record<string, string> = {
@@ -50,10 +59,19 @@ export const GM_POSITION_LABELS: Record<string, string> = {
 
 /** Impact multipliers per roster slot index (0-12) */
 export const GM_SLOT_WEIGHTS: number[] = [
-  1.0, 1.0, 1.0, 1.0, 1.0,  // Starters
-  0.8, 0.6, 0.4,              // Key reserves
-  0.2, 0.2,                    // Deep bench
-  0.1, 0.1, 0.1,              // Benchwarmers
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0, // Starters
+  0.8,
+  0.6,
+  0.4, // Key reserves
+  0.2,
+  0.2, // Deep bench
+  0.1,
+  0.1,
+  0.1, // Benchwarmers
 ];
 
 /** Star multipliers applied on top of slot weights */
@@ -61,7 +79,7 @@ export const STAR_MULTIPLIER = 2.0;
 export const CO_STAR_MULTIPLIER = 1.5;
 
 export interface StarDesignation {
-  starIndex: number;       // roster slot index of the star
+  starIndex: number; // roster slot index of the star
   coStarIndices: number[]; // roster slot indices of co-stars
 }
 
@@ -115,7 +133,10 @@ export function gmTeamStrength(roster: (RosterEntry | null)[], category?: string
 }
 
 /** A slot's total impact multiplier: its slot weight, times 2 for the Star or 1.5 for a Co-Star. */
-export function gmImpact(slotIndex: number, stars: StarDesignation): { multiplier: number; role: "star" | "costar" | null } {
+export function gmImpact(
+  slotIndex: number,
+  stars: StarDesignation,
+): { multiplier: number; role: "star" | "costar" | null } {
   const base = GM_SLOT_WEIGHTS[slotIndex] ?? 0.1;
   if (slotIndex === stars.starIndex) return { multiplier: base * STAR_MULTIPLIER, role: "star" };
   if (stars.coStarIndices.includes(slotIndex)) return { multiplier: base * CO_STAR_MULTIPLIER, role: "costar" };
@@ -281,20 +302,15 @@ const USER_HOME_GAMES = new Set([1, 2, 5, 7]);
 const SCORE_BASE = 70;
 const SCORE_STRENGTH_FACTOR = 0.7;
 
-export function simulateGmGame(
-  userStrength: number,
-  cpuStrength: number,
-  game: number,
-  prefix = "gm"
-): GmGameResult {
+export function simulateGmGame(userStrength: number, cpuStrength: number, game: number, prefix = "gm"): GmGameResult {
   const userHomeCourt = USER_HOME_GAMES.has(game);
   const userVariance = scoreNoise(`${prefix}:user:${game}`);
   const cpuVariance = scoreNoise(`${prefix}:cpu:${game}`);
   let userScore = Math.round(
-    SCORE_BASE + userStrength * SCORE_STRENGTH_FACTOR + userVariance + (userHomeCourt ? HOME_COURT_BONUS : 0)
+    SCORE_BASE + userStrength * SCORE_STRENGTH_FACTOR + userVariance + (userHomeCourt ? HOME_COURT_BONUS : 0),
   );
   let cpuScore = Math.round(
-    SCORE_BASE + cpuStrength * SCORE_STRENGTH_FACTOR + cpuVariance + (!userHomeCourt ? HOME_COURT_BONUS : 0)
+    SCORE_BASE + cpuStrength * SCORE_STRENGTH_FACTOR + cpuVariance + (!userHomeCourt ? HOME_COURT_BONUS : 0),
   );
   if (userScore === cpuScore) {
     if (random(`${prefix}:${game}`) < 0.5) userScore++;
@@ -312,7 +328,7 @@ export function simulateGmSeries(
   streamPrefix?: string,
   category?: string,
   /** Each side's money left after the draft, spent on facilities. */
-  moneyLeft?: { user: number; cpu: number }
+  moneyLeft?: { user: number; cpu: number },
 ): GmSeriesResult {
   const prefix = streamPrefix ?? "gm";
   if (!streamPrefix) restartStreams("gm:");

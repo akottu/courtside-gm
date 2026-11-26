@@ -83,9 +83,10 @@ export default function SealedListForm({
           </>
         ) : (
           <>
-            Bid on every player at once. They come up <span className="font-semibold text-neutral-200">top to bottom</span>
-            ; higher bid wins and pays their bid. If a player comes up and you can&rsquo;t afford what you listed, that
-            bid is dropped. {tieRule} You need {rosterSize} players and have ${budget}.
+            Bid on every player at once. They come up{" "}
+            <span className="font-semibold text-neutral-200">top to bottom</span>; higher bid wins and pays their bid.
+            If a player comes up and you can&rsquo;t afford what you listed, that bid is dropped. {tieRule} You need{" "}
+            {rosterSize} players and have ${budget}.
           </>
         )}
       </div>
@@ -108,7 +109,9 @@ export default function SealedListForm({
                   {p.positions.join("/")} &middot; {p.era}
                 </span>
               </span>
-              <span className="shrink-0 text-xs font-bold" style={{ color: getTier(p.rating).color }}>{p.rating}</span>
+              <span className="shrink-0 text-xs font-bold" style={{ color: getTier(p.rating).color }}>
+                {p.rating}
+              </span>
               {locked ? (
                 <span className="w-16 shrink-0 text-right font-mono text-sm font-bold text-amber-400">
                   {line.passed ? "Pass" : `$${line.amount}`}
@@ -165,8 +168,8 @@ export default function SealedListForm({
 
       <div className="sticky bottom-0 -mx-1 flex flex-col gap-2 rounded-xl border border-neutral-800 bg-[#0a0a0a]/95 px-4 py-3 backdrop-blur">
         <p className="text-center text-xs text-neutral-400">
-          Listed <span className={`font-mono font-bold ${over ? "text-amber-400" : "text-white"}`}>${total}</span> across{" "}
-          {bidCount} {bidCount === 1 ? "player" : "players"}
+          Listed <span className={`font-mono font-bold ${over ? "text-amber-400" : "text-white"}`}>${total}</span>{" "}
+          across {bidCount} {bidCount === 1 ? "player" : "players"}
           {over && " · more than $25, so later bids may be dropped"}
         </p>
         {!locked &&
@@ -182,7 +185,13 @@ export default function SealedListForm({
                 disabled={busy}
                 onClick={() => {
                   trackDraftStarted();
-                  onSubmit(pool.map((p) => ({ player_id: p.id, passed: lines[p.id].passed, amount: lines[p.id].passed ? 0 : lines[p.id].amount })));
+                  onSubmit(
+                    pool.map((p) => ({
+                      player_id: p.id,
+                      passed: lines[p.id].passed,
+                      amount: lines[p.id].passed ? 0 : lines[p.id].amount,
+                    })),
+                  );
                 }}
                 className="flex-[2] rounded-xl bg-amber-500 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 disabled:opacity-50"
               >

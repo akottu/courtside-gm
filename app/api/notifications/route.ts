@@ -44,17 +44,9 @@ export async function POST(request: Request) {
 
       case "mark_read": {
         if (body.all) {
-          await db
-            .from("in_app_notifications")
-            .update({ read: true })
-            .eq("user_id", user.id)
-            .eq("read", false);
+          await db.from("in_app_notifications").update({ read: true }).eq("user_id", user.id).eq("read", false);
         } else if (body.id) {
-          await db
-            .from("in_app_notifications")
-            .update({ read: true })
-            .eq("id", body.id)
-            .eq("user_id", user.id);
+          await db.from("in_app_notifications").update({ read: true }).eq("id", body.id).eq("user_id", user.id);
         }
         return NextResponse.json({ ok: true });
       }
@@ -65,11 +57,7 @@ export async function POST(request: Request) {
           throw new HttpError(400, "Missing targetId, type, or title.");
         }
         // Verify target exists
-        const { data: target } = await db
-          .from("profiles")
-          .select("id")
-          .eq("id", body.targetId)
-          .maybeSingle();
+        const { data: target } = await db.from("profiles").select("id").eq("id", body.targetId).maybeSingle();
         if (!target) throw new HttpError(404, "Player not found.");
 
         const { error } = await db.from("in_app_notifications").insert({

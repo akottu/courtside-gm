@@ -10,22 +10,26 @@ const STEPS = [
   {
     emoji: "🏀",
     title: "Welcome to Courtside GM",
-    description: "You're the general manager. Draft your dream team in a blind auction against the CPU — or challenge your friends online.",
+    description:
+      "You're the general manager. Draft your dream team in a blind auction against the CPU — or challenge your friends online.",
   },
   {
     emoji: "💰",
     title: "Blind Bid Drafting",
-    description: "You get $25 to fill 5 roster slots. Players appear one at a time — bid without seeing what the other side bids. Highest bid wins.",
+    description:
+      "You get $25 to fill 5 roster slots. Players appear one at a time — bid without seeing what the other side bids. Highest bid wins.",
   },
   {
     emoji: "⭐",
     title: "Ratings Matter",
-    description: "Every player has a rating. Higher-rated players are worth more — but overpay for a star and you won't afford the rest of your roster.",
+    description:
+      "Every player has a rating. Higher-rated players are worth more — but overpay for a star and you won't afford the rest of your roster.",
   },
   {
     emoji: "🏆",
     title: "Win the Series",
-    description: "After the draft, your 5-player squad plays a best-of-7 series. Position fit, chemistry, and a little luck decide who wins.",
+    description:
+      "After the draft, your 5-player squad plays a best-of-7 series. Position fit, chemistry, and a little luck decide who wins.",
   },
 ];
 
@@ -78,7 +82,9 @@ export default function OnboardingOverlay() {
 
         {/* Content */}
         <div className="mb-6 text-center">
-          <span className="mb-3 block text-4xl"><EmojiIcon emoji={current.emoji} /></span>
+          <span className="mb-3 block text-4xl">
+            <EmojiIcon emoji={current.emoji} />
+          </span>
           <h2 className="mb-2 text-xl font-extrabold text-white">{current.title}</h2>
           <p className="text-sm leading-relaxed text-neutral-400">{current.description}</p>
         </div>

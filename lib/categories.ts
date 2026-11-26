@@ -138,7 +138,7 @@ function balancedPositionTargets(): Record<string, number> {
 
 function drawBalanced(pool: Player[]): Player[] {
   const byPosition: Record<string, Player[]> = Object.fromEntries(
-    POSITIONS.map((p) => [p, shuffle(pool.filter((pl) => pl.positions[0] === p))])
+    POSITIONS.map((p) => [p, shuffle(pool.filter((pl) => pl.positions[0] === p))]),
   );
 
   const targets = balancedPositionTargets();

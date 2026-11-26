@@ -64,7 +64,10 @@ export function useModeDraft(initial: DraftState | null | (() => DraftState | nu
     if (phase !== "revealing" || !reveal) return;
     if (reveal.winner === "user") import("./sounds").then((s) => s.playBidWin()).catch(() => {});
     else if (reveal.winner === "cpu") import("./sounds").then((s) => s.playBidLoss()).catch(() => {});
-    const t = setTimeout(() => setDraft((d) => (d ? advanceAfterReveal(d) : d)), reveal.coinFlip ? COIN_FLIP_MS : REVEAL_MS);
+    const t = setTimeout(
+      () => setDraft((d) => (d ? advanceAfterReveal(d) : d)),
+      reveal.coinFlip ? COIN_FLIP_MS : REVEAL_MS,
+    );
     return () => clearTimeout(t);
   }, [phase, reveal]);
 

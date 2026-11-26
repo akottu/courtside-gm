@@ -15,7 +15,8 @@ export default function ModeBanner({ modeId, draft }: { modeId: GameModeId; draf
   if (modeId === "nomination") {
     return (
       <div className={`${box} border-orange-500/20 bg-orange-500/5 text-orange-200`}>
-        <Icon name="my_location" /> You and the CPU take turns picking who goes up for bid. Unsold players wait until the rest have gone up.
+        <Icon name="my_location" /> You and the CPU take turns picking who goes up for bid. Unsold players wait until
+        the rest have gone up.
       </div>
     );
   }
@@ -28,13 +29,14 @@ export default function ModeBanner({ modeId, draft }: { modeId: GameModeId; draf
   }
   if (modeId === "deficit") {
     // Starting money: what's left plus what's been paid (lost bids aren't spent in Deficit).
-    const start = (budget: number, roster: DraftState["userRoster"]) => budget + roster.reduce((s, e) => s + (e?.paid ?? 0), 0);
+    const start = (budget: number, roster: DraftState["userRoster"]) =>
+      budget + roster.reduce((s, e) => s + (e?.paid ?? 0), 0);
     const mine = start(draft.userBudget, draft.userRoster);
     const theirs = start(draft.cpuBudget, draft.cpuRoster);
     return (
       <div className={`${box} border-red-500/20 bg-red-500/5 text-red-300`}>
-        <Icon name="trending_down" /> You start with <span className="font-bold text-red-400">${mine}</span> vs the CPU&rsquo;s{" "}
-        <span className="font-bold text-neutral-300">${theirs}</span> &mdash;{" "}
+        <Icon name="trending_down" /> You start with <span className="font-bold text-red-400">${mine}</span> vs the
+        CPU&rsquo;s <span className="font-bold text-neutral-300">${theirs}</span> &mdash;{" "}
         <span className="font-bold text-red-400">${theirs - mine} deficit</span>
       </div>
     );

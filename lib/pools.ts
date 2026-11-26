@@ -177,14 +177,14 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "all-decades": allDecades as PoolEntry[],
   "hall-of-fame": hallOfFame as PoolEntry[],
   "all-stars": allStars as PoolEntry[],
-  "champions": champions as PoolEntry[],
+  champions: champions as PoolEntry[],
   "nba-75": nba75 as PoolEntry[],
-  "international": international as PoolEntry[],
+  international: international as PoolEntry[],
   "retired-jerseys": retiredJerseys as PoolEntry[],
   "modern-day": modernDay as PoolEntry[],
   "fan-favorites": fanFavorites as PoolEntry[],
   "highlight-reel": highlightReel as PoolEntry[],
-  "clutch": clutch as PoolEntry[],
+  clutch: clutch as PoolEntry[],
   "trash-talkers": trashTalkers as PoolEntry[],
   "athletic-freaks": athleticFreaks as PoolEntry[],
   // Team legends
@@ -202,7 +202,7 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "bucks-legends": bucksLegends as PoolEntry[],
   // Champions & Rings
   "no-rings": noRings as PoolEntry[],
-  "dynasty": dynasty as PoolEntry[],
+  dynasty: dynasty as PoolEntry[],
   "team-usa": teamUsa as PoolEntry[],
   "three-peat": threePeat as PoolEntry[],
   "finals-mvps": finalsMvps as PoolEntry[],
@@ -210,20 +210,20 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   // Position
   "big-men": bigMen as PoolEntry[],
   "guards-only": guardsOnly as PoolEntry[],
-  "wings": wings as PoolEntry[],
+  wings: wings as PoolEntry[],
   "pg-only": pgOnly as PoolEntry[],
   "sg-only": sgOnly as PoolEntry[],
   "sf-only": sfOnly as PoolEntry[],
   "pf-only": pfOnly as PoolEntry[],
   "c-only": cOnly as PoolEntry[],
-  "versatile": versatile as PoolEntry[],
-  "sharpshooters": sharpshooters as PoolEntry[],
-  "defenders": defenders as PoolEntry[],
+  versatile: versatile as PoolEntry[],
+  sharpshooters: sharpshooters as PoolEntry[],
+  defenders: defenders as PoolEntry[],
   "sixth-men": sixthMen as PoolEntry[],
   // Career Paths
   "one-team": oneTeam as PoolEntry[],
-  "journeymen": journeymen as PoolEntry[],
-  "undrafted": undrafted as PoolEntry[],
+  journeymen: journeymen as PoolEntry[],
+  undrafted: undrafted as PoolEntry[],
   "second-act": secondAct as PoolEntry[],
   "second-rounders": secondRounders as PoolEntry[],
   "number-one-picks": numberOnePicks as PoolEntry[],
@@ -241,11 +241,11 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "jersey-33": jersey33 as PoolEntry[],
   "jersey-34": jersey34 as PoolEntry[],
   // Awards
-  "mvps": mvps as PoolEntry[],
+  mvps: mvps as PoolEntry[],
   "all-nba": allNba as PoolEntry[],
   "all-defense": allDefense as PoolEntry[],
-  "roty": roty as PoolEntry[],
-  "dpoy": dpoy as PoolEntry[],
+  roty: roty as PoolEntry[],
+  dpoy: dpoy as PoolEntry[],
   "scoring-champs": scoringChamps as PoolEntry[],
   // Analyst Lists
   "nick-wright-50": nickWright50 as PoolEntry[],
@@ -285,7 +285,7 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "space-jam-2": spaceJam2 as PoolEntry[],
   "uncle-drew": uncleDrew as PoolEntry[],
   "like-mike": likeMike as PoolEntry[],
-  "hustle": hustle as PoolEntry[],
+  hustle: hustle as PoolEntry[],
   "blue-chips": blueChips as PoolEntry[],
   // Entertainment
   "the-analysts": theAnalysts as PoolEntry[],
@@ -303,7 +303,7 @@ const POOL_DATA: Record<string, PoolEntry[]> = {
   "one-and-done": oneAndDone as PoolEntry[],
   // Fictional
   "fictional-legends": fictionalLegends as PoolEntry[],
-  "rappers": rappers as PoolEntry[],
+  rappers: rappers as PoolEntry[],
   // Ultimate
   "goat-debate": goatDebate as PoolEntry[],
   "floor-raisers": floorRaisers as PoolEntry[],
@@ -358,7 +358,26 @@ export function poolName(id: string): string {
   return id.replace(/-/g, " ").replace(/\b\w+/g, (w, offset) => {
     const lower = w.toLowerCase();
     // All-caps abbreviations
-    if (["nba", "nfl", "usa", "mvp", "mvps", "pg", "sg", "sf", "pf", "cbs", "espn", "br", "fox", "2k", "roty", "dpoy"].includes(lower)) {
+    if (
+      [
+        "nba",
+        "nfl",
+        "usa",
+        "mvp",
+        "mvps",
+        "pg",
+        "sg",
+        "sf",
+        "pf",
+        "cbs",
+        "espn",
+        "br",
+        "fox",
+        "2k",
+        "roty",
+        "dpoy",
+      ].includes(lower)
+    ) {
       return w.toUpperCase();
     }
     // Small words stay lowercase (except at start)

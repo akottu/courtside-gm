@@ -139,7 +139,7 @@ export function drawGroupPool(category: CategoryId | string, _players: Player[],
 export function createGroupDraft(
   category: CategoryId,
   players: Player[],
-  members: { userId: string; name: string }[]
+  members: { userId: string; name: string }[],
 ): GroupState {
   const pool = drawGroupPool(category, players, members.length);
   return {
@@ -148,7 +148,7 @@ export function createGroupDraft(
     seats: members.map((m) => ({ ...m, budget: STARTING_BUDGET, roster: Array(ROSTER_SIZE).fill(null) })),
     priority: shuffle(
       members.map((_, i) => i),
-      "priority"
+      "priority",
     ),
     history: [],
     done: false,
@@ -229,7 +229,11 @@ function award(ctx: Ctx, seat: number, player: Player, paid: number) {
     return;
   }
   const s = ctx.seats[seat];
-  ctx.seats[seat] = placeObvious({ ...s, budget: s.budget - paid, pending: [...(s.pending ?? []), entryOf(player, paid)] });
+  ctx.seats[seat] = placeObvious({
+    ...s,
+    budget: s.budget - paid,
+    pending: [...(s.pending ?? []), entryOf(player, paid)],
+  });
 }
 
 function log(ctx: Ctx, e: Omit<GroupHistoryEntry, "round">) {

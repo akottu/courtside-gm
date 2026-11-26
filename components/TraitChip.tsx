@@ -26,13 +26,18 @@ export function useTrait(playerId: number) {
 export default function TraitChip({ playerId }: { playerId: number }) {
   const t = useTrait(playerId);
   if (!t) return null;
-  const tone = t.kind === "buff" ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" : "border-red-500/40 bg-red-500/10 text-red-300";
+  const tone =
+    t.kind === "buff"
+      ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+      : "border-red-500/40 bg-red-500/10 text-red-300";
   return (
     <span
       title={`${t.name} (${t.chance}% each game): ${t.text}`}
       className={`inline-flex max-w-full shrink-0 items-center gap-1 truncate rounded-full border px-1.5 py-px text-[10px] font-semibold leading-tight ${tone}`}
     >
-      <span><EmojiIcon emoji={t.emoji} /></span>
+      <span>
+        <EmojiIcon emoji={t.emoji} />
+      </span>
       <span className="truncate">
         {t.name} {t.chance}%
       </span>
@@ -55,9 +60,13 @@ export function TraitNote({ playerId, className = "" }: { playerId: number; clas
       } ${className}`}
     >
       <p className="flex items-baseline gap-2 text-[13px] leading-snug">
-        <span aria-hidden className="shrink-0"><EmojiIcon emoji={t.emoji} /></span>
+        <span aria-hidden className="shrink-0">
+          <EmojiIcon emoji={t.emoji} />
+        </span>
         <span className={`min-w-0 font-semibold ${buff ? "text-emerald-300" : "text-red-300"}`}>{t.name}</span>
-        <span className="ml-auto shrink-0 pl-2 text-[10px] font-medium text-neutral-500">{t.chance}% chance per game</span>
+        <span className="ml-auto shrink-0 pl-2 text-[10px] font-medium text-neutral-500">
+          {t.chance}% chance per game
+        </span>
       </p>
       <p className="mt-0.5 text-[12px] leading-snug text-neutral-400">{t.text}</p>
     </div>

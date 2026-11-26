@@ -36,7 +36,7 @@ export type MatchActionBody =
 
 /** Sends a move to the server route, signed with the current session. */
 export async function matchAction(
-  body: MatchActionBody
+  body: MatchActionBody,
 ): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; error: string }> {
   if (!supabase) return { ok: false, error: "Accounts aren't set up on this site." };
   const { getAccessToken } = await import("@/lib/getAccessToken");

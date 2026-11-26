@@ -57,7 +57,10 @@ export function revealHint(player: Player, hint: HintType): RevealedHints {
 
 /** Everything revealed by a set of hints. */
 export function revealAll(player: Player, hints: Partial<Record<HintType, boolean>>): RevealedHints {
-  return HINT_TYPES.filter((h) => hints[h]).reduce<RevealedHints>((acc, h) => ({ ...acc, ...revealHint(player, h) }), {});
+  return HINT_TYPES.filter((h) => hints[h]).reduce<RevealedHints>(
+    (acc, h) => ({ ...acc, ...revealHint(player, h) }),
+    {},
+  );
 }
 
 /** Which hints a set of revealed facts already covers (so they aren't bought twice). */
@@ -73,7 +76,17 @@ export function hintsBought(r: RevealedHints): Record<HintType, boolean> {
 
 /** A stand-in for a player nobody's allowed to see yet. */
 function masked(i: number): Player {
-  return { id: -(i + 1), name: "Mystery Player", number: 0, positions: [], era: "", teams: [], rating: 0, accolades: [], categories: [] };
+  return {
+    id: -(i + 1),
+    name: "Mystery Player",
+    number: 0,
+    positions: [],
+    era: "",
+    teams: [],
+    rating: 0,
+    accolades: [],
+    categories: [],
+  };
 }
 
 /**

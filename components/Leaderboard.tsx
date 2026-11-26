@@ -35,8 +35,11 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
             <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
           )}
         </span>
-        <span className={`shrink-0 font-mono text-sm font-bold ${row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}>
-          {row.net_wins > 0 ? "+" : ""}{row.net_wins}
+        <span
+          className={`shrink-0 font-mono text-sm font-bold ${row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}
+        >
+          {row.net_wins > 0 ? "+" : ""}
+          {row.net_wins}
         </span>
       </Link>
     </li>
@@ -87,11 +90,14 @@ export default function Leaderboard() {
   if (!isSupabaseConfigured || failed) return null;
 
   return (
-    <section aria-labelledby="cpu-board-h" className="w-full rounded-[18px] border border-neutral-800 bg-[#121212] p-4 sm:p-[18px]">
-      <h2 id="cpu-board-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Top GMs vs CPU</h2>
-      <p className="mb-3 mt-1 text-[13px] text-neutral-400">
-        Top 5 by net wins vs CPU
-      </p>
+    <section
+      aria-labelledby="cpu-board-h"
+      className="w-full rounded-[18px] border border-neutral-800 bg-[#121212] p-4 sm:p-[18px]"
+    >
+      <h2 id="cpu-board-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+        Top GMs vs CPU
+      </h2>
+      <p className="mb-3 mt-1 text-[13px] text-neutral-400">Top 5 by net wins vs CPU</p>
 
       {rows === null ? (
         <div className="flex flex-col gap-2">

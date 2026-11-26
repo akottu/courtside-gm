@@ -38,43 +38,29 @@ function TeamRow({
   isFavorite?: boolean;
 }) {
   return (
-    <div
-      className={`flex items-center gap-1.5 px-3 py-1.5 ${
-        !isBye && won ? "bg-amber-500/10" : ""
-      }`}
-    >
-      <span className="w-5 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-600">
-        {seed}
-      </span>
+    <div className={`flex items-center gap-1.5 px-3 py-1.5 ${!isBye && won ? "bg-amber-500/10" : ""}`}>
+      <span className="w-5 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-600">{seed}</span>
       <Link
         href={`/profile/${userId}`}
         className={`min-w-0 flex-1 truncate text-sm font-semibold transition hover:text-amber-300 ${
-          isMe
-            ? "text-amber-300"
-            : !isBye && won
-              ? "text-white"
-              : "text-neutral-500"
+          isMe ? "text-amber-300" : !isBye && won ? "text-white" : "text-neutral-500"
         }`}
       >
         {name}
       </Link>
       {rating !== undefined && (
-        <span className={`shrink-0 font-mono text-[10px] font-bold ${isFavorite ? "text-emerald-400" : "text-red-400/60"}`}>
+        <span
+          className={`shrink-0 font-mono text-[10px] font-bold ${isFavorite ? "text-emerald-400" : "text-red-400/60"}`}
+        >
           {rating.toFixed(1)}
         </span>
       )}
       {score !== null && (
-        <span
-          className={`shrink-0 font-mono text-sm font-bold ${
-            won ? "text-amber-400" : "text-neutral-600"
-          }`}
-        >
+        <span className={`shrink-0 font-mono text-sm font-bold ${won ? "text-amber-400" : "text-neutral-600"}`}>
           {score}
         </span>
       )}
-      {isBye && (
-        <span className="text-[10px] italic text-neutral-600">bye</span>
-      )}
+      {isBye && <span className="text-[10px] italic text-neutral-600">bye</span>}
     </div>
   );
 }
@@ -166,7 +152,11 @@ function DesktopBracket({ results, state, mySeat }: VisualBracketProps) {
         const blockH = totalH / round.length;
 
         return (
-          <div key={ri} className="relative flex flex-col" style={{ width: COL_W, marginRight: ri < totalRounds - 1 ? COL_GAP : 0 }}>
+          <div
+            key={ri}
+            className="relative flex flex-col"
+            style={{ width: COL_W, marginRight: ri < totalRounds - 1 ? COL_GAP : 0 }}
+          >
             <p className="mb-2 text-center text-[10px] font-bold uppercase tracking-widest text-neutral-500">
               {roundLabel(totalRounds, ri)}
             </p>
@@ -248,13 +238,7 @@ function MobileBracket({ results, state, mySeat }: VisualBracketProps) {
       {/* Matchups for the active round */}
       <div className="flex flex-col gap-2">
         {round.map((s, j) => (
-          <MatchupCard
-            key={j}
-            series={s}
-            state={state}
-            results={results}
-            mySeat={mySeat}
-          />
+          <MatchupCard key={j} series={s} state={state} results={results} mySeat={mySeat} />
         ))}
       </div>
 

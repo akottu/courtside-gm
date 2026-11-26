@@ -39,7 +39,9 @@ interface ProfileData {
 
 export default function PublicProfilePage({ params }: { params: { id: string } }) {
   // Scroll to top on navigation
-  useLayoutEffect(() => { window.scrollTo(0, 0); }, [params.id]);
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [params.id]);
   const { user } = useAuth();
   const [profile, setProfile] = useState<ProfileData | null>(null);
   const [games, setGames] = useState<GameRecord[] | null>(null);
@@ -107,7 +109,9 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
       .from("ratings")
       .select("format, rating, wins, losses")
       .eq("user_id", params.id)
-      .then(({ data }) => setPvpRatings((data ?? []) as { format: string; rating: number; wins: number; losses: number }[]));
+      .then(({ data }) =>
+        setPvpRatings((data ?? []) as { format: string; rating: number; wins: number; losses: number }[]),
+      );
   }, [profile, params.id]);
 
   if (loading) {
@@ -148,9 +152,11 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
             {profile.gm_title && (
               <div>
                 <p className="text-base font-bold text-amber-200">&ldquo;{profile.gm_title}&rdquo;</p>
-                {profile.gm_title_reason && (profile.gm_title_reason as string).length < 80 && !/keeping to|distinctive|1-3 words|actually,/i.test(profile.gm_title_reason as string) && (
-                  <p className="text-[10px] italic text-neutral-600">{profile.gm_title_reason}</p>
-                )}
+                {profile.gm_title_reason &&
+                  (profile.gm_title_reason as string).length < 80 &&
+                  !/keeping to|distinctive|1-3 words|actually,/i.test(profile.gm_title_reason as string) && (
+                    <p className="text-[10px] italic text-neutral-600">{profile.gm_title_reason}</p>
+                  )}
               </div>
             )}
             <p className="text-sm text-neutral-500">
@@ -210,7 +216,7 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
               />
             </section>
 
-            {(pvpRatings.length > 0) && (
+            {pvpRatings.length > 0 && (
               <section>
                 <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Ratings by mode</h2>
                 <ModeRatings ratings={pvpRatings} />
@@ -225,7 +231,10 @@ export default function PublicProfilePage({ params }: { params: { id: string } }
                 ))}
               </ul>
               {(games ?? []).length > LIST_CAP && (
-                <button onClick={() => setShowAllGames((v) => !v)} className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition">
+                <button
+                  onClick={() => setShowAllGames((v) => !v)}
+                  className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition"
+                >
                   {showAllGames ? "Show less" : `Show all ${(games ?? []).length}`}
                 </button>
               )}

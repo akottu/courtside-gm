@@ -31,7 +31,9 @@ export function useWins(): { wins: number; loading: boolean } {
         setLoading(false);
       }
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [user]);
 
   return { wins, loading };

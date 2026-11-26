@@ -54,14 +54,17 @@ export const DEV_NOTES: DevNote[] = [
       ["Roster tabs on phones", "Switch between your roster and the CPU's during a draft."],
       ["One recap everywhere", "Saved games open to the same full recap you see right after a draft."],
       ["Draft Highlights", "Biggest Steal, MVP and Biggest Spend, with the MVP from the team that won the series."],
-      ["Ties and passes", "A tie goes back into the pool the first time, and a coin flip settles a second tie. Passing is a real pass in every mode."],
+      [
+        "Ties and passes",
+        "A tie goes back into the pool the first time, and a coin flip settles a second tie. Passing is a real pass in every mode.",
+      ],
       ["Auto-placement", "Players drop into their best open slot."],
       ["Story Mode", "Career Mode has a new name. It's still coming soon."],
     ],
     fixed: [
       ["Recap prices", "The opponent's lineup showed your bid instead of what they paid."],
       ["Gauntlet streaks", "Runs weren't showing on the standings."],
-      ["Pass messages", "\"Both passed\" and re-queue messages were missing in some modes."],
+      ["Pass messages", '"Both passed" and re-queue messages were missing in some modes.'],
       ["Mobile rows", "Player rows no longer overflow or crowd their columns on small screens."],
     ],
   },
@@ -73,7 +76,10 @@ export const DEV_NOTES: DevNote[] = [
       ["Coins", "Earn them from games, missions and streaks; spend them on pools and cosmetics."],
       ["Daily and weekly missions", "Fresh goals every day and every week, with coin rewards."],
       ["Friends and profiles", "Add friends, and share your profile at courtsidegm.com/u/yourname."],
-      ["A lot more players", "New pools across eras, teams and awards, and the Modern Day pool grew from 97 players to 250."],
+      [
+        "A lot more players",
+        "New pools across eras, teams and awards, and the Modern Day pool grew from 97 players to 250.",
+      ],
       ["Number pad bidding", "A custom keypad with a slider, +/− and a smart MAX button."],
       ["Sound effects", "Bids, reveals and wins all have sound (mute it from the home page)."],
       ["Share cards", "Turn any result into an image of your lineup."],
@@ -83,7 +89,10 @@ export const DEV_NOTES: DevNote[] = [
     ],
     changed: [
       ["Ratings pass", "Every pool reviewed; modern players match this season's top 100."],
-      ["Results layout", "Compact rows with each player's rating, position penalty and chemistry, and both rosters side by side on desktop."],
+      [
+        "Results layout",
+        "Compact rows with each player's rating, position penalty and chemistry, and both rosters side by side on desktop.",
+      ],
       ["Draft History", "Losing bids now show, so you can see what the other side offered."],
     ],
     fixed: [

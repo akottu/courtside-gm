@@ -21,7 +21,10 @@ export const backTargetOf = (game: { visibility?: string | null } | null | undef
 export default function BackButton({ to, className = "" }: { to: BackTarget; className?: string }) {
   const t = TARGETS[to];
   return (
-    <Link href={t.href} className={`text-sm font-semibold text-neutral-500 transition hover:text-amber-400 ${className}`}>
+    <Link
+      href={t.href}
+      className={`text-sm font-semibold text-neutral-500 transition hover:text-amber-400 ${className}`}
+    >
       <Icon name="arrow_back" /> {t.label}
     </Link>
   );

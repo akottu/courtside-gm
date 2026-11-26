@@ -40,7 +40,10 @@ export default function PendingChallenges() {
         {challenges.map((c) => {
           const mode = gameMode(c.mode);
           return (
-            <li key={c.id} className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-950/60 px-3 py-2.5">
+            <li
+              key={c.id}
+              className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-950/60 px-3 py-2.5"
+            >
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold text-white">{c.host_name}</p>
                 <p className="text-[11px] leading-snug text-neutral-500">

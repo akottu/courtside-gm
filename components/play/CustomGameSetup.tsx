@@ -13,7 +13,12 @@ import { useAuth } from "@/lib/AuthContext";
 import { CPU_TIER_IDS, type CpuDifficulty } from "@/lib/cpu";
 import { groupAction } from "@/lib/groupClient";
 import { matchAction } from "@/lib/matchClient";
-import { DEFAULT_GAUNTLET_ROUND_HOURS, GAUNTLET_ROUND_HOURS_OPTIONS, isGauntletRoundHours, roundHoursLabel } from "@/lib/groupGauntlet";
+import {
+  DEFAULT_GAUNTLET_ROUND_HOURS,
+  GAUNTLET_ROUND_HOURS_OPTIONS,
+  isGauntletRoundHours,
+  roundHoursLabel,
+} from "@/lib/groupGauntlet";
 import { gameMode, isGameMode } from "@/lib/modes";
 import { LIVE_BID_SECONDS, SHOT_CLOCK_OPTIONS } from "@/lib/pvp";
 import { pickRandomPool } from "@/lib/randomPool";
@@ -84,16 +89,23 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   const { loading, user, signInWithGoogle } = useAuth();
   const [saved] = useState(load);
   const savedMode =
-    (saved.mode && isGroupChoice(saved.mode)) || (isGameMode(saved.mode) && gameMode(saved.mode).available) ? saved.mode : "standard";
+    (saved.mode && isGroupChoice(saved.mode)) || (isGameMode(saved.mode) && gameMode(saved.mode).available)
+      ? saved.mode
+      : "standard";
   // ?mode=gauntlet (and any other mode id) preselects the mode, e.g. from the home page's Gauntlet card.
   const urlMode = params.get("mode") as ModeChoice | null;
-  const fromUrl = urlMode && (isGroupChoice(urlMode) || (isGameMode(urlMode) && gameMode(urlMode).available)) ? urlMode : null;
+  const fromUrl =
+    urlMode && (isGroupChoice(urlMode) || (isGameMode(urlMode) && gameMode(urlMode).available)) ? urlMode : null;
   const [mode, setMode] = useState<ModeChoice>(fromUrl ?? savedMode ?? "standard");
   // ?opponent=cpu (the home page's "Change mode, pool or CPU") starts on the CPU.
-  const [opponent, setOpponent] = useState<Opponent>(params.get("opponent") === "cpu" ? "cpu" : (saved.opponent ?? "link"));
+  const [opponent, setOpponent] = useState<Opponent>(
+    params.get("opponent") === "cpu" ? "cpu" : (saved.opponent ?? "link"),
+  );
   const [difficulty, setDifficulty] = useState<CpuDifficulty>(saved.difficulty ?? "starter");
   const [groupSize, setGroupSize] = useState(saved.groupSize ?? 4);
-  const [gauntletHours, setGauntletHours] = useState<number>(isGauntletRoundHours(saved.gauntletHours) ? saved.gauntletHours : DEFAULT_GAUNTLET_ROUND_HOURS);
+  const [gauntletHours, setGauntletHours] = useState<number>(
+    isGauntletRoundHours(saved.gauntletHours) ? saved.gauntletHours : DEFAULT_GAUNTLET_ROUND_HOURS,
+  );
   const [pace, setPace] = useState<Pace>(saved.pace ?? "async");
   const [shotClock, setShotClock] = useState<number>(saved.shotClock ?? LIVE_BID_SECONDS);
   const [bidding, setBidding] = useState<Bidding>(saved.bidding ?? "rounds");
@@ -123,12 +135,18 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   if (!user) {
     return (
       <div className="flex w-full flex-col gap-4 rounded-[22px] border border-amber-700 bg-[#1a1305] p-5 text-center sm:p-6">
-        <p className="text-[15px] text-neutral-200">Sign in to set up a custom game against a friend or a GM you pick.</p>
+        <p className="text-[15px] text-neutral-200">
+          Sign in to set up a custom game against a friend or a GM you pick.
+        </p>
         <button onClick={() => void signInWithGoogle()} className={`${btnPrimary} mx-auto`}>
           Sign in to play
         </button>
         <p className="text-sm text-neutral-400">
-          Just want to practice? <a href="/play/cpu" className="font-semibold text-amber-400">Play the CPU</a>, no sign-in needed.
+          Just want to practice?{" "}
+          <a href="/play/cpu" className="font-semibold text-amber-400">
+            Play the CPU
+          </a>
+          , no sign-in needed.
         </p>
         {aside && <div className="mx-auto w-full max-w-sm border-t border-[#3a2a0a] pt-4 text-left">{aside}</div>}
       </div>
@@ -149,7 +167,18 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
     try {
       localStorage.setItem(
         CACHE_KEY,
-        JSON.stringify({ mode, opponent, difficulty, groupSize, gauntletHours, pace, shotClock, bidding, category, ...next })
+        JSON.stringify({
+          mode,
+          opponent,
+          difficulty,
+          groupSize,
+          gauntletHours,
+          pace,
+          shotClock,
+          bidding,
+          category,
+          ...next,
+        }),
       );
     } catch {
       /* storage unavailable */
@@ -223,17 +252,39 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
     ["Mode", modeName],
     isGroup
       ? ["GMs", `${groupSize}`]
-      : ["Opponent", opponent === "cpu" ? `CPU · ${TIER_NAMES[difficulty]}` : opponent === "player" ? (target ? target.display_name : "Pick someone") : "Anyone with the link"],
+      : [
+          "Opponent",
+          opponent === "cpu"
+            ? `CPU · ${TIER_NAMES[difficulty]}`
+            : opponent === "player"
+              ? target
+                ? target.display_name
+                : "Pick someone"
+              : "Anyone with the link",
+        ],
     ...(isGauntlet ? [["Each round", roundHoursLabel(gauntletHours)] as [string, React.ReactNode]] : []),
-    ...(!vsCpu && !isGauntlet ? [["Pace", pace === "live" ? `Live · ${shotClock}s` : "Async · a day a move"] as [string, React.ReactNode]] : []),
-    ...(!vsCpu && !isGauntlet && pace === "async" && canSeal ? [["Bidding", bidding === "sealed" ? "Sealed list" : "Round by round"] as [string, React.ReactNode]] : []),
-    ["Pool", <PoolLabel key="pool" id={category} name={category === "random" ? (isGauntlet ? "New pool each round" : "Random pool") : undefined} />],
+    ...(!vsCpu && !isGauntlet
+      ? [["Pace", pace === "live" ? `Live · ${shotClock}s` : "Async · a day a move"] as [string, React.ReactNode]]
+      : []),
+    ...(!vsCpu && !isGauntlet && pace === "async" && canSeal
+      ? [["Bidding", bidding === "sealed" ? "Sealed list" : "Round by round"] as [string, React.ReactNode]]
+      : []),
+    [
+      "Pool",
+      <PoolLabel
+        key="pool"
+        id={category}
+        name={category === "random" ? (isGauntlet ? "New pool each round" : "Random pool") : undefined}
+      />,
+    ],
   ];
 
   const step = (n: number, title: string, body: React.ReactNode) => (
     <section className="flex flex-col gap-3.5 rounded-[18px] border border-neutral-800 bg-[#121212] p-4 sm:p-5">
       <h2 className="flex items-center gap-2.5 text-lg font-extrabold text-white">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-800 font-mono text-sm text-amber-400">{n}</span>
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-800 font-mono text-sm text-amber-400">
+          {n}
+        </span>
         {title}
       </h2>
       {body}
@@ -253,7 +304,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
               setMode(m);
               remember({ mode: m });
             }}
-          />
+          />,
         )}
 
         {step(
@@ -283,9 +334,10 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
                     }}
                   />
                   <p className="rounded-xl border border-teal-500/20 bg-teal-500/5 px-3.5 py-2.5 text-[13px] leading-relaxed text-neutral-300">
-                    Last GM standing. Each round everyone drafts the same pool against the same CPU, and the lowest team score is cut (tied
-                    for last, more money left survives). The CPU climbs from Rookie to Legend as the field shrinks. A round moves on once
-                    everyone&rsquo;s played it, or after {roundHoursLabel(gauntletHours)}.
+                    Last GM standing. Each round everyone drafts the same pool against the same CPU, and the lowest team
+                    score is cut (tied for last, more money left survives). The CPU climbs from Rookie to Legend as the
+                    field shrinks. A round moves on once everyone&rsquo;s played it, or after{" "}
+                    {roundHoursLabel(gauntletHours)}.
                   </p>
                 </>
               )}
@@ -319,10 +371,11 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
                 />
               )}
             </>
-          )
+          ),
         )}
 
-        {!vsCpu && !isGauntlet &&
+        {!vsCpu &&
+          !isGauntlet &&
           step(
             3,
             "Rules",
@@ -362,7 +415,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
                   ]}
                 />
               ) : null}
-            </div>
+            </div>,
           )}
 
         {step(
@@ -376,11 +429,14 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
             }}
             minPlayers={minPlayers}
             randomNote={isGauntlet ? "A different random pool every round, the same for everyone" : undefined}
-          />
+          />,
         )}
       </div>
 
-      <aside aria-labelledby="sum-h" className="flex min-w-0 flex-col gap-1.5 rounded-[22px] border border-amber-700 bg-[#1a1305] p-5 lg:sticky lg:top-20 lg:flex-1">
+      <aside
+        aria-labelledby="sum-h"
+        className="flex min-w-0 flex-col gap-1.5 rounded-[22px] border border-amber-700 bg-[#1a1305] p-5 lg:sticky lg:top-20 lg:flex-1"
+      >
         <h2 id="sum-h" className="text-xs font-bold uppercase tracking-[0.16em] text-amber-400">
           Your game
         </h2>
@@ -406,7 +462,15 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
 }
 
 /** Find a player by name or username to challenge. */
-function PlayerSearch({ target, onPick, meId }: { target: Target | null; onPick: (t: Target | null) => void; meId: string }) {
+function PlayerSearch({
+  target,
+  onPick,
+  meId,
+}: {
+  target: Target | null;
+  onPick: (t: Target | null) => void;
+  meId: string;
+}) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Target[]>([]);
 
@@ -436,7 +500,10 @@ function PlayerSearch({ target, onPick, meId }: { target: Target | null; onPick:
             <p className="truncate text-sm font-bold text-white">{target.display_name}</p>
             {target.username && <p className="truncate text-[10px] text-neutral-500">@{target.username}</p>}
           </div>
-          <button onClick={() => onPick(null)} className="shrink-0 text-xs font-semibold text-neutral-500 hover:text-white">
+          <button
+            onClick={() => onPick(null)}
+            className="shrink-0 text-xs font-semibold text-neutral-500 hover:text-white"
+          >
             Change
           </button>
         </div>

@@ -67,7 +67,9 @@ export default function SharePageClient({ params }: Props) {
         <SiteHeader />
         <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10 text-center">
           <div className="w-full rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6">
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">{catLabel} &middot; vs {opponent}</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+              {catLabel} &middot; vs {opponent}
+            </p>
             <p className={`mt-2 text-4xl font-extrabold ${won ? "text-emerald-400" : "text-red-400"}`}>
               {won ? "Won" : "Lost"} {score}
             </p>
@@ -89,10 +91,16 @@ export default function SharePageClient({ params }: Props) {
             Courtside GM is a blind-bid NBA draft. $25, five roster slots, then your lineup plays a 7-game series.
           </p>
           <div className="flex w-full max-w-sm flex-col gap-2">
-            <Link href="/play/cpu" className="rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400">
+            <Link
+              href="/play/cpu"
+              className="rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400"
+            >
               Play now, free
             </Link>
-            <Link href="/play/friends" className="rounded-xl border border-neutral-700 bg-neutral-800 py-3 font-bold text-neutral-300 transition hover:bg-neutral-700">
+            <Link
+              href="/play/friends"
+              className="rounded-xl border border-neutral-700 bg-neutral-800 py-3 font-bold text-neutral-300 transition hover:bg-neutral-700"
+            >
               Challenge a friend
             </Link>
           </div>
@@ -121,10 +129,16 @@ export default function SharePageClient({ params }: Props) {
           Courtside GM is a blind-bid NBA draft. $25, five roster slots, then your lineup plays a 7-game series.
         </p>
         <div className="flex w-full max-w-sm flex-col gap-2">
-          <Link href={challenge ? "/" : "/play/cpu"} className="rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400">
+          <Link
+            href={challenge ? "/" : "/play/cpu"}
+            className="rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400"
+          >
             {challenge ? "Play this week's challenge" : "Play now, free"}
           </Link>
-          <Link href="/play/friends" className="rounded-xl border border-neutral-700 bg-neutral-800 py-3 font-bold text-neutral-300 transition hover:bg-neutral-700">
+          <Link
+            href="/play/friends"
+            className="rounded-xl border border-neutral-700 bg-neutral-800 py-3 font-bold text-neutral-300 transition hover:bg-neutral-700"
+          >
             Challenge a friend
           </Link>
         </div>

@@ -65,12 +65,17 @@ function SunkCostInner() {
 
   const done = draft?.phase === "done";
   const series = useMemo(
-    () => (draft && done ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `sunk-cost-${draft.category}`) : null),
-    [draft, done]
+    () =>
+      draft && done
+        ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `sunk-cost-${draft.category}`)
+        : null,
+    [draft, done],
   );
 
   if (!draft) {
-    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the auction…</main>;
+    return (
+      <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the auction…</main>
+    );
   }
 
   const banner = (
@@ -83,7 +88,12 @@ function SunkCostInner() {
     return (
       <DraftBoard
         draft={draft}
-        categoryName={<><IconText text="💸 Sunk Cost · " /><PoolLabel id={draft.category} /></>}
+        categoryName={
+          <>
+            <IconText text="💸 Sunk Cost · " />
+            <PoolLabel id={draft.category} />
+          </>
+        }
         onBid={bid}
         onPass={pass}
         onPlace={place}
@@ -104,7 +114,9 @@ function SunkCostInner() {
       userStrength={userStrength}
       cpuStrength={cpuStrength}
       recapSeries={series}
-      resultText={won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`}
+      resultText={
+        won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`
+      }
       status={banner}
       save={
         <ModeSaveIndicator

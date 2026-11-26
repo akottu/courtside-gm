@@ -56,7 +56,9 @@ export default function ChatPanel({ matchId, groupId, userId, displayName, isPub
           {/* Header */}
           <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-2">
             <span className="text-xs font-bold uppercase tracking-widest text-amber-400">Chat</span>
-            <button onClick={() => setOpen(false)} className="text-neutral-500 hover:text-white" aria-label="Close"><Icon name="close" /></button>
+            <button onClick={() => setOpen(false)} className="text-neutral-500 hover:text-white" aria-label="Close">
+              <Icon name="close" />
+            </button>
           </div>
 
           {/* Messages */}
@@ -74,9 +76,7 @@ export default function ChatPanel({ matchId, groupId, userId, displayName, isPub
                       )}
                       <div
                         className={`max-w-[85%] rounded-xl px-3 py-1.5 text-sm ${
-                          isMe
-                            ? "bg-amber-500/20 text-amber-200"
-                            : "bg-neutral-800 text-neutral-300"
+                          isMe ? "bg-amber-500/20 text-amber-200" : "bg-neutral-800 text-neutral-300"
                         }`}
                       >
                         {renderBody(msg)}

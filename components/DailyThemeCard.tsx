@@ -84,15 +84,20 @@ export default function DailyThemeCard({
 
     void (async () => {
       const todayStart = easternDayStart(new Date());
-      const day = tab === "today" ? { themeId: theme.id, from: todayStart, to: null } : {
-        themeId: yesterday.theme.id,
-        from: new Date(easternDayStart(new Date(todayStart.getTime() - 12 * 3600_000)).getTime()),
-        to: todayStart,
-      };
+      const day =
+        tab === "today"
+          ? { themeId: theme.id, from: todayStart, to: null }
+          : {
+              themeId: yesterday.theme.id,
+              from: new Date(easternDayStart(new Date(todayStart.getTime() - 12 * 3600_000)).getTime()),
+              to: todayStart,
+            };
 
       let q = supabase
         .from("games")
-        .select("id, user_id, user_avg_rating, series_result, user_won, profiles!inner(display_name, avatar_url, gm_title)")
+        .select(
+          "id, user_id, user_avg_rating, series_result, user_won, profiles!inner(display_name, avatar_url, gm_title)",
+        )
         .eq("category", day.themeId)
         .eq("user_won", true)
         .is("challenge_week", null)
@@ -130,7 +135,9 @@ export default function DailyThemeCard({
       setEntries(trimFillers(top, (e) => e.userId, PAID).slice(0, PAID));
     })();
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [dateLabel, theme.id, tab, yesterday]);
 
   // "You're 3rd" always speaks about today, whichever board is showing.
@@ -150,7 +157,9 @@ export default function DailyThemeCard({
     >
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
         <div className="min-w-0">
-          <h2 id="daily-h" className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Daily draft</h2>
+          <h2 id="daily-h" className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">
+            Daily draft
+          </h2>
           <p className="mt-1.5 flex items-center gap-2.5 text-[22px] font-extrabold text-white">
             <ThemeMark theme={theme} className="text-[26px]" />
             <span className="min-w-0">{theme.name}</span>
@@ -162,8 +171,11 @@ export default function DailyThemeCard({
       </div>
       {mine ? (
         <p className="text-[15px] text-neutral-200">
-          You&rsquo;re <span className="font-bold text-amber-400">{ordinal(myRank)}</span> &middot; team {mine.avgRating.toFixed(1)}
-          {myRank <= PAID && <span className="ml-1.5 font-semibold text-amber-500/80">+{REWARDS[myRank - 1]} coins</span>}
+          You&rsquo;re <span className="font-bold text-amber-400">{ordinal(myRank)}</span> &middot; team{" "}
+          {mine.avgRating.toFixed(1)}
+          {myRank <= PAID && (
+            <span className="ml-1.5 font-semibold text-amber-500/80">+{REWARDS[myRank - 1]} coins</span>
+          )}
         </p>
       ) : (
         <p className="text-[15px] text-neutral-300">
@@ -195,8 +207,8 @@ export default function DailyThemeCard({
             ))}
           </div>
           <p className="text-[11px] md:self-end text-neutral-600">
-            {tab === "today" ? "Live standings" : "Final standings"} &middot; ranked by team rating &middot; wins only &middot; top {PAID}{" "}
-            {tab === "today" ? "earn coins at midnight" : "earned coins"}
+            {tab === "today" ? "Live standings" : "Final standings"} &middot; ranked by team rating &middot; wins only
+            &middot; top {PAID} {tab === "today" ? "earn coins at midnight" : "earned coins"}
           </p>
 
           {entries === null ? (
@@ -221,7 +233,9 @@ export default function DailyThemeCard({
                       router.push(`/game/${e.gameId}`);
                     }}
                     className={`flex min-h-[54px] items-center gap-3 rounded-xl border px-3 py-2 transition cursor-pointer ${
-                      isMe ? "border-amber-500/50 bg-amber-500/5 hover:border-amber-500/40" : "border-neutral-800 bg-neutral-900/40 hover:border-amber-500/40"
+                      isMe
+                        ? "border-amber-500/50 bg-amber-500/5 hover:border-amber-500/40"
+                        : "border-neutral-800 bg-neutral-900/40 hover:border-amber-500/40"
                     }`}
                   >
                     <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">
@@ -233,9 +247,7 @@ export default function DailyThemeCard({
                       className="flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
                     >
                       <span className="flex items-center gap-1.5">
-                        <span className="text-sm font-semibold text-white hover:text-amber-300">
-                          {e.displayName}
-                        </span>
+                        <span className="text-sm font-semibold text-white hover:text-amber-300">{e.displayName}</span>
                         {isMe && <span className="text-[10px] font-bold uppercase text-amber-400">you</span>}
                       </span>
                       {e.gmTitle && (
@@ -252,12 +264,8 @@ export default function DailyThemeCard({
                       {formatResult(e.seriesResult, e.userWon)}
                     </span>
                     <span className="flex w-14 shrink-0 flex-col items-end leading-tight">
-                      <span className="font-mono text-sm font-bold text-amber-400">
-                        {e.avgRating.toFixed(1)}
-                      </span>
-                      <span className="font-mono text-[10px] text-amber-500/60">
-                        +{REWARDS[i]}
-                      </span>
+                      <span className="font-mono text-sm font-bold text-amber-400">{e.avgRating.toFixed(1)}</span>
+                      <span className="font-mono text-[10px] text-amber-500/60">+{REWARDS[i]}</span>
                     </span>
                   </li>
                 );

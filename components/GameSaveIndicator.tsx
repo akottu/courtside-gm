@@ -57,7 +57,11 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
   // The home page's Play button repeats this set-up (not a weekly challenge or tournament entry).
   useEffect(() => {
     if (props.challengeWeek || props.tournamentEntry) return;
-    saveLastSetup({ mode: "standard", category: props.category, difficulty: parseDifficulty(props.difficulty, "starter") });
+    saveLastSetup({
+      mode: "standard",
+      category: props.category,
+      difficulty: parseDifficulty(props.difficulty, "starter"),
+    });
     // Once per finished game.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -65,7 +69,10 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
   const [status, setStatus] = useState<SaveStatus>("idle");
   const [message, setMessage] = useState<string | null>(null);
   const [standing, setStanding] = useState<{ rank: number; of: number; row: ChallengeStandingRow } | null>(null);
-  const [coinsEarned, setCoinsEarned] = useState<{ total: number; breakdown: { label: string; amount: number }[] } | null>(null);
+  const [coinsEarned, setCoinsEarned] = useState<{
+    total: number;
+    breakdown: { label: string; amount: number }[];
+  } | null>(null);
 
   // The payload is stable for the life of this screen but isn't referentially
   // stable across renders, so it's read through a ref to keep it out of the
@@ -90,7 +97,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         recapText: payload.recapText,
         recapSource: payload.recapSource,
         challengeWeek: payload.challengeWeek ?? null,
-      })
+      }),
     );
     if (result.ok) {
       payloadRef.current.onSaved?.(result.id);
@@ -113,14 +120,16 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         try {
           // Check streak BEFORE updating (to see if this extends it)
           const { data: pre } = await supabase.from("profiles").select("streak_count").eq("id", userId).single();
-          const hadStreak = (pre?.streak_count as number ?? 0) > 0;
+          const hadStreak = ((pre?.streak_count as number) ?? 0) > 0;
           await supabase.rpc("update_daily_streak", { p_user_id: userId });
           // If they had a streak going and just extended it, award streak coins
           if (hadStreak) {
             const streakKey = `streak-coins-${currentDay()}`;
             if (!sessionStorage.getItem(streakKey)) {
               void Promise.resolve(supabase.rpc("award_coins", { amount: COINS.STREAK_DAY })).catch(() => {});
-              try { sessionStorage.setItem(streakKey, "1"); } catch {}
+              try {
+                sessionStorage.setItem(streakKey, "1");
+              } catch {}
             }
           }
         } catch {}
@@ -130,9 +139,10 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
       const coinResult = gameCoins({
         won: payload.series.winner === "user",
         isPvp,
-        seriesResult: payload.series.winner === "user"
-          ? `${payload.series.userWins}-${payload.series.cpuWins}`
-          : `${payload.series.cpuWins}-${payload.series.userWins}`,
+        seriesResult:
+          payload.series.winner === "user"
+            ? `${payload.series.userWins}-${payload.series.cpuWins}`
+            : `${payload.series.cpuWins}-${payload.series.userWins}`,
         difficulty: payload.difficulty,
       });
       setCoinsEarned(coinResult);
@@ -163,12 +173,21 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
             if (completed === 3 && prev < 3) missionCoins += COINS.ALL_MISSIONS_BONUS;
             void Promise.resolve(supabase.rpc("award_coins", { amount: missionCoins })).catch(() => {});
             // Add to the displayed coin breakdown
-            setCoinsEarned((c) => c ? {
-              total: c.total + missionCoins,
-              breakdown: [...c.breakdown, { label: `Mission${newlyCompleted > 1 ? "s" : ""}`, amount: missionCoins }],
-            } : c);
+            setCoinsEarned((c) =>
+              c
+                ? {
+                    total: c.total + missionCoins,
+                    breakdown: [
+                      ...c.breakdown,
+                      { label: `Mission${newlyCompleted > 1 ? "s" : ""}`, amount: missionCoins },
+                    ],
+                  }
+                : c,
+            );
           }
-          try { sessionStorage.setItem(key, String(completed)); } catch {}
+          try {
+            sessionStorage.setItem(key, String(completed));
+          } catch {}
         } catch {}
       })();
       // Fire-and-forget: check weekly missions and award coins for newly completed ones.
@@ -192,31 +211,32 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
             let weeklyCoins = newlyDone * COINS.WEEKLY_MISSION_COMPLETE;
             if (weeklyCompleted === 3 && wPrev < 3) weeklyCoins += COINS.ALL_WEEKLY_MISSIONS_BONUS;
             void Promise.resolve(supabase.rpc("award_coins", { amount: weeklyCoins })).catch(() => {});
-            setCoinsEarned((c) => c ? {
-              total: c.total + weeklyCoins,
-              breakdown: [...c.breakdown, { label: `Weekly${newlyDone > 1 ? " Missions" : " Mission"}`, amount: weeklyCoins }],
-            } : c);
+            setCoinsEarned((c) =>
+              c
+                ? {
+                    total: c.total + weeklyCoins,
+                    breakdown: [
+                      ...c.breakdown,
+                      { label: `Weekly${newlyDone > 1 ? " Missions" : " Mission"}`, amount: weeklyCoins },
+                    ],
+                  }
+                : c,
+            );
           }
-          try { sessionStorage.setItem(wKey, String(weeklyCompleted)); } catch {}
+          try {
+            sessionStorage.setItem(wKey, String(weeklyCompleted));
+          } catch {}
         } catch {}
       })();
       // Fire-and-forget: check roster-based pool unlocks on wins.
       if (payload.series.winner === "user") {
-        const rosterPlayerIds = payload.userRoster
-          .filter(Boolean)
-          .map((e) => e!.player.id);
+        const rosterPlayerIds = payload.userRoster.filter(Boolean).map((e) => e!.player.id);
         // Get current unlocked pools from profile
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("unlocked_pools")
-          .eq("id", userId)
-          .single();
+        const { data: profile } = await supabase.from("profiles").select("unlocked_pools").eq("id", userId).single();
         const alreadyUnlocked = (profile?.unlocked_pools as string[]) ?? [];
         const newPools = checkPoolUnlocks(rosterPlayerIds, alreadyUnlocked);
         if (newPools.length > 0) {
-          void Promise.resolve(
-            supabase.rpc("unlock_pools", { pool_ids: newPools })
-          ).catch(() => {});
+          void Promise.resolve(supabase.rpc("unlock_pools", { pool_ids: newPools })).catch(() => {});
         }
       }
       // Fire-and-forget: enter tournament if this is a tournament game.
@@ -226,11 +246,16 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         if (accessToken) {
           void fetch("/api/tournament", {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${accessToken}` },
-            body: JSON.stringify({ roster: payload.userRoster, teamRating: Number((await import("@/lib/simulation")).teamStrength(payload.userRoster).toFixed(1)) }),
-          }).then(async (res) => {
-            if (res.ok) setMessage("Entered this week's tournament!");
-          }).catch(() => {});
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` },
+            body: JSON.stringify({
+              roster: payload.userRoster,
+              teamRating: Number((await import("@/lib/simulation")).teamStrength(payload.userRoster).toFixed(1)),
+            }),
+          })
+            .then(async (res) => {
+              if (res.ok) setMessage("Entered this week's tournament!");
+            })
+            .catch(() => {});
         }
       }
       if (payload.challengeWeek) {
@@ -310,13 +335,11 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Weekly Challenge</p>
         {standing ? (
           <>
-            <p className="text-2xl font-extrabold text-white">
-              {ordinal(standing.rank)}
-            </p>
+            <p className="text-2xl font-extrabold text-white">{ordinal(standing.rank)}</p>
             <p className="text-xs text-neutral-400">
               Your best: {standing.row.user_won ? "win" : "loss"} {standing.row.series_result}, team{" "}
-              {standing.row.team_rating.toFixed(1)} on try {standing.row.tries_to_best} &middot;{" "}
-              {standing.row.attempts} {standing.row.attempts === 1 ? "try" : "tries"} total
+              {standing.row.team_rating.toFixed(1)} on try {standing.row.tries_to_best} &middot; {standing.row.attempts}{" "}
+              {standing.row.attempts === 1 ? "try" : "tries"} total
             </p>
           </>
         ) : (
@@ -346,7 +369,10 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
             />
           </div>
         )}
-        <Link href="/" className="mt-1 text-xs font-semibold text-neutral-400 underline-offset-2 hover:text-amber-400 hover:underline">
+        <Link
+          href="/"
+          className="mt-1 text-xs font-semibold text-neutral-400 underline-offset-2 hover:text-amber-400 hover:underline"
+        >
           See standings
         </Link>
       </div>
@@ -357,7 +383,10 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
     <div className="flex flex-col items-center gap-1 text-center text-xs">
       <div className={`${base} text-emerald-400`}>
         <span>&#10003; Game saved to your profile</span>
-        <Link href="/profile" className="font-semibold text-neutral-400 underline-offset-2 transition hover:text-amber-400 hover:underline">
+        <Link
+          href="/profile"
+          className="font-semibold text-neutral-400 underline-offset-2 transition hover:text-amber-400 hover:underline"
+        >
           View profile
         </Link>
       </div>

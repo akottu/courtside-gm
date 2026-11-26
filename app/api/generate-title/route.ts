@@ -81,13 +81,29 @@ function buildBasis(stats: TitleStats, streak: number): string {
  */
 function getChanges(oldBasis: string | null, newBasis: string): string[] {
   if (!oldBasis) return ["first_game"];
-  const oldParts = new Map(oldBasis.split("|").map((p) => { const [k, v] = p.split(":"); return [k, v]; }));
-  const newParts = new Map(newBasis.split("|").map((p) => { const [k, v] = p.split(":"); return [k, v]; }));
+  const oldParts = new Map(
+    oldBasis.split("|").map((p) => {
+      const [k, v] = p.split(":");
+      return [k, v];
+    }),
+  );
+  const newParts = new Map(
+    newBasis.split("|").map((p) => {
+      const [k, v] = p.split(":");
+      return [k, v];
+    }),
+  );
   const changes: string[] = [];
   const labels: Record<string, string> = {
-    w: "win milestone", l: "loss milestone", pct: "win rate",
-    str: "streak", sw: "sweep count", cb: "comeback count",
-    hb: "heartbreaker count", fav: "favorite pool", best: "best team",
+    w: "win milestone",
+    l: "loss milestone",
+    pct: "win rate",
+    str: "streak",
+    sw: "sweep count",
+    cb: "comeback count",
+    hb: "heartbreaker count",
+    fav: "favorite pool",
+    best: "best team",
   };
   newParts.forEach((val, key) => {
     if (oldParts.get(key) !== val && labels[key]) {
@@ -101,12 +117,10 @@ function buildTitlePrompt(
   stats: TitleStats,
   currentTitle: string | null,
   takenTitles: string[],
-  changes: string[]
+  changes: string[],
 ): string {
   const winPct = stats.games > 0 ? ((stats.wins / stats.games) * 100).toFixed(0) : "0";
-  const changeStr = changes.length > 0
-    ? `\n⭐ What changed since last nickname: ${changes.join(", ")}\n`
-    : "";
+  const changeStr = changes.length > 0 ? `\n⭐ What changed since last nickname: ${changes.join(", ")}\n` : "";
   return [
     `GM: ${stats.display_name}`,
     currentTitle ? `Current nickname: ${currentTitle}` : "",
@@ -213,9 +227,7 @@ export async function POST(request: Request) {
     .not("gm_title", "is", null)
     .neq("id", userId);
 
-  const takenTitles = (allProfiles ?? [])
-    .map((p) => p.gm_title as string)
-    .filter(Boolean);
+  const takenTitles = (allProfiles ?? []).map((p) => p.gm_title as string).filter(Boolean);
 
   const prompt = buildTitlePrompt(stats, currentTitle, takenTitles, changes);
 

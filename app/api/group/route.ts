@@ -17,7 +17,10 @@ export async function POST(request: Request) {
       throw new HttpError(400, "Bad request.");
     }
     // Guests can only join/leave/bid/list/place — not create/start/cancel/kick
-    if (userId.startsWith("guest-") && ["create", "quick", "online_lobby", "start", "cancel", "kick"].includes(body.op)) {
+    if (
+      userId.startsWith("guest-") &&
+      ["create", "quick", "online_lobby", "start", "cancel", "kick"].includes(body.op)
+    ) {
       throw new HttpError(403, "Guests can't do that. Sign in to create or manage games.");
     }
     return NextResponse.json(await handleGroup(db, userId, body));

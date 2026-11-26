@@ -61,7 +61,7 @@ export async function POST(request: Request) {
               previousRank: rank - 1,
               currentRank: rank > 5 ? null : rank,
               siteUrl,
-            })
+            }),
           ).catch(() => {});
         }
       });

@@ -38,12 +38,12 @@ export default function FriendsLeaderboard() {
 
     void (async () => {
       // Fetch game stats for all friends + self
-      const { data } = await supabase
-        .from("games")
-        .select("user_id, user_won, user_avg_rating")
-        .in("user_id", allIds);
+      const { data } = await supabase.from("games").select("user_id, user_won, user_avg_rating").in("user_id", allIds);
 
-      if (cancelled || !data) { setLoading(false); return; }
+      if (cancelled || !data) {
+        setLoading(false);
+        return;
+      }
 
       const byUser = new Map<string, { wins: number; losses: number; totalRating: number; count: number }>();
       for (const row of data as { user_id: string; user_won: boolean; user_avg_rating: number }[]) {
@@ -55,25 +55,29 @@ export default function FriendsLeaderboard() {
         byUser.set(row.user_id, rec);
       }
 
-      const results: FriendStat[] = allIds.map((id) => {
-        const rec = byUser.get(id);
-        const friend = friends.find((f) => f.friend_id === id);
-        return {
-          userId: id,
-          displayName: id === user.id ? "You" : (friend?.display_name ?? "GM"),
-          avatarUrl: id === user.id ? null : (friend?.avatar_url ?? null),
-          wins: rec?.wins ?? 0,
-          losses: rec?.losses ?? 0,
-          avgRating: rec && rec.count > 0 ? rec.totalRating / rec.count : 0,
-        };
-      }).filter((s) => s.wins + s.losses > 0)
+      const results: FriendStat[] = allIds
+        .map((id) => {
+          const rec = byUser.get(id);
+          const friend = friends.find((f) => f.friend_id === id);
+          return {
+            userId: id,
+            displayName: id === user.id ? "You" : (friend?.display_name ?? "GM"),
+            avatarUrl: id === user.id ? null : (friend?.avatar_url ?? null),
+            wins: rec?.wins ?? 0,
+            losses: rec?.losses ?? 0,
+            avgRating: rec && rec.count > 0 ? rec.totalRating / rec.count : 0,
+          };
+        })
+        .filter((s) => s.wins + s.losses > 0)
         .sort((a, b) => b.wins - a.wins || b.avgRating - a.avgRating);
 
       setStats(results);
       setLoading(false);
     })();
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [user, friends]);
 
   if (!user || friends.length === 0 || loading || stats.length < 2) return null;

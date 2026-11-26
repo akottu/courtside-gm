@@ -132,7 +132,11 @@ export function openSlotIndexes(roster: Roster): number[] {
 // ties randomly (standard) or by lowest slot (Full GM). Shared by CPU
 // auto-placement, free end-of-draft transfers, and the user's placement
 // countdown running out.
-function pickBestSlot(positions: string[], candidates: number[], rules: DraftRules = getDraftRules("standard")): number {
+function pickBestSlot(
+  positions: string[],
+  candidates: number[],
+  rules: DraftRules = getDraftRules("standard"),
+): number {
   let bestPenalty = Infinity;
   for (const idx of candidates) {
     const penalty = rules.penalty(positions, idx);
@@ -157,7 +161,11 @@ export function pickSlotFromOptions(positions: string[], options: number[], rule
 }
 
 // The zero-penalty ("optimal") open slots for a player's eligible positions.
-export function optimalOpenSlots(positions: string[], roster: Roster, rules: DraftRules = getDraftRules("standard")): number[] {
+export function optimalOpenSlots(
+  positions: string[],
+  roster: Roster,
+  rules: DraftRules = getDraftRules("standard"),
+): number[] {
   return openSlotIndexes(roster).filter((idx) => rules.penalty(positions, idx) === 0);
 }
 
@@ -196,7 +204,13 @@ export function createDraft(category: CategoryId | string, players: Player[], hu
 
 /** Create a draft from a pre-filtered player pool (e.g. daily themed drafts).
  *  When preserveOrder is true, the pool is used as-is (for challenge links). */
-export function createDraftFromPool(category: CategoryId | string, pool: Player[], humans: Side[] = ["user"], preserveOrder = false, difficulty: CpuDifficulty = "medium"): DraftState {
+export function createDraftFromPool(
+  category: CategoryId | string,
+  pool: Player[],
+  humans: Side[] = ["user"],
+  preserveOrder = false,
+  difficulty: CpuDifficulty = "medium",
+): DraftState {
   const queue = preserveOrder ? pool.slice(0, 10) : drawFromPool(pool);
   const [currentPlayer = null, ...rest] = queue;
   return {
@@ -285,7 +299,18 @@ function normalizeAction(action: BidAction, budget: number): { passed: boolean; 
  */
 function allPayShade(state: DraftState, normal: number, difficulty: CpuDifficulty | undefined): BidAction {
   const player = state.currentPlayer!;
-  const levels: Record<string, number> = { rookie: 0, easy: 0, pro: 1, starter: 2, medium: 2, "all-star": 3, superstar: 4, hard: 4, "hall-of-fame": 5, legend: 6 };
+  const levels: Record<string, number> = {
+    rookie: 0,
+    easy: 0,
+    pro: 1,
+    starter: 2,
+    medium: 2,
+    "all-star": 3,
+    superstar: 4,
+    hard: 4,
+    "hall-of-fame": 5,
+    legend: 6,
+  };
   const level = levels[difficulty ?? "starter"] ?? 2;
   const v = normal;
   const theirs = cpuActionFor({ ...flipPerspective(state), allPay: false }, difficulty);
@@ -295,7 +320,8 @@ function allPayShade(state: DraftState, normal: number, difficulty: CpuDifficult
   // Looser play at the low end: overbid a little and join fights it shouldn't.
   const sloppy = (6 - level) / 6;
   let amount: number;
-  if (w <= 0) amount = 1; // they don't want him: the cheapest win
+  if (w <= 0)
+    amount = 1; // they don't want him: the cheapest win
   else if (v >= w) amount = Math.ceil(r2 * w) + 1;
   else if (r1 < v / w + sloppy * 0.3) amount = Math.ceil(r2 * v);
   else return { passed: true };
@@ -310,9 +336,8 @@ function allPayShade(state: DraftState, normal: number, difficulty: CpuDifficult
 export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | undefined = state.difficulty): BidAction {
   if (!state.currentPlayer) return { passed: true };
   // Pool average helps the CPU judge how good this player is relative to what's left
-  const poolAvgRating = state.pool.length > 0
-    ? state.pool.reduce((sum, p) => sum + p.rating, 0) / state.pool.length
-    : undefined;
+  const poolAvgRating =
+    state.pool.length > 0 ? state.pool.reduce((sum, p) => sum + p.rating, 0) / state.pool.length : undefined;
   const rules = rulesOf(state);
   const bidParams = {
     player: state.currentPlayer,
@@ -327,8 +352,14 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
     slotPenalty: rules.penalty,
   };
   const cpuDecision = rules.slotWeights
-    ? getBigRosterCpuBid(bidParams, { slotWeights: rules.slotWeights, remaining: [state.currentPlayer, ...state.queue] })
-    : getCpuBidForEconomy(bidParams, { startingBudget: state.economyBudget ?? STARTING_BUDGET, rosterSize: rules.rosterSize });
+    ? getBigRosterCpuBid(bidParams, {
+        slotWeights: rules.slotWeights,
+        remaining: [state.currentPlayer, ...state.queue],
+      })
+    : getCpuBidForEconomy(bidParams, {
+        startingBudget: state.economyBudget ?? STARTING_BUDGET,
+        rosterSize: rules.rosterSize,
+      });
   if (cpuDecision.passed) return { passed: true };
   // X-Factor: a likely buff makes a player worth a bit more, a likely nerf less.
   let amount = cpuDecision.amount;
@@ -408,8 +439,28 @@ export function resolveRound(state: DraftState, userAction: BidAction, cpuAction
 
   // Sunk Cost: whoever was outbid still pays their bid (not on a coin flip,
   // which only happens after a tie, and not on a pass).
-  const loserBid = state.allPay && winner !== null && !coinFlip ? (winner === "user" ? (cpuPassed ? 0 : cpuBid) : userPassed ? 0 : userBid) : 0;
-  const reveal: RevealInfo = { player, userBid, cpuBid, userPassed, cpuPassed, winner, amountPaid, tie, coinFlip, ...(loserBid > 0 ? { lostBid: loserBid } : {}) };
+  const loserBid =
+    state.allPay && winner !== null && !coinFlip
+      ? winner === "user"
+        ? cpuPassed
+          ? 0
+          : cpuBid
+        : userPassed
+          ? 0
+          : userBid
+      : 0;
+  const reveal: RevealInfo = {
+    player,
+    userBid,
+    cpuBid,
+    userPassed,
+    cpuPassed,
+    winner,
+    amountPaid,
+    tie,
+    coinFlip,
+    ...(loserBid > 0 ? { lostBid: loserBid } : {}),
+  };
   const history = [...state.history, { ...reveal, round: state.history.length + 1, autoAwarded: false }];
 
   if (winner !== null) {
@@ -565,7 +616,9 @@ function drawNextPlayer(state: DraftState): DraftState {
   if (state.nomination) {
     // Unsold players wait until everyone else left has had a turn.
     const unsold = state.reveal?.winner === null && state.currentPlayer;
-    const hold = unsold ? [...state.nomination.hold.filter((id) => id !== state.currentPlayer!.id), state.currentPlayer!.id] : state.nomination.hold;
+    const hold = unsold
+      ? [...state.nomination.hold.filter((id) => id !== state.currentPlayer!.id), state.currentPlayer!.id]
+      : state.nomination.hold;
     return {
       ...state,
       queue,
@@ -580,7 +633,16 @@ function drawNextPlayer(state: DraftState): DraftState {
   }
 
   const [next, ...rest] = queue;
-  return { ...state, currentPlayer: next, queue: rest, phase: "bidding", reveal: null, pendingEntry: null, placementOptions: null, autoAward: null };
+  return {
+    ...state,
+    currentPlayer: next,
+    queue: rest,
+    phase: "bidding",
+    reveal: null,
+    pendingEntry: null,
+    placementOptions: null,
+    autoAward: null,
+  };
 }
 
 // ── Nomination mode ────────────────────────────────────────────────
@@ -588,7 +650,13 @@ function drawNextPlayer(state: DraftState): DraftState {
 /** Turns a fresh draft into a Nomination draft: nobody's up yet, and `first` picks who is. */
 export function startNomination(state: DraftState, first: Side): DraftState {
   const all = state.currentPlayer ? [state.currentPlayer, ...state.queue] : state.queue;
-  return { ...state, queue: all, currentPlayer: null, phase: "nominating", nomination: { next: first, by: null, hold: [] } };
+  return {
+    ...state,
+    queue: all,
+    currentPlayer: null,
+    phase: "nominating",
+    nomination: { next: first, by: null, hold: [] },
+  };
 }
 
 /**
@@ -624,11 +692,17 @@ export function nominate(state: DraftState, side: Side, playerId: number): Draft
  * puts up the player it wants most; short on money, it puts up whoever the
  * opponent wants most and it wants least, to drain their budget.
  */
-export function cpuNominationFor(state: DraftState, difficulty: CpuDifficulty | undefined = state.difficulty): Player | null {
+export function cpuNominationFor(
+  state: DraftState,
+  difficulty: CpuDifficulty | undefined = state.difficulty,
+): Player | null {
   const options = nominatable(state);
   if (options.length === 0) return null;
   const valueOf = (s: DraftState, p: Player) => {
-    const a = cpuActionFor({ ...s, phase: "bidding", currentPlayer: p, queue: s.queue.filter((q) => q.id !== p.id) }, difficulty);
+    const a = cpuActionFor(
+      { ...s, phase: "bidding", currentPlayer: p, queue: s.queue.filter((q) => q.id !== p.id) },
+      difficulty,
+    );
     return a.passed ? 0 : a.amount + p.rating / 100;
   };
   const flipped = flipPerspective(state);
@@ -750,7 +824,9 @@ export function flipPerspective(state: DraftState): DraftState {
     history: state.history.map(reveal),
     humans: state.humans.map((h) => side(h) as Side),
     ...(state.nomination
-      ? { nomination: { ...state.nomination, next: side(state.nomination.next) as Side, by: side(state.nomination.by) } }
+      ? {
+          nomination: { ...state.nomination, next: side(state.nomination.next) as Side, by: side(state.nomination.by) },
+        }
       : {}),
   };
 }

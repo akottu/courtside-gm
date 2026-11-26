@@ -18,7 +18,9 @@ function titleFor(q: URLSearchParams): string {
     case "challenge":
       return `#${card.rank} of ${card.of} in this week's Courtside GM challenge`;
     case "group-final":
-      return card.place === 1 ? `Won a ${card.size}-GM draft on Courtside GM` : `Finished ${card.place} of ${card.size} on Courtside GM`;
+      return card.place === 1
+        ? `Won a ${card.size}-GM draft on Courtside GM`
+        : `Finished ${card.place} of ${card.size} on Courtside GM`;
     default:
       return "Courtside GM";
   }

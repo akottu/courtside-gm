@@ -37,16 +37,96 @@ interface ModeInfo {
 
 // 1v1 modes first (vs the CPU any time, rated online), then the solo runs, then the group mode.
 const MODES: ModeInfo[] = [
-  { id: "blacktop",    name: "Blacktop",    emoji: "🏀", color: "#22d3ee", href: "/blacktop",    tagline: "3v3 · $15 each · one game to 21", kind: "1v1" },
-  { id: "full-gm",     name: "Full GM",     emoji: "📋", color: "#3b82f6", href: "/full-gm",     tagline: "13-man roster · $100 · leftover money builds facilities", kind: "1v1" },
-  { id: "deficit",     name: "Deficit",     emoji: "📉", color: "#22c55e", href: "/deficit",     tagline: "One GM starts $5–15 short", kind: "1v1" },
-  { id: "mystery",     name: "Mystery",     emoji: "❓", color: "#a855f7", href: "/mystery",     tagline: "Players hidden until they're won · buy hints", kind: "1v1" },
-  { id: "nomination",  name: "Nomination",  emoji: "🎯", color: "#f97316", href: "/nomination",  tagline: "Take turns picking who's up for bid", kind: "1v1" },
-  { id: "sunk-cost",   name: "Sunk Cost",   emoji: "💸", color: "#ec4899", href: "/sunk-cost",   tagline: "$50 · lose a bid, still pay it", kind: "1v1" },
-  { id: "xfactor",     name: "X-Factor",    emoji: "✨", color: "#818cf8", href: "/x-factor",    tagline: "Every player has a trait that may swing a game", kind: "1v1" },
-  { id: "gauntlet",    name: "Gauntlet",    emoji: "🔥", color: "#ef4444", href: "/gauntlet",    tagline: "A tougher CPU every round · how far can you go?", kind: "Solo" },
-  { id: "playoff-run", name: "Playoff Run", emoji: "🏆", color: "#eab308", href: "/playoff-run", tagline: "8 GMs draft from one 40-player pool · then a bracket", kind: "Solo" },
-  { id: "group-gauntlet", name: "The Cut",  emoji: "✂️", color: "#2dd4bf", href: "/play/friends?mode=gauntlet", tagline: "Lowest team score is cut each round · last one standing", kind: "Group" },
+  {
+    id: "blacktop",
+    name: "Blacktop",
+    emoji: "🏀",
+    color: "#22d3ee",
+    href: "/blacktop",
+    tagline: "3v3 · $15 each · one game to 21",
+    kind: "1v1",
+  },
+  {
+    id: "full-gm",
+    name: "Full GM",
+    emoji: "📋",
+    color: "#3b82f6",
+    href: "/full-gm",
+    tagline: "13-man roster · $100 · leftover money builds facilities",
+    kind: "1v1",
+  },
+  {
+    id: "deficit",
+    name: "Deficit",
+    emoji: "📉",
+    color: "#22c55e",
+    href: "/deficit",
+    tagline: "One GM starts $5–15 short",
+    kind: "1v1",
+  },
+  {
+    id: "mystery",
+    name: "Mystery",
+    emoji: "❓",
+    color: "#a855f7",
+    href: "/mystery",
+    tagline: "Players hidden until they're won · buy hints",
+    kind: "1v1",
+  },
+  {
+    id: "nomination",
+    name: "Nomination",
+    emoji: "🎯",
+    color: "#f97316",
+    href: "/nomination",
+    tagline: "Take turns picking who's up for bid",
+    kind: "1v1",
+  },
+  {
+    id: "sunk-cost",
+    name: "Sunk Cost",
+    emoji: "💸",
+    color: "#ec4899",
+    href: "/sunk-cost",
+    tagline: "$50 · lose a bid, still pay it",
+    kind: "1v1",
+  },
+  {
+    id: "xfactor",
+    name: "X-Factor",
+    emoji: "✨",
+    color: "#818cf8",
+    href: "/x-factor",
+    tagline: "Every player has a trait that may swing a game",
+    kind: "1v1",
+  },
+  {
+    id: "gauntlet",
+    name: "Gauntlet",
+    emoji: "🔥",
+    color: "#ef4444",
+    href: "/gauntlet",
+    tagline: "A tougher CPU every round · how far can you go?",
+    kind: "Solo",
+  },
+  {
+    id: "playoff-run",
+    name: "Playoff Run",
+    emoji: "🏆",
+    color: "#eab308",
+    href: "/playoff-run",
+    tagline: "8 GMs draft from one 40-player pool · then a bracket",
+    kind: "Solo",
+  },
+  {
+    id: "group-gauntlet",
+    name: "The Cut",
+    emoji: "✂️",
+    color: "#2dd4bf",
+    href: "/play/friends?mode=gauntlet",
+    tagline: "Lowest team score is cut each round · last one standing",
+    kind: "Group",
+  },
 ];
 
 const TOP_N = 5;
@@ -96,7 +176,8 @@ const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
 const GAUNTLET_COLUMNS = [{ label: "Streak", title: "Best streak" }];
 
 /** Every board has column names: its own, or Wins (Streak for Gauntlet). */
-const columnsFor = (modeId: string) => STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" ? GAUNTLET_COLUMNS : WINS_COLUMNS);
+const columnsFor = (modeId: string) =>
+  STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" ? GAUNTLET_COLUMNS : WINS_COLUMNS);
 
 const STANDINGS_LABEL: Record<string, string> = {
   gauntlet: "best streak",
@@ -142,7 +223,9 @@ export default function AlternativeModes() {
   return (
     <section aria-labelledby="modes-h" className="flex w-full flex-col gap-3 text-left">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="modes-h" className="text-[13px] font-bold uppercase tracking-[0.16em] text-neutral-400">Modes</h2>
+        <h2 id="modes-h" className="text-[13px] font-bold uppercase tracking-[0.16em] text-neutral-400">
+          Modes
+        </h2>
         <p className="text-[13px] text-neutral-400">Tap one for its standings</p>
       </div>
 
@@ -172,7 +255,10 @@ export default function AlternativeModes() {
 
       {/* Selected mode panel: only once a mode is tapped */}
       {mode && (
-        <div className="rounded-[18px] border p-4 sm:p-5" style={{ borderColor: `${mode.color}55`, background: "#121212" }}>
+        <div
+          className="rounded-[18px] border p-4 sm:p-5"
+          style={{ borderColor: `${mode.color}55`, background: "#121212" }}
+        >
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <h3 className="flex items-center gap-2 text-lg font-extrabold text-white">
@@ -233,7 +319,9 @@ export default function AlternativeModes() {
                           isMe ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800/60 bg-neutral-900/30"
                         }`}
                       >
-                        <span className="w-4 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-500">{i + 1}</span>
+                        <span className="w-4 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-500">
+                          {i + 1}
+                        </span>
                         <Avatar name={row.display_name} url={row.avatar_url} size={22} />
                         <span className="min-w-0 flex-1 truncate text-xs font-semibold text-white">
                           {row.display_name}
@@ -257,10 +345,15 @@ export default function AlternativeModes() {
                         ) : (
                           <span
                             className={`w-10 shrink-0 text-center font-mono text-xs font-bold sm:w-12 ${
-                              row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"
+                              row.net_wins > 0
+                                ? "text-amber-400"
+                                : row.net_wins === 0
+                                  ? "text-neutral-400"
+                                  : "text-red-400"
                             }`}
                           >
-                            {row.net_wins > 0 ? "+" : ""}{row.net_wins}
+                            {row.net_wins > 0 ? "+" : ""}
+                            {row.net_wins}
                           </span>
                         )}
                       </Link>
@@ -293,7 +386,15 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   // Deficit: wins, then the biggest budget gap won from, then fewer games
   if (modeId === "deficit") return fetchDeficitStandings();
   // Mystery, Blacktop, Full GM: wins, then fewer games
-  if (modeId === "mystery" || modeId === "blacktop" || modeId === "full-gm" || modeId === "nomination" || modeId === "sunk-cost" || modeId === "xfactor") return fetchWinsStandings(modeId);
+  if (
+    modeId === "mystery" ||
+    modeId === "blacktop" ||
+    modeId === "full-gm" ||
+    modeId === "nomination" ||
+    modeId === "sunk-cost" ||
+    modeId === "xfactor"
+  )
+    return fetchWinsStandings(modeId);
 
   const { data, error } = await supabase.rpc("get_mode_leaderboard", { p_mode: modeId, p_limit: TOP_N });
   if (!error && data) {
@@ -308,11 +409,7 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   }
 
   // Fallback: every game of this mode, aggregated per user.
-  const { data: games } = await supabase
-    .from("games")
-    .select("user_id, user_won")
-    .eq("mode", modeId)
-    .limit(10000);
+  const { data: games } = await supabase.from("games").select("user_id, user_won").eq("mode", modeId).limit(10000);
   if (!games || games.length === 0) return [];
 
   const byUser = new Map<string, { wins: number; losses: number }>();
@@ -331,7 +428,10 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   const { data: profiles } = await supabase
     .from("profiles")
     .select("id, display_name, avatar_url")
-    .in("id", top.map((t) => t.user_id));
+    .in(
+      "id",
+      top.map((t) => t.user_id),
+    );
   const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
 
   return top.map((t) => ({
@@ -371,14 +471,23 @@ async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
   }
 
   const top = Array.from(byUser.entries())
-    .map(([user_id, r]) => ({ user_id, wins: r.wins, losses: r.losses, net_wins: r.wins - r.losses, best_streak: r.bestStreak }))
+    .map(([user_id, r]) => ({
+      user_id,
+      wins: r.wins,
+      losses: r.losses,
+      net_wins: r.wins - r.losses,
+      best_streak: r.bestStreak,
+    }))
     .sort((a, b) => b.best_streak - a.best_streak || b.wins - a.wins)
     .slice(0, TOP_N);
 
   const { data: profiles } = await supabase
     .from("profiles")
     .select("id, display_name, avatar_url")
-    .in("id", top.map((t) => t.user_id));
+    .in(
+      "id",
+      top.map((t) => t.user_id),
+    );
   const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
 
   return top.map((t) => ({
@@ -413,7 +522,10 @@ async function fetchPlayoffStandings(): Promise<ModeLeaderRow[]> {
   if (error) console.error("Playoff standings:", error.message);
   if (!games || games.length === 0) return [];
 
-  const byUser = new Map<string, { titles: number; finals: number; semis: number; runs: number; wins: number; losses: number }>();
+  const byUser = new Map<
+    string,
+    { titles: number; finals: number; semis: number; runs: number; wins: number; losses: number }
+  >();
   for (const g of games as { user_id: string; user_won: boolean; series_result: string | null }[]) {
     const rec = byUser.get(g.user_id) ?? { titles: 0, finals: 0, semis: 0, runs: 0, wins: 0, losses: 0 };
     const rounds = playoffRoundsWon(g.series_result, g.user_won);
@@ -441,7 +553,10 @@ async function fetchPlayoffStandings(): Promise<ModeLeaderRow[]> {
   const { data: profiles } = await supabase
     .from("profiles")
     .select("id, display_name, avatar_url")
-    .in("id", top.map((t) => t.user_id));
+    .in(
+      "id",
+      top.map((t) => t.user_id),
+    );
   const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
 
   return top.map((t) => ({
@@ -469,7 +584,11 @@ async function fetchDeficitStandings(): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
 
   type Row = { user_id: string; user_won: boolean; start_budget?: number | null };
-  const first = await supabase.from("games").select("user_id, user_won, start_budget").eq("mode", "deficit").limit(10000);
+  const first = await supabase
+    .from("games")
+    .select("user_id, user_won, start_budget")
+    .eq("mode", "deficit")
+    .limit(10000);
   let games = first.data as Row[] | null;
   let error = first.error;
   if (error) {
@@ -492,7 +611,14 @@ async function fetchDeficitStandings(): Promise<ModeLeaderRow[]> {
   }
 
   const top = Array.from(byUser.entries())
-    .map(([user_id, r]) => ({ user_id, wins: r.wins, losses: r.losses, net_wins: r.wins - r.losses, best: r.best, played: r.wins + r.losses }))
+    .map(([user_id, r]) => ({
+      user_id,
+      wins: r.wins,
+      losses: r.losses,
+      net_wins: r.wins - r.losses,
+      best: r.best,
+      played: r.wins + r.losses,
+    }))
     // Fewer games ranks higher at the very end, so negate it.
     .sort((a, b) => compareRank([a.wins, a.best, -a.played], [b.wins, b.best, -b.played]))
     .slice(0, TOP_N)
@@ -520,17 +646,28 @@ async function fetchRatingStandings(format: string): Promise<ModeLeaderRow[]> {
   const top = ((data ?? []) as { user_id: string; rating: number; wins: number; losses: number }[])
     .filter((r) => r.wins + r.losses > 0)
     .slice(0, TOP_N)
-    .map((r) => ({ user_id: r.user_id, wins: r.wins, losses: r.losses, net_wins: r.wins - r.losses, stats: [{ text: String(Math.round(r.rating)), empty: false }] }));
+    .map((r) => ({
+      user_id: r.user_id,
+      wins: r.wins,
+      losses: r.losses,
+      net_wins: r.wins - r.losses,
+      stats: [{ text: String(Math.round(r.rating)), empty: false }],
+    }));
   return withProfiles(top);
 }
 
 /** Attach display names and avatars. */
-async function withProfiles<T extends { user_id: string }>(rows: T[]): Promise<(T & { display_name: string; avatar_url: string | null })[]> {
+async function withProfiles<T extends { user_id: string }>(
+  rows: T[],
+): Promise<(T & { display_name: string; avatar_url: string | null })[]> {
   if (!supabase || rows.length === 0) return [];
   const { data: profiles } = await supabase
     .from("profiles")
     .select("id, display_name, avatar_url")
-    .in("id", rows.map((t) => t.user_id));
+    .in(
+      "id",
+      rows.map((t) => t.user_id),
+    );
   const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
   return rows.map((t) => ({
     ...t,
@@ -542,7 +679,11 @@ async function withProfiles<T extends { user_id: string }>(rows: T[]): Promise<(
 /** Wins-only leaderboard (Mystery, Blacktop, Full GM, Nomination): total wins, ties to fewer games played. */
 async function fetchWinsStandings(modeId: string): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
-  const { data: games, error } = await supabase.from("games").select("user_id, user_won").eq("mode", modeId).limit(10000);
+  const { data: games, error } = await supabase
+    .from("games")
+    .select("user_id, user_won")
+    .eq("mode", modeId)
+    .limit(10000);
   if (error) console.error(`${modeId} standings:`, error.message);
   if (!games || games.length === 0) return [];
 

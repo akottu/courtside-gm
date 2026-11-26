@@ -3,7 +3,15 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import type { CategoryId, Player } from "./types";
 import { getPool } from "./pools";
-import { advanceAfterReveal, awardNextFreePlayer, createDraft, createDraftFromPool, placeUserPick, submitUserAction, type DraftState } from "./draft";
+import {
+  advanceAfterReveal,
+  awardNextFreePlayer,
+  createDraft,
+  createDraftFromPool,
+  placeUserPick,
+  submitUserAction,
+  type DraftState,
+} from "./draft";
 import { simulateSeries, type SeriesResult } from "./simulation";
 import type { CpuDifficulty } from "./cpu";
 import { setSeed } from "./rng";
@@ -22,7 +30,13 @@ interface GameContextValue {
   beatMyLineupId: string | null;
   /** The pool of players used in this draft (for challenge link creation). */
   draftPool: Player[] | null;
-  startDraft: (category: CategoryId | string, challengeWeek?: string | null, starsOnly?: boolean, difficulty?: CpuDifficulty, scrubsOnly?: boolean) => void;
+  startDraft: (
+    category: CategoryId | string,
+    challengeWeek?: string | null,
+    starsOnly?: boolean,
+    difficulty?: CpuDifficulty,
+    scrubsOnly?: boolean,
+  ) => void;
   startDailyDraft: (dateLabel: string, themeId: string, pool: Player[]) => void;
   startChallengeDraft: (challengeId: string, category: string, pool: Player[]) => void;
   submitUserBid: (amount: number) => void;
@@ -53,63 +67,84 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [beatMyLineupId, setBeatMyLineupId] = useState<string | null>(null);
   const [draftPool, setDraftPool] = useState<Player[] | null>(null);
 
-  const startDraft = useCallback((cat: CategoryId | string, week: string | null = null, starsOnly = false, difficulty: CpuDifficulty = "starter", scrubsOnly = false) => {
-    setSeed(week ? challengeSeed(week) : null);
-    setChallengeWeek(week);
-    setDailyDate(null);
-    setBeatMyLineupId(null);
-    setCategory(cat);
-    setSeries(null);
-    let pool = getPool(cat);
-    if (starsOnly) pool = pool.filter((p) => p.rating >= 80);
-    else if (scrubsOnly) pool = pool.filter((p) => p.rating < 80);
-    const d = createDraft(cat, pool);
-    d.difficulty = difficulty;
-    setDraftPool(d.pool);
-    setDraft(d);
-  }, []);
+  const startDraft = useCallback(
+    (
+      cat: CategoryId | string,
+      week: string | null = null,
+      starsOnly = false,
+      difficulty: CpuDifficulty = "starter",
+      scrubsOnly = false,
+    ) => {
+      setSeed(week ? challengeSeed(week) : null);
+      setChallengeWeek(week);
+      setDailyDate(null);
+      setBeatMyLineupId(null);
+      setCategory(cat);
+      setSeries(null);
+      let pool = getPool(cat);
+      if (starsOnly) pool = pool.filter((p) => p.rating >= 80);
+      else if (scrubsOnly) pool = pool.filter((p) => p.rating < 80);
+      const d = createDraft(cat, pool);
+      d.difficulty = difficulty;
+      setDraftPool(d.pool);
+      setDraft(d);
+    },
+    [setDraft],
+  );
 
-  const startDailyDraft = useCallback((dateLabel: string, themeId: string, pool: Player[]) => {
-    setSeed(null);
-    setChallengeWeek(null);
-    setDailyDate(dateLabel);
-    setBeatMyLineupId(null);
-    setCategory(themeId);
-    setSeries(null);
-    setDraftPool(pool);
-    setDraft(createDraftFromPool(themeId, pool));
-  }, []);
+  const startDailyDraft = useCallback(
+    (dateLabel: string, themeId: string, pool: Player[]) => {
+      setSeed(null);
+      setChallengeWeek(null);
+      setDailyDate(dateLabel);
+      setBeatMyLineupId(null);
+      setCategory(themeId);
+      setSeries(null);
+      setDraftPool(pool);
+      setDraft(createDraftFromPool(themeId, pool));
+    },
+    [setDraft],
+  );
 
-  const startChallengeDraft = useCallback((challengeId: string, category: string, pool: Player[]) => {
-    setSeed(null);
-    setChallengeWeek(null);
-    setDailyDate(null);
-    setBeatMyLineupId(challengeId);
-    setCategory(category);
-    setSeries(null);
-    setDraftPool(pool);
-    setDraft(createDraftFromPool(category, pool, ["user"], true));
-  }, []);
+  const startChallengeDraft = useCallback(
+    (challengeId: string, category: string, pool: Player[]) => {
+      setSeed(null);
+      setChallengeWeek(null);
+      setDailyDate(null);
+      setBeatMyLineupId(challengeId);
+      setCategory(category);
+      setSeries(null);
+      setDraftPool(pool);
+      setDraft(createDraftFromPool(category, pool, ["user"], true));
+    },
+    [setDraft],
+  );
 
-  const submitUserBid = useCallback((amount: number) => {
-    setDraft((prev) => (prev ? submitUserAction(prev, { passed: false, amount }) : prev));
-  }, []);
+  const submitUserBid = useCallback(
+    (amount: number) => {
+      setDraft((prev) => (prev ? submitUserAction(prev, { passed: false, amount }) : prev));
+    },
+    [setDraft],
+  );
 
   const submitUserPass = useCallback(() => {
     setDraft((prev) => (prev ? submitUserAction(prev, { passed: true }) : prev));
-  }, []);
+  }, [setDraft]);
 
   const advanceReveal = useCallback(() => {
     setDraft((prev) => (prev ? advanceAfterReveal(prev) : prev));
-  }, []);
+  }, [setDraft]);
 
   const advanceFreeAward = useCallback(() => {
     setDraft((prev) => (prev ? awardNextFreePlayer(prev) : prev));
-  }, []);
+  }, [setDraft]);
 
-  const placePick = useCallback((slotIndex: number) => {
-    setDraft((prev) => (prev ? placeUserPick(prev, slotIndex) : prev));
-  }, []);
+  const placePick = useCallback(
+    (slotIndex: number) => {
+      setDraft((prev) => (prev ? placeUserPick(prev, slotIndex) : prev));
+    },
+    [setDraft],
+  );
 
   const finishDraftAndSimulate = useCallback((currentDraft?: DraftState | null): SeriesResult | null => {
     // Accept the draft directly from the caller so there's no ref/state timing issue.
@@ -129,7 +164,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setCategory(null);
     setDraft(null);
     setSeries(null);
-  }, []);
+  }, [setDraft]);
 
   return (
     <GameContext.Provider

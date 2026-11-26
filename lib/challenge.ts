@@ -93,7 +93,7 @@ export function currentChallenge(now: Date = new Date()): WeeklyChallenge {
   return weekFrom(
     sunday + 4 * DAY_MS,
     easternMidnight(sd.getUTCFullYear(), sd.getUTCMonth(), sd.getUTCDate()),
-    easternMidnight(nd.getUTCFullYear(), nd.getUTCMonth(), nd.getUTCDate())
+    easternMidnight(nd.getUTCFullYear(), nd.getUTCMonth(), nd.getUTCDate()),
   );
 }
 

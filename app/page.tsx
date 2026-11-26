@@ -55,8 +55,8 @@ export default function HomePage() {
               <span className="text-amber-500">Outsmart the market.</span>
             </h1>
             <p className="max-w-[60ch] text-base text-neutral-300">
-              Blind-bid on NBA legends with a $25 budget, build a five-man roster, then sim a best-of-seven series. A draft takes about five
-              minutes.
+              Blind-bid on NBA legends with a $25 budget, build a five-man roster, then sim a best-of-seven series. A
+              draft takes about five minutes.
             </p>
             <ol className="grid gap-2.5 sm:grid-cols-3">
               {STEPS.map(([title, text], i) => (

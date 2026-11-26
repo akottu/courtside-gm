@@ -44,9 +44,7 @@ export default function BidInput({
 
   // MAX = opponent budget + 1 (to guarantee outbidding), capped at our budget.
   // Falls back to full budget if opponent budget isn't known (PvP).
-  const maxBid = opponentBudget !== undefined
-    ? Math.min(max, opponentBudget + 1)
-    : max;
+  const maxBid = opponentBudget !== undefined ? Math.min(max, opponentBudget + 1) : max;
 
   // Latest values in refs for keyboard listener
   const amountRef = useRef(amount);
@@ -131,7 +129,11 @@ export default function BidInput({
     <div className="w-full rounded-[22px] border border-neutral-800 bg-[#121212] p-4 sm:p-[18px]">
       {timed && (
         <div className="mb-3 flex justify-center">
-          <CountdownTimer seconds={BID_SECONDS} label="Time to bid" onExpire={() => onSubmitRef.current(amountRef.current)} />
+          <CountdownTimer
+            seconds={BID_SECONDS}
+            label="Time to bid"
+            onExpire={() => onSubmitRef.current(amountRef.current)}
+          />
         </div>
       )}
 
@@ -182,21 +184,28 @@ export default function BidInput({
       </div>
 
       <p className="mt-2.5 text-center text-xs text-neutral-400">
-        Budget ${max} · Max guarantees the win<span className="hidden md:inline"> · type a number, Enter to bid, P to pass</span>
+        Budget ${max} · Max guarantees the win
+        <span className="hidden md:inline"> · type a number, Enter to bid, P to pass</span>
       </p>
 
       {/* Action buttons */}
       <div className="mt-3 flex gap-2">
         <button
           type="button"
-          onClick={() => { playPassSound(); onPass(); }}
+          onClick={() => {
+            playPassSound();
+            onPass();
+          }}
           className="min-h-14 w-1/3 rounded-[14px] border border-neutral-700 text-base font-semibold text-neutral-200 transition hover:border-neutral-500 active:scale-[0.98]"
         >
           Pass
         </button>
         <button
           type="button"
-          onClick={() => { playTap(); onSubmit(amount); }}
+          onClick={() => {
+            playTap();
+            onSubmit(amount);
+          }}
           className="min-h-14 w-2/3 rounded-[14px] bg-amber-500 text-lg font-extrabold text-neutral-950 transition hover:bg-amber-400 active:scale-[0.98]"
         >
           Bid ${amount}

@@ -2,12 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import {
-  applyOptOutParam,
-  markAdminSession,
-  setTrackingSignedIn,
-  trackVisit,
-} from "@/lib/track";
+import { applyOptOutParam, markAdminSession, setTrackingSignedIn, trackVisit } from "@/lib/track";
 
 const ADMIN_EMAIL = "akottu@gmail.com";
 

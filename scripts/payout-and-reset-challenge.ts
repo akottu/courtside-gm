@@ -44,9 +44,17 @@ async function main() {
 
   console.log("Current standings:");
   for (let i = 0; i < standings.length; i++) {
-    const r = standings[i] as { user_id: string; display_name: string; team_rating: number; series_result: string; user_won: boolean };
+    const r = standings[i] as {
+      user_id: string;
+      display_name: string;
+      team_rating: number;
+      series_result: string;
+      user_won: boolean;
+    };
     const reward = i < 5 ? REWARDS[i] : 0;
-    console.log(`  ${i + 1}. ${r.display_name} — team ${Number(r.team_rating).toFixed(1)}, ${r.user_won ? "W" : "L"} ${r.series_result}${reward ? ` → +${reward} coins` : ""}`);
+    console.log(
+      `  ${i + 1}. ${r.display_name} — team ${Number(r.team_rating).toFixed(1)}, ${r.user_won ? "W" : "L"} ${r.series_result}${reward ? ` → +${reward} coins` : ""}`,
+    );
   }
 
   // Award coins to top 5
@@ -63,10 +71,7 @@ async function main() {
 
   // Delete challenge entries for this week
   console.log("\nClearing challenge entries...");
-  const { error: deleteErr, count } = await db
-    .from("games")
-    .delete({ count: "exact" })
-    .eq("challenge_week", WEEK);
+  const { error: deleteErr, count } = await db.from("games").delete({ count: "exact" }).eq("challenge_week", WEEK);
 
   if (deleteErr) {
     console.error("Failed to delete entries:", deleteErr.message);

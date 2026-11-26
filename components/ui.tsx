@@ -36,10 +36,7 @@ export function SectionLabel({
   id?: string;
 }) {
   return (
-    <As
-      id={id}
-      className={`text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 ${className}`}
-    >
+    <As id={id} className={`text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 ${className}`}>
       {children}
     </As>
   );
@@ -70,14 +67,8 @@ export function PageHeader({
       {(title || right) && (
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            {title && (
-              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-[34px]">
-                {title}
-              </h1>
-            )}
-            {subtitle && (
-              <p className="mt-1.5 text-[15px] text-neutral-400">{subtitle}</p>
-            )}
+            {title && <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-[34px]">{title}</h1>}
+            {subtitle && <p className="mt-1.5 text-[15px] text-neutral-400">{subtitle}</p>}
           </div>
           {right}
         </div>
@@ -106,17 +97,9 @@ export function PageMain({
 }
 
 /** A green dot and a line, for live counts. */
-export function LiveDot({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
+export function LiveDot({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <span
-      className={`inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 ${className}`}
-    >
+    <span className={`inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 ${className}`}>
       <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden />
       {children}
     </span>
@@ -124,14 +107,6 @@ export function LiveDot({
 }
 
 /** An icon in a mode's colour. */
-export function ModeIcon({
-  icon,
-  color,
-  className = "",
-}: {
-  icon: IconName;
-  color: string;
-  className?: string;
-}) {
+export function ModeIcon({ icon, color, className = "" }: { icon: IconName; color: string; className?: string }) {
   return <Icon name={icon} className={className} style={{ color }} />;
 }

@@ -22,7 +22,7 @@ const names = [
     readFileSync(new URL("./icons.txt", import.meta.url), "utf8")
       .split("\n")
       .map((l) => l.replace(/#.*/, "").trim())
-      .filter(Boolean)
+      .filter(Boolean),
   ),
 ].sort();
 
@@ -52,6 +52,6 @@ ${lines.join("\n")}
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;
-`
+`,
 );
 console.log(`lib/iconPaths.ts: ${lines.length} icons`);

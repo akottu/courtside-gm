@@ -77,13 +77,15 @@ export default function RatingLeaderboard() {
             ...r,
             display_name: profileMap.get(r.user_id)?.display_name ?? "GM",
             avatar_url: profileMap.get(r.user_id)?.avatar_url ?? null,
-          }))
+          })),
         );
         setLoading(false);
       }
     })();
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [tab]);
 
   if (!user) return null;
@@ -101,7 +103,9 @@ export default function RatingLeaderboard() {
             role="tab"
             aria-selected={tab === f.key}
             className={`min-h-9 rounded-full border px-3 text-xs font-semibold transition ${
-              tab === f.key ? "border-teal-400 bg-teal-400/10 text-teal-200" : "border-neutral-800 text-neutral-400 hover:text-white"
+              tab === f.key
+                ? "border-teal-400 bg-teal-400/10 text-teal-200"
+                : "border-neutral-800 text-neutral-400 hover:text-white"
             }`}
           >
             {f.label}
@@ -114,41 +118,40 @@ export default function RatingLeaderboard() {
         {loading ? (
           <div className="h-20 animate-pulse rounded-lg bg-neutral-900/70" />
         ) : rows.length === 0 ? (
-          <p className="py-3 text-center text-xs text-neutral-400">
-            No rated players yet (min {MIN_GAMES} games)
-          </p>
+          <p className="py-3 text-center text-xs text-neutral-400">No rated players yet (min {MIN_GAMES} games)</p>
         ) : (
           [
-            <div key="head" className="flex items-center gap-2.5 px-1 -mx-1 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
+            <div
+              key="head"
+              className="flex items-center gap-2.5 px-1 -mx-1 text-[10px] font-bold uppercase tracking-wider text-neutral-500"
+            >
               <span className="w-5 shrink-0" />
               <span className="w-6 shrink-0" />
               <span className="flex-1">GM</span>
               <span>Rating</span>
             </div>,
             ...rows.map((r, i) => {
-            const isMe = r.user_id === user?.id;
-            return (
-              <Link
-                key={r.user_id}
-                href={`/profile/${r.user_id}`}
-                className={`flex min-h-10 items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50 ${
-                  isMe ? "bg-amber-500/5" : ""
-                }`}
-              >
-                <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">
-                  {i + 1}
-                </span>
-                <Avatar name={r.display_name} url={r.avatar_url} size={24} />
-                <div className="min-w-0 flex-1 text-sm">
-                  <span className={`font-bold ${isMe ? "text-amber-400" : "text-neutral-200"}`}>
-                    {r.display_name}
-                    {isMe && <span className="ml-1 text-[9px] text-amber-400/60">you</span>}
-                  </span>
-                </div>
-                <span className="font-mono text-sm font-bold text-teal-300">{r.rating}</span>
-              </Link>
-            );
-          }),
+              const isMe = r.user_id === user?.id;
+              return (
+                <Link
+                  key={r.user_id}
+                  href={`/profile/${r.user_id}`}
+                  className={`flex min-h-10 items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50 ${
+                    isMe ? "bg-amber-500/5" : ""
+                  }`}
+                >
+                  <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{i + 1}</span>
+                  <Avatar name={r.display_name} url={r.avatar_url} size={24} />
+                  <div className="min-w-0 flex-1 text-sm">
+                    <span className={`font-bold ${isMe ? "text-amber-400" : "text-neutral-200"}`}>
+                      {r.display_name}
+                      {isMe && <span className="ml-1 text-[9px] text-amber-400/60">you</span>}
+                    </span>
+                  </div>
+                  <span className="font-mono text-sm font-bold text-teal-300">{r.rating}</span>
+                </Link>
+              );
+            }),
           ]
         )}
       </div>

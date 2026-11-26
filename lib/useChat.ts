@@ -20,9 +20,26 @@ interface UseChatOptions {
 
 // Basic profanity filter for public lobbies
 const PROFANITY_LIST = new Set([
-  "fuck", "shit", "ass", "bitch", "damn", "dick", "pussy", "cock",
-  "cunt", "bastard", "asshole", "motherfucker", "fucker", "bullshit",
-  "nigger", "nigga", "fag", "faggot", "retard", "retarded",
+  "fuck",
+  "shit",
+  "ass",
+  "bitch",
+  "damn",
+  "dick",
+  "pussy",
+  "cock",
+  "cunt",
+  "bastard",
+  "asshole",
+  "motherfucker",
+  "fucker",
+  "bullshit",
+  "nigger",
+  "nigga",
+  "fag",
+  "faggot",
+  "retard",
+  "retarded",
 ]);
 
 export function filterProfanity(text: string): string {
@@ -79,11 +96,11 @@ export function useChat({ matchId, groupId, userId, displayName }: UseChatOption
               if (prev.some((m) => m.id === msg.id)) return prev;
               // Replace the optimistic temp message from the same user with same body
               const withoutTemp = prev.filter(
-                (m) => !(m.id.startsWith("temp-") && m.user_id === msg.user_id && m.body === msg.body)
+                (m) => !(m.id.startsWith("temp-") && m.user_id === msg.user_id && m.body === msg.body),
               );
               return [...withoutTemp, msg];
             });
-          }
+          },
         )
         .subscribe();
       channelRef.current = channel;
@@ -128,7 +145,7 @@ export function useChat({ matchId, groupId, userId, displayName }: UseChatOption
       }
       setSending(false);
     },
-    [roomId, roomType, userId, displayName]
+    [roomId, roomType, userId, displayName],
   );
 
   return { messages, sendMessage, sending };

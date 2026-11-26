@@ -52,7 +52,8 @@ export interface MemberRow {
   joined_at: string;
 }
 
-export const groupModeOf = (m: Pick<GroupRow, "mode">): GroupMode => (m.mode === "gauntlet" ? "gauntlet" : "playoff-run");
+export const groupModeOf = (m: Pick<GroupRow, "mode">): GroupMode =>
+  m.mode === "gauntlet" ? "gauntlet" : "playoff-run";
 
 /** The tiers a group's CPU seat can play at, weakest first (the same seven as the CPU game). */
 export type GroupCpuTier = CpuTier;
@@ -63,7 +64,8 @@ export const isGroupCpuTier = (d: unknown): d is GroupCpuTier => (CPU_TIER_IDS a
 export const cpuDifficultyOf = (userId: string): CpuDifficulty => cpuSeatTier(userId);
 
 /** "cpu-<tier>-<uuid>" → "<uuid>". */
-export const cpuSeatUuid = (userId: string) => userId.replace(/^cpu-(rookie|pro|starter|all-star|superstar|hall-of-fame|legend|easy|medium|hard)-/, "");
+export const cpuSeatUuid = (userId: string) =>
+  userId.replace(/^cpu-(rookie|pro|starter|all-star|superstar|hall-of-fame|legend|easy|medium|hard)-/, "");
 
 export const isCpuSeat = (userId: string) => userId.startsWith("cpu-");
 
@@ -87,7 +89,11 @@ export async function groupSeedOf(db: SupabaseClient, id: string): Promise<strin
 }
 
 /** Writes `patch` if nobody else has written since `match` was read. */
-export async function writeGroup(db: SupabaseClient, match: GroupRow, patch: Record<string, unknown>): Promise<boolean> {
+export async function writeGroup(
+  db: SupabaseClient,
+  match: GroupRow,
+  patch: Record<string, unknown>,
+): Promise<boolean> {
   const { data, error } = await db
     .from("group_matches")
     .update({ ...patch, version: match.version + 1, last_move_at: new Date().toISOString() })
@@ -121,16 +127,24 @@ export async function settleGroup(
   db: SupabaseClient,
   match: GroupRow,
   finishers: Finisher[],
-  opts: { ratingKey: string; label: string; winnerName: string }
+  opts: { ratingKey: string; label: string; winnerName: string },
 ): Promise<void> {
   const humans = finishers.filter((f) => isRatedId(f.userId));
   const { data: current } = humans.length
-    ? await db.from("ratings").select("user_id, rating, wins, losses").eq("format", opts.ratingKey).in("user_id", humans.map((h) => h.userId))
+    ? await db
+        .from("ratings")
+        .select("user_id, rating, wins, losses")
+        .eq("format", opts.ratingKey)
+        .in(
+          "user_id",
+          humans.map((h) => h.userId),
+        )
     : { data: [] };
-  const cur = (id: string) => (current ?? []).find((r) => r.user_id === id) ?? { rating: ELO_START, wins: 0, losses: 0 };
-  const changes = placementRatingChanges(humans.map((h) => ({ rating: cur(h.userId).rating as number, place: h.place }))).map((c, i) =>
-    humans[i].cpuControlled ? Math.min(0, c) : c
-  );
+  const cur = (id: string) =>
+    (current ?? []).find((r) => r.user_id === id) ?? { rating: ELO_START, wins: 0, losses: 0 };
+  const changes = placementRatingChanges(
+    humans.map((h) => ({ rating: cur(h.userId).rating as number, place: h.place })),
+  ).map((c, i) => (humans[i].cpuControlled ? Math.min(0, c) : c));
   const change = new Map(humans.map((h, i) => [h.userId, changes[i]]));
 
   if (humans.length >= 2) {
@@ -188,7 +202,7 @@ export async function settleGroup(
       "match_complete",
       shown === 1 ? `You won the ${opts.label}!` : `${opts.label} finished — you placed ${ordinal(shown)}`,
       `${shown === 1 ? "" : `${opts.winnerName} took 1st`}${rated}`.replace(/^ · /, "") || undefined,
-      `/group/${match.id}`
+      `/group/${match.id}`,
     );
     void fetch(new URL("/api/generate-title", process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com"), {
       method: "POST",

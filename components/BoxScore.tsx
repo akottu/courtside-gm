@@ -59,7 +59,9 @@ function TeamTable({ label, team, accent }: { label: string; team: TeamBox; acce
       <table className="w-full table-fixed text-[11px]">
         <thead>
           <tr className="text-neutral-600">
-            <th className={`truncate px-2 py-1.5 text-left text-[10px] font-bold uppercase tracking-wider ${accent}`}>{label}</th>
+            <th className={`truncate px-2 py-1.5 text-left text-[10px] font-bold uppercase tracking-wider ${accent}`}>
+              {label}
+            </th>
             <th className="w-9 py-1.5 text-right font-semibold">PTS</th>
             <th className="w-9 py-1.5 text-right font-semibold">REB</th>
             <th className="w-10 py-1.5 pr-2 text-right font-semibold">AST</th>
@@ -72,7 +74,9 @@ function TeamTable({ label, team, accent }: { label: string; team: TeamBox; acce
                 <span className="mr-1.5 inline-block w-7 font-mono text-[9px] text-neutral-600">{l.slot}</span>
                 {l.name}
               </td>
-              <td className={`py-1 text-right ${l.pts === top ? "font-bold text-white" : "text-neutral-300"}`}>{l.pts}</td>
+              <td className={`py-1 text-right ${l.pts === top ? "font-bold text-white" : "text-neutral-300"}`}>
+                {l.pts}
+              </td>
               <td className="py-1 text-right text-neutral-400">{l.reb}</td>
               <td className="py-1 pr-2 text-right text-neutral-400">{l.ast}</td>
             </tr>

@@ -58,13 +58,15 @@ export default function DevNotesPage() {
               {SECTIONS.map(({ key, label, dot, text }) =>
                 note[key].length ? (
                   <section key={key}>
-                    <h3 className={`mb-2.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest ${text}`}>
+                    <h3
+                      className={`mb-2.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest ${text}`}
+                    >
                       <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
                       {label}
                     </h3>
                     <Items items={note[key]} />
                   </section>
-                ) : null
+                ) : null,
               )}
             </div>
           </article>

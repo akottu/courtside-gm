@@ -29,11 +29,7 @@ export async function POST(request: Request) {
     if (name.length < 2) throw new HttpError(400, "Name must be at least 2 characters.");
 
     // Load the match
-    const { data: match } = await db
-      .from("group_matches")
-      .select("id, status, size")
-      .eq("id", body.matchId)
-      .single();
+    const { data: match } = await db.from("group_matches").select("id, status, size").eq("id", body.matchId).single();
     if (!match) throw new HttpError(404, "Match not found.");
 
     // ── Rejoin by name ──────────────────────────────────────────
@@ -70,10 +66,7 @@ export async function POST(request: Request) {
     if (match.status !== "waiting") throw new HttpError(400, "This draft has already started.");
 
     // Check capacity
-    const { data: members } = await db
-      .from("group_members")
-      .select("user_id")
-      .eq("match_id", match.id);
+    const { data: members } = await db.from("group_members").select("user_id").eq("match_id", match.id);
     if ((members?.length ?? 0) >= match.size) throw new HttpError(400, "This match is full.");
 
     // Create guest identity
@@ -89,15 +82,11 @@ export async function POST(request: Request) {
     }
 
     // Join the lobby
-    const { error: joinErr } = await db
-      .from("group_members")
-      .insert({ match_id: match.id, user_id: guestId, name });
+    const { error: joinErr } = await db.from("group_members").insert({ match_id: match.id, user_id: guestId, name });
     if (joinErr) throw new HttpError(500, joinErr.message);
 
     // Touch last_move_at so the host's realtime subscription refreshes
-    await db.from("group_matches")
-      .update({ last_move_at: new Date().toISOString() })
-      .eq("id", match.id);
+    await db.from("group_matches").update({ last_move_at: new Date().toISOString() }).eq("id", match.id);
 
     return NextResponse.json({ guestId, guestToken, name });
   } catch (err) {

@@ -117,10 +117,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} ${recapFont.variable} antialiased bg-[#0a0a0a] text-white`}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <AuthProvider>
           <AchievementsProvider>
             <SitePresenceProvider>
@@ -130,9 +127,7 @@ export default function RootLayout({
         </AuthProvider>
         <Analytics />
         {/* GA4 — measurement ID from NEXT_PUBLIC_GA_ID env var */}
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-        )}
+        {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
         <GaInternalTag />
         <BotPulse />
       </body>

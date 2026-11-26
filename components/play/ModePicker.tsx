@@ -12,8 +12,22 @@ export type ModeChoice = GameModeId | GroupModeId;
 export const isGroupChoice = (m: ModeChoice): m is GroupModeId => m === PLAYOFF_CHOICE || m === GAUNTLET_CHOICE;
 
 const GROUP_MODES = [
-  { id: PLAYOFF_CHOICE, name: "Playoff Run", emoji: "🏆", color: "#eab308", tagline: "One pool · a bracket · rated by how far you go", available: true },
-  { id: GAUNTLET_CHOICE, name: "The Cut", emoji: "✂️", color: "#14b8a6", tagline: "Lowest team score is cut each round · last one standing", available: true },
+  {
+    id: PLAYOFF_CHOICE,
+    name: "Playoff Run",
+    emoji: "🏆",
+    color: "#eab308",
+    tagline: "One pool · a bracket · rated by how far you go",
+    available: true,
+  },
+  {
+    id: GAUNTLET_CHOICE,
+    name: "The Cut",
+    emoji: "✂️",
+    color: "#14b8a6",
+    tagline: "Lowest team score is cut each round · last one standing",
+    available: true,
+  },
 ];
 
 type Tile = { id: ModeChoice; name: string; emoji: string; color: string; tagline: string; available: boolean };
@@ -45,7 +59,11 @@ export default function ModePicker({
         disabled={!m.available}
         aria-pressed={on}
         className={`flex min-h-[104px] flex-col items-start gap-1.5 rounded-2xl border p-3.5 text-left transition ${
-          !m.available ? "cursor-not-allowed border-neutral-900 opacity-40" : on ? "" : "border-neutral-800 bg-[#121212] hover:border-neutral-600"
+          !m.available
+            ? "cursor-not-allowed border-neutral-900 opacity-40"
+            : on
+              ? ""
+              : "border-neutral-800 bg-[#121212] hover:border-neutral-600"
         }`}
         style={on ? { borderColor: m.color, background: `${m.color}1a` } : undefined}
       >
@@ -61,11 +79,15 @@ export default function ModePicker({
   return (
     <div className="flex flex-col gap-3">
       {includeGroups && <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">1v1</p>}
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))]">{oneVsOne.map((m) => tile(m))}</div>
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))]">
+        {oneVsOne.map((m) => tile(m))}
+      </div>
       {groups.length > 0 && (
         <>
           <p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Group · 2–8 GMs</p>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))]">{groups.map((m) => tile(m))}</div>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))]">
+            {groups.map((m) => tile(m))}
+          </div>
         </>
       )}
     </div>

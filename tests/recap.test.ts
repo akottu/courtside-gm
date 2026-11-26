@@ -9,14 +9,37 @@ import type { Player, Roster } from "../lib/types";
 
 const P = playersData as Player[];
 const banks = Object.entries(T).filter(([, v]) => Array.isArray(v)) as [string, string[]][];
-const ALLOWED = new Set(["W", "L", "Wp", "Lp", "s1", "s2", "n1", "n2", "unit", "star", "starN", "mp", "mpos", "slot", "g", "score", "B", "tally", "bp", "bpaid", "games"]);
+const ALLOWED = new Set([
+  "W",
+  "L",
+  "Wp",
+  "Lp",
+  "s1",
+  "s2",
+  "n1",
+  "n2",
+  "unit",
+  "star",
+  "starN",
+  "mp",
+  "mpos",
+  "slot",
+  "g",
+  "score",
+  "B",
+  "tally",
+  "bp",
+  "bpaid",
+  "games",
+]);
 
 test("recap templates: enough variety, no duplicates, only known placeholders, no 'you'", () => {
   const all = banks.flatMap(([, b]) => b);
   assert.ok(all.length >= 400, `only ${all.length} templates`);
   assert.equal(new Set(all).size, all.length, "duplicate template");
   for (const t of all) {
-    for (const k of (t.match(/\{\w+\}/g) ?? []).map((x) => x.slice(1, -1))) assert.ok(ALLOWED.has(k), `unknown {${k}} in: ${t}`);
+    for (const k of (t.match(/\{\w+\}/g) ?? []).map((x) => x.slice(1, -1)))
+      assert.ok(ALLOWED.has(k), `unknown {${k}} in: ${t}`);
     assert.ok(!/\byou\b/i.test(t), `says "you": ${t}`);
   }
 });
@@ -41,7 +64,11 @@ test("recaps read cleanly from both sides and after personalizing", () => {
       assert.ok(!/\s{2,}/.test(text), text);
       seen.add(text);
     }
-    assert.equal(generateSeriesNarrative(series, a, b), generateSeriesNarrative(series, a, b), "same series, same recap");
+    assert.equal(
+      generateSeriesNarrative(series, a, b),
+      generateSeriesNarrative(series, a, b),
+      "same series, same recap",
+    );
   }
   assert.ok(seen.size > 700, `only ${seen.size} distinct recaps`);
 });

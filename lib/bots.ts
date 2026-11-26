@@ -66,7 +66,9 @@ export function botWindow(now = Date.now()): BotWindow {
   return { index, start: index * BOT_WINDOW_MS, end: (index + 1) * BOT_WINDOW_MS };
 }
 
-const PAIRS: [number, number][] = BOTS.flatMap((_, i) => BOTS.slice(i + 1).map((__, k) => [i, i + 1 + k] as [number, number]));
+const PAIRS: [number, number][] = BOTS.flatMap((_, i) =>
+  BOTS.slice(i + 1).map((__, k) => [i, i + 1 + k] as [number, number]),
+);
 
 function pairFor(index: number): [number, number] {
   return PAIRS[Math.floor(botRoll("pair", index) * PAIRS.length)];

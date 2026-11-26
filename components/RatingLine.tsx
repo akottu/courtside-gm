@@ -9,7 +9,15 @@ import { useEffect, useState } from "react";
  * while the new rating counts over from the old one. Older games that only
  * know the change show the label and the change.
  */
-export default function RatingLine({ label, change, after }: { label: string; change: number; after: number | null | undefined }) {
+export default function RatingLine({
+  label,
+  change,
+  after,
+}: {
+  label: string;
+  change: number;
+  after: number | null | undefined;
+}) {
   const before = after == null ? null : after - change;
   const shown = useCountTo(before, after ?? null);
   const tone = change > 0 ? "text-emerald-400" : change < 0 ? "text-red-400" : "text-neutral-400";

@@ -37,7 +37,9 @@ export default function PlayersToday() {
       setCount(total + baseline);
     })();
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   if (count === null || count === 0) return null;

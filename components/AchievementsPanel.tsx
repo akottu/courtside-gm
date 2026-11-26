@@ -21,7 +21,10 @@ export default function AchievementsPanel() {
         </span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-neutral-800">
-        <div className="h-full rounded-full bg-amber-500 transition-all" style={{ width: `${(count / ACHIEVEMENT_COUNT) * 100}%` }} />
+        <div
+          className="h-full rounded-full bg-amber-500 transition-all"
+          style={{ width: `${(count / ACHIEVEMENT_COUNT) * 100}%` }}
+        />
       </div>
 
       <div className="mt-4 flex flex-col gap-1.5">
@@ -31,11 +34,16 @@ export default function AchievementsPanel() {
           const open = openCat === cat;
           return (
             <div key={cat} className="rounded-xl border border-neutral-800 bg-neutral-950/40">
-              <button onClick={() => setOpenCat(open ? null : cat)} className="flex w-full items-center justify-between px-4 py-3 text-left">
+              <button
+                onClick={() => setOpenCat(open ? null : cat)}
+                className="flex w-full items-center justify-between px-4 py-3 text-left"
+              >
                 <span className="text-sm font-semibold text-white">{cat}</span>
                 <span className="flex items-center gap-3 font-mono text-xs text-neutral-500">
                   {got}/{list.length}
-                  <span><Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} /></span>
+                  <span>
+                    <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
+                  </span>
                 </span>
               </button>
               {open && (
@@ -48,8 +56,7 @@ export default function AchievementsPanel() {
                         className={`rounded-lg border px-3 py-2 ${at ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-900 bg-neutral-950 opacity-60"}`}
                       >
                         <p className={`text-xs font-bold ${at ? "text-white" : "text-neutral-400"}`}>
-                          <Icon name={at ? "trophy" : "lock"} className={at ? "text-amber-400" : ""} />{" "}
-                          {a.name}
+                          <Icon name={at ? "trophy" : "lock"} className={at ? "text-amber-400" : ""} /> {a.name}
                         </p>
                         <p className="text-[11px] text-neutral-500">{a.description}</p>
                         {at && (
