@@ -103,12 +103,6 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
       payloadRef.current.onSaved?.(result.id);
       setStatus("saved");
       announcePlayed(); // new achievements show up as a toast
-      // Fire-and-forget: regenerate the player's AI title in the background.
-      void fetch("/api/generate-title", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId }),
-      }).catch(() => {});
       // Fire-and-forget: check if any leaderboard positions changed.
       void fetch("/api/leaderboard-alert", {
         method: "POST",

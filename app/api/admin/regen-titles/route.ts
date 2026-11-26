@@ -1,137 +1,48 @@
 import { NextResponse } from "next/server";
-import { writeRecap } from "@/lib/recapAI";
-import { createClient } from "@supabase/supabase-js";
-import { parseGmTitle } from "@/lib/parseGmTitle";
+import { HttpError, requireAdmin } from "@/lib/apiServer";
+import { getAdminClient } from "@/lib/supabaseAdmin";
+import { regenerateTitle, takenTitles, type TitleOutcome } from "@/lib/gmTitles";
 
 export const runtime = "nodejs";
-export const maxDuration = 60; // allow up to 60 seconds
+export const maxDuration = 300;
 
 /**
- * Admin endpoint: force-regenerate GM nicknames for all players.
- * POST /api/admin/regen-titles
- * Body: { adminEmail: string, onlyMissing?: boolean }
+ * Admin only: force-regenerate GM titles for every player.
+ * POST /api/admin/regen-titles  (Authorization: Bearer <admin's access token>)
+ * Body: { onlyMissing?: boolean }  — true: only players with no title yet.
  *
- * Only works for the admin account.
+ * Normal title updates happen nightly in /api/cron/gm-titles.
  */
-
-const ADMIN_EMAIL = "akottu@gmail.com";
-const CREATOR_ID = "2cf5de8c-443a-4074-9270-f2be934cd6a4";
-
-const SYSTEM = [
-  "You generate unique GM nicknames for players of a basketball drafting game called Courtside GM.",
-  "A nickname is 1-3 words that captures their playstyle, reputation, or vibe based on their stats.",
-  "",
-  "Rules:",
-  "- Output ONLY the nickname, nothing else. No quotes, no explanation, no period.",
-  "- 1-3 words. Be creative with the format — don't always use 'The ___'.",
-  "- Mix it up: use styles like 'Ice Veins', 'Heartbreak Kid', 'Cold Blooded',",
-  "  'Budget Assassin', 'Walking Bucket', 'Roster Surgeon', 'Cap Space King',",
-  "  'Auction Shark', 'Draft Whisperer', 'Comeback Machine', 'Sweep City',",
-  "  'Franchise Savant', 'Bargain Hunter', 'Stat Sheet Stuffer'.",
-  "- Think basketball culture: scouting reports, 2K badges, playground nicknames, GM reputations.",
-  "- The nickname MUST be different from every name in the TAKEN list below.",
-  "- The nickname should feel earned — rooted in what the stats actually show.",
-  "- After the nickname, on a NEW LINE, write a single short sentence (under 15 words) explaining why.",
-  "  Format: NICKNAME\\nBecause they...",
-  "  Example output:",
-  "  Heartbreak Kid",
-  "  Half their losses come in game 7 — always in it, never finishing.",
-].join("\n");
-
 export async function POST(request: Request) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const apiKey = process.env.ANTHROPIC_API_KEY;
+  const db = getAdminClient();
+  if (!db) return NextResponse.json({ error: "Not configured." }, { status: 500 });
+  if (!process.env.ANTHROPIC_API_KEY) return NextResponse.json({ error: "ANTHROPIC_API_KEY not set" }, { status: 500 });
 
-  if (!url || !serviceKey || !apiKey) {
-    return NextResponse.json({ error: "Missing env vars" }, { status: 500 });
-  }
-
-  let body: { adminEmail?: string; onlyMissing?: boolean } = {};
   try {
-    body = (await request.json()) as typeof body;
-  } catch {
-    return NextResponse.json({ error: "Bad body" }, { status: 400 });
+    await requireAdmin(db, request);
+  } catch (e) {
+    const status = e instanceof HttpError ? e.status : 500;
+    return NextResponse.json({ error: (e as Error).message }, { status });
   }
 
-  if (body.adminEmail !== ADMIN_EMAIL) {
-    return NextResponse.json({ error: "Not admin" }, { status: 403 });
-  }
+  const body = (await request.json().catch(() => ({}))) as { onlyMissing?: boolean };
+  const onlyMissing = body.onlyMissing === true;
 
-  const supabase = createClient(url, serviceKey);
-  const onlyMissing = body.onlyMissing ?? false;
-
-  // Get all users with at least 1 game
-  const { data: users } = await supabase
-    .from("profiles")
-    .select("id, display_name, gm_title")
-    .order("created_at", { ascending: true });
-
-  if (!users) {
-    return NextResponse.json({ error: "Could not fetch users" }, { status: 500 });
-  }
-
-  const results: { user: string; old: string | null; new_title: string | null }[] = [];
-  const takenTitles: string[] = ["The Creator"]; // Always reserved
-
-  for (const user of users) {
-    // Skip creator
-    if (user.id === CREATOR_ID) continue;
-
-    // If onlyMissing, skip users who already have a title
-    if (onlyMissing && user.gm_title) {
-      takenTitles.push(user.gm_title);
-      continue;
+  const taken = await takenTitles(db);
+  const counts: Record<TitleOutcome, number> = { updated: 0, unchanged: 0, no_games: 0, failed: 0, skipped: 0 };
+  for (let from = 0; ; from += 1000) {
+    const { data: users, error } = await db
+      .from("profiles")
+      .select("id, gm_title")
+      .order("created_at", { ascending: true })
+      .range(from, from + 999);
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    for (const user of users ?? []) {
+      if (onlyMissing && user.gm_title) continue;
+      counts[await regenerateTitle(db, user.id as string, taken, { force: true })]++;
     }
-
-    // Get stats for this user
-    const { data: statsRows } = await supabase.rpc("get_player_title_stats", {
-      p_user_id: user.id,
-    });
-
-    if (!statsRows || statsRows.length === 0) continue;
-    const stats = statsRows[0] as Record<string, unknown>;
-    const games = Number(stats.games ?? 0);
-    if (games === 0) continue;
-
-    const winPct = games > 0 ? ((Number(stats.wins ?? 0) / games) * 100).toFixed(0) : "0";
-    const prompt = [
-      `GM: ${stats.display_name}`,
-      `Record: ${stats.wins}-${stats.losses} (${stats.games} games, ${winPct}% win rate)`,
-      `Average team rating: ${stats.avg_rating}`,
-      `Sweeps (4-0 wins): ${stats.sweeps}`,
-      `Comebacks (4-3 wins): ${stats.comebacks}`,
-      `Heartbreakers (3-4 losses): ${stats.heartbreakers}`,
-      `Favorite pool: ${stats.fav_pool}`,
-      `Best team ever: ${stats.best_team}`,
-      stats.worst_winning_team ? `Worst team they still won with: ${stats.worst_winning_team}` : "",
-      "",
-      `TAKEN (do not use any of these): ${takenTitles.join(", ")}`,
-      "",
-      "Generate their GM nickname.",
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    const title = await writeRecap(SYSTEM, prompt, "gm-title");
-
-    if (title) {
-      const { parsedTitle, parsedReason } = parseGmTitle(title);
-
-      if (parsedTitle && !takenTitles.includes(parsedTitle)) {
-        const update: Record<string, unknown> = { gm_title: parsedTitle };
-        if (parsedReason) update.gm_title_reason = parsedReason;
-        await supabase.from("profiles").update(update).eq("id", user.id);
-
-        takenTitles.push(parsedTitle);
-        results.push({ user: String(user.display_name), old: user.gm_title, new_title: parsedTitle });
-      } else {
-        results.push({ user: String(user.display_name), old: user.gm_title, new_title: null });
-      }
-    } else {
-      results.push({ user: String(user.display_name), old: user.gm_title, new_title: null });
-    }
+    if (!users || users.length < 1000) break;
   }
 
-  return NextResponse.json({ updated: results.filter((r) => r.new_title).length, results });
+  return NextResponse.json(counts);
 }
