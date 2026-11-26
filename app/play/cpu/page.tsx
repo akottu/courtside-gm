@@ -1,5 +1,6 @@
 "use client";
 
+import { postAsUser } from "@/lib/getAccessToken";
 import Icon from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -268,11 +269,11 @@ export default function CpuPage() {
     } catch {}
   }, []);
 
-  async function handlePurchase(poolId: string, cost: number) {
+  async function handlePurchase(poolId: string) {
     if (!supabase || !user || purchasing) return;
     setPurchasing(true);
-    const { data } = await supabase.rpc("purchase_pool", { pool_id: poolId, cost });
-    if (data) {
+    const res = await postAsUser("/api/purchase", { kind: "pool", id: poolId });
+    if (res.ok) {
       refreshCoins();
     }
     setPurchasing(false);

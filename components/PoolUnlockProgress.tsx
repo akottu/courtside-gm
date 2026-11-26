@@ -1,5 +1,6 @@
 "use client";
 
+import { postAsUser } from "@/lib/getAccessToken";
 import { PoolMark } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
 import { useState } from "react";
@@ -32,11 +33,11 @@ export default function PoolUnlockProgress() {
   const { coins, unlockedPools, purchasedPools, refresh } = useCoins();
   const [buying, setBuying] = useState(false);
 
-  async function handlePurchase(poolId: string, cost: number) {
+  async function handlePurchase(poolId: string) {
     if (!supabase || buying) return;
     setBuying(true);
-    const { data } = await supabase.rpc("purchase_pool", { pool_id: poolId, cost });
-    if (data) refresh();
+    const res = await postAsUser("/api/purchase", { kind: "pool", id: poolId });
+    if (res.ok) refresh();
     setBuying(false);
   }
 
@@ -96,7 +97,7 @@ export default function PoolUnlockProgress() {
                     return (
                       <button
                         key={cond.poolId}
-                        onClick={() => canAfford && handlePurchase(cond.poolId, cond.cost)}
+                        onClick={() => canAfford && handlePurchase(cond.poolId)}
                         disabled={buying || !canAfford}
                         title={canAfford ? `Buy for ${cond.cost} coins` : `Need ${cond.cost} coins (you have ${coins})`}
                         className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-[10px] font-semibold transition text-center truncate ${

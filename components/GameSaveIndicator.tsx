@@ -6,13 +6,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 import { buildGameRecord, fetchChallengeStandings, saveGameRecord, type ChallengeStandingRow } from "@/lib/gameRecords";
-import { gameCoins, COINS } from "@/lib/coins";
-import { currentDay, currentWeek, getMissions, getWeeklyMissions, checkMissions, weekStartUtc } from "@/lib/missions";
-import { checkPoolUnlocks } from "@/lib/poolUnlocks";
 import { supabase } from "@/lib/supabase";
+import { postAsUser } from "@/lib/getAccessToken";
 import { saveLastSetup } from "@/lib/lastSetup";
 import { parseDifficulty } from "@/lib/cpu";
-import type { GameRecord } from "@/lib/gameRecords";
 import type { HistoryEntry } from "@/lib/draft";
 import type { SeriesResult } from "@/lib/simulation";
 import type { Roster } from "@/lib/types";
@@ -103,136 +100,16 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
       payloadRef.current.onSaved?.(result.id);
       setStatus("saved");
       announcePlayed(); // new achievements show up as a toast
-      // Fire-and-forget: check if any leaderboard positions changed.
-      void fetch("/api/leaderboard-alert", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId }),
-      }).catch(() => {});
-      // Fire-and-forget: update daily streak and award streak coins.
-      void (async () => {
-        try {
-          // Check streak BEFORE updating (to see if this extends it)
-          const { data: pre } = await supabase.from("profiles").select("streak_count").eq("id", userId).single();
-          const hadStreak = ((pre?.streak_count as number) ?? 0) > 0;
-          await supabase.rpc("update_daily_streak", { p_user_id: userId });
-          // If they had a streak going and just extended it, award streak coins
-          if (hadStreak) {
-            const streakKey = `streak-coins-${currentDay()}`;
-            if (!sessionStorage.getItem(streakKey)) {
-              void Promise.resolve(supabase.rpc("award_coins", { amount: COINS.STREAK_DAY })).catch(() => {});
-              try {
-                sessionStorage.setItem(streakKey, "1");
-              } catch {}
-            }
-          }
-        } catch {}
-      })();
-      // Award coins for this game.
-      const isPvp = false; // CPU game; PvP coin awards happen in their own save flows
-      const coinResult = gameCoins({
-        won: payload.series.winner === "user",
-        isPvp,
-        seriesResult:
-          payload.series.winner === "user"
-            ? `${payload.series.userWins}-${payload.series.cpuWins}`
-            : `${payload.series.cpuWins}-${payload.series.userWins}`,
+      // Fire-and-forget: email players this game pushed down the weekly standings.
+      void postAsUser("/api/leaderboard-alert", {});
+      // Coins, streak, missions and pool unlocks are all decided on the server.
+      void postAsUser<{ total: number; breakdown: { label: string; amount: number }[] }>("/api/games/rewards", {
+        gameId: result.id,
+        flow: "cpu",
         difficulty: payload.difficulty,
+      }).then((r) => {
+        if (r.ok) setCoinsEarned({ total: r.total, breakdown: r.breakdown });
       });
-      setCoinsEarned(coinResult);
-      void Promise.resolve(supabase.rpc("award_coins", { amount: coinResult.total })).catch(() => {});
-      // Fire-and-forget: check missions and award coins for newly completed ones.
-      void (async () => {
-        try {
-          const day = currentDay();
-          const eastern = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
-          const todayStart = new Date(eastern);
-          todayStart.setHours(0, 0, 0, 0);
-          const { data: todayGames } = await supabase
-            .from("games")
-            .select("*")
-            .eq("user_id", userId)
-            .gte("played_at", todayStart.toISOString());
-          if (!todayGames) return;
-          const missions = getMissions(day);
-          const results = checkMissions(missions, todayGames as GameRecord[]);
-          const completed = results.filter((r) => r.completed).length;
-          // Check how many were completed before this game (stored in sessionStorage)
-          const key = `missions-coins-${day}`;
-          const prev = parseInt(sessionStorage.getItem(key) ?? "0", 10);
-          if (completed > prev) {
-            const newlyCompleted = completed - prev;
-            let missionCoins = newlyCompleted * COINS.MISSION_COMPLETE;
-            // All 3 done bonus
-            if (completed === 3 && prev < 3) missionCoins += COINS.ALL_MISSIONS_BONUS;
-            void Promise.resolve(supabase.rpc("award_coins", { amount: missionCoins })).catch(() => {});
-            // Add to the displayed coin breakdown
-            setCoinsEarned((c) =>
-              c
-                ? {
-                    total: c.total + missionCoins,
-                    breakdown: [
-                      ...c.breakdown,
-                      { label: `Mission${newlyCompleted > 1 ? "s" : ""}`, amount: missionCoins },
-                    ],
-                  }
-                : c,
-            );
-          }
-          try {
-            sessionStorage.setItem(key, String(completed));
-          } catch {}
-        } catch {}
-      })();
-      // Fire-and-forget: check weekly missions and award coins for newly completed ones.
-      void (async () => {
-        try {
-          const week = currentWeek();
-          const weekStart = weekStartUtc();
-          const { data: weekGames } = await supabase
-            .from("games")
-            .select("*")
-            .eq("user_id", userId)
-            .gte("played_at", weekStart.toISOString());
-          if (!weekGames) return;
-          const weeklyMissions = getWeeklyMissions(week);
-          const weeklyResults = checkMissions(weeklyMissions, weekGames as GameRecord[]);
-          const weeklyCompleted = weeklyResults.filter((r) => r.completed).length;
-          const wKey = `weekly-missions-coins-${week}`;
-          const wPrev = parseInt(sessionStorage.getItem(wKey) ?? "0", 10);
-          if (weeklyCompleted > wPrev) {
-            const newlyDone = weeklyCompleted - wPrev;
-            let weeklyCoins = newlyDone * COINS.WEEKLY_MISSION_COMPLETE;
-            if (weeklyCompleted === 3 && wPrev < 3) weeklyCoins += COINS.ALL_WEEKLY_MISSIONS_BONUS;
-            void Promise.resolve(supabase.rpc("award_coins", { amount: weeklyCoins })).catch(() => {});
-            setCoinsEarned((c) =>
-              c
-                ? {
-                    total: c.total + weeklyCoins,
-                    breakdown: [
-                      ...c.breakdown,
-                      { label: `Weekly${newlyDone > 1 ? " Missions" : " Mission"}`, amount: weeklyCoins },
-                    ],
-                  }
-                : c,
-            );
-          }
-          try {
-            sessionStorage.setItem(wKey, String(weeklyCompleted));
-          } catch {}
-        } catch {}
-      })();
-      // Fire-and-forget: check roster-based pool unlocks on wins.
-      if (payload.series.winner === "user") {
-        const rosterPlayerIds = payload.userRoster.filter(Boolean).map((e) => e!.player.id);
-        // Get current unlocked pools from profile
-        const { data: profile } = await supabase.from("profiles").select("unlocked_pools").eq("id", userId).single();
-        const alreadyUnlocked = (profile?.unlocked_pools as string[]) ?? [];
-        const newPools = checkPoolUnlocks(rosterPlayerIds, alreadyUnlocked);
-        if (newPools.length > 0) {
-          void Promise.resolve(supabase.rpc("unlock_pools", { pool_ids: newPools })).catch(() => {});
-        }
-      }
       // Fire-and-forget: enter tournament if this is a tournament game.
       if (payload.tournamentEntry) {
         const { getAccessToken } = await import("@/lib/getAccessToken");

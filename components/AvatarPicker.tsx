@@ -1,5 +1,6 @@
 "use client";
 
+import { postAsUser } from "@/lib/getAccessToken";
 import Icon from "@/components/Icon";
 import { useMemo, useState } from "react";
 import Avatar from "@/components/Avatar";
@@ -67,13 +68,13 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
   const isPurchased = (cosmeticId: string) => purchasedCosmetics.includes(cosmeticId);
 
   /** Buy a cosmetic with coins, then equip it. */
-  async function buyAndWear(cosmeticId: string, cost: number, patch: Partial<ProfileStyle>) {
+  async function buyAndWear(cosmeticId: string, patch: Partial<ProfileStyle>) {
     if (!supabase || buying) return;
     setBuying(true);
     setError(null);
-    const { data } = await supabase.rpc("purchase_cosmetic", { cosmetic_id: cosmeticId, cost });
-    if (!data) {
-      setError("Not enough coins");
+    const res = await postAsUser("/api/purchase", { kind: "cosmetic", id: cosmeticId });
+    if (!res.ok) {
+      setError(res.error);
       setBuying(false);
       return;
     }
@@ -196,8 +197,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   disabled={saving || buying || (!owned && !canBuy)}
                   onClick={() => {
                     if (owned) void wear({ avatar: jerseyAvatarValue(p) });
-                    else if (canBuy)
-                      void buyAndWear(`jersey:${p.id}`, COINS.JERSEY_COST, { avatar: jerseyAvatarValue(p) });
+                    else if (canBuy) void buyAndWear(`jersey:${p.id}`, { avatar: jerseyAvatarValue(p) });
                   }}
                 >
                   <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-12 w-12" />
@@ -246,7 +246,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                 disabled={saving || buying || (!owned && !canBuy)}
                 onClick={() => {
                   if (owned) void wear({ color: id });
-                  else if (canBuy) void buyAndWear(`color:${id}`, c.cost, { color: id });
+                  else if (canBuy) void buyAndWear(`color:${id}`, { color: id });
                 }}
               >
                 <span className="max-w-full truncate text-sm font-bold" style={nameStyle(id)}>
@@ -292,7 +292,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                 disabled={saving || buying || (!owned && !canBuy)}
                 onClick={() => {
                   if (owned) void wear({ ring: id });
-                  else if (canBuy) void buyAndWear(`ring:${id}`, r.cost, { ring: id });
+                  else if (canBuy) void buyAndWear(`ring:${id}`, { ring: id });
                 }}
               >
                 <Avatar name={displayName} url={preview({ ring: id })} size={44} />

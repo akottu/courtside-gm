@@ -18,3 +18,28 @@ export async function getAccessToken(): Promise<string | null> {
 
   return session.access_token;
 }
+
+/**
+ * POST JSON to one of our API routes as the signed-in user. Resolves to the
+ * parsed response body, with `ok` false (and `error`) on failure or when
+ * signed out.
+ */
+export async function postAsUser<T = Record<string, unknown>>(
+  path: string,
+  body: unknown,
+): Promise<({ ok: true } & T) | { ok: false; error: string }> {
+  const token = await getAccessToken();
+  if (!token) return { ok: false, error: "Not signed in" };
+  try {
+    const res = await fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+    });
+    const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    if (!res.ok) return { ok: false, error: typeof data.error === "string" ? data.error : "Something went wrong" };
+    return { ...(data as T), ok: true };
+  } catch {
+    return { ok: false, error: "Network error" };
+  }
+}
