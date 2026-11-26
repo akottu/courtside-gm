@@ -21,7 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/full-gm`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/gauntlet`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/playoff-run`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${base}/career`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/mystery`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/nomination`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/sunk-cost`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
@@ -30,6 +29,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/dev-notes`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: `${base}/profile`, lastModified: now, changeFrequency: "daily", priority: 0.5 },
     { url: `${base}/results`, lastModified: now, changeFrequency: "daily", priority: 0.5 },
-    { url: `${base}/tournament`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
   ];
 }
