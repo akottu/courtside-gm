@@ -1,32 +1,67 @@
 "use client";
 
 import Link from "next/link";
-import Icon from "@/components/Icon";
-import { OpenGameRow } from "@/components/play/OpenGames";
+import Icon, { EmojiIcon } from "@/components/Icon";
+import { splitLabel } from "@/components/play/OpenGames";
 import { onlineCard } from "@/components/ui";
 import { modeInfo } from "@/components/home/modeInfo";
 import { useAuth } from "@/lib/AuthContext";
-import { useOnlineLobby, useOpenGames } from "@/lib/useOnline";
+import { ago, useOnlineLobby, useOpenGames, type OpenGame } from "@/lib/useOnline";
 
-function LobbyRow({ mode }: { mode: "gauntlet" | "playoff-run" }) {
+const tile = "flex min-w-0 flex-col gap-2 rounded-[14px] border border-[#1f2d2d] bg-[#111a1a] p-3";
+const tileBtn =
+  "mt-auto min-h-10 rounded-[10px] bg-teal-900 px-3.5 text-[13px] font-bold text-teal-50 transition hover:bg-teal-800 disabled:opacity-50";
+
+function LobbyTile({ mode }: { mode: "gauntlet" | "playoff-run" }) {
   const { lobby, size, joined, join, busy } = useOnlineLobby(mode);
   const info = modeInfo(mode === "gauntlet" ? "cut" : "playoff-run");
   return (
-    <li className="flex items-center gap-3 rounded-[14px] border border-[#1f2d2d] bg-[#111a1a] px-3 py-2.5">
-      <Icon name={info.icon} className="shrink-0 text-[22px]" style={{ color: info.color }} />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-bold text-white">
-          {info.name} lobby · {lobby ? joined : "–"} of {size}
+    <li className={tile}>
+      <Icon name={info.icon} className="text-[22px]" style={{ color: info.color }} />
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-bold text-white">{info.name} lobby</span>
+        <span className="block truncate text-xs text-neutral-400">
+          {lobby ? joined : "–"} of {size} · starts when full
         </span>
-        <span className="block truncate text-xs text-neutral-400">Rated · starts the moment it fills</span>
       </span>
-      <button
-        onClick={() => void join()}
-        disabled={busy}
-        className="min-h-10 shrink-0 rounded-[10px] bg-teal-900 px-3.5 text-[13px] font-bold text-teal-50 transition hover:bg-teal-800 disabled:opacity-50"
-      >
+      <button onClick={() => void join()} disabled={busy} className={tileBtn}>
         {lobby?.member ? "Open" : "Join"}
       </button>
+    </li>
+  );
+}
+
+function DuelTile({ g, onJoin, busy }: { g: OpenGame; onJoin: () => void; busy: boolean }) {
+  const { emoji, text } = splitLabel(g.label);
+  const [modeName, ...details] = text.split(" · ");
+  return (
+    <li className={tile}>
+      <EmojiIcon emoji={emoji} className="text-[22px]" />
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-bold text-white">
+          {g.host} · {modeName}
+        </span>
+        <span className="block truncate text-xs text-neutral-400">{[...details, ago(g.created)].join(" · ")}</span>
+      </span>
+      <button onClick={onJoin} disabled={busy} className={tileBtn}>
+        Play
+      </button>
+    </li>
+  );
+}
+
+/** An empty spot: start a rated game others can join. */
+function StartTile() {
+  return (
+    <li className={`${tile} border-dashed`}>
+      <Icon name="add" className="text-[22px] text-teal-300" />
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-bold text-white">Start a game</span>
+        <span className="block truncate text-xs text-neutral-400">Any mode · someone joins</span>
+      </span>
+      <Link href="/play/online" className={`${tileBtn} inline-flex items-center justify-center`}>
+        Start
+      </Link>
     </li>
   );
 }
@@ -35,6 +70,8 @@ function LobbyRow({ mode }: { mode: "gauntlet" | "playoff-run" }) {
 export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
   const { user, signInWithGoogle } = useAuth();
   const { games, join, busy } = useOpenGames();
+  // Four games, two by two: both group lobbies, then the newest 1v1s waiting
+  // for an opponent, with "Start a game" in any empty spot.
   const duels = (games ?? []).filter((g) => g.kind === "duel").slice(0, 2);
 
   return (
@@ -53,11 +90,14 @@ export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
         </h2>
       </div>
       {user ? (
-        <ul className="flex flex-col gap-2">
-          <LobbyRow mode="gauntlet" />
-          <LobbyRow mode="playoff-run" />
+        <ul className="grid flex-1 auto-rows-fr grid-cols-2 gap-2">
+          <LobbyTile mode="gauntlet" />
+          <LobbyTile mode="playoff-run" />
           {duels.map((g) => (
-            <OpenGameRow key={g.id} g={g} compact busy={busy !== null} onJoin={() => void join(g)} />
+            <DuelTile key={g.id} g={g} busy={busy !== null} onJoin={() => void join(g)} />
+          ))}
+          {Array.from({ length: 2 - duels.length }, (_, i) => (
+            <StartTile key={`start-${i}`} />
           ))}
         </ul>
       ) : (

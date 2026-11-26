@@ -7,7 +7,7 @@ import { categoryName } from "@/lib/stats";
 import { ago, useOpenGames, type OpenGame } from "@/lib/useOnline";
 
 /** "🏀 Blacktop · Live · 24s" → its emoji and the rest. */
-function splitLabel(label: string): { emoji: string; text: string } {
+export function splitLabel(label: string): { emoji: string; text: string } {
   const [emoji, ...rest] = label.split(" ");
   return { emoji, text: rest.join(" ") };
 }
