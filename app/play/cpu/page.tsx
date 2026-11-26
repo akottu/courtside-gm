@@ -35,10 +35,14 @@ const CPU_DIFF_KEY = "cgm-cpu-difficulty";
 const CPU_MODE_KEY = "cgm-cpu-mode";
 
 /** The modes a pool can be played in against one CPU, with the line under the picker. */
-const CPU_MODES = GAME_MODES.filter((m) => m.available).map((m) => ({
-  id: m.id,
-  tagline: m.id === "standard" ? "5 slots · $25 each · best-of-7" : m.tagline,
-}));
+const CPU_MODES: { id: string; tagline: string }[] = [
+  ...GAME_MODES.filter((m) => m.available).map((m) => ({
+    id: m.id as string,
+    tagline: m.id === "standard" ? "5 slots · $25 each · best-of-7" : m.tagline,
+  })),
+  // Modes you can only play against the CPU so far.
+  { id: "second-price", tagline: "Top bid wins, but pays the runner-up's bid" },
+];
 type CpuModeId = (typeof CPU_MODES)[number]["id"];
 
 /** Runs pick their own pools and CPUs, so they open straight away. */

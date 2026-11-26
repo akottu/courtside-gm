@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { createModeDraft, resolveRound, type DraftState } from "../lib/draft";
+import { drawPool } from "../lib/pools";
+import { setSeed } from "../lib/rng";
+
+const seeded = <T>(seed: string, fn: () => T): T => {
+  setSeed(seed);
+  try {
+    return fn();
+  } finally {
+    setSeed(null);
+  }
+};
+
+const secondPrice = (): DraftState =>
+  seeded("sp", () => ({
+    ...createModeDraft({ category: "modern-day", pool: drawPool("modern-day") }),
+    secondPrice: true,
+  }));
+
+test("Second Price: the winner pays the runner-up's bid", () => {
+  const s = seeded("sp1", () =>
+    resolveRound(secondPrice(), { passed: false, amount: 9 }, { passed: false, amount: 4 }),
+  );
+  assert.equal(s.reveal?.winner, "user");
+  assert.equal(s.reveal?.amountPaid, 4);
+  assert.equal(s.userBudget, 25 - 4);
+  assert.equal(s.cpuBudget, 25);
+});
+
+test("Second Price: beating a pass costs $1, and $0 on a $0 bid", () => {
+  const a = seeded("sp2", () => resolveRound(secondPrice(), { passed: true }, { passed: false, amount: 7 }));
+  assert.equal(a.reveal?.winner, "cpu");
+  assert.equal(a.reveal?.amountPaid, 1);
+  assert.equal(a.cpuBudget, 24);
+  const b = seeded("sp3", () => resolveRound(secondPrice(), { passed: false, amount: 0 }, { passed: true }));
+  assert.equal(b.reveal?.amountPaid, 0);
+});
+
+test("Second Price: a tie still goes to the back of the line", () => {
+  const s = seeded("sp4", () =>
+    resolveRound(secondPrice(), { passed: false, amount: 5 }, { passed: false, amount: 5 }),
+  );
+  assert.equal(s.reveal?.winner, null);
+  assert.equal(s.reveal?.tie, true);
+});
+
+test("Without the flag, the winner pays their own bid", () => {
+  const plain = seeded("sp5", () => createModeDraft({ category: "modern-day", pool: drawPool("modern-day") }));
+  const s = seeded("sp6", () => resolveRound(plain, { passed: false, amount: 9 }, { passed: false, amount: 4 }));
+  assert.equal(s.reveal?.amountPaid, 9);
+});

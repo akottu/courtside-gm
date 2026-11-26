@@ -160,11 +160,10 @@ const MODES: ModeInfo[] = [
     name: "Second Price",
     emoji: "2️⃣",
     color: ALT_MODE_COLOR,
-    href: "#",
+    href: "/second-price",
     tagline: "Top bid wins, but pays the runner-up's bid",
     kind: "1v1",
-    plays: [],
-    soon: true,
+    plays: ["CPU"],
   },
   {
     id: "falling-price",
@@ -254,6 +253,10 @@ const STANDINGS_LABEL: Record<string, string> = {
   nomination: "total wins",
   "sunk-cost": "total wins",
   xfactor: "total wins",
+  "second-price": "total wins",
+  "sealed-list": "total wins",
+  "package-deal": "total wins",
+  "falling-price": "total wins",
 };
 
 export default function AlternativeModes() {
@@ -482,6 +485,10 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
     modeId === "full-gm" ||
     modeId === "nomination" ||
     modeId === "sunk-cost" ||
+    modeId === "second-price" ||
+    modeId === "sealed-list" ||
+    modeId === "package-deal" ||
+    modeId === "falling-price" ||
     modeId === "xfactor"
   )
     return fetchWinsStandings(modeId);

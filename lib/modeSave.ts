@@ -22,7 +22,11 @@ export type GameMode =
   | "deficit"
   | "nomination"
   | "sunk-cost"
-  | "xfactor";
+  | "xfactor"
+  | "second-price"
+  | "sealed-list"
+  | "package-deal"
+  | "falling-price";
 
 /** Minimal roster slot that any mode can produce. */
 export interface ModeRosterSlot {

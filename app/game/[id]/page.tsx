@@ -35,14 +35,34 @@ const MODE_LABELS: Record<string, string> = {
   career: "📈 Story Mode",
   mystery: "❓ Mystery",
   deficit: "📉 Deficit",
+  nomination: "🎯 Nomination",
+  "sunk-cost": "💸 Sunk Cost",
+  xfactor: "✨ X-Factor",
+  "second-price": "2️⃣ Second Price",
+  "sealed-list": "📝 Sealed List",
+  "package-deal": "🔗 Package Deal",
+  "falling-price": "⌛ Falling Price",
 };
 
 /** Where "Play again" goes for each mode. */
 function playAgainHref(game: GameRecord): string | null {
   const mode = game.mode ?? "cpu";
   if (mode === "cpu") return `/draft?category=${game.category}&replay=1`;
-  if (mode === "blacktop" || mode === "full-gm" || mode === "mystery" || mode === "nomination" || mode === "sunk-cost")
+  if (
+    [
+      "blacktop",
+      "full-gm",
+      "mystery",
+      "nomination",
+      "sunk-cost",
+      "second-price",
+      "sealed-list",
+      "package-deal",
+      "falling-price",
+    ].includes(mode)
+  )
     return `/${mode}?category=${game.category}`;
+  if (mode === "xfactor") return `/x-factor?category=${game.category}`;
   if (mode === "gauntlet") return "/gauntlet";
   if (mode === "deficit" || mode === "playoff-run" || mode === "career") return `/${mode}`;
   return null;

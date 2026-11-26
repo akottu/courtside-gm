@@ -108,6 +108,11 @@ export interface DraftState {
    * flip where only the winner pays.
    */
   allPay?: boolean;
+  /**
+   * Second Price (a Vickrey auction): the top bid wins but pays the
+   * runner-up's bid. Winning against a pass costs $1 (or nothing on a $0 bid).
+   */
+  secondPrice?: boolean;
   /** X-Factor (Custom Games only): every pool player's trait and its chance per game (lib/xfactor). */
   xfactor?: XFactorState;
 }
@@ -369,7 +374,13 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
     const factor = kind === "buff" ? 1 + trait.chance * 0.004 : kind === "nerf" ? 1 - trait.chance * 0.006 : 1;
     amount = Math.max(1, Math.min(state.cpuBudget, Math.round(amount * factor)));
   }
-  return state.allPay ? allPayShade(state, amount, difficulty) : { passed: false, amount };
+  if (state.allPay) return allPayShade(state, amount, difficulty);
+  // Second Price: you only pay the other bid, so the best play is to bid what
+  // a player is really worth. The CPU's normal bid is shaded below that, so
+  // it bids a bit more here.
+  if (state.secondPrice)
+    return { passed: false, amount: Math.max(1, Math.min(state.cpuBudget, Math.round(amount * 1.2))) };
+  return { passed: false, amount };
 }
 
 // The CPU game: the user's action against the CPU bidder.
@@ -435,6 +446,14 @@ export function resolveRound(state: DraftState, userAction: BidAction, cpuAction
   } else {
     winner = "cpu";
     amountPaid = cpuBid;
+  }
+
+  // Second Price: the winner pays the runner-up's bid instead of their own.
+  if (state.secondPrice && winner !== null && !tie) {
+    const own = winner === "user" ? userBid : cpuBid;
+    const otherPassed = winner === "user" ? cpuPassed : userPassed;
+    const other = winner === "user" ? cpuBid : userBid;
+    amountPaid = otherPassed ? Math.min(1, own) : other;
   }
 
   // Sunk Cost: whoever was outbid still pays their bid (not on a coin flip,
