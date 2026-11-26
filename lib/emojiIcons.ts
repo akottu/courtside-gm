@@ -18,6 +18,7 @@ const EMOJI_ICONS: Record<string, IconName> = {
   "🏆": "trophy",
   "🔥": "local_fire_department",
   "✂️": "content_cut",
+  "📝": "edit_note",
   "✨": "star_shine",
   // Tiers
   "🌱": "eco",

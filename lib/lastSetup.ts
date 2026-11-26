@@ -19,12 +19,37 @@ export interface LastSetup {
 }
 
 const KEY = "cgm:last-setup";
+/** The last few different set-ups, newest first, for the home page's Recent row. */
+const RECENT_KEY = "cgm:recent-setups";
+const RECENT_MAX = 6;
+
+export const sameSetup = (a: Omit<LastSetup, "at">, b: Omit<LastSetup, "at">) =>
+  a.mode === b.mode && (a.category ?? null) === (b.category ?? null) && a.difficulty === b.difficulty;
 
 export function saveLastSetup(setup: Omit<LastSetup, "at">) {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ ...setup, at: Date.now() }));
+    const entry = { ...setup, at: Date.now() };
+    localStorage.setItem(KEY, JSON.stringify(entry));
+    const recent = loadRecentSetups().filter((r) => !sameSetup(r, setup));
+    localStorage.setItem(RECENT_KEY, JSON.stringify([entry, ...recent].slice(0, RECENT_MAX)));
   } catch {
     /* storage unavailable */
+  }
+}
+
+export function loadRecentSetups(): LastSetup[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECENT_KEY) ?? "[]") as LastSetup[];
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .filter((s) => s && typeof s.mode === "string")
+      .map((s) => ({
+        ...s,
+        difficulty: parseDifficulty(s.difficulty, "starter"),
+        category: s.category && isValidPoolId(s.category) ? s.category : null,
+      }));
+  } catch {
+    return [];
   }
 }
 

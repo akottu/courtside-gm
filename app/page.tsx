@@ -81,10 +81,10 @@ export default function HomePage() {
         <YourMoveCard moves={moves} />
 
         <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
-          <div className="min-w-0 lg:flex-[1.45]">
+          <div className="flex min-w-0 lg:flex-[1.45]">
             <PlayCard />
           </div>
-          <div className="min-w-0 lg:flex-1">
+          <div className="flex min-w-0 lg:flex-1">
             <OnlineNowCard urgent={online} />
           </div>
         </div>

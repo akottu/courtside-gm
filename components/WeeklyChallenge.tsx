@@ -14,6 +14,7 @@ import Link from "next/link";
 import ChallengeStandings from "@/components/ChallengeStandings";
 import { useAuth } from "@/lib/AuthContext";
 import { currentChallenge, previousChallenge, timeLeft } from "@/lib/challenge";
+import { COINS } from "@/lib/coins";
 import { fetchChallengeStandings, type ChallengeStandingRow } from "@/lib/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
@@ -21,6 +22,14 @@ import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 const REFRESH_MS = 20_000;
 
 type Tab = "this" | "last";
+
+const REWARDS = [
+  COINS.CHALLENGE_1ST,
+  COINS.CHALLENGE_2ND,
+  COINS.CHALLENGE_3RD,
+  COINS.CHALLENGE_4TH,
+  COINS.CHALLENGE_5TH,
+];
 
 /**
  * The weekly challenge card on the home page: this week's game type, time
@@ -37,11 +46,17 @@ export default function WeeklyChallenge({
 } = {}) {
   const { enabled, loading, user, signInWithGoogle } = useAuth();
   const [tab, setTab] = useState<Tab>("this");
-  const [rows, setRows] = useState<ChallengeStandingRow[] | null>(null);
+  // Each week's standings, kept so flipping tabs doesn't blank the card.
+  const [boards, setBoards] = useState<Partial<Record<Tab, ChallengeStandingRow[]>>>({});
+  const rows = boards[tab] ?? null;
   const [failed, setFailed] = useState(false);
   const [ownExpanded, setOwnExpanded] = useState(false);
   const expanded = expandedProp ?? ownExpanded;
   const toggle = onToggle ?? (() => setOwnExpanded((v) => !v));
+  // Closing the standings brings the card back to this week.
+  useEffect(() => {
+    if (!expanded) setTab("this");
+  }, [expanded]);
   const [now, setNow] = useState(() => new Date());
 
   const thisWeek = useMemo(() => currentChallenge(now), [now]);
@@ -58,12 +73,11 @@ export default function WeeklyChallenge({
     if (!supabase) return;
     const client = supabase;
     let active = true;
-    setRows(null);
     const load = () =>
       void fetchChallengeStandings(client, shownWeek.week).then((result) => {
         if (!active) return;
         if (result.ok) {
-          setRows(result.rows);
+          setBoards((b) => ({ ...b, [tab]: result.rows }));
           setFailed(false);
         } else setFailed(true);
       });
@@ -78,6 +92,7 @@ export default function WeeklyChallenge({
 
   if (!enabled || !isSupabaseConfigured) return null;
 
+  const past = tab === "last";
   const myRank = user && rows ? rows.findIndex((r) => r.user_id === user.id) + 1 : 0;
   const mine = myRank > 0 && rows ? rows[myRank - 1] : null;
 
@@ -91,22 +106,35 @@ export default function WeeklyChallenge({
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
         <div className="min-w-0">
           <h2 id="weekly-h" className="text-xs font-bold uppercase tracking-[0.14em] text-amber-400">
-            Weekly challenge
+            Weekly challenge{past && <span className="text-amber-400/60"> &middot; last week</span>}
           </h2>
           <p className="mt-1.5 text-[22px] font-extrabold text-white">
-            <PoolLabel id={thisWeek.category} name={thisWeek.categoryName} />
+            <PoolLabel id={shownWeek.category} name={shownWeek.categoryName} />
           </p>
         </div>
         <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
-          <Icon name="schedule" /> {timeLeft(thisWeek.endsAt, now)}
+          {past ? (
+            <>
+              <Icon name="flag" /> Final
+            </>
+          ) : (
+            <>
+              <Icon name="schedule" /> {timeLeft(thisWeek.endsAt, now)}
+            </>
+          )}
         </span>
       </div>
-      {mine && tab === "this" ? (
+      {mine ? (
         <p className="text-[15px] text-neutral-200">
-          You&rsquo;re <span className="font-bold text-amber-400">{ordinal(myRank!)}</span> &middot; best{" "}
-          {mine.user_won ? "win" : "loss"} {mine.series_result}, team {mine.team_rating.toFixed(1)}
-          {mine.cpu_rating != null && <> vs CPU {Number(mine.cpu_rating).toFixed(1)}</>}
+          {past ? "You finished" : "You\u2019re"} <span className="font-bold text-amber-400">{ordinal(myRank)}</span>{" "}
+          &middot; best {mine.user_won ? "win" : "loss"} {mine.series_result}, team{" "}
+          {Number(mine.team_rating).toFixed(1)}
+          {myRank <= REWARDS.length && (
+            <span className="ml-1.5 font-semibold text-amber-500/80">+{REWARDS[myRank - 1]} coins</span>
+          )}
         </p>
+      ) : past && user && rows ? (
+        <p className="text-[15px] text-neutral-300">You didn&rsquo;t play last week&rsquo;s challenge.</p>
       ) : (
         <p className="text-[15px] text-neutral-300">
           Same draft for everyone &middot; stars only &middot; your best try counts &middot; top 5 earn coins
@@ -115,7 +143,7 @@ export default function WeeklyChallenge({
       <div className="mt-1 flex items-start gap-2">
         {loading ? null : user ? (
           <Link href={`/draft?challenge=${thisWeek.week}`} className={`${btnPrimary} min-h-[46px] flex-1`}>
-            {mine ? "Try again" : "Play"}
+            {past ? "Play this week’s" : mine ? "Try again" : "Play"}
           </Link>
         ) : (
           <button onClick={() => void signInWithGoogle()} className={`${btnPrimary} min-h-[46px] flex-1`}>
@@ -138,13 +166,19 @@ export default function WeeklyChallenge({
                   tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
                 }`}
               >
-                {t === "this" ? "This week" : `Last week · ${lastWeek.categoryName}`}
+                {t === "this" ? "This week" : "Last week"}
               </button>
             ))}
           </div>
-          <p className="text-[11px] text-neutral-600 md:self-end">
-            {tab === "this" ? "Live standings" : "Final standings"} &middot; ranked by series result, then team rating,
-            then fewest tries &middot; top 5 earn coins
+          {/* The rules line is for the live board; a finished one speaks for itself. Kept as an
+              empty row so the two cards' standings still line up. */}
+          <p className={`text-[11px] text-neutral-600 md:self-end ${past ? "hidden md:block" : ""}`}>
+            {!past && (
+              <>
+                Live standings &middot; ranked by series result, then team rating, then fewest tries &middot; top 5 earn
+                coins
+              </>
+            )}
           </p>
 
           {failed ? (

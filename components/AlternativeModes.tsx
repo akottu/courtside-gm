@@ -33,7 +33,13 @@ interface ModeInfo {
   tagline: string;
   /** Who you play: "1v1" modes work vs the CPU and online; "Solo" runs are vs the CPU; "Group" is 3–8 GMs. */
   kind: "1v1" | "Solo" | "Group";
+  /** Where it can be played, shown on the tile (many modes are more than one kind of game). */
+  plays: ("CPU" | "Online" | "Friends")[];
+  /** Not built yet: shown greyed out with a Soon tag. */
+  soon?: boolean;
 }
+
+const EVERYWHERE: ModeInfo["plays"] = ["CPU", "Online", "Friends"];
 
 // 1v1 modes first (vs the CPU any time, rated online), then the solo runs, then the group mode.
 const MODES: ModeInfo[] = [
@@ -45,6 +51,7 @@ const MODES: ModeInfo[] = [
     href: "/blacktop",
     tagline: "3v3 · $15 each · one game to 21",
     kind: "1v1",
+    plays: EVERYWHERE,
   },
   {
     id: "full-gm",
@@ -54,6 +61,7 @@ const MODES: ModeInfo[] = [
     href: "/full-gm",
     tagline: "13-man roster · $100 · leftover money builds facilities",
     kind: "1v1",
+    plays: EVERYWHERE,
   },
   {
     id: "deficit",
@@ -63,6 +71,7 @@ const MODES: ModeInfo[] = [
     href: "/deficit",
     tagline: "One GM starts $5–15 short",
     kind: "1v1",
+    plays: EVERYWHERE,
   },
   {
     id: "mystery",
@@ -72,6 +81,7 @@ const MODES: ModeInfo[] = [
     href: "/mystery",
     tagline: "Players hidden until they're won · buy hints",
     kind: "1v1",
+    plays: EVERYWHERE,
   },
   {
     id: "nomination",
@@ -81,6 +91,7 @@ const MODES: ModeInfo[] = [
     href: "/nomination",
     tagline: "Take turns picking who's up for bid",
     kind: "1v1",
+    plays: EVERYWHERE,
   },
   {
     id: "sunk-cost",
@@ -90,6 +101,7 @@ const MODES: ModeInfo[] = [
     href: "/sunk-cost",
     tagline: "$50 · lose a bid, still pay it",
     kind: "1v1",
+    plays: EVERYWHERE,
   },
   {
     id: "xfactor",
@@ -99,6 +111,7 @@ const MODES: ModeInfo[] = [
     href: "/x-factor",
     tagline: "Every player has a trait that may swing a game",
     kind: "1v1",
+    plays: EVERYWHERE,
   },
   {
     id: "gauntlet",
@@ -108,6 +121,7 @@ const MODES: ModeInfo[] = [
     href: "/gauntlet",
     tagline: "A tougher CPU every round · how far can you go?",
     kind: "Solo",
+    plays: ["CPU"],
   },
   {
     id: "playoff-run",
@@ -117,6 +131,7 @@ const MODES: ModeInfo[] = [
     href: "/playoff-run",
     tagline: "8 GMs draft from one 40-player pool · then a bracket",
     kind: "Solo",
+    plays: EVERYWHERE,
   },
   {
     id: "group-gauntlet",
@@ -126,6 +141,18 @@ const MODES: ModeInfo[] = [
     href: "/play/friends?mode=gauntlet",
     tagline: "Lowest team score is cut each round · last one standing",
     kind: "Group",
+    plays: ["Online", "Friends"],
+  },
+  {
+    id: "sealed-list",
+    name: "Sealed List",
+    emoji: "📝",
+    color: "#a3a3a3",
+    href: "#",
+    tagline: "Hand in every bid before it starts · then watch it play out",
+    kind: "1v1",
+    plays: [],
+    soon: true,
   },
 ];
 
@@ -238,16 +265,38 @@ export default function AlternativeModes() {
               role="tab"
               aria-selected={selected}
               aria-expanded={selected}
-              onClick={() => select(m.id)}
-              className={`flex min-h-[116px] flex-col gap-1.5 rounded-2xl border p-3.5 text-left transition sm:p-4 ${selected ? "" : "border-neutral-800 bg-[#121212] hover:border-neutral-600"}`}
+              aria-disabled={m.soon || undefined}
+              onClick={() => !m.soon && select(m.id)}
+              className={`flex min-h-[116px] flex-col gap-1.5 rounded-2xl border p-3.5 text-left transition sm:p-4 ${
+                m.soon
+                  ? "cursor-default border-dashed border-neutral-800 bg-transparent"
+                  : selected
+                    ? ""
+                    : "border-neutral-800 bg-[#121212] hover:border-neutral-600"
+              }`}
               style={selected ? { borderColor: m.color, background: `${m.color}1a` } : undefined}
             >
               <span className="flex w-full items-center justify-between">
-                <EmojiIcon emoji={m.emoji} className="text-[26px]" style={{ color: m.color }} />
-                <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-neutral-400">{m.kind}</span>
+                <EmojiIcon
+                  emoji={m.emoji}
+                  className={`text-[26px] ${m.soon ? "opacity-60" : ""}`}
+                  style={{ color: m.color }}
+                />
+                {m.soon && (
+                  <span className="rounded-full border border-neutral-700 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-neutral-400">
+                    Soon
+                  </span>
+                )}
               </span>
-              <span className="text-base font-extrabold text-white sm:text-[17px]">{m.name}</span>
+              <span className={`text-base font-extrabold sm:text-[17px] ${m.soon ? "text-neutral-400" : "text-white"}`}>
+                {m.name}
+              </span>
               <span className="text-xs leading-snug text-neutral-400 sm:text-[13px]">{m.tagline}</span>
+              {m.plays.length > 0 && (
+                <span className="mt-auto pt-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
+                  {m.plays.join(" · ")}
+                </span>
+              )}
             </button>
           );
         })}

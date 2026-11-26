@@ -72,15 +72,21 @@ export default function DailyThemeCard({
     return { todayStart, theme: dailyTheme(new Date(todayStart.getTime() - 12 * 3600_000)).theme };
   }, []);
   const [tab, setTab] = useState<Tab>("today");
-  const [entries, setEntries] = useState<LeaderboardEntry[] | null>(null);
+  // Every winner of each day's board, best first (today's loads on mount for "You're 3rd").
+  const [boards, setBoards] = useState<Partial<Record<Tab, LeaderboardEntry[]>>>({});
+  const ranked = boards[tab] ?? null;
+  const entries = ranked ? ranked.slice(0, PAID) : null;
   const [ownExpanded, setOwnExpanded] = useState(false);
   const expanded = expandedProp ?? ownExpanded;
   const toggle = onToggle ?? (() => setOwnExpanded((v) => !v));
+  // Closing the standings brings the card back to today.
+  useEffect(() => {
+    if (!expanded) setTab("today");
+  }, [expanded]);
 
   useEffect(() => {
     if (!supabase) return;
     let cancelled = false;
-    setEntries(null);
 
     void (async () => {
       const todayStart = easternDayStart(new Date());
@@ -107,7 +113,7 @@ export default function DailyThemeCard({
 
       if (cancelled) return;
       if (!data) {
-        setEntries([]);
+        setBoards((b) => ({ ...b, [tab]: [] }));
         return;
       }
 
@@ -132,7 +138,7 @@ export default function DailyThemeCard({
       }
 
       // Fillers only hold spots real players haven't taken yet.
-      setEntries(trimFillers(top, (e) => e.userId, PAID).slice(0, PAID));
+      setBoards((b) => ({ ...b, [tab]: trimFillers(top, (e) => e.userId, PAID) }));
     })();
 
     return () => {
@@ -140,13 +146,10 @@ export default function DailyThemeCard({
     };
   }, [dateLabel, theme.id, tab, yesterday]);
 
-  // "You're 3rd" always speaks about today, whichever board is showing.
-  const [todayEntries, setTodayEntries] = useState<LeaderboardEntry[]>([]);
-  useEffect(() => {
-    if (tab === "today" && entries) setTodayEntries(entries);
-  }, [tab, entries]);
-  const myRank = user ? todayEntries.findIndex((e) => e.userId === user.id) + 1 : 0;
-  const mine = myRank > 0 ? todayEntries[myRank - 1] : null;
+  const past = tab === "yesterday";
+  const shownTheme = past ? yesterday.theme : theme;
+  const myRank = user && ranked ? ranked.findIndex((e) => e.userId === user.id) + 1 : 0;
+  const mine = myRank > 0 && ranked ? ranked[myRank - 1] : null;
 
   return (
     <section
@@ -158,25 +161,37 @@ export default function DailyThemeCard({
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
         <div className="min-w-0">
           <h2 id="daily-h" className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">
-            Daily draft
+            Daily draft{past && <span className="text-neutral-500"> &middot; yesterday</span>}
           </h2>
           <p className="mt-1.5 flex items-center gap-2.5 text-[22px] font-extrabold text-white">
-            <ThemeMark theme={theme} className="text-[26px]" />
-            <span className="min-w-0">{theme.name}</span>
+            <ThemeMark theme={shownTheme} className="text-[26px]" />
+            <span className="min-w-0">{shownTheme.name}</span>
           </p>
         </div>
         <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
-          <Icon name="schedule" /> resets midnight ET
+          {past ? (
+            <>
+              <Icon name="flag" /> Final
+            </>
+          ) : (
+            <>
+              <Icon name="schedule" /> resets midnight ET
+            </>
+          )}
         </span>
       </div>
       {mine ? (
         <p className="text-[15px] text-neutral-200">
-          You&rsquo;re <span className="font-bold text-amber-400">{ordinal(myRank)}</span> &middot; team{" "}
-          {mine.avgRating.toFixed(1)}
+          {past ? "You finished" : "You\u2019re"} <span className="font-bold text-amber-400">{ordinal(myRank)}</span>{" "}
+          &middot; team {mine.avgRating.toFixed(1)}
           {myRank <= PAID && (
             <span className="ml-1.5 font-semibold text-amber-500/80">+{REWARDS[myRank - 1]} coins</span>
           )}
         </p>
+      ) : past && user && ranked ? (
+        <p className="text-[15px] text-neutral-300">You didn&rsquo;t win a draft yesterday.</p>
+      ) : past ? (
+        <p className="text-[15px] text-neutral-300">{yesterday.theme.description}</p>
       ) : (
         <p className="text-[15px] text-neutral-300">
           {theme.description} &middot; {pool.length} players
@@ -184,7 +199,7 @@ export default function DailyThemeCard({
       )}
       <div className="mt-1 flex items-start gap-2">
         <Link href={`/draft?daily=${dateLabel}`} className={`${btnLight} min-h-[46px] flex-1`}>
-          {mine ? "Try again" : "Play today’s draft"}
+          {mine && !past ? "Try again" : "Play today’s draft"}
         </Link>
         <button onClick={toggle} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
           Standings <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
@@ -202,13 +217,19 @@ export default function DailyThemeCard({
                   tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
                 }`}
               >
-                {t === "today" ? "Today" : `Yesterday · ${yesterday.theme.name}`}
+                {t === "today" ? "Today" : "Yesterday"}
               </button>
             ))}
           </div>
-          <p className="text-[11px] md:self-end text-neutral-600">
-            {tab === "today" ? "Live standings" : "Final standings"} &middot; ranked by team rating &middot; wins only
-            &middot; top {PAID} {tab === "today" ? "earn coins at midnight" : "earned coins"}
+          {/* The rules line is for the live board; a finished board speaks for itself. Kept as an
+              empty row so the two cards' standings still line up. */}
+          <p className={`text-[11px] text-neutral-600 md:self-end ${past ? "hidden md:block" : ""}`}>
+            {!past && (
+              <>
+                Live standings &middot; ranked by team rating &middot; wins only &middot; top {PAID} earn coins at
+                midnight
+              </>
+            )}
           </p>
 
           {entries === null ? (

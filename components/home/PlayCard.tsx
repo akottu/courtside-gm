@@ -8,12 +8,36 @@ import { btnOutline, playCard } from "@/components/ui";
 import { modeInfo } from "@/components/home/modeInfo";
 import { useAuth } from "@/lib/AuthContext";
 import { DIFFICULTY_LABELS } from "@/lib/cpu";
-import { loadLastSetup, setupHref, soloModeOf, type LastSetup } from "@/lib/lastSetup";
+import { loadLastSetup, loadRecentSetups, sameSetup, setupHref, soloModeOf, type LastSetup } from "@/lib/lastSetup";
 import { isValidPoolId } from "@/lib/pools";
 import { supabase } from "@/lib/supabase";
 
 /** Runs that pick their own pools and CPUs each round. */
 const RUNS = new Set(["gauntlet", "playoff-run", "career"]);
+
+type Setup = Omit<LastSetup, "at">;
+
+/** One tap back into a set-up you played lately. */
+function RecentChip({ s }: { s: Setup }) {
+  const info = modeInfo(s.mode);
+  return (
+    <Link
+      href={setupHref(s)}
+      className="inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-xl border border-amber-900/60 bg-black/20 px-3 text-sm font-semibold text-neutral-200 transition hover:border-amber-600 hover:text-white"
+    >
+      <Icon name={info.icon} className="shrink-0 text-base" style={{ color: info.color }} />
+      <span className="truncate">
+        {info.name}
+        {!RUNS.has(s.mode) && (
+          <span className="font-normal text-neutral-400">
+            {" "}
+            &middot; {s.category ? <PoolLabel id={s.category} /> : "Random pool"}
+          </span>
+        )}
+      </span>
+    </Link>
+  );
+}
 
 /**
  * The home page's one big Play button. It repeats the last game you
@@ -24,34 +48,42 @@ export default function PlayCard() {
   const { user, signInWithGoogle } = useAuth();
   const [setup, setSetup] = useState<Omit<LastSetup, "at"> | null>(null);
   const [first, setFirst] = useState(false);
+  const [recent, setRecent] = useState<Setup[]>([]);
 
   useEffect(() => {
     const saved = loadLastSetup();
-    if (saved) {
-      setSetup(saved);
+    const local = loadRecentSetups();
+    if (saved) setSetup(saved);
+    if (local.length > 1 || (saved && !user)) {
+      setRecent(local);
       return;
     }
     if (!user || !supabase) {
-      setFirst(true);
+      if (!saved) setFirst(true);
       return;
     }
+    // Nothing (or one game) saved in this browser: fall back to your last saved games.
     let cancelled = false;
     void supabase
       .from("games")
-      .select("mode, category, challenge_week")
+      .select("mode, category")
       .eq("user_id", user.id)
       .is("challenge_week", null)
       .order("played_at", { ascending: false })
-      .limit(1)
-      .maybeSingle()
+      .limit(30)
       .then(({ data }) => {
         if (cancelled) return;
-        if (!data) {
-          setFirst(true);
-          return;
+        const fromGames: Setup[] = [];
+        for (const g of data ?? []) {
+          const category = typeof g.category === "string" && isValidPoolId(g.category) ? g.category : null;
+          const one: Setup = { mode: soloModeOf(g.mode as string), category, difficulty: "starter" };
+          if (!fromGames.some((r) => sameSetup(r, one))) fromGames.push(one);
         }
-        const category = typeof data.category === "string" && isValidPoolId(data.category) ? data.category : null;
-        setSetup({ mode: soloModeOf(data.mode as string), category, difficulty: "starter" });
+        if (!saved) {
+          if (fromGames.length === 0) setFirst(true);
+          else setSetup(fromGames[0]);
+        }
+        setRecent(local.length > 1 ? local : fromGames);
       });
     return () => {
       cancelled = true;
@@ -62,11 +94,13 @@ export default function PlayCard() {
   const info = modeInfo(s.mode);
   const run = RUNS.has(s.mode);
   const ready = setup !== null || first;
+  // Recent set-ups other than the one the big button plays.
+  const others = recent.filter((r) => !sameSetup(r, s)).slice(0, 3);
 
   return (
     <section
       aria-labelledby="play-h"
-      className={`${playCard} flex min-w-0 flex-col gap-4 p-5 sm:gap-[18px] sm:p-[26px]`}
+      className={`${playCard} flex h-full w-full min-w-0 flex-col gap-4 p-5 sm:gap-[18px] sm:p-[26px]`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -104,16 +138,22 @@ export default function PlayCard() {
       >
         <Icon name="play_arrow" /> Play
       </Link>
-      <div className="flex flex-wrap gap-2">
+      {others.length > 0 && (
+        <div className="flex min-w-0 flex-col gap-2">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-500">Recent</p>
+          <div className="flex min-w-0 flex-wrap gap-2">
+            {others.map((r) => (
+              <RecentChip key={`${r.mode}-${r.category}-${r.difficulty}`} s={r} />
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="mt-auto flex flex-wrap gap-2">
         {user ? (
-          <>
-            <Link href="/play/friends?opponent=cpu" className={btnOutline}>
-              <Icon name="tune" /> Change mode, pool or CPU
-            </Link>
-            <Link href="/play/friends" className={btnOutline}>
-              <Icon name="person" /> Play a friend
-            </Link>
-          </>
+          <Link href="/play/friends" className={btnOutline}>
+            <Icon name="tune" /> Custom game
+            <span className="font-normal text-neutral-400">&middot; any mode, pool, friend or CPU</span>
+          </Link>
         ) : (
           <>
             <Link href="/play/cpu" className={btnOutline}>

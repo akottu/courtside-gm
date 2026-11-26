@@ -40,7 +40,7 @@ export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
   const duels = (games ?? []).filter((g) => g.kind === "duel").slice(0, 2);
 
   return (
-    <section aria-labelledby="online-h" className={`${onlineCard} flex min-w-0 flex-col gap-3 p-5 sm:p-[22px]`}>
+    <section aria-labelledby="online-h" className={`${onlineCard} flex w-full min-w-0 flex-col gap-3 p-5 sm:p-[22px]`}>
       <div className="flex items-center justify-between gap-2">
         <h2 id="online-h" className="flex items-center gap-2 text-lg font-extrabold text-white">
           Online now
