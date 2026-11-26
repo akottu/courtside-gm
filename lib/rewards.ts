@@ -1,7 +1,17 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COINS, DIFFICULTY_MULTIPLIER, gameCoins } from "@/lib/coins";
-import { checkMissions, currentDay, currentWeek, getMissions, getWeeklyMissions, weekStartUtc } from "@/lib/missions";
+import {
+  checkMissions,
+  currentDay,
+  currentMonth,
+  currentWeek,
+  getMissions,
+  getMonthlyMissions,
+  getWeeklyMissions,
+  monthStartUtc,
+  weekStartUtc,
+} from "@/lib/missions";
 import { checkPoolUnlocks } from "@/lib/poolUnlocks";
 import type { GameRecord } from "@/lib/gameRecords";
 import { HttpError } from "@/lib/apiServer";
@@ -87,7 +97,7 @@ function rosterIds(roster: unknown): number[] {
  * Rewards for a game the player just saved.
  *
  * "cpu": standard CPU games (results screen). Game coins, daily streak and
- *   streak coins, daily and weekly missions, roster-based pool unlocks.
+ *   streak coins, daily, weekly and monthly missions, roster-based pool unlocks.
  * "mode": alternative modes. Game coins and the daily streak only, matching
  *   what those screens awarded before.
  */
@@ -170,6 +180,25 @@ export async function rewardGame(
     weeklyCoins += await grant(db, userId, "weekly_mission", `${week}:all`, COINS.ALL_WEEKLY_MISSIONS_BONUS);
   }
   add("Weekly Missions", weeklyCoins);
+
+  // Monthly missions.
+  const month = currentMonth();
+  const { data: monthGames } = await db
+    .from("games")
+    .select("*")
+    .eq("user_id", userId)
+    .gte("played_at", monthStartUtc().toISOString());
+  const monthly = checkMissions(getMonthlyMissions(month), (monthGames ?? []) as GameRecord[]);
+  let monthlyCoins = 0;
+  for (let i = 0; i < monthly.length; i++) {
+    if (monthly[i].completed) {
+      monthlyCoins += await grant(db, userId, "monthly_mission", `${month}:${i}`, COINS.MONTHLY_MISSION_COMPLETE);
+    }
+  }
+  if (monthly.length > 0 && monthly.every((r) => r.completed)) {
+    monthlyCoins += await grant(db, userId, "monthly_mission", `${month}:all`, COINS.ALL_MONTHLY_MISSIONS_BONUS);
+  }
+  add("Monthly Missions", monthlyCoins);
 
   // Roster-based pool unlocks on a win.
   if (won) await unlockPools(db, userId, [rosterIds(game.user_roster)]);

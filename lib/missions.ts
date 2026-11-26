@@ -1,8 +1,10 @@
 /**
- * Daily missions — 3 rotating challenges that refresh every day.
- * Checked client-side against the user's game history for the current day.
+ * Missions: 3 drawn each day, 3 each week (Monday) and 3 each month, from
+ * pools below. The draw is seeded by the period's key, so everyone gets the
+ * same missions, and the server (lib/rewards) checks the same ones it pays.
  */
 
+import { dailyTheme } from "./dailyThemes";
 import type { GameRecord } from "./gameRecords";
 
 export interface Mission {
@@ -10,9 +12,38 @@ export interface Mission {
   name: string;
   description: string;
   emoji: string;
-  /** Check if this mission is complete given this week's games. */
+  /** Check if this mission is complete given the period's games. */
   check: (games: GameRecord[]) => boolean;
+  /**
+   * First period (day "2026-11-27", week "2026-W11-30" or month "2026-12")
+   * this mission can be drawn in. Coins are keyed by a mission's slot, so a
+   * mission added to a pool must not change a period that has already begun.
+   */
+  since?: string;
 }
+
+/** Games played in a mode other than Standard (and not head-to-head). */
+const ALT_MODES = new Set([
+  "blacktop",
+  "full-gm",
+  "deficit",
+  "mystery",
+  "nomination",
+  "sunk-cost",
+  "xfactor",
+  "gauntlet",
+  "playoff-run",
+  "career",
+]);
+const isAltMode = (g: GameRecord) => ALT_MODES.has(g.mode ?? "");
+const isPvp = (g: GameRecord) => g.mode === "pvp_async" || g.mode === "pvp_live";
+/** "standard" for plain CPU and head-to-head games, else the mode. */
+const modeOf = (g: GameRecord) => (isAltMode(g) ? (g.mode as string) : "standard");
+/** That day's Daily Draft, played on its day. */
+const isDailyDraft = (g: GameRecord) => !g.challenge_week && g.category === dailyTheme(new Date(g.played_at)).theme.id;
+/** Eastern calendar day a game was played on. */
+const easternDay = (g: GameRecord) =>
+  new Date(g.played_at).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 
 /** All possible daily missions. 3 are chosen each day by hashing the date string. */
 const ALL_MISSIONS: Mission[] = [
@@ -215,6 +246,71 @@ const ALL_MISSIONS: Mission[] = [
     emoji: "🦋",
     check: (games) => games.filter((g) => g.mode === "pvp_async" || g.mode === "pvp_live").length >= 2,
   },
+  // --- Added Nov 27, 2026 ---
+  {
+    id: "mode-win",
+    name: "Plot Twist",
+    description: "Win a game in any alternative mode",
+    emoji: "✨",
+    since: "2026-11-27",
+    check: (games) => games.some((g) => g.user_won && isAltMode(g)),
+  },
+  {
+    id: "modes-2",
+    name: "Mix It Up",
+    description: "Play 2 different modes today",
+    emoji: "🎲",
+    since: "2026-11-27",
+    check: (games) => new Set(games.map(modeOf)).size >= 2,
+  },
+  {
+    id: "daily-win",
+    name: "Daily Double",
+    description: "Win today's Daily Draft",
+    emoji: "📅",
+    since: "2026-11-27",
+    check: (games) => games.some((g) => g.user_won && isDailyDraft(g)),
+  },
+  {
+    id: "challenge-try",
+    name: "Challenger",
+    description: "Play the weekly challenge",
+    emoji: "🏆",
+    since: "2026-11-27",
+    check: (games) => games.some((g) => !!g.challenge_week),
+  },
+  {
+    id: "gentleman-sweep",
+    name: "Gentleman's Sweep",
+    description: "Win a series 4-1",
+    emoji: "🤝",
+    since: "2026-11-27",
+    check: (games) => games.some((g) => g.user_won && g.series_result === "4-1"),
+  },
+  {
+    id: "upset-5",
+    name: "Bracket Buster",
+    description: "Beat a team rated 5+ higher than yours",
+    emoji: "💥",
+    since: "2026-11-27",
+    check: (games) => games.some((g) => g.user_won && g.cpu_avg_rating - g.user_avg_rating >= 5),
+  },
+  {
+    id: "team-88",
+    name: "Contender",
+    description: "Build an 88+ rated team",
+    emoji: "💎",
+    since: "2026-11-27",
+    check: (games) => games.some((g) => g.user_avg_rating >= 88),
+  },
+  {
+    id: "win-2-modes",
+    name: "Versatile",
+    description: "Win in 2 different modes today",
+    emoji: "🧠",
+    since: "2026-11-27",
+    check: (games) => new Set(games.filter((g) => g.user_won).map(modeOf)).size >= 2,
+  },
 ];
 
 /** Simple deterministic hash to pick missions for a given week. */
@@ -235,17 +331,7 @@ export function currentDay(): string {
 
 /** Get the 3 missions for a given day. */
 export function getMissions(day: string): Mission[] {
-  const hash = weekHash(day);
-  // Shuffle the pool deterministically and pick 3
-  const indices = ALL_MISSIONS.map((_, i) => i);
-  // Fisher-Yates with seeded random
-  let seed = hash;
-  for (let i = indices.length - 1; i > 0; i--) {
-    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
-    const j = seed % (i + 1);
-    [indices[i], indices[j]] = [indices[j], indices[i]];
-  }
-  return [ALL_MISSIONS[indices[0]], ALL_MISSIONS[indices[1]], ALL_MISSIONS[indices[2]]];
+  return draw(ALL_MISSIONS, day);
 }
 
 /** Check mission completion for the given games. */
@@ -453,6 +539,71 @@ const ALL_WEEKLY_MISSIONS: Mission[] = [
     emoji: "👑",
     check: (games) => games.filter((g) => g.user_won && (g.mode === "pvp_async" || g.mode === "pvp_live")).length >= 3,
   },
+  // --- Added for the week of Nov 30, 2026 ---
+  {
+    id: "w-modes-4",
+    name: "Renaissance GM",
+    description: "Play 4 different modes this week",
+    emoji: "🗺️",
+    since: "2026-W11-30",
+    check: (games) => new Set(games.map(modeOf)).size >= 4,
+  },
+  {
+    id: "w-mode-wins-5",
+    name: "Twist Master",
+    description: "Win 5 alternative-mode games this week",
+    emoji: "✨",
+    since: "2026-W11-30",
+    check: (games) => games.filter((g) => g.user_won && isAltMode(g)).length >= 5,
+  },
+  {
+    id: "w-daily-win-3",
+    name: "Daily Regular",
+    description: "Win the Daily Draft on 3 different days",
+    emoji: "📆",
+    since: "2026-W11-30",
+    check: (games) => new Set(games.filter((g) => g.user_won && isDailyDraft(g)).map(easternDay)).size >= 3,
+  },
+  {
+    id: "w-challenge-win",
+    name: "Challenge Accepted",
+    description: "Win a weekly challenge run",
+    emoji: "🏆",
+    since: "2026-W11-30",
+    check: (games) => games.some((g) => g.user_won && !!g.challenge_week),
+  },
+  {
+    id: "w-gauntlet-5",
+    name: "Gauntlet Runner",
+    description: "Win 5 Gauntlet rounds this week",
+    emoji: "🔥",
+    since: "2026-W11-30",
+    check: (games) => games.filter((g) => g.user_won && g.mode === "gauntlet").length >= 5,
+  },
+  {
+    id: "w-playoff-title",
+    name: "Banner Season",
+    description: "Win a Playoff Run title",
+    emoji: "👑",
+    since: "2026-W11-30",
+    check: (games) => games.some((g) => g.user_won && g.mode === "playoff-run"),
+  },
+  {
+    id: "w-pvp-10",
+    name: "Ranked Grinder",
+    description: "Play 10 online games this week",
+    emoji: "⚔️",
+    since: "2026-W11-30",
+    check: (games) => games.filter(isPvp).length >= 10,
+  },
+  {
+    id: "w-pools-wins-6",
+    name: "World Tour",
+    description: "Win in 6 different pools this week",
+    emoji: "🌍",
+    since: "2026-W11-30",
+    check: (games) => new Set(games.filter((g) => g.user_won).map((g) => g.category)).size >= 6,
+  },
 ];
 
 /** Get the current week string in Eastern time (Mon-based ISO week). */
@@ -481,13 +632,112 @@ export function weekStartUtc(): Date {
 
 /** Get 3 weekly missions for the current week. */
 export function getWeeklyMissions(week: string): Mission[] {
-  const hash = weekHash(week);
-  const indices = ALL_WEEKLY_MISSIONS.map((_, i) => i);
-  let seed = hash;
+  return draw(ALL_WEEKLY_MISSIONS, week);
+}
+
+// ============================================================
+// MONTHLY MISSIONS — the long haul, across a calendar month (Eastern)
+// ============================================================
+
+const ALL_MONTHLY_MISSIONS: Mission[] = [
+  {
+    id: "m-win-40",
+    name: "Forty Burger",
+    description: "Win 40 games this month",
+    emoji: "🏆",
+    check: (games) => games.filter((g) => g.user_won).length >= 40,
+  },
+  {
+    id: "m-play-75",
+    name: "Season Ticket",
+    description: "Play 75 games this month",
+    emoji: "🎮",
+    check: (games) => games.length >= 75,
+  },
+  {
+    id: "m-days-20",
+    name: "Regular Season",
+    description: "Play on 20 different days this month",
+    emoji: "🗓️",
+    check: (games) => new Set(games.map(easternDay)).size >= 20,
+  },
+  {
+    id: "m-modes-8",
+    name: "Tour Guide",
+    description: "Play 8 different modes this month",
+    emoji: "🗺️",
+    check: (games) => new Set(games.map(modeOf)).size >= 8,
+  },
+  {
+    id: "m-daily-15",
+    name: "Daily Devotee",
+    description: "Play the Daily Draft on 15 different days",
+    emoji: "📅",
+    check: (games) => new Set(games.filter(isDailyDraft).map(easternDay)).size >= 15,
+  },
+  {
+    id: "m-challenge-weeks-4",
+    name: "Every Challenge",
+    description: "Play 4 different weekly challenges",
+    emoji: "⭐",
+    check: (games) => new Set(games.filter((g) => !!g.challenge_week).map((g) => g.challenge_week)).size >= 4,
+  },
+  {
+    id: "m-sweeps-10",
+    name: "Sweeping Changes",
+    description: "Get 10 sweeps (4-0) this month",
+    emoji: "🧹",
+    check: (games) => games.filter((g) => g.user_won && g.series_result === "4-0").length >= 10,
+  },
+  {
+    id: "m-pools-20",
+    name: "Pool Collector",
+    description: "Win in 20 different pools this month",
+    emoji: "🏊",
+    check: (games) => new Set(games.filter((g) => g.user_won).map((g) => g.category)).size >= 20,
+  },
+  {
+    id: "m-pvp-wins-15",
+    name: "Online Contender",
+    description: "Win 15 online games this month",
+    emoji: "⚔️",
+    check: (games) => games.filter((g) => g.user_won && isPvp(g)).length >= 15,
+  },
+];
+
+/** This month in Eastern time, like "2026-11". */
+export function currentMonth(): string {
+  return new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }).slice(0, 7);
+}
+
+/** Midnight Eastern on the 1st of this month, as a UTC Date. */
+export function monthStartUtc(): Date {
+  const now = new Date();
+  const inEastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
+  const diffMs = now.getTime() - inEastern.getTime();
+  inEastern.setDate(1);
+  inEastern.setHours(0, 0, 0, 0);
+  return new Date(inEastern.getTime() + diffMs);
+}
+
+/** Get 3 monthly missions for a month ("2026-11"). */
+export function getMonthlyMissions(month: string): Mission[] {
+  return draw(ALL_MONTHLY_MISSIONS, month);
+}
+
+/**
+ * Three missions from a pool for one period, the same for everyone. Missions
+ * whose `since` is after the period are left out, so adding to a pool never
+ * changes a day, week or month that has already started.
+ */
+function draw(pool: Mission[], period: string): Mission[] {
+  const eligible = pool.filter((m) => !m.since || m.since <= period);
+  const indices = eligible.map((_, i) => i);
+  let seed = weekHash(period);
   for (let i = indices.length - 1; i > 0; i--) {
     seed = (seed * 1103515245 + 12345) & 0x7fffffff;
     const j = seed % (i + 1);
     [indices[i], indices[j]] = [indices[j], indices[i]];
   }
-  return [ALL_WEEKLY_MISSIONS[indices[0]], ALL_WEEKLY_MISSIONS[indices[1]], ALL_WEEKLY_MISSIONS[indices[2]]];
+  return [eligible[indices[0]], eligible[indices[1]], eligible[indices[2]]];
 }

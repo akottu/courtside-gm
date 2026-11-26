@@ -28,6 +28,8 @@ export const COINS = {
   // Weekly Missions
   WEEKLY_MISSION_COMPLETE: 150,
   ALL_WEEKLY_MISSIONS_BONUS: 300, // Extra bonus for completing all 3 weekly
+  MONTHLY_MISSION_COMPLETE: 500,
+  ALL_MONTHLY_MISSIONS_BONUS: 1000, // Extra bonus for completing all 3 monthly
 
   // Streaks
   STREAK_DAY: 25, // Per day of streak maintained
