@@ -94,7 +94,7 @@ export default function DraftBoard({
   const drafted = filled(draft.userRoster) + filled(draft.cpuRoster);
   const progress =
     draft.currentPlayer && draft.phase !== "nominating"
-      ? `Player ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
+      ? `${draft.packages ? "Pair" : "Player"} ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
       : undefined;
 
   return (

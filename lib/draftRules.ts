@@ -12,7 +12,7 @@ import { GM_POSITIONS, GM_ROSTER_SIZE, GM_SLOT_WEIGHTS, gmPenalty, optimalGmAssi
 import { optimalAssignment, penaltyForSlot } from "./positionPenalty";
 import { ROSTER_POSITIONS, ROSTER_SIZE, type Player, type Roster, type RosterEntry } from "./types";
 
-export type DraftRulesId = "standard" | "blacktop" | "full-gm";
+export type DraftRulesId = "standard" | "blacktop" | "full-gm" | "package";
 
 export interface DraftRules {
   id: DraftRulesId;
@@ -101,10 +101,25 @@ const FULL_GM: DraftRules = {
   },
 };
 
+/**
+ * Package Deal: players come up in pairs and each slot holds a pair, so the
+ * draft is three pairs a side. Positions sort themselves out at the end, when
+ * the six become your best five (lib/packageDeal).
+ */
+const PACKAGE: DraftRules = {
+  id: "package",
+  rosterSize: 3,
+  slotLabels: ["Pair 1", "Pair 2", "Pair 3"],
+  penalty: () => 0,
+  slotTieBreak: "first",
+  reoptimize: (roster) => roster,
+};
+
 const RULES: Record<DraftRulesId, DraftRules> = {
   standard: STANDARD,
   blacktop: BLACKTOP,
   "full-gm": FULL_GM,
+  package: PACKAGE,
 };
 
 export function getDraftRules(id: DraftRulesId | undefined | null): DraftRules {

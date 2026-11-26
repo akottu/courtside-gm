@@ -180,11 +180,10 @@ const MODES: ModeInfo[] = [
     name: "Package Deal",
     emoji: "🔗",
     color: ALT_MODE_COLOR,
-    href: "#",
-    tagline: "Players come up in pairs · one bid buys both",
+    href: "/package-deal",
+    tagline: "Players come up in pairs · one bid buys both · your worst one is cut",
     kind: "1v1",
-    plays: [],
-    soon: true,
+    plays: ["CPU"],
   },
 ];
 

@@ -43,6 +43,7 @@ const CPU_MODES: { id: string; tagline: string }[] = [
   // Modes you can only play against the CPU so far.
   { id: "second-price", tagline: "Top bid wins, but pays the runner-up's bid" },
   { id: "sealed-list", tagline: "Hand in every bid before it starts, then watch it play out" },
+  { id: "package-deal", tagline: "One bid buys a pair · six become your best five" },
 ];
 type CpuModeId = (typeof CPU_MODES)[number]["id"];
 

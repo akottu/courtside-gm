@@ -113,6 +113,8 @@ export interface DraftState {
    * runner-up's bid. Winning against a pass costs $1 (or nothing on a $0 bid).
    */
   secondPrice?: boolean;
+  /** Package Deal: each stand-in player id's real pair of players (lib/packageDeal). */
+  packages?: Record<number, [Player, Player]>;
   /** X-Factor (Custom Games only): every pool player's trait and its chance per game (lib/xfactor). */
   xfactor?: XFactorState;
 }
