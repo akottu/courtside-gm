@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cronAuthError } from "@/lib/apiServer";
 import { createServiceClient } from "@/lib/supabaseServer";
 import { dailyTheme } from "@/lib/dailyThemes";
 import { currentChallenge } from "@/lib/challenge";
@@ -28,11 +29,8 @@ const BOT_SKILL: CpuDifficulty[] = BOTS.map((b) => b.skill);
  * - Group games past their deadline get closed and settled (lib/groupCron)
  */
 export async function GET(request: Request) {
-  const authHeader = request.headers.get("authorization");
-  const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denied = cronAuthError(request);
+  if (denied) return denied;
 
   const sb = createServiceClient();
   if (!sb) return NextResponse.json({ error: "No service client" }, { status: 500 });

@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { cronAuthError } from "@/lib/apiServer";
+import { unsubscribeHeaders } from "@/lib/unsubscribe";
 import { Resend } from "resend";
 import { createServiceClient } from "@/lib/supabaseServer";
 import { streakReminderEmail } from "@/lib/emailTemplates";
@@ -10,11 +12,8 @@ export const runtime = "nodejs";
  * to users who have an active streak but haven't played today.
  */
 export async function GET(request: Request) {
-  const authHeader = request.headers.get("authorization");
-  const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denied = cronAuthError(request);
+  if (denied) return denied;
 
   const resendKey = process.env.RESEND_API_KEY;
   if (!resendKey) {
@@ -68,6 +67,7 @@ export async function GET(request: Request) {
       displayName: user.display_name as string,
       streak,
       siteUrl,
+      userId: user.id as string,
     });
 
     try {
@@ -76,6 +76,7 @@ export async function GET(request: Request) {
         to: email,
         subject,
         html,
+        headers: unsubscribeHeaders(siteUrl, user.id as string),
       });
 
       if (sendError) {
