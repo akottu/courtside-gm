@@ -61,6 +61,15 @@ export const DEV_NOTES: DevNote[] = [
       ],
       ["Daily and weekly standings", "Top 5 each, side by side, with last week's and yesterday's final boards."],
       ["Bidding", "The number pad is the only bid input, on every screen."],
+      [
+        "Mode standings",
+        "Every 1v1 mode now ranks GMs by rating instead of wins. Gauntlet keeps its longest streak and Playoff Run its deepest runs.",
+      ],
+      [
+        "Picking a CPU",
+        "Slide to the CPU level you want, with its rating in that mode, right beside Play vs CPU. Play online sits next to it.",
+      ],
+      ["Online games", "New games are all a day a move: live games are gone from setup for now."],
     ],
     fixed: [],
   },

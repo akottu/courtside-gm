@@ -8,7 +8,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Avatar from "@/components/Avatar";
 import ModePicker, { GAUNTLET_CHOICE, isGroupChoice, type ModeChoice } from "@/components/play/ModePicker";
 import PoolPicker from "@/components/play/PoolPicker";
-import { Chips, Choice, Label, ShotClockPicker } from "@/components/play/SetupControls";
+import { Chips, Choice, Label } from "@/components/play/SetupControls";
 import { useAuth } from "@/lib/AuthContext";
 import { CPU_TIER_IDS, type CpuDifficulty } from "@/lib/cpu";
 import { groupAction } from "@/lib/groupClient";
@@ -20,12 +20,10 @@ import {
   roundHoursLabel,
 } from "@/lib/groupGauntlet";
 import { gameMode, isGameMode } from "@/lib/modes";
-import { LIVE_BID_SECONDS, SHOT_CLOCK_OPTIONS } from "@/lib/pvp";
 import { pickRandomPool } from "@/lib/randomPool";
 import { supabase } from "@/lib/supabase";
 
 type Opponent = "link" | "player" | "cpu";
-type Pace = "async" | "live";
 type Bidding = "rounds" | "sealed";
 
 // Custom Game remembers its own choices, separate from Online.
@@ -37,8 +35,6 @@ interface Saved {
   difficulty: CpuDifficulty;
   groupSize: number;
   gauntletHours: number;
-  pace: Pace;
-  shotClock: number;
   bidding: Bidding;
   category: string;
 }
@@ -78,8 +74,8 @@ function cpuRoute(mode: string, category: string, difficulty: CpuDifficulty): st
 /**
  * Custom Game: every setting in one place. Mode first (Playoff Run is the
  * group game), then who you're playing (anyone with the link, a specific
- * player you challenge, or a CPU at any difficulty), group size, pace and
- * shot clock, bidding style, and any pool you've unlocked. Games against
+ * player you challenge, or a CPU at any difficulty), group size, bidding
+ * style, and any pool you've unlocked. Games are async (a day a move). Games against
  * people are rated by mode (groups aren't rated yet); games against a CPU
  * are practice.
  */
@@ -106,8 +102,6 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   const [gauntletHours, setGauntletHours] = useState<number>(
     isGauntletRoundHours(saved.gauntletHours) ? saved.gauntletHours : DEFAULT_GAUNTLET_ROUND_HOURS,
   );
-  const [pace, setPace] = useState<Pace>(saved.pace ?? "async");
-  const [shotClock, setShotClock] = useState<number>(saved.shotClock ?? LIVE_BID_SECONDS);
   const [bidding, setBidding] = useState<Bidding>(saved.bidding ?? "rounds");
   const [category, setCategory] = useState<string>(saved.category ?? "random");
   const [target, setTarget] = useState<Target | null>(null);
@@ -160,8 +154,9 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   // A Playoff Run drafts every GM from one pool; Gauntlet rounds are 1v1 drafts.
   const minPlayers = isGroup && !isGauntlet ? groupSize * 5 : (def?.poolSize ?? 10);
   const canSeal = (isGroup && !isGauntlet) || (def?.sealed ?? false);
-  // Gauntlet runs are played on your own time, so there's no pace to pick.
-  const format = isGauntlet ? "rounds" : pace === "live" ? "live" : canSeal ? bidding : "rounds";
+  // New games are always async (a day a move). Live games still work, and old
+  // ones still show, but there aren't enough people on at once for a shot clock.
+  const format = !isGauntlet && canSeal ? bidding : "rounds";
 
   function remember(next: Partial<Saved>) {
     try {
@@ -173,8 +168,6 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
           difficulty,
           groupSize,
           gauntletHours,
-          pace,
-          shotClock,
           bidding,
           category,
           ...next,
@@ -217,7 +210,6 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
           mode: def!.id,
           category: pool,
           format,
-          shotClock: pace === "live" ? shotClock : undefined,
           visibility: "private",
           inviteeId: opponent === "player" ? target?.id : undefined,
         });
@@ -263,10 +255,8 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
               : "Anyone with the link",
         ],
     ...(isGauntlet ? [["Each round", roundHoursLabel(gauntletHours)] as [string, React.ReactNode]] : []),
-    ...(!vsCpu && !isGauntlet
-      ? [["Pace", pace === "live" ? `Live · ${shotClock}s` : "Async · a day a move"] as [string, React.ReactNode]]
-      : []),
-    ...(!vsCpu && !isGauntlet && pace === "async" && canSeal
+    ...(!vsCpu && !isGauntlet ? [["Pace", "Async · a day a move"] as [string, React.ReactNode]] : []),
+    ...(!vsCpu && !isGauntlet && canSeal
       ? [["Bidding", bidding === "sealed" ? "Sealed list" : "Round by round"] as [string, React.ReactNode]]
       : []),
     [
@@ -376,50 +366,26 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
 
         {!vsCpu &&
           !isGauntlet &&
+          canSeal &&
           step(
             3,
-            "Rules",
-            <div className="grid gap-4 md:grid-cols-2">
-              <Choice
-                label="Pace"
-                value={pace}
-                onChange={(v) => {
-                  setPace(v);
-                  remember({ pace: v });
-                }}
-                options={[
-                  ["async", "Async", "A day per move"],
-                  ["live", "Live", isGroup ? "Everyone on now" : `Both on now · shot clock`],
-                ]}
-              />
-              {pace === "live" && !isGroup ? (
-                <ShotClockPicker
-                  value={shotClock}
-                  options={SHOT_CLOCK_OPTIONS}
-                  onChange={(v) => {
-                    setShotClock(v);
-                    remember({ shotClock: v });
-                  }}
-                />
-              ) : pace === "async" && canSeal ? (
-                <Choice
-                  label="Bidding"
-                  value={bidding}
-                  onChange={(v) => {
-                    setBidding(v);
-                    remember({ bidding: v });
-                  }}
-                  options={[
-                    ["rounds", "Round by round", "One player at a time"],
-                    ["sealed", "Sealed list", "Rank them all up front"],
-                  ]}
-                />
-              ) : null}
-            </div>,
+            "Bidding",
+            <Choice
+              label="Bidding"
+              value={bidding}
+              onChange={(v) => {
+                setBidding(v);
+                remember({ bidding: v });
+              }}
+              options={[
+                ["rounds", "Round by round", "One player at a time"],
+                ["sealed", "Sealed list", "Rank them all up front"],
+              ]}
+            />,
           )}
 
         {step(
-          !vsCpu && !isGauntlet ? 4 : 3,
+          !vsCpu && !isGauntlet && canSeal ? 4 : 3,
           "Pool",
           <PoolPicker
             category={category}

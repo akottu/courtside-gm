@@ -11,10 +11,7 @@ import { ONLINE_LIST_HOURS } from "@/lib/groupDraft";
 import { hoursLabel, ONLINE_GAUNTLET_ROUND_HOURS, roundHoursLabel } from "@/lib/groupGauntlet";
 import { matchAction } from "@/lib/matchClient";
 import { GAME_MODES, gameMode, isGameMode, type GameModeId } from "@/lib/modes";
-import { LIVE_BID_SECONDS } from "@/lib/pvp";
 import { useOnlineLobby } from "@/lib/useOnline";
-
-type Pace = "async" | "live";
 
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
@@ -23,7 +20,6 @@ const CACHE_KEY = "csgm:online-settings";
 
 interface Saved {
   mode: string;
-  pace: Pace;
 }
 
 function load(): Partial<Saved> {
@@ -36,7 +32,7 @@ function load(): Partial<Saved> {
 
 /**
  * Online's 1v1 finder: rated games against people you don't know yet, with a
- * random pool (pools don't change ratings, modes do). Pick the mode and pace;
+ * random pool (pools don't change ratings, modes do). Pick the mode;
  * Find joins the oldest open game that fits, or opens one that shows up for
  * others. The group modes have their own lobby cards (LobbyCard).
  */
@@ -47,9 +43,6 @@ export default function OnlineSetup() {
   const [mode, setMode] = useState<GameModeId>(
     saved.mode && isGameMode(saved.mode) && gameMode(saved.mode).available ? saved.mode : "standard",
   );
-  const [pace, setPace] = useState<Pace>(saved.pace ?? "async");
-  // Online live games always use the standard shot clock (Custom Game lets you pick).
-  const shotClock = LIVE_BID_SECONDS;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -67,7 +60,7 @@ export default function OnlineSetup() {
 
   function remember(next: Partial<Saved>) {
     try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ mode, pace, ...next }));
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ mode, ...next }));
     } catch {
       /* storage unavailable */
     }
@@ -76,12 +69,12 @@ export default function OnlineSetup() {
   async function run(kind: "quick" | "create") {
     setBusy(true);
     setError(null);
-    const format = pace === "live" ? "live" : "rounds";
-    const clock = pace === "live" ? shotClock : undefined;
+    // Always async (a day a move): live games still play, but there aren't
+    // enough people on at once to find one.
     const result =
       kind === "quick"
-        ? await matchAction({ op: "quick", mode, format, shotClock: clock })
-        : await matchAction({ op: "create", mode, format, shotClock: clock, visibility: "public" });
+        ? await matchAction({ op: "quick", mode, format: "rounds" })
+        : await matchAction({ op: "create", mode, format: "rounds", visibility: "public" });
     setBusy(false);
     if (!result.ok) {
       setError(result.error);
@@ -121,23 +114,8 @@ export default function OnlineSetup() {
       </div>
       <p className="-mt-1 text-sm text-neutral-300">{def.tagline}</p>
       <div className="flex flex-wrap items-center gap-3">
-        <div role="group" aria-label="Pace" className="inline-flex rounded-xl border border-[#1f2d2d] bg-[#0f1717] p-1">
-          {(["live", "async"] as const).map((p) => (
-            <button
-              key={p}
-              aria-pressed={pace === p}
-              onClick={() => {
-                setPace(p);
-                remember({ pace: p });
-              }}
-              className={`min-h-10 rounded-[9px] px-4 text-sm font-bold transition ${pace === p ? "bg-teal-900 text-teal-50" : "text-neutral-400 hover:text-white"}`}
-            >
-              {p === "live" ? `Live · ${shotClock}s` : "Async · a day a move"}
-            </button>
-          ))}
-        </div>
         <p className="text-[13px] text-neutral-400">
-          <Icon name="casino" /> Random pool · rated as {def.name}
+          <Icon name="casino" /> Random pool · a day a move · rated as {def.name}
         </p>
       </div>
       <button onClick={() => void run("quick")} disabled={busy} className={`${btnTeal} min-h-[60px] text-xl`}>

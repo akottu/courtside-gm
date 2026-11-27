@@ -58,8 +58,8 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
       .limit(1);
     if ((mine ?? []).length > 0) continue; // already opened one this window
     const mode = PROMOTED_MODES[Math.floor(botRoll(bot.id, "mode", win.index) * PROMOTED_MODES.length)];
-    const format = botRoll(bot.id, "format", win.index) < 0.5 ? "live" : "rounds";
-    await step(`${bot.name} opened ${mode} (${format})`, () => botOpenMatch(db, bot, mode, format));
+    // Async only: live games still work, but there's rarely anyone on to play one.
+    await step(`${bot.name} opened ${mode}`, () => botOpenMatch(db, bot, mode, "rounds"));
   }
 
   // 2b. Always an open game in one of today's poll modes, so anyone voting can

@@ -27,6 +27,7 @@ import { usePoolUnlockSync } from "@/lib/usePoolUnlockSync";
 import { dailyTheme } from "@/lib/dailyThemes";
 import type { CpuDifficulty } from "@/lib/cpu";
 import { CPU_START_RATINGS } from "@/lib/rating";
+import { useCpuRatings } from "@/lib/useCpuRatings";
 import { viablePools } from "@/lib/randomPool";
 import { setupHref } from "@/lib/lastSetup";
 import { GAME_MODES } from "@/lib/modes";
@@ -56,29 +57,6 @@ const RUNS = [
   { id: "gauntlet", href: "/gauntlet", tagline: "A tougher CPU every round" },
   { id: "playoff-run", href: "/playoff-run", tagline: "8 GMs, one pool, then a bracket" },
 ];
-
-/** Each CPU level's current rating in a mode (they move with every rated game against people). */
-function useCpuRatings(mode: string): Record<string, number> {
-  const [rows, setRows] = useState<Record<string, number>>({});
-  useEffect(() => {
-    if (!supabase) return;
-    let cancelled = false;
-    void supabase
-      .from("cpu_ratings")
-      .select("tier, rating")
-      .eq("mode", mode)
-      .then(({ data }) => {
-        if (!cancelled)
-          setRows(
-            Object.fromEntries(((data ?? []) as { tier: string; rating: number }[]).map((r) => [r.tier, r.rating])),
-          );
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [mode]);
-  return rows;
-}
 
 const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: string; color: string; desc: string }[] = [
   // color: the ladder bar

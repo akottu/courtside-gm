@@ -3,23 +3,25 @@
 import Icon, { EmojiIcon, IconText } from "@/components/Icon";
 import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import CpuLevelSlider from "@/components/CpuLevelSlider";
 import Avatar from "@/components/Avatar";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
 import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "@/lib/modes";
-import { CPU_TIER_IDS, DIFFICULTY_LABELS, type CpuTier } from "@/lib/cpu";
+import { CPU_TIER_IDS, type CpuTier } from "@/lib/cpu";
+import { matchAction } from "@/lib/matchClient";
+import { useCpuRatings } from "@/lib/useCpuRatings";
 
 /**
- * Alternative Modes on the home page: six mode tiles act as tabs. Tapping a
- * tile shows that mode's Play button and its all-time top 5:
+ * Modes on the home page: the mode tiles act as tabs. Tapping a tile shows
+ * that mode's panel: for a 1v1 mode, a sliding scale to pick the CPU level
+ * (with that CPU's rating in the mode) beside Play vs CPU and Play online;
+ * for the solo and group modes, a Play button. Under it, the all-time top 5:
+ *   - 1v1 modes and The Cut: rating (public.ratings; games against people and
+ *     the CPU both move it)
  *   - Gauntlet: longest win streak
- *   - The Cut (the group elimination mode): its rating
- *   - Playoff: titles, then finals, semis and runs
- *   - Deficit: wins, then the biggest budget gap won from
- *   - Mystery, Blacktop, Full GM, Nomination: total wins
- * Losses never cost a spot in any of them, so trying a mode is free.
- * Standings come from every row in public.games with that mode (Gauntlet's
- * from public.ratings).
+ *   - Playoff Run: titles, then finals, semis and runs
  *
  * Collapsed by default: only the tiles show until the player taps one, which
  * opens that mode's panel; tapping the open mode again closes it.
@@ -279,31 +281,26 @@ interface StatCell {
  * Column-table standings, left to right in ranking order: each column breaks
  * ties in the one before. Wins boards break remaining ties by fewer games.
  */
-const WINS_COLUMNS = [{ label: "Wins", title: "Games won" }];
+const RATING_COLUMNS = [
+  { label: "Rating", title: "Rating in this mode" },
+  { label: "W–L", title: "Rated games won and lost" },
+];
 
 const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
-  "group-gauntlet": [{ label: "Rating", title: "The Cut rating" }],
+  "group-gauntlet": RATING_COLUMNS,
   "playoff-run": [
     { label: "🏆", title: "Championships" },
     { label: "Finals", title: "Finals appearances" },
     { label: "Semis", title: "Semifinal appearances" },
     { label: "Runs", title: "Runs played" },
   ],
-  mystery: WINS_COLUMNS,
-  blacktop: WINS_COLUMNS,
-  "full-gm": WINS_COLUMNS,
-  // Ranked by wins first; the biggest gap won from sits beside it as the tiebreak.
-  deficit: [
-    { label: "Best", title: "Biggest budget gap won from" },
-    { label: "Wins", title: "Series won" },
-  ],
 };
 
 const GAUNTLET_COLUMNS = [{ label: "Streak", title: "Best streak" }];
 
-/** Every board has column names: its own, or Wins (Streak for Gauntlet). */
+/** Every board has column names: its own, or Rating (Streak for Gauntlet). */
 const columnsFor = (modeId: string) =>
-  STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" ? GAUNTLET_COLUMNS : WINS_COLUMNS);
+  STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" ? GAUNTLET_COLUMNS : RATING_COLUMNS);
 
 /** The vs CPU page's remembered level (app/play/cpu). */
 const CPU_LEVEL_KEY = "cgm-cpu-difficulty";
@@ -316,23 +313,10 @@ function withLevel(href: string, level: CpuTier | "random"): string {
   return `${href}${href.includes("?") ? "&" : "?"}diff=${tier}`;
 }
 
+/** What each board ranks by; every other mode ranks by rating. */
 const STANDINGS_LABEL: Record<string, string> = {
-  standard: "total wins",
   gauntlet: "best streak",
-  "group-gauntlet": "The Cut rating",
   "playoff-run": "deepest runs",
-  deficit: "total wins",
-  mystery: "total wins",
-  blacktop: "total wins",
-  "full-gm": "total wins",
-  nomination: "total wins",
-  "sunk-cost": "total wins",
-  xfactor: "total wins",
-  "second-price": "total wins",
-  "sealed-list": "total wins",
-  "package-deal": "total wins",
-  "falling-price": "total wins",
-  downhill: "total wins",
 };
 
 export default function AlternativeModes() {
@@ -364,8 +348,30 @@ export default function AlternativeModes() {
   const [loading, setLoading] = useState(true);
 
   const mode = modes.find((m) => m.id === modeId) ?? null;
+  const cpuRatings = useCpuRatings(mode?.kind === "1v1" ? mode.id : null);
+
+  // Play online: join the oldest open game of this mode, or open one (as Online's finder does).
+  const router = useRouter();
+  const [finding, setFinding] = useState(false);
+  const [onlineError, setOnlineError] = useState<string | null>(null);
+  async function playOnline(id: string) {
+    if (!user) {
+      void signInWithGoogle();
+      return;
+    }
+    setFinding(true);
+    setOnlineError(null);
+    const result = await matchAction({ op: "quick", mode: id, format: "rounds" });
+    setFinding(false);
+    if (!result.ok) {
+      setOnlineError(result.error);
+      return;
+    }
+    router.push(`/match/${result.data.id as string}`);
+  }
 
   function select(id: string) {
+    setOnlineError(null);
     setModeId((current) => (current === id ? null : id));
   }
 
@@ -398,148 +404,160 @@ export default function AlternativeModes() {
   const openIndex = mode ? modes.findIndex((m) => m.id === mode.id) : -1;
   const panelAfter = openIndex < 0 ? -1 : Math.min(modes.length - 1, Math.floor(openIndex / cols) * cols + cols - 1);
 
-  const panel = (mode: ModeInfo) => (
-    <div className="rounded-[18px] border p-4 sm:p-5" style={{ borderColor: `${mode.color}55`, background: "#121212" }}>
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="flex items-center gap-2 text-lg font-extrabold text-white">
-            <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />
-            {mode.name}
-          </h3>
-          <p className="mt-0.5 text-sm text-neutral-400">{mode.tagline}</p>
-        </div>
-        {mode.kind === "Group" && !user ? (
-          <button
-            onClick={() => void signInWithGoogle()}
-            className="inline-flex min-h-12 shrink-0 items-center rounded-[14px] px-5 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
-            style={{ background: mode.color }}
-          >
-            Sign in to play
-          </button>
-        ) : (
-          <Link
-            href={mode.href}
-            // The CPU level goes on as you tap (a Random level is picked then).
-            onClick={(e) => {
-              if (mode.kind !== "1v1") return;
-              e.preventDefault();
-              window.location.href = withLevel(mode.href, level);
-            }}
-            className="inline-flex min-h-12 shrink-0 items-center rounded-[14px] px-6 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
-            style={{ background: mode.color }}
-          >
-            {mode.kind === "1v1" ? "Play vs CPU" : "Play"}
-          </Link>
-        )}
-      </div>
-
-      {mode.kind === "1v1" && (
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-2 text-xs text-neutral-400">
-            CPU
-            <select
-              value={level}
-              onChange={(e) => chooseLevel(e.target.value as CpuTier | "random")}
-              className="min-h-9 rounded-lg border border-neutral-700 bg-[#0d0d0d] px-2 text-sm font-semibold text-white"
-            >
-              {CPU_TIER_IDS.map((t) => (
-                <option key={t} value={t}>
-                  {DIFFICULTY_LABELS[t]}
-                </option>
-              ))}
-              <option value="random">Random</option>
-            </select>
-          </label>
-          {mode.plays.includes("Online") && (
-            <Link
-              href="/play/online"
-              className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-neutral-700 px-3 text-xs font-bold text-neutral-200 hover:border-neutral-500"
-            >
-              Play online instead <Icon name="arrow_forward" />
-            </Link>
-          )}
-        </div>
-      )}
-
-      <div className="mt-3 border-t border-neutral-800/50 pt-3">
-        <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-          Standings{mode.kind === "1v1" ? " vs CPU" : ""} · {STANDINGS_LABEL[mode.id] ?? "net wins"}
-        </p>
-        {loading ? (
-          <div className="flex flex-col gap-1.5">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="h-9 animate-pulse rounded-lg bg-neutral-900/70" />
-            ))}
+  const panel = (mode: ModeInfo) => {
+    const versus = mode.kind === "1v1";
+    const online = versus && mode.plays.includes("Online");
+    return (
+      <div
+        className="rounded-[18px] border p-4 sm:p-5"
+        style={{ borderColor: `${mode.color}55`, background: "#121212" }}
+      >
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="flex items-center gap-2 text-lg font-extrabold text-white">
+              <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />
+              {mode.name}
+            </h3>
+            <p className="mt-0.5 text-sm text-neutral-400">{mode.tagline}</p>
           </div>
-        ) : !rows || rows.length === 0 ? (
-          <p className="py-4 text-center text-xs text-neutral-600">No games yet. Be the first on the board!</p>
-        ) : (
-          <ol className="flex flex-col gap-1">
-            <li className="flex items-center gap-2.5 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
-              <span className="w-4 shrink-0" />
-              <span className="flex-1">GM</span>
-              {columnsFor(mode.id).map((c) => (
-                <span key={c.label} title={c.title} className="w-10 shrink-0 text-center sm:w-12">
-                  <IconText text={c.label} />
-                </span>
+          {!versus &&
+            (mode.kind === "Group" && !user ? (
+              <button
+                onClick={() => void signInWithGoogle()}
+                className="inline-flex min-h-12 shrink-0 items-center rounded-[14px] px-5 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
+                style={{ background: mode.color }}
+              >
+                Sign in to play
+              </button>
+            ) : (
+              <Link
+                href={mode.href}
+                className="inline-flex min-h-12 shrink-0 items-center rounded-[14px] px-6 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
+                style={{ background: mode.color }}
+              >
+                Play
+              </Link>
+            ))}
+        </div>
+
+        {versus && (
+          <div className="mt-3 flex flex-col gap-2">
+            <CpuLevelSlider level={level} onChange={chooseLevel} ratings={cpuRatings} />
+            <div className={`grid gap-2 ${online ? "grid-cols-2" : "grid-cols-1"}`}>
+              <Link
+                href={mode.href}
+                // The CPU level goes on as you tap (a Random level is picked then).
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.location.href = withLevel(mode.href, level);
+                }}
+                className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[14px] px-4 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
+                style={{ background: mode.color }}
+              >
+                <Icon name="smart_toy" /> Play vs CPU
+              </Link>
+              {online && (
+                <button
+                  onClick={() => void playOnline(mode.id)}
+                  disabled={finding}
+                  className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[14px] bg-teal-400 px-4 text-[15px] font-extrabold text-teal-950 transition hover:bg-teal-300 disabled:opacity-60"
+                >
+                  <Icon name="public" /> {finding ? "Finding…" : user ? "Play online" : "Sign in · online"}
+                </button>
+              )}
+            </div>
+            {online && (
+              <p className="text-center text-[11px] text-neutral-500">
+                {onlineError ?? "Online joins an open game of this mode, or opens one · a day a move · rated"}
+              </p>
+            )}
+          </div>
+        )}
+
+        <div className="mt-3 border-t border-neutral-800/50 pt-3">
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+            Standings · {STANDINGS_LABEL[mode.id] ?? "rating"}
+          </p>
+          {loading ? (
+            <div className="flex flex-col gap-1.5">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="h-9 animate-pulse rounded-lg bg-neutral-900/70" />
               ))}
-            </li>
-            {rows.map((row, i) => {
-              const isMe = user?.id === row.user_id;
-              return (
-                <li key={row.user_id}>
-                  <Link
-                    href={`/profile/${row.user_id}`}
-                    className={`flex items-center gap-2.5 rounded-lg border px-3 py-1.5 transition hover:border-amber-500/50 ${
-                      isMe ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800/60 bg-neutral-900/30"
-                    }`}
-                  >
-                    <span className="w-4 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-500">
-                      {i + 1}
-                    </span>
-                    <Avatar name={row.display_name} url={row.avatar_url} size={22} />
-                    <span className="min-w-0 flex-1 truncate text-xs font-semibold text-white">
-                      {row.display_name}
-                      {isMe && <span className="ml-1 text-[9px] font-bold uppercase text-amber-400">you</span>}
-                    </span>
-                    {row.stats ? (
-                      row.stats.map((cell, ci) => (
+            </div>
+          ) : !rows || rows.length === 0 ? (
+            <p className="py-4 text-center text-xs text-neutral-600">No games yet. Be the first on the board!</p>
+          ) : (
+            <ol className="flex flex-col gap-1">
+              <li className="flex items-center gap-2.5 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
+                <span className="w-4 shrink-0" />
+                <span className="flex-1">GM</span>
+                {columnsFor(mode.id).map((c) => (
+                  <span key={c.label} title={c.title} className="w-12 shrink-0 text-center sm:w-14">
+                    <IconText text={c.label} />
+                  </span>
+                ))}
+              </li>
+              {rows.map((row, i) => {
+                const isMe = user?.id === row.user_id;
+                return (
+                  <li key={row.user_id}>
+                    <Link
+                      href={`/profile/${row.user_id}`}
+                      className={`flex items-center gap-2.5 rounded-lg border px-3 py-1.5 transition hover:border-amber-500/50 ${
+                        isMe ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800/60 bg-neutral-900/30"
+                      }`}
+                    >
+                      <span className="w-4 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-500">
+                        {i + 1}
+                      </span>
+                      <Avatar name={row.display_name} url={row.avatar_url} size={22} />
+                      <span className="min-w-0 flex-1 truncate text-xs font-semibold text-white">
+                        {row.display_name}
+                        {isMe && <span className="ml-1 text-[9px] font-bold uppercase text-amber-400">you</span>}
+                      </span>
+                      {row.stats ? (
+                        row.stats.map((cell, ci) => (
+                          <span
+                            key={ci}
+                            className={`w-12 shrink-0 whitespace-nowrap text-center font-mono text-[11px] font-bold sm:w-14 sm:text-xs ${
+                              cell.empty
+                                ? "text-neutral-600"
+                                : (cell.main ?? ci === 0)
+                                  ? "text-amber-400"
+                                  : "text-neutral-300"
+                            }`}
+                          >
+                            {cell.text}
+                          </span>
+                        ))
+                      ) : mode.id === "gauntlet" && row.best_streak != null ? (
+                        <span className="w-12 shrink-0 text-center font-mono text-xs font-bold text-amber-400 sm:w-14">
+                          <Icon name="local_fire_department" /> {row.best_streak}
+                        </span>
+                      ) : (
                         <span
-                          key={ci}
-                          className={`w-10 shrink-0 text-center font-mono text-xs font-bold sm:w-12 ${
-                            cell.empty
-                              ? "text-neutral-600"
-                              : (cell.main ?? ci === 0)
-                                ? "text-amber-400"
-                                : "text-neutral-300"
+                          className={`w-12 shrink-0 text-center font-mono text-xs font-bold sm:w-14 ${
+                            row.net_wins > 0
+                              ? "text-amber-400"
+                              : row.net_wins === 0
+                                ? "text-neutral-400"
+                                : "text-red-400"
                           }`}
                         >
-                          {cell.text}
+                          {row.net_wins > 0 ? "+" : ""}
+                          {row.net_wins}
                         </span>
-                      ))
-                    ) : mode.id === "gauntlet" && row.best_streak != null ? (
-                      <span className="w-10 shrink-0 text-center font-mono text-xs font-bold text-amber-400 sm:w-12">
-                        <Icon name="local_fire_department" /> {row.best_streak}
-                      </span>
-                    ) : (
-                      <span
-                        className={`w-10 shrink-0 text-center font-mono text-xs font-bold sm:w-12 ${
-                          row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"
-                        }`}
-                      >
-                        {row.net_wins > 0 ? "+" : ""}
-                        {row.net_wins}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        )}
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <section aria-labelledby="modes-h" className="flex w-full flex-col gap-3 text-left">
@@ -609,82 +627,16 @@ export default function AlternativeModes() {
 }
 
 /**
- * Top GMs for one mode by net wins. Uses the get_mode_leaderboard RPC
- * (supabase/mode-leaderboard.sql) and falls back to aggregating games
- * client-side if the RPC hasn't been created yet.
+ * Top GMs for one mode: by rating (every 1v1 mode and The Cut), except
+ * Gauntlet (longest streak) and Playoff Run (deepest runs).
  */
 async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
-
-  // Gauntlet: rank by longest consecutive win streak
   if (modeId === "gauntlet") return fetchGauntletStreaks();
-  // Standard games vs the CPU are saved as "cpu".
-  if (modeId === "standard") return fetchWinsStandings("cpu");
-  // The Cut (group_matches.mode "gauntlet"): its rating
-  if (modeId === "group-gauntlet") return fetchRatingStandings("gauntlet");
   // Playoff: titles, then finals, semis and runs as tiebreakers
   if (modeId === "playoff-run") return fetchPlayoffStandings();
-  // Deficit: wins, then the biggest budget gap won from, then fewer games
-  if (modeId === "deficit") return fetchDeficitStandings();
-  // Mystery, Blacktop, Full GM: wins, then fewer games
-  if (
-    modeId === "mystery" ||
-    modeId === "blacktop" ||
-    modeId === "full-gm" ||
-    modeId === "nomination" ||
-    modeId === "sunk-cost" ||
-    modeId === "second-price" ||
-    modeId === "sealed-list" ||
-    modeId === "package-deal" ||
-    modeId === "falling-price" ||
-    modeId === "downhill" ||
-    modeId === "xfactor"
-  )
-    return fetchWinsStandings(modeId);
-
-  const { data, error } = await supabase.rpc("get_mode_leaderboard", { p_mode: modeId, p_limit: TOP_N });
-  if (!error && data) {
-    return (data as Record<string, unknown>[]).map((r) => ({
-      user_id: String(r.user_id),
-      display_name: (r.display_name as string) ?? "GM",
-      avatar_url: (r.avatar_url as string | null) ?? null,
-      wins: Number(r.wins),
-      losses: Number(r.losses),
-      net_wins: Number(r.net_wins),
-    }));
-  }
-
-  // Fallback: every game of this mode, aggregated per user.
-  const { data: games } = await supabase.from("games").select("user_id, user_won").eq("mode", modeId).limit(10000);
-  if (!games || games.length === 0) return [];
-
-  const byUser = new Map<string, { wins: number; losses: number }>();
-  for (const g of games as { user_id: string; user_won: boolean }[]) {
-    const rec = byUser.get(g.user_id) ?? { wins: 0, losses: 0 };
-    if (g.user_won) rec.wins++;
-    else rec.losses++;
-    byUser.set(g.user_id, rec);
-  }
-
-  const top = Array.from(byUser.entries())
-    .map(([user_id, r]) => ({ user_id, ...r, net_wins: r.wins - r.losses }))
-    .sort((a, b) => b.net_wins - a.net_wins || b.wins - a.wins)
-    .slice(0, TOP_N);
-
-  const { data: profiles } = await supabase
-    .from("profiles")
-    .select("id, display_name, avatar_url")
-    .in(
-      "id",
-      top.map((t) => t.user_id),
-    );
-  const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
-
-  return top.map((t) => ({
-    ...t,
-    display_name: (byId.get(t.user_id)?.display_name as string) ?? "GM",
-    avatar_url: (byId.get(t.user_id)?.avatar_url as string | null) ?? null,
-  }));
+  // The Cut is rated as "gauntlet" (group_matches.mode); the rest by their own id.
+  return fetchRatingStandings(modeId === "group-gauntlet" ? "gauntlet" : modeId);
 }
 
 /** Gauntlet leaderboard: longest consecutive win streak per user. */
@@ -818,68 +770,7 @@ function compareRank(a: number[], b: number[]): number {
   return 0;
 }
 
-const CPU_BUDGET = 25;
-
-/**
- * Deficit leaderboard: total wins, so playing a hard game never costs you a
- * spot. Ties go to the biggest budget gap won from ($25 minus your budget),
- * then to fewer games played. Games saved before start_budget existed count
- * toward wins and games but have no gap.
- */
-async function fetchDeficitStandings(): Promise<ModeLeaderRow[]> {
-  if (!supabase) return [];
-
-  type Row = { user_id: string; user_won: boolean; start_budget?: number | null };
-  const first = await supabase
-    .from("games")
-    .select("user_id, user_won, start_budget")
-    .eq("mode", "deficit")
-    .limit(10000);
-  let games = first.data as Row[] | null;
-  let error = first.error;
-  if (error) {
-    // start_budget column not added yet (supabase/start-budget.sql)
-    const retry = await supabase.from("games").select("user_id, user_won").eq("mode", "deficit").limit(10000);
-    games = retry.data as Row[] | null;
-    error = retry.error;
-  }
-  if (error) console.error("Deficit standings:", error.message);
-  if (!games || games.length === 0) return [];
-
-  const byUser = new Map<string, { wins: number; losses: number; best: number }>();
-  for (const g of games as Row[]) {
-    const rec = byUser.get(g.user_id) ?? { wins: 0, losses: 0, best: 0 };
-    if (g.user_won) {
-      rec.wins++;
-      if (g.start_budget != null) rec.best = Math.max(rec.best, CPU_BUDGET - g.start_budget);
-    } else rec.losses++;
-    byUser.set(g.user_id, rec);
-  }
-
-  const top = Array.from(byUser.entries())
-    .map(([user_id, r]) => ({
-      user_id,
-      wins: r.wins,
-      losses: r.losses,
-      net_wins: r.wins - r.losses,
-      best: r.best,
-      played: r.wins + r.losses,
-    }))
-    // Fewer games ranks higher at the very end, so negate it.
-    .sort((a, b) => compareRank([a.wins, a.best, -a.played], [b.wins, b.best, -b.played]))
-    .slice(0, TOP_N)
-    .map(({ best, ...t }) => ({
-      ...t,
-      stats: [
-        { text: best > 0 ? `$${best}` : "–", empty: best === 0 },
-        { text: String(t.wins), empty: t.wins === 0, main: true },
-      ],
-    }));
-
-  return withProfiles(top);
-}
-
-/** A group mode's top GMs by rating (at least one game in it). */
+/** A mode's top GMs by rating (at least one rated game in it). */
 async function fetchRatingStandings(format: string): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
   const { data, error } = await supabase
@@ -897,7 +788,10 @@ async function fetchRatingStandings(format: string): Promise<ModeLeaderRow[]> {
       wins: r.wins,
       losses: r.losses,
       net_wins: r.wins - r.losses,
-      stats: [{ text: String(Math.round(r.rating)), empty: false }],
+      stats: [
+        { text: String(Math.round(r.rating)), empty: false },
+        { text: `${r.wins}–${r.losses}`, empty: false, main: false },
+      ],
     }));
   return withProfiles(top);
 }
@@ -920,35 +814,4 @@ async function withProfiles<T extends { user_id: string }>(
     display_name: (byId.get(t.user_id)?.display_name as string) ?? "GM",
     avatar_url: (byId.get(t.user_id)?.avatar_url as string | null) ?? null,
   }));
-}
-
-/** Wins-only leaderboard (Mystery, Blacktop, Full GM, Nomination): total wins, ties to fewer games played. */
-async function fetchWinsStandings(modeId: string): Promise<ModeLeaderRow[]> {
-  if (!supabase) return [];
-  const { data: games, error } = await supabase
-    .from("games")
-    .select("user_id, user_won")
-    .eq("mode", modeId)
-    .limit(10000);
-  if (error) console.error(`${modeId} standings:`, error.message);
-  if (!games || games.length === 0) return [];
-
-  const byUser = new Map<string, { wins: number; losses: number }>();
-  for (const g of games as { user_id: string; user_won: boolean }[]) {
-    const rec = byUser.get(g.user_id) ?? { wins: 0, losses: 0 };
-    if (g.user_won) rec.wins++;
-    else rec.losses++;
-    byUser.set(g.user_id, rec);
-  }
-
-  const top = Array.from(byUser.entries())
-    .map(([user_id, r]) => ({ user_id, ...r, net_wins: r.wins - r.losses }))
-    .sort((a, b) => compareRank([a.wins, -(a.wins + a.losses)], [b.wins, -(b.wins + b.losses)]))
-    .slice(0, TOP_N)
-    .map((t) => ({
-      ...t,
-      stats: [{ text: String(t.wins), empty: t.wins === 0 }],
-    }));
-
-  return withProfiles(top);
 }
