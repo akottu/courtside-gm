@@ -19,6 +19,7 @@ import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed } from "@/lib/rng";
 import { simulateSeries, teamStrength } from "@/lib/simulation";
 import { HINT_COSTS, revealAll, type HintType } from "@/lib/mystery";
+import { hintSpend } from "@/lib/mysteryBrain";
 import { useModeDraft } from "@/lib/useModeDraft";
 
 export default function MysteryPage() {
@@ -56,7 +57,8 @@ function MysteryInner() {
       router.replace("/");
       return;
     }
-    setDraft(createModeDraft({ category: poolId, pool, difficulty: DIFFICULTY }));
+    // mode: the CPU only knows what a person would, plus the hints it buys (lib/mysteryBrain).
+    setDraft(createModeDraft({ category: poolId, pool, difficulty: DIFFICULTY, mode: "mystery" }));
   }, [params, router, setDraft, DIFFICULTY]);
 
   // Hints belong to the player up for bid: a new player starts with none.
@@ -77,6 +79,7 @@ function MysteryInner() {
   );
 
   const done = draft?.phase === "done";
+  const cpuHintSpend = draft ? hintSpend(draft, "cpu") : 0;
   const series = useMemo(
     () =>
       draft && done ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `mys-${draft.category}`) : null,
@@ -105,7 +108,16 @@ function MysteryInner() {
         onPass={pass}
         onPlace={place}
         renderBiddingCard={(player) => <MysteryCard revealed={revealAll(player, hints)} />}
-        belowCard={<HintShop bought={hints} budget={draft.userBudget} spent={hintsSpent} onBuy={buyHint} />}
+        belowCard={
+          <>
+            <HintShop bought={hints} budget={draft.userBudget} spent={hintsSpent} onBuy={buyHint} />
+            {cpuHintSpend > 0 && (
+              <p className="mt-2 text-center text-xs text-neutral-500">
+                The CPU has spent ${cpuHintSpend} on hints of its own
+              </p>
+            )}
+          </>
+        }
       />
     );
   }
@@ -125,7 +137,8 @@ function MysteryInner() {
       status={
         <div className="rounded-xl border border-purple-500/30 bg-purple-500/5 px-4 py-2.5 text-center text-xs text-purple-300">
           <Icon name="help" /> Mystery Draft · <PoolLabel id={draft.category} /> · you spent{" "}
-          <span className="font-bold">${hintsSpent}</span> on hints
+          <span className="font-bold">${hintsSpent}</span> on hints, the CPU{" "}
+          <span className="font-bold">${cpuHintSpend}</span>
         </div>
       }
       save={

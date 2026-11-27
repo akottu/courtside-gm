@@ -33,10 +33,14 @@ export default function FallingPricePage() {
 const TICK_MS = 750;
 /** Highest a player opens at. */
 const MAX_START = 15;
+/** The countdown before the price starts falling: 3, 2, 1, a beat each. */
+const COUNTDOWN = 3;
+const COUNT_MS = 800;
 
 /**
  * Falling Price: the standard 5-man, $25 draft as a live Dutch auction. Each
- * player opens high and the price drops $1 a tick; the first GM to grab him
+ * player is shown with a 3-2-1 countdown (grab him then and he's yours at the
+ * opening price, before the CPU can move); then the price drops $1 a tick, and the first GM to grab him
  * pays the price on the clock. The CPU grabs once the price reaches what he's
  * worth to it, after a short reaction, so you can beat it to a player by
  * grabbing a dollar sooner. If nobody grabs him by $0 he goes to the back
@@ -163,6 +167,8 @@ function FallingClock({
   const round = draft.history.length;
   const start = Math.max(0, Math.min(MAX_START, Math.max(draft.userBudget, draft.cpuBudget)));
   const [price, setPrice] = useState(start);
+  // The countdown before the price starts to fall (0 once it's falling).
+  const [count, setCount] = useState(COUNTDOWN);
   const [cpuWatching, setCpuWatching] = useState(false);
   const settled = useRef(false);
 
@@ -178,6 +184,7 @@ function FallingClock({
   useEffect(() => {
     settled.current = false;
     setPrice(start);
+    setCount(COUNTDOWN);
     setCpuWatching(false);
   }, [player?.id, round, start]);
 
@@ -195,24 +202,31 @@ function FallingClock({
     [round, setDraft],
   );
 
+  // 3, 2, 1: time to size him up. Grabbing now takes him at the opening price.
+  useEffect(() => {
+    if (!player || settled.current || count <= 0) return;
+    const t = setTimeout(() => setCount(count - 1), COUNT_MS);
+    return () => clearTimeout(t);
+  }, [count, player]);
+
   // Tick down; at $0 with nobody in, the player goes back.
   useEffect(() => {
-    if (!player || settled.current) return;
+    if (!player || settled.current || count > 0) return;
     const t = setTimeout(() => {
       if (price > 0) setPrice(price - 1);
       else finish("nobody", 0);
     }, TICK_MS);
     return () => clearTimeout(t);
-  }, [price, player, finish]);
+  }, [price, player, finish, count]);
 
   // The CPU grabs once the price reaches its limit, after a short reaction.
   useEffect(() => {
-    if (!player || settled.current || cpuLimit < 0 || price > cpuLimit) return;
+    if (!player || settled.current || count > 0 || cpuLimit < 0 || price > cpuLimit) return;
     setCpuWatching(true);
     const reaction = 220 + Math.round(random(`falling-react:${player.id}:${round}`) * 380);
     const t = setTimeout(() => finish("cpu", price), reaction);
     return () => clearTimeout(t);
-  }, [price, cpuLimit, player, round, finish]);
+  }, [price, cpuLimit, player, round, finish, count]);
 
   const canGrab = price <= draft.userBudget;
   const grab = useCallback(() => {
@@ -235,11 +249,29 @@ function FallingClock({
   return (
     <div className="flex w-full flex-col gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-4">
       <div className="flex items-baseline justify-between">
-        <span className="text-sm text-neutral-400">Price now</span>
+        <span className="text-sm text-neutral-400">{count > 0 ? "Opens at" : "Price now"}</span>
         <span className="font-mono text-5xl font-extrabold text-amber-400" aria-live="polite">
           ${price}
         </span>
       </div>
+      {count > 0 && (
+        <div className="flex items-center justify-center gap-3" aria-live="assertive">
+          {Array.from({ length: COUNTDOWN }, (_, i) => COUNTDOWN - i).map((n) => (
+            <span
+              key={n}
+              className={`flex h-11 w-11 items-center justify-center rounded-full border-2 font-mono text-xl font-extrabold transition ${
+                n === count
+                  ? "scale-110 border-violet-400 bg-violet-400/15 text-white"
+                  : n > count
+                    ? "border-neutral-800 text-neutral-700"
+                    : "border-neutral-700 text-neutral-500"
+              }`}
+            >
+              {n}
+            </span>
+          ))}
+        </div>
+      )}
       <div className="h-2 overflow-hidden rounded-full bg-neutral-800" aria-hidden>
         <div
           className="h-full rounded-full bg-violet-400 transition-all duration-700 ease-linear"
@@ -254,7 +286,11 @@ function FallingClock({
         {canGrab ? `Grab him for $${price}` : `You have $${draft.userBudget}: wait for it`}
       </button>
       <p className="text-center text-xs text-neutral-500">
-        {cpuWatching ? "The CPU is reaching for him…" : "Drops $1 a tick · Space to grab · nobody by $0 sends him back"}
+        {count > 0
+          ? "Grab him before the count runs out and he's yours at the top price · Space to grab"
+          : cpuWatching
+            ? "The CPU is reaching for him…"
+            : "Drops $1 a tick · Space to grab · nobody by $0 sends him back"}
       </p>
     </div>
   );

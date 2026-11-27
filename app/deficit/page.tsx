@@ -19,7 +19,7 @@ import { random, setSeed } from "@/lib/rng";
 import { simulateSeries, teamStrength } from "@/lib/simulation";
 import { useModeDraft } from "@/lib/useModeDraft";
 
-const CPU_BUDGET = 25;
+const FULL_BUDGET = 25;
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 
 export default function DeficitPage() {
@@ -36,26 +36,29 @@ function DeficitInner() {
   const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const origin = useGameOrigin();
-  const startingBudget = useRef(CPU_BUDGET);
+  // Each side's starting money: a coin flip picks who starts short.
+  const budgets = useRef({ user: FULL_BUDGET, cpu: FULL_BUDGET });
   const initRef = useRef(false);
 
-  // Random pool and a random $10-20 budget against the CPU's $25. Set up
-  // after mount so the server render and the first client render agree.
+  // Random pool; a coin flip picks the side that starts with a random $10-20
+  // against the other's $25. Set up after mount so the server render and the
+  // first client render agree.
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
     setSeed(`deficit-${Date.now()}`);
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
-    const userBudget = 10 + Math.floor(random("deficit-budget") * 11);
-    startingBudget.current = userBudget;
+    const short = 10 + Math.floor(random("deficit-budget") * 11);
+    const userShort = random("deficit-side") < 0.5;
+    budgets.current = { user: userShort ? short : FULL_BUDGET, cpu: userShort ? FULL_BUDGET : short };
     setDraft(
       createModeDraft({
         category: poolId,
         pool: drawPool(poolId),
         difficulty: DIFFICULTY,
-        userBudget,
-        cpuBudget: CPU_BUDGET,
+        userBudget: budgets.current.user,
+        cpuBudget: budgets.current.cpu,
         mode: "deficit",
       }),
     );
@@ -76,13 +79,23 @@ function DeficitInner() {
     );
   }
 
-  const deficit = CPU_BUDGET - startingBudget.current;
+  const { user: userStart, cpu: cpuStart } = budgets.current;
+  const userShort = userStart < cpuStart;
+  const gap = Math.abs(cpuStart - userStart);
   const banner = (
-    <div className="rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-2.5 text-center text-xs text-red-300">
-      <Icon name="trending_down" /> You start with{" "}
-      <span className="font-bold text-red-400">${startingBudget.current}</span> vs the CPU&rsquo;s{" "}
-      <span className="font-bold text-neutral-300">${CPU_BUDGET}</span> &mdash;{" "}
-      <span className="font-bold text-red-400">${deficit} deficit</span>
+    <div
+      className={`rounded-xl border px-4 py-2.5 text-center text-xs ${
+        userShort
+          ? "border-red-500/20 bg-red-500/5 text-red-300"
+          : "border-emerald-500/20 bg-emerald-500/5 text-emerald-300"
+      }`}
+    >
+      <Icon name={userShort ? "trending_down" : "trending_up"} /> You start with{" "}
+      <span className={`font-bold ${userShort ? "text-red-400" : "text-emerald-400"}`}>${userStart}</span> vs the
+      CPU&rsquo;s <span className="font-bold text-neutral-300">${cpuStart}</span> &mdash;{" "}
+      <span className={`font-bold ${userShort ? "text-red-400" : "text-emerald-400"}`}>
+        {userShort ? `$${gap} short` : `$${gap} ahead`}
+      </span>
     </div>
   );
 
@@ -117,9 +130,13 @@ function DeficitInner() {
       cpuStrength={cpuStrength}
       recapSeries={series}
       resultText={
-        won
-          ? `UNDERDOG WINS ${series.userWins}-${series.cpuWins}!`
-          : `DEFICIT TOO DEEP ${series.userWins}-${series.cpuWins}`
+        userShort
+          ? won
+            ? `UNDERDOG WINS ${series.userWins}-${series.cpuWins}!`
+            : `DEFICIT TOO DEEP ${series.userWins}-${series.cpuWins}`
+          : won
+            ? `HELD ON ${series.userWins}-${series.cpuWins}`
+            : `UPSET BY THE CPU ${series.userWins}-${series.cpuWins}`
       }
       status={banner}
       save={
@@ -134,7 +151,9 @@ function DeficitInner() {
             cpuAvgRating: cpuStrength,
             seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
             userWon: won,
-            startBudget: startingBudget.current,
+            // Saved as $25 plus your edge, so it's below 25 when you started short
+            // and above when the CPU did (lib/cpuRating reads the gap from it).
+            startBudget: FULL_BUDGET + userStart - cpuStart,
             draftHistory: historyOf(draft.history),
             seriesLog: seriesLogOf(series),
           }}

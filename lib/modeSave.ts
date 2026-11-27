@@ -91,7 +91,7 @@ export interface ModeSaveParams {
   userWon: boolean;
   draftHistory?: unknown[];
   seriesLog?: unknown[];
-  /** The user's starting budget, when the mode changes it (Deficit). */
+  /** Deficit: $25 plus the user's starting edge over the CPU ($15 when $10 short, $35 when $10 ahead). */
   startBudget?: number;
 }
 

@@ -74,6 +74,20 @@ export const DEV_NOTES: DevNote[] = [
         "Deficit ratings",
         "Your rating change now fully counts the budget gap: every dollar you start short makes a win worth more and a loss cost less, and the side with more money gains less for winning.",
       ],
+      ["Deficit vs the CPU", "A coin flip now decides who starts short: sometimes you're the one with $25."],
+      ["Coins", "Every game pays coins now, losses included (more against tougher CPUs)."],
+      [
+        "Mystery CPU",
+        "The CPU no longer sees who's up for bid. It knows the pool and whoever's been revealed, and buys hints with its own money like you do.",
+      ],
+      [
+        "Falling Price",
+        "Each player gets a 3-2-1 countdown first. Grab him during it to take him at the top price before the CPU can move.",
+      ],
+      [
+        "Mode standings",
+        "Bots play every mode through the day, and every game ever played in a mode now counts toward its rating board.",
+      ],
     ],
     fixed: [],
   },

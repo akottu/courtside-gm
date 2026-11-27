@@ -45,6 +45,8 @@ import { facilityFor, gmSpread, gmTeamStrength } from "./fullGm";
 import { luckWinProbability, standardSpread } from "./luck";
 import { expandPackageRoster } from "./packageDeal";
 import { isolated } from "./rng";
+import { chooseHints, isMysteryDraft, mysteryView } from "./mysteryBrain";
+import type { HintType } from "./mystery";
 import { teamStrength } from "./simulation";
 import type { Player, Roster, RosterEntry, Side } from "./types";
 
@@ -66,7 +68,7 @@ export const BRAIN_MODES = [
 ] as const;
 export type BrainMode = (typeof BRAIN_MODES)[number];
 
-/** Which mode's CPUs play this draft. Mystery plays like Standard (the CPU always sees ratings). */
+/** Which mode's CPUs play this draft. Mystery plays like Standard, on only what it knows (lib/mysteryBrain). */
 export function cpuModeOf(state: DraftState): BrainMode {
   if (state.mode && (BRAIN_MODES as readonly string[]).includes(state.mode)) return state.mode as BrainMode;
   if (state.packages) return "package-deal";
@@ -472,7 +474,9 @@ export function brainBid(state: DraftState, difficulty?: CpuDifficulty): BidActi
   const tier = tierOf(difficulty);
   const skill = skillFor(cpuModeOf(state), tier);
   const key = `${tier}:${draftKey(state)}`;
-  const seen = perceive({ ...state, humans: [] }, skill.eye, key);
+  // Mystery: only what a person would know, plus its own hints.
+  const known = isMysteryDraft(state) ? mysteryView(state, key) : state;
+  const seen = perceive({ ...known, humans: [] }, skill.eye, key);
   const moment = `${key}:${state.history.length}:${state.currentPlayer.id}`;
   const action = isolated(moment, () =>
     skill.samples > 0
@@ -480,6 +484,14 @@ export function brainBid(state: DraftState, difficulty?: CpuDifficulty): BidActi
       : impatient(quickBid(seen, "cpu"), seen, skill.rush),
   );
   return sloppy(action, state, skill.waste, key);
+}
+
+/** Mystery: the hints the CPU side buys on the player up now (paid with lib/mysteryBrain withHints). */
+export function brainHints(state: DraftState, difficulty?: CpuDifficulty): HintType[] {
+  const tier = tierOf(difficulty ?? state.difficulty);
+  const sharp = testSkill ? 1 - (testSkill.eye / 16) ** (1 / 1.4) : sharpnessOf("standard", tier);
+  const moment = `${tier}:${draftKey(state)}:${state.history.length}:${state.currentPlayer?.id}`;
+  return chooseHints(state, "cpu", sharp, (k) => uniform(`${moment}:hint:${k}`));
 }
 
 /** Who the CPU side nominates. */

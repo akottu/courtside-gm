@@ -75,6 +75,8 @@ export async function rateCpuGame(
   userId: string,
   gameId: string,
   difficulty: string | undefined,
+  /** moveCpu false: only the player's rating moves (bots, and old games rated after the fact). */
+  { moveCpu = true }: { moveCpu?: boolean } = {},
 ): Promise<CpuRatingResult | null> {
   if (!difficulty || !(CPU_TIER_IDS as readonly string[]).concat(["easy", "medium", "hard"]).includes(difficulty)) {
     return null;
@@ -122,8 +124,9 @@ export async function rateCpuGame(
   const cpuRating = (cpu?.rating as number | undefined) ?? CPU_START_RATINGS[tier];
   const won = game.user_won === true;
 
-  // Deficit: you count as weaker by every dollar you started short of the CPU's $25
-  // (head-to-head does the same), so a win pays more and a loss costs less.
+  // Deficit: start_budget is $25 plus your edge over the CPU, so this is your
+  // gap in dollars (below 0 when you started short). The short side counts as
+  // weaker by every dollar (head-to-head does the same): its wins pay more.
   const short = format === "deficit" && typeof game.start_budget === "number" ? game.start_budget - 25 : 0;
   const handicap = short * DEFICIT_ELO_PER_DOLLAR;
 
@@ -141,11 +144,41 @@ export async function rateCpuGame(
     await db.from("games").update({ cpu_tier: null }).eq("id", gameId);
     return null;
   }
-  await db.rpc("bump_cpu_rating", { p_mode: format, p_tier: tier, p_change: cpuChange, p_won: !won });
+  if (moveCpu) await db.rpc("bump_cpu_rating", { p_mode: format, p_tier: tier, p_change: cpuChange, p_won: !won });
   const ratingAfter = typeof after === "number" ? after : before + change;
   await db
     .from("games")
     .update({ rating_change: change, rating_after: ratingAfter, cpu_rating: cpuRating })
     .eq("id", gameId);
   return { format, tier, before: ratingAfter - change, after: ratingAfter, change, cpuRating };
+}
+
+/** The alternative modes' game rows that count toward a rating (Standard is left as it was). */
+const ALT_RATED_MODES = Object.keys(RATED).filter((m) => m !== "cpu" && m !== "standard");
+
+/**
+ * Games in the alternative modes saved before they were rated (or by bots)
+ * get rated after the fact, oldest first, so every game played shows up in
+ * the mode's rating standings. The CPU level wasn't recorded back then, so
+ * they count as against a Starter (every mode's default), and they don't move
+ * the CPU's own rating. Only games over an hour old, so a game that was just
+ * saved is left for its own results screen to rate.
+ */
+export async function rateOldGames(db: SupabaseClient, limit = 40): Promise<string[]> {
+  const { data, error } = await db
+    .from("games")
+    .select("id, user_id")
+    .in("mode", ALT_RATED_MODES)
+    .is("challenge_week", null)
+    .is("cpu_tier", null)
+    .is("rating_change", null)
+    .lt("played_at", new Date(Date.now() - 60 * 60 * 1000).toISOString())
+    .order("played_at", { ascending: true })
+    .limit(limit);
+  if (error) return [`old games: ${error.message}`];
+  let rated = 0;
+  for (const g of (data ?? []) as { id: string; user_id: string }[]) {
+    if (await rateCpuGame(db, g.user_id, g.id, "starter", { moveCpu: false })) rated++;
+  }
+  return rated > 0 ? [`rated ${rated} older games`] : [];
 }

@@ -1,6 +1,7 @@
 import { TRAIT_KIND, type XFactorState } from "./xfactor";
 import { drawFromPool } from "./categories";
-import { brainBid, brainNomination } from "./cpuBrain";
+import { brainBid, brainHints, brainNomination } from "./cpuBrain";
+import { isMysteryDraft, withHints, type MysteryHints } from "./mysteryBrain";
 import type { CpuDifficulty } from "./cpu";
 import { getDraftRules, type DraftRules, type DraftRulesId } from "./draftRules";
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
@@ -129,6 +130,8 @@ export interface DraftState {
    * Price, Sealed List, Mystery): the CPU plays each mode's own tiers.
    */
   mode?: string;
+  /** Mystery: the hints each side bought on the player up now, and its total spent on hints (lib/mysteryBrain). */
+  mysteryHints?: MysteryHints;
 }
 
 export function rulesOf(state: Pick<DraftState, "rules">): DraftRules {
@@ -330,7 +333,9 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
 // The CPU game: the user's action against the CPU bidder.
 export function submitUserAction(state: DraftState, action: BidAction): DraftState {
   if (state.phase !== "bidding" || !state.currentPlayer) return state;
-  return resolveRound(state, action, cpuActionFor(state));
+  // Mystery: the CPU buys any hints it wants with its own money, then bids on what it knows.
+  const s = isMysteryDraft(state) ? withHints(state, "cpu", brainHints(state)) : state;
+  return resolveRound(s, action, cpuActionFor(s));
 }
 
 /** Downhill: the most a side may bid now (one under its last real bid; $0 always works). */
@@ -790,6 +795,7 @@ export function flipPerspective(state: DraftState): DraftState {
     history: state.history.map(reveal),
     humans: state.humans.map((h) => side(h) as Side),
     ...(state.downhill ? { downhill: { user: state.downhill.cpu, cpu: state.downhill.user } } : {}),
+    ...(state.mysteryHints ? { mysteryHints: { user: state.mysteryHints.cpu, cpu: state.mysteryHints.user } } : {}),
     ...(state.nomination
       ? {
           nomination: { ...state.nomination, next: side(state.nomination.next) as Side, by: side(state.nomination.by) },

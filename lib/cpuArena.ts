@@ -165,11 +165,11 @@ export function duel(mode: ArenaMode, a: Contender, b: Contender, seed: string):
   return s.phase === "done" ? 1 - cpuWinChance(s) : 0.5;
 }
 
-/** The finished draft from one duel (for looking into what happened). */
-export function duelDraft(mode: ArenaMode, a: Contender, b: Contender, seed: string): DraftState {
+/** The finished draft from one duel (for looking into what happened, and the bots' games). */
+export function duelDraft(mode: ArenaMode, a: Contender, b: Contender, seed: string, pool?: string): DraftState {
   setSeed(seed);
   try {
-    const poolId = ARENA_POOLS[Math.floor(random(`${seed}:pool`) * ARENA_POOLS.length)];
+    const poolId = pool ?? ARENA_POOLS[Math.floor(random(`${seed}:pool`) * ARENA_POOLS.length)];
     let s = newDraft(mode, poolId, seed);
     if (mode === "sealed-list") {
       s = settle(resolveSealed(s, sealedList(s, "user", a), sealedList(s, "cpu", b)));

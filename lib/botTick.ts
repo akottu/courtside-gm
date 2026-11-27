@@ -7,6 +7,8 @@
  * scheduled GitHub Action calls, and the daily cron also hits.
  */
 import { franchiseBots } from "./franchiseServer";
+import { BOT_MODES, playAndSaveBotGame } from "./botGames";
+import { rateOldGames } from "./cpuRating";
 import { botDue, botPlan, botRoll, botWindow, BOT_IDS, isBot, onlineBots } from "./bots";
 import { closeExpiredGroups } from "./groupCron";
 import { playBotRun } from "./groupGauntletServer";
@@ -147,6 +149,33 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
   } catch (e) {
     log.push(`franchise: ${(e as Error).message}`);
   }
+
+  // 8. Online bots play the alternative modes against the CPU: up to three
+  //    games a window each, at planned moments, every game saved and rated.
+  for (const bot of online) {
+    const due = [0, 1, 2].filter((n) => botDue(bot, `solo-${n}`, 0.75, 0.9, now)).length;
+    if (due === 0) continue;
+    const { count } = await db
+      .from("games")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", bot.id)
+      .in("mode", BOT_MODES as unknown as string[])
+      .gte("played_at", new Date(win.start).toISOString());
+    const played = count ?? 0;
+    if (played >= due) continue;
+    // One game per pass, so a pass stays quick.
+    const mode = BOT_MODES[Math.floor(botRoll(bot.id, "solo-mode", win.index, played) * BOT_MODES.length)];
+    await step("solo", async () => {
+      log.push(await playAndSaveBotGame(db, bot, mode, `solo-${bot.id}-${win.index}-${played}`));
+      return null;
+    });
+  }
+
+  // 9. Older alternative-mode games that were saved before they were rated.
+  await step("old games", async () => {
+    log.push(...(await rateOldGames(db)));
+    return null;
+  });
 
   return log;
 }

@@ -244,7 +244,7 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
 
 /**
  * A mode's draft against the CPU, for screens that play a mode through the
- * head-to-head setup (X-Factor). Same setup as head-to-head; in Deficit you're the short side.
+ * head-to-head setup (X-Factor). Same setup as head-to-head (in Deficit a coin flip picks who's short).
  * Must run inside the game's seed.
  */
 export function createSoloModeDraft(
@@ -253,10 +253,7 @@ export function createSoloModeDraft(
   difficulty: CpuDifficulty,
   xfactor = false,
 ): DraftState {
-  let d: DraftState = { ...createMatchDraft(modeId, category, xfactor), difficulty, humans: ["user"] };
-  if (modeId === "deficit" && d.userBudget > d.cpuBudget)
-    d = { ...d, userBudget: d.cpuBudget, cpuBudget: d.userBudget };
-  return d;
+  return { ...createMatchDraft(modeId, category, xfactor), difficulty, humans: ["user"] };
 }
 
 /** Each side's starting budget, read back from a draft (for Deficit's handicap). */

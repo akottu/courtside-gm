@@ -15,7 +15,16 @@ import {
   simulateBlacktopSeries,
 } from "./blacktop";
 import { chemistryBoost } from "./chemistry";
-import type { CpuDifficulty } from "./cpu";
+import { CPU_TIER_IDS, normalizeDifficulty, type CpuDifficulty, type CpuTier } from "./cpu";
+import { duelDraft } from "./cpuArena";
+import { brainHints } from "./cpuBrain";
+import { isMysteryDraft, withHints } from "./mysteryBrain";
+import { modeStrength } from "./modes";
+import { expandPackageRoster } from "./packageDeal";
+import { xfactorSeries } from "./xfactorSeries";
+import { rateCpuGame } from "./cpuRating";
+import type { Bot } from "./bots";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   cpuActionFor,
   createModeDraft,
@@ -38,7 +47,7 @@ import { random, setSeed } from "./rng";
 import { simulateSeries, teamStrength } from "./simulation";
 import type { Player } from "./types";
 
-/** The modes bots play, one game per mode per night. */
+/** The modes bots play: every alternative mode (lib/botTick through the day, plus one each a night). */
 export const BOT_MODES = [
   "deficit",
   "mystery",
@@ -46,9 +55,27 @@ export const BOT_MODES = [
   "full-gm",
   "nomination",
   "sunk-cost",
+  "xfactor",
+  "second-price",
+  "sealed-list",
+  "package-deal",
+  "falling-price",
+  "downhill",
   "gauntlet",
   "playoff-run",
 ] as const;
+
+/** Modes the bots play through the CPU arena's draft (both sides are CPU brains there). */
+const ARENA_BOT_MODES = [
+  "xfactor",
+  "second-price",
+  "sealed-list",
+  "package-deal",
+  "falling-price",
+  "downhill",
+] as const;
+type ArenaBotMode = (typeof ARENA_BOT_MODES)[number];
+const isArenaBotMode = (m: string): m is ArenaBotMode => (ARENA_BOT_MODES as readonly string[]).includes(m);
 export type BotMode = (typeof BOT_MODES)[number];
 
 /** Gauntlet ladder, as on app/gauntlet: five rounds per tier, Legend forever. */
@@ -72,6 +99,11 @@ export function playBotDraft(start: DraftState, botSkill: CpuDifficulty): DraftS
       if (!pick) break;
       s = nominate(s, s.nomination.next, pick.id);
     } else if (s.phase === "bidding") {
+      // Mystery: the bot buys its own hints first, as a person would.
+      if (isMysteryDraft(s)) {
+        const mine = flipPerspective(s);
+        s = flipPerspective(withHints(mine, "cpu", brainHints(mine, botSkill)));
+      }
       s = submitUserAction(s, cpuActionFor(flipPerspective(s), botSkill));
     } else if (s.phase === "placing" && s.pendingEntry && s.placementOptions) {
       s = placeUserPick(s, pickSlotFromOptions(s.pendingEntry.player.positions, s.placementOptions, rulesOf(s)));
@@ -142,7 +174,10 @@ export function playBotGame(
   botSkill: CpuDifficulty,
   seed: string,
   gauntletRound = 1,
+  /** The CPU level it plays (the 1v1 modes; runs pick their own). */
+  opponent?: CpuDifficulty,
 ): BotGameRow | null {
+  if (isArenaBotMode(mode)) return playArenaBotGame(mode, botId, botSkill, seed, opponent ?? "starter");
   setSeed(seed);
 
   if (mode === "blacktop") {
@@ -153,7 +188,7 @@ export function playBotGame(
       createModeDraft({
         category: poolId,
         pool,
-        difficulty: "starter",
+        difficulty: opponent ?? "starter",
         rules: "blacktop",
         userBudget: BLACKTOP_BUDGET,
         cpuBudget: BLACKTOP_BUDGET,
@@ -184,7 +219,7 @@ export function playBotGame(
       createModeDraft({
         category: poolId,
         pool,
-        difficulty: "all-star",
+        difficulty: opponent ?? "all-star",
         rules: "full-gm",
         userBudget: GM_BUDGET,
         cpuBudget: GM_BUDGET,
@@ -204,15 +239,21 @@ export function playBotGame(
   // The rest are standard 5-man drafts.
   const poolId = pickRandomPool();
   const sunk = mode === "sunk-cost";
-  const startBudget = mode === "deficit" ? 10 + Math.floor(random("deficit-budget") * 11) : sunk ? 50 : undefined;
+  // Deficit: a coin flip picks the side that starts with $10-20 against $25.
+  const deficitShort = mode === "deficit" ? 10 + Math.floor(random("deficit-budget") * 11) : 0;
+  const botShort = random("deficit-side") < 0.5;
+  const startBudget = mode === "deficit" ? (botShort ? deficitShort : 25) : sunk ? 50 : undefined;
+  const cpuStart = mode === "deficit" ? (botShort ? 25 : deficitShort) : sunk ? 50 : 25;
   const cpuDifficulty: CpuDifficulty =
-    mode === "gauntlet" ? gauntletTier(gauntletRound) : mode === "playoff-run" ? "all-star" : "starter";
+    mode === "gauntlet" ? gauntletTier(gauntletRound) : mode === "playoff-run" ? "all-star" : (opponent ?? "starter");
   const created = createModeDraft({
     category: poolId,
     pool: drawPool(poolId),
     difficulty: cpuDifficulty,
     userBudget: startBudget,
-    cpuBudget: sunk ? 50 : 25,
+    cpuBudget: cpuStart,
+    // The CPU plays each mode's own levels (and in Mystery knows only what it would).
+    ...(mode === "mystery" || mode === "deficit" ? { mode } : {}),
     ...(sunk ? { economyBudget: 50 } : {}),
   });
   const fresh = sunk ? { ...created, allPay: true } : created;
@@ -249,6 +290,108 @@ export function playBotGame(
     series.winner === "user",
     series,
   );
-  if (startBudget !== undefined) game.start_budget = startBudget;
+  // Deficit saves $25 plus the bot's edge (lib/modeSave).
+  if (startBudget !== undefined) game.start_budget = mode === "deficit" ? 25 + startBudget - cpuStart : startBudget;
   return game;
+}
+
+/**
+ * The newer modes, drafted the way the CPU arena does (lib/cpuArena): the
+ * bot's side bids with the CPU brain at the bot's skill, the CPU's at its
+ * level, on that mode's real rules; then the series plays out as the mode's
+ * page plays it.
+ */
+function playArenaBotGame(
+  mode: ArenaBotMode,
+  botId: string,
+  botSkill: CpuDifficulty,
+  seed: string,
+  opponent: CpuDifficulty,
+): BotGameRow | null {
+  const poolId = mode === "package-deal" ? pickRandomPool(12) : pickRandomPool(10);
+  let d = duelDraft(
+    mode,
+    normalizeDifficulty(botSkill) as CpuTier,
+    normalizeDifficulty(opponent) as CpuTier,
+    seed,
+    poolId,
+  );
+  if (d.phase !== "done") return null;
+  setSeed(seed);
+  try {
+    if (mode === "package-deal") {
+      // Each side's three pairs become its best five.
+      d = {
+        ...d,
+        rules: undefined,
+        userRoster: expandPackageRoster(d, d.userRoster).roster,
+        cpuRoster: expandPackageRoster(d, d.cpuRoster).roster,
+      };
+    }
+    const series =
+      mode === "xfactor"
+        ? xfactorSeries(d, `bot-xf-${seed}`)
+        : simulateSeries(d.userRoster, d.cpuRoster, d.category, `bot-${mode}-${seed}`);
+    const strength = (side: "userRoster" | "cpuRoster") =>
+      mode === "xfactor" ? modeStrength("xfactor", d[side], d.category) : standardStrength(d, side);
+    const labels = [...rulesOf(d).slotLabels] as string[];
+    return row(
+      botId,
+      mode,
+      d,
+      labels,
+      strength("userRoster"),
+      strength("cpuRoster"),
+      scoreLine(series),
+      series.winner === "user",
+      series,
+    );
+  } finally {
+    setSeed(null);
+  }
+}
+
+/** A CPU level near the bot's own: one below, the same, or one above. */
+export function opponentFor(botSkill: CpuDifficulty, roll: number): CpuTier {
+  const i = CPU_TIER_IDS.indexOf(normalizeDifficulty(botSkill) as CpuTier);
+  const j = Math.max(0, Math.min(CPU_TIER_IDS.length - 1, i + Math.floor(roll * 3) - 1));
+  return CPU_TIER_IDS[j];
+}
+
+/** A bot's next Gauntlet round: its current streak + 1. */
+async function nextGauntletRound(db: SupabaseClient, botId: string): Promise<number> {
+  const { data: past } = await db
+    .from("games")
+    .select("user_won")
+    .eq("mode", "gauntlet")
+    .eq("user_id", botId)
+    .order("played_at", { ascending: false })
+    .limit(50);
+  const streak = (past ?? []).findIndex((g) => !g.user_won);
+  return 1 + (streak === -1 ? (past ?? []).length : streak);
+}
+
+/**
+ * A bot plays one game of `mode` against a CPU near its level, saves it like
+ * anyone's game, and rates it (its rating moves; the CPU's doesn't, since
+ * only games against people move a CPU's rating). Returns a line for the log.
+ */
+export async function playAndSaveBotGame(
+  db: SupabaseClient,
+  bot: Bot,
+  mode: BotMode,
+  seed: string,
+  playedAt?: string,
+): Promise<string> {
+  const opponent = opponentFor(bot.skill, random(`${seed}:opponent`));
+  const round = mode === "gauntlet" ? await nextGauntletRound(db, bot.id) : 1;
+  const game = playBotGame(mode, bot.id, bot.skill, seed, round, opponent);
+  if (!game) return `${bot.name} ${mode}: no pool fit`;
+  if (playedAt) game.played_at = playedAt;
+  const { data, error } = await db.from("games").insert(game).select("id").single();
+  if (error || !data) return `${bot.name} ${mode}: ${error?.message ?? "not saved"}`;
+  const rated = await rateCpuGame(db, bot.id, data.id as string, opponent, { moveCpu: false }).catch(() => null);
+  return `${bot.name} ${mode} vs ${opponent}: ${game.user_won ? "won" : "lost"} ${game.series_result}${
+    rated ? ` (${rated.change >= 0 ? "+" : ""}${rated.change})` : ""
+  }`;
 }

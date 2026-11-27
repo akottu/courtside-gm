@@ -5,18 +5,15 @@ import { dailyTheme } from "@/lib/dailyThemes";
 import { currentChallenge } from "@/lib/challenge";
 import { getPool } from "@/lib/pools";
 import { setSeed, random } from "@/lib/rng";
-import { BOT_MODES, playBotGame } from "@/lib/botGames";
+import { BOT_MODES, playAndSaveBotGame } from "@/lib/botGames";
 import { BOTS } from "@/lib/bots";
 import { runBotTick } from "@/lib/botTick";
 import { closeExpiredGroups } from "@/lib/groupCron";
-import type { CpuDifficulty } from "@/lib/cpu";
 
 export const runtime = "nodejs";
 
 // Bot account IDs — must match supabase/bot-profiles.sql
 const BOT_IDS = BOTS.map((b) => b.id);
-/** How well each bot drafts in the alternative modes (same order as BOT_IDS). */
-const BOT_SKILL: CpuDifficulty[] = BOTS.map((b) => b.skill);
 
 /**
  * Backfill leaderboards with bot entries if not enough humans played.
@@ -24,8 +21,9 @@ const BOT_SKILL: CpuDifficulty[] = BOTS.map((b) => b.skill);
  *
  * - Daily Draft: fills up to 5 entries (top 5 earn coins)
  * - Weekly Challenge: fills up to 5 entries (top 5 earn coins)
- * - Alternative modes: one real bot game per mode per day, the bot rotating
- *   daily, so each mode's standings fill in gradually (lib/botGames)
+ * - Alternative modes: at least one real, rated bot game per mode per day,
+ *   the bot rotating daily (lib/botGames); the online bots play more through
+ *   the day (lib/botTick)
  * - Group games past their deadline get closed and settled (lib/groupCron)
  */
 export async function GET(request: Request) {
@@ -140,32 +138,10 @@ export async function GET(request: Request) {
         continue;
       }
 
-      const b = (dayNumber + m) % BOT_IDS.length;
-      const botId = BOT_IDS[b];
-
-      // Gauntlet: the bot's next round is its current streak + 1.
-      let gauntletRound = 1;
-      if (mode === "gauntlet") {
-        const { data: past } = await sb
-          .from("games")
-          .select("user_won")
-          .eq("mode", "gauntlet")
-          .eq("user_id", botId)
-          .order("played_at", { ascending: false })
-          .limit(50);
-        const streak = (past ?? []).findIndex((g) => !g.user_won);
-        gauntletRound = 1 + (streak === -1 ? (past ?? []).length : streak);
-      }
-
-      const game = playBotGame(mode, botId, BOT_SKILL[b], `bot-${mode}-${dayNumber}`, gauntletRound);
-      if (!game) {
-        results.push(`${mode}: no pool fit`);
-        continue;
-      }
+      const bot = BOTS[(dayNumber + m) % BOTS.length];
       // Spread over the day rather than all at 11:50 PM.
-      game.played_at = new Date(now.getTime() - (1 + Math.random() * 18) * 3_600_000).toISOString();
-      const { error } = await sb.from("games").insert(game);
-      results.push(`${mode}: ${error ? error.message : `${game.user_won ? "won" : "lost"} (${game.series_result})`}`);
+      const playedAt = new Date(now.getTime() - (1 + Math.random() * 18) * 3_600_000).toISOString();
+      results.push(await playAndSaveBotGame(sb, bot, mode, `bot-${mode}-${dayNumber}`, playedAt));
     }
   } catch (e) {
     results.push(`alt modes error: ${(e as Error).message}`);
