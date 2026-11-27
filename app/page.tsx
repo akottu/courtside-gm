@@ -103,7 +103,7 @@ export default function HomePage() {
         </div>
 
         <section aria-labelledby="today-h" className="flex flex-col gap-3">
-          <h2 id="today-h" className="text-[13px] font-bold uppercase tracking-[0.16em] text-neutral-400">
+          <h2 id="today-h" className="sr-only">
             Today
           </h2>
           <div className="grid gap-4 md:grid-cols-2 md:gap-y-2.5">
