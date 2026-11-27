@@ -3,7 +3,6 @@
 import DailyThemeCard from "@/components/DailyThemeCard";
 import DevNotesLink from "@/components/DevNotesLink";
 import GlobalChat from "@/components/GlobalChat";
-import Icon from "@/components/Icon";
 import MuteButton from "@/components/MuteButton";
 import OnboardingOverlay from "@/components/OnboardingOverlay";
 import PlayersToday from "@/components/PlayersToday";
@@ -115,11 +114,7 @@ export default function HomePage() {
 
         <AlternativeModes />
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-900 pt-3 text-[13px] text-neutral-400">
-          <span className="inline-flex items-center gap-2">
-            <Icon name="trending_up" /> Story Mode · coming soon
-          </span>
-          <span>$25 budget · 5 roster slots · blind bids · 7-game series</span>
+        <footer className="flex items-center justify-end gap-3 text-[13px] text-neutral-400">
           <span className="flex items-center gap-2">
             <MuteButton />
             <DevNotesLink />
