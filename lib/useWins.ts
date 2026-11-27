@@ -9,11 +9,13 @@ import { supabase } from "./supabase";
  * Returns 0 for signed-out users or while loading.
  */
 export function useWins(): { wins: number; loading: boolean } {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [wins, setWins] = useState(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Still finding out who you are: not "signed out with no wins" yet.
+    if (authLoading) return;
     if (!user || !supabase) {
       setWins(0);
       setLoading(false);
@@ -34,7 +36,7 @@ export function useWins(): { wins: number; loading: boolean } {
     return () => {
       cancelled = true;
     };
-  }, [user]);
+  }, [user, authLoading]);
 
   return { wins, loading };
 }

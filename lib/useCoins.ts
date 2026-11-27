@@ -14,7 +14,7 @@ interface CoinState {
 }
 
 export function useCoins(): CoinState {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [coins, setCoins] = useState(0);
   const [purchasedPools, setPurchasedPools] = useState<string[]>([]);
   const [purchasedCosmetics, setPurchasedCosmetics] = useState<string[]>([]);
@@ -22,6 +22,8 @@ export function useCoins(): CoinState {
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
+    // Still finding out who you are: not "signed out with nothing unlocked" yet.
+    if (authLoading) return;
     if (!user || !supabase) {
       setLoading(false);
       return;
@@ -39,7 +41,7 @@ export function useCoins(): CoinState {
       setUnlockedPools((data.unlocked_pools as string[]) ?? []);
     }
     setLoading(false);
-  }, [user]);
+  }, [user, authLoading]);
 
   useEffect(() => {
     void load();
