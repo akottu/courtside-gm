@@ -2,7 +2,6 @@
 
 import { parseDifficulty, type CpuDifficulty } from "./cpu";
 import { isValidPoolId } from "./pools";
-import { pickRandomPool } from "./randomPool";
 
 /**
  * The last game set-up this browser played, so the home page's Play button
@@ -83,7 +82,10 @@ export function setupHref(s: Pick<LastSetup, "mode" | "category" | "difficulty">
   const qs = q.toString() ? `?${q.toString()}` : "";
   switch (s.mode) {
     case "standard":
-      return s.category ? `/draft${qs}` : `/draft?category=${pickRandomPool()}`;
+      // No pool chosen: the draft page picks one you've unlocked.
+      return s.category
+        ? `/draft${qs}`
+        : `/draft?category=random${s.difficulty !== "starter" ? `&diff=${s.difficulty}` : ""}`;
     case "xfactor":
       return `/x-factor${qs}`;
     case "gauntlet":

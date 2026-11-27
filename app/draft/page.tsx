@@ -13,6 +13,7 @@ import { fetchChallenge } from "@/lib/challenges";
 import { isValidPoolId } from "@/lib/pools";
 import { dailyTheme } from "@/lib/dailyThemes";
 import { isPoolUnlocked } from "@/lib/poolUnlocks";
+import { viablePools } from "@/lib/randomPool";
 import { useCoins } from "@/lib/useCoins";
 import { useWins } from "@/lib/useWins";
 import playersData from "@/data/players.json";
@@ -122,6 +123,16 @@ function DraftPageInner() {
       return;
     }
 
+    // A random pool: one you've unlocked (picked here, where your unlocks are known).
+    if (categoryParam === "random") {
+      if (winsLoading || coinsLoading) return;
+      const open = viablePools().filter((id) => isPoolUnlocked(id, wins, purchasedPools, unlockedPools));
+      const q = new URLSearchParams(searchParams.toString());
+      q.set("category", open[Math.floor(Math.random() * open.length)] ?? "modern-day");
+      router.replace(`/draft?${q.toString()}`);
+      return;
+    }
+
     if (!validCategory || !challengeValid) {
       router.replace("/");
       return;
@@ -157,6 +168,7 @@ function DraftPageInner() {
   }, [
     beatMyLineupParam,
     startChallengeDraft,
+    categoryParam,
     validCategory,
     challengeValid,
     challenge,

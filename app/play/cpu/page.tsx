@@ -27,7 +27,7 @@ import { usePoolUnlockSync } from "@/lib/usePoolUnlockSync";
 import { dailyTheme } from "@/lib/dailyThemes";
 import type { CpuDifficulty } from "@/lib/cpu";
 import { CPU_START_RATINGS } from "@/lib/rating";
-import { pickRandomPool } from "@/lib/randomPool";
+import { viablePools } from "@/lib/randomPool";
 import { setupHref } from "@/lib/lastSetup";
 import { GAME_MODES } from "@/lib/modes";
 import { modeInfo } from "@/components/home/modeInfo";
@@ -473,7 +473,7 @@ export default function CpuPage() {
                   · {tier.desc} · <span className="font-mono font-bold text-amber-400">{tier.mult} coins</span>
                 </p>
               </div>
-              <div className="flex gap-1.5 sm:gap-2" role="radiogroup" aria-label="CPU difficulty">
+              <div className="grid grid-cols-4 gap-1.5 sm:flex sm:gap-2" role="radiogroup" aria-label="CPU difficulty">
                 {CPU_TIERS.map((t, i) => (
                   <button
                     key={t.value}
@@ -516,7 +516,11 @@ export default function CpuPage() {
                     </span>
                     <button
                       onClick={() => {
-                        window.location.href = hrefFor(pickRandomPool());
+                        // Only pools you've unlocked (a locked one would bounce you straight back here).
+                        const open = viablePools(mode === "full-gm" ? 26 : 10).filter((id) =>
+                          isPoolUnlocked(id, wins, purchasedPools, unlockedPools),
+                        );
+                        window.location.href = hrefFor(open[Math.floor(Math.random() * open.length)] ?? starterPool);
                       }}
                       className={btnPrimary}
                     >
