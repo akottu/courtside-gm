@@ -194,3 +194,8 @@ remove
 edit
 group_add
 login
+downhill_skiing
+back_hand
+autorenew
+record_voice_over
+auto_stories

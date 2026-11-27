@@ -237,6 +237,15 @@ export default function DailyThemeCard({
             </p>
           ) : (
             <ol className="flex flex-col gap-1.5 md:self-start">
+              <li
+                aria-hidden
+                className="flex items-center gap-3 px-3 text-[10px] font-bold uppercase tracking-wider text-neutral-600"
+              >
+                <span className="w-5 shrink-0 text-center">#</span>
+                <span className="flex-1 pl-[38px]">GM</span>
+                <span className="w-14 shrink-0 text-right">Result</span>
+                <span className="w-14 shrink-0 text-right">Team</span>
+              </li>
               {entries.map((e, i) => {
                 const isMe = user?.id === e.userId;
                 return (

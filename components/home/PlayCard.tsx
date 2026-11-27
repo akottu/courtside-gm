@@ -145,7 +145,7 @@ export default function PlayCard() {
           </div>
         </div>
       )}
-      <div className="mt-auto flex flex-wrap gap-2">
+      <div className="mt-auto grid gap-2 sm:grid-cols-2">
         {user ? (
           <>
             <Link href="/play/cpu" className={btnOutline}>
@@ -153,7 +153,6 @@ export default function PlayCard() {
             </Link>
             <Link href="/play/friends" className={btnOutline}>
               <Icon name="tune" /> Custom game
-              <span className="font-normal text-neutral-400">&middot; friends or online</span>
             </Link>
           </>
         ) : (

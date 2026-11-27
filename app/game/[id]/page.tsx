@@ -42,7 +42,7 @@ const MODE_LABELS: Record<string, string> = {
   "sealed-list": "📝 Sealed List",
   "package-deal": "🔗 Package Deal",
   "falling-price": "⌛ Falling Price",
-  downhill: "🪜 Downhill",
+  downhill: "⛷️ Downhill",
 };
 
 /** Where "Play again" goes for each mode. */

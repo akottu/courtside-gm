@@ -13,13 +13,13 @@ export const MODE_INFO: Record<string, { name: string; icon: IconName; color: st
   xfactor: { name: "X-Factor", icon: "star_shine", color: ALT_MODE_COLOR },
   gauntlet: { name: "Gauntlet", icon: "local_fire_department", color: ALT_MODE_COLOR },
   "playoff-run": { name: "Playoff Run", icon: "trophy", color: ALT_MODE_COLOR },
-  career: { name: "Story Mode", icon: "trending_up", color: ALT_MODE_COLOR },
+  career: { name: "Story Mode", icon: "auto_stories", color: ALT_MODE_COLOR },
   cut: { name: "The Cut", icon: "content_cut", color: ALT_MODE_COLOR },
   "second-price": { name: "Second Price", icon: "counter_2", color: ALT_MODE_COLOR },
   "sealed-list": { name: "Sealed List", icon: "edit_note", color: ALT_MODE_COLOR },
   "package-deal": { name: "Package Deal", icon: "link", color: ALT_MODE_COLOR },
   "falling-price": { name: "Falling Price", icon: "hourglass_bottom", color: ALT_MODE_COLOR },
-  downhill: { name: "Downhill", icon: "stairs", color: ALT_MODE_COLOR },
+  downhill: { name: "Downhill", icon: "downhill_skiing", color: ALT_MODE_COLOR },
 };
 
 export const modeInfo = (id: string | null | undefined) => MODE_INFO[id ?? "standard"] ?? MODE_INFO.standard;

@@ -1,12 +1,12 @@
 "use client";
 
 import Icon, { EmojiIcon, IconText } from "@/components/Icon";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
-import { ALT_MODE_COLOR } from "@/lib/modes";
+import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "@/lib/modes";
 
 /**
  * Alternative Modes on the home page: six mode tiles act as tabs. Tapping a
@@ -44,6 +44,16 @@ const EVERYWHERE: ModeInfo["plays"] = ["CPU", "Online", "Friends"];
 
 // 1v1 modes first (vs the CPU any time, rated online), then the solo runs, then the group mode.
 const MODES: ModeInfo[] = [
+  {
+    id: "standard",
+    name: "Standard",
+    emoji: "⭐",
+    color: STANDARD_MODE_COLOR,
+    href: "/draft",
+    tagline: "5 slots · $25 each · best-of-7",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
   {
     id: "blacktop",
     name: "Blacktop",
@@ -187,12 +197,57 @@ const MODES: ModeInfo[] = [
   {
     id: "downhill",
     name: "Downhill",
-    emoji: "🪜",
+    emoji: "⛷️",
     color: ALT_MODE_COLOR,
     href: "/downhill",
     tagline: "Every bid must be lower than your last one",
     kind: "1v1",
     plays: ["CPU"],
+  },
+  // Coming soon.
+  {
+    id: "career",
+    name: "Story Mode",
+    emoji: "📖",
+    color: ALT_MODE_COLOR,
+    href: "#",
+    tagline: "Build one franchise over seasons · trades, contracts, rivals",
+    kind: "Solo",
+    plays: [],
+    soon: true,
+  },
+  {
+    id: "steal",
+    name: "Steal",
+    emoji: "✋",
+    color: ALT_MODE_COLOR,
+    href: "#",
+    tagline: "Once a draft, take a player the CPU just won · pay his price + $2",
+    kind: "1v1",
+    plays: [],
+    soon: true,
+  },
+  {
+    id: "rollover",
+    name: "Rollover",
+    emoji: "🔁",
+    color: ALT_MODE_COLOR,
+    href: "#",
+    tagline: "Three quick drafts · money you don't spend carries over with a bonus",
+    kind: "1v1",
+    plays: [],
+    soon: true,
+  },
+  {
+    id: "last-word",
+    name: "Last Word",
+    emoji: "🗣️",
+    color: ALT_MODE_COLOR,
+    href: "#",
+    tagline: "Once a draft, top a winning bid by $1 after the reveal",
+    kind: "1v1",
+    plays: [],
+    soon: true,
   },
 ];
 
@@ -250,6 +305,7 @@ const columnsFor = (modeId: string) =>
   STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" ? GAUNTLET_COLUMNS : WINS_COLUMNS);
 
 const STANDINGS_LABEL: Record<string, string> = {
+  standard: "total wins",
   gauntlet: "best streak",
   "group-gauntlet": "The Cut rating",
   "playoff-run": "deepest runs",
@@ -295,6 +351,130 @@ export default function AlternativeModes() {
     };
   }, [modeId]);
 
+  // How many tiles fit on a row right now, to put the open panel under the right one.
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [cols, setCols] = useState(5);
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    const measure = () => setCols(Math.max(1, getComputedStyle(el).gridTemplateColumns.split(" ").length));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const openIndex = mode ? modes.findIndex((m) => m.id === mode.id) : -1;
+  const panelAfter = openIndex < 0 ? -1 : Math.min(modes.length - 1, Math.floor(openIndex / cols) * cols + cols - 1);
+
+  const panel = (mode: ModeInfo) => (
+    <div className="rounded-[18px] border p-4 sm:p-5" style={{ borderColor: `${mode.color}55`, background: "#121212" }}>
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="flex items-center gap-2 text-lg font-extrabold text-white">
+            <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />
+            {mode.name}
+          </h3>
+          <p className="mt-0.5 text-sm text-neutral-400">{mode.tagline}</p>
+        </div>
+        {mode.kind === "Group" && !user ? (
+          <button
+            onClick={() => void signInWithGoogle()}
+            className="inline-flex min-h-12 shrink-0 items-center rounded-[14px] px-5 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
+            style={{ background: mode.color }}
+          >
+            Sign in to play
+          </button>
+        ) : (
+          <Link
+            href={mode.href}
+            className="inline-flex min-h-12 shrink-0 items-center rounded-[14px] px-6 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
+            style={{ background: mode.color }}
+          >
+            {mode.kind === "Group" ? "Play" : "Play vs CPU"}
+          </Link>
+        )}
+      </div>
+
+      <div className="mt-3 border-t border-neutral-800/50 pt-3">
+        <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+          Standings{mode.kind === "Group" ? "" : " vs CPU"} · {STANDINGS_LABEL[mode.id] ?? "net wins"}
+        </p>
+        {loading ? (
+          <div className="flex flex-col gap-1.5">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="h-9 animate-pulse rounded-lg bg-neutral-900/70" />
+            ))}
+          </div>
+        ) : !rows || rows.length === 0 ? (
+          <p className="py-4 text-center text-xs text-neutral-600">No games yet. Be the first on the board!</p>
+        ) : (
+          <ol className="flex flex-col gap-1">
+            <li className="flex items-center gap-2.5 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
+              <span className="w-4 shrink-0" />
+              <span className="flex-1">GM</span>
+              {columnsFor(mode.id).map((c) => (
+                <span key={c.label} title={c.title} className="w-10 shrink-0 text-center sm:w-12">
+                  <IconText text={c.label} />
+                </span>
+              ))}
+            </li>
+            {rows.map((row, i) => {
+              const isMe = user?.id === row.user_id;
+              return (
+                <li key={row.user_id}>
+                  <Link
+                    href={`/profile/${row.user_id}`}
+                    className={`flex items-center gap-2.5 rounded-lg border px-3 py-1.5 transition hover:border-amber-500/50 ${
+                      isMe ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800/60 bg-neutral-900/30"
+                    }`}
+                  >
+                    <span className="w-4 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-500">
+                      {i + 1}
+                    </span>
+                    <Avatar name={row.display_name} url={row.avatar_url} size={22} />
+                    <span className="min-w-0 flex-1 truncate text-xs font-semibold text-white">
+                      {row.display_name}
+                      {isMe && <span className="ml-1 text-[9px] font-bold uppercase text-amber-400">you</span>}
+                    </span>
+                    {row.stats ? (
+                      row.stats.map((cell, ci) => (
+                        <span
+                          key={ci}
+                          className={`w-10 shrink-0 text-center font-mono text-xs font-bold sm:w-12 ${
+                            cell.empty
+                              ? "text-neutral-600"
+                              : (cell.main ?? ci === 0)
+                                ? "text-amber-400"
+                                : "text-neutral-300"
+                          }`}
+                        >
+                          {cell.text}
+                        </span>
+                      ))
+                    ) : mode.id === "gauntlet" && row.best_streak != null ? (
+                      <span className="w-10 shrink-0 text-center font-mono text-xs font-bold text-amber-400 sm:w-12">
+                        <Icon name="local_fire_department" /> {row.best_streak}
+                      </span>
+                    ) : (
+                      <span
+                        className={`w-10 shrink-0 text-center font-mono text-xs font-bold sm:w-12 ${
+                          row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"
+                        }`}
+                      >
+                        {row.net_wins > 0 ? "+" : ""}
+                        {row.net_wins}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </div>
+    </div>
+  );
+
   return (
     <section aria-labelledby="modes-h" className="flex w-full flex-col gap-3 text-left">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -304,168 +484,60 @@ export default function AlternativeModes() {
         <p className="text-[13px] text-neutral-400">Tap one for its standings</p>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))]" role="tablist">
-        {modes.map((m) => {
+      <div
+        ref={gridRef}
+        className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
+        role="tablist"
+      >
+        {modes.map((m, i) => {
           const selected = m.id === mode?.id;
           return (
-            <button
-              key={m.id}
-              role="tab"
-              aria-selected={selected}
-              aria-expanded={selected}
-              aria-disabled={m.soon || undefined}
-              onClick={() => !m.soon && select(m.id)}
-              className={`flex min-h-[116px] flex-col gap-1.5 rounded-2xl border p-3.5 text-left transition sm:p-4 ${
-                m.soon
-                  ? "cursor-default border-dashed border-neutral-800 bg-transparent"
-                  : selected
-                    ? ""
-                    : "border-neutral-800 bg-[#121212] hover:border-neutral-600"
-              }`}
-              style={selected ? { borderColor: m.color, background: `${m.color}1a` } : undefined}
-            >
-              <span className="flex w-full items-center justify-between">
-                <EmojiIcon
-                  emoji={m.emoji}
-                  className={`text-[26px] ${m.soon ? "opacity-60" : ""}`}
-                  style={{ color: m.color }}
-                />
+            <Fragment key={m.id}>
+              <button
+                role="tab"
+                aria-selected={selected}
+                aria-expanded={selected}
+                aria-disabled={m.soon || undefined}
+                onClick={() => !m.soon && select(m.id)}
+                className={`flex min-h-[112px] min-w-0 flex-col gap-1.5 rounded-2xl border p-3.5 text-left transition sm:p-4 ${
+                  m.soon
+                    ? "cursor-default border-dashed border-neutral-800 bg-transparent"
+                    : selected
+                      ? ""
+                      : "border-neutral-800 bg-[#121212] hover:border-neutral-600"
+                }`}
+                style={selected ? { borderColor: m.color, background: `${m.color}1a` } : undefined}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <EmojiIcon
+                    emoji={m.emoji}
+                    className={`shrink-0 text-[22px] ${m.soon ? "opacity-60" : ""}`}
+                    style={{ color: m.color }}
+                  />
+                  <span
+                    className={`min-w-0 truncate text-base font-extrabold sm:text-[17px] ${m.soon ? "text-neutral-400" : "text-white"}`}
+                  >
+                    {m.name}
+                  </span>
+                </span>
+                <span className="text-xs leading-snug text-neutral-400 sm:text-[13px]">{m.tagline}</span>
                 {m.soon && (
-                  <span className="rounded-full border border-neutral-700 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-neutral-400">
-                    Soon
+                  <span className="mt-auto self-start rounded-full border border-neutral-700 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-neutral-400">
+                    Coming soon
                   </span>
                 )}
-              </span>
-              <span className={`text-base font-extrabold sm:text-[17px] ${m.soon ? "text-neutral-400" : "text-white"}`}>
-                {m.name}
-              </span>
-              <span className="text-xs leading-snug text-neutral-400 sm:text-[13px]">{m.tagline}</span>
-              {m.plays.length > 0 && (
-                <span className="mt-auto pt-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
-                  {m.plays.join(" · ")}
-                </span>
-              )}
-            </button>
+                {m.plays.length > 0 && (
+                  <span className="mt-auto pt-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
+                    {m.plays.join(" · ")}
+                  </span>
+                )}
+              </button>
+              {/* The open mode's standings sit right under its row. */}
+              {mode && i === panelAfter && <div className="col-span-full">{panel(mode)}</div>}
+            </Fragment>
           );
         })}
       </div>
-
-      {/* Selected mode panel: only once a mode is tapped */}
-      {mode && (
-        <div
-          className="rounded-[18px] border p-4 sm:p-5"
-          style={{ borderColor: `${mode.color}55`, background: "#121212" }}
-        >
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <h3 className="flex items-center gap-2 text-lg font-extrabold text-white">
-                <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />
-                {mode.name}
-              </h3>
-              <p className="mt-0.5 text-sm text-neutral-400">{mode.tagline}</p>
-            </div>
-            {mode.kind === "Group" && !user ? (
-              <button
-                onClick={() => void signInWithGoogle()}
-                className="inline-flex min-h-12 shrink-0 items-center rounded-[14px] px-5 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
-                style={{ background: mode.color }}
-              >
-                Sign in to play
-              </button>
-            ) : (
-              <Link
-                href={mode.href}
-                className="inline-flex min-h-12 shrink-0 items-center rounded-[14px] px-6 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
-                style={{ background: mode.color }}
-              >
-                {mode.kind === "Group" ? "Play" : "Play vs CPU"}
-              </Link>
-            )}
-          </div>
-
-          <div className="mt-3 border-t border-neutral-800/50 pt-3">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-              Standings{mode.kind === "Group" ? "" : " vs CPU"} · {STANDINGS_LABEL[mode.id] ?? "net wins"}
-            </p>
-            {loading ? (
-              <div className="flex flex-col gap-1.5">
-                {[0, 1, 2].map((i) => (
-                  <div key={i} className="h-9 animate-pulse rounded-lg bg-neutral-900/70" />
-                ))}
-              </div>
-            ) : !rows || rows.length === 0 ? (
-              <p className="py-4 text-center text-xs text-neutral-600">No games yet. Be the first on the board!</p>
-            ) : (
-              <ol className="flex flex-col gap-1">
-                <li className="flex items-center gap-2.5 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
-                  <span className="w-4 shrink-0" />
-                  <span className="flex-1">GM</span>
-                  {columnsFor(mode.id).map((c) => (
-                    <span key={c.label} title={c.title} className="w-10 shrink-0 text-center sm:w-12">
-                      <IconText text={c.label} />
-                    </span>
-                  ))}
-                </li>
-                {rows.map((row, i) => {
-                  const isMe = user?.id === row.user_id;
-                  return (
-                    <li key={row.user_id}>
-                      <Link
-                        href={`/profile/${row.user_id}`}
-                        className={`flex items-center gap-2.5 rounded-lg border px-3 py-1.5 transition hover:border-amber-500/50 ${
-                          isMe ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800/60 bg-neutral-900/30"
-                        }`}
-                      >
-                        <span className="w-4 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-500">
-                          {i + 1}
-                        </span>
-                        <Avatar name={row.display_name} url={row.avatar_url} size={22} />
-                        <span className="min-w-0 flex-1 truncate text-xs font-semibold text-white">
-                          {row.display_name}
-                          {isMe && <span className="ml-1 text-[9px] font-bold uppercase text-amber-400">you</span>}
-                        </span>
-                        {row.stats ? (
-                          row.stats.map((cell, ci) => (
-                            <span
-                              key={ci}
-                              className={`w-10 shrink-0 text-center font-mono text-xs font-bold sm:w-12 ${
-                                cell.empty
-                                  ? "text-neutral-600"
-                                  : (cell.main ?? ci === 0)
-                                    ? "text-amber-400"
-                                    : "text-neutral-300"
-                              }`}
-                            >
-                              {cell.text}
-                            </span>
-                          ))
-                        ) : mode.id === "gauntlet" && row.best_streak != null ? (
-                          <span className="w-10 shrink-0 text-center font-mono text-xs font-bold text-amber-400 sm:w-12">
-                            <Icon name="local_fire_department" /> {row.best_streak}
-                          </span>
-                        ) : (
-                          <span
-                            className={`w-10 shrink-0 text-center font-mono text-xs font-bold sm:w-12 ${
-                              row.net_wins > 0
-                                ? "text-amber-400"
-                                : row.net_wins === 0
-                                  ? "text-neutral-400"
-                                  : "text-red-400"
-                            }`}
-                          >
-                            {row.net_wins > 0 ? "+" : ""}
-                            {row.net_wins}
-                          </span>
-                        )}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ol>
-            )}
-          </div>
-        </div>
-      )}
     </section>
   );
 }
@@ -480,6 +552,8 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
 
   // Gauntlet: rank by longest consecutive win streak
   if (modeId === "gauntlet") return fetchGauntletStreaks();
+  // Standard games vs the CPU are saved as "cpu".
+  if (modeId === "standard") return fetchWinsStandings("cpu");
   // The Cut (group_matches.mode "gauntlet"): its rating
   if (modeId === "group-gauntlet") return fetchRatingStandings("gauntlet");
   // Playoff: titles, then finals, semis and runs as tiebreakers

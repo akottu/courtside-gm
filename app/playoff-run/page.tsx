@@ -62,13 +62,14 @@ const ROUND_NAMES = ["Quarterfinals", "Semifinals", "Finals"] as const;
 const REVEAL_MS = 1900;
 /** The seven CPU GMs, weakest to toughest. */
 const CPU_GMS: { name: string; difficulty: CpuDifficulty }[] = [
-  { name: "Rivera", difficulty: "pro" },
-  { name: "Okafor", difficulty: "starter" },
+  // One of each CPU level, Rookie through Legend.
+  { name: "Rivera", difficulty: "rookie" },
+  { name: "Okafor", difficulty: "pro" },
   { name: "Lindqvist", difficulty: "starter" },
   { name: "Brooks", difficulty: "all-star" },
-  { name: "Tanaka", difficulty: "all-star" },
-  { name: "Delgado", difficulty: "superstar" },
-  { name: "Whitfield", difficulty: "hall-of-fame" },
+  { name: "Tanaka", difficulty: "superstar" },
+  { name: "Delgado", difficulty: "hall-of-fame" },
+  { name: "Whitfield", difficulty: "legend" },
 ];
 
 /** Puts every won-but-unplaced player in his least-penalty slot, for every GM. */

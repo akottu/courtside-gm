@@ -397,7 +397,7 @@ export default function CpuPage() {
                 <SectionLabel id="mode-h">Mode</SectionLabel>
                 <p className="text-sm text-neutral-300">{CPU_MODES.find((m) => m.id === mode)?.tagline}</p>
               </div>
-              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Mode">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4" role="radiogroup" aria-label="Mode">
                 {CPU_MODES.map((m) => {
                   const info = modeInfo(m.id);
                   const on = m.id === mode;
@@ -407,12 +407,13 @@ export default function CpuPage() {
                       role="radio"
                       aria-checked={on}
                       onClick={() => pickMode(m.id)}
-                      className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition ${
+                      className={`inline-flex min-h-11 min-w-0 items-center gap-2 rounded-xl border px-3.5 text-left text-sm font-semibold transition ${
                         on ? "bg-[#1f1708] text-white" : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
                       }`}
                       style={on ? { borderColor: info.color } : undefined}
                     >
-                      <Icon name={info.icon} style={{ color: info.color }} /> {info.name}
+                      <Icon name={info.icon} className="shrink-0" style={{ color: info.color }} />{" "}
+                      <span className="truncate">{info.name}</span>
                     </button>
                   );
                 })}
@@ -423,9 +424,10 @@ export default function CpuPage() {
                       key={r.id}
                       href={r.href}
                       title={r.tagline}
-                      className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-dashed border-neutral-800 px-3.5 text-sm font-semibold text-neutral-300 transition hover:border-neutral-600"
+                      className="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-xl border border-dashed border-neutral-800 px-3.5 text-sm font-semibold text-neutral-300 transition hover:border-neutral-600"
                     >
-                      <Icon name={info.icon} style={{ color: info.color }} /> {info.name}
+                      <Icon name={info.icon} className="shrink-0" style={{ color: info.color }} />{" "}
+                      <span className="truncate">{info.name}</span>
                       <Icon name="arrow_forward" className="text-neutral-500" />
                     </Link>
                   );

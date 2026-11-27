@@ -21,6 +21,10 @@ const EMOJI_ICONS: Record<string, IconName> = {
   "📝": "edit_note",
   "2️⃣": "counter_2",
   "🪜": "stairs",
+  "⛷️": "downhill_skiing",
+  "✋": "back_hand",
+  "🔁": "autorenew",
+  "📖": "auto_stories",
   "✨": "star_shine",
   // Tiers
   "🌱": "eco",

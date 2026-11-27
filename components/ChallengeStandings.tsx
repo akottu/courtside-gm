@@ -54,7 +54,9 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
             <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
           )}
         </Link>
-        <span className="hidden shrink-0 text-[11px] text-neutral-600 sm:inline">best on try {row.tries_to_best}</span>
+        <span className="hidden w-14 shrink-0 text-center font-mono text-xs text-neutral-400 sm:inline">
+          {row.tries_to_best}
+        </span>
         <span
           className={`w-14 shrink-0 text-right font-mono text-xs font-bold ${
             row.user_won ? "text-emerald-400" : "text-red-400"
@@ -79,6 +81,21 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
 
   return (
     <ol className="flex flex-col gap-1.5">
+      <li
+        aria-hidden
+        className="flex items-center gap-3 px-3 text-[10px] font-bold uppercase tracking-wider text-neutral-600"
+      >
+        <span className="w-5 shrink-0 text-center">#</span>
+        <span className="flex-1 pl-[38px]">GM</span>
+        <span
+          className="hidden w-14 shrink-0 whitespace-nowrap text-center sm:inline"
+          title="The try their best result came on"
+        >
+          Best try
+        </span>
+        <span className="w-14 shrink-0 text-right">Result</span>
+        <span className="w-14 shrink-0 text-right">Team</span>
+      </li>
       {shown.map((row, i) => renderRow(row, i + 1))}
       {showMeBelow && (
         <>
