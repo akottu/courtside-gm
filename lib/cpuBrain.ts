@@ -123,7 +123,7 @@ function skillFor(mode: BrainMode, tier: CpuTier): Skill {
 
 // ── Private randomness (never touches the game's streams) ──────────
 
-function hash(input: string): number {
+export function hash(input: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < input.length; i++) {
     h ^= input.charCodeAt(i);
@@ -131,15 +131,15 @@ function hash(input: string): number {
   }
   return h >>> 0;
 }
-function uniform(key: string): number {
+export function uniform(key: string): number {
   return (hash(key) + 0.5) / 4294967296;
 }
-function gauss(key: string): number {
+export function gauss(key: string): number {
   const u1 = uniform(`${key}#a`);
   const u2 = uniform(`${key}#b`);
   return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
 }
-function stream(seed: number): () => number {
+export function stream(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -150,7 +150,7 @@ function stream(seed: number): () => number {
   };
 }
 /** The standard normal value with this cumulative probability (Acklam's approximation). */
-function normalQuantile(p: number): number {
+export function normalQuantile(p: number): number {
   const a = [
     -39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924,
   ];

@@ -10,7 +10,6 @@ import {
   ONLINE_GROUP_SIZE,
   ONLINE_LIST_HOURS,
   groupCurrentPlayer,
-  groupOpenSlots,
   groupOwing,
   groupToPlace,
   placeGroupPick,
@@ -33,7 +32,8 @@ import {
   missesToTakeover,
   type MatchFormat,
 } from "@/lib/pvp";
-import { DIFFICULTY_LABELS, getCpuBid, generateCpuSealedList } from "@/lib/cpu";
+import { DIFFICULTY_LABELS, generateCpuSealedList } from "@/lib/cpu";
+import { groupBrainBid } from "@/lib/groupBrain";
 import { DEFAULT_GAUNTLET_ROUND_HOURS, isGauntletRoundHours, ONLINE_GAUNTLET_ROUND_HOURS } from "@/lib/groupGauntlet";
 import {
   gauntletClose,
@@ -200,17 +200,8 @@ async function resolveRoundIfReady(db: SupabaseClient, id: string, firstTurn: nu
       const b = (rows ?? []).find((r) => r.user_id === s.userId);
       if (b) actions[seat] = { passed: b.passed as boolean, amount: b.amount as number };
       else if (cpuIds.has(s.userId) && player) {
-        // The CPU bids for a GM who went quiet, with the vs CPU game's logic.
-        const d = getCpuBid({
-          player,
-          budget: s.budget,
-          slotsRemaining: groupOpenSlots(state, seat),
-          difficulty: cpuDifficultyOf(s.userId),
-        });
-        actions[seat] = {
-          passed: d.passed,
-          amount: d.passed ? 0 : Math.min(s.budget, Math.max(0, Math.round(d.amount))),
-        };
+        // The CPU bids for a GM who went quiet (lib/groupBrain).
+        actions[seat] = groupBrainBid(state, seat, cpuDifficultyOf(s.userId));
       }
     }
     if (!late && groupOwing(state).some((seat) => !actions[seat])) return;
@@ -799,10 +790,6 @@ export async function botSubmitList(db: SupabaseClient, matchId: string, bot: Bo
   const seatIndex = match.state.seats.findIndex((s) => s.userId === bot.id);
   if (seatIndex < 0) return;
   const seed = await seedOf(db, match.id);
-  const level =
-    { rookie: 0, pro: 1, starter: 2, "all-star": 3, superstar: 4, "hall-of-fame": 5, legend: 6 }[bot.skill as string] ??
-    2;
-  const style = level <= 1 ? "easy" : level >= 4 ? "hard" : "medium";
-  const list = withSeed(`${seed}:${bot.id}`, () => generateCpuSealedList(match.state!, seatIndex, style));
+  const list = withSeed(`${seed}:${bot.id}`, () => generateCpuSealedList(match.state!, seatIndex, bot.skill));
   await handleGroup(db, bot.id, { op: "list", id: match.id, bids: list });
 }

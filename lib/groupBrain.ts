@@ -1,0 +1,214 @@
+/**
+ * The CPU for group drafts played a player at a time (Playoff Run: up to 8
+ * GMs, one pool, then a bracket).
+ *
+ *  - Every level bids with the tested group bid (classicGroupBid), plus the
+ *    1v1 brain's habits for its level: misjudging players, sloppy bids and,
+ *    for a Rookie, spending big on whoever comes up first (lib/cpuBrain).
+ *  - Hall of Fame and Legend also look ahead: they imagine what all the
+ *    rivals might bid, try each bid that would top them, play the rest of
+ *    the draft out for each, and keep the best. A finished draft is scored
+ *    by how the team would fare against each of the others (the bracket is
+ *    seeded by team rating, every round a series with the same luck as 1v1).
+ *    With seven rivals that needs many imagined drafts to pay off, so only
+ *    the top two levels do it.
+ *
+ * Sealed group lists keep the tested sealed styles (lib/cpu
+ * generateCpuSealedList): a look-ahead version did worse in testing.
+ */
+import { gauss, hash, normalQuantile, skillAt, sharpnessOf, stream, type Skill } from "./cpuBrain";
+import { chemistryBoost } from "./chemistry";
+import { getCpuBid, normalizeDifficulty, type CpuDifficulty, type CpuTier } from "./cpu";
+import {
+  groupBidders,
+  groupCurrentPlayer,
+  groupOpenSlots,
+  resolveGroupRound,
+  type GroupAction,
+  type GroupState,
+} from "./groupDraft";
+import { luckWinProbability } from "./luck";
+import { isolated } from "./rng";
+import { teamStrength } from "./simulation";
+import type { Player, RosterEntry } from "./types";
+
+/** A typical spread for a group pool's teams (lib/luck): the scoring only needs to rank outcomes. */
+const GROUP_SPREAD = 9;
+
+const tierOf = (d: CpuDifficulty | undefined): CpuTier => normalizeDifficulty(d ?? "starter") as CpuTier;
+const skillOf = (tier: CpuTier): Skill => skillAt(sharpnessOf("standard", tier));
+
+/** The draft as this CPU sees it: every rating off by its own fixed misjudgment. */
+function perceive(state: GroupState, eye: number, key: string): GroupState {
+  if (eye <= 0) return state;
+  const seen = new Map<number, Player>();
+  const see = (p: Player): Player => {
+    let q = seen.get(p.id);
+    if (!q) {
+      q = { ...p, rating: p.rating + eye * gauss(`${key}:eye:${p.id}`) };
+      seen.set(p.id, q);
+    }
+    return q;
+  };
+  const entry = (e: RosterEntry | null) => (e ? { ...e, player: see(e.player) } : null);
+  return {
+    ...state,
+    pool: state.pool.map(see),
+    ...(state.queue ? { queue: state.queue.map(see) } : {}),
+    seats: state.seats.map((s) => ({
+      ...s,
+      roster: s.roster.map(entry),
+      ...(s.pending ? { pending: s.pending.map((e) => entry(e) as RosterEntry) } : {}),
+    })),
+  };
+}
+
+/** How this seat's finished team fares against the field: its average chance against each other team. */
+export function groupSeatValue(state: GroupState, seat: number): number {
+  const strength = state.seats.map((s) => {
+    const roster = [...s.roster];
+    for (const e of s.pending ?? []) {
+      const i = roster.findIndex((x) => !x);
+      if (i >= 0) roster[i] = e;
+    }
+    return teamStrength(roster) + chemistryBoost(roster, state.category);
+  });
+  let total = 0;
+  for (let j = 0; j < strength.length; j++) {
+    if (j !== seat) total += luckWinProbability(strength[seat] - strength[j], GROUP_SPREAD);
+  }
+  return total / Math.max(1, strength.length - 1);
+}
+
+/**
+ * The tested group bid (the 1v1 bidding style at this level, sized for a
+ * table of rivals: it reads the richest rival, and never puts more than ~2
+ * spots' worth into one player until its last spot). The brain plays the
+ * rest of the draft out with it, and the levels without look-ahead use it.
+ */
+export function classicGroupBid(state: GroupState, seat: number, difficulty: CpuDifficulty): GroupAction {
+  const player = groupCurrentPlayer(state);
+  if (!player) return { passed: true, amount: 0 };
+  const bidders = groupBidders(state);
+  const queue = state.queue ?? [];
+  const poolAvgRating = queue.reduce((sum, p) => sum + p.rating, 0) / Math.max(1, queue.length);
+  const rivals = bidders.filter((s) => s !== seat);
+  const budget = state.seats[seat].budget;
+  const slots = groupOpenSlots(state, seat);
+  const d = getCpuBid({
+    player,
+    budget,
+    slotsRemaining: slots,
+    opponentSlotsRemaining: Math.max(0, ...rivals.map((s) => groupOpenSlots(state, s))),
+    opponentBudget: Math.max(0, ...rivals.map((s) => state.seats[s].budget)),
+    poolAvgRating,
+    cpuRoster: state.seats[seat].roster,
+    category: state.category,
+    difficulty,
+  });
+  if (d.passed) return { passed: true, amount: 0 };
+  const cap = slots <= 1 ? budget : Math.ceil((budget / slots) * 2.2);
+  return { passed: false, amount: Math.max(0, Math.min(d.amount, cap, budget)) };
+}
+
+/** Everyone still drafting bids quickly until the draft is over; scored for `seat`. */
+function rollout(start: GroupState, seat: number, rnd: () => number): number {
+  let s = start;
+  for (let guard = 0; guard < 200 && !s.done; guard++) {
+    const actions: Record<number, GroupAction> = {};
+    for (const b of groupBidders(s)) {
+      const z = normalQuantile(Math.min(0.999, Math.max(0.001, rnd())));
+      const a = classicGroupBid(s, b, "superstar");
+      actions[b] = a.passed
+        ? a
+        : { passed: false, amount: Math.max(0, Math.min(s.seats[b].budget, Math.round(a.amount * Math.exp(0.3 * z)))) };
+    }
+    s = resolveGroupRound(s, actions);
+  }
+  return s.done ? groupSeatValue(s, seat) : 0.5;
+}
+
+function searchBid(state: GroupState, seat: number, samples: number, key: string): GroupAction {
+  const rivals = groupBidders(state).filter((s) => s !== seat);
+  const base = Object.fromEntries(rivals.map((r) => [r, classicGroupBid(state, r, "superstar")]));
+  // Scenarios: every rival's bid, each a little off its quick estimate.
+  const scenarios = Array.from({ length: samples }, (_, k) => {
+    const rnd = stream(hash(`${key}:scene:${k}`));
+    return Object.fromEntries(
+      rivals.map((r) => {
+        const b = base[r];
+        if (b.passed) return [r, b];
+        // Stratified per rival, in a different order for each, so the scenarios cover the range.
+        const z = normalQuantile((((k + Math.floor(rnd() * samples)) % samples) + 0.5) / samples);
+        const amount = Math.max(0, Math.min(state.seats[r].budget, Math.round(b.amount * Math.exp(0.5 * z))));
+        return [r, { passed: false, amount }];
+      }),
+    ) as Record<number, GroupAction>;
+  });
+  const budget = state.seats[seat].budget;
+  const cap = Math.min(budget, Math.max(0, ...rivals.map((r) => state.seats[r].budget)) + 1);
+  const amounts = new Set<number>([0]);
+  for (const sc of scenarios) {
+    const top = Math.max(-1, ...Object.values(sc).map((a) => (a.passed ? -1 : a.amount)));
+    if (top + 1 <= cap) amounts.add(top + 1);
+  }
+  const quick = classicGroupBid(state, seat, "legend");
+  if (!quick.passed) amounts.add(Math.min(cap, quick.amount));
+  const options: GroupAction[] = [
+    { passed: true, amount: 0 },
+    ...Array.from(amounts).map((amount) => ({ passed: false, amount })),
+  ];
+
+  const memo = new Map<string, number>();
+  let best = options[1];
+  let bestValue = -Infinity;
+  for (const mine of options) {
+    let total = 0;
+    scenarios.forEach((sc, k) => {
+      const next = resolveGroupRound(state, { ...sc, [seat]: mine });
+      const last = next.history[next.history.length - 1];
+      const id = `${k}|${last?.winner}|${last?.amountPaid}|${last?.how}`;
+      let v = memo.get(id);
+      if (v === undefined) {
+        v = rollout(next, seat, stream(hash(`${key}:roll:${k}`)));
+        memo.set(id, v);
+      }
+      total += v;
+    });
+    const value = total / scenarios.length - (mine.passed ? 0 : mine.amount * 1e-6);
+    if (value > bestValue) {
+      bestValue = value;
+      best = mine;
+    }
+  }
+  return best;
+}
+
+/** A CPU seat's bid on the player up now, in a round-by-round group draft. */
+export function groupBrainBid(state: GroupState, seat: number, difficulty?: CpuDifficulty): GroupAction {
+  const player = groupCurrentPlayer(state);
+  const budget = state.seats[seat]?.budget ?? 0;
+  if (!player) return { passed: true, amount: 0 };
+  if (budget <= 0) return { passed: false, amount: 0 };
+  const tier = tierOf(difficulty);
+  const skill = skillOf(tier);
+  const key = `group:${tier}:${seat}:${state.pool.map((p) => p.id).join(".")}`;
+  const seen = perceive(state, skill.eye, key);
+  const moment = `${key}:${state.history.length}:${player.id}`;
+  // With seven rivals the look-ahead needs many imagined drafts to beat the
+  // tested group bid, so only the top two levels use it (Legend with the most).
+  const lookAhead = tier === "legend" ? 32 : tier === "hall-of-fame" ? 16 : 0;
+  let action = isolated(moment, () =>
+    lookAhead > 0 ? searchBid(seen, seat, lookAhead, moment) : classicGroupBid(seen, seat, tier),
+  );
+  if (!action.passed && skill.rush > 0) {
+    const size = state.seats[seat].roster.length;
+    const factor = Math.exp(skill.rush * ((2 * groupOpenSlots(state, seat)) / size - 1));
+    action = { passed: false, amount: Math.round((action.amount + 1) * factor - 1) };
+  }
+  if (!action.passed && skill.waste > 0) {
+    const z = gauss(`${moment}:waste`);
+    action = { passed: false, amount: Math.round((action.amount + 0.5) * Math.exp(skill.waste * z) - 0.5) };
+  }
+  return action.passed ? action : { passed: false, amount: Math.max(0, Math.min(budget, action.amount || 0)) };
+}

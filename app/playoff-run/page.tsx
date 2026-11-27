@@ -14,7 +14,8 @@ import PlayerCard from "@/components/PlayerCard";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import RosterSlot from "@/components/RosterSlot";
 import { chemistryBoost, chemistryBonuses, teammatePairs } from "@/lib/chemistry";
-import { DIFFICULTY_COLORS, DIFFICULTY_LABELS, getCpuBid, type CpuDifficulty } from "@/lib/cpu";
+import { DIFFICULTY_COLORS, DIFFICULTY_LABELS, type CpuDifficulty } from "@/lib/cpu";
+import { groupBrainBid } from "@/lib/groupBrain";
 import { pickSlotFromOptions, type DraftState, type HistoryEntry } from "@/lib/draft";
 import {
   createGroupDraft,
@@ -85,42 +86,16 @@ function placeAll(state: GroupState): GroupState {
   return s;
 }
 
-/** Each CPU GM's move on the player up now. */
+/** Each CPU GM's move on the player up now (lib/groupBrain, at its level). */
 function cpuActions(state: GroupState): Record<number, GroupAction> {
-  const player = groupCurrentPlayer(state);
-  if (!player) return {};
-  const bidders = groupBidders(state);
-  const queue = state.queue ?? [];
-  const poolAvgRating = queue.reduce((sum, p) => sum + p.rating, 0) / Math.max(1, queue.length);
+  if (!groupCurrentPlayer(state)) return {};
   const actions: Record<number, GroupAction> = {};
-  for (const seat of bidders) {
+  for (const seat of groupBidders(state)) {
     if (seat === ME) continue;
-    const rivals = bidders.filter((s) => s !== seat);
-    const decision = getCpuBid({
-      player,
-      budget: state.seats[seat].budget,
-      slotsRemaining: groupOpenSlots(state, seat),
-      opponentSlotsRemaining: Math.max(0, ...rivals.map((s) => groupOpenSlots(state, s))),
-      opponentBudget: Math.max(0, ...rivals.map((s) => state.seats[s].budget)),
-      poolAvgRating,
-      cpuRoster: state.seats[seat].roster,
-      category: state.category,
-      difficulty: CPU_GMS[seat - 1].difficulty,
-    });
-    // The bidding AI is tuned for 1-on-1, where going all-in on a star can be
-    // right. With seven rivals there are stars every round, so keep money for
-    // the rest of the roster: at most ~2 slots' worth until the last slot.
-    const slots = groupOpenSlots(state, seat);
-    const cap = slots <= 1 ? state.seats[seat].budget : Math.ceil((state.seats[seat].budget / slots) * GROUP_BID_CAP);
-    actions[seat] = decision.passed
-      ? { passed: true, amount: 0 }
-      : { passed: false, amount: Math.min(decision.amount, cap) };
+    actions[seat] = groupBrainBid(state, seat, CPU_GMS[seat - 1].difficulty);
   }
   return actions;
 }
-
-/** In the 8-GM draft, the most slots' worth of money a CPU GM puts into one player. */
-const GROUP_BID_CAP = 2.2;
 
 /**
  * The draft board's header card: the format as three tiles (field, your

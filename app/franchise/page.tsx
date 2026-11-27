@@ -235,7 +235,7 @@ export default function FranchisePage() {
           </div>
         </section>
 
-        {me && me.roster.length > 0 && <RosterCard players={myPlayers} paid={me.roster} />}
+        {me && <RosterCard players={myPlayers} paid={me.roster} />}
 
         {/* The league */}
         <section aria-labelledby="league-h" className={`${card} flex flex-col gap-2 p-4 sm:p-5`}>
@@ -260,10 +260,7 @@ export default function FranchisePage() {
                     {i + 1}
                   </span>
                   <Avatar name={t.name} url={t.avatar} size={28} />
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold">
-                    {t.name}
-                    {t.bot && <span className="ml-1.5 text-[11px] font-normal text-neutral-500">bot</span>}
-                  </span>
+                  <span className="min-w-0 flex-1 truncate text-sm font-semibold">{t.name}</span>
                   <span className="hidden text-xs text-neutral-400 sm:inline">{t.roster.length} of 13</span>
                   <span className="w-14 text-right font-mono text-sm font-bold">{t.score.toFixed(1)}</span>
                   <Icon
@@ -403,7 +400,7 @@ function RosterList({ players, paid }: { players: Player[]; paid: FPlayer[] }) {
     <ul className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
       {seated.map((e, i) =>
         e ? (
-          <li key={e.player.id} className="flex items-center gap-2 text-xs">
+          <li key={e.player.id} className="flex min-h-7 items-center gap-2 text-xs">
             <span className="w-9 shrink-0 font-mono text-neutral-500">{GM_POSITIONS[i]}</span>
             <span className="min-w-0 flex-1 truncate text-neutral-200">
               {e.player.name}
@@ -413,7 +410,15 @@ function RosterList({ players, paid }: { players: Player[]; paid: FPlayer[] }) {
             <span className="font-mono text-neutral-400">{e.player.rating}</span>
             <span className="w-8 text-right font-mono text-neutral-500">${cost.get(e.player.id) ?? 0}</span>
           </li>
-        ) : null,
+        ) : (
+          // An open spot plays as a minimum contract until it's filled.
+          <li key={`open-${i}`} className="flex min-h-7 items-center gap-2 text-xs">
+            <span className="w-9 shrink-0 font-mono text-neutral-600">{GM_POSITIONS[i]}</span>
+            <span className="min-w-0 flex-1 truncate italic text-neutral-600">Open · minimum contract</span>
+            <span className="font-mono text-neutral-600">65</span>
+            <span className="w-8 text-right font-mono text-neutral-700">—</span>
+          </li>
+        ),
       )}
     </ul>
   );
@@ -425,7 +430,8 @@ function RosterCard({ players, paid }: { players: Player[]; paid: FPlayer[] }) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <SectionLabel id="roster-h">Your roster</SectionLabel>
         <p className="text-xs text-neutral-400">
-          Score {franchiseScore(players).toFixed(1)} · ★ Star counts double, ☆ Co-Stars 1.5×
+          {players.length} of 13 signed · score {franchiseScore(players).toFixed(1)} · ★ Star counts double, ☆ Co-Stars
+          1.5×
         </p>
       </div>
       <RosterList players={players} paid={paid} />
