@@ -23,6 +23,7 @@ import {
   franchiseScore,
   isRealPlayer,
   lotExpired,
+  monthEnd,
   lotPrice,
   openingPrice,
   pickLotPlayer,
@@ -30,7 +31,7 @@ import {
   previousMonth,
   type LotTier,
 } from "./franchise";
-import { seatGm, simulateGmSeries } from "./fullGm";
+import { GM_ROSTER_SIZE, seatGm, simulateGmSeries } from "./fullGm";
 import { setSeed } from "./rng";
 import type { Player } from "./types";
 
@@ -438,34 +439,53 @@ export async function franchiseBots(db: SupabaseClient, now = new Date()): Promi
   const hour = now.getUTCHours();
   const log: string[] = [];
   let lots = await tidyBoard(db, month, now.getTime());
+  const daysLeft = Math.max(0.25, (monthEnd(month).getTime() - now.getTime()) / 86_400_000);
   for (const bot of BOTS) {
-    // Each bot has its own hour to check in, and skips about one day in ten.
+    let team = await showUp(db, bot.id, now);
+    const open = GM_ROSTER_SIZE - team.roster.length;
+    // How far behind it is: the spots it still has to fill against the days
+    // left, at about three signings a day. Near 0 it can wait for bargains;
+    // at 1 (a month that started late, or the last days) it pays up.
+    const urgency = Math.min(1, open / (daysLeft * 3));
+    // Each bot has its own hour to check in and skips about one day in ten,
+    // unless it's running out of time.
     const checkHour = Math.floor(botRoll(bot.id, "franchise-hour") * 24);
-    if (botRoll(bot.id, month, day, "skip") < 0.1 || hour < checkHour) continue;
-    const team = await showUp(db, bot.id, now);
-    const shown = await daysShown(db, month, bot.id);
-    const money = franchiseMoney(team.joined_day, shown, team.spent);
-    const sharp = ["pro", "starter", "all-star", "superstar", "hall-of-fame"].indexOf(bot.skill) / 4;
-    // 0.8–1.2 of what he's worth: the sharper bots wait for better bargains.
-    const appetite = 1.05 - 0.25 * Math.max(0, sharp) + 0.15 * botRoll(bot.id, month, day, "appetite");
-    let best: { lot: LotRow; gain: number; price: number } | null = null;
-    for (const lot of lots) {
-      const p = franchisePlayer(lot.player_id);
-      if (!p) continue;
-      const price = lotPrice(lot.start_price, lot.listed_at, now.getTime());
-      if (price > money || price > fairPrice(p.rating) * appetite) continue;
-      const plan = planClaim(rosterPlayers(team), p);
-      if (!plan) continue;
-      const gain = (plan.after - plan.before) / Math.max(1, price);
-      if (!best || gain > best.gain) best = { lot, gain, price };
-    }
-    if (!best) continue;
-    try {
-      const r = await claimLot(db, bot.id, best.lot.id, now);
-      log.push(`franchise: ${bot.name} claimed ${r.player.name} for $${r.price}`);
-      lots = await openLots(db, month);
-    } catch {
-      /* someone beat it to him */
+    if (urgency < 0.5 && (botRoll(bot.id, month, day, "skip") < 0.1 || hour < checkHour)) continue;
+    const sharp = Math.max(0, ["pro", "starter", "all-star", "superstar", "hall-of-fame"].indexOf(bot.skill) / 4);
+    // 0.8–1.2 of what he's worth, the sharper bots holding out for better
+    // bargains; the further behind, the more it will pay (up to about double).
+    const appetite = 1.05 - 0.25 * sharp + 0.15 * botRoll(bot.id, month, day, "appetite") + urgency;
+    // Paced to finish with room to spare: about twice the signings a
+    // day it needs, spread over the bot passes (one every 20 minutes, 72 a day).
+    const pace = Math.min(1, (2 * open) / daysLeft / 72);
+    const pass = Math.floor(now.getTime() / (20 * 60 * 1000));
+    const signings = open > 0 && botRoll(bot.id, "franchise-pass", pass) < pace ? 1 : 0;
+    for (let n = 0; n < signings; n++) {
+      const shown = await daysShown(db, month, bot.id);
+      const money = franchiseMoney(team.joined_day, shown, team.spent);
+      const spots = GM_ROSTER_SIZE - team.roster.length;
+      // Never so much on one player that the rest of the roster can't be filled.
+      const most = spots > 1 ? Math.max(1, Math.floor((money / spots) * 2.5)) : money;
+      let best: { lot: LotRow; gain: number; price: number } | null = null;
+      for (const lot of lots) {
+        const p = franchisePlayer(lot.player_id);
+        if (!p) continue;
+        const price = lotPrice(lot.start_price, lot.listed_at, now.getTime());
+        if (price > money || price > most || price > fairPrice(p.rating) * appetite) continue;
+        const plan = planClaim(rosterPlayers(team), p);
+        if (!plan) continue;
+        const gain = (plan.after - plan.before) / Math.max(1, price);
+        if (!best || gain > best.gain) best = { lot, gain, price };
+      }
+      if (!best) break;
+      try {
+        const r = await claimLot(db, bot.id, best.lot.id, now);
+        log.push(`franchise: ${bot.name} claimed ${r.player.name} for $${r.price}`);
+        lots = await openLots(db, month);
+        team = (await teamOf(db, month, bot.id)) ?? team;
+      } catch {
+        break; // someone beat it to him
+      }
     }
   }
   return log;
