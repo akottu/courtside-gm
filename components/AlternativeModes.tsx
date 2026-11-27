@@ -281,10 +281,7 @@ interface StatCell {
  * Column-table standings, left to right in ranking order: each column breaks
  * ties in the one before. Wins boards break remaining ties by fewer games.
  */
-const RATING_COLUMNS = [
-  { label: "Rating", title: "Rating in this mode" },
-  { label: "W–L", title: "Rated games won and lost" },
-];
+const RATING_COLUMNS = [{ label: "Rating", title: "Rating in this mode" }];
 
 const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
   "group-gauntlet": RATING_COLUMNS,
@@ -788,10 +785,7 @@ async function fetchRatingStandings(format: string): Promise<ModeLeaderRow[]> {
       wins: r.wins,
       losses: r.losses,
       net_wins: r.wins - r.losses,
-      stats: [
-        { text: String(Math.round(r.rating)), empty: false },
-        { text: `${r.wins}–${r.losses}`, empty: false, main: false },
-      ],
+      stats: [{ text: String(Math.round(r.rating)), empty: false }],
     }));
   return withProfiles(top);
 }
