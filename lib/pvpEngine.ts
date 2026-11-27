@@ -1,4 +1,5 @@
 import type { CpuDifficulty } from "./cpu";
+import { kFor } from "./rating";
 import {
   autoNomination,
   cpuActionFor as engineCpuAction,
@@ -278,13 +279,26 @@ export function finishWrites(
   match: MatchRow,
   final: DraftState,
   series: SeriesResult,
-  ratings: { host: number; guest: number },
+  ratings: { host: number; guest: number; hostGames?: number; guestGames?: number },
 ): FinishWrites {
   if (!match.guest_id) throw new MatchRuleError("No opponent.");
   const hostWon = series.winner === "user";
   const h = deficitHandicap(match, final);
-  const hostRatingChange = eloChange(ratings.host, ratings.guest, hostWon ? 1 : 0, undefined, h.host);
-  const guestRatingChange = eloChange(ratings.guest, ratings.host, hostWon ? 0 : 1, undefined, h.guest);
+  // New players' games count double until they've played PROVISIONAL_GAMES in the mode (lib/rating).
+  const hostRatingChange = eloChange(
+    ratings.host,
+    ratings.guest,
+    hostWon ? 1 : 0,
+    kFor(ratings.hostGames ?? 99),
+    h.host,
+  );
+  const guestRatingChange = eloChange(
+    ratings.guest,
+    ratings.host,
+    hostWon ? 0 : 1,
+    kFor(ratings.guestGames ?? 99),
+    h.guest,
+  );
 
   const guestView = flipPerspective(final);
   const guestSeries = flipSeries(series);

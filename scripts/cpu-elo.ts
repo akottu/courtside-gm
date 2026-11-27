@@ -1,36 +1,42 @@
 /**
- * CPU strength check: every pair of CPU tiers drafts against each other in
- * each mode, and Elo ratings are fitted to the results.
+ * CPU strength check: the seven levels, as lib/cpuTuning sets them, play a
+ * round robin in each mode, and ratings are fitted to the results (Legend
+ * pinned at 2100, on lib/rating's scale, where 300 points is a 64% edge).
  *
  *   npx tsx scripts/cpu-elo.ts [games per pair] [mode ...]
  *
- * Prints, per mode: each tier's fitted Elo next to its target, the gap to
- * the next tier (target 300, which means the stronger tier wins ~85%), and
- * the head-to-head win chances between neighbours.
+ * Prints each level's rating next to its target and the chance it beats the
+ * level below; adds each mode to scripts/cpu-tuning/report.json.
  */
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { CPU_TIER_IDS } from "../lib/cpu";
 import { ARENA_MODES, ELO_TARGETS, arena, type ArenaMode } from "../lib/cpuArena";
+import { RATING_SCALE } from "../lib/rating";
 
 const games = Number(process.argv[2] ?? 40);
 const modes = (process.argv.length > 3 ? process.argv.slice(3) : ARENA_MODES) as ArenaMode[];
+const REPORT = process.env.CPU_REPORT ?? "scripts/cpu-tuning/report.json";
+const report: Record<string, unknown> = existsSync(REPORT) ? JSON.parse(readFileSync(REPORT, "utf8")) : {};
 
 const pct = (x: number) => `${Math.round(x * 100)}%`.padStart(4);
-let worst = 0;
 for (const mode of modes) {
   const t0 = Date.now();
-  const { p, elo } = arena(mode, games);
-  console.log(`\n== ${mode} (${games} drafts per pair, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
-  console.log("tier          target   elo   off   next-up win%");
-  CPU_TIER_IDS.forEach((tier, i) => {
-    const off = elo[i] - ELO_TARGETS[tier];
-    worst = Math.max(worst, Math.abs(off));
-    const up = i < CPU_TIER_IDS.length - 1 ? pct(p[i + 1][i]) : "    ";
+  const { p, elo: fitted } = arena(mode, games, RATING_SCALE, "check");
+  const n = CPU_TIER_IDS.length;
+  const elo = fitted.map((r) => r - fitted[n - 1] + ELO_TARGETS.legend);
+  console.log(`\n== ${mode} (${games} drafts per pair, ${((Date.now() - t0) / 1000).toFixed(0)}s)`);
+  console.log("level         target  rating  beats the level below");
+  CPU_TIER_IDS.forEach((tier, i) =>
     console.log(
-      `${tier.padEnd(13)} ${String(ELO_TARGETS[tier]).padStart(6)} ${String(elo[i]).padStart(5)} ${(off >= 0 ? "+" : "") + off}`.padEnd(
-        36,
-      ) + `  ${up}`,
-    );
-  });
-  console.log(`legend beats rookie ${pct(p[6][0])}`);
+      `${tier.padEnd(13)} ${String(ELO_TARGETS[tier]).padStart(6)}  ${String(elo[i]).padStart(6)}  ${i > 0 ? pct(p[i][i - 1]) : ""}`,
+    ),
+  );
+  console.log(`legend beats rookie ${pct(p[n - 1][0])}`);
+  report[mode] = {
+    games,
+    rating: Object.fromEntries(CPU_TIER_IDS.map((t, i) => [t, elo[i]])),
+    beatsLevelBelow: Object.fromEntries(CPU_TIER_IDS.slice(1).map((t, i) => [t, Math.round(p[i + 1][i] * 1000) / 10])),
+    legendBeatsRookie: Math.round(p[n - 1][0] * 1000) / 10,
+  };
+  writeFileSync(REPORT, JSON.stringify(report, null, 2));
 }
-console.log(`\nworst miss: ${worst} Elo`);

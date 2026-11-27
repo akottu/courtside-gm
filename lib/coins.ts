@@ -57,6 +57,12 @@ export const COINS = {
   CHALLENGE_3RD: 300,
   CHALLENGE_4TH: 150,
   CHALLENGE_5TH: 75,
+
+  // Franchise of the Month playoffs (the top 8 teams by score)
+  FRANCHISE_CHAMPION: 3000,
+  FRANCHISE_FINALIST: 1500,
+  FRANCHISE_SEMIFINAL: 750,
+  FRANCHISE_QUARTERFINAL: 300,
 } as const;
 
 // ── Pool costs by tier ─────────────────────────────────────────────

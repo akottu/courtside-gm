@@ -14,7 +14,8 @@
  *   Next 2 → Co-Stars (1.5x multiplier)
  */
 
-import { scoreNoise } from "./simulation";
+import { luckyStrengths, scoreNoise } from "./simulation";
+import { cachedSpread, playersOf } from "./luck";
 import { chemistryBoost } from "./chemistry";
 import { random, restartStreams } from "./rng";
 import type { Player, RosterEntry } from "./types";
@@ -280,6 +281,21 @@ export function facilityFor(moneyLeft: number): Facility {
 
 // ── Simulation ─────────────────────────────────────────────────────
 
+/** A set of players seated as well as they can be, as a Full GM roster. */
+export function seatGm(players: Player[]): (RosterEntry | null)[] {
+  const assignment = optimalGmAssignment(players);
+  return Array.from({ length: GM_ROSTER_SIZE }, (_, slot) => {
+    const i = assignment[slot];
+    const player = i === undefined || i < 0 ? undefined : players[i];
+    return player ? { player, paid: 0, userBid: 0, cpuBid: 0 } : null;
+  });
+}
+
+/** The biggest gap these two rosters' players allow (lib/luck): the best 13 against the rest. */
+export function gmSpread(userRoster: (RosterEntry | null)[], cpuRoster: (RosterEntry | null)[]): number {
+  return cachedSpread("gm", playersOf(userRoster, cpuRoster), GM_ROSTER_SIZE, (team) => gmTeamStrength(seatGm(team)));
+}
+
 export interface GmGameResult {
   game: number;
   userScore: number;
@@ -333,8 +349,11 @@ export function simulateGmSeries(
   const prefix = streamPrefix ?? "gm";
   if (!streamPrefix) restartStreams("gm:");
 
-  const userStrength = gmTeamStrength(userRoster, category) + facilityFor(moneyLeft?.user ?? 0).bonus;
-  const cpuStrength = gmTeamStrength(cpuRoster, category) + facilityFor(moneyLeft?.cpu ?? 0).bonus;
+  const [userStrength, cpuStrength] = luckyStrengths(
+    gmTeamStrength(userRoster, category) + facilityFor(moneyLeft?.user ?? 0).bonus,
+    gmTeamStrength(cpuRoster, category) + facilityFor(moneyLeft?.cpu ?? 0).bonus,
+    gmSpread(userRoster, cpuRoster),
+  );
   const userStars = designateStars(userRoster);
   const cpuStars = designateStars(cpuRoster);
 

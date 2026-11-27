@@ -57,7 +57,9 @@ function FallingPriceInner() {
     setSeed(`falling-price-${Date.now()}`);
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
-    setDraft(createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY }));
+    setDraft(
+      createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY, mode: "falling-price" }),
+    );
   }, [setDraft, params, DIFFICULTY]);
 
   const done = draft?.phase === "done";

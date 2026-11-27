@@ -1,0 +1,80 @@
+{
+  "mode": "downhill",
+  "games": 16,
+  "scale": 1200,
+  "grid": [
+    {
+      "sharpness": 0,
+      "rating": 557
+    },
+    {
+      "sharpness": 0.1,
+      "rating": 676
+    },
+    {
+      "sharpness": 0.2,
+      "rating": 846
+    },
+    {
+      "sharpness": 0.3,
+      "rating": 937
+    },
+    {
+      "sharpness": 0.4,
+      "rating": 1312
+    },
+    {
+      "sharpness": 0.5,
+      "rating": 1464
+    },
+    {
+      "sharpness": 0.6,
+      "rating": 1632
+    },
+    {
+      "sharpness": 0.7,
+      "rating": 1826
+    },
+    {
+      "sharpness": 0.8,
+      "rating": 1886
+    },
+    {
+      "sharpness": 0.9,
+      "rating": 2094
+    },
+    {
+      "sharpness": 1,
+      "rating": 2100
+    }
+  ],
+  "sharpness": {
+    "rookie": 0,
+    "pro": 0.036,
+    "starter": 0.259,
+    "all-star": 0.37,
+    "superstar": 0.521,
+    "hall-of-fame": 0.687,
+    "legend": 1
+  },
+  "elo": {
+    "rookie": 874,
+    "pro": 780,
+    "starter": 1204,
+    "all-star": 1373,
+    "superstar": 1611,
+    "hall-of-fame": 2034,
+    "legend": 2100
+  },
+  "beatsNextUp": {
+    "rookie": 62.8,
+    "pro": 27.3,
+    "starter": 41.8,
+    "all-star": 33.7,
+    "superstar": 34.2,
+    "hall-of-fame": 43.3
+  },
+  "legendBeatsRookie": 82.1,
+  "notes": ["rookie: can't get down to 300; the weakest setting rates 557"],
+  "seconds": 143
+}

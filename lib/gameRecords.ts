@@ -80,6 +80,9 @@ export interface GameRecord {
   mode?: string;
   /** For head-to-head games: who the opponent was. */
   opponent_name?: string | null;
+  /** Rated CPU games: the CPU level played, and what the game did to your rating (lib/cpuRating). */
+  cpu_tier?: string | null;
+  rating_change?: number | null;
   played_at: string;
 }
 

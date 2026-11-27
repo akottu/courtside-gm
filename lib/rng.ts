@@ -66,3 +66,23 @@ function mulberry32(a: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+/**
+ * Runs `fn` on its own seed and streams, then puts the game's back exactly
+ * as they were. The CPU's look-ahead uses it so imagining a draft never
+ * moves the real one's random draws (a coin flip it pictures isn't the one
+ * that happens).
+ */
+export function isolated<T>(privateSeed: string, fn: () => T): T {
+  const savedSeed = seed;
+  const saved = new Map(streams);
+  seed = privateSeed;
+  streams.clear();
+  try {
+    return fn();
+  } finally {
+    seed = savedSeed;
+    streams.clear();
+    saved.forEach((v, k) => streams.set(k, v));
+  }
+}

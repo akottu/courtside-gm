@@ -3,6 +3,7 @@ import { chemistryBoost } from "./chemistry";
 import { effectiveRating } from "./positionPenalty";
 import type { Roster } from "./types";
 import { random, restartStreams } from "./rng";
+import { luckWinProbability, standardSpread } from "./luck";
 
 export interface GameResult {
   game: number;
@@ -131,6 +132,38 @@ export function seriesWinProbability(userStrength: number, cpuStrength: number):
 }
 
 /**
+ * The strengths a series is actually played at, so the better team's chance
+ * comes out as lib/luck says for this set of players: the gap between the
+ * two is stretched (or shrunk) around their midpoint until the best-of-7
+ * odds match. Scores stay centred on the real strengths, so a lopsided
+ * matchup reads as a lopsided box score.
+ */
+export function luckyStrengths(userStrength: number, cpuStrength: number, spread: number): [number, number] {
+  const gap = userStrength - cpuStrength;
+  if (gap === 0) return [userStrength, cpuStrength];
+  const target = luckWinProbability(gap, spread);
+  const mid = (userStrength + cpuStrength) / 2;
+  const odds = (m: number) => seriesWinProbability(mid + (gap * m) / 2, mid - (gap * m) / 2);
+  // Odds move with m in the gap's direction, so search for the m that hits the target.
+  let lo = 0;
+  let hi = 40;
+  const up = gap > 0;
+  for (let i = 0; i < 50; i++) {
+    const m = (lo + hi) / 2;
+    if (odds(m) < target === up) lo = m;
+    else hi = m;
+  }
+  const m = (lo + hi) / 2;
+  return [mid + (gap * m) / 2, mid - (gap * m) / 2];
+}
+
+/** The chance the user wins a series between these strengths, with this set's luck. */
+export function luckySeriesOdds(userStrength: number, cpuStrength: number, spread: number): number {
+  const [u, c] = luckyStrengths(userStrength, cpuStrength, spread);
+  return seriesWinProbability(u, c);
+}
+
+/**
  * @param streamPrefix — unique per series in a bracket so each matchup gets
  *   its own random draws. Default "sim" for 1v1 games (where restartStreams
  *   still resets for determinism).
@@ -155,8 +188,11 @@ export function simulateSeries(
     // In a bracket, each series passes a unique prefix so we DON'T restart.
     restartStreams("sim:");
   }
-  const userStrength = teamStrength(userRoster) + chemistryBoost(userRoster, category);
-  const cpuStrength = teamStrength(cpuRoster) + chemistryBoost(cpuRoster, category);
+  const [userStrength, cpuStrength] = luckyStrengths(
+    teamStrength(userRoster) + chemistryBoost(userRoster, category),
+    teamStrength(cpuRoster) + chemistryBoost(cpuRoster, category),
+    standardSpread(userRoster, cpuRoster),
+  );
 
   const games: GameResult[] = [];
   let userWins = 0;

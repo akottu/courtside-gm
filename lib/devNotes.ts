@@ -20,6 +20,51 @@ export interface DevNote {
 
 export const DEV_NOTES: DevNote[] = [
   {
+    id: "2026-11-22",
+    range: "Nov 22 – 28, 2026",
+    headline: "Franchise of the Month, smarter CPUs in every mode, and ratings for games against the CPU.",
+    added: [
+      [
+        "Franchise of the Month",
+        "Build one 13-man team over the month from a live board everyone shares. Prices fall every hour, first to claim gets him, and the top 8 play for the title.",
+      ],
+      [
+        "New modes",
+        "Second Price, Sealed List, Falling Price, Package Deal and Downhill, all against the CPU, each with its own standings.",
+      ],
+      [
+        "Rated CPU games",
+        "Games against the CPU now count toward your rating in that mode. Each CPU level has its own rating that moves too: beat a Legend and it drops.",
+      ],
+      [
+        "Monthly missions",
+        "A third set of missions alongside the daily and weekly ones, with more of each to draw from.",
+      ],
+      [
+        "Featured GM and a daily poll",
+        "Yesterday's standout GM on the home page, and a new mode match-up to vote on each day.",
+      ],
+      ["Practice vs CPU", "Every mode and level in one place, with your last setups a tap away."],
+    ],
+    changed: [
+      [
+        "A new CPU brain",
+        "Every mode has its own seven CPU levels, tuned so each is clearly better than the one below, up to Legend at 2100. The sharper ones play the rest of the draft out before each bid.",
+      ],
+      [
+        "Series luck",
+        "How lucky a series is now depends on the players dealt: a half-point edge wins 55%, and the best possible draft wins 99.9%.",
+      ],
+      [
+        "Ratings",
+        "The scale is three times wider, so 300 points is a 64% edge. Existing ratings were stretched to match.",
+      ],
+      ["Daily and weekly standings", "Top 5 each, side by side, with last week's and yesterday's final boards."],
+      ["Bidding", "The number pad is the only bid input, on every screen."],
+    ],
+    fixed: [],
+  },
+  {
     id: "2026-11-15",
     range: "Nov 15 – 21, 2026",
     headline: "Six new ways to play, box scores for every game, and a sim that rewards the better draft.",

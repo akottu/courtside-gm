@@ -3,13 +3,22 @@
  * and game sim (lib/xfactor has the traits). Called instead of the mode's
  * plain series sim whenever a draft has X-Factor on.
  */
-import { blacktopPenalty, blacktopTeamStrength, simulateBlacktopGame } from "./blacktop";
+import { blacktopPenalty, blacktopSpread, blacktopTeamStrength, simulateBlacktopGame } from "./blacktop";
 import { chemistryBoost } from "./chemistry";
 import { rulesOf, type DraftState } from "./draft";
-import { facilityFor, gmPenalty, gmTeamStrength, simulateGmGame, type GmSeriesResult, designateStars } from "./fullGm";
+import {
+  facilityFor,
+  gmPenalty,
+  gmSpread,
+  gmTeamStrength,
+  simulateGmGame,
+  type GmSeriesResult,
+  designateStars,
+} from "./fullGm";
+import { luckWinProbability, standardSpread } from "./luck";
 import { penaltyForSlot } from "./positionPenalty";
 import { random, restartStreams } from "./rng";
-import { seriesWinProbability, simulateGame, teamStrength, type SeriesResult } from "./simulation";
+import { luckyStrengths, simulateGame, teamStrength, type SeriesResult } from "./simulation";
 import { playXFactorSeries } from "./xfactor";
 
 /** The series for a finished X-Factor draft. Must run inside the draft's seed. */
@@ -20,6 +29,7 @@ export function xfactorSeries(state: DraftState, prefix: string): SeriesResult {
 
   if (rules === "blacktop") {
     restartStreams(`${prefix}:`);
+    const spread = blacktopSpread(state.userRoster, state.cpuRoster);
     // One game: the winner is drawn with the series odds for that night's strengths.
     const { games, events } = playXFactorSeries({
       state,
@@ -30,7 +40,7 @@ export function xfactorSeries(state: DraftState, prefix: string): SeriesResult {
       outOfPosition: (e, i) => blacktopPenalty(e.player.positions, i) > 0,
       strength: (roster) => blacktopTeamStrength(roster, state.category),
       playGame: (us, cs, game) => {
-        const userWin = random(`${prefix}:winner`) < seriesWinProbability(us, cs);
+        const userWin = random(`${prefix}:winner`) < luckWinProbability(us - cs, spread);
         let r = simulateBlacktopGame(us, cs, game, prefix);
         if (r.userWin !== userWin) r = { ...r, userScore: r.cpuScore, cpuScore: r.userScore, userWin };
         return { ...r, userHomeCourt: false };
@@ -42,6 +52,7 @@ export function xfactorSeries(state: DraftState, prefix: string): SeriesResult {
 
   if (rules === "full-gm") {
     restartStreams(`${prefix}:`);
+    const spread = gmSpread(state.userRoster, state.cpuRoster);
     const { games, events } = playXFactorSeries({
       state,
       prefix,
@@ -50,7 +61,7 @@ export function xfactorSeries(state: DraftState, prefix: string): SeriesResult {
       moneyLeft,
       outOfPosition: (e, i) => gmPenalty(e.player.positions, i) > 0,
       strength: (roster, side) => gmTeamStrength(roster, state.category) + facilityFor(moneyLeft[side]).bonus,
-      playGame: (us, cs, game) => simulateGmGame(us, cs, game, prefix),
+      playGame: (us, cs, game) => simulateGmGame(...luckyStrengths(us, cs, spread), game, prefix),
     });
     const userWins = games.filter((g) => g.userWin).length;
     const result: GmSeriesResult & { xfactor: typeof events } = {
@@ -66,6 +77,7 @@ export function xfactorSeries(state: DraftState, prefix: string): SeriesResult {
   }
 
   restartStreams(`${prefix}:`);
+  const spread = standardSpread(state.userRoster, state.cpuRoster);
   const { games, events } = playXFactorSeries({
     state,
     prefix,
@@ -74,7 +86,7 @@ export function xfactorSeries(state: DraftState, prefix: string): SeriesResult {
     moneyLeft,
     outOfPosition: (e, i) => penaltyForSlot(e.player.positions, i) > 0,
     strength: (roster) => teamStrength(roster) + chemistryBoost(roster, state.category),
-    playGame: (us, cs, game) => simulateGame(us, cs, game, prefix),
+    playGame: (us, cs, game) => simulateGame(...luckyStrengths(us, cs, spread), game, prefix),
   });
   const userWins = games.filter((g) => g.userWin).length;
   return {

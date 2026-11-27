@@ -125,9 +125,11 @@ function playMatch(seed: string, category: string, hostP: Policy, guestP: Policy
 // and numbers (game outcomes verified identical both times). Re-recorded again
 // on Nov 25 2026 after three weeks of deliberate changes: new pools (more games
 // per run), the ratings passes, CPU bidding floors and tiers, and chemistry.
+// Re-recorded Nov 27 2026: the CPU brain (lib/cpuBrain) and luck that depends on
+// the players dealt (lib/luck).
 test("CPU games are unchanged by the two-sided engine (golden digest)", () => {
   const out = execSync("npx tsx tests/golden.ts", { encoding: "utf8" }).trim();
-  assert.equal(out, "480 games digest 6fbd1be082842cbb0f9cbe9362f9a903ad63daae262b29f0f6f104dd8312eb16");
+  assert.equal(out, "480 games digest a18e04da858cd4176f14957a0bc6b21aaa7ba40d4e5313b8cded251f54ff2d8d");
 });
 
 test("full matches finish with legal rosters and budgets, in every game type", () => {
@@ -255,9 +257,10 @@ test("finishing writes opposite results and zero-sum ratings", () => {
   assert.equal(guestRow.opponent_name, "Anish");
   assert.equal(hostRow.user_avg_rating, guestRow.cpu_avg_rating);
   assert.equal(w.hostRatingChange, -w.guestRatingChange);
-  assert.equal(Math.abs(w.hostRatingChange), 16, "even match moves 16 at K=32");
+  assert.equal(Math.abs(w.hostRatingChange), 32, "even match moves 32 at K=64");
   assert.ok(!/CPU/.test(hostRow.recap_text ?? ""), "recap names the opponent, not the CPU");
-  assert.equal(eloChange(1200, 1000, 1), 8);
+  // lib/rating: a 200-point favourite expects 59.6%, so a win at K=64 earns 26.
+  assert.equal(eloChange(1200, 1000, 1), 26);
 });
 
 test("whose move it is, and forfeit eligibility", () => {

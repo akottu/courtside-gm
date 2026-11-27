@@ -161,7 +161,16 @@ export const GROUP_RATED_MODES = [
   { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: ALT_MODE_COLOR },
 ] as const;
 
-/** Every rating a player has: the five 1v1 modes, then the two group modes. Keys match ratings.format. */
+/** Modes played only against the CPU so far: their games are rated too (lib/cpuRating). */
+export const CPU_RATED_MODES = [
+  { id: "second-price", name: "Second Price", short: "2nd Price", emoji: "2️⃣", color: ALT_MODE_COLOR },
+  { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: ALT_MODE_COLOR },
+  { id: "package-deal", name: "Package Deal", short: "Package", emoji: "🔗", color: ALT_MODE_COLOR },
+  { id: "falling-price", name: "Falling Price", short: "Falling", emoji: "⌛", color: ALT_MODE_COLOR },
+  { id: "downhill", name: "Downhill", short: "Downhill", emoji: "⛷️", color: ALT_MODE_COLOR },
+] as const;
+
+/** Every rating a player has: the 1v1 modes, the CPU-only modes, then the two group modes. Keys match ratings.format. */
 export const RATING_BOARDS: { id: string; name: string; short: string; emoji: string; color: string }[] = [
   ...GAME_MODES.filter((m) => m.available).map((m) => ({
     id: m.id,
@@ -170,6 +179,7 @@ export const RATING_BOARDS: { id: string; name: string; short: string; emoji: st
     emoji: m.emoji,
     color: m.color,
   })),
+  ...CPU_RATED_MODES,
   ...GROUP_RATED_MODES,
 ];
 
@@ -192,7 +202,7 @@ export function deficitBudget(): number {
  * result, so beating the odds pays more and losing costs less. Equal-skill
  * simulations put the real effect at ~4–6 points per dollar; tune with data.
  */
-export const DEFICIT_ELO_PER_DOLLAR = 5;
+export const DEFICIT_ELO_PER_DOLLAR = 15;
 
 /**
  * A head-to-head draft for a mode. Must run inside the match seed. In
@@ -219,6 +229,7 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
     userBudget,
     cpuBudget,
     economyBudget: mode.budget,
+    mode: mode.id,
   });
   // Nomination: a coin flip decides who puts the first player up.
   const draft =

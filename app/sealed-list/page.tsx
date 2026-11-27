@@ -11,7 +11,8 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { chemistryBoost } from "@/lib/chemistry";
 import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
-import { cpuActionFor, createModeDraft, rulesOf, type DraftState, type HistoryEntry } from "@/lib/draft";
+import { brainSealedList } from "@/lib/cpuBrain";
+import { createModeDraft, rulesOf, type DraftState, type HistoryEntry } from "@/lib/draft";
 import { rerunUrl, useGameOrigin } from "@/lib/gameOrigin";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
 import { drawPool, isValidPoolId } from "@/lib/pools";
@@ -54,18 +55,17 @@ function SealedListInner() {
     setSeed(`sealed-list-${Date.now()}`);
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
-    setStart(createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY }));
+    setStart(
+      createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY, mode: "sealed-list" }),
+    );
   }, [params, DIFFICULTY]);
 
   const pool = useMemo(() => (start ? sealedPoolOf(start) : []), [start]);
 
   function lockIn(list: SealedBid[]) {
     if (!start) return;
-    // The CPU's list: its bid on each player as if he came up first.
-    const cpuList: SealedBid[] = pool.map((player) => {
-      const a = cpuActionFor({ ...start, currentPlayer: player, queue: pool.filter((p) => p !== player) }, DIFFICULTY);
-      return { player_id: player.id, passed: a.passed, amount: a.passed ? 0 : a.amount };
-    });
+    // The CPU's whole list, written before it sees yours (lib/cpuBrain).
+    const cpuList: SealedBid[] = brainSealedList({ ...start, humans: [] }, DIFFICULTY, resolveSealed);
     setFinal(resolveSealed(start, list, cpuList));
     setShown(0);
   }

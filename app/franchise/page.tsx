@@ -1,0 +1,465 @@
+"use client";
+
+import Avatar from "@/components/Avatar";
+import Icon from "@/components/Icon";
+import PlayerSilhouette from "@/components/PlayerSilhouette";
+import SiteHeader from "@/components/SiteHeader";
+import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
+import { useAuth } from "@/lib/AuthContext";
+import {
+  DAILY_MONEY,
+  FREE_AT_HOURS,
+  LOT_DAYS,
+  TIER_LABEL,
+  franchiseScore,
+  lotPrice,
+  planClaim,
+  type LotTier,
+} from "@/lib/franchise";
+import { designateStars, GM_POSITIONS, seatGm } from "@/lib/fullGm";
+import { postAsUser } from "@/lib/getAccessToken";
+import type { Player } from "@/lib/types";
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+interface FPlayer {
+  id: number;
+  name: string;
+  rating: number;
+  positions: string[];
+  teams: string[];
+  number: number;
+  era: string;
+  paid?: number;
+}
+interface Lot {
+  id: string;
+  slot: number;
+  tier: LotTier;
+  player: FPlayer;
+  startPrice: number;
+  listedAt: string;
+}
+interface Team {
+  userId: string;
+  name: string;
+  avatar: string | null;
+  bot: boolean;
+  score: number;
+  spent: number;
+  roster: FPlayer[];
+}
+interface Me {
+  joinedDay: number;
+  daysShown: number;
+  spent: number;
+  money: number;
+  score: number;
+  roster: FPlayer[];
+}
+interface Result {
+  month: string;
+  standings: { rank: number; userId: string; name: string; score: number; bot: boolean }[];
+  bracket: { round: number; a: string; b: string; winner: string; result: string }[];
+  champion: string | null;
+}
+interface Overview {
+  month: string;
+  monthName: string;
+  day: number;
+  days: number;
+  endsAt: string;
+  board: Lot[];
+  league: Team[];
+  last: Result | null;
+  me?: Me;
+}
+
+const TIER_COLOR: Record<LotTier, string> = {
+  star: "#f59e0b",
+  starter: "#38bdf8",
+  role: "#a78bfa",
+  bench: "#a3a3a3",
+};
+
+const asPlayer = (p: FPlayer): Player => ({ ...p, accolades: [], categories: [] }) as Player;
+const HOUR = 3600_000;
+
+/** Franchise of the Month: one live board, one 13-man team, a month to build it. */
+export default function FranchisePage() {
+  const { user, loading, signInWithGoogle } = useAuth();
+  const [data, setData] = useState<Overview | null>(null);
+  const [me, setMe] = useState<Me | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ text: string; good: boolean } | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  const [open, setOpen] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    if (user) {
+      const r = await postAsUser<Overview>("/api/franchise", { action: "view" });
+      if (r.ok) {
+        setData(r);
+        setMe(r.me ?? null);
+        setError(null);
+      } else setError(r.error);
+      return;
+    }
+    const res = await fetch("/api/franchise").catch(() => null);
+    const body = res ? await res.json().catch(() => null) : null;
+    if (res?.ok && body) {
+      setData(body as Overview);
+      setError(null);
+    } else setError((body as { error?: string } | null)?.error ?? "Couldn't load the board.");
+  }, [user]);
+
+  useEffect(() => {
+    if (loading) return;
+    void load();
+    const poll = setInterval(() => void load(), 30_000);
+    return () => clearInterval(poll);
+  }, [loading, load]);
+
+  useEffect(() => {
+    const tick = setInterval(() => setNow(Date.now()), 30_000);
+    return () => clearInterval(tick);
+  }, []);
+
+  const myPlayers = useMemo(() => (me?.roster ?? []).map(asPlayer), [me]);
+
+  async function claim(lot: Lot) {
+    setBusy(lot.id);
+    setToast(null);
+    const r = await postAsUser<
+      Overview & { claimed: { player: FPlayer; price: number; cut: FPlayer | null; after: number } }
+    >("/api/franchise", { action: "claim", lotId: lot.id });
+    setBusy(null);
+    if (r.ok) {
+      setData(r);
+      setMe(r.me ?? null);
+      const c = r.claimed;
+      setToast({
+        good: true,
+        text: `Signed ${c.player.name} for $${c.price}${c.cut ? `. ${c.cut.name} makes way` : ""}. Team score ${c.after.toFixed(1)}.`,
+      });
+    } else {
+      setToast({ good: false, text: r.error });
+      void load();
+    }
+  }
+
+  const rank = me && data ? data.league.findIndex((t) => t.userId === user?.id) + 1 : 0;
+  const daysLeft = data ? Math.max(0, Math.ceil((new Date(data.endsAt).getTime() - now) / (24 * HOUR))) : 0;
+
+  return (
+    <>
+      <SiteHeader />
+      <PageMain>
+        <PageHeader
+          title="Franchise of the Month"
+          subtitle={
+            data
+              ? `${data.monthName} · day ${data.day} of ${data.days} · the top 8 play for the title in ${daysLeft} day${daysLeft === 1 ? "" : "s"}`
+              : "One live board, one 13-man team, a month to build it."
+          }
+        />
+
+        {error && (
+          <p className="rounded-xl border border-red-900/60 bg-red-950/30 px-4 py-3 text-sm text-red-300">{error}</p>
+        )}
+
+        {/* Your front office */}
+        <section aria-labelledby="office-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
+          <SectionLabel id="office-h">Your front office</SectionLabel>
+          {!user && !loading ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-neutral-300">
+                Sign in to get $50 and start claiming. Every day you come back adds ${DAILY_MONEY}.
+              </p>
+              <button
+                onClick={() => void signInWithGoogle()}
+                className="min-h-11 rounded-xl bg-amber-500 px-4 text-sm font-bold text-neutral-950 hover:bg-amber-400"
+              >
+                Sign in with Google
+              </button>
+            </div>
+          ) : me ? (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <Stat label="Money" value={`$${me.money}`} sub={`+$${DAILY_MONEY} each day you come back`} />
+              <Stat label="Team score" value={me.score.toFixed(1)} sub={`${me.roster.length} of 13 signed`} />
+              <Stat
+                label="Power ranking"
+                value={rank > 0 ? `#${rank}` : "—"}
+                sub={rank > 0 && rank <= 8 ? "in a playoff spot" : "top 8 make the playoffs"}
+              />
+              <Stat label="Days shown" value={String(me.daysShown)} sub={`$${me.spent} spent so far`} />
+            </div>
+          ) : (
+            <div className="h-16 animate-pulse rounded-lg bg-neutral-900" />
+          )}
+          {toast && (
+            <p
+              role="status"
+              className={`rounded-lg px-3 py-2 text-sm ${toast.good ? "bg-emerald-950/40 text-emerald-300" : "bg-red-950/40 text-red-300"}`}
+            >
+              {toast.text}
+            </p>
+          )}
+        </section>
+
+        {/* The board */}
+        <section aria-labelledby="board-h" className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <SectionLabel id="board-h">The board</SectionLabel>
+            <p className="text-xs text-neutral-400">
+              Prices fall every hour and hit $0 after {LOT_DAYS} days. Claimed players are replaced right away.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-5">
+            {(data?.board ?? Array.from({ length: 10 }, () => null)).map((lot, i) =>
+              lot ? (
+                <LotCard
+                  key={lot.id}
+                  lot={lot}
+                  now={now}
+                  me={me}
+                  myPlayers={myPlayers}
+                  busy={busy === lot.id}
+                  signedIn={!!user}
+                  onClaim={() => void claim(lot)}
+                />
+              ) : (
+                <div key={i} className={`${card} h-[214px] animate-pulse`} />
+              ),
+            )}
+          </div>
+        </section>
+
+        {me && me.roster.length > 0 && <RosterCard players={myPlayers} paid={me.roster} />}
+
+        {/* The league */}
+        <section aria-labelledby="league-h" className={`${card} flex flex-col gap-2 p-4 sm:p-5`}>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <SectionLabel id="league-h">Power rankings</SectionLabel>
+            <p className="text-xs text-neutral-400">Team score, straight up. The top 8 make the playoffs.</p>
+          </div>
+          {data && data.league.length === 0 && (
+            <p className="text-sm text-neutral-400">Nobody has signed anyone yet.</p>
+          )}
+          <ol className="flex flex-col">
+            {(data?.league ?? []).map((t, i) => (
+              <li key={t.userId} className="border-b border-neutral-900 last:border-0">
+                <button
+                  onClick={() => setOpen(open === t.userId ? null : t.userId)}
+                  aria-expanded={open === t.userId}
+                  className={`flex min-h-12 w-full items-center gap-3 py-2 text-left ${t.userId === user?.id ? "text-amber-300" : "text-white"}`}
+                >
+                  <span
+                    className={`w-7 text-right font-mono text-sm ${i < 8 ? "font-bold text-amber-400" : "text-neutral-500"}`}
+                  >
+                    {i + 1}
+                  </span>
+                  <Avatar name={t.name} url={t.avatar} size={28} />
+                  <span className="min-w-0 flex-1 truncate text-sm font-semibold">
+                    {t.name}
+                    {t.bot && <span className="ml-1.5 text-[11px] font-normal text-neutral-500">bot</span>}
+                  </span>
+                  <span className="hidden text-xs text-neutral-400 sm:inline">{t.roster.length} of 13</span>
+                  <span className="w-14 text-right font-mono text-sm font-bold">{t.score.toFixed(1)}</span>
+                  <Icon
+                    name={open === t.userId ? "keyboard_arrow_up" : "keyboard_arrow_down"}
+                    className="text-neutral-500"
+                  />
+                </button>
+                {open === t.userId && (
+                  <div className="pb-3 pl-10">
+                    {t.roster.length === 0 ? (
+                      <p className="text-xs text-neutral-500">No signings yet.</p>
+                    ) : (
+                      <RosterList players={t.roster.map(asPlayer)} paid={t.roster} />
+                    )}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {data?.last && <LastMonth result={data.last} />}
+
+        <section className="text-xs leading-relaxed text-neutral-500">
+          <p>
+            How it works: you start with $50, and every other day you open the board adds ${DAILY_MONEY} (join late and
+            you start with $5 more for each day already gone). Claim anyone you can afford, as often as you like. Your
+            13 are scored like Full GM: starters, Star and Co-Stars count most, and empty spots play as minimum
+            contracts. With 13 signed, a new player replaces whoever your team misses least. The same player can be on
+            many teams. At the end of the month the top 8 play a bracket of best-of-seven series.
+          </p>
+        </section>
+      </PageMain>
+    </>
+  );
+}
+
+function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
+  return (
+    <div className="rounded-[14px] border border-neutral-800 bg-[#0f0f0f] px-3 py-2.5">
+      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-neutral-500">{label}</p>
+      <p className="font-mono text-xl font-bold text-white">{value}</p>
+      {sub && <p className="text-[11px] text-neutral-400">{sub}</p>}
+    </div>
+  );
+}
+
+function LotCard({
+  lot,
+  now,
+  me,
+  myPlayers,
+  busy,
+  signedIn,
+  onClaim,
+}: {
+  lot: Lot;
+  now: number;
+  me: Me | null;
+  myPlayers: Player[];
+  busy: boolean;
+  signedIn: boolean;
+  onClaim: () => void;
+}) {
+  const price = lotPrice(lot.startPrice, lot.listedAt, now);
+  const hours = Math.max(0, (now - new Date(lot.listedAt).getTime()) / HOUR);
+  const daysGone = Math.min(LOT_DAYS, Math.floor(hours / 24));
+  const free = hours >= FREE_AT_HOURS;
+  const plan = me ? planClaim(myPlayers, asPlayer(lot.player)) : null;
+  const short = me ? price > me.money : false;
+  const color = TIER_COLOR[lot.tier];
+  let action = "Claim";
+  if (!signedIn) action = "Sign in to claim";
+  else if (me && !plan) action = myPlayers.some((p) => p.id === lot.player.id) ? "On your team" : "Wouldn't help";
+  else if (short) action = `Need $${price - (me?.money ?? 0)} more`;
+  return (
+    <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${color}55` }}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color }}>
+          {TIER_LABEL[lot.tier]}
+        </span>
+        <span
+          className="flex gap-0.5"
+          aria-label={free ? "Free today, then dropped" : `${LOT_DAYS - daysGone} days until free`}
+        >
+          {Array.from({ length: LOT_DAYS }, (_, i) => (
+            <span
+              key={i}
+              className="h-1.5 w-2 rounded-full"
+              style={{ background: i < LOT_DAYS - daysGone ? color : "#262626" }}
+            />
+          ))}
+        </span>
+      </div>
+      <div className="flex items-center gap-2.5">
+        <PlayerSilhouette
+          teams={lot.player.teams}
+          number={lot.player.number}
+          name={lot.player.name}
+          className="h-11 w-11"
+        />
+        <div className="min-w-0">
+          <p className="truncate text-sm font-bold text-white">{lot.player.name}</p>
+          <p className="text-xs text-neutral-400">
+            <span className="font-mono font-bold text-neutral-200">{lot.player.rating}</span> ·{" "}
+            {lot.player.positions.join("/")}
+          </p>
+        </div>
+      </div>
+      <div className="flex items-baseline justify-between">
+        <span className="font-mono text-2xl font-extrabold text-white">{free ? "Free" : `$${price}`}</span>
+        {price < lot.startPrice && (
+          <span className="font-mono text-xs text-neutral-500 line-through">${lot.startPrice}</span>
+        )}
+      </div>
+      {plan && (
+        <p className="text-[11px] text-emerald-400">
+          +{(plan.after - plan.before).toFixed(1)} to your score{plan.cut ? ` · replaces ${plan.cut.name}` : ""}
+        </p>
+      )}
+      <button
+        onClick={onClaim}
+        disabled={!signedIn || !me || !plan || short || busy}
+        className="mt-auto min-h-10 rounded-xl bg-amber-500 px-3 text-sm font-bold text-neutral-950 transition hover:bg-amber-400 disabled:bg-neutral-800 disabled:text-neutral-400"
+      >
+        {busy ? "Claiming…" : action === "Claim" ? `Claim for ${free ? "$0" : `$${price}`}` : action}
+      </button>
+    </article>
+  );
+}
+
+function RosterList({ players, paid }: { players: Player[]; paid: FPlayer[] }) {
+  const seated = seatGm(players);
+  const stars = designateStars(seated);
+  const cost = new Map(paid.map((p) => [p.id, p.paid ?? 0]));
+  return (
+    <ul className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+      {seated.map((e, i) =>
+        e ? (
+          <li key={e.player.id} className="flex items-center gap-2 text-xs">
+            <span className="w-9 shrink-0 font-mono text-neutral-500">{GM_POSITIONS[i]}</span>
+            <span className="min-w-0 flex-1 truncate text-neutral-200">
+              {e.player.name}
+              {i === stars.starIndex && <span className="ml-1 text-amber-400">★</span>}
+              {stars.coStarIndices.includes(i) && <span className="ml-1 text-sky-300">☆</span>}
+            </span>
+            <span className="font-mono text-neutral-400">{e.player.rating}</span>
+            <span className="w-8 text-right font-mono text-neutral-500">${cost.get(e.player.id) ?? 0}</span>
+          </li>
+        ) : null,
+      )}
+    </ul>
+  );
+}
+
+function RosterCard({ players, paid }: { players: Player[]; paid: FPlayer[] }) {
+  return (
+    <section aria-labelledby="roster-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <SectionLabel id="roster-h">Your roster</SectionLabel>
+        <p className="text-xs text-neutral-400">
+          Score {franchiseScore(players).toFixed(1)} · ★ Star counts double, ☆ Co-Stars 1.5×
+        </p>
+      </div>
+      <RosterList players={players} paid={paid} />
+    </section>
+  );
+}
+
+function LastMonth({ result }: { result: Result }) {
+  const name = (id: string) => result.standings.find((s) => s.userId === id)?.name ?? "GM";
+  const rounds = Math.max(0, ...result.bracket.map((s) => s.round));
+  const roundName = (r: number) => (r === rounds ? "Final" : r === rounds - 1 ? "Semifinals" : "Quarterfinals");
+  return (
+    <section aria-labelledby="last-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
+      <SectionLabel id="last-h">Last month&rsquo;s playoffs</SectionLabel>
+      {result.champion && (
+        <p className="flex items-center gap-2 text-lg font-extrabold text-white">
+          <Icon name="trophy" className="text-amber-400" /> {name(result.champion)} won the title
+        </p>
+      )}
+      <div className="grid gap-3 sm:grid-cols-3">
+        {Array.from({ length: rounds }, (_, r) => r + 1).map((r) => (
+          <div key={r} className="flex flex-col gap-1.5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-neutral-500">{roundName(r)}</p>
+            {result.bracket
+              .filter((s) => s.round === r)
+              .map((s) => (
+                <p key={`${s.a}-${s.b}`} className="text-xs text-neutral-300">
+                  <span className="font-semibold text-white">{name(s.winner)}</span> beat{" "}
+                  {name(s.winner === s.a ? s.b : s.a)} <span className="font-mono text-neutral-500">{s.result}</span>
+                </p>
+              ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

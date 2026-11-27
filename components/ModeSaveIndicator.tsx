@@ -1,5 +1,7 @@
 "use client";
 
+import RatingResult from "@/components/RatingResult";
+import type { CpuRatingResult } from "@/lib/cpuRating";
 import { postAsUser } from "@/lib/getAccessToken";
 import Icon from "@/components/Icon";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -32,6 +34,7 @@ export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndica
     total: number;
     breakdown: { label: string; amount: number }[];
   } | null>(null);
+  const [rating, setRating] = useState<CpuRatingResult | null>(null);
 
   const paramsRef = useRef(params);
   paramsRef.current = params;
@@ -57,12 +60,19 @@ export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndica
       setStatus("saved");
 
       // Coins and the daily streak are decided on the server.
-      void postAsUser<{ total: number; breakdown: { label: string; amount: number }[] }>("/api/games/rewards", {
+      void postAsUser<{
+        total: number;
+        breakdown: { label: string; amount: number }[];
+        rating?: CpuRatingResult | null;
+      }>("/api/games/rewards", {
         gameId: result.id,
         flow: "mode",
         difficulty: diffRef.current,
       }).then((r) => {
-        if (r.ok) setCoinsEarned({ total: r.total, breakdown: r.breakdown });
+        if (r.ok) {
+          setCoinsEarned({ total: r.total, breakdown: r.breakdown });
+          setRating(r.rating ?? null);
+        }
       });
     } else {
       setStatus("error");
@@ -145,6 +155,7 @@ export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndica
           )}
         </div>
       )}
+      {rating && <RatingResult rating={rating} />}
     </div>
   );
 }

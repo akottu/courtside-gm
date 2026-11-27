@@ -1,13 +1,7 @@
 import { TRAIT_KIND, type XFactorState } from "./xfactor";
 import { drawFromPool } from "./categories";
-import {
-  CPU_TIER_IDS,
-  getBigRosterCpuBid,
-  getCpuBidForEconomy,
-  normalizeDifficulty,
-  type CpuDifficulty,
-  type CpuTier,
-} from "./cpu";
+import { brainBid, brainNomination } from "./cpuBrain";
+import type { CpuDifficulty } from "./cpu";
 import { getDraftRules, type DraftRules, type DraftRulesId } from "./draftRules";
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
 import { random } from "./rng";
@@ -130,6 +124,11 @@ export interface DraftState {
   packages?: Record<number, [Player, Player]>;
   /** X-Factor (Custom Games only): every pool player's trait and its chance per game (lib/xfactor). */
   xfactor?: XFactorState;
+  /**
+   * Which mode this is, when the rules alone can't tell (Deficit, Falling
+   * Price, Sealed List, Mystery): the CPU plays each mode's own tiers.
+   */
+  mode?: string;
 }
 
 export function rulesOf(state: Pick<DraftState, "rules">): DraftRules {
@@ -265,6 +264,8 @@ export interface ModeDraftOptions {
   cpuBudget?: number;
   /** The mode's standard starting budget, if it differs from cpuBudget. */
   economyBudget?: number;
+  /** The mode, when the rules alone can't tell (see DraftState.mode). */
+  mode?: string;
 }
 
 /**
@@ -297,6 +298,7 @@ export function createModeDraft(opts: ModeDraftOptions): DraftState {
     difficulty: opts.difficulty,
     rules: rules.id,
     economyBudget: opts.economyBudget ?? opts.cpuBudget ?? STARTING_BUDGET,
+    ...(opts.mode ? { mode: opts.mode } : {}),
   };
 }
 
@@ -309,121 +311,26 @@ function normalizeAction(action: BidAction, budget: number): { passed: boolean; 
 }
 
 /**
- * Sunk Cost (all-pay): a lost bid is gone, so the CPU plays it like the
- * textbook all-pay auction. It sizes up what the player is worth to itself
- * (v, its normal bid) and to the opponent (w, the same estimate from their
- * side). With the edge (v ≥ w) it bids at random up to w; without it, it
- * usually sits out and otherwise bids at random up to v. So nobody can
- * count on its bid, and it never throws good money after a player the other
- * side wants more. Weaker CPUs play it looser and overpay.
- */
-function allPayShade(state: DraftState, normal: number, difficulty: CpuDifficulty | undefined): BidAction {
-  const player = state.currentPlayer!;
-  const levels: Record<string, number> = {
-    rookie: 0,
-    easy: 0,
-    pro: 1,
-    starter: 2,
-    medium: 2,
-    "all-star": 3,
-    superstar: 4,
-    hard: 4,
-    "hall-of-fame": 5,
-    legend: 6,
-  };
-  const level = levels[difficulty ?? "starter"] ?? 2;
-  const v = normal;
-  const theirs = cpuActionFor({ ...flipPerspective(state), allPay: false }, difficulty);
-  const w = theirs.passed ? 0 : theirs.amount;
-  const r1 = random(`allpay-go:${player.id}:${state.history.length}`);
-  const r2 = random(`allpay-amt:${player.id}:${state.history.length}`);
-  // Looser play at the low end: overbid a little and join fights it shouldn't.
-  const sloppy = (6 - level) / 6;
-  let amount: number;
-  if (w <= 0)
-    amount = 1; // they don't want him: the cheapest win
-  else if (v >= w) amount = Math.ceil(r2 * w) + 1;
-  else if (r1 < v / w + sloppy * 0.3) amount = Math.ceil(r2 * v);
-  else return { passed: true };
-  amount = Math.round(amount * (1 + sloppy * 0.4));
-  return { passed: false, amount: Math.max(1, Math.min(amount, state.userBudget + 1, state.cpuBudget)) };
-}
-
-/**
- * What the CPU side bids on the current player. Bots that play as the user
- * use it on a flipped state (flipPerspective) with their own difficulty.
+ * What the CPU side bids on the current player (lib/cpuBrain, with each
+ * mode's own tiers). Bots that play as the user use it on a flipped state
+ * (flipPerspective) with their own difficulty.
  */
 export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | undefined = state.difficulty): BidAction {
   if (!state.currentPlayer) return { passed: true };
-  // Pool average helps the CPU judge how good this player is relative to what's left
-  const poolAvgRating =
-    state.pool.length > 0 ? state.pool.reduce((sum, p) => sum + p.rating, 0) / state.pool.length : undefined;
-  const rules = rulesOf(state);
-  const bidParams = {
-    player: state.currentPlayer,
-    budget: state.cpuBudget,
-    slotsRemaining: openSlots(state.cpuRoster),
-    opponentSlotsRemaining: openSlots(state.userRoster),
-    opponentBudget: state.userBudget,
-    poolAvgRating,
-    cpuRoster: state.cpuRoster,
-    category: state.category,
-    difficulty,
-    slotPenalty: rules.penalty,
-  };
-  const cpuDecision = rules.slotWeights
-    ? getBigRosterCpuBid(bidParams, {
-        slotWeights: rules.slotWeights,
-        remaining: [state.currentPlayer, ...state.queue],
-      })
-    : getCpuBidForEconomy(bidParams, {
-        startingBudget: state.economyBudget ?? STARTING_BUDGET,
-        rosterSize: rules.rosterSize,
-      });
-  if (cpuDecision.passed) return { passed: true };
+  const action = brainBid(state, difficulty);
+  if (action.passed) return action;
   // X-Factor: a likely buff makes a player worth a bit more, a likely nerf less.
-  let amount = cpuDecision.amount;
   const trait = state.xfactor?.traits[state.currentPlayer.id];
-  if (trait) {
-    const kind = TRAIT_KIND[trait.id];
-    const factor = kind === "buff" ? 1 + trait.chance * 0.004 : kind === "nerf" ? 1 - trait.chance * 0.006 : 1;
-    amount = Math.max(1, Math.min(state.cpuBudget, Math.round(amount * factor)));
-  }
-  if (state.allPay) return allPayShade(state, amount, difficulty);
-  if (state.downhill) return downhillPlan(state, amount, difficulty);
-  // Second Price: you only pay the other bid, so the best play is to bid what
-  // a player is really worth. The CPU's normal bid is shaded below that, so
-  // it bids a bit more here.
-  if (state.secondPrice)
-    return { passed: false, amount: Math.max(1, Math.min(state.cpuBudget, Math.round(amount * 1.2))) };
-  return { passed: false, amount };
+  if (!trait) return action;
+  const kind = TRAIT_KIND[trait.id];
+  const factor = kind === "buff" ? 1 + trait.chance * 0.004 : kind === "nerf" ? 1 - trait.chance * 0.006 : 1;
+  return { passed: false, amount: Math.max(0, Math.min(state.cpuBudget, Math.round(action.amount * factor))) };
 }
 
 // The CPU game: the user's action against the CPU bidder.
 export function submitUserAction(state: DraftState, action: BidAction): DraftState {
   if (state.phase !== "bidding" || !state.currentPlayer) return state;
   return resolveRound(state, action, cpuActionFor(state));
-}
-
-/**
- * The CPU in Downhill. Every real bid becomes a ceiling, but a $0 bid is
- * free and doesn't count. So a sharp CPU only spends its ceiling on players
- * worth it: when better players are still to come than this one (enough of
- * them to fill its open spots), it bids $0 instead, keeping its ceiling high
- * for them and maybe getting this one free. The bottom tiers don't plan
- * ahead; they just bid what they'd normally bid, held to their ceiling.
- */
-function downhillPlan(state: DraftState, amount: number, difficulty: CpuDifficulty | undefined): BidAction {
-  const cap = downhillCap(state, "cpu");
-  const level = CPU_TIER_IDS.indexOf(normalizeDifficulty(difficulty ?? "starter") as CpuTier);
-  const player = state.currentPlayer;
-  if (player && level >= 2) {
-    const open = openSlots(state.cpuRoster);
-    // Better players still to come, counting only those the opponent can't simply take all of.
-    const better = state.queue.filter((p) => p.rating > player.rating + (level >= 4 ? 0 : 2)).length;
-    if (better >= open && open > 1) return { passed: false, amount: 0 };
-  }
-  return { passed: false, amount: Math.min(amount, cap) };
 }
 
 /** Downhill: the most a side may bid now (one under its last real bid; $0 always works). */
@@ -772,38 +679,12 @@ export function nominate(state: DraftState, side: Side, playerId: number): Draft
   };
 }
 
-/**
- * Who the CPU side nominates. With at least as much money as its opponent it
- * puts up the player it wants most; short on money, it puts up whoever the
- * opponent wants most and it wants least, to drain their budget.
- */
+/** Who the CPU side nominates (lib/cpuBrain). */
 export function cpuNominationFor(
   state: DraftState,
   difficulty: CpuDifficulty | undefined = state.difficulty,
 ): Player | null {
-  const options = nominatable(state);
-  if (options.length === 0) return null;
-  const valueOf = (s: DraftState, p: Player) => {
-    const a = cpuActionFor(
-      { ...s, phase: "bidding", currentPlayer: p, queue: s.queue.filter((q) => q.id !== p.id) },
-      difficulty,
-    );
-    return a.passed ? 0 : a.amount + p.rating / 100;
-  };
-  const flipped = flipPerspective(state);
-  const rich = state.cpuBudget >= state.userBudget;
-  let best = options[0];
-  let bestScore = -Infinity;
-  for (const p of options) {
-    const mine = valueOf(state, p);
-    const theirs = valueOf(flipped, p);
-    const score = (rich ? mine + theirs * 0.3 : theirs - mine * 0.4) + random(`nominate:${p.id}`) * 0.5;
-    if (score > bestScore) {
-      bestScore = score;
-      best = p;
-    }
-  }
-  return best;
+  return brainNomination(state, difficulty);
 }
 
 /** Out of time to nominate: the best-rated player who can be. */

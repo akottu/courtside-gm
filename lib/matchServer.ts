@@ -1,4 +1,5 @@
 import { randomUUID } from "crypto";
+import { kFor } from "./rating";
 import { notify } from "@/lib/notify";
 import { getPool, isValidPoolId, poolName } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
@@ -241,8 +242,24 @@ async function ratingRows(db: SupabaseClient, match: MatchRow) {
 
 async function ratingsOf(db: SupabaseClient, match: MatchRow) {
   const rows = await ratingRows(db, match);
-  const r = (id: string | null) => rows.find((x) => x.user_id === id)?.rating ?? ELO_START;
-  return { host: r(match.host_id), guest: r(match.guest_id) };
+  const row = (id: string | null) => rows.find((x) => x.user_id === id);
+  const r = (id: string | null) => row(id)?.rating ?? ELO_START;
+  const n = (id: string | null) => (row(id)?.wins ?? 0) + (row(id)?.losses ?? 0);
+  return {
+    host: r(match.host_id),
+    guest: r(match.guest_id),
+    hostGames: n(match.host_id),
+    guestGames: n(match.guest_id),
+  };
+}
+
+/** Both sides' changes for a match decided off the board (a forfeit or a resignation). */
+function offBoardChanges(ratings: Awaited<ReturnType<typeof ratingsOf>>, match: MatchRow, hostWon: boolean) {
+  const gap = handicapGap(match);
+  return {
+    host: eloChange(ratings.host, ratings.guest, hostWon ? 1 : 0, kFor(ratings.hostGames), gap),
+    guest: eloChange(ratings.guest, ratings.host, hostWon ? 0 : 1, kFor(ratings.guestGames), -gap),
+  };
 }
 
 // Runs once, by whichever request made the version-checked move that ended
@@ -871,8 +888,7 @@ export async function handleMatch(
         throw new HttpError(409, "The match changed. Refresh and try again.");
       }
       const ratings = await ratingsOf(db, match);
-      const host = eloChange(ratings.host, ratings.guest, claimerIsHost ? 1 : 0, undefined, handicapGap(match));
-      await applyRatings(db, match, claimerIsHost, { host, guest: -host });
+      await applyRatings(db, match, claimerIsHost, offBoardChanges(ratings, match, claimerIsHost));
       return { ok: true };
     }
 
@@ -899,8 +915,7 @@ export async function handleMatch(
       }
       const ratings = await ratingsOf(db, match);
       const hostWon = side !== "user";
-      const host = eloChange(ratings.host, ratings.guest, hostWon ? 1 : 0, undefined, handicapGap(match));
-      await applyRatings(db, match, hostWon, { host, guest: -host });
+      await applyRatings(db, match, hostWon, offBoardChanges(ratings, match, hostWon));
       return { ok: true };
     }
 

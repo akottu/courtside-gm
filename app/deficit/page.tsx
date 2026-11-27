@@ -56,6 +56,7 @@ function DeficitInner() {
         difficulty: DIFFICULTY,
         userBudget,
         cpuBudget: CPU_BUDGET,
+        mode: "deficit",
       }),
     );
   }, [setDraft, params, DIFFICULTY]);

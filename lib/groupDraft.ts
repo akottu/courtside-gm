@@ -1,4 +1,5 @@
 import { shuffle } from "./categories";
+import { expectedScore } from "./rating";
 import { getPool } from "./pools";
 import { bestSlotForPosition, openSlotIndexes, optimalOpenSlots, reoptimizeRoster } from "./draft";
 import { simulateSeries, teamStrength, type SeriesResult } from "./simulation";
@@ -501,14 +502,14 @@ export function bracketPlaces(results: GroupResults): { place: number[]; pointDi
 }
 
 /** One rating change per seat: every series played is an Elo game between its two GMs. (Old groups.) */
-export function groupRatingChanges(results: GroupResults, ratingOf: (seat: number) => number, k = 24): number[] {
+export function groupRatingChanges(results: GroupResults, ratingOf: (seat: number) => number, k = 48): number[] {
   const out = results.place.map(() => 0);
   for (const round of results.rounds) {
     for (const s of round) {
       if (s.b === null) continue;
       const ra = ratingOf(s.a);
       const rb = ratingOf(s.b);
-      const expectedA = 1 / (1 + Math.pow(10, (rb - ra) / 400));
+      const expectedA = expectedScore(ra - rb);
       const scoreA = s.winner === s.a ? 1 : 0;
       const delta = Math.round(k * (scoreA - expectedA));
       out[s.a] += delta;

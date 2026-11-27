@@ -10,7 +10,7 @@
 
 import { random, restartStreams } from "./rng";
 import { chemistryBoost } from "./chemistry";
-import { seriesWinProbability } from "./simulation";
+import { cachedSpread, luckWinProbability, playersOf } from "./luck";
 import type { Player, RosterEntry } from "./types";
 
 // ── Constants ──────────────────────────────────────────────────────
@@ -189,6 +189,14 @@ export function simulateBlacktopGame(
   return { game, userScore, cpuScore, userWin: userScore > cpuScore };
 }
 
+/** The biggest gap these two rosters' players allow (lib/luck): the best three against the rest. */
+export function blacktopSpread(userRoster: (RosterEntry | null)[], cpuRoster: (RosterEntry | null)[]): number {
+  return cachedSpread("bt", playersOf(userRoster, cpuRoster), BLACKTOP_ROSTER_SIZE, (team) => {
+    const seat = optimalBlacktopAssignment(team);
+    return blacktopEffectiveAverage(seat.map((i) => ({ player: team[i], paid: 0, userBid: 0, cpuBid: 0 })));
+  });
+}
+
 /**
  * Play one blacktop game. Who wins is decided with the best-of-7 series odds
  * for these two strengths; the possession-by-possession game only supplies a
@@ -209,7 +217,8 @@ export function simulateBlacktopSeries(
   const userStrength = blacktopTeamStrength(userRoster, category);
   const cpuStrength = blacktopTeamStrength(cpuRoster, category);
 
-  const userWinsGame = random(`${prefix}:winner`) < seriesWinProbability(userStrength, cpuStrength);
+  const userWinsGame =
+    random(`${prefix}:winner`) < luckWinProbability(userStrength - cpuStrength, blacktopSpread(userRoster, cpuRoster));
   let result = simulateBlacktopGame(userStrength, cpuStrength, 1, prefix);
   if (result.userWin !== userWinsGame) {
     result = { ...result, userScore: result.cpuScore, cpuScore: result.userScore, userWin: userWinsGame };

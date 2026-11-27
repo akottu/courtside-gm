@@ -146,13 +146,13 @@ test("standings: rounds cleared, then games won in the series lost, then the tea
 });
 
 test("group ratings: humans only, by place, everyone moved a little differently", () => {
-  // Two equal humans: a normal 1v1 game.
+  // Two equal humans: a normal 1v1 game (K 64, lib/rating).
   assert.deepEqual(
     placementRatingChanges([
       { rating: 1000, place: 1 },
       { rating: 1000, place: 2 },
     ]),
-    [16, -16],
+    [32, -32],
   );
   // Alone (everyone else a CPU): nothing moves.
   assert.deepEqual(placementRatingChanges([{ rating: 1000, place: 3 }]), [0]);

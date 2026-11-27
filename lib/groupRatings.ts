@@ -1,3 +1,5 @@
+import { RATING_K, expectedScore } from "./rating";
+
 /**
  * Ratings for the group modes (Playoff Run, Gauntlet). Only the human GMs in
  * a group are rated, and only against each other: every pair of humans is a
@@ -10,7 +12,7 @@
  * normal 1v1 game, and a bigger group swings more in total, since winning it
  * means finishing above more people.
  */
-export const GROUP_K = 32;
+export const GROUP_K = RATING_K;
 
 export const GROUP_RATING_KEYS = { playoff: "playoff-run", gauntlet: "gauntlet" } as const;
 
@@ -30,7 +32,7 @@ export function placementRatingChanges(entries: { rating: number; place: number 
     entries.forEach((them, j) => {
       if (i === j) return;
       const score = me.place < them.place ? 1 : me.place > them.place ? 0 : 0.5;
-      const expected = 1 / (1 + Math.pow(10, (them.rating - me.rating) / 400));
+      const expected = expectedScore(me.rating - them.rating);
       sum += score - expected;
     });
     return Math.round(weight * sum);

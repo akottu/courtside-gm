@@ -1,0 +1,80 @@
+{
+  "mode": "standard",
+  "games": 16,
+  "scale": 1200,
+  "grid": [
+    {
+      "sharpness": 0,
+      "rating": 316
+    },
+    {
+      "sharpness": 0.1,
+      "rating": 556
+    },
+    {
+      "sharpness": 0.2,
+      "rating": 602
+    },
+    {
+      "sharpness": 0.3,
+      "rating": 704
+    },
+    {
+      "sharpness": 0.4,
+      "rating": 1099
+    },
+    {
+      "sharpness": 0.5,
+      "rating": 1277
+    },
+    {
+      "sharpness": 0.6,
+      "rating": 1490
+    },
+    {
+      "sharpness": 0.7,
+      "rating": 1825
+    },
+    {
+      "sharpness": 0.8,
+      "rating": 1956
+    },
+    {
+      "sharpness": 0.9,
+      "rating": 2074
+    },
+    {
+      "sharpness": 1,
+      "rating": 2100
+    }
+  ],
+  "sharpness": {
+    "rookie": 0,
+    "pro": 0.196,
+    "starter": 0.35,
+    "all-star": 0.457,
+    "superstar": 0.603,
+    "hall-of-fame": 0.693,
+    "legend": 1
+  },
+  "elo": {
+    "rookie": 504,
+    "pro": 596,
+    "starter": 967,
+    "all-star": 1182,
+    "superstar": 1575,
+    "hall-of-fame": 1784,
+    "legend": 2100
+  },
+  "beatsNextUp": {
+    "rookie": 46.4,
+    "pro": 25.1,
+    "starter": 40.1,
+    "all-star": 31.8,
+    "superstar": 39.1,
+    "hall-of-fame": 29.7
+  },
+  "legendBeatsRookie": 97.1,
+  "notes": [],
+  "seconds": 132
+}

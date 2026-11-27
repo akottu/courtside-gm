@@ -1,4 +1,6 @@
 "use client";
+import RatingResult from "@/components/RatingResult";
+import type { CpuRatingResult } from "@/lib/cpuRating";
 import Icon from "@/components/Icon";
 import { announcePlayed } from "@/lib/AchievementsContext";
 
@@ -70,6 +72,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
     total: number;
     breakdown: { label: string; amount: number }[];
   } | null>(null);
+  const [rating, setRating] = useState<CpuRatingResult | null>(null);
 
   // The payload is stable for the life of this screen but isn't referentially
   // stable across renders, so it's read through a ref to keep it out of the
@@ -103,12 +106,19 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
       // Fire-and-forget: email players this game pushed down the weekly standings.
       void postAsUser("/api/leaderboard-alert", {});
       // Coins, streak, missions and pool unlocks are all decided on the server.
-      void postAsUser<{ total: number; breakdown: { label: string; amount: number }[] }>("/api/games/rewards", {
+      void postAsUser<{
+        total: number;
+        breakdown: { label: string; amount: number }[];
+        rating?: CpuRatingResult | null;
+      }>("/api/games/rewards", {
         gameId: result.id,
         flow: "cpu",
         difficulty: payload.difficulty,
       }).then((r) => {
-        if (r.ok) setCoinsEarned({ total: r.total, breakdown: r.breakdown });
+        if (r.ok) {
+          setCoinsEarned({ total: r.total, breakdown: r.breakdown });
+          setRating(r.rating ?? null);
+        }
       });
       // Fire-and-forget: enter tournament if this is a tournament game.
       if (payload.tournamentEntry) {
@@ -272,6 +282,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
           )}
         </div>
       )}
+      {rating && <RatingResult rating={rating} />}
     </div>
   );
 }

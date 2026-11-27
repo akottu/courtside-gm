@@ -6,6 +6,7 @@
  * Runs from /api/bots/tick, which visitors' browsers ping now and then, a
  * scheduled GitHub Action calls, and the daily cron also hits.
  */
+import { franchiseBots } from "./franchiseServer";
 import { botDue, botPlan, botRoll, botWindow, BOT_IDS, isBot, onlineBots } from "./bots";
 import { closeExpiredGroups } from "./groupCron";
 import { playBotRun } from "./groupGauntletServer";
@@ -139,6 +140,13 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
     if (closed.length) log.push(...closed);
     return closed.length ? true : false;
   });
+
+  // 7. Franchise of the Month: the bots' front offices check the board (at most every 20 minutes).
+  try {
+    log.push(...(await franchiseBots(db, new Date(now))));
+  } catch (e) {
+    log.push(`franchise: ${(e as Error).message}`);
+  }
 
   return log;
 }

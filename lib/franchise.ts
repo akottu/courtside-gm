@@ -1,0 +1,232 @@
+/**
+ * Franchise of the Month: every GM builds one 13-man Full GM roster over a
+ * calendar month, from one live board everybody shares.
+ *
+ * - The board has 10 lots: 2 stars, 3 starters, 3 role players, 2 bench
+ *   players. Each lot opens at its own price, a little above or below what
+ *   the player is worth, and the price falls every hour: whatever it opened
+ *   at, it reaches $0 after LOT_DAYS days. A player still unclaimed after a
+ *   free day is dropped. Whenever a lot is claimed or dropped, a new player
+ *   of the same tier takes the spot with a fresh price.
+ * - First come, first served: claiming a lot pays its price right now.
+ *   Claim as many as you can afford, any time.
+ * - Money: $50 the day you join, plus $10 every other day you show up (open
+ *   the board). Joining late, you start with $50 plus $5 for every day of
+ *   the month already gone, so you're behind but still in it.
+ * - Your roster is scored like Full GM: the best 13 seated in their best
+ *   spots, starters, Star and Co-Stars counting most. Empty spots play as
+ *   minimum-salary fillers. With 13, claiming someone replaces whoever your
+ *   team misses least; a claim that wouldn't make your team better is refused.
+ * - The same player can be on many teams, just never twice on the board.
+ * - Power rankings are team score, straight up. When the month ends, the top
+ *   8 play a bracket of simulated best-of-seven series.
+ */
+import { gmTeamStrength, seatGm, GM_ROSTER_SIZE } from "./fullGm";
+import { allPoolIds, getPool } from "./pools";
+import type { Player } from "./types";
+
+export const LOT_DAYS = 7;
+const HOUR = 60 * 60 * 1000;
+/** Hours until a lot's price reaches $0, and until an unclaimed free player is dropped. */
+export const FREE_AT_HOURS = LOT_DAYS * 24;
+export const DROP_AT_HOURS = FREE_AT_HOURS + 24;
+
+export const START_MONEY = 50;
+export const DAILY_MONEY = 10;
+/** Per day of the month already gone when you join. */
+export const LATE_MONEY = 5;
+
+export type LotTier = "star" | "starter" | "role" | "bench";
+/** The board's ten spots, in order. */
+export const BOARD: LotTier[] = [
+  "star",
+  "star",
+  "starter",
+  "starter",
+  "starter",
+  "role",
+  "role",
+  "role",
+  "bench",
+  "bench",
+];
+export const TIER_LABEL: Record<LotTier, string> = {
+  star: "Star",
+  starter: "Starter",
+  role: "Role player",
+  bench: "Bench",
+};
+
+export function tierOf(rating: number): LotTier {
+  if (rating >= 91) return "star";
+  if (rating >= 86) return "starter";
+  if (rating >= 80) return "role";
+  return "bench";
+}
+
+/** What a player of this rating is worth: $3 at 76, doubling about every 5 points ($42 at 95). */
+export function fairPrice(rating: number): number {
+  return Math.max(1, Math.round(3 * Math.exp((rating - 76) / 7.2)));
+}
+
+/** The price of a lot opened at `start`, `hours` after it opened: down a little every hour, $0 at FREE_AT_HOURS. */
+export function lotPrice(start: number, listedAt: string | number, now = Date.now()): number {
+  const hours = Math.floor((now - new Date(listedAt).getTime()) / HOUR);
+  if (hours >= FREE_AT_HOURS) return 0;
+  return Math.max(1, Math.ceil((start * (FREE_AT_HOURS - Math.max(0, hours))) / FREE_AT_HOURS));
+}
+
+/** Whether an unclaimed lot is past its free day and should make way for someone new. */
+export function lotExpired(listedAt: string | number, now = Date.now()): boolean {
+  return now - new Date(listedAt).getTime() >= DROP_AT_HOURS * HOUR;
+}
+
+// ── Months and days (Eastern time, like the daily and weekly challenges) ──
+
+function easternParts(at: Date): { y: number; m: number; d: number } {
+  const [y, m, d] = at.toLocaleDateString("en-CA", { timeZone: "America/New_York" }).split("-").map(Number);
+  return { y, m, d };
+}
+
+/** "2026-11" for the month (Eastern) this moment is in. */
+export function franchiseMonth(at = new Date()): string {
+  const { y, m } = easternParts(at);
+  return `${y}-${String(m).padStart(2, "0")}`;
+}
+
+export function previousMonth(month: string): string {
+  const [y, m] = month.split("-").map(Number);
+  return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
+}
+
+/** 0 on the 1st of the month. */
+export function dayOfMonth(at = new Date()): number {
+  return easternParts(at).d - 1;
+}
+
+export function daysInMonth(month: string): number {
+  const [y, m] = month.split("-").map(Number);
+  return new Date(Date.UTC(y, m, 0)).getUTCDate();
+}
+
+export function monthName(month: string): string {
+  const [y, m] = month.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString("en-US", { month: "long", timeZone: "UTC" });
+}
+
+/** When the month ends: midnight Eastern starting the next month. */
+export function monthEnd(month: string): Date {
+  const [y, m] = month.split("-").map(Number);
+  // Midnight Eastern is 04:00 or 05:00 UTC; find the first hour that's in the next month.
+  for (let h = 3; h <= 6; h++) {
+    const t = new Date(Date.UTC(m === 12 ? y + 1 : y, m === 12 ? 0 : m, 1, h));
+    if (franchiseMonth(t) !== month) return t;
+  }
+  return new Date(Date.UTC(m === 12 ? y + 1 : y, m === 12 ? 0 : m, 1, 5));
+}
+
+/** Money a GM has: what they started with, plus their days, minus what they've spent. */
+export function franchiseMoney(joinedDay: number, daysShown: number, spent: number): number {
+  return START_MONEY + LATE_MONEY * joinedDay + DAILY_MONEY * Math.max(0, daysShown - 1) - spent;
+}
+
+// ── Players ────────────────────────────────────────────────────────
+
+let everyone: Player[] | null = null;
+let byId: Map<number, Player> | null = null;
+
+/** Every player in the game, once each (at his best rating across pools). */
+export function franchisePlayers(): Player[] {
+  if (!everyone) {
+    const best = new Map<number, Player>();
+    for (const pool of allPoolIds()) {
+      for (const p of getPool(pool)) {
+        const had = best.get(p.id);
+        if (!had || p.rating > had.rating) best.set(p.id, { ...p, poolRatings: undefined });
+      }
+    }
+    everyone = Array.from(best.values());
+    byId = best;
+  }
+  return everyone;
+}
+
+export function franchisePlayer(id: number): Player | null {
+  franchisePlayers();
+  return byId?.get(id) ?? null;
+}
+
+/** Someone new for a spot of this tier: not anyone already on the board. */
+export function pickLotPlayer(tier: LotTier, onBoard: Set<number>, rnd: () => number = Math.random): Player | null {
+  const options = franchisePlayers().filter((p) => tierOf(p.rating) === tier && p.rating >= 72 && !onBoard.has(p.id));
+  if (options.length === 0) return null;
+  return options[Math.floor(rnd() * options.length)];
+}
+
+/** An opening price: the player's worth, give or take a quarter (spotting the bargains is the skill). */
+export function openingPrice(p: Player, rnd: () => number = Math.random): number {
+  return Math.max(1, Math.round(fairPrice(p.rating) * (0.8 + rnd() * 0.45)));
+}
+
+// ── Team score ─────────────────────────────────────────────────────
+
+/** A minimum-salary filler for an empty spot. */
+const FILLER_RATING = 65;
+function filler(i: number): Player {
+  return {
+    id: -1000 - i,
+    name: "Minimum contract",
+    number: 0,
+    positions: ["PG", "SG", "SF", "PF", "C"],
+    era: "",
+    teams: [],
+    rating: FILLER_RATING,
+    accolades: [],
+    categories: [],
+  } as Player;
+}
+
+/** A roster's Full GM team score, empty spots played by fillers. */
+export function franchiseScore(players: Player[]): number {
+  const full = [...players];
+  for (let i = full.length; i < GM_ROSTER_SIZE; i++) full.push(filler(i));
+  return Math.round(gmTeamStrength(seatGm(full)) * 10) / 10;
+}
+
+export interface ClaimPlan {
+  /** The roster after the claim. */
+  roster: Player[];
+  /** Who makes way (when the roster was full). */
+  cut: Player | null;
+  before: number;
+  after: number;
+}
+
+/**
+ * What claiming `p` does to this roster: added to an open spot, or swapped
+ * for whoever the team misses least. Null when it wouldn't make the team better.
+ */
+export function planClaim(roster: Player[], p: Player): ClaimPlan | null {
+  if (roster.some((q) => q.id === p.id)) return null;
+  const before = franchiseScore(roster);
+  if (roster.length < GM_ROSTER_SIZE) {
+    const after = franchiseScore([...roster, p]);
+    return after > before ? { roster: [...roster, p], cut: null, before, after } : null;
+  }
+  let best: ClaimPlan | null = null;
+  roster.forEach((q, i) => {
+    const next = [...roster.slice(0, i), p, ...roster.slice(i + 1)];
+    const after = franchiseScore(next);
+    if (!best || after > best.after) best = { roster: next, cut: q, before, after };
+  });
+  const plan = best as ClaimPlan | null;
+  return plan && plan.after > before ? plan : null;
+}
+
+/** The playoff seeds' pairings: 1v8, 4v5, 2v7, 3v6 (so 1 and 2 can only meet in the final). */
+export const BRACKET_ORDER: [number, number][] = [
+  [0, 7],
+  [3, 4],
+  [1, 6],
+  [2, 5],
+];

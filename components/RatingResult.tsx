@@ -1,0 +1,25 @@
+"use client";
+
+import { MODE_INFO } from "@/components/home/modeInfo";
+import { DIFFICULTY_LABELS } from "@/lib/cpu";
+import type { CpuRatingResult } from "@/lib/cpuRating";
+
+/** "Standard rating 1012 → 1044 (+32) · vs Legend, rated 2093", under a rated CPU game's result. */
+export default function RatingResult({ rating }: { rating: CpuRatingResult }) {
+  const up = rating.change >= 0;
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-x-1.5 text-xs text-neutral-400">
+      <span>{MODE_INFO[rating.format]?.name ?? "Mode"} rating</span>
+      <span className="font-mono text-neutral-300">{rating.before}</span>
+      <span aria-hidden>→</span>
+      <span className="font-mono font-bold text-white">{rating.after}</span>
+      <span className={`font-mono font-bold ${up ? "text-emerald-400" : "text-red-400"}`}>
+        ({up ? "+" : "−"}
+        {Math.abs(rating.change)})
+      </span>
+      <span className="text-neutral-500">
+        · vs {DIFFICULTY_LABELS[rating.tier] ?? rating.tier}, rated {rating.cpuRating}
+      </span>
+    </div>
+  );
+}

@@ -15,6 +15,7 @@ import {
 import { checkPoolUnlocks } from "@/lib/poolUnlocks";
 import type { GameRecord } from "@/lib/gameRecords";
 import { HttpError } from "@/lib/apiServer";
+import { rateCpuGame, type CpuRatingResult } from "@/lib/cpuRating";
 
 /**
  * Server-side coin rewards. The browser used to compute and grant coins
@@ -107,7 +108,7 @@ export async function rewardGame(
   gameId: string,
   flow: "cpu" | "mode",
   difficulty: string | undefined,
-): Promise<{ total: number; breakdown: Breakdown }> {
+): Promise<{ total: number; breakdown: Breakdown; rating: CpuRatingResult | null }> {
   const { data: game } = await db
     .from("games")
     .select("id, user_id, user_won, series_result, played_at, user_roster")
@@ -117,6 +118,12 @@ export async function rewardGame(
   if (Date.now() - new Date(game.played_at as string).getTime() > REWARD_WINDOW_MS) {
     throw new HttpError(409, "This game is too old to reward.");
   }
+
+  // The game's rating result against this CPU level (rated once; null when not rated).
+  const rating = await rateCpuGame(db, userId, gameId, difficulty).catch((err) => {
+    console.warn("[rewards] couldn't rate the game:", err);
+    return null;
+  });
 
   const breakdown: Breakdown = [];
   const add = (label: string, amount: number) => {
@@ -141,7 +148,7 @@ export async function rewardGame(
   const { data: pre } = await db.from("profiles").select("streak_count").eq("id", userId).single();
   const hadStreak = Number(pre?.streak_count ?? 0) > 0;
   await db.rpc("update_daily_streak", { p_user_id: userId });
-  if (flow === "mode") return total(breakdown);
+  if (flow === "mode") return { ...total(breakdown), rating };
 
   if (hadStreak) add("Streak", await grant(db, userId, "streak", currentDay(), COINS.STREAK_DAY));
 
@@ -203,7 +210,7 @@ export async function rewardGame(
   // Roster-based pool unlocks on a win.
   if (won) await unlockPools(db, userId, [rosterIds(game.user_roster)]);
 
-  return total(breakdown);
+  return { ...total(breakdown), rating };
 }
 
 /** Roster-based unlocks across every win (catches anything missed before). */

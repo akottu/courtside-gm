@@ -1,4 +1,5 @@
 import { isBot } from "./bots";
+import { RATING_K, RATING_START, ratingChange } from "./rating";
 import type { DraftState } from "./draft";
 import { flipPerspective } from "./draft";
 import type { SeriesResult } from "./simulation";
@@ -100,8 +101,9 @@ export interface MatchRow {
 
 /** Abandoned after this long without a move, the waiting player may claim the win. */
 export const FORFEIT_AFTER_MS = 72 * 60 * 60 * 1000;
-export const ELO_K = 32;
-export const ELO_START = 1000;
+/** lib/rating: one scale and K for every rated game. */
+export const ELO_K = RATING_K;
+export const ELO_START = RATING_START;
 
 export function sideOf(match: Pick<MatchRow, "host_id" | "guest_id">, userId: string): Side | null {
   if (userId === match.host_id) return "user";
@@ -163,8 +165,7 @@ export function canClaimForfeit(match: MatchRow, userId: string, now = Date.now(
  * more and losing costs less.
  */
 export function eloChange(ratingA: number, ratingB: number, scoreA: 0 | 1, k = ELO_K, handicapA = 0): number {
-  const expectedA = 1 / (1 + Math.pow(10, (ratingB - (ratingA + handicapA)) / 400));
-  return Math.round(k * (scoreA - expectedA));
+  return ratingChange(ratingA, ratingB, scoreA === 1, k, handicapA);
 }
 
 /** The match's mode, defaulting older matches to Standard. */

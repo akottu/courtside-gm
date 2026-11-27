@@ -104,7 +104,7 @@ export default function ModeRatings({
       })}
       {played.length === 0 && (
         <p className="text-sm text-neutral-400 sm:col-span-full">
-          Play a rated game against people to get your first rating.
+          Play a rated game, against people or the CPU, to get your first rating.
         </p>
       )}
     </div>

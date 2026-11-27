@@ -26,6 +26,7 @@ import { POOL_GROUPS } from "@/lib/poolGroups";
 import { usePoolUnlockSync } from "@/lib/usePoolUnlockSync";
 import { dailyTheme } from "@/lib/dailyThemes";
 import type { CpuDifficulty } from "@/lib/cpu";
+import { CPU_START_RATINGS } from "@/lib/rating";
 import { pickRandomPool } from "@/lib/randomPool";
 import { setupHref } from "@/lib/lastSetup";
 import { GAME_MODES } from "@/lib/modes";
@@ -55,6 +56,29 @@ const RUNS = [
   { id: "playoff-run", href: "/playoff-run", tagline: "8 GMs, one pool, then a bracket" },
 ];
 
+/** Each CPU level's current rating in a mode (they move with every rated game against people). */
+function useCpuRatings(mode: string): Record<string, number> {
+  const [rows, setRows] = useState<Record<string, number>>({});
+  useEffect(() => {
+    if (!supabase) return;
+    let cancelled = false;
+    void supabase
+      .from("cpu_ratings")
+      .select("tier, rating")
+      .eq("mode", mode)
+      .then(({ data }) => {
+        if (!cancelled)
+          setRows(
+            Object.fromEntries(((data ?? []) as { tier: string; rating: number }[]).map((r) => [r.tier, r.rating])),
+          );
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [mode]);
+  return rows;
+}
+
 const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: string; color: string; desc: string }[] = [
   // color: the ladder bar
   {
@@ -63,7 +87,7 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: stri
     full: "Rookie",
     mult: "0.25×",
     color: "#4ade80",
-    desc: "Genuinely bad at drafting: overpays for role players and lets stars slip.",
+    desc: "A beginner: misjudges players and spends too much on whoever comes up first.",
   },
   {
     value: "pro",
@@ -71,7 +95,7 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: stri
     full: "Pro",
     mult: "0.5×",
     color: "#86efac",
-    desc: "Loose and cheap. Underbids, with only basic awareness.",
+    desc: "Knows the basics, but its reads are loose and its bids wander.",
   },
   {
     value: "starter",
@@ -79,7 +103,7 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: stri
     full: "Starter",
     mult: "1×",
     color: "#fbbf24",
-    desc: "The standard opponent. Fair prices, no tricks.",
+    desc: "A fair opponent: sensible prices, and it starts thinking ahead.",
   },
   {
     value: "all-star",
@@ -87,7 +111,7 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: stri
     full: "All-Star",
     mult: "1.5×",
     color: "#fcd34d",
-    desc: "Reads the pool and starts counter-bidding on the best players.",
+    desc: "Guesses what you'll bid and plays the rest of the draft out before it bids.",
   },
   {
     value: "superstar",
@@ -95,7 +119,7 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: stri
     full: "Superstar",
     mult: "2×",
     color: "#f87171",
-    desc: "Passes strategically and bullies your budget.",
+    desc: "Sharp reads on every player, and it rarely wastes money.",
   },
   {
     value: "hall-of-fame",
@@ -103,7 +127,7 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: stri
     full: "Hall of Fame",
     mult: "3×",
     color: "#ef4444",
-    desc: "Tight counter-bids, and hunts teammate chemistry.",
+    desc: "Plays the draft out many ways before every bid.",
   },
   {
     value: "legend",
@@ -111,7 +135,7 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: stri
     full: "Legend",
     mult: "4×",
     color: "#c084fc",
-    desc: "Near-perfect. Reads your budget and bids just past it.",
+    desc: "As sharp as the CPU gets: sees every player as he is and plans each bid to the end.",
   },
 ];
 
@@ -383,6 +407,7 @@ export default function CpuPage() {
     CPU_TIERS.findIndex((t) => t.value === cpuDiff),
   );
   const tier = CPU_TIERS[sel];
+  const cpuRatings = useCpuRatings(mode);
 
   return (
     <>
@@ -441,7 +466,10 @@ export default function CpuPage() {
                 <p className="text-sm text-neutral-300">
                   <span className="font-bold" style={{ color: tier.color }}>
                     {tier.full}
-                  </span>{" "}
+                  </span>
+                  {cpuRatings[tier.value] !== undefined && (
+                    <span className="font-mono text-neutral-400"> · rated {cpuRatings[tier.value]}</span>
+                  )}{" "}
                   · {tier.desc} · <span className="font-mono font-bold text-amber-400">{tier.mult} coins</span>
                 </p>
               </div>
@@ -469,6 +497,9 @@ export default function CpuPage() {
                       className={`truncate text-[10px] font-bold sm:text-xs ${i === sel ? "text-white" : "text-neutral-400"}`}
                     >
                       {t.label}
+                    </span>
+                    <span className="font-mono text-[10px] text-neutral-500">
+                      {cpuRatings[t.value] ?? CPU_START_RATINGS[t.value as keyof typeof CPU_START_RATINGS]}
                     </span>
                   </button>
                 ))}

@@ -2,6 +2,7 @@
 
 import { PoolLabel } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
+import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/lib/cpu";
 import ModeRatings from "@/components/ModeRatings";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -72,7 +73,14 @@ export default function ProfilePage() {
   }, [authLoading, user, load]);
 
   // CPU records only: head-to-head games have their own rating and section.
-  const cpuGames = useMemo(() => (games ?? []).filter((g) => !g.mode || g.mode === "cpu"), [games]);
+  const allCpuGames = useMemo(() => (games ?? []).filter((g) => !g.mode || g.mode === "cpu"), [games]);
+  // Rated CPU games remember the level played; the record can be narrowed to one level.
+  const [cpuLevel, setCpuLevel] = useState<string>("all");
+  const cpuLevels = useMemo(() => CPU_TIER_IDS.filter((t) => allCpuGames.some((g) => g.cpu_tier === t)), [allCpuGames]);
+  const cpuGames = useMemo(
+    () => (cpuLevel === "all" ? allCpuGames : allCpuGames.filter((g) => g.cpu_tier === cpuLevel)),
+    [allCpuGames, cpuLevel],
+  );
   const pvpGames = useMemo(() => (games ?? []).filter((g) => g.mode === "pvp_async" || g.mode === "pvp_live"), [games]);
   const cpuStats = useMemo(() => computeProfileStats(cpuGames), [cpuGames]);
   const pvpStats = useMemo(() => computeProfileStats(pvpGames), [pvpGames]);
@@ -170,7 +178,7 @@ export default function ProfilePage() {
                   </div>
                 )}
                 <p className="mt-1 text-[13px] text-neutral-400">
-                  {cpuGames.length === 1 ? "1 game vs CPU" : `${cpuGames.length} games vs CPU`}
+                  {allCpuGames.length === 1 ? "1 game vs CPU" : `${allCpuGames.length} games vs CPU`}
                   {pvpGames.length > 0 && ` · ${pvpGames.length} head-to-head`}
                 </p>
                 {profile?.username && (
@@ -293,6 +301,25 @@ export default function ProfilePage() {
                         vs GMs
                       </button>
                     </div>
+
+                    {statsTab === "cpu" && cpuLevels.length > 0 && (
+                      <div role="group" aria-label="CPU level" className="-mt-3 flex flex-wrap gap-1.5">
+                        {["all", ...cpuLevels].map((t) => (
+                          <button
+                            key={t}
+                            onClick={() => setCpuLevel(t)}
+                            aria-pressed={cpuLevel === t}
+                            className={`min-h-8 rounded-full border px-3 text-xs font-semibold transition ${
+                              cpuLevel === t
+                                ? "border-amber-500 bg-amber-500/15 text-amber-300"
+                                : "border-neutral-800 text-neutral-400 hover:border-neutral-600 hover:text-white"
+                            }`}
+                          >
+                            {t === "all" ? "All levels" : DIFFICULTY_LABELS[t]}
+                          </button>
+                        ))}
+                      </div>
+                    )}
 
                     <section className="-mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                       <StatTile label="Record" value={`${stats.wins}-${stats.losses}`} sub={`${stats.winPct}% wins`} />

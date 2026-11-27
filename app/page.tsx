@@ -14,6 +14,7 @@ import OnlineNowCard from "@/components/home/OnlineNowCard";
 import PlayCard from "@/components/home/PlayCard";
 import GmOfTheDay from "@/components/home/GmOfTheDay";
 import DailyPoll from "@/components/home/DailyPoll";
+import FranchiseCard from "@/components/home/FranchiseCard";
 import YourMoveCard, { useYourMoves } from "@/components/home/YourMoveCard";
 import { PageMain } from "@/components/ui";
 import { useAuth } from "@/lib/AuthContext";
@@ -109,6 +110,7 @@ export default function HomePage() {
             <DailyThemeCard expanded={open.daily} onToggle={() => toggleStandings("daily")} />
             <WeeklyChallenge expanded={open.weekly} onToggle={() => toggleStandings("weekly")} />
           </div>
+          <FranchiseCard />
           <StreakAndMissions />
         </section>
 
