@@ -13,6 +13,7 @@ import { botSubmitList, handleGroup, openOnlineLobbies, openOnlineLobby } from "
 import type { GroupMode, GroupRow } from "./groupServer";
 import { botJoinIfWaiting, botNudge, botOpenMatch, closeBotMatch, waitingPublicMatches } from "./matchServer";
 import type { GameModeId } from "./modes";
+import { HOSTABLE_POLL_MODES, pollDay, pollFor, type PollMode } from "./dailyPoll";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** The modes bots open games in, to get people playing them. (Not Mystery: they'd see the hidden players.) */
@@ -58,6 +59,21 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
     const mode = PROMOTED_MODES[Math.floor(botRoll(bot.id, "mode", win.index) * PROMOTED_MODES.length)];
     const format = botRoll(bot.id, "format", win.index) < 0.5 ? "live" : "rounds";
     await step(`${bot.name} opened ${mode} (${format})`, () => botOpenMatch(db, bot, mode, format));
+  }
+
+  // 2b. Always an open game in one of today's poll modes, so anyone voting can
+  //     go and play it. (Group-mode picks are covered by the lobbies below.)
+  const pollHostable = pollFor(pollDay(new Date(now))).options.filter((m) => HOSTABLE_POLL_MODES.includes(m));
+  if (pollHostable.length > 0 && online.length > 0) {
+    const open = await waitingPublicMatches(db);
+    const covered = open.some((m) =>
+      pollHostable.includes(((m as { mode?: string | null }).mode ?? "standard") as PollMode),
+    );
+    if (!covered) {
+      const bot = online[Math.floor(botRoll("poll", "host", win.index) * online.length)];
+      const mode = pollHostable[Math.floor(botRoll(bot.id, "poll-mode", win.index) * pollHostable.length)];
+      await step(`${bot.name} opened ${mode} for the poll`, () => botOpenMatch(db, bot, mode as GameModeId, "rounds"));
+    }
   }
 
   // 3. Online lobbies: always one open per group mode, filling with online bots over the day.

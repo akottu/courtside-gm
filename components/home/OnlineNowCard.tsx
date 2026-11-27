@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useMemo } from "react";
+import { HOSTABLE_POLL_MODES, LOBBY_POLL_MODES, pollDay, pollFor } from "@/lib/dailyPoll";
+import { setupHref } from "@/lib/lastSetup";
 import Icon, { EmojiIcon } from "@/components/Icon";
 import { splitLabel } from "@/components/play/OpenGames";
 import { onlineCard } from "@/components/ui";
@@ -50,6 +53,26 @@ function DuelTile({ g, onJoin, busy }: { g: OpenGame; onJoin: () => void; busy: 
   );
 }
 
+/** Today's poll mode when it isn't online yet: play it against the CPU. */
+function PollCpuTile({ mode }: { mode: string }) {
+  const info = modeInfo(mode);
+  return (
+    <li className={tile}>
+      <Icon name={info.icon} className="text-[22px]" style={{ color: info.color }} />
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-bold text-white">{info.name}</span>
+        <span className="block truncate text-xs text-neutral-400">In today&rsquo;s poll · vs CPU for now</span>
+      </span>
+      <Link
+        href={setupHref({ mode, category: null, difficulty: "starter" })}
+        className={`${tileBtn} inline-flex items-center justify-center`}
+      >
+        Try it
+      </Link>
+    </li>
+  );
+}
+
 /** An empty spot: start a rated game others can join. */
 function StartTile() {
   return (
@@ -70,9 +93,17 @@ function StartTile() {
 export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
   const { user, signInWithGoogle } = useAuth();
   const { games, join, busy } = useOpenGames();
-  // Four games, two by two: both group lobbies, then the newest 1v1s waiting
-  // for an opponent, with "Start a game" in any empty spot.
-  const duels = (games ?? []).filter((g) => g.kind === "duel").slice(0, 2);
+  // Four games, two by two: both group lobbies, then 1v1s waiting for an
+  // opponent (one in today's poll modes first: the bots keep one open), with
+  // "Start a game" in any empty spot. If neither poll mode can be played
+  // online yet, a spot offers it against the CPU.
+  const poll = useMemo(() => pollFor(pollDay()), []);
+  const inPoll = (mode: string) => (poll.options as readonly string[]).includes(mode);
+  const pollOnline = poll.options.some((m) => HOSTABLE_POLL_MODES.includes(m) || LOBBY_POLL_MODES.includes(m));
+  const duels = (games ?? [])
+    .filter((g) => g.kind === "duel")
+    .sort((a, b) => Number(inPoll(b.mode)) - Number(inPoll(a.mode)))
+    .slice(0, pollOnline ? 2 : 1);
 
   return (
     <section aria-labelledby="online-h" className={`${onlineCard} flex w-full min-w-0 flex-col gap-3 p-5 sm:p-[22px]`}>
@@ -96,7 +127,8 @@ export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
           {duels.map((g) => (
             <DuelTile key={g.id} g={g} busy={busy !== null} onJoin={() => void join(g)} />
           ))}
-          {Array.from({ length: 2 - duels.length }, (_, i) => (
+          {!pollOnline && <PollCpuTile mode={poll.options[0]} />}
+          {Array.from({ length: (pollOnline ? 2 : 1) - duels.length }, (_, i) => (
             <StartTile key={`start-${i}`} />
           ))}
         </ul>

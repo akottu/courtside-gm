@@ -102,3 +102,16 @@ export function shownCounts(day: string, people: [number, number], fraction = da
   const [a, b] = botCounts(day, fraction);
   return [people[0] + a, people[1] + b];
 }
+
+/** Poll modes a bot can host as an open online 1v1 (Mystery's hidden players stay out). */
+export const HOSTABLE_POLL_MODES: readonly PollMode[] = [
+  "standard",
+  "blacktop",
+  "full-gm",
+  "deficit",
+  "nomination",
+  "sunk-cost",
+  "xfactor",
+];
+/** Poll modes that are group lobbies, which are always open online. */
+export const LOBBY_POLL_MODES: readonly PollMode[] = ["cut", "playoff-run"];
