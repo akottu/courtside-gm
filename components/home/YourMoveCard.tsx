@@ -15,6 +15,8 @@ interface Move {
   sub: string;
   mode: string;
   live: boolean;
+  /** Online (public, rated) or a custom game with friends. */
+  online: boolean;
 }
 
 /** Games waiting on you, counted for the badges. */
@@ -39,6 +41,7 @@ export function useYourMoves(): { moves: Move[]; online: number; custom: number 
       sub: live ? "Live now · your bid" : m.format === "sealed" ? "Your list is due" : "Async · your bid is due",
       mode,
       live,
+      online: m.visibility === "public",
     });
   }
   for (const g of groups ?? []) {
@@ -53,10 +56,18 @@ export function useYourMoves(): { moves: Move[]; online: number; custom: number 
       sub: cut ? "Play it before the round closes" : g.format === "sealed" ? "Your list is due" : "Your bid is due",
       mode: cut ? "cut" : "playoff-run",
       live: g.pace === "live",
+      online: g.visibility === "public",
     });
   }
   moves.sort((a, b) => Number(b.live) - Number(a.live));
   return { moves, online, custom };
+}
+
+/** " (1 online, 1 custom)" when the games are a mix, so the count lines up with Online now's. */
+function splitLabel(moves: Move[]): string {
+  const online = moves.filter((m) => m.online).length;
+  const custom = moves.length - online;
+  return online > 0 && custom > 0 ? ` (${online} online, ${custom} custom)` : "";
 }
 
 /** The top of the page when a game is waiting on you. */
@@ -73,7 +84,7 @@ export default function YourMoveCard({ moves }: { moves: Move[] }) {
       <div className="min-w-0 flex-1">
         <h2 id="move-h" className="text-xs font-bold uppercase tracking-[0.16em] text-red-300">
           {top.live && <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-red-500 align-middle" />}
-          Your move{moves.length > 1 ? ` · ${moves.length} games` : ""}
+          Your move{moves.length > 1 ? ` · ${moves.length} games${splitLabel(moves)}` : ""}
         </h2>
         <p className="mt-1 truncate text-lg font-extrabold text-white">{top.title}</p>
         <p className="text-sm text-neutral-300">{top.sub}</p>

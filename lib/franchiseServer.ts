@@ -260,6 +260,10 @@ export async function league(db: SupabaseClient, month: string) {
     .limit(2000);
   const teams = (data ?? []) as Pick<TeamRow, "user_id" | "roster" | "spent" | "joined_day">[];
   const ids = teams.map((t) => t.user_id);
+  // Days each GM has shown up, for the money they have left.
+  const shown = new Map<string, number>();
+  const { data: checkins } = await db.from("franchise_checkins").select("user_id").eq("month", month).limit(100000);
+  for (const c of checkins ?? []) shown.set(c.user_id as string, (shown.get(c.user_id as string) ?? 0) + 1);
   const names = new Map<string, { name: string; avatar: string | null }>();
   for (let i = 0; i < ids.length; i += 200) {
     const { data: profiles } = await db
@@ -279,6 +283,7 @@ export async function league(db: SupabaseClient, month: string) {
         bot: isBot(t.user_id),
         score: franchiseScore(players),
         spent: t.spent,
+        money: franchiseMoney(t.joined_day, shown.get(t.user_id) ?? 1, t.spent),
         roster: t.roster
           .map((l) => {
             const p = franchisePlayer(l.player_id);
@@ -441,7 +446,8 @@ export async function franchiseBots(db: SupabaseClient, now = new Date()): Promi
     const shown = await daysShown(db, month, bot.id);
     const money = franchiseMoney(team.joined_day, shown, team.spent);
     const sharp = ["pro", "starter", "all-star", "superstar", "hall-of-fame"].indexOf(bot.skill) / 4;
-    const appetite = 0.85 - 0.3 * Math.max(0, sharp) + 0.15 * botRoll(bot.id, month, day, "appetite");
+    // 0.8–1.2 of what he's worth: the sharper bots wait for better bargains.
+    const appetite = 1.05 - 0.25 * Math.max(0, sharp) + 0.15 * botRoll(bot.id, month, day, "appetite");
     let best: { lot: LotRow; gain: number; price: number } | null = null;
     for (const lot of lots) {
       const p = franchisePlayer(lot.player_id);

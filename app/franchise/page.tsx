@@ -46,6 +46,8 @@ interface Team {
   bot: boolean;
   score: number;
   spent: number;
+  /** Money left to spend. */
+  money?: number;
   roster: FPlayer[];
 }
 interface Me {
@@ -241,7 +243,9 @@ export default function FranchisePage() {
         <section aria-labelledby="league-h" className={`${card} flex flex-col gap-2 p-4 sm:p-5`}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <SectionLabel id="league-h">Power rankings</SectionLabel>
-            <p className="text-xs text-neutral-400">Team score, straight up. The top 8 make the playoffs.</p>
+            <p className="text-xs text-neutral-400">
+              Team score, straight up, with each team&rsquo;s money left. The top 8 make the playoffs.
+            </p>
           </div>
           {data && data.league.length === 0 && (
             <p className="text-sm text-neutral-400">Nobody has signed anyone yet.</p>
@@ -261,7 +265,11 @@ export default function FranchisePage() {
                   </span>
                   <Avatar name={t.name} url={t.avatar} size={28} />
                   <span className="min-w-0 flex-1 truncate text-sm font-semibold">{t.name}</span>
-                  <span className="hidden text-xs text-neutral-400 sm:inline">{t.roster.length} of 13</span>
+                  <span className="text-right text-xs text-neutral-400">
+                    <span className="hidden sm:inline">{t.roster.length} of 13 · </span>
+                    <span className="font-mono text-emerald-400">${t.money ?? 0}</span>
+                    <span className="hidden sm:inline"> left</span>
+                  </span>
                   <span className="w-14 text-right font-mono text-sm font-bold">{t.score.toFixed(1)}</span>
                   <Icon
                     name={open === t.userId ? "keyboard_arrow_up" : "keyboard_arrow_down"}
