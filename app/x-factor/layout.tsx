@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "X-Factor",
+export const metadata: Metadata = pageMeta({
+  path: "/x-factor",
+  title: "X-Factor — NBA Draft With Player Traits",
   description:
-    "A Standard draft where every player carries a trait that may swing a game. Bid on the traits as much as the ratings.",
-};
+    "A blind-bid NBA draft where every player carries a trait that can swing a game. Bid on the traits as much as the ratings.",
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

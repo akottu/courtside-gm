@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Falling Price",
+export const metadata: Metadata = pageMeta({
+  path: "/falling-price",
+  title: "Falling Price — Live Dutch Auction NBA Draft",
   description:
-    "A live Dutch auction: each player's price ticks down, and the first GM to grab him gets him at that price.",
-};
+    "Each NBA player's price ticks down live; the first GM to grab him pays that price. Beat a 3-2-1 countdown to take a star before the CPU does.",
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

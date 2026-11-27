@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Second Price",
+export const metadata: Metadata = pageMeta({
+  path: "/second-price",
+  title: "Second Price — Vickrey Auction NBA Draft",
   description:
-    "A second-price auction: the top bid wins but pays the runner-up's bid, so bid what a player is really worth.",
-};
+    "The top bid wins but pays the runner-up's bid, so bid what an NBA player is really worth. A second-price auction draft against the CPU.",
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

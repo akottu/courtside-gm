@@ -45,6 +45,8 @@ export const DEV_NOTES: DevNote[] = [
         "Yesterday's standout GM on the home page, and a new mode match-up to vote on each day.",
       ],
       ["Practice vs CPU", "Every mode and level in one place, with your last setups a tap away."],
+      ["How to play and player pools", "A rules and FAQ page, and a page for every player pool listing who's in it."],
+      ["Privacy and your account", "A privacy policy and terms, and you can delete your account from your profile."],
     ],
     changed: [
       [

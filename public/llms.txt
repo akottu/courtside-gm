@@ -1,37 +1,61 @@
 # Courtside GM
 
-> Free NBA draft game — blind-bid on legends, build your roster, sim a best-of-7 series.
+> Courtside GM is a free NBA draft strategy game played in the browser at https://www.courtsidegm.com. Two GMs get the same budget and blind-bid on NBA players, one at a time; each fills a roster, then the teams play a simulated best-of-7 series. No download, and no account needed to start.
 
-Courtside GM is a free browser-based NBA draft strategy game at courtsidegm.com. No download or install required.
+## How a draft works
 
-## How it works
+- Standard draft: each GM has $25 for five roster spots (PG, SG, SF, PF, C). Ten players are dealt from a player pool and come up one at a time.
+- Both GMs bid in secret. The higher bid wins the player and pays it. Passing means "I don't want him"; a $0 bid means "I'll take him for free". A tied bid sends the player back once; a second tie is a coin flip. When one roster is full, the rest go to the other side free.
+- The series is decided by player ratings (Courtside GM's own, 0–99), position fit and team chemistry (players from the same franchise boost each other), plus luck that matters more the closer the teams are.
 
-Players get a $25 budget and blind-bid on NBA players one at a time. The highest bidder wins each player. After filling a 5-man roster (PG, SG, SF, PF, C), teams play a simulated best-of-7 series. Player ratings, position fit, and team chemistry all factor into the simulation.
+## Game modes
 
-## Game Modes
+- Standard: 5 players, $25 each.
+- Blacktop: 3v3, $15, one game to 21.
+- Full GM: 13-man roster, $100; star and co-stars weigh most; leftover money builds facilities.
+- Deficit: a coin flip picks the GM who starts $5–15 short; ratings account for the gap.
+- Mystery: players are hidden until won; GMs spend budget on hints (position, era, team, tier, rating). The CPU has to buy hints too.
+- Nomination: GMs take turns choosing who goes up for bid.
+- Sunk Cost: all-pay auction, $50 each; lost bids are still spent.
+- X-Factor: every player has a trait that may swing a game.
+- Second Price: the top bid wins but pays the runner-up's bid.
+- Sealed List: every bid is handed in before the draft starts.
+- Package Deal: players come in pairs and one bid buys both.
+- Falling Price: a live Dutch auction; a 3-2-1 countdown, then the price drops $1 a tick and the first to grab pays that price.
+- Downhill: every bid must be lower than your last.
+- Gauntlet: beat a tougher CPU every round; one loss ends the run.
+- Playoff Run: 8 GMs draft one pool, then an 8-team bracket.
+- The Cut: a group mode where the lowest team score is cut each round.
+- Franchise of the Month: everyone builds a 13-man team over a calendar month from one shared live board of 10 players whose prices fall hourly; the top 8 teams play a bracket.
 
-- **Standard Draft**: Classic 5v5 blind auction against CPU with 100+ player pools spanning every NBA era
-- **Blacktop 3v3**: Street-style 3-player draft, game to 21, best-of-3
-- **Full GM**: 13-man roster draft with $100 budget — starters, bench, and deep bench all matter
-- **Gauntlet**: Escalating difficulty, one loss ends your streak
-- **Playoff Run**: 4-round bracket from First Round to NBA Finals
-- **Career**: Draft once, carry your roster through a 5-game season
-- **Mystery Draft**: Players are hidden — buy hints before bidding blind
+## Opponents and ratings
 
-## Multiplayer
+- Play the CPU at seven levels: Rookie, Pro, Starter, All-Star, Superstar, Hall of Fame, Legend (rated about 300 up to 2100). Each level's rating moves with its results against people.
+- Play online (rated 1v1, a day per move), challenge a friend with an invite link, or play group drafts of 3–8 GMs.
+- Every mode has its own Elo-style rating, starting at 1000. A 300-point gap is about a 64% chance to win. Games against the CPU and against people both count.
+- Some GMs online and on leaderboards are AI GMs run by the site.
 
-- **1v1 Online**: Rated matchmaking with Elo-style ratings, async or live with shot clock
-- **Friends**: Private invite links for head-to-head or group drafts (3-8 players)
+## Daily and weekly
 
-## Player Pools
+- Daily Draft: a new themed pool every day with a leaderboard; the top 5 earn coins.
+- Weekly Challenge: one draft everyone plays against the same CPU, ranked by team rating.
+- Missions: daily, weekly and monthly.
+- Coins are earned from every game and from missions, and unlock player pools. They can't be bought.
 
-Over 100 curated pools including: Modern Day, Hall of Fame, All-Stars, Champions, MVP Winners, Team Legends (Lakers, Celtics, Bulls, etc.), By Era (1960s through 2020s), Rivalries (Lakers vs Celtics, etc.), Movie pools (Space Jam, Uncle Drew), and themed pools (Dunk Contest, Left-Handed, Under 6 Feet).
+## Player pools
 
-## Weekly Content
+112 pools of real NBA players, including: Modern Day, Hall of Famers, All-Stars, NBA 75, MVPs, Champions, Finals MVPs, decades from the 1960s to the 2020s, franchise legends (Lakers, Celtics, Bulls, Warriors, Knicks, Heat and more), rivalries (Lakers vs Celtics, Bulls vs Pistons), positions, jersey numbers, analyst rankings (ESPN Top 100, Simmons Pyramid), Dunk Contest, 2K Covers, NBA Brothers, 50-40-90 Club and GOAT Debate. Modern Day is free from the first game; others unlock with wins and coins.
 
-- **Daily Draft**: New themed pool each day with leaderboard and coin rewards (500/250/100 for top 3)
-- **Weekly Challenge**: Same draft for everyone, compete on team rating
+## Pages
 
-## URL
+- Play now: https://www.courtsidegm.com/draft
+- How to play and FAQ: https://www.courtsidegm.com/how-to-play
+- Player pools: https://www.courtsidegm.com/pools
+- Play vs the CPU: https://www.courtsidegm.com/play/cpu
+- Play online: https://www.courtsidegm.com/play/online
+- Franchise of the Month: https://www.courtsidegm.com/franchise
+- What's new: https://www.courtsidegm.com/dev-notes
+- Privacy: https://www.courtsidegm.com/privacy
+- Terms: https://www.courtsidegm.com/terms
 
-https://www.courtsidegm.com
+Courtside GM is fan-made and not affiliated with or endorsed by the NBA, its teams or its players.

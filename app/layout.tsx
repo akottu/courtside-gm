@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import BotPulse from "@/components/BotPulse";
+import ErrorReporter from "@/components/ErrorReporter";
 import GaInternalTag from "@/components/GaInternalTag";
 import { AchievementsProvider } from "@/lib/AchievementsContext";
 import { AuthProvider } from "@/lib/AuthContext";
@@ -32,7 +33,7 @@ const geistMono = localFont({
 });
 
 const DESCRIPTION =
-  "Free NBA draft game — blind-bid on legends with a $25 budget, build a 5-man roster, and sim a best-of-7 series. 100+ player pools, 6 game modes, weekly challenges, and rated 1v1 online play. No download required.";
+  "Free NBA draft game: blind-bid on legends with a $25 budget, build a 5-man roster, and sim a best-of-7 series. 100+ player pools, 15+ game modes, daily drafts, and rated online play. No download required.";
 
 const KEYWORDS = [
   "NBA draft game",
@@ -75,9 +76,8 @@ export const metadata: Metadata = {
     title: "Courtside GM — Free NBA Draft Game",
     description: DESCRIPTION,
   },
-  alternates: {
-    canonical: "https://www.courtsidegm.com",
-  },
+  // No canonical here: it would be inherited by every page and point them all
+  // at the home page. Each indexable page sets its own (lib/seo pageMeta).
   robots: {
     index: true,
     follow: true,
@@ -98,20 +98,29 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: "Courtside GM",
-    url: "https://www.courtsidegm.com",
-    description: DESCRIPTION,
-    applicationCategory: "GameApplication",
-    genre: "Sports",
-    operatingSystem: "Any",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-    aggregateRating: undefined, // Add once you have enough reviews
-    keywords: KEYWORDS.join(", "),
+    "@graph": [
+      {
+        "@type": ["VideoGame", "WebApplication"],
+        "@id": "https://www.courtsidegm.com/#game",
+        name: "Courtside GM",
+        url: "https://www.courtsidegm.com",
+        description: DESCRIPTION,
+        applicationCategory: "GameApplication",
+        genre: ["Sports", "Strategy"],
+        gamePlatform: "Web browser",
+        operatingSystem: "Any",
+        playMode: ["SinglePlayer", "MultiPlayer"],
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        keywords: KEYWORDS.join(", "),
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.courtsidegm.com/#site",
+        name: "Courtside GM",
+        url: "https://www.courtsidegm.com",
+      },
+    ],
   };
 
   return (
@@ -133,6 +142,7 @@ export default function RootLayout({
         {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
         <GaInternalTag />
         <BotPulse />
+        <ErrorReporter />
       </body>
     </html>
   );

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Sunk Cost Draft — Every Bid Counts",
-  description: "An all-pay auction: $50 each, and a bid you lose is still spent. Pick your fights against the CPU.",
-};
+export const metadata: Metadata = pageMeta({
+  path: "/sunk-cost",
+  title: "Sunk Cost — All-Pay Auction NBA Draft",
+  description:
+    "$50 each, and every bid you lose is still spent. Pick your fights in an all-pay NBA auction draft against the CPU.",
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

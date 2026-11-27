@@ -6,6 +6,7 @@ import { DEV_NOTES, type NoteItem } from "@/lib/devNotes";
 export const metadata: Metadata = {
   title: "Dev Notes — What's New in Courtside GM",
   description: "Weekly updates to Courtside GM: new modes, pools, features, balance changes and fixes.",
+  alternates: { canonical: "/dev-notes" },
 };
 
 const SECTIONS = [

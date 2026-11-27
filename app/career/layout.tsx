@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/career",
   title: "Story Mode — Draft Once, Play a Season",
   description:
-    "Draft your team once and carry them through a 5-game season of escalating difficulty. Can you win the championship with one roster?",
-};
+    "Draft your NBA team once and carry it through a 5-game season of tougher opponents. Can one roster win the championship?",
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

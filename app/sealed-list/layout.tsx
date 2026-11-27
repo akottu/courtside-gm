@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Sealed List",
-  description: "Hand in a bid on every player before the draft starts, then watch it play out against the CPU's list.",
-};
+export const metadata: Metadata = pageMeta({
+  path: "/sealed-list",
+  title: "Sealed List — Bid on Every NBA Player Up Front",
+  description:
+    "Hand in a bid on every player before the draft starts, then watch it play out against the CPU's list. Pure auction strategy.",
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

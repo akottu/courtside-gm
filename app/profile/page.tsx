@@ -15,6 +15,7 @@ import FriendsLeaderboard from "@/components/FriendsLeaderboard";
 import FriendsList from "@/components/FriendsList";
 import GmLabel from "@/components/GmLabel";
 import NotificationPrefs from "@/components/NotificationPrefs";
+import DeleteAccount from "@/components/DeleteAccount";
 import PoolUnlockProgress from "@/components/PoolUnlockProgress";
 import SavedGameCard from "@/components/SavedGameCard";
 import SiteHeader from "@/components/SiteHeader";
@@ -436,6 +437,7 @@ export default function ProfilePage() {
 
             {/* Account setting, independent of the tabs */}
             <NotificationPrefs />
+            <DeleteAccount />
 
             <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 transition hover:text-amber-400">
               <Icon name="arrow_back" /> Back to the game

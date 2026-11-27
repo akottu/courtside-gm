@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Nomination Draft — You Pick Who's Up",
+export const metadata: Metadata = pageMeta({
+  path: "/nomination",
+  title: "Nomination Draft — Choose Who Goes Up for Bid",
   description:
-    "Take turns with the CPU choosing which player goes up for bid. Bait it into overspending, then grab who you really want.",
-};
+    "Take turns with your opponent choosing which NBA player goes up for bid. Bait them into overspending, then grab who you really want.",
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

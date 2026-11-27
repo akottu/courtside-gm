@@ -8,7 +8,13 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     card.kind === "invite"
       ? "A blind-bid NBA draft: $25 each, five legends, then a 7-game series. Tap to join."
       : "A blind-bid NBA draft: $25, five legends, outbid your friends.";
-  return { title, description, openGraph: { title, description }, twitter: { title, description } };
+  return {
+    title,
+    description,
+    openGraph: { title, description },
+    twitter: { title, description },
+    robots: { index: false, follow: true },
+  };
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

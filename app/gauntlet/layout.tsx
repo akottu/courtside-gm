@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Gauntlet",
+export const metadata: Metadata = pageMeta({
+  path: "/gauntlet",
+  title: "Gauntlet — How Many NBA Drafts Can You Win in a Row?",
   description:
-    "How far can you go? Draft and win against a tougher CPU every round. One series lost and your streak is over. Fresh draft every round.",
-};
+    "Draft and win against a tougher CPU every round, Rookie to Legend. Lose one series and your streak is over. A fresh pool every round.",
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

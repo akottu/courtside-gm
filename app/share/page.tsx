@@ -36,6 +36,8 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
     description,
     openGraph: { title, description, images: [{ url: image, width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
+    // One player's shared result: made for link previews, not search results.
+    robots: { index: false, follow: true },
   };
 }
 

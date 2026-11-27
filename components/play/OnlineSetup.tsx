@@ -122,7 +122,8 @@ export default function OnlineSetup() {
         <Icon name="bolt" /> {busy ? "Finding a game…" : `Find a ${def.name} game`}
       </button>
       <p className="-mt-1 text-center text-xs text-neutral-400">
-        Joins the oldest open game that fits, or opens one others can join.{" "}
+        Joins the oldest open game that fits, or opens one others can join. Some GMs are AI GMs, so there&apos;s always
+        a game.{" "}
         <button
           onClick={() => void run("create")}
           disabled={busy}

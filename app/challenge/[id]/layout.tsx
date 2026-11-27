@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: "Beat my lineup — Courtside GM",
   description: "Someone challenged you to draft a better squad from the same player pool. Can you beat their lineup?",
   openGraph: {
