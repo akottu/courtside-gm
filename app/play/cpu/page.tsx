@@ -33,6 +33,7 @@ import { GAME_MODES } from "@/lib/modes";
 import { modeInfo } from "@/components/home/modeInfo";
 
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";
+const CPU_RANDOM_KEY = "cgm-cpu-random";
 const CPU_MODE_KEY = "cgm-cpu-mode";
 
 /** The modes a pool can be played in against one CPU, with the line under the picker. */
@@ -327,7 +328,22 @@ export default function CpuPage() {
   };
   // A first pool to suggest: All-Stars once it's open to you, else Modern Day.
   const starterPool = isPoolUnlocked("all-stars", wins, purchasedPools, unlockedPools) ? "all-stars" : "modern-day";
-  const hrefFor = (poolId: string) => setupHref({ mode, category: poolId, difficulty: cpuDiff });
+  // "Random" picks a level when you start, a different one each game.
+  const [randomLevel, setRandomLevel] = useState(false);
+  useEffect(() => {
+    try {
+      setRandomLevel(localStorage.getItem(CPU_RANDOM_KEY) === "1");
+    } catch {}
+  }, []);
+  const chooseRandom = (on: boolean) => {
+    setRandomLevel(on);
+    try {
+      localStorage.setItem(CPU_RANDOM_KEY, on ? "1" : "0");
+    } catch {}
+  };
+  const levelForGame = (): CpuDifficulty =>
+    randomLevel ? CPU_TIERS[Math.floor(Math.random() * CPU_TIERS.length)].value : cpuDiff;
+  const hrefFor = (poolId: string) => setupHref({ mode, category: poolId, difficulty: levelForGame() });
 
   // Load saved difficulty on mount
   useEffect(() => {
@@ -463,38 +479,52 @@ export default function CpuPage() {
             <section aria-labelledby="cpu-h" className={`${card} flex flex-col gap-3.5 p-4 sm:p-5`}>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <SectionLabel id="cpu-h">CPU</SectionLabel>
-                <p className="text-sm text-neutral-300">
-                  <span className="font-bold" style={{ color: tier.color }}>
-                    {tier.full}
-                  </span>
-                  {cpuRatings[tier.value] !== undefined && (
-                    <span className="font-mono text-neutral-400"> · rated {cpuRatings[tier.value]}</span>
-                  )}{" "}
-                  · {tier.desc} · <span className="font-mono font-bold text-amber-400">{tier.mult} coins</span>
-                </p>
+                {randomLevel ? (
+                  <p className="text-sm text-neutral-300">
+                    <span className="font-bold text-white">Random</span> · a different level every game, from Rookie to
+                    Legend · <span className="font-mono font-bold text-amber-400">0.25×–4× coins</span>
+                  </p>
+                ) : (
+                  <p className="text-sm text-neutral-300">
+                    <span className="font-bold" style={{ color: tier.color }}>
+                      {tier.full}
+                    </span>
+                    {cpuRatings[tier.value] !== undefined && (
+                      <span className="font-mono text-neutral-400"> · rated {cpuRatings[tier.value]}</span>
+                    )}{" "}
+                    · {tier.desc} · <span className="font-mono font-bold text-amber-400">{tier.mult} coins</span>
+                  </p>
+                )}
               </div>
               <div className="grid grid-cols-4 gap-1.5 sm:flex sm:gap-2" role="radiogroup" aria-label="CPU difficulty">
                 {CPU_TIERS.map((t, i) => (
                   <button
                     key={t.value}
                     role="radio"
-                    aria-checked={i === sel}
+                    aria-checked={!randomLevel && i === sel}
                     title={`${t.full} · ${t.mult} coins`}
                     onClick={() => {
                       setCpuDiff(t.value);
                       saveDifficulty(t.value);
+                      chooseRandom(false);
                     }}
                     className={`flex min-h-[84px] min-w-0 flex-1 flex-col items-center justify-end gap-1.5 rounded-xl border px-1 py-2.5 transition ${
-                      i === sel ? "bg-[#1f1708]" : "border-neutral-800 bg-[#121212] hover:border-neutral-600"
+                      !randomLevel && i === sel
+                        ? "bg-[#1f1708]"
+                        : "border-neutral-800 bg-[#121212] hover:border-neutral-600"
                     }`}
-                    style={i === sel ? { borderColor: t.color } : undefined}
+                    style={!randomLevel && i === sel ? { borderColor: t.color } : undefined}
                   >
                     <span
                       className="w-[70%] rounded-md"
-                      style={{ height: 10 + i * 6, background: t.color, opacity: i <= sel ? 1 : 0.3 }}
+                      style={{
+                        height: 10 + i * 6,
+                        background: t.color,
+                        opacity: randomLevel ? 0.6 : i <= sel ? 1 : 0.3,
+                      }}
                     />
                     <span
-                      className={`truncate text-[10px] font-bold sm:text-xs ${i === sel ? "text-white" : "text-neutral-400"}`}
+                      className={`truncate text-[10px] font-bold sm:text-xs ${!randomLevel && i === sel ? "text-white" : "text-neutral-400"}`}
                     >
                       {t.label}
                     </span>
@@ -503,6 +533,25 @@ export default function CpuPage() {
                     </span>
                   </button>
                 ))}
+                <button
+                  role="radio"
+                  aria-checked={randomLevel}
+                  title="A random level each game"
+                  onClick={() => chooseRandom(true)}
+                  className={`flex min-h-[84px] min-w-0 flex-1 flex-col items-center justify-end gap-1.5 rounded-xl border px-1 py-2.5 transition ${
+                    randomLevel
+                      ? "border-white bg-[#1f1708]"
+                      : "border-neutral-800 bg-[#121212] hover:border-neutral-600"
+                  }`}
+                >
+                  <Icon name="casino" className={`text-2xl ${randomLevel ? "text-white" : "text-neutral-400"}`} />
+                  <span
+                    className={`truncate text-[10px] font-bold sm:text-xs ${randomLevel ? "text-white" : "text-neutral-400"}`}
+                  >
+                    Random
+                  </span>
+                  <span className="font-mono text-[10px] text-neutral-500">?</span>
+                </button>
               </div>
             </section>
 

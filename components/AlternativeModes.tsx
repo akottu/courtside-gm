@@ -7,6 +7,7 @@ import Avatar from "@/components/Avatar";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
 import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "@/lib/modes";
+import { CPU_TIER_IDS, DIFFICULTY_LABELS, type CpuTier } from "@/lib/cpu";
 
 /**
  * Alternative Modes on the home page: six mode tiles act as tabs. Tapping a
@@ -49,7 +50,7 @@ const MODES: ModeInfo[] = [
     name: "Standard",
     emoji: "⭐",
     color: STANDARD_MODE_COLOR,
-    href: "/draft",
+    href: "/draft?category=random",
     tagline: "5 slots · $25 each · best-of-7",
     kind: "1v1",
     plays: EVERYWHERE,
@@ -304,6 +305,17 @@ const GAUNTLET_COLUMNS = [{ label: "Streak", title: "Best streak" }];
 const columnsFor = (modeId: string) =>
   STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" ? GAUNTLET_COLUMNS : WINS_COLUMNS);
 
+/** The vs CPU page's remembered level (app/play/cpu). */
+const CPU_LEVEL_KEY = "cgm-cpu-difficulty";
+
+const CPU_RANDOM_KEY = "cgm-cpu-random";
+
+/** A mode's link with the CPU level on it ("random" picks one now). */
+function withLevel(href: string, level: CpuTier | "random"): string {
+  const tier = level === "random" ? CPU_TIER_IDS[Math.floor(Math.random() * CPU_TIER_IDS.length)] : level;
+  return `${href}${href.includes("?") ? "&" : "?"}diff=${tier}`;
+}
+
 const STANDINGS_LABEL: Record<string, string> = {
   standard: "total wins",
   gauntlet: "best streak",
@@ -328,6 +340,26 @@ export default function AlternativeModes() {
   const modes = MODES;
   // Nothing open until the player taps a mode; tapping it again closes it.
   const [modeId, setModeId] = useState<string | null>(null);
+  // The CPU level for "Play vs CPU": the same one the vs CPU page remembers.
+  const [level, setLevel] = useState<CpuTier | "random">("starter");
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(CPU_LEVEL_KEY);
+      if (localStorage.getItem(CPU_RANDOM_KEY) === "1") setLevel("random");
+      else if (saved && (CPU_TIER_IDS as readonly string[]).includes(saved)) setLevel(saved as CpuTier);
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+  const chooseLevel = (t: CpuTier | "random") => {
+    setLevel(t);
+    try {
+      localStorage.setItem(CPU_RANDOM_KEY, t === "random" ? "1" : "0");
+      if (t !== "random") localStorage.setItem(CPU_LEVEL_KEY, t);
+    } catch {
+      /* storage unavailable */
+    }
+  };
   const [rows, setRows] = useState<ModeLeaderRow[] | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -387,17 +419,51 @@ export default function AlternativeModes() {
         ) : (
           <Link
             href={mode.href}
+            // The CPU level goes on as you tap (a Random level is picked then).
+            onClick={(e) => {
+              if (mode.kind !== "1v1") return;
+              e.preventDefault();
+              window.location.href = withLevel(mode.href, level);
+            }}
             className="inline-flex min-h-12 shrink-0 items-center rounded-[14px] px-6 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
             style={{ background: mode.color }}
           >
-            {mode.kind === "Group" ? "Play" : "Play vs CPU"}
+            {mode.kind === "1v1" ? "Play vs CPU" : "Play"}
           </Link>
         )}
       </div>
 
+      {mode.kind === "1v1" && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <label className="flex items-center gap-2 text-xs text-neutral-400">
+            CPU
+            <select
+              value={level}
+              onChange={(e) => chooseLevel(e.target.value as CpuTier | "random")}
+              className="min-h-9 rounded-lg border border-neutral-700 bg-[#0d0d0d] px-2 text-sm font-semibold text-white"
+            >
+              {CPU_TIER_IDS.map((t) => (
+                <option key={t} value={t}>
+                  {DIFFICULTY_LABELS[t]}
+                </option>
+              ))}
+              <option value="random">Random</option>
+            </select>
+          </label>
+          {mode.plays.includes("Online") && (
+            <Link
+              href="/play/online"
+              className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-neutral-700 px-3 text-xs font-bold text-neutral-200 hover:border-neutral-500"
+            >
+              Play online instead <Icon name="arrow_forward" />
+            </Link>
+          )}
+        </div>
+      )}
+
       <div className="mt-3 border-t border-neutral-800/50 pt-3">
         <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-          Standings{mode.kind === "Group" ? "" : " vs CPU"} · {STANDINGS_LABEL[mode.id] ?? "net wins"}
+          Standings{mode.kind === "1v1" ? " vs CPU" : ""} · {STANDINGS_LABEL[mode.id] ?? "net wins"}
         </p>
         {loading ? (
           <div className="flex flex-col gap-1.5">

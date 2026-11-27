@@ -21,6 +21,7 @@ import {
   franchiseMonth,
   franchisePlayer,
   franchiseScore,
+  isRealPlayer,
   lotExpired,
   lotPrice,
   openingPrice,
@@ -106,7 +107,8 @@ async function fillSlot(db: SupabaseClient, month: string, slot: number, onBoard
 /** Drops lots past their free day and fills every empty spot. Returns the board. */
 export async function tidyBoard(db: SupabaseClient, month: string, now = Date.now()): Promise<LotRow[]> {
   let lots = await openLots(db, month);
-  const expired = lots.filter((l) => lotExpired(l.listed_at, now));
+  // Past their free day, or not a real NBA player (from before the board left those out).
+  const expired = lots.filter((l) => lotExpired(l.listed_at, now) || !isRealPlayer({ id: l.player_id }));
   for (const l of expired) {
     await db
       .from("franchise_lots")

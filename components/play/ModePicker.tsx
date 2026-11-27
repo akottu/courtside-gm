@@ -1,6 +1,7 @@
 "use client";
 
-import { EmojiIcon } from "@/components/Icon";
+import Icon from "@/components/Icon";
+import { modeInfo } from "@/components/home/modeInfo";
 import { ALT_MODE_COLOR, GAME_MODES, type GameModeId } from "@/lib/modes";
 
 /** Custom Game's group modes: a bracket of GMs, or everyone climbing the same CPU ladder. */
@@ -50,46 +51,44 @@ export default function ModePicker({
   const oneVsOne = GAME_MODES as Tile[];
   const groups = includeGroups ? (GROUP_MODES as Tile[]) : [];
 
-  const tile = (m: Tile) => {
+  // The same chips as the vs CPU page: icon and name, the chosen mode's line underneath.
+  const chip = (m: Tile) => {
     const on = m.id === value;
+    const info = modeInfo(m.id === GAUNTLET_CHOICE ? "cut" : m.id);
     return (
       <button
         key={m.id}
         onClick={() => m.available && onChange(m.id)}
         disabled={!m.available}
         aria-pressed={on}
-        className={`flex min-h-[104px] flex-col items-start gap-1.5 rounded-2xl border p-3.5 text-left transition ${
+        className={`inline-flex min-h-11 min-w-0 items-center gap-2 rounded-xl border px-3.5 text-left text-sm font-semibold transition ${
           !m.available
             ? "cursor-not-allowed border-neutral-900 opacity-40"
             : on
-              ? ""
-              : "border-neutral-800 bg-[#121212] hover:border-neutral-600"
+              ? "bg-[#1f1708] text-white"
+              : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
         }`}
-        style={on ? { borderColor: m.color, background: `${m.color}1a` } : undefined}
+        style={on ? { borderColor: info.color } : undefined}
       >
-        <span className="flex w-full items-center justify-between">
-          <EmojiIcon emoji={m.emoji} className="text-2xl" style={{ color: m.color }} />
-        </span>
-        <span className="text-base font-extrabold text-white">{m.name}</span>
-        <span className="text-xs leading-snug text-neutral-400">{m.available ? m.tagline : "Coming soon"}</span>
+        <Icon name={info.icon} className="shrink-0" style={{ color: info.color }} />{" "}
+        <span className="truncate">{m.name}</span>
       </button>
     );
   };
+  const chosen = [...oneVsOne, ...groups].find((m) => m.id === value);
+  const grid = "grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4";
 
   return (
     <div className="flex flex-col gap-3">
       {includeGroups && <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">1v1</p>}
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))]">
-        {oneVsOne.map((m) => tile(m))}
-      </div>
+      <div className={grid}>{oneVsOne.map(chip)}</div>
       {groups.length > 0 && (
         <>
           <p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Group · 2–8 GMs</p>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))]">
-            {groups.map((m) => tile(m))}
-          </div>
+          <div className={grid}>{groups.map(chip)}</div>
         </>
       )}
+      {chosen && <p className="text-sm text-neutral-300">{chosen.tagline}</p>}
     </div>
   );
 }

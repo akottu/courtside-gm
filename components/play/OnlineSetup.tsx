@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Icon, { EmojiIcon } from "@/components/Icon";
+import Icon from "@/components/Icon";
 import { modeInfo } from "@/components/home/modeInfo";
 import { type GroupModeId } from "@/components/play/ModePicker";
 import { btnTeal, onlineCard } from "@/components/ui";
@@ -96,9 +96,10 @@ export default function OnlineSetup() {
       <h2 id="find-h" className="text-xl font-extrabold text-white">
         Find a 1v1
       </h2>
-      <div role="group" aria-label="Mode" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Mode" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
         {GAME_MODES.filter((m) => m.available).map((m) => {
           const on = m.id === mode;
+          const info = modeInfo(m.id);
           return (
             <button
               key={m.id}
@@ -107,16 +108,18 @@ export default function OnlineSetup() {
                 setMode(m.id);
                 remember({ mode: m.id });
               }}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-bold transition ${
+              className={`inline-flex min-h-11 min-w-0 items-center gap-2 rounded-xl border px-3.5 text-left text-sm font-semibold transition ${
                 on ? "text-white" : "border-[#1f2d2d] bg-[#0f1717] text-neutral-300 hover:border-[#2f4545]"
               }`}
-              style={on ? { borderColor: m.color, background: `${m.color}1f` } : undefined}
+              style={on ? { borderColor: info.color, background: `${info.color}1f` } : undefined}
             >
-              <EmojiIcon emoji={m.emoji} style={{ color: m.color }} /> {m.name}
+              <Icon name={info.icon} className="shrink-0" style={{ color: info.color }} />{" "}
+              <span className="truncate">{m.name}</span>
             </button>
           );
         })}
       </div>
+      <p className="-mt-1 text-sm text-neutral-300">{def.tagline}</p>
       <div className="flex flex-wrap items-center gap-3">
         <div role="group" aria-label="Pace" className="inline-flex rounded-xl border border-[#1f2d2d] bg-[#0f1717] p-1">
           {(["live", "async"] as const).map((p) => (

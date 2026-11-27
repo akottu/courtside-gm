@@ -53,7 +53,7 @@ export const BOARD: LotTier[] = [
 export const TIER_LABEL: Record<LotTier, string> = {
   star: "Star",
   starter: "Starter",
-  role: "Role player",
+  role: "Role",
   bench: "Bench",
 };
 
@@ -135,12 +135,16 @@ export function franchiseMoney(joinedDay: number, daysShown: number, spent: numb
 let everyone: Player[] | null = null;
 let byId: Map<number, Player> | null = null;
 
-/** Every player in the game, once each (at his best rating across pools). */
+/** Real NBA players only: ids from 90000 up are movie characters and celebrities (the fun pools). */
+export const isRealPlayer = (p: Pick<Player, "id">) => p.id < 90000;
+
+/** Every real NBA player in the game, once each (at his best rating across pools). */
 export function franchisePlayers(): Player[] {
   if (!everyone) {
     const best = new Map<number, Player>();
     for (const pool of allPoolIds()) {
       for (const p of getPool(pool)) {
+        if (!isRealPlayer(p)) continue;
         const had = best.get(p.id);
         if (!had || p.rating > had.rating) best.set(p.id, { ...p, poolRatings: undefined });
       }

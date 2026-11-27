@@ -242,7 +242,11 @@ function DraftPageInner() {
 
   // When the draft finishes, simulate the series and navigate to results.
   // Pass the draft directly so there's no ref/state timing issue.
+  // The game left over from last time (still in memory when you come back
+  // here without a full reload) isn't this visit's game: never finish it again.
+  const staleDraftRef = useRef(draft);
   useEffect(() => {
+    if (draft === staleDraftRef.current) return;
     if (draft?.phase === "done" && !simulated) {
       setSimulated(true);
       const result = finishDraftAndSimulate(draft);
