@@ -1,25 +1,17 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
 import { modeInfo } from "@/components/home/modeInfo";
 import { card } from "@/components/ui";
 import { pollDay, pollFor, shownCounts, type DailyPoll as Poll } from "@/lib/dailyPoll";
 import { getAccessToken } from "@/lib/getAccessToken";
-import { setupHref } from "@/lib/lastSetup";
 import { visitorId } from "@/lib/track";
 
 interface Results {
   poll: Poll;
   counts: [number, number];
   mine: 0 | 1 | null;
-}
-
-/** Where to try a mode from the poll. */
-function hrefFor(mode: string): string {
-  if (mode === "cut") return "/play/friends?mode=gauntlet";
-  return setupHref({ mode, category: null, difficulty: "starter" });
 }
 
 /** The daily poll: two modes, tap the one you like better, then see the split. */
@@ -49,11 +41,10 @@ export default function DailyPoll() {
   }, []);
 
   async function vote(choice: 0 | 1) {
-    if (!data || busy) return;
+    if (!data || busy || data.mine !== null) return;
     setBusy(true);
     // Show it at once; the server's counts replace these.
     const counts: [number, number] = [...data.counts];
-    if (data.mine !== null) counts[data.mine]--;
     counts[choice]++;
     setData({ ...data, counts, mine: choice });
     try {
@@ -96,8 +87,13 @@ export default function DailyPoll() {
               key={mode}
               onClick={() => void vote(i as 0 | 1)}
               aria-pressed={mine}
+              disabled={voted}
               className={`relative min-h-[64px] overflow-hidden rounded-xl border px-3 py-2.5 text-left transition ${
-                mine ? "border-violet-400" : "border-neutral-800 hover:border-neutral-600"
+                mine
+                  ? "border-violet-400"
+                  : voted
+                    ? "border-neutral-800"
+                    : "border-neutral-800 hover:border-neutral-600"
               }`}
             >
               {voted && (
@@ -118,23 +114,7 @@ export default function DailyPoll() {
           );
         })}
       </div>
-      <p className="text-xs text-neutral-500">
-        {voted ? (
-          <>
-            Thanks! Change your mind any time today. Haven&rsquo;t tried one?{" "}
-            {data.poll.options.map((m, i) => (
-              <span key={m}>
-                {i > 0 && " or "}
-                <Link href={hrefFor(m)} className="font-semibold text-neutral-300 underline-offset-2 hover:underline">
-                  {modeInfo(m).name}
-                </Link>
-              </span>
-            ))}
-          </>
-        ) : (
-          "Tap one to vote and see how everyone else picked."
-        )}
-      </p>
+      {!voted && <p className="text-xs text-neutral-500">Tap one to vote and see how everyone else picked.</p>}
     </section>
   );
 }

@@ -43,7 +43,7 @@ export async function GET(request: Request) {
   return NextResponse.json(await results(db, day, who?.voter ?? null));
 }
 
-/** Vote on today's poll. POST { choice: 0 | 1, vid } — one vote per person; voting again changes it. */
+/** Vote on today's poll. POST { choice: 0 | 1, vid } — one vote per person, and it can't be changed. */
 export async function POST(request: Request) {
   const db = getAdminClient();
   if (!db) return NextResponse.json({ error: "Not configured." }, { status: 503 });
@@ -57,9 +57,13 @@ export async function POST(request: Request) {
   const who = await voterOf(db, request, body.vid);
   if (!who) return NextResponse.json({ error: "Couldn't tell who's voting." }, { status: 400 });
   const day = pollDay();
+  // A vote is final: a second one from the same person is ignored.
   const { error } = await db
     .from("poll_votes")
-    .upsert({ poll: day, voter: who.voter, user_id: who.userId, choice: body.choice, at: new Date().toISOString() });
+    .upsert(
+      { poll: day, voter: who.voter, user_id: who.userId, choice: body.choice, at: new Date().toISOString() },
+      { onConflict: "poll,voter", ignoreDuplicates: true },
+    );
   if (error) return NextResponse.json({ error: "Couldn't save your vote." }, { status: 500 });
   return NextResponse.json(await results(db, day, who.voter));
 }

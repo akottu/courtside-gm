@@ -78,15 +78,23 @@ test("Package Deal: six pairs, three a side, and six become the best five", asyn
   }
 });
 
-test("Daily poll: two different modes a day, and the bots always split evenly", async () => {
-  const { pollFor, botVotes, shownCounts } = await import("../lib/dailyPoll");
+test("Daily poll: two different modes a day; bots trickle in and end exactly 50/50", async () => {
+  const { pollFor, botVotes, botCounts, shownCounts } = await import("../lib/dailyPoll");
   for (let d = 1; d <= 28; d++) {
     const day = `2026-12-${String(d).padStart(2, "0")}`;
     const [a, b] = pollFor(day).options;
     assert.notEqual(a, b);
     assert.equal(botVotes(day) % 2, 0);
-    const [x, y] = shownCounts(day, [0, 0]);
+    assert.deepEqual(botCounts(day, 0), [0, 0]);
+    let prev: [number, number] = [0, 0];
+    for (let t = 0; t <= 1.0001; t += 0.01) {
+      const now = botCounts(day, Math.min(1, t));
+      assert.ok(now[0] >= prev[0] && now[1] >= prev[1], `${day} never goes down`);
+      prev = now;
+    }
+    const [x, y] = shownCounts(day, [0, 0], 1);
     assert.equal(x, y);
+    assert.equal(x + y, botVotes(day));
   }
   assert.deepEqual(pollFor("2026-12-01"), pollFor("2026-12-01"));
 });
