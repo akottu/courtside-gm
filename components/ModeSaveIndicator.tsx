@@ -1,5 +1,6 @@
 "use client";
 
+import { useHoldRecap } from "@/lib/recapLock";
 import RatingResult from "@/components/RatingResult";
 import type { CpuRatingResult } from "@/lib/cpuRating";
 import { postAsUser } from "@/lib/getAccessToken";
@@ -57,9 +58,7 @@ export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndica
     const result = await saveModeGame(supabase, { ...p, userId });
 
     if (result.ok) {
-      setStatus("saved");
-
-      // Coins and the daily streak are decided on the server.
+      // Coins and the daily streak are decided on the server; "saved" waits for them.
       void postAsUser<{
         total: number;
         breakdown: { label: string; amount: number }[];
@@ -73,6 +72,7 @@ export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndica
           setCoinsEarned({ total: r.total, breakdown: r.breakdown });
           setRating(r.rating ?? null);
         }
+        setStatus("saved");
       });
     } else {
       setStatus("error");
@@ -88,6 +88,9 @@ export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndica
     savedFor.current = user.id;
     void save(user.id);
   }, [loading, user, save]);
+
+  // The way out of the recap waits until the game, its coins and its rating are all in.
+  useHoldRecap(enabled && (loading || (!!user && (status === "idle" || status === "saving"))));
 
   const retry = useCallback(() => {
     if (user) void save(user.id);
@@ -116,7 +119,7 @@ export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndica
   }
 
   if (status === "saving" || status === "idle") {
-    return <div className={`${base} text-neutral-500`}>Saving game&hellip;</div>;
+    return <div className={`${base} text-neutral-500`}>Saving game and adding up your coins&hellip;</div>;
   }
 
   if (status === "error") {

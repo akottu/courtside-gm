@@ -120,7 +120,8 @@ export async function rewardGame(
   }
 
   // The game's rating result against this CPU level (rated once; null when not rated).
-  const rating = await rateCpuGame(db, userId, gameId, difficulty).catch((err) => {
+  // Started now and collected at the end, so it runs alongside the coins.
+  const ratingPromise = rateCpuGame(db, userId, gameId, difficulty).catch((err) => {
     console.warn("[rewards] couldn't rate the game:", err);
     return null;
   });
@@ -148,7 +149,7 @@ export async function rewardGame(
   const { data: pre } = await db.from("profiles").select("streak_count").eq("id", userId).single();
   const hadStreak = Number(pre?.streak_count ?? 0) > 0;
   await db.rpc("update_daily_streak", { p_user_id: userId });
-  if (flow === "mode") return { ...total(breakdown), rating };
+  if (flow === "mode") return { ...total(breakdown), rating: await ratingPromise };
 
   if (hadStreak) add("Streak", await grant(db, userId, "streak", currentDay(), COINS.STREAK_DAY));
 
@@ -210,7 +211,7 @@ export async function rewardGame(
   // Roster-based pool unlocks on a win.
   if (won) await unlockPools(db, userId, [rosterIds(game.user_roster)]);
 
-  return { ...total(breakdown), rating };
+  return { ...total(breakdown), rating: await ratingPromise };
 }
 
 /** Roster-based unlocks across every win (catches anything missed before). */

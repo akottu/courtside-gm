@@ -1,4 +1,5 @@
 "use client";
+import { useHoldRecap } from "@/lib/recapLock";
 import RatingResult from "@/components/RatingResult";
 import type { CpuRatingResult } from "@/lib/cpuRating";
 import Icon from "@/components/Icon";
@@ -101,7 +102,6 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
     );
     if (result.ok) {
       payloadRef.current.onSaved?.(result.id);
-      setStatus("saved");
       announcePlayed(); // new achievements show up as a toast
       // Fire-and-forget: email players this game pushed down the weekly standings.
       void postAsUser("/api/leaderboard-alert", {});
@@ -119,6 +119,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
           setCoinsEarned({ total: r.total, breakdown: r.breakdown });
           setRating(r.rating ?? null);
         }
+        setStatus("saved");
       });
       // Fire-and-forget: enter tournament if this is a tournament game.
       if (payload.tournamentEntry) {
@@ -166,6 +167,9 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
     void save(user.id);
   }, [loading, user, save, props.recapSettled]);
 
+  // The way out of the recap waits until the game, its coins and its rating are all in.
+  useHoldRecap(enabled && (loading || (!!user && (status === "idle" || status === "saving"))));
+
   const retry = useCallback(() => {
     if (user) void save(user.id);
   }, [user, save]);
@@ -193,7 +197,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
   }
 
   if (status === "saving" || status === "idle") {
-    return <div className={`${base} text-neutral-500`}>Saving game&hellip;</div>;
+    return <div className={`${base} text-neutral-500`}>Saving game and adding up your coins&hellip;</div>;
   }
 
   if (status === "error") {

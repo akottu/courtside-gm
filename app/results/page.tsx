@@ -11,7 +11,6 @@ import { teamStrength } from "@/lib/simulation";
 import { chemistryBoost, chemistryBonuses } from "@/lib/chemistry";
 import { useSeriesRecap } from "@/lib/useSeriesRecap";
 import { createChallenge, completeChallenge } from "@/lib/challenges";
-import { POOL_CONDITIONS } from "@/lib/poolUnlocks";
 
 import PlayerCard from "@/components/PlayerCard";
 import { draftBoxScores } from "@/lib/draftBoxScores";
@@ -134,9 +133,9 @@ export default function ResultsPage() {
     const t = Date.now();
     if (challengeWeek) window.location.href = `/draft?challenge=${challengeWeek}&t=${t}`;
     else if (dailyDate) window.location.href = `/draft?daily=${dailyDate}&t=${t}`;
-    // From Custom Game, the same CPU level and the way back carry over.
+    // The same CPU level carries over (and from Custom Game, the way back too).
     else
-      window.location.href = `/draft?category=${category}&replay=1${origin === "custom" ? `&diff=${draft?.difficulty ?? "starter"}&from=custom` : ""}&t=${t}`;
+      window.location.href = `/draft?category=${category}&replay=1&diff=${draft?.difficulty ?? "starter"}${origin === "custom" ? "&from=custom" : ""}&t=${t}`;
   }
 
   function handleHome() {
@@ -165,11 +164,9 @@ export default function ResultsPage() {
 
   // Random new pool for "Try a new pool" button
   function handleNewPool() {
-    // Pick a random pool that the user has access to (for "New pool" button)
-    const unlocked = POOL_CONDITIONS.map((c) => c.poolId).filter((id) => id !== category && id !== "modern-day");
-    const pick = unlocked.length > 0 ? unlocked[Math.floor(Math.random() * unlocked.length)] : "modern-day";
+    // A random pool you've unlocked (the draft page picks it), against the same CPU level.
     const t = Date.now();
-    window.location.href = `/draft?category=${pick}&t=${t}`;
+    window.location.href = `/draft?category=random&diff=${draft?.difficulty ?? "starter"}&t=${t}`;
   }
 
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRecapBusy } from "@/lib/recapLock";
 import Icon from "@/components/Icon";
 import { useEffect, type ReactNode } from "react";
 import DraftHighlights from "@/components/DraftHighlights";
@@ -314,6 +315,9 @@ export function ResultActions({
   origin: GameOrigin;
   disabled?: boolean;
 }) {
+  // Held while the game is saved and its coins and rating come in (lib/recapLock).
+  const busy = useRecapBusy();
+  const off = disabled || busy;
   const go = (href: string) => () => (window.location.href = href);
   const middle =
     origin !== "home"
@@ -327,7 +331,7 @@ export function ResultActions({
     <div className={`grid gap-2.5 ${middle ? "grid-cols-[2fr_2fr_1fr]" : "grid-cols-[3fr_1fr]"}`}>
       <button
         onClick={onRunItBack}
-        disabled={disabled}
+        disabled={off}
         className={`${base} bg-amber-500 font-extrabold text-neutral-950 hover:bg-amber-400`}
       >
         <Icon name="replay" /> Run it back
@@ -335,6 +339,7 @@ export function ResultActions({
       {middle && (
         <button
           onClick={middle.onClick}
+          disabled={off}
           className={`${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`}
         >
           {middle.label}
@@ -342,6 +347,8 @@ export function ResultActions({
       )}
       <button
         onClick={go("/")}
+        disabled={off}
+        aria-label="Home"
         className={`${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`}
       >
         <Icon name="home" /> <span className="hidden sm:inline">Home</span>
