@@ -329,10 +329,7 @@ function modeOf(id: unknown) {
 }
 
 /** Deficit: the host's handicap relative to the guest, for one-sided rating changes. */
-const handicapGap = (match: MatchRow) => {
-  const h = deficitHandicap(match, match.state);
-  return h.host - h.guest;
-};
+const handicapGap = (match: MatchRow) => deficitHandicap(match, match.state).host;
 
 type SeatFields = { misses: "host_misses" | "guest_misses"; cpu: "host_cpu" | "guest_cpu"; id: "host_id" | "guest_id" };
 const seat = (side: Side): SeatFields =>

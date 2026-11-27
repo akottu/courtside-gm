@@ -70,6 +70,10 @@ export const DEV_NOTES: DevNote[] = [
         "Slide to the CPU level you want, with its rating in that mode, right beside Play vs CPU. Play online sits next to it.",
       ],
       ["Online games", "New games are all a day a move: live games are gone from setup for now."],
+      [
+        "Deficit ratings",
+        "Your rating change now fully counts the budget gap: every dollar you start short makes a win worth more and a loss cost less, and the side with more money gains less for winning.",
+      ],
     ],
     fixed: [],
   },

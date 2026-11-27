@@ -263,15 +263,15 @@ export interface FinishWrites {
 }
 
 /**
- * Deficit's rating handicap for each seat: the short side counts as weaker
- * by DEFICIT_ELO_PER_DOLLAR per dollar of gap (and the full side as
- * stronger by the same), so an upset moves ratings more. Zero otherwise.
+ * Deficit's rating handicap for each seat, against the other: the side with
+ * less money counts as DEFICIT_ELO_PER_DOLLAR weaker per dollar of gap (so
+ * the other side counts as that much stronger). Zero otherwise.
  */
 export function deficitHandicap(match: MatchRow, state: DraftState | null): { host: number; guest: number } {
   if (matchMode(match) !== "deficit" || !state) return { host: 0, guest: 0 };
   const b = startingBudgets(state);
   const gap = (b.user - b.cpu) * DEFICIT_ELO_PER_DOLLAR;
-  return { host: gap / 2, guest: -gap / 2 };
+  return { host: gap, guest: -gap };
 }
 
 /** Ratings and both players' game rows for a finished match. */

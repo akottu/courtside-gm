@@ -122,9 +122,10 @@ export async function rateCpuGame(
   const cpuRating = (cpu?.rating as number | undefined) ?? CPU_START_RATINGS[tier];
   const won = game.user_won === true;
 
-  // Deficit: you started short, so you count as that much weaker (head-to-head does the same).
+  // Deficit: you count as weaker by every dollar you started short of the CPU's $25
+  // (head-to-head does the same), so a win pays more and a loss costs less.
   const short = format === "deficit" && typeof game.start_budget === "number" ? game.start_budget - 25 : 0;
-  const handicap = (short * DEFICIT_ELO_PER_DOLLAR) / 2;
+  const handicap = short * DEFICIT_ELO_PER_DOLLAR;
 
   const change = ratingChange(before, cpuRating, won, kFor(played), handicap);
   const cpuChange = ratingChange(cpuRating, before, !won, CPU_K, -handicap);
