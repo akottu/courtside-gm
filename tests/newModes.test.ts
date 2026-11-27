@@ -120,3 +120,11 @@ test("Downhill: each real bid caps the next one; $0 and passes don't count", asy
   assert.equal(downhillCap(s, "cpu"), 2);
   assert.ok(before);
 });
+
+test("CPU arena: every arena mode plays a full CPU-vs-CPU draft", async () => {
+  const { ARENA_MODES, duel } = await import("../lib/cpuArena");
+  for (const mode of ARENA_MODES) {
+    const p = duel(mode, "legend", "rookie", `smoke:${mode}`);
+    assert.ok(p > 0 && p < 1, `${mode} gave ${p}`);
+  }
+});

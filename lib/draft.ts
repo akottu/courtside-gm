@@ -1,6 +1,13 @@
 import { TRAIT_KIND, type XFactorState } from "./xfactor";
 import { drawFromPool } from "./categories";
-import { getBigRosterCpuBid, getCpuBidForEconomy, type CpuDifficulty } from "./cpu";
+import {
+  CPU_TIER_IDS,
+  getBigRosterCpuBid,
+  getCpuBidForEconomy,
+  normalizeDifficulty,
+  type CpuDifficulty,
+  type CpuTier,
+} from "./cpu";
 import { getDraftRules, type DraftRules, type DraftRulesId } from "./draftRules";
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "./types";
 import { random } from "./rng";
@@ -383,8 +390,7 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
     amount = Math.max(1, Math.min(state.cpuBudget, Math.round(amount * factor)));
   }
   if (state.allPay) return allPayShade(state, amount, difficulty);
-  // Downhill: the CPU can't go above its own last bid either.
-  if (state.downhill) return { passed: false, amount: Math.min(amount, downhillCap(state, "cpu")) };
+  if (state.downhill) return downhillPlan(state, amount, difficulty);
   // Second Price: you only pay the other bid, so the best play is to bid what
   // a player is really worth. The CPU's normal bid is shaded below that, so
   // it bids a bit more here.
@@ -397,6 +403,27 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
 export function submitUserAction(state: DraftState, action: BidAction): DraftState {
   if (state.phase !== "bidding" || !state.currentPlayer) return state;
   return resolveRound(state, action, cpuActionFor(state));
+}
+
+/**
+ * The CPU in Downhill. Every real bid becomes a ceiling, but a $0 bid is
+ * free and doesn't count. So a sharp CPU only spends its ceiling on players
+ * worth it: when better players are still to come than this one (enough of
+ * them to fill its open spots), it bids $0 instead, keeping its ceiling high
+ * for them and maybe getting this one free. The bottom tiers don't plan
+ * ahead; they just bid what they'd normally bid, held to their ceiling.
+ */
+function downhillPlan(state: DraftState, amount: number, difficulty: CpuDifficulty | undefined): BidAction {
+  const cap = downhillCap(state, "cpu");
+  const level = CPU_TIER_IDS.indexOf(normalizeDifficulty(difficulty ?? "starter") as CpuTier);
+  const player = state.currentPlayer;
+  if (player && level >= 2) {
+    const open = openSlots(state.cpuRoster);
+    // Better players still to come, counting only those the opponent can't simply take all of.
+    const better = state.queue.filter((p) => p.rating > player.rating + (level >= 4 ? 0 : 2)).length;
+    if (better >= open && open > 1) return { passed: false, amount: 0 };
+  }
+  return { passed: false, amount: Math.min(amount, cap) };
 }
 
 /** Downhill: the most a side may bid now (one under its last real bid; $0 always works). */
@@ -881,6 +908,7 @@ export function flipPerspective(state: DraftState): DraftState {
     autoAward: state.autoAward ? { ...state.autoAward, side: side(state.autoAward.side) as Side } : null,
     history: state.history.map(reveal),
     humans: state.humans.map((h) => side(h) as Side),
+    ...(state.downhill ? { downhill: { user: state.downhill.cpu, cpu: state.downhill.user } } : {}),
     ...(state.nomination
       ? {
           nomination: { ...state.nomination, next: side(state.nomination.next) as Side, by: side(state.nomination.by) },
