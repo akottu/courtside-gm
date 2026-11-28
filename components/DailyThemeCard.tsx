@@ -13,6 +13,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { dailyTheme } from "@/lib/dailyThemes";
 import { supabase } from "@/lib/supabase";
 import { COINS } from "@/lib/coins";
+import { readCached, useIsoLayoutEffect, writeCached } from "@/lib/useCachedState";
 
 function ordinal(n: number): string {
   const s = ["th", "st", "nd", "rd"];
@@ -81,6 +82,16 @@ export default function DailyThemeCard({
   useEffect(() => {
     if (!expanded) setTab("today");
   }, [expanded]);
+
+  // Last visit's boards show at once (for the same theme); fresh ones replace them.
+  const cacheKey = `daily:${theme.id}`;
+  useIsoLayoutEffect(() => {
+    const cached = readCached<Partial<Record<Tab, LeaderboardEntry[]>>>(cacheKey);
+    if (cached) setBoards(cached);
+  }, [cacheKey]);
+  useEffect(() => {
+    if (Object.keys(boards).length > 0) writeCached(cacheKey, boards);
+  }, [boards, cacheKey]);
 
   useEffect(() => {
     if (!supabase) return;

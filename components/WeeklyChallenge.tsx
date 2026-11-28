@@ -17,6 +17,7 @@ import { currentChallenge, previousChallenge, timeLeft } from "@/lib/challenge";
 import { COINS } from "@/lib/coins";
 import { fetchChallengeStandings, type ChallengeStandingRow } from "@/lib/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { readCached, useIsoLayoutEffect, writeCached } from "@/lib/useCachedState";
 
 // Standings are live: everyone can see where they stand and keep trying.
 const REFRESH_MS = 20_000;
@@ -68,6 +69,16 @@ export default function WeeklyChallenge({
     const t = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(t);
   }, []);
+
+  // Last visit's standings show at once; fresh ones replace them.
+  const cacheKey = `weekly:${shownWeek.week}`;
+  useIsoLayoutEffect(() => {
+    const cached = readCached<Partial<Record<Tab, ChallengeStandingRow[]>>>(cacheKey);
+    if (cached) setBoards(cached);
+  }, [cacheKey]);
+  useEffect(() => {
+    if (Object.keys(boards).length > 0) writeCached(cacheKey, boards);
+  }, [boards, cacheKey]);
 
   useEffect(() => {
     if (!supabase) return;

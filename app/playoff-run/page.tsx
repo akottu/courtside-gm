@@ -116,7 +116,7 @@ function PlayoffHeader({
   const tiles = [
     { big: `${seats} GMs`, small: `you + ${seats - 1} CPUs, one pool` },
     { big: `#${priority} of ${seats}`, small: "your waiver priority (wins ties)" },
-    { big: "QF → SF → F", small: "bracket after the draft" },
+    { big: `${Math.ceil(Math.log2(Math.max(2, seats)))} rounds`, small: "bracket after the draft" },
   ];
   const pct = total > 0 ? Math.round((100 * drafted) / total) : 0;
   return (

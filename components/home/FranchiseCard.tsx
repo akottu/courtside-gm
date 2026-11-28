@@ -2,11 +2,12 @@
 
 import Icon from "@/components/Icon";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { franchiseMonth, franchisePlayer, franchiseScore, monthEnd, monthName } from "@/lib/franchise";
 import { supabase } from "@/lib/supabase";
 import type { Player } from "@/lib/types";
+import { useCachedState } from "@/lib/useCachedState";
 
 interface Scored {
   id: string;
@@ -20,8 +21,9 @@ interface Scored {
 export default function FranchiseCard() {
   const { user } = useAuth();
   // Every team's score, loaded once; where you rank is worked out from it.
-  const [table, setTable] = useState<Scored[] | null>(null);
   const month = franchiseMonth();
+  const [cachedTable, setTable] = useCachedState<Scored[]>(`franchise:${month}`);
+  const table = cachedTable ?? null;
   const daysLeft = Math.max(0, Math.ceil((monthEnd(month).getTime() - Date.now()) / 86_400_000));
 
   useEffect(() => {
@@ -47,7 +49,7 @@ export default function FranchiseCard() {
     return () => {
       cancelled = true;
     };
-  }, [month]);
+  }, [month, setTable]);
 
   const standing = useMemo(() => {
     if (!table) return null;

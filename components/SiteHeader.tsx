@@ -136,7 +136,8 @@ export default function SiteHeader() {
             <span className="h-8 w-24 animate-pulse rounded-full bg-neutral-900" />
           ) : user ? (
             <>
-              {!coinsLoading && (
+              {/* Last known balance shows while the real one loads. */}
+              {(!coinsLoading || coins > 0) && (
                 <Link
                   href="/profile"
                   title="Coins"

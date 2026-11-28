@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { useMyGroups } from "@/lib/groupClient";
 import { useMyMatches } from "@/lib/matchClient";
 import { isMyMove, matchMode, viewFor } from "@/lib/pvp";
+import { useCachedState } from "@/lib/useCachedState";
 
 interface Move {
   key: string;
@@ -23,10 +24,15 @@ interface Move {
  */
 export function useYourMoves(): { moves: Move[]; online: number } {
   const { user } = useAuth();
-  const { matches } = useMyMatches(user?.id ?? null);
-  const { groups } = useMyGroups(user?.id ?? null);
+  const { matches } = useMyMatches(user?.id ?? null, { activeOnly: true });
+  const { groups } = useMyGroups(user?.id ?? null, { activeOnly: true });
+  // Until both lists are in, show the moves from last visit, so the banner
+  // doesn't pop in and push the page down.
+  const [remembered, remember] = useCachedState<Move[]>(user ? `moves:${user.id}` : null);
+  const ready = matches !== null && groups !== null;
   const moves: Move[] = [];
   if (!user) return { moves, online: 0 };
+  if (!ready) return { moves: remembered ?? [], online: (remembered ?? []).length };
   for (const m of matches ?? []) {
     if (m.status !== "active" || !isMyMove(m, user.id)) continue;
     const live = m.format === "live";
@@ -53,6 +59,7 @@ export function useYourMoves(): { moves: Move[]; online: number } {
     });
   }
   moves.sort((a, b) => Number(b.live) - Number(a.live));
+  if (JSON.stringify(moves) !== JSON.stringify(remembered)) queueMicrotask(() => remember(moves));
   return { moves, online: moves.length };
 }
 

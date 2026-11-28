@@ -350,7 +350,8 @@ export function useGroup(
 }
 
 /** The viewer's group matches (via their memberships), newest activity first. */
-export function useMyGroups(userId: string | null) {
+/** This player's group games, refreshed every 30s (`activeOnly`: just the ones in progress). */
+export function useMyGroups(userId: string | null, { activeOnly = false }: { activeOnly?: boolean } = {}) {
   const [groups, setGroups] = useState<(GroupMatchRow & { myMove: boolean })[] | null>(null);
 
   const refresh = useCallback(async () => {
@@ -366,12 +367,9 @@ export function useMyGroups(userId: string | null) {
       setGroups([]);
       return;
     }
-    const { data } = await supabase
-      .from("group_matches")
-      .select("*")
-      .in("id", ids)
-      .neq("status", "cancelled")
-      .order("last_move_at", { ascending: false });
+    let q = supabase.from("group_matches").select("*").in("id", ids);
+    q = activeOnly ? q.eq("status", "active") : q.neq("status", "cancelled");
+    const { data } = await q.order("last_move_at", { ascending: false });
     setGroups(
       ((data ?? []) as GroupMatchRow[]).map((g) => {
         const me = (mine ?? []).find((m) => m.match_id === g.id);
@@ -381,7 +379,7 @@ export function useMyGroups(userId: string | null) {
         };
       }),
     );
-  }, [userId]);
+  }, [userId, activeOnly]);
 
   useEffect(() => {
     if (!userId) {

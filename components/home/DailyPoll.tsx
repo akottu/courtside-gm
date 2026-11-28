@@ -7,6 +7,7 @@ import { card } from "@/components/ui";
 import { pollDay, pollFor, shownCounts, type DailyPoll as Poll } from "@/lib/dailyPoll";
 import { getAccessToken } from "@/lib/getAccessToken";
 import { visitorId } from "@/lib/track";
+import { readCached, useIsoLayoutEffect, writeCached } from "@/lib/useCachedState";
 
 interface Results {
   poll: Poll;
@@ -19,10 +20,15 @@ export default function DailyPoll() {
   const [data, setData] = useState<Results | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // Keep the latest results (with your vote) for today, so they're there next visit.
   useEffect(() => {
+    if (data) writeCached(`poll:${pollDay()}`, data);
+  }, [data]);
+
+  useIsoLayoutEffect(() => {
     const day = pollDay();
-    // Show the question right away; counts and your vote follow.
-    setData({ poll: pollFor(day), counts: shownCounts(day, [0, 0]), mine: null });
+    // Show the question right away (last visit's results if any); fresh counts and your vote follow.
+    setData(readCached<Results>(`poll:${day}`) ?? { poll: pollFor(day), counts: shownCounts(day, [0, 0]), mine: null });
     let cancelled = false;
     void (async () => {
       try {

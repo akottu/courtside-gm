@@ -125,7 +125,12 @@ export function useMatch(id: string | null, userId: string | null) {
 }
 
 /** The viewer's open and recent matches, for the home page. */
-export function useMyMatches(userId: string | null) {
+/**
+ * This player's head-to-head games, refreshed every 30s. `activeOnly` loads
+ * just the games in progress (all the home page needs: each row carries the
+ * whole draft, so the finished ones are most of the download).
+ */
+export function useMyMatches(userId: string | null, { activeOnly = false }: { activeOnly?: boolean } = {}) {
   const [matches, setMatches] = useState<MatchRow[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -135,7 +140,7 @@ export function useMyMatches(userId: string | null) {
       .from("matches")
       .select("*")
       .or(`host_id.eq.${userId},guest_id.eq.${userId}`)
-      .in("status", ["waiting", "active", "done", "forfeit"])
+      .in("status", activeOnly ? ["active"] : ["waiting", "active", "done", "forfeit"])
       .order("last_move_at", { ascending: false })
       .limit(30);
     if (error) setFailed(true);
@@ -143,7 +148,7 @@ export function useMyMatches(userId: string | null) {
       setFailed(false);
       setMatches((data ?? []) as MatchRow[]);
     }
-  }, [userId]);
+  }, [userId, activeOnly]);
 
   useEffect(() => {
     if (!userId) {

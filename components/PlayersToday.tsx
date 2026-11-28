@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { supabase } from "@/lib/supabase";
+import { useCachedState } from "@/lib/useCachedState";
 
 /**
  * Small "X drafts today" line. Counts total games played today
@@ -9,7 +10,8 @@ import { supabase } from "@/lib/supabase";
  * healthy even during quiet hours.
  */
 export default function PlayersToday() {
-  const [count, setCount] = useState<number | null>(null);
+  const [cached, setCount] = useCachedState<number>("drafts-today");
+  const count = cached ?? null;
 
   useEffect(() => {
     if (!supabase) return;
@@ -40,7 +42,7 @@ export default function PlayersToday() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [setCount]);
 
   if (count === null || count === 0) return null;
 

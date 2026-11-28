@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Avatar from "@/components/Avatar";
 import Icon from "@/components/Icon";
 import { card } from "@/components/ui";
 import { dailyTheme } from "@/lib/dailyThemes";
 import { supabase } from "@/lib/supabase";
+import { useCachedState } from "@/lib/useCachedState";
 
 interface Gm {
   userId: string;
@@ -34,7 +35,8 @@ function easternMidnight(t: Date): Date {
  * Draft is called out. The same for everyone all day.
  */
 export default function GmOfTheDay() {
-  const [gm, setGm] = useState<Gm | null | undefined>(undefined);
+  // Remembered per day: last visit's pick shows at once while today's loads.
+  const [gm, setGm] = useCachedState<Gm | null>(`gotd:${easternMidnight(new Date()).toISOString().slice(0, 10)}`);
 
   useEffect(() => {
     if (!supabase) {
@@ -97,7 +99,7 @@ export default function GmOfTheDay() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [setGm]);
 
   if (gm === undefined) return <div className={`${card} min-h-[148px] animate-pulse`} />;
 

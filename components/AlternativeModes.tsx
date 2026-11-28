@@ -12,6 +12,7 @@ import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "@/lib/modes";
 import { CPU_TIER_IDS, type CpuTier } from "@/lib/cpu";
 import { matchAction } from "@/lib/matchClient";
 import { useCpuRatings } from "@/lib/useCpuRatings";
+import { readCached, writeCached } from "@/lib/useCachedState";
 
 /**
  * Modes on the home page: the mode tiles act as tabs. Tapping a tile shows
@@ -630,29 +631,17 @@ export default function AlternativeModes() {
 }
 
 /**
- * Standings, kept for this visit (and the browser tab's session): a mode's
- * board shows at once when it was loaded in the last few minutes, and loads
+ * Standings, kept for this visit and remembered in the browser: a mode's
+ * board shows at once (last visit's, if that's all there is), and loads
  * again behind it. Hovering a tile loads its board ahead of the tap.
  */
 const STANDINGS_FRESH_MS = 3 * 60_000;
 const standingsCache = new Map<string, { at: number; rows: ModeLeaderRow[] }>();
 const standingsLoading = new Map<string, Promise<ModeLeaderRow[]>>();
-const STANDINGS_KEY = "cgm-mode-standings";
-
-function readSession(): Record<string, { at: number; rows: ModeLeaderRow[] }> {
-  try {
-    return JSON.parse(sessionStorage.getItem(STANDINGS_KEY) ?? "{}") as Record<
-      string,
-      { at: number; rows: ModeLeaderRow[] }
-    >;
-  } catch {
-    return {};
-  }
-}
-
 function cachedStandings(modeId: string): ModeLeaderRow[] | null {
-  const hit = standingsCache.get(modeId) ?? (typeof window !== "undefined" ? readSession()[modeId] : undefined);
-  return hit ? hit.rows : null;
+  const hit = standingsCache.get(modeId);
+  if (hit) return hit.rows;
+  return typeof window !== "undefined" ? (readCached<ModeLeaderRow[]>(`standings:${modeId}`) ?? null) : null;
 }
 
 /** A mode's standings: from the cache if fresh (or if `ahead` and any are cached), else loaded once at a time. */
@@ -664,11 +653,7 @@ function loadStandings(modeId: string, ahead = false): Promise<ModeLeaderRow[]> 
   const p = fetchModeLeaderboard(modeId)
     .then((rows) => {
       standingsCache.set(modeId, { at: Date.now(), rows });
-      try {
-        sessionStorage.setItem(STANDINGS_KEY, JSON.stringify({ ...readSession(), [modeId]: { at: Date.now(), rows } }));
-      } catch {
-        /* no session storage */
-      }
+      writeCached(`standings:${modeId}`, rows);
       return rows;
     })
     .finally(() => standingsLoading.delete(modeId));
