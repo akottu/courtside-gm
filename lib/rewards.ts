@@ -16,7 +16,7 @@ import {
 import { checkPoolUnlocks } from "@/lib/poolUnlocks";
 import type { GameRecord } from "@/lib/gameRecords";
 import { HttpError } from "@/lib/apiServer";
-import { rateCpuGame, type CpuRatingResult } from "@/lib/cpuRating";
+import { ratePlayoffRun, rateCpuGame, type CpuRatingResult, type RunSeries } from "@/lib/cpuRating";
 
 /**
  * Server-side coin rewards. The browser used to compute and grant coins
@@ -109,6 +109,8 @@ export async function rewardGame(
   gameId: string,
   flow: "cpu" | "mode",
   difficulty: string | undefined,
+  /** Playoff Run against the CPUs: the series you played (rated as games against those levels). */
+  run?: RunSeries[],
 ): Promise<{ total: number; breakdown: Breakdown; rating: CpuRatingResult | null }> {
   const { data: game } = await db
     .from("games")
@@ -122,7 +124,9 @@ export async function rewardGame(
 
   // The game's rating result against this CPU level (rated once; null when not rated).
   // Started now and collected at the end, so it runs alongside the coins.
-  const ratingPromise = rateCpuGame(db, userId, gameId, difficulty).catch((err) => {
+  const ratingPromise = (
+    run ? ratePlayoffRun(db, userId, gameId, run) : rateCpuGame(db, userId, gameId, difficulty)
+  ).catch((err) => {
     console.warn("[rewards] couldn't rate the game:", err);
     return null;
   });

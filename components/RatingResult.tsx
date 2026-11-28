@@ -17,9 +17,21 @@ export default function RatingResult({ rating }: { rating: CpuRatingResult }) {
         ({up ? "+" : "−"}
         {Math.abs(rating.change)})
       </span>
-      <span className="text-neutral-500">
-        · vs {DIFFICULTY_LABELS[rating.tier] ?? rating.tier}, rated {rating.cpuRating}
-      </span>
+      {rating.steps ? (
+        <span className="text-neutral-500">
+          ·{" "}
+          {rating.steps
+            .map(
+              (s) =>
+                `${s.won ? "beat" : "lost to"} ${DIFFICULTY_LABELS[s.tier] ?? s.tier} (${s.cpuRating}) ${s.change >= 0 ? "+" : "−"}${Math.abs(s.change)}`,
+            )
+            .join(", ")}
+        </span>
+      ) : (
+        <span className="text-neutral-500">
+          · vs {DIFFICULTY_LABELS[rating.tier] ?? rating.tier}, rated {rating.cpuRating}
+        </span>
+      )}
     </div>
   );
 }

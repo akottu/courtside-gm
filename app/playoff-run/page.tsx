@@ -14,11 +14,12 @@ import PlayerCard from "@/components/PlayerCard";
 import PlayerSilhouette from "@/components/PlayerSilhouette";
 import RosterSlot from "@/components/RosterSlot";
 import { chemistryBoost, chemistryBonuses, teammatePairs } from "@/lib/chemistry";
-import { DIFFICULTY_COLORS, DIFFICULTY_LABELS, type CpuDifficulty } from "@/lib/cpu";
+import { DIFFICULTY_COLORS, DIFFICULTY_LABELS, normalizeDifficulty, type CpuDifficulty, type CpuTier } from "@/lib/cpu";
 import { groupBrainBid } from "@/lib/groupBrain";
 import { pickSlotFromOptions, type DraftState, type HistoryEntry } from "@/lib/draft";
 import {
   createGroupDraft,
+  type BracketSeries,
   groupBidders,
   groupCurrentPlayer,
   groupOpenSlots,
@@ -382,6 +383,8 @@ function PlayoffRunInner() {
   const [state, setState] = useState<GroupState | null>(null);
   const [reveal, setReveal] = useState<GroupHistoryEntry | null>(null);
   const [results, setResults] = useState<GroupResults | null>(null);
+  // The bracket series being shown below (null: the one that decided your run).
+  const [pick, setPick] = useState<{ round: number; index: number } | null>(null);
   // Phones show one panel at a time: your roster or the other 7 GMs.
   const [rosterTab, setRosterTab] = useState<"mine" | "field">("mine");
   const initRef = useRef(false);
@@ -393,6 +396,7 @@ function PlayoffRunInner() {
     setState(placeAll(startGroupRounds(createGroupDraft(category, getPool(category), members))));
     setReveal(null);
     setResults(null);
+    setPick(null);
     window.scrollTo(0, 0);
   }, []);
 
@@ -565,11 +569,12 @@ function PlayoffRunInner() {
   }
 
   // ── Results ──────────────────────────────────────────────────────
-  // The series that decided your run: the Finals, or the round you went out in.
+  // Your run: every series you played, and the one that decided it (the
+  // Finals, or the round you went out in).
   const mine = results.rounds
-    .flatMap((round, r) => round.map((s) => ({ s, r })))
+    .flatMap((round, r) => round.map((s, i) => ({ s, r, i })))
     .filter(({ s }) => s.b !== null && (s.a === ME || s.b === ME));
-  const { s: deciding, r: roundIdx } = mine[mine.length - 1];
+  const { s: deciding, r: roundIdx, i: decidingIdx } = mine[mine.length - 1];
   const iAmA = deciding.a === ME;
   const oppSeat = iAmA ? (deciding.b as number) : deciding.a;
   const series = mySeries(deciding.series as SeriesResult, iAmA);
@@ -579,18 +584,36 @@ function PlayoffRunInner() {
   const oppName = state.seats[oppSeat].name;
   const myRoster = state.seats[ME].roster;
   const oppRoster = state.seats[oppSeat].roster;
-  const userStrength = teamStrength(myRoster) + chemistryBoost(myRoster, state.category);
-  const oppStrength = teamStrength(oppRoster) + chemistryBoost(oppRoster, state.category);
+  const strengthOf = (seat: number) =>
+    teamStrength(state.seats[seat].roster) + chemistryBoost(state.seats[seat].roster, state.category);
+  const userStrength = strengthOf(ME);
+  const oppStrength = strengthOf(oppSeat);
   const history = toHistory(state);
+  // Each series you played is a rated game against that GM's level.
+  const run = mine.map(({ s }) => ({
+    tier: normalizeDifficulty(CPU_GMS[(s.a === ME ? (s.b as number) : s.a) - 1].difficulty) as CpuTier,
+    won: s.winner === ME,
+  }));
+
+  // The series on show: any in the bracket (your deciding one to start). Seen
+  // from your side when you're in it, otherwise from the higher seed's.
+  const view = pick ?? { round: roundIdx, index: decidingIdx };
+  const shownSeries = results.rounds[view.round]?.[view.index] ?? deciding;
+  const meIn = shownSeries.a === ME || shownSeries.b === ME;
+  const leftSeat = meIn ? ME : shownSeries.a;
+  const rightSeat = meIn ? oppOf(shownSeries) : (shownSeries.b as number);
+  const viewSeries = mySeries(shownSeries.series as SeriesResult, shownSeries.a === leftSeat);
+  const leftName = leftSeat === ME ? "You" : state.seats[leftSeat].name;
+  const rightName = state.seats[rightSeat].name;
   const shown: DraftState = {
     category: state.category,
     pool: state.pool,
     queue: [],
     currentPlayer: null,
-    userBudget: state.seats[ME].budget,
-    cpuBudget: state.seats[oppSeat].budget,
-    userRoster: myRoster,
-    cpuRoster: oppRoster,
+    userBudget: state.seats[leftSeat].budget,
+    cpuBudget: state.seats[rightSeat].budget,
+    userRoster: state.seats[leftSeat].roster,
+    cpuRoster: state.seats[rightSeat].roster,
     phase: "done",
     reveal: null,
     pendingEntry: null,
@@ -605,42 +628,70 @@ function PlayoffRunInner() {
   const labels = ["PG", "SG", "SF", "PF", "C"];
   const mySeed = results.seeds.indexOf(ME) + 1;
 
+  function oppOf(s: BracketSeries): number {
+    return s.a === ME ? (s.b as number) : s.a;
+  }
+
   return (
     <ModeResults
       draft={shown}
-      series={series}
-      opponent={oppName}
+      series={viewSeries}
+      opponent={rightName}
+      userLabel={leftSeat === ME ? "Your Squad" : `${leftName}'s Squad`}
+      selfName={leftName}
       historyOpponent="Field"
       historyView={<GroupHistory state={state} defaultOpen={false} />}
-      seriesTitle={`${roundName} vs ${oppName}`}
-      userStrength={userStrength}
-      cpuStrength={oppStrength}
-      recapSeries={series}
+      seriesTitle={`${ROUND_NAMES[view.round] ?? "Finals"} · ${leftName} vs ${rightName}`}
+      userStrength={strengthOf(leftSeat)}
+      cpuStrength={strengthOf(rightSeat)}
+      // The written recap is told from your side, so it's only for your own series.
+      recapSeries={meIn ? viewSeries : undefined}
       resultText={
-        champion
-          ? `🏆 CHAMPIONS! ${series.userWins}-${series.cpuWins} IN THE FINALS`
-          : `OUT IN THE ${roundName.toUpperCase()} ${series.userWins}-${series.cpuWins}`
+        view.round === roundIdx && view.index === decidingIdx
+          ? champion
+            ? `🏆 CHAMPIONS! ${series.userWins}-${series.cpuWins} IN THE FINALS`
+            : `OUT IN THE ${roundName.toUpperCase()} ${series.userWins}-${series.cpuWins}`
+          : `${shownSeries.winner === ME ? "YOU WIN" : `${state.seats[shownSeries.winner ?? leftSeat].name.toUpperCase()} WINS`} THE ${(ROUND_NAMES[view.round] ?? "Finals").toUpperCase()} ${Math.max(viewSeries.userWins, viewSeries.cpuWins)}-${Math.min(viewSeries.userWins, viewSeries.cpuWins)}`
       }
       status={
-        <div
-          className={`rounded-2xl border px-6 py-4 text-center ${
-            champion ? "border-amber-500/40 bg-amber-500/5" : "border-red-500/40 bg-red-500/5"
-          }`}
-        >
-          <p className="text-xs font-bold uppercase tracking-widest text-neutral-400">
-            <Icon name="trophy" /> Playoff Run · #{mySeed} seed
-          </p>
-          <p className={`mt-1 text-xl font-extrabold ${champion ? "text-amber-400" : "text-red-400"}`}>
-            {champion ? "You won the bracket!" : `Eliminated in the ${roundName} by ${oppName}`}
-          </p>
-          <p className="mt-1 text-xs text-neutral-500">
-            {roundsWon} of {ROUND_NAMES.length} rounds won · {DIFFICULTY_LABELS[CPU_GMS[oppSeat - 1].difficulty]} CPU GM
-          </p>
-        </div>
+        <>
+          <div
+            className={`rounded-2xl border px-6 py-4 text-center ${
+              champion ? "border-amber-500/40 bg-amber-500/5" : "border-red-500/40 bg-red-500/5"
+            }`}
+          >
+            <p className="text-xs font-bold uppercase tracking-widest text-neutral-400">
+              <Icon name="trophy" /> Playoff Run · #{mySeed} seed
+            </p>
+            <p className={`mt-1 text-xl font-extrabold ${champion ? "text-amber-400" : "text-red-400"}`}>
+              {champion ? "You won the bracket!" : `Eliminated in the ${roundName} by ${oppName}`}
+            </p>
+            <p className="mt-1 text-xs text-neutral-500">
+              {roundsWon} of {ROUND_NAMES.length} rounds won · {DIFFICULTY_LABELS[CPU_GMS[oppSeat - 1].difficulty]} CPU
+              GM
+            </p>
+          </div>
+
+          {/* The whole bracket, right under your result: tap any series to see its games. */}
+          <div className="mt-6">
+            <h2 className="text-center text-2xl font-extrabold text-white">The Bracket</h2>
+            <p className="mb-4 mt-1 text-center text-xs text-neutral-500">
+              Every series is its own best-of-7 · tap one to see its games and box scores
+            </p>
+            <VisualBracket
+              results={results}
+              state={state}
+              mySeat={ME}
+              selected={view}
+              onSelect={(round, index) => setPick({ round, index })}
+            />
+          </div>
+        </>
       }
       save={
         <ModeSaveIndicator
           difficulty="starter"
+          run={run}
           params={{
             mode: "playoff-run",
             category: state.category,
@@ -663,11 +714,6 @@ function PlayoffRunInner() {
           </ResultButton>
         </>
       }
-    >
-      <div>
-        <h2 className="mb-4 text-center text-2xl font-extrabold text-white">The Bracket</h2>
-        <VisualBracket results={results} state={state} mySeat={ME} />
-      </div>
-    </ModeResults>
+    ></ModeResults>
   );
 }

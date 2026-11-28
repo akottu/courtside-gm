@@ -2,13 +2,14 @@ import { NextResponse } from "next/server";
 import { authedUser, HttpError } from "@/lib/apiServer";
 import { getAdminClient } from "@/lib/supabaseAdmin";
 import { rewardGame } from "@/lib/rewards";
+import type { RunSeries } from "@/lib/cpuRating";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
  * Coins, streak, missions and pool unlocks for a game the player just saved.
- * POST { gameId, flow: "cpu" | "mode", difficulty? }
+ * POST { gameId, flow: "cpu" | "mode", difficulty?, run? }
  * Returns { total, breakdown } for the results screen.
  */
 export async function POST(request: Request) {
@@ -21,12 +22,20 @@ export async function POST(request: Request) {
       gameId?: unknown;
       flow?: unknown;
       difficulty?: unknown;
+      run?: unknown;
     } | null;
     if (!body || typeof body.gameId !== "string" || (body.flow !== "cpu" && body.flow !== "mode")) {
       throw new HttpError(400, "Bad request.");
     }
     const difficulty = typeof body.difficulty === "string" ? body.difficulty : undefined;
-    return NextResponse.json(await rewardGame(db, user.id, body.gameId, body.flow, difficulty));
+    // Playoff Run vs CPUs: [{ tier, won }] per series played (checked against the saved game).
+    const run = Array.isArray(body.run)
+      ? (body.run as unknown[]).slice(0, 3).map((r) => ({
+          tier: String((r as { tier?: unknown })?.tier ?? "") as RunSeries["tier"],
+          won: (r as { won?: unknown })?.won === true,
+        }))
+      : undefined;
+    return NextResponse.json(await rewardGame(db, user.id, body.gameId, body.flow, difficulty, run));
   } catch (err) {
     if (err instanceof HttpError) return NextResponse.json({ error: err.message }, { status: err.status });
     console.error("[games/rewards] unexpected error:", err);

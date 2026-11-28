@@ -2,7 +2,7 @@
 
 import { useHoldRecap } from "@/lib/recapLock";
 import RatingResult from "@/components/RatingResult";
-import type { CpuRatingResult } from "@/lib/cpuRating";
+import type { CpuRatingResult, RunSeries } from "@/lib/cpuRating";
 import { postAsUser } from "@/lib/getAccessToken";
 import Icon from "@/components/Icon";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -20,6 +20,8 @@ interface ModeSaveIndicatorProps {
   params: Omit<ModeSaveParams, "userId">;
   /** CPU difficulty for coin multiplier. */
   difficulty?: string;
+  /** Playoff Run vs CPUs: each series played, for its rating. */
+  run?: RunSeries[];
 }
 
 /**
@@ -27,7 +29,7 @@ interface ModeSaveIndicatorProps {
  * Saves the game, awards coins, and shows the result — same UX as the standard
  * GameSaveIndicator but without challenge/mission/tournament/streak logic.
  */
-export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndicatorProps) {
+export default function ModeSaveIndicator({ params, difficulty, run }: ModeSaveIndicatorProps) {
   const { enabled, loading, user, signInWithGoogle } = useAuth();
   const [status, setStatus] = useState<SaveStatus>("idle");
   const [message, setMessage] = useState<string | null>(null);
@@ -41,6 +43,8 @@ export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndica
   paramsRef.current = params;
   const diffRef = useRef(difficulty);
   diffRef.current = difficulty;
+  const runRef = useRef(run);
+  runRef.current = run;
 
   // The home page's Play button repeats this set-up.
   useEffect(() => {
@@ -67,6 +71,7 @@ export default function ModeSaveIndicator({ params, difficulty }: ModeSaveIndica
         gameId: result.id,
         flow: "mode",
         difficulty: diffRef.current,
+        ...(runRef.current ? { run: runRef.current } : {}),
       }).then((r) => {
         if (r.ok) {
           setCoinsEarned({ total: r.total, breakdown: r.breakdown });

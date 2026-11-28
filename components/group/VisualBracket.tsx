@@ -9,6 +9,9 @@ interface VisualBracketProps {
   state: GroupState;
   /** Current user's seat index, or -1 if spectating. */
   mySeat: number;
+  /** The series being shown (Playoff Run vs CPUs: tap any series to see it). */
+  selected?: { round: number; index: number } | null;
+  onSelect?: (round: number, index: number) => void;
 }
 
 function roundLabel(totalRounds: number, roundIndex: number): string {
@@ -26,7 +29,10 @@ function TeamRow({
   isMe,
   rating,
   isFavorite,
+  plain = false,
 }: {
+  /** No profile link (the whole card is a button). */
+  plain?: boolean;
   userId: string;
   seed: number;
   name: string;
@@ -40,14 +46,24 @@ function TeamRow({
   return (
     <div className={`flex items-center gap-1.5 px-3 py-1.5 ${!isBye && won ? "bg-amber-500/10" : ""}`}>
       <span className="w-5 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-600">{seed}</span>
-      <Link
-        href={`/profile/${userId}`}
-        className={`min-w-0 flex-1 truncate text-sm font-semibold transition hover:text-amber-300 ${
-          isMe ? "text-amber-300" : !isBye && won ? "text-white" : "text-neutral-500"
-        }`}
-      >
-        {name}
-      </Link>
+      {plain ? (
+        <span
+          className={`min-w-0 flex-1 truncate text-left text-sm font-semibold ${
+            isMe ? "text-amber-300" : !isBye && won ? "text-white" : "text-neutral-500"
+          }`}
+        >
+          {name}
+        </span>
+      ) : (
+        <Link
+          href={`/profile/${userId}`}
+          className={`min-w-0 flex-1 truncate text-sm font-semibold transition hover:text-amber-300 ${
+            isMe ? "text-amber-300" : !isBye && won ? "text-white" : "text-neutral-500"
+          }`}
+        >
+          {name}
+        </Link>
+      )}
       {rating !== undefined && (
         <span
           className={`shrink-0 font-mono text-[10px] font-bold ${isFavorite ? "text-emerald-400" : "text-red-400/60"}`}
@@ -70,11 +86,15 @@ function MatchupCard({
   state,
   results,
   mySeat,
+  isSelected = false,
+  onSelect,
 }: {
   series: BracketSeries;
   state: GroupState;
   results: GroupResults;
   mySeat: number;
+  isSelected?: boolean;
+  onSelect?: () => void;
 }) {
   const name = (seat: number) => state.seats[seat].name;
   const seed = (seat: number) => results.seeds.indexOf(seat) + 1;
@@ -87,11 +107,18 @@ function MatchupCard({
   const aRating = rating(series.a);
   const bRating = series.b !== null ? rating(series.b) : 0;
 
+  const clickable = !!onSelect && !isBye;
+  const Wrapper = clickable ? "button" : "div";
   return (
-    <div
-      className={`overflow-hidden rounded-lg border ${
-        isMyMatch ? "border-amber-500/60" : "border-neutral-800"
-      } bg-neutral-900/70`}
+    <Wrapper
+      {...(clickable ? { type: "button" as const, onClick: onSelect, "aria-pressed": isSelected } : {})}
+      className={`block w-full overflow-hidden rounded-lg border text-left transition ${
+        isSelected
+          ? "border-amber-400 ring-2 ring-amber-400/40"
+          : isMyMatch
+            ? "border-amber-500/60"
+            : "border-neutral-800"
+      } bg-neutral-900/70 ${clickable ? "cursor-pointer hover:border-neutral-500" : ""}`}
     >
       <TeamRow
         userId={state.seats[series.a].userId}
@@ -103,6 +130,7 @@ function MatchupCard({
         isMe={series.a === mySeat}
         rating={aRating}
         isFavorite={!isBye && aRating >= bRating}
+        plain={!!onSelect}
       />
       <div className="h-px bg-neutral-800" />
       {isBye ? (
@@ -120,15 +148,16 @@ function MatchupCard({
           isMe={series.b === mySeat}
           rating={bRating}
           isFavorite={bRating >= aRating}
+          plain={!!onSelect}
         />
       )}
-    </div>
+    </Wrapper>
   );
 }
 
 /* ─── Desktop Bracket (horizontal with connector lines via SVG) ─── */
 
-function DesktopBracket({ results, state, mySeat }: VisualBracketProps) {
+function DesktopBracket({ results, state, mySeat, selected, onSelect }: VisualBracketProps) {
   const totalRounds = results.rounds.length;
   const CARD_H = 72;
   const GAP = 12;
@@ -165,7 +194,14 @@ function DesktopBracket({ results, state, mySeat }: VisualBracketProps) {
                 const top = mi * blockH + (blockH - CARD_H) / 2;
                 return (
                   <div key={mi} className="absolute left-0 right-0" style={{ top }}>
-                    <MatchupCard series={s} state={state} results={results} mySeat={mySeat} />
+                    <MatchupCard
+                      series={s}
+                      state={state}
+                      results={results}
+                      mySeat={mySeat}
+                      isSelected={selected?.round === ri && selected?.index === mi}
+                      onSelect={onSelect ? () => onSelect(ri, mi) : undefined}
+                    />
                   </div>
                 );
               })}
@@ -206,10 +242,10 @@ function DesktopBracket({ results, state, mySeat }: VisualBracketProps) {
 
 /* ─── Mobile Bracket (vertical stack with narrowing) ─── */
 
-function MobileBracket({ results, state, mySeat }: VisualBracketProps) {
+function MobileBracket({ results, state, mySeat, selected, onSelect }: VisualBracketProps) {
   const totalRounds = results.rounds.length;
-  // Start on the final round so the result is immediately visible
-  const [activeRound, setActiveRound] = useState(totalRounds - 1);
+  // Start on the round being shown (else the final, so the result is visible)
+  const [activeRound, setActiveRound] = useState(selected?.round ?? totalRounds - 1);
   const round = results.rounds[activeRound];
 
   return (
@@ -238,7 +274,15 @@ function MobileBracket({ results, state, mySeat }: VisualBracketProps) {
       {/* Matchups for the active round */}
       <div className="flex flex-col gap-2">
         {round.map((s, j) => (
-          <MatchupCard key={j} series={s} state={state} results={results} mySeat={mySeat} />
+          <MatchupCard
+            key={j}
+            series={s}
+            state={state}
+            results={results}
+            mySeat={mySeat}
+            isSelected={selected?.round === activeRound && selected?.index === j}
+            onSelect={onSelect ? () => onSelect(activeRound, j) : undefined}
+          />
         ))}
       </div>
 

@@ -54,6 +54,14 @@ export const DEV_NOTES: DevNote[] = [
         "Leaderboard prizes",
         "The Daily Draft and Weekly Challenge top 5 now get their coins when each closes, with a notification.",
       ],
+      [
+        "Playoff Run bracket",
+        "Tap any series in the bracket to see its games, box scores and lineups. The bracket now sits right under your result.",
+      ],
+      [
+        "Playoff Run ratings",
+        "Playoff Runs against the CPU GMs are rated: each series you play counts against that GM's level, and each level has its own Playoff Run rating.",
+      ],
       ["The Cut vs CPUs", "Play The Cut against seven CPU GMs, one at each level from Rookie to Legend."],
       ["Privacy and your account", "A privacy policy and terms, and you can delete your account from your profile."],
     ],
