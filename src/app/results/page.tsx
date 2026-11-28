@@ -1,29 +1,29 @@
 "use client";
 
-import { trackShare } from "@/lib/track";
-import { PoolLabel } from "@/components/TeamBadge";
-import Icon, { IconText } from "@/components/Icon";
+import { trackShare } from "@/data/track";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Icon, { IconText } from "@/components/ui/Icon";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useGame } from "@/lib/GameContext";
-import { useAuth } from "@/lib/AuthContext";
-import { teamStrength } from "@/lib/simulation";
-import { chemistryBoost, chemistryBonuses } from "@/lib/chemistry";
-import { useSeriesRecap } from "@/lib/useSeriesRecap";
-import { createChallenge, completeChallenge } from "@/lib/challenges";
+import { useGame } from "@/hooks/GameContext";
+import { useAuth } from "@/hooks/AuthContext";
+import { teamStrength } from "@/domain/simulation/simulation";
+import { chemistryBoost, chemistryBonuses } from "@/domain/draft/chemistry";
+import { useSeriesRecap } from "@/hooks/useSeriesRecap";
+import { createChallenge, completeChallenge } from "@/data/lineupChallenges";
 
-import PlayerCard from "@/components/PlayerCard";
-import { draftBoxScores } from "@/lib/draftBoxScores";
-import SeriesResult from "@/components/SeriesResult";
-import DraftHighlights from "@/components/DraftHighlights";
-import DraftHistory from "@/components/DraftHistory";
-import GameSaveIndicator from "@/components/GameSaveIndicator";
-import CopyScoreBlock from "@/components/CopyScoreBlock";
-import ShareButton, { lineupIds } from "@/components/ShareButton";
-import ShareCardButton from "@/components/ShareCardButton";
-import type { RosterEntry } from "@/lib/types";
+import PlayerCard from "@/components/draft/PlayerCard";
+import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
+import SeriesResult from "@/components/results/SeriesResult";
+import DraftHighlights from "@/components/draft/DraftHighlights";
+import DraftHistory from "@/components/draft/DraftHistory";
+import GameSaveIndicator from "@/components/results/GameSaveIndicator";
+import CopyScoreBlock from "@/components/results/CopyScoreBlock";
+import ShareButton, { lineupIds } from "@/components/results/ShareButton";
+import ShareCardButton from "@/components/results/ShareCardButton";
+import type { RosterEntry } from "@/domain/types";
 import { ResultActions, ResultButton } from "@/components/draft/ModeResults";
-import { useGameOrigin } from "@/lib/gameOrigin";
+import { useGameOrigin } from "@/hooks/gameOrigin";
 
 function SignInNudge() {
   const { signInWithGoogle } = useAuth();
@@ -66,11 +66,11 @@ export default function ResultsPage() {
     const won = series.userWins > series.cpuWins;
     const sweep = won && series.cpuWins === 0;
     if (sweep) {
-      import("@/lib/sounds").then((s) => s.playSweep()).catch(() => {});
+      import("@/components/ui/sounds").then((s) => s.playSweep()).catch(() => {});
     } else if (won) {
-      import("@/lib/sounds").then((s) => s.playSeriesWin()).catch(() => {});
+      import("@/components/ui/sounds").then((s) => s.playSeriesWin()).catch(() => {});
     } else {
-      import("@/lib/sounds").then((s) => s.playSeriesLoss()).catch(() => {});
+      import("@/components/ui/sounds").then((s) => s.playSeriesLoss()).catch(() => {});
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

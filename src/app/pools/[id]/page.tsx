@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import SiteHeader from "@/components/SiteHeader";
-import { poolPage, poolPages } from "@/lib/poolPages";
-import { pageMeta } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
-import { getTier } from "@/lib/tiers";
+import SiteHeader from "@/components/site/SiteHeader";
+import { poolPage, poolPages } from "@/domain/players/poolPages";
+import { pageMeta } from "@/app/_shared/seo";
+import { SITE_URL } from "@/app/_shared/site";
+import { getTier } from "@/domain/players/tiers";
 
 export const dynamicParams = false;
 

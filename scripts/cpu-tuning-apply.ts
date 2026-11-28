@@ -5,7 +5,7 @@
  *   npx tsx scripts/cpu-tuning-apply.ts
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { CPU_TIER_IDS } from "@/lib/cpu";
+import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
 
 const dir = "scripts/cpu-tuning";
 const TARGET: Record<string, number> = {
@@ -60,7 +60,7 @@ const table = (s: Record<string, number>) =>
   `{ ${CPU_TIER_IDS.map((t) => `${t.includes("-") ? `"${t}"` : t}: ${s[t]}`).join(", ")} }`;
 
 writeFileSync(
-  "src/lib/cpuTuning.ts",
+  "src/domain/cpu/cpuTuning.ts",
   `/**
  * How sharp each CPU level is in each mode, 0 (hopeless) to 1 (the brain at
  * its best): see lib/cpuBrain skillAt for what that means in habits.

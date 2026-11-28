@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Icon from "@/components/Icon";
+import Icon from "@/components/ui/Icon";
 import { modeInfo } from "./modeInfo";
 import { card } from "@/components/ui";
-import { pollDay, pollFor, shownCounts, type DailyPoll as Poll } from "@/lib/dailyPoll";
-import { getAccessToken } from "@/lib/getAccessToken";
-import { visitorId } from "@/lib/track";
-import { readCached, useIsoLayoutEffect, writeCached } from "@/lib/useCachedState";
+import { pollDay, pollFor, shownCounts, type DailyPoll as Poll } from "@/domain/progression/dailyPoll";
+import { getAccessToken } from "@/data/getAccessToken";
+import { visitorId } from "@/data/track";
+import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
 
 interface Results {
   poll: Poll;

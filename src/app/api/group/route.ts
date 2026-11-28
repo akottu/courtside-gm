@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { HttpError } from "@/lib/apiServer";
-import { authedUserOrGuest, handleGroup, type GroupBody } from "@/lib/groupOps";
-import { getAdminClient } from "@/lib/supabaseAdmin";
+import { HttpError } from "@/server/apiServer";
+import { authedUserOrGuest, handleGroup, type GroupBody } from "@/server/groupOps";
+import { getAdminClient } from "@/server/supabaseAdmin";
 
 // Group moves; the logic lives in lib/groupOps.
 export const runtime = "nodejs";

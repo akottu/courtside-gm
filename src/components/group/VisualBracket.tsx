@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { BracketSeries, GroupResults, GroupState } from "@/lib/groupDraft";
+import type { BracketSeries, GroupResults, GroupState } from "@/domain/pvp/groupDraft";
 
 interface VisualBracketProps {
   results: GroupResults;

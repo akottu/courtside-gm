@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { supabase } from "@/data/supabase";
 
 // Dynamically import the real profile page to avoid duplication
 import PublicProfilePage from "@/app/profile/[id]/page";

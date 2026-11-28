@@ -1,13 +1,13 @@
 "use client";
 
-import Icon from "@/components/Icon";
-import { PoolLabel } from "@/components/TeamBadge";
+import Icon from "@/components/ui/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
 import { useState } from "react";
-import { useCoins } from "@/lib/useCoins";
-import { useWins } from "@/lib/useWins";
-import { POOL_GROUPS } from "@/lib/poolGroups";
-import { isPoolUnlocked, POOL_CONDITIONS, poolDisplayInfo } from "@/lib/poolUnlocks";
-import { poolSize } from "@/lib/pools";
+import { useCoins } from "@/hooks/useCoins";
+import { useWins } from "@/hooks/useWins";
+import { POOL_GROUPS } from "@/domain/players/poolGroups";
+import { isPoolUnlocked, POOL_CONDITIONS, poolDisplayInfo } from "@/domain/progression/poolUnlocks";
+import { poolSize } from "@/domain/players/pools";
 
 /**
  * Pool dropdown for Custom Game: 🎲 Random on top, then every pool you've

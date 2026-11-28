@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAdminClient } from "@/lib/supabaseAdmin";
+import { getAdminClient } from "@/server/supabaseAdmin";
 
 /**
  * Funnel events from lib/track. Anonymous: a random browser id, the event,

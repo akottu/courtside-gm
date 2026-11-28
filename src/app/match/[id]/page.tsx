@@ -1,37 +1,37 @@
 "use client";
 
-import { trackShare } from "@/lib/track";
-import { PoolLabel } from "@/components/TeamBadge";
-import Icon, { IconText } from "@/components/Icon";
+import { trackShare } from "@/data/track";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Icon, { IconText } from "@/components/ui/Icon";
 import { useEffect, useRef, useState } from "react";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
 import GameNav from "@/components/play/GameNav";
-import RatingLine from "@/components/RatingLine";
+import RatingLine from "@/components/results/RatingLine";
 import BotWait from "@/components/play/BotWait";
 import { FullGmDraftPanel, FullGmFrontOffice } from "@/components/draft/FullGmPanels";
 import NominationPicker, { NominatedBy, NominationWaiting } from "@/components/draft/NominationPicker";
-import { isBot } from "@/lib/bots";
-import { XFactorProvider } from "@/components/TraitChip";
+import { isBot } from "@/domain/pvp/bots";
+import { XFactorProvider } from "@/components/ui/TraitChip";
 import { useRouter } from "next/navigation";
-import BidInput from "@/components/BidInput";
-import ChatPanel from "@/components/ChatPanel";
-import CopyScoreBlock from "@/components/CopyScoreBlock";
-import DraftHistory from "@/components/DraftHistory";
-import Header from "@/components/Header";
-import InviteByName from "@/components/InviteByName";
-import PlayerCard from "@/components/PlayerCard";
-import RosterSlot from "@/components/RosterSlot";
+import BidInput from "@/components/draft/BidInput";
+import ChatPanel from "@/components/social/ChatPanel";
+import CopyScoreBlock from "@/components/results/CopyScoreBlock";
+import DraftHistory from "@/components/draft/DraftHistory";
+import Header from "@/components/draft/DraftBudgetBar";
+import InviteByName from "@/components/social/InviteByName";
+import PlayerCard from "@/components/draft/PlayerCard";
+import RosterSlot from "@/components/draft/RosterSlot";
 import LiveClock from "@/components/play/LiveClock";
-import SealedListForm from "@/components/SealedListForm";
-import SiteHeader from "@/components/SiteHeader";
-import { useAuth } from "@/lib/AuthContext";
-import { openSlots, rulesOf, type HistoryEntry } from "@/lib/draft";
+import SealedListForm from "@/components/draft/SealedListForm";
+import SiteHeader from "@/components/site/SiteHeader";
+import { useAuth } from "@/hooks/AuthContext";
+import { openSlots, rulesOf, type HistoryEntry } from "@/domain/draft/draft";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
-import { gameMode, modeStrength, seriesTitle } from "@/lib/modes";
-import { matchAction, useMatch, useMatchHints } from "@/lib/matchClient";
-import MysteryCard, { HintShop } from "@/components/MysteryCard";
-import { hintsBought, type RevealedHints } from "@/lib/mystery";
-import { generateSeriesNarrative } from "@/lib/narrative";
+import { gameMode, modeStrength, seriesTitle } from "@/domain/modes/modes";
+import { matchAction, useMatch, useMatchHints } from "@/hooks/matchClient";
+import MysteryCard, { HintShop } from "@/components/draft/MysteryCard";
+import { hintsBought, type RevealedHints } from "@/domain/modes/mystery";
+import { generateSeriesNarrative } from "@/domain/recap/narrative";
 import {
   canCallOff,
   canCallTime,
@@ -43,15 +43,15 @@ import {
   sideOf,
   viewFor,
   type MatchRow,
-} from "@/lib/pvp";
-import { sealedPoolOf } from "@/lib/pvp";
-import { categoryName } from "@/lib/stats";
-import { usePresence } from "@/lib/usePresence";
-import { useScrollIntoView } from "@/lib/useScrollIntoView";
-import { useTabTitle } from "@/lib/useTabTitle";
-import { saveLastSetup } from "@/lib/lastSetup";
-import { announcePlayed } from "@/lib/AchievementsContext";
-import ShareButton, { lineupIds } from "@/components/ShareButton";
+} from "@/domain/pvp/pvp";
+import { sealedPoolOf } from "@/domain/pvp/pvp";
+import { categoryName } from "@/domain/simulation/stats";
+import { usePresence } from "@/hooks/usePresence";
+import { useScrollIntoView } from "@/hooks/useScrollIntoView";
+import { useTabTitle } from "@/hooks/useTabTitle";
+import { saveLastSetup } from "@/data/lastSetup";
+import { announcePlayed } from "@/hooks/AchievementsContext";
+import ShareButton, { lineupIds } from "@/components/results/ShareButton";
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (

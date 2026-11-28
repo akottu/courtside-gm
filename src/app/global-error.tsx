@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { reportError } from "@/lib/reportError";
+import { reportError } from "@/data/reportError";
 
 /** The last resort, when even the layout fails: a bare page with a way back. */
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {

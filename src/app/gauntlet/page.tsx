@@ -1,23 +1,23 @@
 "use client";
 
-import { PoolLabel } from "@/components/TeamBadge";
-import Icon from "@/components/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Icon from "@/components/ui/Icon";
 import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
-import { useTabTitle } from "@/lib/useTabTitle";
+import { useTabTitle } from "@/hooks/useTabTitle";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
-import ModeSaveIndicator from "@/components/ModeSaveIndicator";
-import { chemistryBoost } from "@/lib/chemistry";
-import { DIFFICULTY_LABELS, type CpuDifficulty } from "@/lib/cpu";
-import { createModeDraft, rulesOf } from "@/lib/draft";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { drawPool } from "@/lib/pools";
-import { pickRandomPool } from "@/lib/randomPool";
-import { setSeed } from "@/lib/rng";
-import { simulateSeries, GAUNTLET_NOISE_SCALE, teamStrength } from "@/lib/simulation";
-import { useModeDraft } from "@/lib/useModeDraft";
-import PageSkeleton from "@/components/PageSkeleton";
+import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
+import { chemistryBoost } from "@/domain/draft/chemistry";
+import { DIFFICULTY_LABELS, type CpuDifficulty } from "@/domain/cpu/cpu";
+import { createModeDraft, rulesOf } from "@/domain/draft/draft";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { drawPool } from "@/domain/players/pools";
+import { pickRandomPool } from "@/domain/players/randomPool";
+import { setSeed } from "@/domain/rng";
+import { simulateSeries, GAUNTLET_NOISE_SCALE, teamStrength } from "@/domain/simulation/simulation";
+import { useModeDraft } from "@/hooks/useModeDraft";
+import PageSkeleton from "@/components/ui/PageSkeleton";
 
 export default function GauntletPage() {
   return (

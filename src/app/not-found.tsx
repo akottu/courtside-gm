@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SiteHeader from "@/components/SiteHeader";
+import SiteHeader from "@/components/site/SiteHeader";
 
 export default function NotFound() {
   return (

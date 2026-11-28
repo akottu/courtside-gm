@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cardFromParams } from "@/lib/share/card";
+import { cardFromParams } from "@/server/share/card";
 import SharePageClient from "./SharePageClient";
 
 type Search = Record<string, string | string[] | undefined>;

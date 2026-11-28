@@ -1,16 +1,16 @@
 "use client";
 
-import { PoolLabel } from "@/components/TeamBadge";
-import Icon, { IconText } from "@/components/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Icon, { IconText } from "@/components/ui/Icon";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import SiteHeader from "@/components/SiteHeader";
+import SiteHeader from "@/components/site/SiteHeader";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
-import { useAuth } from "@/lib/AuthContext";
-import { rebuildSavedGame } from "@/lib/savedGame";
-import { categoryName } from "@/lib/stats";
-import { supabase } from "@/lib/supabase";
-import type { GameRecord } from "@/lib/gameRecords";
+import { useAuth } from "@/hooks/AuthContext";
+import { rebuildSavedGame } from "@/domain/modes/savedGame";
+import { categoryName } from "@/domain/simulation/stats";
+import { supabase } from "@/data/supabase";
+import type { GameRecord } from "@/data/gameRecords";
 
 function formatDate(iso: string): string {
   const d = new Date(iso);

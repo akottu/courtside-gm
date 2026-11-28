@@ -1,11 +1,11 @@
 // Plays many seeded CPU drafts with a fixed scripted user and prints a digest.
 // Run before and after an engine change: identical output = identical behavior.
 import playersData from "@/content/players.json";
-import { setSeed } from "@/lib/rng";
-import * as D from "@/lib/draft";
-import { simulateSeries } from "@/lib/simulation";
-import { CATEGORIES } from "@/lib/categories";
-import type { Player } from "@/lib/types";
+import { setSeed } from "@/domain/rng";
+import * as D from "@/domain/draft/draft";
+import { simulateSeries } from "@/domain/simulation/simulation";
+import { CATEGORIES } from "@/domain/players/categories";
+import type { Player } from "@/domain/types";
 import { createHash } from "crypto";
 
 const P = playersData as Player[];

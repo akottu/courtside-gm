@@ -1,20 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Icon from "@/components/Icon";
-import { PoolLabel } from "@/components/TeamBadge";
-import RatingLine from "@/components/RatingLine";
+import Icon from "@/components/ui/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import RatingLine from "@/components/results/RatingLine";
 import { backTargetOf } from "@/components/play/BackButton";
 import { btnTeal, card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import DraftBoard from "@/components/draft/DraftBoard";
 import LiveClock from "@/components/play/LiveClock";
-import PlayerCard from "@/components/PlayerCard";
-import SiteHeader from "@/components/SiteHeader";
+import PlayerCard from "@/components/draft/PlayerCard";
+import SiteHeader from "@/components/site/SiteHeader";
 import GroupGauntletLegacy from "./GroupGauntletLegacy";
-import { announcePlayed } from "@/lib/AchievementsContext";
-import { trackDraftFinished } from "@/lib/track";
-import type { DraftState } from "@/lib/draft";
-import { groupAction, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
+import { announcePlayed } from "@/hooks/AchievementsContext";
+import { trackDraftFinished } from "@/data/track";
+import type { DraftState } from "@/domain/draft/draft";
+import { groupAction, type GroupMatchRow, type GroupMemberRow } from "@/hooks/groupClient";
 import {
   aliveEntries,
   eliminationRoundTier,
@@ -28,7 +28,7 @@ import {
   type GauntletMove,
   type GauntletRoundLog,
   type GauntletState,
-} from "@/lib/groupGauntlet";
+} from "@/domain/pvp/groupGauntlet";
 
 // Same pacing as the single-player screens (lib/useModeDraft).
 const REVEAL_MS = 1700;
@@ -119,7 +119,7 @@ function EliminationGauntlet({ match, members, userId, refresh }: Props) {
         const frame = data.frames[i];
         setPlaying({ round: playing.round, draft: frame, version: data.version });
         if (frame.phase === "revealing" && frame.reveal) {
-          const sounds = await import("@/lib/sounds").catch(() => null);
+          const sounds = await import("@/components/ui/sounds").catch(() => null);
           if (frame.reveal.winner === "user") sounds?.playBidWin();
           else if (frame.reveal.winner === "cpu") sounds?.playBidLoss();
         }

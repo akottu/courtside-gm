@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { reportError } from "@/lib/reportError";
+import { reportError } from "@/data/reportError";
 
 /** When a page crashes: say so plainly, report it, and offer a way back. */
 export default function PageError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {

@@ -7,10 +7,10 @@ import {
   evaluateAchievements,
   unlockedRewards,
   type AchievementEvent,
-} from "@/lib/achievements";
-import { NAME_COLORS, RINGS, buildStyle, parseStyle } from "@/lib/cosmetics";
-import type { GameRecord } from "@/lib/gameRecords";
-import type { Player } from "@/lib/types";
+} from "@/domain/progression/achievements";
+import { NAME_COLORS, RINGS, buildStyle, parseStyle } from "@/domain/progression/cosmetics";
+import type { GameRecord } from "@/data/gameRecords";
+import type { Player } from "@/domain/types";
 
 const P = playersData as Player[];
 const POS = ["PG", "SG", "SF", "PF", "C"];

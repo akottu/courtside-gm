@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { authedUser, HttpError } from "@/lib/apiServer";
-import { getAdminClient } from "@/lib/supabaseAdmin";
-import { isBot } from "@/lib/bots";
+import { authedUser, HttpError } from "@/server/apiServer";
+import { getAdminClient } from "@/server/supabaseAdmin";
+import { isBot } from "@/domain/pvp/bots";
 
 export const runtime = "nodejs";
 

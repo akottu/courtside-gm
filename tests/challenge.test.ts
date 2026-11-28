@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { currentChallenge, previousChallenge } from "@/lib/challenge";
+import { currentChallenge, previousChallenge } from "@/domain/progression/weeklyChallenge";
 
 const at = (iso: string) => currentChallenge(new Date(iso));
 
@@ -46,10 +46,10 @@ test("weeks are back to back with unique ids for two years", () => {
 });
 
 import playersData from "@/content/players.json";
-import { challengeSeed } from "@/lib/challenge";
-import { setSeed } from "@/lib/rng";
-import { simulateSeries } from "@/lib/simulation";
-import type { Player, Roster } from "@/lib/types";
+import { challengeSeed } from "@/domain/progression/weeklyChallenge";
+import { setSeed } from "@/domain/rng";
+import { simulateSeries } from "@/domain/simulation/simulation";
+import type { Player, Roster } from "@/domain/types";
 
 test("in a weekly challenge, the same two lineups always play the exact same series", () => {
   const P = playersData as Player[];

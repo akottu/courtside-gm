@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminClient } from "@/lib/supabaseAdmin";
-import { verifyUnsubscribe } from "@/lib/unsubscribe";
+import { getAdminClient } from "@/server/supabaseAdmin";
+import { verifyUnsubscribe } from "@/server/unsubscribe";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

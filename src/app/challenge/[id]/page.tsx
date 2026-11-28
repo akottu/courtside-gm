@@ -1,15 +1,15 @@
 "use client";
 
-import { trackShare } from "@/lib/track";
-import Icon, { IconText } from "@/components/Icon";
+import { trackShare } from "@/data/track";
+import Icon, { IconText } from "@/components/ui/Icon";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Avatar from "@/components/Avatar";
-import GmLabel from "@/components/GmLabel";
-import SiteHeader from "@/components/SiteHeader";
-import { useAuth } from "@/lib/AuthContext";
-import { fetchChallenge, type Challenge } from "@/lib/challenges";
+import Avatar from "@/components/ui/Avatar";
+import GmLabel from "@/components/ui/GmLabel";
+import SiteHeader from "@/components/site/SiteHeader";
+import { useAuth } from "@/hooks/AuthContext";
+import { fetchChallenge, type Challenge } from "@/data/lineupChallenges";
 
 export default function ChallengePage({ params }: { params: { id: string } }) {
   const router = useRouter();

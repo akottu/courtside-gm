@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminClient } from "@/lib/supabaseAdmin";
-import type { GroupLine } from "@/lib/groupDraft";
+import { getAdminClient } from "@/server/supabaseAdmin";
+import type { GroupLine } from "@/domain/pvp/groupDraft";
 
 export const runtime = "nodejs";
 

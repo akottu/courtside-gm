@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createModeDraft, resolveRound, settle, type DraftState } from "@/lib/draft";
-import { drawPool } from "@/lib/pools";
-import { setSeed } from "@/lib/rng";
+import { createModeDraft, resolveRound, settle, type DraftState } from "@/domain/draft/draft";
+import { drawPool } from "@/domain/players/pools";
+import { setSeed } from "@/domain/rng";
 
 const seeded = <T>(seed: string, fn: () => T): T => {
   setSeed(seed);
@@ -55,8 +55,8 @@ test("Without the flag, the winner pays their own bid", () => {
 });
 
 test("Package Deal: six pairs, three a side, and six become the best five", async () => {
-  const { createPackageDraft, expandPackageRoster, pairOf } = await import("@/lib/packageDeal");
-  const { settle, submitUserAction } = await import("@/lib/draft");
+  const { createPackageDraft, expandPackageRoster, pairOf } = await import("@/domain/modes/packageDeal");
+  const { settle, submitUserAction } = await import("@/domain/draft/draft");
   let s = seeded("pd", () => createPackageDraft("modern-day", "starter"));
   assert.equal(s.pool.length, 6);
   assert.equal(s.userRoster.length, 3);
@@ -79,7 +79,7 @@ test("Package Deal: six pairs, three a side, and six become the best five", asyn
 });
 
 test("Daily poll: two different modes a day; the bots vote once each and end exactly 5-5", async () => {
-  const { pollFor, botVotes, botCounts, shownCounts } = await import("@/lib/dailyPoll");
+  const { pollFor, botVotes, botCounts, shownCounts } = await import("@/domain/progression/dailyPoll");
   for (let d = 1; d <= 28; d++) {
     const day = `2026-12-${String(d).padStart(2, "0")}`;
     const [a, b] = pollFor(day).options;
@@ -102,7 +102,7 @@ test("Daily poll: two different modes a day; the bots vote once each and end exa
 });
 
 test("Downhill: each real bid caps the next one; $0 and passes don't count", async () => {
-  const { downhillCap } = await import("@/lib/draft");
+  const { downhillCap } = await import("@/domain/draft/draft");
   let s: DraftState = seeded("dh", () => ({
     ...createModeDraft({ category: "modern-day", pool: drawPool("modern-day"), difficulty: "starter" }),
     downhill: { user: null, cpu: null },
@@ -124,7 +124,7 @@ test("Downhill: each real bid caps the next one; $0 and passes don't count", asy
 });
 
 test("CPU arena: every arena mode plays a full CPU-vs-CPU draft", async () => {
-  const { ARENA_MODES, duel } = await import("@/lib/cpuArena");
+  const { ARENA_MODES, duel } = await import("@/domain/cpu/cpuArena");
   for (const mode of ARENA_MODES) {
     const p = duel(mode, "legend", "rookie", `smoke:${mode}`);
     assert.ok(p > 0 && p < 1, `${mode} gave ${p}`);

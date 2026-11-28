@@ -1,4 +1,4 @@
-import Icon from "@/components/Icon";
+import Icon from "@/components/ui/Icon";
 import Link from "next/link";
 
 export default function PageHeading({ title, subtitle }: { title: string; subtitle: string }) {

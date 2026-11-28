@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { matchAction } from "@/lib/matchClient";
-import type { MatchRow } from "@/lib/pvp";
+import { matchAction } from "@/hooks/matchClient";
+import type { MatchRow } from "@/domain/pvp/pvp";
 
 /**
  * On the host's waiting screen for a live Online game: once it has waited a

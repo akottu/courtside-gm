@@ -4,8 +4,8 @@
  *
  *   npx tsx scripts/cpu-probe.ts <mode> <games> <sharpness a> <sharpness b> [...]
  */
-import { skillAt } from "@/lib/cpuBrain";
-import { matchup, type ArenaMode } from "@/lib/cpuArena";
+import { skillAt } from "@/domain/cpu/cpuBrain";
+import { matchup, type ArenaMode } from "@/domain/cpu/cpuArena";
 
 const [mode, gamesArg, ...levels] = process.argv.slice(2);
 const games = Number(gamesArg ?? 20);

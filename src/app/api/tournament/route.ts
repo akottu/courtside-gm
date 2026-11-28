@@ -1,14 +1,20 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { notifyMany } from "@/lib/notify";
-import { COINS } from "@/lib/coins";
-import { createGroupDraft, playBracket, resolveGroupDraft, groupRatingChanges, type GroupLine } from "@/lib/groupDraft";
-import { getPool } from "@/lib/pools";
-import { withSeed } from "@/lib/pvpEngine";
-import { THEMES } from "@/lib/dailyThemes";
-import { CATEGORIES } from "@/lib/categories";
-import { STARTING_BUDGET, type CategoryId, type Player } from "@/lib/types";
+import { notifyMany } from "@/server/notify";
+import { COINS } from "@/domain/progression/coins";
+import {
+  createGroupDraft,
+  playBracket,
+  resolveGroupDraft,
+  groupRatingChanges,
+  type GroupLine,
+} from "@/domain/pvp/groupDraft";
+import { getPool } from "@/domain/players/pools";
+import { withSeed } from "@/domain/pvp/pvpEngine";
+import { THEMES } from "@/domain/progression/dailyThemes";
+import { CATEGORIES } from "@/domain/players/categories";
+import { STARTING_BUDGET, type CategoryId, type Player } from "@/domain/types";
 
 export const runtime = "nodejs";
 

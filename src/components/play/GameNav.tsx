@@ -1,7 +1,7 @@
 "use client";
 
-import Icon from "@/components/Icon";
-import { ORIGIN_LINKS, useGameOrigin, type GameOrigin } from "@/lib/gameOrigin";
+import Icon from "@/components/ui/Icon";
+import { ORIGIN_LINKS, useGameOrigin, type GameOrigin } from "@/hooks/gameOrigin";
 
 /**
  * Under the bid pad during a draft: back to where the game came from (Online

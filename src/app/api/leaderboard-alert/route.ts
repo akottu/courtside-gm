@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { authedUser, HttpError } from "@/lib/apiServer";
-import { getAdminClient } from "@/lib/supabaseAdmin";
-import { sendEmailToUser } from "@/lib/sendEmail";
-import { challengeLeaderboardEmail } from "@/lib/emailTemplates";
-import { currentChallenge } from "@/lib/challenge";
-import { currentDay } from "@/lib/missions";
+import { authedUser, HttpError } from "@/server/apiServer";
+import { getAdminClient } from "@/server/supabaseAdmin";
+import { sendEmailToUser } from "@/server/sendEmail";
+import { challengeLeaderboardEmail } from "@/server/emailTemplates";
+import { currentChallenge } from "@/domain/progression/weeklyChallenge";
+import { currentDay } from "@/domain/progression/missions";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

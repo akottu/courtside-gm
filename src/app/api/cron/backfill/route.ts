@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
-import { cronAuthError } from "@/lib/apiServer";
-import { createServiceClient } from "@/lib/supabaseServer";
-import { dailyTheme } from "@/lib/dailyThemes";
-import { currentChallenge } from "@/lib/challenge";
-import { getPool } from "@/lib/pools";
-import { setSeed, random } from "@/lib/rng";
-import { BOT_MODES, playAndSaveBotGame } from "@/lib/botGames";
-import { BOTS } from "@/lib/bots";
-import { runBotTick } from "@/lib/botTick";
-import { closeExpiredGroups } from "@/lib/groupCron";
+import { cronAuthError } from "@/server/apiServer";
+import { createServiceClient } from "@/server/supabaseServer";
+import { dailyTheme } from "@/domain/progression/dailyThemes";
+import { currentChallenge } from "@/domain/progression/weeklyChallenge";
+import { getPool } from "@/domain/players/pools";
+import { setSeed, random } from "@/domain/rng";
+import { BOT_MODES, playAndSaveBotGame } from "@/server/botGames";
+import { BOTS } from "@/domain/pvp/bots";
+import { runBotTick } from "@/server/botTick";
+import { closeExpiredGroups } from "@/server/groupCron";
 
 export const runtime = "nodejs";
 

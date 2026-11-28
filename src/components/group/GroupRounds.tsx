@@ -1,16 +1,16 @@
 "use client";
 
-import { PoolLabel } from "@/components/TeamBadge";
-import Icon, { IconText } from "@/components/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Icon, { IconText } from "@/components/ui/Icon";
 import { useState } from "react";
 import GameNav from "@/components/play/GameNav";
 import { backTargetOf } from "@/components/play/BackButton";
-import BidInput from "@/components/BidInput";
-import PlayerCard from "@/components/PlayerCard";
-import RosterSlot from "@/components/RosterSlot";
-import SiteHeader from "@/components/SiteHeader";
+import BidInput from "@/components/draft/BidInput";
+import PlayerCard from "@/components/draft/PlayerCard";
+import RosterSlot from "@/components/draft/RosterSlot";
+import SiteHeader from "@/components/site/SiteHeader";
 import LiveClock from "@/components/play/LiveClock";
-import { owesMove, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
+import { owesMove, type GroupMatchRow, type GroupMemberRow } from "@/hooks/groupClient";
 import {
   groupBidders,
   groupCurrentPlayer,
@@ -18,11 +18,11 @@ import {
   groupPlacementOptions,
   groupToPlace,
   type GroupState,
-} from "@/lib/groupDraft";
-import { penaltyForSlot } from "@/lib/positionPenalty";
-import { useScrollIntoView } from "@/lib/useScrollIntoView";
-import { ASYNC_MOVE_HOURS, missesToTakeover } from "@/lib/pvp";
-import { categoryName } from "@/lib/stats";
+} from "@/domain/pvp/groupDraft";
+import { penaltyForSlot } from "@/domain/draft/positionPenalty";
+import { useScrollIntoView } from "@/hooks/useScrollIntoView";
+import { ASYNC_MOVE_HOURS, missesToTakeover } from "@/domain/pvp/pvp";
+import { categoryName } from "@/domain/simulation/stats";
 import { describeRound } from "./describeRound";
 
 function Shell({ children }: { children: React.ReactNode }) {

@@ -9,9 +9,9 @@
  * level below; adds each mode to scripts/cpu-tuning/report.json.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { CPU_TIER_IDS } from "@/lib/cpu";
-import { ARENA_MODES, ELO_TARGETS, arena, type ArenaMode } from "@/lib/cpuArena";
-import { RATING_SCALE } from "@/lib/rating";
+import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
+import { ARENA_MODES, ELO_TARGETS, arena, type ArenaMode } from "@/domain/cpu/cpuArena";
+import { RATING_SCALE } from "@/domain/pvp/rating";
 
 const games = Number(process.argv[2] ?? 40);
 const modes = (process.argv.length > 3 ? process.argv.slice(3) : ARENA_MODES) as ArenaMode[];

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { authedUser, HttpError } from "@/lib/apiServer";
-import { getAdminClient } from "@/lib/supabaseAdmin";
-import { rewardGame } from "@/lib/rewards";
-import type { RunSeries } from "@/lib/cpuRating";
+import { authedUser, HttpError } from "@/server/apiServer";
+import { getAdminClient } from "@/server/supabaseAdmin";
+import { rewardGame } from "@/server/rewards";
+import type { RunSeries } from "@/server/cpuRating";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

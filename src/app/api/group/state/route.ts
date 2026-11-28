@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminClient } from "@/lib/supabaseAdmin";
-import { rejoinCode } from "@/lib/guestCode";
+import { getAdminClient } from "@/server/supabaseAdmin";
+import { rejoinCode } from "@/server/guestCode";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

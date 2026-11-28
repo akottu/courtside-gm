@@ -1,10 +1,10 @@
 "use client";
 
-import { EmojiIcon } from "@/components/Icon";
-import { PoolLabel } from "@/components/TeamBadge";
+import { EmojiIcon } from "@/components/ui/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
 import { SectionLabel } from "@/components/ui";
-import { categoryName } from "@/lib/stats";
-import { ago, useOpenGames, type OpenGame } from "@/lib/useOnline";
+import { categoryName } from "@/domain/simulation/stats";
+import { ago, useOpenGames, type OpenGame } from "@/hooks/useOnline";
 
 /** "🏀 Blacktop · Live · 24s" → its emoji and the rest. */
 export function splitLabel(label: string): { emoji: string; text: string } {

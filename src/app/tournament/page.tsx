@@ -1,14 +1,14 @@
 "use client";
 
-import Icon from "@/components/Icon";
+import Icon from "@/components/ui/Icon";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import SiteHeader from "@/components/SiteHeader";
-import SealedListForm from "@/components/SealedListForm";
-import { useAuth } from "@/lib/AuthContext";
-import { supabase } from "@/lib/supabase";
-import type { SealedBid } from "@/lib/pvp";
-import type { Player } from "@/lib/types";
+import SiteHeader from "@/components/site/SiteHeader";
+import SealedListForm from "@/components/draft/SealedListForm";
+import { useAuth } from "@/hooks/AuthContext";
+import { supabase } from "@/data/supabase";
+import type { SealedBid } from "@/domain/pvp/pvp";
+import type { Player } from "@/domain/types";
 
 interface TourneyPlayer {
   id: number;
@@ -103,7 +103,7 @@ export default function TournamentPage() {
     setSubmitting(true);
     setError(null);
 
-    const { getAccessToken } = await import("@/lib/getAccessToken");
+    const { getAccessToken } = await import("@/data/getAccessToken");
     const token = await getAccessToken();
     if (!token) {
       setError("Not signed in");

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import LegalPage, { LegalSection } from "@/components/LegalPage";
-import { pageMeta } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import LegalPage, { LegalSection } from "@/components/site/LegalPage";
+import { pageMeta } from "@/app/_shared/seo";
+import { SITE_NAME } from "@/app/_shared/site";
 
 export const metadata: Metadata = pageMeta({
   path: "/how-to-play",

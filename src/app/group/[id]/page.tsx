@@ -1,20 +1,20 @@
 "use client";
 
-import { trackDraftFinished, trackShare } from "@/lib/track";
-import { PoolLabel } from "@/components/TeamBadge";
-import Icon, { IconText } from "@/components/Icon";
-import RatingLine from "@/components/RatingLine";
+import { trackDraftFinished, trackShare } from "@/data/track";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Icon, { IconText } from "@/components/ui/Icon";
+import RatingLine from "@/components/results/RatingLine";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
-import ChatPanel from "@/components/ChatPanel";
-import InviteByName from "@/components/InviteByName";
+import ChatPanel from "@/components/social/ChatPanel";
+import InviteByName from "@/components/social/InviteByName";
 import LiveClock from "@/components/play/LiveClock";
-import PlayerCard from "@/components/PlayerCard";
-import SealedListForm from "@/components/SealedListForm";
-import SiteHeader from "@/components/SiteHeader";
-import { useAuth } from "@/lib/AuthContext";
-import { announcePlayed } from "@/lib/AchievementsContext";
+import PlayerCard from "@/components/draft/PlayerCard";
+import SealedListForm from "@/components/draft/SealedListForm";
+import SiteHeader from "@/components/site/SiteHeader";
+import { useAuth } from "@/hooks/AuthContext";
+import { announcePlayed } from "@/hooks/AchievementsContext";
 import {
   groupAction,
   getGuestSession,
@@ -23,21 +23,21 @@ import {
   useGroup,
   type GroupMatchRow,
   type GroupMemberRow,
-} from "@/lib/groupClient";
-import type { GroupResults, GroupState } from "@/lib/groupDraft";
-import { FORFEIT_AFTER_MS, LIVE_BID_SECONDS, LIVE_LIST_MINUTES } from "@/lib/pvp";
-import { categoryName } from "@/lib/stats";
-import { supabase } from "@/lib/supabase";
-import ShareButton, { lineupIds } from "@/components/ShareButton";
+} from "@/hooks/groupClient";
+import type { GroupResults, GroupState } from "@/domain/pvp/groupDraft";
+import { FORFEIT_AFTER_MS, LIVE_BID_SECONDS, LIVE_LIST_MINUTES } from "@/domain/pvp/pvp";
+import { categoryName } from "@/domain/simulation/stats";
+import { supabase } from "@/data/supabase";
+import ShareButton, { lineupIds } from "@/components/results/ShareButton";
 import GroupGauntlet from "@/components/group/GroupGauntlet";
-import { GAUNTLET_TIERS, hoursLabel, roundHoursLabel } from "@/lib/groupGauntlet";
-import { cpuSeatTier, type CpuTier } from "@/lib/cpu";
-import { useTabTitle } from "@/lib/useTabTitle";
+import { GAUNTLET_TIERS, hoursLabel, roundHoursLabel } from "@/domain/pvp/groupGauntlet";
+import { cpuSeatTier, type CpuTier } from "@/domain/cpu/cpu";
+import { useTabTitle } from "@/hooks/useTabTitle";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
-import { COINS } from "@/lib/coins";
-import { chemistryBonuses, chemistryBoost } from "@/lib/chemistry";
-import { teamStrength } from "@/lib/simulation";
+import { COINS } from "@/domain/progression/coins";
+import { chemistryBonuses, chemistryBoost } from "@/domain/draft/chemistry";
+import { teamStrength } from "@/domain/simulation/simulation";
 
 const primaryBtn =
   "rounded-xl bg-violet-400 px-5 py-2.5 font-bold text-black transition hover:bg-violet-300 active:scale-[0.98] disabled:opacity-50";
@@ -807,7 +807,7 @@ function HostBidView({ matchId }: { matchId: string }) {
   async function load() {
     setLoading(true);
     try {
-      const { getAccessToken } = await import("@/lib/getAccessToken");
+      const { getAccessToken } = await import("@/data/getAccessToken");
       const token = await getAccessToken();
       const res = await fetch("/api/group/host-view", {
         method: "POST",

@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { cronAuthError } from "@/lib/apiServer";
-import { unsubscribeHeaders } from "@/lib/unsubscribe";
+import { cronAuthError } from "@/server/apiServer";
+import { unsubscribeHeaders } from "@/server/unsubscribe";
 import { Resend } from "resend";
-import { createServiceClient } from "@/lib/supabaseServer";
-import { notifyMany } from "@/lib/notify";
-import { dailyThemeEmail } from "@/lib/emailTemplates";
-import { currentChallenge, timeLeft } from "@/lib/challenge";
+import { createServiceClient } from "@/server/supabaseServer";
+import { notifyMany } from "@/server/notify";
+import { dailyThemeEmail } from "@/server/emailTemplates";
+import { currentChallenge, timeLeft } from "@/domain/progression/weeklyChallenge";
 
 // Must run on Node, not Edge — uses Resend SDK + Supabase service role.
 export const runtime = "nodejs";
@@ -30,7 +30,7 @@ export async function GET(request: Request) {
 
   // Daily theme: import dynamically so the server-side build doesn't pull
   // client-side player data into the main bundle.
-  const { dailyTheme } = await import("@/lib/dailyThemes");
+  const { dailyTheme } = await import("@/domain/progression/dailyThemes");
   const daily = dailyTheme();
 
   const challenge = currentChallenge();

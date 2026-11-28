@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { execSync } from "node:child_process";
-import type { BidAction } from "@/lib/draft";
-import { flipPerspective } from "@/lib/draft";
+import type { BidAction } from "@/domain/draft/draft";
+import { flipPerspective } from "@/domain/draft/draft";
 import {
   afterBidPatch,
   afterListPatch,
@@ -16,8 +16,8 @@ import {
   sealedPool,
   validateBid,
   validateList,
-} from "@/lib/pvpEngine";
-import type { SealedBid } from "@/lib/pvp";
+} from "@/domain/pvp/pvpEngine";
+import type { SealedBid } from "@/domain/pvp/pvp";
 import {
   canCallOff,
   canClaimForfeit,
@@ -27,9 +27,9 @@ import {
   sidesOwing,
   viewFor,
   type MatchRow,
-} from "@/lib/pvp";
-import { CATEGORIES } from "@/lib/categories";
-import { STARTING_BUDGET } from "@/lib/types";
+} from "@/domain/pvp/pvp";
+import { CATEGORIES } from "@/domain/players/categories";
+import { STARTING_BUDGET } from "@/domain/types";
 
 const HOST = "host-1";
 const GUEST = "guest-2";

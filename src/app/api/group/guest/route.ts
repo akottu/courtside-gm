@@ -1,8 +1,8 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
-import { HttpError } from "@/lib/apiServer";
-import { getAdminClient } from "@/lib/supabaseAdmin";
-import { checkRejoinCode, rejoinCode } from "@/lib/guestCode";
+import { HttpError } from "@/server/apiServer";
+import { getAdminClient } from "@/server/supabaseAdmin";
+import { checkRejoinCode, rejoinCode } from "@/server/guestCode";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

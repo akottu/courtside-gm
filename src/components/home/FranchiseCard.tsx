@@ -1,12 +1,12 @@
 "use client";
 
-import Icon from "@/components/Icon";
+import Icon from "@/components/ui/Icon";
 import Link from "next/link";
 import { useEffect, useMemo } from "react";
-import { useAuth } from "@/lib/AuthContext";
-import { franchiseMonth, monthEnd, monthName } from "@/lib/franchise";
-import { useCachedState } from "@/lib/useCachedState";
-import { fetchFranchiseTable } from "@/lib/homeLoaders";
+import { useAuth } from "@/hooks/AuthContext";
+import { franchiseMonth, monthEnd, monthName } from "@/domain/modes/franchise";
+import { useCachedState } from "@/hooks/useCachedState";
+import { fetchFranchiseTable } from "@/data/homeLoaders";
 import { useHomeSeed } from "./HomeSeed";
 
 interface Scored {

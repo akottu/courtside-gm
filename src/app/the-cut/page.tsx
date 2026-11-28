@@ -3,12 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import SiteHeader from "@/components/SiteHeader";
-import Icon from "@/components/Icon";
-import { CPU_TIER_COLORS } from "@/components/CpuLevelSlider";
-import { useAuth } from "@/lib/AuthContext";
-import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/lib/cpu";
-import { groupAction } from "@/lib/groupClient";
+import SiteHeader from "@/components/site/SiteHeader";
+import Icon from "@/components/ui/Icon";
+import { CPU_TIER_COLORS } from "@/components/play/CpuLevelSlider";
+import { useAuth } from "@/hooks/AuthContext";
+import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
+import { groupAction } from "@/hooks/groupClient";
 
 const CUT_COLOR = "#a78bfa";
 

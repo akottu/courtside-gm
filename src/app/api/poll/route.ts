@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { pollDay, pollFor, shownCounts } from "@/lib/dailyPoll";
-import { getAdminClient } from "@/lib/supabaseAdmin";
+import { pollDay, pollFor, shownCounts } from "@/domain/progression/dailyPoll";
+import { getAdminClient } from "@/server/supabaseAdmin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

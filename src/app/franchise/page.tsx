@@ -1,11 +1,11 @@
 "use client";
 
-import Avatar from "@/components/Avatar";
-import Icon from "@/components/Icon";
-import PlayerSilhouette from "@/components/PlayerSilhouette";
-import SiteHeader from "@/components/SiteHeader";
+import Avatar from "@/components/ui/Avatar";
+import Icon from "@/components/ui/Icon";
+import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
+import SiteHeader from "@/components/site/SiteHeader";
 import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
-import { useAuth } from "@/lib/AuthContext";
+import { useAuth } from "@/hooks/AuthContext";
 import {
   DAILY_MONEY,
   FREE_AT_HOURS,
@@ -16,10 +16,10 @@ import {
   lotPrice,
   planClaim,
   type LotTier,
-} from "@/lib/franchise";
-import { designateStars, facilityFor, GM_POSITIONS, seatGm } from "@/lib/fullGm";
-import { postAsUser } from "@/lib/getAccessToken";
-import type { Player } from "@/lib/types";
+} from "@/domain/modes/franchise";
+import { designateStars, facilityFor, GM_POSITIONS, seatGm } from "@/domain/modes/fullGm";
+import { postAsUser } from "@/data/getAccessToken";
+import type { Player } from "@/domain/types";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 interface FPlayer {

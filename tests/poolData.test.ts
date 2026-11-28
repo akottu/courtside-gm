@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 test("the compact pool data matches every file in data/pools (run scripts/build-pool-data.ts if not)", async () => {
-  const { poolIds, poolEntries } = await import("@/lib/poolData");
+  const { poolIds, poolEntries } = await import("@/domain/players/poolData");
   const dir = join(__dirname, "../src/content/pools");
   const files = readdirSync(dir)
     .filter((f) => f.endsWith(".json"))

@@ -1,26 +1,26 @@
 "use client";
 
-import { IconText } from "@/components/Icon";
-import { PoolLabel } from "@/components/TeamBadge";
-import Icon from "@/components/Icon";
+import { IconText } from "@/components/ui/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Icon from "@/components/ui/Icon";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
+import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
-import { rerunUrl, useGameOrigin } from "@/lib/gameOrigin";
-import ModeSaveIndicator from "@/components/ModeSaveIndicator";
-import { chemistryBoost } from "@/lib/chemistry";
-import { rulesOf } from "@/lib/draft";
-import PlayerCard from "@/components/PlayerCard";
-import { createPackageDraft, expandPackageRoster, pairOf } from "@/lib/packageDeal";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { isValidPoolId } from "@/lib/pools";
-import { pickRandomPool } from "@/lib/randomPool";
-import { setSeed } from "@/lib/rng";
-import { simulateSeries, teamStrength } from "@/lib/simulation";
-import { useModeDraft } from "@/lib/useModeDraft";
-import PageSkeleton from "@/components/PageSkeleton";
+import { rerunUrl, useGameOrigin } from "@/hooks/gameOrigin";
+import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
+import { chemistryBoost } from "@/domain/draft/chemistry";
+import { rulesOf } from "@/domain/draft/draft";
+import PlayerCard from "@/components/draft/PlayerCard";
+import { createPackageDraft, expandPackageRoster, pairOf } from "@/domain/modes/packageDeal";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { isValidPoolId } from "@/domain/players/pools";
+import { pickRandomPool } from "@/domain/players/randomPool";
+import { setSeed } from "@/domain/rng";
+import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
+import { useModeDraft } from "@/hooks/useModeDraft";
+import PageSkeleton from "@/components/ui/PageSkeleton";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 

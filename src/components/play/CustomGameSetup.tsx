@@ -1,27 +1,27 @@
 "use client";
 
-import { IconText } from "@/components/Icon";
-import { PoolLabel } from "@/components/TeamBadge";
+import { IconText } from "@/components/ui/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
 import { btnPrimary } from "@/components/ui";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Avatar from "@/components/Avatar";
+import Avatar from "@/components/ui/Avatar";
 import ModePicker, { GAUNTLET_CHOICE, isGroupChoice, type ModeChoice } from "./ModePicker";
 import PoolPicker from "./PoolPicker";
 import { Chips, Choice, Label } from "./SetupControls";
-import { useAuth } from "@/lib/AuthContext";
-import { CPU_TIER_IDS, type CpuDifficulty } from "@/lib/cpu";
-import { groupAction } from "@/lib/groupClient";
-import { matchAction } from "@/lib/matchClient";
+import { useAuth } from "@/hooks/AuthContext";
+import { CPU_TIER_IDS, type CpuDifficulty } from "@/domain/cpu/cpu";
+import { groupAction } from "@/hooks/groupClient";
+import { matchAction } from "@/hooks/matchClient";
 import {
   DEFAULT_GAUNTLET_ROUND_HOURS,
   GAUNTLET_ROUND_HOURS_OPTIONS,
   isGauntletRoundHours,
   roundHoursLabel,
-} from "@/lib/groupGauntlet";
-import { gameMode, isGameMode } from "@/lib/modes";
-import { pickRandomPool } from "@/lib/randomPool";
-import { supabase } from "@/lib/supabase";
+} from "@/domain/pvp/groupGauntlet";
+import { gameMode, isGameMode } from "@/domain/modes/modes";
+import { pickRandomPool } from "@/domain/players/randomPool";
+import { supabase } from "@/data/supabase";
 
 type Opponent = "link" | "player" | "cpu";
 type Bidding = "rounds" | "sealed";

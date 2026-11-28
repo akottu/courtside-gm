@@ -1,21 +1,21 @@
 "use client";
 
-import { useRecapBusy } from "@/lib/recapLock";
-import Icon from "@/components/Icon";
+import { useRecapBusy } from "@/hooks/recapLock";
+import Icon from "@/components/ui/Icon";
 import { useEffect, type ReactNode } from "react";
-import DraftHighlights from "@/components/DraftHighlights";
-import DraftHistory from "@/components/DraftHistory";
-import PlayerCard from "@/components/PlayerCard";
-import { draftBoxScores } from "@/lib/draftBoxScores";
-import SeriesResult from "@/components/SeriesResult";
-import { PoolLabel } from "@/components/TeamBadge";
-import { chemistryBonuses } from "@/lib/chemistry";
-import { rulesOf, type DraftState } from "@/lib/draft";
-import { designateStars, gmImpact } from "@/lib/fullGm";
-import type { SeriesResult as SimSeries } from "@/lib/simulation";
-import type { RosterEntry, Side } from "@/lib/types";
-import { useSeriesRecap, type RecapSource } from "@/lib/useSeriesRecap";
-import { ORIGIN_LINKS, type GameOrigin } from "@/lib/gameOrigin";
+import DraftHighlights from "./DraftHighlights";
+import DraftHistory from "./DraftHistory";
+import PlayerCard from "./PlayerCard";
+import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
+import SeriesResult from "@/components/results/SeriesResult";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import { chemistryBonuses } from "@/domain/draft/chemistry";
+import { rulesOf, type DraftState } from "@/domain/draft/draft";
+import { designateStars, gmImpact } from "@/domain/modes/fullGm";
+import type { SeriesResult as SimSeries } from "@/domain/simulation/simulation";
+import type { RosterEntry, Side } from "@/domain/types";
+import { useSeriesRecap, type RecapSource } from "@/hooks/useSeriesRecap";
+import { ORIGIN_LINKS, type GameOrigin } from "@/hooks/gameOrigin";
 
 export type PlayerNote = { text: string; tone: "star" | "costar" | "plain" | "dim" };
 
@@ -128,7 +128,7 @@ export default function ModeResults({
   useEffect(() => {
     if (savedRecap !== undefined) return;
     const sweep = won && series.cpuWins === 0 && series.games.length > 1;
-    import("@/lib/sounds")
+    import("@/components/ui/sounds")
       .then((s) => (sweep ? s.playSweep() : won ? s.playSeriesWin() : s.playSeriesLoss()))
       .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { buildPrompt as buildSeriesPrompt, SYSTEM_VS_CPU, writeRecap, type RecapPlayer } from "@/lib/recapAI";
-import { RECAP_FORMATS, type RecapBoxLine } from "@/lib/recapShared";
+import { buildPrompt as buildSeriesPrompt, SYSTEM_VS_CPU, writeRecap, type RecapPlayer } from "@/server/recapAI";
+import { RECAP_FORMATS, type RecapBoxLine } from "@/domain/recap/recapShared";
 
 // The Anthropic SDK needs Node APIs, and the key must never reach the browser,
 // so this stays a server-side Node route. It is the one piece of the game that

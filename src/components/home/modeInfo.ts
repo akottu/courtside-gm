@@ -1,5 +1,5 @@
-import type { IconName } from "@/lib/iconPaths";
-import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "@/lib/modes";
+import type { IconName } from "@/components/ui/iconPaths";
+import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "@/domain/modes/modes";
 
 /** Name, icon and colour for every mode a game can be played in, solo runs and groups included. */
 export const MODE_INFO: Record<string, { name: string; icon: IconName; color: string }> = {

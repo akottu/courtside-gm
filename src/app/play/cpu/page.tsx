@@ -1,17 +1,17 @@
 "use client";
 
-import { postAsUser } from "@/lib/getAccessToken";
-import Icon from "@/components/Icon";
+import { postAsUser } from "@/data/getAccessToken";
+import Icon from "@/components/ui/Icon";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { PoolLabel } from "@/components/TeamBadge";
-import Leaderboard from "@/components/Leaderboard";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Leaderboard from "@/components/progression/Leaderboard";
 import { btnPrimary, card, PageHeader, PageMain, playCard, SectionLabel } from "@/components/ui";
-import SiteHeader from "@/components/SiteHeader";
-import { useAuth } from "@/lib/AuthContext";
-import { useCoins } from "@/lib/useCoins";
-import { useWins } from "@/lib/useWins";
-import { supabase } from "@/lib/supabase";
+import SiteHeader from "@/components/site/SiteHeader";
+import { useAuth } from "@/hooks/AuthContext";
+import { useCoins } from "@/hooks/useCoins";
+import { useWins } from "@/hooks/useWins";
+import { supabase } from "@/data/supabase";
 import {
   poolDisplayInfo,
   isPoolTierUnlocked,
@@ -19,18 +19,18 @@ import {
   getPoolCost,
   getPoolCondition,
   POOL_CONDITIONS,
-} from "@/lib/poolUnlocks";
-import { isValidPoolId, poolSize } from "@/lib/pools";
-import PoolPlayersSheet from "@/components/PoolPlayersSheet";
-import { POOL_GROUPS } from "@/lib/poolGroups";
-import { usePoolUnlockSync } from "@/lib/usePoolUnlockSync";
-import { dailyTheme } from "@/lib/dailyThemes";
-import type { CpuDifficulty } from "@/lib/cpu";
-import { CPU_START_RATINGS } from "@/lib/rating";
-import { useCpuRatings } from "@/lib/useCpuRatings";
-import { viablePools } from "@/lib/randomPool";
-import { setupHref } from "@/lib/lastSetup";
-import { GAME_MODES } from "@/lib/modes";
+} from "@/domain/progression/poolUnlocks";
+import { isValidPoolId, poolSize } from "@/domain/players/pools";
+import PoolPlayersSheet from "@/components/draft/PoolPlayersSheet";
+import { POOL_GROUPS } from "@/domain/players/poolGroups";
+import { usePoolUnlockSync } from "@/hooks/usePoolUnlockSync";
+import { dailyTheme } from "@/domain/progression/dailyThemes";
+import type { CpuDifficulty } from "@/domain/cpu/cpu";
+import { CPU_START_RATINGS } from "@/domain/pvp/rating";
+import { useCpuRatings } from "@/hooks/useCpuRatings";
+import { viablePools } from "@/domain/players/randomPool";
+import { setupHref } from "@/data/lastSetup";
+import { GAME_MODES } from "@/domain/modes/modes";
 import { modeInfo } from "@/components/home/modeInfo";
 
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";

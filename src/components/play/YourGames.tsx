@@ -1,15 +1,15 @@
 "use client";
 
-import { PoolLabel } from "@/components/TeamBadge";
-import { gameMode } from "@/lib/modes";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import { gameMode } from "@/domain/modes/modes";
 import { useState } from "react";
 import Link from "next/link";
-import { useAuth } from "@/lib/AuthContext";
-import { useMyGroups, type GroupMatchRow } from "@/lib/groupClient";
-import { roundToPlay, standingsOf } from "@/lib/groupGauntlet";
-import { useMyMatches } from "@/lib/matchClient";
-import { isMyMove, viewFor, type MatchRow } from "@/lib/pvp";
-import { categoryName } from "@/lib/stats";
+import { useAuth } from "@/hooks/AuthContext";
+import { useMyGroups, type GroupMatchRow } from "@/hooks/groupClient";
+import { roundToPlay, standingsOf } from "@/domain/pvp/groupGauntlet";
+import { useMyMatches } from "@/hooks/matchClient";
+import { isMyMove, viewFor, type MatchRow } from "@/domain/pvp/pvp";
+import { categoryName } from "@/domain/simulation/stats";
 
 type Item = {
   key: string;

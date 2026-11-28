@@ -8,4 +8,4 @@ next-env.d.ts
 src/content
 public
 *.md
-src/lib/poolData.generated.ts
+src/domain/players/poolData.generated.ts

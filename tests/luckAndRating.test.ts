@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { luckWinProbability } from "@/lib/luck";
-import { luckySeriesOdds } from "@/lib/simulation";
-import { expectedScore, kFor, ratingChange, PROVISIONAL_GAMES } from "@/lib/rating";
+import { luckWinProbability } from "@/domain/simulation/luck";
+import { luckySeriesOdds } from "@/domain/simulation/simulation";
+import { expectedScore, kFor, ratingChange, PROVISIONAL_GAMES } from "@/domain/pvp/rating";
 
 test("Luck: a 0.5 edge wins 55% and a perfect draft 99.9%, whatever the spread", () => {
   for (const spread of [5, 7, 9, 12, 15, 21.6]) {

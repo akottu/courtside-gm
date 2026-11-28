@@ -18,10 +18,10 @@
  * scripts/cpu-tuning-apply.ts copies the sharpness values into lib/cpuTuning.ts.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { CPU_TIER_IDS } from "@/lib/cpu";
-import { skillAt } from "@/lib/cpuBrain";
-import { ELO_TARGETS, fitElo, matchup, type ArenaMode } from "@/lib/cpuArena";
-import { RATING_SCALE } from "@/lib/rating";
+import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
+import { skillAt } from "@/domain/cpu/cpuBrain";
+import { ELO_TARGETS, fitElo, matchup, type ArenaMode } from "@/domain/cpu/cpuArena";
+import { RATING_SCALE } from "@/domain/pvp/rating";
 
 const games = Number(process.argv[2] ?? 16);
 const modes = process.argv.slice(3) as ArenaMode[];

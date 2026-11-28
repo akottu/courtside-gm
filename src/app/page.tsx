@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
 import HomePage from "@/components/home/HomePage";
-import { getAdminClient } from "@/lib/supabaseAdmin";
-import { COINS } from "@/lib/coins";
-import { loadHomeSeed, type HomeSeed } from "@/lib/homeLoaders";
+import { getAdminClient } from "@/server/supabaseAdmin";
+import { COINS } from "@/domain/progression/coins";
+import { loadHomeSeed, type HomeSeed } from "@/data/homeLoaders";
 
 // The home page's own canonical (the root layout sets none, so other pages don't inherit it).
 export const metadata: Metadata = { alternates: { canonical: "/" } };

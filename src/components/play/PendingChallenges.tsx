@@ -1,12 +1,12 @@
 "use client";
 
-import { PoolLabel } from "@/components/TeamBadge";
-import { EmojiIcon } from "@/components/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import { EmojiIcon } from "@/components/ui/Icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { matchAction } from "@/lib/matchClient";
-import { gameMode } from "@/lib/modes";
-import { usePendingChallenges } from "@/lib/usePendingChallenges";
+import { matchAction } from "@/hooks/matchClient";
+import { gameMode } from "@/domain/modes/modes";
+import { usePendingChallenges } from "@/hooks/usePendingChallenges";
 
 /** Challenges waiting on your answer, at the top of Custom Game. */
 export default function PendingChallenges() {

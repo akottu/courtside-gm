@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import Avatar from "@/components/Avatar";
-import Icon from "@/components/Icon";
+import Avatar from "@/components/ui/Avatar";
+import Icon from "@/components/ui/Icon";
 import { card } from "@/components/ui";
-import { supabase } from "@/lib/supabase";
-import { useCachedState } from "@/lib/useCachedState";
-import { easternDay, loadFeaturedGm, type FeaturedGm } from "@/lib/homeLoaders";
+import { supabase } from "@/data/supabase";
+import { useCachedState } from "@/hooks/useCachedState";
+import { easternDay, loadFeaturedGm, type FeaturedGm } from "@/data/homeLoaders";
 import { useHomeSeed } from "./HomeSeed";
 
 type Gm = FeaturedGm;

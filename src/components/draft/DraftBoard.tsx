@@ -1,25 +1,25 @@
 "use client";
 
-import Icon from "@/components/Icon";
+import Icon from "@/components/ui/Icon";
 import { useEffect, useState, type ReactNode } from "react";
-import BidInput from "@/components/BidInput";
-import CoinFlipAnimation from "@/components/CoinFlipAnimation";
-import DraftHistory from "@/components/DraftHistory";
-import Header from "@/components/Header";
-import PlayerCard from "@/components/PlayerCard";
-import PlayerSilhouette from "@/components/PlayerSilhouette";
-import RosterSlot from "@/components/RosterSlot";
+import BidInput from "./BidInput";
+import CoinFlipAnimation from "./CoinFlipAnimation";
+import DraftHistory from "./DraftHistory";
+import Header from "./DraftBudgetBar";
+import PlayerCard from "./PlayerCard";
+import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
+import RosterSlot from "./RosterSlot";
 import NominationPicker, { NominatedBy, NominationWaiting } from "./NominationPicker";
 import RosterTabs from "./RosterTabs";
-import { chemistryBonuses, teammatePairs } from "@/lib/chemistry";
-import { canUserBid, downhillCap, openSlots, rulesOf, type DraftState } from "@/lib/draft";
-import { getDraftRules } from "@/lib/draftRules";
-import type { RosterEntry } from "@/lib/types";
-import { expandPackageRoster } from "@/lib/packageDeal";
-import type { Player, Roster } from "@/lib/types";
-import { useScrollIntoView } from "@/lib/useScrollIntoView";
+import { chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
+import { canUserBid, downhillCap, openSlots, rulesOf, type DraftState } from "@/domain/draft/draft";
+import { getDraftRules } from "@/domain/draft/draftRules";
+import type { RosterEntry } from "@/domain/types";
+import { expandPackageRoster } from "@/domain/modes/packageDeal";
+import type { Player, Roster } from "@/domain/types";
+import { useScrollIntoView } from "@/hooks/useScrollIntoView";
 import GameNav from "@/components/play/GameNav";
-import type { GameOrigin } from "@/lib/gameOrigin";
+import type { GameOrigin } from "@/hooks/gameOrigin";
 
 interface DraftBoardProps {
   draft: DraftState;

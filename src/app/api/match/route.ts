@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { authedUser, HttpError } from "@/lib/apiServer";
-import { handleMatch, type MatchBody } from "@/lib/matchServer";
-import { MatchRuleError } from "@/lib/pvpEngine";
-import { getAdminClient } from "@/lib/supabaseAdmin";
+import { authedUser, HttpError } from "@/server/apiServer";
+import { handleMatch, type MatchBody } from "@/server/matchServer";
+import { MatchRuleError } from "@/domain/pvp/pvpEngine";
+import { getAdminClient } from "@/server/supabaseAdmin";
 
 // Head-to-head moves; the logic lives in lib/matchServer.
 export const runtime = "nodejs";

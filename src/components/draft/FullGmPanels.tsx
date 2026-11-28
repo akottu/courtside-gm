@@ -1,9 +1,9 @@
 "use client";
 
-import Icon, { IconText } from "@/components/Icon";
-import { FACILITY_TIERS, designateStars, facilityFor, type StarDesignation } from "@/lib/fullGm";
-import type { DraftState } from "@/lib/draft";
-import type { Roster } from "@/lib/types";
+import Icon, { IconText } from "@/components/ui/Icon";
+import { FACILITY_TIERS, designateStars, facilityFor, type StarDesignation } from "@/domain/modes/fullGm";
+import type { DraftState } from "@/domain/draft/draft";
+import type { Roster } from "@/domain/types";
 
 /**
  * Full GM's own panels, shared by the single-player page and head-to-head

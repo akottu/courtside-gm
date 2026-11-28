@@ -1,6 +1,6 @@
-import { CARD_SIZE, renderCard } from "@/lib/share/card";
-import { supabase } from "@/lib/supabase";
-import type { RosterEntry } from "@/lib/types";
+import { CARD_SIZE, renderCard } from "@/server/share/card";
+import { supabase } from "@/data/supabase";
+import type { RosterEntry } from "@/domain/types";
 
 export const runtime = "edge";
 export const alt = "Courtside GM challenge";

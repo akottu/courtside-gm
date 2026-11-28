@@ -1,8 +1,8 @@
 "use client";
 
-import Icon from "@/components/Icon";
+import Icon from "@/components/ui/Icon";
 import { modeInfo } from "@/components/home/modeInfo";
-import { ALT_MODE_COLOR, GAME_MODES, type GameModeId } from "@/lib/modes";
+import { ALT_MODE_COLOR, GAME_MODES, type GameModeId } from "@/domain/modes/modes";
 
 /** Custom Game's group modes: a bracket of GMs, or everyone climbing the same CPU ladder. */
 export const PLAYOFF_CHOICE = "playoff-run" as const;

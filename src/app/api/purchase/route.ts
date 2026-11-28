@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import playersData from "@/content/players.json";
-import { authedUser, HttpError } from "@/lib/apiServer";
-import { getAdminClient } from "@/lib/supabaseAdmin";
-import { COINS } from "@/lib/coins";
-import { NAME_COLORS, RINGS } from "@/lib/cosmetics";
-import { getPoolCost, isPoolTierUnlocked } from "@/lib/poolUnlocks";
-import type { Player } from "@/lib/types";
+import { authedUser, HttpError } from "@/server/apiServer";
+import { getAdminClient } from "@/server/supabaseAdmin";
+import { COINS } from "@/domain/progression/coins";
+import { NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
+import { getPoolCost, isPoolTierUnlocked } from "@/domain/progression/poolUnlocks";
+import type { Player } from "@/domain/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

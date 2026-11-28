@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { authedUser, HttpError } from "@/lib/apiServer";
-import { getAdminClient } from "@/lib/supabaseAdmin";
-import { syncPoolUnlocks } from "@/lib/rewards";
+import { authedUser, HttpError } from "@/server/apiServer";
+import { getAdminClient } from "@/server/supabaseAdmin";
+import { syncPoolUnlocks } from "@/server/rewards";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

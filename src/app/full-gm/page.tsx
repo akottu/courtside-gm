@@ -1,16 +1,16 @@
 "use client";
 
-import { IconText } from "@/components/Icon";
-import { PoolLabel } from "@/components/TeamBadge";
-import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
+import { IconText } from "@/components/ui/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
-import { rerunUrl, useGameOrigin } from "@/lib/gameOrigin";
+import { rerunUrl, useGameOrigin } from "@/hooks/gameOrigin";
 import { FullGmDraftPanel, FullGmFrontOffice } from "@/components/draft/FullGmPanels";
-import ModeSaveIndicator from "@/components/ModeSaveIndicator";
-import { createModeDraft } from "@/lib/draft";
+import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
+import { createModeDraft } from "@/domain/draft/draft";
 import {
   GM_BUDGET,
   GM_POOL_SIZE,
@@ -19,13 +19,13 @@ import {
   facilityFor,
   gmTeamStrength,
   simulateGmSeries,
-} from "@/lib/fullGm";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { getPool, isValidPoolId } from "@/lib/pools";
-import { pickRandomPool } from "@/lib/randomPool";
-import { random, setSeed } from "@/lib/rng";
-import { useModeDraft } from "@/lib/useModeDraft";
-import PageSkeleton from "@/components/PageSkeleton";
+} from "@/domain/modes/fullGm";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { getPool, isValidPoolId } from "@/domain/players/pools";
+import { pickRandomPool } from "@/domain/players/randomPool";
+import { random, setSeed } from "@/domain/rng";
+import { useModeDraft } from "@/hooks/useModeDraft";
+import PageSkeleton from "@/components/ui/PageSkeleton";
 
 export default function FullGmPage() {
   return (

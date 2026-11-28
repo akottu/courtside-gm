@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { authedUser, HttpError } from "@/lib/apiServer";
-import { buildFunnelReport, type FunnelRow } from "@/lib/funnelReport";
-import { getAdminClient } from "@/lib/supabaseAdmin";
-import { pollFor } from "@/lib/dailyPoll";
+import { authedUser, HttpError } from "@/server/apiServer";
+import { buildFunnelReport, type FunnelRow } from "@/domain/site/funnelReport";
+import { getAdminClient } from "@/server/supabaseAdmin";
+import { pollFor } from "@/domain/progression/dailyPoll";
 
 export const dynamic = "force-dynamic";
 

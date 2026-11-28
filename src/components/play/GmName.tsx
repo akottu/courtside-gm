@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useAuth } from "@/lib/AuthContext";
+import { useAuth } from "@/hooks/AuthContext";
 
 /** "You appear as Anish K." with an inline rename: the name strangers and friends see. */
 export default function GmName({ prompt = "You appear as" }: { prompt?: string }) {

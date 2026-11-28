@@ -1,25 +1,25 @@
 "use client";
 
-import { IconText } from "@/components/Icon";
-import { PoolLabel } from "@/components/TeamBadge";
-import Icon from "@/components/Icon";
+import { IconText } from "@/components/ui/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Icon from "@/components/ui/Icon";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
-import ModeSaveIndicator from "@/components/ModeSaveIndicator";
-import PlayerCard from "@/components/PlayerCard";
-import { chemistryBoost } from "@/lib/chemistry";
-import { DIFFICULTY_LABELS, type CpuDifficulty } from "@/lib/cpu";
-import { bestSlotForPosition, createModeDraft, reoptimizeRoster, rulesOf, type DraftState } from "@/lib/draft";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { drawPool, getPool, isValidPoolId, poolName } from "@/lib/pools";
-import { pickRandomPool } from "@/lib/randomPool";
-import { random, setSeed } from "@/lib/rng";
-import { simulateSeries, teamStrength, type SeriesResult } from "@/lib/simulation";
-import { ROSTER_SIZE, type Roster } from "@/lib/types";
-import { useModeDraft } from "@/lib/useModeDraft";
-import PageSkeleton from "@/components/PageSkeleton";
+import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
+import PlayerCard from "@/components/draft/PlayerCard";
+import { chemistryBoost } from "@/domain/draft/chemistry";
+import { DIFFICULTY_LABELS, type CpuDifficulty } from "@/domain/cpu/cpu";
+import { bestSlotForPosition, createModeDraft, reoptimizeRoster, rulesOf, type DraftState } from "@/domain/draft/draft";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { drawPool, getPool, isValidPoolId, poolName } from "@/domain/players/pools";
+import { pickRandomPool } from "@/domain/players/randomPool";
+import { random, setSeed } from "@/domain/rng";
+import { simulateSeries, teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
+import { ROSTER_SIZE, type Roster } from "@/domain/types";
+import { useModeDraft } from "@/hooks/useModeDraft";
+import PageSkeleton from "@/components/ui/PageSkeleton";
 
 export default function CareerPage() {
   return (

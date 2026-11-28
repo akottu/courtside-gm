@@ -1,4 +1,4 @@
-import { CARD_SIZE, randomTrio, renderCard } from "@/lib/share/card";
+import { CARD_SIZE, randomTrio, renderCard } from "@/server/share/card";
 
 export const runtime = "edge";
 // A fresh trio of legends on every request, rather than one image baked at build time.

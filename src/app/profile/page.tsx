@@ -1,30 +1,30 @@
 "use client";
 
-import { PoolLabel } from "@/components/TeamBadge";
-import Icon from "@/components/Icon";
-import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/lib/cpu";
-import ModeRatings from "@/components/ModeRatings";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Icon from "@/components/ui/Icon";
+import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
+import ModeRatings from "@/components/progression/ModeRatings";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import Avatar from "@/components/Avatar";
-import AchievementsPanel from "@/components/AchievementsPanel";
-import AvatarPicker from "@/components/AvatarPicker";
-import CollectionBook from "@/components/CollectionBook";
-import DailyStreak from "@/components/DailyStreak";
-import FriendsLeaderboard from "@/components/FriendsLeaderboard";
-import FriendsList from "@/components/FriendsList";
-import GmLabel from "@/components/GmLabel";
-import NotificationPrefs from "@/components/NotificationPrefs";
-import DeleteAccount from "@/components/DeleteAccount";
-import PoolUnlockProgress from "@/components/PoolUnlockProgress";
-import SavedGameCard from "@/components/SavedGameCard";
-import SiteHeader from "@/components/SiteHeader";
+import Avatar from "@/components/ui/Avatar";
+import AchievementsPanel from "@/components/progression/AchievementsPanel";
+import AvatarPicker from "@/components/profile/AvatarPicker";
+import CollectionBook from "@/components/progression/CollectionBook";
+import DailyStreak from "@/components/progression/DailyStreak";
+import FriendsLeaderboard from "@/components/social/FriendsLeaderboard";
+import FriendsList from "@/components/social/FriendsList";
+import GmLabel from "@/components/ui/GmLabel";
+import NotificationPrefs from "@/components/profile/NotificationPrefs";
+import DeleteAccount from "@/components/profile/DeleteAccount";
+import PoolUnlockProgress from "@/components/progression/PoolUnlockProgress";
+import SavedGameCard from "@/components/results/SavedGameCard";
+import SiteHeader from "@/components/site/SiteHeader";
 import GmName from "@/components/play/GmName";
-import { useAuth } from "@/lib/AuthContext";
+import { useAuth } from "@/hooks/AuthContext";
 
-import { fetchUserGames, type GameRecord } from "@/lib/gameRecords";
-import { computeProfileStats } from "@/lib/stats";
-import { supabase } from "@/lib/supabase";
+import { fetchUserGames, type GameRecord } from "@/data/gameRecords";
+import { computeProfileStats } from "@/domain/simulation/stats";
+import { supabase } from "@/data/supabase";
 
 const LIST_CAP = 5;
 

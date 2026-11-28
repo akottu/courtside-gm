@@ -1,27 +1,27 @@
 "use client";
 
-import Icon, { IconText } from "@/components/Icon";
-import { PoolLabel } from "@/components/TeamBadge";
-import PlayerSilhouette from "@/components/PlayerSilhouette";
-import SealedListForm from "@/components/SealedListForm";
+import Icon, { IconText } from "@/components/ui/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
+import SealedListForm from "@/components/draft/SealedListForm";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
-import ModeSaveIndicator from "@/components/ModeSaveIndicator";
+import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
 import { PageMain } from "@/components/ui";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { chemistryBoost } from "@/lib/chemistry";
-import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
-import { brainSealedList } from "@/lib/cpuBrain";
-import { createModeDraft, rulesOf, type DraftState, type HistoryEntry } from "@/lib/draft";
-import { rerunUrl, useGameOrigin } from "@/lib/gameOrigin";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { drawPool, isValidPoolId } from "@/lib/pools";
-import { sealedPoolOf, type SealedBid } from "@/lib/pvp";
-import { resolveSealed } from "@/lib/pvpEngine";
-import { pickRandomPool } from "@/lib/randomPool";
-import { setSeed } from "@/lib/rng";
-import { simulateSeries, teamStrength } from "@/lib/simulation";
-import PageSkeleton from "@/components/PageSkeleton";
+import { chemistryBoost } from "@/domain/draft/chemistry";
+import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
+import { brainSealedList } from "@/domain/cpu/cpuBrain";
+import { createModeDraft, rulesOf, type DraftState, type HistoryEntry } from "@/domain/draft/draft";
+import { rerunUrl, useGameOrigin } from "@/hooks/gameOrigin";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { drawPool, isValidPoolId } from "@/domain/players/pools";
+import { sealedPoolOf, type SealedBid } from "@/domain/pvp/pvp";
+import { resolveSealed } from "@/domain/pvp/pvpEngine";
+import { pickRandomPool } from "@/domain/players/randomPool";
+import { setSeed } from "@/domain/rng";
+import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
+import PageSkeleton from "@/components/ui/PageSkeleton";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 /** How long each pick shows while the lists play out. */

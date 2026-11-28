@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { loadFranchiseTable } from "@/lib/homeLoaders";
-import { authedUser, HttpError } from "@/lib/apiServer";
-import { daysInMonth, dayOfMonth, franchiseMonth, monthEnd, monthName } from "@/lib/franchise";
+import { loadFranchiseTable } from "@/data/homeLoaders";
+import { authedUser, HttpError } from "@/server/apiServer";
+import { daysInMonth, dayOfMonth, franchiseMonth, monthEnd, monthName } from "@/domain/modes/franchise";
 import {
   boardView,
   claimLot,
@@ -11,8 +11,8 @@ import {
   myFranchise,
   showUp,
   tidyBoard,
-} from "@/lib/franchiseServer";
-import { getAdminClient } from "@/lib/supabaseAdmin";
+} from "@/server/franchiseServer";
+import { getAdminClient } from "@/server/supabaseAdmin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

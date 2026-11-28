@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta } from "@/app/_shared/seo";
 
 export const metadata: Metadata = pageMeta({
   path: "/full-gm",

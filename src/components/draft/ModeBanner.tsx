@@ -1,6 +1,6 @@
-import type { DraftState } from "@/lib/draft";
-import Icon from "@/components/Icon";
-import type { GameModeId } from "@/lib/modes";
+import type { DraftState } from "@/domain/draft/draft";
+import Icon from "@/components/ui/Icon";
+import type { GameModeId } from "@/domain/modes/modes";
 
 /** What's different about this mode, over the draft. Standard and Full GM (its own panel) have none. */
 export default function ModeBanner({ modeId, draft }: { modeId: GameModeId; draft: DraftState }) {

@@ -1,4 +1,4 @@
-import type { GroupHistoryEntry, GroupState } from "@/lib/groupDraft";
+import type { GroupHistoryEntry, GroupState } from "@/domain/pvp/groupDraft";
 
 /** One line of a group draft's history, from seat `me`'s point of view. */
 export function describeRound(h: GroupHistoryEntry, state: GroupState, me: number): string {

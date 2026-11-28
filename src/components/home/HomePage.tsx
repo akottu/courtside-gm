@@ -1,18 +1,18 @@
 "use client";
 
 import { HomeSeedProvider } from "./HomeSeed";
-import type { HomeSeed } from "@/lib/homeLoaders";
+import type { HomeSeed } from "@/data/homeLoaders";
 import Link from "next/link";
-import DailyThemeCard from "@/components/DailyThemeCard";
-import DevNotesLink from "@/components/DevNotesLink";
-import GlobalChat from "@/components/GlobalChat";
-import MuteButton from "@/components/MuteButton";
-import OnboardingOverlay from "@/components/OnboardingOverlay";
-import PlayersToday from "@/components/PlayersToday";
-import SiteHeader from "@/components/SiteHeader";
-import StreakAndMissions from "@/components/StreakAndMissions";
-import WeeklyChallenge from "@/components/WeeklyChallenge";
-import AlternativeModes from "@/components/AlternativeModes";
+import DailyThemeCard from "@/components/progression/DailyThemeCard";
+import DevNotesLink from "@/components/site/DevNotesLink";
+import GlobalChat from "@/components/social/GlobalChat";
+import MuteButton from "@/components/ui/MuteButton";
+import OnboardingOverlay from "@/components/site/OnboardingOverlay";
+import PlayersToday from "@/components/social/PlayersToday";
+import SiteHeader from "@/components/site/SiteHeader";
+import StreakAndMissions from "@/components/progression/StreakAndMissions";
+import WeeklyChallenge from "@/components/progression/WeeklyChallenge";
+import AlternativeModes from "@/components/play/AlternativeModes";
 import OnlineNowCard from "./OnlineNowCard";
 import PlayCard from "./PlayCard";
 import GmOfTheDay from "./GmOfTheDay";
@@ -20,7 +20,7 @@ import DailyPoll from "./DailyPoll";
 import FranchiseCard from "./FranchiseCard";
 import YourMoveCard, { useYourMoves } from "./YourMoveCard";
 import { PageMain } from "@/components/ui";
-import { useAuth } from "@/lib/AuthContext";
+import { useAuth } from "@/hooks/AuthContext";
 import { useState } from "react";
 
 const STEPS = [

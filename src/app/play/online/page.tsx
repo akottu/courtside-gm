@@ -3,13 +3,13 @@
 import GmName from "@/components/play/GmName";
 import OnlineSetup, { LobbyCard } from "@/components/play/OnlineSetup";
 import OpenGames from "@/components/play/OpenGames";
-import RatingLeaderboard from "@/components/RatingLeaderboard";
-import ModeRatings, { useRatings } from "@/components/ModeRatings";
+import RatingLeaderboard from "@/components/progression/RatingLeaderboard";
+import ModeRatings, { useRatings } from "@/components/progression/ModeRatings";
 import YourGames from "@/components/play/YourGames";
 import PendingChallenges from "@/components/play/PendingChallenges";
-import SiteHeader from "@/components/SiteHeader";
+import SiteHeader from "@/components/site/SiteHeader";
 import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
-import { useAuth } from "@/lib/AuthContext";
+import { useAuth } from "@/hooks/AuthContext";
 
 /** Online: rated games against real GMs, 1v1 or in a group lobby. */
 export default function OnlinePage() {

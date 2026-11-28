@@ -1,20 +1,20 @@
 "use client";
 
-import Icon from "@/components/Icon";
-import ModeRatings from "@/components/ModeRatings";
+import Icon from "@/components/ui/Icon";
+import ModeRatings from "@/components/progression/ModeRatings";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import Avatar from "@/components/Avatar";
-import ChallengeButton from "@/components/ChallengeButton";
-import FriendButton from "@/components/FriendButton";
-import GmLabel from "@/components/GmLabel";
-import SavedGameCard from "@/components/SavedGameCard";
-import SiteHeader from "@/components/SiteHeader";
-import { useAuth } from "@/lib/AuthContext";
-import { fetchUserGames, type GameRecord } from "@/lib/gameRecords";
-import { computeProfileStats } from "@/lib/stats";
-import { supabase } from "@/lib/supabase";
-import { useFriends } from "@/lib/useFriends";
+import Avatar from "@/components/ui/Avatar";
+import ChallengeButton from "@/components/results/ChallengeButton";
+import FriendButton from "@/components/social/FriendButton";
+import GmLabel from "@/components/ui/GmLabel";
+import SavedGameCard from "@/components/results/SavedGameCard";
+import SiteHeader from "@/components/site/SiteHeader";
+import { useAuth } from "@/hooks/AuthContext";
+import { fetchUserGames, type GameRecord } from "@/data/gameRecords";
+import { computeProfileStats } from "@/domain/simulation/stats";
+import { supabase } from "@/data/supabase";
+import { useFriends } from "@/hooks/useFriends";
 
 const LIST_CAP = 5;
 

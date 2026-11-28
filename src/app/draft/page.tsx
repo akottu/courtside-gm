@@ -1,25 +1,25 @@
 "use client";
 
-import { PoolLabel } from "@/components/TeamBadge";
+import { PoolLabel } from "@/components/ui/TeamBadge";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { canUserBid } from "@/lib/draft";
-import { useGame } from "@/lib/GameContext";
+import { canUserBid } from "@/domain/draft/draft";
+import { useGame } from "@/hooks/GameContext";
 import DraftBoard from "@/components/draft/DraftBoard";
-import DraftTutorial from "@/components/DraftTutorial";
-import { useAuth } from "@/lib/AuthContext";
-import { currentChallenge } from "@/lib/challenge";
-import { fetchChallenge } from "@/lib/challenges";
-import { isValidPoolId } from "@/lib/pools";
-import { dailyTheme } from "@/lib/dailyThemes";
-import { isPoolUnlocked } from "@/lib/poolUnlocks";
-import { viablePools } from "@/lib/randomPool";
-import { useCoins } from "@/lib/useCoins";
-import { useWins } from "@/lib/useWins";
+import DraftTutorial from "@/components/draft/DraftTutorial";
+import { useAuth } from "@/hooks/AuthContext";
+import { currentChallenge } from "@/domain/progression/weeklyChallenge";
+import { fetchChallenge } from "@/data/lineupChallenges";
+import { isValidPoolId } from "@/domain/players/pools";
+import { dailyTheme } from "@/domain/progression/dailyThemes";
+import { isPoolUnlocked } from "@/domain/progression/poolUnlocks";
+import { viablePools } from "@/domain/players/randomPool";
+import { useCoins } from "@/hooks/useCoins";
+import { useWins } from "@/hooks/useWins";
 import playersData from "@/content/players.json";
-import type { Player } from "@/lib/types";
-import type { CpuDifficulty } from "@/lib/cpu";
-import PageSkeleton from "@/components/PageSkeleton";
+import type { Player } from "@/domain/types";
+import type { CpuDifficulty } from "@/domain/cpu/cpu";
+import PageSkeleton from "@/components/ui/PageSkeleton";
 
 const CPU_DIFFICULTIES = new Set<string>([
   "rookie",
@@ -194,9 +194,9 @@ function DraftPageInner() {
       // Play bid result sound
       const winner = draft.reveal.winner;
       if (winner === "user") {
-        import("@/lib/sounds").then((s) => s.playBidWin()).catch(() => {});
+        import("@/components/ui/sounds").then((s) => s.playBidWin()).catch(() => {});
       } else if (winner === "cpu") {
-        import("@/lib/sounds").then((s) => s.playBidLoss()).catch(() => {});
+        import("@/components/ui/sounds").then((s) => s.playBidLoss()).catch(() => {});
       }
       // Coin-flip reveals get extra time so the flip animation can play out.
       const delay = draft.reveal.coinFlip ? 3200 : 1700;

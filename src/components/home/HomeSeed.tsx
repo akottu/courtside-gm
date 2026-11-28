@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type { HomeSeed } from "@/lib/homeLoaders";
+import type { HomeSeed } from "@/data/homeLoaders";
 
 /**
  * The public data the server filled the home page in with (lib/homeLoaders),

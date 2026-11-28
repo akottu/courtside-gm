@@ -8,12 +8,19 @@
  *   P='{"keepPerSlot":2}' ...   tries another policy
  *   AB=0                        side A sees every player (no Mystery)
  */
-import { createModeDraft, cpuActionFor, flipPerspective, resolveRound, settle, type DraftState } from "@/lib/draft";
-import { brainHints, cpuWinChance } from "@/lib/cpuBrain";
-import { withHints, hintSpend, HINT_POLICY } from "@/lib/mysteryBrain";
-import { drawPool } from "@/lib/pools";
-import { random, setSeed } from "@/lib/rng";
-import type { CpuTier } from "@/lib/cpu";
+import {
+  createModeDraft,
+  cpuActionFor,
+  flipPerspective,
+  resolveRound,
+  settle,
+  type DraftState,
+} from "@/domain/draft/draft";
+import { brainHints, cpuWinChance } from "@/domain/cpu/cpuBrain";
+import { withHints, hintSpend, HINT_POLICY } from "@/domain/cpu/mysteryBrain";
+import { drawPool } from "@/domain/players/pools";
+import { random, setSeed } from "@/domain/rng";
+import type { CpuTier } from "@/domain/cpu/cpu";
 const POOLS = ["modern-day", "all-stars", "hall-of-fame", "espn-100", "fan-favorites", "athletic-freaks"];
 type Who = { tier: CpuTier; hints: boolean; blind: boolean };
 function duel(a: Who, b: Who, seed: string): { p: number; spentA: number; spentB: number } {

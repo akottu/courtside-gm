@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import Icon from "@/components/Icon";
+import Icon from "@/components/ui/Icon";
 import { modeInfo } from "./modeInfo";
-import { useAuth } from "@/lib/AuthContext";
-import { useMyGroups } from "@/lib/groupClient";
-import { useMyMatches } from "@/lib/matchClient";
-import { isMyMove, matchMode, viewFor } from "@/lib/pvp";
-import { useCachedState } from "@/lib/useCachedState";
+import { useAuth } from "@/hooks/AuthContext";
+import { useMyGroups } from "@/hooks/groupClient";
+import { useMyMatches } from "@/hooks/matchClient";
+import { isMyMove, matchMode, viewFor } from "@/domain/pvp/pvp";
+import { useCachedState } from "@/hooks/useCachedState";
 
 interface Move {
   key: string;

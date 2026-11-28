@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { cronAuthError } from "@/lib/apiServer";
-import { unsubscribeHeaders } from "@/lib/unsubscribe";
+import { cronAuthError } from "@/server/apiServer";
+import { unsubscribeHeaders } from "@/server/unsubscribe";
 import { Resend } from "resend";
-import { createServiceClient } from "@/lib/supabaseServer";
-import { streakReminderEmail } from "@/lib/emailTemplates";
+import { createServiceClient } from "@/server/supabaseServer";
+import { streakReminderEmail } from "@/server/emailTemplates";
 
 export const runtime = "nodejs";
 

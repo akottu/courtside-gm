@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import SiteHeader from "@/components/SiteHeader";
-import PlayerSilhouette from "@/components/PlayerSilhouette";
-import { useAuth } from "@/lib/AuthContext";
-import { categoryName } from "@/lib/stats";
+import SiteHeader from "@/components/site/SiteHeader";
+import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
+import { useAuth } from "@/hooks/AuthContext";
+import { categoryName } from "@/domain/simulation/stats";
 import playersData from "@/content/players.json";
-import type { Player } from "@/lib/types";
+import type { Player } from "@/domain/types";
 
 const ALL_PLAYERS = playersData as Player[];
 const playerMap = new Map(ALL_PLAYERS.map((p) => [p.id, p]));

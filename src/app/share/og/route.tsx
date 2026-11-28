@@ -1,4 +1,4 @@
-import { cardFromParams, renderCard } from "@/lib/share/card";
+import { cardFromParams, renderCard } from "@/server/share/card";
 
 export const runtime = "edge";
 

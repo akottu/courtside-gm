@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Icon from "@/components/Icon";
-import { PoolLabel } from "@/components/TeamBadge";
+import Icon from "@/components/ui/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
 import { btnOutline, playCard } from "@/components/ui";
 import { modeInfo } from "./modeInfo";
-import { useAuth } from "@/lib/AuthContext";
-import { DIFFICULTY_LABELS } from "@/lib/cpu";
-import { loadLastSetup, loadRecentSetups, sameSetup, setupHref, soloModeOf, type LastSetup } from "@/lib/lastSetup";
-import { isValidPoolId } from "@/lib/pools";
-import { supabase } from "@/lib/supabase";
+import { useAuth } from "@/hooks/AuthContext";
+import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
+import { loadLastSetup, loadRecentSetups, sameSetup, setupHref, soloModeOf, type LastSetup } from "@/data/lastSetup";
+import { isValidPoolId } from "@/domain/players/pools";
+import { supabase } from "@/data/supabase";
 
 /** Runs that pick their own pools and CPUs each round. */
 const RUNS = new Set(["gauntlet", "playoff-run", "career"]);

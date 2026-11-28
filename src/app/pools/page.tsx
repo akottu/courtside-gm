@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import SiteHeader from "@/components/SiteHeader";
-import { poolPages } from "@/lib/poolPages";
-import { pageMeta } from "@/lib/seo";
+import SiteHeader from "@/components/site/SiteHeader";
+import { poolPages } from "@/domain/players/poolPages";
+import { pageMeta } from "@/app/_shared/seo";
 
 export const metadata: Metadata = pageMeta({
   path: "/pools",

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { poolPages } from "@/lib/poolPages";
-import { SITE_URL } from "@/lib/site";
+import { poolPages } from "@/domain/players/poolPages";
+import { SITE_URL } from "@/app/_shared/site";
 
 /**
  * Every public page worth finding in search. One player's games, matches,

@@ -1,19 +1,19 @@
 "use client";
 
-import { PoolLabel } from "@/components/TeamBadge";
-import Icon, { EmojiIcon, IconText } from "@/components/Icon";
-import RatingLine from "@/components/RatingLine";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Icon, { EmojiIcon, IconText } from "@/components/ui/Icon";
+import RatingLine from "@/components/results/RatingLine";
 import { useCallback, useEffect, useRef, useState } from "react";
 import BackButton, { backTargetOf } from "@/components/play/BackButton";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
 import LiveClock from "@/components/play/LiveClock";
-import PlayerCard from "@/components/PlayerCard";
-import SiteHeader from "@/components/SiteHeader";
-import { announcePlayed } from "@/lib/AchievementsContext";
-import { DIFFICULTY_LABELS } from "@/lib/cpu";
-import type { DraftState } from "@/lib/draft";
-import { groupAction, type GroupMatchRow, type GroupMemberRow } from "@/lib/groupClient";
+import PlayerCard from "@/components/draft/PlayerCard";
+import SiteHeader from "@/components/site/SiteHeader";
+import { announcePlayed } from "@/hooks/AchievementsContext";
+import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
+import type { DraftState } from "@/domain/draft/draft";
+import { groupAction, type GroupMatchRow, type GroupMemberRow } from "@/hooks/groupClient";
 import {
   GAUNTLET_ROUNDS,
   gauntletStandings,
@@ -25,9 +25,9 @@ import {
   type GauntletMove,
   type GauntletRoundLog,
   type GauntletState,
-} from "@/lib/groupGauntlet";
-import { poolName } from "@/lib/pools";
-import type { SeriesResult } from "@/lib/simulation";
+} from "@/domain/pvp/groupGauntlet";
+import { poolName } from "@/domain/players/pools";
+import type { SeriesResult } from "@/domain/simulation/simulation";
 
 // Same pacing as the single-player screens (lib/useModeDraft).
 const REVEAL_MS = 1700;
@@ -119,7 +119,7 @@ export default function GroupGauntletLegacy({
         const frame = data.frames[i];
         setPlaying({ round: playing.round, draft: frame, version: data.version });
         if (frame.phase === "revealing" && frame.reveal) {
-          const sounds = await import("@/lib/sounds").catch(() => null);
+          const sounds = await import("@/components/ui/sounds").catch(() => null);
           if (frame.reveal.winner === "user") sounds?.playBidWin();
           else if (frame.reveal.winner === "cpu") sounds?.playBidLoss();
         }

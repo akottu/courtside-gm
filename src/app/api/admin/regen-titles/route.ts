@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { HttpError, requireAdmin } from "@/lib/apiServer";
-import { getAdminClient } from "@/lib/supabaseAdmin";
-import { regenerateTitle, takenTitles, type TitleOutcome } from "@/lib/gmTitles";
+import { HttpError, requireAdmin } from "@/server/apiServer";
+import { getAdminClient } from "@/server/supabaseAdmin";
+import { regenerateTitle, takenTitles, type TitleOutcome } from "@/server/gmTitles";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;

@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import SiteHeader from "@/components/SiteHeader";
+import SiteHeader from "@/components/site/SiteHeader";
 import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
-import { useAuth } from "@/lib/AuthContext";
-import type { FunnelReport } from "@/lib/funnelReport";
+import { useAuth } from "@/hooks/AuthContext";
+import type { FunnelReport } from "@/domain/site/funnelReport";
 import { modeInfo } from "@/components/home/modeInfo";
 
 type PollRow = { day: string; options: [string, string]; people: [number, number] };
-import { supabase } from "@/lib/supabase";
+import { supabase } from "@/data/supabase";
 
 const RANGES = [7, 14, 30, 90];
 const pct = (n: number, of: number) => (of > 0 ? `${Math.round((n / of) * 100)}%` : "–");

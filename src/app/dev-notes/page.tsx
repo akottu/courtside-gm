@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import SiteHeader from "@/components/SiteHeader";
-import MarkDevNotesSeen from "@/components/MarkDevNotesSeen";
-import { DEV_NOTES, type NoteItem } from "@/lib/devNotes";
+import SiteHeader from "@/components/site/SiteHeader";
+import MarkDevNotesSeen from "@/components/site/MarkDevNotesSeen";
+import { DEV_NOTES, type NoteItem } from "@/content/devNotes";
 
 export const metadata: Metadata = {
   title: "Dev Notes — What's New in Courtside GM",

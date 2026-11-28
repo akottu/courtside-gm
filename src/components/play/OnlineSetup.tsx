@@ -2,16 +2,16 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Icon from "@/components/Icon";
+import Icon from "@/components/ui/Icon";
 import { modeInfo } from "@/components/home/modeInfo";
 import { type GroupModeId } from "./ModePicker";
 import { btnTeal, onlineCard } from "@/components/ui";
-import { useAuth } from "@/lib/AuthContext";
-import { ONLINE_LIST_HOURS } from "@/lib/groupDraft";
-import { hoursLabel, ONLINE_GAUNTLET_ROUND_HOURS, roundHoursLabel } from "@/lib/groupGauntlet";
-import { matchAction } from "@/lib/matchClient";
-import { GAME_MODES, gameMode, isGameMode, type GameModeId } from "@/lib/modes";
-import { useOnlineLobby } from "@/lib/useOnline";
+import { useAuth } from "@/hooks/AuthContext";
+import { ONLINE_LIST_HOURS } from "@/domain/pvp/groupDraft";
+import { hoursLabel, ONLINE_GAUNTLET_ROUND_HOURS, roundHoursLabel } from "@/domain/pvp/groupGauntlet";
+import { matchAction } from "@/hooks/matchClient";
+import { GAME_MODES, gameMode, isGameMode, type GameModeId } from "@/domain/modes/modes";
+import { useOnlineLobby } from "@/hooks/useOnline";
 
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 

@@ -3,13 +3,13 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
-import BotPulse from "@/components/BotPulse";
-import ErrorReporter from "@/components/ErrorReporter";
-import GaInternalTag from "@/components/GaInternalTag";
-import { AchievementsProvider } from "@/lib/AchievementsContext";
-import { AuthProvider } from "@/lib/AuthContext";
-import { GameProvider } from "@/lib/GameContext";
-import { SitePresenceProvider } from "@/lib/sitePresence";
+import BotPulse from "@/components/play/BotPulse";
+import ErrorReporter from "@/components/site/ErrorReporter";
+import GaInternalTag from "@/components/site/GaInternalTag";
+import { AchievementsProvider } from "@/hooks/AchievementsContext";
+import { AuthProvider } from "@/hooks/AuthContext";
+import { GameProvider } from "@/hooks/GameContext";
+import { SitePresenceProvider } from "@/hooks/sitePresence";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",

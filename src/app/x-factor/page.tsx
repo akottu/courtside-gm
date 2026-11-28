@@ -1,24 +1,24 @@
 "use client";
 
-import Icon, { IconText } from "@/components/Icon";
-import { PoolLabel } from "@/components/TeamBadge";
+import Icon, { IconText } from "@/components/ui/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
-import ModeSaveIndicator from "@/components/ModeSaveIndicator";
-import { XFactorProvider } from "@/components/TraitChip";
-import { parseDifficulty } from "@/lib/cpu";
-import { rulesOf } from "@/lib/draft";
-import { rerunUrl, useGameOrigin } from "@/lib/gameOrigin";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { createSoloModeDraft, modeStrength } from "@/lib/modes";
-import { isValidPoolId } from "@/lib/pools";
-import { pickRandomPool } from "@/lib/randomPool";
-import { setSeed } from "@/lib/rng";
-import { useModeDraft } from "@/lib/useModeDraft";
-import { xfactorSeries } from "@/lib/xfactorSeries";
-import PageSkeleton from "@/components/PageSkeleton";
+import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
+import { XFactorProvider } from "@/components/ui/TraitChip";
+import { parseDifficulty } from "@/domain/cpu/cpu";
+import { rulesOf } from "@/domain/draft/draft";
+import { rerunUrl, useGameOrigin } from "@/hooks/gameOrigin";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { createSoloModeDraft, modeStrength } from "@/domain/modes/modes";
+import { isValidPoolId } from "@/domain/players/pools";
+import { pickRandomPool } from "@/domain/players/randomPool";
+import { setSeed } from "@/domain/rng";
+import { useModeDraft } from "@/hooks/useModeDraft";
+import { xfactorSeries } from "@/domain/modes/xfactorSeries";
+import PageSkeleton from "@/components/ui/PageSkeleton";
 
 export default function XFactorPage() {
   return (

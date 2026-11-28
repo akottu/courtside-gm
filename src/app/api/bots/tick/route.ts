@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { runBotTick } from "@/lib/botTick";
-import { getAdminClient } from "@/lib/supabaseAdmin";
+import { runBotTick } from "@/server/botTick";
+import { getAdminClient } from "@/server/supabaseAdmin";
 
 /**
  * Runs the bots (lib/botTick). Anyone may call it: a pass only does what the

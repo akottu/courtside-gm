@@ -1,27 +1,27 @@
 "use client";
 
-import { IconText } from "@/components/Icon";
-import { PoolLabel } from "@/components/TeamBadge";
-import Icon from "@/components/Icon";
-import { parseDifficulty, type CpuDifficulty } from "@/lib/cpu";
+import { IconText } from "@/components/ui/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Icon from "@/components/ui/Icon";
+import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
-import { rerunUrl, useGameOrigin } from "@/lib/gameOrigin";
-import ModeSaveIndicator from "@/components/ModeSaveIndicator";
-import MysteryCard, { HintShop } from "@/components/MysteryCard";
-import { chemistryBoost } from "@/lib/chemistry";
-import { createModeDraft, rulesOf } from "@/lib/draft";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { drawPool, isValidPoolId } from "@/lib/pools";
-import { pickRandomPool } from "@/lib/randomPool";
-import { setSeed } from "@/lib/rng";
-import { simulateSeries, teamStrength } from "@/lib/simulation";
-import { HINT_COSTS, revealAll, type HintType } from "@/lib/mystery";
-import { hintSpend } from "@/lib/mysteryBrain";
-import { useModeDraft } from "@/lib/useModeDraft";
-import PageSkeleton from "@/components/PageSkeleton";
+import { rerunUrl, useGameOrigin } from "@/hooks/gameOrigin";
+import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
+import MysteryCard, { HintShop } from "@/components/draft/MysteryCard";
+import { chemistryBoost } from "@/domain/draft/chemistry";
+import { createModeDraft, rulesOf } from "@/domain/draft/draft";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { drawPool, isValidPoolId } from "@/domain/players/pools";
+import { pickRandomPool } from "@/domain/players/randomPool";
+import { setSeed } from "@/domain/rng";
+import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
+import { HINT_COSTS, revealAll, type HintType } from "@/domain/modes/mystery";
+import { hintSpend } from "@/domain/cpu/mysteryBrain";
+import { useModeDraft } from "@/hooks/useModeDraft";
+import PageSkeleton from "@/components/ui/PageSkeleton";
 
 export default function MysteryPage() {
   return (

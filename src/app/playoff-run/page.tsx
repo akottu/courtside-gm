@@ -1,22 +1,28 @@
 "use client";
 
-import { PoolLabel } from "@/components/TeamBadge";
-import Icon, { IconText } from "@/components/Icon";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Icon, { IconText } from "@/components/ui/Icon";
 import RosterTabs from "@/components/draft/RosterTabs";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import BidInput from "@/components/BidInput";
+import BidInput from "@/components/draft/BidInput";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
 import GameNav from "@/components/play/GameNav";
 import VisualBracket from "@/components/group/VisualBracket";
-import ModeSaveIndicator from "@/components/ModeSaveIndicator";
-import PlayerCard from "@/components/PlayerCard";
-import PlayerSilhouette from "@/components/PlayerSilhouette";
-import RosterSlot from "@/components/RosterSlot";
-import { chemistryBoost, chemistryBonuses, teammatePairs } from "@/lib/chemistry";
-import { DIFFICULTY_COLORS, DIFFICULTY_LABELS, normalizeDifficulty, type CpuDifficulty, type CpuTier } from "@/lib/cpu";
-import { groupBrainBid } from "@/lib/groupBrain";
-import { pickSlotFromOptions, type DraftState, type HistoryEntry } from "@/lib/draft";
+import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
+import PlayerCard from "@/components/draft/PlayerCard";
+import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
+import RosterSlot from "@/components/draft/RosterSlot";
+import { chemistryBoost, chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
+import {
+  DIFFICULTY_COLORS,
+  DIFFICULTY_LABELS,
+  normalizeDifficulty,
+  type CpuDifficulty,
+  type CpuTier,
+} from "@/domain/cpu/cpu";
+import { groupBrainBid } from "@/domain/cpu/groupBrain";
+import { pickSlotFromOptions, type DraftState, type HistoryEntry } from "@/domain/draft/draft";
 import {
   createGroupDraft,
   type BracketSeries,
@@ -33,16 +39,16 @@ import {
   type GroupHistoryEntry,
   type GroupResults,
   type GroupState,
-} from "@/lib/groupDraft";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/lib/modeSave";
-import { getPool } from "@/lib/pools";
-import { pickRandomPool } from "@/lib/randomPool";
-import { setSeed } from "@/lib/rng";
-import { teamStrength, type SeriesResult } from "@/lib/simulation";
-import { getTier } from "@/lib/tiers";
-import type { CategoryId } from "@/lib/types";
-import { useScrollIntoView } from "@/lib/useScrollIntoView";
-import PageSkeleton from "@/components/PageSkeleton";
+} from "@/domain/pvp/groupDraft";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { getPool } from "@/domain/players/pools";
+import { pickRandomPool } from "@/domain/players/randomPool";
+import { setSeed } from "@/domain/rng";
+import { teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
+import { getTier } from "@/domain/players/tiers";
+import type { CategoryId } from "@/domain/types";
+import { useScrollIntoView } from "@/hooks/useScrollIntoView";
+import PageSkeleton from "@/components/ui/PageSkeleton";
 
 export default function PlayoffRunPage() {
   return (
@@ -419,8 +425,8 @@ function PlayoffRunInner() {
   // After the reveal: carry on, playing out the rest if your roster is full.
   useEffect(() => {
     if (!reveal) return;
-    if (reveal.winner === ME) import("@/lib/sounds").then((m) => m.playBidWin()).catch(() => {});
-    else if (reveal.winner !== null) import("@/lib/sounds").then((m) => m.playBidLoss()).catch(() => {});
+    if (reveal.winner === ME) import("@/components/ui/sounds").then((m) => m.playBidWin()).catch(() => {});
+    else if (reveal.winner !== null) import("@/components/ui/sounds").then((m) => m.playBidLoss()).catch(() => {});
     const t = setTimeout(() => {
       setReveal(null);
       setState((s) => (s ? playOut(s) : s));

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { inviteTitle, matchCard } from "@/lib/share/matchCards";
+import { inviteTitle, matchCard } from "@/server/share/matchCards";
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const card = await matchCard(params.id);

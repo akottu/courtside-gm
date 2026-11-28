@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { HOSTABLE_POLL_MODES, LOBBY_POLL_MODES, pollDay, pollFor } from "@/lib/dailyPoll";
-import { setupHref } from "@/lib/lastSetup";
-import Icon, { EmojiIcon } from "@/components/Icon";
+import { HOSTABLE_POLL_MODES, LOBBY_POLL_MODES, pollDay, pollFor } from "@/domain/progression/dailyPoll";
+import { setupHref } from "@/data/lastSetup";
+import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { splitLabel } from "@/components/play/OpenGames";
 import { onlineCard } from "@/components/ui";
 import { modeInfo } from "./modeInfo";
-import { useAuth } from "@/lib/AuthContext";
-import { ago, useOnlineLobby, useOpenGames, type OpenGame } from "@/lib/useOnline";
+import { useAuth } from "@/hooks/AuthContext";
+import { ago, useOnlineLobby, useOpenGames, type OpenGame } from "@/hooks/useOnline";
 
 const tile = "flex min-w-0 flex-col gap-2 rounded-[14px] border border-[#1f2d2d] bg-[#111a1a] p-3";
 const tileBtn =

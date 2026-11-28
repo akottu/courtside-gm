@@ -1,8 +1,8 @@
 "use client";
 
-import Icon from "@/components/Icon";
-import PlayerCard from "@/components/PlayerCard";
-import { nominatable, type DraftState } from "@/lib/draft";
+import Icon from "@/components/ui/Icon";
+import PlayerCard from "./PlayerCard";
+import { nominatable, type DraftState } from "@/domain/draft/draft";
 
 /**
  * Nomination mode: the players you can put up for bid, best first. Players

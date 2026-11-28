@@ -1,5 +1,5 @@
-import { CARD_SIZE, renderCard } from "@/lib/share/card";
-import { groupCard } from "@/lib/share/matchCards";
+import { CARD_SIZE, renderCard } from "@/server/share/card";
+import { groupCard } from "@/server/share/matchCards";
 
 export const runtime = "edge";
 export const alt = "Courtside GM invite";
