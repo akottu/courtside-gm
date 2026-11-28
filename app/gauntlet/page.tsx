@@ -129,6 +129,9 @@ function saveBest(n: number) {
   } catch {}
 }
 
+/** Names short enough for seven to sit side by side on a phone. */
+const SHORT_TIER: Record<string, string> = { Superstar: "Super", "Hall of Fame": "HOF" };
+
 /** The seven tiers, the one you're in lit up, rounds cleared as pips. */
 function Climb({ round, compact = false }: { round: number; compact?: boolean }) {
   const now = tierIndexForRound(round);
@@ -144,8 +147,11 @@ function Climb({ round, compact = false }: { round: number; compact?: boolean })
           return (
             <li key={t.name} className="flex min-w-0 flex-1 flex-col items-center gap-1">
               <span className="h-1.5 w-full rounded-full" style={{ background: done || current ? hex : "#262626" }} />
-              <span className={`truncate text-[11px] font-bold ${current ? "text-white" : "text-neutral-500"}`}>
-                {t.name === "Hall of Fame" ? "HOF" : t.name}
+              <span
+                className={`block w-full truncate text-center text-[10px] font-bold sm:text-[11px] ${current ? "text-white" : "text-neutral-500"}`}
+                title={t.name}
+              >
+                {SHORT_TIER[t.name] ?? t.name}
               </span>
             </li>
           );
