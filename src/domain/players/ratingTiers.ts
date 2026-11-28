@@ -10,7 +10,7 @@ export interface RatingTier {
   text: string;
 }
 
-// On lib/rating's stretched scale (each tier 300 points, like one CPU level).
+// On src/domain/pvp/rating's stretched scale (each tier 300 points, like one CPU level).
 export const RATING_TIERS: RatingTier[] = [
   { name: "Diamond", min: 1750, text: "text-cyan-300" },
   { name: "Platinum", min: 1450, text: "text-slate-200" },

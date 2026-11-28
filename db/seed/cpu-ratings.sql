@@ -15,7 +15,7 @@ cross join (values
 ) as t(tier, rating)
 on conflict (mode, tier) do nothing;
 
--- Playoff Run: from 150 simulated 8-GM drafts (scripts/playoff-run-ratings.ts).
+-- Playoff Run: from 150 simulated 8-GM drafts (scripts/cpu/playoff-run-ratings.ts).
 -- The bottom four levels play about the same there, so they start close together.
 insert into public.cpu_ratings (mode, tier, rating, wins, losses) values
   ('playoff-run', 'rookie', 880, 0, 0),

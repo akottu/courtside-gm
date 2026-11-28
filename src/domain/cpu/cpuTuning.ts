@@ -1,8 +1,8 @@
 /**
  * How sharp each CPU level is in each mode, 0 (hopeless) to 1 (the brain at
- * its best): see lib/cpuBrain skillAt for what that means in habits.
- * Written by scripts/cpu-tuning-apply.ts from the CPU arena's results
- * (scripts/cpu-tune.ts), so each level plays as close to its target rating
+ * its best): see src/domain/cpu/cpuBrain skillAt for what that means in habits.
+ * Written by scripts/cpu/cpu-tuning-apply.ts from the CPU arena's results
+ * (scripts/cpu/cpu-tune.ts), so each level plays as close to its target rating
  * (Rookie 300 … Legend 2100) as the mode allows.
  */
 import type { CpuTier } from "./cpu";

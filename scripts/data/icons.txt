@@ -1,4 +1,4 @@
-# Material Symbols the app uses. Rebuild lib/iconPaths.ts after editing (see scripts/build-icons.mjs).
+# Material Symbols the app uses. Rebuild src/components/ui/iconPaths.ts after editing (see scripts/data/build-icons.mjs).
 
 # Modes
 star

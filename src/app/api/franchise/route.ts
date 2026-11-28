@@ -18,7 +18,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * Franchise of the Month (lib/franchise.ts).
+ * Franchise of the Month (src/domain/modes/franchise.ts).
  *   GET                       the board, the league and last month's result
  *   POST { action: "view" }   the same, plus your team (opening it counts as showing up today)
  *   POST { action: "claim", lotId }

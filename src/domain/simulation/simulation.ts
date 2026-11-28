@@ -133,7 +133,7 @@ export function seriesWinProbability(userStrength: number, cpuStrength: number):
 
 /**
  * The strengths a series is actually played at, so the better team's chance
- * comes out as lib/luck says for this set of players: the gap between the
+ * comes out as src/domain/simulation/luck says for this set of players: the gap between the
  * two is stretched (or shrunk) around their midpoint until the best-of-7
  * odds match. Scores stay centred on the real strengths, so a lopsided
  * matchup reads as a lopsided box score.

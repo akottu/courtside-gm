@@ -1,6 +1,6 @@
 /**
- * The compact form of the pool files (data/pools/*.json), shared by the
- * generator (scripts/build-pool-data.ts) and the reader (lib/poolData.ts).
+ * The compact form of the pool files (src/content/pools/*.json), shared by the
+ * generator (scripts/data/build-pool-data.ts) and the reader (src/domain/players/poolData.ts).
  *
  * The 119 pool files hold ~6,900 entries but only ~575 players, so each
  * player's details are stored once (as first seen) and every pool entry is

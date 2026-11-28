@@ -18,12 +18,12 @@
  *     payments, Sunk Cost's lost bids.
  *  4. The weaker ones also bid sloppily: their bids wander off what they meant.
  *
- * How sharp each tier is in each mode (lib/cpuTuning) was set in the CPU
- * arena (lib/cpuArena, scripts/cpu-tune.ts) so the tiers land on their
+ * How sharp each tier is in each mode (src/domain/cpu/cpuTuning) was set in the CPU
+ * arena (src/domain/cpu/cpuArena, scripts/cpu/cpu-tune.ts) so the tiers land on their
  * target ratings: Rookie 300 up to Legend 2100.
  *
  * Everything the brain imagines runs on its own random numbers
- * (lib/rng isolated), so thinking never changes the real draft's draws, and
+ * (src/domain/rng isolated), so thinking never changes the real draft's draws, and
  * the same position always gets the same decision.
  */
 import { blacktopSpread, blacktopTeamStrength } from "@/domain/modes/blacktop";
@@ -68,7 +68,7 @@ export const BRAIN_MODES = [
 ] as const;
 export type BrainMode = (typeof BRAIN_MODES)[number];
 
-/** Which mode's CPUs play this draft. Mystery plays like Standard, on only what it knows (lib/mysteryBrain). */
+/** Which mode's CPUs play this draft. Mystery plays like Standard, on only what it knows (src/domain/cpu/mysteryBrain). */
 export function cpuModeOf(state: DraftState): BrainMode {
   if (state.mode && (BRAIN_MODES as readonly string[]).includes(state.mode)) return state.mode as BrainMode;
   if (state.packages) return "package-deal";
@@ -486,7 +486,7 @@ export function brainBid(state: DraftState, difficulty?: CpuDifficulty): BidActi
   return sloppy(action, state, skill.waste, key);
 }
 
-/** Mystery: the hints the CPU side buys on the player up now (paid with lib/mysteryBrain withHints). */
+/** Mystery: the hints the CPU side buys on the player up now (paid with src/domain/cpu/mysteryBrain withHints). */
 export function brainHints(state: DraftState, difficulty?: CpuDifficulty): HintType[] {
   const tier = tierOf(difficulty ?? state.difficulty);
   const sharp = testSkill ? 1 - (testSkill.eye / 16) ** (1 / 1.4) : sharpnessOf("standard", tier);

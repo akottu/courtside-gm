@@ -3,7 +3,7 @@
  * that play like people: two of them are "online" at
  * a time, a different pair every 90 minutes, and only the online pair does
  * anything new — joins lobbies and open games, opens games of its own in the
- * alternative modes, plays its Gauntlet runs and sealed lists (lib/botTick).
+ * alternative modes, plays its Gauntlet runs and sealed lists (src/server/botTick).
  * A game a bot is already in keeps going while it's offline: it answers each
  * move as soon as the other side makes one.
  *

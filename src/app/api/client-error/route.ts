@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 /**
- * Crashes from players' browsers (lib/reportError), written to the server
+ * Crashes from players' browsers (src/data/reportError), written to the server
  * logs: in Vercel, Logs → search "[client error]".
  */
 export async function POST(request: Request) {

@@ -55,7 +55,7 @@ import { random, setSeed } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import type { Player } from "@/domain/types";
 
-/** The modes bots play: every alternative mode (lib/botTick through the day, plus one each a night). */
+/** The modes bots play: every alternative mode (src/server/botTick through the day, plus one each a night). */
 export const BOT_MODES = [
   "deficit",
   "mystery",
@@ -298,13 +298,13 @@ export function playBotGame(
     series.winner === "user",
     series,
   );
-  // Deficit saves $25 plus the bot's edge (lib/modeSave).
+  // Deficit saves $25 plus the bot's edge (src/data/modeSave).
   if (startBudget !== undefined) game.start_budget = mode === "deficit" ? 25 + startBudget - cpuStart : startBudget;
   return game;
 }
 
 /**
- * The newer modes, drafted the way the CPU arena does (lib/cpuArena): the
+ * The newer modes, drafted the way the CPU arena does (src/domain/cpu/cpuArena): the
  * bot's side bids with the CPU brain at the bot's skill, the CPU's at its
  * level, on that mode's real rules; then the series plays out as the mode's
  * page plays it.

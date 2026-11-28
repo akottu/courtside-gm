@@ -21,7 +21,7 @@ interface AvatarProps {
 /**
  * Profile picture: a legend's jersey ("jersey:<id>"), a photo URL, or
  * initials, with an unlocked ring around it if one is equipped (see
- * lib/cosmetics.ts for how that's stored). Uses a plain <img> rather than
+ * src/domain/progression/cosmetics.ts for how that's stored). Uses a plain <img> rather than
  * next/image because avatar URLs come from whichever OAuth provider the user
  * signed in with, and so can't be pinned to a known remote pattern.
  */

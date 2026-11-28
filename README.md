@@ -51,7 +51,7 @@ Separate dev and prod environments: [docs/dev-prod-setup.md](docs/dev-prod-setup
 
 ### AI recaps (optional)
 
-With `ANTHROPIC_API_KEY` set, the results screen asks Claude for the series recap (marked "AI Recap"). The call happens server-side in `/api/recap`. Without a key, or on any failure, the game keeps the recap written locally by `lib/narrative.ts`.
+With `ANTHROPIC_API_KEY` set, the results screen asks Claude for the series recap (marked "AI Recap"). The call happens server-side in `/api/recap`. Without a key, or on any failure, the game keeps the recap written locally by `src/domain/recap/narrative.ts`.
 
 ## How the code is organized
 
@@ -62,10 +62,10 @@ The app is layered: pages → UI components → hooks → data access, with API 
 | `app/` | Pages (App Router) and `app/api/` server routes and cron jobs |
 | `components/` | UI components |
 | `lib/` | Hooks, data access, server code and game rules (to be split by layer) |
-| `data/` | Player data and pool definitions (compiled into `lib/poolData.generated.ts` by `scripts/build-pool-data.ts`) |
+| `data/` | Player data and pool definitions (compiled into `src/domain/players/poolData.generated.ts` by `scripts/data/build-pool-data.ts`) |
 | `db/` | Database: `schema/` (the tables, run in order), `changes/` (scripts for production), `seed/`, `tools/` (read-only checks), [DESIGN.md](db/DESIGN.md) |
 | `tests/` | Tests |
-| `scripts/` | Data generators, CPU tuning tools (`cpu-*.ts`, `scripts/cpu-tuning/`) and one-off maintenance scripts |
+| `scripts/` | Data generators, CPU tuning tools (`cpu-*.ts`, `scripts/cpu/tuning/`) and one-off maintenance scripts |
 | `docs/` | Standards and design notes |
 
 Before contributing, read:

@@ -111,14 +111,14 @@ Known remaining gap: CPU and mode game results are still computed in the browser
 | A route / page | `app/<route>/page.tsx` | `src/app/<route>/page.tsx` |
 | An API endpoint or cron job | `app/api/<name>/route.ts` | `src/app/api/<name>/route.ts` |
 | A visual component | `components/` (feature subfolder if one exists) | `src/components/<feature>/` |
-| A shared button, modal, layout piece | `components/ui.tsx` | `src/components/ui/` |
+| A shared button, modal, layout piece | `src/components/ui/index.tsx` | `src/components/ui/` |
 | A React hook or context | `lib/use<Name>.ts`, `lib/<Name>Context.tsx` | `src/hooks/` |
 | A game rule (pure function) | `lib/<topic>.ts` | `src/domain/<feature>/` |
 | A browser call to Supabase or `/api/*` | `lib/<name>Client.ts` or a hook | `src/data/` |
 | Code using secrets or the admin client | `lib/<name>Server.ts` with `import "server-only"` | `src/server/` |
 | A table, policy or database function | `db/schema/<area>.sql` + `db/changes/<date>-…sql` | same |
-| Static game data | `data/` (then run `scripts/build-pool-data.ts` for pools) | `src/content/` |
-| Page metadata, site facts | `lib/seo.ts`, `lib/site.ts` | `src/app/_shared/` |
+| Static game data | `data/` (then run `scripts/data/build-pool-data.ts` for pools) | `src/content/` |
+| Page metadata, site facts | `src/app/_shared/seo.ts`, `src/content/site.ts` | `src/app/_shared/` |
 
 Decision guide for a new function:
 

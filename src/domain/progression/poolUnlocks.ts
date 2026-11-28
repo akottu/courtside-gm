@@ -128,7 +128,7 @@ const MEMBER_POOLS = [
   "one-and-done",
 ];
 let poolMembers: Map<string, Set<number>> | null = null;
-/** Read on first use, from the compact pool data (lib/pools would be circular). */
+/** Read on first use, from the compact pool data (src/domain/players/pools would be circular). */
 function members(pool: string): Set<number> | undefined {
   if (!poolMembers)
     poolMembers = new Map(MEMBER_POOLS.map((id) => [id, new Set(poolEntries(id).map((e) => e.playerId))]));

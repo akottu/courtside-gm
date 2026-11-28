@@ -49,7 +49,7 @@ export default function WeeklyChallenge({
   const { enabled, loading, user, signInWithGoogle } = useAuth();
   const [tab, setTab] = useState<Tab>("this");
   // Each week's standings, kept so flipping tabs doesn't blank the card.
-  // The home page arrives with this week's standings filled in (lib/homeLoaders).
+  // The home page arrives with this week's standings filled in (src/data/homeLoaders).
   const seed = useHomeSeed();
   const [boards, setBoards] = useState<Partial<Record<Tab, ChallengeStandingRow[]>>>(() =>
     seed?.weekly && seed.weekly.week === currentChallenge(new Date()).week ? { this: seed.weekly.rows } : {},

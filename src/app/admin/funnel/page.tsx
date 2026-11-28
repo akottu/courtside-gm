@@ -13,7 +13,7 @@ import { supabase } from "@/data/supabase";
 const RANGES = [7, 14, 30, 90];
 const pct = (n: number, of: number) => (of > 0 ? `${Math.round((n / of) * 100)}%` : "–");
 
-/** Who arrives, drafts, finishes, shares and comes back (lib/track → funnel_events). Admins only. */
+/** Who arrives, drafts, finishes, shares and comes back (src/data/track → funnel_events). Admins only. */
 export default function FunnelPage() {
   const { user, loading } = useAuth();
   const [days, setDays] = useState(14);

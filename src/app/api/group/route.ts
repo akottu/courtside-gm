@@ -3,7 +3,7 @@ import { HttpError } from "@/server/apiServer";
 import { authedUserOrGuest, handleGroup, type GroupBody } from "@/server/groupOps";
 import { getAdminClient } from "@/server/supabaseAdmin";
 
-// Group moves; the logic lives in lib/groupOps.
+// Group moves; the logic lives in src/server/groupOps.
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 

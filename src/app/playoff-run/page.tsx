@@ -61,7 +61,7 @@ export default function PlayoffRunPage() {
 /**
  * Playoff Run: an 8-GM draft — you and 7 CPU GMs bidding on one shared pool
  * of 40 players — then every team is seeded by rating into an 8-team bracket
- * of 7-game series. Runs on the group draft engine (lib/groupDraft): the
+ * of 7-game series. Runs on the group draft engine (src/domain/pvp/groupDraft): the
  * highest bid wins, ties and double passes go by waiver priority, and once
  * one GM is the only one still drafting they get the rest free.
  */
@@ -94,7 +94,7 @@ function placeAll(state: GroupState): GroupState {
   return s;
 }
 
-/** Each CPU GM's move on the player up now (lib/groupBrain, at its level). */
+/** Each CPU GM's move on the player up now (src/domain/cpu/groupBrain, at its level). */
 function cpuActions(state: GroupState): Record<number, GroupAction> {
   if (!groupCurrentPlayer(state)) return {};
   const actions: Record<number, GroupAction> = {};

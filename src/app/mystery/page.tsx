@@ -58,7 +58,7 @@ function MysteryInner() {
       router.replace("/");
       return;
     }
-    // mode: the CPU only knows what a person would, plus the hints it buys (lib/mysteryBrain).
+    // mode: the CPU only knows what a person would, plus the hints it buys (src/domain/cpu/mysteryBrain).
     setDraft(createModeDraft({ category: poolId, pool, difficulty: DIFFICULTY, mode: "mystery" }));
   }, [params, router, setDraft, DIFFICULTY]);
 

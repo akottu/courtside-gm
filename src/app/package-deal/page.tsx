@@ -35,7 +35,7 @@ export default function PackageDealPage() {
 /**
  * Package Deal: players come up in pairs and one bid buys both. $25 each,
  * three pairs a side; when the draft ends your weakest fit of the six is cut
- * and the best five play (lib/packageDeal).
+ * and the best five play (src/domain/modes/packageDeal).
  */
 function PackageDealInner() {
   const params = useSearchParams();

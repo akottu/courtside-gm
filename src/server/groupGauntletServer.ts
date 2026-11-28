@@ -1,5 +1,5 @@
 /**
- * Group Gauntlet on the server (see lib/groupGauntlet for the rules). Each
+ * Group Gauntlet on the server (see src/domain/pvp/groupGauntlet for the rules). Each
  * GM's open round lives in group_gauntlet_runs, which only the server can
  * read or write; finished rounds go to group_gauntlet_rounds. A GM moves one
  * bid at a time, so a round can't be replayed, and its series is only
@@ -453,7 +453,7 @@ export async function gauntletRound(
 }
 
 /**
- * A bot plays its whole run in one go (lib/botTick calls this while it's
+ * A bot plays its whole run in one go (src/server/botTick calls this while it's
  * online), at its own skill, through the same rounds as everyone else.
  */
 export async function playBotRun(

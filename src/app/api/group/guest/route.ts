@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
  * Returns { guestId, guestToken, name, rejoinCode }
  *
  * Rejoining (another device, cleared storage) needs the guest's name AND
- * their rejoin code (lib/guestCode.ts), so nobody else in the lobby can take
+ * their rejoin code (src/server/guestCode.ts), so nobody else in the lobby can take
  * a guest over just by typing their name.
  *
  * The guestId is a "guest-<uuid>" string stored in group_members.user_id.

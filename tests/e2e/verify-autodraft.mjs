@@ -1,5 +1,8 @@
 import { chromium } from "playwright";
 
+// The running app to test. Start it first (npm run dev), or point this at a preview URL.
+const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
+
 const browser = await chromium.launch();
 const page = await browser.newPage();
 const errors = [];
@@ -8,7 +11,7 @@ page.on("console", (msg) => {
   if (msg.type() === "error") errors.push(`console: ${msg.text()}`);
 });
 
-await page.goto("http://localhost:3000/draft?category=all-decades", { waitUntil: "networkidle" });
+await page.goto(`${BASE_URL}/draft?category=all-decades`, { waitUntil: "networkidle" });
 
 let rounds = 0;
 let sawAutoAdvanceMessage = false;

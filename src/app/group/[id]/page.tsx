@@ -981,7 +981,7 @@ function GroupResultsView({
             <span className="w-14 shrink-0 text-right">Coins</span>
           </li>
           {standings.map((s) => {
-            // The same as any game: 100 for 1st, 25 otherwise (lib/groupServer).
+            // The same as any game: 100 for 1st, 25 otherwise (src/server/groupServer).
             const coins = s.place === 1 ? COINS.CPU_WIN : COINS.CPU_LOSS;
             const isCpu = s.userId.startsWith("cpu-");
             return (

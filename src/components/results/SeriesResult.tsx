@@ -33,7 +33,7 @@ interface SeriesResultProps {
   recapLoading?: boolean;
   /** Call to request an AI-generated recap. */
   onRequestAIRecap?: () => void;
-  /** One per game (lib/boxScore). Rows open to show them when given. */
+  /** One per game (src/domain/simulation/boxScore). Rows open to show them when given. */
   boxScores?: GameBox[];
   /** Lines inside the result banner, under the headline (mode and pool, team scores, rating change). */
   bannerExtra?: React.ReactNode;

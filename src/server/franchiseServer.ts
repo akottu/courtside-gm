@@ -1,7 +1,7 @@
 /**
  * Franchise of the Month on the server: the board, claims, money, the
  * league, the bots' front offices, and finishing a month with its playoffs.
- * The rules are in lib/franchise.ts.
+ * The rules are in src/domain/modes/franchise.ts.
  *
  * Nothing needs a scheduled job: whoever looks at the board first tidies it
  * (drops lots past their free day, fills empty spots) and, early in a new
@@ -431,7 +431,7 @@ export async function lastResult(db: SupabaseClient, now = new Date()) {
 let lastBotPass = 0;
 
 /**
- * The bots' front offices (from lib/botTick, at most every 20 minutes):
+ * The bots' front offices (from src/server/botTick, at most every 20 minutes):
  * each shows up most days, and claims a player when his price has fallen
  * far enough below what he's worth to it and he makes its team better.
  * Sharper bots wait for better bargains.

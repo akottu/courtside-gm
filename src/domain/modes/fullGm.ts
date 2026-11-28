@@ -291,7 +291,7 @@ export function seatGm(players: Player[]): (RosterEntry | null)[] {
   });
 }
 
-/** The biggest gap these two rosters' players allow (lib/luck): the best 13 against the rest. */
+/** The biggest gap these two rosters' players allow (src/domain/simulation/luck): the best 13 against the rest. */
 export function gmSpread(userRoster: (RosterEntry | null)[], cpuRoster: (RosterEntry | null)[]): number {
   return cachedSpread("gm", playersOf(userRoster, cpuRoster), GM_ROSTER_SIZE, (team) => gmTeamStrength(seatGm(team)));
 }

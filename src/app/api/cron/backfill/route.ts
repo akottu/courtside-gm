@@ -22,9 +22,9 @@ const BOT_IDS = BOTS.map((b) => b.id);
  * - Daily Draft: fills up to 5 entries (top 5 earn coins)
  * - Weekly Challenge: fills up to 5 entries (top 5 earn coins)
  * - Alternative modes: at least one real, rated bot game per mode per day,
- *   the bot rotating daily (lib/botGames); the online bots play more through
- *   the day (lib/botTick)
- * - Group games past their deadline get closed and settled (lib/groupCron)
+ *   the bot rotating daily (src/server/botGames); the online bots play more through
+ *   the day (src/server/botTick)
+ * - Group games past their deadline get closed and settled (src/server/groupCron)
  */
 export async function GET(request: Request) {
   const denied = cronAuthError(request);

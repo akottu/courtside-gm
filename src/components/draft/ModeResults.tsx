@@ -316,7 +316,7 @@ export function ResultActions({
   origin: GameOrigin;
   disabled?: boolean;
 }) {
-  // Held while the game is saved and its coins and rating come in (lib/recapLock).
+  // Held while the game is saved and its coins and rating come in (src/hooks/recapLock).
   const busy = useRecapBusy();
   const off = disabled || busy;
   const go = (href: string) => () => (window.location.href = href);

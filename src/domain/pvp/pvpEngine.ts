@@ -284,7 +284,7 @@ export function finishWrites(
   if (!match.guest_id) throw new MatchRuleError("No opponent.");
   const hostWon = series.winner === "user";
   const h = deficitHandicap(match, final);
-  // New players' games count double until they've played PROVISIONAL_GAMES in the mode (lib/rating).
+  // New players' games count double until they've played PROVISIONAL_GAMES in the mode (src/domain/pvp/rating).
   const hostRatingChange = eloChange(
     ratings.host,
     ratings.guest,

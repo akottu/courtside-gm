@@ -1,13 +1,13 @@
 /**
- * Sets each level's sharpness in lib/cpuTuning.ts from the rating-by-sharpness
- * curves scripts/cpu-tune.ts measured (scripts/cpu-tuning/<mode>.json).
+ * Sets each level's sharpness in src/domain/cpu/cpuTuning.ts from the rating-by-sharpness
+ * curves scripts/cpu/cpu-tune.ts measured (scripts/cpu/tuning/<mode>.json).
  *
- *   npx tsx scripts/cpu-tuning-apply.ts
+ *   npx tsx scripts/cpu/cpu-tuning-apply.ts
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
 
-const dir = "scripts/cpu-tuning";
+const dir = "scripts/cpu/tuning";
 const TARGET: Record<string, number> = {
   rookie: 300,
   pro: 600,
@@ -63,9 +63,9 @@ writeFileSync(
   "src/domain/cpu/cpuTuning.ts",
   `/**
  * How sharp each CPU level is in each mode, 0 (hopeless) to 1 (the brain at
- * its best): see lib/cpuBrain skillAt for what that means in habits.
- * Written by scripts/cpu-tuning-apply.ts from the CPU arena's results
- * (scripts/cpu-tune.ts), so each level plays as close to its target rating
+ * its best): see src/domain/cpu/cpuBrain skillAt for what that means in habits.
+ * Written by scripts/cpu/cpu-tuning-apply.ts from the CPU arena's results
+ * (scripts/cpu/cpu-tune.ts), so each level plays as close to its target rating
  * (Rookie 300 … Legend 2100) as the mode allows.
  */
 import type { CpuTier } from "./cpu";
@@ -80,7 +80,7 @@ ${modes.map((m) => `  "${m.mode}": ${table(m.sharpness)},`).join("\n")}
 console.log(`wrote ${modes.length} modes`);
 
 // Where each level's rating starts in each mode: the arena's check
-// (scripts/cpu-elo.ts → report.json), so a mode whose weakest CPU can't get
+// (scripts/cpu/cpu-elo.ts → report.json), so a mode whose weakest CPU can't get
 // down to its target starts that CPU where it really plays. Only CPU levels
 // that haven't played anyone yet are moved.
 const REPORT = `${dir}/report.json`;
@@ -118,7 +118,7 @@ try {
   writeFileSync(
     "db/seed/cpu-ratings-tuned.sql",
     `-- Each CPU level's starting rating in each mode, from the CPU arena
--- (scripts/cpu-tuning-apply.ts). Run after db/seed/cpu-ratings.sql.
+-- (scripts/cpu/cpu-tuning-apply.ts). Run after db/seed/cpu-ratings.sql.
 -- Only levels that haven't played anyone yet are moved. Safe to run again.
 update public.cpu_ratings c
 set rating = v.rating, updated_at = now()
@@ -130,5 +130,5 @@ where c.mode = v.mode and c.tier = v.tier and c.wins = 0 and c.losses = 0;
   );
   console.log(`wrote db/seed/cpu-ratings-tuned.sql (${rows.length} rows)`);
 } catch {
-  console.log("no report.json yet: run scripts/cpu-elo.ts first for starting ratings");
+  console.log("no report.json yet: run scripts/cpu/cpu-elo.ts first for starting ratings");
 }

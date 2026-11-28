@@ -1,6 +1,6 @@
 /**
  * X-Factor series for every 1v1 mode, using each mode's own strength formula
- * and game sim (lib/xfactor has the traits). Called instead of the mode's
+ * and game sim (src/domain/modes/xfactor has the traits). Called instead of the mode's
  * plain series sim whenever a draft has X-Factor on.
  */
 import { blacktopPenalty, blacktopSpread, blacktopTeamStrength, simulateBlacktopGame } from "./blacktop";

@@ -5,7 +5,7 @@ export interface TeamColors {
 
 // Primary/secondary for every current NBA franchise, plus the defunct and
 // relocated teams that appear in the player pool. Keys are the short team
-// names used in data/players.json.
+// names used in src/content/players.json.
 export const TEAM_COLORS: Record<string, TeamColors> = {
   // --- Current 30 ---------------------------------------------------------
   Hawks: { primary: "#E03A3E", secondary: "#C1D32F" },

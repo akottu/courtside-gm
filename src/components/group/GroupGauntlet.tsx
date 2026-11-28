@@ -30,7 +30,7 @@ import {
   type GauntletState,
 } from "@/domain/pvp/groupGauntlet";
 
-// Same pacing as the single-player screens (lib/useModeDraft).
+// Same pacing as the single-player screens (src/hooks/useModeDraft).
 const REVEAL_MS = 1700;
 const COIN_FLIP_MS = 3200;
 const FREE_AWARD_MS = 1600;
@@ -65,7 +65,7 @@ type G = GauntletState & { elimination: EliminationInfo };
 /**
  * The Cut (stored as the "gauntlet" group mode): last GM standing. Each round everyone still in drafts the same pool against
  * the same CPU; the lowest team score is cut. Every bid goes to the server
- * (lib/groupGauntletServer), which sends back the draft up to your next
+ * (src/server/groupGauntletServer), which sends back the draft up to your next
  * decision; the reveals play back here at the usual pace.
  */
 function EliminationGauntlet({ match, members, userId, refresh }: Props) {

@@ -65,7 +65,7 @@ function SealedListInner() {
 
   function lockIn(list: SealedBid[]) {
     if (!start) return;
-    // The CPU's whole list, written before it sees yours (lib/cpuBrain).
+    // The CPU's whole list, written before it sees yours (src/domain/cpu/cpuBrain).
     const cpuList: SealedBid[] = brainSealedList({ ...start, humans: [] }, DIFFICULTY, resolveSealed);
     setFinal(resolveSealed(start, list, cpuList));
     setShown(0);

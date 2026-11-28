@@ -189,7 +189,7 @@ export function simulateBlacktopGame(
   return { game, userScore, cpuScore, userWin: userScore > cpuScore };
 }
 
-/** The biggest gap these two rosters' players allow (lib/luck): the best three against the rest. */
+/** The biggest gap these two rosters' players allow (src/domain/simulation/luck): the best three against the rest. */
 export function blacktopSpread(userRoster: (RosterEntry | null)[], cpuRoster: (RosterEntry | null)[]): number {
   return cachedSpread("bt", playersOf(userRoster, cpuRoster), BLACKTOP_ROSTER_SIZE, (team) => {
     const seat = optimalBlacktopAssignment(team);

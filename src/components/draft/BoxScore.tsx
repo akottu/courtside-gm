@@ -3,7 +3,7 @@ import type { GameBox, TeamBox } from "@/domain/simulation/boxScore";
 /**
  * One game's box score: the quarter line (when the mode has quarters), then
  * a PTS/REB/AST table per team with a totals row. Every total is the sum of
- * the rows above it, and points add up to the final score (lib/boxScore).
+ * the rows above it, and points add up to the final score (src/domain/simulation/boxScore).
  */
 export default function BoxScore({ box, userLabel, oppLabel }: { box: GameBox; userLabel: string; oppLabel: string }) {
   return (

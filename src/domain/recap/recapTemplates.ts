@@ -3,7 +3,7 @@
 // line from each bank that applies, so a few hundred lines here make a huge
 // number of distinct recaps.
 //
-// Placeholders, filled in lib/narrative.ts:
+// Placeholders, filled in src/domain/recap/narrative.ts:
 //   {W} / {L}       winner / loser as a subject: "your squad" or "the CPU"
 //   {Wp} / {Lp}     possessive: "your" or "the CPU's"
 //   {s1} {s2}       winner's top two players, "Name (POS)"

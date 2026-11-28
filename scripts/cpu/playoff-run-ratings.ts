@@ -4,7 +4,7 @@
  * pair of seats by who finished higher (the bracket, ties as draws), and
  * fits Elo ratings (RATING_SCALE) anchored at the Starter.
  *
- *   N=40 npx tsx scripts/playoff-run-ratings.ts
+ *   N=40 npx tsx scripts/cpu/playoff-run-ratings.ts
  */
 import { CPU_TIER_IDS, type CpuTier } from "@/domain/cpu/cpu";
 import { groupBrainBid } from "@/domain/cpu/groupBrain";

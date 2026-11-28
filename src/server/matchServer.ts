@@ -391,7 +391,7 @@ async function resolveLists(db: SupabaseClient, id: string, turn: number): Promi
  * In an async game a bot takes its time like a person would: each move comes
  * 5–15 minutes after the last thing that happened in the game. (Live games,
  * and the CPU covering for an absent player, move at once.) Until then the
- * bot tick (lib/botTick) comes back for it.
+ * bot tick (src/server/botTick) comes back for it.
  */
 export const BOT_ASYNC_DELAY_MIN = 5;
 export const BOT_ASYNC_DELAY_MAX = 15;
@@ -1052,7 +1052,7 @@ async function notifyTurn(opponentId: string, myName: string, matchId: string, c
   );
 }
 
-// ── Bots (lib/bots, lib/botTick) ───────────────────────────────────
+// ── Bots (src/domain/pvp/bots, src/server/botTick) ───────────────────────────────────
 
 /** How long an Online game waits before a bot joins: live a minute, async longer. */
 export const BOT_JOIN_LIVE_MS = 60_000;

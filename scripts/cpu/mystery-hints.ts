@@ -1,10 +1,10 @@
 /**
  * Does buying hints help a Mystery CPU? Plays the same CPU level against
- * itself, one side buying hints (lib/mysteryBrain HINT_POLICY), the other
+ * itself, one side buying hints (src/domain/cpu/mysteryBrain HINT_POLICY), the other
  * not, sides swapped every other draft, and prints the hint buyer's average
  * series win chance and its hint spending.
  *
- *   N=100 T=legend AH=1 BH=0 npx tsx scripts/mystery-hints.ts
+ *   N=100 T=legend AH=1 BH=0 npx tsx scripts/cpu/mystery-hints.ts
  *   P='{"keepPerSlot":2}' ...   tries another policy
  *   AB=0                        side A sees every player (no Mystery)
  */

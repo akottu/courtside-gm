@@ -1,7 +1,7 @@
 /**
  * Replays CPU-vs-CPU drafts move by move.
  *
- *   npx tsx scripts/cpu-replay.ts <mode> <sharpness a> <sharpness b> <seed> [seed ...]
+ *   npx tsx scripts/cpu/cpu-replay.ts <mode> <sharpness a> <sharpness b> <seed> [seed ...]
  */
 import { cpuWinChance, skillAt } from "@/domain/cpu/cpuBrain";
 import { duelDraft, type ArenaMode } from "@/domain/cpu/cpuArena";

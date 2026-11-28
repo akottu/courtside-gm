@@ -101,7 +101,7 @@ export interface MatchRow {
 
 /** Abandoned after this long without a move, the waiting player may claim the win. */
 export const FORFEIT_AFTER_MS = 72 * 60 * 60 * 1000;
-/** lib/rating: one scale and K for every rated game. */
+/** src/domain/pvp/rating: one scale and K for every rated game. */
 export const ELO_K = RATING_K;
 export const ELO_START = RATING_START;
 

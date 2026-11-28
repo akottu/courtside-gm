@@ -15,7 +15,7 @@ export interface DailyTheme {
 }
 
 /**
- * All available themed pools. Each corresponds to a pool file in data/pools/.
+ * All available themed pools. Each corresponds to a pool file in src/content/pools/.
  */
 export const THEMES: DailyTheme[] = [
   // Team legends

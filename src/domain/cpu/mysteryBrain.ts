@@ -8,7 +8,7 @@
  * So the player up for bid is, to the CPU, "someone from this pool matching
  * my hints" (rated at their average), and the players still to come are
  * imagined as a typical spread of the pool's unrevealed players. The brain
- * (lib/cpuBrain) then bids as in Standard on that picture of the draft.
+ * (src/domain/cpu/cpuBrain) then bids as in Standard on that picture of the draft.
  *
  * Buying hints: the sharper levels buy the tier ($2) when the player could
  * be anything and they have money to spare ($4 kept back per open spot), and
@@ -141,7 +141,7 @@ export function mysteryView(s: DraftState, key: string): DraftState {
   };
 }
 
-/** How the sharper levels decide on hints (tested in scripts/mystery-hints.ts). */
+/** How the sharper levels decide on hints (tested in scripts/cpu/mystery-hints.ts). */
 export const HINT_POLICY = {
   /** Buy the tier only when the matching players' ratings spread at least this much (one standard deviation). */
   tierSpread: 3,
@@ -156,7 +156,7 @@ export const HINT_POLICY = {
 /**
  * Which hints this side buys on the player up now, one at a time (each
  * answer can change whether the next is worth it). `sharpness` is the CPU
- * level's sharpness (0–1, lib/cpuBrain); `roll` gives beginners their whims.
+ * level's sharpness (0–1, src/domain/cpu/cpuBrain); `roll` gives beginners their whims.
  */
 export function chooseHints(s: DraftState, side: Side, sharpness: number, roll: (k: string) => number): HintType[] {
   const real = s.currentPlayer;

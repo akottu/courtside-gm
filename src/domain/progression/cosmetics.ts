@@ -11,7 +11,7 @@ import { jerseyColors } from "@/domain/players/jerseyColors";
  *   "https://…", "jersey:23", "none"         a picture alone (older rows)
  *   'style:{"a":"jersey:23","c":"LAL","r":"gold"}'   picture plus extras
  *
- * Cosmetics are unlocked through achievements (lib/achievements.ts).
+ * Cosmetics are unlocked through achievements (src/domain/progression/achievements.ts).
  */
 
 export interface ProfileStyle {

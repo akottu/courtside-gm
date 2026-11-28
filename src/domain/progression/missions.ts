@@ -1,7 +1,7 @@
 /**
  * Missions: 3 drawn each day, 3 each week (Monday) and 3 each month, from
  * pools below. The draw is seeded by the period's key, so everyone gets the
- * same missions, and the server (lib/rewards) checks the same ones it pays.
+ * same missions, and the server (src/server/rewards) checks the same ones it pays.
  */
 
 import { dailyTheme } from "./dailyThemes";

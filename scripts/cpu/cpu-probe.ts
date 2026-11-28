@@ -2,7 +2,7 @@
  * Quick look at the CPU brain: how sharpness levels fare against each other
  * in a mode, and how long a draft takes.
  *
- *   npx tsx scripts/cpu-probe.ts <mode> <games> <sharpness a> <sharpness b> [...]
+ *   npx tsx scripts/cpu/cpu-probe.ts <mode> <games> <sharpness a> <sharpness b> [...]
  */
 import { skillAt } from "@/domain/cpu/cpuBrain";
 import { matchup, type ArenaMode } from "@/domain/cpu/cpuArena";

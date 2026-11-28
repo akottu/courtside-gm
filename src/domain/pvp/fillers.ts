@@ -1,7 +1,7 @@
 import { BOT_IDS } from "./bots";
 
 /**
- * Filler accounts (the bots, lib/bots) that /api/cron/backfill posts to the
+ * Filler accounts (the bots, src/domain/pvp/bots) that /api/cron/backfill posts to the
  * daily and weekly boards when too few people have played.
  *
  * Fillers only exist to make a board look alive. Once real players fill the

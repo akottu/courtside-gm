@@ -147,7 +147,7 @@ function DeficitInner() {
             seriesResult: `${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`,
             userWon: won,
             // Saved as $25 plus your edge, so it's below 25 when you started short
-            // and above when the CPU did (lib/cpuRating reads the gap from it).
+            // and above when the CPU did (src/server/cpuRating reads the gap from it).
             startBudget: FULL_BUDGET + userStart - cpuStart,
             draftHistory: historyOf(draft.history),
             seriesLog: seriesLogOf(series),

@@ -6,7 +6,7 @@
  * 400): a 300-point edge wins 64%, 600 points 76%, 1200 points 91%, 1800
  * points 97%. The stretch gives the seven CPU levels room to sit 300 points
  * apart, from Rookie at 300 to Legend at 2100, with each level clearly
- * better than the one below, since the sim's luck (lib/luck) leaves the best
+ * better than the one below, since the sim's luck (src/domain/simulation/luck) leaves the best
  * CPU winning about 97% against the worst.
  *
  * Ratings older than the stretch were converted once, in November 2026 (recorded in one_time_updates):

@@ -9,7 +9,7 @@ import "server-only";
  * often this runs. Prizes aren't held to the daily coin cap (they're the
  * point of the board). Places are as the board showed them: an AI GM holding
  * a place takes that place's prize off the table, nobody moves up.
- * (Franchise of the Month pays out in lib/franchiseServer finishMonth.)
+ * (Franchise of the Month pays out in src/server/franchiseServer finishMonth.)
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { previousChallenge } from "@/domain/progression/weeklyChallenge";

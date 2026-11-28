@@ -4,7 +4,7 @@
  *
  *  - Every level bids with the tested group bid (classicGroupBid), plus the
  *    1v1 brain's habits for its level: misjudging players, sloppy bids and,
- *    for a Rookie, spending big on whoever comes up first (lib/cpuBrain).
+ *    for a Rookie, spending big on whoever comes up first (src/domain/cpu/cpuBrain).
  *  - Hall of Fame and Legend also look ahead: they imagine what all the
  *    rivals might bid, try each bid that would top them, play the rest of
  *    the draft out for each, and keep the best. A finished draft is scored
@@ -13,7 +13,7 @@
  *    With seven rivals that needs many imagined drafts to pay off, so only
  *    the top two levels do it.
  *
- * Sealed group lists keep the tested sealed styles (lib/cpu
+ * Sealed group lists keep the tested sealed styles (src/domain/cpu/cpu
  * generateCpuSealedList): a look-ahead version did worse in testing.
  */
 import { gauss, hash, normalQuantile, skillAt, sharpnessOf, stream, type Skill } from "./cpuBrain";
@@ -32,7 +32,7 @@ import { isolated } from "@/domain/rng";
 import { teamStrength } from "@/domain/simulation/simulation";
 import type { Player, RosterEntry } from "@/domain/types";
 
-/** A typical spread for a group pool's teams (lib/luck): the scoring only needs to rank outcomes. */
+/** A typical spread for a group pool's teams (src/domain/simulation/luck): the scoring only needs to rank outcomes. */
 const GROUP_SPREAD = 9;
 
 const tierOf = (d: CpuDifficulty | undefined): CpuTier => normalizeDifficulty(d ?? "starter") as CpuTier;

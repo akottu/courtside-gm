@@ -2,7 +2,7 @@
  * One-time script: pay out the current weekly challenge leaderboard
  * and clear entries so everyone starts fresh with the fixed pool.
  *
- * Run with: npx tsx scripts/payout-and-reset-challenge.ts
+ * Run with: npx tsx scripts/ops/payout-and-reset-challenge.ts
  */
 
 import { createClient } from "@supabase/supabase-js";

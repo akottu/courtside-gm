@@ -64,7 +64,7 @@ export default function DailyThemeCard({
   }, []);
   const [tab, setTab] = useState<Tab>("today");
   // Every winner of each day's board, best first (today's loads on mount for "You're 3rd").
-  // The home page arrives with today's board filled in (lib/homeLoaders).
+  // The home page arrives with today's board filled in (src/data/homeLoaders).
   const seed = useHomeSeed();
   const [boards, setBoards] = useState<Partial<Record<Tab, LeaderboardEntry[]>>>(() =>
     seed?.daily && seed.daily.themeId === theme.id ? { today: seed.daily.rows } : {},

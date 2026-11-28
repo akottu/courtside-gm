@@ -146,7 +146,7 @@ export function PositionTag({ text, className = "" }: { text: string; className?
   );
 }
 
-/** A pool's own mark (see lib/poolMarks.ts): a crest, a split crest, a jersey, a position or an icon. */
+/** A pool's own mark (see src/components/ui/poolMarks.ts): a crest, a split crest, a jersey, a position or an icon. */
 export function PoolMark({ id, className = "", title }: { id: string; className?: string; title?: string }) {
   const mark = poolMark(id);
   switch (mark.kind) {

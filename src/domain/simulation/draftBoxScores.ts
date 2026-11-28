@@ -1,7 +1,7 @@
 /**
  * Box scores straight from a finished draft: picks up the mode's slot labels,
  * out-of-position penalties, Full GM minutes (slot weight × Star/Co-Star) and
- * whether games have quarters. Kept apart from lib/boxScore so that module
+ * whether games have quarters. Kept apart from src/domain/simulation/boxScore so that module
  * stays free of draft/mode imports.
  */
 import { seriesBoxScores, type GameBox } from "./boxScore";

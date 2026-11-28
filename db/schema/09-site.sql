@@ -31,7 +31,7 @@ create policy "Anyone can read tournaments"
   on public.daily_tournaments for select
   using (true);
 
--- The daily poll on the home page (lib/dailyPoll.ts, /api/poll). One vote
+-- The daily poll on the home page (src/domain/progression/dailyPoll.ts, /api/poll). One vote
 -- per account, or per browser id for signed-out visitors. Server only.
 create table if not exists public.poll_votes (
   poll text not null,                  -- the poll's Eastern day, e.g. '2026-11-26'

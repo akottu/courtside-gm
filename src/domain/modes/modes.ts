@@ -7,7 +7,7 @@
  * Ratings are per mode, however the game was played (async, live, sealed
  * lists, round by round). The two group modes, Playoff Run and The Cut, are
  * rated too, by where each person finishes among the people in the group
- * (lib/groupRatings); RATING_BOARDS lists all seven.
+ * (src/domain/pvp/groupRatings); RATING_BOARDS lists all seven.
  */
 import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
 import { chemistryBoost } from "@/domain/draft/chemistry";
@@ -50,7 +50,7 @@ export interface GameModeDef {
   poolSize: number;
   /** Sealed lists work for this mode (Mystery hides players, so it doesn't). */
   sealed: boolean;
-  /** Playable head-to-head. (Mystery's hidden players are kept server-side; see lib/mystery.) */
+  /** Playable head-to-head. (Mystery's hidden players are kept server-side; see src/domain/modes/mystery.) */
   available: boolean;
 }
 
@@ -161,7 +161,7 @@ export const GROUP_RATED_MODES = [
   { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: ALT_MODE_COLOR },
 ] as const;
 
-/** Modes played only against the CPU so far: their games are rated too (lib/cpuRating). */
+/** Modes played only against the CPU so far: their games are rated too (src/server/cpuRating). */
 export const CPU_RATED_MODES = [
   { id: "second-price", name: "Second Price", short: "2nd Price", emoji: "2️⃣", color: ALT_MODE_COLOR },
   { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: ALT_MODE_COLOR },

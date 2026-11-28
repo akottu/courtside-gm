@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getAdminClient } from "@/server/supabaseAdmin";
 
 /**
- * Funnel events from lib/track. Anonymous: a random browser id, the event,
+ * Funnel events from src/data/track. Anonymous: a random browser id, the event,
  * the page and a few small properties. Written with the service role into
  * funnel_events, which nobody can read or write from the browser.
  */

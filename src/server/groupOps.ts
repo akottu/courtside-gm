@@ -207,7 +207,7 @@ async function resolveRoundIfReady(db: SupabaseClient, id: string, firstTurn: nu
       const b = (rows ?? []).find((r) => r.user_id === s.userId);
       if (b) actions[seat] = { passed: b.passed as boolean, amount: b.amount as number };
       else if (cpuIds.has(s.userId) && player) {
-        // The CPU bids for a GM who went quiet (lib/groupBrain).
+        // The CPU bids for a GM who went quiet (src/domain/cpu/groupBrain).
         actions[seat] = groupBrainBid(state, seat, cpuDifficultyOf(s.userId));
       }
     }
@@ -768,7 +768,7 @@ export async function authedUserOrGuest(db: SupabaseClient, request: Request): P
   return user.id;
 }
 
-// ── Online lobbies and the bots (lib/bots, lib/botTick) ────────────
+// ── Online lobbies and the bots (src/domain/pvp/bots, src/server/botTick) ────────────
 
 /** Opens a new Online lobby for a mode, with `hostId` (default: one of the online bots) in the first seat. */
 export async function openOnlineLobby(db: SupabaseClient, mode: GroupMode, hostId?: string): Promise<string> {

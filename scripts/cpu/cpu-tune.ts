@@ -1,8 +1,8 @@
 /**
  * Sets how sharp each CPU level is in each mode, so the levels play at their
- * target ratings (Rookie 300 … Legend 2100, 300 apart on lib/rating's scale).
+ * target ratings (Rookie 300 … Legend 2100, 300 apart on src/domain/pvp/rating's scale).
  *
- *   npx tsx scripts/cpu-tune.ts <games per pairing> <mode> [mode ...]
+ *   npx tsx scripts/cpu/cpu-tune.ts <games per pairing> <mode> [mode ...]
  *
  * For each mode:
  *  1. Eleven sharpness settings (0, 0.1 … 1) play a round robin, and
@@ -13,9 +13,9 @@
  *     reaches can't be met: that level plays at 0 and the shortfall is
  *     reported.
  *  3. The seven levels play their own round robin to check, and everything
- *     is written to scripts/cpu-tuning/<mode>.json.
+ *     is written to scripts/cpu/tuning/<mode>.json.
  *
- * scripts/cpu-tuning-apply.ts copies the sharpness values into lib/cpuTuning.ts.
+ * scripts/cpu/cpu-tuning-apply.ts copies the sharpness values into src/domain/cpu/cpuTuning.ts.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
@@ -28,7 +28,7 @@ const modes = process.argv.slice(3) as ArenaMode[];
 const GRID = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1];
 const LEGEND = ELO_TARGETS.legend;
 
-mkdirSync("scripts/cpu-tuning", { recursive: true });
+mkdirSync("scripts/cpu/tuning", { recursive: true });
 const who = (x: number) => ({ skill: skillAt(x), name: `s${x.toFixed(3)}` });
 
 function roundRobin(mode: ArenaMode, xs: number[], tag: string): number[][] {
@@ -109,7 +109,7 @@ for (const mode of modes) {
     notes,
     seconds: Math.round((Date.now() - t0) / 1000),
   };
-  writeFileSync(`scripts/cpu-tuning/${mode}.json`, JSON.stringify(result, null, 2));
+  writeFileSync(`scripts/cpu/tuning/${mode}.json`, JSON.stringify(result, null, 2));
   console.log(`\n== ${mode} (${result.seconds}s)`);
   console.log("  rating by sharpness: " + result.grid.map((g) => `${g.sharpness}:${g.rating}`).join("  "));
   notes.forEach((n) => console.log("  " + n));

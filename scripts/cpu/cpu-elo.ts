@@ -1,9 +1,9 @@
 /**
- * CPU strength check: the seven levels, as lib/cpuTuning sets them, play a
+ * CPU strength check: the seven levels, as src/domain/cpu/cpuTuning sets them, play a
  * round robin in each mode, and ratings are fitted to the results (Legend
- * pinned at 2100, on lib/rating's scale, where 300 points is a 64% edge).
+ * pinned at 2100, on src/domain/pvp/rating's scale, where 300 points is a 64% edge).
  *
- *   npx tsx scripts/cpu-elo.ts [games per pair] [mode ...]
+ *   npx tsx scripts/cpu/cpu-elo.ts [games per pair] [mode ...]
  *
  * Prints each level's rating next to its target and the chance it beats the
  * level below; adds each mode to scripts/cpu-tuning/report.json.
@@ -15,7 +15,7 @@ import { RATING_SCALE } from "@/domain/pvp/rating";
 
 const games = Number(process.argv[2] ?? 40);
 const modes = (process.argv.length > 3 ? process.argv.slice(3) : ARENA_MODES) as ArenaMode[];
-const REPORT = process.env.CPU_REPORT ?? "scripts/cpu-tuning/report.json";
+const REPORT = process.env.CPU_REPORT ?? "scripts/cpu/tuning/report.json";
 const report: Record<string, unknown> = existsSync(REPORT) ? JSON.parse(readFileSync(REPORT, "utf8")) : {};
 
 const pct = (x: number) => `${Math.round(x * 100)}%`.padStart(4);

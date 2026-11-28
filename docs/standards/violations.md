@@ -7,7 +7,7 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 ## Layering (architecture)
 
 - [ ] **UI imports the database client.** 34 page and component files import `@/lib/supabase` (some query inline, some pass it to save helpers). Target: components call hooks; hooks call `data/`. Phase 4–6.
-  Examples: `app/group/[id]/page.tsx`, `app/play/cpu/page.tsx`, `components/AlternativeModes.tsx`, `components/GlobalChat.tsx`, `components/GameSaveIndicator.tsx`, `components/FriendsList.tsx`, `components/home/GmOfTheDay.tsx`.
+  Examples: `app/group/[id]/page.tsx`, `app/play/cpu/page.tsx`, `src/components/play/AlternativeModes.tsx`, `src/components/social/GlobalChat.tsx`, `src/components/results/GameSaveIndicator.tsx`, `src/components/social/FriendsList.tsx`, `components/home/GmOfTheDay.tsx`.
 - [ ] **Hooks query Supabase themselves** instead of calling the data layer: `useFriends`, `useChat`, `useNotifications`, `usePresence`, `usePendingChallenges`, `useOnline`, `useWins`, `useCoins`, `useStreak`, `useCpuRatings`, `AuthContext`, `AchievementsContext` (12). Phase 4.
 - [ ] **`lib/` mixes every layer** (129 files: hooks, data access, server code, domain rules). Phase 4 splits it (map in architecture-standards §6).
 - [ ] **Server modules without `import "server-only"`:** `matchServer`, `groupServer`, `groupGauntletServer`, `groupPlayoffServer`, `groupOps`, `groupCron`, `botTick`, `bots`, `recapAI`, `serverPoolCheck`, `homeLoaders` (used by both sides; split it). New server files (`franchiseServer`, `leaderboardPayouts`) do have it. Phase 4.
@@ -16,7 +16,7 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 - [ ] **Game logic inside API routes:** `app/api/tournament/route.ts` (tournament resolution, CPU bids, seeded pool). Phase 5.
 - [ ] **Layer inversions:** `gameRecords.ts` imports a type from the `useSeriesRecap` hook; `AchievementsContext.tsx` exports UI (`RewardPreview`); `AuthContext` exports string helpers. Phase 4.
 - [ ] **Circular import:** `draft → cpu → groupDraft → draft`. Phase 5.
-- [ ] **Module-level random state:** `lib/rng.ts` holds a global seed shared across server requests; `cpuArena` and the bot games set it with `setSeed`. Phase 5.
+- [ ] **Module-level random state:** `src/domain/rng.ts` holds a global seed shared across server requests; `cpuArena` and the bot games set it with `setSeed`. Phase 5.
 
 ## Trust and data
 
@@ -33,8 +33,8 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 
 - [ ] **Silent failures:** 39 `.catch(() => {})` / empty `catch {}`. Phase 5 (logger) and as files are touched.
 - [ ] **Unstructured logging:** 35 `console.*` calls. Phase 5.
-- [ ] **Very large files:** `lib/achievements.ts` (3,810 lines), `lib/matchServer.ts` (1,161), `app/group/[id]/page.tsx` (1,152), `app/match/[id]/page.tsx` (967), `components/AlternativeModes.tsx` (901), `lib/groupOps.ts` (821), `lib/draft.ts` (809), `lib/cpu.ts` (804), `lib/missions.ts` (753), `app/playoff-run/page.tsx` (719), `app/play/cpu/page.tsx` (666), `lib/poolUnlocks.ts` (659), `components/group/GroupGauntlet.tsx` (623). Phase 5.
-- [ ] **Confusing names:** `challenge.ts` (weekly challenge) vs `challenges.ts` ("beat my lineup"); `components/Header.tsx` is the draft budget bar. Phase 4.
+- [ ] **Very large files:** `src/domain/progression/achievements.ts` (3,810 lines), `src/server/matchServer.ts` (1,161), `app/group/[id]/page.tsx` (1,152), `app/match/[id]/page.tsx` (967), `src/components/play/AlternativeModes.tsx` (901), `src/server/groupOps.ts` (821), `src/domain/draft/draft.ts` (809), `src/domain/cpu/cpu.ts` (804), `src/domain/progression/missions.ts` (753), `app/playoff-run/page.tsx` (719), `app/play/cpu/page.tsx` (666), `src/domain/progression/poolUnlocks.ts` (659), `components/group/GroupGauntlet.tsx` (623). Phase 5.
+- [ ] **Confusing names:** `challenge.ts` (weekly challenge) vs `challenges.ts` ("beat my lineup"); `src/components/draft/DraftBudgetBar.tsx` is the draft budget bar. Phase 4.
 - [ ] **Eastern-time math repeated:** 9 files compute the Eastern day themselves (`America/New_York`) instead of using `currentDay()`: `challenge`, `dailyPoll`, `rewards`, `useStreak`, `funnelReport`, `franchise`, `homeLoaders`, `dailyThemes`, `app/api/tournament/route.ts`. Phase 5.
 - [ ] **Hardcoded rule text:** `DraftTutorial.tsx` states "$25", "5 roster spots", "best-of-7" instead of reading the constants. Phase 6.
 - [ ] **Pool id lists repeated** in several pages and components. Phase 6.
@@ -44,8 +44,8 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 
 - [x] ~~No `error.tsx`, `not-found.tsx` or `global-error.tsx`~~: added at the app root (with crash reporting to `/api/client-error`).
 - [ ] **No `loading.tsx` anywhere,** and no route-level `error.tsx` for the game and group pages (they fall back to the root one). Phase 6.
-- [ ] **Client pages:** 31 of 39 pages are client components, so metadata is set by a `layout.tsx` beside each one (via `lib/seo.ts`). The new pages (`pools`, `privacy`, `terms`, `how-to-play`, home) are server components. Phase 6.
-- [ ] **Full-page navigation:** 38 `window.location.href = …` assignments, in `results`, `game/[id]`, `play/cpu` and every mode page (`blacktop`, `career`, `deficit`, `downhill`, `falling-price`, `full-gm`, `gauntlet`, `mystery`, `nomination`, `package-deal`, `playoff-run`, `sealed-list`, `second-price`, `sunk-cost`, `x-factor`) plus `components/AlternativeModes.tsx`, `components/DeleteAccount.tsx` and `components/draft/ModeResults.tsx`. (After sign-out or account deletion a full reload is fine; say so in a comment.) Phase 6.
+- [ ] **Client pages:** 31 of 39 pages are client components, so metadata is set by a `layout.tsx` beside each one (via `src/app/_shared/seo.ts`). The new pages (`pools`, `privacy`, `terms`, `how-to-play`, home) are server components. Phase 6.
+- [ ] **Full-page navigation:** 38 `window.location.href = …` assignments, in `results`, `game/[id]`, `play/cpu` and every mode page (`blacktop`, `career`, `deficit`, `downhill`, `falling-price`, `full-gm`, `gauntlet`, `mystery`, `nomination`, `package-deal`, `playoff-run`, `sealed-list`, `second-price`, `sunk-cost`, `x-factor`) plus `src/components/play/AlternativeModes.tsx`, `src/components/profile/DeleteAccount.tsx` and `components/draft/ModeResults.tsx`. (After sign-out or account deletion a full reload is fine; say so in a comment.) Phase 6.
 - [ ] **Header repeated by hand:** `<SiteHeader />` rendered 38 times across pages instead of in a layout. Phase 6.
 - [ ] **Async effects without cancellation** and search boxes without debounce (e.g. `InviteByName`, `FriendsList`). Phase 6.
 - [ ] **Duplicated UI pieces:** button class constants and local `Shell` wrappers in the group and match pages; copy-to-clipboard logic in several components. Phase 6.

@@ -1,9 +1,9 @@
 /**
  * The CPU arena: two CPU tiers draft against each other in a mode, on the
  * real engine, and we read off how likely each side's team is to win, with
- * the mode's own scoring and luck (lib/cpuBrain cpuWinChance).
- * scripts/cpu-elo.ts plays every pair of tiers this way and fits ratings;
- * scripts/cpu-tune.ts sets each tier's sharpness so the ratings land on
+ * the mode's own scoring and luck (src/domain/cpu/cpuBrain cpuWinChance).
+ * scripts/cpu/cpu-elo.ts plays every pair of tiers this way and fits ratings;
+ * scripts/cpu/cpu-tune.ts sets each tier's sharpness so the ratings land on
  * their targets (Rookie 300 … Legend 2100).
  *
  * Each draft is deterministic for its seed, and the result is the exact
@@ -52,7 +52,7 @@ const ARENA_POOLS = ["modern-day", "all-stars", "hall-of-fame", "espn-100", "fan
 
 /**
  * A player in the arena: a named tier (its sharpness comes from
- * lib/cpuTuning), or a test skill the tuner is trying out.
+ * src/domain/cpu/cpuTuning), or a test skill the tuner is trying out.
  */
 export type Contender = CpuTier | { skill: Skill; name: string };
 
@@ -238,7 +238,7 @@ export function arena(mode: ArenaMode, games: number, scale: number, seedBase = 
   return { mode, p, elo: fitElo(p, scale) };
 }
 
-/** The win chance a rating edge means on a scale (lib/rating: 400 is classic Elo). */
+/** The win chance a rating edge means on a scale (src/domain/pvp/rating: 400 is classic Elo). */
 export const expected = (edge: number, scale: number) => 1 / (1 + Math.pow(10, -edge / scale));
 
 /**

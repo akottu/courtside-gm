@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 /**
  * Email unsubscribe: /api/unsubscribe?uid=<userId>&sig=<signature>
  *
- * The signature (lib/unsubscribe.ts) proves the link came from an email we
+ * The signature (src/server/unsubscribe.ts) proves the link came from an email we
  * sent that user, so nobody can unsubscribe someone else.
  *
  * GET shows a confirmation page with a button, so link scanners and preview

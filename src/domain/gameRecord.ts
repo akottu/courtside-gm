@@ -10,7 +10,7 @@ import type { RecapSource } from "@/domain/recap/recapShared";
 
 // The jsonb shapes stored in public.games. These are snake_case to match the
 // SQL columns, and intentionally self-contained: a saved game must stay
-// readable even if data/players.json later changes a rating or drops a
+// readable even if src/content/players.json later changes a rating or drops a
 // player, so nothing here is a foreign key into the live player pool.
 
 export interface SavedRosterSlot {
@@ -79,7 +79,7 @@ export interface GameRecord {
   mode?: string;
   /** For head-to-head games: who the opponent was. */
   opponent_name?: string | null;
-  /** Rated CPU games: the CPU level played, and what the game did to your rating (lib/cpuRating). */
+  /** Rated CPU games: the CPU level played, and what the game did to your rating (src/server/cpuRating). */
   cpu_tier?: string | null;
   rating_change?: number | null;
   played_at: string;

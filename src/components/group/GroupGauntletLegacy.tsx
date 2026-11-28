@@ -29,7 +29,7 @@ import {
 import { poolName } from "@/domain/players/pools";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 
-// Same pacing as the single-player screens (lib/useModeDraft).
+// Same pacing as the single-player screens (src/hooks/useModeDraft).
 const REVEAL_MS = 1700;
 const COIN_FLIP_MS = 3200;
 const FREE_AWARD_MS = 1600;
@@ -53,7 +53,7 @@ interface Finished {
 
 /**
  * A Group Gauntlet once it's started: the standings, your next round, and
- * the round itself. Every bid goes to the server (lib/groupGauntletServer),
+ * the round itself. Every bid goes to the server (src/server/groupGauntletServer),
  * which sends back the draft up to your next decision; the reveals play back
  * here at the usual pace.
  */

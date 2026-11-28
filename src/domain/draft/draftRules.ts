@@ -1,5 +1,5 @@
 /**
- * Roster rules for the shared draft engine (lib/draft.ts).
+ * Roster rules for the shared draft engine (src/domain/draft/draft.ts).
  *
  * The standard game, every alternative mode and head-to-head all run the same
  * bidding engine; what differs is the roster: how many slots, what each slot
@@ -109,7 +109,7 @@ const FULL_GM: DraftRules = {
 /**
  * Package Deal: players come up in pairs and each slot holds a pair, so the
  * draft is three pairs a side. Positions sort themselves out at the end, when
- * the six become your best five (lib/packageDeal).
+ * the six become your best five (src/domain/modes/packageDeal).
  */
 const PACKAGE: DraftRules = {
   id: "package",

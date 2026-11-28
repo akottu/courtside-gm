@@ -4,7 +4,7 @@ import { handleMatch, type MatchBody } from "@/server/matchServer";
 import { MatchRuleError } from "@/domain/pvp/pvpEngine";
 import { getAdminClient } from "@/server/supabaseAdmin";
 
-// Head-to-head moves; the logic lives in lib/matchServer.
+// Head-to-head moves; the logic lives in src/server/matchServer.
 export const runtime = "nodejs";
 export const maxDuration = 30;
 export const dynamic = "force-dynamic";

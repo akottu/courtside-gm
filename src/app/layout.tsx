@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
   // No canonical here: it would be inherited by every page and point them all
-  // at the home page. Each indexable page sets its own (lib/seo pageMeta).
+  // at the home page. Each indexable page sets its own (src/app/_shared/seo pageMeta).
   robots: {
     index: true,
     follow: true,

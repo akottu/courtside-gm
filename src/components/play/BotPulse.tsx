@@ -6,7 +6,7 @@ const KEY = "csgm:bot-pulse";
 const EVERY_MS = 3 * 60_000;
 
 /**
- * Keeps the bots (lib/bots) going: while someone has the site open, their
+ * Keeps the bots (src/domain/pvp/bots) going: while someone has the site open, their
  * browser pings /api/bots/tick every few minutes. The server only does what
  * the bots had planned for by then, so extra pings are harmless.
  */

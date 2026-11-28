@@ -3,10 +3,10 @@ import { runBotTick } from "@/server/botTick";
 import { getAdminClient } from "@/server/supabaseAdmin";
 
 /**
- * Runs the bots (lib/botTick). Anyone may call it: a pass only does what the
+ * Runs the bots (src/server/botTick). Anyone may call it: a pass only does what the
  * bots had planned for a moment that's already come, so calling it more
  * often can't make them do more, only sooner. Visitors' browsers ping it
- * (components/BotPulse), and a scheduled GitHub Action calls it too.
+ * (src/components/play/BotPulse), and a scheduled GitHub Action calls it too.
  */
 export const runtime = "nodejs";
 export const maxDuration = 60;

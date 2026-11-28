@@ -1,5 +1,5 @@
 /**
- * One pass of the bots' activity (see lib/bots). Safe to run as often as
+ * One pass of the bots' activity (see src/domain/pvp/bots). Safe to run as often as
  * anyone likes: everything a bot does is planned for a set moment in its
  * online window, and a pass only does what's due and not done yet.
  *
@@ -180,7 +180,7 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
   });
 
   // 10. Leaderboards that have closed pay out: yesterday's Daily Draft, last
-  //     week's Weekly Challenge (once each; lib/leaderboardPayouts).
+  //     week's Weekly Challenge (once each; src/server/leaderboardPayouts).
   await step("daily payout", async () => {
     log.push(...(await payDailyDraft(db, new Date(now))));
     return null;

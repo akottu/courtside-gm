@@ -1,6 +1,6 @@
 /**
  * Every pool's entries, read from the compact generated data
- * (lib/poolData.generated.ts) and expanded one pool at a time, when first used.
+ * (src/domain/players/poolData.generated.ts) and expanded one pool at a time, when first used.
  */
 import { decodeEntry, decodePool, type CompactPools } from "./poolCodec";
 import { POOL_DATA_JSON } from "./poolData.generated";
@@ -23,7 +23,7 @@ export function hasPool(id: string): boolean {
   return id in load().pools;
 }
 
-/** A pool's entries, exactly as in data/pools/<id>.json ([] for an unknown id). */
+/** A pool's entries, exactly as in src/content/pools/<id>.json ([] for an unknown id). */
 export function poolEntries(id: string): PoolEntry[] {
   let entries = cache.get(id);
   if (!entries) {

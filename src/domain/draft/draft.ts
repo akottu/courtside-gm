@@ -121,16 +121,16 @@ export interface DraftState {
    * its first.
    */
   downhill?: { user: number | null; cpu: number | null };
-  /** Package Deal: each stand-in player id's real pair of players (lib/packageDeal). */
+  /** Package Deal: each stand-in player id's real pair of players (src/domain/modes/packageDeal). */
   packages?: Record<number, [Player, Player]>;
-  /** X-Factor (Custom Games only): every pool player's trait and its chance per game (lib/xfactor). */
+  /** X-Factor (Custom Games only): every pool player's trait and its chance per game (src/domain/modes/xfactor). */
   xfactor?: XFactorState;
   /**
    * Which mode this is, when the rules alone can't tell (Deficit, Falling
    * Price, Sealed List, Mystery): the CPU plays each mode's own tiers.
    */
   mode?: string;
-  /** Mystery: the hints each side bought on the player up now, and its total spent on hints (lib/mysteryBrain). */
+  /** Mystery: the hints each side bought on the player up now, and its total spent on hints (src/domain/cpu/mysteryBrain). */
   mysteryHints?: MysteryHints;
 }
 
@@ -314,7 +314,7 @@ function normalizeAction(action: BidAction, budget: number): { passed: boolean; 
 }
 
 /**
- * What the CPU side bids on the current player (lib/cpuBrain, with each
+ * What the CPU side bids on the current player (src/domain/cpu/cpuBrain, with each
  * mode's own tiers). Bots that play as the user use it on a flipped state
  * (flipPerspective) with their own difficulty.
  */
@@ -684,7 +684,7 @@ export function nominate(state: DraftState, side: Side, playerId: number): Draft
   };
 }
 
-/** Who the CPU side nominates (lib/cpuBrain). */
+/** Who the CPU side nominates (src/domain/cpu/cpuBrain). */
 export function cpuNominationFor(
   state: DraftState,
   difficulty: CpuDifficulty | undefined = state.difficulty,

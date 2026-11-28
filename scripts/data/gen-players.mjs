@@ -1,4 +1,4 @@
-// Generates data/players.json from compact tuples.
+// Generates src/content/players.json from compact tuples.
 // Tuple: [name, position, era, teams[], rating, accolades[], tagCodes, extraPositions?]
 // tagCodes: H=hall-of-fame, N=nba-75, D=2010s-stars, M=modern-day
 // extraPositions (optional 8th element): additional eligible positions for
@@ -653,7 +653,7 @@ const players = P.map(([name, position, era, teams, rating, accolades, tagStr, e
   categories: tagStr.split("").map((c) => TAG_MAP[c]),
 }));
 
-writeFileSync(new URL("../src/content/players.json", import.meta.url), JSON.stringify(players, null, 2) + "\n");
+writeFileSync(new URL("../../src/content/players.json", import.meta.url), JSON.stringify(players, null, 2) + "\n");
 
 console.log(`Wrote ${players.length} players.`);
 const byTag = {};

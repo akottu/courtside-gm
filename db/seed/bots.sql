@@ -1,5 +1,5 @@
 -- Bot accounts: ten fake GMs that fill leaderboards and play like people
--- (lib/bots.ts, lib/botTick.ts). Their ids are fixed because the code lists
+-- (src/domain/pvp/bots.ts, src/server/botTick.ts). Their ids are fixed because the code lists
 -- them. Each needs an auth.users row for the profiles foreign key.
 -- Safe to re-run.
 

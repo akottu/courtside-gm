@@ -29,7 +29,7 @@ export default function BidInput({
   onPass: onPassProp,
   timed = true,
 }: BidInputProps) {
-  // The first bid or pass of a draft counts it as started (lib/track).
+  // The first bid or pass of a draft counts it as started (src/data/track).
   const onSubmit = (amount: number) => {
     trackDraftStarted();
     onSubmitProp(amount);

@@ -24,7 +24,7 @@ create policy "Ratings are public"
 
 create table if not exists public.cpu_ratings (
   mode text not null,
-  tier text not null,                  -- 'rookie' … 'legend' (lib/cpu.ts CPU_TIER_IDS)
+  tier text not null,                  -- 'rookie' … 'legend' (src/domain/cpu/cpu.ts CPU_TIER_IDS)
   rating integer not null,
   wins integer not null default 0,
   losses integer not null default 0,

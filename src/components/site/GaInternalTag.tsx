@@ -11,7 +11,7 @@ const ADMIN_EMAIL = "akottu@gmail.com";
  * is the admin.  GA4's "Internal Traffic" data filter (set to Active) will
  * then exclude these events from reports.
  *
- * The same check keeps the admin out of the funnel tracking (lib/track), and
+ * The same check keeps the admin out of the funnel tracking (src/data/track), and
  * records the day's visit once it's known.
  *
  * Uses the Supabase singleton directly instead of useAuth() so it can render
