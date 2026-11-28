@@ -91,8 +91,8 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; color: str
   },
   {
     value: "superstar",
-    label: "Superstar",
-    full: "Superstar",
+    label: "All-NBA",
+    full: "All-NBA",
     color: "#f87171",
     desc: "Sharp reads on every player, and it rarely wastes money.",
   },

@@ -49,7 +49,7 @@ export const GAUNTLET_TIERS: { difficulty: CpuDifficulty; name: string; emoji: s
   { difficulty: "pro", name: "Pro", emoji: "⚡", color: "#86efac" },
   { difficulty: "starter", name: "Starter", emoji: "🏀", color: "#fbbf24" },
   { difficulty: "all-star", name: "All-Star", emoji: "⭐", color: "#fcd34d" },
-  { difficulty: "superstar", name: "Superstar", emoji: "💫", color: "#f87171" },
+  { difficulty: "superstar", name: "All-NBA", emoji: "💫", color: "#f87171" },
   { difficulty: "hall-of-fame", name: "Hall of Fame", emoji: "🏛️", color: "#ef4444" },
   { difficulty: "legend", name: "Legend", emoji: "👑", color: "#c084fc" },
 ];

@@ -162,7 +162,7 @@ function DraftPageInner() {
     const diffParam = searchParams.get("diff");
     const baseDifficulty: CpuDifficulty =
       diffParam && CPU_DIFFICULTIES.has(diffParam) ? (diffParam as CpuDifficulty) : "starter";
-    // Weekly challenge is always a Superstar CPU (the old "hard")
+    // Weekly challenge is always an All-NBA CPU (the old "hard")
     const difficulty: CpuDifficulty = challenge ? "superstar" : baseDifficulty;
     initializedRef.current = true;
     startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly, difficulty, scrubsOnly);

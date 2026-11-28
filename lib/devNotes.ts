@@ -152,7 +152,7 @@ export const DEV_NOTES: DevNote[] = [
         "Chemistry that rewards a real stack",
         "Players from the same franchise now get +1 for each one on your roster: two give +2 each, three +3 each, five +5 each. Stacks are rare, so they're worth chasing. (Team legends pools skip chemistry, since every roster there is one franchise.)",
       ],
-      ["Smarter top CPUs", "Superstar, Hall of Fame and Legend never bid more than $1 over what you have left."],
+      ["Smarter top CPUs", "All-NBA, Hall of Fame and Legend never bid more than $1 over what you have left."],
       ["Roster tabs on phones", "Switch between your roster and the CPU's during a draft."],
       ["One recap everywhere", "Saved games open to the same full recap you see right after a draft."],
       ["Draft Highlights", "Biggest Steal, MVP and Biggest Spend, with the MVP from the team that won the series."],

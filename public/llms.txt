@@ -30,7 +30,7 @@
 
 ## Opponents and ratings
 
-- Play the CPU at seven levels: Rookie, Pro, Starter, All-Star, Superstar, Hall of Fame, Legend (rated about 300 up to 2100). Each level's rating moves with its results against people.
+- Play the CPU at seven levels: Rookie, Pro, Starter, All-Star, All-NBA, Hall of Fame, Legend (rated about 300 up to 2100). Each level's rating moves with its results against people.
 - Play online (rated 1v1, a day per move), challenge a friend with an invite link, or play group drafts of 3–8 GMs.
 - Every mode has its own Elo-style rating, starting at 1000. A 300-point gap is about a 64% chance to win. Games against the CPU and against people both count.
 - Some GMs online and on leaderboards are AI GMs run by the site.

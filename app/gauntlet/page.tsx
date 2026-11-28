@@ -37,7 +37,7 @@ const GAUNTLET_TIERS: { name: string; difficulty: CpuDifficulty; color: string; 
   { name: "Pro", difficulty: "pro", color: "text-green-300", emoji: "⚡", rounds: 5 },
   { name: "Starter", difficulty: "starter", color: "text-amber-400", emoji: "🏀", rounds: 5 },
   { name: "All-Star", difficulty: "all-star", color: "text-amber-300", emoji: "⭐", rounds: 5 },
-  { name: "Superstar", difficulty: "superstar", color: "text-red-400", emoji: "💫", rounds: 5 },
+  { name: "All-NBA", difficulty: "superstar", color: "text-red-400", emoji: "💫", rounds: 5 },
   { name: "Hall of Fame", difficulty: "hall-of-fame", color: "text-red-500", emoji: "🏛️", rounds: 5 },
   { name: "Legend", difficulty: "legend", color: "text-purple-400", emoji: "👑", rounds: Infinity },
 ];
@@ -108,7 +108,7 @@ const TIER_HEX: Record<string, string> = {
   Pro: "#86efac",
   Starter: "#fbbf24",
   "All-Star": "#fcd34d",
-  Superstar: "#f87171",
+  "All-NBA": "#f87171",
   "Hall of Fame": "#ef4444",
   Legend: "#c084fc",
 };
@@ -130,7 +130,7 @@ function saveBest(n: number) {
 }
 
 /** Names short enough for seven to sit side by side on a phone. */
-const SHORT_TIER: Record<string, string> = { Superstar: "Super", "Hall of Fame": "HOF" };
+const SHORT_TIER: Record<string, string> = { "Hall of Fame": "HOF" };
 
 /** The seven tiers, the one you're in lit up, rounds cleared as pips. */
 function Climb({ round, compact = false }: { round: number; compact?: boolean }) {

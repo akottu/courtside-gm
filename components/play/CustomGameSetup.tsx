@@ -52,7 +52,7 @@ const TIER_NAMES: Record<string, string> = {
   pro: "Pro",
   starter: "Starter",
   "all-star": "All-Star",
-  superstar: "Superstar",
+  superstar: "All-NBA",
   "hall-of-fame": "HOF",
   legend: "Legend",
 };

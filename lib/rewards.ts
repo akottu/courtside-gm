@@ -68,7 +68,7 @@ async function grant(db: SupabaseClient, userId: string, source: string, ref: st
 }
 
 /** The Gauntlet's levels, five rounds each; Legend goes on for as long as you last. */
-const GAUNTLET_LEVELS = ["Rookie", "Pro", "Starter", "All-Star", "Superstar", "Hall of Fame"];
+const GAUNTLET_LEVELS = ["Rookie", "Pro", "Starter", "All-Star", "All-NBA", "Hall of Fame"];
 
 /**
  * When this Gauntlet win completes a level (round 5, 10, 15… of the run),

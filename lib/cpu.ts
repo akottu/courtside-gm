@@ -35,7 +35,7 @@ export type CpuTier = (typeof CPU_TIER_IDS)[number];
 
 /**
  * A group CPU seat's tier, from its user_id ("cpu-<tier>-<uuid>"). Seats made
- * before the seven tiers say easy, medium or hard (Pro, Starter, Superstar).
+ * before the seven tiers say easy, medium or hard (Pro, Starter, All-NBA).
  */
 export function cpuSeatTier(userId: string): CpuTier {
   const tier = [...CPU_TIER_IDS, "easy", "medium", "hard"].find((t) => userId.startsWith(`cpu-${t}-`));
@@ -77,7 +77,7 @@ export const DIFFICULTY_LABELS: Record<string, string> = {
   pro: "Pro",
   starter: "Starter",
   "all-star": "All-Star",
-  superstar: "Superstar",
+  superstar: "All-NBA",
   "hall-of-fame": "Hall of Fame",
   legend: "Legend",
   easy: "Easy",
@@ -343,7 +343,7 @@ export function getCpuBid({
   // Higher chance on elite players — the CPU has favorites too.
   let isOverpay = false;
   if (player.rating >= 93 && r() < 0.15) {
-    // Superstar splurge — CPU goes all-in
+    // All-NBA splurge — CPU goes all-in
     bid *= 1.4 + r() * 0.4;
     isOverpay = true;
   } else if (r() < 0.08 && player.rating >= 85) {
@@ -437,7 +437,7 @@ export function getCpuBid({
     const asMinBid = player.rating >= 92 ? 4 : player.rating >= 87 ? 3 : player.rating >= 82 ? 1 : 0;
     bid = Math.max(bid, Math.min(asMinBid, budget));
   } else if (level <= 4) {
-    // ── SUPERSTAR: strategic passing, budget bullying (old "hard") ─
+    // ── ALL-NBA: strategic passing, budget bullying (old "hard") ─
     if (player.rating < avg - 3 && slotsRemaining > 1) {
       return { passed: true, amount: 0 };
     }
@@ -481,7 +481,7 @@ export function getCpuBid({
     bid = Math.max(bid, Math.min(ssMinBid, budget));
   } else if (level <= 5) {
     // ── HALL OF FAME: tighter counters, chemistry hunting ──────────
-    // Everything Superstar does, but sharper and with chemistry bias.
+    // Everything All-NBA does, but sharper and with chemistry bias.
     if (player.rating < avg - 2 && slotsRemaining > 1) {
       return { passed: true, amount: 0 };
     }
