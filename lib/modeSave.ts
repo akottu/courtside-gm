@@ -116,7 +116,7 @@ export async function saveModeGame(client: SupabaseClient, params: ModeSaveParam
   if (params.startBudget !== undefined) row.start_budget = params.startBudget;
 
   let { data, error } = await client.from("games").insert(row).select("id").single();
-  // Before supabase/start-budget.sql has run the column doesn't exist; save without it.
+  // Before db/schema/02-games.sql has run the column doesn't exist; save without it.
   if (error && "start_budget" in row && /start_budget/.test(error.message)) {
     delete row.start_budget;
     ({ data, error } = await client.from("games").insert(row).select("id").single());

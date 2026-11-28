@@ -1,6 +1,6 @@
 # Courtside GM: Fixes & Restructure Plan
 
-Status: **Phases 0 and 1 done** (PRs #5, #6; lockdown SQL run). **Phase 2 in progress** (branch `phase-2-standards`). Each phase needs approval before work starts.
+Status: **Phases 0 and 1 done** (PRs #5, #6; lockdown SQL run). **Phase 2 done** (PR #7). **Phase 3 in review** (branch `phase-3-db`). Each phase needs approval before work starts.
 
 > **Line numbers may be stale.** 50 commits (about 14k lines) landed on `main` between the review and the start of Phase 1. Re-verify every finding against the current code before acting on it.
 
@@ -91,7 +91,7 @@ These are live risks today, independent of the restructure. Verify each one agai
   - Problem: `app/api/admin/regen-titles/route.ts:57` only compares `body.adminEmail` to an email hardcoded in the source.
   - Fix: verify the Bearer JWT, check the user ID against an `ADMIN_USER_IDS` env var, and remove the email from the code. The `CREATOR_ID` and `SYSTEM` prompt are duplicated with `generate-title`; dedupe them later in Phase 5.
 - [x] **0.2 Anyone can create coins.** **Status:** Code done: `/api/games/rewards` + `coin_awards` ledger (once per award, 5000/day cap, 30-minute window). Lockdown SQL (part B) pending.
-  - Problem: `supabase/coins.sql:35-58`. `award_coins(amount)` and `award_coins_server(uid, amount)` are SECURITY DEFINER with the default PUBLIC execute permission. The browser calls `award_coins` with the amount it computed itself (`components/GameSaveIndicator.tsx:112,129,154`).
+  - Problem: `db/schema/coins.sql:35-58`. `award_coins(amount)` and `award_coins_server(uid, amount)` are SECURITY DEFINER with the default PUBLIC execute permission. The browser calls `award_coins` with the amount it computed itself (`components/GameSaveIndicator.tsx:112,129,154`).
   - Fix:
     - `revoke all ... from public` on both functions.
     - Grant `award_coins_server` to `service_role` only.
@@ -100,9 +100,9 @@ These are live risks today, independent of the restructure. Verify each one agai
   - Problem: `purchase_pool(pool_id, cost)` and `purchase_cosmetic(cosmetic_id, cost)` accept `cost` from the browser, so a cost of 0 or a negative cost works.
   - Fix: look up prices on the server, and revoke from public.
 - [ ] **0.4 The profile update policy is too broad.**
-  - Problem: `supabase/schema.sql:137`. Users can update any column of their own profile row, including `coins`, `purchased_*`, `unlocked_pools`, `streak_*`, `gm_title` and `username`.
+  - Problem: `db/schema/schema.sql:137`. Users can update any column of their own profile row, including `coins`, `purchased_*`, `unlocked_pools`, `streak_*`, `gm_title` and `username`.
   - Fix: column-level `grant update (display_name, avatar_url, email_notifications)`, or move these fields to a table that only the server writes.
-- [x] **0.5 `guest_tokens` has no RLS** (`supabase/guest-tokens.sql`). **Status:** the production audit shows RLS is already on, with no policies; nothing to do.
+- [x] **0.5 `guest_tokens` has no RLS** (`db/schema/guest-tokens.sql`). **Status:** the production audit shows RLS is already on, with no policies; nothing to do.
   - Fix: enable RLS with no policies, so only the server can use the table.
 - [x] **0.6 Notification spoofing and possible XSS.** **Status:** Done: `invite` op only, server-built wording and same-site link; the bell only follows same-site paths.
   - Problem: the `send` op in `app/api/notifications/route.ts:62-83` lets any user send any title, body and `link` to any user. `components/NotificationBell.tsx:53` renders `link` in `<Link href>`, which allows `javascript:` URLs.
@@ -131,7 +131,7 @@ These are live risks today, independent of the restructure. Verify each one agai
 - [x] **0.11 A host who also plays can see sealed bids.** **Status:** Done: the view is refused and hidden while the host is playing.
   - Problem: `app/api/group/host-view/route.ts:36` checks only `host_id`. When `host_plays` is set (`group/route.ts:94`), the host can read all bids and then resubmit their own list, because the list is upserted (`group/route.ts:538`).
   - Fix: reject the request when the host is seated, or until all lists are in.
-- [ ] **0.12 Database policy holes.** **Status:** lockdown written in `supabase/phase0-lockdown.sql` from the 2026-11-25 production audit; run it after deploy. It covers tournaments, challenges (column grants), friendships, profile columns, and a new finding: production let anyone read live round-by-round group bids. Deferred, low risk: public read of profiles and games (coins and email setting visible), chat display-name spoofing, and `get_friends(for_user)`.
+- [ ] **0.12 Database policy holes.** **Status:** lockdown written in `db/schema/phase0-lockdown.sql` from the 2026-11-25 production audit; run it after deploy. It covers tournaments, challenges (column grants), friendships, profile columns, and a new finding: production let anyone read live round-by-round group bids. Deferred, low risk: public read of profiles and games (coins and email setting visible), chat display-name spoofing, and `get_friends(for_user)`.
   - `daily-tournament.sql:26-32`: any authenticated user can UPDATE any tournament, and INSERT is `with check (true)`. Fix: drop both policies; the server uses the service role.
   - `challenges.sql:39-42`: the claimer can rewrite any column. Fix: claim through an RPC, or limit the columns.
   - `friendships.sql:33`: the UPDATE policy has no WITH CHECK, so a requester can accept their own request. Fix: add a WITH CHECK. Also, `get_friends(for_user)` returns anyone's friend list.
@@ -229,51 +229,16 @@ These are live risks today, independent of the restructure. Verify each one agai
 
 ## Phase 3: Database layer (`db/`)
 
-- [ ] **3.1 Move the scripts and update references.**
-  - Move `supabase/*.sql` to `db/schema/` unchanged, then remove `supabase/`.
-  - Update references in:
-    - `README.md`
-    - `docs/dev-prod-setup.md`
-    - `app/api/cron/backfill/route.ts:12`
-    - `components/AlternativeModes.tsx:292,485`
-    - `lib/fillers.ts:3`
-    - `lib/modeSave.ts:106`
-    - `db/schema/schema.sql:4`
-- [ ] **3.2 Write `db/DESIGN.md`:**
-  - Every table: columns, purpose, relationships.
-  - RLS policies, and the database functions (`get_leaderboard()` and others).
-  - Which layer reads or writes each table.
-  - **The run order for a fresh database:**
-    - `pvp.sql` runs before `chat`, `guest-*`, `host-only`, `spectator-results`, `public-profiles` (`ratings`) and `tournament-group-match`.
-    - `gm-titles` runs before `friendships`.
-    - `daily-tournament` runs before `tournament-group-match`.
-  - **Known drift:** production has `profiles.gm_title_reason` (used in `usernames.sql:122`), but no script creates it. Document the real production schema.
-- [ ] **3.3 Write `db/CLAUDE.md`:**
-  - Every table must have RLS.
-  - Scripts must be safe to re-run (`if not exists`, `drop policy if exists`).
-  - SECURITY DEFINER functions need a fixed `search_path` and explicit grants and revokes.
-  - Update `DESIGN.md` with every change.
-  - Never call these scripts migrations.
-- [ ] **3.4 Fix the broken scripts:**
-  - `host-only.sql:14,19`: `CREATE POLICY IF NOT EXISTS` is invalid. Use `drop policy if exists` followed by `create`.
-  - `guest-members.sql`: changing `user_id` to text conflicts with the policies in `pvp.sql:254,455` and with `is_group_member` (`pvp.sql:228`). Verify what production actually has.
-  - Scripts that fail on a second run:
-    - `create policy` without a drop: `challenges`, `friendships`, `global-chat`, `in-app-notifications`.
-    - Unguarded `alter publication … add table`: `chat.sql:37`, `global-chat.sql:24`.
-    - The backfill loop in `usernames.sql`.
-  - `handle_new_user` is defined in both `schema.sql:166` and `pvp.sql:384`. Keep one.
-  - The `games_mode_valid` check lists 3 modes in `schema.sql` and 10 in `mode-constraint.sql`. Keep one.
-  - `pvp.sql:411-415` and `457-461` are duplicate blocks. Remove one.
-  - `usernames.sql:42-67`: the collision retry is dead code, because the unique error fires on write. Also, a direct update bypasses `change_username`'s validation.
-- [ ] **3.5 Constraints and indexes:**
-  - Add indexes on `challenges.creator_id` and `challenger_id`, `group_lists.user_id`, `match_bids.user_id`, `matches.winner_id`, `daily_tournaments.group_match_id` and `global_chat.user_id`.
-  - Remove `idx_profiles_username`, which duplicates the UNIQUE index. Reconsider the low-value `friendships_status_idx`.
-  - Add a foreign key on `daily_tournaments.winner_id`.
-  - Add `on delete` rules to the `challenges` foreign keys.
-  - Make `in_app_notifications.read` and `created_at` NOT NULL, and add a check on `type`.
-  - Make friendship pairs unique on `(least(a,b), greatest(a,b))`.
-  - `daily_tournaments.date` holds week strings. Rename it or add a check.
-  - Make naming consistent: lowercase SQL, the `public.` prefix, one index naming style, and snake_case policy names.
+Status: done on branch `phase-3-db` (2026-11-28). Built from the production audit, not the old scripts. Decision: `db/schema/` holds one file per area describing the database as it is; the 47 old scripts are kept only in git history.
+
+- [x] **3.1 Move the scripts and update references.** `supabase/` is gone. Added `db/tools/schema-audit.sql` and `db/tools/definitions.sql` (read-only) to compare any database with `db/schema/`.
+- [x] **3.2 `db/DESIGN.md`:** every table, function and policy, who reads and writes each, the realtime tables, known gaps, and the run order for a fresh database. The old run-order questions (`pvp.sql` before `chat`, …) went away with the area files.
+- [x] **3.3 `db/CLAUDE.md`:** folders, how to make a change, rules, terminology.
+- [x] **3.4 Fix the broken scripts:** replaced instead of repaired. `db/schema/00-setup.sql`…`10-realtime.sql` were checked on an empty Postgres (PGlite): every file runs, and runs again. Seeds (bots, CPU ratings, admins) moved to `db/seed/`.
+  - The audit found production missing four tables the code uses (`admins`, `funnel_events`, `match_hints`, `match_secret_states`) and a broken `is_group_member` (text vs uuid). Fixed by `db/changes/2026-11-28-1-production-catch-up.sql` (run) and `2026-11-28-2-match-new-schema.sql`.
+  - `migrations_done` renamed `one_time_updates`.
+- [x] **3.5 Constraints and indexes** (in the catch-up script and `schema/`): 13 indexes for per-player lookups and account deletion; 4 redundant indexes dropped; one naming style; `on delete` rules for challenges, match winners and tournament group matches; notification `read`/`created_at` not null and a `type` check; one friendship per pair; duplicate and unused policies dropped; grants limited to what the browser does; 7 unused functions dropped.
+  - Not done: a foreign key on `daily_tournaments.winner_id` (a CPU can win with a non-uuid id; recorded as a bug) and renaming `daily_tournaments.date` (feature hidden; column commented instead).
 
 ---
 

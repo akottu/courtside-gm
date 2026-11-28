@@ -36,9 +36,9 @@ Read [docs/standards/architecture-standards.md](docs/standards/architecture-stan
 | API | `app/api/` | server, domain |
 | Server (secrets, admin DB) | `lib/*Server.ts` and files with `import "server-only"` | domain, database |
 | Domain (pure game rules) | the rest of `lib/` | domain only |
-| Database | `supabase/*.sql` | — |
+| Database | `db/` (see [db/CLAUDE.md](db/CLAUDE.md)) | — |
 
-Target folders (`src/hooks`, `src/data`, `src/server`, `src/domain`, `db/`) arrive in Phase 4 of `fixes.md`; until then put new code in today's folder for its layer.
+Target folders (`src/hooks`, `src/data`, `src/server`, `src/domain`) arrive in Phase 4 of `fixes.md`; until then put new code in today's folder for its layer.
 
 ## Rules that matter most
 
@@ -61,13 +61,14 @@ Target folders (`src/hooks`, `src/data`, `src/server`, `src/domain`, `db/`) arri
 
 ## Database changes
 
-Add a script in `supabase/` (moving to `db/schema/` in Phase 3). Make it safe to re-run (`if not exists`, `drop policy if exists`). If code depends on it, say in the PR which runs first: additive scripts before the deploy, lockdowns after it.
+Read [db/CLAUDE.md](db/CLAUDE.md) first. Edit the area file in `db/schema/`, add a dated script in `db/changes/` for production, and update [db/DESIGN.md](db/DESIGN.md). Say in the PR whether the change script runs before or after the deploy.
 
 ## Docs
 
 - [docs/standards/architecture-standards.md](docs/standards/architecture-standards.md): layers, trust, where code goes
 - [docs/standards/coding-standards.md](docs/standards/coding-standards.md): TypeScript, naming, errors, API routes, tests
 - [docs/standards/react-standards.md](docs/standards/react-standards.md): components, pages, state, data loading, accessibility, styling
+- [db/DESIGN.md](db/DESIGN.md): every table, who reads and writes it, run order
 - [docs/standards/violations.md](docs/standards/violations.md): known gaps and the phase that fixes each one; don't add new ones
 - [fixes.md](fixes.md): the phased improvement plan and its status
 - [docs/dev-prod-setup.md](docs/dev-prod-setup.md): environments; [docs/live-pvp.md](docs/live-pvp.md): live PvP notes

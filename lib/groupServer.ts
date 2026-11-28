@@ -173,7 +173,7 @@ export async function settleGroup(
       .eq("match_id", match.id)
       .eq("user_id", f.userId);
   }
-  // Where each rating ended up, for "1015 → 1000 (−15)" (needs supabase/rating-after.sql).
+  // Where each rating ended up, for "1015 → 1000 (−15)" (needs db/schema/05-groups.sql).
   if (humans.length >= 2) {
     for (let i = 0; i < humans.length; i++) {
       const h = humans[i];
@@ -183,7 +183,7 @@ export async function settleGroup(
         .eq("match_id", match.id)
         .eq("user_id", h.userId);
       if (error) {
-        console.warn("[group] couldn't record ratings after (run supabase/rating-after.sql):", error.message);
+        console.warn("[group] couldn't record ratings after (run db/schema/05-groups.sql):", error.message);
         break;
       }
     }

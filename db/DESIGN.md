@@ -1,0 +1,185 @@
+# Database design
+
+Courtside GM runs on Supabase Postgres. This document describes every table, function and policy in the `public` schema as production has it (checked against the audit of 2026-11-28), which part of the app reads and writes each table, and how to build a fresh database.
+
+Rules for changing anything here: [db/CLAUDE.md](CLAUDE.md).
+
+---
+
+## 1. Folders
+
+| Folder | Holds | Runs on |
+|---|---|---|
+| `schema/` | The database as it is, one file per area, in run order | A fresh database (all files, in order) |
+| `seed/` | Starting data: bot accounts, CPU ratings, admins | A fresh database, after `schema/` |
+| `changes/` | Dated scripts that bring an existing database (production) up to `schema/` | Production, once each, in order |
+| `tools/` | Read-only checks: `schema-audit.sql`, `definitions.sql` | Any database, any time |
+
+## 2. Building a fresh database
+
+In the Supabase SQL Editor (or `psql`), in this order:
+
+1. `schema/00-setup.sql` through `schema/10-realtime.sql`, in number order.
+2. `seed/bots.sql`, `seed/cpu-ratings.sql`, then `seed/cpu-ratings-tuned.sql`.
+3. `seed/admins.sql`, with your email typed in the editor (never committed).
+4. Turn on Google sign-in (Authentication → Providers) and set the Site URL.
+
+Every file is safe to run again. Files in `changes/` are **not** needed on a fresh database; `schema/` already includes them.
+
+Dependencies behind the order: `01-profiles` comes first because almost everything references `profiles`. `06-social` needs `04-matches` and `05-groups` (match chat). `09-site` needs `05-groups` (tournaments). `10-realtime` needs every table it publishes.
+
+## 3. Conventions
+
+- **RLS is on for every table.** A table with no policies is server only: the service role (used by `app/api/` and server modules) bypasses RLS; browsers get nothing.
+- **Grants follow the app, not Supabase's defaults.** Every table script starts with `revoke all … from anon, authenticated` and grants back only what the browser does. Column grants limit which columns a player may update.
+- **`SECURITY DEFINER` functions** pin `search_path`, check the caller with `auth.uid()` where it matters, and grant `execute` only to the roles that call them.
+- **Naming:** lowercase SQL, `public.` prefix, indexes `<table>_<columns>_idx`, policies as a sentence ("Players read own bids").
+- **Eastern time:** "day" columns (`coin_awards.day`, `email_sends.day`, `poll_votes.poll`) are Eastern dates as text, e.g. `2026-11-25`, matching `currentDay()` in `lib/missions.ts`.
+
+Who writes, in the tables below: **Server** = API routes and server modules with the service role. **Browser** = the signed-in player through RLS. **Read** shows who can read rows.
+
+---
+
+## 4. Tables
+
+### 00 Setup
+
+| Table | Purpose | Writes | Read |
+|---|---|---|---|
+| `one_time_updates` | Ids of one-time data updates already done (e.g. `rating-scale-x3`, the 2026-11 rating stretch), so they never run twice | Server / SQL Editor | Server |
+
+### 01 Profiles
+
+| Table | Purpose | Writes | Read |
+|---|---|---|---|
+| `profiles` | One row per account: name, username, avatar, GM title, coins, purchases, pool unlocks, streak, email setting. PK `id` → `auth.users` (cascade) | Signup trigger; Browser: `display_name`, `avatar_url`, `username`, `email_notifications` only; Server: everything else | Everyone |
+| `admins` | Accounts that may open `/admin` (`requireAdmin`) | SQL Editor (`seed/admins.sql`) | Server |
+| `notifiable_users` (view) | Players with email on and an address: `id`, `display_name`, `email` | — | Server (`lib/sendEmail.ts`, email crons) |
+
+- Signup: trigger `on_auth_user_created` on `auth.users` runs `handle_new_user()`, which inserts a profile named "First L.". The browser (`lib/AuthContext.tsx`) then sets the short GM name and username.
+- `email_notifications` defaults to **true**. Unsubscribe links set it to false.
+- `username` is unique.
+
+### 02 Games
+
+| Table | Purpose | Writes | Read |
+|---|---|---|---|
+| `games` | Every finished game against the CPU, in any mode: rosters, ratings, series result, draft and series logs, recap, and (for rated games) the CPU level and rating change. FK `user_id` → `profiles` (cascade) | Browser inserts its own (see gap below); Server sets the rating columns | Everyone |
+
+- `games_mode_valid` lists every mode a game can be saved under. A new mode must be added here and in a `changes/` script before it ships.
+- Indexes: per player by date, by category, by mode; weekly challenge by week.
+
+### 03 Ratings
+
+| Table | Purpose | Writes | Read |
+|---|---|---|---|
+| `ratings` | A player's rating per mode (`format` holds the mode id), with wins and losses. PK (`user_id`, `format`) | Server, through `bump_rating()` | Everyone |
+| `cpu_ratings` | Each CPU level's rating per mode. PK (`mode`, `tier`). Starting values in `seed/` | Server, through `bump_cpu_rating()` | Everyone |
+
+### 04 Matches (head-to-head)
+
+All written by the server (`lib/matchServer.ts`, `/api/match`). Updates are version-checked: `.eq("version", n)`.
+
+| Table | Purpose | Read |
+|---|---|---|
+| `matches` | A head-to-head game: code, mode, format, both players, draft state, series, turn, version, ready/bid/miss flags, deadlines, winner and rating changes. `winner_id` is set null if that account is deleted | Its two players, its invitee, and anyone while `waiting` |
+| `match_secrets` | The match's seed (pool and dice) | Server |
+| `match_secret_states` | Mystery: the real draft per version while `matches.state` shows a masked one. Inserting the next version is the lock | Server |
+| `match_bids` | Each player's sealed bid per turn | The bidder |
+| `match_hints` | Mystery: hints a player bought per turn | The player |
+
+### 05 Groups
+
+Drafts for 2–8 players (Playoff Run, The Cut), with guests who play without an account. Written by the server (`lib/groupServer.ts`, `lib/groupOps.ts`, `/api/group`). In the member tables `user_id` is **text**: an account id or a guest id, so it has no foreign key.
+
+| Table | Purpose | Read |
+|---|---|---|
+| `group_matches` | The group: code, mode, format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
+| `group_members` | Seats: name, submitted, bid turn, misses, CPU flag, place, rating change | **Everyone** (see §7) |
+| `group_lists` | Sealed format: each player's bid list | The player |
+| `group_round_bids` | Rounds format: each player's bid per turn | The player |
+| `group_secrets` | The group's seed | Server |
+| `group_gauntlet_runs` | The Cut: each player's current run | Server |
+| `group_gauntlet_rounds` | The Cut: each finished round | Server |
+| `guest_tokens` | Each guest's secret token (`x-guest-id` + `x-guest-token`) | Server |
+
+### 06 Social
+
+| Table | Purpose | Writes | Read |
+|---|---|---|---|
+| `friendships` | One row per pair (unique either way round): requester, addressee, status | Only the friend functions | The two players |
+| `challenges` | "Beat my lineup": a saved draft and pool; claiming fills in the challenger's side. Creator deleted → challenge deleted; challenger deleted → unset | Browser: create, and claim (challenger columns only) | Everyone |
+| `chat_messages` | Chat inside one match or one group (exactly one parent) | Browser sends own | Everyone |
+| `global_chat` | The site-wide chat | Browser sends own | Everyone |
+| `in_app_notifications` | The bell menu: type, title, body, same-site link, read. `type` must be one of the 8 kinds `lib/notify.ts` sends | Server (`lib/notify.ts`); marked read via `/api/notifications` | The player |
+
+### 07 Economy
+
+Server only (`lib/rewards.ts`, `/api/games/rewards`, `/api/purchase`, crons). Balances and purchases live on `profiles`.
+
+| Table | Purpose |
+|---|---|
+| `coin_awards` | Every coin award, once. PK (`user_id`, `source`, `ref`) stops the same award twice; the 5,000-a-day cap is summed by `day` |
+| `email_sends` | One email of each kind per player per Eastern day |
+
+### 08 Franchise of the Month
+
+Server writes (`lib/franchiseServer.ts`, `/api/franchise`); everyone reads.
+
+| Table | Purpose |
+|---|---|
+| `franchise_teams` | One team per GM per month: roster, spent, version |
+| `franchise_checkins` | Each day a GM opened the board (only the GM reads their own) |
+| `franchise_lots` | Every lot ever on a month's board; a unique index allows one open lot per slot, which stops two servers refilling the same slot |
+| `franchise_results` | A finished month's standings and bracket |
+
+### 09 Site
+
+| Table | Purpose | Writes | Read |
+|---|---|---|---|
+| `daily_tournaments` | The weekly tournament (hidden until it ships). `date` holds a week string like `2026-W48` | Server | Everyone |
+| `poll_votes` | Daily poll votes: one per account or browser id per day, final | Server (`/api/poll`) | Server |
+| `funnel_events` | Anonymous visitor funnel | Server (`/api/track`) | Server (`/admin/funnel`) |
+
+---
+
+## 5. Functions
+
+| Function | Does | Callable by |
+|---|---|---|
+| `handle_new_user()` | Signup trigger: creates the profile | Trigger only |
+| `get_profile_by_username(uname)` | Public profile lookup | Everyone |
+| `get_leaderboard(min_games, limit)` | Net wins vs the CPU (capped at 100 rows) | Everyone |
+| `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200) | Everyone |
+| `get_player_title_stats(user_id)` | Stats behind a GM title | Server |
+| `bump_rating(user, format, change, won)` | Change a player's rating in one statement | Server |
+| `bump_cpu_rating(mode, tier, change, won)` | Change a CPU level's rating in one statement | Server |
+| `peek_match(id)`, `peek_group(id)` | A waiting match or group, for the join screen | Everyone |
+| `find_by_code(code)` | Join code → waiting group or match | Everyone |
+| `is_group_member(match)` | Is the caller seated in this group? (used by policies) | Everyone (answers for the caller) |
+| `send_friend_request`, `accept_friend_request`, `decline_friend_request`, `remove_friend` | Friendship changes, checked against the caller | Signed-in |
+| `get_friends(for_user)` | The caller's friends and requests | Signed-in |
+| `award_coins_server(uid, amount)` | Add coins to a balance | Server |
+| `update_daily_streak(user_id)` | Count today (Eastern) toward the streak | Server |
+
+`rls_auto_enable()` also exists in production: a Supabase-managed event trigger that turns RLS on for new tables. It isn't ours; `schema/` doesn't create it.
+
+## 6. Realtime
+
+Changes to these tables are pushed to browsers (each row still filtered by its select policy): `matches`, `group_matches`, `group_members`, `chat_messages`, `global_chat`, `franchise_lots`.
+
+## 7. Known gaps
+
+Tracked in [docs/standards/violations.md](../docs/standards/violations.md); listed here so nobody mistakes them for intent.
+
+- **`games` rows come from the browser,** so a player can insert a fake result (coins are decided on the server and capped). Phase 5.1.
+- **`group_members` is readable by everyone** (production policy `using (true)`): names, seats, guest ids and places. Guest ids alone don't let anyone act as a guest (that needs the token), but it's wider than needed. Review with the group pages in Phase 5.
+- **Chat names come from the browser** (`chat_messages.display_name`, `global_chat.user_name`).
+- **`get_friends(for_user)`** returns any player's list when given an id. The app never passes one.
+- **`profiles` is fully public,** including coins and the email setting.
+- **`daily_tournaments.winner_id` is a uuid but a CPU can win** with an id like `cpu-3`, so saving a CPU win fails. Fix before tournaments ship.
+- **`in_app_notifications_type_valid`** is `not valid` in production: checked for new rows only.
+
+## 8. Checking for drift
+
+Run `tools/schema-audit.sql` and `tools/definitions.sql` in the SQL Editor and compare with this document and `schema/`. Run them on dev and prod to compare the two. If production differs, write a `changes/` script; never edit production by hand without one.

@@ -175,7 +175,7 @@ export default function FunnelPage() {
                   modeInfo(p.options[1]).name,
                   `${p.people[1]} (${pct(p.people[1], p.people[0] + p.people[1])})`,
                 ])}
-                empty="No votes yet (run supabase/daily-poll.sql if you haven't)."
+                empty="No votes yet (run db/schema/09-site.sql if you haven't)."
               />
             </section>
           </>

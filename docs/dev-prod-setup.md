@@ -23,11 +23,7 @@ own Supabase credentials from Vercel's per-environment env vars.
 1. Go to [supabase.com/dashboard](https://supabase.com/dashboard)
 2. Click **New Project** → name it `courtside-gm-dev`
 3. Copy the **Project URL** and **anon public** key from Settings → API
-4. Run all the SQL migrations against the dev project:
-   - `supabase/schema.sql` (if it exists) or recreate tables manually
-   - `supabase/public-profiles.sql`
-   - `supabase/chat.sql`
-   - Any RLS policies and realtime subscriptions
+4. In the dev project's SQL Editor, run every file in `db/schema/` in number order, then the seeds in `db/seed/` (see [db/DESIGN.md](../db/DESIGN.md) §2). To compare dev with prod later, run `db/tools/schema-audit.sql` on both.
 
 ## Step 2: Configure Vercel Environment Variables
 

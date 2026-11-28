@@ -9,7 +9,7 @@
  * better than the one below, since the sim's luck (lib/luck) leaves the best
  * CPU winning about 97% against the worst.
  *
- * Ratings older than the stretch were converted once (supabase/rating-scale.sql):
+ * Ratings older than the stretch were converted once, in November 2026 (recorded in one_time_updates):
  * each one's distance from 1000 was tripled.
  */
 

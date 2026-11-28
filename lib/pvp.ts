@@ -91,7 +91,7 @@ export interface MatchRow {
   winner_id: string | null;
   host_rating_change: number | null;
   guest_rating_change: number | null;
-  /** The rating each side ended on (supabase/rating-after.sql; absent on older games). */
+  /** The rating each side ended on (db/schema/04-matches.sql; absent on older games). */
   host_rating_after?: number | null;
   guest_rating_after?: number | null;
   version: number;

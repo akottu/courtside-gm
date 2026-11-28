@@ -222,14 +222,14 @@ async function applyRatings(
     .update({ host_rating_change: changes.host, guest_rating_change: changes.guest })
     .eq("id", match.id);
   // Where each rating ended up, for "1015 → 1000 (−15)". Separate, so a
-  // database without supabase/rating-after.sql still records the changes.
+  // database without db/schema/04-matches.sql still records the changes.
   const after = (id: string) => rows.find((r) => r.user_id === id)?.rating ?? null;
   const { error: afterError } = await db
     .from("matches")
     .update({ host_rating_after: after(match.host_id), guest_rating_after: after(match.guest_id as string) })
     .eq("id", match.id);
   if (afterError)
-    console.warn("[match] couldn't record ratings after (run supabase/rating-after.sql):", afterError.message);
+    console.warn("[match] couldn't record ratings after (run db/schema/04-matches.sql):", afterError.message);
 }
 
 async function ratingRows(db: SupabaseClient, match: MatchRow) {
@@ -536,7 +536,7 @@ export async function handleMatch(
         if (shotClock) row.shot_clock = shotClock;
         if (inviteeId) row.invitee_id = inviteeId;
         let { data, error } = await db.from("matches").insert(row).select("id, code").single();
-        // Before supabase/modes-and-challenges.sql has run: plain matches still work.
+        // Before db/schema/04-matches.sql has run: plain matches still work.
         if (error && /mode|shot_clock|invitee_id/.test(error.message) && mode.id === "standard" && !inviteeId) {
           delete row.shot_clock;
           ({ data, error } = await db.from("matches").insert(row).select("id, code").single());
@@ -546,7 +546,7 @@ export async function handleMatch(
           if (error && /mode|shot_clock|invitee_id/.test(error.message)) {
             throw new HttpError(
               503,
-              "Game modes and challenges need a quick database update first (supabase/modes-and-challenges.sql).",
+              "Game modes and challenges need a quick database update first (db/schema/04-matches.sql).",
             );
           }
           throw new HttpError(500, error?.message ?? "Couldn't create the match.");
