@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import * as T from "../lib/recapTemplates";
-import { generateSeriesNarrative } from "../lib/narrative";
-import { personalizeRecap } from "../lib/pvp";
-import { simulateSeries } from "../lib/simulation";
-import playersData from "../data/players.json";
-import type { Player, Roster } from "../lib/types";
+import * as T from "@/domain/recap/recapTemplates";
+import { generateSeriesNarrative } from "@/domain/recap/narrative";
+import { personalizeRecap } from "@/domain/pvp/pvp";
+import { simulateSeries } from "@/domain/simulation/simulation";
+import playersData from "@/content/players.json";
+import type { Player, Roster } from "@/domain/types";
 
 const P = playersData as Player[];
 const banks = Object.entries(T).filter(([, v]) => Array.isArray(v)) as [string, string[]][];

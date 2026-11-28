@@ -11,7 +11,7 @@ How pages, components and hooks are written in Courtside GM (Next.js 14 App Rout
 - **Props in, events out.** A component receives data through props and reports actions through callback props (`onBid`, `onClose`). It does not fetch data or call Supabase itself.
 - **Type props** with a `type` or `interface` next to the component. Optional props have sensible defaults.
 - **Keep components small.** Over ~250 lines, split it into sub-components or move logic into a hook.
-- **Group by feature.** Components used by one feature live in its folder (`components/draft/`, `components/group/`). Shared building blocks (button, modal, page shell, centered message) live in `components/ui`.
+- **Group by feature.** Components used by one feature live in its folder (`components/draft/`, `components/group/`). Shared building blocks (button, modal, page shell, centered message) live in `src/components/ui/index`.
 - No unused props, and no components that nothing imports.
 
 ## 2. Pages (App Router)
@@ -64,7 +64,7 @@ Pick the smallest home for each piece of state:
 - **Search boxes debounce** input before querying (`useDebouncedValue`, Phase 6).
 - **Handle all three states:** loading, error and empty. "No games yet" is a real state, not a blank space.
 - **Realtime subscriptions** (Supabase channels) and intervals are created in an effect and cleaned up in its return function.
-- **Calls to our API as the signed-in user** go through `postAsUser` (`lib/getAccessToken.ts`), which attaches the access token.
+- **Calls to our API as the signed-in user** go through `postAsUser` (`src/data/getAccessToken.ts`), which attaches the access token.
 
 ## 5. Effects
 
@@ -93,7 +93,7 @@ Pick the smallest home for each piece of state:
 - **Use theme tokens, not hardcoded values.** Colors come from `tailwind.config.ts` (`background`, plus `brand` and `surface` tokens added in Phase 6), not `bg-[#0a0a0a]`.
 - **Font sizes come from the scale.** No `text-[11px]`; use the scale (with a `text-2xs` step added in Phase 6).
 - **Z-index comes from a small named scale** (base, dropdown, overlay, modal, toast), not `z-[9998]`.
-- Repeated class strings (primary button, card) become a shared component in `components/ui`, not a copied constant.
+- Repeated class strings (primary button, card) become a shared component in `src/components/ui/index`, not a copied constant.
 - Responsive: mobile first; add `sm:`/`md:` for larger screens.
 
 ## 9. Images and fonts

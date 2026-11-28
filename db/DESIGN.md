@@ -34,7 +34,7 @@ Dependencies behind the order: `01-profiles` comes first because almost everythi
 - **Grants follow the app, not Supabase's defaults.** Every table script starts with `revoke all … from anon, authenticated` and grants back only what the browser does. Column grants limit which columns a player may update.
 - **`SECURITY DEFINER` functions** pin `search_path`, check the caller with `auth.uid()` where it matters, and grant `execute` only to the roles that call them.
 - **Naming:** lowercase SQL, `public.` prefix, indexes `<table>_<columns>_idx`, policies as a sentence ("Players read own bids").
-- **Eastern time:** "day" columns (`coin_awards.day`, `email_sends.day`, `poll_votes.poll`) are Eastern dates as text, e.g. `2026-11-25`, matching `currentDay()` in `lib/missions.ts`.
+- **Eastern time:** "day" columns (`coin_awards.day`, `email_sends.day`, `poll_votes.poll`) are Eastern dates as text, e.g. `2026-11-25`, matching `currentDay()` in `src/domain/progression/missions.ts`.
 
 Who writes, in the tables below: **Server** = API routes and server modules with the service role. **Browser** = the signed-in player through RLS. **Read** shows who can read rows.
 
@@ -54,9 +54,9 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 |---|---|---|---|
 | `profiles` | One row per account: name, username, avatar, GM title, coins, purchases, pool unlocks, streak, email setting. PK `id` → `auth.users` (cascade) | Signup trigger; Browser: `display_name`, `avatar_url`, `username`, `email_notifications` only; Server: everything else | Everyone |
 | `admins` | Accounts that may open `/admin` (`requireAdmin`) | SQL Editor (`seed/admins.sql`) | Server |
-| `notifiable_users` (view) | Players with email on and an address: `id`, `display_name`, `email` | — | Server (`lib/sendEmail.ts`, email crons) |
+| `notifiable_users` (view) | Players with email on and an address: `id`, `display_name`, `email` | — | Server (`src/server/sendEmail.ts`, email crons) |
 
-- Signup: trigger `on_auth_user_created` on `auth.users` runs `handle_new_user()`, which inserts a profile named "First L.". The browser (`lib/AuthContext.tsx`) then sets the short GM name and username.
+- Signup: trigger `on_auth_user_created` on `auth.users` runs `handle_new_user()`, which inserts a profile named "First L.". The browser (`src/hooks/AuthContext.tsx`) then sets the short GM name and username.
 - `email_notifications` defaults to **true**. Unsubscribe links set it to false.
 - `username` is unique.
 
@@ -78,7 +78,7 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 
 ### 04 Matches (head-to-head)
 
-All written by the server (`lib/matchServer.ts`, `/api/match`). Updates are version-checked: `.eq("version", n)`.
+All written by the server (`src/server/matchServer.ts`, `/api/match`). Updates are version-checked: `.eq("version", n)`.
 
 | Table | Purpose | Read |
 |---|---|---|
@@ -90,7 +90,7 @@ All written by the server (`lib/matchServer.ts`, `/api/match`). Updates are vers
 
 ### 05 Groups
 
-Drafts for 2–8 players (Playoff Run, The Cut), with guests who play without an account. Written by the server (`lib/groupServer.ts`, `lib/groupOps.ts`, `/api/group`). In the member tables `user_id` is **text**: an account id or a guest id, so it has no foreign key.
+Drafts for 2–8 players (Playoff Run, The Cut), with guests who play without an account. Written by the server (`src/server/groupServer.ts`, `src/server/groupOps.ts`, `/api/group`). In the member tables `user_id` is **text**: an account id or a guest id, so it has no foreign key.
 
 | Table | Purpose | Read |
 |---|---|---|
@@ -111,11 +111,11 @@ Drafts for 2–8 players (Playoff Run, The Cut), with guests who play without an
 | `challenges` | "Beat my lineup": a saved draft and pool; claiming fills in the challenger's side. Creator deleted → challenge deleted; challenger deleted → unset | Browser: create, and claim (challenger columns only) | Everyone |
 | `chat_messages` | Chat inside one match or one group (exactly one parent) | Browser sends own | Everyone |
 | `global_chat` | The site-wide chat | Browser sends own | Everyone |
-| `in_app_notifications` | The bell menu: type, title, body, same-site link, read. `type` must be one of the 8 kinds `lib/notify.ts` sends | Server (`lib/notify.ts`); marked read via `/api/notifications` | The player |
+| `in_app_notifications` | The bell menu: type, title, body, same-site link, read. `type` must be one of the 8 kinds `src/server/notify.ts` sends | Server (`src/server/notify.ts`); marked read via `/api/notifications` | The player |
 
 ### 07 Economy
 
-Server only (`lib/rewards.ts`, `/api/games/rewards`, `/api/purchase`, crons). Balances and purchases live on `profiles`.
+Server only (`src/server/rewards.ts`, `/api/games/rewards`, `/api/purchase`, crons). Balances and purchases live on `profiles`.
 
 | Table | Purpose |
 |---|---|
@@ -124,7 +124,7 @@ Server only (`lib/rewards.ts`, `/api/games/rewards`, `/api/purchase`, crons). Ba
 
 ### 08 Franchise of the Month
 
-Server writes (`lib/franchiseServer.ts`, `/api/franchise`); everyone reads.
+Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone reads.
 
 | Table | Purpose |
 |---|---|

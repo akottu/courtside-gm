@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import playersData from "../data/players.json";
-import { CATEGORIES } from "../lib/categories";
+import playersData from "@/content/players.json";
+import { CATEGORIES } from "@/domain/players/categories";
 import {
   allPassList,
   bracketPlaces,
@@ -20,10 +20,10 @@ import {
   validateGroupList,
   type GroupLine,
   type GroupState,
-} from "../lib/groupDraft";
-import { setSeed } from "../lib/rng";
-import { CPU_TIER_IDS, cpuSeatTier, generateCpuSealedList } from "../lib/cpu";
-import { STARTING_BUDGET, type Player } from "../lib/types";
+} from "@/domain/pvp/groupDraft";
+import { setSeed } from "@/domain/rng";
+import { CPU_TIER_IDS, cpuSeatTier, generateCpuSealedList } from "@/domain/cpu/cpu";
+import { STARTING_BUDGET, type Player } from "@/domain/types";
 
 const P = playersData as Player[];
 const members = (n: number) => Array.from({ length: n }, (_, i) => ({ userId: `u${i}`, name: `GM ${i}` }));
@@ -261,7 +261,7 @@ test("a GM whose clock runs out passes, and the draft still finishes legally", (
 
 // Re-recorded on Nov 25 2026 after deliberate changes since Nov 5: new pools
 // (more drafts per run), the ratings passes and the seven CPU bidding styles.
-// Re-recorded Nov 27 2026: series luck now depends on the players dealt (lib/luck).
+// Re-recorded Nov 27 2026: series luck now depends on the players dealt (src/domain/simulation/luck).
 // Re-recorded Nov 28 2026: bracket seeds and series now count team chemistry.
 test("sealed group drafts are unchanged by the round-by-round refactor (golden digest)", () => {
   const { execSync } = require("node:child_process") as typeof import("node:child_process");

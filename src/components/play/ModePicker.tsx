@@ -1,0 +1,94 @@
+"use client";
+
+import Icon from "@/components/ui/Icon";
+import { modeInfo } from "@/components/home/modeInfo";
+import { ALT_MODE_COLOR, GAME_MODES, type GameModeId } from "@/domain/modes/modes";
+
+/** Custom Game's group modes: a bracket of GMs, or everyone climbing the same CPU ladder. */
+export const PLAYOFF_CHOICE = "playoff-run" as const;
+export const GAUNTLET_CHOICE = "gauntlet" as const;
+export type GroupModeId = typeof PLAYOFF_CHOICE | typeof GAUNTLET_CHOICE;
+export type ModeChoice = GameModeId | GroupModeId;
+
+export const isGroupChoice = (m: ModeChoice): m is GroupModeId => m === PLAYOFF_CHOICE || m === GAUNTLET_CHOICE;
+
+const GROUP_MODES = [
+  {
+    id: PLAYOFF_CHOICE,
+    name: "Playoff Run",
+    emoji: "🏆",
+    color: ALT_MODE_COLOR,
+    tagline: "One pool · a bracket · rated by how far you go",
+    available: true,
+  },
+  {
+    id: GAUNTLET_CHOICE,
+    name: "The Cut",
+    emoji: "✂️",
+    color: ALT_MODE_COLOR,
+    tagline: "Lowest team score is cut each round · last one standing",
+    available: true,
+  },
+];
+
+type Tile = { id: ModeChoice; name: string; emoji: string; color: string; tagline: string; available: boolean };
+
+/**
+ * The game mode, first thing on Online and Custom Game: Standard across the
+ * top, the alternative modes (group modes last) underneath. Ratings are kept per mode, so this
+ * is what a game is rated as.
+ */
+export default function ModePicker({
+  value,
+  onChange,
+  includeGroups = false,
+}: {
+  value: ModeChoice;
+  onChange: (mode: ModeChoice) => void;
+  /** Playoff Run and Gauntlet, the group games. */
+  includeGroups?: boolean;
+}) {
+  const oneVsOne = GAME_MODES as Tile[];
+  const groups = includeGroups ? (GROUP_MODES as Tile[]) : [];
+
+  // The same chips as the vs CPU page: icon and name, the chosen mode's line underneath.
+  const chip = (m: Tile) => {
+    const on = m.id === value;
+    const info = modeInfo(m.id === GAUNTLET_CHOICE ? "cut" : m.id);
+    return (
+      <button
+        key={m.id}
+        onClick={() => m.available && onChange(m.id)}
+        disabled={!m.available}
+        aria-pressed={on}
+        className={`inline-flex min-h-11 min-w-0 items-center gap-2 rounded-xl border px-3.5 text-left text-sm font-semibold transition ${
+          !m.available
+            ? "cursor-not-allowed border-neutral-900 opacity-40"
+            : on
+              ? "bg-[#1f1708] text-white"
+              : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
+        }`}
+        style={on ? { borderColor: info.color } : undefined}
+      >
+        <Icon name={info.icon} className="shrink-0" style={{ color: info.color }} />{" "}
+        <span className="truncate">{m.name}</span>
+      </button>
+    );
+  };
+  const chosen = [...oneVsOne, ...groups].find((m) => m.id === value);
+  const grid = "grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4";
+
+  return (
+    <div className="flex flex-col gap-3">
+      {includeGroups && <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">1v1</p>}
+      <div className={grid}>{oneVsOne.map(chip)}</div>
+      {groups.length > 0 && (
+        <>
+          <p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Group · 2–8 GMs</p>
+          <div className={grid}>{groups.map(chip)}</div>
+        </>
+      )}
+      {chosen && <p className="text-sm text-neutral-300">{chosen.tagline}</p>}
+    </div>
+  );
+}

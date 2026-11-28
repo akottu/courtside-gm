@@ -1,4 +1,4 @@
--- 04 Matches: head-to-head games between two players (lib/matchServer.ts).
+-- 04 Matches: head-to-head games between two players (src/server/matchServer.ts).
 -- The server writes everything; players read their own matches, open ones
 -- and their own bids. Writes are version-checked (`.eq("version", n)`).
 
@@ -41,7 +41,7 @@ create table if not exists public.matches (
   constraint matches_format_valid check (format in ('sealed', 'rounds', 'live')),
   constraint matches_visibility_valid check (visibility in ('private', 'public'))
 );
--- Head-to-head modes (lib/modes.ts GAME_MODES).
+-- Head-to-head modes (src/domain/modes/modes.ts GAME_MODES).
 alter table public.matches drop constraint if exists matches_mode_valid;
 alter table public.matches add constraint matches_mode_valid check (
   mode is null or mode in ('standard', 'blacktop', 'full-gm', 'deficit', 'mystery', 'nomination', 'sunk-cost', 'xfactor')

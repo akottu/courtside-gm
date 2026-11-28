@@ -7,7 +7,7 @@
 begin;
 
 -- ── 1. Tables the code uses that production never got ──────────────────
--- admins: lib/apiServer.ts requireAdmin(). Without it every admin page refuses.
+-- admins: src/server/apiServer.ts requireAdmin(). Without it every admin page refuses.
 create table if not exists public.admins (
   user_id uuid primary key references auth.users (id) on delete cascade
 );
@@ -206,7 +206,7 @@ grant execute on function public.decline_friend_request(uuid) to authenticated;
 grant execute on function public.remove_friend(uuid) to authenticated;
 grant execute on function public.get_friends(uuid) to authenticated;
 
--- Server only: GM titles (lib/gmTitles.ts).
+-- Server only: GM titles (src/server/gmTitles.ts).
 revoke execute on function public.get_player_title_stats(uuid) from public, anon, authenticated;
 grant execute on function public.get_player_title_stats(uuid) to service_role;
 

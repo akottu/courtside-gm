@@ -1,5 +1,5 @@
 -- 07 Economy: the coin ledger, email send log and daily streaks. Server only
--- (lib/rewards.ts, /api/purchase, the cron jobs). Coin balances and
+-- (src/server/rewards.ts, /api/purchase, the cron jobs). Coin balances and
 -- purchases live on profiles (01).
 
 -- Every coin award, once: the primary key stops the same award twice.

@@ -1,4 +1,4 @@
--- 08 Franchise of the Month (lib/franchise.ts, lib/franchiseServer.ts).
+-- 08 Franchise of the Month (src/domain/modes/franchise.ts, src/server/franchiseServer.ts).
 -- Everything is public to read (the league is public); only the server writes.
 
 -- One team per GM per month. roster: [{ "player_id": 123, "paid": 12, "at": "…" }].

@@ -21,24 +21,27 @@ npm run build         # production build: run before a PR
 
 CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck, tests and build on every PR.
 
-After changing any `data/pools/*.json`, run `npx tsx scripts/build-pool-data.ts` to regenerate `lib/poolData.generated.ts` (never edit it by hand; a test fails if it's stale).
+After changing any `src/content/pools/*.json`, run `npx tsx scripts/data/build-pool-data.ts` to regenerate `src/domain/players/poolData.generated.ts` (never edit it by hand; a test fails if it's stale).
 
 ## Layers
 
 Read [docs/standards/architecture-standards.md](docs/standards/architecture-standards.md) before adding a file.
 
-| Layer | Folder today | May import |
-|---|---|---|
-| Pages | `app/` | components, hooks, domain |
-| UI | `components/` | hooks, domain types/helpers |
-| State (hooks, contexts) | `lib/use*.ts`, `lib/*Context.tsx` | data, domain |
-| Data access (browser → Supabase / `/api`) | `lib/*Client.ts`, `lib/supabase.ts` | domain |
-| API | `app/api/` | server, domain |
-| Server (secrets, admin DB) | `lib/*Server.ts` and files with `import "server-only"` | domain, database |
-| Domain (pure game rules) | the rest of `lib/` | domain only |
-| Database | `db/` (see [db/CLAUDE.md](db/CLAUDE.md)) | — |
+Each folder has its own CLAUDE.md with its rules. ESLint (`.eslintrc.json`) fails the build on an import that crosses layers the wrong way.
 
-Target folders (`src/hooks`, `src/data`, `src/server`, `src/domain`) arrive in Phase 4 of `fixes.md`; until then put new code in today's folder for its layer.
+| Layer | Folder | May import |
+|---|---|---|
+| Pages | `src/app/` | components, hooks, domain, content (server-rendered files: also server) |
+| API routes | `src/app/api/` | server, domain, data queries that take a client |
+| UI | `src/components/` | hooks, domain, content |
+| State (hooks, contexts) | `src/hooks/` | data, domain, content |
+| Data access (browser → Supabase, `/api`, storage) | `src/data/` | domain |
+| Server (secrets, admin database) | `src/server/` | domain, content, data queries that take a client |
+| Domain (pure game rules) | `src/domain/` | domain, content |
+| Static content | `src/content/` | domain types |
+| Database | `db/` | — |
+
+Imports across folders use `@/…` (`@/` is `src/`); `../` imports are not allowed.
 
 ## Rules that matter most
 
@@ -46,13 +49,13 @@ Target folders (`src/hooks`, `src/data`, `src/server`, `src/domain`) arrive in P
 - **UI never touches the database.** Components get data from hooks; hooks call the data layer.
 - **Domain code is pure:** no React, Supabase, `fetch`, `process.env` or unseeded randomness.
 - **Server modules start with `import "server-only";`.** Secrets are read only on the server.
-- **API errors** are `{ error }` with a real HTTP status, via `HttpError` (`lib/apiServer.ts`).
+- **API errors** are `{ error }` with a real HTTP status, via `HttpError` (`src/server/apiServer.ts`).
 - **Admin routes** use `requireAdmin()`; **cron routes** start with `cronAuthError()`.
 - **Every table has RLS.** Server-only tables get RLS with no policies. `SECURITY DEFINER` functions pin `search_path` and are revoked from `anon`/`authenticated` unless the browser needs them.
 - **No silent failures:** no `.catch(() => {})` without a comment saying why it's safe.
 - **No `window.location.href` for internal navigation;** use `<Link>` / `router.push`.
-- **"Today" is Eastern time;** use `currentDay()` in `lib/missions.ts` rather than a new date helper.
-- Constants for game numbers (`lib/types.ts`, `lib/coins.ts`); no magic numbers in UI copy.
+- **"Today" is Eastern time;** use `currentDay()` in `src/domain/progression/missions.ts` rather than a new date helper.
+- Constants for game numbers (`src/domain/types.ts`, `src/domain/progression/coins.ts`); no magic numbers in UI copy.
 
 ## Words
 

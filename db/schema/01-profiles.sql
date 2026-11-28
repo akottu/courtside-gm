@@ -41,7 +41,7 @@ create policy "Users can update own profile"
   with check (auth.uid() = id);
 
 -- Signup: a profile named "First L." from the Google account.
--- (lib/AuthContext.tsx then sets the short GM name, e.g. "anishk".)
+-- (src/hooks/AuthContext.tsx then sets the short GM name, e.g. "anishk".)
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
@@ -101,7 +101,7 @@ $$;
 revoke all on function public.get_profile_by_username(text) from public, anon, authenticated;
 grant execute on function public.get_profile_by_username(text) to anon, authenticated;
 
--- Who may open /admin pages (lib/apiServer.ts requireAdmin). Server only.
+-- Who may open /admin pages (src/server/apiServer.ts requireAdmin). Server only.
 -- Add someone with db/seed/admins.sql.
 create table if not exists public.admins (
   user_id uuid primary key references auth.users (id) on delete cascade

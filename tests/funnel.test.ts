@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildFunnelReport, type FunnelRow } from "../lib/funnelReport";
+import { buildFunnelReport, type FunnelRow } from "@/domain/site/funnelReport";
 
 const DAY = 86_400_000;
 const NOW = Date.parse("2026-11-25T17:00:00Z");

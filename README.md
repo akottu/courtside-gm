@@ -51,22 +51,27 @@ Separate dev and prod environments: [docs/dev-prod-setup.md](docs/dev-prod-setup
 
 ### AI recaps (optional)
 
-With `ANTHROPIC_API_KEY` set, the results screen asks Claude for the series recap (marked "AI Recap"). The call happens server-side in `/api/recap`. Without a key, or on any failure, the game keeps the recap written locally by `lib/narrative.ts`.
+With `ANTHROPIC_API_KEY` set, the results screen asks Claude for the series recap (marked "AI Recap"). The call happens server-side in `/api/recap`. Without a key, or on any failure, the game keeps the recap written locally by `src/domain/recap/narrative.ts`.
 
 ## How the code is organized
 
-The app is layered: pages → UI components → hooks → data access, with API routes and server code on the server and pure game rules shared by both. Today most non-UI code is in `lib/`; it moves into layer folders in Phase 4 of the plan.
+The app is layered: pages → UI components → hooks → data access, with API routes and server code on the server and pure game rules shared by both. ESLint enforces which layer may import which.
 
 | Folder | Contents |
 |---|---|
-| `app/` | Pages (App Router) and `app/api/` server routes and cron jobs |
-| `components/` | UI components |
-| `lib/` | Hooks, data access, server code and game rules (to be split by layer) |
-| `data/` | Player data and pool definitions (compiled into `lib/poolData.generated.ts` by `scripts/build-pool-data.ts`) |
-| `db/` | Database: `schema/` (the tables, run in order), `changes/` (scripts for production), `seed/`, `tools/` (read-only checks), [DESIGN.md](db/DESIGN.md) |
-| `tests/` | Tests |
-| `scripts/` | Data generators, CPU tuning tools (`cpu-*.ts`, `scripts/cpu-tuning/`) and one-off maintenance scripts |
+| `src/app/` | Pages (App Router), and `src/app/api/` server routes and cron jobs |
+| `src/components/` | UI components, grouped by feature |
+| `src/hooks/` | React state and contexts |
+| `src/data/` | Browser calls to Supabase, our API and browser storage |
+| `src/server/` | Server-only code: admin database, rewards, email, AI, game engines' writes |
+| `src/domain/` | Pure game rules, shared by browser, server and tests |
+| `src/content/` | Player data, pool definitions, dev notes (pools compile into `src/domain/players/poolData.generated.ts` via `scripts/data/build-pool-data.ts`) |
+| `db/` | Database: `schema/` (run in order), `changes/` (scripts for production), `seed/`, `tools/`, [DESIGN.md](db/DESIGN.md) |
+| `tests/` | Unit tests; `tests/e2e/` browser checks |
+| `scripts/` | `data/` generators, `cpu/` CPU tuning tools, `ops/` one-off maintenance |
 | `docs/` | Standards and design notes |
+
+Each folder under `src/` has a CLAUDE.md with its rules.
 
 Before contributing, read:
 

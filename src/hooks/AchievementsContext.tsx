@@ -1,0 +1,202 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  achievementById,
+  evaluateAchievements,
+  unlockedRewards,
+  type AchievementEvent,
+  type AchievementInfo,
+  type Reward,
+} from "@/domain/progression/achievements";
+import { useAuth } from "./AuthContext";
+import { buildStyle, NAME_COLORS, parseStyle, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
+import { fetchUserGames } from "@/data/gameRecords";
+import { jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
+import { supabase } from "@/data/supabase";
+import type { Player } from "@/domain/types";
+import playersData from "@/content/players.json";
+
+/** Fire after a series or group draft finishes, so new unlocks show right away. */
+export const PLAYED_EVENT = "courtside:played";
+export function announcePlayed() {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(PLAYED_EVENT));
+}
+
+interface AchievementsValue {
+  /** Achievement id -> when it unlocked. Null until loaded. */
+  unlocked: Map<string, string> | null;
+  rewards: ReturnType<typeof unlockedRewards>;
+  /** What the GM is wearing now. */
+  style: ProfileStyle;
+  equip: (patch: Partial<ProfileStyle>) => Promise<string | null>;
+  refresh: () => void;
+  /** Newly unlocked achievements waiting to be shown (components/progression/AchievementToasts). */
+  toasts: AchievementInfo[];
+  /** On first load: how many achievements past games already unlocked, or null. */
+  summary: number | null;
+  dismiss: (id: string) => void;
+  dismissAll: () => void;
+}
+
+const Ctx = createContext<AchievementsValue | null>(null);
+const PLAYERS = new Map((playersData as Player[]).map((p) => [p.id, p]));
+const seenKey = (uid: string) => `cgm-achievements-seen:${uid}`;
+
+async function loadEvents(uid: string): Promise<AchievementEvent[] | null> {
+  if (!supabase) return null;
+  const games = await fetchUserGames(supabase, uid);
+  if (!games.ok) return null;
+  const events: AchievementEvent[] = games.games.map((game) => ({ kind: "game", at: game.played_at, game }));
+  const { data: mem } = await supabase
+    .from("group_members")
+    .select("match_id, place")
+    .eq("user_id", uid)
+    .not("place", "is", null);
+  const ids = (mem ?? []).map((m) => m.match_id as string);
+  if (ids.length) {
+    const { data: groups } = await supabase
+      .from("group_matches")
+      .select("id, results, last_move_at, seats:state->seats")
+      .in("id", ids)
+      .eq("status", "done");
+    for (const gm of groups ?? []) {
+      const seats = (gm.seats ?? []) as { userId: string }[];
+      const seat = seats.findIndex((s) => s.userId === uid);
+      const seeds = ((gm.results as { seeds?: number[] } | null)?.seeds ?? []) as number[];
+      const place = (mem ?? []).find((m) => m.match_id === gm.id)?.place as number;
+      if (seat < 0 || !place) continue;
+      events.push({
+        kind: "group",
+        at: gm.last_move_at as string,
+        id: gm.id as string,
+        size: seats.length,
+        place,
+        seed: seeds.indexOf(seat) + 1,
+      });
+    }
+  }
+  return events;
+}
+
+export function AchievementsProvider({ children }: { children: ReactNode }) {
+  const { user, avatarUrl, providerAvatarUrl, setAvatar } = useAuth();
+  const [unlocked, setUnlocked] = useState<Map<string, string> | null>(null);
+  const [toasts, setToasts] = useState<AchievementInfo[]>([]);
+  const [summary, setSummary] = useState<number | null>(null);
+  const uid = user?.id ?? null;
+  const loading = useRef(false);
+
+  const refresh = useCallback(async () => {
+    if (!uid || loading.current) return;
+    loading.current = true;
+    try {
+      const events = await loadEvents(uid);
+      if (!events) return;
+      const next = evaluateAchievements(events);
+      setUnlocked(next);
+      // Toast only what this device hasn't shown yet. The very first time,
+      // everything already earned is summed up in one toast instead.
+      let seen: Set<string> | null = null;
+      try {
+        const raw = localStorage.getItem(seenKey(uid));
+        seen = raw ? new Set(JSON.parse(raw) as string[]) : null;
+      } catch {
+        seen = null;
+      }
+      const ids = Array.from(next.keys());
+      if (seen === null) {
+        if (ids.length > 0) setSummary(ids.length);
+      } else {
+        const fresh = ids
+          .filter((id) => !seen!.has(id))
+          .map((id) => achievementById.get(id)!)
+          .filter(Boolean);
+        if (fresh.length) setToasts((t) => [...t, ...fresh]);
+      }
+      try {
+        localStorage.setItem(seenKey(uid), JSON.stringify(ids));
+      } catch {
+        // Private mode: toasts may repeat on this device; harmless.
+      }
+    } finally {
+      loading.current = false;
+    }
+  }, [uid]);
+
+  useEffect(() => {
+    setUnlocked(null);
+    setToasts([]);
+    setSummary(null);
+    void refresh();
+  }, [refresh]);
+
+  useEffect(() => {
+    // A save can land a moment after the results screen appears.
+    const onPlayed = () => setTimeout(() => void refresh(), 1500);
+    window.addEventListener(PLAYED_EVENT, onPlayed);
+    return () => window.removeEventListener(PLAYED_EVENT, onPlayed);
+  }, [refresh]);
+
+  const style = useMemo(() => {
+    const s = parseStyle(avatarUrl);
+    return { ...s, avatar: s.avatar ?? providerAvatarUrl };
+  }, [avatarUrl, providerAvatarUrl]);
+
+  const equip = useCallback(
+    async (patch: Partial<ProfileStyle>) => {
+      const next = { ...style, ...patch };
+      return setAvatar(buildStyle(next) ?? "none");
+    },
+    [style, setAvatar],
+  );
+
+  const rewards = useMemo(() => unlockedRewards(unlocked ?? new Set<string>()), [unlocked]);
+
+  return (
+    <Ctx.Provider
+      value={{
+        unlocked,
+        rewards,
+        style,
+        equip,
+        refresh: () => void refresh(),
+        toasts,
+        summary,
+        dismiss: (id) => setToasts((t) => t.filter((a) => a.id !== id)),
+        dismissAll: () => {
+          setToasts([]);
+          setSummary(null);
+        },
+      }}
+    >
+      {children}
+    </Ctx.Provider>
+  );
+}
+
+export function useAchievements(): AchievementsValue {
+  const v = useContext(Ctx);
+  if (!v) throw new Error("useAchievements must be used within AchievementsProvider");
+  return v;
+}
+
+/** What equipping a reward changes on the GM's style. */
+export function equipPatch(reward: Reward, team?: string): Partial<ProfileStyle> {
+  if (reward.kind === "jersey") {
+    const p = PLAYERS.get(reward.playerId);
+    return { avatar: p ? jerseyAvatarValue(p, team ?? reward.team) : "none" };
+  }
+  if (reward.kind === "color") return { color: reward.id };
+  return { ring: reward.id };
+}
+
+export function rewardLabel(reward: Reward): string {
+  if (reward.kind === "jersey") {
+    const p = PLAYERS.get(reward.playerId);
+    const team = reward.team ?? p?.teams[0];
+    return p ? `${p.name}'s ${team} #${p.number} jersey` : "A jersey";
+  }
+  if (reward.kind === "color") return `${NAME_COLORS[reward.id]?.label ?? reward.id} name color`;
+  return `${RINGS[reward.id]?.label ?? reward.id} ring`;
+}

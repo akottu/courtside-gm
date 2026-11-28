@@ -132,7 +132,7 @@ $$;
 revoke all on function public.get_challenge_leaderboard(text, integer) from public, anon, authenticated;
 grant execute on function public.get_challenge_leaderboard(text, integer) to anon, authenticated;
 
--- A player's stats for their AI-written GM title (lib/gmTitles.ts). Server only.
+-- A player's stats for their AI-written GM title (src/server/gmTitles.ts). Server only.
 create or replace function public.get_player_title_stats(p_user_id uuid)
 returns table (
   display_name text, games bigint, wins bigint, losses bigint, avg_rating numeric, sweeps bigint,

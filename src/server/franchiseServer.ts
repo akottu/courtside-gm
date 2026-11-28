@@ -1,0 +1,497 @@
+/**
+ * Franchise of the Month on the server: the board, claims, money, the
+ * league, the bots' front offices, and finishing a month with its playoffs.
+ * The rules are in src/domain/modes/franchise.ts.
+ *
+ * Nothing needs a scheduled job: whoever looks at the board first tidies it
+ * (drops lots past their free day, fills empty spots) and, early in a new
+ * month, finishes the last one.
+ */
+import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { HttpError } from "./apiServer";
+import { BOTS, botRoll, isBot } from "@/domain/pvp/bots";
+import { COINS } from "@/domain/progression/coins";
+import {
+  BOARD,
+  BRACKET_ORDER,
+  dayOfMonth,
+  fairPrice,
+  franchiseMoney,
+  franchiseMonth,
+  franchisePlayer,
+  franchiseScore,
+  isRealPlayer,
+  lotExpired,
+  monthEnd,
+  lotPrice,
+  openingPrice,
+  pickLotPlayer,
+  planClaim,
+  previousMonth,
+  type LotTier,
+} from "@/domain/modes/franchise";
+import { GM_ROSTER_SIZE, seatGm, simulateGmSeries } from "@/domain/modes/fullGm";
+import { setSeed } from "@/domain/rng";
+import type { Player } from "@/domain/types";
+
+interface LotRow {
+  id: string;
+  month: string;
+  slot: number;
+  tier: LotTier;
+  player_id: number;
+  start_price: number;
+  listed_at: string;
+  claimed_by: string | null;
+  dropped_at: string | null;
+}
+
+interface RosterLine {
+  player_id: number;
+  paid: number;
+  at: string;
+}
+
+interface TeamRow {
+  month: string;
+  user_id: string;
+  joined_day: number;
+  roster: RosterLine[];
+  spent: number;
+  version: number;
+}
+
+/** A player as the page needs him. */
+const publicPlayer = (p: Player) => ({
+  id: p.id,
+  name: p.name,
+  rating: p.rating,
+  positions: p.positions,
+  teams: p.teams.slice(0, 1),
+  number: p.number,
+  era: p.era,
+});
+export type PublicPlayer = ReturnType<typeof publicPlayer>;
+
+const rosterPlayers = (team: Pick<TeamRow, "roster">): Player[] =>
+  (team.roster ?? []).map((l) => franchisePlayer(l.player_id)).filter((p): p is Player => !!p);
+
+// ── The board ──────────────────────────────────────────────────────
+
+async function openLots(db: SupabaseClient, month: string): Promise<LotRow[]> {
+  const { data, error } = await db
+    .from("franchise_lots")
+    .select("id, month, slot, tier, player_id, start_price, listed_at, claimed_by, dropped_at")
+    .eq("month", month)
+    .is("claimed_by", null)
+    .is("dropped_at", null);
+  if (error) throw new HttpError(503, "Franchise of the Month isn't set up yet (db/schema/08-franchise.sql).");
+  return (data ?? []) as LotRow[];
+}
+
+/** Puts a new player of `tier` in an empty spot (another server may beat us to it; that's fine). */
+async function fillSlot(db: SupabaseClient, month: string, slot: number, onBoard: Set<number>): Promise<void> {
+  const tier = BOARD[slot];
+  const player = pickLotPlayer(tier, onBoard);
+  if (!player) return;
+  onBoard.add(player.id);
+  await db.from("franchise_lots").insert({
+    month,
+    slot,
+    tier,
+    player_id: player.id,
+    start_price: openingPrice(player),
+  });
+}
+
+/** Drops lots past their free day and fills every empty spot. Returns the board. */
+export async function tidyBoard(db: SupabaseClient, month: string, now = Date.now()): Promise<LotRow[]> {
+  let lots = await openLots(db, month);
+  // Past their free day, or not a real NBA player (from before the board left those out).
+  const expired = lots.filter((l) => lotExpired(l.listed_at, now) || !isRealPlayer({ id: l.player_id }));
+  for (const l of expired) {
+    await db
+      .from("franchise_lots")
+      .update({ dropped_at: new Date(now).toISOString() })
+      .eq("id", l.id)
+      .is("claimed_by", null)
+      .is("dropped_at", null);
+  }
+  lots = lots.filter((l) => !expired.includes(l));
+  const onBoard = new Set(lots.map((l) => l.player_id));
+  const missing = BOARD.map((_, slot) => slot).filter((slot) => !lots.some((l) => l.slot === slot));
+  if (missing.length > 0) {
+    for (const slot of missing) await fillSlot(db, month, slot, onBoard);
+    lots = await openLots(db, month);
+  }
+  return lots.sort((a, b) => a.slot - b.slot);
+}
+
+// ── Teams and money ────────────────────────────────────────────────
+
+async function teamOf(db: SupabaseClient, month: string, userId: string): Promise<TeamRow | null> {
+  const { data } = await db
+    .from("franchise_teams")
+    .select("month, user_id, joined_day, roster, spent, version")
+    .eq("month", month)
+    .eq("user_id", userId)
+    .maybeSingle();
+  return (data as TeamRow | null) ?? null;
+}
+
+async function daysShown(db: SupabaseClient, month: string, userId: string): Promise<number> {
+  const { count } = await db
+    .from("franchise_checkins")
+    .select("day", { count: "exact", head: true })
+    .eq("month", month)
+    .eq("user_id", userId);
+  return count ?? 0;
+}
+
+/** Opening the board: today counts as a day shown, and a first visit this month joins the league. */
+export async function showUp(db: SupabaseClient, userId: string, now = new Date()): Promise<TeamRow> {
+  const month = franchiseMonth(now);
+  const day = dayOfMonth(now);
+  await db
+    .from("franchise_checkins")
+    .upsert({ month, user_id: userId, day }, { onConflict: "month,user_id,day", ignoreDuplicates: true });
+  let team = await teamOf(db, month, userId);
+  if (!team) {
+    await db
+      .from("franchise_teams")
+      .upsert({ month, user_id: userId, joined_day: day }, { onConflict: "month,user_id", ignoreDuplicates: true });
+    team = await teamOf(db, month, userId);
+  }
+  if (!team) throw new HttpError(503, "Franchise of the Month isn't set up yet (db/schema/08-franchise.sql).");
+  return team;
+}
+
+export async function myFranchise(db: SupabaseClient, team: TeamRow) {
+  const shown = await daysShown(db, team.month, team.user_id);
+  const players = rosterPlayers(team);
+  return {
+    joinedDay: team.joined_day,
+    daysShown: shown,
+    spent: team.spent,
+    money: franchiseMoney(team.joined_day, shown, team.spent),
+    score: franchiseScore(players, franchiseMoney(team.joined_day, shown, team.spent)),
+    roster: team.roster
+      .map((l) => {
+        const p = franchisePlayer(l.player_id);
+        return p ? { ...publicPlayer(p), paid: l.paid } : null;
+      })
+      .filter(Boolean),
+  };
+}
+
+// ── Claiming ───────────────────────────────────────────────────────
+
+export async function claimLot(db: SupabaseClient, userId: string, lotId: string, now = new Date()) {
+  const month = franchiseMonth(now);
+  const team = await showUp(db, userId, now);
+  const { data: lot } = await db
+    .from("franchise_lots")
+    .select("id, month, slot, tier, player_id, start_price, listed_at, claimed_by, dropped_at")
+    .eq("id", lotId)
+    .maybeSingle();
+  const l = lot as LotRow | null;
+  if (!l || l.month !== month) throw new HttpError(404, "That player isn't on the board.");
+  if (l.claimed_by || l.dropped_at || lotExpired(l.listed_at, now.getTime())) {
+    throw new HttpError(409, "Someone just claimed him. The board has a new player.");
+  }
+  const player = franchisePlayer(l.player_id);
+  if (!player) throw new HttpError(404, "That player isn't on the board.");
+
+  const price = lotPrice(l.start_price, l.listed_at, now.getTime());
+  const shown = await daysShown(db, month, userId);
+  const money = franchiseMoney(team.joined_day, shown, team.spent);
+  if (money < price) throw new HttpError(400, `He costs $${price} and you have $${money}.`);
+  const plan = planClaim(rosterPlayers(team), player);
+  if (!plan) throw new HttpError(400, "He wouldn't make your team any better.");
+
+  // First come, first served: only one claim can take the lot.
+  const { data: took } = await db
+    .from("franchise_lots")
+    .update({ claimed_by: userId, claimed_at: now.toISOString(), price_paid: price })
+    .eq("id", l.id)
+    .is("claimed_by", null)
+    .is("dropped_at", null)
+    .select("id");
+  if (!took || took.length !== 1) throw new HttpError(409, "Someone just claimed him. The board has a new player.");
+
+  const kept = new Map(team.roster.map((line) => [line.player_id, line]));
+  const roster: RosterLine[] = plan.roster.map(
+    (p) => kept.get(p.id) ?? { player_id: p.id, paid: price, at: now.toISOString() },
+  );
+  const { data: saved } = await db
+    .from("franchise_teams")
+    .update({ roster, spent: team.spent + price, version: team.version + 1 })
+    .eq("month", month)
+    .eq("user_id", userId)
+    .eq("version", team.version)
+    .select("version");
+  if (!saved || saved.length !== 1) {
+    // Another claim of yours landed first: put the lot back (or, if its spot is already refilled, let it go).
+    const { error } = await db
+      .from("franchise_lots")
+      .update({ claimed_by: null, claimed_at: null, price_paid: null })
+      .eq("id", l.id);
+    if (error) await db.from("franchise_lots").update({ dropped_at: now.toISOString() }).eq("id", l.id);
+    throw new HttpError(409, "Your roster just changed. Try again.");
+  }
+
+  await tidyBoard(db, month, now.getTime());
+  return {
+    player: publicPlayer(player),
+    price,
+    cut: plan.cut ? publicPlayer(plan.cut) : null,
+    before: plan.before,
+    after: plan.after,
+  };
+}
+
+// ── The league ─────────────────────────────────────────────────────
+
+export async function league(db: SupabaseClient, month: string) {
+  const { data } = await db
+    .from("franchise_teams")
+    .select("user_id, roster, spent, joined_day")
+    .eq("month", month)
+    .limit(2000);
+  const teams = (data ?? []) as Pick<TeamRow, "user_id" | "roster" | "spent" | "joined_day">[];
+  const ids = teams.map((t) => t.user_id);
+  // Days each GM has shown up, for the money they have left.
+  const shown = new Map<string, number>();
+  const { data: checkins } = await db.from("franchise_checkins").select("user_id").eq("month", month).limit(100000);
+  for (const c of checkins ?? []) shown.set(c.user_id as string, (shown.get(c.user_id as string) ?? 0) + 1);
+  const names = new Map<string, { name: string; avatar: string | null }>();
+  for (let i = 0; i < ids.length; i += 200) {
+    const { data: profiles } = await db
+      .from("profiles")
+      .select("id, display_name, avatar_url")
+      .in("id", ids.slice(i, i + 200));
+    for (const p of profiles ?? [])
+      names.set(p.id as string, { name: (p.display_name as string) || "GM", avatar: (p.avatar_url as string) ?? null });
+  }
+  return teams
+    .map((t) => {
+      const players = rosterPlayers(t);
+      const money = franchiseMoney(t.joined_day, shown.get(t.user_id) ?? 1, t.spent);
+      return {
+        userId: t.user_id,
+        name: names.get(t.user_id)?.name ?? "GM",
+        avatar: names.get(t.user_id)?.avatar ?? null,
+        bot: isBot(t.user_id),
+        score: franchiseScore(players, money),
+        spent: t.spent,
+        money,
+        roster: t.roster
+          .map((l) => {
+            const p = franchisePlayer(l.player_id);
+            return p ? { ...publicPlayer(p), paid: l.paid } : null;
+          })
+          .filter(Boolean),
+      };
+    })
+    .sort((a, b) => b.score - a.score || a.spent - b.spent);
+}
+
+export function boardView(lots: LotRow[]) {
+  return lots
+    .map((l) => {
+      const p = franchisePlayer(l.player_id);
+      return p
+        ? {
+            id: l.id,
+            slot: l.slot,
+            tier: l.tier,
+            player: publicPlayer(p),
+            startPrice: l.start_price,
+            listedAt: l.listed_at,
+          }
+        : null;
+    })
+    .filter(Boolean);
+}
+
+// ── Finishing a month ──────────────────────────────────────────────
+
+export interface BracketSeries {
+  round: number;
+  a: string;
+  b: string;
+  winner: string;
+  result: string;
+}
+
+/** Final standings and the top-8 playoffs for a finished month, once. */
+export async function finishMonth(db: SupabaseClient, month: string): Promise<void> {
+  const { data: done } = await db.from("franchise_results").select("month").eq("month", month).maybeSingle();
+  if (done) return;
+  const table = await league(db, month);
+  if (table.length === 0) return;
+  const seeds = table.slice(0, 8);
+  const rosterOf = (id: string) =>
+    seatGm(
+      (table.find((t) => t.userId === id)?.roster ?? [])
+        .map((p) => franchisePlayer((p as { id: number }).id))
+        .filter((p): p is Player => !!p),
+    );
+
+  const bracket: BracketSeries[] = [];
+  setSeed(`franchise:${month}`);
+  try {
+    let alive: string[] =
+      seeds.length === 8
+        ? BRACKET_ORDER.flatMap(([a, b]) => [seeds[a].userId, seeds[b].userId])
+        : seeds.map((s) => s.userId);
+    let round = 1;
+    while (alive.length > 1) {
+      const next: string[] = [];
+      for (let i = 0; i < alive.length; i += 2) {
+        const a = alive[i];
+        const b = alive[i + 1];
+        if (!b) {
+          next.push(a);
+          continue;
+        }
+        // Their facilities play too (money left at the end of the month).
+        const s = simulateGmSeries(rosterOf(a), rosterOf(b), `franchise-${month}-r${round}-${i}`, undefined, {
+          user: table.find((t) => t.userId === a)?.money ?? 0,
+          cpu: table.find((t) => t.userId === b)?.money ?? 0,
+        });
+        const winner = s.winner === "user" ? a : b;
+        bracket.push({
+          round,
+          a,
+          b,
+          winner,
+          result: `${Math.max(s.userWins, s.cpuWins)}-${Math.min(s.userWins, s.cpuWins)}`,
+        });
+        next.push(winner);
+      }
+      alive = next;
+      round++;
+    }
+    const champion = alive[0] ?? null;
+    const { data: wrote } = await db
+      .from("franchise_results")
+      .upsert(
+        {
+          month,
+          standings: table.map((t, i) => ({ rank: i + 1, userId: t.userId, name: t.name, score: t.score, bot: t.bot })),
+          bracket,
+          champion,
+        },
+        { onConflict: "month", ignoreDuplicates: true },
+      )
+      .select("month");
+    if (!wrote || wrote.length === 0) return; // someone else finished it
+
+    // Prizes for the people in the playoffs (bots don't collect).
+    const rounds = Math.max(0, ...bracket.map((s) => s.round));
+    const prize = (id: string) => {
+      if (id === champion) return COINS.FRANCHISE_CHAMPION;
+      const lostIn = bracket.find((s) => (s.a === id || s.b === id) && s.winner !== id)?.round ?? 0;
+      if (lostIn === rounds) return COINS.FRANCHISE_FINALIST;
+      if (lostIn === rounds - 1) return COINS.FRANCHISE_SEMIFINAL;
+      return COINS.FRANCHISE_QUARTERFINAL;
+    };
+    for (const s of seeds) {
+      if (s.bot) continue;
+      // The ledger row makes the prize happen once.
+      const { error } = await db
+        .from("coin_awards")
+        .insert({ user_id: s.userId, source: "franchise", ref: month, amount: prize(s.userId), day: month });
+      if (!error) await db.rpc("award_coins_server", { uid: s.userId, amount: prize(s.userId) });
+    }
+  } finally {
+    setSeed(null);
+  }
+}
+
+/** Early in a month, the first visitor finishes last month. */
+export async function finishLastMonthIfNeeded(db: SupabaseClient, now = new Date()): Promise<void> {
+  await finishMonth(db, previousMonth(franchiseMonth(now))).catch((e) => console.warn("[franchise] finish:", e));
+}
+
+export async function lastResult(db: SupabaseClient, now = new Date()) {
+  const month = previousMonth(franchiseMonth(now));
+  const { data } = await db
+    .from("franchise_results")
+    .select("month, standings, bracket, champion")
+    .eq("month", month)
+    .maybeSingle();
+  return data ?? null;
+}
+
+// ── Bots ───────────────────────────────────────────────────────────
+
+let lastBotPass = 0;
+
+/**
+ * The bots' front offices (from src/server/botTick, at most every 20 minutes):
+ * each shows up most days, and claims a player when his price has fallen
+ * far enough below what he's worth to it and he makes its team better.
+ * Sharper bots wait for better bargains.
+ */
+export async function franchiseBots(db: SupabaseClient, now = new Date()): Promise<string[]> {
+  if (now.getTime() - lastBotPass < 20 * 60 * 1000) return [];
+  lastBotPass = now.getTime();
+  const month = franchiseMonth(now);
+  const day = dayOfMonth(now);
+  const hour = now.getUTCHours();
+  const log: string[] = [];
+  let lots = await tidyBoard(db, month, now.getTime());
+  const daysLeft = Math.max(0.25, (monthEnd(month).getTime() - now.getTime()) / 86_400_000);
+  for (const bot of BOTS) {
+    let team = await showUp(db, bot.id, now);
+    const open = GM_ROSTER_SIZE - team.roster.length;
+    // How far behind it is: the spots it still has to fill against the days
+    // left, at about three signings a day. Near 0 it can wait for bargains;
+    // at 1 (a month that started late, or the last days) it pays up.
+    const urgency = Math.min(1, open / (daysLeft * 3));
+    // Each bot has its own hour to check in and skips about one day in ten,
+    // unless it's running out of time.
+    const checkHour = Math.floor(botRoll(bot.id, "franchise-hour") * 24);
+    if (urgency < 0.5 && (botRoll(bot.id, month, day, "skip") < 0.1 || hour < checkHour)) continue;
+    const sharp = Math.max(0, ["pro", "starter", "all-star", "superstar", "hall-of-fame"].indexOf(bot.skill) / 4);
+    // 0.8–1.2 of what he's worth, the sharper bots holding out for better
+    // bargains; the further behind, the more it will pay (up to about double).
+    const appetite = 1.05 - 0.25 * sharp + 0.15 * botRoll(bot.id, month, day, "appetite") + urgency;
+    // Paced to finish with room to spare: about twice the signings a
+    // day it needs, spread over the bot passes (one every 20 minutes, 72 a day).
+    const pace = Math.min(1, (2 * open) / daysLeft / 72);
+    const pass = Math.floor(now.getTime() / (20 * 60 * 1000));
+    const signings = open > 0 && botRoll(bot.id, "franchise-pass", pass) < pace ? 1 : 0;
+    for (let n = 0; n < signings; n++) {
+      const shown = await daysShown(db, month, bot.id);
+      const money = franchiseMoney(team.joined_day, shown, team.spent);
+      const spots = GM_ROSTER_SIZE - team.roster.length;
+      // Never so much on one player that the rest of the roster can't be filled.
+      const most = spots > 1 ? Math.max(1, Math.floor((money / spots) * 2.5)) : money;
+      let best: { lot: LotRow; gain: number; price: number } | null = null;
+      for (const lot of lots) {
+        const p = franchisePlayer(lot.player_id);
+        if (!p) continue;
+        const price = lotPrice(lot.start_price, lot.listed_at, now.getTime());
+        if (price > money || price > most || price > fairPrice(p.rating) * appetite) continue;
+        const plan = planClaim(rosterPlayers(team), p);
+        if (!plan) continue;
+        const gain = (plan.after - plan.before) / Math.max(1, price);
+        if (!best || gain > best.gain) best = { lot, gain, price };
+      }
+      if (!best) break;
+      try {
+        const r = await claimLot(db, bot.id, best.lot.id, now);
+        log.push(`franchise: ${bot.name} claimed ${r.player.name} for $${r.price}`);
+        lots = await openLots(db, month);
+        team = (await teamOf(db, month, bot.id)) ?? team;
+      } catch {
+        break; // someone beat it to him
+      }
+    }
+  }
+  return log;
+}

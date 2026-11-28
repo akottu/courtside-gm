@@ -1,5 +1,5 @@
 -- 05 Groups: drafts for 2–8 players (Playoff Run, The Cut), with guests
--- who play without an account (lib/groupServer.ts, lib/groupOps.ts).
+-- who play without an account (src/server/groupServer.ts, src/server/groupOps.ts).
 --
 -- user_id is text in the member tables: an account id, or a guest id
 -- checked against guest_tokens by the server. So it has no foreign key.

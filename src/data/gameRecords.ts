@@ -1,0 +1,121 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { cleanFillerName, isFiller, trimFillers } from "@/domain/pvp/fillers";
+import type { GameRecord, NewGameRecord } from "@/domain/gameRecord";
+
+export type SaveResult = { ok: true; id: string } | { ok: false; error: string };
+
+export async function saveGameRecord(client: SupabaseClient, record: NewGameRecord): Promise<SaveResult> {
+  const { data, error } = await client.from("games").insert(record).select("id").single();
+  if (error || !data) return { ok: false, error: error?.message ?? "No data returned" };
+  return { ok: true, id: data.id };
+}
+
+/** Fetch a single game by ID (for share pages). */
+export async function fetchGameById(client: SupabaseClient, id: string): Promise<GameRecord | null> {
+  const { data, error } = await client.from("games").select("*").eq("id", id).single();
+  if (error || !data) return null;
+  return data as GameRecord;
+}
+
+// Stats on the profile page are computed from the full history rather than a
+// separate aggregates table, so there is nothing to keep in sync. The cap is
+// a safety valve on payload size — well beyond any realistic play count for
+// now, and the point at which we'd move these aggregates into SQL.
+export const GAME_HISTORY_FETCH_LIMIT = 500;
+
+export async function fetchUserGames(
+  client: SupabaseClient,
+  userId: string,
+): Promise<{ ok: true; games: GameRecord[] } | { ok: false; error: string }> {
+  const { data, error } = await client
+    .from("games")
+    .select("*")
+    .eq("user_id", userId)
+    .order("played_at", { ascending: false })
+    .limit(GAME_HISTORY_FETCH_LIMIT);
+
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, games: (data ?? []) as GameRecord[] };
+}
+
+export interface LeaderboardRow {
+  user_id: string;
+  display_name: string;
+  avatar_url: string | null;
+  games_played: number;
+  wins: number;
+  losses: number;
+  win_pct: number;
+  avg_team_rating: number;
+  net_wins: number;
+  gm_title: string | null;
+}
+
+export const LEADERBOARD_MIN_GAMES = 1;
+export const LEADERBOARD_SIZE = 10;
+
+export async function fetchLeaderboard(
+  client: SupabaseClient,
+): Promise<{ ok: true; rows: LeaderboardRow[] } | { ok: false; error: string }> {
+  const { data, error } = await client.rpc("get_leaderboard", {
+    p_min_games: LEADERBOARD_MIN_GAMES,
+    p_limit: LEADERBOARD_SIZE,
+  });
+
+  if (error) return { ok: false, error: error.message };
+  // numeric columns can arrive as strings depending on the PostgREST version;
+  // normalise so callers can format without re-checking the type.
+  const rows = ((data ?? []) as LeaderboardRow[]).map((row) => ({
+    ...row,
+    games_played: Number(row.games_played),
+    wins: Number(row.wins),
+    losses: Number(row.losses),
+    win_pct: Number(row.win_pct),
+    avg_team_rating: Number(row.avg_team_rating),
+    net_wins: Number((row as unknown as Record<string, unknown>).net_wins ?? Number(row.wins) - Number(row.losses)),
+  }));
+  return { ok: true, rows: rows.filter((r) => !isFiller(r.user_id)) };
+}
+
+export interface ChallengeStandingRow {
+  user_id: string;
+  display_name: string;
+  avatar_url: string | null;
+  series_result: string;
+  user_won: boolean;
+  margin: number;
+  team_rating: number;
+  /** The CPU team this run faced. Missing until the leaderboard SQL is updated. */
+  cpu_rating?: number | null;
+  attempts: number;
+  /** Which try produced the best run: the tiebreaker after team rating. */
+  tries_to_best: number;
+  played_at: string;
+  gm_title: string | null;
+}
+
+export const CHALLENGE_STANDINGS_SIZE = 50;
+/** Top 5 weekly finishers earn coins. */
+const CHALLENGE_PAID_SLOTS = 5;
+
+export async function fetchChallengeStandings(
+  client: SupabaseClient,
+  week: string,
+): Promise<{ ok: true; rows: ChallengeStandingRow[] } | { ok: false; error: string }> {
+  const { data, error } = await client.rpc("get_challenge_leaderboard", {
+    p_week: week,
+    p_limit: CHALLENGE_STANDINGS_SIZE,
+  });
+  if (error) return { ok: false, error: error.message };
+  const normalized = ((data ?? []) as ChallengeStandingRow[]).map((row) => ({
+    ...row,
+    display_name: cleanFillerName(row.user_id, row.display_name),
+    margin: Number(row.margin),
+    team_rating: Number(row.team_rating),
+    attempts: Number(row.attempts),
+    tries_to_best: Number(row.tries_to_best),
+  }));
+  // Fillers only hold spots real players haven't taken yet.
+  const rows = trimFillers(normalized, (r) => r.user_id, CHALLENGE_PAID_SLOTS);
+  return { ok: true, rows };
+}

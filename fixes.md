@@ -1,6 +1,6 @@
 # Courtside GM: Fixes & Restructure Plan
 
-Status: **Phases 0 and 1 done** (PRs #5, #6; lockdown SQL run). **Phase 2 done** (PR #7). **Phase 3 in review** (branch `phase-3-db`). Each phase needs approval before work starts.
+Status: **Phases 0 and 1 done** (PRs #5, #6; lockdown SQL run). **Phase 2 done** (PR #7). **Phase 3 done** (PR #8). **Phase 4 in review** (branch `phase-4-layers`). Each phase needs approval before work starts.
 
 > **Line numbers may be stale.** 50 commits (about 14k lines) landed on `main` between the review and the start of Phase 1. Re-verify every finding against the current code before acting on it.
 
@@ -244,35 +244,20 @@ Status: done on branch `phase-3-db` (2026-11-28). Built from the production audi
 
 ## Phase 4: Restructure into layers
 
-Do one step at a time, with tests, lint and build passing after each.
+Status: done on branch `phase-4-layers` (2026-11-28). Files moved with `git mv` by a script (mapping + import rewrite), so history follows them; no behavior changes except where noted.
 
-- [ ] **4.1 Create `src/`** and move `app/` and `components/` into it.
-  - Update the `tsconfig.json` alias `@/*` to `./src/*`.
-  - Update the Tailwind `content` globs. This also fixes the missing `lib/` glob (`lib/AchievementsContext.tsx` uses classNames) and removes the nonexistent `./pages` glob.
-- [ ] **4.2 Split `lib/` into layers:**
-  - **domain:** `simulation`, `draft`, `draftRules`, `chemistry`, `pvpEngine`, `pvp`, `boxScore`, `stats`, `tiers`, `positionPenalty`, `rng`, `cpu`, `narrative`, `achievements`, `missions`, `coins`, `categories`, `pools`, `types`, `fullGm`, `blacktop`, `groupDraft`, `challenge`, `dailyThemes`, `recapTemplates`, `cosmetics`, `poolUnlocks`, `teamColors`, `jerseyColors`, `parseGmTitle`, …
-  - **server:**
-    - Already marked `server-only`: `apiServer`, `supabaseAdmin`, `supabaseServer`, `sendEmail`, `emailTemplates`, `notify`, `share/matchCards`.
-    - Also `recapAI` (add the `server-only` marker) and `serverPoolCheck`.
-  - **data:** `supabase` (browser client), `matchClient`, `groupClient`, `gameRecords`, `modeSave`, `savedGame`, `getAccessToken`.
-  - **hooks:** all `use*` files, plus `AuthContext`, `GameContext` and `AchievementsContext`.
-  - **Mixed files to split:** `challenges.ts` and `fillers.ts` (logic plus data access).
-  - Confirm each file's placement as it moves.
-- [ ] **4.3 Move `data/`** (`players.json` and the pool JSON files) to `src/content/`.
-- [ ] **4.4 Fix the layer inversions the moves expose:**
-  - `gameRecords.ts` imports a type from the `useSeriesRecap.ts` hook.
-  - `AchievementsContext.tsx` exports UI (`RewardPreview`, `StylePreview`). Move them to components.
-  - `AuthContext` exports string helpers. Move them to domain.
-- [ ] **4.5 Group components by feature** (`draft/`, `pvp/`, `group/`, `progression/`, `social/`, `home/`, `results/`).
-  - Add `components/ui/` with shared `Button`, `PageShell`, `Modal` and `CenteredMessage`.
-  - These replace the `primaryBtn`/`secondaryBtn` copies (`app/group/[id]/page.tsx:24-27`, `app/match/[id]/page.tsx:54-57`) and the 3 local `Shell` wrappers (group:29, match:43, `components/group/GroupRounds.tsx:25`).
-- [ ] **4.6 Split `scripts/`** into `scripts/data/` and `scripts/ops/`, and move the Playwright `verify-*.mjs` files to `tests/e2e/`. Replace the hardcoded `localhost:3000`.
-- [ ] **4.7 Add a CLAUDE.md to each layer folder:** its purpose, allowed imports, what it must never do, and a short example.
-- [ ] **4.8 Enforce the layers in ESLint** with `eslint-plugin-boundaries` or `no-restricted-imports`. For example, `components/` cannot import `data/` or `server/`, and `domain/` cannot import React or Supabase. Also add import-order rules.
-- [ ] **4.9 Rename confusing files:**
-  - `components/Header.tsx` → `DraftBudgetBar.tsx`, to stop confusion with `SiteHeader`.
-  - `challenge.ts` (the weekly challenge) and `challenges.ts` ("beat my lineup") → names that say what they are.
-- [ ] **4.10 Update test imports** and the docs to match the new paths.
+- [x] **4.1 `src/`:** `app/` and `components/` (and everything else) live under `src/`; `@/*` → `./src/*`. Tailwind scans all of `src/` (it had missed `lib/`).
+- [x] **4.2 `lib/` split:** `src/domain/` (by feature: players, draft, cpu, simulation, modes, pvp, progression, recap, account, site), `src/server/`, `src/data/`, `src/hooks/`. UI helpers (icons, sounds, share card) moved to `components/`; `seo` to `app/_shared/`; `site` and `devNotes` to `content/`. `lib/` is gone.
+- [x] **4.3 `data/` → `src/content/`** (Prettier skips it so the JSON stays as generated).
+- [x] **4.4 Layer inversions fixed:** `gameRecords` → `domain/gameRecord.ts` + `data/gameRecords.ts`; `modeSave` → `domain/modes/modeRecord.ts` + `data/modeSave.ts`; `cpuRating` result types → `domain/cpu/cpuRating.ts`; `RecapSource` → `domain/recap`; `shortName` → `domain/account/gmName.ts`; achievement toasts are a component (`components/progression/AchievementToasts.tsx`) and the context only holds their state. Every `server/` file imports `server-only`.
+- [x] **4.5 Components grouped by feature:** `ui`, `site`, `draft`, `results`, `play`, `group`, `home`, `social`, `profile`, `progression`; `ui.tsx` → `ui/index.tsx`.
+  - Deferred to Phase 6: shared `Button` / `PageShell` / `Modal` / `CenteredMessage` replacing the local copies. The copies look different (violet vs amber buttons, different sizes), so merging them is a design change, not a move.
+- [x] **4.6 `scripts/`** → `data/`, `cpu/` (tuning tools, `cpu/tuning/`), `ops/`; `verify-*.mjs` → `tests/e2e/` with `BASE_URL` instead of `localhost:3000`.
+- [x] **4.7 A CLAUDE.md in each `src/` folder** (app, components, hooks, data, server, domain, content).
+- [x] **4.8 ESLint enforces the layers** (`@typescript-eslint/no-restricted-imports` per folder; no `../` imports). The 47 UI files that still call `data/` are listed as exceptions, to be removed in Phases 5–6.
+  - Not done: import-order rules. Auto-fixing them would reorder imports in ~400 files; do it as its own commit when no other branch is open.
+- [x] **4.9 Renames:** `Header` → `draft/DraftBudgetBar`, `challenge` → `progression/weeklyChallenge`, `challenges` → `data/lineupChallenges`.
+- [x] **4.10 Tests, scripts, comments and docs** use the new paths.
 
 ---
 

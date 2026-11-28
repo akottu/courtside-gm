@@ -1,16 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import playersData from "../data/players.json";
+import playersData from "@/content/players.json";
 import {
   ACHIEVEMENT_COUNT,
   ACHIEVEMENTS,
   evaluateAchievements,
   unlockedRewards,
   type AchievementEvent,
-} from "../lib/achievements";
-import { NAME_COLORS, RINGS, buildStyle, parseStyle } from "../lib/cosmetics";
-import type { GameRecord } from "../lib/gameRecords";
-import type { Player } from "../lib/types";
+} from "@/domain/progression/achievements";
+import { NAME_COLORS, RINGS, buildStyle, parseStyle } from "@/domain/progression/cosmetics";
+import type { GameRecord } from "@/domain/gameRecord";
+import type { Player } from "@/domain/types";
 
 const P = playersData as Player[];
 const POS = ["PG", "SG", "SF", "PF", "C"];

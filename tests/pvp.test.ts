@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { execSync } from "node:child_process";
-import type { BidAction } from "../lib/draft";
-import { flipPerspective } from "../lib/draft";
+import type { BidAction } from "@/domain/draft/draft";
+import { flipPerspective } from "@/domain/draft/draft";
 import {
   afterBidPatch,
   afterListPatch,
@@ -16,8 +16,8 @@ import {
   sealedPool,
   validateBid,
   validateList,
-} from "../lib/pvpEngine";
-import type { SealedBid } from "../lib/pvp";
+} from "@/domain/pvp/pvpEngine";
+import type { SealedBid } from "@/domain/pvp/pvp";
 import {
   canCallOff,
   canClaimForfeit,
@@ -27,9 +27,9 @@ import {
   sidesOwing,
   viewFor,
   type MatchRow,
-} from "../lib/pvp";
-import { CATEGORIES } from "../lib/categories";
-import { STARTING_BUDGET } from "../lib/types";
+} from "@/domain/pvp/pvp";
+import { CATEGORIES } from "@/domain/players/categories";
+import { STARTING_BUDGET } from "@/domain/types";
 
 const HOST = "host-1";
 const GUEST = "guest-2";
@@ -125,8 +125,8 @@ function playMatch(seed: string, category: string, hostP: Policy, guestP: Policy
 // and numbers (game outcomes verified identical both times). Re-recorded again
 // on Nov 25 2026 after three weeks of deliberate changes: new pools (more games
 // per run), the ratings passes, CPU bidding floors and tiers, and chemistry.
-// Re-recorded Nov 27 2026: the CPU brain (lib/cpuBrain) and luck that depends on
-// the players dealt (lib/luck).
+// Re-recorded Nov 27 2026: the CPU brain (src/domain/cpu/cpuBrain) and luck that depends on
+// the players dealt (src/domain/simulation/luck).
 test("CPU games are unchanged by the two-sided engine (golden digest)", () => {
   const out = execSync("npx tsx tests/golden.ts", { encoding: "utf8" }).trim();
   assert.equal(out, "480 games digest a18e04da858cd4176f14957a0bc6b21aaa7ba40d4e5313b8cded251f54ff2d8d");
@@ -259,7 +259,7 @@ test("finishing writes opposite results and zero-sum ratings", () => {
   assert.equal(w.hostRatingChange, -w.guestRatingChange);
   assert.equal(Math.abs(w.hostRatingChange), 32, "even match moves 32 at K=64");
   assert.ok(!/CPU/.test(hostRow.recap_text ?? ""), "recap names the opponent, not the CPU");
-  // lib/rating: a 200-point favourite expects 59.6%, so a win at K=64 earns 26.
+  // src/domain/pvp/rating: a 200-point favourite expects 59.6%, so a win at K=64 earns 26.
   assert.equal(eloChange(1200, 1000, 1), 26);
 });
 

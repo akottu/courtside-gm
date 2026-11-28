@@ -1,0 +1,359 @@
+"use client";
+
+import { useRecapBusy } from "@/hooks/recapLock";
+import Icon from "@/components/ui/Icon";
+import { useEffect, type ReactNode } from "react";
+import DraftHighlights from "./DraftHighlights";
+import DraftHistory from "./DraftHistory";
+import PlayerCard from "./PlayerCard";
+import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
+import SeriesResult from "@/components/results/SeriesResult";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import { chemistryBonuses } from "@/domain/draft/chemistry";
+import { rulesOf, type DraftState } from "@/domain/draft/draft";
+import { designateStars, gmImpact } from "@/domain/modes/fullGm";
+import type { SeriesResult as SimSeries } from "@/domain/simulation/simulation";
+import type { RosterEntry, Side } from "@/domain/types";
+import { useSeriesRecap } from "@/hooks/useSeriesRecap";
+import { type RecapSource } from "@/domain/recap/recapShared";
+import { ORIGIN_LINKS, type GameOrigin } from "@/hooks/gameOrigin";
+
+export type PlayerNote = { text: string; tone: "star" | "costar" | "plain" | "dim" };
+
+type SeriesLike = Pick<SimSeries, "userWins" | "cpuWins" | "winner"> & {
+  games: { game: number; userScore: number; cpuScore: number; userWin: boolean }[];
+};
+
+interface ModeResultsProps {
+  /** The finished draft (phase "done"). */
+  draft: DraftState;
+  series: SeriesLike;
+  /** Heading over the games, e.g. "7-Game Series" or "Game to 21". */
+  seriesTitle?: string;
+  resultText?: string;
+  gameLabel?: (game: number) => string;
+  /** Final team strengths (after penalties and chemistry) from the mode's sim. */
+  userStrength: number;
+  cpuStrength: number;
+  /**
+   * The standard 7-game series result, for 5-man modes. Turns on the written
+   * recap (and its AI analysis button), which only knows 5-man lineups.
+   */
+  recapSeries?: SimSeries;
+  /** Overrides a slot's position label, e.g. to mark Full GM's star. */
+  positionLabel?: (side: Side, slotIndex: number, fallback: string) => string;
+  /** A chip after each player's name (Full GM's impact multiplier). */
+  rowNote?: (side: Side, slotIndex: number) => PlayerNote | undefined;
+  /** Mode status shown above the lineups (Gauntlet tier progress…). */
+  status?: ReactNode;
+  /** Extra sections after the games (a Gauntlet run log…). */
+  children?: ReactNode;
+  /** The save indicator for this mode. */
+  save?: ReactNode;
+  /** The buttons at the bottom (Run it back, New pool, Home…). */
+  actions: ReactNode;
+  /** Who the lineups and games are against. */
+  opponent?: string;
+  /** Who the draft was against, if not the same (Playoff Run). */
+  historyOpponent?: string;
+  /** A recap that was already written (a saved game); shown instead of generating one. */
+  savedRecap?: { text: string; source: RecapSource | null } | null;
+  /** The user's squad heading; "Your Squad" unless viewing someone else's game. */
+  userLabel?: string;
+  /** The user's name in Draft History ("You" unless viewing someone else's game). */
+  selfName?: string;
+  /** Replaces the two-sided Draft History (Playoff Run's 8-GM table). */
+  historyView?: ReactNode;
+  /**
+   * False when the opponent's roster was built rather than drafted (Playoff
+   * Run, Career): their rows show no bids.
+   */
+  opponentDrafted?: boolean;
+  /** A player each side drafted who doesn't play (Package Deal's cut), shown under its lineup. */
+  benched?: { user?: RosterEntry | null; cpu?: RosterEntry | null; label: string };
+}
+
+function baseRating(roster: (RosterEntry | null)[]): number {
+  const players = roster.filter(Boolean) as RosterEntry[];
+  return players.length ? players.reduce((s, e) => s + e.player.rating, 0) / players.length : 0;
+}
+
+/**
+ * The results screen, laid out like the standard one (app/results): final
+ * lineups with penalties and chemistry, the games and the final result, the
+ * recap, draft history and highlights. Every alternative mode uses it.
+ */
+export default function ModeResults({
+  draft,
+  series,
+  seriesTitle = "7-Game Series",
+  resultText,
+  gameLabel,
+  userStrength,
+  cpuStrength,
+  recapSeries,
+  positionLabel,
+  rowNote,
+  status,
+  children,
+  save,
+  actions,
+  opponent = "CPU",
+  historyOpponent,
+  benched,
+  opponentDrafted = true,
+  savedRecap,
+  userLabel = "Your Squad",
+  selfName = "You",
+  historyView,
+}: ModeResultsProps) {
+  const rules = rulesOf(draft);
+  const won = series.winner === "user";
+
+  // Full GM rosters always show each player's impact multiplier.
+  const gmStars =
+    rules.id === "full-gm" ? { user: designateStars(draft.userRoster), cpu: designateStars(draft.cpuRoster) } : null;
+  const noteFor =
+    rowNote ??
+    (gmStars
+      ? (side: Side, i: number): PlayerNote => {
+          const { multiplier, role } = gmImpact(i, gmStars[side]);
+          const text = `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}`;
+          return {
+            text,
+            tone: role === "star" ? "star" : role === "costar" ? "costar" : multiplier >= 0.6 ? "plain" : "dim",
+          };
+        }
+      : undefined);
+
+  useEffect(() => {
+    if (savedRecap !== undefined) return;
+    const sweep = won && series.cpuWins === 0 && series.games.length > 1;
+    import("@/components/ui/sounds")
+      .then((s) => (sweep ? s.playSweep() : won ? s.playSeriesWin() : s.playSeriesLoss()))
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const recap = useSeriesRecap({
+    category: recapSeries ? draft.category : null,
+    userRoster: recapSeries ? draft.userRoster : null,
+    cpuRoster: recapSeries ? draft.cpuRoster : null,
+    series: recapSeries ?? null,
+    strengths: { user: userStrength, cpu: cpuStrength },
+  });
+
+  const userPlayers = draft.userRoster.filter(Boolean) as RosterEntry[];
+
+  const squad = (side: Side) => {
+    const mine = side === "user";
+    const roster = mine ? draft.userRoster : draft.cpuRoster;
+    const chem = chemistryBonuses(roster, draft.category);
+    const base = baseRating(roster);
+    const final = mine ? userStrength : cpuStrength;
+    return (
+      <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-[#121212] p-3 sm:p-4">
+        <h3 className="mb-2.5 flex items-baseline justify-between gap-2 px-1">
+          <span
+            className={`text-xs font-bold uppercase tracking-[0.16em] ${mine ? "text-amber-400" : "text-neutral-400"}`}
+          >
+            {mine ? userLabel : `${opponent} Squad`}
+          </span>
+          <span className="font-mono text-sm text-neutral-400">
+            {base.toFixed(1)}
+            {final.toFixed(1) !== base.toFixed(1) && (
+              <>
+                {" "}
+                <Icon name="arrow_forward" />{" "}
+                <span className={`text-lg font-bold ${final > base ? "text-emerald-400" : "text-red-400"}`}>
+                  {final.toFixed(1)}
+                </span>
+              </>
+            )}
+          </span>
+        </h3>
+        <div className="flex flex-col gap-1.5">
+          {roster.map((entry, i) =>
+            entry ? (
+              <PlayerCard
+                key={i}
+                player={entry.player}
+                showRating
+                yourBid={mine || opponentDrafted ? entry.paid : undefined}
+                opponentBid={mine || opponentDrafted ? entry.cpuBid : undefined}
+                autoAssigned={entry.auto}
+                youPassed={entry.userPassed}
+                opponentPassed={entry.cpuPassed}
+                slotIndex={i}
+                positionLabel={positionLabel ? positionLabel(side, i, rules.slotLabels[i]) : rules.slotLabels[i]}
+                penalty={rules.penalty(entry.player.positions, i)}
+                chemistryBonus={chem[i] || undefined}
+                note={noteFor?.(side, i)}
+                size="row"
+              />
+            ) : null,
+          )}
+          {benched?.[side] && (
+            <div className="mt-1 opacity-60">
+              <PlayerCard
+                player={benched[side]!.player}
+                showRating
+                yourBid={mine || opponentDrafted ? benched[side]!.paid : undefined}
+                positionLabel={benched.label}
+                size="row"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <main className="mx-auto flex min-h-screen w-full max-w-[1040px] flex-col gap-8 px-4 py-6 sm:px-6 sm:py-8">
+      <SeriesResult
+        series={series}
+        resultText={resultText}
+        gameLabel={gameLabel}
+        opponent={opponent}
+        userLabel={userLabel}
+        narrative={savedRecap ? savedRecap.text : recapSeries ? recap.text : undefined}
+        recapSource={savedRecap ? (savedRecap.source ?? undefined) : recap.source}
+        recapLoading={recap.loading}
+        onRequestAIRecap={!savedRecap && recapSeries ? recap.fetchAI : undefined}
+        boxScores={draftBoxScores(draft, series.games)}
+        gamesTitle={
+          rules.id === "blacktop" && series.games.length === 1
+            ? "Game to 21"
+            : seriesTitle === "7-Game Series"
+              ? "The series"
+              : seriesTitle
+        }
+        bannerExtra={
+          <>
+            <p className="flex flex-wrap items-center justify-center gap-x-1.5 text-[13px] text-neutral-300">
+              <PoolLabel id={draft.category} /> · vs {opponent}
+            </p>
+            <p className="text-[15px] text-neutral-200">
+              Team score <strong className="font-mono">{userStrength.toFixed(1)}</strong> vs{" "}
+              <span className="font-mono">{cpuStrength.toFixed(1)}</span>
+            </p>
+          </>
+        }
+        afterBanner={status}
+      />
+
+      <section aria-labelledby="lineups-h" className="flex flex-col gap-3">
+        <h2 id="lineups-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+          Final lineups
+        </h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {squad("user")}
+          {squad("cpu")}
+        </div>
+      </section>
+
+      {children}
+
+      <DraftHighlights
+        roster={userPlayers}
+        budget={draft.economyBudget ?? 25}
+        winnerRoster={won ? undefined : (draft.cpuRoster.filter(Boolean) as RosterEntry[])}
+        winnerName={opponent}
+      />
+
+      {historyView ?? <DraftHistory history={draft.history} opponent={historyOpponent ?? opponent} self={selfName} />}
+
+      {save}
+
+      <div className="flex w-full flex-col gap-2 border-t border-neutral-900 pt-5">{actions}</div>
+    </main>
+  );
+}
+
+/** The standard results-page buttons, for modes to compose. */
+export function ResultButton({
+  onClick,
+  children,
+  variant = "primary",
+  disabled = false,
+}: {
+  onClick: () => void;
+  children: ReactNode;
+  variant?: "primary" | "secondary" | "quiet";
+  disabled?: boolean;
+}) {
+  const cls =
+    variant === "primary"
+      ? "min-h-14 bg-amber-500 text-[17px] font-extrabold text-neutral-950 hover:bg-amber-400"
+      : variant === "secondary"
+        ? "min-h-14 border border-amber-700 font-bold text-amber-300 hover:border-amber-500"
+        : "min-h-12 border border-neutral-700 text-sm font-semibold text-neutral-200 hover:border-neutral-500";
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      className={`flex flex-1 items-center justify-center gap-2 rounded-[14px] px-4 transition active:scale-[0.98] disabled:opacity-50 ${cls}`}
+    >
+      {children}
+    </button>
+  );
+}
+
+/**
+ * The buttons under every results screen, in one row: Run it back, the way
+ * back to where the game started (New Custom Game, Back to Online; New pool
+ * for games started from home), and Home.
+ */
+export function ResultActions({
+  onRunItBack,
+  onNewPool,
+  origin,
+  disabled = false,
+}: {
+  onRunItBack: () => void;
+  onNewPool?: () => void;
+  origin: GameOrigin;
+  disabled?: boolean;
+}) {
+  // Held while the game is saved and its coins and rating come in (src/hooks/recapLock).
+  const busy = useRecapBusy();
+  const off = disabled || busy;
+  const go = (href: string) => () => (window.location.href = href);
+  const middle =
+    origin !== "home"
+      ? { label: ORIGIN_LINKS[origin].label, onClick: go(ORIGIN_LINKS[origin].href) }
+      : onNewPool
+        ? { label: "New pool", onClick: onNewPool }
+        : null;
+  const base =
+    "flex min-h-14 items-center justify-center gap-2 rounded-[14px] px-2 text-sm font-bold leading-tight transition active:scale-[0.98] disabled:opacity-50 sm:text-[15px]";
+  return (
+    <div className={`grid gap-2.5 ${middle ? "grid-cols-[2fr_2fr_1fr]" : "grid-cols-[3fr_1fr]"}`}>
+      <button
+        onClick={onRunItBack}
+        disabled={off}
+        className={`${base} bg-amber-500 font-extrabold text-neutral-950 hover:bg-amber-400`}
+      >
+        <Icon name="replay" /> Run it back
+      </button>
+      {middle && (
+        <button
+          onClick={middle.onClick}
+          disabled={off}
+          className={`${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`}
+        >
+          {middle.label}
+        </button>
+      )}
+      <button
+        onClick={go("/")}
+        disabled={off}
+        aria-label="Home"
+        className={`${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`}
+      >
+        <Icon name="home" /> <span className="hidden sm:inline">Home</span>
+      </button>
+    </div>
+  );
+}

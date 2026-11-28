@@ -43,7 +43,7 @@ Names say what a thing is for the player or the game, not how it's built (`Draft
 
 ## 5. Constants, not magic numbers
 
-- Game numbers live in one place: `lib/types.ts` (`STARTING_BUDGET`, `ROSTER_SIZE`), `lib/coins.ts` (`COINS`, `POOL_COST`), `lib/rewards.ts` (`DAILY_COIN_CAP`).
+- Game numbers live in one place: `src/domain/types.ts` (`STARTING_BUDGET`, `ROSTER_SIZE`), `src/domain/progression/coins.ts` (`COINS`, `POOL_COST`), `src/server/rewards.ts` (`DAILY_COIN_CAP`).
 - UI copy that states a rule ("$25 budget", "best-of-7") reads the constant, so it can't go stale.
 - IDs that must match the database (bot accounts, special users) are named constants with a comment pointing at the schema script.
 
@@ -72,22 +72,22 @@ Names say what a thing is for the player or the game, not how it's built (`Draft
     }
   }
   ```
-- **Errors are `{ error: string }` with a real HTTP status** (400 bad input, 401 not signed in, 403 not allowed, 404 not found, 409 conflict, 500 server). Throw `HttpError` from `lib/apiServer.ts`.
+- **Errors are `{ error: string }` with a real HTTP status** (400 bad input, 401 not signed in, 403 not allowed, 404 not found, 409 conflict, 500 server). Throw `HttpError` from `src/server/apiServer.ts`.
 - Error messages are plain sentences a player can read. No stack traces or database messages to the browser.
 - Route handlers stay thin: auth, validate, call a function, respond. Game logic belongs in domain code, where it can be tested.
 - Every route sets `export const runtime = "nodejs"` when it uses Node APIs or the admin client, and `dynamic = "force-dynamic"` when it must not be cached.
 
 ## 8. Database access
 
-- Browser code uses `lib/supabase.ts` and relies on RLS. Server code uses `getAdminClient()` (bypasses RLS) and must check permissions itself.
+- Browser code uses `src/data/supabase.ts` and relies on RLS. Server code uses `getAdminClient()` (bypasses RLS) and must check permissions itself.
 - One admin client: `getAdminClient()`. Don't call `createClient(url, serviceKey)` in a route.
 - Supabase returns at most 1,000 rows per request. Any query that can return more paginates with `.range()`.
 - Concurrent writes to the same row use a version check (`.eq("version", n)`) or compare-and-swap (`.eq("coins", old)`).
 
 ## 9. Time and randomness
 
-- "Today" means **Eastern time** (the game's day rolls over at midnight Eastern). Use the shared helpers (`currentDay`, `currentWeek`, `weekStartUtc` in `lib/missions.ts`); don't hand-roll timezone math.
-- Randomness in game logic comes from `lib/rng.ts` so results can be replayed from a seed. (It becomes an explicit parameter instead of module state in Phase 5.)
+- "Today" means **Eastern time** (the game's day rolls over at midnight Eastern). Use the shared helpers (`currentDay`, `currentWeek`, `weekStartUtc` in `src/domain/progression/missions.ts`); don't hand-roll timezone math.
+- Randomness in game logic comes from `src/domain/rng.ts` so results can be replayed from a seed. (It becomes an explicit parameter instead of module state in Phase 5.)
 
 ## 10. Comments
 

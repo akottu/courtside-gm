@@ -158,7 +158,7 @@ grant execute on function public.decline_friend_request(uuid) to authenticated;
 grant execute on function public.remove_friend(uuid) to authenticated;
 grant execute on function public.get_friends(uuid) to authenticated;
 
--- "Beat my lineup": a saved draft anyone can try to beat (lib/challenges.ts).
+-- "Beat my lineup": a saved draft anyone can try to beat (src/data/lineupChallenges.ts).
 create table if not exists public.challenges (
   id uuid primary key default gen_random_uuid(),
   creator_id uuid not null references auth.users (id) on delete cascade,
@@ -260,7 +260,7 @@ create policy "Users can send messages"
   on public.global_chat for insert
   with check (auth.uid() = user_id);
 
--- The bell menu. Written by the server (lib/notify.ts); marked read through
+-- The bell menu. Written by the server (src/server/notify.ts); marked read through
 -- /api/notifications. Players read their own.
 create table if not exists public.in_app_notifications (
   id uuid primary key default gen_random_uuid(),
