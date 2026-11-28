@@ -4,7 +4,6 @@ import { ThemeMark } from "@/components/TeamBadge";
 import Icon from "@/components/Icon";
 import { btnDaily, btnOutline } from "@/components/ui";
 
-import { cleanFillerName, trimFillers } from "@/lib/fillers";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -14,6 +13,8 @@ import { dailyTheme } from "@/lib/dailyThemes";
 import { supabase } from "@/lib/supabase";
 import { COINS } from "@/lib/coins";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/lib/useCachedState";
+import { loadDailyBoard, type DailyEntry } from "@/lib/homeLoaders";
+import { useHomeSeed } from "@/components/home/HomeSeed";
 
 function ordinal(n: number): string {
   const s = ["th", "st", "nd", "rd"];
@@ -21,16 +22,7 @@ function ordinal(n: number): string {
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
 
-interface LeaderboardEntry {
-  userId: string;
-  displayName: string;
-  avatarUrl: string | null;
-  gmTitle: string | null;
-  avgRating: number;
-  seriesResult: string;
-  userWon: boolean;
-  gameId: string;
-}
+type LeaderboardEntry = DailyEntry;
 
 const REWARDS = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD, COINS.DAILY_4TH, COINS.DAILY_5TH] as const;
 const PAID = REWARDS.length;
@@ -72,7 +64,11 @@ export default function DailyThemeCard({
   }, []);
   const [tab, setTab] = useState<Tab>("today");
   // Every winner of each day's board, best first (today's loads on mount for "You're 3rd").
-  const [boards, setBoards] = useState<Partial<Record<Tab, LeaderboardEntry[]>>>({});
+  // The home page arrives with today's board filled in (lib/homeLoaders).
+  const seed = useHomeSeed();
+  const [boards, setBoards] = useState<Partial<Record<Tab, LeaderboardEntry[]>>>(() =>
+    seed?.daily && seed.daily.themeId === theme.id ? { today: seed.daily.rows } : {},
+  );
   const ranked = boards[tab] ?? null;
   const entries = ranked ? ranked.slice(0, PAID) : null;
   const [ownExpanded, setOwnExpanded] = useState(false);
@@ -87,7 +83,7 @@ export default function DailyThemeCard({
   const cacheKey = `daily:${theme.id}`;
   useIsoLayoutEffect(() => {
     const cached = readCached<Partial<Record<Tab, LeaderboardEntry[]>>>(cacheKey);
-    if (cached) setBoards(cached);
+    if (cached) setBoards((b) => ({ ...cached, ...b }));
   }, [cacheKey]);
   useEffect(() => {
     if (Object.keys(boards).length > 0) writeCached(cacheKey, boards);
@@ -95,6 +91,7 @@ export default function DailyThemeCard({
 
   useEffect(() => {
     if (!supabase) return;
+    const client = supabase;
     let cancelled = false;
 
     void (async () => {
@@ -108,46 +105,9 @@ export default function DailyThemeCard({
               to: todayStart,
             };
 
-      let q = supabase
-        .from("games")
-        .select(
-          "id, user_id, user_avg_rating, series_result, user_won, profiles!inner(display_name, avatar_url, gm_title)",
-        )
-        .eq("category", day.themeId)
-        .eq("user_won", true)
-        .is("challenge_week", null)
-        .gte("played_at", day.from.toISOString());
-      if (day.to) q = q.lt("played_at", day.to.toISOString());
-      const { data } = await q.order("user_avg_rating", { ascending: false }).limit(40);
-
+      const rows = await loadDailyBoard(client, day, PAID);
       if (cancelled) return;
-      if (!data) {
-        setBoards((b) => ({ ...b, [tab]: [] }));
-        return;
-      }
-
-      const seen = new Set<string>();
-      const top: LeaderboardEntry[] = [];
-      for (const row of data as unknown[]) {
-        const r = row as Record<string, unknown>;
-        const uid = r.user_id as string;
-        if (seen.has(uid)) continue;
-        seen.add(uid);
-        const profile = r.profiles as Record<string, unknown> | null;
-        top.push({
-          userId: uid,
-          displayName: cleanFillerName(uid, (profile?.display_name as string) ?? "GM"),
-          avatarUrl: (profile?.avatar_url as string) ?? null,
-          gmTitle: (profile?.gm_title as string) ?? null,
-          avgRating: r.user_avg_rating as number,
-          seriesResult: r.series_result as string,
-          userWon: Boolean(r.user_won),
-          gameId: r.id as string,
-        });
-      }
-
-      // Fillers only hold spots real players haven't taken yet.
-      setBoards((b) => ({ ...b, [tab]: trimFillers(top, (e) => e.userId, PAID) }));
+      setBoards((b) => ({ ...b, [tab]: rows }));
     })();
 
     return () => {

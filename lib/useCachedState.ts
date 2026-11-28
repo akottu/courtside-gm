@@ -35,12 +35,25 @@ export function writeCached<T>(key: string, value: T): void {
   }
 }
 
-export function useCachedState<T>(key: string | null): [T | undefined, (value: T) => void] {
-  const [value, setValue] = useState<T | undefined>(undefined);
+/**
+ * `initial`: a value the page already arrived with (the server-built home
+ * page). It's shown from the very first render; otherwise the remembered one
+ * is read before the first paint.
+ */
+export function useCachedState<T>(key: string | null, initial?: T): [T | undefined, (value: T) => void] {
+  const [value, setValue] = useState<T | undefined>(initial);
   const keyRef = useRef(key);
+  const hadInitial = useRef(initial !== undefined);
   useIsoLayoutEffect(() => {
     keyRef.current = key;
+    if (hadInitial.current) {
+      // Start from what the page came with; remember it for next time.
+      hadInitial.current = false;
+      if (key && initial !== undefined) writeCached(key, initial);
+      return;
+    }
     setValue(key ? readCached<T>(key) : undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   const set = useCallback((v: T) => {
     setValue(v);

@@ -13,6 +13,7 @@ import {
   currentMonth,
   currentWeek,
   getMissions,
+  MISSION_COLUMNS,
   getMonthlyMissions,
   getWeeklyMissions,
   monthStartUtc,
@@ -91,7 +92,7 @@ export default function StreakAndMissions() {
       const from = weekStart < monthStart ? weekStart : monthStart;
       const { data } = await supabase
         .from("games")
-        .select("*")
+        .select(MISSION_COLUMNS)
         .eq("user_id", user.id)
         .gte("played_at", from)
         .order("played_at", { ascending: true });

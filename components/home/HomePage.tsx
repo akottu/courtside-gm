@@ -1,5 +1,7 @@
 "use client";
 
+import { HomeSeedProvider } from "@/components/home/HomeSeed";
+import type { HomeSeed } from "@/lib/homeLoaders";
 import Link from "next/link";
 import DailyThemeCard from "@/components/DailyThemeCard";
 import DevNotesLink from "@/components/DevNotesLink";
@@ -32,7 +34,7 @@ const STEPS = [
  * online, today's challenges, and every mode. Anything waiting on you sits
  * on top.
  */
-export default function HomePage() {
+export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
   const { user, loading } = useAuth();
   const { moves, online } = useYourMoves();
   // Side by side, the two standings open and close together so their rows line up.
@@ -46,7 +48,7 @@ export default function HomePage() {
     });
 
   return (
-    <>
+    <HomeSeedProvider value={seed}>
       <OnboardingOverlay />
       <SiteHeader />
       <PageMain className="gap-7 pt-7">
@@ -134,6 +136,6 @@ export default function HomePage() {
         </footer>
       </PageMain>
       <GlobalChat />
-    </>
+    </HomeSeedProvider>
   );
 }

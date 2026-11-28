@@ -4,10 +4,11 @@ import Icon from "@/components/Icon";
 import Link from "next/link";
 import { useEffect, useMemo } from "react";
 import { useAuth } from "@/lib/AuthContext";
-import { franchiseMonth, franchisePlayer, franchiseScore, monthEnd, monthName } from "@/lib/franchise";
+import { franchiseMonth, monthEnd, monthName } from "@/lib/franchise";
 import { supabase } from "@/lib/supabase";
-import type { Player } from "@/lib/types";
 import { useCachedState } from "@/lib/useCachedState";
+import { loadFranchiseTable } from "@/lib/homeLoaders";
+import { useHomeSeed } from "@/components/home/HomeSeed";
 
 interface Scored {
   id: string;
@@ -22,30 +23,20 @@ export default function FranchiseCard() {
   const { user } = useAuth();
   // Every team's score, loaded once; where you rank is worked out from it.
   const month = franchiseMonth();
-  const [cachedTable, setTable] = useCachedState<Scored[]>(`franchise:${month}`);
+  const seed = useHomeSeed();
+  const [cachedTable, setTable] = useCachedState<Scored[]>(
+    `franchise:${month}`,
+    seed?.franchise && seed.franchise.month === month ? seed.franchise.table : undefined,
+  );
   const table = cachedTable ?? null;
   const daysLeft = Math.max(0, Math.ceil((monthEnd(month).getTime() - Date.now()) / 86_400_000));
 
   useEffect(() => {
     if (!supabase) return;
     let cancelled = false;
-    void supabase
-      .from("franchise_teams")
-      .select("user_id, roster")
-      .eq("month", month)
-      .limit(2000)
-      .then(({ data, error }) => {
-        if (cancelled || error) return;
-        const scored = ((data ?? []) as { user_id: string; roster: { player_id: number }[] }[])
-          .map((t) => ({
-            id: t.user_id,
-            score: franchiseScore(
-              (t.roster ?? []).map((l) => franchisePlayer(l.player_id)).filter((p): p is Player => !!p),
-            ),
-          }))
-          .sort((a, b) => b.score - a.score);
-        setTable(scored);
-      });
+    void loadFranchiseTable(supabase, month).then((t) => {
+      if (!cancelled && t) setTable(t);
+    });
     return () => {
       cancelled = true;
     };

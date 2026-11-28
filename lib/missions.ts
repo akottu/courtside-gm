@@ -7,6 +7,10 @@
 import { dailyTheme } from "./dailyThemes";
 import type { GameRecord } from "./gameRecords";
 
+/** The only game columns missions read: select just these (rosters and logs are most of a row). */
+export const MISSION_COLUMNS =
+  "category, challenge_week, cpu_avg_rating, mode, played_at, series_result, user_avg_rating, user_won";
+
 export interface Mission {
   id: string;
   name: string;

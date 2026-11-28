@@ -26,6 +26,8 @@ export default function FriendsLeaderboard() {
   const [stats, setStats] = useState<FriendStat[]>([]);
   const [loading, setLoading] = useState(true);
 
+  // Keyed on who's in the list, not the list object, so it loads once per change.
+  const friendKey = friends.map((f) => f.friend_id).join(",");
   useEffect(() => {
     if (!supabase || !user || friends.length === 0) {
       setLoading(false);
@@ -78,7 +80,8 @@ export default function FriendsLeaderboard() {
     return () => {
       cancelled = true;
     };
-  }, [user, friends]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id, friendKey]);
 
   if (!user || friends.length === 0 || loading || stats.length < 2) return null;
 

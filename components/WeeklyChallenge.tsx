@@ -18,6 +18,7 @@ import { COINS } from "@/lib/coins";
 import { fetchChallengeStandings, type ChallengeStandingRow } from "@/lib/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/lib/useCachedState";
+import { useHomeSeed } from "@/components/home/HomeSeed";
 
 // Standings are live: everyone can see where they stand and keep trying.
 const REFRESH_MS = 20_000;
@@ -48,7 +49,11 @@ export default function WeeklyChallenge({
   const { enabled, loading, user, signInWithGoogle } = useAuth();
   const [tab, setTab] = useState<Tab>("this");
   // Each week's standings, kept so flipping tabs doesn't blank the card.
-  const [boards, setBoards] = useState<Partial<Record<Tab, ChallengeStandingRow[]>>>({});
+  // The home page arrives with this week's standings filled in (lib/homeLoaders).
+  const seed = useHomeSeed();
+  const [boards, setBoards] = useState<Partial<Record<Tab, ChallengeStandingRow[]>>>(() =>
+    seed?.weekly && seed.weekly.week === currentChallenge(new Date()).week ? { this: seed.weekly.rows } : {},
+  );
   const rows = boards[tab] ?? null;
   const [failed, setFailed] = useState(false);
   const [ownExpanded, setOwnExpanded] = useState(false);
@@ -74,7 +79,7 @@ export default function WeeklyChallenge({
   const cacheKey = `weekly:${shownWeek.week}`;
   useIsoLayoutEffect(() => {
     const cached = readCached<Partial<Record<Tab, ChallengeStandingRow[]>>>(cacheKey);
-    if (cached) setBoards(cached);
+    if (cached) setBoards((b) => ({ ...cached, ...b }));
   }, [cacheKey]);
   useEffect(() => {
     if (Object.keys(boards).length > 0) writeCached(cacheKey, boards);

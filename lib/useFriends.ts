@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { supabase } from "@/lib/supabase";
 
@@ -52,9 +52,17 @@ export function useFriends() {
     void load();
   }, [load]);
 
-  const friends = all.filter((f) => f.status === "accepted");
-  const incoming = all.filter((f) => f.status === "pending" && f.addressee_id === user?.id);
-  const outgoing = all.filter((f) => f.status === "pending" && f.requester_id === user?.id);
+  // Memoized: a new array every render made effects that depend on these
+  // (FriendsLeaderboard) refetch in an endless loop.
+  const friends = useMemo(() => all.filter((f) => f.status === "accepted"), [all]);
+  const incoming = useMemo(
+    () => all.filter((f) => f.status === "pending" && f.addressee_id === user?.id),
+    [all, user?.id],
+  );
+  const outgoing = useMemo(
+    () => all.filter((f) => f.status === "pending" && f.requester_id === user?.id),
+    [all, user?.id],
+  );
 
   const sendRequest = useCallback(
     async (targetId: string) => {

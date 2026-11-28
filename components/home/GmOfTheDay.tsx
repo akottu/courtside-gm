@@ -5,29 +5,12 @@ import { useEffect } from "react";
 import Avatar from "@/components/Avatar";
 import Icon from "@/components/Icon";
 import { card } from "@/components/ui";
-import { dailyTheme } from "@/lib/dailyThemes";
 import { supabase } from "@/lib/supabase";
 import { useCachedState } from "@/lib/useCachedState";
+import { easternDay, loadFeaturedGm, type FeaturedGm } from "@/lib/homeLoaders";
+import { useHomeSeed } from "@/components/home/HomeSeed";
 
-interface Gm {
-  userId: string;
-  name: string;
-  avatarUrl: string | null;
-  title: string | null;
-  streak: number;
-  wins: number;
-  losses: number;
-  best: number;
-  wonDaily: boolean;
-}
-
-/** Midnight Eastern starting the day `t` is in, as a UTC Date. */
-function easternMidnight(t: Date): Date {
-  const inEastern = new Date(t.toLocaleString("en-US", { timeZone: "America/New_York" }));
-  const diffMs = t.getTime() - inEastern.getTime();
-  inEastern.setHours(0, 0, 0, 0);
-  return new Date(inEastern.getTime() + diffMs);
-}
+type Gm = FeaturedGm;
 
 /**
  * Featured GM: yesterday's standout. Most wins yesterday (Eastern), then
@@ -35,67 +18,23 @@ function easternMidnight(t: Date): Date {
  * Draft is called out. The same for everyone all day.
  */
 export default function GmOfTheDay() {
-  // Remembered per day: last visit's pick shows at once while today's loads.
-  const [gm, setGm] = useCachedState<Gm | null>(`gotd:${easternMidnight(new Date()).toISOString().slice(0, 10)}`);
+  const seed = useHomeSeed();
+  const day = easternDay();
+  // The page arrives with it (or last visit's shows) while a fresh one loads.
+  const [gm, setGm] = useCachedState<Gm | null>(
+    `gotd:${day}`,
+    seed && seed.day === day && seed.featured !== undefined ? seed.featured : undefined,
+  );
 
   useEffect(() => {
     if (!supabase) {
       setGm(null);
       return;
     }
-    const db = supabase;
     let cancelled = false;
-    void (async () => {
-      const today = easternMidnight(new Date());
-      const yesterday = easternMidnight(new Date(today.getTime() - 12 * 3600_000));
-      const dailyId = dailyTheme(new Date(today.getTime() - 12 * 3600_000)).theme.id;
-      const { data } = await db
-        .from("games")
-        .select("user_id, user_won, user_avg_rating, category, challenge_week")
-        .gte("played_at", yesterday.toISOString())
-        .lt("played_at", today.toISOString())
-        .limit(10000);
-      if (cancelled) return;
-      const rows = data ?? [];
-      const byUser = new Map<string, { wins: number; losses: number; best: number }>();
-      let dailyTop: { userId: string; rating: number } | null = null;
-      for (const g of rows) {
-        const uid = g.user_id as string;
-        const r = byUser.get(uid) ?? { wins: 0, losses: 0, best: 0 };
-        if (g.user_won) r.wins++;
-        else r.losses++;
-        r.best = Math.max(r.best, Number(g.user_avg_rating) || 0);
-        byUser.set(uid, r);
-        if (g.user_won && !g.challenge_week && g.category === dailyId) {
-          const rating = Number(g.user_avg_rating) || 0;
-          if (!dailyTop || rating > dailyTop.rating) dailyTop = { userId: uid, rating };
-        }
-      }
-      const ranked = Array.from(byUser.entries()).sort(
-        ([, a], [, b]) =>
-          b.wins - a.wins || b.wins / (b.wins + b.losses) - a.wins / (a.wins + a.losses) || b.best - a.best,
-      );
-      if (ranked.length === 0) {
-        setGm(null);
-        return;
-      }
-      const [userId, stats] = ranked[0];
-      const { data: profile } = await db
-        .from("profiles")
-        .select("display_name, avatar_url, gm_title, streak_count")
-        .eq("id", userId)
-        .maybeSingle();
-      if (cancelled) return;
-      setGm({
-        userId,
-        name: (profile?.display_name as string) ?? "GM",
-        avatarUrl: (profile?.avatar_url as string | null) ?? null,
-        title: (profile?.gm_title as string | null) ?? null,
-        streak: Number(profile?.streak_count ?? 0),
-        ...stats,
-        wonDaily: dailyTop?.userId === userId,
-      });
-    })();
+    void loadFeaturedGm(supabase).then((g) => {
+      if (!cancelled) setGm(g);
+    });
     return () => {
       cancelled = true;
     };

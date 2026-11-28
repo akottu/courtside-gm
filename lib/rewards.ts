@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { COINS, DIFFICULTY_MULTIPLIER, gameCoins } from "@/lib/coins";
 import {
   checkMissions,
+  MISSION_COLUMNS,
   currentDay,
   currentMonth,
   currentWeek,
@@ -155,12 +156,17 @@ export async function rewardGame(
 
   // Daily missions: one award per mission, plus the all-three bonus.
   const day = currentDay();
-  const { data: todayGames } = await db
+  // One fetch, only the columns missions read, covers the day, week and month.
+  const weekFrom = weekStartUtc().toISOString();
+  const monthFrom = monthStartUtc().toISOString();
+  const { data: recent } = await db
     .from("games")
-    .select("*")
+    .select(MISSION_COLUMNS)
     .eq("user_id", userId)
-    .gte("played_at", dayStartUtc().toISOString());
-  const daily = checkMissions(getMissions(day), (todayGames ?? []) as GameRecord[]);
+    .gte("played_at", weekFrom < monthFrom ? weekFrom : monthFrom);
+  const recentGames = (recent ?? []) as unknown as GameRecord[];
+  const since = (from: string) => recentGames.filter((g) => g.played_at >= from);
+  const daily = checkMissions(getMissions(day), since(dayStartUtc().toISOString()));
   let missionCoins = 0;
   for (let i = 0; i < daily.length; i++) {
     if (daily[i].completed) missionCoins += await grant(db, userId, "mission", `${day}:${i}`, COINS.MISSION_COMPLETE);
@@ -172,12 +178,7 @@ export async function rewardGame(
 
   // Weekly missions.
   const week = currentWeek();
-  const { data: weekGames } = await db
-    .from("games")
-    .select("*")
-    .eq("user_id", userId)
-    .gte("played_at", weekStartUtc().toISOString());
-  const weekly = checkMissions(getWeeklyMissions(week), (weekGames ?? []) as GameRecord[]);
+  const weekly = checkMissions(getWeeklyMissions(week), since(weekFrom));
   let weeklyCoins = 0;
   for (let i = 0; i < weekly.length; i++) {
     if (weekly[i].completed) {
@@ -191,12 +192,7 @@ export async function rewardGame(
 
   // Monthly missions.
   const month = currentMonth();
-  const { data: monthGames } = await db
-    .from("games")
-    .select("*")
-    .eq("user_id", userId)
-    .gte("played_at", monthStartUtc().toISOString());
-  const monthly = checkMissions(getMonthlyMissions(month), (monthGames ?? []) as GameRecord[]);
+  const monthly = checkMissions(getMonthlyMissions(month), since(monthFrom));
   let monthlyCoins = 0;
   for (let i = 0; i < monthly.length; i++) {
     if (monthly[i].completed) {
