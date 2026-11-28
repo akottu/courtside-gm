@@ -256,7 +256,7 @@ function Pips({ cleared, current }: { cleared: number; current: number }) {
       {Array.from({ length: GAUNTLET_ROUNDS }, (_, i) => (
         <div
           key={i}
-          className={`h-1.5 flex-1 rounded-full ${i + 1 === current ? "bg-amber-500" : i < cleared ? "bg-green-500/60" : "bg-neutral-800"}`}
+          className={`h-1.5 flex-1 rounded-full ${i + 1 === current ? "bg-violet-400" : i < cleared ? "bg-green-500/60" : "bg-neutral-800"}`}
         />
       ))}
     </div>
@@ -303,8 +303,8 @@ function Hub({
       <SiteHeader />
       <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col gap-5 px-4 py-10">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-red-400">
-            <Icon name="local_fire_department" /> Gauntlet &middot; {g.players.length} GMs &middot;{" "}
+          <p className="text-xs font-bold uppercase tracking-widest text-violet-400">
+            <Icon name="content_cut" /> The Cut &middot; {g.players.length} GMs &middot;{" "}
             {new Set(g.rounds.map((r) => r.category)).size > 1 ? (
               "a new pool each round"
             ) : (
@@ -312,9 +312,9 @@ function Hub({
             )}
           </p>
           {done ? (
-            <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-red-500/60 bg-red-500/10 px-6 py-5">
+            <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-violet-400/60 bg-violet-400/10 px-6 py-5">
               <p className="text-xs uppercase tracking-widest text-neutral-400">Last one standing</p>
-              <p className="mt-1 text-3xl font-extrabold text-red-300">
+              <p className="mt-1 text-3xl font-extrabold text-violet-300">
                 {winner?.userId === userId ? "You!" : winner?.name}
               </p>
               <p className="mt-1 text-sm text-neutral-400">
@@ -352,7 +352,7 @@ function Hub({
             <button
               onClick={onPlay}
               disabled={busy}
-              className="rounded-xl bg-red-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-red-400 disabled:opacity-50"
+              className="rounded-xl bg-violet-400 px-6 py-3 text-sm font-bold text-neutral-950 transition hover:bg-violet-300 disabled:opacity-50"
             >
               {busy ? "Loading…" : me.inRound === next ? `Resume round ${next}` : `Play round ${next}`}
             </button>
@@ -361,7 +361,7 @@ function Hub({
             </p>
           </div>
         )}
-        {error && <p className="text-center text-sm text-red-400">{error}</p>}
+        {error && <p className="text-center text-sm text-violet-400">{error}</p>}
 
         <section>
           <h2 className="mb-2 text-center text-sm font-bold uppercase tracking-widest text-red-400">Standings</h2>

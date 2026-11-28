@@ -93,7 +93,7 @@ function BlacktopInner() {
         onPass={pass}
         onPlace={place}
         top={
-          <div className="rounded-xl border border-cyan-500/25 bg-cyan-500/5 px-4 py-2.5 text-center text-xs text-cyan-300">
+          <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 text-violet-200 px-4 py-2.5 text-center text-xs ">
             Guard · Wing · Big &mdash; $15 each, one game to 21. 1s inside the arc, 2s outside.
           </div>
         }

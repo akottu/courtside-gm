@@ -88,7 +88,7 @@ function SeasonStrip({ games, current }: { games: SeasonGame[]; current: number 
                   ? "border-green-500/40 bg-green-500/10 text-green-400"
                   : "border-red-500/40 bg-red-500/10 text-red-400"
                 : i === current
-                  ? "border-amber-500/40 bg-amber-500/10 text-amber-400"
+                  ? "border-violet-400/40 bg-violet-400/10 text-violet-300"
                   : "border-neutral-800 text-neutral-600"
             }`}
           >
@@ -148,7 +148,7 @@ function CareerInner() {
         onPass={pass}
         onPlace={place}
         top={
-          <div className="rounded-xl border border-green-500/25 bg-green-500/5 px-4 py-2.5 text-center text-xs text-green-300">
+          <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 px-4 py-2.5 text-center text-xs text-violet-200">
             Draft your roster for the season. This team plays all five series: two regular-season, three playoff rounds.
           </div>
         }
@@ -175,12 +175,15 @@ function CareerInner() {
     return (
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-4 py-10">
         <SeasonStrip games={games} current={games.length} />
-        <div className="rounded-2xl border border-green-500/30 bg-green-500/5 px-6 py-5 text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-green-400">{next.name}</p>
-          <p className="mt-1 text-sm text-neutral-400">vs a {DIFFICULTY_LABELS[next.difficulty]} team</p>
+        <div className="rounded-2xl border border-violet-400/30 bg-violet-400/5 px-6 py-5 text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-violet-300">{next.name}</p>
+          <p className="mt-1 text-sm text-neutral-400">
+            vs {/^[AEIOU]/.test(DIFFICULTY_LABELS[next.difficulty]) ? "an" : "a"} {DIFFICULTY_LABELS[next.difficulty]}{" "}
+            team
+          </p>
           <button
             onClick={playNext}
-            className="mt-4 rounded-xl bg-amber-500 px-6 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
+            className="mt-4 rounded-xl bg-violet-400 px-6 py-2.5 text-sm font-bold text-black transition hover:bg-violet-300 active:scale-[0.98]"
           >
             Play Series
           </button>

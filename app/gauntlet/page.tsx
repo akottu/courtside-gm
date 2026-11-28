@@ -159,7 +159,7 @@ function Climb({ round, compact = false }: { round: number; compact?: boolean })
           <li
             key={t.name}
             aria-current={current ? "step" : undefined}
-            className={`flex min-w-0 flex-[1_1_120px] flex-col gap-2 rounded-[14px] border p-3 ${current ? "bg-[#1a1505]" : "border-neutral-800 bg-[#121212]"}`}
+            className={`flex min-w-0 flex-[1_1_120px] flex-col gap-2 rounded-[14px] border p-3 ${current ? "bg-[#140f1f]" : "border-neutral-800 bg-[#121212]"}`}
             style={current ? { borderColor: hex } : undefined}
           >
             <span className="text-[13px] font-extrabold" style={{ color: done || current ? hex : "#a3a3a3" }}>
@@ -210,8 +210,8 @@ function TierProgress({ round, poolId }: { round: number; poolId: string }) {
   return (
     <div className={`${card} flex flex-col gap-3 px-4 py-3`}>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <span className="inline-flex items-center gap-2 font-bold text-red-300">
-          <Icon name="local_fire_department" className="text-red-400" />
+        <span className="inline-flex items-center gap-2 font-bold text-violet-300">
+          <Icon name="local_fire_department" className="text-violet-400" />
           Round {round}
           <span className="font-normal text-neutral-400">· {wins(round - 1)} so far</span>
         </span>
@@ -237,15 +237,15 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
   return (
     <PageMain className="max-w-[1040px]">
       <PageHeader title={null} />
-      <section className="flex flex-wrap items-center gap-5 rounded-[24px] border border-red-900 bg-[#170909] p-6">
+      <section className="flex flex-wrap items-center gap-5 rounded-[24px] border border-violet-900 bg-[#110b1a] p-6">
         <div className="min-w-0 flex-[1_1_380px]">
-          <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-red-300">
-            <Icon name="local_fire_department" className="text-red-500" /> Gauntlet{streak > 0 ? " · your run" : ""}
+          <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-violet-300">
+            <Icon name="local_fire_department" className="text-violet-400" /> Gauntlet{streak > 0 ? " · your run" : ""}
           </p>
           <h1 className="mt-2 text-[34px] font-extrabold tracking-tight text-white sm:text-[40px]">
             {streak > 0 ? (
               <>
-                <span className="font-mono text-red-300">{streak}</span> {streak === 1 ? "win" : "wins"} in a row
+                <span className="font-mono text-violet-300">{streak}</span> {streak === 1 ? "win" : "wins"} in a row
               </>
             ) : (
               "How far can you go?"
@@ -261,7 +261,7 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
         <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
           <button
             onClick={onPlay}
-            className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-red-500 text-xl font-extrabold text-white transition hover:bg-red-400 active:scale-[0.98]"
+            className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-violet-400 text-xl font-extrabold text-neutral-950 transition hover:bg-violet-300 active:scale-[0.98]"
           >
             <Icon name="play_arrow" className="text-2xl" /> {streak > 0 ? `Play round ${run.round}` : "Start a run"}
           </button>
@@ -453,7 +453,7 @@ function GauntletInner() {
     <div className="flex flex-col gap-3">
       <div className={`${card} flex flex-wrap items-center justify-between gap-3 px-4 py-3`}>
         <p className="inline-flex items-center gap-2 text-[15px] font-bold text-white">
-          <Icon name="local_fire_department" className="text-red-400" />
+          <Icon name="local_fire_department" className="text-violet-400" />
           {won ? `${wins(streak)} in a row` : `Final streak: ${wins(streak)}`}
         </p>
         <p className="text-sm text-neutral-400">
@@ -472,8 +472,8 @@ function GauntletInner() {
         </p>
       </div>
       {tierUp && (
-        <div className="flex items-center justify-center gap-2 rounded-[18px] border border-amber-500/40 bg-[#1a1305] px-4 py-3 text-sm font-bold">
-          <span className="text-xs uppercase tracking-[0.16em] text-amber-400">Tier up</span>
+        <div className="flex items-center justify-center gap-2 rounded-[18px] border border-violet-400/40 bg-[#140f1f] px-4 py-3 text-sm font-bold">
+          <span className="text-xs uppercase tracking-[0.16em] text-violet-300">Tier up</span>
           <span style={{ color: TIER_HEX[tier.name] }}>{tier.name}</span>
           <Icon name="arrow_forward" className="text-neutral-400" />
           <span style={{ color: TIER_HEX[nextTier.name] }}>{nextTier.name}</span>

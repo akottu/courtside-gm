@@ -136,7 +136,7 @@ function MysteryInner() {
       cpuStrength={cpuStrength}
       recapSeries={series}
       status={
-        <div className="rounded-xl border border-purple-500/30 bg-purple-500/5 px-4 py-2.5 text-center text-xs text-purple-300">
+        <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 text-violet-200 px-4 py-2.5 text-center text-xs ">
           <Icon name="help" /> Mystery Draft · <PoolLabel id={draft.category} /> · you spent{" "}
           <span className="font-bold">${hintsSpent}</span> on hints, the CPU{" "}
           <span className="font-bold">${cpuHintSpend}</span>

@@ -60,7 +60,7 @@ function XFactorInner() {
     return <main className="flex min-h-screen items-center justify-center text-neutral-500">Handing out traits…</main>;
 
   const banner = (
-    <div className="rounded-xl border border-indigo-500/25 bg-indigo-500/5 px-4 py-2.5 text-center text-xs text-indigo-200">
+    <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 text-violet-200 px-4 py-2.5 text-center text-xs ">
       <Icon name="star_shine" /> Every player has a trait that may fire each game. Green helps, red hurts.
     </div>
   );

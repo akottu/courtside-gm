@@ -370,7 +370,7 @@ export function RevealPanel({
             </p>
           ) : null}
           {reveal.lostBid ? (
-            <p className="text-xs font-semibold text-pink-400">
+            <p className="text-xs font-semibold text-violet-300">
               <Icon name="money_off" /> {reveal.winner === "user" ? `${opponent} still pays` : "You still pay"} $
               {reveal.lostBid} (Sunk Cost)
             </p>

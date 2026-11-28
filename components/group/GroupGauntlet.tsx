@@ -182,7 +182,7 @@ function RoundBanner({ g, round }: { g: G; round: number }) {
   return (
     <div className={`${card} flex flex-col gap-2 px-4 py-3`}>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <span className="inline-flex items-center gap-2 font-bold text-teal-300">
+        <span className="inline-flex items-center gap-2 font-bold text-violet-300">
           <Icon name="content_cut" /> Round {round}
           <span className="font-normal text-neutral-400">· {left} GMs left</span>
         </span>
@@ -250,8 +250,8 @@ function RoundLockedIn({
       <SiteHeader />
       <PageMain className="max-w-[720px]">
         <RoundBanner g={g} round={round} />
-        <section className="rounded-[22px] border border-teal-800 bg-[#071514] px-5 py-5 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-300">Round {round} locked in</p>
+        <section className="rounded-[22px] border border-violet-900 bg-[#110b1a] px-5 py-5 text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-300">Round {round} locked in</p>
           <div className="mt-3 flex items-end justify-center gap-10">
             <div>
               <p className="font-mono text-[40px] font-extrabold leading-none tabular-nums text-white">
@@ -359,9 +359,9 @@ function Hub({
       <SiteHeader />
       <PageMain className="max-w-[1040px]">
         <PageHeader title={null} back={back} />
-        <section className="flex flex-wrap items-center gap-6 rounded-[24px] border border-teal-800 bg-[#071514] p-6">
+        <section className="flex flex-wrap items-center gap-6 rounded-[24px] border border-violet-900 bg-[#110b1a] p-6">
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-2">
-            <p className="inline-flex flex-wrap items-center gap-x-2 text-[13px] font-bold uppercase tracking-[0.14em] text-teal-400">
+            <p className="inline-flex flex-wrap items-center gap-x-2 text-[13px] font-bold uppercase tracking-[0.14em] text-violet-400">
               <Icon name="content_cut" /> The Cut · {g.players.length} GMs ·{" "}
               {el.randomPools ? (
                 "new pool each round"
@@ -372,7 +372,7 @@ function Hub({
             {done ? (
               <>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Last one standing</p>
-                <h1 className="text-[34px] font-extrabold tracking-tight text-teal-200 sm:text-[36px]">
+                <h1 className="text-[34px] font-extrabold tracking-tight text-violet-200 sm:text-[36px]">
                   {winner ? (winner.userId === userId ? "You!" : winner.name) : "Nobody"}
                 </h1>
                 <p className="text-[15px] text-[#cbd5d5]">
@@ -406,7 +406,7 @@ function Hub({
                   <button
                     onClick={onPlay}
                     disabled={busy}
-                    className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-teal-400 text-xl font-extrabold text-teal-950 transition hover:bg-teal-300 active:scale-[0.98] disabled:opacity-50"
+                    className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-violet-400 text-xl font-extrabold text-neutral-950 transition hover:bg-violet-300 active:scale-[0.98] disabled:opacity-50"
                   >
                     <Icon name="play_arrow" className="text-2xl" />
                     {busy ? "Loading…" : me?.inRound === toPlay ? `Resume round ${toPlay}` : `Play round ${toPlay}`}
@@ -443,7 +443,7 @@ function Hub({
               return (
                 <li
                   key={s.userId}
-                  className={`flex flex-col gap-2 rounded-2xl border px-3.5 py-3 ${isMe ? "border-teal-400 bg-[#0b1a18]" : "border-neutral-800 bg-[#121212]"} ${s.status === "out" ? "opacity-70" : ""}`}
+                  className={`flex flex-col gap-2 rounded-2xl border px-3.5 py-3 ${isMe ? "border-violet-400 bg-[#140f1f]" : "border-neutral-800 bg-[#121212]"} ${s.status === "out" ? "opacity-70" : ""}`}
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="w-[34px] shrink-0 font-mono text-[13px] font-bold text-neutral-400">
@@ -454,7 +454,7 @@ function Hub({
                       {s.cpu && <span className="ml-1.5 text-[11px] font-bold text-neutral-400">CPU</span>}
                     </span>
                     <span
-                      className={`shrink-0 text-[13px] ${s.status === "out" ? "text-red-300" : s.status === "cleared" ? "font-bold text-teal-300" : "text-neutral-300"}`}
+                      className={`shrink-0 text-[13px] ${s.status === "out" ? "text-red-300" : s.status === "cleared" ? "font-bold text-violet-300" : "text-neutral-300"}`}
                     >
                       {isMe && toPlay !== null && !done ? "Your turn" : statusLine(g, s)}
                     </span>
@@ -486,7 +486,7 @@ function Hub({
                               ? wentOut
                                 ? "bg-[#3a1212] text-red-300"
                                 : roundOver(round) && !l.forfeit && visible
-                                  ? "bg-[#0f2a26] text-teal-100"
+                                  ? "bg-[#1c1530] text-violet-100"
                                   : "bg-neutral-800 text-neutral-300"
                               : live
                                 ? "bg-[#2a2208] text-amber-400"

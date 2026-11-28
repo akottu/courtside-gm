@@ -11,7 +11,7 @@ import { HINT_COSTS, HINT_TYPES, type HintType, type RevealedHints } from "@/lib
 export default function MysteryCard({ revealed }: { revealed: RevealedHints }) {
   const none = Object.keys(revealed).length === 0;
   return (
-    <div className="w-full max-w-md rounded-2xl border-2 border-purple-500/40 bg-gradient-to-b from-purple-500/5 to-neutral-950 p-4">
+    <div className="w-full max-w-md rounded-2xl border-2 border-violet-400/40 bg-gradient-to-b from-violet-400/5 to-neutral-950 p-4">
       <div className="flex items-center gap-3">
         <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-neutral-900">
           {revealed.team ? (
@@ -26,7 +26,7 @@ export default function MysteryCard({ revealed }: { revealed: RevealedHints }) {
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="text-base font-bold leading-tight text-purple-300">Mystery Player</h3>
+          <h3 className="text-base font-bold leading-tight text-violet-300">Mystery Player</h3>
           <div className="mt-1 flex flex-wrap gap-1">
             {revealed.position && <Chip>{revealed.position}</Chip>}
             {revealed.era && <Chip>{revealed.era}</Chip>}
@@ -45,7 +45,7 @@ export default function MysteryCard({ revealed }: { revealed: RevealedHints }) {
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[10px] font-medium text-purple-300">
+    <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-2 py-0.5 text-[10px] font-medium text-violet-300">
       {children}
     </span>
   );
@@ -83,10 +83,10 @@ export function HintShop({
               disabled={has || cant}
               className={`flex flex-col items-center rounded-lg border px-1 py-2 text-center transition ${
                 has
-                  ? "border-purple-500/40 bg-purple-500/10 text-purple-400"
+                  ? "border-violet-400/40 bg-violet-400/10 text-violet-400"
                   : cant
                     ? "border-neutral-900 text-neutral-600 opacity-30"
-                    : "border-neutral-700 text-neutral-400 hover:border-purple-500 hover:text-purple-300"
+                    : "border-neutral-700 text-neutral-400 hover:border-violet-400 hover:text-violet-300"
               }`}
             >
               <span className="text-[10px] font-bold capitalize">{hint}</span>

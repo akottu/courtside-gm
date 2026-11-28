@@ -74,7 +74,7 @@ function NominationInner() {
   }
 
   const banner = (
-    <div className="rounded-xl border border-orange-500/20 bg-orange-500/5 px-4 py-2.5 text-center text-xs text-orange-200">
+    <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 text-violet-200 px-4 py-2.5 text-center text-xs ">
       <Icon name="my_location" /> You and the CPU take turns picking who goes up for bid. Unsold players wait until the
       rest have gone up.
     </div>

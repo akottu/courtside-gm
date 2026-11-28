@@ -24,8 +24,8 @@ export default function NominationPicker({
   const byRating = [...open].sort((a, b) => b.rating - a.rating);
   return (
     <div className="flex w-full flex-col gap-2">
-      <div className="rounded-xl border border-orange-500/40 bg-orange-500/10 px-4 py-2.5 text-center">
-        <p className="text-sm font-bold text-orange-300">
+      <div className="rounded-xl border border-violet-400/40 bg-violet-400/10 px-4 py-2.5 text-center">
+        <p className="text-sm font-bold text-violet-300">
           <Icon name="my_location" /> Your nomination
         </p>
         <p className="text-[11px] text-neutral-400">
@@ -38,7 +38,7 @@ export default function NominationPicker({
             key={p.id}
             disabled={disabled}
             onClick={() => onPick(p.id)}
-            className="rounded-xl text-left transition hover:ring-1 hover:ring-orange-400 disabled:opacity-50"
+            className="rounded-xl text-left transition hover:ring-1 hover:ring-violet-400 disabled:opacity-50"
           >
             <PlayerCard player={p} showRating size="row" />
           </button>
@@ -76,7 +76,7 @@ export function NominatedBy({ draft, opponent }: { draft: DraftState; opponent: 
   const by = draft.nomination?.by;
   if (!by) return null;
   return (
-    <p className="rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-0.5 text-[11px] font-semibold text-orange-300">
+    <p className="rounded-full border border-violet-400/30 bg-violet-400/10 px-3 py-0.5 text-[11px] font-semibold text-violet-300">
       <Icon name="my_location" /> Nominated by {by === "user" ? "you" : opponent}
     </p>
   );
