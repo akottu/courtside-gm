@@ -5,9 +5,8 @@ import Link from "next/link";
 import { useEffect, useMemo } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { franchiseMonth, monthEnd, monthName } from "@/lib/franchise";
-import { supabase } from "@/lib/supabase";
 import { useCachedState } from "@/lib/useCachedState";
-import { loadFranchiseTable } from "@/lib/homeLoaders";
+import { fetchFranchiseTable } from "@/lib/homeLoaders";
 import { useHomeSeed } from "@/components/home/HomeSeed";
 
 interface Scored {
@@ -32,9 +31,8 @@ export default function FranchiseCard() {
   const daysLeft = Math.max(0, Math.ceil((monthEnd(month).getTime() - Date.now()) / 86_400_000));
 
   useEffect(() => {
-    if (!supabase) return;
     let cancelled = false;
-    void loadFranchiseTable(supabase, month).then((t) => {
+    void fetchFranchiseTable().then((t) => {
       if (!cancelled && t) setTable(t);
     });
     return () => {

@@ -16,12 +16,22 @@
  * - Your roster is scored like Full GM: the best 13 seated in their best
  *   spots, starters, Star and Co-Stars counting most. Empty spots play as
  *   minimum-salary fillers. With 13, claiming someone replaces whoever your
- *   team misses least; a claim that wouldn't make your team better is refused.
+ *   team misses least; a claim that wouldn't make your roster better is refused.
+ * - Facilities, as in Full GM: the money you haven't spent builds them
+ *   ($5 a Practice Gym, +1, up to $40 an Elite Campus, +5), added to your
+ *   team score and played in the playoffs.
  * - The same player can be on many teams, just never twice on the board.
  * - Power rankings are team score, straight up. When the month ends, the top
  *   8 play a bracket of simulated best-of-seven series.
  */
-import { gmTeamStrength, seatGm, GM_ROSTER_SIZE } from "./fullGm";
+import {
+  FACILITY_TIERS as FACILITY_LADDER,
+  facilityFor,
+  gmTeamStrength,
+  seatGm,
+  GM_ROSTER_SIZE,
+  type Facility,
+} from "./fullGm";
 import { bestEntries } from "./poolData";
 import { poolEntryToPlayer } from "./types";
 import type { Player } from "./types";
@@ -183,11 +193,23 @@ function filler(i: number): Player {
   } as Player;
 }
 
-/** A roster's Full GM team score, empty spots played by fillers. */
-export function franchiseScore(players: Player[]): number {
+/** A roster's Full GM strength on its own, empty spots played by fillers. */
+export function rosterScore(players: Player[]): number {
   const full = [...players];
   for (let i = full.length; i < GM_ROSTER_SIZE; i++) full.push(filler(i));
   return Math.round(gmTeamStrength(seatGm(full)) * 10) / 10;
+}
+
+/** A team's score: its roster plus the facilities its unspent money builds. */
+export function franchiseScore(players: Player[], moneyLeft = 0): number {
+  return Math.round((rosterScore(players) + facilityFor(moneyLeft).bonus) * 10) / 10;
+}
+
+/** The facilities this much money builds, and the next tier up (null at the top). */
+export function franchiseFacility(moneyLeft: number): { now: Facility; next: Facility | null } {
+  const now = facilityFor(moneyLeft);
+  const next = FACILITY_LADDER.find((t) => t.min > moneyLeft) ?? null;
+  return { now, next };
 }
 
 export interface ClaimPlan {
@@ -205,15 +227,15 @@ export interface ClaimPlan {
  */
 export function planClaim(roster: Player[], p: Player): ClaimPlan | null {
   if (roster.some((q) => q.id === p.id)) return null;
-  const before = franchiseScore(roster);
+  const before = rosterScore(roster);
   if (roster.length < GM_ROSTER_SIZE) {
-    const after = franchiseScore([...roster, p]);
+    const after = rosterScore([...roster, p]);
     return after > before ? { roster: [...roster, p], cut: null, before, after } : null;
   }
   let best: ClaimPlan | null = null;
   roster.forEach((q, i) => {
     const next = [...roster.slice(0, i), p, ...roster.slice(i + 1)];
-    const after = franchiseScore(next);
+    const after = rosterScore(next);
     if (!best || after > best.after) best = { roster: next, cut: q, before, after };
   });
   const plan = best as ClaimPlan | null;

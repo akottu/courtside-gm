@@ -9,6 +9,7 @@
 import { franchiseBots } from "./franchiseServer";
 import { BOT_MODES, playAndSaveBotGame } from "./botGames";
 import { rateOldGames } from "./cpuRating";
+import { payDailyDraft, payWeeklyChallenge } from "./leaderboardPayouts";
 import { botDue, botPlan, botRoll, botWindow, BOT_IDS, isBot, onlineBots } from "./bots";
 import { closeExpiredGroups } from "./groupCron";
 import { playBotRun } from "./groupGauntletServer";
@@ -174,6 +175,17 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
   // 9. Older alternative-mode games that were saved before they were rated.
   await step("old games", async () => {
     log.push(...(await rateOldGames(db)));
+    return null;
+  });
+
+  // 10. Leaderboards that have closed pay out: yesterday's Daily Draft, last
+  //     week's Weekly Challenge (once each; lib/leaderboardPayouts).
+  await step("daily payout", async () => {
+    log.push(...(await payDailyDraft(db, new Date(now))));
+    return null;
+  });
+  await step("weekly payout", async () => {
+    log.push(...(await payWeeklyChallenge(db, new Date(now))));
     return null;
   });
 

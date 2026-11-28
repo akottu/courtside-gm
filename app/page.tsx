@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
 import HomePage from "@/components/home/HomePage";
+import { getAdminClient } from "@/lib/supabaseAdmin";
 import { COINS } from "@/lib/coins";
 import { loadHomeSeed, type HomeSeed } from "@/lib/homeLoaders";
 
@@ -22,8 +23,8 @@ async function seed(): Promise<HomeSeed | null> {
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key || !/^https?:\/\//.test(url)) return null;
   try {
-    // The public (anon) client: it reads exactly what any visitor's browser can.
-    const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+    // The server's client where there is one (Franchise money needs it); else the public one.
+    const db = getAdminClient() ?? createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
     return await loadHomeSeed(db, DAILY_PAID);
   } catch {
     return null;

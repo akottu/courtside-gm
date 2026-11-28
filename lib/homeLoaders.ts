@@ -6,7 +6,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { dailyTheme } from "./dailyThemes";
-import { franchiseMonth, franchisePlayer, franchiseScore } from "./franchise";
+import { franchiseMoney, franchiseMonth, franchisePlayer, franchiseScore } from "./franchise";
 import { cleanFillerName, trimFillers } from "./fillers";
 import { fetchChallengeStandings, type ChallengeStandingRow } from "./gameRecords";
 import { currentChallenge } from "./challenge";
@@ -165,16 +165,39 @@ export interface ScoredTeam {
   score: number;
 }
 
-/** Every Franchise team this month, scored, best first. */
+/**
+ * Every Franchise team this month, scored (with facilities), best first.
+ * Needs the server's client: what each GM has left depends on their
+ * check-ins, which only they can read. Browsers use fetchFranchiseTable.
+ */
 export async function loadFranchiseTable(db: SupabaseClient, month = franchiseMonth()): Promise<ScoredTeam[] | null> {
-  const { data, error } = await db.from("franchise_teams").select("user_id, roster").eq("month", month).limit(2000);
+  const [{ data, error }, { data: checkins }] = await Promise.all([
+    db.from("franchise_teams").select("user_id, roster, spent, joined_day").eq("month", month).limit(2000),
+    db.from("franchise_checkins").select("user_id").eq("month", month).limit(100000),
+  ]);
   if (error) return null;
-  return ((data ?? []) as { user_id: string; roster: { player_id: number }[] }[])
+  const shown = new Map<string, number>();
+  for (const c of checkins ?? []) shown.set(c.user_id as string, (shown.get(c.user_id as string) ?? 0) + 1);
+  return ((data ?? []) as { user_id: string; roster: { player_id: number }[]; spent: number; joined_day: number }[])
     .map((t) => ({
       id: t.user_id,
-      score: franchiseScore((t.roster ?? []).map((l) => franchisePlayer(l.player_id)).filter((p): p is Player => !!p)),
+      score: franchiseScore(
+        (t.roster ?? []).map((l) => franchisePlayer(l.player_id)).filter((p): p is Player => !!p),
+        franchiseMoney(t.joined_day, shown.get(t.user_id) ?? 1, t.spent),
+      ),
     }))
     .sort((a, b) => b.score - a.score);
+}
+
+/** The same table from the browser, through the API (cached for a minute). */
+export async function fetchFranchiseTable(): Promise<ScoredTeam[] | null> {
+  try {
+    const res = await fetch("/api/franchise?view=table");
+    if (!res.ok) return null;
+    return ((await res.json()) as { table: ScoredTeam[] | null }).table;
+  } catch {
+    return null;
+  }
 }
 
 // ── Everything for the server-built page ────────────────────────

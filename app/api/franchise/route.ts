@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { loadFranchiseTable } from "@/lib/homeLoaders";
 import { authedUser, HttpError } from "@/lib/apiServer";
 import { daysInMonth, dayOfMonth, franchiseMonth, monthEnd, monthName } from "@/lib/franchise";
 import {
@@ -45,10 +46,19 @@ function fail(err: unknown) {
   return NextResponse.json({ error: "Something went wrong." }, { status: 500 });
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   const db = getAdminClient();
   if (!db) return NextResponse.json({ error: "Not configured." }, { status: 503 });
   try {
+    // The home card's power rankings: every team's score (facilities included),
+    // cached at the edge for a minute so visitors don't each work it out.
+    if (new URL(request.url).searchParams.get("view") === "table") {
+      const table = await loadFranchiseTable(db);
+      return NextResponse.json(
+        { table },
+        { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } },
+      );
+    }
     return NextResponse.json(await overview(db));
   } catch (err) {
     return fail(err);

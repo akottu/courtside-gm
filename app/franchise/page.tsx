@@ -11,12 +11,13 @@ import {
   FREE_AT_HOURS,
   LOT_DAYS,
   TIER_LABEL,
-  franchiseScore,
+  franchiseFacility,
+  rosterScore,
   lotPrice,
   planClaim,
   type LotTier,
 } from "@/lib/franchise";
-import { designateStars, GM_POSITIONS, seatGm } from "@/lib/fullGm";
+import { designateStars, facilityFor, GM_POSITIONS, seatGm } from "@/lib/fullGm";
 import { postAsUser } from "@/lib/getAccessToken";
 import type { Player } from "@/lib/types";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -151,6 +152,7 @@ export default function FranchisePage() {
   }
 
   const rank = me && data ? data.league.findIndex((t) => t.userId === user?.id) + 1 : 0;
+  const facility = franchiseFacility(me?.money ?? 0);
   const daysLeft = data ? Math.max(0, Math.ceil((new Date(data.endsAt).getTime() - now) / (24 * HOUR))) : 0;
 
   return (
@@ -187,14 +189,30 @@ export default function FranchisePage() {
             </div>
           ) : me ? (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <Stat label="Money" value={`$${me.money}`} sub={`+$${DAILY_MONEY} each day you come back`} />
-              <Stat label="Team score" value={me.score.toFixed(1)} sub={`${me.roster.length} of 13 signed`} />
+              <Stat
+                label="Money"
+                value={`$${me.money}`}
+                sub={`+$${DAILY_MONEY} each day you come back · $${me.spent} spent`}
+              />
+              <Stat
+                label="Team score"
+                value={me.score.toFixed(1)}
+                sub={`roster ${rosterScore(myPlayers).toFixed(1)} + facilities ${facility.now.bonus}`}
+              />
+              <Stat
+                label="Facilities"
+                value={facility.now.bonus > 0 ? `+${facility.now.bonus}` : "None"}
+                sub={
+                  facility.next
+                    ? `${facility.now.bonus > 0 ? facility.now.name : "Unspent money builds them"} · next +${facility.next.bonus} at $${facility.next.min} left`
+                    : `${facility.now.name}, the top tier`
+                }
+              />
               <Stat
                 label="Power ranking"
                 value={rank > 0 ? `#${rank}` : "—"}
                 sub={rank > 0 && rank <= 8 ? "in a playoff spot" : "top 8 make the playoffs"}
               />
-              <Stat label="Days shown" value={String(me.daysShown)} sub={`$${me.spent} spent so far`} />
             </div>
           ) : (
             <div className="h-16 animate-pulse rounded-lg bg-neutral-900" />
@@ -297,8 +315,10 @@ export default function FranchisePage() {
             How it works: you start with $50, and every other day you open the board adds ${DAILY_MONEY} (join late and
             you start with $5 more for each day already gone). Claim anyone you can afford, as often as you like. Your
             13 are scored like Full GM: starters, Star and Co-Stars count most, and empty spots play as minimum
-            contracts. With 13 signed, a new player replaces whoever your team misses least. The same player can be on
-            many teams. At the end of the month the top 8 play a bracket of best-of-seven series.
+            contracts. Money you don&rsquo;t spend builds facilities, as in Full GM: $5 left is a Practice Gym (+1 to
+            your score), up to an Elite Campus at $40 (+5), and they play in the playoffs too. With 13 signed, a new
+            player replaces whoever your team misses least. The same player can be on many teams. At the end of the
+            month the top 8 play a bracket of best-of-seven series.
           </p>
         </section>
       </PageMain>
@@ -339,6 +359,9 @@ function LotCard({
   const free = hours >= FREE_AT_HOURS;
   const plan = me ? planClaim(myPlayers, asPlayer(lot.player)) : null;
   const short = me ? price > me.money : false;
+  // Spending money can knock your facilities down a tier.
+  const facilityLoss =
+    me && !short ? facilityFor(me.money).bonus - facilityFor(Math.max(0, me.money - (free ? 0 : price))).bonus : 0;
   const color = TIER_COLOR[lot.tier];
   let action = "Claim";
   if (!signedIn) action = "Sign in to claim";
@@ -386,7 +409,14 @@ function LotCard({
       </div>
       {plan && (
         <p className="text-[11px] text-emerald-400">
-          +{(plan.after - plan.before).toFixed(1)} to your score{plan.cut ? ` · replaces ${plan.cut.name}` : ""}
+          +{(plan.after - plan.before).toFixed(1)} to your roster{plan.cut ? ` · replaces ${plan.cut.name}` : ""}
+          {facilityLoss > 0 && (
+            <span className="text-amber-400">
+              {" "}
+              · facilities −{facilityLoss} (net {plan.after - plan.before - facilityLoss >= 0 ? "+" : ""}
+              {(plan.after - plan.before - facilityLoss).toFixed(1)})
+            </span>
+          )}
         </p>
       )}
       <button
@@ -438,7 +468,7 @@ function RosterCard({ players, paid }: { players: Player[]; paid: FPlayer[] }) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <SectionLabel id="roster-h">Your roster</SectionLabel>
         <p className="text-xs text-neutral-400">
-          {players.length} of 13 signed · score {franchiseScore(players).toFixed(1)} · ★ Star counts double, ☆ Co-Stars
+          {players.length} of 13 signed · roster {rosterScore(players).toFixed(1)} · ★ Star counts double, ☆ Co-Stars
           1.5×
         </p>
       </div>

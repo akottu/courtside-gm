@@ -175,7 +175,7 @@ export async function myFranchise(db: SupabaseClient, team: TeamRow) {
     daysShown: shown,
     spent: team.spent,
     money: franchiseMoney(team.joined_day, shown, team.spent),
-    score: franchiseScore(players),
+    score: franchiseScore(players, franchiseMoney(team.joined_day, shown, team.spent)),
     roster: team.roster
       .map((l) => {
         const p = franchisePlayer(l.player_id);
@@ -277,14 +277,15 @@ export async function league(db: SupabaseClient, month: string) {
   return teams
     .map((t) => {
       const players = rosterPlayers(t);
+      const money = franchiseMoney(t.joined_day, shown.get(t.user_id) ?? 1, t.spent);
       return {
         userId: t.user_id,
         name: names.get(t.user_id)?.name ?? "GM",
         avatar: names.get(t.user_id)?.avatar ?? null,
         bot: isBot(t.user_id),
-        score: franchiseScore(players),
+        score: franchiseScore(players, money),
         spent: t.spent,
-        money: franchiseMoney(t.joined_day, shown.get(t.user_id) ?? 1, t.spent),
+        money,
         roster: t.roster
           .map((l) => {
             const p = franchisePlayer(l.player_id);
@@ -355,7 +356,11 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
           next.push(a);
           continue;
         }
-        const s = simulateGmSeries(rosterOf(a), rosterOf(b), `franchise-${month}-r${round}-${i}`);
+        // Their facilities play too (money left at the end of the month).
+        const s = simulateGmSeries(rosterOf(a), rosterOf(b), `franchise-${month}-r${round}-${i}`, undefined, {
+          user: table.find((t) => t.userId === a)?.money ?? 0,
+          cpu: table.find((t) => t.userId === b)?.money ?? 0,
+        });
         const winner = s.winner === "user" ? a : b;
         bracket.push({
           round,
