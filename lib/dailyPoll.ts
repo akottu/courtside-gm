@@ -4,11 +4,14 @@
  * account, or by browser when signed out) and it's final; votes are stored
  * in poll_votes.
  *
- * Bots vote too, so a quiet day still shows a crowd: their votes trickle in
- * through the day and even out to exactly half each by midnight, so only
- * people decide the final split. A vote can't be changed. The admin page
- * shows people's votes alone.
+ * The bots vote too, once each like anyone: each of the ten casts its vote
+ * at its own moment of the day, and by midnight they've split exactly 5–5,
+ * so only people decide which way the poll goes. (Bots' votes are counted,
+ * not stored.) A vote can't be changed. The admin page shows people's votes
+ * alone.
  */
+
+import { BOT_IDS } from "./bots";
 
 /** Modes the poll draws from: Standard and every alternative mode. */
 export const POLL_MODES = [
@@ -68,9 +71,9 @@ export function pollFor(day: string): DailyPoll {
   return { id: day, question: "Which mode do you like better?", options: [modes[a], modes[b]] };
 }
 
-/** How many bots vote on a day's poll by midnight (always even). */
-export function botVotes(day: string): number {
-  return 2 * (10 + (hash(`poll-bots:${day}`) % 15));
+/** How many bots vote on a day's poll by midnight: every bot account, once (an even number). */
+export function botVotes(): number {
+  return BOT_IDS.length - (BOT_IDS.length % 2);
 }
 
 /** How far through its Eastern day `now` is, 0 to 1. */
@@ -83,18 +86,20 @@ export function dayFraction(now = new Date()): number {
 }
 
 /**
- * The bots' votes so far: they trickle in through the day, leaning one way
- * early (a seeded lean of up to 30%) and evening out to exactly half each
- * by midnight. Neither side's count ever goes down as the day goes on.
+ * The bots' votes so far. Each bot votes once, at its own seeded moment of
+ * the day (between 7 AM and 11 PM Eastern); the day's shuffle gives half of
+ * them to each side, so it ends exactly 5–5 however the day went.
  */
 export function botCounts(day: string, fraction: number): [number, number] {
-  const total = botVotes(day);
-  const t = Math.min(1, Math.max(0, fraction));
-  const lean = ((hash(`poll-lean:${day}`) % 61) - 30) / 100; // -0.30 to +0.30
-  // Each side's running total is its own rising curve: (½ ± lean)·t ∓ lean·t².
-  const a = Math.floor(total * ((0.5 + lean) * t - lean * t * t) + 1e-9);
-  const b = Math.floor(total * ((0.5 - lean) * t + lean * t * t) + 1e-9);
-  return [a, b];
+  const voters = BOT_IDS.slice(0, botVotes())
+    .map((id) => ({ id, order: hash(`poll-side:${day}:${id}`) }))
+    .sort((x, y) => x.order - y.order || (x.id < y.id ? -1 : 1));
+  const counts: [number, number] = [0, 0];
+  voters.forEach((v, i) => {
+    const at = 7 / 24 + ((hash(`poll-at:${day}:${v.id}`) % 10000) / 10000) * (16 / 24);
+    if (fraction >= at) counts[i < voters.length / 2 ? 0 : 1]++;
+  });
+  return counts;
 }
 
 /** The counts shown: people's votes plus the bots' so far. */
