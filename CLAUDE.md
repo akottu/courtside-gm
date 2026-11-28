@@ -27,18 +27,21 @@ After changing any `src/content/pools/*.json`, run `npx tsx scripts/data/build-p
 
 Read [docs/standards/architecture-standards.md](docs/standards/architecture-standards.md) before adding a file.
 
-| Layer | Folder today | May import |
-|---|---|---|
-| Pages | `app/` | components, hooks, domain |
-| UI | `components/` | hooks, domain types/helpers |
-| State (hooks, contexts) | `lib/use*.ts`, `lib/*Context.tsx` | data, domain |
-| Data access (browser → Supabase / `/api`) | `lib/*Client.ts`, `src/data/supabase.ts` | domain |
-| API | `app/api/` | server, domain |
-| Server (secrets, admin DB) | `lib/*Server.ts` and files with `import "server-only"` | domain, database |
-| Domain (pure game rules) | the rest of `lib/` | domain only |
-| Database | `db/` (see [db/CLAUDE.md](db/CLAUDE.md)) | — |
+Each folder has its own CLAUDE.md with its rules. ESLint (`.eslintrc.json`) fails the build on an import that crosses layers the wrong way.
 
-Target folders (`src/hooks`, `src/data`, `src/server`, `src/domain`) arrive in Phase 4 of `fixes.md`; until then put new code in today's folder for its layer.
+| Layer | Folder | May import |
+|---|---|---|
+| Pages | `src/app/` | components, hooks, domain, content (server-rendered files: also server) |
+| API routes | `src/app/api/` | server, domain, data queries that take a client |
+| UI | `src/components/` | hooks, domain, content |
+| State (hooks, contexts) | `src/hooks/` | data, domain, content |
+| Data access (browser → Supabase, `/api`, storage) | `src/data/` | domain |
+| Server (secrets, admin database) | `src/server/` | domain, content, data queries that take a client |
+| Domain (pure game rules) | `src/domain/` | domain, content |
+| Static content | `src/content/` | domain types |
+| Database | `db/` | — |
+
+Imports across folders use `@/…` (`@/` is `src/`); `../` imports are not allowed.
 
 ## Rules that matter most
 

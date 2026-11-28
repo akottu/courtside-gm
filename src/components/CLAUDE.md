@@ -1,0 +1,34 @@
+# src/components/: UI
+
+What players see. Data comes in through props or hooks; actions go out through callbacks.
+
+**May import:** `hooks/`, `domain/` (types and pure helpers), `content/`, other components, and `data/track` / `data/reportError`.
+**Never:** `server/`, `app/`, or other `data/` files (get data from a hook). ESLint enforces this; files that still break it are listed in `.eslintrc.json` and fixed in Phases 5–6.
+
+## Folders
+
+| Folder | Holds |
+|---|---|
+| `ui/` | Shared pieces: `index.tsx` (cards, buttons, page header), `Icon`, `Avatar`, badges, sounds, icon paths |
+| `site/` | Site chrome: header, notification bell, onboarding, error reporter, legal page |
+| `draft/` | The draft screen: board, player cards, bidding, roster |
+| `results/` | After a game: series result, save indicators, rating change, sharing |
+| `play/` | Choosing a game: mode pickers, setup, open games |
+| `group/`, `home/`, `social/`, `profile/`, `progression/` | Group drafts; the home page; friends and chat; profile settings; achievements, streaks, leaderboards |
+
+## Rules
+
+- See [docs/standards/react-standards.md](../../docs/standards/react-standards.md).
+- **One component per file,** named after it; keep components under ~250 lines.
+- **No game numbers in copy:** read them from `domain/` constants.
+- **Navigation** with `<Link>` / `router.push`, not `window.location.href`.
+- **Every input has a label**; dialogs are real dialogs.
+- **Tailwind theme tokens** over arbitrary values (`text-[11px]`, `bg-[#0a0a0a]`).
+
+## Example (illustrative)
+
+```tsx
+export default function CoinBadge({ coins }: { coins: number }) {
+  return <span className="text-amber-400">{coins} coins</span>;
+}
+```

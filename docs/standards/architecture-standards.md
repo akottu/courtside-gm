@@ -2,7 +2,7 @@
 
 How Courtside GM is layered, what each layer may depend on, and where new code goes.
 
-Status: the layers below are the target. The code is moved into the target folders in Phase 4 of `fixes.md`. Until then, use the **current folders** (see "Current layout" below) but follow the layer rules for what a file may import and do. Known gaps are tracked in [violations.md](violations.md).
+Status: the code is in these folders (Phase 4, 2026-11-28), and ESLint enforces the import rules. Each layer folder has a CLAUDE.md with its own rules. Known gaps are tracked in [violations.md](violations.md).
 
 ---
 
@@ -43,7 +43,12 @@ Status: the layers below are the target. The code is moved into the target folde
 - **Server code never reaches the browser.** Every server module starts with `import "server-only";` so the build fails if a browser file imports it.
 - **Pages never import other pages.** Shared page content becomes a component.
 
-These rules will be enforced by an ESLint boundaries rule in Phase 4.
+**Enforced by ESLint** (`@typescript-eslint/no-restricted-imports` in `.eslintrc.json`): each layer lists the folders it may not import, and `../` imports are not allowed, so every cross-folder import is an `@/…` path the rule can check. Exceptions:
+
+- Server-rendered pages and layouts may import `server/`; `import "server-only"` makes the build fail if a browser file does.
+- `server/` and API routes may import `data/` queries that take a client (e.g. `gameRecords.ts`), never the browser's `data/supabase.ts`.
+- UI may call `data/track` and `data/reportError` (fire-and-forget telemetry).
+- Files that still call `data/` from UI are listed in `.eslintrc.json`; remove a file from the list when it's fixed (Phases 5–6). Never add one.
 
 ---
 
@@ -106,19 +111,21 @@ Known remaining gap: CPU and mode game results are still computed in the browser
 
 ## 5. Where new code goes
 
-| You're adding… | Current folder (until Phase 4) | Target folder |
-|---|---|---|
-| A route / page | `app/<route>/page.tsx` | `src/app/<route>/page.tsx` |
-| An API endpoint or cron job | `app/api/<name>/route.ts` | `src/app/api/<name>/route.ts` |
-| A visual component | `components/` (feature subfolder if one exists) | `src/components/<feature>/` |
-| A shared button, modal, layout piece | `src/components/ui/index.tsx` | `src/components/ui/` |
-| A React hook or context | `lib/use<Name>.ts`, `lib/<Name>Context.tsx` | `src/hooks/` |
-| A game rule (pure function) | `lib/<topic>.ts` | `src/domain/<feature>/` |
-| A browser call to Supabase or `/api/*` | `lib/<name>Client.ts` or a hook | `src/data/` |
-| Code using secrets or the admin client | `lib/<name>Server.ts` with `import "server-only"` | `src/server/` |
-| A table, policy or database function | `db/schema/<area>.sql` + `db/changes/<date>-…sql` | same |
-| Static game data | `data/` (then run `scripts/data/build-pool-data.ts` for pools) | `src/content/` |
-| Page metadata, site facts | `src/app/_shared/seo.ts`, `src/content/site.ts` | `src/app/_shared/` |
+| You're adding… | Folder |
+|---|---|
+| A route / page | `src/app/<route>/page.tsx` |
+| An API endpoint or cron job | `src/app/api/<name>/route.ts` |
+| A visual component | `src/components/<feature>/` |
+| A shared button, card, layout piece | `src/components/ui/` |
+| A React hook or context | `src/hooks/` |
+| A game rule (pure function) | `src/domain/<feature>/` |
+| A browser call to Supabase, `/api/*` or browser storage | `src/data/` |
+| Code using secrets or the admin client | `src/server/` (starts with `import "server-only"`) |
+| A table, policy or database function | `db/schema/<area>.sql` + `db/changes/<date>-…sql` |
+| Static game data | `src/content/` (then run `scripts/data/build-pool-data.ts` for pools) |
+| Page metadata helpers | `src/app/_shared/` |
+| A data generator, CPU tuning tool, one-off maintenance script | `scripts/data/`, `scripts/cpu/`, `scripts/ops/` |
+| A test | `tests/` (browser checks in `tests/e2e/`) |
 
 Decision guide for a new function:
 
@@ -129,15 +136,18 @@ Decision guide for a new function:
 
 ---
 
-## 6. Current layout → target layout
+## 6. Folder map
 
-`lib/` mixes every layer today. Initial assignment (confirmed file by file during Phase 4):
-
-| Target | Files in `lib/` today |
-|---|---|
-| **hooks/** | `use*.ts`, `AuthContext.tsx`, `GameContext.tsx`, `AchievementsContext.tsx`, `sitePresence.tsx`, `recapLock.ts` |
-| **data/** | `supabase.ts`, `getAccessToken.ts`, `matchClient.ts`, `groupClient.ts`, `gameRecords.ts`, `modeSave.ts`, `savedGame.ts`, `challenges.ts`, `track.ts`, `reportError.ts`, `homeLoaders.ts` (takes a client, used by the server-rendered home page and by components) |
-| **server/** | `apiServer.ts`, `supabaseAdmin.ts`, `supabaseServer.ts`, `sendEmail.ts`, `emailTemplates.ts`, `notify.ts`, `unsubscribe.ts`, `guestCode.ts`, `gmTitles.ts`, `rewards.ts`, `recapAI.ts`, `*Server.ts`, `groupOps.ts`, `groupCron.ts`, `botTick.ts`, `bots.ts`, `botGames.ts`, `serverPoolCheck.ts`, `franchiseServer.ts`, `leaderboardPayouts.ts`, `share/matchCards.ts`; `cpuRating.ts` (split: its types go to domain, since components import them) |
-| **domain/** | everything else: `draft`, `draftRules`, `cpu`, `simulation`, `chemistry`, `positionPenalty`, `boxScore`, `stats`, `pvp`, `pvpEngine`, `groupDraft`, `groupGauntlet`, `fullGm`, `blacktop`, `mystery`, `xfactor`, `packageDeal`, `franchise`, `dailyPoll`, `rating`, `luck`, `cpuArena`, `cpuBrain`, `groupBrain`, `mysteryBrain`, `cpuTuning`, `poolData`, `poolCodec`, `coins`, `missions`, `achievements`, `poolUnlocks`, `pools`, `categories`, `tiers`, `rng`, `narrative`, `recapTemplates`, `types`, … |
-
-Planned domain feature folders (Phase 5): `players`, `draft`, `cpu`, `simulation`, `modes`, `pvp`, `group`, `progression`, `recap`, `shared`.
+```
+src/
+  app/          pages, layouts, API routes (app/api/), metadata helpers (app/_shared/)
+  components/   ui, site, draft, results, play, group, home, social, profile, progression
+  hooks/        AuthContext, GameContext, AchievementsContext, use*.ts, match/group hooks
+  data/         supabase (browser client), gameRecords, modeSave, lineupChallenges, homeLoaders, track, …
+  server/       apiServer, supabaseAdmin, rewards, matchServer, group*, franchiseServer, email, AI, share/
+  domain/       players, draft, cpu, simulation, modes, pvp, progression, recap, account, site
+  content/      players.json, pools/, devNotes, site
+db/             schema/, changes/, seed/, tools/, DESIGN.md
+scripts/        data/, cpu/, ops/
+tests/          unit tests; e2e/ browser checks
+```

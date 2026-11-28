@@ -1,20 +1,21 @@
 # Standards violations
 
-Places where today's code breaks the [architecture](architecture-standards.md), [coding](coding-standards.md) and [React](react-standards.md) standards. Recounted on `main` on 2026-11-28 (after Phases 0 and 1 and the new-modes work). Each item names the `fixes.md` phase that fixes it.
+Places where today's code breaks the [architecture](architecture-standards.md), [coding](coding-standards.md) and [React](react-standards.md) standards. Recounted on 2026-11-28 after Phase 4 (paths are the new `src/` paths). Each item names the `fixes.md` phase that fixes it.
 
 Don't fix these opportunistically inside unrelated changes; each is fixed in its phase so changes stay reviewable. Do avoid adding new ones.
 
 ## Layering (architecture)
 
-- [ ] **UI imports the database client.** 34 page and component files import `@/lib/supabase` (some query inline, some pass it to save helpers). Target: components call hooks; hooks call `data/`. Phase 4–6.
-  Examples: `app/group/[id]/page.tsx`, `app/play/cpu/page.tsx`, `src/components/play/AlternativeModes.tsx`, `src/components/social/GlobalChat.tsx`, `src/components/results/GameSaveIndicator.tsx`, `src/components/social/FriendsList.tsx`, `components/home/GmOfTheDay.tsx`.
-- [ ] **Hooks query Supabase themselves** instead of calling the data layer: `useFriends`, `useChat`, `useNotifications`, `usePresence`, `usePendingChallenges`, `useOnline`, `useWins`, `useCoins`, `useStreak`, `useCpuRatings`, `AuthContext`, `AchievementsContext` (12). Phase 4.
-- [ ] **`lib/` mixes every layer** (129 files: hooks, data access, server code, domain rules). Phase 4 splits it (map in architecture-standards §6).
-- [ ] **Server modules without `import "server-only"`:** `matchServer`, `groupServer`, `groupGauntletServer`, `groupPlayoffServer`, `groupOps`, `groupCron`, `botTick`, `bots`, `recapAI`, `serverPoolCheck`, `homeLoaders` (used by both sides; split it). New server files (`franchiseServer`, `leaderboardPayouts`) do have it. Phase 4.
-- [ ] **Mixed files:** `cpuRating.ts` says "server only" but components import its types; `recapLock.ts` is a hook without the `use` file name. Phase 4.
-- [ ] **A page imports another page:** `app/u/[username]/page.tsx` imports `app/profile/[id]/page`. Phase 6.
-- [ ] **Game logic inside API routes:** `app/api/tournament/route.ts` (tournament resolution, CPU bids, seeded pool). Phase 5.
-- [ ] **Layer inversions:** `gameRecords.ts` imports a type from the `useSeriesRecap` hook; `AchievementsContext.tsx` exports UI (`RewardPreview`); `AuthContext` exports string helpers. Phase 4.
+- [ ] **UI calls the data layer directly.** 47 files (32 components, 15 pages) import `src/data/` (mostly the Supabase client) instead of going through a hook. They're listed as exceptions in `.eslintrc.json`, so no new ones can be added; remove each from the list as it's fixed. Phases 5–6.
+  Examples: `src/app/group/[id]/page.tsx`, `src/app/play/cpu/page.tsx`, `src/components/play/AlternativeModes.tsx`, `src/components/social/GlobalChat.tsx`, `src/components/results/GameSaveIndicator.tsx`.
+- [ ] **Hooks query Supabase themselves** instead of calling the data layer: `useFriends`, `useChat`, `useNotifications`, `usePresence`, `usePendingChallenges`, `useOnline`, `useWins`, `useCoins`, `useStreak`, `useCpuRatings`, `AuthContext`, `AchievementsContext` (12), and the `matchClient` / `groupClient` hooks. Phase 5.
+- [x] ~~`lib/` mixes every layer~~: split into `src/domain`, `src/server`, `src/data`, `src/hooks`, `src/content` (Phase 4).
+- [x] ~~Server modules without `import "server-only"`~~: every file in `src/server/` has it (Phase 4).
+- [x] ~~Mixed files~~: `gameRecords`, `modeSave` and `cpuRating` split into a `domain/` part and a `data/`/`server/` part (Phase 4).
+- [ ] **Hook file names:** `recapLock.ts`, `gameOrigin.ts`, `matchClient.ts`, `groupClient.ts` and `sitePresence.tsx` hold hooks but aren't named `use…`. Phase 5.
+- [ ] **A page imports another page:** `src/app/u/[username]/page.tsx` imports `src/app/profile/[id]/page`. Phase 6.
+- [ ] **Game logic inside API routes:** `src/app/api/tournament/route.ts` (tournament resolution, CPU bids, seeded pool). Phase 5.
+- [x] ~~Layer inversions~~: domain no longer imports data, hooks no longer render UI, components no longer import server types (Phase 4). ESLint now rejects new ones.
 - [ ] **Circular import:** `draft → cpu → groupDraft → draft`. Phase 5.
 - [ ] **Module-level random state:** `src/domain/rng.ts` holds a global seed shared across server requests; `cpuArena` and the bot games set it with `setSeed`. Phase 5.
 
@@ -25,7 +26,7 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 - [ ] Low-risk database items deferred from Phase 0: public read of profile coins and email setting; chat display names come from the client; `get_friends(for_user)` returns any player's list. See [db/DESIGN.md](../../db/DESIGN.md) §7.
 - [ ] **`group_members` is readable by everyone** in production (names, seats, guest ids). Review with the group pages. Phase 5.
 - [ ] **Tournament CPU winners can't be saved:** `daily_tournaments.winner_id` is a uuid but CPU ids look like `cpu-3`. Fix before tournaments ship.
-- [ ] **One route builds its own admin client:** `app/api/tournament/route.ts` calls `createClient` instead of `getAdminClient()`. Phase 5.
+- [ ] **One route builds its own admin client:** `src/app/api/tournament/route.ts` calls `createClient` instead of `getAdminClient()`. Phase 5.
 - [ ] **Environment variables read outside a config module:** 20 files. Phase 5.
 - [ ] **Queries that can exceed 1,000 rows without paging** (daily email, streak reminder). Phase 5.
 
@@ -33,9 +34,9 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 
 - [ ] **Silent failures:** 39 `.catch(() => {})` / empty `catch {}`. Phase 5 (logger) and as files are touched.
 - [ ] **Unstructured logging:** 35 `console.*` calls. Phase 5.
-- [ ] **Very large files:** `src/domain/progression/achievements.ts` (3,810 lines), `src/server/matchServer.ts` (1,161), `app/group/[id]/page.tsx` (1,152), `app/match/[id]/page.tsx` (967), `src/components/play/AlternativeModes.tsx` (901), `src/server/groupOps.ts` (821), `src/domain/draft/draft.ts` (809), `src/domain/cpu/cpu.ts` (804), `src/domain/progression/missions.ts` (753), `app/playoff-run/page.tsx` (719), `app/play/cpu/page.tsx` (666), `src/domain/progression/poolUnlocks.ts` (659), `components/group/GroupGauntlet.tsx` (623). Phase 5.
-- [ ] **Confusing names:** `challenge.ts` (weekly challenge) vs `challenges.ts` ("beat my lineup"); `src/components/draft/DraftBudgetBar.tsx` is the draft budget bar. Phase 4.
-- [ ] **Eastern-time math repeated:** 9 files compute the Eastern day themselves (`America/New_York`) instead of using `currentDay()`: `challenge`, `dailyPoll`, `rewards`, `useStreak`, `funnelReport`, `franchise`, `homeLoaders`, `dailyThemes`, `app/api/tournament/route.ts`. Phase 5.
+- [ ] **Very large files:** `src/domain/progression/achievements.ts` (3,810 lines), `src/server/matchServer.ts` (1,161), `src/app/group/[id]/page.tsx` (1,152), `src/app/match/[id]/page.tsx` (967), `src/components/play/AlternativeModes.tsx` (901), `src/server/groupOps.ts` (821), `src/domain/draft/draft.ts` (809), `src/domain/cpu/cpu.ts` (804), `src/domain/progression/missions.ts` (753), `src/app/playoff-run/page.tsx` (719), `src/app/play/cpu/page.tsx` (666), `src/domain/progression/poolUnlocks.ts` (659), `src/components/group/GroupGauntlet.tsx` (623). Phase 5.
+- [x] ~~Confusing names~~: `weeklyChallenge.ts`, `lineupChallenges.ts`, `draft/DraftBudgetBar.tsx` (Phase 4).
+- [ ] **Eastern-time math repeated:** 9 files compute the Eastern day themselves (`America/New_York`) instead of using `currentDay()`: `weeklyChallenge`, `dailyPoll`, `rewards`, `useStreak`, `funnelReport`, `franchise`, `homeLoaders`, `dailyThemes`, `src/app/api/tournament/route.ts`. Phase 5.
 - [ ] **Hardcoded rule text:** `DraftTutorial.tsx` states "$25", "5 roster spots", "best-of-7" instead of reading the constants. Phase 6.
 - [ ] **Pool id lists repeated** in several pages and components. Phase 6.
 - [ ] **Untested domain code:** `cpu`, `chemistry`, `positionPenalty`, `coins`, `missions`, `draftRules`, `fullGm`, `blacktop`, `boxScore`, `tiers`, `stats`, `cpuBrain`, `cpuArena`, `dailyPoll` and others. (New tests exist for franchise, luck/rating, new modes and pool data.) Phase 7.
