@@ -76,7 +76,7 @@ export function ratedFormat(game: Pick<GameRow, "mode" | "category" | "challenge
 /**
  * Rates one CPU game, once (the game row is claimed first, so a second call
  * returns what the first one wrote). Returns null when the game isn't rated
- * or the database doesn't have supabase/rating-scale.sql yet.
+ * or the database doesn't have db/schema/rating-scale.sql yet.
  */
 export async function rateCpuGame(
   db: SupabaseClient,
@@ -148,7 +148,7 @@ export async function rateCpuGame(
     p_won: won,
   });
   if (bumpError) {
-    console.warn("[cpu rating] couldn't update the rating (run supabase/rating-scale.sql):", bumpError.message);
+    console.warn("[cpu rating] couldn't update the rating (run db/schema/rating-scale.sql):", bumpError.message);
     await db.from("games").update({ cpu_tier: null }).eq("id", gameId);
     return null;
   }
@@ -192,7 +192,7 @@ export async function rateOldGames(db: SupabaseClient, limit = 40): Promise<stri
 }
 
 /**
- * Each CPU level's starting Playoff Run rating (supabase/playoff-run-cpu-ratings.sql),
+ * Each CPU level's starting Playoff Run rating (db/schema/playoff-run-cpu-ratings.sql),
  * used until that file has been run. From 150 simulated 8-GM drafts: the bottom
  * four levels play about the same in a group, so they start close together.
  */

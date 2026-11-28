@@ -5,7 +5,7 @@ import { track as vercelTrack } from "@vercel/analytics";
 /**
  * Funnel tracking: does a visitor start a draft, finish it, share it, and
  * come back? Events go to our own funnel_events table (see
- * supabase/funnel-events.sql and /admin/funnel), and are mirrored to Vercel
+ * db/schema/funnel-events.sql and /admin/funnel), and are mirrored to Vercel
  * Analytics and GA4 where those accept custom events.
  *
  * A visitor is an anonymous id kept in this browser; nothing else about them

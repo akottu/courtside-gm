@@ -1,7 +1,7 @@
 -- Courtside GM — database schema
 --
 -- Run this once against your Supabase project (SQL Editor, or
--- `supabase db execute --file supabase/schema.sql`). It is written to be
+-- `supabase db execute --file db/schema/schema.sql`). It is written to be
 -- re-runnable: every statement either uses IF NOT EXISTS or drops first.
 --
 -- Shape of the data: all game logic runs client-side, so the database only

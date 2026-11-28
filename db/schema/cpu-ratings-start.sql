@@ -1,5 +1,5 @@
 -- Each CPU level's starting rating in each mode, from the CPU arena
--- (scripts/cpu-tuning-apply.ts). Run after supabase/rating-scale.sql.
+-- (scripts/cpu-tuning-apply.ts). Run after db/schema/rating-scale.sql.
 -- Only levels that haven't played anyone yet are moved. Safe to run again.
 update public.cpu_ratings c
 set rating = v.rating, updated_at = now()

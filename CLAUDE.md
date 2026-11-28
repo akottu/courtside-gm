@@ -36,7 +36,7 @@ Read [docs/standards/architecture-standards.md](docs/standards/architecture-stan
 | API | `app/api/` | server, domain |
 | Server (secrets, admin DB) | `lib/*Server.ts` and files with `import "server-only"` | domain, database |
 | Domain (pure game rules) | the rest of `lib/` | domain only |
-| Database | `supabase/*.sql` | — |
+| Database | `db/schema/*.sql` | — |
 
 Target folders (`src/hooks`, `src/data`, `src/server`, `src/domain`, `db/`) arrive in Phase 4 of `fixes.md`; until then put new code in today's folder for its layer.
 
@@ -61,7 +61,7 @@ Target folders (`src/hooks`, `src/data`, `src/server`, `src/domain`, `db/`) arri
 
 ## Database changes
 
-Add a script in `supabase/` (moving to `db/schema/` in Phase 3). Make it safe to re-run (`if not exists`, `drop policy if exists`). If code depends on it, say in the PR which runs first: additive scripts before the deploy, lockdowns after it.
+Add a script in `db/schema/` and read [db/CLAUDE.md](db/CLAUDE.md) first. Make it safe to re-run (`if not exists`, `drop policy if exists`). If code depends on it, say in the PR which runs first: additive scripts before the deploy, lockdowns after it.
 
 ## Docs
 

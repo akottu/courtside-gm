@@ -44,7 +44,7 @@ Copy `.env.local.example` to `.env.local` and fill in what you need. Every varia
 ### Supabase
 
 1. Create a project and put its URL and keys in `.env.local`.
-2. Run the schema scripts in `supabase/` in the SQL Editor, starting with `schema.sql`. The full run order is being documented in Phase 3 of [fixes.md](fixes.md).
+2. Run the schema scripts in `db/schema/` in the SQL Editor, starting with `schema.sql`. The full run order is being documented in Phase 3 of [fixes.md](fixes.md).
 3. Enable Google under Authentication → Providers, and set the Site URL to the origin you run on (e.g. `http://localhost:3000`).
 
 Separate dev and prod environments: [docs/dev-prod-setup.md](docs/dev-prod-setup.md).
@@ -63,7 +63,7 @@ The app is layered: pages → UI components → hooks → data access, with API 
 | `components/` | UI components |
 | `lib/` | Hooks, data access, server code and game rules (to be split by layer) |
 | `data/` | Player data and pool definitions (compiled into `lib/poolData.generated.ts` by `scripts/build-pool-data.ts`) |
-| `supabase/` | Database schema scripts |
+| `db/` | Database: `schema/` scripts, `tools/` (read-only audit), design doc |
 | `tests/` | Tests |
 | `scripts/` | Data generators, CPU tuning tools (`cpu-*.ts`, `scripts/cpu-tuning/`) and one-off maintenance scripts |
 | `docs/` | Standards and design notes |

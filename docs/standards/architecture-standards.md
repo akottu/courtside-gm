@@ -91,7 +91,7 @@ Known remaining gap: CPU and mode game results are still computed in the browser
 - **Every table has RLS enabled.** A table only the server uses gets RLS with **no policies** (the service role bypasses RLS; browsers get nothing).
 - **Policies are as narrow as the app needs.** Prefer column-level grants (`grant update (col, ...)`) over "update own row" when only some columns are player-editable.
 - **`SECURITY DEFINER` functions** pin `search_path`, check the caller inside the function (`auth.uid()`), and are revoked from `public`/`anon`/`authenticated` unless the browser must call them.
-- **Schema scripts** live in `supabase/` (moving to `db/schema/` in Phase 3), are safe to re-run (`if not exists`, `drop policy if exists`), and are documented in the database design doc (Phase 3).
+- **Schema scripts** live in `db/schema/`, are safe to re-run (`if not exists`, `drop policy if exists`), and are documented in the database design doc (Phase 3).
 - Terminology: these are **schema scripts** or **schema changes**. In this project "migration" means only moving a database to another environment or database system.
 
 ---
@@ -116,7 +116,7 @@ Known remaining gap: CPU and mode game results are still computed in the browser
 | A game rule (pure function) | `lib/<topic>.ts` | `src/domain/<feature>/` |
 | A browser call to Supabase or `/api/*` | `lib/<name>Client.ts` or a hook | `src/data/` |
 | Code using secrets or the admin client | `lib/<name>Server.ts` with `import "server-only"` | `src/server/` |
-| A table, policy or database function | `supabase/<topic>.sql` | `db/schema/` |
+| A table, policy or database function | `db/schema/` | `db/schema/` |
 | Static game data | `data/` (then run `scripts/build-pool-data.ts` for pools) | `src/content/` |
 | Page metadata, site facts | `lib/seo.ts`, `lib/site.ts` | `src/app/_shared/` |
 
