@@ -1,4 +1,5 @@
 import { randomUUID } from "crypto";
+import { CPU_TIER_IDS } from "@/lib/cpu";
 import { authedUser, displayName, HttpError } from "@/lib/apiServer";
 import { notify } from "@/lib/notify";
 import { allPoolIds, isValidPoolId, getPool } from "@/lib/pools";
@@ -95,6 +96,7 @@ export type GroupBody =
   | { op: "cancel"; id: string }
   | { op: "kick"; id: string; userId: string }
   | { op: "add_cpu"; id: string; difficulty?: GroupCpuTier }
+  | { op: "cut_vs_cpus"; category?: string | null }
   | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: GroupCpuTier }
   | { op: "list"; id: string; bids: unknown }
   | { op: "force"; id: string }
@@ -711,6 +713,30 @@ export async function handleGroup(
 
     case "gauntlet_round":
       return gauntletRound(db, userId, body);
+
+    // The Cut against CPUs: you plus one CPU GM at each level, Rookie to
+    // Legend, started right away. The CPUs play each round as it opens, so a
+    // round closes as soon as you've played it.
+    case "cut_vs_cpus": {
+      const created = await handleGroup(
+        db,
+        userId,
+        {
+          op: "create",
+          mode: "gauntlet",
+          category: body.category ?? null,
+          size: CPU_TIER_IDS.length + 1,
+          visibility: "private",
+          format: "rounds",
+          hostPlays: true,
+        },
+        trusted,
+      );
+      const id = created.id as string;
+      for (const tier of CPU_TIER_IDS) await handleGroup(db, userId, { op: "add_cpu", id, difficulty: tier });
+      await handleGroup(db, userId, { op: "start", id });
+      return { id };
+    }
 
     default:
       throw new HttpError(400, "Unknown action.");

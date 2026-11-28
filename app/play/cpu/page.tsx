@@ -56,6 +56,7 @@ type CpuModeId = (typeof CPU_MODES)[number]["id"];
 const RUNS = [
   { id: "gauntlet", href: "/gauntlet", tagline: "A tougher CPU every round" },
   { id: "playoff-run", href: "/playoff-run", tagline: "8 GMs, one pool, then a bracket" },
+  { id: "cut", href: "/the-cut", tagline: "You and 7 CPU GMs · the lowest score is cut each round" },
 ];
 
 const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: string; color: string; desc: string }[] = [

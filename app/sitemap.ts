@@ -40,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "downhill",
       "gauntlet",
       "playoff-run",
+      "the-cut",
       "career",
     ].map((m) => page(`/${m}`, 0.7)),
 

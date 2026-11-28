@@ -46,6 +46,7 @@ export const DEV_NOTES: DevNote[] = [
       ],
       ["Practice vs CPU", "Every mode and level in one place, with your last setups a tap away."],
       ["How to play and player pools", "A rules and FAQ page, and a page for every player pool listing who's in it."],
+      ["The Cut vs CPUs", "Play The Cut against seven CPU GMs, one at each level from Rookie to Legend."],
       ["Privacy and your account", "A privacy policy and terms, and you can delete your account from your profile."],
     ],
     changed: [

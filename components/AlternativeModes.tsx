@@ -152,10 +152,10 @@ const MODES: ModeInfo[] = [
     name: "The Cut",
     emoji: "✂️",
     color: ALT_MODE_COLOR,
-    href: "/play/friends?mode=gauntlet",
+    href: "/the-cut",
     tagline: "Lowest team score is cut each round · last one standing",
     kind: "Group",
-    plays: ["Online", "Friends"],
+    plays: ["CPU", "Online", "Friends"],
   },
   {
     id: "sealed-list",
