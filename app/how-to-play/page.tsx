@@ -60,7 +60,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "What are coins for?",
-    "Unlocking player pools. Every game pays coins (100 for a win, 25 for a loss, the same against anyone), and so do daily, weekly and monthly missions and the Daily Draft leaderboard. Coins can't be bought.",
+    "Unlocking player pools. Every game pays coins (100 for a win, 25 for a loss, the same against anyone, plus 100 for each Gauntlet level you clear), and so do daily, weekly and monthly missions and the Daily Draft leaderboard. Coins can't be bought.",
   ],
   [
     "What are the Daily Draft and Weekly Challenge?",

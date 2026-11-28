@@ -494,6 +494,7 @@ function GauntletInner() {
       save={
         <ModeSaveIndicator
           difficulty={tier.difficulty}
+          gauntletRound={run.round}
           params={{
             mode: "gauntlet",
             category: draft.category,

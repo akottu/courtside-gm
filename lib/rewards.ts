@@ -67,6 +67,59 @@ async function grant(db: SupabaseClient, userId: string, source: string, ref: st
   return credit;
 }
 
+/** The Gauntlet's levels, five rounds each; Legend goes on for as long as you last. */
+const GAUNTLET_LEVELS = ["Rookie", "Pro", "Starter", "All-Star", "Superstar", "Hall of Fame"];
+
+/**
+ * When this Gauntlet win completes a level (round 5, 10, 15… of the run),
+ * the level's name; otherwise null.
+ *
+ * The round comes from the browser (a run can be abandoned and restarted
+ * without a loss being saved, so the streak in the database can be longer
+ * than the run). It's checked: the last `round` Gauntlet games, ending with
+ * this one, must all be wins, and any level bonus already paid inside that
+ * stretch must sit on its own level's round. So a run can't be claimed twice,
+ * and a made-up round can't collect more than one bonus per five wins.
+ */
+async function gauntletLevelCleared(
+  db: SupabaseClient,
+  userId: string,
+  gameId: string,
+  round: number | undefined,
+): Promise<string | null> {
+  if (!round || !Number.isInteger(round) || round < 5 || round % 5 !== 0 || round > 500) return null;
+  const { data } = await db
+    .from("games")
+    .select("id, user_won")
+    .eq("user_id", userId)
+    .eq("mode", "gauntlet")
+    .order("played_at", { ascending: false })
+    .limit(round + 50);
+  const rows = (data ?? []) as { id: string; user_won: boolean }[];
+  const at = rows.findIndex((r) => r.id === gameId);
+  if (at < 0) return null;
+  // Newest first: window[k] is round (round - k) of the run.
+  const window = rows.slice(at, at + round);
+  if (window.length < round || window.some((r) => !r.user_won)) return null;
+
+  const earlier = window.slice(1).map((r) => r.id);
+  const { data: paid } = await db
+    .from("coin_awards")
+    .select("ref")
+    .eq("user_id", userId)
+    .eq("source", "gauntlet_level")
+    .in("ref", earlier);
+  const paidIds = new Set((paid ?? []).map((p) => p.ref as string));
+  for (let k = 1; k < window.length; k++) {
+    if (paidIds.has(window[k].id) && (round - k) % 5 !== 0) return null;
+  }
+
+  const level = round / 5 - 1;
+  return level < GAUNTLET_LEVELS.length
+    ? `${GAUNTLET_LEVELS[level]} level`
+    : `Legend round ${round - GAUNTLET_LEVELS.length * 5}`;
+}
+
 /** "4-2" style, winner first, whatever order the row stored it in. */
 function winnerFirst(seriesResult: string): string {
   const [a, b] = seriesResult.split("-").map(Number);
@@ -111,10 +164,12 @@ export async function rewardGame(
   difficulty: string | undefined,
   /** Playoff Run against the CPUs: the series you played (rated as games against those levels). */
   run?: RunSeries[],
+  /** Gauntlet: the round this game was, as the browser counts it (checked in gauntletLevelCleared). */
+  gauntletRound?: number,
 ): Promise<{ total: number; breakdown: Breakdown; rating: CpuRatingResult | null }> {
   const { data: game } = await db
     .from("games")
-    .select("id, user_id, user_won, series_result, played_at, user_roster")
+    .select("id, user_id, user_won, series_result, played_at, user_roster, mode")
     .eq("id", gameId)
     .maybeSingle();
   if (!game || game.user_id !== userId) throw new HttpError(404, "Game not found.");
@@ -148,6 +203,12 @@ export async function rewardGame(
   const credited = await grant(db, userId, "game", gameId, coins.total);
   if (credited === coins.total) breakdown.push(...coins.breakdown);
   else add("Game", credited);
+
+  // Gauntlet: clearing a level (rounds 5, 10, 15… of a run) pays a bonus.
+  if (game.mode === "gauntlet" && won) {
+    const cleared = await gauntletLevelCleared(db, userId, gameId, gauntletRound);
+    if (cleared) add(`Cleared ${cleared}`, await grant(db, userId, "gauntlet_level", gameId, COINS.GAUNTLET_LEVEL));
+  }
 
   // Daily streak (and, on the CPU flow, coins for keeping one going).
   const { data: pre } = await db.from("profiles").select("streak_count").eq("id", userId).single();

@@ -23,7 +23,7 @@
 - Package Deal: players come in pairs and one bid buys both.
 - Falling Price: a live Dutch auction; a 3-2-1 countdown, then the price drops $1 a tick and the first to grab pays that price.
 - Downhill: every bid must be lower than your last.
-- Gauntlet: beat a tougher CPU every round; one loss ends the run.
+- Gauntlet: beat a tougher CPU every round; one loss ends the run. Each level cleared (five rounds) pays a coin bonus.
 - Playoff Run: 8 GMs draft one pool, then an 8-team bracket.
 - The Cut: a group mode where the lowest team score is cut each round.
 - Franchise of the Month: everyone builds a 13-man team over a calendar month from one shared live board of 10 players whose prices fall hourly; the top 8 teams play a bracket.

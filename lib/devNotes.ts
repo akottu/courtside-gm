@@ -51,6 +51,10 @@ export const DEV_NOTES: DevNote[] = [
         "Money you don't spend in Franchise of the Month builds facilities, as in Full GM (up to +5), shown on the board and counted in the playoffs.",
       ],
       [
+        "Gauntlet level bonus",
+        "Clear a Gauntlet level (every five rounds won in a run, and every five Legend rounds after) for 100 extra coins.",
+      ],
+      [
         "Leaderboard prizes",
         "The Daily Draft and Weekly Challenge top 5 now get their coins when each closes, with a notification.",
       ],

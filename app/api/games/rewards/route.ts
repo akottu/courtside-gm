@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * Coins, streak, missions and pool unlocks for a game the player just saved.
- * POST { gameId, flow: "cpu" | "mode", difficulty?, run? }
+ * POST { gameId, flow: "cpu" | "mode", difficulty?, run?, gauntletRound? }
  * Returns { total, breakdown } for the results screen.
  */
 export async function POST(request: Request) {
@@ -23,6 +23,7 @@ export async function POST(request: Request) {
       flow?: unknown;
       difficulty?: unknown;
       run?: unknown;
+      gauntletRound?: unknown;
     } | null;
     if (!body || typeof body.gameId !== "string" || (body.flow !== "cpu" && body.flow !== "mode")) {
       throw new HttpError(400, "Bad request.");
@@ -35,7 +36,9 @@ export async function POST(request: Request) {
           won: (r as { won?: unknown })?.won === true,
         }))
       : undefined;
-    return NextResponse.json(await rewardGame(db, user.id, body.gameId, body.flow, difficulty, run));
+    // Gauntlet: the round this game was (checked against the saved games).
+    const gauntletRound = typeof body.gauntletRound === "number" ? body.gauntletRound : undefined;
+    return NextResponse.json(await rewardGame(db, user.id, body.gameId, body.flow, difficulty, run, gauntletRound));
   } catch (err) {
     if (err instanceof HttpError) return NextResponse.json({ error: err.message }, { status: err.status });
     console.error("[games/rewards] unexpected error:", err);

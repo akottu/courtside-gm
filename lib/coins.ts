@@ -34,6 +34,7 @@ export const COINS = {
 
   // Streaks
   STREAK_DAY: 25, // Per day of streak maintained
+  GAUNTLET_LEVEL: 100, // Gauntlet: each level cleared (every 5 rounds won in a row, and every 5 Legend rounds after)
 
   // Cosmetic costs
   JERSEY_COST: 150, // Per jersey avatar

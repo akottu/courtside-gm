@@ -22,6 +22,8 @@ interface ModeSaveIndicatorProps {
   difficulty?: string;
   /** Playoff Run vs CPUs: each series played, for its rating. */
   run?: RunSeries[];
+  /** Gauntlet: the round this game was (for the level-cleared bonus, checked on the server). */
+  gauntletRound?: number;
 }
 
 /**
@@ -29,7 +31,7 @@ interface ModeSaveIndicatorProps {
  * Saves the game, awards coins, and shows the result — same UX as the standard
  * GameSaveIndicator but without challenge/mission/tournament/streak logic.
  */
-export default function ModeSaveIndicator({ params, difficulty, run }: ModeSaveIndicatorProps) {
+export default function ModeSaveIndicator({ params, difficulty, run, gauntletRound }: ModeSaveIndicatorProps) {
   const { enabled, loading, user, signInWithGoogle } = useAuth();
   const [status, setStatus] = useState<SaveStatus>("idle");
   const [message, setMessage] = useState<string | null>(null);
@@ -45,6 +47,8 @@ export default function ModeSaveIndicator({ params, difficulty, run }: ModeSaveI
   diffRef.current = difficulty;
   const runRef = useRef(run);
   runRef.current = run;
+  const roundRef = useRef(gauntletRound);
+  roundRef.current = gauntletRound;
 
   // The home page's Play button repeats this set-up.
   useEffect(() => {
@@ -72,6 +76,7 @@ export default function ModeSaveIndicator({ params, difficulty, run }: ModeSaveI
         flow: "mode",
         difficulty: diffRef.current,
         ...(runRef.current ? { run: runRef.current } : {}),
+        ...(roundRef.current ? { gauntletRound: roundRef.current } : {}),
       }).then((r) => {
         if (r.ok) {
           setCoinsEarned({ total: r.total, breakdown: r.breakdown });
