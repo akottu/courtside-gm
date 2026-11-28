@@ -50,7 +50,7 @@ export interface GroupMemberRow {
   cpu: boolean;
   place: number | null;
   rating_change: number | null;
-  /** The rating this member ended on (db/schema/rating-after.sql; absent on older games). */
+  /** The rating this member ended on (db/schema/05-groups.sql; absent on older games). */
   rating_after?: number | null;
   joined_at: string;
 }

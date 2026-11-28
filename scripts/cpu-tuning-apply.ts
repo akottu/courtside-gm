@@ -116,9 +116,9 @@ try {
     rows.push(...CPU_TIER_IDS.map((t, i) => `  ('mystery', '${t}', ${s[i]})`));
   }
   writeFileSync(
-    "db/schema/cpu-ratings-start.sql",
+    "db/seed/cpu-ratings-tuned.sql",
     `-- Each CPU level's starting rating in each mode, from the CPU arena
--- (scripts/cpu-tuning-apply.ts). Run after db/schema/rating-scale.sql.
+-- (scripts/cpu-tuning-apply.ts). Run after db/seed/cpu-ratings.sql.
 -- Only levels that haven't played anyone yet are moved. Safe to run again.
 update public.cpu_ratings c
 set rating = v.rating, updated_at = now()
@@ -128,7 +128,7 @@ ${rows.join(",\n")}
 where c.mode = v.mode and c.tier = v.tier and c.wins = 0 and c.losses = 0;
 `,
   );
-  console.log(`wrote db/schema/cpu-ratings-start.sql (${rows.length} rows)`);
+  console.log(`wrote db/seed/cpu-ratings-tuned.sql (${rows.length} rows)`);
 } catch {
   console.log("no report.json yet: run scripts/cpu-elo.ts first for starting ratings");
 }

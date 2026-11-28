@@ -150,12 +150,12 @@ drop policy if exists "Users can delete own games" on public.games;
 do $$
 begin
   alter policy "users_see_own_friendships" on public.friendships rename to "Players read their own friendships";
-exception when undefined_object then null;
+exception when undefined_object or duplicate_object then null;
 end $$;
 do $$
 begin
   alter policy "host_can_read_group" on public.group_matches rename to "Hosts read their group matches";
-exception when undefined_object then null;
+exception when undefined_object or duplicate_object then null;
 end $$;
 
 -- ── 10. Table privileges ───────────────────────────────────────────────

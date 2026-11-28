@@ -1,6 +1,6 @@
 /**
- * The bot accounts. They're ordinary profiles (db/schema/bot-profiles.sql and
- * db/schema/more-bots.sql) that play like people: two of them are "online" at
+ * The bot accounts. They're ordinary profiles (db/seed/bots.sql)
+ * that play like people: two of them are "online" at
  * a time, a different pair every 90 minutes, and only the online pair does
  * anything new — joins lobbies and open games, opens games of its own in the
  * alternative modes, plays its Gauntlet runs and sealed lists (lib/botTick).

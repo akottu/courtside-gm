@@ -22,7 +22,9 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 
 - [ ] **CPU and mode game results come from the browser** (`gameRecords.ts`, `modeSave.ts` insert client-computed results). Coin caps limit the damage. Phase 5.1.
 - [ ] **Cosmetic purchases** check price on the server but achievement eligibility only in the browser. Phase 5.1.
-- [ ] Low-risk database items deferred from Phase 0: public read of profile coins and email setting; chat display names come from the client; `get_friends(for_user)` returns any player's list.
+- [ ] Low-risk database items deferred from Phase 0: public read of profile coins and email setting; chat display names come from the client; `get_friends(for_user)` returns any player's list. See [db/DESIGN.md](../../db/DESIGN.md) §7.
+- [ ] **`group_members` is readable by everyone** in production (names, seats, guest ids). Review with the group pages. Phase 5.
+- [ ] **Tournament CPU winners can't be saved:** `daily_tournaments.winner_id` is a uuid but CPU ids look like `cpu-3`. Fix before tournaments ship.
 - [ ] **One route builds its own admin client:** `app/api/tournament/route.ts` calls `createClient` instead of `getAdminClient()`. Phase 5.
 - [ ] **Environment variables read outside a config module:** 20 files. Phase 5.
 - [ ] **Queries that can exceed 1,000 rows without paging** (daily email, streak reminder). Phase 5.

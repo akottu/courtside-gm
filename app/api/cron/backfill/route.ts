@@ -12,7 +12,7 @@ import { closeExpiredGroups } from "@/lib/groupCron";
 
 export const runtime = "nodejs";
 
-// Bot account IDs — must match db/schema/bot-profiles.sql
+// Bot account IDs — must match db/seed/bots.sql
 const BOT_IDS = BOTS.map((b) => b.id);
 
 /**

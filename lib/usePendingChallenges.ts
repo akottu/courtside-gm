@@ -34,7 +34,7 @@ export function usePendingChallenges() {
       .eq("status", "waiting")
       .order("created_at", { ascending: false })
       .limit(20);
-    // Before db/schema/modes-and-challenges.sql has run there's no invitee column.
+    // Before db/schema/04-matches.sql has run there's no invitee column.
     setChallenges(error ? [] : ((data ?? []) as PendingChallenge[]));
   }, [user]);
 
