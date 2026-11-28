@@ -3,9 +3,9 @@
  *
  *   npx tsx scripts/cpu-replay.ts <mode> <sharpness a> <sharpness b> <seed> [seed ...]
  */
-import { cpuWinChance, skillAt } from "../lib/cpuBrain";
-import { duelDraft, type ArenaMode } from "../lib/cpuArena";
-import { expandPackageRoster } from "../lib/packageDeal";
+import { cpuWinChance, skillAt } from "@/lib/cpuBrain";
+import { duelDraft, type ArenaMode } from "@/lib/cpuArena";
+import { expandPackageRoster } from "@/lib/packageDeal";
 
 const [mode, a, b, ...seeds] = process.argv.slice(2);
 const skill = (x: string) => (x.startsWith("{") ? { ...skillAt(0), ...JSON.parse(x) } : skillAt(Number(x)));

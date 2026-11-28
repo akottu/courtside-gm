@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import playersData from "../data/players.json";
-import { cpuActionFor, flipPerspective, pickSlotFromOptions, rulesOf, type DraftState } from "../lib/draft";
-import { createGroupDraft, bracketPlaces, playBracket, resolveGroupDraft, allPassList } from "../lib/groupDraft";
+import playersData from "@/content/players.json";
+import { cpuActionFor, flipPerspective, pickSlotFromOptions, rulesOf, type DraftState } from "@/lib/draft";
+import { createGroupDraft, bracketPlaces, playBracket, resolveGroupDraft, allPassList } from "@/lib/groupDraft";
 import {
   applyGauntletMove,
   closeEntry,
@@ -15,11 +15,11 @@ import {
   type GauntletEntry,
   type GauntletMove,
   type GauntletRoundLog,
-} from "../lib/groupGauntlet";
-import { isRatedId, placementRatingChanges } from "../lib/groupRatings";
-import { setSeed } from "../lib/rng";
-import type { CpuDifficulty } from "../lib/cpu";
-import type { Player } from "../lib/types";
+} from "@/lib/groupGauntlet";
+import { isRatedId, placementRatingChanges } from "@/lib/groupRatings";
+import { setSeed } from "@/lib/rng";
+import type { CpuDifficulty } from "@/lib/cpu";
+import type { Player } from "@/lib/types";
 
 const P = playersData as Player[];
 const seeded = <T>(seed: string, fn: () => T): T => {
@@ -228,8 +228,8 @@ test("Nomination: sides alternate, unsold players wait their turn, drafts finish
     resolveRound,
     settle,
     flipPerspective,
-  } = await import("../lib/draft");
-  const { drawPool } = await import("../lib/pools");
+  } = await import("@/lib/draft");
+  const { drawPool } = await import("@/lib/pools");
   for (let k = 0; k < 40; k++) {
     seeded(`nom-${k}`, () => {
       let s = startNomination(
@@ -272,9 +272,9 @@ test("Nomination: sides alternate, unsold players wait their turn, drafts finish
 });
 
 test("X-Factor: every player gets a trait, series are seeded, and traits only move things a little", async () => {
-  const { createSoloModeDraft, simulateMatchSeries } = await import("../lib/modes");
-  const { TRAITS } = await import("../lib/xfactor");
-  const { resolveRound, settle, cpuActionFor, flipPerspective } = await import("../lib/draft");
+  const { createSoloModeDraft, simulateMatchSeries } = await import("@/lib/modes");
+  const { TRAITS } = await import("@/lib/xfactor");
+  const { resolveRound, settle, cpuActionFor, flipPerspective } = await import("@/lib/draft");
   let decidedByTraits = 0;
   const n = 60;
   for (let k = 0; k < n; k++) {
@@ -323,7 +323,7 @@ import {
   eliminationTier,
   resolveEliminationRound,
   type GauntletState,
-} from "../lib/groupGauntlet";
+} from "@/lib/groupGauntlet";
 
 function field(n: number): GauntletState {
   return {

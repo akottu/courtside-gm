@@ -1,10 +1,10 @@
 // Digest of many seeded sealed group drafts: run before and after an engine
 // change; identical output = identical behavior.
-import playersData from "../data/players.json";
-import { CATEGORIES } from "../lib/categories";
-import { createGroupDraft, playBracket, resolveGroupDraft, type GroupLine } from "../lib/groupDraft";
-import { setSeed } from "../lib/rng";
-import type { Player } from "../lib/types";
+import playersData from "@/content/players.json";
+import { CATEGORIES } from "@/lib/categories";
+import { createGroupDraft, playBracket, resolveGroupDraft, type GroupLine } from "@/lib/groupDraft";
+import { setSeed } from "@/lib/rng";
+import type { Player } from "@/lib/types";
 import { createHash } from "crypto";
 
 const P = playersData as Player[];

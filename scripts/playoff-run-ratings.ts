@@ -6,8 +6,8 @@
  *
  *   N=40 npx tsx scripts/playoff-run-ratings.ts
  */
-import { CPU_TIER_IDS, type CpuTier } from "../lib/cpu";
-import { groupBrainBid } from "../lib/groupBrain";
+import { CPU_TIER_IDS, type CpuTier } from "@/lib/cpu";
+import { groupBrainBid } from "@/lib/groupBrain";
 import {
   createGroupDraft,
   groupBidders,
@@ -19,13 +19,13 @@ import {
   startGroupRounds,
   type GroupAction,
   type GroupState,
-} from "../lib/groupDraft";
-import { pickSlotFromOptions } from "../lib/draft";
-import { getPool } from "../lib/pools";
-import { pickRandomPool } from "../lib/randomPool";
-import { RATING_SCALE } from "../lib/rating";
-import { setSeed } from "../lib/rng";
-import type { CategoryId } from "../lib/types";
+} from "@/lib/groupDraft";
+import { pickSlotFromOptions } from "@/lib/draft";
+import { getPool } from "@/lib/pools";
+import { pickRandomPool } from "@/lib/randomPool";
+import { RATING_SCALE } from "@/lib/rating";
+import { setSeed } from "@/lib/rng";
+import type { CategoryId } from "@/lib/types";
 
 const SEATS: CpuTier[] = ["starter", ...CPU_TIER_IDS];
 const N = Number(process.env.N ?? 30);

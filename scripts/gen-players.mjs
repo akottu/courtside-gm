@@ -653,7 +653,7 @@ const players = P.map(([name, position, era, teams, rating, accolades, tagStr, e
   categories: tagStr.split("").map((c) => TAG_MAP[c]),
 }));
 
-writeFileSync(new URL("../data/players.json", import.meta.url), JSON.stringify(players, null, 2) + "\n");
+writeFileSync(new URL("../src/content/players.json", import.meta.url), JSON.stringify(players, null, 2) + "\n");
 
 console.log(`Wrote ${players.length} players.`);
 const byTag = {};

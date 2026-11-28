@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import playersData from "../data/players.json";
-import { CATEGORIES } from "../lib/categories";
+import playersData from "@/content/players.json";
+import { CATEGORIES } from "@/lib/categories";
 import {
   allPassList,
   bracketPlaces,
@@ -20,10 +20,10 @@ import {
   validateGroupList,
   type GroupLine,
   type GroupState,
-} from "../lib/groupDraft";
-import { setSeed } from "../lib/rng";
-import { CPU_TIER_IDS, cpuSeatTier, generateCpuSealedList } from "../lib/cpu";
-import { STARTING_BUDGET, type Player } from "../lib/types";
+} from "@/lib/groupDraft";
+import { setSeed } from "@/lib/rng";
+import { CPU_TIER_IDS, cpuSeatTier, generateCpuSealedList } from "@/lib/cpu";
+import { STARTING_BUDGET, type Player } from "@/lib/types";
 
 const P = playersData as Player[];
 const members = (n: number) => Array.from({ length: n }, (_, i) => ({ userId: `u${i}`, name: `GM ${i}` }));

@@ -11,7 +11,7 @@ import {
   monthEnd,
   planClaim,
   tierOf,
-} from "../lib/franchise";
+} from "@/lib/franchise";
 
 const H = 3600_000;
 

@@ -5,7 +5,7 @@ build
 coverage
 package-lock.json
 next-env.d.ts
-data
+src/content
 public
 *.md
-lib/poolData.generated.ts
+src/lib/poolData.generated.ts
