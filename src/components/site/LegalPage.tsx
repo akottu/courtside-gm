@@ -1,6 +1,6 @@
 import Link from "next/link";
 import SiteHeader from "./SiteHeader";
-import { LEGAL_UPDATED } from "@/app/_shared/site";
+import { LEGAL_UPDATED } from "@/content/site";
 
 /** A plain reading page for the privacy policy, terms and the like. */
 export default function LegalPage({

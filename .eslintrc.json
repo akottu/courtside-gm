@@ -1,6 +1,302 @@
 {
   "extends": ["next/core-web-vitals", "next/typescript"],
   "rules": {
-    "react-hooks/exhaustive-deps": "error"
-  }
+    "react-hooks/exhaustive-deps": "error",
+    "@typescript-eslint/no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["../*"],
+            "message": "Import from another folder with @/\u2026 (keeps the layer rules checkable)."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/domain/**", "src/content/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../*"],
+                "message": "Import from another folder with @/\u2026 (keeps the layer rules checkable)."
+              },
+              {
+                "group": ["@/components/*", "@/app/*"],
+                "message": "Only components and pages render UI."
+              },
+              {
+                "group": ["@/hooks/*"],
+                "message": "Hooks hold React state; this layer can't use them."
+              },
+              {
+                "group": ["@/data/*"],
+                "message": "Domain code doesn't load data; take it as an argument."
+              },
+              {
+                "group": ["@/server/*"],
+                "message": "Server code (secrets, admin database) never reaches this layer. Call an /api route instead."
+              },
+              {
+                "group": ["react", "react-dom", "next", "next/*", "@supabase/*", "server-only"],
+                "message": "Domain code is pure: no React, Next, Supabase or server code.",
+                "allowTypeImports": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/data/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../*"],
+                "message": "Import from another folder with @/\u2026 (keeps the layer rules checkable)."
+              },
+              {
+                "group": ["@/components/*", "@/app/*"],
+                "message": "Only components and pages render UI."
+              },
+              {
+                "group": ["@/hooks/*"],
+                "message": "Hooks hold React state; this layer can't use them."
+              },
+              {
+                "group": ["@/server/*"],
+                "message": "Server code (secrets, admin database) never reaches this layer. Call an /api route instead."
+              },
+              {
+                "group": ["react", "react-dom"],
+                "message": "The data layer has no React; put React state in hooks/.",
+                "allowTypeImports": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/hooks/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../*"],
+                "message": "Import from another folder with @/\u2026 (keeps the layer rules checkable)."
+              },
+              {
+                "group": ["@/components/*", "@/app/*"],
+                "message": "Only components and pages render UI."
+              },
+              {
+                "group": ["@/server/*"],
+                "message": "Server code (secrets, admin database) never reaches this layer. Call an /api route instead."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../*"],
+                "message": "Import from another folder with @/\u2026 (keeps the layer rules checkable)."
+              },
+              {
+                "group": ["@/app/*"],
+                "message": "Pages import components, not the other way round."
+              },
+              {
+                "group": ["@/server/*"],
+                "message": "Server code (secrets, admin database) never reaches this layer. Call an /api route instead."
+              },
+              {
+                "group": ["@/data/*", "!@/data/track", "!@/data/reportError"],
+                "message": "UI gets data from a hook; hooks call data/. (track and reportError are allowed.)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/app/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../*"],
+                "message": "Import from another folder with @/\u2026 (keeps the layer rules checkable)."
+              },
+              {
+                "group": ["@/data/*", "!@/data/track", "!@/data/reportError"],
+                "message": "UI gets data from a hook; hooks call data/. (track and reportError are allowed.)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/app/api/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../*"],
+                "message": "Import from another folder with @/\u2026 (keeps the layer rules checkable)."
+              },
+              {
+                "group": ["@/components/*", "@/hooks/*"],
+                "message": "API routes don't render UI or use React state."
+              },
+              {
+                "group": ["@/data/supabase", "@/data/getAccessToken"],
+                "message": "That is the browser's database client; the server uses getAdminClient()."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/server/**"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../*"],
+                "message": "Import from another folder with @/\u2026 (keeps the layer rules checkable)."
+              },
+              {
+                "group": ["@/components/*", "@/app/*"],
+                "message": "Only components and pages render UI."
+              },
+              {
+                "group": ["@/hooks/*"],
+                "message": "Hooks hold React state; this layer can't use them."
+              },
+              {
+                "group": ["@/data/supabase", "@/data/getAccessToken"],
+                "message": "That is the browser's database client; the server uses getAdminClient()."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/components/home/DailyPoll.tsx",
+        "src/components/home/FranchiseCard.tsx",
+        "src/components/home/GmOfTheDay.tsx",
+        "src/components/home/HomePage.tsx",
+        "src/components/home/HomeSeed.tsx",
+        "src/components/home/OnlineNowCard.tsx",
+        "src/components/home/PlayCard.tsx",
+        "src/components/play/AlternativeModes.tsx",
+        "src/components/play/CustomGameSetup.tsx",
+        "src/components/play/JoinByCode.tsx",
+        "src/components/play/OpenGamesAlert.tsx",
+        "src/components/profile/AvatarPicker.tsx",
+        "src/components/profile/DeleteAccount.tsx",
+        "src/components/profile/NotificationPrefs.tsx",
+        "src/components/progression/ChallengeStandings.tsx",
+        "src/components/progression/CollectionBook.tsx",
+        "src/components/progression/DailyThemeCard.tsx",
+        "src/components/progression/Leaderboard.tsx",
+        "src/components/progression/ModeRatings.tsx",
+        "src/components/progression/PoolUnlockProgress.tsx",
+        "src/components/progression/RatingLeaderboard.tsx",
+        "src/components/progression/StreakAndMissions.tsx",
+        "src/components/progression/WeeklyChallenge.tsx",
+        "src/components/results/GameSaveIndicator.tsx",
+        "src/components/results/ModeSaveIndicator.tsx",
+        "src/components/site/GaInternalTag.tsx",
+        "src/components/social/ActivityFeed.tsx",
+        "src/components/social/FriendsLeaderboard.tsx",
+        "src/components/social/FriendsList.tsx",
+        "src/components/social/GlobalChat.tsx",
+        "src/components/social/InviteByName.tsx",
+        "src/components/social/PlayersToday.tsx"
+      ],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../*"],
+                "message": "Import from another folder with @/\u2026 (keeps the layer rules checkable)."
+              },
+              {
+                "group": ["@/app/*"],
+                "message": "Pages import components, not the other way round."
+              },
+              {
+                "group": ["@/server/*"],
+                "message": "Server code (secrets, admin database) never reaches this layer. Call an /api route instead."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/app/admin/funnel/page.tsx",
+        "src/app/challenge/\\[id\\]/opengraph-image.tsx",
+        "src/app/challenge/\\[id\\]/page.tsx",
+        "src/app/draft/page.tsx",
+        "src/app/franchise/page.tsx",
+        "src/app/game/\\[id\\]/page.tsx",
+        "src/app/group/\\[id\\]/page.tsx",
+        "src/app/match/\\[id\\]/page.tsx",
+        "src/app/page.tsx",
+        "src/app/play/cpu/page.tsx",
+        "src/app/profile/\\[id\\]/page.tsx",
+        "src/app/profile/page.tsx",
+        "src/app/results/page.tsx",
+        "src/app/tournament/page.tsx",
+        "src/app/u/\\[username\\]/page.tsx"
+      ],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../*"],
+                "message": "Import from another folder with @/\u2026 (keeps the layer rules checkable)."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

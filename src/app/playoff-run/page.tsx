@@ -40,7 +40,7 @@ import {
   type GroupResults,
   type GroupState,
 } from "@/domain/pvp/groupDraft";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { setSeed } from "@/domain/rng";

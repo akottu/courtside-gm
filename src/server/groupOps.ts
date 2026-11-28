@@ -1,3 +1,4 @@
+import "server-only";
 import { randomUUID } from "crypto";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
 import { authedUser, displayName, HttpError } from "./apiServer";

@@ -5,7 +5,7 @@
  */
 
 import { dailyTheme } from "./dailyThemes";
-import type { GameRecord } from "@/data/gameRecords";
+import type { GameRecord } from "@/domain/gameRecord";
 
 /** The only game columns missions read: select just these (rosters and logs are most of a row). */
 export const MISSION_COLUMNS =

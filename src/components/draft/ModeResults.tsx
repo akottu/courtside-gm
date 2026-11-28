@@ -14,7 +14,8 @@ import { rulesOf, type DraftState } from "@/domain/draft/draft";
 import { designateStars, gmImpact } from "@/domain/modes/fullGm";
 import type { SeriesResult as SimSeries } from "@/domain/simulation/simulation";
 import type { RosterEntry, Side } from "@/domain/types";
-import { useSeriesRecap, type RecapSource } from "@/hooks/useSeriesRecap";
+import { useSeriesRecap } from "@/hooks/useSeriesRecap";
+import { type RecapSource } from "@/domain/recap/recapShared";
 import { ORIGIN_LINKS, type GameOrigin } from "@/hooks/gameOrigin";
 
 export type PlayerNote = { text: string; tone: "star" | "costar" | "plain" | "dim" };

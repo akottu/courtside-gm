@@ -3,6 +3,7 @@
  * finished bracket. Shared by the group route and the daily job that closes
  * groups whose clock ran out.
  */
+import "server-only";
 import {
   allPassList,
   bracketPlaces,

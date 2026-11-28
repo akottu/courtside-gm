@@ -11,7 +11,7 @@ import { XFactorProvider } from "@/components/ui/TraitChip";
 import { parseDifficulty } from "@/domain/cpu/cpu";
 import { rulesOf } from "@/domain/draft/draft";
 import { rerunUrl, useGameOrigin } from "@/hooks/gameOrigin";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { createSoloModeDraft, modeStrength } from "@/domain/modes/modes";
 import { isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";

@@ -3,6 +3,7 @@
  * version-checked writing of a group, its seed, and settling a finished
  * group (ratings, places, coins, notifications). Service role only.
  */
+import "server-only";
 import { COINS } from "@/domain/progression/coins";
 import { HttpError } from "./apiServer";
 import { cpuSeatTier, CPU_TIER_IDS, type CpuDifficulty, type CpuTier } from "@/domain/cpu/cpu";

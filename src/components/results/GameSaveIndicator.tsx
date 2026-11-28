@@ -1,19 +1,15 @@
 "use client";
 import { useHoldRecap } from "@/hooks/recapLock";
 import RatingResult from "./RatingResult";
-import type { CpuRatingResult } from "@/server/cpuRating";
+import type { CpuRatingResult } from "@/domain/cpu/cpuRating";
 import Icon from "@/components/ui/Icon";
 import { announcePlayed } from "@/hooks/AchievementsContext";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/hooks/AuthContext";
-import {
-  buildGameRecord,
-  fetchChallengeStandings,
-  saveGameRecord,
-  type ChallengeStandingRow,
-} from "@/data/gameRecords";
+import { fetchChallengeStandings, saveGameRecord, type ChallengeStandingRow } from "@/data/gameRecords";
+import { buildGameRecord } from "@/domain/gameRecord";
 import { supabase } from "@/data/supabase";
 import { postAsUser } from "@/data/getAccessToken";
 import { saveLastSetup } from "@/data/lastSetup";
@@ -21,7 +17,7 @@ import { parseDifficulty } from "@/domain/cpu/cpu";
 import type { HistoryEntry } from "@/domain/draft/draft";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 import type { Roster } from "@/domain/types";
-import type { RecapSource } from "@/hooks/useSeriesRecap";
+import type { RecapSource } from "@/domain/recap/recapShared";
 import CopyScoreBlock from "./CopyScoreBlock";
 import ShareButton, { lineupIds } from "./ShareButton";
 

@@ -14,7 +14,7 @@ import { chemistryBoost } from "@/domain/draft/chemistry";
 import { rulesOf } from "@/domain/draft/draft";
 import PlayerCard from "@/components/draft/PlayerCard";
 import { createPackageDraft, expandPackageRoster, pairOf } from "@/domain/modes/packageDeal";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { setSeed } from "@/domain/rng";

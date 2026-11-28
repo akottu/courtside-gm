@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage, { LegalSection } from "@/components/site/LegalPage";
-import { CONTACT_EMAIL, SITE_NAME } from "@/app/_shared/site";
+import { CONTACT_EMAIL, SITE_NAME } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",

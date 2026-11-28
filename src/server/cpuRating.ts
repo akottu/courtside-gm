@@ -11,10 +11,12 @@
  * for everyone, played again and again), and runs (Gauntlet, Playoff Run,
  * Career), which have their own ratings or none.
  */
+import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { CPU_TIER_IDS, normalizeDifficulty, type CpuDifficulty, type CpuTier } from "@/domain/cpu/cpu";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { DEFICIT_ELO_PER_DOLLAR } from "@/domain/modes/modes";
+import type { CpuRatingResult, RunSeries } from "@/domain/cpu/cpuRating";
 import { CPU_K, CPU_START_RATINGS, RATING_START, kFor, ratingChange } from "@/domain/pvp/rating";
 
 /** Game-row mode → the rating it moves. Standard CPU games are saved as "cpu". */
@@ -34,25 +36,6 @@ const RATED: Record<string, string> = {
   "falling-price": "falling-price",
   downhill: "downhill",
 };
-
-export interface CpuRatingResult {
-  /** The rating (mode) it moved. */
-  format: string;
-  tier: CpuTier;
-  before: number;
-  after: number;
-  change: number;
-  /** The CPU level's rating going in. */
-  cpuRating: number;
-  /** Playoff Run: each series you played, in order, and what it did to your rating. */
-  steps?: { tier: CpuTier; won: boolean; change: number; cpuRating: number }[];
-}
-
-/** One series of a Playoff Run against the CPUs: who it was against and whether you won it. */
-export interface RunSeries {
-  tier: CpuTier;
-  won: boolean;
-}
 
 interface GameRow {
   id: string;

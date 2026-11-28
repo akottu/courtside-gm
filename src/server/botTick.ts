@@ -6,6 +6,7 @@
  * Runs from /api/bots/tick, which visitors' browsers ping now and then, a
  * scheduled GitHub Action calls, and the daily cron also hits.
  */
+import "server-only";
 import { franchiseBots } from "./franchiseServer";
 import { BOT_MODES, playAndSaveBotGame } from "./botGames";
 import { rateOldGames } from "./cpuRating";

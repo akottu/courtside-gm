@@ -14,7 +14,7 @@ import { traitDef, type XEvent } from "@/domain/modes/xfactor";
 type SeriesLike = Pick<SeriesResultType, "userWins" | "cpuWins" | "winner" | "xfactor"> & {
   games: { game: number; userScore: number; cpuScore: number; userWin: boolean }[];
 };
-import type { RecapSource } from "@/hooks/useSeriesRecap";
+import type { RecapSource } from "@/domain/recap/recapShared";
 
 interface SeriesResultProps {
   series: SeriesLike;

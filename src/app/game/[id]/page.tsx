@@ -10,7 +10,7 @@ import { useAuth } from "@/hooks/AuthContext";
 import { rebuildSavedGame } from "@/domain/modes/savedGame";
 import { categoryName } from "@/domain/simulation/stats";
 import { supabase } from "@/data/supabase";
-import type { GameRecord } from "@/data/gameRecords";
+import type { GameRecord } from "@/domain/gameRecord";
 
 function formatDate(iso: string): string {
   const d = new Date(iso);

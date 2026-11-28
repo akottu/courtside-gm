@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import SiteHeader from "@/components/site/SiteHeader";
 import { poolPage, poolPages } from "@/domain/players/poolPages";
 import { pageMeta } from "@/app/_shared/seo";
-import { SITE_URL } from "@/app/_shared/site";
+import { SITE_URL } from "@/content/site";
 import { getTier } from "@/domain/players/tiers";
 
 export const dynamicParams = false;

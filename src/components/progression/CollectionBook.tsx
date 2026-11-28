@@ -5,7 +5,7 @@ import Icon from "@/components/ui/Icon";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/hooks/AuthContext";
 import { supabase } from "@/data/supabase";
-import type { GameRecord, SavedRosterSlot } from "@/data/gameRecords";
+import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
 import { allPoolIds, poolName, getPoolEntries } from "@/domain/players/pools";
 import type { PoolEntry } from "@/domain/types";
 

@@ -20,7 +20,7 @@ import {
   gmTeamStrength,
   simulateGmSeries,
 } from "@/domain/modes/fullGm";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { getPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, setSeed } from "@/domain/rng";

@@ -1,3 +1,4 @@
+import "server-only";
 /* eslint-disable @next/next/no-img-element */
 import { ImageResponse } from "next/og";
 import playersData from "@/content/players.json";

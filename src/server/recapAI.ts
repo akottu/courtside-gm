@@ -1,3 +1,4 @@
+import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { RECAP_FORMATS, recapFormatOf, type RecapBoxLine, type RecapPlayer } from "@/domain/recap/recapShared";
 

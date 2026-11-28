@@ -14,9 +14,10 @@ import {
   weekStartUtc,
 } from "@/domain/progression/missions";
 import { checkPoolUnlocks } from "@/domain/progression/poolUnlocks";
-import type { GameRecord } from "@/data/gameRecords";
+import type { GameRecord } from "@/domain/gameRecord";
 import { HttpError } from "./apiServer";
-import { ratePlayoffRun, rateCpuGame, type CpuRatingResult, type RunSeries } from "./cpuRating";
+import { ratePlayoffRun, rateCpuGame } from "./cpuRating";
+import { type CpuRatingResult, type RunSeries } from "@/domain/cpu/cpuRating";
 
 /**
  * Server-side coin rewards. The browser used to compute and grant coins

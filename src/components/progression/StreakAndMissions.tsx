@@ -20,7 +20,7 @@ import {
   weekStartUtc,
   type Mission,
 } from "@/domain/progression/missions";
-import type { GameRecord } from "@/data/gameRecords";
+import type { GameRecord } from "@/domain/gameRecord";
 
 type Period = "daily" | "weekly" | "monthly";
 

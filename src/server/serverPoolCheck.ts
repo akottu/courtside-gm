@@ -2,6 +2,7 @@
  * Server-side pool lock check. Validates that a user has unlocked a pool
  * before allowing them to create a PvP or group match in it.
  */
+import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isPoolUnlocked } from "@/domain/progression/poolUnlocks";

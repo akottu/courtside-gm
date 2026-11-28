@@ -1,6 +1,6 @@
 import playersData from "@/content/players.json";
 import { FRANCHISES, franchiseOf } from "./cosmetics";
-import type { GameRecord, SavedRosterSlot } from "@/data/gameRecords";
+import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
 import { AVATAR_PLAYERS } from "@/domain/players/jerseyAvatar";
 import { STARTING_BUDGET, type Player } from "@/domain/types";
 

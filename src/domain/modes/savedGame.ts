@@ -17,7 +17,7 @@
 import playersData from "@/content/players.json";
 import type { DraftState, HistoryEntry } from "@/domain/draft/draft";
 import type { DraftRulesId } from "@/domain/draft/draftRules";
-import type { GameRecord, SavedDraftRound, SavedRosterSlot, SavedSeriesGame } from "@/data/gameRecords";
+import type { GameRecord, SavedDraftRound, SavedRosterSlot, SavedSeriesGame } from "@/domain/gameRecord";
 import type { Player, Roster, RosterEntry, Side } from "@/domain/types";
 
 const PLAYERS = new Map((playersData as Player[]).map((p) => [p.id, p]));

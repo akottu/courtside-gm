@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_NAME } from "./site";
+import { SITE_NAME } from "@/content/site";
 
 /**
  * A page's metadata: its own title, description, canonical URL and link

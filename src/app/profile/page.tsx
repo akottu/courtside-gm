@@ -22,7 +22,8 @@ import SiteHeader from "@/components/site/SiteHeader";
 import GmName from "@/components/play/GmName";
 import { useAuth } from "@/hooks/AuthContext";
 
-import { fetchUserGames, type GameRecord } from "@/data/gameRecords";
+import { fetchUserGames } from "@/data/gameRecords";
+import { type GameRecord } from "@/domain/gameRecord";
 import { computeProfileStats } from "@/domain/simulation/stats";
 import { supabase } from "@/data/supabase";
 

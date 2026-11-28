@@ -72,3 +72,6 @@ export function splitRecap(text: string): { headline: string | null; body: strin
   }
   return { headline: null, body: t };
 }
+
+/** Where a recap came from: Claude, or the local template (games.recap_source). */
+export type RecapSource = "ai" | "template";

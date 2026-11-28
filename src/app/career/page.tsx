@@ -12,7 +12,7 @@ import PlayerCard from "@/components/draft/PlayerCard";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { DIFFICULTY_LABELS, type CpuDifficulty } from "@/domain/cpu/cpu";
 import { bestSlotForPosition, createModeDraft, reoptimizeRoster, rulesOf, type DraftState } from "@/domain/draft/draft";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, getPool, isValidPoolId, poolName } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, setSeed } from "@/domain/rng";

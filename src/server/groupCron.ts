@@ -5,6 +5,7 @@
  * after the clock does this; the daily job catches the rest, so a week-long
  * Online game still settles if nobody comes back.
  */
+import "server-only";
 import { finishGauntlet } from "./groupGauntletServer";
 import { resolve } from "./groupPlayoffServer";
 import { loadGroup } from "./groupServer";

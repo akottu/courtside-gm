@@ -1,5 +1,6 @@
 "use client";
 
+import type { RecapSource } from "@/domain/recap/recapShared";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { CATEGORIES } from "@/domain/players/categories";
 import { generateSeriesNarrative } from "@/domain/recap/narrative";
@@ -8,8 +9,6 @@ import { RECAP_FORMATS, recapFormatOf, recapPlayers } from "@/domain/recap/recap
 import { teamStrength } from "@/domain/simulation/simulation";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 import type { CategoryId, Roster } from "@/domain/types";
-
-export type RecapSource = "ai" | "template";
 
 export interface SeriesRecap {
   text: string;

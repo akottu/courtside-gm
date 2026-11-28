@@ -9,7 +9,7 @@ import {
   type AchievementEvent,
 } from "@/domain/progression/achievements";
 import { NAME_COLORS, RINGS, buildStyle, parseStyle } from "@/domain/progression/cosmetics";
-import type { GameRecord } from "@/data/gameRecords";
+import type { GameRecord } from "@/domain/gameRecord";
 import type { Player } from "@/domain/types";
 
 const P = playersData as Player[];

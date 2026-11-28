@@ -11,7 +11,7 @@ import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { DIFFICULTY_LABELS, type CpuDifficulty } from "@/domain/cpu/cpu";
 import { createModeDraft, rulesOf } from "@/domain/draft/draft";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { setSeed } from "@/domain/rng";

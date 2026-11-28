@@ -1,3 +1,4 @@
+import "server-only";
 import { COINS } from "@/domain/progression/coins";
 import { randomUUID } from "crypto";
 import { kFor } from "@/domain/pvp/rating";

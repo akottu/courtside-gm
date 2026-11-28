@@ -6,6 +6,7 @@ import "./globals.css";
 import BotPulse from "@/components/play/BotPulse";
 import ErrorReporter from "@/components/site/ErrorReporter";
 import GaInternalTag from "@/components/site/GaInternalTag";
+import AchievementToasts from "@/components/progression/AchievementToasts";
 import { AchievementsProvider } from "@/hooks/AchievementsContext";
 import { AuthProvider } from "@/hooks/AuthContext";
 import { GameProvider } from "@/hooks/GameContext";
@@ -132,6 +133,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <AuthProvider>
           <AchievementsProvider>
+            <AchievementToasts />
             <SitePresenceProvider>
               <GameProvider>{children}</GameProvider>
             </SitePresenceProvider>

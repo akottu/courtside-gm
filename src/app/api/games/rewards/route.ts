@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { authedUser, HttpError } from "@/server/apiServer";
 import { getAdminClient } from "@/server/supabaseAdmin";
 import { rewardGame } from "@/server/rewards";
-import type { RunSeries } from "@/server/cpuRating";
+import type { RunSeries } from "@/domain/cpu/cpuRating";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

@@ -1,4 +1,4 @@
-import type { RecapSource } from "@/hooks/useSeriesRecap";
+import type { RecapSource } from "@/domain/recap/recapShared";
 
 /**
  * Marks a recap as AI-written. Deliberately quiet — the template recap gets

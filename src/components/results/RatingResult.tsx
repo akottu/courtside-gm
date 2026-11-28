@@ -2,7 +2,7 @@
 
 import { MODE_INFO } from "@/components/home/modeInfo";
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
-import type { CpuRatingResult } from "@/server/cpuRating";
+import type { CpuRatingResult } from "@/domain/cpu/cpuRating";
 
 /** "Standard rating 1012 → 1044 (+32) · vs Legend, rated 2093", under a rated CPU game's result. */
 export default function RatingResult({ rating }: { rating: CpuRatingResult }) {

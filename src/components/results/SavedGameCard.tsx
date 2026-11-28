@@ -6,7 +6,7 @@ import { splitRecap } from "@/domain/recap/recapShared";
 import { useState } from "react";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import RecapBadge from "./RecapBadge";
-import type { GameRecord, SavedRosterSlot } from "@/data/gameRecords";
+import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
 import { categoryName } from "@/domain/simulation/stats";
 
 function formatDate(iso: string): string {

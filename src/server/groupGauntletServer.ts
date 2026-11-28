@@ -8,6 +8,7 @@
  * Every round's seed comes from the group's secret seed, so all GMs get the
  * same pool and the same CPU in a round.
  */
+import "server-only";
 import { createHash } from "crypto";
 import { HttpError } from "./apiServer";
 import { notifyMany } from "./notify";

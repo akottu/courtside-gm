@@ -14,7 +14,7 @@ import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
 import { brainSealedList } from "@/domain/cpu/cpuBrain";
 import { createModeDraft, rulesOf, type DraftState, type HistoryEntry } from "@/domain/draft/draft";
 import { rerunUrl, useGameOrigin } from "@/hooks/gameOrigin";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
 import { sealedPoolOf, type SealedBid } from "@/domain/pvp/pvp";
 import { resolveSealed } from "@/domain/pvp/pvpEngine";

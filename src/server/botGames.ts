@@ -7,6 +7,7 @@
  *
  * Used by the nightly backfill cron (app/api/cron/backfill).
  */
+import "server-only";
 import {
   BLACKTOP_BUDGET,
   BLACKTOP_POOL_SIZE,
@@ -47,7 +48,7 @@ import {
   gmTeamStrength,
   simulateGmSeries,
 } from "@/domain/modes/fullGm";
-import { historyOf, serializeModeRoster, seriesLogOf, type GameMode } from "@/data/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf, type GameMode } from "@/domain/modes/modeRecord";
 import { drawPool, getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, setSeed } from "@/domain/rng";

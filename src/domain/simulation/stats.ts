@@ -1,7 +1,7 @@
 import { CATEGORIES } from "@/domain/players/categories";
 import { THEMES } from "@/domain/progression/dailyThemes";
 import { poolDisplayInfo } from "@/domain/progression/poolUnlocks";
-import type { GameRecord } from "@/data/gameRecords";
+import type { GameRecord } from "@/domain/gameRecord";
 import type { CategoryId } from "@/domain/types";
 
 export interface CategoryRecord {

@@ -2,7 +2,7 @@
 
 import { useHoldRecap } from "@/hooks/recapLock";
 import RatingResult from "./RatingResult";
-import type { CpuRatingResult, RunSeries } from "@/server/cpuRating";
+import type { CpuRatingResult, RunSeries } from "@/domain/cpu/cpuRating";
 import { postAsUser } from "@/data/getAccessToken";
 import Icon from "@/components/ui/Icon";
 import { useCallback, useEffect, useRef, useState } from "react";

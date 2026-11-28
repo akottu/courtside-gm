@@ -17,7 +17,7 @@ import {
   simulateBlacktopSeries,
 } from "@/domain/modes/blacktop";
 import { createModeDraft, rulesOf } from "@/domain/draft/draft";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { getPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, setSeed } from "@/domain/rng";

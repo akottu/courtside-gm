@@ -12,7 +12,7 @@ import { rerunUrl, useGameOrigin } from "@/hooks/gameOrigin";
 import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { cpuActionFor, createModeDraft, resolveRound, rulesOf, type DraftState } from "@/domain/draft/draft";
-import { historyOf, serializeModeRoster, seriesLogOf } from "@/data/modeSave";
+import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, setSeed } from "@/domain/rng";
