@@ -1,70 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Courtside GM
 
-## Getting Started
+A basketball GM game in the browser. Bid on all-time NBA players from a themed pool, build a 5-man roster on a budget, and a simulated best-of-7 series decides who wins. Play the CPU, friends or strangers online, in a dozen modes, with daily themes, weekly challenges, coins, achievements and cosmetics.
 
-First, run the development server:
+Live at [courtsidegm.com](https://courtsidegm.com).
+
+## Run it locally
+
+Requires Node 22 (see `.nvmrc`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+With no configuration, the game against the CPU plays start to finish. Sign-in, saved history, online play, coins and emails need Supabase (below).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-## Supabase setup (optional)
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local dev server |
+| `npm run check` | Lint, typecheck and tests (run before committing) |
+| `npm run format` | Format with Prettier |
+| `npm run build` | Production build |
+| `npm test` | Tests only (`tests/*.test.ts`) |
 
-The game against the CPU runs entirely client-side and works with no Supabase
-project at all — sign-in and saved history simply don't appear. To turn those on:
+CI runs lint, the Prettier check, typecheck, tests and the build on every pull request.
 
-1. **Credentials.** Copy `.env.local.example` to `.env.local` and fill in
-   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from
-   Project Settings → API.
-2. **Schema.** Run `supabase/schema.sql` in the SQL Editor. It creates the
-   `profiles` and `games` tables, their RLS policies, the signup trigger that
-   backfills a profile row, and the public `get_leaderboard()` function. It is
-   safe to re-run.
-3. **Google OAuth.** Enable the Google provider under Authentication →
-   Providers, and set Authentication → URL Configuration → Site URL to the
-   origin you're running on (e.g. `http://localhost:3000`). Sign-in redirects
-   back to the site root, so no per-path redirect entries are needed.
+## Configuration
 
-Stats on `/profile` and the landing-page leaderboard are derived from the
-`games` table — there's no aggregates table to keep in sync.
+Copy `.env.local.example` to `.env.local` and fill in what you need. Every variable is described there. In short:
 
-## AI series recaps (optional)
+| Variable | Needed for |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Sign-in, saved games, online play |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server routes, cron jobs (secret; never in the browser) |
+| `ANTHROPIC_API_KEY` | AI series recaps and GM titles (optional) |
+| `RESEND_API_KEY`, `RESEND_FROM` | Emails |
+| `CRON_SECRET` | Scheduled jobs; they refuse to run without it |
+| `NEXT_PUBLIC_SITE_URL` | Links in emails |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics (optional) |
 
-Set `ANTHROPIC_API_KEY` in `.env.local` and the results screen asks Claude for
-the series recap, marking it with a small "AI Recap" badge. The key is
-server-side only — the call happens in the `/api/recap` route, never in the
-browser.
+### Supabase
 
-With no key, or on any failure (rate limit, timeout, exhausted budget, a
-declined request), the screen silently keeps the recap generated locally by
-`lib/narrative.ts`. Failures are logged server-side so a misconfigured key is
-diagnosable rather than invisible. Whichever recap is displayed is the one
-saved to `games.recap_text`, with `games.recap_source` recording which kind it
-was.
+1. Create a project and put its URL and keys in `.env.local`.
+2. Run the schema scripts in `supabase/` in the SQL Editor, starting with `schema.sql`. The full run order is being documented in Phase 3 of [fixes.md](fixes.md).
+3. Enable Google under Authentication → Providers, and set the Site URL to the origin you run on (e.g. `http://localhost:3000`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Separate dev and prod environments: [docs/dev-prod-setup.md](docs/dev-prod-setup.md).
 
-## Learn More
+### AI recaps (optional)
 
-To learn more about Next.js, take a look at the following resources:
+With `ANTHROPIC_API_KEY` set, the results screen asks Claude for the series recap (marked "AI Recap"). The call happens server-side in `/api/recap`. Without a key, or on any failure, the game keeps the recap written locally by `lib/narrative.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How the code is organized
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The app is layered: pages → UI components → hooks → data access, with API routes and server code on the server and pure game rules shared by both. Today most non-UI code is in `lib/`; it moves into layer folders in Phase 4 of the plan.
 
-## Deploy on Vercel
+| Folder | Contents |
+|---|---|
+| `app/` | Pages (App Router) and `app/api/` server routes and cron jobs |
+| `components/` | UI components |
+| `lib/` | Hooks, data access, server code and game rules (to be split by layer) |
+| `data/` | Player data and pool definitions (compiled into `lib/poolData.generated.ts` by `scripts/build-pool-data.ts`) |
+| `supabase/` | Database schema scripts |
+| `tests/` | Tests |
+| `scripts/` | Data generators, CPU tuning tools (`cpu-*.ts`, `scripts/cpu-tuning/`) and one-off maintenance scripts |
+| `docs/` | Standards and design notes |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Before contributing, read:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [docs/standards/architecture-standards.md](docs/standards/architecture-standards.md)
+- [docs/standards/coding-standards.md](docs/standards/coding-standards.md)
+- [docs/standards/react-standards.md](docs/standards/react-standards.md)
+- [CLAUDE.md](CLAUDE.md), the short version, also used by Claude Code
+
+## Deployment
+
+Pushes to `main` deploy to production on Vercel. Scheduled jobs are listed in `vercel.json`. Database changes are applied by hand in the Supabase SQL Editor; a pull request that needs one says which script to run and whether it goes before or after the deploy.
