@@ -19,6 +19,7 @@ import { useWins } from "@/lib/useWins";
 import playersData from "@/data/players.json";
 import type { Player } from "@/lib/types";
 import type { CpuDifficulty } from "@/lib/cpu";
+import PageSkeleton from "@/components/PageSkeleton";
 
 const CPU_DIFFICULTIES = new Set<string>([
   "rookie",
@@ -39,7 +40,7 @@ const FREE_AWARD_MS = 1600;
 
 export default function DraftPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageSkeleton />}>
       <DraftPageInner />
     </Suspense>
   );

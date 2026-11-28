@@ -21,6 +21,7 @@ import { resolveSealed } from "@/lib/pvpEngine";
 import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed } from "@/lib/rng";
 import { simulateSeries, teamStrength } from "@/lib/simulation";
+import PageSkeleton from "@/components/PageSkeleton";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 /** How long each pick shows while the lists play out. */
@@ -28,7 +29,7 @@ const STEP_MS = 1100;
 
 export default function SealedListPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageSkeleton />}>
       <SealedListInner />
     </Suspense>
   );

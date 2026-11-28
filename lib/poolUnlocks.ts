@@ -13,22 +13,7 @@
 import { CATEGORIES } from "./categories";
 import { THEMES } from "./dailyThemes";
 import playersData from "@/data/players.json";
-import spaceJamPool from "@/data/pools/space-jam.json";
-import spaceJam2Pool from "@/data/pools/space-jam-2.json";
-import uncleDrewPool from "@/data/pools/uncle-drew.json";
-import likeMikePool from "@/data/pools/like-mike.json";
-import hustlePool from "@/data/pools/hustle.json";
-import blueChipsPool from "@/data/pools/blue-chips.json";
-import theAnalystsPool from "@/data/pools/the-analysts.json";
-import sneakerIconsPool from "@/data/pools/sneaker-icons.json";
-import playersWhoRapPool from "@/data/pools/players-who-rap.json";
-import dunkContestPool from "@/data/pools/dunk-contest.json";
-import twoKCoversPool from "@/data/pools/2k-covers.json";
-import nbaBrothersPool from "@/data/pools/nba-brothers.json";
-import nbaDadsAndSonsPool from "@/data/pools/nba-dads-and-sons.json";
-import leftHandedPool from "@/data/pools/left-handed.json";
-import underSixFeetPool from "@/data/pools/under-six-feet.json";
-import oneAndDonePool from "@/data/pools/one-and-done.json";
+import { poolEntries } from "./poolData";
 import type { Player } from "./types";
 
 const ALL_PLAYERS = new Map((playersData as Player[]).map((p) => [p.id, p]));
@@ -122,31 +107,37 @@ function hasJerseyNumber(playerIds: number[], numbers: number[]): boolean {
 }
 
 /**
- * Player IDs in a themed pool, read straight from its data file (importing
- * lib/pools here would be circular).
+ * Player IDs in a themed pool.
  */
-const POOL_MEMBERS: Record<string, Set<number>> = {
-  "space-jam": new Set((spaceJamPool as { playerId: number }[]).map((e) => e.playerId)),
-  "space-jam-2": new Set((spaceJam2Pool as { playerId: number }[]).map((e) => e.playerId)),
-  "uncle-drew": new Set((uncleDrewPool as { playerId: number }[]).map((e) => e.playerId)),
-  "like-mike": new Set((likeMikePool as { playerId: number }[]).map((e) => e.playerId)),
-  hustle: new Set((hustlePool as { playerId: number }[]).map((e) => e.playerId)),
-  "blue-chips": new Set((blueChipsPool as { playerId: number }[]).map((e) => e.playerId)),
-  "the-analysts": new Set((theAnalystsPool as { playerId: number }[]).map((e) => e.playerId)),
-  "sneaker-icons": new Set((sneakerIconsPool as { playerId: number }[]).map((e) => e.playerId)),
-  "players-who-rap": new Set((playersWhoRapPool as { playerId: number }[]).map((e) => e.playerId)),
-  "dunk-contest": new Set((dunkContestPool as { playerId: number }[]).map((e) => e.playerId)),
-  "2k-covers": new Set((twoKCoversPool as { playerId: number }[]).map((e) => e.playerId)),
-  "nba-brothers": new Set((nbaBrothersPool as { playerId: number }[]).map((e) => e.playerId)),
-  "nba-dads-and-sons": new Set((nbaDadsAndSonsPool as { playerId: number }[]).map((e) => e.playerId)),
-  "left-handed": new Set((leftHandedPool as { playerId: number }[]).map((e) => e.playerId)),
-  "under-six-feet": new Set((underSixFeetPool as { playerId: number }[]).map((e) => e.playerId)),
-  "one-and-done": new Set((oneAndDonePool as { playerId: number }[]).map((e) => e.playerId)),
-};
+const MEMBER_POOLS = [
+  "space-jam",
+  "space-jam-2",
+  "uncle-drew",
+  "like-mike",
+  "hustle",
+  "blue-chips",
+  "the-analysts",
+  "sneaker-icons",
+  "players-who-rap",
+  "dunk-contest",
+  "2k-covers",
+  "nba-brothers",
+  "nba-dads-and-sons",
+  "left-handed",
+  "under-six-feet",
+  "one-and-done",
+];
+let poolMembers: Map<string, Set<number>> | null = null;
+/** Read on first use, from the compact pool data (lib/pools would be circular). */
+function members(pool: string): Set<number> | undefined {
+  if (!poolMembers)
+    poolMembers = new Map(MEMBER_POOLS.map((id) => [id, new Set(poolEntries(id).map((e) => e.playerId))]));
+  return poolMembers.get(pool);
+}
 
 /** How many roster players come from one or more themed pools. */
 function countInPools(playerIds: number[], poolIds: string[]): number {
-  return playerIds.filter((id) => poolIds.some((pool) => POOL_MEMBERS[pool]?.has(id))).length;
+  return playerIds.filter((id) => poolIds.some((pool) => members(pool)?.has(id))).length;
 }
 
 /** Rivalry pools: unlock by winning with a player from each side. */

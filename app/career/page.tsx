@@ -19,10 +19,11 @@ import { random, setSeed } from "@/lib/rng";
 import { simulateSeries, teamStrength, type SeriesResult } from "@/lib/simulation";
 import { ROSTER_SIZE, type Roster } from "@/lib/types";
 import { useModeDraft } from "@/lib/useModeDraft";
+import PageSkeleton from "@/components/PageSkeleton";
 
 export default function CareerPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageSkeleton />}>
       <CareerInner />
     </Suspense>
   );

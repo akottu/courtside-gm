@@ -88,7 +88,7 @@ export default function WeeklyChallenge({
       active = false;
       if (t) clearInterval(t);
     };
-  }, [shownWeek.week, tab, user]);
+  }, [shownWeek.week, tab]);
 
   if (!enabled || !isSupabaseConfigured) return null;
 

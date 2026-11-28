@@ -8,3 +8,4 @@ next-env.d.ts
 data
 public
 *.md
+lib/poolData.generated.ts

@@ -41,10 +41,11 @@ import { teamStrength, type SeriesResult } from "@/lib/simulation";
 import { getTier } from "@/lib/tiers";
 import type { CategoryId } from "@/lib/types";
 import { useScrollIntoView } from "@/lib/useScrollIntoView";
+import PageSkeleton from "@/components/PageSkeleton";
 
 export default function PlayoffRunPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageSkeleton />}>
       <PlayoffRunInner />
     </Suspense>
   );

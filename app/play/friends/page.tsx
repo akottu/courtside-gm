@@ -6,6 +6,7 @@ import GmName from "@/components/play/GmName";
 import JoinByCode from "@/components/play/JoinByCode";
 import SiteHeader from "@/components/SiteHeader";
 import { PageHeader, PageMain } from "@/components/ui";
+import PageSkeleton from "@/components/PageSkeleton";
 
 /** Custom Game (route kept at /play/friends so old links and invites still work). */
 export default function CustomGamePage() {
@@ -14,7 +15,7 @@ export default function CustomGamePage() {
       <SiteHeader />
       <PageMain>
         <PageHeader title="Custom Game" subtitle="Any mode, any pool, against a friend, a GM you pick, or a CPU." />
-        <Suspense fallback={null}>
+        <Suspense fallback={<PageSkeleton />}>
           <CustomGameSetup aside={<JoinByCode />} />
         </Suspense>
         <GmName />

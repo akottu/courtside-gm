@@ -372,11 +372,14 @@ export default function AlternativeModes() {
     setModeId((current) => (current === id ? null : id));
   }
 
+  // Standings show at once from the cache when there are any, and refresh behind.
   useEffect(() => {
     if (!modeId) return;
     let active = true;
-    setLoading(true);
-    void fetchModeLeaderboard(modeId).then((r) => {
+    const cached = cachedStandings(modeId);
+    setRows(cached);
+    setLoading(!cached);
+    void loadStandings(modeId).then((r) => {
       if (!active) return;
       setRows(r);
       setLoading(false);
@@ -580,6 +583,9 @@ export default function AlternativeModes() {
                 aria-expanded={selected}
                 aria-disabled={m.soon || undefined}
                 onClick={() => !m.soon && select(m.id)}
+                // Start loading its standings as the pointer arrives, so they're there on the tap.
+                onPointerEnter={() => !m.soon && void loadStandings(m.id, true)}
+                onFocus={() => !m.soon && void loadStandings(m.id, true)}
                 className={`flex min-h-[112px] min-w-0 flex-col gap-1.5 rounded-2xl border p-3.5 text-left transition sm:p-4 ${
                   m.soon
                     ? "cursor-default border-dashed border-neutral-800 bg-transparent"
@@ -621,6 +627,53 @@ export default function AlternativeModes() {
       </div>
     </section>
   );
+}
+
+/**
+ * Standings, kept for this visit (and the browser tab's session): a mode's
+ * board shows at once when it was loaded in the last few minutes, and loads
+ * again behind it. Hovering a tile loads its board ahead of the tap.
+ */
+const STANDINGS_FRESH_MS = 3 * 60_000;
+const standingsCache = new Map<string, { at: number; rows: ModeLeaderRow[] }>();
+const standingsLoading = new Map<string, Promise<ModeLeaderRow[]>>();
+const STANDINGS_KEY = "cgm-mode-standings";
+
+function readSession(): Record<string, { at: number; rows: ModeLeaderRow[] }> {
+  try {
+    return JSON.parse(sessionStorage.getItem(STANDINGS_KEY) ?? "{}") as Record<
+      string,
+      { at: number; rows: ModeLeaderRow[] }
+    >;
+  } catch {
+    return {};
+  }
+}
+
+function cachedStandings(modeId: string): ModeLeaderRow[] | null {
+  const hit = standingsCache.get(modeId) ?? (typeof window !== "undefined" ? readSession()[modeId] : undefined);
+  return hit ? hit.rows : null;
+}
+
+/** A mode's standings: from the cache if fresh (or if `ahead` and any are cached), else loaded once at a time. */
+function loadStandings(modeId: string, ahead = false): Promise<ModeLeaderRow[]> {
+  const hit = standingsCache.get(modeId);
+  if (hit && (ahead || Date.now() - hit.at < STANDINGS_FRESH_MS)) return Promise.resolve(hit.rows);
+  const pending = standingsLoading.get(modeId);
+  if (pending) return pending;
+  const p = fetchModeLeaderboard(modeId)
+    .then((rows) => {
+      standingsCache.set(modeId, { at: Date.now(), rows });
+      try {
+        sessionStorage.setItem(STANDINGS_KEY, JSON.stringify({ ...readSession(), [modeId]: { at: Date.now(), rows } }));
+      } catch {
+        /* no session storage */
+      }
+      return rows;
+    })
+    .finally(() => standingsLoading.delete(modeId));
+  standingsLoading.set(modeId, p);
+  return p;
 }
 
 /**

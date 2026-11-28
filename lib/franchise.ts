@@ -22,7 +22,8 @@
  *   8 play a bracket of simulated best-of-seven series.
  */
 import { gmTeamStrength, seatGm, GM_ROSTER_SIZE } from "./fullGm";
-import { allPoolIds, getPool } from "./pools";
+import { bestEntries } from "./poolData";
+import { poolEntryToPlayer } from "./types";
 import type { Player } from "./types";
 
 export const LOT_DAYS = 7;
@@ -141,16 +142,8 @@ export const isRealPlayer = (p: Pick<Player, "id">) => p.id < 90000;
 /** Every real NBA player in the game, once each (at his best rating across pools). */
 export function franchisePlayers(): Player[] {
   if (!everyone) {
-    const best = new Map<number, Player>();
-    for (const pool of allPoolIds()) {
-      for (const p of getPool(pool)) {
-        if (!isRealPlayer(p)) continue;
-        const had = best.get(p.id);
-        if (!had || p.rating > had.rating) best.set(p.id, { ...p, poolRatings: undefined });
-      }
-    }
-    everyone = Array.from(best.values());
-    byId = best;
+    everyone = bestEntries().map(poolEntryToPlayer).filter(isRealPlayer);
+    byId = new Map(everyone.map((p) => [p.id, p]));
   }
   return everyone;
 }

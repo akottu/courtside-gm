@@ -2,16 +2,15 @@
 
 import Icon from "@/components/Icon";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { franchiseMonth, franchisePlayer, franchiseScore, monthEnd, monthName } from "@/lib/franchise";
 import { supabase } from "@/lib/supabase";
 import type { Player } from "@/lib/types";
 
-interface Standing {
-  teams: number;
-  rank: number | null;
-  score: number | null;
+interface Scored {
+  id: string;
+  score: number;
 }
 
 /**
@@ -20,7 +19,8 @@ interface Standing {
  */
 export default function FranchiseCard() {
   const { user } = useAuth();
-  const [standing, setStanding] = useState<Standing | null>(null);
+  // Every team's score, loaded once; where you rank is worked out from it.
+  const [table, setTable] = useState<Scored[] | null>(null);
   const month = franchiseMonth();
   const daysLeft = Math.max(0, Math.ceil((monthEnd(month).getTime() - Date.now()) / 86_400_000));
 
@@ -42,13 +42,18 @@ export default function FranchiseCard() {
             ),
           }))
           .sort((a, b) => b.score - a.score);
-        const i = user ? scored.findIndex((t) => t.id === user.id) : -1;
-        setStanding({ teams: scored.length, rank: i >= 0 ? i + 1 : null, score: i >= 0 ? scored[i].score : null });
+        setTable(scored);
       });
     return () => {
       cancelled = true;
     };
-  }, [month, user]);
+  }, [month]);
+
+  const standing = useMemo(() => {
+    if (!table) return null;
+    const i = user ? table.findIndex((t) => t.id === user.id) : -1;
+    return { teams: table.length, rank: i >= 0 ? i + 1 : null, score: i >= 0 ? table[i].score : null };
+  }, [table, user]);
 
   return (
     <section

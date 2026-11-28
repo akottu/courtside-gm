@@ -18,13 +18,14 @@ import { pickRandomPool } from "@/lib/randomPool";
 import { random, setSeed } from "@/lib/rng";
 import { simulateSeries, teamStrength } from "@/lib/simulation";
 import { useModeDraft } from "@/lib/useModeDraft";
+import PageSkeleton from "@/components/PageSkeleton";
 
 const FULL_BUDGET = 25;
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 
 export default function DeficitPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageSkeleton />}>
       <DeficitInner />
     </Suspense>
   );

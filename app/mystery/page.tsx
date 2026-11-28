@@ -21,10 +21,11 @@ import { simulateSeries, teamStrength } from "@/lib/simulation";
 import { HINT_COSTS, revealAll, type HintType } from "@/lib/mystery";
 import { hintSpend } from "@/lib/mysteryBrain";
 import { useModeDraft } from "@/lib/useModeDraft";
+import PageSkeleton from "@/components/PageSkeleton";
 
 export default function MysteryPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageSkeleton />}>
       <MysteryInner />
     </Suspense>
   );

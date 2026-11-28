@@ -18,10 +18,11 @@ import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed } from "@/lib/rng";
 import { useModeDraft } from "@/lib/useModeDraft";
 import { xfactorSeries } from "@/lib/xfactorSeries";
+import PageSkeleton from "@/components/PageSkeleton";
 
 export default function XFactorPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageSkeleton />}>
       <XFactorInner />
     </Suspense>
   );

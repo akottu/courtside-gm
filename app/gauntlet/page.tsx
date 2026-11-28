@@ -17,10 +17,11 @@ import { pickRandomPool } from "@/lib/randomPool";
 import { setSeed } from "@/lib/rng";
 import { simulateSeries, GAUNTLET_NOISE_SCALE, teamStrength } from "@/lib/simulation";
 import { useModeDraft } from "@/lib/useModeDraft";
+import PageSkeleton from "@/components/PageSkeleton";
 
 export default function GauntletPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageSkeleton />}>
       <GauntletInner />
     </Suspense>
   );

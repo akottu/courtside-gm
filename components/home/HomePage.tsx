@@ -83,24 +83,22 @@ export default function HomePage() {
 
         <YourMoveCard moves={moves} />
 
-        {/* Featured GM and the daily poll: at the top on a wide screen, under Play on a phone. */}
-        <div className="hidden gap-4 md:grid md:grid-cols-2">
-          <GmOfTheDay />
-          <DailyPoll />
-        </div>
-
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
-          <div className="flex min-w-0 lg:flex-[1.45]">
-            <PlayCard />
+        <div className="flex flex-col gap-7">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
+            <div className="flex min-w-0 lg:flex-[1.45]">
+              <PlayCard />
+            </div>
+            <div className="flex min-w-0 lg:flex-1">
+              <OnlineNowCard urgent={online} />
+            </div>
           </div>
-          <div className="flex min-w-0 lg:flex-1">
-            <OnlineNowCard urgent={online} />
-          </div>
-        </div>
 
-        <div className="grid gap-4 md:hidden">
-          <GmOfTheDay />
-          <DailyPoll />
+          {/* Featured GM and the daily poll: under Play on a phone, moved above it on a wide
+              screen with CSS order (rendered once, so each loads its data once). */}
+          <div className="grid gap-4 md:order-first md:grid-cols-2">
+            <GmOfTheDay />
+            <DailyPoll />
+          </div>
         </div>
 
         <section aria-labelledby="today-h" className="flex flex-col gap-3">

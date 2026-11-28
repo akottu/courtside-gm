@@ -25,10 +25,11 @@ import { getPool, isValidPoolId } from "@/lib/pools";
 import { pickRandomPool } from "@/lib/randomPool";
 import { random, setSeed } from "@/lib/rng";
 import { useModeDraft } from "@/lib/useModeDraft";
+import PageSkeleton from "@/components/PageSkeleton";
 
 export default function FullGmPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageSkeleton />}>
       <FullGmInner />
     </Suspense>
   );

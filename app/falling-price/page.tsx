@@ -18,12 +18,13 @@ import { pickRandomPool } from "@/lib/randomPool";
 import { random, setSeed } from "@/lib/rng";
 import { simulateSeries, teamStrength } from "@/lib/simulation";
 import { useModeDraft } from "@/lib/useModeDraft";
+import PageSkeleton from "@/components/PageSkeleton";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 
 export default function FallingPricePage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageSkeleton />}>
       <FallingPriceInner />
     </Suspense>
   );
