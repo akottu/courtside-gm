@@ -35,6 +35,7 @@ import { cpuSeatTier, type CpuTier } from "@/lib/cpu";
 import { useTabTitle } from "@/lib/useTabTitle";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
+import { COINS } from "@/lib/coins";
 import { chemistryBonuses, chemistryBoost } from "@/lib/chemistry";
 import { teamStrength } from "@/lib/simulation";
 
@@ -978,7 +979,8 @@ function GroupResultsView({
             <span className="w-14 shrink-0 text-right">Coins</span>
           </li>
           {standings.map((s) => {
-            const coins = s.place === 1 ? 700 : s.place === 2 && state.seats.length >= 4 ? 200 : 100;
+            // The same as any game: 100 for 1st, 25 otherwise (lib/groupServer).
+            const coins = s.place === 1 ? COINS.CPU_WIN : COINS.CPU_LOSS;
             const isCpu = s.userId.startsWith("cpu-");
             return (
               <li

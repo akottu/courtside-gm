@@ -1,3 +1,4 @@
+import { COINS } from "./coins";
 import { randomUUID } from "crypto";
 import { kFor } from "./rating";
 import { notify } from "@/lib/notify";
@@ -290,9 +291,9 @@ async function finishMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatc
     if (!g.user_id) continue;
     const won = g.user_won as boolean;
     const sr = g.series_result as string;
-    let amount = won ? 500 : 100; // PVP_WIN / PVP_LOSS
-    if (won && sr === "4-0") amount += 50; // sweep bonus
-    if (won && sr === "4-3") amount += 75; // game 7 bonus
+    let amount = won ? COINS.PVP_WIN : COINS.PVP_LOSS;
+    if (won && sr === "4-0") amount += COINS.SWEEP_BONUS;
+    if (won && sr === "4-3") amount += COINS.GAME7_WIN_BONUS;
     void db.rpc("award_coins_server", { uid: g.user_id, amount }).then(null, () => {});
   }
 

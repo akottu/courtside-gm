@@ -94,7 +94,14 @@ export const DEV_NOTES: DevNote[] = [
         "Your rating change now fully counts the budget gap: every dollar you start short makes a win worth more and a loss cost less, and the side with more money gains less for winning.",
       ],
       ["Deficit vs the CPU", "A coin flip now decides who starts short: sometimes you're the one with $25."],
-      ["Coins", "Every game pays coins now, losses included (more against tougher CPUs)."],
+      [
+        "Coins",
+        "Every game pays the same: 100 for a win, 25 for a loss, against any CPU level or a person (sweeps and Game 7s still add a bonus). Who you play changes how far your rating moves.",
+      ],
+      [
+        "Playoff brackets",
+        "Bracket seeds and series now count team chemistry, so the bracket shows the same team ratings as the results.",
+      ],
       [
         "Mystery CPU",
         "The CPU no longer sees who's up for bid. It knows the pool and whoever's been revealed, and buys hints with its own money like you do.",

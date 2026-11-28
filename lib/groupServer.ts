@@ -3,6 +3,7 @@
  * version-checked writing of a group, its seed, and settling a finished
  * group (ratings, places, coins, notifications). Service role only.
  */
+import { COINS } from "./coins";
 import { HttpError } from "./apiServer";
 import { cpuSeatTier, CPU_TIER_IDS, type CpuDifficulty, type CpuTier } from "./cpu";
 import type { GroupState } from "./groupDraft";
@@ -188,12 +189,11 @@ export async function settleGroup(
     }
   }
 
-  const size = finishers.length;
   for (const f of humans) {
-    // Winner 500, everyone else 100; in groups of 4+, 1st gets 200 more and 2nd 100 more.
+    // The same as any game: 100 for winning it (1st), 25 otherwise. Where you
+    // finish moves your rating; coins are the same whoever you played.
     const shown = f.shownPlace ?? f.place;
-    let coins = shown === 1 ? 500 : 100;
-    if (size >= 4) coins += shown === 1 ? 200 : shown === 2 ? 100 : 0;
+    const coins = shown === 1 ? COINS.CPU_WIN : COINS.CPU_LOSS;
     if (f.played !== false) void db.rpc("award_coins_server", { uid: f.userId, amount: coins }).then(null, () => {});
     const delta = change.get(f.userId);
     const rated = humans.length >= 2 && delta !== undefined ? ` · ${delta >= 0 ? "+" : ""}${delta} rating` : "";

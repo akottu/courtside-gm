@@ -59,13 +59,12 @@ const RUNS = [
   { id: "cut", href: "/the-cut", tagline: "You and 7 CPU GMs · the lowest score is cut each round" },
 ];
 
-const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: string; color: string; desc: string }[] = [
+const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; color: string; desc: string }[] = [
   // color: the ladder bar
   {
     value: "rookie",
     label: "Rookie",
     full: "Rookie",
-    mult: "0.25×",
     color: "#4ade80",
     desc: "A beginner: misjudges players and spends too much on whoever comes up first.",
   },
@@ -73,7 +72,6 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: stri
     value: "pro",
     label: "Pro",
     full: "Pro",
-    mult: "0.5×",
     color: "#86efac",
     desc: "Knows the basics, but its reads are loose and its bids wander.",
   },
@@ -81,7 +79,6 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: stri
     value: "starter",
     label: "Starter",
     full: "Starter",
-    mult: "1×",
     color: "#fbbf24",
     desc: "A fair opponent: sensible prices, and it starts thinking ahead.",
   },
@@ -89,7 +86,6 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: stri
     value: "all-star",
     label: "All-Star",
     full: "All-Star",
-    mult: "1.5×",
     color: "#fcd34d",
     desc: "Guesses what you'll bid and plays the rest of the draft out before it bids.",
   },
@@ -97,7 +93,6 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: stri
     value: "superstar",
     label: "Superstar",
     full: "Superstar",
-    mult: "2×",
     color: "#f87171",
     desc: "Sharp reads on every player, and it rarely wastes money.",
   },
@@ -105,7 +100,6 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: stri
     value: "hall-of-fame",
     label: "HOF",
     full: "Hall of Fame",
-    mult: "3×",
     color: "#ef4444",
     desc: "Plays the draft out many ways before every bid.",
   },
@@ -113,7 +107,6 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; mult: stri
     value: "legend",
     label: "Legend",
     full: "Legend",
-    mult: "4×",
     color: "#c084fc",
     desc: "As sharp as the CPU gets: sees every player as he is and plans each bid to the end.",
   },
@@ -408,7 +401,7 @@ export default function CpuPage() {
     <>
       <SiteHeader />
       <PageMain>
-        <PageHeader title="vs CPU" subtitle="Practice any time, in any mode. Tougher CPUs pay more coins." />
+        <PageHeader title="vs CPU" subtitle="Practice any time, in any mode. Tougher CPUs move your rating more." />
 
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
           <div className="flex min-w-0 flex-col gap-6 lg:flex-[2.2]">
@@ -461,7 +454,7 @@ export default function CpuPage() {
                 {randomLevel ? (
                   <p className="text-sm text-neutral-300">
                     <span className="font-bold text-white">Random</span> · a different level every game, from Rookie to
-                    Legend · <span className="font-mono font-bold text-amber-400">0.25×–4× coins</span>
+                    Legend
                   </p>
                 ) : (
                   <p className="text-sm text-neutral-300">
@@ -471,7 +464,7 @@ export default function CpuPage() {
                     {cpuRatings[tier.value] !== undefined && (
                       <span className="font-mono text-neutral-400"> · rated {cpuRatings[tier.value]}</span>
                     )}{" "}
-                    · {tier.desc} · <span className="font-mono font-bold text-amber-400">{tier.mult} coins</span>
+                    · {tier.desc}
                   </p>
                 )}
               </div>
@@ -481,7 +474,7 @@ export default function CpuPage() {
                     key={t.value}
                     role="radio"
                     aria-checked={!randomLevel && i === sel}
-                    title={`${t.full} · ${t.mult} coins`}
+                    title={t.full}
                     onClick={() => {
                       setCpuDiff(t.value);
                       saveDifficulty(t.value);

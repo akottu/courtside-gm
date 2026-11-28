@@ -262,10 +262,11 @@ test("a GM whose clock runs out passes, and the draft still finishes legally", (
 // Re-recorded on Nov 25 2026 after deliberate changes since Nov 5: new pools
 // (more drafts per run), the ratings passes and the seven CPU bidding styles.
 // Re-recorded Nov 27 2026: series luck now depends on the players dealt (lib/luck).
+// Re-recorded Nov 28 2026: bracket seeds and series now count team chemistry.
 test("sealed group drafts are unchanged by the round-by-round refactor (golden digest)", () => {
   const { execSync } = require("node:child_process") as typeof import("node:child_process");
   const out = execSync("npx tsx tests/groupGolden.ts", { encoding: "utf8" }).trim();
-  assert.equal(out, "192 group drafts digest eb74e1ae0bea0e6bd437633c758953046d42d99d97ae60545e682dc24f344ce4");
+  assert.equal(out, "192 group drafts digest 82cec9e5d2c69e8fa9c8b9bbec3648060658c5196ac8fb5f6b66832d2bb0936d");
 });
 
 test("group CPU seats have the seven CPU tiers, and old easy/medium/hard seats still read", () => {

@@ -13,9 +13,10 @@ export const COINS = {
 
   // Game results
   CPU_WIN: 100,
-  CPU_LOSS: 25, // every game pays something (times the CPU level, like a win)
-  PVP_WIN: 500,
-  PVP_LOSS: 100,
+  CPU_LOSS: 25, // every game pays something
+  // The same as against a CPU: what you play only changes how far your rating moves.
+  PVP_WIN: 100,
+  PVP_LOSS: 25,
 
   // Bonuses (added on top of win/loss)
   SWEEP_BONUS: 50, // 4-0 win
@@ -78,46 +79,25 @@ export const POOL_COST: Record<string, number> = {
 
 // ── Helpers ─────────────────────────────────────────────────────────
 
-/** Difficulty coin multipliers (7 tiers + legacy aliases). */
-export const DIFFICULTY_MULTIPLIER: Record<string, number> = {
-  rookie: 0.25,
-  pro: 0.5,
-  starter: 1,
-  "all-star": 1.5,
-  superstar: 2,
-  "hall-of-fame": 3,
-  legend: 4,
-  // Legacy aliases
-  easy: 0.5,
-  medium: 1,
-  hard: 2,
-};
-
 /** Calculate coins earned from a single game result. */
 export function gameCoins(opts: {
   won: boolean;
   isPvp: boolean;
   seriesResult: string; // e.g. "4-0", "4-3"
+  /** Kept for callers; coins no longer depend on the CPU level (your rating does). */
   difficulty?: string;
 }): { total: number; breakdown: { label: string; amount: number }[] } {
   const breakdown: { label: string; amount: number }[] = [];
-  const multiplier = opts.isPvp ? 1 : (DIFFICULTY_MULTIPLIER[opts.difficulty ?? "medium"] ?? 1);
+  // The same for every opponent, a CPU at any level or a person: 100 a win,
+  // 25 a loss. The opponent only changes how far your rating moves.
+  breakdown.push({ label: opts.won ? "Win" : "Loss", amount: opts.won ? COINS.CPU_WIN : COINS.CPU_LOSS });
 
-  // Base reward (multiplied by difficulty)
-  const rawBase = opts.isPvp ? (opts.won ? COINS.PVP_WIN : COINS.PVP_LOSS) : opts.won ? COINS.CPU_WIN : COINS.CPU_LOSS;
-  const base = Math.round(rawBase * multiplier);
-  const diffLabel = !opts.isPvp && opts.difficulty && multiplier !== 1 ? ` (${multiplier}x)` : "";
-  breakdown.push({
-    label: opts.isPvp ? (opts.won ? "PvP Win" : "PvP Loss") : opts.won ? `Win${diffLabel}` : `Loss${diffLabel}`,
-    amount: base,
-  });
-
-  // Sweep bonus (not multiplied — flat reward)
+  // Sweep bonus
   if (opts.won && opts.seriesResult === "4-0") {
     breakdown.push({ label: "Sweep", amount: COINS.SWEEP_BONUS });
   }
 
-  // Game 7 win bonus (not multiplied — flat reward)
+  // Game 7 win bonus
   if (opts.won && opts.seriesResult === "4-3") {
     breakdown.push({ label: "Game 7 Hero", amount: COINS.GAME7_WIN_BONUS });
   }

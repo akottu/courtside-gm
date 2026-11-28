@@ -3,6 +3,7 @@ import { expectedScore } from "./rating";
 import { getPool } from "./pools";
 import { bestSlotForPosition, openSlotIndexes, optimalOpenSlots, reoptimizeRoster } from "./draft";
 import { simulateSeries, teamStrength, type SeriesResult } from "./simulation";
+import { chemistryBoost } from "./chemistry";
 import { ROSTER_SIZE, STARTING_BUDGET, type CategoryId, type Player, type Roster, type RosterEntry } from "./types";
 
 /**
@@ -424,7 +425,12 @@ export function placeGroupPick(state: GroupState, seat: number, slot: number): G
  * up to 4 GMs and 8 for more; seeds without an opponent get a bye.
  */
 export function playBracket(state: GroupState): GroupResults {
-  const ratings = state.seats.map((s) => Number(teamStrength(s.roster).toFixed(2)));
+  // Team rating as the series plays it: lineup strength plus chemistry, the
+  // same number every results screen shows (so seeds, the bracket and the
+  // series all agree).
+  const ratings = state.seats.map((s) =>
+    Number((teamStrength(s.roster) + chemistryBoost(s.roster, state.category)).toFixed(2)),
+  );
   // Better team rating seeds higher; equal ratings fall back to priority order.
   const seeds = state.seats
     .map((_, i) => i)
@@ -456,7 +462,7 @@ export function playBracket(state: GroupState): GroupResults {
       const [a, b] = seedOf(x) < seedOf(y) ? [x, y] : [y, x];
       // Each series gets a unique stream prefix so it draws its own random values
       const seriesPrefix = `bracket:r${rounds.length}:m${round.length}`;
-      const series = simulateSeries(state.seats[a].roster, state.seats[b].roster, undefined, seriesPrefix);
+      const series = simulateSeries(state.seats[a].roster, state.seats[b].roster, state.category, seriesPrefix);
       const winner = series.winner === "user" ? a : b;
       const loser = winner === a ? b : a;
       // Places by the round you went out in: final loser 2nd, semis 3rd, quarters 5th.

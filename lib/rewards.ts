@@ -1,6 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { COINS, DIFFICULTY_MULTIPLIER, gameCoins } from "@/lib/coins";
+import { COINS, gameCoins } from "@/lib/coins";
 import {
   checkMissions,
   MISSION_COLUMNS,
@@ -136,9 +136,8 @@ export async function rewardGame(
     if (amount > 0) breakdown.push({ label, amount });
   };
 
-  // Game coins. Difficulty only picks a known multiplier, so the most one
-  // game can be worth is the top difficulty's win plus a bonus.
-  const diff = difficulty && difficulty in DIFFICULTY_MULTIPLIER ? difficulty : undefined;
+  // Game coins: the same against any CPU level (the level moves your rating instead).
+  const diff = difficulty;
   const won = game.user_won === true;
   const coins = gameCoins({
     won,

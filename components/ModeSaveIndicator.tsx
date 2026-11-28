@@ -18,7 +18,7 @@ type SaveStatus = "idle" | "saving" | "saved" | "error";
 interface ModeSaveIndicatorProps {
   /** Pre-built save params (minus userId, which we pull from auth). */
   params: Omit<ModeSaveParams, "userId">;
-  /** CPU difficulty for coin multiplier. */
+  /** The CPU level (for its rating; coins are the same at every level). */
   difficulty?: string;
   /** Playoff Run vs CPUs: each series played, for its rating. */
   run?: RunSeries[];

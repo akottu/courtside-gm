@@ -38,7 +38,7 @@ interface GameSaveIndicatorProps {
   recapSettled: boolean;
   /** Set for a weekly challenge run, which also shows the player's standing. */
   challengeWeek?: string | null;
-  /** CPU difficulty for coin multiplier. */
+  /** The CPU level (for its rating; coins are the same at every level). */
   difficulty?: string;
   /** Set when this game is a tournament entry. */
   tournamentEntry?: boolean;
