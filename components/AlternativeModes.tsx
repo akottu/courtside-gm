@@ -11,6 +11,7 @@ import { supabase } from "@/lib/supabase";
 import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "@/lib/modes";
 import { CPU_TIER_IDS, type CpuTier } from "@/lib/cpu";
 import { matchAction } from "@/lib/matchClient";
+import { groupAction } from "@/lib/groupClient";
 import { useCpuRatings } from "@/lib/useCpuRatings";
 import { readCached, writeCached } from "@/lib/useCachedState";
 
@@ -311,6 +312,12 @@ function withLevel(href: string, level: CpuTier | "random"): string {
   return `${href}${href.includes("?") ? "&" : "?"}diff=${tier}`;
 }
 
+/** The group modes played against a whole field of CPUs, and their online lobby's key. */
+const GROUP_LOBBY: Record<string, "playoff-run" | "gauntlet"> = {
+  "playoff-run": "playoff-run",
+  "group-gauntlet": "gauntlet",
+};
+
 /** What each board ranks by; every other mode ranks by rating. */
 const STANDINGS_LABEL: Record<string, string> = {
   gauntlet: "best streak",
@@ -368,6 +375,23 @@ export default function AlternativeModes() {
     router.push(`/match/${result.data.id as string}`);
   }
 
+  // Playoff Run and The Cut online: join the open lobby for that mode (or open one).
+  async function joinLobby(key: "playoff-run" | "gauntlet") {
+    if (!user) {
+      void signInWithGoogle();
+      return;
+    }
+    setFinding(true);
+    setOnlineError(null);
+    const res = await groupAction({ op: "online_lobby", mode: key, join: true });
+    setFinding(false);
+    if (!res.ok) {
+      setOnlineError(res.error);
+      return;
+    }
+    router.push(`/group/${(res.data as { id: string }).id}`);
+  }
+
   function select(id: string) {
     setOnlineError(null);
     setModeId((current) => (current === id ? null : id));
@@ -408,6 +432,8 @@ export default function AlternativeModes() {
   const panel = (mode: ModeInfo) => {
     const versus = mode.kind === "1v1";
     const online = versus && mode.plays.includes("Online");
+    // Playoff Run and The Cut: against all seven CPU levels at once (no level to pick), or online.
+    const lobby = GROUP_LOBBY[mode.id];
     return (
       <div
         className="rounded-[18px] border p-4 sm:p-5"
@@ -422,6 +448,7 @@ export default function AlternativeModes() {
             <p className="mt-0.5 text-sm text-neutral-400">{mode.tagline}</p>
           </div>
           {!versus &&
+            !lobby &&
             (mode.kind === "Group" && !user ? (
               <button
                 onClick={() => void signInWithGoogle()}
@@ -440,6 +467,31 @@ export default function AlternativeModes() {
               </Link>
             ))}
         </div>
+
+        {lobby && (
+          <div className="mt-3 flex flex-col gap-2">
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                href={mode.href}
+                className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[14px] px-4 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
+                style={{ background: mode.color }}
+              >
+                <Icon name="smart_toy" /> Play vs CPUs
+              </Link>
+              <button
+                onClick={() => void joinLobby(lobby)}
+                disabled={finding}
+                className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[14px] bg-teal-400 px-4 text-[15px] font-extrabold text-teal-950 transition hover:bg-teal-300 disabled:opacity-60"
+              >
+                <Icon name="public" /> {finding ? "Joining…" : user ? "Play online" : "Sign in · online"}
+              </button>
+            </div>
+            <p className="text-center text-[11px] text-neutral-500">
+              {onlineError ??
+                "Vs CPUs: one GM at each level, Rookie to Legend · Online joins the open lobby, which starts when it's full"}
+            </p>
+          </div>
+        )}
 
         {versus && (
           <div className="mt-3 flex flex-col gap-2">
