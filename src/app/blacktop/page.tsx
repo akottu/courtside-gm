@@ -20,7 +20,7 @@ import { createModeDraft, rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { getPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { random, setSeed } from "@/domain/rng";
+import { random, seedBrowserGame } from "@/domain/rng";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 
@@ -49,7 +49,7 @@ function BlacktopInner() {
     initRef.current = true;
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(BLACKTOP_POOL_SIZE);
-    setSeed(`blacktop-${Date.now()}`);
+    seedBrowserGame(`blacktop-${Date.now()}`);
     const pool = [...getPool(poolId)].sort(() => random("bt-shuffle") - 0.5).slice(0, BLACKTOP_POOL_SIZE);
     if (pool.length < BLACKTOP_POOL_SIZE) {
       router.replace("/");

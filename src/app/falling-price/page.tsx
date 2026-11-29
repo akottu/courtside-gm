@@ -15,7 +15,7 @@ import { cpuActionFor, createModeDraft, resolveRound, rulesOf, type DraftState }
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { random, setSeed } from "@/domain/rng";
+import { random, seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
@@ -59,7 +59,7 @@ function FallingPriceInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-    setSeed(`falling-price-${Date.now()}`);
+    seedBrowserGame(`falling-price-${Date.now()}`);
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
     setDraft(

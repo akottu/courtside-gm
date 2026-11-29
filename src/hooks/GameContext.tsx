@@ -14,7 +14,7 @@ import {
 } from "@/domain/draft/draft";
 import { simulateSeries, type SeriesResult } from "@/domain/simulation/simulation";
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
-import { setSeed } from "@/domain/rng";
+import { seedBrowserGame } from "@/domain/rng";
 import { challengeSeed } from "@/domain/progression/weeklyChallenge";
 
 interface GameContextValue {
@@ -75,7 +75,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       difficulty: CpuDifficulty = "starter",
       scrubsOnly = false,
     ) => {
-      setSeed(week ? challengeSeed(week) : null);
+      seedBrowserGame(week ? challengeSeed(week) : null);
       setChallengeWeek(week);
       setDailyDate(null);
       setBeatMyLineupId(null);
@@ -94,7 +94,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   const startDailyDraft = useCallback(
     (dateLabel: string, themeId: string, pool: Player[]) => {
-      setSeed(null);
+      seedBrowserGame(null);
       setChallengeWeek(null);
       setDailyDate(dateLabel);
       setBeatMyLineupId(null);
@@ -108,7 +108,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   const startChallengeDraft = useCallback(
     (challengeId: string, category: string, pool: Player[]) => {
-      setSeed(null);
+      seedBrowserGame(null);
       setChallengeWeek(null);
       setDailyDate(null);
       setBeatMyLineupId(challengeId);
@@ -156,7 +156,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const resetGame = useCallback(() => {
-    setSeed(null);
+    seedBrowserGame(null);
     setChallengeWeek(null);
     setDailyDate(null);
     setBeatMyLineupId(null);

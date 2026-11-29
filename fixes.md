@@ -1,6 +1,6 @@
 # Courtside GM: Fixes & Restructure Plan
 
-Status: **Phases 0 and 1 done** (PRs #5, #6; lockdown SQL run). **Phase 2 done** (PR #7). **Phase 3 done** (PR #8). **Phase 4 in review** (branch `phase-4-layers`). Each phase needs approval before work starts.
+Status: **Phases 0 and 1 done** (PRs #5, #6; lockdown SQL run). **Phase 2 done** (PR #7). **Phase 3 done** (PR #8). **Phase 4 done** (PR #9). **Phase 5 in progress:** 5.3 on branch `phase-5-3-seed`. Each phase needs approval before work starts.
 
 > **Line numbers may be stale.** 50 commits (about 14k lines) landed on `main` between the review and the start of Phase 1. Re-verify every finding against the current code before acting on it.
 
@@ -276,11 +276,12 @@ These are the biggest changes. Do them one at a time.
   - Move mode logic out of the 7 mode pages: `gauntlet`, `playoff-run`, `full-gm`, `blacktop`, `mystery`, `deficit`, `career`.
   - Break the circular import `draft → cpu → groupDraft → draft` (`lib/draft.ts:2`, `lib/cpu.ts:2`, `lib/groupDraft.ts:3`).
   - Fix `draftRules → fullGm/blacktop`: the general rules must not depend on specific modes.
-- [ ] **5.3 Pass the RNG explicitly.**
-  - Problem: `lib/rng.ts:16` holds module-level mutable state. `setSeed` is called from `GameContext`, from 7 mode pages, and on the server (`pvpEngine.withSeed`, `cron/backfill`), which is unsafe across concurrent server requests.
-  - Fix: pass the seeded RNG in as a parameter.
-  - Also replace the custom hash and RNG in `app/api/tournament/route.ts:61-79` with the shared one.
-- [ ] **5.4 Group the domain by feature:** `players`, `draft`, `cpu`, `simulation`, `modes`, `pvp`, `group`, `progression`, `recap`, `shared`.
+- [x] **5.3 Scope the random seed** (decided 2026-11-28: scoped, not passed through 116 functions).
+  - `setSeed` is gone. Server code and tests seed only inside `withSeed(seed, fn)`: synchronous (an async `fn` is a type error and throws), and it restores whatever seed was there before. The browser seeds the page's game with `seedBrowserGame`, a no-op on the server.
+  - Real bug fixed: franchise month-end held its seed across database writes, so other requests drew from it; `pvpEngine`'s old `withSeed` also reset to no seed instead of restoring. Bot games and the backfill cron left their seed set.
+  - Golden determinism tests unchanged; `tests/rng.test.ts` covers the new rules.
+  - The tournament route's own hash and shuffle move with the tournament logic in 5.6.
+- [x] **5.4 Group the domain by feature** (done in Phase 4): `players`, `draft`, `cpu`, `simulation`, `modes`, `pvp`, `group`, `progression`, `recap`, `shared`.
 - [ ] **5.5 Use one of each shared service:**
   - **DB client:** one helper replaces `supabaseAdmin.getAdminClient`, `supabaseServer.createServiceClient`, and the 5 inline `createClient` calls (`leaderboard-alert:28`, `tournament:86`, `regen-titles:61`, `unsubscribe:21`, `generate-title:156`).
   - **`server/config.ts`:** validated env vars. `process.env` is currently read in about 20 files.

@@ -14,7 +14,7 @@ import { createModeDraft, rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { setSeed } from "@/domain/rng";
+import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, GAUNTLET_NOISE_SCALE, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
@@ -338,7 +338,7 @@ function GauntletInner() {
 
   const startRound = useCallback(
     (round: number, results: RoundResult[]) => {
-      setSeed(`gauntlet-${Date.now()}-r${round}`);
+      seedBrowserGame(`gauntlet-${Date.now()}-r${round}`);
       const poolId = pickRandomPool();
       setDraft(
         createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: tierForRound(round).difficulty }),

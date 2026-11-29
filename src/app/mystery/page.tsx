@@ -16,7 +16,7 @@ import { createModeDraft, rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { setSeed } from "@/domain/rng";
+import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { HINT_COSTS, revealAll, type HintType } from "@/domain/modes/mystery";
 import { hintSpend } from "@/domain/cpu/mysteryBrain";
@@ -52,7 +52,7 @@ function MysteryInner() {
     initRef.current = true;
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
-    setSeed(`mystery-${Date.now()}`);
+    seedBrowserGame(`mystery-${Date.now()}`);
     const pool = drawPool(poolId);
     if (pool.length < 10) {
       router.replace("/");

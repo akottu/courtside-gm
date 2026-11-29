@@ -17,19 +17,12 @@ import {
   type GauntletRoundLog,
 } from "@/domain/pvp/groupGauntlet";
 import { isRatedId, placementRatingChanges } from "@/domain/pvp/groupRatings";
-import { setSeed } from "@/domain/rng";
+import { withSeed } from "@/domain/rng";
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import type { Player } from "@/domain/types";
 
 const P = playersData as Player[];
-const seeded = <T>(seed: string, fn: () => T): T => {
-  setSeed(seed);
-  try {
-    return fn();
-  } finally {
-    setSeed(null);
-  }
-};
+const seeded = withSeed;
 
 /** A GM's decision at a draft state, made the way a CPU of `skill` would from the user's side. */
 function decide(s: DraftState, skill: CpuDifficulty): GauntletMove {

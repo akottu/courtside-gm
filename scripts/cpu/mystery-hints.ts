@@ -19,35 +19,35 @@ import {
 import { brainHints, cpuWinChance } from "@/domain/cpu/cpuBrain";
 import { withHints, hintSpend, HINT_POLICY } from "@/domain/cpu/mysteryBrain";
 import { drawPool } from "@/domain/players/pools";
-import { random, setSeed } from "@/domain/rng";
+import { random, withSeed } from "@/domain/rng";
 import type { CpuTier } from "@/domain/cpu/cpu";
 const POOLS = ["modern-day", "all-stars", "hall-of-fame", "espn-100", "fan-favorites", "athletic-freaks"];
 type Who = { tier: CpuTier; hints: boolean; blind: boolean };
 function duel(a: Who, b: Who, seed: string): { p: number; spentA: number; spentB: number } {
-  setSeed(seed);
-  const pool = POOLS[Math.floor(random("pool") * POOLS.length)];
-  let s: DraftState = {
-    ...createModeDraft({ category: pool, pool: drawPool(pool), difficulty: "starter" }),
-    humans: [],
-  };
-  const modeFor = (w: Who) => (w.blind ? "mystery" : undefined);
-  for (let g = 0; g < 400 && s.phase !== "done"; g++) {
-    if (s.phase === "bidding") {
-      // user side = a
-      s = { ...s, mode: "mystery" };
-      if (a.hints) {
-        const f = flipPerspective(s);
-        s = flipPerspective(withHints(f, "cpu", brainHints(f, a.tier)));
+  return withSeed(seed, () => {
+    const pool = POOLS[Math.floor(random("pool") * POOLS.length)];
+    let s: DraftState = {
+      ...createModeDraft({ category: pool, pool: drawPool(pool), difficulty: "starter" }),
+      humans: [],
+    };
+    const modeFor = (w: Who) => (w.blind ? "mystery" : undefined);
+    for (let g = 0; g < 400 && s.phase !== "done"; g++) {
+      if (s.phase === "bidding") {
+        // user side = a
+        s = { ...s, mode: "mystery" };
+        if (a.hints) {
+          const f = flipPerspective(s);
+          s = flipPerspective(withHints(f, "cpu", brainHints(f, a.tier)));
+        }
+        if (b.hints) s = withHints(s, "cpu", brainHints(s, b.tier));
+        const ua = cpuActionFor({ ...flipPerspective(s), mode: modeFor(a) }, a.tier);
+        const cb = cpuActionFor({ ...s, mode: modeFor(b) }, b.tier);
+        s = resolveRound(s, ua, cb);
       }
-      if (b.hints) s = withHints(s, "cpu", brainHints(s, b.tier));
-      const ua = cpuActionFor({ ...flipPerspective(s), mode: modeFor(a) }, a.tier);
-      const cb = cpuActionFor({ ...s, mode: modeFor(b) }, b.tier);
-      s = resolveRound(s, ua, cb);
+      s = settle(s);
     }
-    s = settle(s);
-  }
-  setSeed(null);
-  return { p: 1 - cpuWinChance(s), spentA: hintSpend(s, "user"), spentB: hintSpend(s, "cpu") };
+    return { p: 1 - cpuWinChance(s), spentA: hintSpend(s, "user"), spentB: hintSpend(s, "cpu") };
+  });
 }
 if (process.env.P) Object.assign(HINT_POLICY, JSON.parse(process.env.P));
 const N = Number(process.env.N ?? 200);

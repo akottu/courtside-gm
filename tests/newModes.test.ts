@@ -2,16 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createModeDraft, resolveRound, settle, type DraftState } from "@/domain/draft/draft";
 import { drawPool } from "@/domain/players/pools";
-import { setSeed } from "@/domain/rng";
+import { withSeed } from "@/domain/rng";
 
-const seeded = <T>(seed: string, fn: () => T): T => {
-  setSeed(seed);
-  try {
-    return fn();
-  } finally {
-    setSeed(null);
-  }
-};
+const seeded = withSeed;
 
 const secondPrice = (): DraftState =>
   seeded("sp", () => ({

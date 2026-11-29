@@ -43,7 +43,7 @@ import {
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { setSeed } from "@/domain/rng";
+import { seedBrowserGame } from "@/domain/rng";
 import { teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
 import { getTier } from "@/domain/players/tiers";
 import type { CategoryId } from "@/domain/types";
@@ -396,7 +396,7 @@ function PlayoffRunInner() {
   const initRef = useRef(false);
 
   const start = useCallback(() => {
-    setSeed(`playoff-${Date.now()}`);
+    seedBrowserGame(`playoff-${Date.now()}`);
     const category = pickRandomPool(SEATS * 5) as CategoryId;
     const members = [{ userId: "you", name: "You" }, ...CPU_GMS.map((g, i) => ({ userId: `cpu-${i}`, name: g.name }))];
     setState(placeAll(startGroupRounds(createGroupDraft(category, getPool(category), members))));

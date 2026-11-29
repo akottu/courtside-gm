@@ -8,7 +8,9 @@ Pure TypeScript: the draft, CPU bidding, the simulation, chemistry, modes, ratin
 ## Rules
 
 - **Take inputs, return outputs.** If a rule needs data from the database, the caller loads it and passes it in.
-- **No hidden time or randomness.** Take `now` or a seeded random function as an argument (`rng.ts`). The shared seed in `rng.ts` is a known gap (Phase 5).
+- **Randomness comes from `random(stream)` in `rng.ts`,** named for what the draw is for. Never `Math.random()` directly.
+- **Seeding:** on the server and in tests, only inside `withSeed(seed, () => …)`. It's synchronous on purpose (an async callback is a type error and throws): a seed held across an `await` leaks into other requests. Do the awaits outside. The browser seeds the page's one game with `seedBrowserGame(seed)`, which does nothing on the server.
+- **No hidden time.** Take `now` as an argument.
 - **Test it.** New rules get a test in `tests/`.
 - **Constants live with their rule** (`draft/draftRules.ts`, `progression/coins.ts`) and the UI reads them; never retype a number in UI copy.
 

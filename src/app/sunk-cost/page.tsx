@@ -16,7 +16,7 @@ import { SUNK_COST_BUDGET } from "@/domain/modes/modes";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { setSeed } from "@/domain/rng";
+import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
@@ -48,7 +48,7 @@ function SunkCostInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-    setSeed(`sunk-cost-${Date.now()}`);
+    seedBrowserGame(`sunk-cost-${Date.now()}`);
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
     setDraft({

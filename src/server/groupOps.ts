@@ -64,7 +64,7 @@ import {
   type GroupRow,
   type MemberRow,
 } from "./groupServer";
-import { withSeed } from "@/domain/pvp/pvpEngine";
+import { withSeed } from "@/domain/rng";
 import { rateGroup, resolve } from "./groupPlayoffServer";
 import { ROSTER_SIZE } from "@/domain/types";
 import { onlineBots, type Bot } from "@/domain/pvp/bots";

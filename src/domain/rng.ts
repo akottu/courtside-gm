@@ -13,13 +13,49 @@
  * between two entries is the decisions each GM made.
  */
 
-let seed: string | null = null;
-const streams = new Map<string, () => number>();
+/**
+ * Where draws come from right now: a seed and its streams, or unseeded
+ * (Math.random). Only withSeed and seedBrowserGame change it.
+ */
+interface Scope {
+  seed: string | null;
+  streams: Map<string, () => number>;
+}
+let scope: Scope = { seed: null, streams: new Map() };
 
-/** Starts (or, with null, ends) seeded play. Always resets every stream. */
-export function setSeed(next: string | null): void {
-  seed = next;
-  streams.clear();
+/**
+ * Runs `fn` with `seed`, then puts back exactly what was there before (an
+ * outer seed, a browser game's seed, or none). This is the only way to seed
+ * on the server and in tests.
+ *
+ * `fn` must be synchronous. A seed set across an `await` would leak into
+ * whatever else the server runs in the meantime (another request), so an
+ * async `fn` is a type error, and throws if it gets through.
+ */
+export function withSeed<T>(seed: string, fn: () => T extends PromiseLike<unknown> ? never : T): T {
+  const saved = scope;
+  scope = { seed, streams: new Map() };
+  let result: T;
+  try {
+    result = fn() as T;
+  } finally {
+    scope = saved;
+  }
+  if (result !== null && typeof result === "object" && typeof (result as { then?: unknown }).then === "function") {
+    throw new Error("withSeed: fn returned a promise. Seed only synchronous work; do the awaits outside.");
+  }
+  return result;
+}
+
+/**
+ * Browser only: the game this page is playing draws from `seed` until the
+ * next call (null: unseeded, Math.random). The browser plays one game at a
+ * time, so a page-wide seed is safe there. On the server this does nothing:
+ * server code seeds with withSeed.
+ */
+export function seedBrowserGame(seed: string | null): void {
+  if (typeof window === "undefined") return;
+  scope = { seed, streams: new Map() };
 }
 
 /**
@@ -28,20 +64,20 @@ export function setSeed(next: string | null): void {
  * always play the same series, however many series were simulated before.
  */
 export function restartStreams(prefix: string): void {
-  for (const key of Array.from(streams.keys())) if (key.startsWith(prefix)) streams.delete(key);
+  for (const key of Array.from(scope.streams.keys())) if (key.startsWith(prefix)) scope.streams.delete(key);
 }
 
 export function currentSeed(): string | null {
-  return seed;
+  return scope.seed;
 }
 
 /** A float in [0, 1). `stream` names what the draw is for; ignored when unseeded. */
 export function random(stream: string): number {
-  if (seed === null) return Math.random();
-  let next = streams.get(stream);
+  if (scope.seed === null) return Math.random();
+  let next = scope.streams.get(stream);
   if (!next) {
-    next = mulberry32(hashString(`${seed}|${stream}`));
-    streams.set(stream, next);
+    next = mulberry32(hashString(`${scope.seed}|${stream}`));
+    scope.streams.set(stream, next);
   }
   return next();
 }
@@ -65,24 +101,4 @@ function mulberry32(a: number): () => number {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-}
-
-/**
- * Runs `fn` on its own seed and streams, then puts the game's back exactly
- * as they were. The CPU's look-ahead uses it so imagining a draft never
- * moves the real one's random draws (a coin flip it pictures isn't the one
- * that happens).
- */
-export function isolated<T>(privateSeed: string, fn: () => T): T {
-  const savedSeed = seed;
-  const saved = new Map(streams);
-  seed = privateSeed;
-  streams.clear();
-  try {
-    return fn();
-  } finally {
-    seed = savedSeed;
-    streams.clear();
-    saved.forEach((v, k) => streams.set(k, v));
-  }
 }

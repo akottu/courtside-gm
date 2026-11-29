@@ -24,7 +24,7 @@ import { pickSlotFromOptions } from "@/domain/draft/draft";
 import { getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { RATING_SCALE } from "@/domain/pvp/rating";
-import { setSeed } from "@/domain/rng";
+import { withSeed } from "@/domain/rng";
 import type { CategoryId } from "@/domain/types";
 
 const SEATS: CpuTier[] = ["starter", ...CPU_TIER_IDS];
@@ -45,16 +45,17 @@ function placeAll(state: GroupState): GroupState {
 // score[i][j]: how often seat i finished above seat j (ties half).
 const score = SEATS.map(() => SEATS.map(() => 0));
 for (let g = 0; g < N; g++) {
-  setSeed(`prr-${process.env.SEED ?? ""}-${g}`);
-  const category = pickRandomPool(40) as CategoryId;
-  const members = SEATS.map((t, i) => ({ userId: `s${i}`, name: t }));
-  let s = placeAll(startGroupRounds(createGroupDraft(category, getPool(category), members)));
-  for (let guard = 0; guard < 400 && !s.done; guard++) {
-    const actions: Record<number, GroupAction> = {};
-    for (const seat of groupBidders(s)) actions[seat] = groupBrainBid(s, seat, SEATS[seat]);
-    s = placeAll(resolveGroupRound(s, actions));
-  }
-  const results = playBracket(s);
+  const results = withSeed(`prr-${process.env.SEED ?? ""}-${g}`, () => {
+    const category = pickRandomPool(40) as CategoryId;
+    const members = SEATS.map((t, i) => ({ userId: `s${i}`, name: t }));
+    let s = placeAll(startGroupRounds(createGroupDraft(category, getPool(category), members)));
+    for (let guard = 0; guard < 400 && !s.done; guard++) {
+      const actions: Record<number, GroupAction> = {};
+      for (const seat of groupBidders(s)) actions[seat] = groupBrainBid(s, seat, SEATS[seat]);
+      s = placeAll(resolveGroupRound(s, actions));
+    }
+    return playBracket(s);
+  });
   // Place: how many rounds each seat survived.
   const rounds = SEATS.map(() => 0);
   results.rounds.forEach((round, r) =>

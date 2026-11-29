@@ -28,7 +28,7 @@ import { GM_BUDGET, GM_POOL_SIZE } from "@/domain/modes/fullGm";
 import { createPackageDraft } from "@/domain/modes/packageDeal";
 import { drawPool, getPool } from "@/domain/players/pools";
 import { resolveSealed } from "@/domain/pvp/pvpEngine";
-import { random, setSeed } from "@/domain/rng";
+import { random, withSeed } from "@/domain/rng";
 import { withXFactor } from "@/domain/modes/xfactor";
 
 export const ARENA_MODES = [
@@ -167,8 +167,7 @@ export function duel(mode: ArenaMode, a: Contender, b: Contender, seed: string):
 
 /** The finished draft from one duel (for looking into what happened, and the bots' games). */
 export function duelDraft(mode: ArenaMode, a: Contender, b: Contender, seed: string, pool?: string): DraftState {
-  setSeed(seed);
-  try {
+  return withSeed(seed, () => {
     const poolId = pool ?? ARENA_POOLS[Math.floor(random(`${seed}:pool`) * ARENA_POOLS.length)];
     let s = newDraft(mode, poolId, seed);
     if (mode === "sealed-list") {
@@ -192,9 +191,7 @@ export function duelDraft(mode: ArenaMode, a: Contender, b: Contender, seed: str
       }
     }
     return s;
-  } finally {
-    setSeed(null);
-  }
+  });
 }
 
 /** a's average chance against b over `games` drafts, sides swapped every other draft. */

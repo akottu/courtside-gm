@@ -17,7 +17,8 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 - [ ] **Game logic inside API routes:** `src/app/api/tournament/route.ts` (tournament resolution, CPU bids, seeded pool). Phase 5.
 - [x] ~~Layer inversions~~: domain no longer imports data, hooks no longer render UI, components no longer import server types (Phase 4). ESLint now rejects new ones.
 - [ ] **Circular import:** `draft → cpu → groupDraft → draft`. Phase 5.
-- [ ] **Module-level random state:** `src/domain/rng.ts` holds a global seed shared across server requests; `cpuArena` and the bot games set it with `setSeed`. Phase 5.
+- [x] ~~Module-level random state~~: `setSeed` is gone. The server seeds only inside synchronous `withSeed` blocks, which restore the previous seed and refuse async work; the browser uses `seedBrowserGame` (Phase 5.3). Franchise month-end no longer holds its seed across database writes.
+- [ ] **The tournament route has its own hash and shuffle** (`weekPool`, `seededPool`). Moves to the shared `rng` with the rest of the tournament logic in Phase 5.6.
 
 ## Trust and data
 
@@ -39,6 +40,7 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 - [ ] **Eastern-time math repeated:** 9 files compute the Eastern day themselves (`America/New_York`) instead of using `currentDay()`: `weeklyChallenge`, `dailyPoll`, `rewards`, `useStreak`, `funnelReport`, `franchise`, `homeLoaders`, `dailyThemes`, `src/app/api/tournament/route.ts`. Phase 5.
 - [ ] **Hardcoded rule text:** `DraftTutorial.tsx` states "$25", "5 roster spots", "best-of-7" instead of reading the constants. Phase 6.
 - [ ] **Pool id lists repeated** in several pages and components. Phase 6.
+- [ ] **The browser checks are stale:** `tests/e2e/verify-autodraft.mjs` and `verify-ux.mjs` (from 2026-08) look for buttons the draft screen no longer has ("Lock In Bid") and never reach the results, on `main` as well. Rewrite them, and run them in CI. Phase 7.
 - [ ] **Untested domain code:** `cpu`, `chemistry`, `positionPenalty`, `coins`, `missions`, `draftRules`, `fullGm`, `blacktop`, `boxScore`, `tiers`, `stats`, `cpuBrain`, `cpuArena`, `dailyPoll` and others. (New tests exist for franchise, luck/rating, new modes and pool data.) Phase 7.
 
 ## React

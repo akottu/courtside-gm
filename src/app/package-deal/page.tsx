@@ -17,7 +17,7 @@ import { createPackageDraft, expandPackageRoster, pairOf } from "@/domain/modes/
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { setSeed } from "@/domain/rng";
+import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
@@ -49,7 +49,7 @@ function PackageDealInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-    setSeed(`package-deal-${Date.now()}`);
+    seedBrowserGame(`package-deal-${Date.now()}`);
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
     setDraft(createPackageDraft(poolId, DIFFICULTY));

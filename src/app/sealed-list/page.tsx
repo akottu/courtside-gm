@@ -19,7 +19,7 @@ import { drawPool, isValidPoolId } from "@/domain/players/pools";
 import { sealedPoolOf, type SealedBid } from "@/domain/pvp/pvp";
 import { resolveSealed } from "@/domain/pvp/pvpEngine";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { setSeed } from "@/domain/rng";
+import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 
@@ -53,7 +53,7 @@ function SealedListInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-    setSeed(`sealed-list-${Date.now()}`);
+    seedBrowserGame(`sealed-list-${Date.now()}`);
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
     setStart(

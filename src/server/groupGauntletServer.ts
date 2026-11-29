@@ -53,7 +53,7 @@ import {
   type GroupRow,
   type MemberRow,
 } from "./groupServer";
-import { withSeed } from "@/domain/pvp/pvpEngine";
+import { withSeed } from "@/domain/rng";
 import { viablePools } from "@/domain/players/randomPool";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 import type { SupabaseClient } from "@supabase/supabase-js";

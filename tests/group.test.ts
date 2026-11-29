@@ -21,20 +21,13 @@ import {
   type GroupLine,
   type GroupState,
 } from "@/domain/pvp/groupDraft";
-import { setSeed } from "@/domain/rng";
+import { withSeed } from "@/domain/rng";
 import { CPU_TIER_IDS, cpuSeatTier, generateCpuSealedList } from "@/domain/cpu/cpu";
 import { STARTING_BUDGET, type Player } from "@/domain/types";
 
 const P = playersData as Player[];
 const members = (n: number) => Array.from({ length: n }, (_, i) => ({ userId: `u${i}`, name: `GM ${i}` }));
-const seeded = <T>(seed: string, fn: () => T): T => {
-  setSeed(seed);
-  try {
-    return fn();
-  } finally {
-    setSeed(null);
-  }
-};
+const seeded = withSeed;
 const listFor = (state: GroupState, seat: number, f: (rating: number, i: number) => number | "pass"): GroupLine[] =>
   state.pool.map((p, i) => {
     const v = f(p.rating, i);
