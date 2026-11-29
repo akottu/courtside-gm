@@ -4,7 +4,7 @@ import { IconText } from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
 import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
@@ -20,11 +20,16 @@ import { simulateSeries, teamStrength, type SeriesResult } from "@/domain/simula
 import { ROSTER_SIZE, type Roster } from "@/domain/types";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
+import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
+import { rerunUrl } from "@/hooks/gameOrigin";
+import CenteredMessage from "@/components/ui/CenteredMessage";
 
 export default function CareerPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
-      <CareerInner />
+      <NewGamePerUrl>
+        <CareerInner />
+      </NewGamePerUrl>
     </Suspense>
   );
 }
@@ -85,7 +90,7 @@ function SeasonStrip({ games, current }: { games: SeasonGame[]; current: number 
         return (
           <div
             key={g.name}
-            className={`flex-1 rounded-lg border px-1 py-1.5 text-center text-[9px] font-bold ${
+            className={`flex-1 rounded-lg border px-1 py-1.5 text-center text-4xs font-bold ${
               r
                 ? r.series.winner === "user"
                   ? "border-green-500/40 bg-green-500/10 text-green-400"
@@ -104,6 +109,7 @@ function SeasonStrip({ games, current }: { games: SeasonGame[]; current: number 
 }
 
 function CareerInner() {
+  const router = useRouter();
   const params = useSearchParams();
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const [games, setGames] = useState<SeasonGame[]>([]);
@@ -133,7 +139,9 @@ function CareerInner() {
 
   if (!draft) {
     return (
-      <main className="flex min-h-screen items-center justify-center text-neutral-500">Starting your career…</main>
+      <CenteredMessage busy fullScreen>
+        Starting your career…
+      </CenteredMessage>
     );
   }
 
@@ -192,7 +200,7 @@ function CareerInner() {
           </button>
         </div>
         <div>
-          <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-amber-400">
+          <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-brand-400">
             Your Squad &mdash; {strength(done.userRoster, done.category).toFixed(1)} · {record.wins}W–{record.losses}L
           </h2>
           <div className="flex flex-col gap-1.5">
@@ -260,8 +268,8 @@ function CareerInner() {
       actions={
         seasonOver ? (
           <>
-            <ResultButton onClick={() => (window.location.href = `/career?t=${Date.now()}`)}>Run it back</ResultButton>
-            <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
+            <ResultButton onClick={() => router.push(rerunUrl(null))}>Run it back</ResultButton>
+            <ResultButton variant="quiet" onClick={() => router.push("/")}>
               Home
             </ResultButton>
           </>

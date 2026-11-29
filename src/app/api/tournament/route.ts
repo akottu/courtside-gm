@@ -1,6 +1,6 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { notifyMany } from "@/server/notify";
 import { COINS } from "@/domain/progression/coins";
 import {
@@ -177,8 +177,7 @@ function cpuEntry(players: Player[], idx: number): TournamentEntry {
 const ELO_START = 1200;
 
 async function resolveTournament(
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  db: any,
+  db: SupabaseClient,
   tournamentId: string,
   poolId: string,
   week: string,

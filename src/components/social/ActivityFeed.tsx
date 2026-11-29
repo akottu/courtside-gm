@@ -254,7 +254,7 @@ export default function ActivityFeed() {
 
   return (
     <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Recent Games</p>
+      <p className="text-3xs font-bold uppercase tracking-widest text-neutral-500">Recent Games</p>
       <div className="mt-2 space-y-2">
         {visible.map((r) => {
           if (r.kind === "group") {
@@ -268,10 +268,10 @@ export default function ActivityFeed() {
                 <div className="min-w-0 flex-1 text-xs">
                   <span className="font-bold text-neutral-200">{r.leftName}</span>
                   <span className="text-neutral-500"> hosted a </span>
-                  <span className="font-semibold text-amber-400">{r.groupSize}-GM game</span>
+                  <span className="font-semibold text-brand-400">{r.groupSize}-GM game</span>
                   <span className="text-neutral-600"> · {r.gameTypeLabel}</span>
                 </div>
-                <span className="whitespace-nowrap text-[10px] text-neutral-600">{timeAgo(r.played_at)}</span>
+                <span className="whitespace-nowrap text-3xs text-neutral-600">{timeAgo(r.played_at)}</span>
               </Link>
             );
           }
@@ -298,7 +298,7 @@ export default function ActivityFeed() {
                   {r.modeLabel && <> · {r.modeLabel}</>}
                 </span>
               </div>
-              <span className="whitespace-nowrap text-[10px] text-neutral-600">{timeAgo(r.played_at)}</span>
+              <span className="whitespace-nowrap text-3xs text-neutral-600">{timeAgo(r.played_at)}</span>
             </Link>
           );
         })}
@@ -306,7 +306,7 @@ export default function ActivityFeed() {
       {rows.length > 5 && (
         <button
           onClick={() => setExpanded(!expanded)}
-          className="mt-2 w-full text-center text-[11px] font-semibold text-neutral-500 hover:text-neutral-300 transition"
+          className="mt-2 w-full text-center text-2xs font-semibold text-neutral-500 hover:text-neutral-300 transition"
         >
           <IconText text={expanded ? "Show less ▲" : `Show all ${rows.length} ▼`} />
         </button>

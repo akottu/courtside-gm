@@ -119,3 +119,19 @@ export async function fetchChallengeStandings(
   const rows = trimFillers(normalized, (r) => r.user_id, CHALLENGE_PAID_SLOTS);
   return { ok: true, rows };
 }
+
+/** A saved game with its owner's display name (for /game/<id>); null when there's no such game. */
+export async function fetchGameWithOwner(
+  client: SupabaseClient,
+  id: string,
+): Promise<{ game: GameRecord; ownerName: string } | null> {
+  const { data, error } = await client
+    .from("games")
+    .select("*, profiles!inner(display_name)")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) return null;
+  const owner = (data as Record<string, unknown>).profiles as { display_name: string } | null;
+  return { game: data as unknown as GameRecord, ownerName: owner?.display_name ?? "GM" };
+}

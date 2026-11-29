@@ -23,11 +23,15 @@ import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, seedBrowserGame } from "@/domain/rng";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
+import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
+import CenteredMessage from "@/components/ui/CenteredMessage";
 
 export default function BlacktopPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
-      <BlacktopInner />
+      <NewGamePerUrl>
+        <BlacktopInner />
+      </NewGamePerUrl>
     </Suspense>
   );
 }
@@ -75,7 +79,9 @@ function BlacktopInner() {
 
   if (!draft) {
     return (
-      <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the court…</main>
+      <CenteredMessage busy fullScreen>
+        Setting up the court…
+      </CenteredMessage>
     );
   }
 
@@ -136,8 +142,8 @@ function BlacktopInner() {
       actions={
         <ResultActions
           origin={origin}
-          onRunItBack={() => (window.location.href = rerunUrl(draft.category))}
-          onNewPool={() => (window.location.href = rerunUrl(null))}
+          onRunItBack={() => router.push(rerunUrl(draft.category))}
+          onNewPool={() => router.push(rerunUrl(null))}
         />
       }
     />

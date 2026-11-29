@@ -18,9 +18,9 @@ export default function DailyStreak({ size = "normal" }: { size?: "normal" | "co
   if (size === "compact") {
     if (streak === 0) return null;
     return (
-      <div className="flex items-center gap-1.5 rounded-full border border-amber-500/20 bg-amber-500/5 px-2.5 py-1">
-        <Icon name="local_fire_department" className="text-sm text-amber-400" />
-        <span className="text-xs font-bold text-amber-400">{streak}</span>
+      <div className="flex items-center gap-1.5 rounded-full border border-brand-500/20 bg-brand-500/5 px-2.5 py-1">
+        <Icon name="local_fire_department" className="text-sm text-brand-400" />
+        <span className="text-xs font-bold text-brand-400">{streak}</span>
       </div>
     );
   }
@@ -29,19 +29,19 @@ export default function DailyStreak({ size = "normal" }: { size?: "normal" | "co
     <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Icon name="local_fire_department" className="text-lg text-amber-400" />
+          <Icon name="local_fire_department" className="text-lg text-brand-400" />
           <div>
             <p className="text-sm font-bold text-white">
               {streak > 0 ? (
                 <>
-                  <span className="text-amber-400">{streak}</span> day streak
+                  <span className="text-brand-400">{streak}</span> day streak
                 </>
               ) : (
                 <span className="text-neutral-500">No active streak</span>
               )}
             </p>
             {bestStreak > 0 && (
-              <p className="text-[11px] text-neutral-500">
+              <p className="text-2xs text-neutral-500">
                 Best: {bestStreak} day{bestStreak !== 1 ? "s" : ""}
               </p>
             )}
@@ -50,12 +50,12 @@ export default function DailyStreak({ size = "normal" }: { size?: "normal" | "co
         {streak > 0 && (
           <div className="flex gap-0.5">
             {Array.from({ length: Math.min(streak, 7) }).map((_, i) => (
-              <div key={i} className="h-5 w-1.5 rounded-full bg-amber-500" style={{ opacity: 0.4 + (i / 7) * 0.6 }} />
+              <div key={i} className="h-5 w-1.5 rounded-full bg-brand-500" style={{ opacity: 0.4 + (i / 7) * 0.6 }} />
             ))}
           </div>
         )}
       </div>
-      {streak === 0 && <p className="mt-1 text-[11px] text-neutral-600">Play a game today to start a new streak!</p>}
+      {streak === 0 && <p className="mt-1 text-2xs text-neutral-600">Play a game today to start a new streak!</p>}
     </div>
   );
 }

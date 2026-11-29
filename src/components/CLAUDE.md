@@ -9,7 +9,7 @@ What players see. Data comes in through props or hooks; actions go out through c
 
 | Folder | Holds |
 |---|---|
-| `ui/` | Shared pieces: `index.tsx` (cards, buttons, page header), `Icon`, `Avatar`, badges, sounds, icon paths |
+| `ui/` | Shared pieces: `index.tsx` (cards, buttons, page header), `Icon`, `Avatar`, `Modal`, `CenteredMessage`, `CopyFallback`, `PageSkeleton`, badges, sounds, icon paths |
 | `site/` | Site chrome: header, notification bell, onboarding, error reporter, legal page |
 | `draft/` | The draft screen: board, player cards, bidding, roster |
 | `results/` | After a game: series result, save indicators, rating change, sharing |
@@ -22,13 +22,13 @@ What players see. Data comes in through props or hooks; actions go out through c
 - **One component per file,** named after it; keep components under ~250 lines.
 - **No game numbers in copy:** read them from `domain/` constants.
 - **Navigation** with `<Link>` / `router.push`, not `window.location.href`.
-- **Every input has a label**; dialogs are real dialogs.
-- **Tailwind theme tokens** over arbitrary values (`text-[11px]`, `bg-[#0a0a0a]`).
+- **Every input has a label**; dialogs use `<Modal>`; loading and not-found messages use `<CenteredMessage>`.
+- **Tailwind theme tokens** over arbitrary values: `text-2xs`, `bg-surface`, `brand-500`, `z-popover` (see react-standards §8), not `text-[11px]` or `bg-[#121212]`.
 
 ## Example (illustrative)
 
 ```tsx
 export default function CoinBadge({ coins }: { coins: number }) {
-  return <span className="text-amber-400">{coins} coins</span>;
+  return <span className="text-brand-400">{coins} coins</span>;
 }
 ```

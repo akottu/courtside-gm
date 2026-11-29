@@ -91,7 +91,7 @@ export default function RatingLeaderboard() {
   if (!user) return null;
 
   return (
-    <div className="w-full rounded-[18px] border border-neutral-800 bg-[#121212] p-4 sm:p-[18px]">
+    <div className="w-full rounded-[18px] border border-neutral-800 bg-surface p-4 sm:p-[18px]">
       <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Top rated</h2>
 
       {/* Tabs */}
@@ -123,7 +123,7 @@ export default function RatingLeaderboard() {
           [
             <div
               key="head"
-              className="flex items-center gap-2.5 px-1 -mx-1 text-[10px] font-bold uppercase tracking-wider text-neutral-500"
+              className="flex items-center gap-2.5 px-1 -mx-1 text-3xs font-bold uppercase tracking-wider text-neutral-500"
             >
               <span className="w-5 shrink-0" />
               <span className="w-6 shrink-0" />
@@ -137,15 +137,15 @@ export default function RatingLeaderboard() {
                   key={r.user_id}
                   href={`/profile/${r.user_id}`}
                   className={`flex min-h-10 items-center gap-2.5 rounded-lg px-1 -mx-1 transition hover:bg-neutral-800/50 ${
-                    isMe ? "bg-amber-500/5" : ""
+                    isMe ? "bg-brand-500/5" : ""
                   }`}
                 >
                   <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{i + 1}</span>
                   <Avatar name={r.display_name} url={r.avatar_url} size={24} />
                   <div className="min-w-0 flex-1 text-sm">
-                    <span className={`font-bold ${isMe ? "text-amber-400" : "text-neutral-200"}`}>
+                    <span className={`font-bold ${isMe ? "text-brand-400" : "text-neutral-200"}`}>
                       {r.display_name}
-                      {isMe && <span className="ml-1 text-[9px] text-amber-400/60">you</span>}
+                      {isMe && <span className="ml-1 text-4xs text-brand-400/60">you</span>}
                     </span>
                   </div>
                   <span className="font-mono text-sm font-bold text-teal-300">{r.rating}</span>

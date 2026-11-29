@@ -14,6 +14,8 @@ import { matchAction } from "@/hooks/matchClient";
 import { groupAction } from "@/hooks/groupClient";
 import { useCpuRatings } from "@/hooks/useCpuRatings";
 import { readCached, writeCached } from "@/hooks/useCachedState";
+import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
+import { SERIES_GAMES } from "@/domain/simulation/simulation";
 
 /**
  * Modes on the home page: the mode tiles act as tabs. Tapping a tile shows
@@ -55,7 +57,7 @@ const MODES: ModeInfo[] = [
     emoji: "⭐",
     color: STANDARD_MODE_COLOR,
     href: "/draft?category=random",
-    tagline: "5 slots · $25 each · best-of-7",
+    tagline: `${ROSTER_SIZE} slots · $${STARTING_BUDGET} each · best-of-${SERIES_GAMES}`,
     kind: "1v1",
     plays: EVERYWHERE,
   },
@@ -486,7 +488,7 @@ export default function AlternativeModes() {
                 <Icon name="public" /> {finding ? "Joining…" : user ? "Play online" : "Sign in · online"}
               </button>
             </div>
-            <p className="text-center text-[11px] text-neutral-500">
+            <p className="text-center text-2xs text-neutral-500">
               {onlineError ??
                 "Vs CPUs: one GM at each level, Rookie to Legend · Online joins the open lobby, which starts when it's full"}
             </p>
@@ -502,7 +504,7 @@ export default function AlternativeModes() {
                 // The CPU level goes on as you tap (a Random level is picked then).
                 onClick={(e) => {
                   e.preventDefault();
-                  window.location.href = withLevel(mode.href, level);
+                  router.push(withLevel(mode.href, level));
                 }}
                 className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[14px] px-4 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
                 style={{ background: mode.color }}
@@ -520,7 +522,7 @@ export default function AlternativeModes() {
               )}
             </div>
             {online && (
-              <p className="text-center text-[11px] text-neutral-500">
+              <p className="text-center text-2xs text-neutral-500">
                 {onlineError ?? "Online joins an open game of this mode, or opens one · a day a move · rated"}
               </p>
             )}
@@ -528,7 +530,7 @@ export default function AlternativeModes() {
         )}
 
         <div className="mt-3 border-t border-neutral-800/50 pt-3">
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+          <p className="mb-2 text-3xs font-bold uppercase tracking-widest text-neutral-500">
             Standings · {STANDINGS_LABEL[mode.id] ?? "rating"}
           </p>
           {loading ? (
@@ -541,7 +543,7 @@ export default function AlternativeModes() {
             <p className="py-4 text-center text-xs text-neutral-600">No games yet. Be the first on the board!</p>
           ) : (
             <ol className="flex flex-col gap-1">
-              <li className="flex items-center gap-2.5 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
+              <li className="flex items-center gap-2.5 px-3 text-4xs font-bold uppercase tracking-wider text-neutral-600">
                 <span className="w-4 shrink-0" />
                 <span className="flex-1">GM</span>
                 {columnsFor(mode.id).map((c) => (
@@ -556,27 +558,27 @@ export default function AlternativeModes() {
                   <li key={row.user_id}>
                     <Link
                       href={`/profile/${row.user_id}`}
-                      className={`flex items-center gap-2.5 rounded-lg border px-3 py-1.5 transition hover:border-amber-500/50 ${
-                        isMe ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800/60 bg-neutral-900/30"
+                      className={`flex items-center gap-2.5 rounded-lg border px-3 py-1.5 transition hover:border-brand-500/50 ${
+                        isMe ? "border-brand-500/40 bg-brand-500/5" : "border-neutral-800/60 bg-neutral-900/30"
                       }`}
                     >
-                      <span className="w-4 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-500">
+                      <span className="w-4 shrink-0 text-center font-mono text-3xs font-bold text-neutral-500">
                         {i + 1}
                       </span>
                       <Avatar name={row.display_name} url={row.avatar_url} size={22} />
                       <span className="min-w-0 flex-1 truncate text-xs font-semibold text-white">
                         {row.display_name}
-                        {isMe && <span className="ml-1 text-[9px] font-bold uppercase text-amber-400">you</span>}
+                        {isMe && <span className="ml-1 text-4xs font-bold uppercase text-brand-400">you</span>}
                       </span>
                       {row.stats ? (
                         row.stats.map((cell, ci) => (
                           <span
                             key={ci}
-                            className={`w-12 shrink-0 whitespace-nowrap text-center font-mono text-[11px] font-bold sm:w-14 sm:text-xs ${
+                            className={`w-12 shrink-0 whitespace-nowrap text-center font-mono text-2xs font-bold sm:w-14 sm:text-xs ${
                               cell.empty
                                 ? "text-neutral-600"
                                 : (cell.main ?? ci === 0)
-                                  ? "text-amber-400"
+                                  ? "text-brand-400"
                                   : "text-neutral-300"
                             }`}
                           >
@@ -584,14 +586,14 @@ export default function AlternativeModes() {
                           </span>
                         ))
                       ) : mode.id === "gauntlet" && row.best_streak != null ? (
-                        <span className="w-12 shrink-0 text-center font-mono text-xs font-bold text-amber-400 sm:w-14">
+                        <span className="w-12 shrink-0 text-center font-mono text-xs font-bold text-brand-400 sm:w-14">
                           <Icon name="local_fire_department" /> {row.best_streak}
                         </span>
                       ) : (
                         <span
                           className={`w-12 shrink-0 text-center font-mono text-xs font-bold sm:w-14 ${
                             row.net_wins > 0
-                              ? "text-amber-400"
+                              ? "text-brand-400"
                               : row.net_wins === 0
                                 ? "text-neutral-400"
                                 : "text-red-400"
@@ -644,7 +646,7 @@ export default function AlternativeModes() {
                     ? "cursor-default border-dashed border-neutral-800 bg-transparent"
                     : selected
                       ? ""
-                      : "border-neutral-800 bg-[#121212] hover:border-neutral-600"
+                      : "border-neutral-800 bg-surface hover:border-neutral-600"
                 }`}
                 style={selected ? { borderColor: m.color, background: `${m.color}1a` } : undefined}
               >
@@ -662,12 +664,12 @@ export default function AlternativeModes() {
                 </span>
                 <span className="text-xs leading-snug text-neutral-400 sm:text-[13px]">{m.tagline}</span>
                 {m.soon && (
-                  <span className="mt-auto self-start rounded-full border border-neutral-700 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-neutral-400">
+                  <span className="mt-auto self-start rounded-full border border-neutral-700 px-2 py-0.5 text-3xs font-bold uppercase tracking-[0.08em] text-neutral-400">
                     Coming soon
                   </span>
                 )}
                 {m.plays.length > 0 && (
-                  <span className="mt-auto pt-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
+                  <span className="mt-auto pt-1.5 text-2xs font-semibold uppercase tracking-[0.08em] text-neutral-500">
                     {m.plays.join(" · ")}
                   </span>
                 )}

@@ -108,6 +108,10 @@ function gameWinProbability(userStrength: number, cpuStrength: number, userHome:
   return normalCdf(edge / (SCORE_SD * Math.SQRT2));
 }
 
+/** A series is best of seven: the first to four wins takes it. */
+export const SERIES_GAMES = 7;
+export const WINS_TO_TAKE_SERIES = 4;
+
 /**
  * Exact chance the user wins a best-of-7 series under simulateSeries, with
  * the 2-2-1-1-1 home-court pattern. Single-game modes use this as their win
@@ -115,17 +119,19 @@ function gameWinProbability(userStrength: number, cpuStrength: number, userHome:
  */
 export function seriesWinProbability(userStrength: number, cpuStrength: number): number {
   // dp[u][c] = chance of reaching u user wins and c CPU wins
-  const dp: number[][] = Array.from({ length: 5 }, () => new Array(5).fill(0));
+  const dp: number[][] = Array.from({ length: WINS_TO_TAKE_SERIES + 1 }, () =>
+    new Array(WINS_TO_TAKE_SERIES + 1).fill(0),
+  );
   dp[0][0] = 1;
   let userTakesIt = 0;
-  for (let played = 0; played < 7; played++) {
-    for (let u = 0; u <= Math.min(3, played); u++) {
+  for (let played = 0; played < SERIES_GAMES; played++) {
+    for (let u = 0; u <= Math.min(WINS_TO_TAKE_SERIES - 1, played); u++) {
       const c = played - u;
-      if (c < 0 || c > 3 || dp[u][c] === 0) continue;
+      if (c < 0 || c > WINS_TO_TAKE_SERIES - 1 || dp[u][c] === 0) continue;
       const p = gameWinProbability(userStrength, cpuStrength, USER_HOME_GAMES.has(played + 1));
-      if (u + 1 === 4) userTakesIt += dp[u][c] * p;
+      if (u + 1 === WINS_TO_TAKE_SERIES) userTakesIt += dp[u][c] * p;
       else dp[u + 1][c] += dp[u][c] * p;
-      if (c + 1 < 4) dp[u][c + 1] += dp[u][c] * (1 - p);
+      if (c + 1 < WINS_TO_TAKE_SERIES) dp[u][c + 1] += dp[u][c] * (1 - p);
     }
   }
   return userTakesIt;
@@ -199,7 +205,7 @@ export function simulateSeries(
   let cpuWins = 0;
   let game = 1;
 
-  while (userWins < 4 && cpuWins < 4 && game <= 7) {
+  while (userWins < WINS_TO_TAKE_SERIES && cpuWins < WINS_TO_TAKE_SERIES && game <= SERIES_GAMES) {
     const result = simulateGame(userStrength, cpuStrength, game, prefix, opts.noiseScale ?? 1);
     games.push(result);
     if (result.userWin) userWins++;

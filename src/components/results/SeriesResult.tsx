@@ -55,7 +55,7 @@ function XFactorSide({ label, events }: { label: string; events: XEvent[] }) {
   return (
     // On phones the sides stack, so an empty one is left out.
     <div className={`min-w-0 ${events.length === 0 ? "hidden sm:block" : ""}`}>
-      <p className="mb-1 truncate text-[10px] font-bold uppercase tracking-wider text-neutral-500">{label}</p>
+      <p className="mb-1 truncate text-3xs font-bold uppercase tracking-wider text-neutral-500">{label}</p>
       {events.length === 0 ? (
         <p className="text-[12px] text-neutral-600">Nothing fired</p>
       ) : (
@@ -142,7 +142,7 @@ function Recap({
 }) {
   const { headline, body } = splitRecap(text);
   return (
-    <section className="relative overflow-hidden rounded-[18px] border border-neutral-800 bg-[#121212]">
+    <section className="relative overflow-hidden rounded-[18px] border border-neutral-800 bg-surface">
       <div className="px-5 py-5 sm:px-7 sm:py-6">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -153,7 +153,7 @@ function Recap({
             <button
               onClick={onRequestAI}
               disabled={loading}
-              className="shrink-0 rounded-full border border-neutral-700 px-3 py-1 text-[11px] font-semibold text-neutral-400 transition hover:border-amber-500/50 hover:text-amber-300 disabled:opacity-60"
+              className="shrink-0 rounded-full border border-neutral-700 px-3 py-1 text-2xs font-semibold text-neutral-400 transition hover:border-brand-500/50 hover:text-brand-300 disabled:opacity-60"
             >
               <IconText text={loading ? "Writing…" : "✨ Rewrite with AI"} />
             </button>
@@ -161,7 +161,7 @@ function Recap({
         </div>
         <div className={loading ? "animate-pulse opacity-60" : ""}>
           {headline && (
-            <h3 className="font-recap text-[28px] font-bold uppercase leading-[1.05] tracking-[0.01em] text-amber-100 text-balance sm:text-[38px]">
+            <h3 className="font-recap text-[28px] font-bold uppercase leading-[1.05] tracking-[0.01em] text-brand-100 text-balance sm:text-[38px]">
               {headline}
             </h3>
           )}
@@ -193,6 +193,7 @@ export default function SeriesResult({
   // A result showing ends the draft this browser started here (no-op for old results).
   useEffect(() => {
     trackDraftFinished({ won: userWonSeries });
+    // Once per result shown: it counts a finished draft.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // One game (Blacktop): the result is the headline and the box score sits open under it.
@@ -212,11 +213,11 @@ export default function SeriesResult({
   const banner = (
     <section
       className={`animate-pop flex flex-col items-center gap-2.5 rounded-3xl border p-6 text-center sm:p-7 ${
-        userWonSeries ? "border-amber-700 bg-[#1a1305]" : "border-neutral-800 bg-[#121212]"
+        userWonSeries ? "border-brand-700 bg-brand-tint" : "border-neutral-800 bg-surface"
       }`}
     >
       <h1
-        className={`text-[34px] font-extrabold leading-none tracking-tight sm:text-[48px] ${userWonSeries ? "text-amber-400" : "text-neutral-200"}`}
+        className={`text-[34px] font-extrabold leading-none tracking-tight sm:text-[48px] ${userWonSeries ? "text-brand-400" : "text-neutral-200"}`}
       >
         <IconText text={headline.replace(/!$/, "")} />
       </h1>
@@ -275,10 +276,10 @@ export default function SeriesResult({
                     </span>
                   </div>
                   {uTop && cTop && (
-                    <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-neutral-500">
+                    <div className="mt-1 flex items-center justify-between gap-2 text-2xs text-neutral-500">
                       <span className="min-w-0 truncate">
                         Top scorers:{" "}
-                        <span className="text-amber-300/90">
+                        <span className="text-brand-300/90">
                           {lastName(uTop.name)} {uTop.pts}
                         </span>
                         {" · "}
@@ -301,14 +302,14 @@ export default function SeriesResult({
                   key={g.game}
                   style={{ animationDelay: `${i * 90}ms` }}
                   className={`animate-slide-in overflow-hidden rounded-xl border ${
-                    g.userWin ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+                    g.userWin ? "border-brand-500/40 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
                   }`}
                 >
                   {box ? (
                     <button
                       onClick={() => setOpenGame(open ? null : g.game)}
                       aria-expanded={open}
-                      className="w-full px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/50"
+                      className="w-full px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
                     >
                       {row}
                     </button>

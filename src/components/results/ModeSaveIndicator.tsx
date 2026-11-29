@@ -120,7 +120,7 @@ export default function ModeSaveIndicator({ params, difficulty, run, gauntletRou
         <span>Sign in to save your games</span>
         <button
           onClick={() => void signInWithGoogle()}
-          className="rounded-full border border-neutral-700 px-3 py-1 font-semibold text-neutral-300 transition hover:border-amber-500 hover:text-amber-400"
+          className="rounded-full border border-neutral-700 px-3 py-1 font-semibold text-neutral-300 transition hover:border-brand-500 hover:text-brand-400"
         >
           Sign in with Google
         </button>
@@ -152,17 +152,17 @@ export default function ModeSaveIndicator({ params, difficulty, run, gauntletRou
         <span>&#10003; Game saved</span>
         <Link
           href="/profile"
-          className="font-semibold text-neutral-400 underline-offset-2 transition hover:text-amber-400 hover:underline"
+          className="font-semibold text-neutral-400 underline-offset-2 transition hover:text-brand-400 hover:underline"
         >
           View profile
         </Link>
       </div>
       {coinsEarned && coinsEarned.total > 0 && (
-        <div className="flex items-center gap-1.5 text-amber-400">
+        <div className="flex items-center gap-1.5 text-brand-400">
           <span className="text-sm font-bold">+{coinsEarned.total}</span>
-          <Icon name="toll" className="text-[11px] text-amber-400/60" />
+          <Icon name="toll" className="text-2xs text-brand-400/60" />
           {coinsEarned.breakdown.length > 1 && (
-            <span className="text-[10px] text-neutral-500">
+            <span className="text-3xs text-neutral-500">
               ({coinsEarned.breakdown.map((b) => `${b.label} +${b.amount}`).join(", ")})
             </span>
           )}

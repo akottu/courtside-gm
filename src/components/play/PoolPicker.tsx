@@ -48,12 +48,12 @@ export default function PoolPicker({
 
   return (
     <div>
-      <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Player pool</p>
+      <p className="mb-1.5 text-2xs font-bold uppercase tracking-widest text-neutral-500">Player pool</p>
       <button
         onClick={() => setOpen(!open)}
         className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-sm font-semibold transition ${
           open
-            ? "border-amber-500 bg-amber-500/5 text-amber-300"
+            ? "border-brand-500 bg-brand-500/5 text-brand-300"
             : "border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:border-neutral-700"
         }`}
       >
@@ -71,14 +71,14 @@ export default function PoolPicker({
               onClick={() => pick("random")}
               className={`mb-3 flex w-full flex-col items-center rounded-xl border px-4 py-3 text-center transition ${
                 category === "random"
-                  ? "border-amber-500 bg-amber-500/10"
-                  : "border-amber-500/30 bg-amber-500/5 hover:border-amber-500 hover:bg-amber-500/10"
+                  ? "border-brand-500 bg-brand-500/10"
+                  : "border-brand-500/30 bg-brand-500/5 hover:border-brand-500 hover:bg-brand-500/10"
               }`}
             >
-              <span className="text-sm font-bold text-amber-400">
+              <span className="text-sm font-bold text-brand-400">
                 <Icon name="casino" /> Random Pool
               </span>
-              <span className="text-[10px] text-neutral-500">{randomNote}</span>
+              <span className="text-3xs text-neutral-500">{randomNote}</span>
             </button>
           )}
 
@@ -86,9 +86,10 @@ export default function PoolPicker({
           <input
             type="text"
             placeholder="Search pools..."
+            aria-label="Search pools"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="mb-2 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-1.5 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
+            className="mb-2 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-1.5 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-brand-500/50"
             autoFocus
           />
 
@@ -103,15 +104,15 @@ export default function PoolPicker({
             if (available.length === 0) return null;
             return (
               <div key={group.label} className="mb-2">
-                <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-neutral-600">{group.label}</p>
+                <p className="mb-1 text-3xs font-bold uppercase tracking-widest text-neutral-600">{group.label}</p>
                 <div className="grid grid-cols-3 gap-1.5">
                   {available.map((id) => (
                     <button
                       key={id}
                       onClick={() => pick(id)}
-                      className={`flex min-w-0 items-center justify-center rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition ${
+                      className={`flex min-w-0 items-center justify-center rounded-lg border px-2 py-1.5 text-2xs font-semibold transition ${
                         category === id
-                          ? "border-amber-500 bg-amber-500/10 text-amber-300"
+                          ? "border-brand-500 bg-brand-500/10 text-brand-300"
                           : "border-neutral-700 text-neutral-400 hover:text-neutral-200"
                       }`}
                     >

@@ -69,7 +69,7 @@ export default function OpenGames() {
       {games === null ? (
         <div className="h-14 animate-pulse rounded-[14px] bg-neutral-900/70" />
       ) : games.length === 0 ? (
-        <p className="rounded-[14px] border border-neutral-800 bg-[#121212] px-4 py-4 text-center text-sm text-neutral-400">
+        <p className="rounded-[14px] border border-neutral-800 bg-surface px-4 py-4 text-center text-sm text-neutral-400">
           Nobody&rsquo;s waiting right now. Find a game and you&rsquo;ll show up here for others.
         </p>
       ) : (

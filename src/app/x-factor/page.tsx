@@ -3,7 +3,7 @@
 import Icon, { IconText } from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { Suspense, useEffect, useMemo, useRef } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
 import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
@@ -19,11 +19,15 @@ import { seedBrowserGame, withSeed } from "@/domain/rng";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import { xfactorSeries } from "@/domain/modes/xfactorSeries";
 import PageSkeleton from "@/components/ui/PageSkeleton";
+import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
+import CenteredMessage from "@/components/ui/CenteredMessage";
 
 export default function XFactorPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
-      <XFactorInner />
+      <NewGamePerUrl>
+        <XFactorInner />
+      </NewGamePerUrl>
     </Suspense>
   );
 }
@@ -34,6 +38,7 @@ export default function XFactorPage() {
  * setting on any Custom Game), with its own standings and rating.
  */
 function XFactorInner() {
+  const router = useRouter();
   const params = useSearchParams();
   const difficulty = parseDifficulty(params.get("diff"), "starter");
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
@@ -56,7 +61,11 @@ function XFactorInner() {
   }, [draft, done]);
 
   if (!draft)
-    return <main className="flex min-h-screen items-center justify-center text-neutral-500">Handing out traits…</main>;
+    return (
+      <CenteredMessage busy fullScreen>
+        Handing out traits…
+      </CenteredMessage>
+    );
 
   const banner = (
     <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 text-violet-200 px-4 py-2.5 text-center text-xs ">
@@ -120,8 +129,8 @@ function XFactorInner() {
         actions={
           <ResultActions
             origin={origin}
-            onRunItBack={() => (window.location.href = rerunUrl(draft.category))}
-            onNewPool={() => (window.location.href = rerunUrl(null))}
+            onRunItBack={() => router.push(rerunUrl(draft.category))}
+            onNewPool={() => router.push(rerunUrl(null))}
           />
         }
       />

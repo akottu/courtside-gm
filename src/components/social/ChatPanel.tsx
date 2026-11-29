@@ -50,12 +50,12 @@ export default function ChatPanel({ matchId, groupId, userId, displayName, isPub
   if (!userId) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
+    <div className="fixed bottom-4 right-4 z-overlay flex flex-col items-end gap-2">
       {open && (
         <div className="flex h-80 w-72 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/95 shadow-2xl backdrop-blur sm:w-80">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-amber-400">Chat</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-400">Chat</span>
             <button onClick={() => setOpen(false)} className="text-neutral-500 hover:text-white" aria-label="Close">
               <Icon name="close" />
             </button>
@@ -72,11 +72,11 @@ export default function ChatPanel({ matchId, groupId, userId, displayName, isPub
                   return (
                     <div key={msg.id} className={`flex flex-col ${isMe ? "items-end" : "items-start"}`}>
                       {!isMe && (
-                        <span className="mb-0.5 text-[10px] font-semibold text-neutral-500">{msg.display_name}</span>
+                        <span className="mb-0.5 text-3xs font-semibold text-neutral-500">{msg.display_name}</span>
                       )}
                       <div
                         className={`max-w-[85%] rounded-xl px-3 py-1.5 text-sm ${
-                          isMe ? "bg-amber-500/20 text-amber-200" : "bg-neutral-800 text-neutral-300"
+                          isMe ? "bg-brand-500/20 text-brand-200" : "bg-neutral-800 text-neutral-300"
                         }`}
                       >
                         {renderBody(msg)}
@@ -102,13 +102,14 @@ export default function ChatPanel({ matchId, groupId, userId, displayName, isPub
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Say something…"
+              aria-label="Message"
               maxLength={500}
-              className="min-w-0 flex-1 rounded-lg bg-neutral-800 px-3 py-1.5 text-[16px] text-white placeholder-neutral-600 outline-none focus:ring-1 focus:ring-amber-500/50"
+              className="min-w-0 flex-1 rounded-lg bg-neutral-800 px-3 py-1.5 text-[16px] text-white placeholder-neutral-600 outline-none focus:ring-1 focus:ring-brand-500/50"
             />
             <button
               type="submit"
               disabled={sending || !input.trim()}
-              className="shrink-0 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-black transition hover:bg-amber-400 disabled:opacity-40"
+              className="shrink-0 rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-bold text-black transition hover:bg-brand-400 disabled:opacity-40"
             >
               Send
             </button>
@@ -119,11 +120,11 @@ export default function ChatPanel({ matchId, groupId, userId, displayName, isPub
       {/* Toggle button */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-500 text-xl font-bold text-black shadow-lg transition hover:bg-amber-400 active:scale-95"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-500 text-xl font-bold text-black shadow-lg transition hover:bg-brand-400 active:scale-95"
       >
         <Icon name={open ? "close" : "chat"} />
         {!open && unread > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
+          <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-3xs font-bold text-white">
             {unread > 9 ? "9+" : unread}
           </span>
         )}

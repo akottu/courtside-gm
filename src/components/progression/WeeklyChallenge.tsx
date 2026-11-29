@@ -146,7 +146,7 @@ export default function WeeklyChallenge({
           &middot; best {mine.user_won ? "win" : "loss"} {mine.series_result}, team{" "}
           {Number(mine.team_rating).toFixed(1)}
           {myRank <= REWARDS.length && (
-            <span className="ml-1.5 font-semibold text-amber-500/80">+{REWARDS[myRank - 1]} coins</span>
+            <span className="ml-1.5 font-semibold text-brand-500/80">+{REWARDS[myRank - 1]} coins</span>
           )}
         </p>
       ) : past && user && rows ? (
@@ -187,7 +187,7 @@ export default function WeeklyChallenge({
             ))}
           </div>
           {/* How the board is ranked; the live board also says what it pays. */}
-          <p className="text-[11px] text-neutral-600 md:self-end">
+          <p className="text-2xs text-neutral-600 md:self-end">
             {past ? "Ranked" : "Live standings · ranked"} by series result, then team rating, then fewest tries
             {!past && " · top 5 earn coins"}
           </p>

@@ -21,7 +21,8 @@ import {
 } from "@/domain/pvp/groupGauntlet";
 import { gameMode, isGameMode } from "@/domain/modes/modes";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { supabase } from "@/data/supabase";
+import PlayerSearch from "@/components/social/PlayerSearch";
+import { useProfileSummary } from "@/hooks/usePublicProfile";
 
 type Opponent = "link" | "player" | "cpu";
 type Bidding = "rounds" | "sealed";
@@ -110,25 +111,18 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
 
   // Arriving from a profile's or friend's Challenge button: ?challenge=<user id>.
   const challengeId = params.get("challenge");
+  const challenged = useProfileSummary(challengeId);
   useEffect(() => {
-    if (!challengeId || !supabase) return;
-    void supabase
-      .from("profiles")
-      .select("id, display_name, avatar_url, username")
-      .eq("id", challengeId)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (!data) return;
-        setTarget(data as Target);
-        setOpponent("player");
-        setMode((m) => (isGroupChoice(m) ? "standard" : m));
-      });
-  }, [challengeId]);
+    if (!challenged) return;
+    setTarget(challenged);
+    setOpponent("player");
+    setMode((m) => (isGroupChoice(m) ? "standard" : m));
+  }, [challenged]);
 
   if (loading) return null;
   if (!user) {
     return (
-      <div className="flex w-full flex-col gap-4 rounded-[22px] border border-amber-700 bg-[#1a1305] p-5 text-center sm:p-6">
+      <div className="flex w-full flex-col gap-4 rounded-[22px] border border-brand-700 bg-brand-tint p-5 text-center sm:p-6">
         <p className="text-[15px] text-neutral-200">
           Sign in to set up a custom game against a friend or a GM you pick.
         </p>
@@ -137,7 +131,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
         </button>
         <p className="text-sm text-neutral-400">
           Just want to practice?{" "}
-          <a href="/play/cpu" className="font-semibold text-amber-400">
+          <a href="/play/cpu" className="font-semibold text-brand-400">
             Play the CPU
           </a>
           , no sign-in needed.
@@ -270,9 +264,9 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   ];
 
   const step = (n: number, title: string, body: React.ReactNode) => (
-    <section className="flex flex-col gap-3.5 rounded-[18px] border border-neutral-800 bg-[#121212] p-4 sm:p-5">
+    <section className="flex flex-col gap-3.5 rounded-[18px] border border-neutral-800 bg-surface p-4 sm:p-5">
       <h2 className="flex items-center gap-2.5 text-lg font-extrabold text-white">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-800 font-mono text-sm text-amber-400">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-800 font-mono text-sm text-brand-400">
           {n}
         </span>
         {title}
@@ -347,7 +341,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
                   ["cpu", "A CPU", "Practice · Rookie to Legend"],
                 ]}
               />
-              {opponent === "player" && <PlayerSearch target={target} onPick={setTarget} meId={user.id} />}
+              {opponent === "player" && <ChallengeTarget target={target} onPick={setTarget} meId={user.id} />}
               {opponent === "cpu" && (
                 <Chips
                   label="CPU difficulty"
@@ -401,9 +395,9 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
 
       <aside
         aria-labelledby="sum-h"
-        className="flex min-w-0 flex-col gap-1.5 rounded-[22px] border border-amber-700 bg-[#1a1305] p-5 lg:sticky lg:top-20 lg:flex-1"
+        className="flex min-w-0 flex-col gap-1.5 rounded-[22px] border border-brand-700 bg-brand-tint p-5 lg:sticky lg:top-20 lg:flex-1"
       >
-        <h2 id="sum-h" className="text-xs font-bold uppercase tracking-[0.16em] text-amber-400">
+        <h2 id="sum-h" className="text-xs font-bold uppercase tracking-[0.16em] text-brand-400">
           Your game
         </h2>
         <dl className="flex flex-col">
@@ -427,8 +421,8 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   );
 }
 
-/** Find a player by name or username to challenge. */
-function PlayerSearch({
+/** Who you're challenging: a search until you pick someone, then their name. */
+function ChallengeTarget({
   target,
   onPick,
   meId,
@@ -437,34 +431,15 @@ function PlayerSearch({
   onPick: (t: Target | null) => void;
   meId: string;
 }) {
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState<Target[]>([]);
-
-  async function search(q: string) {
-    setQuery(q);
-    const trimmed = q.trim().replace(/[%,()]/g, "");
-    if (!supabase || trimmed.length < 2) {
-      setResults([]);
-      return;
-    }
-    const { data } = await supabase
-      .from("profiles")
-      .select("id, display_name, avatar_url, username")
-      .or(`display_name.ilike.%${trimmed}%,username.ilike.%${trimmed}%`)
-      .neq("id", meId)
-      .limit(5);
-    setResults((data ?? []) as Target[]);
-  }
-
   if (target) {
     return (
       <div>
         <Label>Challenging</Label>
-        <div className="flex items-center gap-2.5 rounded-xl border border-amber-500/40 bg-amber-500/5 px-3 py-2">
+        <div className="flex items-center gap-2.5 rounded-xl border border-brand-500/40 bg-brand-500/5 px-3 py-2">
           <Avatar name={target.display_name} url={target.avatar_url} size={28} />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold text-white">{target.display_name}</p>
-            {target.username && <p className="truncate text-[10px] text-neutral-500">@{target.username}</p>}
+            {target.username && <p className="truncate text-3xs text-neutral-500">@{target.username}</p>}
           </div>
           <button
             onClick={() => onPick(null)}
@@ -478,40 +453,15 @@ function PlayerSearch({
   }
 
   return (
-    <div className="relative">
+    <div>
       <Label>Who are you challenging?</Label>
-      <input
-        type="text"
+      <PlayerSearch
+        label="Search by name or username"
         placeholder="Search by name or username…"
-        value={query}
-        onChange={(e) => void search(e.target.value)}
-        className="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2.5 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
+        excludeId={meId}
+        onPick={onPick}
+        inputClassName="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2.5 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-brand-500/50"
       />
-      {query.trim().length >= 2 && (
-        <div className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-xl border border-neutral-700 bg-neutral-900 shadow-xl">
-          {results.length === 0 ? (
-            <p className="px-3 py-3 text-center text-xs text-neutral-500">No players found</p>
-          ) : (
-            results.map((r) => (
-              <button
-                key={r.id}
-                onClick={() => {
-                  onPick(r);
-                  setQuery("");
-                  setResults([]);
-                }}
-                className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition hover:bg-neutral-800/60"
-              >
-                <Avatar name={r.display_name} url={r.avatar_url} size={28} />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-white">{r.display_name}</p>
-                  {r.username && <p className="truncate text-[10px] text-neutral-500">@{r.username}</p>}
-                </div>
-              </button>
-            ))
-          )}
-        </div>
-      )}
     </div>
   );
 }

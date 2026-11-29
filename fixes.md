@@ -323,10 +323,8 @@ These are the biggest changes. Do them one at a time.
 
 ## Phase 6: UI quality
 
-- [ ] **6.1 Add the error, loading and not-found routes.** Root `error.tsx`, `global-error.tsx` and `not-found.tsx` now exist on `main` (2026-11-28). Still to add: `loading.tsx`, and route-level `error.tsx` for the game and group pages.
-  - The blank `<Suspense fallback={null}>` screens are already gone (pages now use `PageSkeleton`).
-  - They also replace the 11 hand-rolled loading and not-found screens; use `<CenteredMessage>`.
-- [ ] **6.2 Add shared hooks:**
+- [x] **6.1 Add the error, loading and not-found routes.** Done: `app/loading.tsx`, `app/(site)/loading.tsx`, `error.tsx` for game, match and group (shared `components/site/PageError`), and `<CenteredMessage>` for the loading and not-found screens.
+- [x] **6.2 Add shared hooks:** done. `useAsync` (with `reload`), `useCopyToClipboard`, `useDebouncedValue`; data hooks `usePublicProfile`, `useProfileSummary`, `useMyGames`, `useSavedGame`, `useLineupChallenge`, `useModeRatings`, `useEmailNotifications`, `useProfileSearch`.
   - **`useAsync`/`useQuery` with cancellation** for the 16 effects that can show stale data. For example:
     - `components/play/Rankings.tsx:27-33`
     - `app/profile/[id]/page.tsx:52-91`
@@ -334,32 +332,32 @@ These are the biggest changes. Do them one at a time.
     - `app/game/[id]/page.tsx:52`
   - **`useDebouncedValue`** for the search boxes in `ChallengeByName.tsx:31`, `InviteByName.tsx:40` and `FriendsList.tsx:86`.
   - **`useCopyToClipboard`** to replace 7 copies.
-- [ ] **6.3 Add one `searchProfiles(q)` in data/, with escaped input.** It replaces the 3 copies (`ChallengeByName.tsx:39-46`, `InviteByName.tsx:47-52`, `FriendsList.tsx:86`). Raw input in `.or()` currently breaks on commas and parentheses. Also add one `<PlayerSearch>` component.
-- [ ] **6.4 Put `<SiteHeader />` in a shared layout** (a route group such as `app/(site)/layout.tsx`). It is rendered by hand 26 times across 13 pages.
-- [ ] **6.5 Use server components and metadata.**
+- [x] **6.3 Add one `searchProfiles(q)` in data/, with escaped input.** Done (`data/profiles.ts`, tested) with `<PlayerSearch>` used by invite, custom game and friends. It replaces the 3 copies (`ChallengeByName.tsx:39-46`, `InviteByName.tsx:47-52`, `FriendsList.tsx:86`). Raw input in `.or()` currently breaks on commas and parentheses. Also add one `<PlayerSearch>` component.
+- [x] **6.4 Put `<SiteHeader />` in a shared layout.** Done: the `app/(site)/` route group. Draft, match and group pages stay outside it because they hide the header during a draft.
+- [x] **6.5 Use server components and metadata.** Done. Decided 2026-11-29: keep the metadata `layout.tsx` files (the normal way to give a client page metadata). `ProfileView` extracted; `profile/[id]`, `play/friends`, `play/online` are server pages; every page has a title (`privatePage()` for private ones).
   - 20 of 23 pages are client components. `app/play/friends/page.tsx` and `app/play/online/page.tsx` don't need `"use client"`.
   - Add titles and descriptions for: draft, tournament, results, profile, profile/[id], u/[username], game/[id], play/cpu, play/friends.
-  - Remove the 8 workaround `layout.tsx` files that exist only for metadata.
-  - `app/u/[username]/page.tsx:7` imports another page. Extract a `ProfileView` component.
-- [ ] **6.6 Accessibility:**
+  - ~~Remove the metadata-only `layout.tsx` files~~ (kept, see above).
+  - ~~`app/u/[username]/page.tsx` imports another page~~: done, `components/profile/ProfileView`.
+- [x] **6.6 Accessibility:** done (labels, `<Modal>`, `useCopyToClipboard` + `<CopyFallback>`).
   - Label the 13 of 14 inputs that have none (e.g. `ChatPanel.tsx:99`, `GlobalChat.tsx:197`, `JoinByCode.tsx:32`).
   - Make `DraftTutorial.tsx:32` and `OnboardingOverlay.tsx:64` real dialogs.
   - Replace `window.prompt` in `ShareButton.tsx:45` and `CopyScoreBlock.tsx:93`.
-- [ ] **6.7 Navigation:**
+- [x] **6.7 Navigation:** done (`router.push`; `<NewGamePerUrl>` remounts a mode's game for "Run it back"; results "Play again" and account deletion are commented exceptions).
   - Replace the 23 `window.location.href = …` uses, and the `?t=${Date.now()}` hack that goes with them (e.g. `app/career/page.tsx:235`, mystery:213-220, full-gm:248-255, deficit:114).
   - `app/u/[username]/page.tsx:35` uses a plain `<a href="/">`. Use `<Link>`.
-- [ ] **6.8 Theme:**
+- [x] **6.8 Theme:** done (tokens for background, surface, brand, small sizes, z-index; Geist Mono removed, Geist Sans kept for silhouettes without preload).
   - Replace the 6 hardcoded `bg-[#0a0a0a]` with the `background` token, and fix `#0C0C0E` in `PlayerSilhouette.tsx:21`.
   - Add `brand` (amber) and `surface` tokens.
   - Add a `text-2xs` size to replace the 243 arbitrary `text-[9-11px]` sizes.
   - Add a z-index scale (e.g. `z-[9998]` in `DraftTutorial.tsx:32`).
   - Either use the Geist fonts or remove them (`layout.tsx:11-18` loads them, but `globals.css` uses system fonts).
-- [ ] **6.9 Remove hardcoded constants:**
+- [x] **6.9 Remove hardcoded constants:** done (`DEFAULT_POOL`, `SERIES_GAMES`; onboarding no longer sends new players to locked pools; Sealed List shows the real budget).
   - `DraftTutorial.tsx:41-47`: use `STARTING_BUDGET` and `ROSTER_SIZE` instead of "$25", "5 roster spots" and "best-of-7".
   - Pool ID lists appear in 7 places (`app/play/cpu/page.tsx:48`, `PoolUnlockProgress.tsx:27`, `play/CreateMatch.tsx:242`, `OnboardingOverlay.tsx:53`, `app/career/page.tsx:40`, …). Move them to domain constants.
   - Dedupe "challenge a player" (`ChallengeButton.tsx:31-41`, `ChallengeByName.tsx:53-60`).
-- [ ] **6.10 Review the `eslint-disable exhaustive-deps` comments:** `results/page.tsx:69` and `SharePageClient.tsx:40` hide real dependency gaps. Also check `draft/ModeResults.tsx:123`. `CountdownTimer.tsx:31` is justified, but add a reason comment.
-- [ ] **6.11 Images:** `SharePageClient.tsx:112` uses a plain `<img>`. Use `next/image`. (`Avatar.tsx:61` is deliberate and documented.)
+- [x] **6.10 Review the `eslint-disable exhaustive-deps` comments:** done; every remaining one has a reason. `results/page.tsx:69` and `SharePageClient.tsx:40` hide real dependency gaps. Also check `draft/ModeResults.tsx:123`. `CountdownTimer.tsx:31` is justified, but add a reason comment.
+- [x] **6.11 Images:** done. `SharePageClient.tsx:112` uses a plain `<img>`. Use `next/image`. (`Avatar.tsx:61` is deliberate and documented.)
 
 ---
 

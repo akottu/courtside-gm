@@ -25,10 +25,11 @@ How pages, components and hooks are written in Courtside GM (Next.js 14 App Rout
     return <ProfileView userId={params.id} />;
   }
   ```
-- **Every page has a title and description**, through `metadata` or `generateMetadata` in the page itself. Don't add a `layout.tsx` only for metadata.
+- **Every page has a title and description**, through `metadata` or `generateMetadata`. A server page exports it itself; a client page gets it from a `layout.tsx` beside it (via `app/_shared/seo.ts`), since a `"use client"` file can't export metadata.
 - **Pages never import other pages.** Extract a shared component.
-- **Shared chrome goes in a layout.** The site header, footer and providers belong in a `layout.tsx` (a route group such as `app/(site)/layout.tsx`), not repeated in every page.
-- **Every route segment that loads data has `loading.tsx` and `error.tsx`.** The app has a root `not-found.tsx` and `global-error.tsx`. Don't use `<Suspense fallback={null}>`; show something.
+- **Shared chrome goes in a layout.** Pages that always show the site header live in the `app/(site)/` route group, whose `layout.tsx` renders it once (the group name isn't part of the URL). Draft screens and the match and group pages sit outside it because they hide the header during a draft; they render it themselves where they want it.
+- **Loading and errors:** `app/loading.tsx` and `app/(site)/loading.tsx` show `<PageSkeleton>`; the game, match and group pages have their own `error.tsx` (via `components/site/PageError`), and the root has `error.tsx`, `not-found.tsx` and `global-error.tsx`. Don't use `<Suspense fallback={null}>`; show something.
+- **Loading, not-found and error messages** use `<CenteredMessage>` (`components/ui/CenteredMessage.tsx`) rather than a hand-made centered `<main>`.
 
 ## 3. State
 
@@ -48,7 +49,7 @@ Pick the smallest home for each piece of state:
 ## 4. Loading data
 
 - **Components never query Supabase or call `fetch` directly.** They call a hook; the hook calls a function in the data layer.
-- **Every async effect handles cancellation,** so a slow, old response can't overwrite a newer one:
+- **Every async load handles cancellation,** so a slow, old response can't overwrite a newer one. Use `useAsync(load, deps)` (`hooks/useAsync.ts`), which drops stale results and returns `loading` / `done` / `failed`; ESLint checks its deps. A hand-written effect looks like this:
   ```tsx
   useEffect(() => {
     let active = true;
@@ -60,8 +61,7 @@ Pick the smallest home for each piece of state:
     };
   }, [id]);
   ```
-  (A shared `useAsync` hook with this built in replaces hand-written versions in Phase 6.)
-- **Search boxes debounce** input before querying (`useDebouncedValue`, Phase 6).
+- **Searching for a player** uses `<PlayerSearch>` (`components/social/PlayerSearch.tsx`): it debounces typing (`useDebouncedValue`), drops stale results, and queries through `searchProfiles`, which escapes the text for PostgREST and `LIKE`. Never put typed text into `.or()` / `.ilike()` yourself.
 - **Handle all three states:** loading, error and empty. "No games yet" is a real state, not a blank space.
 - **Realtime subscriptions** (Supabase channels) and intervals are created in an effect and cleaned up in its return function.
 - **Calls to our API as the signed-in user** go through `postAsUser` (`src/data/getAccessToken.ts`), which attaches the access token.
@@ -76,23 +76,25 @@ Pick the smallest home for each piece of state:
 
 - Internal links use `<Link href>` from `next/link`. Never a plain `<a href="/...">` for internal pages.
 - Programmatic navigation uses `router.push` / `router.replace` from `next/navigation`. **Never `window.location.href = ...`** for internal pages; it reloads the whole app.
-- To start a fresh game on the same route, reset state explicitly or change a `key`. Don't add `?t=${Date.now()}` to force a reload.
+- To start a fresh game on the same route, change a `key`, never reload the page. Mode pages wrap their game in `<NewGamePerUrl>`, which remounts it when the search params change; `rerunUrl()` gives each new game its own `t` param, so "Run it back" is a `router.push(rerunUrl(...))`.
+- Exceptions, each with a comment: the results page's "Play again" (its URL was `replaceState`d to `/game/<id>`, after which a client push failed), and account deletion (a full reload so nothing of the deleted account stays in memory).
 - Links that come from data (notifications, shared links) are checked to be same-site paths before rendering.
 
 ## 7. Accessibility
 
 - **Every input has a label:** a `<label htmlFor>` or an `aria-label`. A placeholder is not a label.
 - **Buttons are `<button>`,** links are `<Link>`/`<a>`. No clickable `<div>`s.
-- **Modals are real dialogs:** `role="dialog"`, `aria-modal`, a labelled title, Escape closes it, focus moves into it and returns afterwards. Use the shared modal (or the native `<dialog>`).
-- **No `window.alert`, `window.confirm` or `window.prompt`.**
+- **Modals are real dialogs.** Use `<Modal labelledBy onClose>` (`components/ui/Modal.tsx`): the native `<dialog>` opened with `showModal()`, so focus stays inside, Escape and a click outside close it, the page behind is inert, and it needs no z-index.
+- **No `window.alert`, `window.confirm` or `window.prompt`.** To copy text use `useCopyToClipboard()`; when the browser blocks the clipboard, show `<CopyFallback>` (the text in a selectable field).
 - Images have `alt` text (`alt=""` if decorative). Icon-only buttons have an `aria-label`.
 - Don't convey meaning by color alone (wins and losses also say "W" and "L" or use an icon).
 
 ## 8. Styling (Tailwind)
 
-- **Use theme tokens, not hardcoded values.** Colors come from `tailwind.config.ts` (`background`, plus `brand` and `surface` tokens added in Phase 6), not `bg-[#0a0a0a]`.
-- **Font sizes come from the scale.** No `text-[11px]`; use the scale (with a `text-2xs` step added in Phase 6).
-- **Z-index comes from a small named scale** (base, dropdown, overlay, modal, toast), not `z-[9998]`.
+- **Use theme tokens, not hardcoded values.** Colors come from `tailwind.config.ts`: `bg-background` (the page), `bg-surface` / `bg-surface-sunken` (cards; inputs and wells), and `brand-*` for the site's accent (amber today; change it in one place), with `bg-brand-tint` (warm panels) and `bg-brand-selected` (a chosen option). Use `amber-*` only where a color means gold (rating tiers, CPU levels in `domain/`).
+- **Font sizes come from the scale.** Small print is `text-2xs` (11px), `text-3xs` (10px), `text-4xs` (9px); no `text-[11px]`. A display size used once may stay arbitrary; give it a token when it repeats.
+- **Z-index comes from the named scale:** `z-sticky` (10), `z-header` (20), `z-popover` (30), `z-float` (40), `z-overlay` (50), `z-toast` (60). Dialogs use `<Modal>`, which sits above all of them without a z-index.
+- **Rule numbers in copy** come from the constants: `STARTING_BUDGET`, `ROSTER_SIZE`, `DEFAULT_POOL` (`domain/types.ts`), `SERIES_GAMES` (`domain/simulation/simulation.ts`).
 - Repeated class strings (primary button, card) become a shared component in `src/components/ui/index`, not a copied constant.
 - Responsive: mobile first; add `sm:`/`md:` for larger screens.
 

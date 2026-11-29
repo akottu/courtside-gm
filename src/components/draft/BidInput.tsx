@@ -116,7 +116,7 @@ export default function BidInput({
 
   if (disabled) {
     return (
-      <div className="w-full rounded-[22px] border border-neutral-800 bg-[#121212] p-6 text-center text-neutral-400">
+      <div className="w-full rounded-[22px] border border-neutral-800 bg-surface p-6 text-center text-neutral-400">
         {disabledReason ?? "You can't bid right now."}
       </div>
     );
@@ -126,7 +126,7 @@ export default function BidInput({
     "flex items-center justify-center rounded-xl text-xl font-bold transition active:scale-95 select-none";
 
   return (
-    <div className="w-full rounded-[22px] border border-neutral-800 bg-[#121212] p-4 sm:p-[18px]">
+    <div className="w-full rounded-[22px] border border-neutral-800 bg-surface p-4 sm:p-[18px]">
       {timed && (
         <div className="mb-3 flex justify-center">
           <CountdownTimer
@@ -141,8 +141,8 @@ export default function BidInput({
       <div className="mb-3 flex items-baseline justify-between">
         <span className="text-sm text-neutral-400">Your bid</span>
         <div className="flex items-baseline gap-0.5">
-          <span className="font-mono text-4xl font-bold text-amber-400">${amount}</span>
-          <span className="h-6 w-0.5 animate-pulse bg-amber-400/60" />
+          <span className="font-mono text-4xl font-bold text-brand-400">${amount}</span>
+          <span className="h-6 w-0.5 animate-pulse bg-brand-400/60" />
         </div>
       </div>
 
@@ -176,7 +176,7 @@ export default function BidInput({
         <button
           type="button"
           onClick={tapMax}
-          className={`${numpadBtn} h-12 bg-[#1f1708] text-base font-extrabold text-amber-400 hover:bg-[#2a1f0a] md:h-11`}
+          className={`${numpadBtn} h-12 bg-brand-selected text-base font-extrabold text-brand-400 hover:bg-[#2a1f0a] md:h-11`}
           title={`Bid $${maxBid}, enough to guarantee the win`}
         >
           Max
@@ -206,7 +206,7 @@ export default function BidInput({
             playTap();
             onSubmit(amount);
           }}
-          className="min-h-14 w-2/3 rounded-[14px] bg-amber-500 text-lg font-extrabold text-neutral-950 transition hover:bg-amber-400 active:scale-[0.98]"
+          className="min-h-14 w-2/3 rounded-[14px] bg-brand-500 text-lg font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.98]"
         >
           Bid ${amount}
         </button>

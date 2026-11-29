@@ -28,6 +28,7 @@ export default function DeleteAccount() {
       const json = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(json.error ?? "Couldn't delete the account.");
       await signOut();
+      // A full reload on purpose: nothing from the deleted account stays in memory.
       window.location.href = "/?deleted=1";
     } catch (e) {
       setError((e as Error).message);
@@ -41,7 +42,7 @@ export default function DeleteAccount() {
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-sm font-semibold text-white">Delete account</p>
-            <p className="text-[11px] text-neutral-500">
+            <p className="text-2xs text-neutral-500">
               Removes your games, ratings, coins and everything else for good.
             </p>
           </div>

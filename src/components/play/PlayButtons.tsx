@@ -55,34 +55,34 @@ export default function PlayButtons() {
       {/* Quick Play — one click, immediate game */}
       <button
         onClick={handleQuickPlay}
-        className="group flex w-full flex-col items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-4 text-center transition hover:border-amber-500 hover:bg-amber-500/20 active:scale-[0.98]"
+        className="group flex w-full flex-col items-center justify-center rounded-xl border border-brand-500/30 bg-brand-500/10 px-4 py-4 text-center transition hover:border-brand-500 hover:bg-brand-500/20 active:scale-[0.98]"
       >
-        <span className="text-xl font-extrabold text-amber-400 group-hover:text-amber-300">Quick Play</span>
-        <span className="mt-0.5 text-[11px] text-neutral-500">Standard · random pool · vs CPU</span>
+        <span className="text-xl font-extrabold text-brand-400 group-hover:text-brand-300">Quick Play</span>
+        <span className="mt-0.5 text-2xs text-neutral-500">Standard · random pool · vs CPU</span>
       </button>
 
       {/* Custom Game + Online */}
       <div className="grid grid-cols-2 gap-2">
         <Link
           href="/play/friends"
-          className="group relative flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
+          className="group relative flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-brand-500 hover:bg-neutral-900"
         >
-          <span className="text-base font-extrabold text-white group-hover:text-amber-400">Custom Game</span>
-          <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">Any mode · friends · CPU</span>
+          <span className="text-base font-extrabold text-white group-hover:text-brand-400">Custom Game</span>
+          <span className="mt-0.5 text-3xs leading-snug text-neutral-500">Any mode · friends · CPU</span>
           {customUrgent > 0 && (
-            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-lg shadow-red-500/30">
+            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-3xs font-bold text-white shadow-lg shadow-red-500/30">
               {customUrgent}
             </span>
           )}
         </Link>
         <Link
           href="/play/online"
-          className="group relative flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-amber-500 hover:bg-neutral-900"
+          className="group relative flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-3.5 text-center transition hover:border-brand-500 hover:bg-neutral-900"
         >
-          <span className="text-base font-extrabold text-white group-hover:text-amber-400">Online</span>
-          <span className="mt-0.5 text-[10px] leading-snug text-neutral-500">Rated · 1v1 or groups</span>
+          <span className="text-base font-extrabold text-white group-hover:text-brand-400">Online</span>
+          <span className="mt-0.5 text-3xs leading-snug text-neutral-500">Rated · 1v1 or groups</span>
           {onlineUrgent > 0 && (
-            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-lg shadow-red-500/30">
+            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-3xs font-bold text-white shadow-lg shadow-red-500/30">
               {onlineUrgent}
             </span>
           )}
@@ -108,7 +108,7 @@ export default function PlayButtons() {
           <Icon name="trending_up" />
           <span className="text-sm font-bold text-neutral-400">Story Mode</span>
         </div>
-        <span className="rounded-full border border-neutral-700 px-3 py-1 text-[10px] font-bold text-neutral-500">
+        <span className="rounded-full border border-neutral-700 px-3 py-1 text-3xs font-bold text-neutral-500">
           Coming soon
         </span>
       </div>

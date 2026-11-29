@@ -9,7 +9,6 @@ import GlobalChat from "@/components/social/GlobalChat";
 import MuteButton from "@/components/ui/MuteButton";
 import OnboardingOverlay from "@/components/site/OnboardingOverlay";
 import PlayersToday from "@/components/social/PlayersToday";
-import SiteHeader from "@/components/site/SiteHeader";
 import StreakAndMissions from "@/components/progression/StreakAndMissions";
 import WeeklyChallenge from "@/components/progression/WeeklyChallenge";
 import AlternativeModes from "@/components/play/AlternativeModes";
@@ -22,11 +21,13 @@ import YourMoveCard, { useYourMoves } from "./YourMoveCard";
 import { PageMain } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import { useState } from "react";
+import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
+import { SERIES_GAMES } from "@/domain/simulation/simulation";
 
 const STEPS = [
   ["Bid blind", "Each player goes to the higher secret bid."],
   ["Build five", "Fill PG to C; out of position costs rating."],
-  ["Win the series", "Best of seven, with a box score."],
+  ["Win the series", `Best of ${SERIES_GAMES}, with a box score.`],
 ];
 
 /**
@@ -50,24 +51,23 @@ export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
   return (
     <HomeSeedProvider value={seed}>
       <OnboardingOverlay />
-      <SiteHeader />
       <PageMain className="gap-7 pt-7">
         {!loading && !user ? (
           <section className="flex flex-col gap-4">
             <h1 className="text-[34px] font-extrabold leading-tight tracking-tight text-white sm:text-[44px]">
               Draft your squad.
               <br />
-              <span className="text-amber-500">Outsmart the market.</span>
+              <span className="text-brand-500">Outsmart the market.</span>
             </h1>
             <p className="max-w-[60ch] text-base text-neutral-300">
-              Blind-bid on NBA legends with a $25 budget, build a five-man roster, then sim a best-of-seven series. A
-              draft takes about five minutes.
+              Blind-bid on NBA legends with a ${STARTING_BUDGET} budget, build a {ROSTER_SIZE}-man roster, then sim a
+              best-of-{SERIES_GAMES} series. A draft takes about five minutes.
             </p>
             <ol className="grid gap-2.5 sm:grid-cols-3">
               {STEPS.map(([title, text], i) => (
-                <li key={title} className="rounded-2xl border border-neutral-800 bg-[#121212] px-4 py-3">
+                <li key={title} className="rounded-2xl border border-neutral-800 bg-surface px-4 py-3">
                   <p className="text-sm font-bold text-white">
-                    <span className="font-mono text-amber-400">{i + 1}</span> · {title}
+                    <span className="font-mono text-brand-400">{i + 1}</span> · {title}
                   </p>
                   <p className="mt-0.5 text-[13px] text-neutral-400">{text}</p>
                 </li>
@@ -77,7 +77,7 @@ export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
         ) : (
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-[28px]">
-              Draft your squad. <span className="text-amber-500">Outsmart the market.</span>
+              Draft your squad. <span className="text-brand-500">Outsmart the market.</span>
             </h1>
             <PlayersToday />
           </div>
@@ -119,13 +119,13 @@ export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
 
         <footer className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-neutral-400">
           <nav aria-label="About" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
-            <Link href="/how-to-play" className="transition hover:text-amber-400">
+            <Link href="/how-to-play" className="transition hover:text-brand-400">
               How to play
             </Link>
-            <Link href="/privacy" className="transition hover:text-amber-400">
+            <Link href="/privacy" className="transition hover:text-brand-400">
               Privacy
             </Link>
-            <Link href="/terms" className="transition hover:text-amber-400">
+            <Link href="/terms" className="transition hover:text-brand-400">
               Terms
             </Link>
           </nav>

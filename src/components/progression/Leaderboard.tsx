@@ -20,8 +20,8 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
     <li>
       <Link
         href={`/profile/${row.user_id}`}
-        className={`flex items-center gap-3 rounded-xl border px-3 py-2 transition hover:border-amber-500/50 ${
-          isMe ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+        className={`flex items-center gap-3 rounded-xl border px-3 py-2 transition hover:border-brand-500/50 ${
+          isMe ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
         }`}
       >
         <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
@@ -29,14 +29,14 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
         <span className="flex min-w-0 flex-1 flex-col text-left">
           <span className="flex items-center gap-1.5">
             <span className="text-sm font-semibold text-white">{row.display_name}</span>
-            {isMe && <span className="text-[10px] font-bold uppercase text-amber-400">you</span>}
+            {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
           </span>
           {row.gm_title && (
-            <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
+            <span className="text-3xs font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
           )}
         </span>
         <span
-          className={`shrink-0 font-mono text-sm font-bold ${row.net_wins > 0 ? "text-amber-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}
+          className={`shrink-0 font-mono text-sm font-bold ${row.net_wins > 0 ? "text-brand-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}
         >
           {row.net_wins > 0 ? "+" : ""}
           {row.net_wins}
@@ -92,7 +92,7 @@ export default function Leaderboard() {
   return (
     <section
       aria-labelledby="cpu-board-h"
-      className="w-full rounded-[18px] border border-neutral-800 bg-[#121212] p-4 sm:p-[18px]"
+      className="w-full rounded-[18px] border border-neutral-800 bg-surface p-4 sm:p-[18px]"
     >
       <h2 id="cpu-board-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
         Top GMs vs CPU

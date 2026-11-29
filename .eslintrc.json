@@ -1,7 +1,7 @@
 {
   "extends": ["next/core-web-vitals", "next/typescript"],
   "rules": {
-    "react-hooks/exhaustive-deps": "error",
+    "react-hooks/exhaustive-deps": ["error", { "additionalHooks": "^useAsync$" }],
     "@typescript-eslint/no-restricted-imports": [
       "error",
       {
@@ -219,17 +219,14 @@
         "src/components/home/OnlineNowCard.tsx",
         "src/components/home/PlayCard.tsx",
         "src/components/play/AlternativeModes.tsx",
-        "src/components/play/CustomGameSetup.tsx",
         "src/components/play/JoinByCode.tsx",
         "src/components/play/OpenGamesAlert.tsx",
         "src/components/profile/AvatarPicker.tsx",
         "src/components/profile/DeleteAccount.tsx",
-        "src/components/profile/NotificationPrefs.tsx",
         "src/components/progression/ChallengeStandings.tsx",
         "src/components/progression/CollectionBook.tsx",
         "src/components/progression/DailyThemeCard.tsx",
         "src/components/progression/Leaderboard.tsx",
-        "src/components/progression/ModeRatings.tsx",
         "src/components/progression/PoolUnlockProgress.tsx",
         "src/components/progression/RatingLeaderboard.tsx",
         "src/components/progression/StreakAndMissions.tsx",
@@ -239,9 +236,7 @@
         "src/components/site/GaInternalTag.tsx",
         "src/components/social/ActivityFeed.tsx",
         "src/components/social/FriendsLeaderboard.tsx",
-        "src/components/social/FriendsList.tsx",
         "src/components/social/GlobalChat.tsx",
-        "src/components/social/InviteByName.tsx",
         "src/components/social/PlayersToday.tsx"
       ],
       "rules": {
@@ -268,21 +263,16 @@
     },
     {
       "files": [
-        "src/app/admin/funnel/page.tsx",
-        "src/app/challenge/\\[id\\]/opengraph-image.tsx",
-        "src/app/challenge/\\[id\\]/page.tsx",
+        "src/app/\\(site\\)/admin/funnel/page.tsx",
+        "src/app/\\(site\\)/challenge/\\[id\\]/opengraph-image.tsx",
         "src/app/draft/page.tsx",
-        "src/app/franchise/page.tsx",
-        "src/app/game/\\[id\\]/page.tsx",
+        "src/app/\\(site\\)/franchise/page.tsx",
         "src/app/group/\\[id\\]/page.tsx",
         "src/app/match/\\[id\\]/page.tsx",
-        "src/app/page.tsx",
-        "src/app/play/cpu/page.tsx",
-        "src/app/profile/\\[id\\]/page.tsx",
-        "src/app/profile/page.tsx",
+        "src/app/\\(site\\)/page.tsx",
+        "src/app/\\(site\\)/play/cpu/page.tsx",
         "src/app/results/page.tsx",
-        "src/app/tournament/page.tsx",
-        "src/app/u/\\[username\\]/page.tsx"
+        "src/app/\\(site\\)/tournament/page.tsx"
       ],
       "rules": {
         "@typescript-eslint/no-restricted-imports": [

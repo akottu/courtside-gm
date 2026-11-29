@@ -20,6 +20,8 @@ import playersData from "@/content/players.json";
 import type { Player } from "@/domain/types";
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import PageSkeleton from "@/components/ui/PageSkeleton";
+import CenteredMessage from "@/components/ui/CenteredMessage";
+import { DEFAULT_POOL } from "@/domain/types";
 
 const CPU_DIFFICULTIES = new Set<string>([
   "rookie",
@@ -129,7 +131,7 @@ function DraftPageInner() {
       if (winsLoading || coinsLoading) return;
       const open = viablePools().filter((id) => isPoolUnlocked(id, wins, purchasedPools, unlockedPools));
       const q = new URLSearchParams(searchParams.toString());
-      q.set("category", open[Math.floor(Math.random() * open.length)] ?? "modern-day");
+      q.set("category", open[Math.floor(Math.random() * open.length)] ?? DEFAULT_POOL);
       router.replace(`/draft?${q.toString()}`);
       return;
     }
@@ -265,7 +267,9 @@ function DraftPageInner() {
   if (!validCategory && !isDailyDraft && !isBeatMyLineup) return null;
   if (!draft) {
     return (
-      <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the draft…</main>
+      <CenteredMessage busy fullScreen>
+        Setting up the draft…
+      </CenteredMessage>
     );
   }
 

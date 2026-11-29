@@ -25,7 +25,7 @@ export default function GmLabel({
         {name}
       </span>
       {title && (
-        <span className="truncate text-[10px] font-semibold uppercase tracking-wide text-neutral-500">{title}</span>
+        <span className="truncate text-3xs font-semibold uppercase tracking-wide text-neutral-500">{title}</span>
       )}
     </span>
   );

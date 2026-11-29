@@ -37,7 +37,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
       <li
         key={row.user_id}
         className={`flex min-h-[54px] items-center gap-3 rounded-xl border px-3 py-2 ${
-          isMe ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+          isMe ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
         }`}
       >
         <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
@@ -47,11 +47,11 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
           className="flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
         >
           <span className="flex items-center gap-1.5">
-            <span className="text-sm font-semibold text-white hover:text-amber-300">{row.display_name}</span>
-            {isMe && <span className="text-[10px] font-bold uppercase text-amber-400">you</span>}
+            <span className="text-sm font-semibold text-white hover:text-brand-300">{row.display_name}</span>
+            {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
           </span>
           {row.gm_title && (
-            <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
+            <span className="text-3xs font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
           )}
         </Link>
         <span className="hidden w-14 shrink-0 text-center font-mono text-xs text-neutral-400 sm:inline">
@@ -68,11 +68,11 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
           className="flex w-14 shrink-0 flex-col items-end leading-tight"
           title="Your team rating vs the CPU team you faced"
         >
-          <span className="font-mono text-sm font-bold text-amber-400">{Number(row.team_rating).toFixed(1)}</span>
+          <span className="font-mono text-sm font-bold text-brand-400">{Number(row.team_rating).toFixed(1)}</span>
           {rank <= 5 ? (
-            <span className="font-mono text-[10px] text-amber-500/60">+{CHALLENGE_REWARDS[rank - 1]}</span>
+            <span className="font-mono text-3xs text-brand-500/60">+{CHALLENGE_REWARDS[rank - 1]}</span>
           ) : row.cpu_rating != null ? (
-            <span className="font-mono text-[10px] text-neutral-500">vs {Number(row.cpu_rating).toFixed(1)}</span>
+            <span className="font-mono text-3xs text-neutral-500">vs {Number(row.cpu_rating).toFixed(1)}</span>
           ) : null}
         </span>
       </li>
@@ -83,7 +83,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
     <ol className="flex flex-col gap-1.5">
       <li
         aria-hidden
-        className="flex items-center gap-3 px-3 text-[10px] font-bold uppercase tracking-wider text-neutral-600"
+        className="flex items-center gap-3 px-3 text-3xs font-bold uppercase tracking-wider text-neutral-600"
       >
         <span className="w-5 shrink-0 text-center">#</span>
         <span className="flex-1 pl-[38px]">GM</span>

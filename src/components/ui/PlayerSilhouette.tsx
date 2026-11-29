@@ -18,7 +18,7 @@ export default function PlayerSilhouette({ teams, number, name, className = "" }
   const label = number === undefined ? "" : String(number);
 
   return (
-    <div className={`relative shrink-0 overflow-hidden rounded-full border border-white/10 bg-[#0C0C0E] ${className}`}>
+    <div className={`relative shrink-0 overflow-hidden rounded-full border border-white/10 bg-background ${className}`}>
       <svg
         viewBox="0 0 100 100"
         className="h-full w-full"

@@ -87,5 +87,7 @@ export type Roster = (RosterEntry | null)[];
 
 export const ROSTER_SIZE = 5;
 export const STARTING_BUDGET = 25;
+/** The pool every player has from the start: the fallback when no other pool fits. */
+export const DEFAULT_POOL: CategoryId = "modern-day";
 // Slot 0 = PG ... slot 4 = C.
 export const ROSTER_POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;

@@ -100,7 +100,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
 
   if (!open) {
     return (
-      <button onClick={() => setOpen(true)} className="text-xs font-semibold text-amber-400 hover:text-amber-300">
+      <button onClick={() => setOpen(true)} className="text-xs font-semibold text-brand-400 hover:text-brand-300">
         Customize your look
       </button>
     );
@@ -109,7 +109,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
   const tile = (selected: boolean, locked = false) =>
     `flex flex-col items-center gap-1 rounded-xl border p-1.5 transition ${
       selected
-        ? "border-amber-500 bg-amber-500/10"
+        ? "border-brand-500 bg-brand-500/10"
         : locked
           ? "border-neutral-900 bg-neutral-950 opacity-40"
           : "border-neutral-800 bg-neutral-900/60 hover:border-neutral-600"
@@ -184,9 +184,10 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search players or teams"
-            className="mt-3 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-[16px] text-white placeholder:text-neutral-600 focus:border-amber-500 focus:outline-none"
+            aria-label="Search players or teams"
+            className="mt-3 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-[16px] text-white placeholder:text-neutral-600 focus:border-brand-500 focus:outline-none"
           />
-          <p className="mt-2 text-[11px] text-neutral-600">Win a series with a legend to earn his jersey.</p>
+          <p className="mt-2 text-2xs text-neutral-600">Win a series with a legend to earn his jersey.</p>
           <div className="mt-2 grid max-h-80 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6">
             {jerseys.map((p) => {
               const achievementEarned = rewards.jerseys.has(p.id) || current?.id === p.id;
@@ -208,7 +209,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   }}
                 >
                   <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-12 w-12" />
-                  <span className="w-full truncate text-center text-[10px] text-neutral-400">
+                  <span className="w-full truncate text-center text-3xs text-neutral-400">
                     {!achievementEarned ? (
                       <>
                         <Icon name="lock" />{" "}
@@ -237,7 +238,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
             onClick={() => void wear({ color: undefined })}
           >
             <span className="text-sm font-bold text-white">{displayName}</span>
-            <span className="text-[10px] text-neutral-500">Plain white</span>
+            <span className="text-3xs text-neutral-500">Plain white</span>
           </button>
           {Object.entries(NAME_COLORS).map(([id, c]) => {
             const achievementEarned = rewards.colors.has(id);
@@ -259,7 +260,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                 <span className="max-w-full truncate text-sm font-bold" style={nameStyle(id)}>
                   {displayName}
                 </span>
-                <span className="text-[10px] text-neutral-500">
+                <span className="text-3xs text-neutral-500">
                   {!achievementEarned ? (
                     <>
                       <Icon name="lock" />{" "}
@@ -283,7 +284,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5">
           <button className={tile(!style.ring)} disabled={saving} onClick={() => void wear({ ring: undefined })}>
             <Avatar name={displayName} url={preview({ ring: undefined })} size={44} />
-            <span className="text-[10px] text-neutral-500">No ring</span>
+            <span className="text-3xs text-neutral-500">No ring</span>
           </button>
           {Object.entries(RINGS).map(([id, r]) => {
             const achievementEarned = rewards.rings.has(id);
@@ -303,7 +304,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                 }}
               >
                 <Avatar name={displayName} url={preview({ ring: id })} size={44} />
-                <span className="text-[10px] text-neutral-500">
+                <span className="text-3xs text-neutral-500">
                   {!achievementEarned ? (
                     <>
                       <Icon name="lock" />{" "}
@@ -325,7 +326,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
 
       {tab === "title" && (
         <div className="mt-3 flex max-h-80 flex-col gap-1.5 overflow-y-auto pr-1">
-          <p className="text-[11px] text-neutral-600">
+          <p className="text-2xs text-neutral-600">
             Any achievement you&rsquo;ve unlocked can be worn as a title under your name.
           </p>
           <button
@@ -346,7 +347,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
               onClick={() => void wear({ title: a.id })}
             >
               <span className="text-xs font-bold uppercase tracking-wide text-neutral-200">{a.name}</span>
-              <span className="text-[10px] text-neutral-500">{a.description}</span>
+              <span className="text-3xs text-neutral-500">{a.description}</span>
             </button>
           ))}
         </div>

@@ -23,7 +23,7 @@ export default function BackButton({ to, className = "" }: { to: BackTarget; cla
   return (
     <Link
       href={t.href}
-      className={`text-sm font-semibold text-neutral-500 transition hover:text-amber-400 ${className}`}
+      className={`text-sm font-semibold text-neutral-500 transition hover:text-brand-400 ${className}`}
     >
       <Icon name="arrow_back" /> {t.label}
     </Link>

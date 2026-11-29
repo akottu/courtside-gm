@@ -159,10 +159,10 @@ export default function YourGames({
 
   return (
     <section className="w-full text-left">
-      <h2 className="mb-2 text-sm font-bold uppercase tracking-widest text-amber-400">
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-widest text-brand-400">
         {title}
         {due > 0 && (
-          <span className="ml-2 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-black">
+          <span className="ml-2 rounded-full bg-brand-500 px-2 py-0.5 text-3xs font-extrabold text-black">
             {due} your move
           </span>
         )}
@@ -174,7 +174,7 @@ export default function YourGames({
             setShowAll(false);
           }}
           className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
-            tab === "active" ? "bg-amber-500/20 text-amber-300" : "text-neutral-500 hover:text-neutral-300"
+            tab === "active" ? "bg-brand-500/20 text-brand-300" : "text-neutral-500 hover:text-neutral-300"
           }`}
         >
           Active{active.length > 0 ? ` (${active.length})` : ""}
@@ -185,7 +185,7 @@ export default function YourGames({
             setShowAll(false);
           }}
           className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
-            tab === "completed" ? "bg-amber-500/20 text-amber-300" : "text-neutral-500 hover:text-neutral-300"
+            tab === "completed" ? "bg-brand-500/20 text-brand-300" : "text-neutral-500 hover:text-neutral-300"
           }`}
         >
           Completed{completed.length > 0 ? ` (${completed.length})` : ""}
@@ -201,20 +201,20 @@ export default function YourGames({
             <li key={i.key}>
               <Link
                 href={i.href}
-                className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5 transition hover:border-amber-500 ${
-                  i.urgent ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+                className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5 transition hover:border-brand-500 ${
+                  i.urgent ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
                 } ${i.active ? "" : "opacity-70"}`}
               >
                 <span className="min-w-0">
                   <span
-                    className={`block truncate text-sm font-semibold ${i.urgent ? "text-amber-300" : "text-neutral-200"}`}
+                    className={`block truncate text-sm font-semibold ${i.urgent ? "text-brand-300" : "text-neutral-200"}`}
                   >
                     {i.live && i.active && (
                       <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-red-500 align-middle" />
                     )}
                     {i.text}
                   </span>
-                  <span className="block truncate text-[11px] text-neutral-500">{i.sub}</span>
+                  <span className="block truncate text-2xs text-neutral-500">{i.sub}</span>
                 </span>
                 <span className="shrink-0 text-neutral-600">&rsaquo;</span>
               </Link>
@@ -225,7 +225,7 @@ export default function YourGames({
       {shown.length > 5 && (
         <button
           onClick={() => setShowAll((v) => !v)}
-          className="mt-1.5 w-full text-center text-xs font-semibold text-neutral-500 hover:text-amber-400 transition"
+          className="mt-1.5 w-full text-center text-xs font-semibold text-neutral-500 hover:text-brand-400 transition"
         >
           {showAll ? "Show less" : `Show all ${shown.length}`}
         </button>

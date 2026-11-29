@@ -124,8 +124,7 @@ export interface GroupResults {
 const POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;
 
 /** Largest group a game type can host (5 players each). */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function maxGroupSize(category: CategoryId | string, _players?: Player[]): number {
+export function maxGroupSize(category: CategoryId | string): number {
   return Math.min(GROUP_MAX, Math.floor(getPool(category).length / ROSTER_SIZE));
 }
 

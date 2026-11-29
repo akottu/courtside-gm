@@ -33,12 +33,12 @@ function SavedLineup({ title, slots, accent }: { title: string; slots: SavedRost
                 name={slot.name}
                 className="h-7 w-7"
               />
-              <span className="w-7 shrink-0 rounded bg-black/60 px-1 py-0.5 text-center text-[10px] font-bold text-neutral-300">
+              <span className="w-7 shrink-0 rounded bg-black/60 px-1 py-0.5 text-center text-3xs font-bold text-neutral-300">
                 {slot.position_assigned}
               </span>
               <span className="min-w-0 flex-1 truncate text-xs font-semibold text-white">{slot.name}</span>
-              <span className="shrink-0 font-mono text-[11px] text-neutral-500">${slot.bid_amount}</span>
-              <span className="shrink-0 font-mono text-[11px] text-neutral-300">
+              <span className="shrink-0 font-mono text-2xs text-neutral-500">${slot.bid_amount}</span>
+              <span className="shrink-0 font-mono text-2xs text-neutral-300">
                 {slot.effective_rating}
                 {penalty > 0 && <span className="text-red-400"> (-{penalty})</span>}
               </span>
@@ -83,12 +83,12 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
               </span>
             )}
           </span>
-          <span className="block text-[11px] text-neutral-500">{formatDate(game.played_at)}</span>
+          <span className="block text-2xs text-neutral-500">{formatDate(game.played_at)}</span>
         </span>
 
         <span className="shrink-0 text-right">
           <span className="block font-mono text-sm font-bold text-neutral-200">{game.series_result}</span>
-          <span className="block text-[11px] text-neutral-500">avg {Number(game.user_avg_rating).toFixed(1)}</span>
+          <span className="block text-2xs text-neutral-500">avg {Number(game.user_avg_rating).toFixed(1)}</span>
         </span>
 
         <span className="shrink-0 text-neutral-600">
@@ -102,7 +102,7 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
             <SavedLineup
               title={`Your Squad — avg ${Number(game.user_avg_rating).toFixed(1)}`}
               slots={game.user_roster ?? []}
-              accent="text-amber-400"
+              accent="text-brand-400"
             />
             <SavedLineup
               title={`CPU Squad — avg ${Number(game.cpu_avg_rating).toFixed(1)}`}
@@ -118,7 +118,7 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
                 <div
                   key={g.game}
                   className={`flex items-center justify-between rounded-lg border px-3 py-1.5 text-xs ${
-                    g.user_win ? "border-amber-500/30 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/50"
+                    g.user_win ? "border-brand-500/30 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/50"
                   }`}
                 >
                   <span className="text-neutral-500">Game {g.game}</span>

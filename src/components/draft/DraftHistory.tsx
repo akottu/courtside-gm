@@ -32,7 +32,7 @@ function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boole
   if (amount === 0)
     return <span className="rounded-full bg-neutral-700/60 px-1.5 py-0.5 text-xs text-neutral-300">$0</span>;
   return (
-    <span className="rounded-full bg-amber-900/40 px-1.5 py-0.5 text-xs font-semibold text-amber-300">${amount}</span>
+    <span className="rounded-full bg-brand-900/40 px-1.5 py-0.5 text-xs font-semibold text-brand-300">${amount}</span>
   );
 }
 
@@ -83,19 +83,17 @@ export default function DraftHistory({
     <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/50"
+        className="flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
         aria-expanded={open}
       >
-        <span className="text-sm font-bold uppercase tracking-widest text-amber-400">Draft History</span>
+        <span className="text-sm font-bold uppercase tracking-widest text-brand-400">Draft History</span>
         <span className="text-neutral-500">
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>
       </button>
       {open && (
         <div className="border-t border-neutral-800 px-2 py-3 sm:px-4">
-          <div
-            className={`${GRID} px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-neutral-600 sm:px-3`}
-          >
+          <div className={`${GRID} px-2 pb-1.5 text-3xs font-bold uppercase tracking-wider text-neutral-600 sm:px-3`}>
             <span className="text-center">#</span>
             <span className="text-center">Ovr</span>
             <span>Player</span>
@@ -125,7 +123,7 @@ export default function DraftHistory({
                             : "bg-neutral-800/30"
                   }`}
                 >
-                  <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-[11px] font-bold text-neutral-300">
+                  <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-2xs font-bold text-neutral-300">
                     {entry.round}
                   </span>
                   <span

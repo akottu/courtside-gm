@@ -45,7 +45,7 @@ export default function PoolPlayersSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 sm:items-center sm:p-6"
+      className="fixed inset-0 z-overlay flex items-end justify-center bg-black/70 sm:items-center sm:p-6"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -61,12 +61,12 @@ export default function PoolPlayersSheet({
               <PoolLabel id={poolId} name={info.name} />
             </h2>
             {info.description && <p className="mt-0.5 text-xs text-neutral-500">{info.description}</p>}
-            <p className="mt-1.5 text-[11px] text-neutral-400">
+            <p className="mt-1.5 text-2xs text-neutral-400">
               {players.length} players
               {locked && cond?.description ? (
                 <>
                   {" · "}
-                  <span className="text-amber-400">
+                  <span className="text-brand-400">
                     <Icon name="lock" /> {cond.description}
                   </span>
                   {cost > 0 && (
@@ -97,10 +97,10 @@ export default function PoolPlayersSheet({
               key={`${p.id}-${p.name}`}
               className="flex items-center gap-3 border-b border-neutral-900 px-2 py-2 last:border-0"
             >
-              <span className="w-5 shrink-0 text-right font-mono text-[10px] text-neutral-600">{i + 1}</span>
+              <span className="w-5 shrink-0 text-right font-mono text-3xs text-neutral-600">{i + 1}</span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-neutral-100">{p.name}</p>
-                <p className="truncate text-[11px] text-neutral-500">
+                <p className="truncate text-2xs text-neutral-500">
                   {p.positions.join("/")} · {p.teams[0]} · {p.era}
                 </p>
               </div>

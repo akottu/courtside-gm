@@ -112,7 +112,7 @@ export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
           Online now
           {urgent > 0 && (
             <span
-              className="rounded-full bg-red-500 px-2 py-0.5 text-[11px] font-bold text-white"
+              className="rounded-full bg-red-500 px-2 py-0.5 text-2xs font-bold text-white"
               title="Games waiting on you"
             >
               {urgent} your move

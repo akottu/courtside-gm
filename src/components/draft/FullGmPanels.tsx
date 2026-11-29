@@ -15,7 +15,7 @@ import type { Roster } from "@/domain/types";
 function OfficeRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <p className="text-[9px] font-bold uppercase tracking-widest text-neutral-600">{label}</p>
+      <p className="text-4xs font-bold uppercase tracking-widest text-neutral-600">{label}</p>
       <div className="mt-0.5 text-[13px] leading-snug text-neutral-200">{children}</div>
     </div>
   );
@@ -40,17 +40,17 @@ function FrontOffice({
   const facility = facilityFor(moneyLeft);
   return (
     <div className="flex min-w-0 flex-col gap-2.5 px-3 py-3 sm:px-5">
-      <p className={`text-[10px] font-bold uppercase tracking-widest ${accent}`}>{title}</p>
+      <p className={`text-3xs font-bold uppercase tracking-widest ${accent}`}>{title}</p>
       <OfficeRow label="Star · ×2">
         <span className="font-semibold text-white">
-          <Icon name="star" className="text-amber-400" /> {star ?? "—"}
+          <Icon name="star" className="text-brand-400" /> {star ?? "—"}
         </span>
       </OfficeRow>
       <OfficeRow label="Co-Stars · ×1.5">
         {coStars.length
           ? coStars.map((n) => (
               <p key={n} className="truncate">
-                <Icon name="kid_star" className="text-amber-300" /> {n}
+                <Icon name="kid_star" className="text-brand-300" /> {n}
               </p>
             ))
           : "—"}
@@ -63,7 +63,7 @@ function FrontOffice({
         ) : (
           <span className="text-neutral-500">None</span>
         )}
-        <span className="ml-1.5 text-[11px] text-neutral-500">${moneyLeft} left</span>
+        <span className="ml-1.5 text-2xs text-neutral-500">${moneyLeft} left</span>
       </OfficeRow>
     </div>
   );
@@ -85,7 +85,7 @@ function RuleTiles() {
           <p className="font-mono text-sm font-bold text-violet-200 sm:text-base">
             <IconText text={t.big} />
           </p>
-          <p className="mt-0.5 text-[10px] leading-tight text-neutral-500 sm:text-[11px]">
+          <p className="mt-0.5 text-3xs leading-tight text-neutral-500 sm:text-2xs">
             <IconText text={t.small} />
           </p>
         </div>
@@ -108,12 +108,10 @@ function FacilitiesMeter({ moneyLeft }: { moneyLeft: number }) {
           <p className="text-xs font-bold text-white">
             <Icon name="stadium" /> Facilities
           </p>
-          <p className="text-[10px] text-neutral-500 sm:text-[11px]">
-            Money you don&apos;t spend boosts your whole team
-          </p>
+          <p className="text-3xs text-neutral-500 sm:text-2xs">Money you don&apos;t spend boosts your whole team</p>
         </div>
         <span
-          className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+          className={`shrink-0 rounded-full border px-2.5 py-1 text-2xs font-semibold ${
             current.bonus > 0
               ? "border-violet-400/40 bg-violet-400/10 text-violet-300"
               : "border-neutral-700 text-neutral-500"
@@ -129,11 +127,11 @@ function FacilitiesMeter({ moneyLeft }: { moneyLeft: number }) {
             <div key={t.name} title={t.name} className="text-center">
               <div className={`h-1.5 rounded-full ${lit ? "bg-violet-400" : "bg-neutral-800"}`} />
               <p
-                className={`mt-1 font-mono text-[11px] font-bold ${t === current ? "text-violet-300" : lit ? "text-violet-400/60" : "text-neutral-600"}`}
+                className={`mt-1 font-mono text-2xs font-bold ${t === current ? "text-violet-300" : lit ? "text-violet-400/60" : "text-neutral-600"}`}
               >
                 +{t.bonus}
               </p>
-              <p className="text-[9px] text-neutral-600">${t.min}+ left</p>
+              <p className="text-4xs text-neutral-600">${t.min}+ left</p>
             </div>
           );
         })}
@@ -162,7 +160,7 @@ export function FullGmFrontOffice({ draft, opponent }: { draft: DraftState; oppo
       <div className="grid grid-cols-2 divide-x divide-violet-400/15">
         <FrontOffice
           title="Your front office"
-          accent="text-amber-400"
+          accent="text-brand-400"
           roster={draft.userRoster}
           stars={stars.user}
           moneyLeft={draft.userBudget}
@@ -177,7 +175,7 @@ export function FullGmFrontOffice({ draft, opponent }: { draft: DraftState; oppo
       </div>
       <div className="flex flex-wrap justify-center gap-1 border-t border-violet-400/15 px-3 py-2">
         {WEIGHT_CHIPS.map((c) => (
-          <span key={c} className="rounded-md bg-neutral-900 px-1.5 py-0.5 font-mono text-[10px] text-neutral-500">
+          <span key={c} className="rounded-md bg-neutral-900 px-1.5 py-0.5 font-mono text-3xs text-neutral-500">
             {c}
           </span>
         ))}

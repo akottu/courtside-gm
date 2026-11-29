@@ -65,14 +65,14 @@ export default function PoolUnlockProgress() {
             <div
               key={group.label}
               className={`rounded-xl border px-4 py-3 ${
-                allPurchased ? "border-amber-500/30 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/30"
+                allPurchased ? "border-brand-500/30 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/30"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className={`text-sm font-bold ${allPurchased ? "text-amber-400" : "text-neutral-400"}`}>
+                <span className={`text-sm font-bold ${allPurchased ? "text-brand-400" : "text-neutral-400"}`}>
                   {group.label}
                 </span>
-                <span className="text-[11px] text-neutral-500">
+                <span className="text-2xs text-neutral-500">
                   {purchasedCount}/{conditions.length}
                 </span>
               </div>
@@ -89,7 +89,7 @@ export default function PoolUnlockProgress() {
                     return (
                       <span
                         key={cond.poolId}
-                        className="flex items-center justify-center gap-1 rounded-lg bg-emerald-500/10 px-1.5 py-1.5 text-[10px] font-semibold text-emerald-400 text-center truncate"
+                        className="flex items-center justify-center gap-1 rounded-lg bg-emerald-500/10 px-1.5 py-1.5 text-3xs font-semibold text-emerald-400 text-center truncate"
                       >
                         <PoolMark id={cond.poolId} className="shrink-0" />
                         <span className="truncate">{info.name}</span>
@@ -105,10 +105,10 @@ export default function PoolUnlockProgress() {
                         onClick={() => canAfford && handlePurchase(cond.poolId)}
                         disabled={buying || !canAfford}
                         title={canAfford ? `Buy for ${cond.cost} coins` : `Need ${cond.cost} coins (you have ${coins})`}
-                        className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-[10px] font-semibold transition text-center truncate ${
+                        className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-3xs font-semibold transition text-center truncate ${
                           canAfford
-                            ? "bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 cursor-pointer"
-                            : "bg-amber-500/5 text-amber-400/50 cursor-not-allowed"
+                            ? "bg-brand-500/10 text-brand-300 hover:bg-brand-500/20 cursor-pointer"
+                            : "bg-brand-500/5 text-brand-400/50 cursor-not-allowed"
                         }`}
                       >
                         <Icon name="toll" /> {cond.cost}
@@ -122,7 +122,7 @@ export default function PoolUnlockProgress() {
                     <span
                       key={cond.poolId}
                       title={cond.description}
-                      className="flex items-center justify-center gap-1 rounded-lg bg-neutral-800 px-1.5 py-1.5 text-[10px] font-semibold text-neutral-600 text-center truncate"
+                      className="flex items-center justify-center gap-1 rounded-lg bg-neutral-800 px-1.5 py-1.5 text-3xs font-semibold text-neutral-600 text-center truncate"
                     >
                       <LockIcon className="h-2.5 w-2.5 shrink-0" />
                       <span className="truncate">{info.name}</span>

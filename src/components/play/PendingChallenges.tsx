@@ -32,7 +32,7 @@ export default function PendingChallenges() {
 
   return (
     <section className="w-full rounded-2xl border border-red-500/30 bg-red-500/5 p-4">
-      <p className="mb-2.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-red-300">
+      <p className="mb-2.5 flex items-center gap-2 text-2xs font-bold uppercase tracking-widest text-red-300">
         <span className="h-2 w-2 rounded-full bg-red-500" />
         Challenges for you · {challenges.length}
       </p>
@@ -46,7 +46,7 @@ export default function PendingChallenges() {
             >
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold text-white">{c.host_name}</p>
-                <p className="text-[11px] leading-snug text-neutral-500">
+                <p className="text-2xs leading-snug text-neutral-500">
                   challenged you · <EmojiIcon emoji={mode.emoji} /> {mode.name} · <PoolLabel id={c.category} /> ·{" "}
                   {c.format === "live" ? "Live" : c.format === "sealed" ? "Sealed list" : "Async"}
                 </p>
@@ -61,7 +61,7 @@ export default function PendingChallenges() {
               <button
                 onClick={() => void answer(c.id, true)}
                 disabled={busy !== null}
-                className="shrink-0 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-black transition hover:bg-amber-400 disabled:opacity-50"
+                className="shrink-0 rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-bold text-black transition hover:bg-brand-400 disabled:opacity-50"
               >
                 {busy === c.id ? "…" : "Accept"}
               </button>

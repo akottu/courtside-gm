@@ -28,7 +28,7 @@ interface SealedListFormProps {
 
 /**
  * The sealed-list turn: a bid or pass on every player in the pool, in the
- * order they'll come up. Listing more than $25 in total is allowed (backup
+ * order they'll come up. Listing more than the budget in total is allowed (backup
  * bids); once a player comes up that you can no longer afford, that bid is
  * dropped. The list is all one turn, so the draft resolves as soon as the
  * other side's list is in.
@@ -78,7 +78,7 @@ export default function SealedListForm({
       <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-xs leading-relaxed text-neutral-400">
         {locked ? (
           <>
-            <span className="font-semibold text-amber-300">Your list is locked in.</span> The draft plays out the moment{" "}
+            <span className="font-semibold text-brand-300">Your list is locked in.</span> The draft plays out the moment{" "}
             {opponent} {opponent.startsWith("everyone") ? "has submitted" : "submits theirs"}.
           </>
         ) : (
@@ -105,7 +105,7 @@ export default function SealedListForm({
               <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-9 w-9" />
               <span className="min-w-[9rem] flex-1">
                 <span className="block truncate text-sm font-bold text-white">{p.name}</span>
-                <span className="block truncate text-[11px] text-neutral-500">
+                <span className="block truncate text-2xs text-neutral-500">
                   {p.positions.join("/")} &middot; {p.era}
                 </span>
               </span>
@@ -113,7 +113,7 @@ export default function SealedListForm({
                 {p.rating}
               </span>
               {locked ? (
-                <span className="w-16 shrink-0 text-right font-mono text-sm font-bold text-amber-400">
+                <span className="w-16 shrink-0 text-right font-mono text-sm font-bold text-brand-400">
                   {line.passed ? "Pass" : `$${line.amount}`}
                 </span>
               ) : (
@@ -137,7 +137,7 @@ export default function SealedListForm({
                       const n = Number(e.target.value.replace(/[^0-9]/g, "") || "0");
                       set(p.id, { amount: Math.min(budget, n) });
                     }}
-                    className="h-8 w-11 rounded-lg border border-neutral-800 bg-neutral-950 text-center font-mono text-[16px] font-bold text-white focus:border-amber-500 focus:outline-none disabled:text-neutral-700"
+                    className="h-8 w-11 rounded-lg border border-neutral-800 bg-neutral-950 text-center font-mono text-[16px] font-bold text-white focus:border-brand-500 focus:outline-none disabled:text-neutral-700"
                   />
                   <button
                     type="button"
@@ -151,7 +151,7 @@ export default function SealedListForm({
                   <button
                     type="button"
                     onClick={() => set(p.id, { passed: !line.passed })}
-                    className={`ml-1 h-8 w-12 rounded-lg border text-[11px] font-bold uppercase transition ${
+                    className={`ml-1 h-8 w-12 rounded-lg border text-2xs font-bold uppercase transition ${
                       line.passed
                         ? "border-neutral-600 bg-neutral-800 text-neutral-200"
                         : "border-neutral-800 text-neutral-500 hover:text-neutral-300"
@@ -166,11 +166,11 @@ export default function SealedListForm({
         })}
       </ol>
 
-      <div className="sticky bottom-0 -mx-1 flex flex-col gap-2 rounded-xl border border-neutral-800 bg-[#0a0a0a]/95 px-4 py-3 backdrop-blur">
+      <div className="sticky bottom-0 -mx-1 flex flex-col gap-2 rounded-xl border border-neutral-800 bg-background/95 px-4 py-3 backdrop-blur">
         <p className="text-center text-xs text-neutral-400">
-          Listed <span className={`font-mono font-bold ${over ? "text-amber-400" : "text-white"}`}>${total}</span>{" "}
+          Listed <span className={`font-mono font-bold ${over ? "text-brand-400" : "text-white"}`}>${total}</span>{" "}
           across {bidCount} {bidCount === 1 ? "player" : "players"}
-          {over && " · more than $25, so later bids may be dropped"}
+          {over && ` · more than $${budget}, so later bids may be dropped`}
         </p>
         {!locked &&
           (confirming ? (
@@ -193,7 +193,7 @@ export default function SealedListForm({
                     })),
                   );
                 }}
-                className="flex-[2] rounded-xl bg-amber-500 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 disabled:opacity-50"
+                className="flex-[2] rounded-xl bg-brand-500 py-2.5 text-sm font-bold text-black transition hover:bg-brand-400 disabled:opacity-50"
               >
                 {busy ? "Locking in…" : "Yes, lock it in"}
               </button>
@@ -201,7 +201,7 @@ export default function SealedListForm({
           ) : (
             <button
               onClick={() => setConfirming(true)}
-              className="rounded-xl bg-amber-500 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400"
+              className="rounded-xl bg-brand-500 py-2.5 text-sm font-bold text-black transition hover:bg-brand-400"
             >
               Lock in my list
             </button>

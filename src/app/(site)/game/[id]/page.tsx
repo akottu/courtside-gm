@@ -1,0 +1,181 @@
+"use client";
+
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import Icon, { IconText } from "@/components/ui/Icon";
+import { useMemo } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import CenteredMessage from "@/components/ui/CenteredMessage";
+import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import { useAuth } from "@/hooks/AuthContext";
+import { rebuildSavedGame } from "@/domain/modes/savedGame";
+import { categoryName } from "@/domain/simulation/stats";
+import { useSavedGame } from "@/hooks/useSavedGame";
+import type { GameRecord } from "@/domain/gameRecord";
+
+function formatDate(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
+const MODE_LABELS: Record<string, string> = {
+  cpu: "vs CPU",
+  pvp_async: "Head-to-head",
+  pvp_live: "Head-to-head · Live",
+  blacktop: "🏀 Blacktop 3v3",
+  "full-gm": "📋 Full GM",
+  gauntlet: "🔥 Gauntlet",
+  "playoff-run": "🏆 Playoff Run",
+  career: "📈 Story Mode",
+  mystery: "❓ Mystery",
+  deficit: "📉 Deficit",
+  nomination: "🎯 Nomination",
+  "sunk-cost": "💸 Sunk Cost",
+  xfactor: "✨ X-Factor",
+  "second-price": "2️⃣ Second Price",
+  "sealed-list": "📝 Sealed List",
+  "package-deal": "🔗 Package Deal",
+  "falling-price": "⌛ Falling Price",
+  downhill: "⛷️ Downhill",
+};
+
+/** Where "Play again" goes for each mode. */
+function playAgainHref(game: GameRecord): string | null {
+  const mode = game.mode ?? "cpu";
+  if (mode === "cpu") return `/draft?category=${game.category}&replay=1`;
+  if (
+    [
+      "blacktop",
+      "full-gm",
+      "mystery",
+      "nomination",
+      "sunk-cost",
+      "second-price",
+      "sealed-list",
+      "package-deal",
+      "falling-price",
+      "downhill",
+    ].includes(mode)
+  )
+    return `/${mode}?category=${game.category}`;
+  if (mode === "xfactor") return `/x-factor?category=${game.category}`;
+  if (mode === "gauntlet") return "/gauntlet";
+  if (mode === "deficit" || mode === "playoff-run" || mode === "career") return `/${mode}`;
+  return null;
+}
+
+/**
+ * A saved game, shown with the same recap screen players see right after
+ * the draft: lineups with penalties and chemistry, the games, the result,
+ * the recap, draft history and highlights.
+ */
+export default function GamePage({ params }: { params: { id: string } }) {
+  const router = useRouter();
+  const { user } = useAuth();
+  const loaded = useSavedGame(params.id);
+  const game = loaded.status === "done" ? (loaded.data?.game ?? null) : null;
+  const ownerName = loaded.status === "done" ? (loaded.data?.ownerName ?? "GM") : "GM";
+
+  const rebuilt = useMemo(() => {
+    if (!game) return null;
+    try {
+      return rebuildSavedGame(game);
+    } catch {
+      return null;
+    }
+  }, [game]);
+
+  if (loaded.status === "loading") {
+    return <CenteredMessage busy>Loading game&hellip;</CenteredMessage>;
+  }
+  if (loaded.status === "failed") {
+    return (
+      <CenteredMessage title="Couldn't load this game">Check your connection and refresh the page.</CenteredMessage>
+    );
+  }
+
+  if (!game || !rebuilt) {
+    return (
+      <CenteredMessage
+        title="Game not found"
+        action={
+          <Link href="/" className="font-semibold text-brand-400">
+            <Icon name="arrow_back" /> Back home
+          </Link>
+        }
+      />
+    );
+  }
+
+  const mode = game.mode ?? "cpu";
+  const isPvp = mode === "pvp_async" || mode === "pvp_live";
+  const mine = user?.id === game.user_id;
+  const opponent = isPvp ? (game.opponent_name ?? "Opponent") : "CPU";
+  const subject = mine ? "YOU" : ownerName.toUpperCase();
+  const { series } = rebuilt;
+  const score = `${series.userWins}-${series.cpuWins}`;
+
+  let seriesTitle = "7-Game Series";
+  let resultText =
+    series.winner === "user"
+      ? `${subject} WIN${mine ? "" : "S"} THE SERIES ${score}!`
+      : `${subject} LOSE${mine ? "" : "S"} THE SERIES ${score}`;
+  if (mode === "blacktop") {
+    const g = series.games[0];
+    seriesTitle = "Game to 21";
+    resultText = `${subject} ${series.winner === "user" ? (mine ? "WIN" : "WINS") : mine ? "LOSE" : "LOSES"}${g ? ` ${g.userScore}-${g.cpuScore}` : ""}`;
+  } else if (mode === "playoff-run") {
+    seriesTitle = "Playoff Run";
+    resultText = game.user_won
+      ? "🏆 CHAMPIONS!"
+      : `ELIMINATED · ${game.series_result.split("-")[0]} ROUND${game.series_result.startsWith("1-") ? "" : "S"} WON`;
+  } else if (mode === "career") {
+    seriesTitle = "Season";
+    resultText = game.user_won ? `🏆 CHAMPIONS · ${game.series_result} SEASON` : `SEASON OVER · ${game.series_result}`;
+  }
+
+  const again = playAgainHref(game);
+
+  return (
+    <ModeResults
+      draft={rebuilt.draft}
+      series={series}
+      seriesTitle={seriesTitle}
+      resultText={resultText}
+      gameLabel={mode === "blacktop" ? () => "Final" : undefined}
+      userStrength={rebuilt.userStrength}
+      cpuStrength={rebuilt.cpuStrength}
+      opponent={opponent}
+      userLabel={mine ? "Your Squad" : `${ownerName}'s Squad`}
+      selfName={mine ? "You" : ownerName}
+      savedRecap={game.recap_text ? { text: game.recap_text, source: game.recap_source } : null}
+      status={
+        <div className="text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-neutral-500">
+            <PoolLabel id={game.category} name={categoryName(game.category)} /> ·{" "}
+            <IconText text={MODE_LABELS[mode] ?? mode} />
+          </p>
+          <p className="mt-1 text-xs text-neutral-600">
+            {mine ? "" : `${ownerName} · `}
+            {formatDate(game.played_at)}
+          </p>
+        </div>
+      }
+      actions={
+        <>
+          {mine && again && <ResultButton onClick={() => router.push(again)}>Run it back</ResultButton>}
+          <ResultButton variant="quiet" onClick={() => router.push("/")}>
+            Home
+          </ResultButton>
+        </>
+      }
+    />
+  );
+}

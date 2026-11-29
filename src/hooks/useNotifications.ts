@@ -1,5 +1,6 @@
 "use client";
 
+import type { RealtimeChannel } from "@supabase/supabase-js";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
 import { supabase } from "@/data/supabase";
@@ -60,8 +61,7 @@ export function useNotifications() {
     const poll = setInterval(() => void refresh(), 30_000);
 
     // Realtime: listen for new notifications
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let channel: any = null;
+    let channel: RealtimeChannel | null = null;
     if (supabase) {
       try {
         channel = supabase

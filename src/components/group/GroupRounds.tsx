@@ -88,7 +88,7 @@ export default function GroupRounds({
   return (
     <Shell>
       <div className="text-center">
-        <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+        <p className="text-xs font-bold uppercase tracking-widest text-brand-400">
           Group draft &middot; <PoolLabel id={match.category} name={categoryName(match.category)} /> &middot;{" "}
           {state.seats.length} GMs &middot; {live ? "Live" : "Round by round"}
         </p>
@@ -116,7 +116,7 @@ export default function GroupRounds({
               />
             ))}
           </div>
-          <p className="mt-2 text-[11px] text-neutral-600">
+          <p className="mt-2 text-2xs text-neutral-600">
             When only one slot makes sense, your player goes there on their own.
           </p>
         </div>
@@ -133,19 +133,19 @@ export default function GroupRounds({
               take your seat back.
             </p>
           ) : (myMember?.misses ?? 0) > 0 ? (
-            <p className="w-full rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-center text-xs text-amber-200">
+            <p className="w-full rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-2.5 text-center text-xs text-brand-200">
               You ran out of time {myMember!.misses === 1 ? "once" : `${myMember!.misses} times`} in a row. Miss{" "}
               {missesToTakeover(match.format) - myMember!.misses} more and the CPU bids for you.
             </p>
           ) : null}
           {toPlace && (
-            <p className="animate-pop w-full rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-center text-sm font-semibold text-amber-300">
+            <p className="animate-pop w-full rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-2.5 text-center text-sm font-semibold text-brand-300">
               You won {toPlace.player.name} for ${toPlace.paid}!{" "}
               {penaltyMode ? "No open slot is a natural fit, so pick one (penalty shown)" : "Pick his roster slot"}
               <span className="md:hidden"> below</span>
               {player && bidders.includes(me) && mine.budget > 0 ? ", then bid on the next player." : "."}
               {(mine.pending?.length ?? 0) > 1 && (
-                <span className="block text-xs font-normal text-amber-200/70">
+                <span className="block text-xs font-normal text-brand-200/70">
                   {mine.pending!.length - 1} more to place after this one
                 </span>
               )}
@@ -183,8 +183,8 @@ export default function GroupRounds({
                   Place {toPlace.player.name} to unlock your bid.
                 </p>
               ) : !iOwe ? (
-                <div className="w-full rounded-xl border border-amber-500/40 bg-amber-500/5 px-4 py-3 text-center">
-                  <p className="text-sm font-semibold text-amber-300">
+                <div className="w-full rounded-xl border border-brand-500/40 bg-brand-500/5 px-4 py-3 text-center">
+                  <p className="text-sm font-semibold text-brand-300">
                     Locked in: {myBid ? (myBid.passed ? "pass" : `$${myBid.amount}`) : "your bid"}
                   </p>
                   <p className="mt-1 text-xs text-neutral-500">
@@ -205,7 +205,7 @@ export default function GroupRounds({
                   onPass={() => onBid(true)}
                 />
               )}
-              <p className="text-center text-[11px] text-neutral-600">
+              <p className="text-center text-2xs text-neutral-600">
                 {iOwe
                   ? live
                     ? "If the clock runs out before you bid, you pass."
@@ -239,12 +239,12 @@ export default function GroupRounds({
               return (
                 <li
                   key={seat.userId}
-                  className={`rounded-xl border px-3 py-2 ${i === me ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"}`}
+                  className={`rounded-xl border px-3 py-2 ${i === me ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"}`}
                 >
                   <div className="flex items-center justify-between gap-2 text-sm">
                     <span className="min-w-0 truncate font-semibold text-white">{name(i)}</span>
                     <span
-                      className={`shrink-0 text-[11px] font-semibold ${
+                      className={`shrink-0 text-2xs font-semibold ${
                         status === "✓ in"
                           ? "text-emerald-400"
                           : status === "CPU playing"
@@ -257,10 +257,10 @@ export default function GroupRounds({
                       <IconText text={status} />
                     </span>
                   </div>
-                  <p className="mt-0.5 font-mono text-[11px] text-neutral-500">
+                  <p className="mt-0.5 font-mono text-2xs text-neutral-500">
                     ${seat.budget} left &middot; {filled(i)}/5
                     {seat.pending?.length ? (
-                      <span className="font-sans text-amber-400/80"> &middot; {seat.pending.length} to place</span>
+                      <span className="font-sans text-brand-400/80"> &middot; {seat.pending.length} to place</span>
                     ) : null}
                     {seat.roster.some(Boolean) && (
                       <span className="font-sans">
@@ -276,7 +276,7 @@ export default function GroupRounds({
               );
             })}
           </ul>
-          <p className="mt-2 text-[11px] text-neutral-600">
+          <p className="mt-2 text-2xs text-neutral-600">
             Tie priority: {state.priority.map((seat, i) => `${i + 1}. ${name(seat)}`).join(" · ")}
           </p>
         </div>
@@ -288,7 +288,7 @@ export default function GroupRounds({
             onClick={() => setShowLog((v) => !v)}
             className="flex w-full items-center justify-between px-5 py-4 text-left"
           >
-            <span className="text-sm font-bold uppercase tracking-widest text-amber-400">Draft so far</span>
+            <span className="text-sm font-bold uppercase tracking-widest text-brand-400">Draft so far</span>
             <span className="text-neutral-500">
               <Icon name={showLog ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
             </span>

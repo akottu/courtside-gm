@@ -11,11 +11,11 @@ import { useAuth } from "@/hooks/AuthContext";
 export default function ChallengeButton({ targetId, size = "sm" }: { targetId: string; size?: "sm" | "md" }) {
   const { user } = useAuth();
   if (!user || user.id === targetId) return null;
-  const sizeClasses = size === "md" ? "px-3.5 py-1.5 text-xs" : "px-2.5 py-1 text-[11px]";
+  const sizeClasses = size === "md" ? "px-3.5 py-1.5 text-xs" : "px-2.5 py-1 text-2xs";
   return (
     <Link
       href={`/play/friends?challenge=${encodeURIComponent(targetId)}`}
-      className={`rounded-lg bg-amber-500/10 ${sizeClasses} font-bold text-amber-400 transition hover:bg-amber-500/20`}
+      className={`rounded-lg bg-brand-500/10 ${sizeClasses} font-bold text-brand-400 transition hover:bg-brand-500/20`}
     >
       Challenge
     </Link>

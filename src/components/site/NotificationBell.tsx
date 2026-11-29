@@ -30,16 +30,16 @@ function NotifRow({ n, onRead }: { n: Notification; onRead: () => void }) {
   const inner = (
     <div
       className={`flex items-start gap-2.5 px-3 py-2.5 transition ${
-        n.read ? "opacity-60" : "bg-amber-500/5"
+        n.read ? "opacity-60" : "bg-brand-500/5"
       } hover:bg-neutral-800/60`}
     >
-      <EmojiIcon emoji={icon} className="mt-0.5 text-base leading-none text-amber-400" />
+      <EmojiIcon emoji={icon} className="mt-0.5 text-base leading-none text-brand-400" />
       <div className="min-w-0 flex-1">
         <p className={`text-xs leading-snug ${n.read ? "text-neutral-400" : "text-white font-semibold"}`}>{n.title}</p>
-        {n.body && <p className="mt-0.5 text-[10px] leading-snug text-neutral-500">{n.body}</p>}
-        <p className="mt-0.5 text-[10px] text-neutral-600">{timeAgo(n.created_at)}</p>
+        {n.body && <p className="mt-0.5 text-3xs leading-snug text-neutral-500">{n.body}</p>}
+        <p className="mt-0.5 text-3xs text-neutral-600">{timeAgo(n.created_at)}</p>
       </div>
-      {!n.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-400" />}
+      {!n.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400" />}
     </div>
   );
 
@@ -102,7 +102,7 @@ export default function NotificationBell() {
           <path d="M13.73 21a2 2 0 0 1-3.46 0" />
         </svg>
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-3xs font-bold text-white">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -115,7 +115,7 @@ export default function NotificationBell() {
             {unread > 0 && (
               <button
                 onClick={() => void markRead()}
-                className="text-[10px] font-semibold text-amber-400 hover:text-amber-300 transition"
+                className="text-3xs font-semibold text-brand-400 hover:text-brand-300 transition"
               >
                 Mark all read
               </button>

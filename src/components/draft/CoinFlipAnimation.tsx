@@ -30,7 +30,7 @@ export default function CoinFlipAnimation({ winner }: CoinFlipAnimationProps) {
           }`}
           style={landed ? { transform: `rotateY(${landRotation}deg)` } : undefined}
         >
-          <div className="absolute inset-0 flex [backface-visibility:hidden] items-center justify-center rounded-full border-4 border-amber-300 bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 text-center text-[11px] font-black leading-tight text-black shadow-[0_0_25px_-4px_rgba(251,191,36,0.8)]">
+          <div className="absolute inset-0 flex [backface-visibility:hidden] items-center justify-center rounded-full border-4 border-brand-300 bg-gradient-to-br from-brand-200 via-brand-400 to-brand-600 text-center text-2xs font-black leading-tight text-black shadow-[0_0_25px_-4px_rgba(251,191,36,0.8)]">
             YOUR
             <br />
             TEAM
@@ -44,7 +44,7 @@ export default function CoinFlipAnimation({ winner }: CoinFlipAnimationProps) {
         </div>
       </div>
       <p
-        className={`text-sm font-bold ${landed ? (winner === "user" ? "text-amber-400" : "text-sky-400") : "text-neutral-400"}`}
+        className={`text-sm font-bold ${landed ? (winner === "user" ? "text-brand-400" : "text-sky-400") : "text-neutral-400"}`}
       >
         {landed ? (winner === "user" ? "You win the coin flip!" : "CPU wins the coin flip!") : "Flipping for it…"}
       </p>

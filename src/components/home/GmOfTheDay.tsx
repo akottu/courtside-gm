@@ -63,23 +63,23 @@ export default function GmOfTheDay() {
               )}
             </div>
             <span className="text-right">
-              <span className="block font-mono text-3xl font-extrabold text-amber-400">
+              <span className="block font-mono text-3xl font-extrabold text-brand-400">
                 {gm.wins}-{gm.losses}
               </span>
-              <span className="text-[11px] text-neutral-500">yesterday</span>
+              <span className="text-2xs text-neutral-500">yesterday</span>
             </span>
           </div>
           <div className="flex flex-wrap gap-1.5">
-            <span className="rounded-full border border-neutral-700 px-2 py-0.5 text-[11px] text-neutral-300">
+            <span className="rounded-full border border-neutral-700 px-2 py-0.5 text-2xs text-neutral-300">
               Best team {gm.best.toFixed(1)}
             </span>
             {gm.wonDaily && (
-              <span className="rounded-full border border-emerald-800 px-2 py-0.5 text-[11px] text-emerald-300">
+              <span className="rounded-full border border-emerald-800 px-2 py-0.5 text-2xs text-emerald-300">
                 Won the Daily Draft
               </span>
             )}
             {gm.streak > 1 && (
-              <span className="rounded-full border border-amber-800/60 px-2 py-0.5 text-[11px] text-amber-300">
+              <span className="rounded-full border border-brand-800/60 px-2 py-0.5 text-2xs text-brand-300">
                 <Icon name="local_fire_department" /> {gm.streak}-day streak
               </span>
             )}
