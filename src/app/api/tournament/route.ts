@@ -11,7 +11,7 @@ import {
   type GroupLine,
 } from "@/domain/pvp/groupDraft";
 import { getPool } from "@/domain/players/pools";
-import { withSeed } from "@/domain/pvp/pvpEngine";
+import { withSeed } from "@/domain/rng";
 import { THEMES } from "@/domain/progression/dailyThemes";
 import { CATEGORIES } from "@/domain/players/categories";
 import { STARTING_BUDGET, type CategoryId, type Player } from "@/domain/types";

@@ -27,7 +27,7 @@ import {
   type MatchRow,
   type SealedBid,
 } from "./pvp";
-import { setSeed } from "@/domain/rng";
+import { withSeed } from "@/domain/rng";
 import { type SeriesResult } from "@/domain/simulation/simulation";
 import { type Player, type Side } from "@/domain/types";
 
@@ -60,18 +60,6 @@ export type MatchPatch = Partial<
 >;
 
 export class MatchRuleError extends Error {}
-
-// rng.ts keeps its seed in module state, so seeded work must run start to
-// finish with no await in between: the route's other requests interleave
-// only at awaits.
-export function withSeed<T>(seed: string, fn: () => T): T {
-  setSeed(seed);
-  try {
-    return fn();
-  } finally {
-    setSeed(null);
-  }
-}
 
 function seedOf(match: MatchRow): string {
   if (!match.seed) throw new Error("Match row was read without its seed.");

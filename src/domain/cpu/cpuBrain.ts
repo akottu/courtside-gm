@@ -23,7 +23,7 @@
  * target ratings: Rookie 300 up to Legend 2100.
  *
  * Everything the brain imagines runs on its own random numbers
- * (src/domain/rng isolated), so thinking never changes the real draft's draws, and
+ * (withSeed in src/domain/rng), so thinking never changes the real draft's draws, and
  * the same position always gets the same decision.
  */
 import { blacktopSpread, blacktopTeamStrength } from "@/domain/modes/blacktop";
@@ -44,7 +44,7 @@ import {
 import { facilityFor, gmSpread, gmTeamStrength } from "@/domain/modes/fullGm";
 import { luckWinProbability, standardSpread } from "@/domain/simulation/luck";
 import { expandPackageRoster } from "@/domain/modes/packageDeal";
-import { isolated } from "@/domain/rng";
+import { withSeed } from "@/domain/rng";
 import { chooseHints, isMysteryDraft, mysteryView } from "./mysteryBrain";
 import type { HintType } from "@/domain/modes/mystery";
 import { teamStrength } from "@/domain/simulation/simulation";
@@ -478,7 +478,7 @@ export function brainBid(state: DraftState, difficulty?: CpuDifficulty): BidActi
   const known = isMysteryDraft(state) ? mysteryView(state, key) : state;
   const seen = perceive({ ...known, humans: [] }, skill.eye, key);
   const moment = `${key}:${state.history.length}:${state.currentPlayer.id}`;
-  const action = isolated(moment, () =>
+  const action = withSeed(moment, () =>
     skill.samples > 0
       ? searchBid(seen, skill.samples, moment, skill.guess ?? 0.5)
       : impatient(quickBid(seen, "cpu"), seen, skill.rush),
@@ -501,7 +501,7 @@ export function brainNomination(state: DraftState, difficulty?: CpuDifficulty): 
   const key = `${tier}:${draftKey(state)}`;
   const seen = perceive({ ...state, humans: [] }, skill.eye, key);
   const moment = `${key}:nom:${state.history.length}`;
-  const pick = isolated(moment, () =>
+  const pick = withSeed(moment, () =>
     skill.samples > 0
       ? searchNomination(seen, Math.max(2, Math.round(skill.samples / 2)), moment)
       : quickNomination(seen, "cpu", stream(hash(moment))),
@@ -543,7 +543,7 @@ export function brainSealedList(
   const skill = skillFor("sealed-list", tier);
   const key = `${tier}:${draftKey(state)}`;
   const seen = perceive({ ...state, humans: [] }, skill.eye, key);
-  const list = isolated(`${key}:sealed`, () => {
+  const list = withSeed(`${key}:sealed`, () => {
     let mine = quickList(seen, "cpu");
     if (skill.samples === 0) return mine;
     const theirs = Array.from({ length: skill.samples }, (_, k) =>

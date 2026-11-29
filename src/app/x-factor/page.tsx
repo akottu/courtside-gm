@@ -15,7 +15,7 @@ import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/mode
 import { createSoloModeDraft, modeStrength } from "@/domain/modes/modes";
 import { isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { setSeed } from "@/domain/rng";
+import { seedBrowserGame, withSeed } from "@/domain/rng";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import { xfactorSeries } from "@/domain/modes/xfactorSeries";
 import PageSkeleton from "@/components/ui/PageSkeleton";
@@ -43,7 +43,7 @@ function XFactorInner() {
   useEffect(() => {
     if (seedRef.current) return;
     seedRef.current = `xfactor-${Date.now()}`;
-    setSeed(seedRef.current);
+    seedBrowserGame(seedRef.current);
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(10);
     setDraft(createSoloModeDraft("xfactor", poolId, difficulty));
@@ -52,8 +52,7 @@ function XFactorInner() {
   const done = draft?.phase === "done";
   const series = useMemo(() => {
     if (!draft || !done || !seedRef.current) return null;
-    setSeed(`${seedRef.current}:series`);
-    return xfactorSeries(draft, "xf");
+    return withSeed(`${seedRef.current}:series`, () => xfactorSeries(draft, "xf"));
   }, [draft, done]);
 
   if (!draft)

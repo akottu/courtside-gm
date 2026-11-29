@@ -15,7 +15,7 @@ import { createModeDraft, rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { random, setSeed } from "@/domain/rng";
+import { random, seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
@@ -47,7 +47,7 @@ function DeficitInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-    setSeed(`deficit-${Date.now()}`);
+    seedBrowserGame(`deficit-${Date.now()}`);
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
     const short = 10 + Math.floor(random("deficit-budget") * 11);

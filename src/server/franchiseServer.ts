@@ -32,7 +32,7 @@ import {
   type LotTier,
 } from "@/domain/modes/franchise";
 import { GM_ROSTER_SIZE, seatGm, simulateGmSeries } from "@/domain/modes/fullGm";
-import { setSeed } from "@/domain/rng";
+import { withSeed } from "@/domain/rng";
 import type { Player } from "@/domain/types";
 
 interface LotRow {
@@ -339,9 +339,10 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
         .filter((p): p is Player => !!p),
     );
 
-  const bracket: BracketSeries[] = [];
-  setSeed(`franchise:${month}`);
-  try {
+  // The playoffs, on the month's seed. Synchronous: the writes below happen
+  // after the seed is gone, so no other request draws from it.
+  const { bracket, champion } = withSeed(`franchise:${month}`, () => {
+    const bracket: BracketSeries[] = [];
     let alive: string[] =
       seeds.length === 8
         ? BRACKET_ORDER.flatMap(([a, b]) => [seeds[a].userId, seeds[b].userId])
@@ -374,7 +375,10 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
       alive = next;
       round++;
     }
-    const champion = alive[0] ?? null;
+    return { bracket, champion: alive[0] ?? null };
+  });
+
+  {
     const { data: wrote } = await db
       .from("franchise_results")
       .upsert(
@@ -406,8 +410,6 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
         .insert({ user_id: s.userId, source: "franchise", ref: month, amount: prize(s.userId), day: month });
       if (!error) await db.rpc("award_coins_server", { uid: s.userId, amount: prize(s.userId) });
     }
-  } finally {
-    setSeed(null);
   }
 }
 

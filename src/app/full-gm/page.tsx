@@ -23,7 +23,7 @@ import {
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { getPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { random, setSeed } from "@/domain/rng";
+import { random, seedBrowserGame } from "@/domain/rng";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 
@@ -54,7 +54,7 @@ function FullGmInner() {
     initRef.current = true;
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(GM_POOL_SIZE);
-    setSeed(`fullgm-${Date.now()}`);
+    seedBrowserGame(`fullgm-${Date.now()}`);
     const pool = [...getPool(poolId)].sort(() => random("gm-shuffle") - 0.5).slice(0, GM_POOL_SIZE);
     if (pool.length < GM_POOL_SIZE) {
       router.replace("/full-gm?category=legends");

@@ -15,7 +15,7 @@ import { bestSlotForPosition, createModeDraft, reoptimizeRoster, rulesOf, type D
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, getPool, isValidPoolId, poolName } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { random, setSeed } from "@/domain/rng";
+import { random, seedBrowserGame, withSeed } from "@/domain/rng";
 import { simulateSeries, teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
 import { ROSTER_SIZE, type Roster } from "@/domain/types";
 import { useModeDraft } from "@/hooks/useModeDraft";
@@ -59,7 +59,10 @@ interface SeasonGame {
 
 /** An opponent: five of a random 10-player draw — the tougher the tier, the closer to the top five. */
 function buildOpponent(poolId: string, difficulty: CpuDifficulty, seed: string): Roster {
-  setSeed(seed);
+  return withSeed(seed, () => buildOpponentRoster(poolId, difficulty));
+}
+
+function buildOpponentRoster(poolId: string, difficulty: CpuDifficulty): Roster {
   const sorted = [...getPool(poolId)]
     .sort(() => random("career-cpu") - 0.5)
     .slice(0, 10)
@@ -112,7 +115,7 @@ function CareerInner() {
     initRef.current = true;
     const requested = params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
-    setSeed(`career-${Date.now()}`);
+    seedBrowserGame(`career-${Date.now()}`);
     setDraft(createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DRAFT_DIFFICULTY }));
   }, [params, setDraft]);
 

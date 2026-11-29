@@ -22,7 +22,7 @@ import {
   type GroupRow,
   type MemberRow,
 } from "./groupServer";
-import { withSeed } from "@/domain/pvp/pvpEngine";
+import { withSeed } from "@/domain/rng";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**

@@ -51,7 +51,7 @@ import {
 import { historyOf, serializeModeRoster, seriesLogOf, type GameMode } from "@/domain/modes/modeRecord";
 import { drawPool, getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { random, setSeed } from "@/domain/rng";
+import { random, withSeed } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import type { Player } from "@/domain/types";
 
@@ -186,8 +186,18 @@ export function playBotGame(
   opponent?: CpuDifficulty,
 ): BotGameRow | null {
   if (isArenaBotMode(mode)) return playArenaBotGame(mode, botId, botSkill, seed, opponent ?? "starter");
-  setSeed(seed);
+  return withSeed(seed, () => playSeededBotGame(mode, botId, botSkill, seed, gauntletRound, opponent));
+}
 
+/** playBotGame inside its seed: every pick, pool and series draw comes from it. */
+function playSeededBotGame(
+  mode: BotMode,
+  botId: string,
+  botSkill: CpuDifficulty,
+  seed: string,
+  gauntletRound: number,
+  opponent?: CpuDifficulty,
+): BotGameRow | null {
   if (mode === "blacktop") {
     const poolId = pickRandomPool(BLACKTOP_POOL_SIZE);
     const pool = shuffled(getPool(poolId), "bt-shuffle").slice(0, BLACKTOP_POOL_SIZE);
@@ -325,8 +335,7 @@ function playArenaBotGame(
     poolId,
   );
   if (d.phase !== "done") return null;
-  setSeed(seed);
-  try {
+  return withSeed(seed, () => {
     if (mode === "package-deal") {
       // Each side's three pairs become its best five.
       d = {
@@ -354,9 +363,7 @@ function playArenaBotGame(
       series.winner === "user",
       series,
     );
-  } finally {
-    setSeed(null);
-  }
+  });
 }
 
 /** A CPU level near the bot's own: one below, the same, or one above. */

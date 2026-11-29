@@ -28,7 +28,7 @@ import {
   type GroupState,
 } from "@/domain/pvp/groupDraft";
 import { luckWinProbability } from "@/domain/simulation/luck";
-import { isolated } from "@/domain/rng";
+import { withSeed } from "@/domain/rng";
 import { teamStrength } from "@/domain/simulation/simulation";
 import type { Player, RosterEntry } from "@/domain/types";
 
@@ -198,7 +198,7 @@ export function groupBrainBid(state: GroupState, seat: number, difficulty?: CpuD
   // With seven rivals the look-ahead needs many imagined drafts to beat the
   // tested group bid, so only the top two levels use it (Legend with the most).
   const lookAhead = tier === "legend" ? 32 : tier === "hall-of-fame" ? 16 : 0;
-  let action = isolated(moment, () =>
+  let action = withSeed(moment, () =>
     lookAhead > 0 ? searchBid(seen, seat, lookAhead, moment) : classicGroupBid(seen, seat, tier),
   );
   if (!action.passed && skill.rush > 0) {

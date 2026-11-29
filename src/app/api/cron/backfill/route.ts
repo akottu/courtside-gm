@@ -4,7 +4,7 @@ import { createServiceClient } from "@/server/supabaseServer";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { currentChallenge } from "@/domain/progression/weeklyChallenge";
 import { getPool } from "@/domain/players/pools";
-import { setSeed, random } from "@/domain/rng";
+import { random, withSeed } from "@/domain/rng";
 import { BOT_MODES, playAndSaveBotGame } from "@/server/botGames";
 import { BOTS } from "@/domain/pvp/bots";
 import { runBotTick } from "@/server/botTick";
@@ -170,53 +170,53 @@ export async function GET(request: Request) {
  * on the leaderboard. Team ratings are randomized but realistic (78-88 range).
  */
 function generateFakeGame(botId: string, category: string, poolSize: number, seed: string, challengeWeek?: string) {
-  setSeed(seed);
+  return withSeed(seed, () => {
+    // Random team rating between 78 and 88 (realistic winning range)
+    const userRating = 78 + random("rating") * 10;
+    const cpuRating = 74 + random("cpu-rating") * 10;
 
-  // Random team rating between 78 and 88 (realistic winning range)
-  const userRating = 78 + random("rating") * 10;
-  const cpuRating = 74 + random("cpu-rating") * 10;
+    // Random series result (always a win: 4-0, 4-1, 4-2, 4-3)
+    const losses = Math.floor(random("losses") * 4); // 0-3
+    const seriesResult = `4-${losses}`;
 
-  // Random series result (always a win: 4-0, 4-1, 4-2, 4-3)
-  const losses = Math.floor(random("losses") * 4); // 0-3
-  const seriesResult = `4-${losses}`;
+    // Build minimal roster data (5 slots with plausible values)
+    const userRoster = Array.from({ length: 5 }, (_, i) => ({
+      player_id: 1000 + Math.floor(random(`p${i}`) * 500),
+      name: "Player",
+      rating: Math.round(70 + random(`r${i}`) * 25),
+      position_assigned: ["PG", "SG", "SF", "PF", "C"][i],
+      bid_amount: Math.round(random(`b${i}`) * 10),
+      effective_rating: Math.round(70 + random(`er${i}`) * 25),
+      team: null,
+      number: null,
+    }));
 
-  // Build minimal roster data (5 slots with plausible values)
-  const userRoster = Array.from({ length: 5 }, (_, i) => ({
-    player_id: 1000 + Math.floor(random(`p${i}`) * 500),
-    name: "Player",
-    rating: Math.round(70 + random(`r${i}`) * 25),
-    position_assigned: ["PG", "SG", "SF", "PF", "C"][i],
-    bid_amount: Math.round(random(`b${i}`) * 10),
-    effective_rating: Math.round(70 + random(`er${i}`) * 25),
-    team: null,
-    number: null,
-  }));
+    const cpuRoster = Array.from({ length: 5 }, (_, i) => ({
+      player_id: 2000 + Math.floor(random(`cp${i}`) * 500),
+      name: "CPU Player",
+      rating: Math.round(70 + random(`cr${i}`) * 20),
+      position_assigned: ["PG", "SG", "SF", "PF", "C"][i],
+      bid_amount: Math.round(random(`cb${i}`) * 10),
+      effective_rating: Math.round(70 + random(`cer${i}`) * 20),
+      team: null,
+      number: null,
+    }));
 
-  const cpuRoster = Array.from({ length: 5 }, (_, i) => ({
-    player_id: 2000 + Math.floor(random(`cp${i}`) * 500),
-    name: "CPU Player",
-    rating: Math.round(70 + random(`cr${i}`) * 20),
-    position_assigned: ["PG", "SG", "SF", "PF", "C"][i],
-    bid_amount: Math.round(random(`cb${i}`) * 10),
-    effective_rating: Math.round(70 + random(`cer${i}`) * 20),
-    team: null,
-    number: null,
-  }));
-
-  return {
-    user_id: botId,
-    category,
-    mode: "cpu",
-    user_roster: userRoster,
-    cpu_roster: cpuRoster,
-    user_avg_rating: Number(userRating.toFixed(2)),
-    cpu_avg_rating: Number(cpuRating.toFixed(2)),
-    series_result: seriesResult,
-    user_won: true,
-    draft_history: [],
-    series_log: [],
-    recap_text: null,
-    recap_source: null,
-    ...(challengeWeek ? { challenge_week: challengeWeek } : {}),
-  };
+    return {
+      user_id: botId,
+      category,
+      mode: "cpu",
+      user_roster: userRoster,
+      cpu_roster: cpuRoster,
+      user_avg_rating: Number(userRating.toFixed(2)),
+      cpu_avg_rating: Number(cpuRating.toFixed(2)),
+      series_result: seriesResult,
+      user_won: true,
+      draft_history: [],
+      series_log: [],
+      recap_text: null,
+      recap_source: null,
+      ...(challengeWeek ? { challenge_week: challengeWeek } : {}),
+    };
+  });
 }
