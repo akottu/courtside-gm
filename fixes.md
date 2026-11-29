@@ -363,7 +363,7 @@ These are the biggest changes. Do them one at a time.
 
 ## Phase 7: Test coverage
 
-- [ ] **7.1 Add tests for untested pure logic:** Chunk A done (2026-11-29): `coins`, `missions`, `poolUnlocks`, `stats`, `parseGmTitle`, `tiers`, `ratingTiers`, `dailyThemes`, `savedGame`, `modeRecord` (137 tests). Chunk B next: `cpu`, `mysteryBrain`, `groupBrain`, `chemistry`, box scores, `blacktop`, `fullGm`, `modes`, player helpers.
+- [x] **7.1 Add tests for untested pure logic:** done. Chunk A: `coins`, `missions`, `poolUnlocks`, `stats`, `parseGmTitle`, `tiers`, `ratingTiers`, `dailyThemes`, `savedGame`, `modeRecord`. Chunk B: `cpu`, `mystery`, `mysteryBrain`, `groupBrain`, `chemistry`, `boxScore`, `draftBoxScores`, `xfactorSeries`, `blacktop`, `fullGm`, `modes`, pool and player helpers. 380 tests in all.
   - `cpu` (683 lines)
   - `chemistry`, `positionPenalty`, `coins`
   - `missions` (including the timezone logic)
