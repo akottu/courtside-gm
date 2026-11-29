@@ -43,6 +43,20 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 - [ ] **The browser checks are stale:** `tests/e2e/verify-autodraft.mjs` and `verify-ux.mjs` (from 2026-08) look for buttons the draft screen no longer has ("Lock In Bid") and never reach the results, on `main` as well. Rewrite them, and run them in CI. Phase 7.
 - [ ] **Untested domain code:** `cpu`, `chemistry`, `positionPenalty`, `coins`, `missions`, `draftRules`, `fullGm`, `blacktop`, `boxScore`, `tiers`, `stats`, `cpuBrain`, `cpuArena`, `dailyPoll` and others. (New tests exist for franchise, luck/rating, new modes and pool data.) Phase 7.
 
+## Bugs found by the Phase 7 tests
+
+The tests leave these out rather than lock in the wrong behavior. Each needs a decision before it's fixed.
+
+- [ ] **Mission draw is badly skewed** (`domain/progression/missions.ts` `draw`): the shuffle's seed math overflows float precision, so over ten years of days "Underdog Win" is drawn 7 times and "Dominant Day" 1,233; weekly "Explorer" once in 520 weeks. Fixing it changes every period's missions, so it must start from a future period (missions are paid per `period:slot`).
+- [ ] **Week and month starts are an hour off across a clock change** (`weekStartUtc`, `monthStartUtc`): they apply today's Eastern offset to a midnight that had the other one, so weekly/monthly mission windows gain or lose an hour twice a year. They also keep the clock's milliseconds.
+- [ ] **Weekly "play on N days" missions count UTC days, not Eastern days** (`missions.ts` "Dedicated", "Committed", "No Days Off"): a game at 9pm Eastern counts as the next day.
+- [ ] **Clock reads inside domain code** ("No hidden time"): `currentDay`, `currentWeek`, `currentMonth`, `weekStartUtc`, `monthStartUtc` (`missions.ts`) and `dailyTheme`'s default argument. Tests freeze the clock with `mock.timers`; these should take `now`.
+- [ ] **GM title cut to one word** (`parseGmTitle.ts`): when the model's first line is long, the lazy pattern keeps only "The" of "The Architect, because…". Empty input returns `""` instead of `null` (harmless: callers treat it as no title).
+- [ ] **Pool unlock details** (`poolUnlocks.ts`): the five starter pools say "Free to unlock" but cost 100 coins; "wings" uses the same check as "sf-only" (SF only); tier thresholds retype `POOL_COST` values.
+- [ ] **Saved games lose two fields on rebuild** (`savedGame.ts`): Full GM money left (shown as $0, which would set the lowest facility tier if a screen read it) and each game's home court.
+- [ ] **`admin/regen-titles` checks the API key before the caller**, so anyone can learn whether it's configured. Fix with the route tests (Phase 7 Chunk C).
+- [ ] **`GET /api/tournament` is public and writes** (seeds the week's tournament on first visit) but isn't on the approved public list. Decide in Phase 5.6.
+
 ## React
 
 - [x] ~~No `error.tsx`, `not-found.tsx` or `global-error.tsx`~~: added at the app root (with crash reporting to `/api/client-error`).

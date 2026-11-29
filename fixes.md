@@ -363,7 +363,7 @@ These are the biggest changes. Do them one at a time.
 
 ## Phase 7: Test coverage
 
-- [ ] **7.1 Add tests for untested pure logic:**
+- [ ] **7.1 Add tests for untested pure logic:** Chunk A done (2026-11-29): `coins`, `missions`, `poolUnlocks`, `stats`, `parseGmTitle`, `tiers`, `ratingTiers`, `dailyThemes`, `savedGame`, `modeRecord` (137 tests). Chunk B next: `cpu`, `mysteryBrain`, `groupBrain`, `chemistry`, box scores, `blacktop`, `fullGm`, `modes`, player helpers.
   - `cpu` (683 lines)
   - `chemistry`, `positionPenalty`, `coins`
   - `missions` (including the timezone logic)
@@ -371,7 +371,7 @@ These are the biggest changes. Do them one at a time.
   - `tiers`, `stats`, `parseGmTitle`, `poolUnlocks`, `dailyThemes`
 - [ ] **7.2 Add tests for the logic moved out of API routes** in 5.6.
 - [ ] **7.3 Add API route tests:** auth required, input validation, version conflicts.
-- [ ] **7.4 Consider a coverage tool.**
+- [x] **7.4 Consider a coverage tool.** Done: `npm run test:coverage` (Node's built-in coverage, limited to `src/`). No threshold in CI yet.
 
 ---
 
