@@ -7,12 +7,14 @@ export function parseGmTitle(raw: string): { parsedTitle: string | null; parsedR
     .split("\n")
     .map((l) => l.trim())
     .filter(Boolean);
-  let candidate = (lines[0] ?? "").replace(/^["']|["'.]$/g, "").trim();
+  // Strip wrapping quotes and a trailing period, however many there are ("The Architect." → The Architect).
+  let candidate = (lines[0] ?? "").replace(/^["'\s]+|["'.\s]+$/g, "").trim();
 
   // If the first line is too long (>30 chars), it's probably reasoning, not a title.
   if (candidate.length > 30) {
-    // Sometimes the AI puts the title first then reasoning after a comma/dash/period
-    const shortMatch = candidate.match(/^([A-Z][A-Za-z' ]{1,28}?)[\s,.\-—:]/);
+    // Sometimes the AI puts the title first, then reasoning after a comma, dash, colon or
+    // period: keep everything before that mark ("The Architect, because…" → The Architect).
+    const shortMatch = candidate.match(/^([A-Z][A-Za-z' ]{1,28}?)\s*(?:[,.:—–]|-\s)/);
     if (shortMatch) {
       candidate = shortMatch[1].trim();
     } else {
@@ -21,7 +23,7 @@ export function parseGmTitle(raw: string): { parsedTitle: string | null; parsedR
   }
 
   // Must be 1-4 words
-  const wordCount = candidate.split(/\s+/).length;
+  const wordCount = candidate.split(/\s+/).filter(Boolean).length;
   if (wordCount > 4 || wordCount === 0) {
     return { parsedTitle: null, parsedReason: null };
   }

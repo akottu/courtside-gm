@@ -19,6 +19,7 @@ import {
   monthStartUtc,
   weekStartUtc,
   type Mission,
+  dayStartUtc,
 } from "@/domain/progression/missions";
 import type { GameRecord } from "@/domain/gameRecord";
 
@@ -46,15 +47,6 @@ const ACCENT: Record<Period, { text: string; bg: string; bar: string }> = {
   weekly: { text: "text-sky-400", bg: "bg-sky-500/10", bar: "bg-sky-400" },
   monthly: { text: "text-fuchsia-400", bg: "bg-fuchsia-500/10", bar: "bg-fuchsia-400" },
 };
-
-/** Midnight Eastern today, as a UTC Date. */
-function dayStartUtc(): Date {
-  const now = new Date();
-  const inEastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
-  const diffMs = now.getTime() - inEastern.getTime();
-  inEastern.setHours(0, 0, 0, 0);
-  return new Date(inEastern.getTime() + diffMs);
-}
 
 /** "Dec 1": when this month's missions roll over. */
 function nextMonthLabel(): string {

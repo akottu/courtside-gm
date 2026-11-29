@@ -4,6 +4,7 @@
  * same missions, and the server (src/server/rewards) checks the same ones it pays.
  */
 
+import { random, withSeed } from "@/domain/rng";
 import { dailyTheme } from "./dailyThemes";
 import type { GameRecord } from "@/domain/gameRecord";
 
@@ -341,7 +342,7 @@ export function currentDay(): string {
 
 /** Get the 3 missions for a given day. */
 export function getMissions(day: string): Mission[] {
-  return draw(ALL_MISSIONS, day);
+  return draw(ALL_MISSIONS, day, EVEN_DRAW_FROM.day);
 }
 
 /** Check mission completion for the given games. */
@@ -394,7 +395,7 @@ const ALL_WEEKLY_MISSIONS: Mission[] = [
     description: "Play on 3 different days this week",
     emoji: "📅",
     check: (games) => {
-      const days = new Set(games.map((g) => g.played_at.slice(0, 10)));
+      const days = new Set(games.map(easternDay));
       return days.size >= 3;
     },
   },
@@ -404,7 +405,7 @@ const ALL_WEEKLY_MISSIONS: Mission[] = [
     description: "Play on 5 different days this week",
     emoji: "📆",
     check: (games) => {
-      const days = new Set(games.map((g) => g.played_at.slice(0, 10)));
+      const days = new Set(games.map(easternDay));
       return days.size >= 5;
     },
   },
@@ -414,7 +415,7 @@ const ALL_WEEKLY_MISSIONS: Mission[] = [
     description: "Play every day this week",
     emoji: "🗓️",
     check: (games) => {
-      const days = new Set(games.map((g) => g.played_at.slice(0, 10)));
+      const days = new Set(games.map(easternDay));
       return days.size >= 7;
     },
   },
@@ -628,21 +629,52 @@ export function currentWeek(): string {
   return `${monday.getFullYear()}-W${String(monday.getMonth() + 1).padStart(2, "0")}-${String(monday.getDate()).padStart(2, "0")}`;
 }
 
-/** Get the start of the current week (Monday midnight Eastern) as UTC Date. */
-export function weekStartUtc(): Date {
-  const now = new Date();
-  const inEastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
-  const diffMs = now.getTime() - inEastern.getTime();
-  const day = inEastern.getDay();
-  const daysBack = day === 0 ? 6 : day - 1; // back to Monday
-  inEastern.setDate(inEastern.getDate() - daysBack);
-  inEastern.setHours(0, 0, 0, 0);
-  return new Date(inEastern.getTime() + diffMs);
+/** The Eastern calendar date at `now`. */
+function easternDate(now: Date): { year: number; month: number; day: number; weekday: number } {
+  const [year, month, day] = now.toLocaleDateString("en-CA", { timeZone: "America/New_York" }).split("-").map(Number);
+  // The weekday of a calendar date doesn't depend on the time zone.
+  return { year, month, day, weekday: new Date(Date.UTC(year, month - 1, day)).getUTCDay() };
+}
+
+/**
+ * Midnight Eastern at the start of a calendar date, as a UTC instant. The
+ * offset is read at that midnight (US clocks change at 2am, never midnight),
+ * so a week or month that crosses a clock change starts at the right hour.
+ */
+function easternMidnightUtc(year: number, month: number, day: number): Date {
+  // 05:00Z is midnight EST or 1am EDT: either way, before that day's 2am change.
+  const probe = new Date(Date.UTC(year, month - 1, day, 5));
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    hourCycle: "h23",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+  }).formatToParts(probe);
+  const hour = Number(parts.find((p) => p.type === "hour")!.value);
+  // At 05:00Z it's 00:00 Eastern in winter (UTC-5) and 01:00 in summer (UTC-4).
+  const offsetHours = 5 - hour;
+  return new Date(Date.UTC(year, month - 1, day, offsetHours));
+}
+
+/** Midnight Eastern today, as a UTC Date: when today's missions began. */
+export function dayStartUtc(now: Date = new Date()): Date {
+  const { year, month, day } = easternDate(now);
+  return easternMidnightUtc(year, month, day);
+}
+
+/** Monday midnight Eastern of this week, as a UTC Date. */
+export function weekStartUtc(now: Date = new Date()): Date {
+  const { year, month, day, weekday } = easternDate(now);
+  const daysBack = weekday === 0 ? 6 : weekday - 1; // back to Monday
+  const monday = new Date(Date.UTC(year, month - 1, day - daysBack));
+  return easternMidnightUtc(monday.getUTCFullYear(), monday.getUTCMonth() + 1, monday.getUTCDate());
 }
 
 /** Get 3 weekly missions for the current week. */
 export function getWeeklyMissions(week: string): Mission[] {
-  return draw(ALL_WEEKLY_MISSIONS, week);
+  return draw(ALL_WEEKLY_MISSIONS, week, EVEN_DRAW_FROM.week);
 }
 
 // ============================================================
@@ -721,33 +753,58 @@ export function currentMonth(): string {
 }
 
 /** Midnight Eastern on the 1st of this month, as a UTC Date. */
-export function monthStartUtc(): Date {
-  const now = new Date();
-  const inEastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
-  const diffMs = now.getTime() - inEastern.getTime();
-  inEastern.setDate(1);
-  inEastern.setHours(0, 0, 0, 0);
-  return new Date(inEastern.getTime() + diffMs);
+export function monthStartUtc(now: Date = new Date()): Date {
+  const { year, month } = easternDate(now);
+  return easternMidnightUtc(year, month, 1);
 }
 
 /** Get 3 monthly missions for a month ("2026-11"). */
 export function getMonthlyMissions(month: string): Mission[] {
-  return draw(ALL_MONTHLY_MISSIONS, month);
+  return draw(ALL_MONTHLY_MISSIONS, month, EVEN_DRAW_FROM.month);
 }
+
+/**
+ * The first period of each kind drawn with the even shuffle. Earlier periods
+ * keep the old draw so nobody's missions change mid-period (coins are paid
+ * per period and slot). Must be later than the deploy that ships this.
+ */
+export const EVEN_DRAW_FROM = { day: "2026-12-02", week: "2026-W12-07", month: "2027-01" } as const;
 
 /**
  * Three missions from a pool for one period, the same for everyone. Missions
  * whose `since` is after the period are left out, so adding to a pool never
  * changes a day, week or month that has already started.
  */
-function draw(pool: Mission[], period: string): Mission[] {
+function draw(pool: Mission[], period: string, evenFrom: string): Mission[] {
   const eligible = pool.filter((m) => !m.since || m.since <= period);
-  const indices = eligible.map((_, i) => i);
+  const indices = period >= evenFrom ? evenShuffle(eligible.length, period) : legacyShuffle(eligible.length, period);
+  return [eligible[indices[0]], eligible[indices[1]], eligible[indices[2]]];
+}
+
+/** Every order equally likely: Fisher-Yates on the shared seeded random (domain/rng). */
+function evenShuffle(n: number, period: string): number[] {
+  return withSeed(`missions:${period}`, () => {
+    const indices = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(random("draw") * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    return indices;
+  });
+}
+
+/**
+ * The original draw, kept only for periods before EVEN_DRAW_FROM. Its seed
+ * math overflows float precision, so a few missions came up far more often
+ * than others (see docs/standards/violations.md).
+ */
+function legacyShuffle(n: number, period: string): number[] {
+  const indices = Array.from({ length: n }, (_, i) => i);
   let seed = weekHash(period);
-  for (let i = indices.length - 1; i > 0; i--) {
+  for (let i = n - 1; i > 0; i--) {
     seed = (seed * 1103515245 + 12345) & 0x7fffffff;
     const j = seed % (i + 1);
     [indices[i], indices[j]] = [indices[j], indices[i]];
   }
-  return [eligible[indices[0]], eligible[indices[1]], eligible[indices[2]]];
+  return indices;
 }
