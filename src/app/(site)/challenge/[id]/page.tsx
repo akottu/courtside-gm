@@ -2,7 +2,6 @@
 
 import { trackShare } from "@/data/track";
 import Icon, { IconText } from "@/components/ui/Icon";
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import CenteredMessage from "@/components/ui/CenteredMessage";
@@ -11,28 +10,18 @@ import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import Avatar from "@/components/ui/Avatar";
 import GmLabel from "@/components/ui/GmLabel";
 import { useAuth } from "@/hooks/AuthContext";
-import { fetchChallenge, type Challenge } from "@/data/lineupChallenges";
+import { useLineupChallenge } from "@/hooks/useLineupChallenge";
 
 export default function ChallengePage({ params }: { params: { id: string } }) {
   const router = useRouter();
   const { user, signInWithGoogle } = useAuth();
-  const [challenge, setChallenge] = useState<Challenge | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const loaded = useLineupChallenge(params.id);
 
-  useEffect(() => {
-    void fetchChallenge(params.id).then((r) => {
-      if (r.ok) setChallenge(r.challenge);
-      else setError(r.error);
-      setLoading(false);
-    });
-  }, [params.id]);
-
-  if (loading) {
+  if (loaded.status === "loading") {
     return <CenteredMessage busy>Loading challenge…</CenteredMessage>;
   }
 
-  if (error || !challenge) {
+  if (loaded.status === "failed") {
     return (
       <CenteredMessage
         title="Challenge not found"
@@ -47,6 +36,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
     );
   }
 
+  const challenge = loaded.data;
   const isCreator = user?.id === challenge.creator_id;
   const isCompleted = challenge.completed_at !== null;
   const creatorWon = challenge.creator_series?.winner === "user";

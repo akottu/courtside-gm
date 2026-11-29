@@ -21,7 +21,8 @@ import {
 } from "@/domain/pvp/groupGauntlet";
 import { gameMode, isGameMode } from "@/domain/modes/modes";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { supabase } from "@/data/supabase";
+import PlayerSearch from "@/components/social/PlayerSearch";
+import { useProfileSummary } from "@/hooks/usePublicProfile";
 
 type Opponent = "link" | "player" | "cpu";
 type Bidding = "rounds" | "sealed";
@@ -110,20 +111,13 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
 
   // Arriving from a profile's or friend's Challenge button: ?challenge=<user id>.
   const challengeId = params.get("challenge");
+  const challenged = useProfileSummary(challengeId);
   useEffect(() => {
-    if (!challengeId || !supabase) return;
-    void supabase
-      .from("profiles")
-      .select("id, display_name, avatar_url, username")
-      .eq("id", challengeId)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (!data) return;
-        setTarget(data as Target);
-        setOpponent("player");
-        setMode((m) => (isGroupChoice(m) ? "standard" : m));
-      });
-  }, [challengeId]);
+    if (!challenged) return;
+    setTarget(challenged);
+    setOpponent("player");
+    setMode((m) => (isGroupChoice(m) ? "standard" : m));
+  }, [challenged]);
 
   if (loading) return null;
   if (!user) {
@@ -347,7 +341,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
                   ["cpu", "A CPU", "Practice · Rookie to Legend"],
                 ]}
               />
-              {opponent === "player" && <PlayerSearch target={target} onPick={setTarget} meId={user.id} />}
+              {opponent === "player" && <ChallengeTarget target={target} onPick={setTarget} meId={user.id} />}
               {opponent === "cpu" && (
                 <Chips
                   label="CPU difficulty"
@@ -427,8 +421,8 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   );
 }
 
-/** Find a player by name or username to challenge. */
-function PlayerSearch({
+/** Who you're challenging: a search until you pick someone, then their name. */
+function ChallengeTarget({
   target,
   onPick,
   meId,
@@ -437,25 +431,6 @@ function PlayerSearch({
   onPick: (t: Target | null) => void;
   meId: string;
 }) {
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState<Target[]>([]);
-
-  async function search(q: string) {
-    setQuery(q);
-    const trimmed = q.trim().replace(/[%,()]/g, "");
-    if (!supabase || trimmed.length < 2) {
-      setResults([]);
-      return;
-    }
-    const { data } = await supabase
-      .from("profiles")
-      .select("id, display_name, avatar_url, username")
-      .or(`display_name.ilike.%${trimmed}%,username.ilike.%${trimmed}%`)
-      .neq("id", meId)
-      .limit(5);
-    setResults((data ?? []) as Target[]);
-  }
-
   if (target) {
     return (
       <div>
@@ -478,41 +453,15 @@ function PlayerSearch({
   }
 
   return (
-    <div className="relative">
+    <div>
       <Label>Who are you challenging?</Label>
-      <input
-        type="text"
+      <PlayerSearch
+        label="Search by name or username"
         placeholder="Search by name or username…"
-        aria-label="Search by name or username"
-        value={query}
-        onChange={(e) => void search(e.target.value)}
-        className="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2.5 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
+        excludeId={meId}
+        onPick={onPick}
+        inputClassName="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2.5 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
       />
-      {query.trim().length >= 2 && (
-        <div className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-xl border border-neutral-700 bg-neutral-900 shadow-xl">
-          {results.length === 0 ? (
-            <p className="px-3 py-3 text-center text-xs text-neutral-500">No players found</p>
-          ) : (
-            results.map((r) => (
-              <button
-                key={r.id}
-                onClick={() => {
-                  onPick(r);
-                  setQuery("");
-                  setResults([]);
-                }}
-                className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition hover:bg-neutral-800/60"
-              >
-                <Avatar name={r.display_name} url={r.avatar_url} size={28} />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-white">{r.display_name}</p>
-                  {r.username && <p className="truncate text-[10px] text-neutral-500">@{r.username}</p>}
-                </div>
-              </button>
-            ))
-          )}
-        </div>
-      )}
     </div>
   );
 }

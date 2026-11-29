@@ -1,20 +1,16 @@
 "use client";
 
 import { trackShare } from "@/data/track";
-import { useState } from "react";
-import Avatar from "@/components/ui/Avatar";
+import { useEffect, useRef, useState } from "react";
+import PlayerSearch from "@/components/social/PlayerSearch";
 import { useAuth } from "@/hooks/AuthContext";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { useFriends } from "@/hooks/useFriends";
 import { useNotifications } from "@/hooks/useNotifications";
-import { supabase } from "@/data/supabase";
+import type { ProfileMatch } from "@/hooks/useProfileSearch";
 
-interface SearchResult {
-  id: string;
-  display_name: string;
-  avatar_url: string | null;
-  username: string | null;
-  isFriend?: boolean;
-}
+const SHOWN = 6;
+const INVITED_MS = 3000;
 
 /**
  * Inline search to invite a player by display name or username.
@@ -25,103 +21,54 @@ export default function InviteByName({ matchLink }: { matchLink: string }) {
   const { user } = useAuth();
   const { friends } = useFriends();
   const { sendInvite } = useNotifications();
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const { copy } = useCopyToClipboard();
   const [invited, setInvited] = useState<Set<string>>(new Set());
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   if (!user) return null;
 
   const friendIds = new Set(friends.map((f) => f.friend_id));
+  const friendsFirst = (players: ProfileMatch[]) =>
+    [...players].sort((a, b) => Number(friendIds.has(b.id)) - Number(friendIds.has(a.id))).slice(0, SHOWN);
 
-  async function handleSearch(q: string) {
-    setQuery(q);
-    if (!supabase || q.trim().length < 2) {
-      setResults([]);
-      return;
-    }
-    const trimmed = q.trim();
-
-    const { data } = await supabase
-      .from("profiles")
-      .select("id, display_name, avatar_url, username")
-      .or(`display_name.ilike.%${trimmed}%,username.ilike.%${trimmed}%`)
-      .neq("id", user!.id)
-      .limit(10);
-
-    const all = ((data ?? []) as SearchResult[]).map((r) => ({
-      ...r,
-      isFriend: friendIds.has(r.id),
-    }));
-
-    // Friends first, then everyone else
-    all.sort((a, b) => {
-      if (a.isFriend && !b.isFriend) return -1;
-      if (!a.isFriend && b.isFriend) return 1;
-      return 0;
-    });
-
-    setResults(all.slice(0, 6));
-  }
-
-  async function handleInvite(targetId: string) {
-    // Copy link to clipboard
-    void navigator.clipboard?.writeText(matchLink);
+  function handleInvite(targetId: string) {
+    // The link goes on the clipboard too; if the browser blocks that, the in-app invite still goes.
+    void copy(matchLink);
     trackShare("invite");
-
     // In-app invite; the server writes the wording and link.
     void sendInvite(targetId, new URL(matchLink).pathname);
 
     setInvited((prev) => new Set(prev).add(targetId));
-    setTimeout(() => {
-      setInvited((prev) => {
-        const next = new Set(prev);
-        next.delete(targetId);
-        return next;
-      });
-    }, 3000);
+    timers.current.push(
+      setTimeout(() => {
+        setInvited((prev) => {
+          const next = new Set(prev);
+          next.delete(targetId);
+          return next;
+        });
+      }, INVITED_MS),
+    );
   }
 
   return (
     <div className="w-full">
-      <div className="relative">
-        <input
-          type="text"
-          placeholder="Invite by name or username…"
-          aria-label="Invite by name or username"
-          value={query}
-          onChange={(e) => void handleSearch(e.target.value)}
-          className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-[16px] text-white placeholder-neutral-600 outline-none focus:border-amber-500/50"
-        />
-        {results.length > 0 && query.trim().length >= 2 && (
-          <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-xl border border-neutral-700 bg-neutral-900 shadow-xl overflow-hidden">
-            {results.map((r) => (
-              <div key={r.id} className="flex w-full items-center gap-2.5 px-3 py-2 hover:bg-neutral-800/50">
-                <Avatar name={r.display_name} url={r.avatar_url} size={26} />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-white">
-                    {r.display_name}
-                    {r.isFriend && (
-                      <span className="ml-1.5 text-[9px] font-bold text-emerald-400/60 uppercase">Friend</span>
-                    )}
-                  </p>
-                  {r.username && <p className="truncate text-[10px] text-neutral-500">@{r.username}</p>}
-                </div>
-                <button
-                  onClick={() => void handleInvite(r.id)}
-                  className="shrink-0 rounded-lg bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold text-amber-400 transition hover:bg-amber-500/20"
-                >
-                  {invited.has(r.id) ? "Invited!" : "Invite"}
-                </button>
-              </div>
-            ))}
-          </div>
+      <PlayerSearch
+        label="Invite by name or username"
+        placeholder="Invite by name or username…"
+        excludeId={user.id}
+        limit={10}
+        order={friendsFirst}
+        badge={(p) => (friendIds.has(p.id) ? "Friend" : null)}
+        action={(p) => (
+          <button
+            onClick={() => handleInvite(p.id)}
+            className="rounded-lg bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold text-amber-400 transition hover:bg-amber-500/20"
+          >
+            {invited.has(p.id) ? "Invited!" : "Invite"}
+          </button>
         )}
-        {query.trim().length >= 2 && results.length === 0 && (
-          <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2.5 text-center text-xs text-neutral-500 shadow-xl">
-            No players found
-          </div>
-        )}
-      </div>
+      />
     </div>
   );
 }

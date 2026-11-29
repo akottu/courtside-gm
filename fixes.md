@@ -324,7 +324,7 @@ These are the biggest changes. Do them one at a time.
 ## Phase 6: UI quality
 
 - [x] **6.1 Add the error, loading and not-found routes.** Done: `app/loading.tsx`, `app/(site)/loading.tsx`, `error.tsx` for game, match and group (shared `components/site/PageError`), and `<CenteredMessage>` for the loading and not-found screens.
-- [ ] **6.2 Add shared hooks:** `useAsync` and `useCopyToClipboard` added in Chunk A (used by the profile pages and the copy buttons); applying `useAsync` elsewhere and `useDebouncedValue` remain.
+- [x] **6.2 Add shared hooks:** done. `useAsync` (with `reload`), `useCopyToClipboard`, `useDebouncedValue`; data hooks `usePublicProfile`, `useProfileSummary`, `useMyGames`, `useSavedGame`, `useLineupChallenge`, `useModeRatings`, `useEmailNotifications`, `useProfileSearch`.
   - **`useAsync`/`useQuery` with cancellation** for the 16 effects that can show stale data. For example:
     - `components/play/Rankings.tsx:27-33`
     - `app/profile/[id]/page.tsx:52-91`
@@ -332,9 +332,9 @@ These are the biggest changes. Do them one at a time.
     - `app/game/[id]/page.tsx:52`
   - **`useDebouncedValue`** for the search boxes in `ChallengeByName.tsx:31`, `InviteByName.tsx:40` and `FriendsList.tsx:86`.
   - **`useCopyToClipboard`** to replace 7 copies.
-- [ ] **6.3 Add one `searchProfiles(q)` in data/, with escaped input.** It replaces the 3 copies (`ChallengeByName.tsx:39-46`, `InviteByName.tsx:47-52`, `FriendsList.tsx:86`). Raw input in `.or()` currently breaks on commas and parentheses. Also add one `<PlayerSearch>` component.
+- [x] **6.3 Add one `searchProfiles(q)` in data/, with escaped input.** Done (`data/profiles.ts`, tested) with `<PlayerSearch>` used by invite, custom game and friends. It replaces the 3 copies (`ChallengeByName.tsx:39-46`, `InviteByName.tsx:47-52`, `FriendsList.tsx:86`). Raw input in `.or()` currently breaks on commas and parentheses. Also add one `<PlayerSearch>` component.
 - [x] **6.4 Put `<SiteHeader />` in a shared layout.** Done: the `app/(site)/` route group. Draft, match and group pages stay outside it because they hide the header during a draft.
-- [ ] **6.5 Use server components and metadata.** Decided 2026-11-29: keep the metadata `layout.tsx` files (the normal way to give a client page metadata). `ProfileView` extracted (Chunk A).
+- [x] **6.5 Use server components and metadata.** Done. Decided 2026-11-29: keep the metadata `layout.tsx` files (the normal way to give a client page metadata). `ProfileView` extracted; `profile/[id]`, `play/friends`, `play/online` are server pages; every page has a title (`privatePage()` for private ones).
   - 20 of 23 pages are client components. `app/play/friends/page.tsx` and `app/play/online/page.tsx` don't need `"use client"`.
   - Add titles and descriptions for: draft, tournament, results, profile, profile/[id], u/[username], game/[id], play/cpu, play/friends.
   - ~~Remove the metadata-only `layout.tsx` files~~ (kept, see above).

@@ -1,19 +1,23 @@
-"use client";
-
+import type { Metadata } from "next";
+import { pageMeta } from "@/app/_shared/seo";
 import GmName from "@/components/play/GmName";
 import OnlineSetup, { LobbyCard } from "@/components/play/OnlineSetup";
 import OpenGames from "@/components/play/OpenGames";
 import RatingLeaderboard from "@/components/progression/RatingLeaderboard";
-import ModeRatings, { useRatings } from "@/components/progression/ModeRatings";
+import MyRatingsCard from "@/components/progression/MyRatingsCard";
 import YourGames from "@/components/play/YourGames";
 import PendingChallenges from "@/components/play/PendingChallenges";
-import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
-import { useAuth } from "@/hooks/AuthContext";
+import { PageHeader, PageMain, SectionLabel } from "@/components/ui";
+
+export const metadata: Metadata = pageMeta({
+  path: "/play/online",
+  title: "Play Online — Rated 1v1 NBA Draft",
+  description:
+    "Rated 1v1 blind-bid NBA drafts against other GMs, a day a move. Every mode keeps its own rating, plus 8-GM group drafts that start when they fill.",
+});
 
 /** Online: rated games against real GMs, 1v1 or in a group lobby. */
 export default function OnlinePage() {
-  const { user } = useAuth();
-  const ratings = useRatings(user?.id ?? null);
   return (
     <PageMain>
       <PageHeader
@@ -35,18 +39,7 @@ export default function OnlinePage() {
           </section>
         </div>
         <div className="flex min-w-0 flex-col gap-4 lg:flex-1">
-          {user && (
-            <aside aria-labelledby="mine-h" className={`${card} p-4 sm:p-[18px]`}>
-              <SectionLabel id="mine-h">Your ratings</SectionLabel>
-              <div className="mt-2">
-                {ratings ? (
-                  <ModeRatings ratings={ratings} variant="list" />
-                ) : (
-                  <div className="h-20 animate-pulse rounded-lg bg-neutral-900" />
-                )}
-              </div>
-            </aside>
-          )}
+          <MyRatingsCard />
           <RatingLeaderboard />
         </div>
       </div>

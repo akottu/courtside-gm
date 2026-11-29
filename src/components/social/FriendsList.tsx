@@ -7,7 +7,7 @@ import Avatar from "@/components/ui/Avatar";
 import ChallengeButton from "@/components/results/ChallengeButton";
 import { useFriends, type FriendRow } from "@/hooks/useFriends";
 import { useAuth } from "@/hooks/AuthContext";
-import { supabase } from "@/data/supabase";
+import PlayerSearch from "./PlayerSearch";
 
 function FriendCard({
   f,
@@ -74,34 +74,13 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
   const { user } = useAuth();
   const { friends, incoming, outgoing, acceptRequest, declineRequest, removeFriend, sendRequest } = useFriends();
   const [busy, setBusy] = useState(false);
-  const [search, setSearch] = useState("");
-  const [searchResults, setSearchResults] = useState<{ id: string; display_name: string; avatar_url: string | null }[]>(
-    [],
-  );
   const [expanded, setExpanded] = useState(defaultExpanded);
 
   if (!user) return null;
 
-  async function handleSearch(q: string) {
-    setSearch(q);
-    if (!supabase || q.trim().length < 2) {
-      setSearchResults([]);
-      return;
-    }
-    const { data } = await supabase
-      .from("profiles")
-      .select("id, display_name, avatar_url")
-      .ilike("display_name", `%${q.trim()}%`)
-      .neq("id", user!.id)
-      .limit(5);
-    setSearchResults((data ?? []) as { id: string; display_name: string; avatar_url: string | null }[]);
-  }
-
   async function handleSend(targetId: string) {
     setBusy(true);
     await sendRequest(targetId);
-    setSearch("");
-    setSearchResults([]);
     setBusy(false);
   }
 
@@ -125,44 +104,31 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
         <div className="mt-3 space-y-3">
           {/* Search to add friends */}
           <div className="relative">
-            <input
-              type="text"
+            <PlayerSearch
+              label="Search players to add as friends"
               placeholder="Search by name to add friends…"
-              aria-label="Search players to add as friends"
-              value={search}
-              onChange={(e) => void handleSearch(e.target.value)}
-              className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
+              excludeId={user.id}
+              action={(r, clear) => {
+                const alreadyFriend = friends.some((f) => f.friend_id === r.id);
+                const alreadyPending =
+                  outgoing.some((f) => f.friend_id === r.id) || incoming.some((f) => f.friend_id === r.id);
+                return alreadyFriend ? (
+                  <span className="text-[10px] font-semibold text-emerald-400">
+                    Friends <Icon name="check" />
+                  </span>
+                ) : alreadyPending ? (
+                  <span className="text-[10px] font-semibold text-neutral-500">Pending</span>
+                ) : (
+                  <button
+                    onClick={() => void handleSend(r.id).then(clear)}
+                    disabled={busy}
+                    className="rounded-lg bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-400"
+                  >
+                    Add
+                  </button>
+                );
+              }}
             />
-            {searchResults.length > 0 && (
-              <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-xl border border-neutral-700 bg-neutral-900 shadow-xl">
-                {searchResults.map((r) => {
-                  const alreadyFriend = friends.some((f) => f.friend_id === r.id);
-                  const alreadyPending =
-                    outgoing.some((f) => f.friend_id === r.id) || incoming.some((f) => f.friend_id === r.id);
-                  return (
-                    <div key={r.id} className="flex items-center gap-2 px-3 py-2 hover:bg-neutral-800/50">
-                      <Avatar name={r.display_name} url={r.avatar_url} size={24} />
-                      <span className="flex-1 text-sm text-white">{r.display_name}</span>
-                      {alreadyFriend ? (
-                        <span className="text-[10px] text-emerald-400 font-semibold">
-                          Friends <Icon name="check" />
-                        </span>
-                      ) : alreadyPending ? (
-                        <span className="text-[10px] text-neutral-500 font-semibold">Pending</span>
-                      ) : (
-                        <button
-                          onClick={() => void handleSend(r.id)}
-                          disabled={busy}
-                          className="rounded-lg bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-400"
-                        >
-                          Add
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
           </div>
 
           {/* Incoming requests */}

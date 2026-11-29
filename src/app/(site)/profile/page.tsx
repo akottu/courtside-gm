@@ -4,7 +4,7 @@ import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
 import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import ModeRatings from "@/components/progression/ModeRatings";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 import Avatar from "@/components/ui/Avatar";
@@ -22,12 +22,12 @@ import SavedGameCard from "@/components/results/SavedGameCard";
 import GmName from "@/components/play/GmName";
 import { useAuth } from "@/hooks/AuthContext";
 
-import { fetchUserGames } from "@/data/gameRecords";
-import { type GameRecord } from "@/domain/gameRecord";
+import { useModeRatings, type ModeRatingRow } from "@/hooks/useModeRatings";
+import { useMyGames } from "@/hooks/useMyGames";
 import { computeProfileStats } from "@/domain/simulation/stats";
-import { supabase } from "@/data/supabase";
 
 const LIST_CAP = 5;
+const NO_RATINGS: ModeRatingRow[] = [];
 
 function StatTile({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
@@ -44,35 +44,12 @@ export default function ProfilePage() {
     window.scrollTo(0, 0);
   }, []);
   const { enabled, loading: authLoading, user, profile, displayName, avatarUrl, signInWithGoogle } = useAuth();
-  const [games, setGames] = useState<GameRecord[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [gmTitle, setGmTitle] = useState<string | null>(null);
-  const [gmTitleReason, setGmTitleReason] = useState<string | null>(null);
-
-  const load = useCallback(async (userId: string) => {
-    if (!supabase) return;
-    setError(null);
-    const result = await fetchUserGames(supabase, userId);
-    if (result.ok) setGames(result.games);
-    else setError(result.error);
-    // Fetch gm_title and reason
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("gm_title, gm_title_reason")
-      .eq("id", userId)
-      .single();
-    if (profile?.gm_title) setGmTitle(profile.gm_title);
-    if (profile?.gm_title_reason) setGmTitleReason(profile.gm_title_reason as string);
-  }, []);
-
-  useEffect(() => {
-    if (!supabase || authLoading) return;
-    if (!user) {
-      setGames(null);
-      return;
-    }
-    void load(user.id);
-  }, [authLoading, user, load]);
+  // Nothing loads until auth has settled on who's signed in.
+  const mine = useMyGames(authLoading ? null : (user?.id ?? null));
+  const games = mine.status === "done" ? (mine.data?.games ?? null) : null;
+  const error = mine.status === "failed" ? mine.error : null;
+  const gmTitle = mine.status === "done" ? (mine.data?.gmTitle ?? null) : null;
+  const gmTitleReason = mine.status === "done" ? (mine.data?.gmTitleReason ?? null) : null;
 
   // CPU records only: head-to-head games have their own rating and section.
   const allCpuGames = useMemo(() => (games ?? []).filter((g) => !g.mode || g.mode === "cpu"), [games]);
@@ -88,22 +65,11 @@ export default function ProfilePage() {
   const pvpStats = useMemo(() => computeProfileStats(pvpGames), [pvpGames]);
   const [statsTab, setStatsTab] = useState<"cpu" | "pvp">("cpu");
   const stats = statsTab === "cpu" ? cpuStats : pvpStats;
-  const [pvpRatings, setPvpRatings] = useState<{ format: string; rating: number; wins: number; losses: number }[]>([]);
+  const pvpRatings = useModeRatings(user?.id ?? null) ?? NO_RATINGS;
   const [showAllCategories, setShowAllCategories] = useState(false);
   const [showAllH2H, setShowAllH2H] = useState(false);
   const [showAllGames, setShowAllGames] = useState(false);
   const [profileTab, setProfileTab] = useState<"stats" | "history" | "friends" | "customize" | "pools">("stats");
-
-  useEffect(() => {
-    if (!supabase || !user) return;
-    void supabase
-      .from("ratings")
-      .select("format, rating, wins, losses")
-      .eq("user_id", user.id)
-      .then(({ data }) =>
-        setPvpRatings((data ?? []) as { format: string; rating: number; wins: number; losses: number }[]),
-      );
-  }, [user]);
 
   const headToHead = useMemo(() => {
     const byOpp = new Map<string, { name: string; wins: number; losses: number }>();
@@ -240,10 +206,7 @@ export default function ProfilePage() {
           {error && (
             <div className="rounded-xl border border-red-500/40 bg-red-500/5 px-4 py-3 text-sm text-red-300">
               Couldn&rsquo;t load your games: {error}
-              <button
-                onClick={() => user && void load(user.id)}
-                className="ml-2 font-semibold underline underline-offset-2"
-              >
+              <button onClick={mine.reload} className="ml-2 font-semibold underline underline-offset-2">
                 Retry
               </button>
             </div>

@@ -30,6 +30,12 @@ export function usePublicProfile(userId: string): AsyncState<PublicProfileData |
   }, [userId]);
 }
 
+/** A player's public profile by id (null for no id, or no such player). */
+export function useProfileSummary(userId: string | null): PublicProfile | null {
+  const state = useAsync(async () => (supabase && userId ? fetchPublicProfile(supabase, userId) : null), [userId]);
+  return state.status === "done" ? state.data : null;
+}
+
 /** The player id behind a /u/<username> link; data is null when no one has that username. */
 export function useProfileIdByUsername(username: string): AsyncState<string | null> {
   return useAsync(async () => (supabase ? profileIdByUsername(supabase, username) : null), [username]);

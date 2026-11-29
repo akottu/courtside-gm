@@ -2,7 +2,7 @@
 
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon, { IconText } from "@/components/ui/Icon";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import CenteredMessage from "@/components/ui/CenteredMessage";
@@ -10,7 +10,7 @@ import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
 import { useAuth } from "@/hooks/AuthContext";
 import { rebuildSavedGame } from "@/domain/modes/savedGame";
 import { categoryName } from "@/domain/simulation/stats";
-import { supabase } from "@/data/supabase";
+import { useSavedGame } from "@/hooks/useSavedGame";
 import type { GameRecord } from "@/domain/gameRecord";
 
 function formatDate(iso: string): string {
@@ -79,29 +79,9 @@ function playAgainHref(game: GameRecord): string | null {
 export default function GamePage({ params }: { params: { id: string } }) {
   const router = useRouter();
   const { user } = useAuth();
-  const [game, setGame] = useState<GameRecord | null>(null);
-  const [ownerName, setOwnerName] = useState("GM");
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (!supabase) {
-      setLoading(false);
-      return;
-    }
-    void supabase
-      .from("games")
-      .select("*, profiles!inner(display_name)")
-      .eq("id", params.id)
-      .single()
-      .then(({ data }) => {
-        if (data) {
-          const profile = (data as Record<string, unknown>).profiles as { display_name: string } | null;
-          setOwnerName(profile?.display_name ?? "GM");
-          setGame(data as unknown as GameRecord);
-        }
-        setLoading(false);
-      });
-  }, [params.id]);
+  const loaded = useSavedGame(params.id);
+  const game = loaded.status === "done" ? (loaded.data?.game ?? null) : null;
+  const ownerName = loaded.status === "done" ? (loaded.data?.ownerName ?? "GM") : "GM";
 
   const rebuilt = useMemo(() => {
     if (!game) return null;
@@ -112,8 +92,13 @@ export default function GamePage({ params }: { params: { id: string } }) {
     }
   }, [game]);
 
-  if (loading) {
+  if (loaded.status === "loading") {
     return <CenteredMessage busy>Loading game&hellip;</CenteredMessage>;
+  }
+  if (loaded.status === "failed") {
+    return (
+      <CenteredMessage title="Couldn't load this game">Check your connection and refresh the page.</CenteredMessage>
+    );
   }
 
   if (!game || !rebuilt) {

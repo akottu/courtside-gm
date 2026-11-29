@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/hooks/AuthContext";
-import { supabase } from "@/data/supabase";
+import { useEmailNotifications } from "@/hooks/useEmailNotifications";
 
 /**
  * Opt-in toggle for daily email notifications.
@@ -10,36 +9,9 @@ import { supabase } from "@/data/supabase";
  */
 export default function NotificationPrefs() {
   const { user } = useAuth();
-  const [enabled, setEnabled] = useState(true);
-  const [loaded, setLoaded] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const { enabled, saving, error, toggle } = useEmailNotifications(user?.id ?? null);
 
-  // Load current preference
-  useEffect(() => {
-    if (!supabase || !user) return;
-    void supabase
-      .from("profiles")
-      .select("email_notifications")
-      .eq("id", user.id)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (data && typeof data.email_notifications === "boolean") {
-          setEnabled(data.email_notifications);
-        }
-        setLoaded(true);
-      });
-  }, [user]);
-
-  const toggle = useCallback(async () => {
-    if (!supabase || !user || saving) return;
-    const next = !enabled;
-    setSaving(true);
-    const { error } = await supabase.from("profiles").update({ email_notifications: next }).eq("id", user.id);
-    if (!error) setEnabled(next);
-    setSaving(false);
-  }, [user, enabled, saving]);
-
-  if (!user || !loaded) return null;
+  if (!user || enabled === null) return null;
 
   return (
     <div className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
@@ -48,6 +20,7 @@ export default function NotificationPrefs() {
         <p className="text-[11px] text-neutral-500">
           Get notified about new daily themes and weekly challenge updates.
         </p>
+        {error && <p className="text-[11px] text-red-400">Couldn&rsquo;t save: {error}</p>}
       </div>
       <button
         onClick={() => void toggle()}
@@ -57,6 +30,7 @@ export default function NotificationPrefs() {
         } ${saving ? "opacity-50" : ""}`}
         role="switch"
         aria-checked={enabled}
+        aria-label="Daily email updates"
       >
         <span
           className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${

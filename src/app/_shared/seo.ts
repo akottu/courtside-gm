@@ -28,4 +28,9 @@ export function pageMeta({
 }
 
 /** For pages that are one person's game or account: shareable, but not for search results. */
-export const PRIVATE_PAGE: Metadata = { robots: { index: false, follow: true } };
+const PRIVATE_PAGE: Metadata = { robots: { index: false, follow: true } };
+
+/** A private page (see PRIVATE_PAGE) with its own title and description. */
+export function privatePage(title: string, description: string): Metadata {
+  return { ...PRIVATE_PAGE, title, description };
+}

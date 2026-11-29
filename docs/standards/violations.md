@@ -6,7 +6,7 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 
 ## Layering (architecture)
 
-- [ ] **UI calls the data layer directly.** 47 files (32 components, 15 pages) import `src/data/` (mostly the Supabase client) instead of going through a hook. They're listed as exceptions in `.eslintrc.json`, so no new ones can be added; remove each from the list as it's fixed. Phases 5–6.
+- [ ] **UI calls the data layer directly.** 37 files (27 components, 10 pages; down from 47 in Phase 6) import `src/data/` (mostly the Supabase client) instead of going through a hook. They're listed as exceptions in `.eslintrc.json`, so no new ones can be added; remove each from the list as it's fixed. Phases 5–6.
   Examples: `src/app/group/[id]/page.tsx`, `src/app/play/cpu/page.tsx`, `src/components/play/AlternativeModes.tsx`, `src/components/social/GlobalChat.tsx`, `src/components/results/GameSaveIndicator.tsx`.
 - [ ] **Hooks query Supabase themselves** instead of calling the data layer: `useFriends`, `useChat`, `useNotifications`, `usePresence`, `usePendingChallenges`, `useOnline`, `useWins`, `useCoins`, `useStreak`, `useCpuRatings`, `AuthContext`, `AchievementsContext` (12), and the `matchClient` / `groupClient` hooks. Phase 5.
 - [x] ~~`lib/` mixes every layer~~: split into `src/domain`, `src/server`, `src/data`, `src/hooks`, `src/content` (Phase 4).
@@ -47,11 +47,11 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 
 - [x] ~~No `error.tsx`, `not-found.tsx` or `global-error.tsx`~~: added at the app root (with crash reporting to `/api/client-error`).
 - [x] ~~No `loading.tsx`, no route-level `error.tsx`~~: root and `(site)` `loading.tsx`; `error.tsx` for game, match and group (Phase 6.1).
-- [ ] **Client pages:** 31 of 39 pages are client components, so metadata is set by a `layout.tsx` beside each one (via `src/app/_shared/seo.ts`). The new pages (`pools`, `privacy`, `terms`, `how-to-play`, home) are server components. Phase 6.
+- [x] ~~Client pages without titles~~: every page has a title and description. 28 of 39 pages are still client components (they hold game state); they get metadata from a `layout.tsx` beside them, which is the accepted pattern (decided 2026-11-29). `profile/[id]`, `play/friends` and `play/online` became server pages (Phase 6.5).
 - [x] ~~Full-page navigation~~: `router.push` everywhere, with `<NewGamePerUrl>` for "Run it back" (Phase 6.7). Two commented exceptions remain: the results page's "Play again" (see react-standards §6) and account deletion.
 - [x] ~~Header repeated by hand~~: the `app/(site)/` layout renders it (Phase 6.4). The match and group pages still render it in their `Shell`s, on purpose.
-- [ ] **Async effects without cancellation** and search boxes without debounce (e.g. `InviteByName`, `FriendsList`). Phase 6.
-- [ ] **Duplicated UI pieces:** button class constants and local `Shell` wrappers in the group and match pages; copy-to-clipboard logic in several components. Phase 6.
+- [x] ~~Async effects without cancellation; search boxes without debounce~~: loads keyed by an id or player use `useAsync` (profile, game, challenge, ratings, email setting); the three player searches share `<PlayerSearch>` (Phase 6.2–6.3). Polling loops and once-per-game saves remain hand-written.
+- [ ] **Duplicated UI pieces:** button class constants and local `Shell` wrappers in the group and match pages. (Copy-to-clipboard and player search are now shared.) Phase 6.
 - [x] ~~Unlabeled inputs~~: every input has a label (Phase 6.6).
 - [x] ~~Not real dialogs; `window.prompt`~~: both use `<Modal>`; copying uses `useCopyToClipboard` + `<CopyFallback>` (Phase 6.6).
 - [x] ~~`eslint-disable` without a reason~~: 13 remain, each with its reason on the line above; a real gap in `SharePageClient` and two unneeded ones were fixed (Phase 6.10).

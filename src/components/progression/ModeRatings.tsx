@@ -1,38 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { EmojiIcon } from "@/components/ui/Icon";
 import { RATING_BOARDS } from "@/domain/modes/modes";
 import { ELO_START } from "@/domain/pvp/pvp";
 import { ratingTier } from "@/domain/players/ratingTiers";
-import { supabase } from "@/data/supabase";
 
-export interface RatingRow {
-  format: string;
-  rating: number;
-  wins: number;
-  losses: number;
-}
+import type { ModeRatingRow } from "@/hooks/useModeRatings";
 
-/** A player's rating rows (null while loading). */
-export function useRatings(userId: string | null): RatingRow[] | null {
-  const [rows, setRows] = useState<RatingRow[] | null>(null);
-  useEffect(() => {
-    if (!userId || !supabase) return;
-    let cancelled = false;
-    void supabase
-      .from("ratings")
-      .select("format, rating, wins, losses")
-      .eq("user_id", userId)
-      .then(({ data }) => {
-        if (!cancelled) setRows((data ?? []) as RatingRow[]);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [userId]);
-  return rows;
-}
+type RatingRow = ModeRatingRow;
 
 /**
  * A player's rating in each rated game mode, however they played it (async,

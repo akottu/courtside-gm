@@ -61,7 +61,7 @@ Pick the smallest home for each piece of state:
     };
   }, [id]);
   ```
-- **Search boxes debounce** input before querying (`useDebouncedValue`, Phase 6).
+- **Searching for a player** uses `<PlayerSearch>` (`components/social/PlayerSearch.tsx`): it debounces typing (`useDebouncedValue`), drops stale results, and queries through `searchProfiles`, which escapes the text for PostgREST and `LIKE`. Never put typed text into `.or()` / `.ilike()` yourself.
 - **Handle all three states:** loading, error and empty. "No games yet" is a real state, not a blank space.
 - **Realtime subscriptions** (Supabase channels) and intervals are created in an effect and cleaned up in its return function.
 - **Calls to our API as the signed-in user** go through `postAsUser` (`src/data/getAccessToken.ts`), which attaches the access token.

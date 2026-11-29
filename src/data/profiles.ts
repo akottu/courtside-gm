@@ -38,3 +38,56 @@ export async function fetchModeRatings(client: SupabaseClient, userId: string): 
   if (error) throw new Error(error.message);
   return (data ?? []) as ModeRatingRow[];
 }
+
+/** One player in search results. */
+export interface ProfileMatch {
+  id: string;
+  display_name: string;
+  avatar_url: string | null;
+  username: string | null;
+}
+
+/** Searches shorter than this return nothing (every name matches one letter). */
+export const MIN_SEARCH_LENGTH = 2;
+
+/**
+ * The PostgREST `or` filter for "display name or username contains `query`".
+ * Typed text is escaped twice: for LIKE (`%`, `_` and `\` match literally) and
+ * for PostgREST (the value is double-quoted, so commas, dots and parentheses
+ * can't break the filter or add conditions to it).
+ */
+export function profileSearchFilter(query: string): string {
+  const like = `%${query.trim().replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+  const quoted = `"${like.replace(/["\\]/g, (c) => `\\${c}`)}"`;
+  return `display_name.ilike.${quoted},username.ilike.${quoted}`;
+}
+
+/** Players whose display name or username contains `query`, never `excludeId` (yourself). */
+export async function searchProfiles(
+  client: SupabaseClient,
+  query: string,
+  { excludeId, limit }: { excludeId: string | null; limit: number },
+): Promise<ProfileMatch[]> {
+  if (query.trim().length < MIN_SEARCH_LENGTH) return [];
+  let q = client
+    .from("profiles")
+    .select("id, display_name, avatar_url, username")
+    .or(profileSearchFilter(query))
+    .limit(limit);
+  if (excludeId) q = q.neq("id", excludeId);
+  const { data, error } = await q;
+  if (error) throw new Error(error.message);
+  return (data ?? []) as ProfileMatch[];
+}
+
+/** Whether the player gets the daily email (`profiles.email_notifications`, on unless turned off). */
+export async function fetchEmailNotifications(client: SupabaseClient, userId: string): Promise<boolean> {
+  const { data, error } = await client.from("profiles").select("email_notifications").eq("id", userId).maybeSingle();
+  if (error) throw new Error(error.message);
+  return typeof data?.email_notifications === "boolean" ? data.email_notifications : true;
+}
+
+export async function saveEmailNotifications(client: SupabaseClient, userId: string, on: boolean): Promise<void> {
+  const { error } = await client.from("profiles").update({ email_notifications: on }).eq("id", userId);
+  if (error) throw new Error(error.message);
+}
