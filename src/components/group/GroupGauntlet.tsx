@@ -218,7 +218,7 @@ function TierLadder({ g, round }: { g: G; round: number }) {
         >
           <span className="h-1.5 w-full rounded-full" style={{ background: i <= now ? t.color : "#262626" }} />
           <span
-            className={`truncate text-[11px] font-bold ${i === now ? "text-white" : "hidden text-neutral-500 sm:block"}`}
+            className={`truncate text-2xs font-bold ${i === now ? "text-white" : "hidden text-neutral-500 sm:block"}`}
           >
             {t.name === "Hall of Fame" ? "HOF" : t.name}
           </span>
@@ -443,7 +443,7 @@ function Hub({
               return (
                 <li
                   key={s.userId}
-                  className={`flex flex-col gap-2 rounded-2xl border px-3.5 py-3 ${isMe ? "border-violet-400 bg-[#140f1f]" : "border-neutral-800 bg-[#121212]"} ${s.status === "out" ? "opacity-70" : ""}`}
+                  className={`flex flex-col gap-2 rounded-2xl border px-3.5 py-3 ${isMe ? "border-violet-400 bg-[#140f1f]" : "border-neutral-800 bg-surface"} ${s.status === "out" ? "opacity-70" : ""}`}
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="w-[34px] shrink-0 font-mono text-[13px] font-bold text-neutral-400">
@@ -451,7 +451,7 @@ function Hub({
                     </span>
                     <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-white">
                       {isMe ? "You" : s.name}
-                      {s.cpu && <span className="ml-1.5 text-[11px] font-bold text-neutral-400">CPU</span>}
+                      {s.cpu && <span className="ml-1.5 text-2xs font-bold text-neutral-400">CPU</span>}
                     </span>
                     <span
                       className={`shrink-0 text-[13px] ${s.status === "out" ? "text-red-300" : s.status === "cleared" ? "font-bold text-violet-300" : "text-neutral-300"}`}
@@ -489,7 +489,7 @@ function Hub({
                                   ? "bg-[#1c1530] text-violet-100"
                                   : "bg-neutral-800 text-neutral-300"
                               : live
-                                ? "bg-[#2a2208] text-amber-400"
+                                ? "bg-[#2a2208] text-brand-400"
                                 : "bg-[#141414]"
                           } ${visible ? "ring-1 ring-transparent hover:ring-neutral-500" : ""} ${open ? "!ring-neutral-200" : ""}`}
                         >
@@ -598,7 +598,7 @@ function RoundDetail({
   const tier = eliminationRoundTier(g, round);
   const side = (label: string, roster: DraftState["userRoster"], strength: number) => (
     <div className="min-w-0">
-      <p className="mb-1 truncate text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
+      <p className="mb-1 truncate text-2xs font-semibold uppercase tracking-wide text-neutral-400">
         {label} <span className="text-neutral-600">· {strength.toFixed(1)}</span>
       </p>
       <div className="flex flex-col gap-1">

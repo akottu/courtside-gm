@@ -44,12 +44,12 @@ function TeamRow({
   isFavorite?: boolean;
 }) {
   return (
-    <div className={`flex items-center gap-1.5 px-3 py-1.5 ${!isBye && won ? "bg-amber-500/10" : ""}`}>
-      <span className="w-5 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-600">{seed}</span>
+    <div className={`flex items-center gap-1.5 px-3 py-1.5 ${!isBye && won ? "bg-brand-500/10" : ""}`}>
+      <span className="w-5 shrink-0 text-center font-mono text-3xs font-bold text-neutral-600">{seed}</span>
       {plain ? (
         <span
           className={`min-w-0 flex-1 truncate text-left text-sm font-semibold ${
-            isMe ? "text-amber-300" : !isBye && won ? "text-white" : "text-neutral-500"
+            isMe ? "text-brand-300" : !isBye && won ? "text-white" : "text-neutral-500"
           }`}
         >
           {name}
@@ -57,8 +57,8 @@ function TeamRow({
       ) : (
         <Link
           href={`/profile/${userId}`}
-          className={`min-w-0 flex-1 truncate text-sm font-semibold transition hover:text-amber-300 ${
-            isMe ? "text-amber-300" : !isBye && won ? "text-white" : "text-neutral-500"
+          className={`min-w-0 flex-1 truncate text-sm font-semibold transition hover:text-brand-300 ${
+            isMe ? "text-brand-300" : !isBye && won ? "text-white" : "text-neutral-500"
           }`}
         >
           {name}
@@ -66,17 +66,17 @@ function TeamRow({
       )}
       {rating !== undefined && (
         <span
-          className={`shrink-0 font-mono text-[10px] font-bold ${isFavorite ? "text-emerald-400" : "text-red-400/60"}`}
+          className={`shrink-0 font-mono text-3xs font-bold ${isFavorite ? "text-emerald-400" : "text-red-400/60"}`}
         >
           {rating.toFixed(1)}
         </span>
       )}
       {score !== null && (
-        <span className={`shrink-0 font-mono text-sm font-bold ${won ? "text-amber-400" : "text-neutral-600"}`}>
+        <span className={`shrink-0 font-mono text-sm font-bold ${won ? "text-brand-400" : "text-neutral-600"}`}>
           {score}
         </span>
       )}
-      {isBye && <span className="text-[10px] italic text-neutral-600">bye</span>}
+      {isBye && <span className="text-3xs italic text-neutral-600">bye</span>}
     </div>
   );
 }
@@ -114,9 +114,9 @@ function MatchupCard({
       {...(clickable ? { type: "button" as const, onClick: onSelect, "aria-pressed": isSelected } : {})}
       className={`block w-full overflow-hidden rounded-lg border text-left transition ${
         isSelected
-          ? "border-amber-400 ring-2 ring-amber-400/40"
+          ? "border-brand-400 ring-2 ring-brand-400/40"
           : isMyMatch
-            ? "border-amber-500/60"
+            ? "border-brand-500/60"
             : "border-neutral-800"
       } bg-neutral-900/70 ${clickable ? "cursor-pointer hover:border-neutral-500" : ""}`}
     >
@@ -186,7 +186,7 @@ function DesktopBracket({ results, state, mySeat, selected, onSelect }: VisualBr
             className="relative flex flex-col"
             style={{ width: COL_W, marginRight: ri < totalRounds - 1 ? COL_GAP : 0 }}
           >
-            <p className="mb-2 text-center text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+            <p className="mb-2 text-center text-3xs font-bold uppercase tracking-widest text-neutral-500">
               {roundLabel(totalRounds, ri)}
             </p>
             <div className="relative" style={{ height: totalH }}>
@@ -259,9 +259,9 @@ function MobileBracket({ results, state, mySeat, selected, onSelect }: VisualBra
             <button
               key={i}
               onClick={() => setActiveRound(i)}
-              className={`flex-1 py-2.5 text-center text-[11px] font-bold uppercase tracking-wider transition ${
+              className={`flex-1 py-2.5 text-center text-2xs font-bold uppercase tracking-wider transition ${
                 active
-                  ? "bg-amber-500/15 text-amber-400 border-b-2 border-amber-500"
+                  ? "bg-brand-500/15 text-brand-400 border-b-2 border-brand-500"
                   : "text-neutral-500 hover:text-neutral-300"
               }`}
             >
@@ -293,7 +293,7 @@ function MobileBracket({ results, state, mySeat, selected, onSelect }: VisualBra
             key={i}
             onClick={() => setActiveRound(i)}
             className={`h-1.5 rounded-full transition ${
-              i === activeRound ? "w-6 bg-amber-500" : "w-1.5 bg-neutral-700"
+              i === activeRound ? "w-6 bg-brand-500" : "w-1.5 bg-neutral-700"
             }`}
           />
         ))}

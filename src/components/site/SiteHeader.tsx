@@ -89,7 +89,7 @@ function AccountMenu({
             href="/profile"
             role="menuitem"
             onClick={() => setOpen(false)}
-            className="block px-3 py-2 text-sm font-semibold text-neutral-200 transition hover:bg-neutral-900 hover:text-amber-400"
+            className="block px-3 py-2 text-sm font-semibold text-neutral-200 transition hover:bg-neutral-900 hover:text-brand-400"
           >
             Profile
           </Link>
@@ -122,11 +122,11 @@ export default function SiteHeader() {
   if (!enabled) return null;
 
   return (
-    <header className="sticky top-0 z-20 border-b border-neutral-900 bg-[#0a0a0a]/85 backdrop-blur">
+    <header className="sticky top-0 z-header border-b border-neutral-900 bg-background/85 backdrop-blur">
       <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="text-[17px] font-bold tracking-tight text-neutral-200 transition hover:text-amber-400"
+          className="text-[17px] font-bold tracking-tight text-neutral-200 transition hover:text-brand-400"
         >
           Courtside GM
         </Link>
@@ -141,7 +141,7 @@ export default function SiteHeader() {
                 <Link
                   href="/profile"
                   title="Coins"
-                  className="flex items-center gap-1.5 rounded-full bg-[#1f1708] px-3 py-1.5 font-mono text-sm font-bold text-amber-400"
+                  className="flex items-center gap-1.5 rounded-full bg-brand-selected px-3 py-1.5 font-mono text-sm font-bold text-brand-400"
                 >
                   <Icon name="toll" /> {coins.toLocaleString()}
                 </Link>
@@ -161,7 +161,7 @@ export default function SiteHeader() {
         </div>
       </div>
       {error && (
-        <p className="mx-auto max-w-[1120px] px-4 pb-2 text-[11px] text-red-400 sm:px-6" role="status">
+        <p className="mx-auto max-w-[1120px] px-4 pb-2 text-2xs text-red-400 sm:px-6" role="status">
           {error}
         </p>
       )}

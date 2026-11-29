@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const SECTIONS = [
   { key: "added", label: "New", dot: "bg-emerald-400", text: "text-emerald-400" },
-  { key: "changed", label: "Changes", dot: "bg-amber-400", text: "text-amber-400" },
+  { key: "changed", label: "Changes", dot: "bg-brand-400", text: "text-brand-400" },
   { key: "fixed", label: "Fixes", dot: "bg-sky-400", text: "text-sky-400" },
 ] as const;
 
@@ -32,7 +32,7 @@ export default function DevNotesPage() {
       <MarkDevNotesSeen />
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-4 py-10">
         <header className="text-center">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-amber-400">Dev Notes</p>
+          <p className="text-3xs font-bold uppercase tracking-widest text-brand-400">Dev Notes</p>
           <h1 className="mt-1 text-3xl font-extrabold text-white" style={{ textWrap: "balance" }}>
             What&apos;s new in Courtside GM
           </h1>
@@ -44,7 +44,7 @@ export default function DevNotesPage() {
             <div className="flex items-center justify-between gap-3">
               <p className="font-mono text-xs font-semibold text-neutral-500">{note.range}</p>
               {i === 0 && (
-                <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                <span className="rounded-full border border-brand-500/40 bg-brand-500/10 px-2.5 py-0.5 text-3xs font-bold uppercase tracking-wider text-brand-400">
                   Latest
                 </span>
               )}
@@ -58,7 +58,7 @@ export default function DevNotesPage() {
                 note[key].length ? (
                   <section key={key}>
                     <h3
-                      className={`mb-2.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest ${text}`}
+                      className={`mb-2.5 flex items-center gap-2 text-2xs font-bold uppercase tracking-widest ${text}`}
                     >
                       <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
                       {label}

@@ -65,7 +65,7 @@ export default function ModePicker({
           !m.available
             ? "cursor-not-allowed border-neutral-900 opacity-40"
             : on
-              ? "bg-[#1f1708] text-white"
+              ? "bg-brand-selected text-white"
               : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
         }`}
         style={on ? { borderColor: info.color } : undefined}

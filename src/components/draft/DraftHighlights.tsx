@@ -51,9 +51,9 @@ export default function DraftHighlights({ roster, budget = 25, winnerRoster, win
 
   const tile = (label: string, name: string, nameClass: string, detail: string) => (
     <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-2 py-2.5 text-center">
-      <p className="text-[10px] font-semibold uppercase text-neutral-500">{label}</p>
+      <p className="text-3xs font-semibold uppercase text-neutral-500">{label}</p>
       <p className={`mt-1 truncate text-sm font-bold ${nameClass}`}>{name}</p>
-      <p className="text-[11px] text-neutral-500">{detail}</p>
+      <p className="text-2xs text-neutral-500">{detail}</p>
     </div>
   );
 
@@ -72,7 +72,7 @@ export default function DraftHighlights({ roster, budget = 25, winnerRoster, win
         {tile(
           "MVP",
           lastName(mvp.player.name) ?? "",
-          "text-amber-400",
+          "text-brand-400",
           `${mvp.player.rating} OVR · $${mvp.paid}${mvpIsTheirs ? ` · ${winnerName ?? "CPU"}` : ""}`,
         )}
         {spentNothing

@@ -62,7 +62,7 @@ export default function FunnelPage() {
                 key={d}
                 onClick={() => setDays(d)}
                 aria-pressed={days === d}
-                className={`min-h-10 rounded-full border px-3.5 text-sm font-semibold ${days === d ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-neutral-700 text-neutral-300 hover:border-neutral-500"}`}
+                className={`min-h-10 rounded-full border px-3.5 text-sm font-semibold ${days === d ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-neutral-700 text-neutral-300 hover:border-neutral-500"}`}
               >
                 {d}d
               </button>
@@ -104,7 +104,7 @@ export default function FunnelPage() {
                   </div>
                   <span className="h-2 overflow-hidden rounded-full bg-neutral-800">
                     <span
-                      className="block h-full rounded-full bg-amber-500"
+                      className="block h-full rounded-full bg-brand-500"
                       style={{ width: s.of ? `${(s.n / s.of) * 100}%` : 0 }}
                     />
                   </span>

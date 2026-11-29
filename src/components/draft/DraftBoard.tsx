@@ -139,7 +139,7 @@ export default function DraftBoard({
                 meta: pkg
                   ? `${filled(draft.userRoster) * 2}/6`
                   : `${filled(draft.userRoster)}/${draft.userRoster.length}`,
-                activeClass: "bg-amber-500/15 text-amber-400",
+                activeClass: "bg-brand-500/15 text-brand-400",
               },
               {
                 id: "opp",
@@ -227,7 +227,7 @@ export default function DraftBoard({
 
             {draft.phase === "placing" && draft.pendingEntry && draft.placementOptions && (
               <div className="flex w-full flex-col items-center gap-3">
-                <p className="animate-pop rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-center text-sm font-semibold text-amber-300">
+                <p className="animate-pop rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-2 text-center text-sm font-semibold text-brand-300">
                   {isPenaltyMode
                     ? `You won ${draft.pendingEntry.player.name}! No open slot is a natural fit — pick one (penalty shown, press 1-5).`
                     : `You won ${draft.pendingEntry.player.name}! Choose a roster slot (press 1-5).`}
@@ -292,7 +292,7 @@ export function FreeAwardPanel({
       <p
         className={`animate-pop rounded-xl border px-4 py-2 text-center text-sm font-semibold ${
           youReceive
-            ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
+            ? "border-brand-500/40 bg-brand-500/10 text-brand-300"
             : "border-neutral-700 bg-neutral-900 text-neutral-400"
         }`}
       >
@@ -352,7 +352,7 @@ export function RevealPanel({
       </div>
 
       {compact ? (
-        <p className={`text-sm font-bold ${reveal.winner === "user" ? "text-amber-400" : "text-red-400"}`}>
+        <p className={`text-sm font-bold ${reveal.winner === "user" ? "text-brand-400" : "text-red-400"}`}>
           {winnerText}
           {reveal.coinFlip ? " (coin flip)" : ""}
         </p>
@@ -360,7 +360,7 @@ export function RevealPanel({
         <CoinFlipAnimation winner={reveal.winner} />
       ) : (
         <>
-          {reveal.tie && <p className="text-xs text-amber-400">No decision — back of the queue.</p>}
+          {reveal.tie && <p className="text-xs text-brand-400">No decision — back of the queue.</p>}
           {reveal.winner && reveal.amountPaid !== (reveal.winner === "user" ? reveal.userBid : reveal.cpuBid) ? (
             <p className="text-xs font-semibold text-violet-300">
               {reveal.winner === "user" ? "You pay" : `${opponent} pays`} ${reveal.amountPaid}
@@ -378,7 +378,7 @@ export function RevealPanel({
           <p
             className={`text-lg font-bold ${
               reveal.winner === "user"
-                ? "text-amber-400"
+                ? "text-brand-400"
                 : reveal.winner === "cpu"
                   ? "text-red-400"
                   : "text-neutral-400"
@@ -403,7 +403,7 @@ function CutSlot({ entry, category }: { entry: RosterEntry | null; category: str
   }
   return (
     <div className="flex flex-col gap-1">
-      <span className="pl-1 text-[11px] font-bold uppercase tracking-wider text-neutral-400">Cut · sits out</span>
+      <span className="pl-1 text-2xs font-bold uppercase tracking-wider text-neutral-400">Cut · sits out</span>
       <div className="rounded-xl border border-dashed border-neutral-800 px-4 py-3 text-sm text-neutral-600">
         The weakest fit of six
       </div>

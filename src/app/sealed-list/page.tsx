@@ -231,7 +231,7 @@ function PickRow({ h, latest }: { h: HistoryEntry & { userDropped?: number; cpuD
         <span className="block truncate text-sm font-bold text-white">{h.player.name}</span>
         <span
           className={`block text-xs font-semibold ${
-            h.winner === "user" ? "text-amber-400" : h.winner === "cpu" ? "text-red-400" : "text-neutral-500"
+            h.winner === "user" ? "text-brand-400" : h.winner === "cpu" ? "text-red-400" : "text-neutral-500"
           }`}
         >
           {outcome}

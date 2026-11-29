@@ -37,8 +37,8 @@ export default function GauntletPage() {
 const GAUNTLET_TIERS: { name: string; difficulty: CpuDifficulty; color: string; emoji: string; rounds: number }[] = [
   { name: "Rookie", difficulty: "rookie", color: "text-green-400", emoji: "🌱", rounds: 5 },
   { name: "Pro", difficulty: "pro", color: "text-green-300", emoji: "⚡", rounds: 5 },
-  { name: "Starter", difficulty: "starter", color: "text-amber-400", emoji: "🏀", rounds: 5 },
-  { name: "All-Star", difficulty: "all-star", color: "text-amber-300", emoji: "⭐", rounds: 5 },
+  { name: "Starter", difficulty: "starter", color: "text-brand-400", emoji: "🏀", rounds: 5 },
+  { name: "All-Star", difficulty: "all-star", color: "text-brand-300", emoji: "⭐", rounds: 5 },
   { name: "All-NBA", difficulty: "superstar", color: "text-red-400", emoji: "💫", rounds: 5 },
   { name: "Hall of Fame", difficulty: "hall-of-fame", color: "text-red-500", emoji: "🏛️", rounds: 5 },
   { name: "Legend", difficulty: "legend", color: "text-purple-400", emoji: "👑", rounds: Infinity },
@@ -150,7 +150,7 @@ function Climb({ round, compact = false }: { round: number; compact?: boolean })
             <li key={t.name} className="flex min-w-0 flex-1 flex-col items-center gap-1">
               <span className="h-1.5 w-full rounded-full" style={{ background: done || current ? hex : "#262626" }} />
               <span
-                className={`block w-full truncate text-center text-[10px] font-bold sm:text-[11px] ${current ? "text-white" : "text-neutral-500"}`}
+                className={`block w-full truncate text-center text-3xs font-bold sm:text-2xs ${current ? "text-white" : "text-neutral-500"}`}
                 title={t.name}
               >
                 {SHORT_TIER[t.name] ?? t.name}
@@ -161,7 +161,7 @@ function Climb({ round, compact = false }: { round: number; compact?: boolean })
           <li
             key={t.name}
             aria-current={current ? "step" : undefined}
-            className={`flex min-w-0 flex-[1_1_120px] flex-col gap-2 rounded-[14px] border p-3 ${current ? "bg-[#140f1f]" : "border-neutral-800 bg-[#121212]"}`}
+            className={`flex min-w-0 flex-[1_1_120px] flex-col gap-2 rounded-[14px] border p-3 ${current ? "bg-[#140f1f]" : "border-neutral-800 bg-surface"}`}
             style={current ? { borderColor: hex } : undefined}
           >
             <span className="text-[13px] font-extrabold" style={{ color: done || current ? hex : "#a3a3a3" }}>
@@ -188,7 +188,7 @@ function Climb({ round, compact = false }: { round: number; compact?: boolean })
                 ))
               )}
             </span>
-            <span className="text-[11px] text-neutral-400">
+            <span className="text-2xs text-neutral-400">
               {done
                 ? "cleared"
                 : current

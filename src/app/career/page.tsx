@@ -90,7 +90,7 @@ function SeasonStrip({ games, current }: { games: SeasonGame[]; current: number 
         return (
           <div
             key={g.name}
-            className={`flex-1 rounded-lg border px-1 py-1.5 text-center text-[9px] font-bold ${
+            className={`flex-1 rounded-lg border px-1 py-1.5 text-center text-4xs font-bold ${
               r
                 ? r.series.winner === "user"
                   ? "border-green-500/40 bg-green-500/10 text-green-400"
@@ -200,7 +200,7 @@ function CareerInner() {
           </button>
         </div>
         <div>
-          <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-amber-400">
+          <h2 className="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-brand-400">
             Your Squad &mdash; {strength(done.userRoster, done.category).toFixed(1)} · {record.wins}W–{record.losses}L
           </h2>
           <div className="flex flex-col gap-1.5">

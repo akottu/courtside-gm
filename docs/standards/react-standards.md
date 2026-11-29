@@ -91,9 +91,10 @@ Pick the smallest home for each piece of state:
 
 ## 8. Styling (Tailwind)
 
-- **Use theme tokens, not hardcoded values.** Colors come from `tailwind.config.ts` (`background`, plus `brand` and `surface` tokens added in Phase 6), not `bg-[#0a0a0a]`.
-- **Font sizes come from the scale.** No `text-[11px]`; use the scale (with a `text-2xs` step added in Phase 6).
-- **Z-index comes from a small named scale** (base, dropdown, overlay, modal, toast), not `z-[9998]`.
+- **Use theme tokens, not hardcoded values.** Colors come from `tailwind.config.ts`: `bg-background` (the page), `bg-surface` / `bg-surface-sunken` (cards; inputs and wells), and `brand-*` for the site's accent (amber today; change it in one place), with `bg-brand-tint` (warm panels) and `bg-brand-selected` (a chosen option). Use `amber-*` only where a color means gold (rating tiers, CPU levels in `domain/`).
+- **Font sizes come from the scale.** Small print is `text-2xs` (11px), `text-3xs` (10px), `text-4xs` (9px); no `text-[11px]`. A display size used once may stay arbitrary; give it a token when it repeats.
+- **Z-index comes from the named scale:** `z-sticky` (10), `z-header` (20), `z-popover` (30), `z-float` (40), `z-overlay` (50), `z-toast` (60). Dialogs use `<Modal>`, which sits above all of them without a z-index.
+- **Rule numbers in copy** come from the constants: `STARTING_BUDGET`, `ROSTER_SIZE`, `DEFAULT_POOL` (`domain/types.ts`), `SERIES_GAMES` (`domain/simulation/simulation.ts`).
 - Repeated class strings (primary button, card) become a shared component in `src/components/ui/index`, not a copied constant.
 - Responsive: mobile first; add `sm:`/`md:` for larger screens.
 

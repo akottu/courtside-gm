@@ -65,7 +65,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 
 const primaryBtn =
-  "inline-flex min-h-14 items-center justify-center rounded-[14px] bg-amber-500 px-6 text-lg font-extrabold text-neutral-950 transition hover:bg-amber-400 active:scale-[0.98] disabled:opacity-50";
+  "inline-flex min-h-14 items-center justify-center rounded-[14px] bg-brand-500 px-6 text-lg font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.98] disabled:opacity-50";
 const secondaryBtn =
   "inline-flex min-h-14 items-center justify-center rounded-[14px] border border-neutral-700 px-5 font-semibold text-neutral-200 transition hover:border-neutral-500 disabled:opacity-50";
 
@@ -227,7 +227,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           <InviteByName matchLink={link} />
           <p className="text-xs text-neutral-500">
             or join code{" "}
-            <span className="font-mono text-base font-bold tracking-widest text-amber-400">{match.code}</span>
+            <span className="font-mono text-base font-bold tracking-widest text-brand-400">{match.code}</span>
           </p>
           <div className="grid w-full grid-cols-[2fr_1fr] gap-2">
             <button
@@ -317,7 +317,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <SiteHeader />
         <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-4 px-4 py-8">
           <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Sealed list &middot; {cat}</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-brand-400">Sealed list &middot; {cat}</p>
             <h1 className="mt-1 text-2xl font-extrabold text-white">You vs {opp}</h1>
             <p className="mt-1 text-xs text-neutral-500">
               <IconText
@@ -340,7 +340,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           {errorLine}
           {canClaimForfeit(match, user.id) && (
             <button
-              className="text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-amber-400"
+              className="text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-brand-400"
               disabled={busy}
               onClick={() => void act({ op: "forfeit", id: match.id })}
             >
@@ -372,7 +372,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           ].map((p, i) => (
             <div
               key={p.who}
-              className={`flex flex-col items-center gap-1.5 rounded-[18px] border px-2.5 py-4 ${p.ready ? "border-emerald-900 bg-[#0b1a10]" : i === 0 ? "border-amber-700 bg-[#1a1305]" : "border-neutral-800 bg-[#121212]"}`}
+              className={`flex flex-col items-center gap-1.5 rounded-[18px] border px-2.5 py-4 ${p.ready ? "border-emerald-900 bg-[#0b1a10]" : i === 0 ? "border-brand-700 bg-brand-tint" : "border-neutral-800 bg-surface"}`}
               style={{ order: i === 0 ? 0 : 2 }}
             >
               <span className="max-w-full truncate text-[15px] font-bold text-white">{p.who}</span>
@@ -443,7 +443,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               <button
                 onClick={() => setRosterTab("mine")}
                 className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition ${
-                  rosterTab === "mine" ? "bg-amber-500/15 text-amber-400" : "text-neutral-500 hover:text-neutral-300"
+                  rosterTab === "mine" ? "bg-brand-500/15 text-brand-400" : "text-neutral-500 hover:text-neutral-300"
                 }`}
               >
                 Your Roster
@@ -484,14 +484,14 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   key={s.history.length}
                   className={`animate-pop w-full rounded-xl border px-3 py-2 text-center ${
                     s.phase === "placing"
-                      ? "border-amber-500/40 bg-amber-500/5 text-sm text-neutral-300"
+                      ? "border-brand-500/40 bg-brand-500/5 text-sm text-neutral-300"
                       : "border-neutral-800 bg-neutral-900/60 text-xs text-neutral-400"
                   }`}
                 >
                   Last round: <span className="font-semibold text-neutral-200">{last.player.name}</span> &mdash; you{" "}
                   {last.userPassed ? "passed" : `$${last.userBid}`}, {opp}{" "}
                   {last.cpuPassed ? "passed" : `$${last.cpuBid}`} <Icon name="arrow_forward" />{" "}
-                  <span className={last.winner === "user" ? "font-bold text-amber-400" : "font-bold text-neutral-300"}>
+                  <span className={last.winner === "user" ? "font-bold text-brand-400" : "font-bold text-neutral-300"}>
                     {last.winner === "user"
                       ? "you won"
                       : last.winner === "cpu"
@@ -541,7 +541,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                         />
                       ) : (
                         <>
-                          <p className="rounded-full border border-violet-400/30 bg-violet-400/10 px-3 py-0.5 text-[11px] font-semibold text-violet-300">
+                          <p className="rounded-full border border-violet-400/30 bg-violet-400/10 px-3 py-0.5 text-2xs font-semibold text-violet-300">
                             <Icon name="my_location" /> You&rsquo;re putting up
                           </p>
                           <PlayerCard key={picked.id} player={picked} showRating size="md" />
@@ -570,7 +570,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                           </button>
                         </>
                       )}
-                      <p className="text-[11px] text-neutral-600">
+                      <p className="text-2xs text-neutral-600">
                         {mine
                           ? match.format === "live"
                             ? "Run out of time and the best player left goes up for you."
@@ -613,8 +613,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       on.
                     </p>
                   ) : view.myBidIn ? (
-                    <div className="w-full rounded-xl border border-amber-500/40 bg-amber-500/5 px-4 py-3 text-center">
-                      <p className="text-sm font-semibold text-amber-300">
+                    <div className="w-full rounded-xl border border-brand-500/40 bg-brand-500/5 px-4 py-3 text-center">
+                      <p className="text-sm font-semibold text-brand-300">
                         Locked in: {myBid ? (myBid.passed ? "pass" : `$${myBid.amount}`) : "your bid"}
                       </p>
                       <p className="mt-1 text-xs text-neutral-500">
@@ -648,7 +648,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     )}
                   </p>
                   {!view.myBidIn && (
-                    <p className="-mt-2 text-[11px] text-neutral-600">
+                    <p className="-mt-2 text-2xs text-neutral-600">
                       {match.format === "live"
                         ? "If the clock runs out before you bid, you pass."
                         : `You have a day per bid. Run out and ${opp} can call time, which counts as a pass.`}
@@ -679,7 +679,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               {s.phase === "placing" &&
                 s.pendingEntry &&
                 (myPlacement ? (
-                  <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-center text-sm font-semibold text-amber-300">
+                  <p className="rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-2 text-center text-sm font-semibold text-brand-300">
                     {penaltyMode
                       ? `You won ${s.pendingEntry.player.name}! No open slot is a natural fit — pick one (penalty shown).`
                       : `You won ${s.pendingEntry.player.name}! Choose a roster slot.`}
@@ -694,7 +694,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
 
               {canClaimForfeit(match, user.id) && (
                 <button
-                  className="text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-amber-400"
+                  className="text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-brand-400"
                   disabled={busy}
                   onClick={() => void act({ op: "forfeit", id: match.id })}
                 >
@@ -790,7 +790,7 @@ function FinishedMatch({
         status={
           <div className="flex flex-col gap-3">
             <div className="text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+              <p className="text-xs font-bold uppercase tracking-widest text-brand-400">
                 Head-to-head &middot; {gameMode(mode).name}
                 {match.xfactor ? (
                   <>
@@ -802,7 +802,7 @@ function FinishedMatch({
                 )}{" "}
                 &middot; <PoolLabel id={match.category} name={categoryName(match.category)} />
               </p>
-              {match.xfactor && <p className="mt-1 text-[11px] text-neutral-500">X-Factor games aren&rsquo;t rated.</p>}
+              {match.xfactor && <p className="mt-1 text-2xs text-neutral-500">X-Factor games aren&rsquo;t rated.</p>}
               {change !== null && (
                 <RatingLine label={`${gameMode(mode).name} rating`} change={change} after={view.myRatingAfter} />
               )}
@@ -900,7 +900,7 @@ function SeatNotice({ match, userId, opp }: { match: MatchRow; userId: string; o
   }
   if (myMisses > 0) {
     return (
-      <p className={`${box} border-amber-500/40 bg-amber-500/10 text-amber-200`}>
+      <p className={`${box} border-brand-500/40 bg-brand-500/10 text-brand-200`}>
         You ran out of time {myMisses === 1 ? "once" : `${myMisses} times`} in a row. Miss {limit - myMisses} more and
         the CPU plays for you.
       </p>

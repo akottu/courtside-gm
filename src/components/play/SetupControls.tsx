@@ -28,10 +28,12 @@ export function Choice<T extends string>({
             onClick={() => onChange(v)}
             aria-pressed={value === v}
             className={`min-h-[52px] rounded-xl border px-3.5 py-2.5 text-left transition ${
-              value === v ? "border-amber-500 bg-[#1f1708]" : "border-neutral-800 bg-[#0d0d0d] hover:border-neutral-600"
+              value === v
+                ? "border-brand-500 bg-brand-selected"
+                : "border-neutral-800 bg-surface-sunken hover:border-neutral-600"
             }`}
           >
-            <span className={`block text-[15px] font-bold ${value === v ? "text-amber-400" : "text-neutral-100"}`}>
+            <span className={`block text-[15px] font-bold ${value === v ? "text-brand-400" : "text-neutral-100"}`}>
               {title}
             </span>
             <span className="block text-xs leading-snug text-neutral-400">{hint}</span>
@@ -67,8 +69,8 @@ export function Chips<T extends string | number>({
             aria-pressed={value === o}
             className={`min-h-11 min-w-0 flex-1 truncate rounded-xl border px-1 text-[13px] font-bold transition ${
               value === o
-                ? "border-amber-500 bg-[#1f1708] text-amber-400"
-                : "border-neutral-800 bg-[#0d0d0d] text-neutral-300 hover:border-neutral-600"
+                ? "border-brand-500 bg-brand-selected text-brand-400"
+                : "border-neutral-800 bg-surface-sunken text-neutral-300 hover:border-neutral-600"
             }`}
           >
             {render(o)}

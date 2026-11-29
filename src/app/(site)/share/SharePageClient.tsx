@@ -58,7 +58,7 @@ export default function SharePageClient({ params }: Props) {
     return (
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10 text-center">
         <div className="w-full rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+          <p className="text-xs font-bold uppercase tracking-widest text-brand-400">
             {catLabel} &middot; vs {opponent}
           </p>
           <p className={`mt-2 text-4xl font-extrabold ${won ? "text-emerald-400" : "text-red-400"}`}>
@@ -69,8 +69,8 @@ export default function SharePageClient({ params }: Props) {
               {lineup.map((p) => (
                 <div key={p.id} className="flex flex-col items-center gap-1">
                   <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-14 w-14" />
-                  <span className="text-[10px] text-neutral-400">{p.name.split(" ").slice(-1)[0]}</span>
-                  <span className="text-[10px] font-bold text-amber-400">{p.rating}</span>
+                  <span className="text-3xs text-neutral-400">{p.name.split(" ").slice(-1)[0]}</span>
+                  <span className="text-3xs font-bold text-brand-400">{p.rating}</span>
                 </div>
               ))}
             </div>
@@ -84,7 +84,7 @@ export default function SharePageClient({ params }: Props) {
         <div className="flex w-full max-w-sm flex-col gap-2">
           <Link
             href="/play/cpu"
-            className="rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400"
+            className="rounded-xl bg-brand-500 py-3 font-bold text-black transition hover:bg-brand-400"
           >
             Play now, free
           </Link>
@@ -121,7 +121,7 @@ export default function SharePageClient({ params }: Props) {
       <div className="flex w-full max-w-sm flex-col gap-2">
         <Link
           href={challenge ? "/" : "/play/cpu"}
-          className="rounded-xl bg-amber-500 py-3 font-bold text-black transition hover:bg-amber-400"
+          className="rounded-xl bg-brand-500 py-3 font-bold text-black transition hover:bg-brand-400"
         >
           {challenge ? "Play this week's challenge" : "Play now, free"}
         </Link>

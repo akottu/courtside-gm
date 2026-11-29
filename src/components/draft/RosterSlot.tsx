@@ -46,9 +46,9 @@ export default function RosterSlot({
     slot = placeable ? (
       <button
         onClick={() => onPlace?.(index)}
-        className="flex w-full items-center gap-2 rounded-xl border-2 border-dashed border-amber-400 bg-amber-500/10 px-3 py-3 text-left text-sm font-semibold text-amber-300 transition hover:bg-amber-500/20 animate-pulse"
+        className="flex w-full items-center gap-2 rounded-xl border-2 border-dashed border-brand-400 bg-brand-500/10 px-3 py-3 text-left text-sm font-semibold text-brand-300 transition hover:bg-brand-500/20 animate-pulse"
       >
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-amber-400/60 bg-black/40 text-[10px] font-bold">
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-brand-400/60 bg-black/40 text-3xs font-bold">
           {index + 1}
         </span>
         {penalty ? `Place here (-${penalty})` : "Place here"}
@@ -87,7 +87,7 @@ export default function RosterSlot({
             <p className="truncate text-sm font-semibold text-white">{entry.player.name}</p>
             {badge && (
               <span
-                className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold leading-none ${
+                className={`shrink-0 rounded px-1 py-0.5 text-4xs font-bold leading-none ${
                   hasChemistry ? "bg-emerald-500/20 text-emerald-400" : "bg-neutral-800 text-neutral-500"
                 }`}
               >
@@ -100,12 +100,12 @@ export default function RosterSlot({
         </div>
         {/* Right side: bid + rating info stacked vertically, right-aligned */}
         <div className="flex shrink-0 items-center gap-2">
-          <span className="font-mono text-xs text-amber-400">${entry.paid}</span>
+          <span className="font-mono text-xs text-brand-400">${entry.paid}</span>
           {showRating ? (
             <div className="flex items-center gap-1">
-              {slotPenalty > 0 && <span className="text-[10px] font-bold text-red-400">−{slotPenalty}</span>}
+              {slotPenalty > 0 && <span className="text-3xs font-bold text-red-400">−{slotPenalty}</span>}
               {hasChemistry && chemistryBonus ? (
-                <span className="text-[10px] font-bold text-emerald-400">+{chemistryBonus}</span>
+                <span className="text-3xs font-bold text-emerald-400">+{chemistryBonus}</span>
               ) : null}
               <span
                 className="font-mono text-sm font-bold"
@@ -124,7 +124,7 @@ export default function RosterSlot({
 
   return (
     <div className="flex flex-col gap-1">
-      <span className="pl-1 text-[11px] font-bold uppercase tracking-wider text-neutral-400">{positionLabel}</span>
+      <span className="pl-1 text-2xs font-bold uppercase tracking-wider text-neutral-400">{positionLabel}</span>
       {slot}
     </div>
   );

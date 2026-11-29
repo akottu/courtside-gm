@@ -23,12 +23,12 @@ What players see. Data comes in through props or hooks; actions go out through c
 - **No game numbers in copy:** read them from `domain/` constants.
 - **Navigation** with `<Link>` / `router.push`, not `window.location.href`.
 - **Every input has a label**; dialogs use `<Modal>`; loading and not-found messages use `<CenteredMessage>`.
-- **Tailwind theme tokens** over arbitrary values (`text-[11px]`, `bg-[#0a0a0a]`).
+- **Tailwind theme tokens** over arbitrary values: `text-2xs`, `bg-surface`, `brand-500`, `z-popover` (see react-standards §8), not `text-[11px]` or `bg-[#121212]`.
 
 ## Example (illustrative)
 
 ```tsx
 export default function CoinBadge({ coins }: { coins: number }) {
-  return <span className="text-amber-400">{coins} coins</span>;
+  return <span className="text-brand-400">{coins} coins</span>;
 }
 ```

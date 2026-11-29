@@ -346,13 +346,13 @@ These are the biggest changes. Do them one at a time.
 - [x] **6.7 Navigation:** done (`router.push`; `<NewGamePerUrl>` remounts a mode's game for "Run it back"; results "Play again" and account deletion are commented exceptions).
   - Replace the 23 `window.location.href = …` uses, and the `?t=${Date.now()}` hack that goes with them (e.g. `app/career/page.tsx:235`, mystery:213-220, full-gm:248-255, deficit:114).
   - `app/u/[username]/page.tsx:35` uses a plain `<a href="/">`. Use `<Link>`.
-- [ ] **6.8 Theme:**
+- [x] **6.8 Theme:** done (tokens for background, surface, brand, small sizes, z-index; Geist Mono removed, Geist Sans kept for silhouettes without preload).
   - Replace the 6 hardcoded `bg-[#0a0a0a]` with the `background` token, and fix `#0C0C0E` in `PlayerSilhouette.tsx:21`.
   - Add `brand` (amber) and `surface` tokens.
   - Add a `text-2xs` size to replace the 243 arbitrary `text-[9-11px]` sizes.
   - Add a z-index scale (e.g. `z-[9998]` in `DraftTutorial.tsx:32`).
   - Either use the Geist fonts or remove them (`layout.tsx:11-18` loads them, but `globals.css` uses system fonts).
-- [ ] **6.9 Remove hardcoded constants:**
+- [x] **6.9 Remove hardcoded constants:** done (`DEFAULT_POOL`, `SERIES_GAMES`; onboarding no longer sends new players to locked pools; Sealed List shows the real budget).
   - `DraftTutorial.tsx:41-47`: use `STARTING_BUDGET` and `ROSTER_SIZE` instead of "$25", "5 roster spots" and "best-of-7".
   - Pool ID lists appear in 7 places (`app/play/cpu/page.tsx:48`, `PoolUnlockProgress.tsx:27`, `play/CreateMatch.tsx:242`, `OnboardingOverlay.tsx:53`, `app/career/page.tsx:40`, …). Move them to domain constants.
   - Dedupe "challenge a player" (`ChallengeButton.tsx:31-41`, `ChallengeByName.tsx:53-60`).

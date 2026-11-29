@@ -17,16 +17,14 @@ export default function NotificationPrefs() {
     <div className="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
       <div className="min-w-0">
         <p className="text-sm font-semibold text-white">Daily email updates</p>
-        <p className="text-[11px] text-neutral-500">
-          Get notified about new daily themes and weekly challenge updates.
-        </p>
-        {error && <p className="text-[11px] text-red-400">Couldn&rsquo;t save: {error}</p>}
+        <p className="text-2xs text-neutral-500">Get notified about new daily themes and weekly challenge updates.</p>
+        {error && <p className="text-2xs text-red-400">Couldn&rsquo;t save: {error}</p>}
       </div>
       <button
         onClick={() => void toggle()}
         disabled={saving}
         className={`relative ml-3 inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
-          enabled ? "bg-amber-500" : "bg-neutral-700"
+          enabled ? "bg-brand-500" : "bg-neutral-700"
         } ${saving ? "opacity-50" : ""}`}
         role="switch"
         aria-checked={enabled}

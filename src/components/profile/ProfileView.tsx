@@ -20,9 +20,9 @@ const LIST_CAP = 5;
 function StatTile({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-3">
-      <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-500">{label}</p>
-      <p className="mt-1 font-mono text-2xl font-extrabold text-amber-400">{value}</p>
-      {sub && <p className="text-[11px] text-neutral-500">{sub}</p>}
+      <p className="text-2xs font-semibold uppercase tracking-widest text-neutral-500">{label}</p>
+      <p className="mt-1 font-mono text-2xl font-extrabold text-brand-400">{value}</p>
+      {sub && <p className="text-2xs text-neutral-500">{sub}</p>}
     </div>
   );
 }
@@ -75,7 +75,7 @@ export default function ProfileView({ userId }: { userId: string }) {
       <CenteredMessage
         title="Player not found"
         action={
-          <Link href="/" className="font-semibold text-amber-400 hover:text-amber-300">
+          <Link href="/" className="font-semibold text-brand-400 hover:text-brand-300">
             <Icon name="arrow_back" /> Back to the game
           </Link>
         }
@@ -93,11 +93,11 @@ export default function ProfileView({ userId }: { userId: string }) {
           </h1>
           {profile.gm_title && (
             <div>
-              <p className="text-base font-bold text-amber-200">&ldquo;{profile.gm_title}&rdquo;</p>
+              <p className="text-base font-bold text-brand-200">&ldquo;{profile.gm_title}&rdquo;</p>
               {profile.gm_title_reason &&
                 (profile.gm_title_reason as string).length < 80 &&
                 !/keeping to|distinctive|1-3 words|actually,/i.test(profile.gm_title_reason as string) && (
-                  <p className="text-[10px] italic text-neutral-600">{profile.gm_title_reason}</p>
+                  <p className="text-3xs italic text-neutral-600">{profile.gm_title_reason}</p>
                 )}
             </div>
           )}
@@ -110,7 +110,7 @@ export default function ProfileView({ userId }: { userId: string }) {
           {isFriend && <ChallengeButton targetId={userId} size="md" />}
           {!isOwnProfile && <FriendButton targetId={userId} />}
           {isOwnProfile && (
-            <Link href="/profile" className="text-xs font-semibold text-amber-400 hover:text-amber-300">
+            <Link href="/profile" className="text-xs font-semibold text-brand-400 hover:text-brand-300">
               Edit profile <Icon name="arrow_forward" />
             </Link>
           )}
@@ -128,7 +128,7 @@ export default function ProfileView({ userId }: { userId: string }) {
             <button
               onClick={() => setStatsTab("cpu")}
               className={`rounded-md px-4 py-1.5 text-xs font-semibold transition ${
-                statsTab === "cpu" ? "bg-amber-500 text-black" : "text-neutral-500 hover:text-white"
+                statsTab === "cpu" ? "bg-brand-500 text-black" : "text-neutral-500 hover:text-white"
               }`}
             >
               vs CPU
@@ -136,7 +136,7 @@ export default function ProfileView({ userId }: { userId: string }) {
             <button
               onClick={() => setStatsTab("pvp")}
               className={`rounded-md px-4 py-1.5 text-xs font-semibold transition ${
-                statsTab === "pvp" ? "bg-amber-500 text-black" : "text-neutral-500 hover:text-white"
+                statsTab === "pvp" ? "bg-brand-500 text-black" : "text-neutral-500 hover:text-white"
               }`}
             >
               vs GMs
@@ -175,7 +175,7 @@ export default function ProfileView({ userId }: { userId: string }) {
             {(games ?? []).length > LIST_CAP && (
               <button
                 onClick={() => setShowAllGames((v) => !v)}
-                className="mt-2 text-xs font-semibold text-neutral-500 hover:text-amber-400 transition"
+                className="mt-2 text-xs font-semibold text-neutral-500 hover:text-brand-400 transition"
               >
                 {showAllGames ? "Show less" : `Show all ${(games ?? []).length}`}
               </button>
@@ -184,7 +184,7 @@ export default function ProfileView({ userId }: { userId: string }) {
         </>
       )}
 
-      <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 transition hover:text-amber-400">
+      <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 transition hover:text-brand-400">
         <Icon name="arrow_back" /> Back to the game
       </Link>
     </main>

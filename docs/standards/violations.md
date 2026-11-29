@@ -38,8 +38,8 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 - [ ] **Very large files:** `src/domain/progression/achievements.ts` (3,810 lines), `src/server/matchServer.ts` (1,161), `src/app/group/[id]/page.tsx` (1,152), `src/app/match/[id]/page.tsx` (967), `src/components/play/AlternativeModes.tsx` (901), `src/server/groupOps.ts` (821), `src/domain/draft/draft.ts` (809), `src/domain/cpu/cpu.ts` (804), `src/domain/progression/missions.ts` (753), `src/app/playoff-run/page.tsx` (719), `src/app/play/cpu/page.tsx` (666), `src/domain/progression/poolUnlocks.ts` (659), `src/components/group/GroupGauntlet.tsx` (623). Phase 5.
 - [x] ~~Confusing names~~: `weeklyChallenge.ts`, `lineupChallenges.ts`, `draft/DraftBudgetBar.tsx` (Phase 4).
 - [ ] **Eastern-time math repeated:** 9 files compute the Eastern day themselves (`America/New_York`) instead of using `currentDay()`: `weeklyChallenge`, `dailyPoll`, `rewards`, `useStreak`, `funnelReport`, `franchise`, `homeLoaders`, `dailyThemes`, `src/app/api/tournament/route.ts`. Phase 5.
-- [ ] **Hardcoded rule text:** `DraftTutorial.tsx` states "$25", "5 roster spots", "best-of-7" instead of reading the constants. Phase 6.
-- [ ] **Pool id lists repeated** in several pages and components. Phase 6.
+- [x] ~~Hardcoded rule text~~ in the UI: the tutorial, onboarding, home page and mode tagline read `STARTING_BUDGET`, `ROSTER_SIZE`, `SERIES_GAMES` (Phase 6.9). Still prose: the SEO and link-preview descriptions in `layout.tsx` / `opengraph-image.tsx` ("$25", "five legends").
+- [x] ~~Pool id lists repeated~~: the fallback is `DEFAULT_POOL` (`domain/types.ts`); onboarding starts a `random` pool the player has. The remaining lists each have one purpose and a name (career opponents, CPU arena, pool groups); the tournament's weekly list moves with Phase 5.6.
 - [ ] **The browser checks are stale:** `tests/e2e/verify-autodraft.mjs` and `verify-ux.mjs` (from 2026-08) look for buttons the draft screen no longer has ("Lock In Bid") and never reach the results, on `main` as well. Rewrite them, and run them in CI. Phase 7.
 - [ ] **Untested domain code:** `cpu`, `chemistry`, `positionPenalty`, `coins`, `missions`, `draftRules`, `fullGm`, `blacktop`, `boxScore`, `tiers`, `stats`, `cpuBrain`, `cpuArena`, `dailyPoll` and others. (New tests exist for franchise, luck/rating, new modes and pool data.) Phase 7.
 
@@ -58,6 +58,6 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 
 ## Styling
 
-- [ ] **412 arbitrary font sizes** (`text-[11px]` etc.). Phase 6.
-- [ ] **Hardcoded background color** `bg-[#0a0a0a]` (4) instead of the `background` token; no `brand`/`surface` tokens. Phase 6.
-- [ ] **Ad-hoc z-index values** (e.g. `z-[9998]`). Phase 6.
+- [x] ~~Arbitrary small font sizes~~: `text-2xs` / `3xs` / `4xs` (11 / 10 / 9 px) replace 258 of them (Phase 6.8). About 150 one-off display sizes (`text-[15px]`, `text-[28px]`…) remain; give a size a token when it's reused.
+- [x] ~~Hardcoded colors~~: `background`, `surface`, `surface-sunken`, `brand` (amber, plus `brand-tint`, `brand-selected`) tokens; `amber-*` in the UI is now `brand-*` (Phase 6.8). Hex stays where Tailwind can't reach: emails, share cards, `global-error.tsx`, `icon.svg`. About 30 one-off tints (`bg-[#140f1f]`…) remain.
+- [x] ~~Ad-hoc z-index values~~: a named scale, `z-sticky` to `z-toast` (Phase 6.8).

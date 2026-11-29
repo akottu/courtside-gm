@@ -4,6 +4,8 @@ import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Modal from "@/components/ui/Modal";
+import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
+import { SERIES_GAMES } from "@/domain/simulation/simulation";
 
 const STORAGE_KEY = "cgm-onboarded";
 
@@ -17,8 +19,7 @@ const STEPS = [
   {
     emoji: "💰",
     title: "Blind Bid Drafting",
-    description:
-      "You get $25 to fill 5 roster slots. Players appear one at a time — bid without seeing what the other side bids. Highest bid wins.",
+    description: `You get $${STARTING_BUDGET} to fill ${ROSTER_SIZE} roster slots. Players appear one at a time — bid without seeing what the other side bids. Highest bid wins.`,
   },
   {
     emoji: "⭐",
@@ -29,8 +30,7 @@ const STEPS = [
   {
     emoji: "🏆",
     title: "Win the Series",
-    description:
-      "After the draft, your 5-player squad plays a best-of-7 series. Position fit, chemistry, and a little luck decide who wins.",
+    description: `After the draft, your ${ROSTER_SIZE}-player squad plays a best-of-${SERIES_GAMES} series. Position fit, chemistry, and a little luck decide who wins.`,
   },
 ];
 
@@ -60,9 +60,8 @@ export default function OnboardingOverlay() {
 
   function playNow() {
     dismiss();
-    const pools = ["modern-day", "hall-of-fame", "fan-favorites", "all-stars"];
-    const pool = pools[Math.floor(Math.random() * pools.length)];
-    router.push(`/draft?category=${pool}`);
+    // "random": the draft page picks one of the pools this player has (a new player has only the default).
+    router.push("/draft?category=random");
   }
 
   if (!visible) return null;
@@ -79,7 +78,7 @@ export default function OnboardingOverlay() {
             <div
               key={i}
               className={`h-1.5 rounded-full transition-all ${
-                i === step ? "w-6 bg-amber-500" : i < step ? "w-1.5 bg-amber-500/50" : "w-1.5 bg-neutral-700"
+                i === step ? "w-6 bg-brand-500" : i < step ? "w-1.5 bg-brand-500/50" : "w-1.5 bg-neutral-700"
               }`}
             />
           ))}
@@ -109,14 +108,14 @@ export default function OnboardingOverlay() {
           {isLast ? (
             <button
               onClick={playNow}
-              className="flex-1 rounded-xl bg-amber-500 py-3 text-sm font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
+              className="flex-1 rounded-xl bg-brand-500 py-3 text-sm font-bold text-black transition hover:bg-brand-400 active:scale-[0.98]"
             >
               Play my first game <Icon name="arrow_forward" />
             </button>
           ) : (
             <button
               onClick={() => setStep((s) => s + 1)}
-              className="flex-1 rounded-xl bg-amber-500 py-3 text-sm font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
+              className="flex-1 rounded-xl bg-brand-500 py-3 text-sm font-bold text-black transition hover:bg-brand-400 active:scale-[0.98]"
             >
               Next
             </button>

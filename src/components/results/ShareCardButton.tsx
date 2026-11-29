@@ -66,7 +66,7 @@ export default function ShareCardButton({ roster, series, avgRating, category, p
     <button
       onClick={() => void handleShare()}
       disabled={generating}
-      className="flex items-center gap-2 rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/20 disabled:opacity-50"
+      className="flex items-center gap-2 rounded-xl border border-brand-500/50 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20 disabled:opacity-50"
     >
       <svg
         width="16"

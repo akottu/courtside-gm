@@ -42,7 +42,7 @@ export default function DeleteAccount() {
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-sm font-semibold text-white">Delete account</p>
-            <p className="text-[11px] text-neutral-500">
+            <p className="text-2xs text-neutral-500">
               Removes your games, ratings, coins and everything else for good.
             </p>
           </div>

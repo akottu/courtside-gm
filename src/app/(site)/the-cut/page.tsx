@@ -38,7 +38,7 @@ export default function TheCutPage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pb-16 pt-6">
       <header className="flex flex-col gap-2">
-        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: CUT_COLOR }}>
+        <p className="text-3xs font-bold uppercase tracking-widest" style={{ color: CUT_COLOR }}>
           Last GM standing
         </p>
         <h1 className="flex items-center gap-2 text-3xl font-extrabold text-white">
@@ -100,11 +100,11 @@ export default function TheCutPage() {
 
       <p className="text-sm text-neutral-400">
         Rather play people?{" "}
-        <Link href="/play/friends?mode=gauntlet" className="font-semibold text-amber-400">
+        <Link href="/play/friends?mode=gauntlet" className="font-semibold text-brand-400">
           Make a game for friends
         </Link>{" "}
         (any empty seats can be CPUs), or join one on{" "}
-        <Link href="/play/online" className="font-semibold text-amber-400">
+        <Link href="/play/online" className="font-semibold text-brand-400">
           Online
         </Link>
         .

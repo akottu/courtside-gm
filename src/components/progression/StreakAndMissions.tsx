@@ -126,9 +126,9 @@ export default function StreakAndMissions() {
           Missions
         </h2>
         {streak > 0 ? (
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#1f1708] px-3 py-1.5 text-sm font-bold text-amber-400">
+          <span className="inline-flex items-center gap-2 rounded-full bg-brand-selected px-3 py-1.5 text-sm font-bold text-brand-400">
             <Icon name="local_fire_department" /> {streak}-day streak
-            <span className="font-normal text-amber-500/70">
+            <span className="font-normal text-brand-500/70">
               {playedToday ? "· safe for today" : "· play today to keep it"}
               {bestStreak > streak && ` · best ${bestStreak}`}
             </span>
@@ -217,13 +217,13 @@ function MissionColumn({
                 {r.completed ? (
                   <Icon name="check" className={`shrink-0 ${accent.text}`} />
                 ) : (
-                  <span className="shrink-0 font-mono text-xs font-bold text-amber-500/70">+{pay.each}</span>
+                  <span className="shrink-0 font-mono text-xs font-bold text-brand-500/70">+{pay.each}</span>
                 )}
               </li>
             ))}
       </ul>
-      <p className="text-[11px] text-neutral-500">
-        All three: <span className="font-semibold text-amber-500/80">+{pay.all} bonus</span>
+      <p className="text-2xs text-neutral-500">
+        All three: <span className="font-semibold text-brand-500/80">+{pay.all} bonus</span>
       </p>
     </>
   );

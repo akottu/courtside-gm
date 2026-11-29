@@ -33,7 +33,7 @@ export default function TraitChip({ playerId }: { playerId: number }) {
   return (
     <span
       title={`${t.name} (${t.chance}% each game): ${t.text}`}
-      className={`inline-flex max-w-full shrink-0 items-center gap-1 truncate rounded-full border px-1.5 py-px text-[10px] font-semibold leading-tight ${tone}`}
+      className={`inline-flex max-w-full shrink-0 items-center gap-1 truncate rounded-full border px-1.5 py-px text-3xs font-semibold leading-tight ${tone}`}
     >
       <span>
         <EmojiIcon emoji={t.emoji} />
@@ -64,9 +64,7 @@ export function TraitNote({ playerId, className = "" }: { playerId: number; clas
           <EmojiIcon emoji={t.emoji} />
         </span>
         <span className={`min-w-0 font-semibold ${buff ? "text-emerald-300" : "text-red-300"}`}>{t.name}</span>
-        <span className="ml-auto shrink-0 pl-2 text-[10px] font-medium text-neutral-500">
-          {t.chance}% chance per game
-        </span>
+        <span className="ml-auto shrink-0 pl-2 text-3xs font-medium text-neutral-500">{t.chance}% chance per game</span>
       </p>
       <p className="mt-0.5 text-[12px] leading-snug text-neutral-400">{t.text}</p>
     </div>

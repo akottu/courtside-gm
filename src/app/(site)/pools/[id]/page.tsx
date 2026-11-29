@@ -44,7 +44,7 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 pb-16 pt-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav className="text-sm font-semibold text-neutral-500">
-        <Link href="/pools" className="hover:text-amber-400">
+        <Link href="/pools" className="hover:text-brand-400">
           Player pools
         </Link>{" "}
         · {pool.group}
@@ -59,7 +59,7 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
         </p>
       </header>
 
-      <section className="flex flex-col gap-3 rounded-[18px] border border-amber-700 bg-[#1a1305] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-3 rounded-[18px] border border-brand-700 bg-brand-tint p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-neutral-200">
           {pool.unlock.free ? (
             <>Free to play, no sign-up needed.</>
@@ -72,7 +72,7 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
         </p>
         <Link
           href={pool.unlock.free ? `/draft?category=${pool.id}` : "/draft?category=modern-day"}
-          className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] bg-amber-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-amber-400"
+          className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] bg-brand-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-brand-400"
         >
           {pool.unlock.free ? `Draft ${pool.name}` : "Start with Modern Day"}
         </Link>
@@ -84,7 +84,7 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
         </h2>
         <div className="overflow-x-auto rounded-xl border border-neutral-800">
           <table className="w-full min-w-[480px] text-left text-sm">
-            <thead className="bg-neutral-900 text-[11px] uppercase tracking-wider text-neutral-500">
+            <thead className="bg-neutral-900 text-2xs uppercase tracking-wider text-neutral-500">
               <tr>
                 <th className="px-3 py-2 font-bold">Player</th>
                 <th className="px-3 py-2 text-right font-bold">Rating</th>
@@ -114,13 +114,13 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
       </section>
 
       <nav className="flex flex-wrap gap-4 border-t border-neutral-800 pt-5 text-sm font-semibold text-neutral-400">
-        <Link href="/pools" className="hover:text-amber-400">
+        <Link href="/pools" className="hover:text-brand-400">
           All player pools
         </Link>
-        <Link href="/how-to-play" className="hover:text-amber-400">
+        <Link href="/how-to-play" className="hover:text-brand-400">
           How to play
         </Link>
-        <Link href="/" className="hover:text-amber-400">
+        <Link href="/" className="hover:text-brand-400">
           Home
         </Link>
       </nav>

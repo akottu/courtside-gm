@@ -31,13 +31,13 @@ import { useGameOrigin } from "@/hooks/gameOrigin";
 function SignInNudge() {
   const { signInWithGoogle } = useAuth();
   return (
-    <div className="mx-auto w-full max-w-sm rounded-xl border border-amber-500/30 bg-amber-500/5 px-5 py-4 text-center">
-      <p className="text-sm font-semibold text-amber-300">
+    <div className="mx-auto w-full max-w-sm rounded-xl border border-brand-500/30 bg-brand-500/5 px-5 py-4 text-center">
+      <p className="text-sm font-semibold text-brand-300">
         Sign in to save your stats and compete in the weekly challenge
       </p>
       <button
         onClick={() => void signInWithGoogle()}
-        className="mt-3 rounded-lg bg-amber-500 px-4 py-2 text-sm font-bold text-black transition hover:bg-amber-400"
+        className="mt-3 rounded-lg bg-brand-500 px-4 py-2 text-sm font-bold text-black transition hover:bg-brand-400"
       >
         Sign in with Google
       </button>
@@ -241,7 +241,7 @@ export default function ResultsPage() {
               <button
                 onClick={() => void handleCreateChallenge()}
                 disabled={challengeCreating}
-                className="rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/20 disabled:opacity-50"
+                className="rounded-xl border border-brand-500/50 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20 disabled:opacity-50"
               >
                 <IconText text={challengeCreating ? "Creating…" : "🔗 Challenge a friend"} />
               </button>
@@ -249,7 +249,7 @@ export default function ResultsPage() {
           {beatMyLineupId && (
             <Link
               href={`/challenge/${beatMyLineupId}`}
-              className="rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/20"
+              className="rounded-xl border border-brand-500/50 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20"
             >
               See challenge results <Icon name="arrow_forward" />
             </Link>
@@ -262,8 +262,8 @@ export default function ResultsPage() {
           Final lineups
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-[#121212] p-3 sm:p-4">
-            <h3 className="mb-2.5 px-1 text-xs font-bold uppercase tracking-[0.16em] text-amber-400">
+          <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4">
+            <h3 className="mb-2.5 px-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-400">
               Your Squad &mdash; {userBase.toFixed(1)}
               {userFinal !== userBase && (
                 <>
@@ -295,7 +295,7 @@ export default function ResultsPage() {
               )}
             </div>
           </div>
-          <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-[#121212] p-3 sm:p-4">
+          <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4">
             <h3 className="mb-2.5 px-1 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
               CPU Squad &mdash; {cpuBase.toFixed(1)}
               {cpuFinal !== cpuBase && (

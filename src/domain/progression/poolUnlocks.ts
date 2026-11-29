@@ -15,6 +15,7 @@ import { THEMES } from "./dailyThemes";
 import playersData from "@/content/players.json";
 import { poolEntries } from "@/domain/players/poolData";
 import type { Player } from "@/domain/types";
+import { DEFAULT_POOL } from "@/domain/types";
 
 const ALL_PLAYERS = new Map((playersData as Player[]).map((p) => [p.id, p]));
 
@@ -176,7 +177,7 @@ const MEMBER_POOL_RULES: [poolId: string, needed: number, description: string, c
 
 export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   // Starter — always free
-  { poolId: "modern-day", description: "Free", cost: 0 },
+  { poolId: DEFAULT_POOL, description: "Free", cost: 0 },
   { poolId: "fan-favorites", description: "Free to unlock", cost: 100 },
   { poolId: "highlight-reel", description: "Free to unlock", cost: 100 },
   { poolId: "clutch", description: "Free to unlock", cost: 100 },

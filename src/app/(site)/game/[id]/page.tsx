@@ -106,7 +106,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
       <CenteredMessage
         title="Game not found"
         action={
-          <Link href="/" className="font-semibold text-amber-400">
+          <Link href="/" className="font-semibold text-brand-400">
             <Icon name="arrow_back" /> Back home
           </Link>
         }

@@ -36,7 +36,7 @@ export default function JoinByCode() {
           placeholder="Have a join code?"
           maxLength={6}
           aria-label="Join code"
-          className="min-h-11 w-full min-w-0 rounded-xl border border-neutral-700 bg-[#0d0d0d] px-3 font-mono text-[16px] uppercase tracking-widest text-white placeholder:text-xs placeholder:tracking-wider placeholder:text-neutral-500 focus:border-amber-500 focus:outline-none"
+          className="min-h-11 w-full min-w-0 rounded-xl border border-neutral-700 bg-surface-sunken px-3 font-mono text-[16px] uppercase tracking-widest text-white placeholder:text-xs placeholder:tracking-wider placeholder:text-neutral-500 focus:border-brand-500 focus:outline-none"
         />
         <button
           onClick={() => void go()}

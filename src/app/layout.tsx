@@ -12,10 +12,13 @@ import { AuthProvider } from "@/hooks/AuthContext";
 import { GameProvider } from "@/hooks/GameContext";
 import { SitePresenceProvider } from "@/hooks/sitePresence";
 
+// Geist Sans: only the player silhouettes' lettering uses it (components/ui/PlayerSilhouette),
+// so it isn't preloaded; the page text is the system font (globals.css).
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
   variable: "--font-geist-sans",
   weight: "100 900",
+  preload: false,
 });
 // The recap's headline face: Barlow Condensed, a broadcast-style condensed
 // sans with full accented Latin (SIL Open Font License, app/fonts/BarlowCondensed-OFL.txt).
@@ -26,11 +29,6 @@ const recapFont = localFont({
   ],
   variable: "--font-recap",
   display: "swap",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
 });
 
 const DESCRIPTION =
@@ -128,7 +126,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} ${recapFont.variable} antialiased bg-[#0a0a0a] text-white`}
+        className={`${geistSans.variable} ${recapFont.variable} antialiased bg-background text-white`}
       >
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <AuthProvider>

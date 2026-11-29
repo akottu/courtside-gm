@@ -9,15 +9,15 @@ import type { IconName } from "./iconPaths";
  */
 
 /** A plain card. */
-export const card = "rounded-[18px] border border-neutral-800 bg-[#121212]";
+export const card = "rounded-[18px] border border-neutral-800 bg-surface";
 /** The amber card for the main thing to play. */
-export const playCard = "rounded-[22px] border border-amber-700 bg-[#1a1305]";
+export const playCard = "rounded-[22px] border border-brand-700 bg-brand-tint";
 /** The teal card for online and live things. */
 export const onlineCard = "rounded-[22px] border border-[#1e3a3a] bg-[#0b1414]";
 
 /** Buttons. Every one is at least 44px tall. */
 export const btnPrimary =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-[14px] bg-amber-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-amber-400 active:scale-[0.98] disabled:opacity-50";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-[14px] bg-brand-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.98] disabled:opacity-50";
 export const btnOutline =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-neutral-700 px-4 text-sm font-semibold text-neutral-200 transition hover:border-neutral-500 hover:text-white disabled:opacity-50";
 /** The weekly challenge's button (sky, like weekly missions). */

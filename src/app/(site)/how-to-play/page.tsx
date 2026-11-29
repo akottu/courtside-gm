@@ -98,7 +98,7 @@ export default function HowToPlayPage() {
             A blind-bid NBA draft. You and your opponent each get <strong className="text-white">$25</strong>. Ten
             players are dealt from a pool, and they come up one at a time. Bid in secret; the higher bid gets him. Fill
             five spots, PG to C, then your teams play a simulated best-of-7.{" "}
-            <Link href="/draft" className="font-semibold text-amber-400">
+            <Link href="/draft" className="font-semibold text-brand-400">
               Start a draft
             </Link>
             , no sign-up needed.

@@ -173,7 +173,7 @@ export default function TournamentPage() {
           </button>
           <button
             onClick={() => router.push("/")}
-            className="flex-1 rounded-xl bg-amber-500 py-3 text-sm font-bold text-black transition hover:bg-amber-400"
+            className="flex-1 rounded-xl bg-brand-500 py-3 text-sm font-bold text-black transition hover:bg-brand-400"
           >
             Home
           </button>
@@ -193,11 +193,11 @@ export default function TournamentPage() {
       </div>
 
       {!user && !authLoading && (
-        <div className="w-full rounded-xl border border-amber-500/30 bg-amber-500/5 px-5 py-4 text-center">
-          <p className="text-sm font-semibold text-amber-300">Sign in to enter the tournament</p>
+        <div className="w-full rounded-xl border border-brand-500/30 bg-brand-500/5 px-5 py-4 text-center">
+          <p className="text-sm font-semibold text-brand-300">Sign in to enter the tournament</p>
           <button
             onClick={() => void signInWithGoogle()}
-            className="mt-3 rounded-lg bg-amber-500 px-4 py-2 text-sm font-bold text-black transition hover:bg-amber-400"
+            className="mt-3 rounded-lg bg-brand-500 px-4 py-2 text-sm font-bold text-black transition hover:bg-brand-400"
           >
             Sign in with Google
           </button>

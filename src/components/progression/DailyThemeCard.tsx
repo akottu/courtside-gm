@@ -154,7 +154,7 @@ export default function DailyThemeCard({
           {past ? "You finished" : "You\u2019re"} <span className="font-bold text-emerald-300">{ordinal(myRank)}</span>{" "}
           &middot; team {mine.avgRating.toFixed(1)}
           {myRank <= PAID && (
-            <span className="ml-1.5 font-semibold text-amber-500/80">+{REWARDS[myRank - 1]} coins</span>
+            <span className="ml-1.5 font-semibold text-brand-500/80">+{REWARDS[myRank - 1]} coins</span>
           )}
         </p>
       ) : past && user && ranked ? (
@@ -191,7 +191,7 @@ export default function DailyThemeCard({
             ))}
           </div>
           {/* How the board is ranked; the live board also says what it pays. */}
-          <p className="text-[11px] text-neutral-600 md:self-end">
+          <p className="text-2xs text-neutral-600 md:self-end">
             {past ? "Ranked" : "Live standings · ranked"} by team rating · wins only
             {!past && ` · top ${PAID} earn coins at midnight`}
           </p>
@@ -210,7 +210,7 @@ export default function DailyThemeCard({
             <ol className="flex flex-col gap-1.5 md:self-start">
               <li
                 aria-hidden
-                className="flex items-center gap-3 px-3 text-[10px] font-bold uppercase tracking-wider text-neutral-600"
+                className="flex items-center gap-3 px-3 text-3xs font-bold uppercase tracking-wider text-neutral-600"
               >
                 <span className="w-5 shrink-0 text-center">#</span>
                 <span className="flex-1 pl-[38px]">GM</span>
@@ -228,8 +228,8 @@ export default function DailyThemeCard({
                     }}
                     className={`flex min-h-[54px] items-center gap-3 rounded-xl border px-3 py-2 transition cursor-pointer ${
                       isMe
-                        ? "border-amber-500/50 bg-amber-500/5 hover:border-amber-500/40"
-                        : "border-neutral-800 bg-neutral-900/40 hover:border-amber-500/40"
+                        ? "border-brand-500/50 bg-brand-500/5 hover:border-brand-500/40"
+                        : "border-neutral-800 bg-neutral-900/40 hover:border-brand-500/40"
                     }`}
                   >
                     <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">
@@ -241,13 +241,11 @@ export default function DailyThemeCard({
                       className="flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
                     >
                       <span className="flex items-center gap-1.5">
-                        <span className="text-sm font-semibold text-white hover:text-amber-300">{e.displayName}</span>
-                        {isMe && <span className="text-[10px] font-bold uppercase text-amber-400">you</span>}
+                        <span className="text-sm font-semibold text-white hover:text-brand-300">{e.displayName}</span>
+                        {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
                       </span>
                       {e.gmTitle && (
-                        <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">
-                          {e.gmTitle}
-                        </span>
+                        <span className="text-3xs font-bold uppercase tracking-wide text-neutral-500">{e.gmTitle}</span>
                       )}
                     </Link>
                     <span
@@ -258,8 +256,8 @@ export default function DailyThemeCard({
                       {formatResult(e.seriesResult, e.userWon)}
                     </span>
                     <span className="flex w-14 shrink-0 flex-col items-end leading-tight">
-                      <span className="font-mono text-sm font-bold text-amber-400">{e.avgRating.toFixed(1)}</span>
-                      <span className="font-mono text-[10px] text-amber-500/60">+{REWARDS[i]}</span>
+                      <span className="font-mono text-sm font-bold text-brand-400">{e.avgRating.toFixed(1)}</span>
+                      <span className="font-mono text-3xs text-brand-500/60">+{REWARDS[i]}</span>
                     </span>
                   </li>
                 );

@@ -28,7 +28,7 @@ export default function NominationPicker({
         <p className="text-sm font-bold text-violet-300">
           <Icon name="my_location" /> Your nomination
         </p>
-        <p className="text-[11px] text-neutral-400">
+        <p className="text-2xs text-neutral-400">
           Pick who goes up for bid next. You&rsquo;ll bid on them right after.
         </p>
       </div>
@@ -46,7 +46,7 @@ export default function NominationPicker({
       </div>
       {held.length > 0 && (
         <div className="flex flex-col gap-1.5">
-          <p className="text-center text-[10px] font-bold uppercase tracking-widest text-neutral-600">
+          <p className="text-center text-3xs font-bold uppercase tracking-widest text-neutral-600">
             Unsold · back once the rest have gone up
           </p>
           {held.map((p) => (
@@ -76,7 +76,7 @@ export function NominatedBy({ draft, opponent }: { draft: DraftState; opponent: 
   const by = draft.nomination?.by;
   if (!by) return null;
   return (
-    <p className="rounded-full border border-violet-400/30 bg-violet-400/10 px-3 py-0.5 text-[11px] font-semibold text-violet-300">
+    <p className="rounded-full border border-violet-400/30 bg-violet-400/10 px-3 py-0.5 text-2xs font-semibold text-violet-300">
       <Icon name="my_location" /> Nominated by {by === "user" ? "you" : opponent}
     </p>
   );

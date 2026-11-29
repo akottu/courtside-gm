@@ -45,7 +45,7 @@ export default function MysteryCard({ revealed }: { revealed: RevealedHints }) {
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-2 py-0.5 text-[10px] font-medium text-violet-300">
+    <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-2 py-0.5 text-3xs font-medium text-violet-300">
       {children}
     </span>
   );
@@ -68,7 +68,7 @@ export function HintShop({
 }) {
   return (
     <div className="w-full">
-      <p className="mb-1.5 text-center text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+      <p className="mb-1.5 text-center text-3xs font-bold uppercase tracking-widest text-neutral-500">
         Buy hints{spent !== undefined ? ` · spent $${spent}` : ""}
       </p>
       <div className="grid grid-cols-5 gap-1.5">
@@ -89,8 +89,8 @@ export function HintShop({
                     : "border-neutral-700 text-neutral-400 hover:border-violet-400 hover:text-violet-300"
               }`}
             >
-              <span className="text-[10px] font-bold capitalize">{hint}</span>
-              <span className="text-[9px] text-neutral-600">{has ? <Icon name="check" /> : `$${cost}`}</span>
+              <span className="text-3xs font-bold capitalize">{hint}</span>
+              <span className="text-4xs text-neutral-600">{has ? <Icon name="check" /> : `$${cost}`}</span>
             </button>
           );
         })}

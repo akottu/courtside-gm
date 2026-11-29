@@ -94,10 +94,10 @@ export default function GroupPage({ params }: { params: { id: string } }) {
 function GuestRejoinCode({ code }: { code: string }) {
   return (
     <div
-      className="fixed bottom-3 left-3 z-40 rounded-xl border border-neutral-700 bg-neutral-900/95 px-3 py-2 text-left shadow-lg"
+      className="fixed bottom-3 left-3 z-float rounded-xl border border-neutral-700 bg-neutral-900/95 px-3 py-2 text-left shadow-lg"
       title="To rejoin from another device, enter your name and this code"
     >
-      <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Rejoin code</p>
+      <p className="text-3xs font-bold uppercase tracking-widest text-neutral-500">Rejoin code</p>
       <p className="font-mono text-sm font-bold tracking-[0.2em] text-violet-300">{code}</p>
     </div>
   );
@@ -320,7 +320,7 @@ function GroupPageInner({
           <button onClick={() => void signInWithGoogle()} className={secondaryBtn}>
             Sign in with Google
           </button>
-          <p className="text-[11px] text-neutral-600">Sign in to track your wins, achievements, and play online.</p>
+          <p className="text-2xs text-neutral-600">Sign in to track your wins, achievements, and play online.</p>
         </div>
       </Shell>
     );
@@ -427,13 +427,11 @@ function GroupPageInner({
                     {/* The host picks the level beside the name, so it isn't repeated in it. */}
                     {m.cpu && runs ? m.name.replace(/\s*\(.*\)$/, "") : m.name}
                     {m.user_id === effectiveUserId && (
-                      <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-400">you</span>
+                      <span className="ml-1.5 text-3xs font-bold uppercase text-brand-400">you</span>
                     )}
                   </span>
                   <span className="flex shrink-0 items-center gap-2">
-                    {!online && m.user_id === match.host_id && (
-                      <span className="text-[11px] text-neutral-500">host</span>
-                    )}
+                    {!online && m.user_id === match.host_id && <span className="text-2xs text-neutral-500">host</span>}
                     {m.cpu && runs && tier && (
                       <label className="relative flex items-center">
                         <span className="sr-only">{m.name.replace(/\s*\(.*\)$/, "")} level</span>
@@ -467,7 +465,7 @@ function GroupPageInner({
                       <button
                         onClick={() => void act({ op: "kick", id: match.id, userId: m.user_id })}
                         disabled={busy}
-                        className="text-[10px] font-semibold text-red-400/70 hover:text-red-400 transition"
+                        className="text-3xs font-semibold text-red-400/70 hover:text-red-400 transition"
                       >
                         kick
                       </button>
@@ -601,7 +599,7 @@ function GroupPageInner({
           {members.map((m) => (
             <span
               key={m.user_id}
-              className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+              className={`rounded-full border px-2.5 py-1 text-2xs font-semibold ${
                 m.submitted || m.cpu
                   ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
                   : "border-neutral-800 text-neutral-500"
@@ -710,9 +708,7 @@ function GroupPageInner({
             deadline={match.list_deadline}
             onExpire={() => void groupAction({ op: "force", id: match.id }).then(() => void refresh())}
           />
-          <p className="text-[11px] text-neutral-600">
-            When time&rsquo;s up, anyone without a list passes on everyone.
-          </p>
+          <p className="text-2xs text-neutral-600">When time&rsquo;s up, anyone without a list passes on everyone.</p>
         </div>
       )}
 
@@ -720,7 +716,7 @@ function GroupPageInner({
         {members.map((m) => (
           <span
             key={m.user_id}
-            className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+            className={`rounded-full border px-2.5 py-1 text-2xs font-semibold ${
               m.submitted
                 ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
                 : "border-neutral-800 text-neutral-500"
@@ -737,7 +733,7 @@ function GroupPageInner({
           </span>
         ))}
       </div>
-      <p className="-mt-2 text-center text-[11px] text-neutral-600">
+      <p className="-mt-2 text-center text-2xs text-neutral-600">
         Tie priority: {match.state.priority.map((seat, i) => `${i + 1}. ${match.state!.seats[seat].name}`).join(" · ")}
       </p>
 
@@ -840,7 +836,7 @@ function HostBidView({ matchId }: { matchId: string }) {
               e.stopPropagation();
               void load();
             }}
-            className="text-[10px] text-neutral-500 hover:text-violet-300 transition"
+            className="text-3xs text-neutral-500 hover:text-violet-300 transition"
           >
             <Icon name="refresh" /> Refresh
           </button>
@@ -881,7 +877,7 @@ function HostBidView({ matchId }: { matchId: string }) {
                                 {playerBids.map((b, i) => (
                                   <span key={i}>
                                     {i > 0 && <span className="text-neutral-700">, </span>}
-                                    <span className="text-amber-400">${b.amount}</span>
+                                    <span className="text-brand-400">${b.amount}</span>
                                     <span className="text-neutral-500"> {b.name}</span>
                                   </span>
                                 ))}
@@ -975,7 +971,7 @@ function GroupResultsView({
       <section>
         <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-violet-400">Standings</h2>
         <ol className="flex flex-col gap-1.5">
-          <li className="flex items-center gap-3 px-4 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
+          <li className="flex items-center gap-3 px-4 text-4xs font-bold uppercase tracking-wider text-neutral-600">
             <span className="w-9 shrink-0">Place</span>
             <span className="flex-1">GM</span>
             <span className="shrink-0">Seed</span>
@@ -988,7 +984,7 @@ function GroupResultsView({
             return (
               <li
                 key={s.seat}
-                className={`flex items-center gap-3 rounded-xl border px-4 py-2.5 ${s.seat === me ? "border-amber-500/50 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"}`}
+                className={`flex items-center gap-3 rounded-xl border px-4 py-2.5 ${s.seat === me ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"}`}
               >
                 <span className="w-9 shrink-0 font-mono text-xs font-bold text-neutral-500">{ordinal(s.place)}</span>
                 <Link
@@ -997,10 +993,10 @@ function GroupResultsView({
                 >
                   {s.name}
                 </Link>
-                <span className="shrink-0 font-mono text-[11px] text-neutral-500">
+                <span className="shrink-0 font-mono text-2xs text-neutral-500">
                   #{results.seeds.indexOf(s.seat) + 1}
                 </span>
-                <span className="w-14 shrink-0 text-right font-mono text-[11px] text-amber-400">
+                <span className="w-14 shrink-0 text-right font-mono text-2xs text-brand-400">
                   {isCpu ? (
                     ""
                   ) : (
@@ -1097,7 +1093,7 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
           {skipCount > 0 && (
             <button
               onClick={() => setShowAll((v) => !v)}
-              className="mb-3 text-[11px] font-semibold text-neutral-500 hover:text-neutral-300 transition"
+              className="mb-3 text-2xs font-semibold text-neutral-500 hover:text-neutral-300 transition"
             >
               {showAll ? "Hide passes" : `Show all (${skipCount} passes hidden)`}
             </button>
@@ -1115,10 +1111,10 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
                     <>
                       {" "}
                       <Icon name="arrow_forward" />{" "}
-                      <span className={h.winner === me ? "font-bold text-amber-400" : "text-white"}>
+                      <span className={h.winner === me ? "font-bold text-brand-400" : "text-white"}>
                         {h.winner === me ? "You" : state.seats[h.winner!].name}
                       </span>
-                      <span className="text-amber-500"> ${h.amountPaid}</span>
+                      <span className="text-brand-500"> ${h.amountPaid}</span>
                       {h.how === "priority" && <span className="text-neutral-600"> (tiebreak)</span>}
                       {h.how === "free" && <span className="text-neutral-600"> (free)</span>}
                       {h.bids.length > 1 &&

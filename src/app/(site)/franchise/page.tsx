@@ -179,7 +179,7 @@ export default function FranchisePage() {
             </p>
             <button
               onClick={() => void signInWithGoogle()}
-              className="min-h-11 rounded-xl bg-amber-500 px-4 text-sm font-bold text-neutral-950 hover:bg-amber-400"
+              className="min-h-11 rounded-xl bg-brand-500 px-4 text-sm font-bold text-neutral-950 hover:bg-brand-400"
             >
               Sign in with Google
             </button>
@@ -269,10 +269,10 @@ export default function FranchisePage() {
               <button
                 onClick={() => setOpen(open === t.userId ? null : t.userId)}
                 aria-expanded={open === t.userId}
-                className={`flex min-h-12 w-full items-center gap-3 py-2 text-left ${t.userId === user?.id ? "text-amber-300" : "text-white"}`}
+                className={`flex min-h-12 w-full items-center gap-3 py-2 text-left ${t.userId === user?.id ? "text-brand-300" : "text-white"}`}
               >
                 <span
-                  className={`w-7 text-right font-mono text-sm ${i < 8 ? "font-bold text-amber-400" : "text-neutral-500"}`}
+                  className={`w-7 text-right font-mono text-sm ${i < 8 ? "font-bold text-brand-400" : "text-neutral-500"}`}
                 >
                   {i + 1}
                 </span>
@@ -323,9 +323,9 @@ export default function FranchisePage() {
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="rounded-[14px] border border-neutral-800 bg-[#0f0f0f] px-3 py-2.5">
-      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-neutral-500">{label}</p>
+      <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">{label}</p>
       <p className="font-mono text-xl font-bold text-white">{value}</p>
-      {sub && <p className="text-[11px] text-neutral-400">{sub}</p>}
+      {sub && <p className="text-2xs text-neutral-400">{sub}</p>}
     </div>
   );
 }
@@ -364,7 +364,7 @@ function LotCard({
   return (
     <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${color}55` }}>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color }}>
+        <span className="text-2xs font-bold uppercase tracking-[0.12em]" style={{ color }}>
           {TIER_LABEL[lot.tier]}
         </span>
         <span
@@ -402,10 +402,10 @@ function LotCard({
         )}
       </div>
       {plan && (
-        <p className="text-[11px] text-emerald-400">
+        <p className="text-2xs text-emerald-400">
           +{(plan.after - plan.before).toFixed(1)} to your roster{plan.cut ? ` · replaces ${plan.cut.name}` : ""}
           {facilityLoss > 0 && (
-            <span className="text-amber-400">
+            <span className="text-brand-400">
               {" "}
               · facilities −{facilityLoss} (net {plan.after - plan.before - facilityLoss >= 0 ? "+" : ""}
               {(plan.after - plan.before - facilityLoss).toFixed(1)})
@@ -416,7 +416,7 @@ function LotCard({
       <button
         onClick={onClaim}
         disabled={!signedIn || !me || !plan || short || busy}
-        className="mt-auto min-h-10 rounded-xl bg-amber-500 px-3 text-sm font-bold text-neutral-950 transition hover:bg-amber-400 disabled:bg-neutral-800 disabled:text-neutral-400"
+        className="mt-auto min-h-10 rounded-xl bg-brand-500 px-3 text-sm font-bold text-neutral-950 transition hover:bg-brand-400 disabled:bg-neutral-800 disabled:text-neutral-400"
       >
         {busy ? "Claiming…" : action === "Claim" ? `Claim for ${free ? "$0" : `$${price}`}` : action}
       </button>
@@ -436,7 +436,7 @@ function RosterList({ players, paid }: { players: Player[]; paid: FPlayer[] }) {
             <span className="w-9 shrink-0 font-mono text-neutral-500">{GM_POSITIONS[i]}</span>
             <span className="min-w-0 flex-1 truncate text-neutral-200">
               {e.player.name}
-              {i === stars.starIndex && <span className="ml-1 text-amber-400">★</span>}
+              {i === stars.starIndex && <span className="ml-1 text-brand-400">★</span>}
               {stars.coStarIndices.includes(i) && <span className="ml-1 text-sky-300">☆</span>}
             </span>
             <span className="font-mono text-neutral-400">{e.player.rating}</span>
@@ -480,13 +480,13 @@ function LastMonth({ result }: { result: Result }) {
       <SectionLabel id="last-h">Last month&rsquo;s playoffs</SectionLabel>
       {result.champion && (
         <p className="flex items-center gap-2 text-lg font-extrabold text-white">
-          <Icon name="trophy" className="text-amber-400" /> {name(result.champion)} won the title
+          <Icon name="trophy" className="text-brand-400" /> {name(result.champion)} won the title
         </p>
       )}
       <div className="grid gap-3 sm:grid-cols-3">
         {Array.from({ length: rounds }, (_, r) => r + 1).map((r) => (
           <div key={r} className="flex flex-col gap-1.5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-neutral-500">{roundName(r)}</p>
+            <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">{roundName(r)}</p>
             {result.bracket
               .filter((s) => s.round === r)
               .map((s) => (

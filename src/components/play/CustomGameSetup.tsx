@@ -122,7 +122,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   if (loading) return null;
   if (!user) {
     return (
-      <div className="flex w-full flex-col gap-4 rounded-[22px] border border-amber-700 bg-[#1a1305] p-5 text-center sm:p-6">
+      <div className="flex w-full flex-col gap-4 rounded-[22px] border border-brand-700 bg-brand-tint p-5 text-center sm:p-6">
         <p className="text-[15px] text-neutral-200">
           Sign in to set up a custom game against a friend or a GM you pick.
         </p>
@@ -131,7 +131,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
         </button>
         <p className="text-sm text-neutral-400">
           Just want to practice?{" "}
-          <a href="/play/cpu" className="font-semibold text-amber-400">
+          <a href="/play/cpu" className="font-semibold text-brand-400">
             Play the CPU
           </a>
           , no sign-in needed.
@@ -264,9 +264,9 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   ];
 
   const step = (n: number, title: string, body: React.ReactNode) => (
-    <section className="flex flex-col gap-3.5 rounded-[18px] border border-neutral-800 bg-[#121212] p-4 sm:p-5">
+    <section className="flex flex-col gap-3.5 rounded-[18px] border border-neutral-800 bg-surface p-4 sm:p-5">
       <h2 className="flex items-center gap-2.5 text-lg font-extrabold text-white">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-800 font-mono text-sm text-amber-400">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-800 font-mono text-sm text-brand-400">
           {n}
         </span>
         {title}
@@ -395,9 +395,9 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
 
       <aside
         aria-labelledby="sum-h"
-        className="flex min-w-0 flex-col gap-1.5 rounded-[22px] border border-amber-700 bg-[#1a1305] p-5 lg:sticky lg:top-20 lg:flex-1"
+        className="flex min-w-0 flex-col gap-1.5 rounded-[22px] border border-brand-700 bg-brand-tint p-5 lg:sticky lg:top-20 lg:flex-1"
       >
-        <h2 id="sum-h" className="text-xs font-bold uppercase tracking-[0.16em] text-amber-400">
+        <h2 id="sum-h" className="text-xs font-bold uppercase tracking-[0.16em] text-brand-400">
           Your game
         </h2>
         <dl className="flex flex-col">
@@ -435,11 +435,11 @@ function ChallengeTarget({
     return (
       <div>
         <Label>Challenging</Label>
-        <div className="flex items-center gap-2.5 rounded-xl border border-amber-500/40 bg-amber-500/5 px-3 py-2">
+        <div className="flex items-center gap-2.5 rounded-xl border border-brand-500/40 bg-brand-500/5 px-3 py-2">
           <Avatar name={target.display_name} url={target.avatar_url} size={28} />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold text-white">{target.display_name}</p>
-            {target.username && <p className="truncate text-[10px] text-neutral-500">@{target.username}</p>}
+            {target.username && <p className="truncate text-3xs text-neutral-500">@{target.username}</p>}
           </div>
           <button
             onClick={() => onPick(null)}
@@ -460,7 +460,7 @@ function ChallengeTarget({
         placeholder="Search by name or username…"
         excludeId={meId}
         onPick={onPick}
-        inputClassName="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2.5 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"
+        inputClassName="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2.5 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-brand-500/50"
       />
     </div>
   );

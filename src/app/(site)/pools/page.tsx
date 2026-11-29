@@ -35,11 +35,11 @@ export default function PoolsPage() {
                 <li key={p.id}>
                   <Link
                     href={`/pools/${p.id}`}
-                    className="flex h-full flex-col gap-1 rounded-xl border border-neutral-800 bg-[#121212] p-3.5 transition hover:border-neutral-600"
+                    className="flex h-full flex-col gap-1 rounded-xl border border-neutral-800 bg-surface p-3.5 transition hover:border-neutral-600"
                   >
                     <span className="flex items-baseline justify-between gap-2">
                       <span className="font-bold text-white">{p.name}</span>
-                      <span className="shrink-0 text-[11px] font-semibold text-neutral-500">
+                      <span className="shrink-0 text-2xs font-semibold text-neutral-500">
                         {p.players.length} players{p.unlock.free ? " · free" : ""}
                       </span>
                     </span>

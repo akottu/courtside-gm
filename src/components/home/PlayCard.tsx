@@ -23,7 +23,7 @@ function RecentChip({ s }: { s: Setup }) {
   return (
     <Link
       href={setupHref(s)}
-      className="flex min-h-14 min-w-0 items-center gap-2.5 rounded-xl border border-amber-900/60 bg-black/20 px-3 py-2 transition hover:border-amber-600"
+      className="flex min-h-14 min-w-0 items-center gap-2.5 rounded-xl border border-brand-900/60 bg-black/20 px-3 py-2 transition hover:border-brand-600"
     >
       <Icon name={info.icon} className="shrink-0 text-lg" style={{ color: info.color }} />
       <span className="min-w-0">
@@ -101,7 +101,7 @@ export default function PlayCard() {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-400">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-400">
             {first ? "Your first draft" : "Play again"}
           </p>
           <h2
@@ -131,7 +131,7 @@ export default function PlayCard() {
       <Link
         href={ready ? setupHref(s) : "#"}
         aria-disabled={!ready}
-        className="flex min-h-16 items-center justify-center gap-2.5 rounded-2xl bg-amber-500 text-[22px] font-extrabold text-neutral-950 transition hover:bg-amber-400 active:scale-[0.99]"
+        className="flex min-h-16 items-center justify-center gap-2.5 rounded-2xl bg-brand-500 text-[22px] font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.99]"
       >
         <Icon name="play_arrow" /> Play
       </Link>

@@ -243,7 +243,7 @@ function RoundBanner({ round, category }: { round: number; category: string }) {
         <PoolLabel id={category} className="text-xs text-neutral-500" />
       </div>
       <Pips cleared={round - 1} current={round} />
-      <p className="mt-1.5 text-center text-[11px] text-neutral-500">
+      <p className="mt-1.5 text-center text-2xs text-neutral-500">
         Same pool and same {DIFFICULTY_LABELS[tier.difficulty] ?? tier.name} CPU for everyone in the group
       </p>
     </div>
@@ -356,7 +356,7 @@ function Hub({
             >
               {busy ? "Loading…" : me.inRound === next ? `Resume round ${next}` : `Play round ${next}`}
             </button>
-            <p className="text-center text-[11px] text-neutral-500">
+            <p className="text-center text-2xs text-neutral-500">
               <PoolLabel id={g.rounds[next - 1].category} /> · one shot per round · out at your first series lost
             </p>
           </div>
@@ -366,7 +366,7 @@ function Hub({
         <section>
           <h2 className="mb-2 text-center text-sm font-bold uppercase tracking-widest text-red-400">Standings</h2>
           <ol className="flex flex-col gap-1.5">
-            <li className="flex items-center gap-2 px-3 text-[9px] font-bold uppercase tracking-wider text-neutral-600">
+            <li className="flex items-center gap-2 px-3 text-4xs font-bold uppercase tracking-wider text-neutral-600">
               <span className="w-8 shrink-0">Place</span>
               <span className="flex-1">GM</span>
               <span className="shrink-0">Run</span>
@@ -385,12 +385,12 @@ function Hub({
                     </span>
                     <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
                       {s.userId === userId ? "You" : s.name}
-                      {s.cpu && <span className="ml-1.5 text-[10px] font-bold uppercase text-neutral-500">cpu</span>}
+                      {s.cpu && <span className="ml-1.5 text-3xs font-bold uppercase text-neutral-500">cpu</span>}
                     </span>
-                    <span className="shrink-0 text-[11px] text-neutral-400">{statusLine(s)}</span>
+                    <span className="shrink-0 text-2xs text-neutral-400">{statusLine(s)}</span>
                     {done && (
                       <span
-                        className={`w-10 shrink-0 text-right font-mono text-[11px] font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}
+                        className={`w-10 shrink-0 text-right font-mono text-2xs font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}
                       >
                         {delta === null ? "" : `${delta >= 0 ? "+" : ""}${delta}`}
                       </span>
@@ -414,13 +414,13 @@ function Hub({
                             )
                           }
                           title={`Round ${round} · ${tierOf(round).name}`}
-                          className={`flex h-6 min-w-0 flex-1 items-center justify-center rounded text-[10px] font-bold ${
+                          className={`flex h-6 min-w-0 flex-1 items-center justify-center rounded text-3xs font-bold ${
                             l
                               ? l.won
                                 ? "bg-green-500/20 text-green-300"
                                 : "bg-red-500/20 text-red-300"
                               : live
-                                ? "animate-pulse bg-amber-500/20 text-amber-300"
+                                ? "animate-pulse bg-brand-500/20 text-brand-300"
                                 : "bg-neutral-800/60 text-neutral-700"
                           } ${open ? "ring-1 ring-transparent hover:ring-neutral-500" : ""} ${
                             detail?.userId === s.userId && detail.round === round ? "ring-neutral-300" : ""
@@ -438,7 +438,7 @@ function Hub({
               );
             })}
           </ol>
-          <p className="mt-2 text-center text-[11px] leading-relaxed text-neutral-600">
+          <p className="mt-2 text-center text-2xs leading-relaxed text-neutral-600">
             More rounds cleared ranks higher. Out in the same round: more games won in that series, then the bigger team
             edge over the CPU. Tap a round you&rsquo;ve played to see anyone&rsquo;s team in it.
             {done ? "" : " Ratings move only between the people here, by where you finish."}
@@ -485,7 +485,7 @@ function RoundDetail({ matchId, userId, round }: { matchId: string; userId: stri
   const tier = tierOf(round);
   const side = (label: string, roster: DraftState["userRoster"], strength: number) => (
     <div className="min-w-0">
-      <p className="mb-1 truncate text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
+      <p className="mb-1 truncate text-2xs font-semibold uppercase tracking-wide text-neutral-400">
         {label} <span className="text-neutral-600">· {strength.toFixed(1)}</span>
       </p>
       <div className="flex flex-col gap-1">
@@ -507,7 +507,7 @@ function RoundDetail({ matchId, userId, round }: { matchId: string; userId: stri
         {side("Team", draft.userRoster, gauntletStrength(draft.userRoster, draft.category))}
         {side(`${tier.name} CPU`, draft.cpuRoster, gauntletStrength(draft.cpuRoster, draft.category))}
       </div>
-      <p className="text-center font-mono text-[10px] text-neutral-500">
+      <p className="text-center font-mono text-3xs text-neutral-500">
         {series.games.map((gm) => `${gm.userScore}-${gm.cpuScore}`).join(" · ")}
       </p>
     </div>

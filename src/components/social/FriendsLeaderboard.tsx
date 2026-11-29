@@ -88,7 +88,7 @@ export default function FriendsLeaderboard() {
 
   return (
     <section className="w-full">
-      <h2 className="mb-2 text-sm font-bold uppercase tracking-widest text-amber-400">Friends Leaderboard</h2>
+      <h2 className="mb-2 text-sm font-bold uppercase tracking-widest text-brand-400">Friends Leaderboard</h2>
       <div className="space-y-1.5">
         {stats.map((s, i) => {
           const isMe = s.userId === user.id;
@@ -96,12 +96,12 @@ export default function FriendsLeaderboard() {
             <div
               key={s.userId}
               className={`flex items-center gap-3 rounded-xl border px-3 py-2 ${
-                isMe ? "border-amber-500/30 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/50"
+                isMe ? "border-brand-500/30 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/50"
               }`}
             >
               <span className="w-5 text-center text-xs font-bold text-neutral-500">{i + 1}</span>
               {isMe ? (
-                <span className="text-sm font-bold text-amber-400">You</span>
+                <span className="text-sm font-bold text-brand-400">You</span>
               ) : (
                 <Link href={`/profile/${s.userId}`} className="flex items-center gap-2 min-w-0">
                   <Avatar name={s.displayName} url={s.avatarUrl} size={24} />
@@ -111,7 +111,7 @@ export default function FriendsLeaderboard() {
               <div className="ml-auto flex items-center gap-3 text-xs">
                 <span className="text-emerald-400 font-semibold">{s.wins}W</span>
                 <span className="text-neutral-500">{s.losses}L</span>
-                <span className="font-mono font-bold text-amber-400">{s.avgRating.toFixed(1)}</span>
+                <span className="font-mono font-bold text-brand-400">{s.avgRating.toFixed(1)}</span>
               </div>
             </div>
           );

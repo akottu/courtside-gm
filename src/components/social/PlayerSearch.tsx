@@ -19,7 +19,7 @@ export default function PlayerSearch({
   action,
   order,
   badge,
-  inputClassName = "w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50",
+  inputClassName = "w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-brand-500/50",
 }: {
   label: string;
   placeholder: string;
@@ -47,7 +47,7 @@ export default function PlayerSearch({
         className={inputClassName}
       />
       {active && (
-        <div className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-xl border border-neutral-700 bg-neutral-900 shadow-xl">
+        <div className="absolute left-0 right-0 top-full z-popover mt-1 overflow-hidden rounded-xl border border-neutral-700 bg-neutral-900 shadow-xl">
           {shown.length === 0 ? (
             <p className="px-3 py-2.5 text-center text-xs text-neutral-500" aria-live="polite">
               {searching ? "Searching…" : failed ? "Couldn't search right now. Try again." : "No players found"}
@@ -61,9 +61,9 @@ export default function PlayerSearch({
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-white">
                       {p.display_name}
-                      {tag && <span className="ml-1.5 text-[9px] font-bold uppercase text-emerald-400/60">{tag}</span>}
+                      {tag && <span className="ml-1.5 text-4xs font-bold uppercase text-emerald-400/60">{tag}</span>}
                     </span>
-                    {p.username && <span className="block truncate text-[10px] text-neutral-500">@{p.username}</span>}
+                    {p.username && <span className="block truncate text-3xs text-neutral-500">@{p.username}</span>}
                   </span>
                 </>
               );

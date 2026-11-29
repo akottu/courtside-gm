@@ -155,10 +155,10 @@ export default function ModeResults({
     const base = baseRating(roster);
     const final = mine ? userStrength : cpuStrength;
     return (
-      <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-[#121212] p-3 sm:p-4">
+      <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4">
         <h3 className="mb-2.5 flex items-baseline justify-between gap-2 px-1">
           <span
-            className={`text-xs font-bold uppercase tracking-[0.16em] ${mine ? "text-amber-400" : "text-neutral-400"}`}
+            className={`text-xs font-bold uppercase tracking-[0.16em] ${mine ? "text-brand-400" : "text-neutral-400"}`}
           >
             {mine ? userLabel : `${opponent} Squad`}
           </span>
@@ -288,9 +288,9 @@ export function ResultButton({
 }) {
   const cls =
     variant === "primary"
-      ? "min-h-14 bg-amber-500 text-[17px] font-extrabold text-neutral-950 hover:bg-amber-400"
+      ? "min-h-14 bg-brand-500 text-[17px] font-extrabold text-neutral-950 hover:bg-brand-400"
       : variant === "secondary"
-        ? "min-h-14 border border-amber-700 font-bold text-amber-300 hover:border-amber-500"
+        ? "min-h-14 border border-brand-700 font-bold text-brand-300 hover:border-brand-500"
         : "min-h-12 border border-neutral-700 text-sm font-semibold text-neutral-200 hover:border-neutral-500";
   return (
     <button
@@ -337,7 +337,7 @@ export function ResultActions({
       <button
         onClick={onRunItBack}
         disabled={off}
-        className={`${base} bg-amber-500 font-extrabold text-neutral-950 hover:bg-amber-400`}
+        className={`${base} bg-brand-500 font-extrabold text-neutral-950 hover:bg-brand-400`}
       >
         <Icon name="replay" /> Run it back
       </button>

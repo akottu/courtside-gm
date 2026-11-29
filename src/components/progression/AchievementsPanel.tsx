@@ -20,14 +20,14 @@ export default function AchievementsPanel() {
   return (
     <section id="achievements" className="scroll-mt-24 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-amber-400">Achievements</h2>
+        <h2 className="text-sm font-bold uppercase tracking-widest text-brand-400">Achievements</h2>
         <span className="font-mono text-sm font-bold text-white">
           {unlocked ? count : "…"} <span className="text-neutral-500">/ {ACHIEVEMENT_COUNT}</span>
         </span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-neutral-800">
         <div
-          className="h-full rounded-full bg-amber-500 transition-all"
+          className="h-full rounded-full bg-brand-500 transition-all"
           style={{ width: `${(count / ACHIEVEMENT_COUNT) * 100}%` }}
         />
       </div>
@@ -58,14 +58,14 @@ export default function AchievementsPanel() {
                     return (
                       <li
                         key={a.id}
-                        className={`rounded-lg border px-3 py-2 ${at ? "border-amber-500/40 bg-amber-500/5" : "border-neutral-900 bg-neutral-950 opacity-60"}`}
+                        className={`rounded-lg border px-3 py-2 ${at ? "border-brand-500/40 bg-brand-500/5" : "border-neutral-900 bg-neutral-950 opacity-60"}`}
                       >
                         <p className={`text-xs font-bold ${at ? "text-white" : "text-neutral-400"}`}>
-                          <Icon name={at ? "trophy" : "lock"} className={at ? "text-amber-400" : ""} /> {a.name}
+                          <Icon name={at ? "trophy" : "lock"} className={at ? "text-brand-400" : ""} /> {a.name}
                         </p>
-                        <p className="text-[11px] text-neutral-500">{a.description}</p>
+                        <p className="text-2xs text-neutral-500">{a.description}</p>
                         {at && (
-                          <p className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-neutral-600">
+                          <p className="mt-1 flex flex-wrap items-center gap-2 text-3xs text-neutral-600">
                             {new Date(at).toLocaleDateString()}
                             {a.reward && (
                               <button
@@ -75,7 +75,7 @@ export default function AchievementsPanel() {
                                   await equip(equipPatch(a.reward!));
                                   setBusy(null);
                                 }}
-                                className="font-semibold text-amber-400 hover:text-amber-300"
+                                className="font-semibold text-brand-400 hover:text-brand-300"
                               >
                                 Equip {rewardLabel(a.reward)}
                               </button>

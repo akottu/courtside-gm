@@ -70,7 +70,7 @@ export default function ModeRatings({
               <p className={`font-mono text-[17px] font-bold ${r ? "text-white" : "text-neutral-600"}`}>
                 {r ? r.rating : ELO_START}
               </p>
-              <p className={`text-[11px] font-bold ${tier ? tier.text : "text-neutral-600"}`}>
+              <p className={`text-2xs font-bold ${tier ? tier.text : "text-neutral-600"}`}>
                 {tier ? tier.name : "Unrated"}
               </p>
             </div>

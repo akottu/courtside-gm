@@ -26,7 +26,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
       <CenteredMessage
         title="Challenge not found"
         action={
-          <Link href="/" className="font-semibold text-amber-400 hover:text-amber-300">
+          <Link href="/" className="font-semibold text-brand-400 hover:text-brand-300">
             <Icon name="arrow_back" /> Play on your own
           </Link>
         }
@@ -58,7 +58,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
     return (
       <main className="mx-auto flex min-h-screen max-w-lg flex-col gap-8 px-4 py-8">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Challenge Result</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-brand-400">Challenge Result</p>
           <h1 className="mt-2 text-2xl font-extrabold text-white">
             {challengeWinner === "tie"
               ? "Tied!"
@@ -90,7 +90,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
         <div className="flex flex-col items-center gap-3">
           <Link
             href="/"
-            className="rounded-xl bg-amber-500 px-6 py-3 font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
+            className="rounded-xl bg-brand-500 px-6 py-3 font-bold text-black transition hover:bg-brand-400 active:scale-[0.98]"
           >
             Play Courtside GM
           </Link>
@@ -112,19 +112,19 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
         </div>
       </div>
 
-      <div className="w-full rounded-2xl border border-amber-500/40 bg-amber-500/5 p-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-amber-400">Their Result</p>
+      <div className="w-full rounded-2xl border border-brand-500/40 bg-brand-500/5 p-5">
+        <p className="text-xs font-bold uppercase tracking-widest text-brand-400">Their Result</p>
         <div className="mt-3 flex items-center justify-center gap-6">
           <div>
             <p className="font-mono text-3xl font-extrabold text-white">{creatorRating}</p>
-            <p className="text-[11px] text-neutral-500">team rating</p>
+            <p className="text-2xs text-neutral-500">team rating</p>
           </div>
           <div className="h-10 w-px bg-neutral-800" />
           <div>
             <p className={`font-mono text-3xl font-extrabold ${creatorWon ? "text-emerald-400" : "text-red-400"}`}>
               {creatorWon ? "W" : "L"} {creatorRecord}
             </p>
-            <p className="text-[11px] text-neutral-500">vs CPU</p>
+            <p className="text-2xs text-neutral-500">vs CPU</p>
           </div>
         </div>
         <p className="mt-3 text-sm text-neutral-300">Can you draft a better squad from the same player pool?</p>
@@ -139,7 +139,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
         <div className="flex flex-col items-center gap-3">
           <button
             onClick={() => router.push(`/draft?beatMyLineup=${params.id}`)}
-            className="w-full max-w-xs rounded-xl bg-amber-500 py-3.5 text-lg font-bold text-black transition hover:bg-amber-400 active:scale-[0.98]"
+            className="w-full max-w-xs rounded-xl bg-brand-500 py-3.5 text-lg font-bold text-black transition hover:bg-brand-400 active:scale-[0.98]"
           >
             Accept Challenge
           </button>
@@ -147,7 +147,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
             <p className="text-xs text-neutral-500">
               <button
                 onClick={() => void signInWithGoogle()}
-                className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
+                className="text-brand-400 hover:text-brand-300 underline underline-offset-2"
               >
                 Sign in
               </button>{" "}
@@ -157,7 +157,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
         </div>
       )}
 
-      <Link href="/" className="text-sm font-semibold text-neutral-500 hover:text-amber-400 transition">
+      <Link href="/" className="text-sm font-semibold text-neutral-500 hover:text-brand-400 transition">
         or just play on your own <Icon name="arrow_forward" />
       </Link>
     </main>
@@ -182,14 +182,14 @@ function ComparisonCard({
   return (
     <div
       className={`flex flex-col items-center gap-2 rounded-2xl border p-4 ${
-        isWinner ? "border-amber-500/60 bg-amber-500/5" : "border-neutral-800 bg-neutral-900/40"
+        isWinner ? "border-brand-500/60 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
       }`}
     >
-      {isWinner && <span className="text-xs font-bold uppercase tracking-widest text-amber-400">Winner</span>}
+      {isWinner && <span className="text-xs font-bold uppercase tracking-widest text-brand-400">Winner</span>}
       <Avatar name={name} url={avatar} size={48} />
       <p className="truncate text-sm font-bold text-white">{name}</p>
-      <p className="font-mono text-2xl font-extrabold text-amber-400">{rating}</p>
-      <p className="text-[11px] text-neutral-500">team rating</p>
+      <p className="font-mono text-2xl font-extrabold text-brand-400">{rating}</p>
+      <p className="text-2xs text-neutral-500">team rating</p>
       <p className={`font-mono text-sm font-bold ${won ? "text-emerald-400" : "text-red-400"}`}>
         {won ? "W" : "L"} {record}
       </p>
@@ -207,7 +207,7 @@ function CopyLinkButton({ id }: { id: string }) {
       onClick={() => {
         void copy(url).then((ok) => ok && trackShare("challenge"));
       }}
-      className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/20"
+      className="rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20"
     >
       <IconText text={copied ? "Copied! ✓" : "Copy challenge link"} />
     </button>

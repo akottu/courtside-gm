@@ -57,6 +57,7 @@ import { withSeed } from "@/domain/rng";
 import { viablePools } from "@/domain/players/randomPool";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { DEFAULT_POOL } from "@/domain/types";
 
 /** The seed for one round: the same for every GM in the group, and not guessable from another round's. */
 export function roundSeed(groupSeed: string, round: number): string {
@@ -68,7 +69,7 @@ export function pickGauntletRounds(category: string | null): GauntletRoundSpec[]
   const pools = viablePools(10);
   const shuffled = [...pools].sort(() => Math.random() - 0.5);
   return Array.from({ length: GAUNTLET_ROUNDS }, (_, i) => ({
-    category: category ?? shuffled[i % shuffled.length] ?? "modern-day",
+    category: category ?? shuffled[i % shuffled.length] ?? DEFAULT_POOL,
     difficulty: tierOf(i + 1).difficulty,
   }));
 }
@@ -208,7 +209,7 @@ export async function advanceElimination(db: SupabaseClient, id: string): Promis
       deadlinePassed: deadlinePassed(g),
       pickPool: () => {
         const pools = viablePools(10);
-        return pools[Math.floor(Math.random() * pools.length)] ?? "modern-day";
+        return pools[Math.floor(Math.random() * pools.length)] ?? DEFAULT_POOL;
       },
     });
     if (!resolved) return;

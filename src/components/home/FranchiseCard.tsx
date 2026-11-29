@@ -52,7 +52,7 @@ export default function FranchiseCard() {
       className="flex flex-col gap-3 rounded-[18px] border border-fuchsia-900/60 bg-[#140b16] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
     >
       <div className="min-w-0">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-fuchsia-300">
+        <p className="text-2xs font-bold uppercase tracking-[0.16em] text-fuchsia-300">
           Franchise of the Month · {monthName(month)}
         </p>
         <h2 id="franchise-h" className="mt-1 text-lg font-extrabold text-white">

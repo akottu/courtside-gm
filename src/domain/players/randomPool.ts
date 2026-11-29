@@ -4,6 +4,7 @@
  * don't let the user choose a specific pool.
  */
 import { allPoolIds, getPool } from "./pools";
+import { DEFAULT_POOL } from "@/domain/types";
 
 let _viablePools: string[] | null = null;
 
@@ -24,6 +25,6 @@ export function viablePools(minPlayers = 10): string[] {
 /** Pick a random pool ID. Uses Math.random (not seeded RNG) for true randomness. */
 export function pickRandomPool(minPlayers = 10): string {
   const pools = viablePools(minPlayers);
-  if (pools.length === 0) return "modern-day";
+  if (pools.length === 0) return DEFAULT_POOL;
   return pools[Math.floor(Math.random() * pools.length)];
 }

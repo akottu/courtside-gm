@@ -41,7 +41,7 @@ export default function RosterTabs<T extends string>({
           }`}
         >
           <span className="truncate">{t.label}</span>
-          {t.meta && <span className="shrink-0 font-mono text-[10px] font-semibold opacity-70">{t.meta}</span>}
+          {t.meta && <span className="shrink-0 font-mono text-3xs font-semibold opacity-70">{t.meta}</span>}
         </button>
       ))}
     </div>

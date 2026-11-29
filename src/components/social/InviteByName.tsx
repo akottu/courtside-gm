@@ -63,7 +63,7 @@ export default function InviteByName({ matchLink }: { matchLink: string }) {
         action={(p) => (
           <button
             onClick={() => handleInvite(p.id)}
-            className="rounded-lg bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold text-amber-400 transition hover:bg-amber-500/20"
+            className="rounded-lg bg-brand-500/10 px-2.5 py-1 text-2xs font-bold text-brand-400 transition hover:bg-brand-500/20"
           >
             {invited.has(p.id) ? "Invited!" : "Invite"}
           </button>

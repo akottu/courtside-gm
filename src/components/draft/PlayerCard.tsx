@@ -66,7 +66,7 @@ export default function PlayerCard({
       >
         {/* Position badge */}
         {assignedPosition && (
-          <span className="w-6 shrink-0 text-center text-[10px] font-bold text-neutral-400">{assignedPosition}</span>
+          <span className="w-6 shrink-0 text-center text-3xs font-bold text-neutral-400">{assignedPosition}</span>
         )}
 
         {/* Jersey */}
@@ -78,11 +78,11 @@ export default function PlayerCard({
             <p className="truncate text-[13px] font-bold leading-tight text-white">{player.name}</p>
             {note && (
               <span
-                className={`shrink-0 rounded px-1 py-px font-mono text-[9px] font-bold leading-none ${
+                className={`shrink-0 rounded px-1 py-px font-mono text-4xs font-bold leading-none ${
                   note.tone === "star"
-                    ? "bg-amber-400/20 text-amber-300"
+                    ? "bg-brand-400/20 text-brand-300"
                     : note.tone === "costar"
-                      ? "bg-amber-400/10 text-amber-400/90"
+                      ? "bg-brand-400/10 text-brand-400/90"
                       : note.tone === "plain"
                         ? "bg-neutral-700/60 text-neutral-300"
                         : "bg-neutral-800 text-neutral-500"
@@ -92,7 +92,7 @@ export default function PlayerCard({
               </span>
             )}
           </div>
-          <p className="truncate text-[10px] leading-tight text-neutral-500">
+          <p className="truncate text-3xs leading-tight text-neutral-500">
             {player.positions.join("/")} &middot; {player.era}
           </p>
           <TraitChip playerId={player.id} />
@@ -102,7 +102,7 @@ export default function PlayerCard({
         {showRating && (
           <div className="flex shrink-0 items-center gap-1 sm:gap-2.5">
             {yourBid !== undefined && (
-              <span className="w-7 text-right font-mono text-[10px] font-bold text-amber-400 sm:w-8 sm:text-[11px]">
+              <span className="w-7 text-right font-mono text-3xs font-bold text-brand-400 sm:w-8 sm:text-2xs">
                 ${yourBid}
               </span>
             )}
@@ -110,12 +110,12 @@ export default function PlayerCard({
               {player.rating}
             </span>
             <span
-              className={`w-6 text-right text-[10px] font-bold sm:w-7 sm:text-[11px] ${penalty > 0 ? "text-red-400" : "text-red-400/20"}`}
+              className={`w-6 text-right text-3xs font-bold sm:w-7 sm:text-2xs ${penalty > 0 ? "text-red-400" : "text-red-400/20"}`}
             >
               {penalty > 0 ? `-${penalty}` : "-0"}
             </span>
             <span
-              className={`w-7 text-right text-[10px] font-bold sm:w-8 sm:text-[11px] ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/20"}`}
+              className={`w-7 text-right text-3xs font-bold sm:w-8 sm:text-2xs ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/20"}`}
             >
               +{chemistryBonus ?? 0}
             </span>
@@ -158,7 +158,7 @@ export default function PlayerCard({
                 {player.accolades.map((a) => (
                   <span
                     key={a}
-                    className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-300"
+                    className="rounded-full border border-brand-500/30 bg-brand-500/10 px-2 py-0.5 text-3xs font-medium text-brand-300"
                   >
                     {a}
                   </span>
@@ -210,7 +210,7 @@ export default function PlayerCard({
             {showRating && (
               <span
                 className={`${chip} ${
-                  penalty > 0 ? "border-red-400/40 px-2 text-[11px] text-red-400" : "border-amber-400/40 text-amber-400"
+                  penalty > 0 ? "border-red-400/40 px-2 text-2xs text-red-400" : "border-brand-400/40 text-brand-400"
                 }`}
               >
                 {penalty > 0 ? (
@@ -238,7 +238,7 @@ export default function PlayerCard({
           {player.accolades.map((a) => (
             <span
               key={a}
-              className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300"
+              className="rounded-full border border-brand-500/30 bg-brand-500/10 px-2.5 py-1 text-xs font-medium text-brand-300"
             >
               {a}
             </span>

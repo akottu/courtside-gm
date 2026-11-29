@@ -148,7 +148,7 @@ export default function GlobalChat() {
   }, [user, displayName, input, sending]);
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
+    <div className="fixed bottom-4 right-4 z-overlay flex flex-col items-end gap-2">
       {open && (
         <div className="flex h-96 w-80 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/95 shadow-2xl backdrop-blur sm:w-96">
           {/* Header */}
@@ -158,8 +158,8 @@ export default function GlobalChat() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
               </span>
-              <span className="text-xs font-bold uppercase tracking-widest text-amber-400">Global Chat</span>
-              <span className="text-[10px] text-neutral-600">{messages.length}</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-400">Global Chat</span>
+              <span className="text-3xs text-neutral-600">{messages.length}</span>
             </div>
             <button onClick={() => setOpen(false)} className="text-neutral-500 hover:text-white" aria-label="Close">
               <Icon name="close" />
@@ -179,14 +179,14 @@ export default function GlobalChat() {
                       {!isMe && (
                         <div className="mb-0.5 flex items-center gap-1.5">
                           <Avatar name={msg.user_name} url={null} size={16} />
-                          <span className="text-[10px] font-semibold text-neutral-500">{msg.user_name}</span>
-                          <span className="text-[9px] text-neutral-700">{formatTime(msg.created_at)}</span>
+                          <span className="text-3xs font-semibold text-neutral-500">{msg.user_name}</span>
+                          <span className="text-4xs text-neutral-700">{formatTime(msg.created_at)}</span>
                         </div>
                       )}
-                      {isMe && <span className="mb-0.5 text-[9px] text-neutral-700">{formatTime(msg.created_at)}</span>}
+                      {isMe && <span className="mb-0.5 text-4xs text-neutral-700">{formatTime(msg.created_at)}</span>}
                       <div
                         className={`max-w-[85%] rounded-xl px-3 py-1.5 text-sm ${
-                          isMe ? "bg-amber-500/20 text-amber-200" : "bg-neutral-800 text-neutral-300"
+                          isMe ? "bg-brand-500/20 text-brand-200" : "bg-neutral-800 text-neutral-300"
                         }`}
                       >
                         {msg.message}
@@ -215,12 +215,12 @@ export default function GlobalChat() {
                   placeholder="Say something…"
                   aria-label="Message"
                   maxLength={MAX_MSG_LENGTH}
-                  className="min-w-0 flex-1 rounded-lg bg-neutral-800 px-3 py-1.5 text-[16px] text-white placeholder-neutral-600 outline-none focus:ring-1 focus:ring-amber-500/50"
+                  className="min-w-0 flex-1 rounded-lg bg-neutral-800 px-3 py-1.5 text-[16px] text-white placeholder-neutral-600 outline-none focus:ring-1 focus:ring-brand-500/50"
                 />
                 <button
                   type="submit"
                   disabled={sending || !input.trim()}
-                  className="shrink-0 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-black transition hover:bg-amber-400 disabled:opacity-40"
+                  className="shrink-0 rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-bold text-black transition hover:bg-brand-400 disabled:opacity-40"
                 >
                   Send
                 </button>
@@ -240,11 +240,11 @@ export default function GlobalChat() {
       {/* Floating bubble */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="relative flex h-12 w-12 items-center justify-center rounded-full bg-amber-500 text-xl shadow-lg transition hover:bg-amber-400 active:scale-95"
+        className="relative flex h-12 w-12 items-center justify-center rounded-full bg-brand-500 text-xl shadow-lg transition hover:bg-brand-400 active:scale-95"
       >
         <Icon name={open ? "close" : "chat"} />
         {!open && unread > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-3xs font-bold text-white">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
