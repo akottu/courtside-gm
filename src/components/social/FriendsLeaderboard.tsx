@@ -80,6 +80,7 @@ export default function FriendsLeaderboard() {
     return () => {
       cancelled = true;
     };
+    // friendKey stands in for `friends` (a new array each render) and user?.id for `user`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id, friendKey]);
 

@@ -28,6 +28,7 @@ export default function DeleteAccount() {
       const json = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(json.error ?? "Couldn't delete the account.");
       await signOut();
+      // A full reload on purpose: nothing from the deleted account stays in memory.
       window.location.href = "/?deleted=1";
     } catch (e) {
       setError((e as Error).message);

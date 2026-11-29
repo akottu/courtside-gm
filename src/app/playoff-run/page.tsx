@@ -4,6 +4,7 @@ import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon, { IconText } from "@/components/ui/Icon";
 import RosterTabs from "@/components/draft/RosterTabs";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import BidInput from "@/components/draft/BidInput";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
@@ -49,6 +50,7 @@ import { getTier } from "@/domain/players/tiers";
 import type { CategoryId } from "@/domain/types";
 import { useScrollIntoView } from "@/hooks/useScrollIntoView";
 import PageSkeleton from "@/components/ui/PageSkeleton";
+import CenteredMessage from "@/components/ui/CenteredMessage";
 
 export default function PlayoffRunPage() {
   return (
@@ -386,6 +388,7 @@ function FieldPanel({ state }: { state: GroupState }) {
 }
 
 function PlayoffRunInner() {
+  const router = useRouter();
   const [state, setState] = useState<GroupState | null>(null);
   const [reveal, setReveal] = useState<GroupHistoryEntry | null>(null);
   const [results, setResults] = useState<GroupResults | null>(null);
@@ -460,7 +463,9 @@ function PlayoffRunInner() {
 
   if (!state || !myChem) {
     return (
-      <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the playoffs…</main>
+      <CenteredMessage busy fullScreen>
+        Setting up the playoffs…
+      </CenteredMessage>
     );
   }
 
@@ -715,7 +720,7 @@ function PlayoffRunInner() {
       actions={
         <>
           <ResultButton onClick={start}>Run it back</ResultButton>
-          <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
+          <ResultButton variant="quiet" onClick={() => router.push("/")}>
             Home
           </ResultButton>
         </>

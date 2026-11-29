@@ -3,6 +3,7 @@
 import { useRecapBusy } from "@/hooks/recapLock";
 import Icon from "@/components/ui/Icon";
 import { useEffect, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import DraftHighlights from "./DraftHighlights";
 import DraftHistory from "./DraftHistory";
 import PlayerCard from "./PlayerCard";
@@ -129,9 +130,11 @@ export default function ModeResults({
   useEffect(() => {
     if (savedRecap !== undefined) return;
     const sweep = won && series.cpuWins === 0 && series.games.length > 1;
+    // A sound that fails to load is skipped: the result is still on screen.
     import("@/components/ui/sounds")
       .then((s) => (sweep ? s.playSweep() : won ? s.playSeriesWin() : s.playSeriesLoss()))
       .catch(() => {});
+    // Once, when the result first shows; re-renders mustn't replay it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -319,7 +322,8 @@ export function ResultActions({
   // Held while the game is saved and its coins and rating come in (src/hooks/recapLock).
   const busy = useRecapBusy();
   const off = disabled || busy;
-  const go = (href: string) => () => (window.location.href = href);
+  const router = useRouter();
+  const go = (href: string) => () => router.push(href);
   const middle =
     origin !== "home"
       ? { label: ORIGIN_LINKS[origin].label, onClick: go(ORIGIN_LINKS[origin].href) }

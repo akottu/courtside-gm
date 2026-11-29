@@ -87,6 +87,7 @@ export default function InviteByName({ matchLink }: { matchLink: string }) {
         <input
           type="text"
           placeholder="Invite by name or username…"
+          aria-label="Invite by name or username"
           value={query}
           onChange={(e) => void handleSearch(e.target.value)}
           className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-[16px] text-white placeholder-neutral-600 outline-none focus:border-amber-500/50"

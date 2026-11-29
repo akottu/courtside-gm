@@ -1,5 +1,4 @@
 import Link from "next/link";
-import SiteHeader from "./SiteHeader";
 import { LEGAL_UPDATED } from "@/content/site";
 
 /** A plain reading page for the privacy policy, terms and the like. */
@@ -18,34 +17,31 @@ export default function LegalPage({
   children: React.ReactNode;
 }) {
   return (
-    <>
-      <SiteHeader />
-      <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 pb-16 pt-8">
-        <header>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-amber-400">{eyebrow}</p>
-          <h1 className="mt-1 text-3xl font-extrabold text-white" style={{ textWrap: "balance" }}>
-            {title}
-          </h1>
-          {dated && <p className="mt-1 text-xs text-neutral-500">Last updated {LEGAL_UPDATED}</p>}
-          <div className="mt-4 text-[15px] leading-relaxed text-neutral-300">{intro}</div>
-        </header>
-        <div className="legal flex flex-col gap-7">{children}</div>
-        <nav className="flex flex-wrap gap-4 border-t border-neutral-800 pt-5 text-sm font-semibold text-neutral-400">
-          <Link href="/" className="hover:text-amber-400">
-            Home
-          </Link>
-          <Link href="/how-to-play" className="hover:text-amber-400">
-            How to play
-          </Link>
-          <Link href="/privacy" className="hover:text-amber-400">
-            Privacy
-          </Link>
-          <Link href="/terms" className="hover:text-amber-400">
-            Terms
-          </Link>
-        </nav>
-      </main>
-    </>
+    <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 pb-16 pt-8">
+      <header>
+        <p className="text-[10px] font-bold uppercase tracking-widest text-amber-400">{eyebrow}</p>
+        <h1 className="mt-1 text-3xl font-extrabold text-white" style={{ textWrap: "balance" }}>
+          {title}
+        </h1>
+        {dated && <p className="mt-1 text-xs text-neutral-500">Last updated {LEGAL_UPDATED}</p>}
+        <div className="mt-4 text-[15px] leading-relaxed text-neutral-300">{intro}</div>
+      </header>
+      <div className="legal flex flex-col gap-7">{children}</div>
+      <nav className="flex flex-wrap gap-4 border-t border-neutral-800 pt-5 text-sm font-semibold text-neutral-400">
+        <Link href="/" className="hover:text-amber-400">
+          Home
+        </Link>
+        <Link href="/how-to-play" className="hover:text-amber-400">
+          How to play
+        </Link>
+        <Link href="/privacy" className="hover:text-amber-400">
+          Privacy
+        </Link>
+        <Link href="/terms" className="hover:text-amber-400">
+          Terms
+        </Link>
+      </nav>
+    </main>
   );
 }
 

@@ -102,6 +102,7 @@ export default function ChatPanel({ matchId, groupId, userId, displayName, isPub
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Say something…"
+              aria-label="Message"
               maxLength={500}
               className="min-w-0 flex-1 rounded-lg bg-neutral-800 px-3 py-1.5 text-[16px] text-white placeholder-neutral-600 outline-none focus:ring-1 focus:ring-amber-500/50"
             />

@@ -9,7 +9,6 @@ import GlobalChat from "@/components/social/GlobalChat";
 import MuteButton from "@/components/ui/MuteButton";
 import OnboardingOverlay from "@/components/site/OnboardingOverlay";
 import PlayersToday from "@/components/social/PlayersToday";
-import SiteHeader from "@/components/site/SiteHeader";
 import StreakAndMissions from "@/components/progression/StreakAndMissions";
 import WeeklyChallenge from "@/components/progression/WeeklyChallenge";
 import AlternativeModes from "@/components/play/AlternativeModes";
@@ -50,7 +49,6 @@ export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
   return (
     <HomeSeedProvider value={seed}>
       <OnboardingOverlay />
-      <SiteHeader />
       <PageMain className="gap-7 pt-7">
         {!loading && !user ? (
           <section className="flex flex-col gap-4">

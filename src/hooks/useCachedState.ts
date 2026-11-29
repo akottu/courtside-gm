@@ -53,6 +53,7 @@ export function useCachedState<T>(key: string | null, initial?: T): [T | undefin
       return;
     }
     setValue(key ? readCached<T>(key) : undefined);
+    // Only a new key reloads: `initial` matters on the first render alone.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   const set = useCallback((v: T) => {

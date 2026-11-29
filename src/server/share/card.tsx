@@ -1,4 +1,5 @@
 import "server-only";
+// The card is drawn by Satori (next/og), which needs plain <img>: next/image can't run there.
 /* eslint-disable @next/next/no-img-element */
 import { ImageResponse } from "next/og";
 import playersData from "@/content/players.json";

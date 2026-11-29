@@ -1,7 +1,7 @@
 {
   "extends": ["next/core-web-vitals", "next/typescript"],
   "rules": {
-    "react-hooks/exhaustive-deps": "error",
+    "react-hooks/exhaustive-deps": ["error", { "additionalHooks": "^useAsync$" }],
     "@typescript-eslint/no-restricted-imports": [
       "error",
       {
@@ -268,21 +268,19 @@
     },
     {
       "files": [
-        "src/app/admin/funnel/page.tsx",
-        "src/app/challenge/\\[id\\]/opengraph-image.tsx",
-        "src/app/challenge/\\[id\\]/page.tsx",
+        "src/app/\\(site\\)/admin/funnel/page.tsx",
+        "src/app/\\(site\\)/challenge/\\[id\\]/opengraph-image.tsx",
+        "src/app/\\(site\\)/challenge/\\[id\\]/page.tsx",
         "src/app/draft/page.tsx",
-        "src/app/franchise/page.tsx",
-        "src/app/game/\\[id\\]/page.tsx",
+        "src/app/\\(site\\)/franchise/page.tsx",
+        "src/app/\\(site\\)/game/\\[id\\]/page.tsx",
         "src/app/group/\\[id\\]/page.tsx",
         "src/app/match/\\[id\\]/page.tsx",
-        "src/app/page.tsx",
-        "src/app/play/cpu/page.tsx",
-        "src/app/profile/\\[id\\]/page.tsx",
-        "src/app/profile/page.tsx",
+        "src/app/\\(site\\)/page.tsx",
+        "src/app/\\(site\\)/play/cpu/page.tsx",
+        "src/app/\\(site\\)/profile/page.tsx",
         "src/app/results/page.tsx",
-        "src/app/tournament/page.tsx",
-        "src/app/u/\\[username\\]/page.tsx"
+        "src/app/\\(site\\)/tournament/page.tsx"
       ],
       "rules": {
         "@typescript-eslint/no-restricted-imports": [

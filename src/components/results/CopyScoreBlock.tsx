@@ -2,7 +2,8 @@
 
 import { trackShare } from "@/data/track";
 import Icon from "@/components/ui/Icon";
-import { useState } from "react";
+import CopyFallback from "@/components/ui/CopyFallback";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 import type { Roster } from "@/domain/types";
 import { teamStrength } from "@/domain/simulation/simulation";
@@ -81,23 +82,16 @@ export function buildScoreBlock({
 }
 
 export default function CopyScoreBlock(props: CopyScoreBlockProps) {
-  const [copied, setCopied] = useState(false);
+  const { copied, failed, copy } = useCopyToClipboard();
 
-  async function copy() {
-    const text = buildScoreBlock(props);
-    try {
-      await navigator.clipboard?.writeText(text);
-      trackShare("score");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      window.prompt("Copy this:", text);
-    }
+  async function copyScore() {
+    if (await copy(buildScoreBlock(props))) trackShare("score");
   }
 
+  if (failed) return <CopyFallback text={failed} label="Copy your score" />;
   return (
     <button
-      onClick={() => void copy()}
+      onClick={() => void copyScore()}
       className={`flex items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-800/80 px-4 py-2.5 text-sm font-bold text-neutral-200 transition hover:border-amber-500/50 hover:bg-neutral-800 hover:text-amber-300 ${props.className ?? ""}`}
     >
       {copied ? (

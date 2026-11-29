@@ -5,6 +5,9 @@ import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon, { IconText } from "@/components/ui/Icon";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import CopyFallback from "@/components/ui/CopyFallback";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { useGame } from "@/hooks/GameContext";
 import { useAuth } from "@/hooks/AuthContext";
 import { teamStrength } from "@/domain/simulation/simulation";
@@ -44,6 +47,7 @@ function SignInNudge() {
 
 export default function ResultsPage() {
   const router = useRouter();
+  const clipboard = useCopyToClipboard();
   const origin = useGameOrigin();
   const { user, displayName, avatarUrl } = useAuth();
   const { draft, series, challengeWeek, dailyDate, beatMyLineupId, draftPool, resetGame } = useGame();
@@ -60,18 +64,16 @@ export default function ResultsPage() {
     }
   }, [savedGameId]);
 
-  // Play series result sound once on mount
+  // The series result's sound, once, when the result first shows.
   useEffect(() => {
     if (!series) return;
     const won = series.userWins > series.cpuWins;
     const sweep = won && series.cpuWins === 0;
-    if (sweep) {
-      import("@/components/ui/sounds").then((s) => s.playSweep()).catch(() => {});
-    } else if (won) {
-      import("@/components/ui/sounds").then((s) => s.playSeriesWin()).catch(() => {});
-    } else {
-      import("@/components/ui/sounds").then((s) => s.playSeriesLoss()).catch(() => {});
-    }
+    // A sound that fails to load is skipped: the result is still on screen.
+    import("@/components/ui/sounds")
+      .then((s) => (sweep ? s.playSweep() : won ? s.playSeriesWin() : s.playSeriesLoss()))
+      .catch(() => {});
+    // Once: a later change to `series` (it doesn't change here) mustn't replay it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -120,16 +122,15 @@ export default function ResultsPage() {
     if (result.ok) {
       const url = `${window.location.origin}/challenge/${result.id}`;
       setChallengeUrl(url);
-      void navigator.clipboard.writeText(url);
-      trackShare("challenge");
+      if (await clipboard.copy(url)) trackShare("challenge");
     }
     setChallengeCreating(false);
   }
 
   function handlePlayAgain() {
-    // Full navigation (not router.push) because window.history.replaceState
-    // to /game/<id> puts the Next.js router out of sync — a client push from
-    // a replaceState'd URL fails silently on the first click.
+    // Full navigation, a deliberate exception to "use router.push": this page
+    // replaceStates its URL to /game/<id>, after which a client push failed
+    // silently on the first click.
     const t = Date.now();
     if (challengeWeek) window.location.href = `/draft?challenge=${challengeWeek}&t=${t}`;
     else if (dailyDate) window.location.href = `/draft?daily=${dailyDate}&t=${t}`;
@@ -165,6 +166,7 @@ export default function ResultsPage() {
   // Random new pool for "Try a new pool" button
   function handleNewPool() {
     // A random pool you've unlocked (the draft page picks it), against the same CPU level.
+    // Full navigation for the same reason as handlePlayAgain.
     const t = Date.now();
     window.location.href = `/draft?category=random&diff=${draft?.difficulty ?? "starter"}&t=${t}`;
   }
@@ -224,11 +226,12 @@ export default function ResultsPage() {
             draftPool &&
             !challengeWeek &&
             !beatMyLineupId &&
-            (challengeUrl ? (
+            (challengeUrl && clipboard.failed ? (
+              <CopyFallback text={challengeUrl} label="Copy your challenge link" />
+            ) : challengeUrl ? (
               <button
                 onClick={() => {
-                  void navigator.clipboard.writeText(challengeUrl);
-                  trackShare("challenge");
+                  void clipboard.copy(challengeUrl).then((ok) => ok && trackShare("challenge"));
                 }}
                 className="rounded-xl border border-emerald-500/50 bg-emerald-500/10 px-4 py-2.5 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/20"
               >
@@ -244,12 +247,12 @@ export default function ResultsPage() {
               </button>
             ))}
           {beatMyLineupId && (
-            <a
+            <Link
               href={`/challenge/${beatMyLineupId}`}
               className="rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/20"
             >
               See challenge results <Icon name="arrow_forward" />
-            </a>
+            </Link>
           )}
         </div>
       </div>

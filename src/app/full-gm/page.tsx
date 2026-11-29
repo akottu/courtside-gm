@@ -26,11 +26,15 @@ import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, seedBrowserGame } from "@/domain/rng";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
+import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
+import CenteredMessage from "@/components/ui/CenteredMessage";
 
 export default function FullGmPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
-      <FullGmInner />
+      <NewGamePerUrl>
+        <FullGmInner />
+      </NewGamePerUrl>
     </Suspense>
   );
 }
@@ -86,7 +90,9 @@ function FullGmInner() {
 
   if (!draft) {
     return (
-      <main className="flex min-h-screen items-center justify-center text-neutral-500">Building the front office…</main>
+      <CenteredMessage busy fullScreen>
+        Building the front office…
+      </CenteredMessage>
     );
   }
 
@@ -139,8 +145,8 @@ function FullGmInner() {
       actions={
         <ResultActions
           origin={origin}
-          onRunItBack={() => (window.location.href = rerunUrl(draft.category))}
-          onNewPool={() => (window.location.href = rerunUrl(null))}
+          onRunItBack={() => router.push(rerunUrl(draft.category))}
+          onNewPool={() => router.push(rerunUrl(null))}
         />
       }
     />

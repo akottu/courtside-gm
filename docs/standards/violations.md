@@ -13,7 +13,7 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 - [x] ~~Server modules without `import "server-only"`~~: every file in `src/server/` has it (Phase 4).
 - [x] ~~Mixed files~~: `gameRecords`, `modeSave` and `cpuRating` split into a `domain/` part and a `data/`/`server/` part (Phase 4).
 - [ ] **Hook file names:** `recapLock.ts`, `gameOrigin.ts`, `matchClient.ts`, `groupClient.ts` and `sitePresence.tsx` hold hooks but aren't named `use…`. Phase 5.
-- [ ] **A page imports another page:** `src/app/u/[username]/page.tsx` imports `src/app/profile/[id]/page`. Phase 6.
+- [x] ~~A page imports another page~~: both profile pages render `components/profile/ProfileView` (Phase 6.5).
 - [ ] **Game logic inside API routes:** `src/app/api/tournament/route.ts` (tournament resolution, CPU bids, seeded pool). Phase 5.
 - [x] ~~Layer inversions~~: domain no longer imports data, hooks no longer render UI, components no longer import server types (Phase 4). ESLint now rejects new ones.
 - [ ] **Circular import:** `draft → cpu → groupDraft → draft`. Phase 5.
@@ -46,15 +46,15 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 ## React
 
 - [x] ~~No `error.tsx`, `not-found.tsx` or `global-error.tsx`~~: added at the app root (with crash reporting to `/api/client-error`).
-- [ ] **No `loading.tsx` anywhere,** and no route-level `error.tsx` for the game and group pages (they fall back to the root one). Phase 6.
+- [x] ~~No `loading.tsx`, no route-level `error.tsx`~~: root and `(site)` `loading.tsx`; `error.tsx` for game, match and group (Phase 6.1).
 - [ ] **Client pages:** 31 of 39 pages are client components, so metadata is set by a `layout.tsx` beside each one (via `src/app/_shared/seo.ts`). The new pages (`pools`, `privacy`, `terms`, `how-to-play`, home) are server components. Phase 6.
-- [ ] **Full-page navigation:** 38 `window.location.href = …` assignments, in `results`, `game/[id]`, `play/cpu` and every mode page (`blacktop`, `career`, `deficit`, `downhill`, `falling-price`, `full-gm`, `gauntlet`, `mystery`, `nomination`, `package-deal`, `playoff-run`, `sealed-list`, `second-price`, `sunk-cost`, `x-factor`) plus `src/components/play/AlternativeModes.tsx`, `src/components/profile/DeleteAccount.tsx` and `components/draft/ModeResults.tsx`. (After sign-out or account deletion a full reload is fine; say so in a comment.) Phase 6.
-- [ ] **Header repeated by hand:** `<SiteHeader />` rendered 38 times across pages instead of in a layout. Phase 6.
+- [x] ~~Full-page navigation~~: `router.push` everywhere, with `<NewGamePerUrl>` for "Run it back" (Phase 6.7). Two commented exceptions remain: the results page's "Play again" (see react-standards §6) and account deletion.
+- [x] ~~Header repeated by hand~~: the `app/(site)/` layout renders it (Phase 6.4). The match and group pages still render it in their `Shell`s, on purpose.
 - [ ] **Async effects without cancellation** and search boxes without debounce (e.g. `InviteByName`, `FriendsList`). Phase 6.
 - [ ] **Duplicated UI pieces:** button class constants and local `Shell` wrappers in the group and match pages; copy-to-clipboard logic in several components. Phase 6.
-- [ ] **Unlabeled inputs:** 12 of 15 `<input>` elements have no label or `aria-label`. Phase 6.
-- [ ] **Not real dialogs:** `DraftTutorial`, `OnboardingOverlay`. `window.prompt` used as a clipboard fallback (`ShareButton`, `CopyScoreBlock`). Phase 6.
-- [ ] **18 `eslint-disable` comments,** some without a reason. Phase 6.
+- [x] ~~Unlabeled inputs~~: every input has a label (Phase 6.6).
+- [x] ~~Not real dialogs; `window.prompt`~~: both use `<Modal>`; copying uses `useCopyToClipboard` + `<CopyFallback>` (Phase 6.6).
+- [x] ~~`eslint-disable` without a reason~~: 13 remain, each with its reason on the line above; a real gap in `SharePageClient` and two unneeded ones were fixed (Phase 6.10).
 
 ## Styling
 

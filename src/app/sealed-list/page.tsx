@@ -8,7 +8,7 @@ import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
 import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
 import { PageMain } from "@/components/ui";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
 import { brainSealedList } from "@/domain/cpu/cpuBrain";
@@ -22,6 +22,8 @@ import { pickRandomPool } from "@/domain/players/randomPool";
 import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import PageSkeleton from "@/components/ui/PageSkeleton";
+import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
+import CenteredMessage from "@/components/ui/CenteredMessage";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 /** How long each pick shows while the lists play out. */
@@ -30,7 +32,9 @@ const STEP_MS = 1100;
 export default function SealedListPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
-      <SealedListInner />
+      <NewGamePerUrl>
+        <SealedListInner />
+      </NewGamePerUrl>
     </Suspense>
   );
 }
@@ -42,6 +46,7 @@ export default function SealedListPage() {
  * wins, and a bid you can no longer afford by then is dropped.
  */
 function SealedListInner() {
+  const router = useRouter();
   const params = useSearchParams();
   const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const origin = useGameOrigin();
@@ -91,7 +96,9 @@ function SealedListInner() {
 
   if (!start) {
     return (
-      <main className="flex min-h-screen items-center justify-center text-neutral-500">Setting up the draft…</main>
+      <CenteredMessage busy fullScreen>
+        Setting up the draft…
+      </CenteredMessage>
     );
   }
 
@@ -192,8 +199,8 @@ function SealedListInner() {
       actions={
         <ResultActions
           origin={origin}
-          onRunItBack={() => (window.location.href = rerunUrl(final.category))}
-          onNewPool={() => (window.location.href = rerunUrl(null))}
+          onRunItBack={() => router.push(rerunUrl(final.category))}
+          onNewPool={() => router.push(rerunUrl(null))}
         />
       }
     />

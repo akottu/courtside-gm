@@ -193,6 +193,7 @@ export default function SeriesResult({
   // A result showing ends the draft this browser started here (no-op for old results).
   useEffect(() => {
     trackDraftFinished({ won: userWonSeries });
+    // Once per result shown: it counts a finished draft.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // One game (Blacktop): the result is the headline and the box score sits open under it.

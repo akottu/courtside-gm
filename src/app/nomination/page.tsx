@@ -4,7 +4,7 @@ import { IconText } from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
 import { Suspense, useEffect, useMemo, useRef } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
@@ -19,13 +19,17 @@ import { random, seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
+import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
+import CenteredMessage from "@/components/ui/CenteredMessage";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 
 export default function NominationPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
-      <NominationInner />
+      <NewGamePerUrl>
+        <NominationInner />
+      </NewGamePerUrl>
     </Suspense>
   );
 }
@@ -36,6 +40,7 @@ export default function NominationPage() {
  * else left has been up.
  */
 function NominationInner() {
+  const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
   const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
@@ -67,9 +72,9 @@ function NominationInner() {
 
   if (!draft) {
     return (
-      <main className="flex min-h-screen items-center justify-center text-neutral-500">
+      <CenteredMessage busy fullScreen>
         Setting up the nominations…
-      </main>
+      </CenteredMessage>
     );
   }
 
@@ -135,8 +140,8 @@ function NominationInner() {
       actions={
         <ResultActions
           origin={origin}
-          onRunItBack={() => (window.location.href = rerunUrl(draft.category))}
-          onNewPool={() => (window.location.href = rerunUrl(null))}
+          onRunItBack={() => router.push(rerunUrl(draft.category))}
+          onNewPool={() => router.push(rerunUrl(null))}
         />
       }
     />

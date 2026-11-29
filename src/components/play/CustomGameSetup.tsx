@@ -483,6 +483,7 @@ function PlayerSearch({
       <input
         type="text"
         placeholder="Search by name or username…"
+        aria-label="Search by name or username"
         value={query}
         onChange={(e) => void search(e.target.value)}
         className="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2.5 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"

@@ -502,7 +502,7 @@ export default function AlternativeModes() {
                 // The CPU level goes on as you tap (a Random level is picked then).
                 onClick={(e) => {
                   e.preventDefault();
-                  window.location.href = withLevel(mode.href, level);
+                  router.push(withLevel(mode.href, level));
                 }}
                 className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[14px] px-4 text-[15px] font-extrabold text-neutral-950 transition hover:brightness-110"
                 style={{ background: mode.color }}

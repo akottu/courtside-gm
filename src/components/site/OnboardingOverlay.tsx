@@ -3,6 +3,7 @@
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Modal from "@/components/ui/Modal";
 
 const STORAGE_KEY = "cgm-onboarded";
 
@@ -43,14 +44,18 @@ export default function OnboardingOverlay() {
       if (!localStorage.getItem(STORAGE_KEY)) {
         setVisible(true);
       }
-    } catch {}
+    } catch {
+      // Storage blocked (private browsing): skip the intro rather than show it every visit.
+    }
   }, []);
 
   function dismiss() {
     setVisible(false);
     try {
       localStorage.setItem(STORAGE_KEY, "1");
-    } catch {}
+    } catch {
+      // Storage blocked: the intro may show again next visit; nothing else depends on it.
+    }
   }
 
   function playNow() {
@@ -66,8 +71,8 @@ export default function OnboardingOverlay() {
   const isLast = step === STEPS.length - 1;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-neutral-800 bg-neutral-950 p-6">
+    <Modal labelledBy="onboarding-title" onClose={dismiss}>
+      <div className="w-full rounded-2xl border border-neutral-800 bg-neutral-950 p-6">
         {/* Progress dots */}
         <div className="mb-5 flex items-center justify-center gap-2">
           {STEPS.map((_, i) => (
@@ -85,7 +90,9 @@ export default function OnboardingOverlay() {
           <span className="mb-3 block text-4xl">
             <EmojiIcon emoji={current.emoji} />
           </span>
-          <h2 className="mb-2 text-xl font-extrabold text-white">{current.title}</h2>
+          <h2 id="onboarding-title" className="mb-2 text-xl font-extrabold text-white">
+            {current.title}
+          </h2>
           <p className="text-sm leading-relaxed text-neutral-400">{current.description}</p>
         </div>
 
@@ -126,6 +133,6 @@ export default function OnboardingOverlay() {
           </button>
         )}
       </div>
-    </div>
+    </Modal>
   );
 }

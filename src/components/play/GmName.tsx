@@ -29,6 +29,7 @@ export default function GmName({ prompt = "You appear as" }: { prompt?: string }
         <span className="inline-flex items-center gap-2">
           <input
             autoFocus
+            aria-label="GM name"
             value={value}
             maxLength={24}
             onChange={(e) => setValue(e.target.value)}

@@ -282,6 +282,7 @@ function GroupPageInner({
               onChange={(e) => setGuestName(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && void handleGuestJoin()}
               placeholder="Enter your name"
+              aria-label="Your name"
               maxLength={20}
               className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center text-[16px] font-semibold text-white placeholder-neutral-600 focus:border-violet-400 focus:outline-none"
             />

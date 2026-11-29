@@ -184,6 +184,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search players or teams"
+            aria-label="Search players or teams"
             className="mt-3 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-[16px] text-white placeholder:text-neutral-600 focus:border-amber-500 focus:outline-none"
           />
           <p className="mt-2 text-[11px] text-neutral-600">Win a series with a legend to earn his jersey.</p>

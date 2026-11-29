@@ -42,6 +42,7 @@ export default function AchievementToasts() {
     if (!firstToastId) return;
     const t = setTimeout(() => onDismiss(firstToastId), 10000);
     return () => clearTimeout(t);
+    // One timer per toast: onDismiss is a new function each render and mustn't restart it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [firstToastId]);
 

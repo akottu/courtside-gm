@@ -28,7 +28,6 @@ export default function CountdownTimer({ seconds, onExpire, label }: CountdownTi
       }
     }, 100);
     return () => clearInterval(interval);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seconds]);
 
   const urgent = remaining <= 3;

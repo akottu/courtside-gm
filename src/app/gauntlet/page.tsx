@@ -5,6 +5,7 @@ import Icon from "@/components/ui/Icon";
 import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import { useTabTitle } from "@/hooks/useTabTitle";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
 import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
@@ -18,6 +19,7 @@ import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, GAUNTLET_NOISE_SCALE, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
+import CenteredMessage from "@/components/ui/CenteredMessage";
 
 export default function GauntletPage() {
   return (
@@ -330,6 +332,7 @@ function RunLog({ results }: { results: RoundResult[] }) {
 }
 
 function GauntletInner() {
+  const router = useRouter();
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const [run, setRun] = useState<SavedRun | null>(null);
   // The hub shows before a run starts (or resumes); null once a round is drafting.
@@ -422,9 +425,7 @@ function GauntletInner() {
   }
 
   if (!draft || !run) {
-    return (
-      <main className="flex min-h-[60vh] items-center justify-center text-neutral-500">Setting up the Gauntlet…</main>
-    );
+    return <CenteredMessage busy>Setting up the Gauntlet…</CenteredMessage>;
   }
 
   if (!done || !series) {
@@ -536,7 +537,7 @@ function GauntletInner() {
               The climb
             </ResultButton>
           )}
-          <ResultButton variant="quiet" onClick={() => (window.location.href = "/")}>
+          <ResultButton variant="quiet" onClick={() => router.push("/")}>
             Home
           </ResultButton>
         </>

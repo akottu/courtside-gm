@@ -57,7 +57,7 @@ const styles = [
 ] as const;
 
 test("every game type supports 8 GMs now that NBA 75 is complete", () => {
-  for (const c of CATEGORIES) assert.equal(maxGroupSize(c.id, P), 8, c.id);
+  for (const c of CATEGORIES) assert.equal(maxGroupSize(c.id), 8, c.id);
 });
 
 test("group drafts finish with legal rosters for 3-8 GMs in every game type", () => {

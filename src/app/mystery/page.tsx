@@ -22,11 +22,15 @@ import { HINT_COSTS, revealAll, type HintType } from "@/domain/modes/mystery";
 import { hintSpend } from "@/domain/cpu/mysteryBrain";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
+import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
+import CenteredMessage from "@/components/ui/CenteredMessage";
 
 export default function MysteryPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
-      <MysteryInner />
+      <NewGamePerUrl>
+        <MysteryInner />
+      </NewGamePerUrl>
     </Suspense>
   );
 }
@@ -89,9 +93,9 @@ function MysteryInner() {
 
   if (!draft) {
     return (
-      <main className="flex min-h-screen items-center justify-center text-neutral-500">
+      <CenteredMessage busy fullScreen>
         Shuffling the mystery deck…
-      </main>
+      </CenteredMessage>
     );
   }
 
@@ -162,8 +166,8 @@ function MysteryInner() {
       actions={
         <ResultActions
           origin={origin}
-          onRunItBack={() => (window.location.href = rerunUrl(draft.category))}
-          onNewPool={() => (window.location.href = rerunUrl(null))}
+          onRunItBack={() => router.push(rerunUrl(draft.category))}
+          onNewPool={() => router.push(rerunUrl(null))}
         />
       }
     />

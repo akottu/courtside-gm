@@ -1,7 +1,8 @@
 "use client";
 
 import { trackShare } from "@/data/track";
-import { useState } from "react";
+import CopyFallback from "@/components/ui/CopyFallback";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 
 const SITE = "https://www.courtsidegm.com";
 
@@ -22,7 +23,7 @@ export default function ShareButton({
   className?: string;
   gameId?: string | null;
 }) {
-  const [copied, setCopied] = useState(false);
+  const { copied, failed, copy } = useCopyToClipboard();
   // If we have a game ID, use the game share page; otherwise fall back to param-based share
   const url = gameId
     ? `${SITE}/game/${gameId}`
@@ -39,15 +40,10 @@ export default function ShareButton({
         // Dismissed the sheet; fall through to copying.
       }
     }
-    try {
-      await nav?.clipboard?.writeText(`${text} ${url}`);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      window.prompt("Copy this link:", url);
-    }
+    await copy(`${text} ${url}`);
   }
 
+  if (failed) return <CopyFallback text={url} label="Copy this link" />;
   return (
     <button
       onClick={() => void share()}

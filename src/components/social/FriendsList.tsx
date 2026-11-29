@@ -128,6 +128,7 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
             <input
               type="text"
               placeholder="Search by name to add friends…"
+              aria-label="Search players to add as friends"
               value={search}
               onChange={(e) => void handleSearch(e.target.value)}
               className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-amber-500/50"

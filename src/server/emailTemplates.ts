@@ -157,11 +157,6 @@ function amberButton(href: string, label: string): string {
   return `<a href="${href}" style="display:inline-block;background:#f59e0b;color:#000000;font-size:14px;font-weight:700;text-decoration:none;padding:12px 28px;border-radius:12px;">${label}</a>`;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function outlineButton(href: string, label: string): string {
-  return `<a href="${href}" style="display:inline-block;margin-top:12px;background:transparent;color:#f59e0b;font-size:13px;font-weight:700;text-decoration:none;padding:8px 20px;border-radius:10px;border:1px solid #f59e0b;">${label}</a>`;
-}
-
 // ---------------------------------------------------------------------------
 // PvP Turn Notification
 // ---------------------------------------------------------------------------
