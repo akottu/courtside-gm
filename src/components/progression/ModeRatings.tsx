@@ -10,6 +10,16 @@ import type { ModeRatingRow } from "@/hooks/useModeRatings";
 type RatingRow = ModeRatingRow;
 
 /**
+ * How many games moved this rating. Not a W–L: Daily Draft and Weekly
+ * Challenge games, and games from before a mode was rated, don't count, so a
+ * record here wouldn't match the player's record anywhere else.
+ */
+function ratedGames(r: RatingRow): string {
+  const n = r.wins + r.losses;
+  return n === 1 ? "1 rated game" : `${n} rated games`;
+}
+
+/**
  * A player's rating in each rated game mode, however they played it (async,
  * live, sealed, round by round), plus the two group modes, each with its
  * tier. Modes they haven't played show as unrated. Old per-format rows
@@ -41,9 +51,6 @@ export default function ModeRatings({
               <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{m.name}</span>
               <span className={`text-xs font-bold ${tier.text}`}>{tier.name}</span>
               <span className="w-12 text-right font-mono text-sm font-bold text-white">{r.rating}</span>
-              <span className="w-12 text-right font-mono text-xs text-neutral-400">
-                {r.wins}-{r.losses}
-              </span>
             </li>
           );
         })}
@@ -64,7 +71,7 @@ export default function ModeRatings({
             <EmojiIcon emoji={m.emoji} className="shrink-0 text-[22px]" style={{ color: r ? m.color : "#525252" }} />
             <div className="min-w-0 flex-1">
               <p className={`truncate text-sm font-bold ${r ? "text-white" : "text-neutral-500"}`}>{m.name}</p>
-              <p className="text-xs text-neutral-400">{r ? `${r.wins}-${r.losses}` : "Not played yet"}</p>
+              <p className="text-xs text-neutral-400">{r ? ratedGames(r) : "Not played yet"}</p>
             </div>
             <div className="text-right">
               <p className={`font-mono text-[17px] font-bold ${r ? "text-white" : "text-neutral-600"}`}>

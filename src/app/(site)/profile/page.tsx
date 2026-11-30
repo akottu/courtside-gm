@@ -24,7 +24,7 @@ import { useAuth } from "@/hooks/AuthContext";
 
 import { useModeRatings, type ModeRatingRow } from "@/hooks/useModeRatings";
 import { useMyGames } from "@/hooks/useMyGames";
-import { computeProfileStats } from "@/domain/simulation/stats";
+import { computeProfileStats, isHeadToHead } from "@/domain/simulation/stats";
 
 const LIST_CAP = 5;
 const NO_RATINGS: ModeRatingRow[] = [];
@@ -51,8 +51,8 @@ export default function ProfilePage() {
   const gmTitle = mine.status === "done" ? (mine.data?.gmTitle ?? null) : null;
   const gmTitleReason = mine.status === "done" ? (mine.data?.gmTitleReason ?? null) : null;
 
-  // CPU records only: head-to-head games have their own rating and section.
-  const allCpuGames = useMemo(() => (games ?? []).filter((g) => !g.mode || g.mode === "cpu"), [games]);
+  // Every game against the CPU, in any mode (as the home page's Featured GM counts them).
+  const allCpuGames = useMemo(() => (games ?? []).filter((g) => !isHeadToHead(g)), [games]);
   // Rated CPU games remember the level played; the record can be narrowed to one level.
   const [cpuLevel, setCpuLevel] = useState<string>("all");
   const cpuLevels = useMemo(() => CPU_TIER_IDS.filter((t) => allCpuGames.some((g) => g.cpu_tier === t)), [allCpuGames]);
@@ -60,7 +60,7 @@ export default function ProfilePage() {
     () => (cpuLevel === "all" ? allCpuGames : allCpuGames.filter((g) => g.cpu_tier === cpuLevel)),
     [allCpuGames, cpuLevel],
   );
-  const pvpGames = useMemo(() => (games ?? []).filter((g) => g.mode === "pvp_async" || g.mode === "pvp_live"), [games]);
+  const pvpGames = useMemo(() => (games ?? []).filter(isHeadToHead), [games]);
   const cpuStats = useMemo(() => computeProfileStats(cpuGames), [cpuGames]);
   const pvpStats = useMemo(() => computeProfileStats(pvpGames), [pvpGames]);
   const [statsTab, setStatsTab] = useState<"cpu" | "pvp">("cpu");

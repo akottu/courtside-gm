@@ -3,10 +3,9 @@ import { cronAuthError } from "@/server/apiServer";
 import { createServiceClient } from "@/server/supabaseServer";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { currentChallenge } from "@/domain/progression/weeklyChallenge";
-import { getPool } from "@/domain/players/pools";
-import { random, withSeed } from "@/domain/rng";
-import { BOT_MODES, playAndSaveBotGame } from "@/server/botGames";
-import { BOTS } from "@/domain/pvp/bots";
+import { BOT_MODES, playAndSaveBotGame, playBotBoardGame } from "@/server/botGames";
+import { BOTS, type Bot } from "@/domain/pvp/bots";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { runBotTick } from "@/server/botTick";
 import { closeExpiredGroups } from "@/server/groupCron";
 
@@ -19,8 +18,8 @@ const BOT_IDS = BOTS.map((b) => b.id);
  * Backfill leaderboards with bot entries if not enough humans played.
  * Runs nightly around 11:50 PM ET (before midnight reset).
  *
- * - Daily Draft: fills up to 5 entries (top 5 earn coins)
- * - Weekly Challenge: fills up to 5 entries (top 5 earn coins)
+ * - Daily Draft and Weekly Challenge: until 5 GMs have won, bots play the
+ *   real draft (saved win or lose; only wins reach the board)
  * - Alternative modes: at least one real, rated bot game per mode per day,
  *   the bot rotating daily (src/server/botGames); the online bots play more through
  *   the day (src/server/botTick)
@@ -44,7 +43,7 @@ export async function GET(request: Request) {
     inEastern.setHours(0, 0, 0, 0);
     const todayStart = new Date(inEastern.getTime() + diffMs);
 
-    // Count existing unique human entries (wins only, like the leaderboard)
+    // Everyone who has won today's draft (people and bots; the board shows only wins)
     const { data: dailyGames } = await sb
       .from("games")
       .select("user_id")
@@ -53,29 +52,18 @@ export async function GET(request: Request) {
       .is("challenge_week", null)
       .gte("played_at", todayStart.toISOString());
 
-    const humanIds = new Set((dailyGames ?? []).map((g) => g.user_id as string));
-    // Filter out bots already in there
-    for (const bid of BOT_IDS) humanIds.delete(bid);
-    const dailyHumans = humanIds.size;
-    const dailyNeeded = Math.max(0, 5 - dailyHumans);
+    const dailyWinners = new Set((dailyGames ?? []).map((g) => g.user_id as string));
+    const dailyNeeded = Math.max(0, 5 - dailyWinners.size);
 
     if (dailyNeeded > 0) {
-      const pool = getPool(theme.id);
-      const availableBots = BOT_IDS.filter((id) => !humanIds.has(id));
-
-      for (let i = 0; i < dailyNeeded && i < availableBots.length; i++) {
-        const botId = availableBots[i];
-        const seed = `backfill-daily-${dateLabel}-${i}`;
-        const game = generateFakeGame(botId, theme.id, pool.length, seed);
-        const { error } = await sb.from("games").insert(game);
-        if (error) {
-          results.push(`daily bot ${i}: ${error.message}`);
-        } else {
-          results.push(`daily bot ${i}: inserted`);
-        }
-      }
+      const availableBots = BOTS.filter((b) => !dailyWinners.has(b.id));
+      results.push(
+        ...(await playBoard(sb, availableBots, dailyNeeded, todayStart, (bot, attempt) =>
+          playBotBoardGame(bot.id, bot.skill, `backfill-daily-${dateLabel}-${bot.id}-${attempt}`, { kind: "daily" }),
+        )),
+      );
     } else {
-      results.push(`daily: ${dailyHumans} humans, no backfill needed`);
+      results.push(`daily: ${dailyWinners.size} winners, no backfill needed`);
     }
   } catch (e) {
     results.push(`daily error: ${(e as Error).message}`);
@@ -90,28 +78,22 @@ export async function GET(request: Request) {
       .eq("challenge_week", challenge.week)
       .eq("user_won", true);
 
-    const weekHumanIds = new Set((weeklyGames ?? []).map((g) => g.user_id as string));
-    for (const bid of BOT_IDS) weekHumanIds.delete(bid);
-    const weeklyHumans = weekHumanIds.size;
-    const weeklyNeeded = Math.max(0, 5 - weeklyHumans);
+    const weekWinners = new Set((weeklyGames ?? []).map((g) => g.user_id as string));
+    const weeklyNeeded = Math.max(0, 5 - weekWinners.size);
 
     if (weeklyNeeded > 0) {
-      const pool = getPool(challenge.category);
-      const availableBots = BOT_IDS.filter((id) => !weekHumanIds.has(id));
-
-      for (let i = 0; i < weeklyNeeded && i < availableBots.length; i++) {
-        const botId = availableBots[i];
-        const seed = `backfill-weekly-${challenge.week}-${i}`;
-        const game = generateFakeGame(botId, challenge.category, pool.length, seed, challenge.week);
-        const { error } = await sb.from("games").insert(game);
-        if (error) {
-          results.push(`weekly bot ${i}: ${error.message}`);
-        } else {
-          results.push(`weekly bot ${i}: inserted`);
-        }
-      }
+      const availableBots = BOTS.filter((b) => !weekWinners.has(b.id));
+      results.push(
+        ...(await playBoard(sb, availableBots, weeklyNeeded, null, (bot, attempt) =>
+          playBotBoardGame(bot.id, bot.skill, `backfill-weekly-${challenge.week}-${bot.id}-${attempt}`, {
+            kind: "weekly",
+            week: challenge.week,
+            category: challenge.category,
+          }),
+        )),
+      );
     } else {
-      results.push(`weekly: ${weeklyHumans} humans, no backfill needed`);
+      results.push(`weekly: ${weekWinners.size} winners, no backfill needed`);
     }
   } catch (e) {
     results.push(`weekly error: ${(e as Error).message}`);
@@ -165,58 +147,46 @@ export async function GET(request: Request) {
 }
 
 /**
- * Generate a realistic-looking fake game record for a bot account.
- * The bot always "wins" (user_won: true) since we only backfill winning entries
- * on the leaderboard. Team ratings are randomized but realistic (78-88 range).
+ * Bots play the board's real draft, one after another, until `needed` of them
+ * have won (or every bot has had its tries). Every game is saved, losses
+ * included, exactly like a person's: the board shows only winners, but a
+ * bot's record shows everything it played.
  */
-function generateFakeGame(botId: string, category: string, poolSize: number, seed: string, challengeWeek?: string) {
-  return withSeed(seed, () => {
-    // Random team rating between 78 and 88 (realistic winning range)
-    const userRating = 78 + random("rating") * 10;
-    const cpuRating = 74 + random("cpu-rating") * 10;
-
-    // Random series result (always a win: 4-0, 4-1, 4-2, 4-3)
-    const losses = Math.floor(random("losses") * 4); // 0-3
-    const seriesResult = `4-${losses}`;
-
-    // Build minimal roster data (5 slots with plausible values)
-    const userRoster = Array.from({ length: 5 }, (_, i) => ({
-      player_id: 1000 + Math.floor(random(`p${i}`) * 500),
-      name: "Player",
-      rating: Math.round(70 + random(`r${i}`) * 25),
-      position_assigned: ["PG", "SG", "SF", "PF", "C"][i],
-      bid_amount: Math.round(random(`b${i}`) * 10),
-      effective_rating: Math.round(70 + random(`er${i}`) * 25),
-      team: null,
-      number: null,
-    }));
-
-    const cpuRoster = Array.from({ length: 5 }, (_, i) => ({
-      player_id: 2000 + Math.floor(random(`cp${i}`) * 500),
-      name: "CPU Player",
-      rating: Math.round(70 + random(`cr${i}`) * 20),
-      position_assigned: ["PG", "SG", "SF", "PF", "C"][i],
-      bid_amount: Math.round(random(`cb${i}`) * 10),
-      effective_rating: Math.round(70 + random(`cer${i}`) * 20),
-      team: null,
-      number: null,
-    }));
-
-    return {
-      user_id: botId,
-      category,
-      mode: "cpu",
-      user_roster: userRoster,
-      cpu_roster: cpuRoster,
-      user_avg_rating: Number(userRating.toFixed(2)),
-      cpu_avg_rating: Number(cpuRating.toFixed(2)),
-      series_result: seriesResult,
-      user_won: true,
-      draft_history: [],
-      series_log: [],
-      recap_text: null,
-      recap_source: null,
-      ...(challengeWeek ? { challenge_week: challengeWeek } : {}),
-    };
-  });
+async function playBoard(
+  sb: SupabaseClient,
+  bots: Bot[],
+  needed: number,
+  /** Spread the games over today (from this time) rather than all at 11:50 PM. */
+  dayStart: Date | null,
+  play: (bot: Bot, attempt: number) => ReturnType<typeof playBotBoardGame>,
+): Promise<string[]> {
+  const log: string[] = [];
+  let winners = 0;
+  for (const bot of bots) {
+    if (winners >= needed) break;
+    for (let attempt = 0; attempt < TRIES_PER_BOT; attempt++) {
+      const game = play(bot, attempt);
+      if (!game) {
+        log.push(`${bot.name}: no draft`);
+        break;
+      }
+      const now = Date.now();
+      const from = dayStart ? dayStart.getTime() : now - 6 * 3_600_000;
+      game.played_at = new Date(from + Math.random() * (now - from)).toISOString();
+      const { error } = await sb.from("games").insert(game);
+      if (error) {
+        log.push(`${bot.name}: ${error.message}`);
+        break;
+      }
+      log.push(`${bot.name}: ${game.user_won ? "won" : "lost"} ${game.series_result} (${game.user_avg_rating})`);
+      if (game.user_won) {
+        winners++;
+        break;
+      }
+    }
+  }
+  return log;
 }
+
+/** How many times a bot replays the board's draft trying to win it (a person can replay too). */
+const TRIES_PER_BOT = 3;

@@ -12,7 +12,7 @@ import GmLabel from "@/components/ui/GmLabel";
 import SavedGameCard from "@/components/results/SavedGameCard";
 import { useAuth } from "@/hooks/AuthContext";
 import { usePublicProfile } from "@/hooks/usePublicProfile";
-import { computeProfileStats } from "@/domain/simulation/stats";
+import { computeProfileStats, isHeadToHead } from "@/domain/simulation/stats";
 import { useFriends } from "@/hooks/useFriends";
 
 const LIST_CAP = 5;
@@ -55,8 +55,9 @@ export default function ProfileView({ userId }: { userId: string }) {
     }
   }, [username]);
 
-  const cpuGames = useMemo(() => (games ?? []).filter((g) => !g.mode || g.mode === "cpu"), [games]);
-  const pvpGames = useMemo(() => (games ?? []).filter((g) => g.mode === "pvp_async" || g.mode === "pvp_live"), [games]);
+  // Every game against the CPU, in any mode (as the home page's Featured GM counts them).
+  const cpuGames = useMemo(() => (games ?? []).filter((g) => !isHeadToHead(g)), [games]);
+  const pvpGames = useMemo(() => (games ?? []).filter(isHeadToHead), [games]);
   const cpuStats = useMemo(() => computeProfileStats(cpuGames), [cpuGames]);
   const pvpStats = useMemo(() => computeProfileStats(pvpGames), [pvpGames]);
   const [statsTab, setStatsTab] = useState<"cpu" | "pvp">("cpu");

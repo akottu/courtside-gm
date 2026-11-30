@@ -61,6 +61,9 @@ function pct(wins: number, games: number): number {
  * Everything the profile page shows, derived from the user's game rows.
  * `games` must be ordered newest-first — the streak reads from the front.
  */
+/** A game against another GM (everything else, in any mode, was against the CPU). */
+export const isHeadToHead = (g: { mode?: string | null }) => g.mode === "pvp_async" || g.mode === "pvp_live";
+
 export function computeProfileStats(games: GameRecord[]): ProfileStats {
   const gamesPlayed = games.length;
   const wins = games.filter((g) => g.user_won).length;

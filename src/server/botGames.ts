@@ -36,6 +36,8 @@ import {
   settle,
   submitUserAction,
   cpuNominationFor,
+  createDraft,
+  createDraftFromPool,
   nominate,
   startNomination,
   type DraftState,
@@ -49,6 +51,9 @@ import {
   simulateGmSeries,
 } from "@/domain/modes/fullGm";
 import { historyOf, serializeModeRoster, seriesLogOf, type GameMode } from "@/domain/modes/modeRecord";
+import { challengeSeed } from "@/domain/progression/weeklyChallenge";
+import { dailyTheme } from "@/domain/progression/dailyThemes";
+import { buildGameRecord, type NewGameRecord } from "@/domain/gameRecord";
 import { drawPool, getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, withSeed } from "@/domain/rng";
@@ -118,6 +123,62 @@ export function playBotDraft(start: DraftState, botSkill: CpuDifficulty): DraftS
     } else break;
   }
   return s;
+}
+
+/**
+ * A bot's own Daily Draft or Weekly Challenge: the draft a person gets (the
+ * day's pool; or the week's seeded draw of 80+ players against an All-NBA
+ * CPU), played out by the bot and saved exactly like a person's game, win or
+ * lose. Returns null if today's pool is too small.
+ */
+export function playBotBoardGame(
+  botId: string,
+  botSkill: CpuDifficulty,
+  seed: string,
+  board: { kind: "daily" } | { kind: "weekly"; week: string; category: string },
+): (NewGameRecord & { mode: "cpu"; played_at?: string }) | null {
+  let start: DraftState;
+  if (board.kind === "daily") {
+    const daily = dailyTheme();
+    if (daily.pool.length < 10) return null;
+    start = withSeed(seed, () => createDraftFromPool(daily.theme.id, daily.pool));
+  } else {
+    // The week's draw, as everyone gets it; then the bot's own choices.
+    start = withSeed(challengeSeed(board.week), () =>
+      createDraft(
+        board.category,
+        getPool(board.category).filter((p) => p.rating >= 80),
+      ),
+    );
+    start.difficulty = "superstar";
+  }
+  return withSeed(seed, () => finishBoardGame(botId, botSkill, seed, start, board));
+}
+
+function finishBoardGame(
+  botId: string,
+  botSkill: CpuDifficulty,
+  seed: string,
+  start: DraftState,
+  board: { kind: "daily" } | { kind: "weekly"; week: string },
+): (NewGameRecord & { mode: "cpu"; played_at?: string }) | null {
+  const d = playBotDraft(start, botSkill);
+  if (d.phase !== "done") return null;
+  const series = simulateSeries(d.userRoster, d.cpuRoster, d.category, `bot-board-${seed}`);
+  return {
+    ...buildGameRecord({
+      userId: botId,
+      category: d.category,
+      userRoster: d.userRoster,
+      cpuRoster: d.cpuRoster,
+      history: d.history,
+      series,
+      recapText: "",
+      recapSource: "template",
+      challengeWeek: board.kind === "weekly" ? board.week : null,
+    }),
+    mode: "cpu",
+  };
 }
 
 const shuffled = (players: Player[], stream: string) => [...players].sort(() => random(stream) - 0.5);

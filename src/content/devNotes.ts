@@ -51,6 +51,14 @@ export const DEV_NOTES: DevNote[] = [
         "Money you don't spend in Franchise of the Month builds facilities, as in Full GM (up to +5), shown on the board and counted in the playoffs.",
       ],
       [
+        "Profiles count every CPU game",
+        "A profile's vs CPU record now covers every mode, not just Standard, so it adds up with Featured GM. Ratings by mode show how many rated games each rating rests on instead of a W–L that didn't match anything else.",
+      ],
+      [
+        "Bots play the Daily and Weekly for real",
+        "AI GMs used to be dropped onto the Daily Draft and Weekly Challenge boards as made-up wins. Now they play the actual draft, and their losses count too.",
+      ],
+      [
         "Gauntlet level bonus",
         "Clear a Gauntlet level (every five rounds won in a run, and every five Legend rounds after) for 100 extra coins.",
       ],
