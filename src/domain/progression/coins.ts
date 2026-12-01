@@ -18,6 +18,9 @@ export const COINS = {
   PVP_WIN: 100,
   PVP_LOSS: 25,
 
+  /** Standard is the main game: its game coins (win, loss and bonuses) are worth this many times more. */
+  STANDARD_MULTIPLIER: 2,
+
   // Bonuses (added on top of win/loss)
   SWEEP_BONUS: 50, // 4-0 win
   GAME7_WIN_BONUS: 75, // Win in 7 games
@@ -85,22 +88,25 @@ export function gameCoins(opts: {
   won: boolean;
   isPvp: boolean;
   seriesResult: string; // e.g. "4-0", "4-3"
+  /** Standard (vs the CPU, the Daily, the Weekly or head-to-head): pays STANDARD_MULTIPLIER times as much. */
+  standard?: boolean;
   /** Kept for callers; coins no longer depend on the CPU level (your rating does). */
   difficulty?: string;
 }): { total: number; breakdown: { label: string; amount: number }[] } {
   const breakdown: { label: string; amount: number }[] = [];
+  const x = opts.standard ? COINS.STANDARD_MULTIPLIER : 1;
   // The same for every opponent, a CPU at any level or a person: 100 a win,
-  // 25 a loss. The opponent only changes how far your rating moves.
-  breakdown.push({ label: opts.won ? "Win" : "Loss", amount: opts.won ? COINS.CPU_WIN : COINS.CPU_LOSS });
+  // 25 a loss (twice that in Standard). The opponent only changes how far your rating moves.
+  breakdown.push({ label: opts.won ? "Win" : "Loss", amount: (opts.won ? COINS.CPU_WIN : COINS.CPU_LOSS) * x });
 
   // Sweep bonus
   if (opts.won && opts.seriesResult === "4-0") {
-    breakdown.push({ label: "Sweep", amount: COINS.SWEEP_BONUS });
+    breakdown.push({ label: "Sweep", amount: COINS.SWEEP_BONUS * x });
   }
 
   // Game 7 win bonus
   if (opts.won && opts.seriesResult === "4-3") {
-    breakdown.push({ label: "Game 7 Hero", amount: COINS.GAME7_WIN_BONUS });
+    breakdown.push({ label: "Game 7 Hero", amount: COINS.GAME7_WIN_BONUS * x });
   }
 
   const total = breakdown.reduce((sum, b) => sum + b.amount, 0);

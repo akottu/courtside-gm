@@ -1,0 +1,81 @@
+/**
+ * Coins for being good: every hour, the top 5 GMs in each mode's ratings
+ * (the "Top rated" board) are paid by place. Standard pays the most.
+ *
+ * To be on a board (and paid) a GM needs RATING_BOARD_MIN_GAMES rated games
+ * in that mode and a rated game there in the last RATING_ACTIVE_DAYS days, so
+ * a rating nobody defends stops earning. AI GMs are on the boards like
+ * anyone, and are paid like anyone.
+ */
+import { RATING_BOARDS } from "@/domain/modes/modes";
+
+export const RATING_PAY_PLACES = 5;
+export const RATING_BOARD_MIN_GAMES = 5;
+export const RATING_ACTIVE_DAYS = 14;
+/** Coins an hour for 1st..5th. */
+export const RATING_HOURLY = {
+  standard: [25, 20, 15, 10, 5],
+  other: [5, 4, 3, 2, 1],
+} as const;
+/** The coin ledger's source for these payments (not held to the daily coin cap). */
+export const RATING_PAY_SOURCE = "rating_hour";
+
+export const RATING_PAY_FORMATS: string[] = RATING_BOARDS.map((b) => b.id);
+
+export interface RatingStanding {
+  user_id: string;
+  format: string;
+  rating: number;
+  wins: number;
+  losses: number;
+  /** When the rating last moved (its last rated game). */
+  updated_at: string;
+}
+
+/** Coins an hour for a place (1-based) on a mode's board. */
+export function hourlyCoins(format: string, place: number): number {
+  const table = format === "standard" ? RATING_HOURLY.standard : RATING_HOURLY.other;
+  return table[place - 1] ?? 0;
+}
+
+/** The earliest last game that still counts as active. */
+export const activeSince = (now: Date) => new Date(now.getTime() - RATING_ACTIVE_DAYS * 86_400_000);
+
+/** A mode's board: qualified and active, best first (ties: more games, then id, so it's stable). */
+export function ratingBoard(rows: RatingStanding[], format: string, now: Date): RatingStanding[] {
+  const since = activeSince(now).getTime();
+  return rows
+    .filter(
+      (r) => r.format === format && r.wins + r.losses >= RATING_BOARD_MIN_GAMES && Date.parse(r.updated_at) >= since,
+    )
+    .sort(
+      (a, b) => b.rating - a.rating || b.wins + b.losses - (a.wins + a.losses) || a.user_id.localeCompare(b.user_id),
+    )
+    .slice(0, RATING_PAY_PLACES);
+}
+
+/** The hour being paid, in UTC ("2026-12-01T06"). */
+export const payHour = (now: Date) => now.toISOString().slice(0, 13);
+
+export interface RatingPayment {
+  userId: string;
+  format: string;
+  place: number;
+  amount: number;
+  /** The ledger ref: one payment per mode, person and hour. */
+  ref: string;
+}
+
+/** Everyone to pay for `now`'s hour, across every mode's board. */
+export function ratingPayments(rows: RatingStanding[], now: Date): RatingPayment[] {
+  const hour = payHour(now);
+  return RATING_PAY_FORMATS.flatMap((format) =>
+    ratingBoard(rows, format, now).map((r, i) => ({
+      userId: r.user_id,
+      format,
+      place: i + 1,
+      amount: hourlyCoins(format, i + 1),
+      ref: `${format}@${hour}`,
+    })),
+  );
+}

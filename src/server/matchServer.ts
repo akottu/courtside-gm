@@ -1,5 +1,5 @@
 import "server-only";
-import { COINS } from "@/domain/progression/coins";
+import { gameCoins } from "@/domain/progression/coins";
 import { randomUUID } from "crypto";
 import { kFor } from "@/domain/pvp/rating";
 import { notify } from "./notify";
@@ -292,9 +292,12 @@ async function finishMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatc
     if (!g.user_id) continue;
     const won = g.user_won as boolean;
     const sr = g.series_result as string;
-    let amount = won ? COINS.PVP_WIN : COINS.PVP_LOSS;
-    if (won && sr === "4-0") amount += COINS.SWEEP_BONUS;
-    if (won && sr === "4-3") amount += COINS.GAME7_WIN_BONUS;
+    const amount = gameCoins({
+      won,
+      isPvp: true,
+      seriesResult: sr,
+      standard: matchMode(match) === "standard",
+    }).total;
     void db.rpc("award_coins_server", { uid: g.user_id, amount }).then(null, () => {});
   }
 
@@ -398,15 +401,21 @@ export const BOT_ASYNC_DELAY_MAX = 15;
 
 function seatReady(m: MatchRow, uid: string | null, now = Date.now()): boolean {
   if (!isBot(uid) || m.format === "live") return true;
+  // Two bots playing each other don't wait on each other: their game moves along with each pass.
+  if (botVsBot(m)) return true;
   const minutes =
     BOT_ASYNC_DELAY_MIN + botRoll(m.id, m.turn, m.state?.phase ?? "") * (BOT_ASYNC_DELAY_MAX - BOT_ASYNC_DELAY_MIN);
   return now >= new Date(m.last_move_at).getTime() + minutes * 60_000;
 }
 
+/** Both seats are AI GMs (they play each other; src/server/botTick). */
+const botVsBot = (m: Pick<MatchRow, "host_id" | "guest_id">) => isBot(m.host_id) && isBot(m.guest_id);
+
 /** After a bot's move in an async game, the other player hears it's their turn. */
 function tellOpponent(m: MatchRow, botId: string | null) {
   if (!isBot(botId) || m.format === "live") return;
   const opp = m.host_id === botId ? m.guest_id : m.host_id;
+  if (isBot(opp)) return;
   const name = m.host_id === botId ? m.host_name : m.guest_name;
   if (opp) notify(opp, "your_turn", `${name ?? "Your opponent"} made a move`, "It's your turn", `/match/${m.id}`);
 }
@@ -417,7 +426,8 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
     if (m.status !== "active" || !m.state) return;
     const cpu = cpuSides(m);
     if (cpu.length === 0) return;
-    if (cpu.length === 2) {
+    // The CPU covering for two absent people calls it off; two bots play it out.
+    if (cpu.length === 2 && !botVsBot(m)) {
       await writeMatch(db, m, { status: "cancelled" });
       return;
     }
@@ -1072,13 +1082,14 @@ export async function botJoinMatch(db: SupabaseClient, bot: Bot, matchId: string
     if (match.status !== "waiting" || match.host_id === bot.id || !botCanPlay(match)) return false;
     const patch: MatchPatch = { ...joinPatch(match, bot.id, bot.name), guest_cpu: true, guest_ready: true };
     if (await writeMatch(db, match, patch)) {
-      notify(
-        match.host_id,
-        "match_invite",
-        `${bot.name} joined your match`,
-        categoryName(match.category),
-        `/match/${match.id}`,
-      );
+      if (!isBot(match.host_id))
+        notify(
+          match.host_id,
+          "match_invite",
+          `${bot.name} joined your match`,
+          categoryName(match.category),
+          `/match/${match.id}`,
+        );
       return true;
     }
   }
@@ -1157,6 +1168,7 @@ export async function botNudge(db: SupabaseClient, matchId: string): Promise<voi
   await playCpuSeats(db, matchId);
   const match = await loadMatch(db, matchId);
   const botId = isBot(match.host_id) ? match.host_id : isBot(match.guest_id) ? (match.guest_id as string) : null;
-  if (!botId || !canCallTime(match, botId)) return;
+  // Two bots never call time on each other: their seats just move on the next pass.
+  if (!botId || botVsBot(match) || !canCallTime(match, botId)) return;
   await handleMatch(db, botId, { op: "timeout", id: matchId }).catch(() => {});
 }

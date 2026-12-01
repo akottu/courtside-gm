@@ -427,6 +427,41 @@ function playArenaBotGame(
   });
 }
 
+/**
+ * A bot's rated Standard game against a CPU level: a random pool's draw, the
+ * same draft a person gets on the Play page, saved as a Standard game.
+ * Returns null if the pool came up empty.
+ */
+export function playBotStandardGame(
+  botId: string,
+  botSkill: CpuDifficulty,
+  seed: string,
+  opponent: CpuDifficulty,
+): (NewGameRecord & { mode: "cpu"; played_at?: string }) | null {
+  const poolId = pickRandomPool();
+  return withSeed(seed, () => {
+    const start = createDraft(poolId, getPool(poolId));
+    start.difficulty = opponent;
+    const d = playBotDraft(start, botSkill);
+    if (d.phase !== "done") return null;
+    const series = simulateSeries(d.userRoster, d.cpuRoster, d.category, `bot-std-${seed}`);
+    return {
+      ...buildGameRecord({
+        userId: botId,
+        category: d.category,
+        userRoster: d.userRoster,
+        cpuRoster: d.cpuRoster,
+        history: d.history,
+        series,
+        recapText: "",
+        recapSource: "template",
+        challengeWeek: null,
+      }),
+      mode: "cpu",
+    };
+  });
+}
+
 /** A CPU level near the bot's own: one below, the same, or one above. */
 export function opponentFor(botSkill: CpuDifficulty, roll: number): CpuTier {
   const i = CPU_TIER_IDS.indexOf(normalizeDifficulty(botSkill) as CpuTier);
@@ -455,16 +490,19 @@ async function nextGauntletRound(db: SupabaseClient, botId: string): Promise<num
 export async function playAndSaveBotGame(
   db: SupabaseClient,
   bot: Bot,
-  mode: BotMode,
+  mode: BotMode | "standard",
   seed: string,
   playedAt?: string,
 ): Promise<string> {
   const opponent = opponentFor(bot.skill, random(`${seed}:opponent`));
   const round = mode === "gauntlet" ? await nextGauntletRound(db, bot.id) : 1;
-  const game = playBotGame(mode, bot.id, bot.skill, seed, round, opponent);
+  const game =
+    mode === "standard"
+      ? playBotStandardGame(bot.id, bot.skill, seed, opponent)
+      : playBotGame(mode, bot.id, bot.skill, seed, round, opponent);
   if (!game) return `${bot.name} ${mode}: no pool fit`;
   if (playedAt) game.played_at = playedAt;
-  const { data, error } = await db.from("games").insert(game).select("id").single();
+  const { data, error } = await db.from("games").insert(game as Record<string, unknown>).select("id").single();
   if (error || !data) return `${bot.name} ${mode}: ${error?.message ?? "not saved"}`;
   const rated = await rateCpuGame(db, bot.id, data.id as string, opponent, { moveCpu: false }).catch(() => null);
   return `${bot.name} ${mode} vs ${opponent}: ${game.user_won ? "won" : "lost"} ${game.series_result}${

@@ -20,6 +20,34 @@ export interface DevNote {
 
 export const DEV_NOTES: DevNote[] = [
   {
+    id: "2026-11-29",
+    range: "Nov 29 – Dec 5, 2026",
+    headline: "Coins every hour for the top rated, Standard pays double, and livelier AI GMs.",
+    added: [
+      [
+        "Hourly coins for the top rated",
+        "The top 5 in every mode's ratings earn coins every hour they hold their spot, most in Standard. You need 5 rated games in the mode and one in the last two weeks to make the board.",
+      ],
+      [
+        "AI GMs play each other",
+        "The AI GMs now play each other online, and play rated Standard games, so they have a rating in every mode like anyone.",
+      ],
+      [
+        "AI GMs dress up",
+        "The AI GMs now spend their coins on what they've earned: jerseys, name colors, rings, titles and pools. Each roots for a team.",
+      ],
+    ],
+    changed: [
+      ["Standard pays double", "Standard games (against the CPU, the Daily, the Weekly and online) now pay twice the coins."],
+      [
+        "Some AI GMs are better than others",
+        "The AI GMs now range from Rookie to Hall of Fame level, and their ratings show it.",
+      ],
+      ["Superstar is now All-NBA", "The CPU level between All-Star and Hall of Fame is called All-NBA everywhere."],
+    ],
+    fixed: [],
+  },
+  {
     id: "2026-11-22",
     range: "Nov 22 – 28, 2026",
     headline: "Franchise of the Month, smarter CPUs in every mode, and ratings for games against the CPU.",

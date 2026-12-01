@@ -6,6 +6,16 @@ import Avatar from "@/components/ui/Avatar";
 import { useAuth } from "@/hooks/AuthContext";
 import { supabase } from "@/data/supabase";
 import { RATING_BOARDS } from "@/domain/modes/modes";
+import Icon from "@/components/ui/Icon";
+import {
+  activeSince,
+  hourlyCoins,
+  RATING_ACTIVE_DAYS,
+  RATING_BOARD_MIN_GAMES,
+  RATING_PAY_PLACES,
+  ratingBoard,
+  type RatingStanding,
+} from "@/domain/progression/ratingPay";
 
 interface RatingRow {
   user_id: string;
@@ -17,9 +27,7 @@ interface RatingRow {
 }
 
 // One tab per rated mode, group modes included: how a game was played (async, live, sealed) doesn't matter.
-// Every mode: 5 rated games to make the board, top 5 shown.
-const MIN_GAMES = 5;
-const TOP_N = 5;
+// Who makes the board, and what each place earns an hour, is src/domain/progression/ratingPay.
 
 const FORMATS = RATING_BOARDS.map((m) => ({ key: m.id, label: m.short }));
 
@@ -36,19 +44,18 @@ export default function RatingLeaderboard() {
     setLoading(true);
 
     void (async () => {
-      // Top 5 by rating for this mode, among players with enough games
+      // The mode's board: enough games, played lately, best first (the same rule pays the hourly coins).
       const { data } = await supabase
         .from("ratings")
-        .select("user_id, rating, wins, losses")
+        .select("user_id, format, rating, wins, losses, updated_at")
         .eq("format", tab)
+        .gte("updated_at", activeSince(new Date()).toISOString())
         .order("rating", { ascending: false })
         .limit(200);
 
       if (cancelled || !data) return;
 
-      const qualified = (data as { user_id: string; rating: number; wins: number; losses: number }[])
-        .filter((r) => r.wins + r.losses >= MIN_GAMES)
-        .slice(0, TOP_N);
+      const qualified = ratingBoard(data as RatingStanding[], tab, new Date());
 
       if (qualified.length === 0) {
         setRows([]);
@@ -93,6 +100,9 @@ export default function RatingLeaderboard() {
   return (
     <div className="w-full rounded-[18px] border border-neutral-800 bg-surface p-4 sm:p-[18px]">
       <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Top rated</h2>
+      <p className="mt-1 text-xs text-neutral-400">
+        The top {RATING_PAY_PLACES} in each mode earn coins every hour. Standard pays the most.
+      </p>
 
       {/* Tabs */}
       <div className="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Mode">
@@ -118,7 +128,10 @@ export default function RatingLeaderboard() {
         {loading ? (
           <div className="h-20 animate-pulse rounded-lg bg-neutral-900/70" />
         ) : rows.length === 0 ? (
-          <p className="py-3 text-center text-xs text-neutral-400">No rated players yet (min {MIN_GAMES} games)</p>
+          <p className="py-3 text-center text-xs text-neutral-400">
+            No one on this board yet: {RATING_BOARD_MIN_GAMES} rated games and one in the last {RATING_ACTIVE_DAYS} days
+            to get on.
+          </p>
         ) : (
           [
             <div
@@ -128,7 +141,8 @@ export default function RatingLeaderboard() {
               <span className="w-5 shrink-0" />
               <span className="w-6 shrink-0" />
               <span className="flex-1">GM</span>
-              <span>Rating</span>
+              <span className="w-14 text-right">Per hour</span>
+              <span className="w-12 text-right">Rating</span>
             </div>,
             ...rows.map((r, i) => {
               const isMe = r.user_id === user?.id;
@@ -148,7 +162,10 @@ export default function RatingLeaderboard() {
                       {isMe && <span className="ml-1 text-4xs text-brand-400/60">you</span>}
                     </span>
                   </div>
-                  <span className="font-mono text-sm font-bold text-teal-300">{r.rating}</span>
+                  <span className="w-14 text-right font-mono text-xs text-amber-300">
+                    <Icon name="toll" /> {hourlyCoins(tab, i + 1)}
+                  </span>
+                  <span className="w-12 text-right font-mono text-sm font-bold text-teal-300">{r.rating}</span>
                 </Link>
               );
             }),

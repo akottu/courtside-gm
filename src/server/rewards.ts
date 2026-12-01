@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COINS, gameCoins } from "@/domain/progression/coins";
+import { RATING_PAY_SOURCE } from "@/domain/progression/ratingPay";
 import {
   checkMissions,
   MISSION_COLUMNS,
@@ -53,7 +54,13 @@ function dayStartUtc(): Date {
 async function grant(db: SupabaseClient, userId: string, source: string, ref: string, amount: number): Promise<number> {
   if (amount <= 0) return 0;
   const day = currentDay();
-  const { data: today } = await db.from("coin_awards").select("amount").eq("user_id", userId).eq("day", day);
+  // Hourly rating pay isn't held to the cap (src/domain/progression/ratingPay).
+  const { data: today } = await db
+    .from("coin_awards")
+    .select("amount")
+    .eq("user_id", userId)
+    .eq("day", day)
+    .neq("source", RATING_PAY_SOURCE);
   const earned = (today ?? []).reduce((sum, r) => sum + (r.amount as number), 0);
   const credit = Math.min(amount, DAILY_COIN_CAP - earned);
   if (credit <= 0) return 0;
@@ -199,6 +206,7 @@ export async function rewardGame(
     won,
     isPvp: false,
     seriesResult: winnerFirst(game.series_result as string),
+    standard: (game.mode ?? "cpu") === "cpu",
     difficulty: diff,
   });
   const credited = await grant(db, userId, "game", gameId, coins.total);

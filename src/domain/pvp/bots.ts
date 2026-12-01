@@ -19,15 +19,19 @@ export interface Bot {
   skill: CpuDifficulty;
 }
 
+/**
+ * From Rookie to Hall of Fame, so some are easy to beat and some aren't. Each
+ * plays CPUs near its own level, so its ratings settle where its skill is.
+ */
 export const BOTS: Bot[] = [
   { id: "b0100000-0000-0000-0000-000000000001", name: "marcusr", skill: "superstar" },
   { id: "b0100000-0000-0000-0000-000000000002", name: "jalenw", skill: "all-star" },
   { id: "b0100000-0000-0000-0000-000000000003", name: "tylerb", skill: "starter" },
   { id: "b0100000-0000-0000-0000-000000000004", name: "noahk", skill: "all-star" },
-  { id: "b0100000-0000-0000-0000-000000000005", name: "devonj", skill: "pro" },
+  { id: "b0100000-0000-0000-0000-000000000005", name: "devonj", skill: "rookie" },
   { id: "b0100000-0000-0000-0000-000000000006", name: "isaiahp", skill: "superstar" },
-  { id: "b0100000-0000-0000-0000-000000000007", name: "coltonm", skill: "starter" },
-  { id: "b0100000-0000-0000-0000-000000000008", name: "andrer", skill: "all-star" },
+  { id: "b0100000-0000-0000-0000-000000000007", name: "coltonm", skill: "pro" },
+  { id: "b0100000-0000-0000-0000-000000000008", name: "andrer", skill: "starter" },
   { id: "b0100000-0000-0000-0000-000000000009", name: "gabeh", skill: "pro" },
   { id: "b0100000-0000-0000-0000-000000000010", name: "treyd", skill: "hall-of-fame" },
 ];

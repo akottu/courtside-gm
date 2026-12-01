@@ -10,6 +10,7 @@ import "server-only";
 import { finishLastMonthIfNeeded, franchiseBots } from "./franchiseServer";
 import { BOT_MODES, playAndSaveBotGame } from "./botGames";
 import { botShop } from "./botWardrobe";
+import { payRatingHour } from "./ratingPay";
 import { rateOldGames } from "./cpuRating";
 import { payDailyDraft, payWeeklyChallenge } from "./leaderboardPayouts";
 import { botDue, botPlan, botRoll, botWindow, BOT_IDS, isBot, onlineBots } from "@/domain/pvp/bots";
@@ -17,7 +18,14 @@ import { closeExpiredGroups } from "./groupCron";
 import { playBotRun } from "./groupGauntletServer";
 import { botSubmitList, handleGroup, openOnlineLobbies, openOnlineLobby } from "./groupOps";
 import type { GroupMode, GroupRow } from "./groupServer";
-import { botJoinIfWaiting, botNudge, botOpenMatch, closeBotMatch, waitingPublicMatches } from "./matchServer";
+import {
+  botJoinIfWaiting,
+  botJoinMatch,
+  botNudge,
+  botOpenMatch,
+  closeBotMatch,
+  waitingPublicMatches,
+} from "./matchServer";
 import type { GameModeId } from "@/domain/modes/modes";
 import { HOSTABLE_POLL_MODES, pollDay, pollFor, type PollMode } from "@/domain/progression/dailyPoll";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -25,6 +33,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 /** The modes bots open games in, to get people playing them. (Not Mystery: they'd see the hidden players.) */
 const PROMOTED_MODES: GameModeId[] = ["blacktop", "full-gm", "deficit", "nomination", "sunk-cost"];
 const GROUP_MODES: GroupMode[] = ["gauntlet", "playoff-run"];
+
+/** Share of the bots' solo CPU games that are Standard. */
+const STANDARD_SHARE = 0.4;
+/** How likely the two online bots are to play each other in a window. */
+const RIVALRY_CHANCE = 0.5;
 
 /** How long after its planned moment a bot's shopping errand can still run. */
 const SHOP_SLOT_MS = 35 * 60 * 1000;
@@ -70,6 +83,31 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
     const mode = PROMOTED_MODES[Math.floor(botRoll(bot.id, "mode", win.index) * PROMOTED_MODES.length)];
     // Async only: live games still work, but there's rarely anyone on to play one.
     await step(`${bot.name} opened ${mode}`, () => botOpenMatch(db, bot, mode, "rounds"));
+  }
+
+  // 2a. Now and then the two online bots play each other (Standard about half
+  //     the time), at most once a window. Rated like anyone's game; it moves
+  //     along with each pass (src/server/matchServer seatReady).
+  if (online.length === 2 && botDue(online[0], "rivalry", RIVALRY_CHANCE, 0.8, now)) {
+    const [host, guest] = botRoll("rivalry", "host", win.index) < 0.5 ? online : [online[1], online[0]];
+    const { data: met } = await db
+      .from("matches")
+      .select("id")
+      .in("host_id", [host.id, guest.id])
+      .in("guest_id", [host.id, guest.id])
+      .gte("created_at", new Date(win.start).toISOString())
+      .limit(1);
+    if ((met ?? []).length === 0) {
+      const mode: GameModeId =
+        botRoll("rivalry", "standard", win.index) < 0.5
+          ? "standard"
+          : PROMOTED_MODES[Math.floor(botRoll("rivalry", "mode", win.index) * PROMOTED_MODES.length)];
+      await step(`${host.name} vs ${guest.name} (${mode})`, async () => {
+        const id = await botOpenMatch(db, host, mode, "rounds");
+        if (!id) return null;
+        return botJoinMatch(db, guest, id);
+      });
+    }
   }
 
   // 2b. Always an open game in one of today's poll modes, so anyone voting can
@@ -160,7 +198,7 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
     log.push(`franchise: ${(e as Error).message}`);
   }
 
-  // 8. Online bots play the alternative modes against the CPU: up to three
+  // 8. Online bots play Standard and the alternative modes against the CPU: up to three
   //    games a window each, at planned moments, every game saved and rated.
   for (const bot of online) {
     const due = [0, 1, 2].filter((n) => botDue(bot, `solo-${n}`, 0.75, 0.9, now)).length;
@@ -169,12 +207,16 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
       .from("games")
       .select("id", { count: "exact", head: true })
       .eq("user_id", bot.id)
-      .in("mode", BOT_MODES as unknown as string[])
+      .in("mode", [...BOT_MODES, "cpu"])
       .gte("played_at", new Date(win.start).toISOString());
     const played = count ?? 0;
     if (played >= due) continue;
     // One game per pass, so a pass stays quick.
-    const mode = BOT_MODES[Math.floor(botRoll(bot.id, "solo-mode", win.index, played) * BOT_MODES.length)];
+    // Standard, the main game, about two times in five; otherwise any alternative mode.
+    const mode =
+      botRoll(bot.id, "solo-standard", win.index, played) < STANDARD_SHARE
+        ? "standard"
+        : BOT_MODES[Math.floor(botRoll(bot.id, "solo-mode", win.index, played) * BOT_MODES.length)];
     await step("solo", async () => {
       log.push(await playAndSaveBotGame(db, bot, mode, `solo-${bot.id}-${win.index}-${played}`));
       return null;
@@ -221,6 +263,13 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
   });
   await step("weekly payout", async () => {
     log.push(...(await payWeeklyChallenge(db, new Date(now))));
+    return null;
+  });
+
+  // 11. The top 5 in each mode's ratings get this hour's coins (once an hour).
+  await step("rating pay", async () => {
+    const paid = await payRatingHour(db, new Date(now));
+    if (paid) log.push(paid);
     return null;
   });
 
