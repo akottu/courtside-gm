@@ -59,6 +59,15 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
   };
   log.push(`online: ${online.map((b) => b.name).join(" + ")}`);
 
+  // 0. The top 5 in each mode's ratings get this hour's coins (once an hour).
+  //    First, so a slow pass that runs out of time still pays.
+  await step("rating pay", async () => {
+    const paid = await payRatingHour(db, new Date(now));
+    if (paid) log.push(paid);
+    return null;
+  });
+
+
   // 1. 1v1 games. A bot's own unjoined game closes when it goes offline;
   //    anyone else's that has waited long enough gets one of the online bots.
   const waiting = await waitingPublicMatches(db);
@@ -263,13 +272,6 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
   });
   await step("weekly payout", async () => {
     log.push(...(await payWeeklyChallenge(db, new Date(now))));
-    return null;
-  });
-
-  // 11. The top 5 in each mode's ratings get this hour's coins (once an hour).
-  await step("rating pay", async () => {
-    const paid = await payRatingHour(db, new Date(now));
-    if (paid) log.push(paid);
     return null;
   });
 
