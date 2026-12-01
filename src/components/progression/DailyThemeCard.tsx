@@ -11,7 +11,10 @@ import Avatar from "@/components/ui/Avatar";
 import { useAuth } from "@/hooks/AuthContext";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { supabase } from "@/data/supabase";
-import { COINS } from "@/domain/progression/coins";
+import { DAILY_PRIZES } from "@/domain/progression/coins";
+import { isBot } from "@/domain/pvp/bots";
+import Coins from "@/components/ui/Coins";
+import PrizeLine from "./PrizeLine";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
 import { loadDailyBoard, type DailyEntry } from "@/data/homeLoaders";
 import { useHomeSeed } from "@/components/home/HomeSeed";
@@ -24,7 +27,7 @@ function ordinal(n: number): string {
 
 type LeaderboardEntry = DailyEntry;
 
-const REWARDS = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD, COINS.DAILY_4TH, COINS.DAILY_5TH] as const;
+const REWARDS = DAILY_PRIZES;
 const PAID = REWARDS.length;
 
 type Tab = "today" | "yesterday";
@@ -154,7 +157,9 @@ export default function DailyThemeCard({
           {past ? "You finished" : "You\u2019re"} <span className="font-bold text-emerald-300">{ordinal(myRank)}</span>{" "}
           &middot; team {mine.avgRating.toFixed(1)}
           {myRank <= PAID && (
-            <span className="ml-1.5 font-semibold text-brand-500/80">+{REWARDS[myRank - 1]} coins</span>
+            <span className="ml-1.5">
+              &middot; {past ? "won" : "on track for"} <Coins amount={REWARDS[myRank - 1]} />
+            </span>
           )}
         </p>
       ) : past && user && ranked ? (
@@ -191,10 +196,15 @@ export default function DailyThemeCard({
             ))}
           </div>
           {/* How the board is ranked; the live board also says what it pays. */}
-          <p className="text-2xs text-neutral-600 md:self-end">
+          <p className="text-2xs text-neutral-500 md:self-end">
             {past ? "Ranked" : "Live standings · ranked"} by team rating · wins only
-            {!past && ` · top ${PAID} earn coins at midnight`}
           </p>
+          <PrizeLine
+            prizes={REWARDS}
+            when={past ? "paid" : "at midnight ET"}
+            note="AI GMs only fill empty spots, and their places aren't paid."
+            className="md:self-start"
+          />
 
           {entries === null ? (
             <div className="flex flex-col gap-1.5 md:self-start">
@@ -257,7 +267,11 @@ export default function DailyThemeCard({
                     </span>
                     <span className="flex w-14 shrink-0 flex-col items-end leading-tight">
                       <span className="font-mono text-sm font-bold text-brand-400">{e.avgRating.toFixed(1)}</span>
-                      <span className="font-mono text-3xs text-brand-500/60">+{REWARDS[i]}</span>
+                      {isBot(e.userId) ? (
+                        <span className="text-3xs text-neutral-500">no coins</span>
+                      ) : (
+                        <Coins amount={REWARDS[i]} className="text-3xs" />
+                      )}
                     </span>
                   </li>
                 );

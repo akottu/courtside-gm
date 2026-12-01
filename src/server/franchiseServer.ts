@@ -11,7 +11,6 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { HttpError } from "./apiServer";
 import { BOTS, botRoll, isBot } from "@/domain/pvp/bots";
-import { COINS } from "@/domain/progression/coins";
 import {
   BOARD,
   BRACKET_ORDER,
@@ -30,6 +29,7 @@ import {
   planClaim,
   previousMonth,
   FRANCHISE_PLAYOFF_TEAMS,
+  franchisePrize,
   type BracketSeries,
   type FinalStanding,
   type MonthResult,
@@ -402,14 +402,7 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
     if (!wrote || wrote.length === 0) return; // someone else finished it
 
     // Prizes for the people in the playoffs (bots don't collect).
-    const rounds = Math.max(0, ...bracket.map((s) => s.round));
-    const prize = (id: string) => {
-      if (id === champion) return COINS.FRANCHISE_CHAMPION;
-      const lostIn = bracket.find((s) => (s.a === id || s.b === id) && s.winner !== id)?.round ?? 0;
-      if (lostIn === rounds) return COINS.FRANCHISE_FINALIST;
-      if (lostIn === rounds - 1) return COINS.FRANCHISE_SEMIFINAL;
-      return COINS.FRANCHISE_QUARTERFINAL;
-    };
+    const prize = (id: string) => franchisePrize(id, bracket, champion);
     for (const s of seeds) {
       if (s.bot) continue;
       // The ledger row makes the prize happen once.

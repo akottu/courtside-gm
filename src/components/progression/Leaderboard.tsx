@@ -6,6 +6,8 @@ import Avatar from "@/components/ui/Avatar";
 import { useAuth } from "@/hooks/AuthContext";
 import { fetchLeaderboard, type LeaderboardRow as LBRow } from "@/data/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/data/supabase";
+import { RATING_HOURLY, RATING_PAY_PLACES } from "@/domain/progression/ratingPay";
+import PrizeLine from "./PrizeLine";
 
 /**
  * Public top-10 by win percentage. Reads the get_leaderboard SECURITY
@@ -97,7 +99,11 @@ export default function Leaderboard() {
       <h2 id="cpu-board-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
         Top GMs vs CPU
       </h2>
-      <p className="mb-3 mt-1 text-[13px] text-neutral-400">Top 5 by net wins vs CPU</p>
+      <p className="mt-1 text-[13px] text-neutral-400">Top 5 by net wins vs CPU</p>
+      <PrizeLine
+        note={`The top ${RATING_PAY_PLACES} Standard ratings earn ${RATING_HOURLY.standard[0]} to ${RATING_HOURLY.standard[RATING_PAY_PLACES - 1]} coins an hour: see Top rated on the Online page.`}
+        className="mb-3 mt-1"
+      />
 
       {rows === null ? (
         <div className="flex flex-col gap-2">

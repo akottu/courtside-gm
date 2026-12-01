@@ -10,6 +10,17 @@ import { useAuth } from "@/hooks/AuthContext";
 import { supabase } from "@/data/supabase";
 import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "@/domain/modes/modes";
 import { CPU_TIER_IDS, type CpuTier } from "@/domain/cpu/cpu";
+import {
+  activeSince,
+  hourlyCoins,
+  hourlyPrizes,
+  RATING_BOARD_RULE,
+  RATING_PAY_FORMATS,
+  ratingBoard,
+  type RatingStanding,
+} from "@/domain/progression/ratingPay";
+import Coins from "@/components/ui/Coins";
+import PrizeLine from "@/components/progression/PrizeLine";
 import { matchAction } from "@/hooks/matchClient";
 import { groupAction } from "@/hooks/groupClient";
 import { useCpuRatings } from "@/hooks/useCpuRatings";
@@ -326,6 +337,16 @@ const STANDINGS_LABEL: Record<string, string> = {
   "playoff-run": "deepest runs",
 };
 
+/**
+ * The paid rating a mode's board shows (The Cut is rated as "gauntlet"), or
+ * null if the board ranks by something else or its rating isn't paid.
+ */
+function ratingFormatOf(modeId: string): string | null {
+  if (modeId in STANDINGS_LABEL) return null;
+  const format = modeId === "group-gauntlet" ? "gauntlet" : modeId;
+  return RATING_PAY_FORMATS.includes(format) ? format : null;
+}
+
 export default function AlternativeModes() {
   const { user, signInWithGoogle } = useAuth();
   const modes = MODES;
@@ -530,9 +551,27 @@ export default function AlternativeModes() {
         )}
 
         <div className="mt-3 border-t border-neutral-800/50 pt-3">
-          <p className="mb-2 text-3xs font-bold uppercase tracking-widest text-neutral-500">
+          <p className="mb-1 text-3xs font-bold uppercase tracking-widest text-neutral-500">
             Standings · {STANDINGS_LABEL[mode.id] ?? "rating"}
           </p>
+          {ratingFormatOf(mode.id) ? (
+            <PrizeLine
+              prizes={hourlyPrizes(ratingFormatOf(mode.id)!)}
+              per="hr"
+              when="every hour"
+              note={RATING_BOARD_RULE}
+              className="mb-2"
+            />
+          ) : (
+            <PrizeLine
+              note={
+                mode.id in STANDINGS_LABEL
+                  ? "Its top 5 by rating earn coins every hour: see Top rated on the Online page."
+                  : undefined
+              }
+              className="mb-2"
+            />
+          )}
           {loading ? (
             <div className="flex flex-col gap-1.5">
               {[0, 1, 2].map((i) => (
@@ -551,6 +590,11 @@ export default function AlternativeModes() {
                     <IconText text={c.label} />
                   </span>
                 ))}
+                {ratingFormatOf(mode.id) && (
+                  <span title="Coins an hour for this place" className="w-14 shrink-0 text-right">
+                    Coins
+                  </span>
+                )}
               </li>
               {rows.map((row, i) => {
                 const isMe = user?.id === row.user_id;
@@ -601,6 +645,11 @@ export default function AlternativeModes() {
                         >
                           {row.net_wins > 0 ? "+" : ""}
                           {row.net_wins}
+                        </span>
+                      )}
+                      {ratingFormatOf(mode.id) && (
+                        <span className="w-14 shrink-0 text-right text-2xs sm:text-xs">
+                          <Coins amount={hourlyCoins(ratingFormatOf(mode.id)!, i + 1)} per="hr" />
                         </span>
                       )}
                     </Link>
@@ -862,23 +911,23 @@ function compareRank(a: number[], b: number[]): number {
 /** A mode's top GMs by rating (at least one rated game in it). */
 async function fetchRatingStandings(format: string): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
+  const now = new Date();
   const { data, error } = await supabase
     .from("ratings")
-    .select("user_id, rating, wins, losses")
+    .select("user_id, format, rating, wins, losses, updated_at")
     .eq("format", format)
+    .gte("updated_at", activeSince(now).toISOString())
     .order("rating", { ascending: false })
-    .limit(50);
+    .limit(200);
   if (error) console.error(`${format} ratings:`, error.message);
-  const top = ((data ?? []) as { user_id: string; rating: number; wins: number; losses: number }[])
-    .filter((r) => r.wins + r.losses > 0)
-    .slice(0, TOP_N)
-    .map((r) => ({
-      user_id: r.user_id,
-      wins: r.wins,
-      losses: r.losses,
-      net_wins: r.wins - r.losses,
-      stats: [{ text: String(Math.round(r.rating)), empty: false }],
-    }));
+  // The same board that's paid every hour (src/domain/progression/ratingPay).
+  const top = ratingBoard((data ?? []) as RatingStanding[], format, now).map((r) => ({
+    user_id: r.user_id,
+    wins: r.wins,
+    losses: r.losses,
+    net_wins: r.wins - r.losses,
+    stats: [{ text: String(Math.round(r.rating)), empty: false }],
+  }));
   return withProfiles(top);
 }
 

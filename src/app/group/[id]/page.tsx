@@ -35,7 +35,9 @@ import { cpuSeatTier, type CpuTier } from "@/domain/cpu/cpu";
 import { useTabTitle } from "@/hooks/useTabTitle";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
-import { COINS } from "@/domain/progression/coins";
+import { GROUP_PRIZES, groupPlaceCoins } from "@/domain/progression/coins";
+import Coins from "@/components/ui/Coins";
+import PrizeLine from "@/components/progression/PrizeLine";
 import { chemistryBonuses, chemistryBoost } from "@/domain/draft/chemistry";
 import { teamStrength } from "@/domain/simulation/simulation";
 
@@ -969,7 +971,8 @@ function GroupResultsView({
       </section>
 
       <section>
-        <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-violet-400">Standings</h2>
+        <h2 className="mb-1 text-center text-sm font-bold uppercase tracking-widest text-violet-400">Standings</h2>
+        <PrizeLine prizes={GROUP_PRIZES} note="CPU seats don't collect." className="mb-3 items-center text-center" />
         <ol className="flex flex-col gap-1.5">
           <li className="flex items-center gap-3 px-4 text-4xs font-bold uppercase tracking-wider text-neutral-600">
             <span className="w-9 shrink-0">Place</span>
@@ -978,8 +981,8 @@ function GroupResultsView({
             <span className="w-14 shrink-0 text-right">Coins</span>
           </li>
           {standings.map((s) => {
-            // The same as any game: 100 for 1st, 25 otherwise (src/server/groupServer).
-            const coins = s.place === 1 ? COINS.CPU_WIN : COINS.CPU_LOSS;
+            // The same as any game: a win's coins for 1st, a loss's otherwise (src/server/groupServer).
+            const coins = groupPlaceCoins(s.place);
             const isCpu = s.userId.startsWith("cpu-");
             return (
               <li
@@ -997,13 +1000,7 @@ function GroupResultsView({
                   #{results.seeds.indexOf(s.seat) + 1}
                 </span>
                 <span className="w-14 shrink-0 text-right font-mono text-2xs text-brand-400">
-                  {isCpu ? (
-                    ""
-                  ) : (
-                    <>
-                      +{coins} <Icon name="toll" />
-                    </>
-                  )}
+                  {isCpu ? <span className="text-neutral-600">–</span> : <Coins amount={coins} />}
                 </span>
               </li>
             );

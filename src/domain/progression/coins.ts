@@ -70,6 +70,25 @@ export const COINS = {
   FRANCHISE_QUARTERFINAL: 300,
 } as const;
 
+/** What the Daily Draft board pays, 1st to 5th (the day after; AI GMs' places aren't paid). */
+export const DAILY_PRIZES = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD, COINS.DAILY_4TH, COINS.DAILY_5TH];
+/** What the Weekly Challenge board pays, 1st to 5th (when the week ends; AI GMs' places aren't paid). */
+export const CHALLENGE_PRIZES = [
+  COINS.CHALLENGE_1ST,
+  COINS.CHALLENGE_2ND,
+  COINS.CHALLENGE_3RD,
+  COINS.CHALLENGE_4TH,
+  COINS.CHALLENGE_5TH,
+];
+
+/** A group game (Playoff Run, The Cut) pays like any game: a win's coins for 1st, a loss's for everyone else. */
+export const groupPlaceCoins = (place: number) => (place === 1 ? COINS.CPU_WIN : COINS.CPU_LOSS);
+/** The same, as a board's prize list. */
+export const GROUP_PRIZES = [
+  { label: "1st", coins: COINS.CPU_WIN },
+  { label: "Everyone else", coins: COINS.CPU_LOSS },
+];
+
 // ── Pool costs by tier ─────────────────────────────────────────────
 
 export const POOL_COST: Record<string, number> = {

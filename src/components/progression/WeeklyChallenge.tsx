@@ -14,7 +14,9 @@ import Link from "next/link";
 import ChallengeStandings from "./ChallengeStandings";
 import { useAuth } from "@/hooks/AuthContext";
 import { currentChallenge, previousChallenge, timeLeft } from "@/domain/progression/weeklyChallenge";
-import { COINS } from "@/domain/progression/coins";
+import { CHALLENGE_PRIZES } from "@/domain/progression/coins";
+import Coins from "@/components/ui/Coins";
+import PrizeLine from "./PrizeLine";
 import { fetchChallengeStandings, type ChallengeStandingRow } from "@/data/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/data/supabase";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
@@ -25,13 +27,7 @@ const REFRESH_MS = 20_000;
 
 type Tab = "this" | "last";
 
-const REWARDS = [
-  COINS.CHALLENGE_1ST,
-  COINS.CHALLENGE_2ND,
-  COINS.CHALLENGE_3RD,
-  COINS.CHALLENGE_4TH,
-  COINS.CHALLENGE_5TH,
-];
+const REWARDS = CHALLENGE_PRIZES;
 
 /**
  * The weekly challenge card on the home page: this week's game type, time
@@ -146,14 +142,17 @@ export default function WeeklyChallenge({
           &middot; best {mine.user_won ? "win" : "loss"} {mine.series_result}, team{" "}
           {Number(mine.team_rating).toFixed(1)}
           {myRank <= REWARDS.length && (
-            <span className="ml-1.5 font-semibold text-brand-500/80">+{REWARDS[myRank - 1]} coins</span>
+            <span className="ml-1.5">
+              &middot; {past ? "won" : "on track for"} <Coins amount={REWARDS[myRank - 1]} />
+            </span>
           )}
         </p>
       ) : past && user && rows ? (
         <p className="text-[15px] text-neutral-300">You didn&rsquo;t play last week&rsquo;s challenge.</p>
       ) : (
         <p className="text-[15px] text-neutral-300">
-          Same draft for everyone &middot; stars only &middot; your best try counts &middot; top 5 earn coins
+          Same draft for everyone &middot; stars only &middot; your best try counts &middot; 1st wins{" "}
+          <Coins amount={REWARDS[0]} />
         </p>
       )}
       <div className="mt-1 flex items-start gap-2">
@@ -187,10 +186,15 @@ export default function WeeklyChallenge({
             ))}
           </div>
           {/* How the board is ranked; the live board also says what it pays. */}
-          <p className="text-2xs text-neutral-600 md:self-end">
+          <p className="text-2xs text-neutral-500 md:self-end">
             {past ? "Ranked" : "Live standings · ranked"} by series result, then team rating, then fewest tries
-            {!past && " · top 5 earn coins"}
           </p>
+          <PrizeLine
+            prizes={REWARDS}
+            when={past ? "paid" : "when the week ends"}
+            note="AI GMs only fill empty spots, and their places aren't paid."
+            className="md:self-start"
+          />
 
           {failed ? (
             <p className="text-xs text-neutral-600 md:self-start">Standings are unavailable right now.</p>

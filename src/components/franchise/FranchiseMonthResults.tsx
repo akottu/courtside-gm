@@ -5,12 +5,20 @@ import Icon from "@/components/ui/Icon";
 import { card, SectionLabel } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import { useFranchiseMonth } from "@/hooks/useFranchiseMonth";
-import { monthLabel, type BracketSeries, type MonthResult } from "@/domain/modes/franchise";
+import {
+  FRANCHISE_PRIZES,
+  franchisePrize,
+  monthLabel,
+  type BracketSeries,
+  type MonthResult,
+} from "@/domain/modes/franchise";
+import Coins from "@/components/ui/Coins";
 import { COINS } from "@/domain/progression/coins";
 import { useState } from "react";
 import FranchisePlayoffs from "./FranchisePlayoffs";
 import FranchiseSeriesDetail from "./FranchiseSeriesDetail";
 import FranchiseStandings from "./FranchiseStandings";
+import PrizeLine from "@/components/progression/PrizeLine";
 
 /** A finished Franchise of the Month: the champion, the playoffs (tap a series for its games) and the final standings. */
 export default function FranchiseMonthResults({ month }: { month: string }) {
@@ -52,6 +60,7 @@ function Loaded({ result }: { result: MonthResult }) {
   const selected = picked ?? final;
   const champ = result.standings.find((t) => t.userId === result.champion);
   const mine = meId ? result.standings.find((t) => t.userId === meId) : undefined;
+  const myPrize = mine && !mine.bot ? franchisePrize(mine.userId, result.bracket, result.champion) : 0;
 
   return (
     <div className="flex flex-col gap-4">
@@ -64,8 +73,20 @@ function Loaded({ result }: { result: MonthResult }) {
           {champ ? `${champ.name} won the title` : "No champion"}
         </p>
         <p className="text-sm text-neutral-300">
-          {result.standings.length} teams · the champion took {COINS.FRANCHISE_CHAMPION} coins
+          {result.standings.length} teams
+          {champ && !champ.bot && (
+            <>
+              {" "}
+              · the champion took <Coins amount={COINS.FRANCHISE_CHAMPION} />
+            </>
+          )}
           {mine && ` · you finished #${mine.rank}${mine.userId === result.champion ? " and won it all" : ""}`}
+          {mine && myPrize > 0 && (
+            <>
+              {" "}
+              · you won <Coins amount={myPrize} />
+            </>
+          )}
         </p>
       </section>
 
@@ -85,6 +106,7 @@ function Loaded({ result }: { result: MonthResult }) {
           <SectionLabel id="fs-h">Final standings</SectionLabel>
           <p className="text-xs text-neutral-400">Team score when the month ended. Tap a team for its roster.</p>
         </div>
+        <PrizeLine prizes={FRANCHISE_PRIZES} when="paid" note="By playoff finish. AI GMs don't collect." />
         <FranchiseStandings result={result} meId={meId} />
       </section>
     </div>

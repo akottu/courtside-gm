@@ -24,6 +24,7 @@
  * - Power rankings are team score, straight up. When the month ends, the top
  *   8 play a bracket of simulated best-of-seven series.
  */
+import { COINS } from "@/domain/progression/coins";
 import {
   FACILITY_TIERS as FACILITY_LADDER,
   facilityFor,
@@ -299,6 +300,25 @@ export interface MonthResult {
   standings: FinalStanding[];
   bracket: BracketSeries[];
   champion: string | null;
+}
+
+/** What the playoffs pay, by how far a team got (people only; AI GMs don't collect). */
+export const FRANCHISE_PRIZES = [
+  { label: "Champion", coins: COINS.FRANCHISE_CHAMPION },
+  { label: "Finalist", coins: COINS.FRANCHISE_FINALIST },
+  { label: "Semifinals", coins: COINS.FRANCHISE_SEMIFINAL },
+  { label: "Quarterfinals", coins: COINS.FRANCHISE_QUARTERFINAL },
+] as const;
+
+/** Coins a team won in a finished month: by its playoff finish, 0 if it missed them. */
+export function franchisePrize(id: string, bracket: BracketSeries[], champion: string | null): number {
+  if (!bracket.some((s) => s.a === id || s.b === id)) return 0;
+  if (id === champion) return COINS.FRANCHISE_CHAMPION;
+  const rounds = Math.max(0, ...bracket.map((s) => s.round));
+  const lostIn = bracket.find((s) => (s.a === id || s.b === id) && s.winner !== id)?.round ?? 0;
+  if (lostIn === rounds) return COINS.FRANCHISE_FINALIST;
+  if (lostIn === rounds - 1) return COINS.FRANCHISE_SEMIFINAL;
+  return COINS.FRANCHISE_QUARTERFINAL;
 }
 
 /** The playoff rounds' names, counted back from the final. */

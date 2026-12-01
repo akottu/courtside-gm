@@ -4,6 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import RatingLine from "@/components/results/RatingLine";
+import Coins from "@/components/ui/Coins";
+import PrizeLine from "@/components/progression/PrizeLine";
+import { GROUP_PRIZES, groupPlaceCoins } from "@/domain/progression/coins";
 import { backTargetOf } from "@/components/play/BackButton";
 import { btnTeal, card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import DraftBoard from "@/components/draft/DraftBoard";
@@ -435,6 +438,7 @@ function Hub({
             <SectionLabel id="st-h">Standings</SectionLabel>
             <p className="text-[13px] text-neutral-400">Team score each round · tap one to see the team</p>
           </div>
+          <PrizeLine prizes={GROUP_PRIZES} when={done ? "paid" : "at the end"} note="CPU seats don't collect." />
           <ol className="m-0 flex list-none flex-col gap-2 p-0">
             {standings.map((s) => {
               const delta = done && !s.cpu ? change(s.userId) : null;
@@ -465,6 +469,7 @@ function Hub({
                         {delta === null ? "" : `${delta >= 0 ? "+" : ""}${delta}`}
                       </span>
                     )}
+                    {done && !s.cpu && <Coins amount={groupPlaceCoins(s.place)} className="text-[13px]" />}
                   </div>
                   <div aria-label="Team score by round" className="flex gap-1.5 pl-[44px]">
                     {Array.from({ length: rounds }, (_, i) => {

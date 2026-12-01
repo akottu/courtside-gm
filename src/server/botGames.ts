@@ -502,7 +502,11 @@ export async function playAndSaveBotGame(
       : playBotGame(mode, bot.id, bot.skill, seed, round, opponent);
   if (!game) return `${bot.name} ${mode}: no pool fit`;
   if (playedAt) game.played_at = playedAt;
-  const { data, error } = await db.from("games").insert(game as Record<string, unknown>).select("id").single();
+  const { data, error } = await db
+    .from("games")
+    .insert(game as Record<string, unknown>)
+    .select("id")
+    .single();
   if (error || !data) return `${bot.name} ${mode}: ${error?.message ?? "not saved"}`;
   const rated = await rateCpuGame(db, bot.id, data.id as string, opponent, { moveCpu: false }).catch(() => null);
   return `${bot.name} ${mode} vs ${opponent}: ${game.user_won ? "won" : "lost"} ${game.series_result}${

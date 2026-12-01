@@ -6,6 +6,7 @@ import Avatar from "@/components/ui/Avatar";
 import { useFriends } from "@/hooks/useFriends";
 import { useAuth } from "@/hooks/AuthContext";
 import { supabase } from "@/data/supabase";
+import PrizeLine from "@/components/progression/PrizeLine";
 
 interface FriendStat {
   userId: string;
@@ -88,7 +89,8 @@ export default function FriendsLeaderboard() {
 
   return (
     <section className="w-full">
-      <h2 className="mb-2 text-sm font-bold uppercase tracking-widest text-brand-400">Friends Leaderboard</h2>
+      <h2 className="text-sm font-bold uppercase tracking-widest text-brand-400">Friends Leaderboard</h2>
+      <PrizeLine note="Just bragging rights between you and your friends." className="mb-2 mt-1" />
       <div className="space-y-1.5">
         {stats.map((s, i) => {
           const isMe = s.userId === user.id;

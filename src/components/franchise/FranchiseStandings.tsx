@@ -3,13 +3,17 @@
 import Avatar from "@/components/ui/Avatar";
 import Icon from "@/components/ui/Icon";
 import { facilityFor } from "@/domain/modes/fullGm";
-import { FRANCHISE_PLAYOFF_TEAMS, type MonthResult } from "@/domain/modes/franchise";
+import { FRANCHISE_PLAYOFF_TEAMS, franchisePrize, type MonthResult } from "@/domain/modes/franchise";
+import Coins from "@/components/ui/Coins";
 import { useState } from "react";
 import FranchiseRoster, { asFranchisePlayer } from "./FranchiseRoster";
 
 /** A finished month's final standings; tap a team to see the roster it ended the month with. */
 export default function FranchiseStandings({ result, meId }: { result: MonthResult; meId: string | null }) {
   const [open, setOpen] = useState<string | null>(null);
+  // What each team won (AI GMs don't collect).
+  const prizeOf = (t: MonthResult["standings"][number]) =>
+    t.bot ? 0 : franchisePrize(t.userId, result.bracket, result.champion);
   return (
     <ol className="flex flex-col">
       {result.standings.map((t) => {
@@ -40,6 +44,9 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
                 </span>
               )}
               <span className="w-14 text-right font-mono text-sm font-bold">{t.score.toFixed(1)}</span>
+              <span className="w-14 text-right text-xs">
+                {prizeOf(t) > 0 ? <Coins amount={prizeOf(t)} /> : <span className="text-neutral-600">–</span>}
+              </span>
               <Icon name={isOpen ? "keyboard_arrow_up" : "keyboard_arrow_down"} className="text-neutral-500" />
             </button>
             {isOpen && (

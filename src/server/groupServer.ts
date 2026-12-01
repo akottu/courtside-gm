@@ -4,7 +4,7 @@
  * group (ratings, places, coins, notifications). Service role only.
  */
 import "server-only";
-import { COINS } from "@/domain/progression/coins";
+import { groupPlaceCoins } from "@/domain/progression/coins";
 import { HttpError } from "./apiServer";
 import { cpuSeatTier, CPU_TIER_IDS, type CpuDifficulty, type CpuTier } from "@/domain/cpu/cpu";
 import type { GroupState } from "@/domain/pvp/groupDraft";
@@ -194,7 +194,7 @@ export async function settleGroup(
     // The same as any game: 100 for winning it (1st), 25 otherwise. Where you
     // finish moves your rating; coins are the same whoever you played.
     const shown = f.shownPlace ?? f.place;
-    const coins = shown === 1 ? COINS.CPU_WIN : COINS.CPU_LOSS;
+    const coins = groupPlaceCoins(shown);
     if (f.played !== false) void db.rpc("award_coins_server", { uid: f.userId, amount: coins }).then(null, () => {});
     const delta = change.get(f.userId);
     const rated = humans.length >= 2 && delta !== undefined ? ` · ${delta >= 0 ? "+" : ""}${delta} rating` : "";

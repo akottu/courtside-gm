@@ -32,11 +32,17 @@ export interface RatingStanding {
   updated_at: string;
 }
 
+/** A mode's coins an hour, 1st to 5th. */
+export const hourlyPrizes = (format: string): readonly number[] =>
+  format === "standard" ? RATING_HOURLY.standard : RATING_HOURLY.other;
+
 /** Coins an hour for a place (1-based) on a mode's board. */
 export function hourlyCoins(format: string, place: number): number {
-  const table = format === "standard" ? RATING_HOURLY.standard : RATING_HOURLY.other;
-  return table[place - 1] ?? 0;
+  return hourlyPrizes(format)[place - 1] ?? 0;
 }
+
+/** Who can be on a board, said for the page. */
+export const RATING_BOARD_RULE = `On the board: ${RATING_BOARD_MIN_GAMES} rated games in the mode and one in the last ${RATING_ACTIVE_DAYS} days. AI GMs count and get paid too.`;
 
 /** The earliest last game that still counts as active. */
 export const activeSince = (now: Date) => new Date(now.getTime() - RATING_ACTIVE_DAYS * 86_400_000);

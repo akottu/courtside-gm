@@ -6,12 +6,13 @@ import Avatar from "@/components/ui/Avatar";
 import { useAuth } from "@/hooks/AuthContext";
 import { supabase } from "@/data/supabase";
 import { RATING_BOARDS } from "@/domain/modes/modes";
-import Icon from "@/components/ui/Icon";
+import Coins from "@/components/ui/Coins";
+import PrizeLine from "./PrizeLine";
 import {
   activeSince,
   hourlyCoins,
-  RATING_ACTIVE_DAYS,
-  RATING_BOARD_MIN_GAMES,
+  hourlyPrizes,
+  RATING_BOARD_RULE,
   RATING_PAY_PLACES,
   ratingBoard,
   type RatingStanding,
@@ -101,7 +102,7 @@ export default function RatingLeaderboard() {
     <div className="w-full rounded-[18px] border border-neutral-800 bg-surface p-4 sm:p-[18px]">
       <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Top rated</h2>
       <p className="mt-1 text-xs text-neutral-400">
-        The top {RATING_PAY_PLACES} in each mode earn coins every hour. Standard pays the most.
+        The top {RATING_PAY_PLACES} in each mode earn coins every hour they hold their spot. Standard pays the most.
       </p>
 
       {/* Tabs */}
@@ -123,15 +124,14 @@ export default function RatingLeaderboard() {
         ))}
       </div>
 
+      <PrizeLine prizes={hourlyPrizes(tab)} per="hr" when="every hour" note={RATING_BOARD_RULE} className="mt-3" />
+
       {/* Leaderboard */}
       <div className="mt-3 space-y-1.5">
         {loading ? (
           <div className="h-20 animate-pulse rounded-lg bg-neutral-900/70" />
         ) : rows.length === 0 ? (
-          <p className="py-3 text-center text-xs text-neutral-400">
-            No one on this board yet: {RATING_BOARD_MIN_GAMES} rated games and one in the last {RATING_ACTIVE_DAYS} days
-            to get on.
-          </p>
+          <p className="py-3 text-center text-xs text-neutral-400">No one on this board yet.</p>
         ) : (
           [
             <div
@@ -141,7 +141,7 @@ export default function RatingLeaderboard() {
               <span className="w-5 shrink-0" />
               <span className="w-6 shrink-0" />
               <span className="flex-1">GM</span>
-              <span className="w-14 text-right">Per hour</span>
+              <span className="w-16 text-right">Coins</span>
               <span className="w-12 text-right">Rating</span>
             </div>,
             ...rows.map((r, i) => {
@@ -162,8 +162,8 @@ export default function RatingLeaderboard() {
                       {isMe && <span className="ml-1 text-4xs text-brand-400/60">you</span>}
                     </span>
                   </div>
-                  <span className="w-14 text-right font-mono text-xs text-amber-300">
-                    <Icon name="toll" /> {hourlyCoins(tab, i + 1)}
+                  <span className="w-16 text-right text-xs">
+                    <Coins amount={hourlyCoins(tab, i + 1)} per="hr" />
                   </span>
                   <span className="w-12 text-right font-mono text-sm font-bold text-teal-300">{r.rating}</span>
                 </Link>

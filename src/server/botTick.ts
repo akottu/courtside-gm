@@ -67,7 +67,6 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
     return null;
   });
 
-
   // 1. 1v1 games. A bot's own unjoined game closes when it goes offline;
   //    anyone else's that has waited long enough gets one of the online bots.
   const waiting = await waitingPublicMatches(db);

@@ -8,6 +8,8 @@ import { useAuth } from "@/hooks/AuthContext";
 import {
   DAILY_MONEY,
   FREE_AT_HOURS,
+  FRANCHISE_PLAYOFF_TEAMS,
+  FRANCHISE_PRIZES,
   LOT_DAYS,
   TIER_LABEL,
   franchiseFacility,
@@ -20,6 +22,7 @@ import {
 } from "@/domain/modes/franchise";
 import { facilityFor } from "@/domain/modes/fullGm";
 import FranchiseMonthResults from "@/components/franchise/FranchiseMonthResults";
+import PrizeLine from "@/components/progression/PrizeLine";
 import FranchiseRoster, { asFranchisePlayer } from "@/components/franchise/FranchiseRoster";
 import { postAsUser } from "@/data/getAccessToken";
 import type { Player } from "@/domain/types";
@@ -280,9 +283,15 @@ export default function FranchisePage() {
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <SectionLabel id="league-h">Power rankings</SectionLabel>
               <p className="text-xs text-neutral-400">
-                Team score, straight up, with each team&rsquo;s money left. The top 8 make the playoffs.
+                Team score, straight up, with each team&rsquo;s money left. The top {FRANCHISE_PLAYOFF_TEAMS} make the
+                playoffs.
               </p>
             </div>
+            <PrizeLine
+              prizes={FRANCHISE_PRIZES}
+              when="when the month ends"
+              note={`Paid by how far you go in the playoffs; the top ${FRANCHISE_PLAYOFF_TEAMS} get in. AI GMs don't collect.`}
+            />
             {data && data.league.length === 0 && (
               <p className="text-sm text-neutral-400">Nobody has signed anyone yet.</p>
             )}
@@ -295,7 +304,7 @@ export default function FranchisePage() {
                     className={`flex min-h-12 w-full items-center gap-3 py-2 text-left ${t.userId === user?.id ? "text-brand-300" : "text-white"}`}
                   >
                     <span
-                      className={`w-7 text-right font-mono text-sm ${i < 8 ? "font-bold text-brand-400" : "text-neutral-500"}`}
+                      className={`w-7 text-right font-mono text-sm ${i < FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-neutral-500"}`}
                     >
                       {i + 1}
                     </span>
