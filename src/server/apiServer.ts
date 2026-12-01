@@ -13,7 +13,7 @@ export class HttpError extends Error {
 
 export async function authedUser(db: SupabaseClient, request: Request) {
   const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (!token) throw new HttpError(401, "Sign in to play head-to-head.");
+  if (!token) throw new HttpError(401, "Sign in first.");
   const { data, error } = await db.auth.getUser(token);
   if (error || !data.user) throw new HttpError(401, "Your session expired. Sign in again.");
   return data.user;

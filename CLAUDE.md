@@ -17,6 +17,8 @@ npm run dev           # local dev server
 npm run check         # lint + typecheck + tests: run before every commit
 npm run format        # Prettier (CI fails on unformatted code)
 npm run build         # production build: run before a PR
+npm run test:coverage # tests with a coverage report for src/
+npm run test:e2e      # browser smoke test against a running app (BASE_URL, default :3000)
 ```
 
 CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck, tests and build on every PR.

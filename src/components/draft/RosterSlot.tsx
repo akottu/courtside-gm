@@ -4,7 +4,7 @@ import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import { teamAbbrev, countryCode } from "@/domain/draft/chemistry";
 import { getTier } from "@/domain/players/tiers";
 import { ROSTER_POSITIONS } from "@/domain/types";
-import type { Player, RosterEntry } from "@/domain/types";
+import type { RosterEntry } from "@/domain/types";
 
 interface RosterSlotProps {
   entry: RosterEntry | null;
@@ -62,7 +62,7 @@ export default function RosterSlot({
     const slotPenalty = showRating ? slotPenaltyFn(entry.player.positions, index) : 0;
     const effectiveRating = entry.player.rating - slotPenalty;
     const hasChemistry = chemistrySlots?.has(index) ?? false;
-    const playerCountry = (entry.player as Player & { country?: string }).country;
+    const playerCountry = entry.player.country;
     const badge =
       category === "international" && playerCountry
         ? countryCode(playerCountry)

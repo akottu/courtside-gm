@@ -16,14 +16,14 @@ export const maxDuration = 300;
 export async function POST(request: Request) {
   const db = getAdminClient();
   if (!db) return NextResponse.json({ error: "Not configured." }, { status: 500 });
-  if (!process.env.ANTHROPIC_API_KEY) return NextResponse.json({ error: "ANTHROPIC_API_KEY not set" }, { status: 500 });
-
+  // The caller first: only an admin may learn how the server is configured.
   try {
     await requireAdmin(db, request);
   } catch (e) {
     const status = e instanceof HttpError ? e.status : 500;
     return NextResponse.json({ error: (e as Error).message }, { status });
   }
+  if (!process.env.ANTHROPIC_API_KEY) return NextResponse.json({ error: "ANTHROPIC_API_KEY not set" }, { status: 500 });
 
   const body = (await request.json().catch(() => ({}))) as { onlyMissing?: boolean };
   const onlyMissing = body.onlyMissing === true;
