@@ -143,6 +143,32 @@ export async function runBotTick(
       return null;
     });
 
+  // 2c. Bots play the CPU in Standard and every alternative mode, on the day's
+  //    schedule (src/domain/pvp/botSchedule): whatever is due by now, a few
+  //    a pass, so a quiet spell is made up over the next passes.
+  if (opts.schedule)
+    await step("solo", async () => {
+      const { count } = await db
+        .from("games")
+        .select("id", { count: "exact", head: true })
+        .in("user_id", BOT_IDS)
+        .in("mode", [...BOT_MODES, "cpu"])
+        .gte("played_at", new Date(clock.midnight).toISOString());
+      const played = count ?? 0;
+      const due = Math.min(soloDueBy(clock.minutes) - played, BOT_MAX_SOLO_PER_PASS);
+      for (let k = 0; k < due; k++) {
+        if (Date.now() - began > PASS_BUDGET_MS) {
+          log.push(`solo: out of time with ${due - k} due`);
+          break;
+        }
+        const slot = played + k;
+        const bot = botForSlot(clock.day, `solo-${slot}`, online);
+        const mode = modeForSlot(clock.day, `solo-${slot}`, BOT_MODES);
+        log.push(await playAndSaveBotGame(db, bot, mode, `solo-${clock.day}-${slot}-${bot.id}`));
+      }
+      return null;
+    });
+
   // 2b. Always an open game in one of today's poll modes, so anyone voting can
   //     go and play it. (Group-mode picks are covered by the lobbies below.)
   const pollHostable = pollFor(pollDay(new Date(now))).options.filter((m) => HOSTABLE_POLL_MODES.includes(m));
@@ -213,7 +239,14 @@ export async function runBotTick(
     .or(`host_id.in.(${botList}),guest_id.in.(${botList})`)
     .order("last_move_at", { ascending: true })
     .limit(40);
-  for (const m of going ?? []) await step(`nudged ${m.id}`, () => botNudge(db, m.id as string).then(() => undefined));
+  //    Oldest move first; whatever doesn't fit in the pass's time waits for the next.
+  for (const m of going ?? []) {
+    if (Date.now() - began > PASS_BUDGET_MS) {
+      log.push("nudges: out of time");
+      break;
+    }
+    await step(`nudged ${m.id}`, () => botNudge(db, m.id as string).then(() => undefined));
+  }
 
   // 6. Group games past their deadline.
   await step("closed expired groups", async () => {
@@ -230,28 +263,6 @@ export async function runBotTick(
   } catch (e) {
     log.push(`franchise: ${(e as Error).message}`);
   }
-
-  // 8. Bots play the CPU in Standard and every alternative mode, on the day's
-  //    schedule (src/domain/pvp/botSchedule): whatever is due by now, a few
-  //    a pass, so a quiet spell is made up over the next passes.
-  if (opts.schedule)
-    await step("solo", async () => {
-      const { count } = await db
-        .from("games")
-        .select("id", { count: "exact", head: true })
-        .in("user_id", BOT_IDS)
-        .in("mode", [...BOT_MODES, "cpu"])
-        .gte("played_at", new Date(clock.midnight).toISOString());
-      const played = count ?? 0;
-      const due = Math.min(soloDueBy(clock.minutes) - played, BOT_MAX_SOLO_PER_PASS);
-      for (let k = 0; k < due && Date.now() - began < PASS_BUDGET_MS; k++) {
-        const slot = played + k;
-        const bot = botForSlot(clock.day, `solo-${slot}`, online);
-        const mode = modeForSlot(clock.day, `solo-${slot}`, BOT_MODES);
-        log.push(await playAndSaveBotGame(db, bot, mode, `solo-${clock.day}-${slot}-${bot.id}`));
-      }
-      return null;
-    });
 
   // 8b. Online bots go shopping now and then: buy and wear what they've earned
   //     (jerseys, name colors, rings, titles, pools). At most one errand a window.
