@@ -1,7 +1,7 @@
 import "server-only";
 import { randomUUID } from "crypto";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
-import { authedUser, displayName, HttpError } from "./apiServer";
+import { authedUser, bidAmountOf, displayName, HttpError } from "./apiServer";
 import { notify } from "./notify";
 import { allPoolIds, isValidPoolId, getPool } from "@/domain/players/pools";
 import { canUserPlayPool } from "./serverPoolCheck";
@@ -69,6 +69,9 @@ import { rateGroup, resolve } from "./groupPlayoffServer";
 import { ROSTER_SIZE } from "@/domain/types";
 import { onlineBots, type Bot } from "@/domain/pvp/bots";
 import type { SupabaseClient } from "@supabase/supabase-js";
+
+/** The longest custom per-round deadline a group may set: a week. */
+const MAX_CUSTOM_DEADLINE_HOURS = 7 * 24;
 
 /** "CPU 3 (Hall of Fame)". */
 const cpuName = (num: number, tier: GroupCpuTier) => `CPU ${num} (${DIFFICULTY_LABELS[tier]})`;
@@ -320,6 +323,14 @@ export async function handleGroup(
             : `This pool supports ${GROUP_MIN} to ${cap} GMs.`,
         );
       }
+      const hours = body.customDeadlineHours;
+      if (
+        hours !== undefined &&
+        hours !== null &&
+        (typeof hours !== "number" || !Number.isFinite(hours) || hours < 1 || hours > MAX_CUSTOM_DEADLINE_HOURS)
+      ) {
+        throw new HttpError(400, `The deadline must be 1 to ${MAX_CUSTOM_DEADLINE_HOURS} hours.`);
+      }
       // A Gauntlet's `hours` is how long each elimination round stays open.
       const roundHours = isGauntletRoundHours(body.hours) ? body.hours : DEFAULT_GAUNTLET_ROUND_HOURS;
       const gauntlet =
@@ -336,9 +347,7 @@ export async function handleGroup(
       const format = formatOf(body);
       const pace = format === "live" ? "live" : "async";
       const hostPlays = body.hostPlays !== false; // default true
-      const customDeadline = body.customDeadlineHours
-        ? new Date(Date.now() + body.customDeadlineHours * 3600_000).toISOString()
-        : null;
+      const customDeadline = hours ? new Date(Date.now() + hours * 3600_000).toISOString() : null;
       for (let attempt = 0; attempt < 4; attempt++) {
         const { data, error } = await db
           .from("group_matches")
@@ -499,7 +508,9 @@ export async function handleGroup(
       if (match.host_id !== userId || match.status !== "waiting")
         throw new HttpError(400, "Only the host can cancel, before the draft starts.");
       hostRun(match);
-      await write(db, match, { status: "cancelled" });
+      if (!(await write(db, match, { status: "cancelled" }))) {
+        throw new HttpError(409, "The group just changed. Try again.");
+      }
       return { ok: true };
     }
 
@@ -624,7 +635,7 @@ export async function handleGroup(
       const toPlace = groupToPlace(state, seat);
       if (toPlace) throw new HttpError(400, `Put ${toPlace.player.name} in a roster slot first.`);
       const budget = state.seats[seat].budget;
-      const amount = body.passed ? 0 : Number(body.amount);
+      const amount = body.passed ? 0 : bidAmountOf(body.amount);
       if (!body.passed && (!Number.isInteger(amount) || amount < 0 || amount > budget)) {
         throw new HttpError(400, `Bid must be a whole number from $0 to $${budget}.`);
       }

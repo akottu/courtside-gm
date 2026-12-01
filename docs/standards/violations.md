@@ -47,7 +47,7 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 
 The tests leave these out rather than lock in the wrong behavior. Each needs a decision before it's fixed.
 
-- [x] ~~Mission draw is badly skewed~~: periods from `EVEN_DRAW_FROM` (day 2026-12-02, week 2026-W12-07, month 2027-01) draw with the shared seeded `random`; earlier periods keep exactly their old missions (tested).
+- [x] ~~Mission draw is badly skewed~~: periods from `EVEN_DRAW_FROM` (day 2026-12-15, week 2026-W12-14, month 2027-01; moved from Dec 2 / Dec 7 so they're after the deploy) draw with the shared seeded `random`; earlier periods keep exactly their old missions (tested).
 - [x] ~~Week and month starts an hour off across a clock change~~: `dayStartUtc`, `weekStartUtc`, `monthStartUtc` (one copy, in `missions.ts`) read the offset at that midnight and take `now`.
 - [x] ~~Weekly "play on N days" missions count UTC days~~: they count Eastern days.
 - [ ] **Clock reads inside domain code** ("No hidden time"): `currentDay`, `currentWeek`, `currentMonth` (`missions.ts`) and `dailyTheme`'s default argument still read the clock; the period starts now take `now`.
@@ -60,8 +60,8 @@ The tests leave these out rather than lock in the wrong behavior. Each needs a d
 - [ ] **Dead code:** `getCpuBidForEconomy` and `getBigRosterCpuBid` (`cpu.ts`) have no callers.
 - [ ] **Small mode and helper issues:** `fullGm.ts`'s series loop hard-codes 4 and 7 (use `WINS_TO_TAKE_SERIES` / `SERIES_GAMES`); its header's bench weights disagree with `GM_SLOT_WEIGHTS`; `seriesTitle`'s doc names the wrong strings; `shortName` leaves odd characters in the last initial and returns `""` for a non-Latin name; `pickRandomPool` uses `Math.random()` (unseeded, against the domain rule); the Mystery CPU's "buy the exact rating" branch almost never fires; `withHints` doesn't check budget or duplicates (callers do).
 - [x] ~~`admin/regen-titles` checks the API key before the caller~~: it checks the admin first. `tests/apiGuards.test.ts` now checks every route refuses callers without credentials (reading the approved public list from architecture-standards).
-- [ ] **Route inputs not fully checked** (found by `tests/apiRoutes.test.ts`, left out of it): `customDeadlineHours` in group create (`server/groupOps.ts` ~339) is used unchecked, so a non-number gives a 500 and a negative one a past deadline; `limit` in `/api/notifications` list passes NaN or negatives to the query (500 with the database's message); bid `amount` uses `Number(...)`, so `null`, `true` or `[]` read as $0/$1 (`matchServer.ts` ~771, `groupOps.ts` ~614).
-- [ ] **Group cancel ignores its version check** (`server/groupOps.ts` ~493): a lost race still answers `{ ok: true }` but the group isn't cancelled.
+- [x] ~~Route inputs not fully checked~~: group `customDeadlineHours` must be 1 hour to a week (400 otherwise, checked before any database read); `/api/notifications` `limit` must be a whole number from 1 (400 otherwise); bid amounts go through `bidAmountOf`, so only a real number is a bid (tested).
+- [x] ~~Group cancel ignores its version check~~: a lost race is a 409 (tested).
 - [ ] **`GET /api/tournament` is public and writes** (seeds the week's tournament on first visit) but isn't on the approved public list. It's the one `KNOWN_GAPS` entry in `tests/apiGuards.test.ts`. Decide in Phase 5.6.
 
 ## React

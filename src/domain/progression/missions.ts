@@ -768,7 +768,7 @@ export function getMonthlyMissions(month: string): Mission[] {
  * keep the old draw so nobody's missions change mid-period (coins are paid
  * per period and slot). Must be later than the deploy that ships this.
  */
-export const EVEN_DRAW_FROM = { day: "2026-12-02", week: "2026-W12-07", month: "2027-01" } as const;
+export const EVEN_DRAW_FROM = { day: "2026-12-15", week: "2026-W12-14", month: "2027-01" } as const;
 
 /**
  * Three missions from a pool for one period, the same for everyone. Missions

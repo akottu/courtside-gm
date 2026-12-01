@@ -333,7 +333,7 @@ test("match: creating a game in an unknown pool is a 400", async () => {
 test("match: a bid must be a whole number from $0 to your budget", async () => {
   const row = matchRow();
   const budget = row.state!.userBudget;
-  for (const amount of [-1, 1.5, budget + 1, "ten", "1e9", { n: 5 }]) {
+  for (const amount of [-1, 1.5, budget + 1, "ten", "1e9", { n: 5 }, null, true, [], "5"]) {
     storeMatch(row);
     await expectError(await call(match, { op: "bid", id: MATCH_ID, passed: false, amount }), 400);
   }
@@ -419,7 +419,7 @@ test("group: a guest can't create or run games", async () => {
 test("group: a bid must be a whole number from $0 to your budget", async () => {
   const state = groupState(true);
   const budget = state.seats[0].budget;
-  for (const amount of [-1, 1.5, budget + 1, "ten", "1e9", { n: 5 }]) {
+  for (const amount of [-1, 1.5, budget + 1, "ten", "1e9", { n: 5 }, null, true, [], "5"]) {
     storeGroup(groupRow({ status: "active", format: "rounds", state }));
     await expectError(await call(group, { op: "bid", id: GROUP_ID, passed: false, amount }), 400);
   }
@@ -459,6 +459,21 @@ test("group: starting when someone else wrote first is a 409, and no lists are w
   await expectError(await call(group, { op: "start", id: GROUP_ID }), 409);
   const [write] = backend.calls("PATCH group_matches");
   assert.equal(eq(write, "version"), "3");
+  assert.equal(backend.writes().length, 1);
+});
+
+test("group: a custom deadline that isn't 1 hour to a week is a 400, and nothing is created", async () => {
+  for (const customDeadlineHours of ["abc", 1e20, -5, 0.5, 24 * 8, true, [24]]) {
+    const res = await call(group, { op: "create", mode: "gauntlet", category: null, size: 2, customDeadlineHours });
+    await expectError(res, 400);
+  }
+  assert.equal(backend.writes().length, 0);
+});
+
+test("group: cancelling when someone else wrote first is a 409, not a success", async () => {
+  storeGroup(groupRow());
+  backend.on("PATCH group_matches", []); // the version moved on
+  await expectError(await call(group, { op: "cancel", id: GROUP_ID }), 409);
   assert.equal(backend.writes().length, 1);
 });
 
@@ -510,6 +525,13 @@ test("notifications: a missing or unknown op is a 400", async () => {
   await expectError(await call(notifications, "nope"), 400);
   await expectError(await call(notifications, {}), 400);
   await expectError(await call(notifications, { op: "send_to_everyone" }), 400);
+  assert.equal(calls.length, 0);
+});
+
+test("notifications: a list limit that isn't a whole number from 1 up is a 400", async () => {
+  for (const limit of ["abc", -1, 0, 2.5, null, "10"]) {
+    await expectError(await call(notifications, { op: "list", limit }), 400);
+  }
   assert.equal(calls.length, 0);
 });
 
