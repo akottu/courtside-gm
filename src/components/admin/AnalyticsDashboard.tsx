@@ -5,14 +5,11 @@ import { card, PageHeader, PageMain } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import { useAdminAnalytics } from "@/hooks/useAdminAnalytics";
 import type { Audience } from "@/domain/site/analyticsReport";
+import AdminTabs from "./AdminTabs";
 import AnalyticsReportView from "./AnalyticsReportView";
+import AudienceFilter from "./AudienceFilter";
 
 const RANGES = [7, 14, 30, 90];
-const AUDIENCES: { id: Audience; label: string }[] = [
-  { id: "people", label: "Real users" },
-  { id: "ai", label: "AI GMs" },
-  { id: "all", label: "Both" },
-];
 
 /** Visitors, signed-in visitors and what they did, per day and hour by hour. Admins only. */
 export default function AnalyticsDashboard() {
@@ -46,23 +43,8 @@ export default function AnalyticsDashboard() {
           </div>
         }
       />
-      <div
-        role="group"
-        aria-label="Whose activity"
-        className="flex w-fit gap-1 rounded-full border border-neutral-800 p-1"
-      >
-        {AUDIENCES.map((a) => (
-          <button
-            key={a.id}
-            type="button"
-            onClick={() => setWho(a.id)}
-            aria-pressed={who === a.id}
-            className={`min-h-9 rounded-full px-4 text-sm font-semibold ${who === a.id ? "bg-neutral-800 text-white" : "text-neutral-400 hover:text-white"}`}
-          >
-            {a.label}
-          </button>
-        ))}
-      </div>
+      <AdminTabs />
+      <AudienceFilter value={who} onChange={setWho} />
       {!loading && !user && <p className="text-neutral-400">Sign in with the admin account to see this.</p>}
       {state.status === "failed" && <p className="text-red-400">{state.error}</p>}
       {user && state.status === "loading" && (

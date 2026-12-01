@@ -9,6 +9,7 @@
 import "server-only";
 import { finishLastMonthIfNeeded, franchiseBots } from "./franchiseServer";
 import { BOT_MODES, playAndSaveBotGame } from "./botGames";
+import { botShop } from "./botWardrobe";
 import { rateOldGames } from "./cpuRating";
 import { payDailyDraft, payWeeklyChallenge } from "./leaderboardPayouts";
 import { botDue, botPlan, botRoll, botWindow, BOT_IDS, isBot, onlineBots } from "@/domain/pvp/bots";
@@ -24,6 +25,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 /** The modes bots open games in, to get people playing them. (Not Mystery: they'd see the hidden players.) */
 const PROMOTED_MODES: GameModeId[] = ["blacktop", "full-gm", "deficit", "nomination", "sunk-cost"];
 const GROUP_MODES: GroupMode[] = ["gauntlet", "playoff-run"];
+
+/** How long after its planned moment a bot's shopping errand can still run. */
+const SHOP_SLOT_MS = 35 * 60 * 1000;
+/** Errands this server has run (bot:window), so a busy window doesn't repeat one. */
+const shopped = new Set<string>();
 
 export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<string[]> {
   const log: string[] = [];
@@ -171,6 +177,32 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
     const mode = BOT_MODES[Math.floor(botRoll(bot.id, "solo-mode", win.index, played) * BOT_MODES.length)];
     await step("solo", async () => {
       log.push(await playAndSaveBotGame(db, bot, mode, `solo-${bot.id}-${win.index}-${played}`));
+      return null;
+    });
+  }
+
+  // 8b. Online bots go shopping now and then: buy and wear what they've earned
+  //     (jerseys, name colors, rings, titles, pools). At most one errand a window.
+  //     Only in the half hour after its planned moment (the tick runs at least
+  //     that often), and once per server: an errand loads the bot's games.
+  //     A bot still without a picture goes every window until it has one.
+  const { data: looks } = await db
+    .from("profiles")
+    .select("id, avatar_url")
+    .in(
+      "id",
+      online.map((b) => b.id),
+    );
+  const bare = new Set((looks ?? []).filter((p) => !p.avatar_url).map((p) => p.id as string));
+  for (const bot of online) {
+    const at = botPlan(bot, "shop", bare.has(bot.id) ? 1 : 0.6, 0.9, now);
+    const key = `${bot.id}:${win.index}`;
+    if (at === null || now < at || now > at + SHOP_SLOT_MS || shopped.has(key)) continue;
+    if (shopped.size > 200) shopped.clear();
+    shopped.add(key);
+    await step(`${bot.name} shopping`, async () => {
+      const did = await botShop(db, bot, win.index);
+      if (did) log.push(did);
       return null;
     });
   }

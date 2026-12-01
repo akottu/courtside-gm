@@ -1,0 +1,81 @@
+import Link from "next/link";
+import Avatar from "@/components/ui/Avatar";
+import { nameStyle, parseStyle } from "@/domain/progression/cosmetics";
+import { savedModeName, type ActivityGame } from "@/domain/site/activityFeed";
+import { categoryName } from "@/domain/simulation/stats";
+
+const BADGE: Record<ActivityGame["who"], { label: string; className: string } | null> = {
+  person: null,
+  ai: { label: "AI GM", className: "border-violet-500/40 bg-violet-500/10 text-violet-300" },
+  admin: { label: "Admin", className: "border-sky-500/40 bg-sky-500/10 text-sky-300" },
+};
+
+/** One saved game in the admin feed: who, what mode and pool, against whom, and how it went. */
+export default function ActivityGameRow({ game, now }: { game: ActivityGame; now: number }) {
+  const badge = BADGE[game.who];
+  const style = parseStyle(game.avatar);
+  return (
+    <li className="flex items-start gap-3 border-b border-neutral-900 py-3 last:border-0">
+      <Link href={`/profile/${game.userId}`} className="shrink-0" aria-hidden tabIndex={-1}>
+        <Avatar name={game.name} url={game.avatar} size={36} />
+      </Link>
+      <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+          <Link
+            href={`/profile/${game.userId}`}
+            className="truncate font-semibold text-white hover:underline"
+            style={nameStyle(style.color)}
+          >
+            {game.name}
+          </Link>
+          {badge && (
+            <span
+              className={`rounded-full border px-1.5 text-2xs font-bold uppercase tracking-wide ${badge.className}`}
+            >
+              {badge.label}
+            </span>
+          )}
+          {game.weekly && (
+            <span className="rounded-full border border-sky-500/40 px-1.5 text-2xs font-bold uppercase tracking-wide text-sky-300">
+              Weekly
+            </span>
+          )}
+        </div>
+        <p className="mt-0.5 text-sm text-neutral-300">
+          {savedModeName(game.mode)} · {categoryName(game.pool)} · vs {game.opponent}
+        </p>
+        <p className="mt-0.5 text-xs text-neutral-500">
+          <time dateTime={game.at} title={new Date(game.at).toLocaleString()}>
+            {ago(game.at, now)}
+          </time>{" "}
+          · team {game.teamRating.toFixed(1)} vs {game.oppRating.toFixed(1)}
+        </p>
+      </div>
+      <Link
+        href={`/game/${game.id}`}
+        className="flex shrink-0 flex-col items-end rounded-lg px-1.5 py-0.5 hover:bg-neutral-900"
+        aria-label={`${game.won ? "Won" : "Lost"} ${game.score}, open the game`}
+      >
+        <span className={`font-mono text-sm font-bold ${game.won ? "text-emerald-400" : "text-red-400"}`}>
+          {game.won ? "W" : "L"} {game.score}
+        </span>
+        {game.ratingChange !== null && (
+          <span className="font-mono text-xs text-neutral-400">
+            {game.ratingChange > 0 ? "+" : ""}
+            {game.ratingChange}
+          </span>
+        )}
+      </Link>
+    </li>
+  );
+}
+
+function ago(iso: string, now: number): string {
+  const mins = Math.floor((now - Date.parse(iso)) / 60_000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.floor(hrs / 24);
+  return days < 7 ? `${days}d ago` : new Date(iso).toLocaleDateString();
+}
