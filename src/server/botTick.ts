@@ -3,8 +3,8 @@
  * anyone likes: everything a bot does is planned for a set moment in its
  * online window, and a pass only does what's due and not done yet.
  *
- * Runs from /api/bots/tick, which visitors' browsers ping now and then, a
- * scheduled GitHub Action calls, and the daily cron also hits.
+ * Runs from /api/bots/tick: the database calls it every 10 minutes (pg_cron,
+ * db/schema), visitors' browsers ping it, and a GitHub Action is a backstop.
  */
 import "server-only";
 import { finishLastMonthIfNeeded, franchiseBots } from "./franchiseServer";
@@ -14,6 +14,16 @@ import { payRatingHour } from "./ratingPay";
 import { rateOldGames } from "./cpuRating";
 import { payDailyDraft, payWeeklyChallenge } from "./leaderboardPayouts";
 import { botDue, botPlan, botRoll, botWindow, BOT_IDS, isBot, onlineBots } from "@/domain/pvp/bots";
+import {
+  BOT_DUEL_MODES,
+  BOT_MAX_LIVE_DUELS,
+  BOT_MAX_SOLO_PER_PASS,
+  botForSlot,
+  duelsDueBy,
+  easternClock,
+  modeForSlot,
+  soloDueBy,
+} from "@/domain/pvp/botSchedule";
 import { closeExpiredGroups } from "./groupCron";
 import { playBotRun } from "./groupGauntletServer";
 import { botSubmitList, handleGroup, openOnlineLobbies, openOnlineLobby } from "./groupOps";
@@ -34,18 +44,23 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 const PROMOTED_MODES: GameModeId[] = ["blacktop", "full-gm", "deficit", "nomination", "sunk-cost"];
 const GROUP_MODES: GroupMode[] = ["gauntlet", "playoff-run"];
 
-/** Share of the bots' solo CPU games that are Standard. */
-const STANDARD_SHARE = 0.4;
-/** How likely the two online bots are to play each other in a window. */
-const RIVALRY_CHANCE = 0.5;
+/** A pass stops starting games after this long, to finish inside the route's minute. */
+const PASS_BUDGET_MS = 40_000;
 
 /** How long after its planned moment a bot's shopping errand can still run. */
 const SHOP_SLOT_MS = 35 * 60 * 1000;
 /** Errands this server has run (bot:window), so a busy window doesn't repeat one. */
 const shopped = new Set<string>();
 
-export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<string[]> {
+export async function runBotTick(
+  db: SupabaseClient,
+  now = Date.now(),
+  /** `schedule`: also play the day's scheduled games (only the database's 10-minute call sets it). */
+  opts: { schedule?: boolean } = {},
+): Promise<string[]> {
   const log: string[] = [];
+  const began = Date.now();
+  const clock = easternClock(now);
   const online = onlineBots(now);
   const onlineIds = new Set(online.map((b) => b.id));
   const win = botWindow(now);
@@ -93,30 +108,40 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
     await step(`${bot.name} opened ${mode}`, () => botOpenMatch(db, bot, mode, "rounds"));
   }
 
-  // 2a. Now and then the two online bots play each other (Standard about half
-  //     the time), at most once a window. Rated like anyone's game; it moves
-  //     along with each pass (src/server/matchServer seatReady).
-  if (online.length === 2 && botDue(online[0], "rivalry", RIVALRY_CHANCE, 0.8, now)) {
-    const [host, guest] = botRoll("rivalry", "host", win.index) < 0.5 ? online : [online[1], online[0]];
-    const { data: met } = await db
-      .from("matches")
-      .select("id")
-      .in("host_id", [host.id, guest.id])
-      .in("guest_id", [host.id, guest.id])
-      .gte("created_at", new Date(win.start).toISOString())
-      .limit(1);
-    if ((met ?? []).length === 0) {
-      const mode: GameModeId =
-        botRoll("rivalry", "standard", win.index) < 0.5
-          ? "standard"
-          : PROMOTED_MODES[Math.floor(botRoll("rivalry", "mode", win.index) * PROMOTED_MODES.length)];
-      await step(`${host.name} vs ${guest.name} (${mode})`, async () => {
+  // 2a. Bots play each other online, on the day's schedule (src/domain/pvp/botSchedule):
+  //     a few going at once, each moving along with every pass (src/server/matchServer).
+  if (opts.schedule)
+    await step("duels", async () => {
+      const { count: started } = await db
+        .from("matches")
+        .select("id", { count: "exact", head: true })
+        .in("host_id", BOT_IDS)
+        .in("guest_id", BOT_IDS)
+        .neq("status", "cancelled")
+        .gte("created_at", new Date(clock.midnight).toISOString());
+      const { count: going } = await db
+        .from("matches")
+        .select("id", { count: "exact", head: true })
+        .in("host_id", BOT_IDS)
+        .in("guest_id", BOT_IDS)
+        .eq("status", "active");
+      let n = started ?? 0;
+      let live = going ?? 0;
+      while (n < duelsDueBy(clock.minutes) && live < BOT_MAX_LIVE_DUELS && Date.now() - began < PASS_BUDGET_MS) {
+        const host = botForSlot(clock.day, `duel-${n}`, online);
+        const guest = botForSlot(clock.day, `duel-${n}`, online, host);
+        const mode = modeForSlot(clock.day, `duel-${n}`, BOT_DUEL_MODES);
         const id = await botOpenMatch(db, host, mode, "rounds");
-        if (!id) return null;
-        return botJoinMatch(db, guest, id);
-      });
-    }
-  }
+        if (!id || !(await botJoinMatch(db, guest, id))) {
+          log.push(`duel ${host.name} v ${guest.name} (${mode}): couldn't start`);
+          break;
+        }
+        log.push(`duel ${host.name} v ${guest.name} (${mode})`);
+        n++;
+        live++;
+      }
+      return null;
+    });
 
   // 2b. Always an open game in one of today's poll modes, so anyone voting can
   //     go and play it. (Group-mode picks are covered by the lobbies below.)
@@ -206,30 +231,27 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
     log.push(`franchise: ${(e as Error).message}`);
   }
 
-  // 8. Online bots play Standard and the alternative modes against the CPU: up to three
-  //    games a window each, at planned moments, every game saved and rated.
-  for (const bot of online) {
-    const due = [0, 1, 2].filter((n) => botDue(bot, `solo-${n}`, 0.75, 0.9, now)).length;
-    if (due === 0) continue;
-    const { count } = await db
-      .from("games")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", bot.id)
-      .in("mode", [...BOT_MODES, "cpu"])
-      .gte("played_at", new Date(win.start).toISOString());
-    const played = count ?? 0;
-    if (played >= due) continue;
-    // One game per pass, so a pass stays quick.
-    // Standard, the main game, about two times in five; otherwise any alternative mode.
-    const mode =
-      botRoll(bot.id, "solo-standard", win.index, played) < STANDARD_SHARE
-        ? "standard"
-        : BOT_MODES[Math.floor(botRoll(bot.id, "solo-mode", win.index, played) * BOT_MODES.length)];
+  // 8. Bots play the CPU in Standard and every alternative mode, on the day's
+  //    schedule (src/domain/pvp/botSchedule): whatever is due by now, a few
+  //    a pass, so a quiet spell is made up over the next passes.
+  if (opts.schedule)
     await step("solo", async () => {
-      log.push(await playAndSaveBotGame(db, bot, mode, `solo-${bot.id}-${win.index}-${played}`));
+      const { count } = await db
+        .from("games")
+        .select("id", { count: "exact", head: true })
+        .in("user_id", BOT_IDS)
+        .in("mode", [...BOT_MODES, "cpu"])
+        .gte("played_at", new Date(clock.midnight).toISOString());
+      const played = count ?? 0;
+      const due = Math.min(soloDueBy(clock.minutes) - played, BOT_MAX_SOLO_PER_PASS);
+      for (let k = 0; k < due && Date.now() - began < PASS_BUDGET_MS; k++) {
+        const slot = played + k;
+        const bot = botForSlot(clock.day, `solo-${slot}`, online);
+        const mode = modeForSlot(clock.day, `solo-${slot}`, BOT_MODES);
+        log.push(await playAndSaveBotGame(db, bot, mode, `solo-${clock.day}-${slot}-${bot.id}`));
+      }
       return null;
     });
-  }
 
   // 8b. Online bots go shopping now and then: buy and wear what they've earned
   //     (jerseys, name colors, rings, titles, pools). At most one errand a window.

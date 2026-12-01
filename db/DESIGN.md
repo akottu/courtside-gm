@@ -162,6 +162,8 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `award_coins_server(uid, amount)` | Add coins to a balance | Server |
 | `update_daily_streak(user_id)` | Count today (Eastern) toward the streak | Server |
 
+Scheduled job (`schema/09-site.sql`, pg_cron + pg_net): `bot-tick` calls `/api/bots/tick` every 10 minutes, so the AI GMs play the day's schedule whether or not anyone has the site open.
+
 `rls_auto_enable()` also exists in production: a Supabase-managed event trigger that turns RLS on for new tables. It isn't ours; `schema/` doesn't create it.
 
 ## 6. Realtime

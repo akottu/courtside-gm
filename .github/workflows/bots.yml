@@ -1,5 +1,6 @@
-# Keeps the bots (lib/bots) going when nobody has the site open: a pass every
-# half hour. Visitors' browsers also ping it, so this is only the backstop.
+# A backstop for the bots (src/server/botTick). The database calls the tick every
+# 10 minutes (pg_cron, db/schema/09-site.sql) and visitors' browsers ping it;
+# GitHub often delays or skips scheduled runs, so don't rely on this one.
 name: Bots
 on:
   schedule:
