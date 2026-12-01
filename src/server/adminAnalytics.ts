@@ -34,7 +34,8 @@ async function all<T>(
 
 /**
  * The admin analytics report for the `count` Eastern days ending `last`, with
- * the hour-by-hour view for `day`. The site's AI GMs and the admins are left out.
+ * the hour-by-hour view for `day`. AI GM activity is counted separately; the
+ * admins' own play is left out.
  */
 export async function adminAnalytics(
   db: SupabaseClient,
@@ -67,22 +68,22 @@ export async function adminAnalytics(
     all<{ created_at: string; id: string }>(db, "profiles", "created_at, id", "created_at", since),
     db.from("admins").select("user_id"),
   ]);
-  // The admin's own play is left out, as it is from the visitor counts.
   const staff = new Set((admins.data ?? []).map((a) => a.user_id as string));
 
-  const person = (id: string | null | undefined): id is string => Boolean(id) && !isBot(id) && !staff.has(id!);
+  // Real users and AI GMs are both counted (the page filters); the admins are not.
+  const counted = (id: string | null | undefined): id is string => Boolean(id) && !staff.has(id!);
+  const row = (at: string, user: string, kind: ActivityRow["kind"]): ActivityRow => ({
+    at,
+    user,
+    kind,
+    ...(isBot(user) ? { bot: true } : {}),
+  });
   const activity: ActivityRow[] = [
-    ...games.filter((g) => person(g.user_id)).map((g) => ({ at: g.played_at, user: g.user_id, kind: "game" as const })),
-    ...matches.flatMap((m) =>
-      [m.host_id, m.guest_id].filter(person).map((user) => ({ at: m.created_at, user, kind: "online" as const })),
-    ),
-    ...groups
-      .filter((g) => person(g.host_id))
-      .map((g) => ({ at: g.created_at, user: g.host_id!, kind: "group" as const })),
-    ...chats
-      .filter((c) => person(c.user_id))
-      .map((c) => ({ at: c.created_at, user: c.user_id, kind: "chat" as const })),
-    ...signups.filter((p) => person(p.id)).map((p) => ({ at: p.created_at, user: p.id, kind: "signup" as const })),
+    ...games.filter((g) => counted(g.user_id)).map((g) => row(g.played_at, g.user_id, "game")),
+    ...matches.flatMap((m) => [m.host_id, m.guest_id].filter(counted).map((u) => row(m.created_at, u, "online"))),
+    ...groups.filter((g) => counted(g.host_id)).map((g) => row(g.created_at, g.host_id!, "group")),
+    ...chats.filter((c) => counted(c.user_id)).map((c) => row(c.created_at, c.user_id, "chat")),
+    ...signups.filter((p) => counted(p.id) && !isBot(p.id)).map((p) => row(p.created_at, p.id, "signup")),
   ];
   return buildAnalyticsReport(events, activity, days, day, new Date());
 }

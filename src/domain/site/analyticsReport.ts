@@ -6,8 +6,12 @@
  *  - funnel_events (src/data/track): browsers, by their anonymous id. Real
  *    visitors only: bots, crawlers, the admin and ?notrack=1 devices never send.
  *  - saved rows (games, online matches, group drafts, chat, sign-ups): accounts.
- *    The site's AI GMs are left out before the rows get here.
+ *    Rows from the site's AI GMs come flagged `bot` and are counted on their
+ *    own (`aiGms`), so the page can show real users, AI GMs or both.
  */
+
+/** Whose activity the page shows. Visitors are always real people (bots don't browse). */
+export type Audience = "people" | "ai" | "all";
 
 export interface EventRow {
   at: string;
@@ -22,6 +26,18 @@ export interface ActivityRow {
   at: string;
   user: string;
   kind: "game" | "online" | "group" | "chat" | "signup";
+  /** An AI GM account. */
+  bot?: boolean;
+}
+
+/** What accounts did: real users and AI GMs each have one. */
+export interface AccountActivity {
+  /** Accounts that played, chatted or started a game. */
+  players: number;
+  games: number;
+  online: number;
+  groups: number;
+  chats: number;
 }
 
 export interface AnalyticsDay {
@@ -49,6 +65,8 @@ export interface AnalyticsDay {
   phone: number | null;
   /** Where new visits came from, most first (direct visits aren't listed). */
   referrers: { host: string; visits: number }[];
+  /** The same account activity from the site's AI GMs. */
+  aiGms: AccountActivity;
 }
 
 export interface AnalyticsHour {
@@ -59,6 +77,9 @@ export interface AnalyticsHour {
   games: number;
   signups: number;
   players: number;
+  /** AI GM accounts active, and their games, this hour. */
+  aiPlayers: number;
+  aiGames: number;
 }
 
 export interface AnalyticsReport {
@@ -118,7 +139,9 @@ export function buildAnalyticsReport(
     phones: Set<string>;
     withDevice: Set<string>;
     players: Set<string>;
+    aiPlayers: Set<string>;
     counts: Record<string, number>;
+    aiCounts: Record<string, number>;
     referrers: Map<string, number>;
   };
   const fresh = (): Acc => ({
@@ -129,7 +152,9 @@ export function buildAnalyticsReport(
     phones: new Set(),
     withDevice: new Set(),
     players: new Set(),
+    aiPlayers: new Set(),
     counts: {},
+    aiCounts: {},
     referrers: new Map(),
   });
   const byDay = new Map(days.map((d) => [d, fresh()]));
@@ -137,8 +162,10 @@ export function buildAnalyticsReport(
     visitors: new Set<string>(),
     signedIn: new Set<string>(),
     players: new Set<string>(),
+    aiPlayers: new Set<string>(),
     draftsStarted: 0,
     games: 0,
+    aiGames: 0,
     signups: 0,
   }));
   const places = new Map<string, number>();
@@ -179,6 +206,16 @@ export function buildAnalyticsReport(
     const { day: d, hour } = easternDayHour(r.at);
     const a = byDay.get(d);
     if (!a) continue;
+    if (r.bot) {
+      if (r.kind === "signup") continue;
+      a.aiPlayers.add(r.user);
+      a.aiCounts[r.kind] = (a.aiCounts[r.kind] ?? 0) + 1;
+      if (d === day) {
+        hourly[hour].aiPlayers.add(r.user);
+        if (r.kind === "game") hourly[hour].aiGames++;
+      }
+      continue;
+    }
     if (r.kind !== "signup") a.players.add(r.user);
     bump(a, r.kind);
     if (d === day) {
@@ -213,6 +250,13 @@ export function buildAnalyticsReport(
           .sort((x, y) => y[1] - x[1])
           .slice(0, 8)
           .map(([host, visits]) => ({ host, visits })),
+        aiGms: {
+          players: a.aiPlayers.size,
+          games: a.aiCounts.game ?? 0,
+          online: a.aiCounts.online ?? 0,
+          groups: a.aiCounts.group ?? 0,
+          chats: a.aiCounts.chat ?? 0,
+        },
       };
     }),
     day,
@@ -224,10 +268,32 @@ export function buildAnalyticsReport(
       games: h.games,
       signups: h.signups,
       players: h.players.size,
+      aiPlayers: h.aiPlayers.size,
+      aiGames: h.aiGames,
     })),
     places: Array.from(places.entries())
       .sort((x, y) => y[1] - x[1])
       .map(([place, drafts]) => ({ place, drafts })),
     builtAt: builtAt.toISOString(),
+  };
+}
+
+/** A day's account activity for an audience: real users, AI GMs, or both added up. */
+export function accountsFor(d: AnalyticsDay, who: Audience): AccountActivity {
+  const people: AccountActivity = {
+    players: d.players,
+    games: d.games,
+    online: d.online,
+    groups: d.groups,
+    chats: d.chats,
+  };
+  if (who === "people") return people;
+  if (who === "ai") return d.aiGms;
+  return {
+    players: people.players + d.aiGms.players,
+    games: people.games + d.aiGms.games,
+    online: people.online + d.aiGms.online,
+    groups: people.groups + d.aiGms.groups,
+    chats: people.chats + d.aiGms.chats,
   };
 }

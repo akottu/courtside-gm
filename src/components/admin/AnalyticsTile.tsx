@@ -1,0 +1,12 @@
+import { card } from "@/components/ui";
+
+/** One number on the analytics page, with a line under it. */
+export default function AnalyticsTile({ label, value, sub }: { label: string; value: number | string; sub: string }) {
+  return (
+    <div className={`${card} px-3.5 py-3`}>
+      <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">{label}</p>
+      <p className="font-mono text-2xl font-bold text-white">{value}</p>
+      <p className="text-2xs text-neutral-400">{sub}</p>
+    </div>
+  );
+}

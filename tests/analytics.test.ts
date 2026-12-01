@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  accountsFor,
   buildAnalyticsReport,
   dayRange,
   easternDayHour,
@@ -74,4 +75,21 @@ test("visitors, signed-in browsers, accounts and hours are counted once each", (
     { place: "cpu", drafts: 1 },
     { place: "gauntlet", drafts: 1 },
   ]);
+});
+
+test("AI GM activity is counted on its own, and both add up", () => {
+  const activity: ActivityRow[] = [
+    { at: "2026-11-30T15:21:00Z", user: "u1", kind: "game" },
+    { at: "2026-11-30T16:00:00Z", user: "b01-a", kind: "game", bot: true },
+    { at: "2026-11-30T16:05:00Z", user: "b01-a", kind: "game", bot: true },
+    { at: "2026-11-30T16:10:00Z", user: "b01-b", kind: "online", bot: true },
+  ];
+  const r = buildAnalyticsReport([], activity, ["2026-11-30"], "2026-11-30", new Date("2026-12-01T00:00:00Z"));
+  const d = r.days[0];
+  assert.deepEqual(accountsFor(d, "people"), { players: 1, games: 1, online: 0, groups: 0, chats: 0 });
+  assert.deepEqual(accountsFor(d, "ai"), { players: 2, games: 2, online: 1, groups: 0, chats: 0 });
+  assert.deepEqual(accountsFor(d, "all"), { players: 3, games: 3, online: 1, groups: 0, chats: 0 });
+  assert.equal(r.hours[11].aiGames, 2); // 16:00 UTC is 11 AM Eastern
+  assert.equal(r.hours[11].aiPlayers, 2);
+  assert.equal(r.hours[10].games, 1);
 });
