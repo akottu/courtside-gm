@@ -15,6 +15,7 @@ What players see. Data comes in through props or hooks; actions go out through c
 | `results/` | After a game: series result, save indicators, rating change, sharing |
 | `play/` | Choosing a game: mode pickers, setup, open games |
 | `group/`, `home/`, `social/`, `profile/`, `progression/` | Group drafts; the home page; friends and chat; profile settings; achievements, streaks, leaderboards |
+| `franchise/` | Franchise of the Month: rosters and finished months (playoffs, series, final standings) |
 
 ## Rules
 

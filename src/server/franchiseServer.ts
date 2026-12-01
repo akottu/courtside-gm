@@ -29,6 +29,10 @@ import {
   pickLotPlayer,
   planClaim,
   previousMonth,
+  FRANCHISE_PLAYOFF_TEAMS,
+  type BracketSeries,
+  type FinalStanding,
+  type MonthResult,
   type LotTier,
 } from "@/domain/modes/franchise";
 import { GM_ROSTER_SIZE, seatGm, simulateGmSeries } from "@/domain/modes/fullGm";
@@ -317,21 +321,13 @@ export function boardView(lots: LotRow[]) {
 
 // ── Finishing a month ──────────────────────────────────────────────
 
-export interface BracketSeries {
-  round: number;
-  a: string;
-  b: string;
-  winner: string;
-  result: string;
-}
-
 /** Final standings and the top-8 playoffs for a finished month, once. */
 export async function finishMonth(db: SupabaseClient, month: string): Promise<void> {
   const { data: done } = await db.from("franchise_results").select("month").eq("month", month).maybeSingle();
   if (done) return;
   const table = await league(db, month);
   if (table.length === 0) return;
-  const seeds = table.slice(0, 8);
+  const seeds = table.slice(0, FRANCHISE_PLAYOFF_TEAMS);
   const rosterOf = (id: string) =>
     seatGm(
       (table.find((t) => t.userId === id)?.roster ?? [])
@@ -344,7 +340,7 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
   const { bracket, champion } = withSeed(`franchise:${month}`, () => {
     const bracket: BracketSeries[] = [];
     let alive: string[] =
-      seeds.length === 8
+      seeds.length === FRANCHISE_PLAYOFF_TEAMS
         ? BRACKET_ORDER.flatMap(([a, b]) => [seeds[a].userId, seeds[b].userId])
         : seeds.map((s) => s.userId);
     let round = 1;
@@ -369,6 +365,7 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
           b,
           winner,
           result: `${Math.max(s.userWins, s.cpuWins)}-${Math.min(s.userWins, s.cpuWins)}`,
+          games: s.games.map((g) => ({ a: g.userScore, b: g.cpuScore })),
         });
         next.push(winner);
       }
@@ -384,7 +381,18 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
       .upsert(
         {
           month,
-          standings: table.map((t, i) => ({ rank: i + 1, userId: t.userId, name: t.name, score: t.score, bot: t.bot })),
+          // Everything the results page shows, as it stood when the month ended.
+          standings: table.map((t, i): FinalStanding => ({
+            rank: i + 1,
+            userId: t.userId,
+            name: t.name,
+            avatar: t.avatar,
+            bot: t.bot,
+            score: t.score,
+            money: t.money,
+            spent: t.spent,
+            roster: t.roster as FinalStanding["roster"],
+          })),
           bracket,
           champion,
         },
@@ -418,14 +426,29 @@ export async function finishLastMonthIfNeeded(db: SupabaseClient, now = new Date
   await finishMonth(db, previousMonth(franchiseMonth(now))).catch((e) => console.warn("[franchise] finish:", e));
 }
 
-export async function lastResult(db: SupabaseClient, now = new Date()) {
-  const month = previousMonth(franchiseMonth(now));
-  const { data } = await db
+/** A finished month's standings, playoffs and champion (null if it hasn't finished). */
+export async function monthResult(db: SupabaseClient, month: string): Promise<MonthResult | null> {
+  const { data, error } = await db
     .from("franchise_results")
     .select("month, standings, bracket, champion")
     .eq("month", month)
     .maybeSingle();
-  return data ?? null;
+  if (error) throw new Error(`franchise results: ${error.message}`);
+  return (data as MonthResult | null) ?? null;
+}
+
+/** Every finished month, newest first, with its champion's name. */
+export async function finishedMonths(db: SupabaseClient): Promise<{ month: string; champion: string | null }[]> {
+  const { data, error } = await db
+    .from("franchise_results")
+    .select("month, standings, champion")
+    .order("month", { ascending: false })
+    .limit(36);
+  if (error) throw new Error(`franchise months: ${error.message}`);
+  return ((data ?? []) as Pick<MonthResult, "month" | "standings" | "champion">[]).map((r) => ({
+    month: r.month,
+    champion: r.standings.find((s) => s.userId === r.champion)?.name ?? null,
+  }));
 }
 
 // ── Bots ───────────────────────────────────────────────────────────

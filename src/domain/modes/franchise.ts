@@ -249,3 +249,66 @@ export const BRACKET_ORDER: [number, number][] = [
   [1, 6],
   [2, 5],
 ];
+
+// ── Finished months ────────────────────────────────────────────────
+
+/** How many teams make the month-end playoffs. */
+export const FRANCHISE_PLAYOFF_TEAMS = 8;
+
+/** A player as the Franchise pages show him. */
+export interface FranchisePlayerView {
+  id: number;
+  name: string;
+  rating: number;
+  positions: string[];
+  teams: string[];
+  number: number;
+  era: string;
+  /** What the team paid for him. */
+  paid?: number;
+}
+
+/** One playoff series in a finished month. */
+export interface BracketSeries {
+  round: number;
+  a: string;
+  b: string;
+  winner: string;
+  result: string;
+  /** Each game's score, `a`'s first (months finished from December 2026 on). */
+  games?: { a: number; b: number }[];
+}
+
+/** One team in a finished month's final standings, as it ended the month. */
+export interface FinalStanding {
+  rank: number;
+  userId: string;
+  name: string;
+  bot: boolean;
+  score: number;
+  /** The rest are saved for months finished from December 2026 on. */
+  avatar?: string | null;
+  money?: number;
+  spent?: number;
+  roster?: FranchisePlayerView[];
+}
+
+/** A finished month: final standings, the top-8 playoffs and the champion. */
+export interface MonthResult {
+  month: string;
+  standings: FinalStanding[];
+  bracket: BracketSeries[];
+  champion: string | null;
+}
+
+/** The playoff rounds' names, counted back from the final. */
+export function playoffRoundName(round: number, rounds: number): string {
+  if (round === rounds) return "Final";
+  if (round === rounds - 1) return "Semifinals";
+  return round === rounds - 2 ? "Quarterfinals" : `Round ${round}`;
+}
+
+/** "November 2026". */
+export function monthLabel(month: string): string {
+  return `${monthName(month)} ${month.slice(0, 4)}`;
+}

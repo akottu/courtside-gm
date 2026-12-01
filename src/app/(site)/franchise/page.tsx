@@ -14,23 +14,18 @@ import {
   rosterScore,
   lotPrice,
   planClaim,
+  monthLabel,
+  type FranchisePlayerView,
   type LotTier,
 } from "@/domain/modes/franchise";
-import { designateStars, facilityFor, GM_POSITIONS, seatGm } from "@/domain/modes/fullGm";
+import { facilityFor } from "@/domain/modes/fullGm";
+import FranchiseMonthResults from "@/components/franchise/FranchiseMonthResults";
+import FranchiseRoster, { asFranchisePlayer } from "@/components/franchise/FranchiseRoster";
 import { postAsUser } from "@/data/getAccessToken";
 import type { Player } from "@/domain/types";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-interface FPlayer {
-  id: number;
-  name: string;
-  rating: number;
-  positions: string[];
-  teams: string[];
-  number: number;
-  era: string;
-  paid?: number;
-}
+type FPlayer = FranchisePlayerView;
 interface Lot {
   id: string;
   slot: number;
@@ -58,12 +53,6 @@ interface Me {
   score: number;
   roster: FPlayer[];
 }
-interface Result {
-  month: string;
-  standings: { rank: number; userId: string; name: string; score: number; bot: boolean }[];
-  bracket: { round: number; a: string; b: string; winner: string; result: string }[];
-  champion: string | null;
-}
 interface Overview {
   month: string;
   monthName: string;
@@ -72,7 +61,8 @@ interface Overview {
   endsAt: string;
   board: Lot[];
   league: Team[];
-  last: Result | null;
+  /** Months already finished, newest first. */
+  months: { month: string; champion: string | null }[];
   me?: Me;
 }
 
@@ -83,7 +73,7 @@ const TIER_COLOR: Record<LotTier, string> = {
   bench: "#a3a3a3",
 };
 
-const asPlayer = (p: FPlayer): Player => ({ ...p, accolades: [], categories: [] }) as Player;
+const asPlayer = asFranchisePlayer;
 const HOUR = 3600_000;
 
 /** Franchise of the Month: one live board, one 13-man team, a month to build it. */
@@ -96,6 +86,8 @@ export default function FranchisePage() {
   const [toast, setToast] = useState<{ text: string; good: boolean } | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [open, setOpen] = useState<string | null>(null);
+  /** A finished month to look back at, or null for this month, live. */
+  const [past, setPast] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     if (user) {
@@ -169,141 +161,172 @@ export default function FranchisePage() {
         <p className="rounded-xl border border-red-900/60 bg-red-950/30 px-4 py-3 text-sm text-red-300">{error}</p>
       )}
 
-      {/* Your front office */}
-      <section aria-labelledby="office-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
-        <SectionLabel id="office-h">Your front office</SectionLabel>
-        {!user && !loading ? (
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-neutral-300">
-              Sign in to get $50 and start claiming. Every day you come back adds ${DAILY_MONEY}.
-            </p>
+      {data && data.months.length > 0 && (
+        <MonthTabs live={data.monthName} months={data.months} value={past} onChange={setPast} />
+      )}
+
+      {past ? (
+        <FranchiseMonthResults month={past} />
+      ) : (
+        <>
+          {data && data.day <= JUST_FINISHED_DAYS && data.months[0] && (
             <button
-              onClick={() => void signInWithGoogle()}
-              className="min-h-11 rounded-xl bg-brand-500 px-4 text-sm font-bold text-neutral-950 hover:bg-brand-400"
+              type="button"
+              onClick={() => setPast(data.months[0].month)}
+              className={`${card} flex items-center gap-3 border-brand-700 bg-brand-tint p-4 text-left hover:border-brand-500`}
             >
-              Sign in with Google
+              <Icon name="trophy" className="text-2xl text-brand-400" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold text-white">
+                  {data.months[0].champion
+                    ? `${data.months[0].champion} won ${monthLabel(data.months[0].month)}`
+                    : `${monthLabel(data.months[0].month)} is final`}
+                </span>
+                <span className="block text-xs text-neutral-400">
+                  See the playoffs, every series and every team&rsquo;s final roster.
+                </span>
+              </span>
+              <Icon name="arrow_forward" className="text-neutral-400" />
             </button>
-          </div>
-        ) : me ? (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Stat
-              label="Money"
-              value={`$${me.money}`}
-              sub={`+$${DAILY_MONEY} each day you come back · $${me.spent} spent`}
-            />
-            <Stat
-              label="Team score"
-              value={me.score.toFixed(1)}
-              sub={`roster ${rosterScore(myPlayers).toFixed(1)} + facilities ${facility.now.bonus}`}
-            />
-            <Stat
-              label="Facilities"
-              value={facility.now.bonus > 0 ? `+${facility.now.bonus}` : "None"}
-              sub={
-                facility.next
-                  ? `${facility.now.bonus > 0 ? facility.now.name : "Unspent money builds them"} · next +${facility.next.bonus} at $${facility.next.min} left`
-                  : `${facility.now.name}, the top tier`
-              }
-            />
-            <Stat
-              label="Power ranking"
-              value={rank > 0 ? `#${rank}` : "—"}
-              sub={rank > 0 && rank <= 8 ? "in a playoff spot" : "top 8 make the playoffs"}
-            />
-          </div>
-        ) : (
-          <div className="h-16 animate-pulse rounded-lg bg-neutral-900" />
-        )}
-        {toast && (
-          <p
-            role="status"
-            className={`rounded-lg px-3 py-2 text-sm ${toast.good ? "bg-emerald-950/40 text-emerald-300" : "bg-red-950/40 text-red-300"}`}
-          >
-            {toast.text}
-          </p>
-        )}
-      </section>
-
-      {/* The board */}
-      <section aria-labelledby="board-h" className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <SectionLabel id="board-h">The board</SectionLabel>
-          <p className="text-xs text-neutral-400">
-            Prices fall every hour and hit $0 after {LOT_DAYS} days. Claimed players are replaced right away.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-5">
-          {(data?.board ?? Array.from({ length: 10 }, () => null)).map((lot, i) =>
-            lot ? (
-              <LotCard
-                key={lot.id}
-                lot={lot}
-                now={now}
-                me={me}
-                myPlayers={myPlayers}
-                busy={busy === lot.id}
-                signedIn={!!user}
-                onClaim={() => void claim(lot)}
-              />
-            ) : (
-              <div key={i} className={`${card} h-[214px] animate-pulse`} />
-            ),
           )}
-        </div>
-      </section>
 
-      {me && <RosterCard players={myPlayers} paid={me.roster} />}
-
-      {/* The league */}
-      <section aria-labelledby="league-h" className={`${card} flex flex-col gap-2 p-4 sm:p-5`}>
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <SectionLabel id="league-h">Power rankings</SectionLabel>
-          <p className="text-xs text-neutral-400">
-            Team score, straight up, with each team&rsquo;s money left. The top 8 make the playoffs.
-          </p>
-        </div>
-        {data && data.league.length === 0 && <p className="text-sm text-neutral-400">Nobody has signed anyone yet.</p>}
-        <ol className="flex flex-col">
-          {(data?.league ?? []).map((t, i) => (
-            <li key={t.userId} className="border-b border-neutral-900 last:border-0">
-              <button
-                onClick={() => setOpen(open === t.userId ? null : t.userId)}
-                aria-expanded={open === t.userId}
-                className={`flex min-h-12 w-full items-center gap-3 py-2 text-left ${t.userId === user?.id ? "text-brand-300" : "text-white"}`}
-              >
-                <span
-                  className={`w-7 text-right font-mono text-sm ${i < 8 ? "font-bold text-brand-400" : "text-neutral-500"}`}
+          {/* Your front office */}
+          <section aria-labelledby="office-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
+            <SectionLabel id="office-h">Your front office</SectionLabel>
+            {!user && !loading ? (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm text-neutral-300">
+                  Sign in to get $50 and start claiming. Every day you come back adds ${DAILY_MONEY}.
+                </p>
+                <button
+                  onClick={() => void signInWithGoogle()}
+                  className="min-h-11 rounded-xl bg-brand-500 px-4 text-sm font-bold text-neutral-950 hover:bg-brand-400"
                 >
-                  {i + 1}
-                </span>
-                <Avatar name={t.name} url={t.avatar} size={28} />
-                <span className="min-w-0 flex-1 truncate text-sm font-semibold">{t.name}</span>
-                <span className="text-right text-xs text-neutral-400">
-                  <span className="hidden sm:inline">{t.roster.length} of 13 · </span>
-                  <span className="font-mono text-emerald-400">${t.money ?? 0}</span>
-                  <span className="hidden sm:inline"> left</span>
-                </span>
-                <span className="w-14 text-right font-mono text-sm font-bold">{t.score.toFixed(1)}</span>
-                <Icon
-                  name={open === t.userId ? "keyboard_arrow_up" : "keyboard_arrow_down"}
-                  className="text-neutral-500"
+                  Sign in with Google
+                </button>
+              </div>
+            ) : me ? (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <Stat
+                  label="Money"
+                  value={`$${me.money}`}
+                  sub={`+$${DAILY_MONEY} each day you come back · $${me.spent} spent`}
                 />
-              </button>
-              {open === t.userId && (
-                <div className="pb-3 pl-10">
-                  {t.roster.length === 0 ? (
-                    <p className="text-xs text-neutral-500">No signings yet.</p>
-                  ) : (
-                    <RosterList players={t.roster.map(asPlayer)} paid={t.roster} />
-                  )}
-                </div>
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
+                <Stat
+                  label="Team score"
+                  value={me.score.toFixed(1)}
+                  sub={`roster ${rosterScore(myPlayers).toFixed(1)} + facilities ${facility.now.bonus}`}
+                />
+                <Stat
+                  label="Facilities"
+                  value={facility.now.bonus > 0 ? `+${facility.now.bonus}` : "None"}
+                  sub={
+                    facility.next
+                      ? `${facility.now.bonus > 0 ? facility.now.name : "Unspent money builds them"} · next +${facility.next.bonus} at $${facility.next.min} left`
+                      : `${facility.now.name}, the top tier`
+                  }
+                />
+                <Stat
+                  label="Power ranking"
+                  value={rank > 0 ? `#${rank}` : "—"}
+                  sub={rank > 0 && rank <= 8 ? "in a playoff spot" : "top 8 make the playoffs"}
+                />
+              </div>
+            ) : (
+              <div className="h-16 animate-pulse rounded-lg bg-neutral-900" />
+            )}
+            {toast && (
+              <p
+                role="status"
+                className={`rounded-lg px-3 py-2 text-sm ${toast.good ? "bg-emerald-950/40 text-emerald-300" : "bg-red-950/40 text-red-300"}`}
+              >
+                {toast.text}
+              </p>
+            )}
+          </section>
 
-      {data?.last && <LastMonth result={data.last} />}
+          {/* The board */}
+          <section aria-labelledby="board-h" className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <SectionLabel id="board-h">The board</SectionLabel>
+              <p className="text-xs text-neutral-400">
+                Prices fall every hour and hit $0 after {LOT_DAYS} days. Claimed players are replaced right away.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-5">
+              {(data?.board ?? Array.from({ length: 10 }, () => null)).map((lot, i) =>
+                lot ? (
+                  <LotCard
+                    key={lot.id}
+                    lot={lot}
+                    now={now}
+                    me={me}
+                    myPlayers={myPlayers}
+                    busy={busy === lot.id}
+                    signedIn={!!user}
+                    onClaim={() => void claim(lot)}
+                  />
+                ) : (
+                  <div key={i} className={`${card} h-[214px] animate-pulse`} />
+                ),
+              )}
+            </div>
+          </section>
+
+          {me && <RosterCard players={myPlayers} paid={me.roster} />}
+
+          {/* The league */}
+          <section aria-labelledby="league-h" className={`${card} flex flex-col gap-2 p-4 sm:p-5`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <SectionLabel id="league-h">Power rankings</SectionLabel>
+              <p className="text-xs text-neutral-400">
+                Team score, straight up, with each team&rsquo;s money left. The top 8 make the playoffs.
+              </p>
+            </div>
+            {data && data.league.length === 0 && (
+              <p className="text-sm text-neutral-400">Nobody has signed anyone yet.</p>
+            )}
+            <ol className="flex flex-col">
+              {(data?.league ?? []).map((t, i) => (
+                <li key={t.userId} className="border-b border-neutral-900 last:border-0">
+                  <button
+                    onClick={() => setOpen(open === t.userId ? null : t.userId)}
+                    aria-expanded={open === t.userId}
+                    className={`flex min-h-12 w-full items-center gap-3 py-2 text-left ${t.userId === user?.id ? "text-brand-300" : "text-white"}`}
+                  >
+                    <span
+                      className={`w-7 text-right font-mono text-sm ${i < 8 ? "font-bold text-brand-400" : "text-neutral-500"}`}
+                    >
+                      {i + 1}
+                    </span>
+                    <Avatar name={t.name} url={t.avatar} size={28} />
+                    <span className="min-w-0 flex-1 truncate text-sm font-semibold">{t.name}</span>
+                    <span className="text-right text-xs text-neutral-400">
+                      <span className="hidden sm:inline">{t.roster.length} of 13 · </span>
+                      <span className="font-mono text-emerald-400">${t.money ?? 0}</span>
+                      <span className="hidden sm:inline"> left</span>
+                    </span>
+                    <span className="w-14 text-right font-mono text-sm font-bold">{t.score.toFixed(1)}</span>
+                    <Icon
+                      name={open === t.userId ? "keyboard_arrow_up" : "keyboard_arrow_down"}
+                      className="text-neutral-500"
+                    />
+                  </button>
+                  {open === t.userId && (
+                    <div className="pb-3 pl-10">
+                      {t.roster.length === 0 ? (
+                        <p className="text-xs text-neutral-500">No signings yet.</p>
+                      ) : (
+                        <FranchiseRoster players={t.roster.map(asPlayer)} paid={t.roster} />
+                      )}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        </>
+      )}
 
       <section className="text-xs leading-relaxed text-neutral-500">
         <p>
@@ -424,38 +447,6 @@ function LotCard({
   );
 }
 
-function RosterList({ players, paid }: { players: Player[]; paid: FPlayer[] }) {
-  const seated = seatGm(players);
-  const stars = designateStars(seated);
-  const cost = new Map(paid.map((p) => [p.id, p.paid ?? 0]));
-  return (
-    <ul className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-      {seated.map((e, i) =>
-        e ? (
-          <li key={e.player.id} className="flex min-h-7 items-center gap-2 text-xs">
-            <span className="w-9 shrink-0 font-mono text-neutral-500">{GM_POSITIONS[i]}</span>
-            <span className="min-w-0 flex-1 truncate text-neutral-200">
-              {e.player.name}
-              {i === stars.starIndex && <span className="ml-1 text-brand-400">★</span>}
-              {stars.coStarIndices.includes(i) && <span className="ml-1 text-sky-300">☆</span>}
-            </span>
-            <span className="font-mono text-neutral-400">{e.player.rating}</span>
-            <span className="w-8 text-right font-mono text-neutral-500">${cost.get(e.player.id) ?? 0}</span>
-          </li>
-        ) : (
-          // An open spot plays as a minimum contract until it's filled.
-          <li key={`open-${i}`} className="flex min-h-7 items-center gap-2 text-xs">
-            <span className="w-9 shrink-0 font-mono text-neutral-600">{GM_POSITIONS[i]}</span>
-            <span className="min-w-0 flex-1 truncate italic text-neutral-600">Open · minimum contract</span>
-            <span className="font-mono text-neutral-600">65</span>
-            <span className="w-8 text-right font-mono text-neutral-700">—</span>
-          </li>
-        ),
-      )}
-    </ul>
-  );
-}
-
 function RosterCard({ players, paid }: { players: Player[]; paid: FPlayer[] }) {
   return (
     <section aria-labelledby="roster-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
@@ -466,38 +457,53 @@ function RosterCard({ players, paid }: { players: Player[]; paid: FPlayer[] }) {
           1.5×
         </p>
       </div>
-      <RosterList players={players} paid={paid} />
+      <FranchiseRoster players={players} paid={paid} />
     </section>
   );
 }
 
-function LastMonth({ result }: { result: Result }) {
-  const name = (id: string) => result.standings.find((s) => s.userId === id)?.name ?? "GM";
-  const rounds = Math.max(0, ...result.bracket.map((s) => s.round));
-  const roundName = (r: number) => (r === rounds ? "Final" : r === rounds - 1 ? "Semifinals" : "Quarterfinals");
+/** How many days into a month the last one's result is pinned to the top. */
+const JUST_FINISHED_DAYS = 7;
+
+/** This month (live) and every finished month. */
+function MonthTabs({
+  live,
+  months,
+  value,
+  onChange,
+}: {
+  live: string;
+  months: { month: string; champion: string | null }[];
+  value: string | null;
+  onChange: (month: string | null) => void;
+}) {
+  const tab = (on: boolean) =>
+    `inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border px-3.5 text-sm font-bold transition ${
+      on
+        ? "border-brand-500 bg-brand-selected text-white"
+        : "border-neutral-800 text-neutral-400 hover:border-neutral-600"
+    }`;
   return (
-    <section aria-labelledby="last-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
-      <SectionLabel id="last-h">Last month&rsquo;s playoffs</SectionLabel>
-      {result.champion && (
-        <p className="flex items-center gap-2 text-lg font-extrabold text-white">
-          <Icon name="trophy" className="text-brand-400" /> {name(result.champion)} won the title
-        </p>
-      )}
-      <div className="grid gap-3 sm:grid-cols-3">
-        {Array.from({ length: rounds }, (_, r) => r + 1).map((r) => (
-          <div key={r} className="flex flex-col gap-1.5">
-            <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">{roundName(r)}</p>
-            {result.bracket
-              .filter((s) => s.round === r)
-              .map((s) => (
-                <p key={`${s.a}-${s.b}`} className="text-xs text-neutral-300">
-                  <span className="font-semibold text-white">{name(s.winner)}</span> beat{" "}
-                  {name(s.winner === s.a ? s.b : s.a)} <span className="font-mono text-neutral-500">{s.result}</span>
-                </p>
-              ))}
-          </div>
-        ))}
-      </div>
-    </section>
+    <div role="group" aria-label="Month" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <button
+        type="button"
+        aria-pressed={value === null}
+        onClick={() => onChange(null)}
+        className={tab(value === null)}
+      >
+        <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden /> {live} · live
+      </button>
+      {months.map((m) => (
+        <button
+          key={m.month}
+          type="button"
+          aria-pressed={value === m.month}
+          onClick={() => onChange(m.month)}
+          className={tab(value === m.month)}
+        >
+          <Icon name="trophy" className="text-brand-400" /> {monthLabel(m.month)}
+        </button>
+      ))}
+    </div>
   );
 }

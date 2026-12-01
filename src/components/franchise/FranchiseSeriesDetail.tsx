@@ -1,0 +1,55 @@
+import { facilityFor } from "@/domain/modes/fullGm";
+import { playoffRoundName, type BracketSeries, type MonthResult } from "@/domain/modes/franchise";
+import FranchiseRoster, { asFranchisePlayer } from "./FranchiseRoster";
+import { seriesWins } from "./FranchisePlayoffs";
+
+/** One playoff series: the score of every game, then both teams as they ended the month. */
+export default function FranchiseSeriesDetail({ result, series }: { result: MonthResult; series: BracketSeries }) {
+  const rounds = Math.max(0, ...result.bracket.map((s) => s.round));
+  const [a, b] = [series.a, series.b].map((id) => result.standings.find((t) => t.userId === id));
+  const wins = seriesWins(series);
+  const name = (t: typeof a) => t?.name ?? "GM";
+  return (
+    <div className="flex flex-col gap-4 rounded-xl border border-neutral-800 bg-surface-sunken p-3.5">
+      <p className="text-sm text-neutral-300">
+        <span className="font-bold text-white">{playoffRoundName(series.round, rounds)}:</span> {name(a)} {wins[0]},{" "}
+        {name(b)} {wins[1]}
+      </p>
+
+      {series.games?.length ? (
+        <ol className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+          {series.games.map((g, i) => (
+            <li key={i} className="rounded-lg border border-neutral-800 px-2.5 py-1.5 text-xs">
+              <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">Game {i + 1}</p>
+              <p className="font-mono">
+                <span className={g.a > g.b ? "font-bold text-white" : "text-neutral-500"}>{g.a}</span>
+                <span className="text-neutral-600"> – </span>
+                <span className={g.b > g.a ? "font-bold text-white" : "text-neutral-500"}>{g.b}</span>
+              </p>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="text-xs text-neutral-500">Game-by-game scores weren&rsquo;t kept for this month.</p>
+      )}
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        {[a, b].map((t, i) =>
+          t?.roster ? (
+            <div key={t.userId} className="flex min-w-0 flex-col gap-2">
+              <p className="text-xs text-neutral-400">
+                <span className="font-bold text-white">{t.name}</span> · #{t.rank} · score {t.score.toFixed(1)}
+                {typeof t.money === "number" && ` · $${t.money} left (${facilityFor(t.money).name})`}
+              </p>
+              <FranchiseRoster players={t.roster.map(asFranchisePlayer)} paid={t.roster} />
+            </div>
+          ) : (
+            <p key={i} className="text-xs text-neutral-500">
+              {name(t)}&rsquo;s roster wasn&rsquo;t kept for this month.
+            </p>
+          ),
+        )}
+      </div>
+    </div>
+  );
+}

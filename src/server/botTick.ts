@@ -7,7 +7,7 @@
  * scheduled GitHub Action calls, and the daily cron also hits.
  */
 import "server-only";
-import { franchiseBots } from "./franchiseServer";
+import { finishLastMonthIfNeeded, franchiseBots } from "./franchiseServer";
 import { BOT_MODES, playAndSaveBotGame } from "./botGames";
 import { rateOldGames } from "./cpuRating";
 import { payDailyDraft, payWeeklyChallenge } from "./leaderboardPayouts";
@@ -147,6 +147,8 @@ export async function runBotTick(db: SupabaseClient, now = Date.now()): Promise<
 
   // 7. Franchise of the Month: the bots' front offices check the board (at most every 20 minutes).
   try {
+    // A month's playoffs are played soon after midnight, not when someone first opens the page.
+    await finishLastMonthIfNeeded(db, new Date(now));
     log.push(...(await franchiseBots(db, new Date(now))));
   } catch (e) {
     log.push(`franchise: ${(e as Error).message}`);

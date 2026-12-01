@@ -6,8 +6,9 @@ import {
   boardView,
   claimLot,
   finishLastMonthIfNeeded,
-  lastResult,
+  finishedMonths,
   league,
+  monthResult,
   myFranchise,
   showUp,
   tidyBoard,
@@ -19,7 +20,8 @@ export const dynamic = "force-dynamic";
 
 /**
  * Franchise of the Month (src/domain/modes/franchise.ts).
- *   GET                       the board, the league and last month's result
+ *   GET                       the board, the league and the months already finished
+ *   GET ?view=results&month=YYYY-MM   a finished month: final standings with rosters, the playoffs, the champion
  *   POST { action: "view" }   the same, plus your team (opening it counts as showing up today)
  *   POST { action: "claim", lotId }
  */
@@ -27,7 +29,7 @@ async function overview(db: NonNullable<ReturnType<typeof getAdminClient>>) {
   const now = new Date();
   const month = franchiseMonth(now);
   await finishLastMonthIfNeeded(db, now);
-  const [lots, table, last] = await Promise.all([tidyBoard(db, month), league(db, month), lastResult(db, now)]);
+  const [lots, table, months] = await Promise.all([tidyBoard(db, month), league(db, month), finishedMonths(db)]);
   return {
     month,
     monthName: monthName(month),
@@ -36,7 +38,7 @@ async function overview(db: NonNullable<ReturnType<typeof getAdminClient>>) {
     endsAt: monthEnd(month).toISOString(),
     board: boardView(lots),
     league: table,
-    last,
+    months,
   };
 }
 
@@ -50,9 +52,21 @@ export async function GET(request: Request) {
   const db = getAdminClient();
   if (!db) return NextResponse.json({ error: "Not configured." }, { status: 503 });
   try {
+    const params = new URL(request.url).searchParams;
+    // A finished month never changes, so the edge can keep it for a day.
+    if (params.get("view") === "results") {
+      const month = params.get("month") ?? "";
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new HttpError(400, "Bad month.");
+      const result = await monthResult(db, month);
+      if (!result) throw new HttpError(404, "That month hasn't finished.");
+      return NextResponse.json(
+        { result },
+        { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" } },
+      );
+    }
     // The home card's power rankings: every team's score (facilities included),
     // cached at the edge for a minute so visitors don't each work it out.
-    if (new URL(request.url).searchParams.get("view") === "table") {
+    if (params.get("view") === "table") {
       const table = await loadFranchiseTable(db);
       return NextResponse.json(
         { table },

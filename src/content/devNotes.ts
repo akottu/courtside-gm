@@ -51,6 +51,10 @@ export const DEV_NOTES: DevNote[] = [
         "Money you don't spend in Franchise of the Month builds facilities, as in Full GM (up to +5), shown on the board and counted in the playoffs.",
       ],
       [
+        "Franchise results stay up",
+        "When a month ends, its result keeps its own tab on the Franchise page: the champion, the whole playoff bracket (tap any series for every game's score and both rosters) and the final standings with every team's roster, money left and facilities. Past months stay there, next to the live one.",
+      ],
+      [
         "Profiles count every CPU game",
         "A profile's vs CPU record now covers every mode, not just Standard, so it adds up with Featured GM. Ratings by mode show how many rated games each rating rests on instead of a W–L that didn't match anything else.",
       ],
