@@ -75,7 +75,7 @@ export async function backpayBots(db: SupabaseClient, deadline: number): Promise
     for (let day = easternMidnight(new Date(first.played_at as string)); day < today;) {
       if (Date.now() > deadline) return [...log, "backpay: out of time, continues next pass"];
       const noon = new Date(day.getTime() + 12 * 3600_000);
-      log.push(...(await payDailyBoard(db, noon)));
+      log.push(...(await payDailyBoard(db, noon, { onlyBots: true })));
       day = easternMidnight(new Date(day.getTime() + 36 * 3600_000));
     }
 
@@ -86,7 +86,7 @@ export async function backpayBots(db: SupabaseClient, deadline: number): Promise
       const week = previousChallenge(at);
       if (week.week === current || week.endsAt.getTime() > Date.now()) continue;
       if (week.endsAt.getTime() < firstAt.getTime()) break;
-      log.push(...(await payWeeklyBoard(db, week.week)));
+      log.push(...(await payWeeklyBoard(db, week.week, { onlyBots: true })));
     }
   }
 

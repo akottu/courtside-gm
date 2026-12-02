@@ -63,7 +63,12 @@ export async function payDailyDraft(db: SupabaseClient, now = new Date()): Promi
  * for their place yet: each prize is paid once). Also used to pay places
  * that went unpaid before (src/server/botBackpay).
  */
-export async function payDailyBoard(db: SupabaseClient, at: Date): Promise<string[]> {
+export async function payDailyBoard(
+  db: SupabaseClient,
+  at: Date,
+  /** Back pay: only AI GMs' places (people were paid, or prizes didn't exist yet). */
+  { onlyBots = false }: { onlyBots?: boolean } = {},
+): Promise<string[]> {
   const from = easternMidnight(at);
   const to = easternMidnight(new Date(from.getTime() + 36 * 3600_000));
   const ref = from.toISOString().slice(0, 10);
@@ -75,6 +80,7 @@ export async function payDailyBoard(db: SupabaseClient, at: Date): Promise<strin
   const log: string[] = [];
   for (let i = 0; i < board.length; i++) {
     const row = board[i];
+    if (onlyBots && !isBot(row.userId)) continue;
     if (await pay(db, row.userId, "daily_place", ref, DAILY_PRIZES[i])) {
       if (!isBot(row.userId))
         notify(
@@ -99,13 +105,18 @@ export async function payWeeklyChallenge(db: SupabaseClient, now = new Date()): 
 }
 
 /** Pays a closed Weekly Challenge's places (anyone not paid yet; also for src/server/botBackpay). */
-export async function payWeeklyBoard(db: SupabaseClient, week: string): Promise<string[]> {
+export async function payWeeklyBoard(
+  db: SupabaseClient,
+  week: string,
+  { onlyBots = false }: { onlyBots?: boolean } = {},
+): Promise<string[]> {
   const result = await fetchChallengeStandings(db, week);
   if (!result.ok) return [`weekly ${week}: ${result.error}`];
   const board = result.rows.slice(0, WEEKLY_PRIZES.length);
   const log: string[] = [];
   for (let i = 0; i < board.length; i++) {
     const row = board[i];
+    if (onlyBots && !isBot(row.user_id)) continue;
     if (await pay(db, row.user_id, "weekly_place", week, WEEKLY_PRIZES[i])) {
       if (!isBot(row.user_id))
         notify(
