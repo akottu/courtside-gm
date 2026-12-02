@@ -231,16 +231,15 @@ export async function claimLot(db: SupabaseClient, userId: string, lotId: string
     .select("id");
   if (!took || took.length !== 1) throw new HttpError(409, "Someone just claimed him. The board has a new player.");
 
+  // Players already on the team keep what they cost. A line signed before seasons were
+  // stored has no season, but rosterPlayers gave him one, so match it by player id too.
   const kept = new Map(team.roster.map((line) => [versionKey({ id: line.player_id, season: line.season }), line]));
-  const roster: RosterLine[] = plan.roster.map(
-    (p) =>
-      kept.get(versionKey(p)) ?? {
-        player_id: p.id,
-        ...(p.season ? { season: p.season } : {}),
-        paid: price,
-        at: now.toISOString(),
-      },
-  );
+  const keptNoSeason = new Map(team.roster.filter((line) => !line.season).map((line) => [line.player_id, line]));
+  const roster: RosterLine[] = plan.roster.map((p) => {
+    const line = kept.get(versionKey(p)) ?? keptNoSeason.get(p.id);
+    if (line) return line;
+    return { player_id: p.id, ...(p.season ? { season: p.season } : {}), paid: price, at: now.toISOString() };
+  });
   const { data: saved } = await db
     .from("franchise_teams")
     .update({ roster, spent: team.spent + price, version: team.version + 1 })

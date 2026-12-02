@@ -16,6 +16,8 @@ import { POST as purchase } from "@/app/api/purchase/route";
 import { POST as match } from "@/app/api/match/route";
 import { POST as group } from "@/app/api/group/route";
 import { POST as franchise } from "@/app/api/franchise/route";
+import { claimLot } from "@/server/franchiseServer";
+import { getAdminClient } from "@/server/supabaseAdmin";
 import { POST as notifications } from "@/app/api/notifications/route";
 import { POST as rewards } from "@/app/api/games/rewards/route";
 import { POST as referral } from "@/app/api/account/referral/route";
@@ -518,6 +520,46 @@ test("franchise: a claim whose roster write loses the version race is a 409 and 
   assert.equal(lotWrites.length, 2, "claimed, then given back");
   assert.deepEqual(lotWrites[1].body, { claimed_by: null, claimed_at: null, price_paid: null });
   assert.equal(backend.calls("POST franchise_lots").length, 0, "the board isn't refilled");
+});
+
+test("franchise: a claim keeps what the team paid for players it already had, including ones signed before seasons were stored", async () => {
+  const now = new Date();
+  const month = franchiseMonth(now);
+  const [old, signed] = franchisePlayers().filter((p) => p.rating >= 85);
+  const player = franchisePlayers().find((p) => p.rating >= 80 && p.id !== old.id && p.id !== signed.id)!;
+  const lot = {
+    id: "lot-2",
+    month,
+    slot: 0,
+    tier: "star",
+    player_id: player.id,
+    season: player.season ?? null,
+    start_price: 3,
+    listed_at: now.toISOString(),
+    claimed_by: null,
+    dropped_at: null,
+  };
+  const roster = [
+    { player_id: old.id, paid: 46, at: "2026-12-01T00:00:00.000Z" }, // no season: signed before seasons were stored
+    { player_id: signed.id, season: signed.season, paid: 9, at: "2026-12-01T01:00:00.000Z" },
+  ];
+  backend.on("POST franchise_checkins", []);
+  backend.on("GET franchise_teams", [{ month, user_id: ALICE, joined_day: 1, roster, spent: 55, version: 2 }]);
+  backend.on("GET franchise_lots", [lot]);
+  backend.on("HEAD franchise_checkins", { count: 5 });
+  backend.on("PATCH franchise_lots", (c) => (c.query.has("claimed_by") ? [{ id: lot.id }] : []));
+  backend.on("PATCH franchise_teams", [{ version: 3 }]);
+  backend.on("POST franchise_lots", []);
+  // claimLot itself: the route then loads the whole league view, which isn't what this checks.
+  const claimed = await claimLot(getAdminClient()!, ALICE, lot.id, now);
+  assert.equal(claimed.price, 3);
+
+  const written = (backend.calls("PATCH franchise_teams")[0].body as { roster: { player_id: number; paid: number }[] })
+    .roster;
+  const paid = new Map(written.map((l) => [l.player_id, l.paid]));
+  assert.equal(paid.get(old.id), 46, "the older signing keeps his price");
+  assert.equal(paid.get(signed.id), 9);
+  assert.equal(paid.get(player.id), 3, "only the new player costs today's price");
 });
 
 // ── /api/notifications ───────────────────────────────────────────────────────
