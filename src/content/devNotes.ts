@@ -86,6 +86,10 @@ export const DEV_NOTES: DevNote[] = [
       ],
     ],
     changed: [
+      [
+        "More rating colors",
+        "Iron now covers ratings 50 to 64, where bench seasons and cameos sit. Below 50, celebrities, rappers and movie characters get their own colors: Jade in the 40s, Ruby in the 30s, Quartz below that.",
+      ],
       ["Standard pays double", "Standard games (against the CPU, the Daily, the Weekly and online) now pay twice the coins."],
       [
         "Some AI GMs are better than others",

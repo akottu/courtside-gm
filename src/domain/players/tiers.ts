@@ -1,7 +1,7 @@
 /**
- * The color band a player's rating falls in. NBA players are rated 65 and up;
- * anything below 65 is a celebrity, rapper or movie character, shown off the
- * metal ladder so they never look like a weak NBA player.
+ * The color band a player's rating falls in. Six metals for NBA seasons (Iron
+ * for the 50s and early 60s: bench seasons, cameos), and below 50, where the
+ * celebrities, rappers and movie characters sit, three gems off the metal ladder.
  */
 export interface Tier {
   name: string;
@@ -11,12 +11,13 @@ export interface Tier {
   color: string;
   /** Gradient stops, dark edge to bright highlight and back, so it reads as metal. */
   stops: string[];
-  /** Metals get a moving highlight on the draft card; Celebrity doesn't. */
+  /** Metals get a moving highlight on the draft card; the gems below 50 don't. */
   shine: boolean;
 }
 
 // Fewest players at the top, most in the middle. Each band is its own hue
-// family (copper, gray, gold, teal, violet, pink) so no two look alike.
+// family (indigo, teal, gold, silver, copper, dark steel; then green, red,
+// pink) so no two look alike.
 export const TIERS: Tier[] = [
   {
     name: "Diamond",
@@ -59,9 +60,33 @@ export const TIERS: Tier[] = [
     shine: true,
   },
   {
-    name: "Celebrity",
-    min: -Infinity,
+    name: "Iron",
+    min: 50,
     max: 64,
+    color: "#7A8794",
+    stops: ["#3F4954", "#7A8794", "#C9D2DC", "#97A3B0", "#55606C", "#3F4954"],
+    shine: true,
+  },
+  {
+    name: "Jade",
+    min: 40,
+    max: 49,
+    color: "#34D399",
+    stops: ["#059669", "#34D399", "#D1FAE5", "#6EE7B7", "#059669"],
+    shine: false,
+  },
+  {
+    name: "Ruby",
+    min: 30,
+    max: 39,
+    color: "#FB7185",
+    stops: ["#E11D48", "#FB7185", "#FFE4E6", "#FDA4AF", "#E11D48"],
+    shine: false,
+  },
+  {
+    name: "Quartz",
+    min: -Infinity,
+    max: 29,
     color: "#F472B6",
     stops: ["#EC4899", "#F472B6", "#FBCFE8", "#F9A8D4", "#EC4899"],
     shine: false,
