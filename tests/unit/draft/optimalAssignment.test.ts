@@ -55,6 +55,12 @@ test("a player listed with two positions isn't confused with two players", () =>
   assert.deepEqual(optimalAssignment(lineup(["C"], ["PG", "SG"])), [1, 0]);
 });
 
+test("a position the game doesn't know fits any slot, so the known player gets his own", () => {
+  // "XX" costs nothing anywhere; the point guard takes PG.
+  assert.deepEqual(optimalAssignment(lineup(["XX"], ["PG"])), [1, 0]);
+  assert.equal(penaltyForSlot(["XX"], 4), 0);
+});
+
 test("no players seat no one; one player takes the first slot", () => {
   assert.deepEqual(optimalAssignment([]), []);
   assert.deepEqual(optimalAssignment(lineup(["C"])), [0]);

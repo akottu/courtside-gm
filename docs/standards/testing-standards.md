@@ -67,7 +67,7 @@ A known bug we aren't fixing yet gets the **correct** test marked `{ todo: "viol
 
 ## 7. The test inventory
 
-`tests/INVENTORY.md` lists every action a player or the server can take, one row each, with a **happy / sad / invalid** column linking to the test file (or `missing`). The action list comes from the code: every API route operation, every page flow, every exported game rule. A check (`npm run test:inventory`) fails when the code has an action the inventory doesn't list, so a new action shows up as missing automatically. **Every PR that adds or changes an action updates its row.**
+`tests/INVENTORY.md` lists every action a player or the server can take, one row each. The action list comes from the code (`scripts/test/inventory.ts`): every API route operation, every page, every exported game rule, every database table and function. Each row has the test files that reach it (generated) and a **happy / sad / invalid** column written by people: `yes`, `missing`, or `n/a: <reason>`. A test that only uses an action as setup doesn't make its path `yes`. A check (`npm run test:inventory`, part of `npm run check` and CI) fails when the code has an action the inventory doesn't list, a row's action is gone, the generated column is stale, or a path is unclassified, so a new action shows up automatically. `npm run test:inventory -- --write` adds and removes rows. **Every PR that adds or changes an action updates its row.**
 
 ## 8. Organization
 
@@ -126,4 +126,4 @@ CI (GitHub Actions) has Docker, so the API and journey tests can run there on ev
 
 ## Status
 
-Adopted 2026-12-01. Built: the PGlite database setup (`tests/helpers/db.ts`, with Supabase's real role, `auth.uid()` and default-grant definitions, proven by `tests/db/supabase/`), the local Supabase stack (`supabase/config.jsonc` loads `db/schema/`; `tests/helpers/localSupabase.ts`), `npm run test:api` and its CI job. Being built: moving the existing tests into the layout, the inventory and its check, the per-directory coverage floors, `test:journeys` and `test:inventory`. Until then, new tests follow §1–§6 and go in the layout above.
+Adopted 2026-12-01. Built: the PGlite database setup (`tests/helpers/db.ts`, with Supabase's real role, `auth.uid()` and default-grant definitions, proven by `tests/db/supabase/`), the local Supabase stack (`supabase/config.jsonc` loads `db/schema/`; `tests/helpers/localSupabase.ts`), `npm run test:api` and its CI job. Also built: every test in the layout (`tests/config/testLayout.test.ts`), API tests for every route operation the old suite covered, the inventory and its check (`npm run test:inventory`), `test:changed` and `test:timing`. Not built yet: the per-directory coverage floors, `test:journeys`, and tests for the paths the inventory lists as `missing`.

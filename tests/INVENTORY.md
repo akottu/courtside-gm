@@ -1,0 +1,803 @@
+# Test inventory
+
+Every action a player or the server can take, read from the code, and the tests that cover it ([testing standards §7](../docs/standards/testing-standards.md#7-the-test-inventory)).
+
+- **Generated and checked by `scripts/test/inventory.ts`.** `npm run test:inventory` fails when an action in the code has no row, a row's action is gone, the Tests column is out of date, or a path is `unreviewed`. `npm run test:inventory -- --write` adds and removes rows and refreshes the Tests column; it keeps Happy / Sad / Invalid.
+- **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
+- **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
+
+**549 actions: 190 have all three paths, 359 are missing at least one, 0 are unreviewed.**
+
+## API /api/account/delete
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/account/delete` | [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | yes | n/a: reads no body; the caller is the only input | sad = guards only; the bot-account refusal (400) is untested |
+
+## API /api/admin/activity
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `GET /api/admin/activity` | [api/guards/admin.test.ts](api/guards/admin.test.ts), [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | yes | missing | sad from admin.test (403) and noCredentials; who/mode/before 400s untested |
+
+## API /api/admin/analytics
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `GET /api/admin/analytics` | [api/guards/admin.test.ts](api/guards/admin.test.ts), [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | yes | missing | sad from admin.test (403); a day outside the range (400) is untested |
+
+## API /api/admin/funnel
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `GET /api/admin/funnel` | [api/guards/admin.test.ts](api/guards/admin.test.ts), [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | yes | n/a: days is clamped to 1..90, nothing is refused |  |
+
+## API /api/admin/regen-titles
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/admin/regen-titles` | [api/guards/admin.test.ts](api/guards/admin.test.ts), [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | yes | n/a: onlyMissing that isn't true is read as false | happy needs the Anthropic fake |
+
+## API /api/bots/tick
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `GET /api/bots/tick` | [api/guards/publicList.test.ts](api/guards/publicList.test.ts) | missing | missing | n/a: the only input is the ?schedule=1 flag | public; the throttle skip is untested |
+| `POST /api/bots/tick` | [api/guards/publicList.test.ts](api/guards/publicList.test.ts) | missing | n/a: public by decision (approved public list); it does its own bot work | n/a: takes no input | same handler as GET /api/bots/tick |
+
+## API /api/client-error
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/client-error` | [api/guards/publicList.test.ts](api/guards/publicList.test.ts) | missing | n/a: public crash reports, any caller may send one | missing | 413 over 4000 chars and 400 non-JSON untested |
+
+## API /api/cron/backfill
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `GET /api/cron/backfill` | [api/guards/cron.test.ts](api/guards/cron.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | yes | n/a: takes no input | cron.test's right-secret test only checks it isn't refused (database offline), no ending state |
+
+## API /api/cron/daily-email
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `GET /api/cron/daily-email` | [api/guards/cron.test.ts](api/guards/cron.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | yes | n/a: takes no input | cron.test's right-secret test only checks it isn't refused (database offline), no ending state |
+
+## API /api/cron/gm-titles
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `GET /api/cron/gm-titles` | [api/guards/cron.test.ts](api/guards/cron.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | yes | n/a: takes no input | cron.test's right-secret test only checks it isn't refused (database offline), no ending state |
+
+## API /api/cron/streak-reminder
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `GET /api/cron/streak-reminder` | [api/guards/cron.test.ts](api/guards/cron.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | yes | n/a: takes no input | cron.test's right-secret test only checks it isn't refused (database offline), no ending state |
+
+## API /api/franchise
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `GET /api/franchise` | [api/guards/publicList.test.ts](api/guards/publicList.test.ts) | missing | n/a: public read-only board (approved public list) | n/a: no input; an unknown view falls back to the overview |  |
+| `GET /api/franchise view=results` | none | missing | missing | missing | 404 for an unfinished month and 400 for a bad month untested |
+| `GET /api/franchise view=table` | none | missing | n/a: public read-only power rankings | n/a: takes no input |  |
+| `POST /api/franchise` | [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | n/a: the route's work is in its op rows | yes | yes |  |
+| `POST /api/franchise action=claim` | [api/franchise/claim.test.ts](api/franchise/claim.test.ts) | yes | yes | yes |  |
+| `POST /api/franchise action=view` | [api/franchise/view.test.ts](api/franchise/view.test.ts) | yes | yes | n/a: no input beyond the action | sad is the signed-out 401 |
+
+## API /api/games/rewards
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/games/rewards` | [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | n/a: the route's work is in its op rows | yes | yes |  |
+| `POST /api/games/rewards flow=cpu` | [api/rewards/cpu.test.ts](api/rewards/cpu.test.ts) | yes | yes | yes | run/difficulty (Playoff Run, rated CPU) paths and their ratings untested |
+| `POST /api/games/rewards flow=mode` | [api/rewards/mode.test.ts](api/rewards/mode.test.ts) | yes | yes | yes | sad = signed-out 401 and the daily cap; someone else's game / too-old only tested for flow=cpu |
+
+## API /api/group
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/group` | [api/group/request.test.ts](api/group/request.test.ts), [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | n/a: the route's work is in its op rows | yes | yes |  |
+| `POST /api/group op=online_lobby` | none | missing | missing | missing |  |
+| `POST /api/group op=create` | [api/group/create.test.ts](api/group/create.test.ts) | yes | yes | yes |  |
+| `POST /api/group op=quick` | none | missing | missing | missing |  |
+| `POST /api/group op=join` | none | missing | missing | missing |  |
+| `POST /api/group op=leave` | none | missing | missing | missing | leaving itself is never tested |
+| `POST /api/group op=kick` | none | missing | missing | missing |  |
+| `POST /api/group op=start` | [api/group/start.test.ts](api/group/start.test.ts) | yes | yes | yes | a non-UUID group id (500 with the db error) is a todo test (known violation) |
+| `POST /api/group op=cancel` | [api/group/cancel.test.ts](api/group/cancel.test.ts) | yes | yes | yes | covered by cancel.test.ts |
+| `POST /api/group op=add_cpu` | none | missing | missing | missing |  |
+| `POST /api/group op=set_cpu_difficulty` | none | missing | missing | missing |  |
+| `POST /api/group op=list` | [api/group/list.test.ts](api/group/list.test.ts) | yes | yes | yes |  |
+| `POST /api/group op=force` | none | missing | missing | missing |  |
+| `POST /api/group op=bid` | [api/group/bid.test.ts](api/group/bid.test.ts) | yes | yes | yes |  |
+| `POST /api/group op=place` | none | missing | missing | missing |  |
+| `POST /api/group op=timeout` | none | missing | missing | missing |  |
+| `POST /api/group op=gauntlet_play` | none | missing | missing | missing |  |
+| `POST /api/group op=gauntlet_move` | none | missing | missing | missing |  |
+| `POST /api/group op=gauntlet_close` | none | missing | missing | missing |  |
+| `POST /api/group op=gauntlet_round` | none | missing | missing | missing |  |
+| `POST /api/group op=cut_vs_cpus` | none | missing | missing | missing |  |
+
+## API /api/group/guest
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/group/guest` | [api/guards/publicList.test.ts](api/guards/publicList.test.ts) | missing | missing | missing | public; wrong rejoin code 403, name taken 409, missing name/short name 400 all untested |
+
+## API /api/group/host-view
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/group/host-view` | [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | missing | missing | credential guards pass; non-host 403 / host-still-playing 403 untested; missing matchId 400 untested |
+
+## API /api/group/state
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/group/state` | [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | missing | missing | credential guards pass; non-member/non-host 403 untested; missing matchId 400 untested |
+
+## API /api/leaderboard-alert
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/leaderboard-alert` | [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | yes | n/a: reads no body | happy needs the email fake; email_sends once-a-day dedupe untested |
+
+## API /api/match
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/match` | [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts), [api/match/unknownOp.test.ts](api/match/unknownOp.test.ts) | n/a: the route's work is in its op rows | yes | yes |  |
+| `POST /api/match op=create` | [api/match/create.test.ts](api/match/create.test.ts) | yes | yes | yes |  |
+| `POST /api/match op=quick` | none | missing | missing | missing |  |
+| `POST /api/match op=hint` | none | missing | missing | missing |  |
+| `POST /api/match op=decline` | [api/match/decline.test.ts](api/match/decline.test.ts) | yes | yes | yes |  |
+| `POST /api/match op=timeout` | none | missing | missing | missing |  |
+| `POST /api/match op=join` | [api/match/join.test.ts](api/match/join.test.ts) | yes | yes | yes | a non-UUID match id (500 leaking the db error) is a todo test (known violation) |
+| `POST /api/match op=nominate` | none | missing | missing | missing |  |
+| `POST /api/match op=bid` | [api/match/bid.test.ts](api/match/bid.test.ts) | yes | yes | yes |  |
+| `POST /api/match op=list` | none | missing | missing | missing |  |
+| `POST /api/match op=place` | none | missing | missing | missing |  |
+| `POST /api/match op=forfeit` | none | missing | missing | missing |  |
+| `POST /api/match op=calloff` | none | missing | missing | missing |  |
+| `POST /api/match op=resign` | [api/match/resign.test.ts](api/match/resign.test.ts) | yes | yes | yes | covered by resign.test.ts |
+| `POST /api/match op=recap` | none | missing | missing | missing |  |
+| `POST /api/match op=ready` | none | missing | missing | missing |  |
+| `POST /api/match op=bot_check` | none | missing | missing | missing |  |
+| `POST /api/match op=cancel` | none | missing | missing | missing |  |
+| `POST /api/match op=leave` | none | missing | missing | missing |  |
+
+## API /api/notifications
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/notifications` | [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts), [api/notifications/unknownOp.test.ts](api/notifications/unknownOp.test.ts) | n/a: the route's work is in its op rows | yes | yes |  |
+| `POST /api/notifications op=list` | [api/notifications/list.test.ts](api/notifications/list.test.ts) | yes | yes | yes |  |
+| `POST /api/notifications op=mark_read` | [api/notifications/mark_read.test.ts](api/notifications/mark_read.test.ts) | yes | yes | yes | invalid: only 'neither id nor all changes nothing' passes; the 400 refusals for a bad id / non-true all are todo (known violation) |
+| `POST /api/notifications op=invite` | [api/notifications/invite.test.ts](api/notifications/invite.test.ts) | yes | yes | yes |  |
+
+## API /api/poll
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `GET /api/poll` | [api/guards/publicList.test.ts](api/guards/publicList.test.ts) | missing | n/a: public read of today's poll | n/a: a malformed vid is ignored (no 'mine'), nothing is refused |  |
+| `POST /api/poll` | [api/guards/publicList.test.ts](api/guards/publicList.test.ts) | missing | missing | missing | public; a second vote ignored, bot UA skipped, choice not 0/1 (400), no voter (400) all untested |
+
+## API /api/pools/sync
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/pools/sync` | [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | yes | n/a: reads no body |  |
+
+## API /api/purchase
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/purchase` | [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | n/a: the route's work is in its op rows | yes | yes |  |
+| `POST /api/purchase kind=pool` | [api/purchase/buyPool.test.ts](api/purchase/buyPool.test.ts) | yes | yes | yes |  |
+| `POST /api/purchase kind=cosmetic` | [api/purchase/buyCosmetic.test.ts](api/purchase/buyCosmetic.test.ts) | yes | yes | yes |  |
+
+## API /api/recap
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/recap` | [api/guards/publicList.test.ts](api/guards/publicList.test.ts) | missing | missing | missing | public; per-caller rate limit and payload-shape 400 untested at the route |
+
+## API /api/tournament
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `GET /api/tournament` | [api/guards/knownGaps.test.ts](api/guards/knownGaps.test.ts) | missing | n/a: open to visitors by decision (KNOWN_GAPS, Phase 5.6) | n/a: takes no input |  |
+| `POST /api/tournament` | [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | missing | missing | missing | credential guards pass; closed tournament 400 untested; bad body / no bids 400 untested |
+
+## API /api/track
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `POST /api/track` | [api/guards/publicList.test.ts](api/guards/publicList.test.ts) | missing | missing | missing | public; bot UA dropped, bad vid/event 400, over 2000 chars 413 untested |
+
+## API /api/unsubscribe
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `GET /api/unsubscribe` | [api/guards/publicList.test.ts](api/guards/publicList.test.ts) | missing | missing | missing | public; a wrong signature and missing uid/sig untested |
+| `POST /api/unsubscribe` | [api/guards/publicList.test.ts](api/guards/publicList.test.ts) | missing | missing | missing | public; a wrong signature and missing uid/sig untested |
+
+## Pages
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `page /` | [e2e/smoke/drafts.mjs](e2e/smoke/drafts.mjs) | yes | missing | missing | smoke: loads with an h1 only |
+| `page /admin/activity` | none | missing | missing | missing | sad = a non-admin is refused |
+| `page /admin/analytics` | none | missing | missing | missing | sad = a non-admin is refused |
+| `page /admin/funnel` | none | missing | missing | missing | sad = a non-admin is refused |
+| `page /blacktop` | [e2e/smoke/drafts.mjs](e2e/smoke/drafts.mjs) | yes | missing | missing | smoke: plays a full Blacktop game to the results |
+| `page /career` | none | missing | missing | missing |  |
+| `page /challenge/[id]` | none | missing | missing | missing |  |
+| `page /deficit` | none | missing | missing | missing |  |
+| `page /dev-notes` | none | missing | n/a: public page with nothing to refuse | n/a: takes no input |  |
+| `page /downhill` | none | missing | missing | missing |  |
+| `page /draft` | [e2e/smoke/drafts.mjs](e2e/smoke/drafts.mjs) | yes | missing | missing | smoke: plays a full Standard draft to the results |
+| `page /falling-price` | none | missing | missing | missing |  |
+| `page /franchise` | none | missing | missing | missing |  |
+| `page /full-gm` | none | missing | missing | missing |  |
+| `page /game/[id]` | none | missing | missing | missing |  |
+| `page /gauntlet` | none | missing | missing | missing |  |
+| `page /group/[id]` | none | missing | missing | missing |  |
+| `page /how-to-play` | [e2e/smoke/drafts.mjs](e2e/smoke/drafts.mjs) | yes | n/a: public page with nothing to refuse | n/a: takes no input | smoke: loads with an h1 only |
+| `page /match/[id]` | none | missing | missing | missing |  |
+| `page /mystery` | none | missing | missing | missing |  |
+| `page /nomination` | none | missing | missing | missing |  |
+| `page /package-deal` | none | missing | missing | missing |  |
+| `page /play/cpu` | [e2e/smoke/drafts.mjs](e2e/smoke/drafts.mjs) | yes | missing | missing | smoke: loads with an h1 only |
+| `page /play/friends` | none | missing | missing | missing |  |
+| `page /play/online` | none | missing | missing | missing |  |
+| `page /playoff-run` | none | missing | missing | missing |  |
+| `page /pools` | [e2e/smoke/drafts.mjs](e2e/smoke/drafts.mjs) | yes | missing | missing | smoke: loads with an h1 only |
+| `page /pools/[id]` | none | missing | missing | missing |  |
+| `page /privacy` | none | missing | n/a: public page with nothing to refuse | n/a: takes no input |  |
+| `page /profile` | none | missing | missing | missing |  |
+| `page /profile/[id]` | none | missing | missing | missing |  |
+| `page /results` | none | missing | missing | missing |  |
+| `page /sealed-list` | none | missing | missing | missing |  |
+| `page /second-price` | none | missing | missing | missing |  |
+| `page /share` | none | missing | missing | missing |  |
+| `page /sunk-cost` | none | missing | missing | missing |  |
+| `page /terms` | none | missing | n/a: public page with nothing to refuse | n/a: takes no input |  |
+| `page /the-cut` | none | missing | missing | missing |  |
+| `page /tournament` | none | missing | missing | missing |  |
+| `page /u/[username]` | none | missing | missing | missing |  |
+| `page /x-factor` | none | missing | missing | missing |  |
+
+## Game rules: account
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `account/gmName.ts shortName` | [unit/account/shortName.test.ts](unit/account/shortName.test.ts) | yes | yes | yes | Two todo tests are known bugs (violations.md): a non-Latin name gives "", punctuation leaks into the last initial. |
+
+## Game rules: cpu
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `cpu/cpu.ts cpuSeatTier` | [unit/cpu/cpuSeatTier.test.ts](unit/cpu/cpuSeatTier.test.ts) | yes | yes | yes |  |
+| `cpu/cpu.ts generateCpuSealedList` | [unit/cpu/sealedList.test.ts](unit/cpu/sealedList.test.ts), [unit/group/cpuSeats.test.ts](unit/group/cpuSeats.test.ts) | yes | yes | yes | Invalid = old ids and no level given. An empty pool (avg NaN) is untested. |
+| `cpu/cpu.ts getBigRosterCpuBid` | none | missing | missing | missing | No callers at all (dead code; Full GM's CPU is cpuBrain). |
+| `cpu/cpu.ts getCpuBid` | [unit/cpu/standardBid.test.ts](unit/cpu/standardBid.test.ts), [unit/cpu/standardBidLevels.test.ts](unit/cpu/standardBidLevels.test.ts) | yes | yes | yes | Only caller is groupBrain classicGroupBid (group drafts); 1v1 games bid with cpuBrain brainBid. |
+| `cpu/cpu.ts getCpuBidForEconomy` | none | missing | missing | missing | No callers at all (dead code). |
+| `cpu/cpu.ts normalizeDifficulty` | [unit/cpu/difficultyNormalize.test.ts](unit/cpu/difficultyNormalize.test.ts), [unit/cpu/difficultyParsing.test.ts](unit/cpu/difficultyParsing.test.ts), [unit/cpu/standardBid.test.ts](unit/cpu/standardBid.test.ts) | yes | yes | n/a: "The argument is typed as a difficulty; values from outside go through parseDifficulty or cpuSeatTier first." |  |
+| `cpu/cpu.ts parseDifficulty` | [unit/cpu/difficultyParsing.test.ts](unit/cpu/difficultyParsing.test.ts) | yes | yes | yes | todo test: old ids easy/medium/hard fall to the fallback (violations.md). |
+| `cpu/cpu.ts sealedListWith` | none | missing | missing | missing | Helper of generateCpuSealedList (tested); no callers outside cpu.ts, could stop being exported. |
+| `cpu/cpuArena.ts arena` | none | missing | n/a: tuning tool, nothing is refused | n/a: arguments come from scripts/cpu constants | Only used by scripts/cpu/cpu-elo.ts; not part of the game. |
+| `cpu/cpuArena.ts duel` | none | missing | n/a: tuning tool, nothing is refused | n/a: arguments come from matchup in the same file | Only caller is matchup in cpuArena.ts; could stop being exported. |
+| `cpu/cpuArena.ts duelDraft` | [unit/cpu/arenaDuel.test.ts](unit/cpu/arenaDuel.test.ts) | yes | n/a: "No sad or invalid path: the bot server passes a known mode, two real levels and its own seed; nothing here comes from a player." | n/a: "No sad or invalid path: the bot server passes a known mode, two real levels and its own seed; nothing here comes from a player." |  |
+| `cpu/cpuArena.ts expected` | none | missing | n/a: pure formula, nothing is refused | n/a: only fitElo calls it, with code constants | Only caller is fitElo in cpuArena.ts; could stop being exported. |
+| `cpu/cpuArena.ts fitElo` | none | missing | n/a: tuning tool, nothing is refused | n/a: input is arena's own win matrix | Only used by arena (same file) and scripts/cpu/cpu-tune.ts. |
+| `cpu/cpuArena.ts matchup` | none | missing | n/a: tuning tool, nothing is refused | n/a: arguments come from scripts/cpu constants | Only used by arena (same file) and scripts/cpu/cpu-tune.ts, cpu-probe.ts. |
+| `cpu/cpuBrain.ts brainBid` | none | missing | missing | n/a: takes the draft engine's own state, never player input | THE 1v1 CPU bid for every mode (only caller: draft.ts cpuActionFor). Driven by the mystery/nomination/package play-outs and the golden digest, but no test asserts its bids (legal range, broke bids $0, no slot passes). |
+| `cpu/cpuBrain.ts brainHints` | [unit/cpu/mysteryHintChoice.test.ts](unit/cpu/mysteryHintChoice.test.ts) | yes | missing | n/a: "The state comes from the draft engine and the sharpness from the level table (cpuBrain); neither is player input." | Happy = a Rookie's hints are deterministic and bought on some moments; no-player/full-roster cases only tested on chooseHints. |
+| `cpu/cpuBrain.ts brainNomination` | none | missing | missing | n/a: takes the draft engine's own state, never player input | Only caller draft.ts cpuNominationFor; exercised by the nominationDraft play-out, not asserted directly. |
+| `cpu/cpuBrain.ts brainSealedList` | none | missing | missing | n/a: takes the draft engine's own state, never player input | The Sealed List CPU (sealed-list page, cpuArena); no test at all. |
+| `cpu/cpuBrain.ts cpuModeOf` | none | missing | missing | n/a: takes the draft engine's own state, never player input | No callers outside cpuBrain.ts; could stop being exported. |
+| `cpu/cpuBrain.ts cpuWinChance` | none | missing | missing | n/a: takes the draft engine's own state, never player input | Scores every look-ahead; used in cpuBrain, cpuArena and scripts/cpu. Blacktop / Full GM / Package Deal branches untested. |
+| `cpu/cpuBrain.ts gauss` | none | missing | n/a: pure math helper, nothing is refused | n/a: keys are built by the brain itself | Helper used by cpuBrain and groupBrain only. |
+| `cpu/cpuBrain.ts hash` | none | missing | n/a: pure hash, nothing is refused | n/a: keys are built by the brain itself | Helper used by cpuBrain and groupBrain only. |
+| `cpu/cpuBrain.ts normalQuantile` | none | missing | n/a: pure math helper, nothing is refused | n/a: every caller clamps p into (0, 1) | Helper used by cpuBrain and groupBrain only. |
+| `cpu/cpuBrain.ts setTestSkill` | none | missing | n/a: plain setter | n/a: only cpuArena calls it, with a Skill or null | Only caller is cpuArena (tuning). |
+| `cpu/cpuBrain.ts sharpnessOf` | [unit/cpu/mysteryDraft.test.ts](unit/cpu/mysteryDraft.test.ts) | missing | missing | n/a: mode and tier are typed unions from code | mysteryDraft.test only uses it as a precondition (Rookie/Pro < All-NBA), not a test of it; the unknown-mode fallback to standard is untested. Used by groupBrain and in-file. |
+| `cpu/cpuBrain.ts skillAt` | none | missing | missing | missing | Sad = below 0.35 means no look-ahead plus rush; invalid = sharpness outside 0-1 is clamped (scripts/cpu pass arbitrary values). Used by groupBrain, in-file and scripts/cpu. |
+| `cpu/cpuBrain.ts stream` | none | missing | n/a: pure PRNG, nothing is refused | n/a: seeds are hashes the brain builds | Helper used by cpuBrain and groupBrain only. |
+| `cpu/cpuBrain.ts uniform` | none | missing | n/a: pure math helper, nothing is refused | n/a: keys are built by the brain itself | No callers outside cpuBrain.ts; could stop being exported. |
+| `cpu/groupBrain.ts classicGroupBid` | [unit/cpu/classicGroupBid.test.ts](unit/cpu/classicGroupBid.test.ts) | yes | yes | n/a: "The state and seat come from the group engine (groupBrainBid's file covers missing and old level ids)." | No callers outside groupBrain.ts except tests (groupBrainBid calls it). |
+| `cpu/groupBrain.ts groupBrainBid` | [unit/cpu/groupSeatBid.test.ts](unit/cpu/groupSeatBid.test.ts) | yes | yes | yes | todo test: group CPU levels aren't in order (Starter v Pro 48.8%), violations.md. |
+| `cpu/groupBrain.ts groupSeatValue` | [unit/cpu/groupSeatBid.test.ts](unit/cpu/groupSeatBid.test.ts), [unit/cpu/groupSeatValue.test.ts](unit/cpu/groupSeatValue.test.ts) | yes | yes | n/a: "The state comes from the group engine." | Sad = identical rosters score exactly 0.5; unplaced (pending) players count. No callers outside groupBrain.ts except tests. |
+| `cpu/mysteryBrain.ts chooseHints` | [unit/cpu/mysteryDraft.test.ts](unit/cpu/mysteryDraft.test.ts), [unit/cpu/mysteryHintChoice.test.ts](unit/cpu/mysteryHintChoice.test.ts) | yes | yes | n/a: "The state comes from the draft engine and the sharpness from the level table (cpuBrain); neither is player input." |  |
+| `cpu/mysteryBrain.ts hintsHeld` | [unit/cpu/mysteryDraft.test.ts](unit/cpu/mysteryDraft.test.ts), [unit/cpu/mysteryHintPurchase.test.ts](unit/cpu/mysteryHintPurchase.test.ts) | yes | yes | n/a: takes the draft engine's own state, never player input | No callers outside mysteryBrain.ts except tests; could stop being exported. |
+| `cpu/mysteryBrain.ts hintSpend` | [unit/cpu/mysteryDraft.test.ts](unit/cpu/mysteryDraft.test.ts), [unit/cpu/mysteryHintPurchase.test.ts](unit/cpu/mysteryHintPurchase.test.ts) | yes | yes | n/a: takes the draft engine's own state, never player input |  |
+| `cpu/mysteryBrain.ts isMysteryDraft` | [unit/cpu/mysteryHintPurchase.test.ts](unit/cpu/mysteryHintPurchase.test.ts) | yes | missing | n/a: reads one typed field of engine state | Only asserted true on a Mystery draft; never asserted false on another mode. |
+| `cpu/mysteryBrain.ts matching` | [unit/cpu/mysteryCandidates.test.ts](unit/cpu/mysteryCandidates.test.ts) | yes | yes | n/a: candidates come from the pool and hints from the HintType union | No callers outside mysteryBrain.ts except tests; could stop being exported. |
+| `cpu/mysteryBrain.ts mysteryView` | [unit/cpu/mysteryView.test.ts](unit/cpu/mysteryView.test.ts) | yes | yes | n/a: "The view is built from the draft engine's own state." |  |
+| `cpu/mysteryBrain.ts revealedIds` | [unit/cpu/mysteryView.test.ts](unit/cpu/mysteryView.test.ts) | yes | yes | n/a: "The view is built from the draft engine's own state." | Only history entries are checked; rosters, pendingEntry and autoAward ids aren't. No callers outside mysteryBrain.ts except tests. |
+| `cpu/mysteryBrain.ts withHints` | [unit/cpu/mysteryDraft.test.ts](unit/cpu/mysteryDraft.test.ts), [unit/cpu/mysteryHintChoice.test.ts](unit/cpu/mysteryHintChoice.test.ts), [unit/cpu/mysteryHintPurchase.test.ts](unit/cpu/mysteryHintPurchase.test.ts), [unit/cpu/mysteryView.test.ts](unit/cpu/mysteryView.test.ts), [unit/modes/mysteryBidAfterHints.test.ts](unit/modes/mysteryBidAfterHints.test.ts) | yes | yes | missing | Both invalid tests are todo (violations.md): it charges again for a hint already held and buys hints it can't afford. |
+
+## Game rules: draft
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `draft/chemistry.ts chemistryBonuses` | [unit/draft/chemistryBonuses.test.ts](unit/draft/chemistryBonuses.test.ts) | yes | yes | yes |  |
+| `draft/chemistry.ts chemistryBoost` | [unit/draft/chemistryBoost.test.ts](unit/draft/chemistryBoost.test.ts), [unit/group/cpuSeats.test.ts](unit/group/cpuSeats.test.ts), [unit/modes/gmTeamStrength.test.ts](unit/modes/gmTeamStrength.test.ts), [unit/modes/modeStrength.test.ts](unit/modes/modeStrength.test.ts) | yes | yes | yes | A zero-length roster ([]) gives NaN; untested. |
+| `draft/chemistry.ts countryCode` | [unit/draft/countryCode.test.ts](unit/draft/countryCode.test.ts) | yes | yes | yes |  |
+| `draft/chemistry.ts teamAbbrev` | [unit/draft/teamAbbrev.test.ts](unit/draft/teamAbbrev.test.ts) | yes | yes | yes |  |
+| `draft/chemistry.ts teammatePairs` | [unit/draft/teammatePairs.test.ts](unit/draft/teammatePairs.test.ts) | yes | yes | yes |  |
+| `draft/chemistry.ts wouldCreateChemistry` | [unit/draft/wouldCreateChemistry.test.ts](unit/draft/wouldCreateChemistry.test.ts) | yes | yes | yes |  |
+| `draft/draft.ts advanceAfterReveal` | none | missing | missing | n/a: takes the draft engine's own state, never player input | Steps the CPU game (GameContext, useModeDraft, groupGauntlet); driven by tests/helpers/savedGame.ts and cpuGameGolden.ts but never asserted (coin-flip deferred placement untested). |
+| `draft/draft.ts autoNomination` | none | missing | missing | n/a: takes the draft engine's own state, never player input | Nomination timeout in pvpEngine; no test. |
+| `draft/draft.ts awardNextFreePlayer` | none | missing | missing | n/a: takes the draft engine's own state, never player input | End-of-draft free transfers (GameContext, useModeDraft, groupGauntlet); driven by helpers, never asserted. |
+| `draft/draft.ts bestSlotForPosition` | none | missing | missing | n/a: positions and roster come from player data and the engine | Auto-places every won player; also groupDraft and the career page. Full roster returns -1: untested. |
+| `draft/draft.ts canUserBid` | none | missing | missing | n/a: takes the draft engine's own state, never player input | Used by the draft page, DraftBoard, useModeDraft, groupGauntlet. |
+| `draft/draft.ts cpuActionFor` | none | missing | missing | n/a: takes the draft engine's own state, never player input | Every CPU bid goes through it (matchServer, botGames, falling-price page, cpuArena); X-Factor buff/nerf adjustment untested. tests/unit/pvp/cpuSeat.test.ts tests pvpEngine's different cpuActionFor. |
+| `draft/draft.ts cpuNominationFor` | [unit/modes/nominationDraft.test.ts](unit/modes/nominationDraft.test.ts) | yes | missing | n/a: takes the draft engine's own state, never player input | Happy only via the nominationDraft play-out (its picks are always accepted and drafts finish); null when nobody is left is untested. |
+| `draft/draft.ts createDraft` | [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts), [unit/savedGame/saveDraftHistory.test.ts](unit/savedGame/saveDraftHistory.test.ts) | missing | n/a: builds a draft from any player list, nothing is refused | missing | Setup only in the two savedGame files; nothing asserts its starting state. Starts the CPU game (GameContext) and bots. |
+| `draft/draft.ts createDraftFromPool` | none | missing | missing | missing | Starts the standard CPU game and daily themes (GameContext, botGames); preserveOrder (challenge links) and short pools untested. No tests at all. |
+| `draft/draft.ts createModeDraft` | [unit/cpu/mysteryDraft.test.ts](unit/cpu/mysteryDraft.test.ts), [unit/modes/downhill.test.ts](unit/modes/downhill.test.ts), [unit/modes/nominationDraft.test.ts](unit/modes/nominationDraft.test.ts), [unit/modes/secondPrice.test.ts](unit/modes/secondPrice.test.ts), [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts) | missing | n/a: builds a draft from options, nothing is refused | missing | Setup only in all 5 files; no test asserts its budgets, roster size or economyBudget default. |
+| `draft/draft.ts downhillCap` | [unit/modes/downhill.test.ts](unit/modes/downhill.test.ts) | yes | yes | yes | Header: "downhillCap itself only reads the state's own record, so its edge case is a cap of $0 (tested)." |
+| `draft/draft.ts flipPerspective` | [unit/draft/flipPerspective.test.ts](unit/draft/flipPerspective.test.ts), [unit/modes/nominationDraft.test.ts](unit/modes/nominationDraft.test.ts) | yes | n/a: a pure view swap, nothing is refused | n/a: takes the draft engine's own state, never player input | Downhill, mysteryHints, nomination and sealed dropped-bid swaps are untested. |
+| `draft/draft.ts isDraftComplete` | none | missing | missing | n/a: takes the draft engine's own state, never player input | No callers at all (dead code). |
+| `draft/draft.ts nominatable` | [unit/modes/nominationDraft.test.ts](unit/modes/nominationDraft.test.ts) | yes | yes | n/a: takes the draft engine's own state, never player input | A non-Nomination draft returning [] is untested. |
+| `draft/draft.ts nominate` | [unit/modes/nominationDraft.test.ts](unit/modes/nominationDraft.test.ts) | yes | yes | yes |  |
+| `draft/draft.ts openSlotIndexes` | none | missing | missing | n/a: takes the draft engine's own state, never player input | Helper used by cpuBrain, groupDraft and in-file. |
+| `draft/draft.ts openSlots` | none | missing | missing | n/a: takes the draft engine's own state, never player input | Used by the match page, DraftBoard, groupDraft and in-file. |
+| `draft/draft.ts optimalOpenSlots` | none | missing | missing | n/a: takes the draft engine's own state, never player input | Only caller is pvp/groupDraft.ts. |
+| `draft/draft.ts pickSlotFromOptions` | none | missing | missing | n/a: takes the draft engine's own state, never player input | Placement timeout (botGames, pvpEngine, playoff-run page); tests/helpers/pvp.ts uses it as setup only. |
+| `draft/draft.ts placeUserPick` | [unit/cpu/mysteryDraft.test.ts](unit/cpu/mysteryDraft.test.ts) | missing | missing | missing | The engine never sets placementOptions (every pick is auto-placed; pvp/roundBid.test: 'a match never stops for a slot choice'), so 'placing' is unreachable in new drafts. mysteryDraft.test calls it only in a branch that never runs. |
+| `draft/draft.ts reoptimizeRoster` | none | missing | missing | n/a: takes the draft engine's own state, never player input | End-of-draft re-seating (wrapper over rules.reoptimize); also groupDraft and the career page. |
+| `draft/draft.ts resolveRound` | [unit/cpu/mysteryHintChoice.test.ts](unit/cpu/mysteryHintChoice.test.ts), [unit/cpu/mysteryView.test.ts](unit/cpu/mysteryView.test.ts), [unit/modes/downhill.test.ts](unit/modes/downhill.test.ts), [unit/modes/mysteryBidAfterHints.test.ts](unit/modes/mysteryBidAfterHints.test.ts), [unit/modes/mysteryRedact.test.ts](unit/modes/mysteryRedact.test.ts), [unit/modes/nominationDraft.test.ts](unit/modes/nominationDraft.test.ts), [unit/modes/secondPrice.test.ts](unit/modes/secondPrice.test.ts) | yes | yes | yes | Sunk Cost all-pay (loser still pays) is untested anywhere. Second-tie coin flip is only tested in tests/unit/pvp/roundBid.test.ts via afterBidPatch (not credited in the Tests column). |
+| `draft/draft.ts rulesOf` | [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts) | missing | missing | n/a: rules field is a typed id | Setup only in rebuild.test; the missing-rules -> standard fallback is untested. One-line wrapper over getDraftRules. |
+| `draft/draft.ts settle` | [unit/cpu/mysteryDraft.test.ts](unit/cpu/mysteryDraft.test.ts), [unit/cpu/mysteryHintChoice.test.ts](unit/cpu/mysteryHintChoice.test.ts), [unit/cpu/mysteryView.test.ts](unit/cpu/mysteryView.test.ts), [unit/modes/downhill.test.ts](unit/modes/downhill.test.ts), [unit/modes/expandPackageRoster.test.ts](unit/modes/expandPackageRoster.test.ts), [unit/modes/mysteryRedact.test.ts](unit/modes/mysteryRedact.test.ts), [unit/modes/nominationDraft.test.ts](unit/modes/nominationDraft.test.ts) | yes | missing | n/a: takes the draft engine's own state, never player input | Happy only via play-outs reaching 'done'; stopping at a bid, or a bidding state returned unchanged, isn't asserted. |
+| `draft/draft.ts startNomination` | [unit/modes/nominationDraft.test.ts](unit/modes/nominationDraft.test.ts) | yes | n/a: turns any fresh draft into Nomination, nothing is refused | n/a: called on drafts the engine just created | The 'first' argument is only weakly checked (play-out reads it back instead of asserting it). |
+| `draft/draft.ts submitUserAction` | [unit/cpu/mysteryDraft.test.ts](unit/cpu/mysteryDraft.test.ts), [unit/modes/expandPackageRoster.test.ts](unit/modes/expandPackageRoster.test.ts) | yes | missing | missing | Happy via mysteryDraft (the CPU buys hints, then bids; budgets reconcile). Wrong phase / no player returning the state unchanged is untested. |
+| `draft/draftRules.ts getDraftRules` | [unit/modes/createMatchDraft.test.ts](unit/modes/createMatchDraft.test.ts), [unit/recap/recapFormat.test.ts](unit/recap/recapFormat.test.ts), [unit/recap/recapPlayers.test.ts](unit/recap/recapPlayers.test.ts), [unit/simulation/draftBoxScores.test.ts](unit/simulation/draftBoxScores.test.ts) | missing | missing | missing | All 4 files use it as setup or an oracle (rosterSize, slotLabels); unknown or null id -> standard is untested. |
+| `draft/positionPenalty.ts effectiveRating` | none | missing | missing | n/a: rating and positions come from player data | Used by simulation teamStrength, gameRecord, recap and the roster UI; no test. The floor at 0 is untested. |
+| `draft/positionPenalty.ts optimalAssignment` | [unit/draft/optimalAssignment.test.ts](unit/draft/optimalAssignment.test.ts) | yes | yes | yes | The header says unknown positions are "covered below", but no test covers them. |
+| `draft/positionPenalty.ts penaltyForSlot` | [unit/draft/optimalAssignment.test.ts](unit/draft/optimalAssignment.test.ts), [unit/simulation/boxScore.test.ts](unit/simulation/boxScore.test.ts) | missing | missing | missing | Both files use it only as a helper/oracle; no test checks its values (e.g. a C in the PG slot loses 12) or an out-of-range slot (gives 0). |
+| `draft/positionPenalty.ts positionDistance` | none | missing | missing | missing | Helper of penaltyForSlot; no callers outside positionPenalty.ts, could stop being exported. Unknown positions -> 0 untested. |
+| `draft/positionPenalty.ts positionPenalty` | none | missing | missing | missing | Helper of penaltyForSlot; no callers outside positionPenalty.ts, could stop being exported. |
+
+## Game rules: modes
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `modes/blacktop.ts blacktopPenalty` | [unit/modes/blacktopPenalty.test.ts](unit/modes/blacktopPenalty.test.ts), [unit/modes/blacktopSeating.test.ts](unit/modes/blacktopSeating.test.ts) | yes | yes | yes | natural fit 0, one step 2, two steps 5; unknown position plays as Wing; slot 3 / -1 costs 0 |
+| `modes/blacktop.ts blacktopSlotPosition` | none | missing | n/a: maps a slot index to a label; nothing is refused | missing | no callers at all (not even in its own file): could be deleted |
+| `modes/blacktop.ts blacktopSpread` | [unit/modes/blacktopSeries.test.ts](unit/modes/blacktopSeries.test.ts) | missing | missing | missing | blacktopSeries.test.ts only uses it to compute the expected odds; nothing checks its value (best three vs rest, MIN_SPREAD floor) |
+| `modes/blacktop.ts blacktopTeamStrength` | [unit/modes/blacktopSeries.test.ts](unit/modes/blacktopSeries.test.ts), [unit/modes/blacktopTeamStrength.test.ts](unit/modes/blacktopTeamStrength.test.ts), [unit/modes/modeStrength.test.ts](unit/modes/modeStrength.test.ts), [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts) | yes | yes | yes | average in natural slots, out-of-position penalty, chemistry; empty slots skipped; all-empty = 0 |
+| `modes/blacktop.ts optimalBlacktopAssignment` | [unit/modes/blacktopSeating.test.ts](unit/modes/blacktopSeating.test.ts) | yes | yes | yes | sad: 1-2 players, more than three seats only the first three; invalid: empty list |
+| `modes/blacktop.ts simulateBlacktopGame` | [unit/modes/blacktopGame.test.ts](unit/modes/blacktopGame.test.ts) | yes | n/a: a game sim refuses nothing; every pair of strengths plays to 21 | n/a: file header: "No invalid-input path: it takes two numbers and a game number from the series code; zero strength is the edge case tested." | tie-break and 200-possession cap are not checked |
+| `modes/blacktop.ts simulateBlacktopSeries` | [unit/modes/blacktopSeries.test.ts](unit/modes/blacktopSeries.test.ts), [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts), [unit/simulation/xfactorSeries.test.ts](unit/simulation/xfactorSeries.test.ts) | yes | n/a: a series sim refuses nothing | yes | invalid: two empty rosters still play one game; odds test compares against luckWinProbability(blacktopSpread) so a wrong spread would go unnoticed |
+| `modes/franchise.ts dayOfMonth` | none | missing | missing | missing | no tests; used by api/franchise route and franchiseServer (money for late joiners depends on it; Eastern-time boundary untested) |
+| `modes/franchise.ts daysInMonth` | [api/franchise/view.test.ts](api/franchise/view.test.ts) | missing | missing | missing | api/franchise/view.test.ts only uses it to build the expected value; no test checks 28/29/30/31 |
+| `modes/franchise.ts fairPrice` | none | missing | missing | missing | no tests; used by franchiseServer (lot opening prices); the $1 floor and $3 at 76 / $42 at 95 claim are unchecked |
+| `modes/franchise.ts franchiseFacility` | none | missing | missing | missing | no tests; used only by app/(site)/franchise/page.tsx; wraps facilityFor (tested) plus the next tier (untested, incl. null at the top) |
+| `modes/franchise.ts franchiseMoney` | [unit/modes/franchiseMoney.test.ts](unit/modes/franchiseMoney.test.ts) | yes | yes | missing | sad: zero days shown clamps to $50; invalid: no test for negative joinedDay or spending beyond what you have (goes negative) |
+| `modes/franchise.ts franchiseMonth` | [unit/modes/franchiseMonth.test.ts](unit/modes/franchiseMonth.test.ts) | yes | yes | missing | sad: Eastern vs UTC boundary; invalid: an Invalid Date throws RangeError, untested |
+| `modes/franchise.ts franchisePlayer` | none | missing | missing | missing | no tests; used by franchiseServer and data/homeLoaders; unknown id -> null unchecked |
+| `modes/franchise.ts franchisePlayers` | [api/franchise/claim.test.ts](api/franchise/claim.test.ts), [unit/modes/franchiseClaim.test.ts](unit/modes/franchiseClaim.test.ts), [unit/modes/franchiseScore.test.ts](unit/modes/franchiseScore.test.ts) | missing | missing | n/a: takes no input | listed test files only use it as a fixture source; nothing checks real players only (id < 90000) or once each |
+| `modes/franchise.ts franchisePrize` | none | missing | missing | missing | no tests; decides coins paid out (franchiseServer) and shown (FranchiseStandings, FranchiseMonthResults): champion/finalist/semis/quarters/missed playoffs all unchecked |
+| `modes/franchise.ts franchiseScore` | [unit/modes/franchiseScore.test.ts](unit/modes/franchiseScore.test.ts) | yes | yes | missing | sad: $4 builds nothing, $500 caps at +5; invalid: negative money left untested here (facilityFor covers it) |
+| `modes/franchise.ts isRealPlayer` | none | missing | missing | missing | no tests; used by franchisePlayers and franchiseServer (keeps movie characters off the Franchise board) |
+| `modes/franchise.ts lotExpired` | [unit/modes/franchiseLotPrice.test.ts](unit/modes/franchiseLotPrice.test.ts) | yes | yes | missing | boundary one ms before/at drop time tested; unparseable listedAt (NaN -> false, lot never dropped) untested |
+| `modes/franchise.ts lotPrice` | [api/franchise/claim.test.ts](api/franchise/claim.test.ts), [unit/modes/franchiseLotPrice.test.ts](unit/modes/franchiseLotPrice.test.ts) | yes | yes | yes | sad: free at seven days; invalid: listing time in the future reads as just opened, ISO string accepted |
+| `modes/franchise.ts monthEnd` | [unit/modes/franchiseMonth.test.ts](unit/modes/franchiseMonth.test.ts) | yes | yes | missing | sad: DST months and December rollover; invalid: malformed month string untested |
+| `modes/franchise.ts monthLabel` | none | missing | n/a: pure formatter of a month id | missing | no tests; used by franchise page and FranchiseMonthResults |
+| `modes/franchise.ts monthName` | none | missing | n/a: pure formatter of a month id | missing | no tests; used by franchise page, api/franchise route, FranchiseCard |
+| `modes/franchise.ts openingPrice` | none | missing | missing | missing | no tests; used by franchiseServer; 0.8x-1.25x of fairPrice and $1 floor unchecked |
+| `modes/franchise.ts pickLotPlayer` | none | missing | missing | missing | only a configuration check (tests/config/franchiseBoard) that a refill exists; null when no one is left and the rating >= 72 floor are unchecked |
+| `modes/franchise.ts planClaim` | [unit/modes/franchiseClaim.test.ts](unit/modes/franchiseClaim.test.ts) | yes | yes | missing | sad: no-better claim refused, duplicate refused, filler-equal refused; invalid: a roster over 13 untested |
+| `modes/franchise.ts playoffRoundName` | none | missing | missing | missing | no tests; used by FranchisePlayoffs and FranchiseSeriesDetail |
+| `modes/franchise.ts previousMonth` | none | missing | missing | missing | no tests; used by franchiseServer (finishing last month); the January -> previous December rollover is unchecked |
+| `modes/franchise.ts rosterScore` | [unit/modes/franchiseClaim.test.ts](unit/modes/franchiseClaim.test.ts), [unit/modes/franchiseScore.test.ts](unit/modes/franchiseScore.test.ts) | yes | yes | missing | no direct test; covered through franchiseScore (filler beats nothing, rounded to a tenth) and planClaim (filler-equal player adds nothing); >13 players untested |
+| `modes/franchise.ts tierOf` | none | missing | n/a: every rating maps to a tier | missing | only used in an assertion in tests/config/franchiseBoard.test.ts; the 91/86/80 cut-offs are unchecked; no callers outside franchise.ts (other tierOf functions in cpu/pvp are different functions), could stop being exported |
+| `modes/fullGm.ts designateStars` | [unit/modes/fullGmSeries.test.ts](unit/modes/fullGmSeries.test.ts), [unit/modes/fullGmStars.test.ts](unit/modes/fullGmStars.test.ts), [unit/simulation/xfactorSeries.test.ts](unit/simulation/xfactorSeries.test.ts) | yes | yes | yes | header: "No invalid-input path beyond empty slots and an empty roster (tested)" |
+| `modes/fullGm.ts facilityFor` | [unit/modes/fullGmFacilities.test.ts](unit/modes/fullGmFacilities.test.ts), [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts) | yes | yes | yes | fullGmFacilities.test.ts: tiers, $1 short of a tier, under $5, negative and NaN |
+| `modes/fullGm.ts gmImpact` | none | missing | missing | missing | no own test; used by draftBoxScores (its Full GM minutes test exercises it indirectly) and ModeResults |
+| `modes/fullGm.ts gmPenalty` | [unit/modes/gmPenalty.test.ts](unit/modes/gmPenalty.test.ts), [unit/modes/seatGm.test.ts](unit/modes/seatGm.test.ts) | yes | yes | yes | starter penalties 2/5/8/12, bench 0, unknown or no position pays 12 |
+| `modes/fullGm.ts gmSpread` | [unit/modes/fullGmSeries.test.ts](unit/modes/fullGmSeries.test.ts) | missing | missing | missing | fullGmSeries.test.ts only uses it to compute the expected odds; its value is never checked |
+| `modes/fullGm.ts gmTeamStrength` | [unit/modes/fullGmSeries.test.ts](unit/modes/fullGmSeries.test.ts), [unit/modes/gmTeamStrength.test.ts](unit/modes/gmTeamStrength.test.ts), [unit/modes/modeStrength.test.ts](unit/modes/modeStrength.test.ts), [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts) | yes | yes | yes | slot weights, Star x2, chemistry, out of position, all-empty = 0 |
+| `modes/fullGm.ts optimalGmAssignment` | none | missing | missing | missing | helper of seatGm (tested in seatGm.test.ts, which covers its behavior); also used by draft/draftRules.ts |
+| `modes/fullGm.ts seatGm` | [unit/modes/seatGm.test.ts](unit/modes/seatGm.test.ts), [unit/modes/simulateMatchSeries.test.ts](unit/modes/simulateMatchSeries.test.ts) | yes | yes | yes | sad: 14th player left off, five or fewer all start; invalid: no players |
+| `modes/fullGm.ts simulateGmGame` | none | missing | missing | missing | helper of simulateGmSeries (tested: home court, no ties) and xfactorSeries; no own test |
+| `modes/fullGm.ts simulateGmSeries` | [unit/modes/fullGmSeries.test.ts](unit/modes/fullGmSeries.test.ts), [unit/modes/simulateMatchSeries.test.ts](unit/modes/simulateMatchSeries.test.ts), [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts), [unit/simulation/xfactorSeries.test.ts](unit/simulation/xfactorSeries.test.ts) | yes | n/a: a series sim refuses nothing | yes | header: "No invalid-input path beyond empty rosters (tested)"; odds test uses gmSpread itself as the expected spread |
+| `modes/modeRecord.ts historyOf` | [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts), [unit/savedGame/saveDraftHistory.test.ts](unit/savedGame/saveDraftHistory.test.ts) | yes | n/a: a serializer of engine history; nothing is refused | yes | invalid: empty history saves [] |
+| `modes/modeRecord.ts serializeModeRoster` | [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts), [unit/savedGame/saveModeRoster.test.ts](unit/savedGame/saveModeRoster.test.ts) | yes | yes | yes | sad: empty slots left out, missing label -> Slot N; invalid: no teams, empty roster |
+| `modes/modeRecord.ts seriesLogOf` | [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts), [unit/savedGame/saveSeriesLog.test.ts](unit/savedGame/saveSeriesLog.test.ts) | yes | yes | yes | sad: no home court known -> false; invalid: no games |
+| `modes/modes.ts createMatchDraft` | [unit/modes/createMatchDraft.test.ts](unit/modes/createMatchDraft.test.ts), [unit/modes/createSoloModeDraft.test.ts](unit/modes/createSoloModeDraft.test.ts), [unit/modes/simulateMatchSeries.test.ts](unit/modes/simulateMatchSeries.test.ts), [unit/modes/startingBudgets.test.ts](unit/modes/startingBudgets.test.ts) | yes | yes | yes | sad: Deficit shorts one side, mode twists; invalid: unknown pool id (unknown mode id untested) |
+| `modes/modes.ts createSoloModeDraft` | [unit/modes/createSoloModeDraft.test.ts](unit/modes/createSoloModeDraft.test.ts) | yes | n/a: wraps createMatchDraft; no refusal of its own | yes | invalid: unknown pool id gives an empty pool |
+| `modes/modes.ts deficitBudget` | [unit/modes/deficitBudget.test.ts](unit/modes/deficitBudget.test.ts) | yes | n/a: takes no input; draws $10-$20 from the seed | n/a: takes no input |  |
+| `modes/modes.ts gameMode` | [api/match/create.test.ts](api/match/create.test.ts), [unit/modes/gameMode.test.ts](unit/modes/gameMode.test.ts) | yes | n/a: every valid id maps to its definition; the fallback is the invalid path | yes |  |
+| `modes/modes.ts isGameMode` | [unit/modes/isGameMode.test.ts](unit/modes/isGameMode.test.ts) | yes | yes | yes | sad: group/CPU-only ids refused; invalid: wrong case, empty, non-strings |
+| `modes/modes.ts modeStrength` | [unit/modes/fullGmFacilities.test.ts](unit/modes/fullGmFacilities.test.ts), [unit/modes/modeStrength.test.ts](unit/modes/modeStrength.test.ts) | yes | yes | yes | sad: facilities only in Full GM, out of position; invalid: empty rosters (unknown mode id untested) |
+| `modes/modes.ts seriesTitle` | none | missing | n/a: pure label lookup | missing | no tests; used by 5 pages and ModeResults. Doc comment says "Game 3"/"The Game" but it returns "Game to 21"/"7-Game Series" |
+| `modes/modes.ts simulateMatchSeries` | [unit/modes/simulateMatchSeries.test.ts](unit/modes/simulateMatchSeries.test.ts) | yes | n/a: plays any finished draft; nothing is refused | missing | unknown mode id or an unfinished draft untested |
+| `modes/modes.ts startingBudgets` | [unit/modes/createMatchDraft.test.ts](unit/modes/createMatchDraft.test.ts), [unit/modes/startingBudgets.test.ts](unit/modes/startingBudgets.test.ts) | yes | missing | missing | happy: paid counted back, $0 adds nothing; Deficit read-back only checked as a helper inside createMatchDraft.test.ts; used by pvp/pvpEngine for the Deficit handicap |
+| `modes/mystery.ts hintsBought` | [unit/modes/mysteryHintReveal.test.ts](unit/modes/mysteryHintReveal.test.ts) | yes | yes | missing | sad: tier doesn't count as rating, nothing revealed; invalid: null/malformed revealed object from the server JSON (match page) untested |
+| `modes/mystery.ts isHintType` | [unit/modes/mysteryHintReveal.test.ts](unit/modes/mysteryHintReveal.test.ts) | yes | n/a: a type guard; any non-hint value is the invalid path | yes |  |
+| `modes/mystery.ts redactState` | [unit/modes/mysteryRedact.test.ts](unit/modes/mysteryRedact.test.ts) | yes | yes | n/a: file says "Invalid input: not applicable. The input is a DraftState the server built itself." |  |
+| `modes/mystery.ts revealAll` | [unit/modes/mysteryHintReveal.test.ts](unit/modes/mysteryHintReveal.test.ts) | yes | yes | missing | sad: no hints / all false reveal nothing |
+| `modes/mystery.ts revealHint` | [unit/cpu/mysteryCandidates.test.ts](unit/cpu/mysteryCandidates.test.ts), [unit/modes/mysteryHintReveal.test.ts](unit/modes/mysteryHintReveal.test.ts) | yes | n/a: every hint type reveals its fact; nothing is refused | missing | an unknown hint type returns undefined (no default case); callers guard with isHintType, but no test |
+| `modes/packageDeal.ts createPackageDraft` | [unit/modes/createPackageDraft.test.ts](unit/modes/createPackageDraft.test.ts), [unit/modes/expandPackageRoster.test.ts](unit/modes/expandPackageRoster.test.ts) | yes | missing | yes | sad: a pool too small for six pairs (fewer pairs) untested; invalid: unknown pool id |
+| `modes/packageDeal.ts drawPairs` | none | missing | missing | missing | helper of createPackageDraft (tested: six distinct pairs, seeded); no callers outside packageDeal.ts, could stop being exported |
+| `modes/packageDeal.ts expandPackageRoster` | [unit/modes/expandPackageRoster.test.ts](unit/modes/expandPackageRoster.test.ts) | yes | yes | yes | sad: five or fewer players, no cut; invalid: empty roster, non-pair entry |
+| `modes/packageDeal.ts isPairId` | none | missing | missing | missing | no callers at all: could be deleted |
+| `modes/packageDeal.ts pairOf` | [unit/modes/createPackageDraft.test.ts](unit/modes/createPackageDraft.test.ts) | yes | yes | missing | sad: a non-pair id -> null; invalid: state with no packages only reached through expandPackageRoster |
+| `modes/savedGame.ts rebuildSavedGame` | [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts) | yes | yes | yes | two todo tests (Full GM money left, per-game home court) record known losses on rebuild |
+| `modes/savedGame.ts rulesForMode` | none | missing | missing | missing | Tests column misses unit/savedGame/rebuild.test.ts, which checks all of this through rebuildSavedGame (blacktop, full-gm, other modes, no mode); only caller is savedGame.ts, could stop being exported |
+| `modes/xfactor.ts adjustRoster` | none | missing | missing | missing | helper of playXFactorSeries/xfactorSeries (tested in unit/simulation/xfactorSeries.test.ts); no callers outside xfactor.ts, could stop being exported; floor at 30 and sat = 60 unchecked |
+| `modes/xfactor.ts assignTraits` | none | missing | missing | missing | helper of withXFactor; its 10-50% in steps of 5 rule is checked through createSoloModeDraft.test.ts; no callers outside xfactor.ts, could stop being exported |
+| `modes/xfactor.ts flipEvents` | none | missing | missing | missing | no callers at all: could be deleted (or head-to-head guests see X-Factor events from the wrong side) |
+| `modes/xfactor.ts playXFactorSeries` | none | missing | missing | missing | helper of xfactorSeries (tested in unit/simulation/xfactorSeries.test.ts, which covers series length and Cold Streak carry) |
+| `modes/xfactor.ts traitDef` | none | missing | missing | missing | no tests; used by TraitChip, SeriesResult and xfactorGame; unknown id -> undefined unchecked |
+| `modes/xfactor.ts withXFactor` | none | missing | missing | missing | Tests column misses createMatchDraft.test.ts / createSoloModeDraft.test.ts, which check every pool player gets a trait; also used by cpu/cpuArena |
+| `modes/xfactor.ts xfactorGame` | none | missing | missing | missing | helper of playXFactorSeries; trait effects (Hot Hand, Cold Streak, Slow Starter, Crashing Out, Lockdown) are checked through xfactorSeries.test.ts, most of the ~20 traits are not; no callers outside xfactor.ts, could stop being exported |
+| `modes/xfactorSeries.ts xfactorSeries` | [unit/simulation/xfactorSeries.test.ts](unit/simulation/xfactorSeries.test.ts) | yes | yes | yes | sad: nerfs and Lockdown lose more; invalid/edge: no trait fires = plain series, unlisted players have no trait |
+
+## Game rules: players
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `players/categories.ts asInPool` | none | missing | missing | missing | Used by getCategoryPool (dead) and src/server/share/card.tsx only. |
+| `players/categories.ts drawDraftPool` | none | missing | missing | missing | No callers at all (dead code). |
+| `players/categories.ts drawFromPool` | [unit/players/poolDraw.test.ts](unit/players/poolDraw.test.ts) | yes | yes | yes | Invalid (empty list -> []) is only reached through drawPool("no-such-pool") in the same file. |
+| `players/categories.ts getCategoryPool` | none | missing | missing | missing | Only caller is drawDraftPool, which has no callers (dead). |
+| `players/categories.ts shuffle` | none | missing | n/a: nothing is refused | n/a: lists come from code | Used by pool draws, groupDraft, missions, dailyThemes, packageDeal; exercised only through drawPool tests. |
+| `players/jerseyAvatar.ts jerseyAvatarId` | none | missing | missing | missing | No callers at all (dead code). |
+| `players/jerseyAvatar.ts jerseyAvatarPlayer` | none | missing | missing | missing | Parses stored profiles.avatar_url text (Avatar, AvatarPicker, botWardrobe); bad or legacy values untested. |
+| `players/jerseyAvatar.ts jerseyAvatarValue` | none | missing | n/a: a formatter, nothing is refused | n/a: player comes from the avatar list | Used by AvatarPicker, AchievementsContext, botWardrobe. |
+| `players/jerseyColors.ts jerseyColors` | none | missing | missing | missing | Used by TeamBadge, PlayerSilhouette, share card, cosmetics. |
+| `players/poolCodec.ts decodeEntry` | none | missing | n/a: decodes generated data, nothing is refused | n/a: input is generated data | Helper of poolData; the encode/decode round trip is only checked by config/poolData.test.ts (configuration, not counted). |
+| `players/poolCodec.ts decodePool` | none | missing | n/a: decodes generated data, nothing is refused | n/a: input is generated data; poolData checks hasPool first | Only caller is poolData.ts; config/poolData.test.ts round-trips it (configuration). |
+| `players/poolCodec.ts defaultEntryId` | none | missing | n/a: a formatter | n/a: names come from content files | No callers outside poolCodec.ts; could stop being exported. |
+| `players/poolCodec.ts encodePools` | none | missing | n/a: build-time encoder | n/a: input is the content files | Only scripts/data/build-pool-data.ts. |
+| `players/poolData.ts bestEntries` | none | missing | missing | n/a: takes no input | Used by modes/franchise.ts; the first-wins tie rule is untested. |
+| `players/poolData.ts hasPool` | none | missing | missing | missing | Root of the toString/constructor todo (uses 'in'); only reached through isValidPoolId tests. |
+| `players/poolData.ts poolEntries` | [unit/players/getPool.test.ts](unit/players/getPool.test.ts), [unit/progression/rosterPoolUnlocks.test.ts](unit/progression/rosterPoolUnlocks.test.ts) | missing | missing | n/a: unknown id is the sad path ([]) | Only config/poolData.test.ts checks it (configuration, not counted); getPool.test and rosterPoolUnlocks.test use it as an oracle. |
+| `players/poolData.ts poolIds` | none | missing | n/a: takes no input | n/a: takes no input | Only config/poolData.test.ts checks it (configuration, not counted). |
+| `players/poolPages.ts poolPage` | [unit/players/poolPage.test.ts](unit/players/poolPage.test.ts) | yes | yes | yes |  |
+| `players/poolPages.ts poolPages` | [unit/players/poolPages.test.ts](unit/players/poolPages.test.ts) | yes | yes | n/a: takes no input |  |
+| `players/pools.ts allPoolIds` | [api/match/create.test.ts](api/match/create.test.ts), [unit/players/poolDraw.test.ts](unit/players/poolDraw.test.ts), [unit/players/viablePools.test.ts](unit/players/viablePools.test.ts) | missing | n/a: takes no input | n/a: takes no input | One-line wrapper over poolIds; every listed file uses it as setup. |
+| `players/pools.ts drawPool` | [unit/cpu/mysteryDraft.test.ts](unit/cpu/mysteryDraft.test.ts), [unit/modes/downhill.test.ts](unit/modes/downhill.test.ts), [unit/modes/nominationDraft.test.ts](unit/modes/nominationDraft.test.ts), [unit/modes/secondPrice.test.ts](unit/modes/secondPrice.test.ts), [unit/players/poolDraw.test.ts](unit/players/poolDraw.test.ts) | yes | yes | yes |  |
+| `players/pools.ts getPool` | [api/match/create.test.ts](api/match/create.test.ts), [unit/cpu/mysteryHintChoice.test.ts](unit/cpu/mysteryHintChoice.test.ts), [unit/draft/chemistryBonuses.test.ts](unit/draft/chemistryBonuses.test.ts), [unit/draft/wouldCreateChemistry.test.ts](unit/draft/wouldCreateChemistry.test.ts), [unit/modes/createMatchDraft.test.ts](unit/modes/createMatchDraft.test.ts), [unit/modes/createPackageDraft.test.ts](unit/modes/createPackageDraft.test.ts), [unit/players/getPool.test.ts](unit/players/getPool.test.ts), [unit/players/pickRandomPool.test.ts](unit/players/pickRandomPool.test.ts), [unit/players/poolDraw.test.ts](unit/players/poolDraw.test.ts), [unit/players/poolPage.test.ts](unit/players/poolPage.test.ts), [unit/players/viablePools.test.ts](unit/players/viablePools.test.ts), [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts) | yes | yes | yes | todo test: Object built-in names (toString, constructor) pass as ids (violations.md). |
+| `players/pools.ts getPoolEntries` | none | missing | missing | n/a: unknown id is the sad path ([]) | One-line wrapper over poolEntries; used by CollectionBook and dailyThemes. |
+| `players/pools.ts isValidPoolId` | [api/match/create.test.ts](api/match/create.test.ts), [unit/players/isValidPoolId.test.ts](unit/players/isValidPoolId.test.ts) | yes | yes | yes | todo test: toString/constructor/__proto__ are accepted (violations.md). |
+| `players/pools.ts poolName` | [unit/players/poolName.test.ts](unit/players/poolName.test.ts) | yes | yes | yes | Names looked up in CATEGORIES / THEMES / POOL_DISPLAY are never asserted (only Legends and the title-case fallback). |
+| `players/pools.ts poolSize` | none | missing | missing | n/a: unknown id is the sad path (0) | Only config/pools.test.ts checks it (configuration, not counted). |
+| `players/randomPool.ts pickRandomPool` | [unit/players/pickRandomPool.test.ts](unit/players/pickRandomPool.test.ts) | yes | yes | n/a: minPlayers comes from code constants (10, 26) | todo test: unseeded Math.random (violations.md). |
+| `players/randomPool.ts viablePools` | [api/match/create.test.ts](api/match/create.test.ts), [unit/players/pickRandomPool.test.ts](unit/players/pickRandomPool.test.ts), [unit/players/viablePools.test.ts](unit/players/viablePools.test.ts) | yes | yes | yes |  |
+| `players/ratingTiers.ts ratingTier` | [unit/progression/ratingTier.test.ts](unit/progression/ratingTier.test.ts) | yes | yes | yes |  |
+| `players/teamColors.ts colorsForPlayer` | none | missing | missing | missing | Only caller is jerseyColors. |
+| `players/teamColors.ts colorsForTeam` | none | missing | missing | missing | Only caller is colorsForPlayer in teamColors.ts; could stop being exported. |
+| `players/tiers.ts getTier` | [unit/cpu/mysteryHintChoice.test.ts](unit/cpu/mysteryHintChoice.test.ts), [unit/modes/mysteryHintReveal.test.ts](unit/modes/mysteryHintReveal.test.ts), [unit/progression/playerTier.test.ts](unit/progression/playerTier.test.ts) | yes | yes | yes | A rating between tiers (87.5, 94.5) returns White (checked with tsx); untested. Ratings are whole numbers today. |
+
+## Game rules: progression
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `progression/achievements.ts evaluateAchievements` | [unit/progression/achievementUnlocks.test.ts](unit/progression/achievementUnlocks.test.ts) | yes | yes | yes |  |
+| `progression/achievements.ts unlockedJerseyTeams` | none | missing | missing | missing | No callers at all in src (could be deleted). |
+| `progression/achievements.ts unlockedRewards` | [unit/progression/achievementRewards.test.ts](unit/progression/achievementRewards.test.ts) | yes | yes | yes |  |
+| `progression/coins.ts gameCoins` | [unit/progression/gameCoins.test.ts](unit/progression/gameCoins.test.ts) | yes | yes | yes |  |
+| `progression/coins.ts groupPlaceCoins` | none | missing | missing | missing | Untested; server/groupServer.ts pays group games with it (1st = win coins, any other place = loss coins); place 0/NaN unhandled. |
+| `progression/cosmetics.ts buildStyle` | [unit/progression/profileStyle.test.ts](unit/progression/profileStyle.test.ts) | yes | yes | n/a: takes a ProfileStyle built by the avatar picker / bot wardrobe from known ids; parseStyle drops unknown values on read (tested) |  |
+| `progression/cosmetics.ts franchiseOf` | none | missing | missing | missing | Untested; used by achievements.ts (franchise achievements) and botWardrobe.ts. Old-name mapping (Bullets, SuperSonics/Thunder) and unknown team -> null never checked. |
+| `progression/cosmetics.ts isJerseyAvatar` | none | missing | missing | missing | No callers at all in src (could be deleted). |
+| `progression/cosmetics.ts nameStyle` | none | missing | missing | missing | Untested; UI only (GmLabel, ActivityGameRow, AvatarPicker, AchievementToasts). No color / unknown color -> {} unchecked. |
+| `progression/cosmetics.ts parseStyle` | [unit/progression/profileStyle.test.ts](unit/progression/profileStyle.test.ts) | yes | yes | yes |  |
+| `progression/dailyPoll.ts botCounts` | [unit/progression/dailyPollBotVotes.test.ts](unit/progression/dailyPollBotVotes.test.ts), [unit/progression/dailyPollShownCounts.test.ts](unit/progression/dailyPollShownCounts.test.ts) | yes | yes | yes | No callers outside dailyPoll.ts (used by shownCounts); could stop being exported. |
+| `progression/dailyPoll.ts botVotes` | [unit/progression/dailyPollBotVotes.test.ts](unit/progression/dailyPollBotVotes.test.ts), [unit/progression/dailyPollShownCounts.test.ts](unit/progression/dailyPollShownCounts.test.ts) | missing | n/a: takes no arguments | n/a: takes no arguments | Only used as the expected value in the tests; nothing pins it to the number of bots (an 8 instead of 10 passes). No callers outside dailyPoll.ts. |
+| `progression/dailyPoll.ts dayFraction` | none | missing | n/a: every instant has a fraction of its Eastern day | missing | Only used as shownCounts' default argument; no callers outside dailyPoll.ts (could stop being exported). The 0..1 clamp the shownCounts test header relies on is untested. |
+| `progression/dailyPoll.ts pollDay` | none | missing | n/a: every instant has an Eastern day | n/a: called only with the server/browser clock (no argument, or botTick's now) | Untested; keys every poll vote (api/poll route, botTick, DailyPoll, OnlineNowCard). |
+| `progression/dailyPoll.ts pollFor` | [unit/progression/dailyPollPair.test.ts](unit/progression/dailyPollPair.test.ts) | yes | n/a: "every day has a poll, and the day key comes from pollDay() on the server, never from a request" (dailyPollPair.test.ts) | n/a: "the day key comes from pollDay() on the server, never from a request" (dailyPollPair.test.ts) |  |
+| `progression/dailyPoll.ts shownCounts` | [unit/progression/dailyPollShownCounts.test.ts](unit/progression/dailyPollShownCounts.test.ts) | yes | yes | n/a: "people's counts are the server's own vote counts from the database, and the fraction comes from dayFraction(), clamped to 0..1" (dailyPollShownCounts.test.ts) |  |
+| `progression/dailyThemes.ts dailyTheme` | [unit/progression/dailyTheme.test.ts](unit/progression/dailyTheme.test.ts), [unit/progression/missionChecks.test.ts](unit/progression/missionChecks.test.ts) | yes | n/a: "every instant has a Daily Draft" (dailyTheme.test.ts) | missing | Invalid path is only a todo test (violations.md: dailyTheme crashes on an invalid date). |
+| `progression/dailyThemes.ts dailyThemeSeed` | none | missing | n/a: a string formatter with no refusal case | missing | No callers at all in src (could be deleted). |
+| `progression/missions.ts checkMissions` | [unit/progression/missionChecks.test.ts](unit/progression/missionChecks.test.ts) | yes | yes | yes |  |
+| `progression/missions.ts currentDay` | [api/rewards/cpu.test.ts](api/rewards/cpu.test.ts), [api/rewards/mode.test.ts](api/rewards/mode.test.ts), [unit/progression/periodKeys.test.ts](unit/progression/periodKeys.test.ts) | yes | n/a: no refusal case; every instant has an Eastern day (day boundaries are covered) | n/a: "these take no arguments (they read the clock)" (periodKeys.test.ts) | api/rewards/*.test.ts only use it to compute expected values. |
+| `progression/missions.ts currentMonth` | [unit/progression/periodKeys.test.ts](unit/progression/periodKeys.test.ts) | yes | n/a: no refusal case; every instant has an Eastern month (boundaries covered) | n/a: "these take no arguments (they read the clock)" (periodKeys.test.ts) |  |
+| `progression/missions.ts currentWeek` | [unit/progression/periodKeys.test.ts](unit/progression/periodKeys.test.ts) | yes | n/a: no refusal case; every instant has an Eastern week (boundaries covered) | n/a: "these take no arguments (they read the clock)" (periodKeys.test.ts) |  |
+| `progression/missions.ts dayStartUtc` | [unit/progression/periodStarts.test.ts](unit/progression/periodStarts.test.ts) | yes | n/a: every instant has a day start (clock-change days covered) | yes |  |
+| `progression/missions.ts getMissions` | [unit/progression/missionChecks.test.ts](unit/progression/missionChecks.test.ts), [unit/progression/missionDraw.test.ts](unit/progression/missionDraw.test.ts) | yes | yes | n/a: "period keys come only from currentDay/currentWeek/currentMonth on the server and in the missions panel, never from a request" (missionDraw.test.ts) |  |
+| `progression/missions.ts getMonthlyMissions` | [unit/progression/missionChecks.test.ts](unit/progression/missionChecks.test.ts), [unit/progression/missionDraw.test.ts](unit/progression/missionDraw.test.ts) | yes | yes | n/a: "period keys come only from currentDay/currentWeek/currentMonth on the server and in the missions panel, never from a request" (missionDraw.test.ts) | Sad = legacy periods keep their recorded draw; the 'since' rule is skipped because "Monthly missions have no since yet". |
+| `progression/missions.ts getWeeklyMissions` | [unit/progression/missionChecks.test.ts](unit/progression/missionChecks.test.ts), [unit/progression/missionDraw.test.ts](unit/progression/missionDraw.test.ts) | yes | yes | n/a: "period keys come only from currentDay/currentWeek/currentMonth on the server and in the missions panel, never from a request" (missionDraw.test.ts) |  |
+| `progression/missions.ts monthStartUtc` | [unit/progression/periodStarts.test.ts](unit/progression/periodStarts.test.ts) | yes | n/a: every instant has a month start (clock-change months covered) | yes |  |
+| `progression/missions.ts weekStartUtc` | [unit/progression/periodStarts.test.ts](unit/progression/periodStarts.test.ts) | yes | n/a: every instant has a week start (clock-change weeks covered) | yes |  |
+| `progression/parseGmTitle.ts parseGmTitle` | [unit/progression/gmTitle.test.ts](unit/progression/gmTitle.test.ts) | yes | yes | yes |  |
+| `progression/poolUnlocks.ts checkPoolUnlocks` | [unit/progression/rosterPoolUnlocks.test.ts](unit/progression/rosterPoolUnlocks.test.ts) | yes | yes | yes | Two todo tests: wings checks SF only; an empty/all-unknown roster unlocks No Rings. |
+| `progression/poolUnlocks.ts getPoolCondition` | none | missing | n/a: a lookup with no refusal case | missing | Untested; used by play/cpu page, PoolPlayersSheet, poolPages.ts. Unknown id -> null unchecked. |
+| `progression/poolUnlocks.ts getPoolCost` | [api/group/create.test.ts](api/group/create.test.ts), [api/purchase/buyPool.test.ts](api/purchase/buyPool.test.ts), [unit/progression/poolPrice.test.ts](unit/progression/poolPrice.test.ts) | yes | n/a: "every id gets a price (0 when not for sale); whether the player may buy it is isPoolTierUnlocked" (poolPrice.test.ts) | yes |  |
+| `progression/poolUnlocks.ts getPoolTier` | [unit/progression/poolTier.test.ts](unit/progression/poolTier.test.ts) | yes | n/a: a lookup; every unlock pool has a tier | yes | No callers in src at all (only tests); could be deleted. |
+| `progression/poolUnlocks.ts isPoolTierUnlocked` | [unit/progression/poolTierUnlock.test.ts](unit/progression/poolTierUnlock.test.ts) | yes | yes | yes |  |
+| `progression/poolUnlocks.ts isPoolUnlocked` | [api/match/create.test.ts](api/match/create.test.ts), [unit/progression/poolPlayable.test.ts](unit/progression/poolPlayable.test.ts) | yes | yes | yes |  |
+| `progression/poolUnlocks.ts poolDisplayInfo` | [unit/progression/categoryName.test.ts](unit/progression/categoryName.test.ts), [unit/progression/poolDisplayName.test.ts](unit/progression/poolDisplayName.test.ts) | yes | n/a: every id gets a name (unknown ids are title-cased) | yes |  |
+| `progression/ratingPay.ts activeSince` | none | missing | n/a: date arithmetic with no refusal case | missing | Helper of ratingBoard, whose ratingBoard.test.ts tests the exact 14-day edge (not in Tests column: it doesn't import activeSince); also used by server/ratingPay.ts and two components. |
+| `progression/ratingPay.ts hourlyCoins` | [unit/progression/hourlyRatingCoins.test.ts](unit/progression/hourlyRatingCoins.test.ts) | yes | yes | yes |  |
+| `progression/ratingPay.ts hourlyPrizes` | none | missing | n/a: a lookup with no refusal case | missing | Helper of hourlyCoins (tested for Standard and other modes); also shown by RatingLeaderboard / AlternativeModes. |
+| `progression/ratingPay.ts payHour` | none | missing | n/a: date formatting with no refusal case | missing | Helper of ratingPayments (tested: same-hour refs, next-hour refs, invalid time RangeError); also server/ratingPay.ts. |
+| `progression/ratingPay.ts ratingBoard` | [unit/progression/ratingBoard.test.ts](unit/progression/ratingBoard.test.ts) | yes | yes | yes |  |
+| `progression/ratingPay.ts ratingPayments` | [unit/progression/ratingPayments.test.ts](unit/progression/ratingPayments.test.ts) | yes | yes | yes |  |
+| `progression/weeklyChallenge.ts challengeSeed` | [unit/progression/challengeSeries.test.ts](unit/progression/challengeSeries.test.ts) | yes | n/a: a seed formatter with no refusal case | n/a: "the week id comes from currentChallenge on the server, never a request" (challengeSeries.test.ts) |  |
+| `progression/weeklyChallenge.ts currentChallenge` | [unit/progression/weeklyChallengeWeek.test.ts](unit/progression/weeklyChallengeWeek.test.ts) | yes | yes | yes |  |
+| `progression/weeklyChallenge.ts previousChallenge` | [unit/progression/weeklyChallengeWeek.test.ts](unit/progression/weeklyChallengeWeek.test.ts) | yes | n/a: every instant has a previous week | missing |  |
+| `progression/weeklyChallenge.ts timeLeft` | none | missing | missing | missing | Untested; shown by WeeklyChallenge and the daily-email cron. Past the end -> "0m left" clamp unchecked. |
+
+## Game rules: pvp
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `pvp/bots.ts botDue` | none | missing | missing | n/a: called only by server/botTick.ts with its own bots and clock |  |
+| `pvp/bots.ts botOf` | none | missing | n/a: a lookup with no refusal case | missing | Untested; server/matchServer.ts. Unknown id -> undefined unchecked. |
+| `pvp/bots.ts botPlan` | none | missing | missing | n/a: called only by server/botTick.ts with its own bots and clock |  |
+| `pvp/bots.ts botRoll` | none | missing | n/a: a hash with no refusal case | n/a: called only with the code's own keys | Base of every bot schedule and errand (botSchedule, botWardrobe, botTick, franchiseServer, matchServer); its [0,1) range is never tested directly. |
+| `pvp/bots.ts botWindow` | none | missing | n/a: every instant is in a window | n/a: server/botTick.ts passes Date.now() |  |
+| `pvp/bots.ts isBot` | none | missing | missing | missing | Untested; used by 11 files (account delete, leaderboard payouts, admin analytics, matchServer, canCallOff, match page). null/undefined/empty ids unchecked. |
+| `pvp/bots.ts onlineBots` | none | missing | missing | n/a: server/botTick.ts passes Date.now() | "Never the same pair twice running" rule untested; drives which bots join games (botTick, groupOps, matchServer). |
+| `pvp/botSchedule.ts botForSlot` | [unit/bots/slotBot.test.ts](unit/bots/slotBot.test.ts) | yes | yes | yes |  |
+| `pvp/botSchedule.ts dayShareBy` | [unit/bots/dailySchedule.test.ts](unit/bots/dailySchedule.test.ts) | yes | yes | yes | No callers outside botSchedule.ts (used by soloDueBy/duelsDueBy); could stop being exported. |
+| `pvp/botSchedule.ts duelsDueBy` | [unit/bots/dailySchedule.test.ts](unit/bots/dailySchedule.test.ts) | yes | yes | yes |  |
+| `pvp/botSchedule.ts easternClock` | [unit/bots/easternClock.test.ts](unit/bots/easternClock.test.ts) | yes | yes | n/a: "The bot tick passes Date.now(), a number of milliseconds; there is no outside input." (easternClock.test.ts) | todo test: midnight is an hour off on clock-change days (violations.md). |
+| `pvp/botSchedule.ts modeForSlot` | [unit/bots/slotMode.test.ts](unit/bots/slotMode.test.ts) | yes | yes | missing | Invalid path is only a todo test (violations.md: modeForSlot with no other modes returns undefined). |
+| `pvp/botSchedule.ts soloDueBy` | [unit/bots/dailySchedule.test.ts](unit/bots/dailySchedule.test.ts) | yes | yes | yes |  |
+| `pvp/botWardrobe.ts planBotErrand` | [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts) | yes | yes | yes |  |
+| `pvp/botWardrobe.ts tasteOf` | [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts) | missing | n/a: a lookup with no refusal case | yes | A listed bot's taste is only used to compute an expected reserve, never asserted. No callers outside botWardrobe.ts. |
+| `pvp/fillers.ts cleanFillerName` | [unit/pvp/cleanFillerName.test.ts](unit/pvp/cleanFillerName.test.ts) | yes | yes | yes |  |
+| `pvp/fillers.ts isFiller` | [unit/pvp/isFiller.test.ts](unit/pvp/isFiller.test.ts) | yes | yes | yes |  |
+| `pvp/fillers.ts trimFillers` | [unit/pvp/trimFillers.test.ts](unit/pvp/trimFillers.test.ts) | yes | yes | yes |  |
+| `pvp/groupDraft.ts allPassList` | [unit/group/groupList.test.ts](unit/group/groupList.test.ts), [unit/group/sealedDraft.test.ts](unit/group/sealedDraft.test.ts) | yes | n/a: builds a list from the server's own draft state; no refusal case | n/a: takes only the server's own GroupState |  |
+| `pvp/groupDraft.ts bracketPlaces` | [unit/group/bracket.test.ts](unit/group/bracket.test.ts) | yes | yes | n/a: takes only playBracket's output |  |
+| `pvp/groupDraft.ts createGroupDraft` | [unit/cpu/sealedList.test.ts](unit/cpu/sealedList.test.ts), [unit/cpu/standardBidLevels.test.ts](unit/cpu/standardBidLevels.test.ts) | missing | missing | missing | The Tests-column files use it only as setup. sealedDraft.test.ts checks pool size (n x 5) through helpers/pvp newGroup, which the Tests column doesn't trace. Too-small pool -> throw untested. |
+| `pvp/groupDraft.ts drawGroupPool` | none | missing | missing | missing | Only caller is createGroupDraft (same file); could stop being exported. Its '_players' argument is unused. |
+| `pvp/groupDraft.ts groupBidders` | [unit/cpu/groupSeatBid.test.ts](unit/cpu/groupSeatBid.test.ts) | missing | missing | n/a: takes only the server's own GroupState | groupSeatBid.test.ts only iterates it; groupOwing (tested in roundBids.test.ts) is built on it. |
+| `pvp/groupDraft.ts groupCurrentPlayer` | [unit/cpu/standardBidLevels.test.ts](unit/cpu/standardBidLevels.test.ts), [unit/group/roundBids.test.ts](unit/group/roundBids.test.ts) | yes | yes | n/a: takes only the server's own GroupState |  |
+| `pvp/groupDraft.ts groupOpenSlots` | [unit/cpu/classicGroupBid.test.ts](unit/cpu/classicGroupBid.test.ts), [unit/cpu/standardBidLevels.test.ts](unit/cpu/standardBidLevels.test.ts) | missing | missing | n/a: takes only the server's own GroupState | Tests only use it as an input to other assertions (classicGroupBid, standardBidLevels). Pending players subtracting from open slots is unchecked. |
+| `pvp/groupDraft.ts groupOwing` | [unit/cpu/standardBidLevels.test.ts](unit/cpu/standardBidLevels.test.ts), [unit/group/roundBids.test.ts](unit/group/roundBids.test.ts) | yes | yes | n/a: takes only the server's own GroupState |  |
+| `pvp/groupDraft.ts groupPlacementOptions` | [unit/cpu/standardBidLevels.test.ts](unit/cpu/standardBidLevels.test.ts), [unit/group/groupPlacement.test.ts](unit/group/groupPlacement.test.ts) | yes | yes | missing |  |
+| `pvp/groupDraft.ts groupRatingChanges` | [unit/group/legacyGroupRating.test.ts](unit/group/legacyGroupRating.test.ts) | yes | yes | n/a: takes only playBracket's output (old groups) |  |
+| `pvp/groupDraft.ts groupToPlace` | [unit/cpu/standardBidLevels.test.ts](unit/cpu/standardBidLevels.test.ts), [unit/group/groupPlacement.test.ts](unit/group/groupPlacement.test.ts) | yes | yes | missing |  |
+| `pvp/groupDraft.ts maxGroupSize` | none | missing | missing | missing | Only reached by a configuration test (tests/config/groupSize.test.ts), which the standards don't count as behavior. No callers in src at all (could be deleted). |
+| `pvp/groupDraft.ts placeGroupPick` | [unit/cpu/standardBidLevels.test.ts](unit/cpu/standardBidLevels.test.ts), [unit/group/groupPlacement.test.ts](unit/group/groupPlacement.test.ts) | yes | yes | yes |  |
+| `pvp/groupDraft.ts playBracket` | [api/group/list.test.ts](api/group/list.test.ts), [unit/cpu/standardBidLevels.test.ts](unit/cpu/standardBidLevels.test.ts), [unit/group/bracket.test.ts](unit/group/bracket.test.ts), [unit/group/legacyGroupRating.test.ts](unit/group/legacyGroupRating.test.ts) | yes | yes | missing | Sad = byes for seeds without an opponent. api/group/list.test.ts and legacyGroupRating.test.ts only use it to build fixtures. |
+| `pvp/groupDraft.ts resolveGroupDraft` | [api/group/list.test.ts](api/group/list.test.ts), [unit/group/bracket.test.ts](unit/group/bracket.test.ts), [unit/group/cpuSeats.test.ts](unit/group/cpuSeats.test.ts), [unit/group/legacyGroupRating.test.ts](unit/group/legacyGroupRating.test.ts), [unit/group/roundBids.test.ts](unit/group/roundBids.test.ts), [unit/group/sealedDraft.test.ts](unit/group/sealedDraft.test.ts) | yes | yes | yes |  |
+| `pvp/groupDraft.ts resolveGroupRound` | [api/group/bid.test.ts](api/group/bid.test.ts), [unit/cpu/standardBidLevels.test.ts](unit/cpu/standardBidLevels.test.ts), [unit/group/groupPlacement.test.ts](unit/group/groupPlacement.test.ts), [unit/group/roundBids.test.ts](unit/group/roundBids.test.ts) | yes | yes | yes |  |
+| `pvp/groupDraft.ts startGroupRounds` | [unit/cpu/standardBidLevels.test.ts](unit/cpu/standardBidLevels.test.ts), [unit/group/groupPlacement.test.ts](unit/group/groupPlacement.test.ts), [unit/group/roundBids.test.ts](unit/group/roundBids.test.ts) | yes | n/a: sets up a fresh server-built draft; no refusal case | n/a: takes only the GroupState createGroupDraft built |  |
+| `pvp/groupDraft.ts validateGroupList` | [unit/group/groupList.test.ts](unit/group/groupList.test.ts) | yes | yes | yes | todo test: null and "3" amounts are accepted (violations.md). |
+| `pvp/groupGauntlet.ts aliveEntries` | none | missing | missing | n/a: takes only the server's stored GauntletState | Reached inside resolveEliminationRound (tested); also groupGauntletServer and GroupGauntlet. |
+| `pvp/groupGauntlet.ts applyGauntletMove` | [unit/modes/gauntletRound.test.ts](unit/modes/gauntletRound.test.ts) | yes | yes | yes |  |
+| `pvp/groupGauntlet.ts closeEntry` | [unit/modes/gauntletStandings.test.ts](unit/modes/gauntletStandings.test.ts) | yes | yes | n/a: takes only the server's stored entries |  |
+| `pvp/groupGauntlet.ts eliminationRoundTier` | none | missing | missing | missing | Untested; UI only (GroupGauntlet.tsx). Fallback to tierOf when the round has no stored spec unchecked. |
+| `pvp/groupGauntlet.ts eliminationStandings` | [unit/modes/eliminationRound.test.ts](unit/modes/eliminationRound.test.ts) | yes | yes | n/a: takes only the server's stored entries | The closedRounds argument (open round's scores don't leak) is untested. |
+| `pvp/groupGauntlet.ts eliminationTier` | [unit/modes/eliminationRound.test.ts](unit/modes/eliminationRound.test.ts) | yes | yes | missing |  |
+| `pvp/groupGauntlet.ts gauntletDone` | none | missing | missing | n/a: takes only the server's stored GauntletState | Untested; groupGauntletServer uses it to end a legacy Gauntlet. |
+| `pvp/groupGauntlet.ts gauntletRoundDraft` | [unit/modes/gauntletRound.test.ts](unit/modes/gauntletRound.test.ts) | yes | n/a: every round opens a draft | n/a: the round spec is built by the server when the group is created |  |
+| `pvp/groupGauntlet.ts gauntletStandings` | [unit/modes/gauntletStandings.test.ts](unit/modes/gauntletStandings.test.ts) | yes | yes | n/a: takes only the server's stored entries |  |
+| `pvp/groupGauntlet.ts gauntletStrength` | [unit/modes/gauntletRound.test.ts](unit/modes/gauntletRound.test.ts) | missing | n/a: arithmetic with no refusal case | n/a: rosters come from the draft engine | Only used to compute the expected gap in gauntletRound.test.ts; never asserted on its own. |
+| `pvp/groupGauntlet.ts hoursLabel` | none | missing | n/a: a label formatter with no refusal case | n/a: called with GAUNTLET_HOURS_OPTIONS or stored hours | Untested; UI only (group page, OnlineSetup). |
+| `pvp/groupGauntlet.ts isElimination` | none | missing | missing | missing | Reached by resolveEliminationRound's legacy test; picks the format everywhere (groupGauntletServer, GroupGauntlet). |
+| `pvp/groupGauntlet.ts isGauntletHours` | none | missing | missing | missing | No callers at all in src (could be deleted). |
+| `pvp/groupGauntlet.ts isGauntletMove` | [unit/modes/gauntletRound.test.ts](unit/modes/gauntletRound.test.ts) | yes | n/a: a type guard; every refusal is malformed input | yes |  |
+| `pvp/groupGauntlet.ts isGauntletRoundHours` | none | missing | n/a: a type guard; every refusal is malformed input | missing | Untested; server/groupOps.ts validates the request body's round hours with it (falls back to the default). |
+| `pvp/groupGauntlet.ts nextRound` | none | missing | missing | n/a: takes only the server's stored entries | Reached through closeEntry (tested); also GroupGauntletLegacy. |
+| `pvp/groupGauntlet.ts resolveEliminationRound` | [unit/modes/eliminationRound.test.ts](unit/modes/eliminationRound.test.ts) | yes | yes | yes |  |
+| `pvp/groupGauntlet.ts roundHoursLabel` | none | missing | n/a: a label formatter with no refusal case | n/a: called with GAUNTLET_ROUND_HOURS_OPTIONS or stored hours | Untested; UI only. |
+| `pvp/groupGauntlet.ts roundsCleared` | none | missing | n/a: a count with no refusal case | n/a: takes only the server's stored entries | Helper of gauntletStandings/nextRound (tested through them). |
+| `pvp/groupGauntlet.ts roundToPlay` | none | missing | missing | n/a: takes only the server's stored GauntletState | Untested; decides which round a GM may play, both formats (groupGauntletServer, GroupGauntlet, YourGames, groupClient). |
+| `pvp/groupGauntlet.ts scoreEliminationRound` | none | missing | n/a: every finished draft gets a log line | n/a: takes only the server's finished draft | Untested; the server records each elimination score and money left with it. The tests build those log lines by hand (helpers/pvp eliminationScores). |
+| `pvp/groupGauntlet.ts scoreGauntletRound` | [unit/modes/gauntletRound.test.ts](unit/modes/gauntletRound.test.ts) | yes | yes | n/a: takes only the server's finished draft |  |
+| `pvp/groupGauntlet.ts standingsOf` | none | missing | n/a: chooses a format; no refusal case | n/a: takes only stored GauntletState | Untested; YourGames only. |
+| `pvp/groupGauntlet.ts tierOf` | none | missing | n/a: a lookup with no refusal case | missing | Used by tests/helpers/pvp.ts (not traced by the Tests column) and groupGauntletServer; the round clamp (0, >7) is unchecked. |
+| `pvp/groupGauntlet.ts withEliminationRound` | none | missing | n/a: no refusal case | n/a: takes only stored entries | Reached through resolveEliminationRound's forfeit path; server records each played round with it (replace-not-duplicate unchecked). |
+| `pvp/groupGauntlet.ts withRound` | [unit/modes/gauntletStandings.test.ts](unit/modes/gauntletStandings.test.ts) | yes | yes | n/a: takes only stored entries and the server's own log line |  |
+| `pvp/groupRatings.ts isRatedId` | [unit/group/placementRating.test.ts](unit/group/placementRating.test.ts) | yes | yes | yes |  |
+| `pvp/groupRatings.ts placementRatingChanges` | [unit/group/placementRating.test.ts](unit/group/placementRating.test.ts) | yes | yes | yes |  |
+| `pvp/pvp.ts canCallOff` | [unit/pvp/callOff.test.ts](unit/pvp/callOff.test.ts) | yes | yes | yes |  |
+| `pvp/pvp.ts canCallTime` | none | missing | missing | missing | Untested; the server's guard for calling time (matchServer: 400 "The clock hasn't run out yet.") and bots' time calls. |
+| `pvp/pvp.ts canClaimForfeit` | [unit/pvp/claimForfeit.test.ts](unit/pvp/claimForfeit.test.ts) | yes | yes | yes |  |
+| `pvp/pvp.ts cpuSides` | none | missing | missing | n/a: takes only the stored match row | Untested; matchServer. |
+| `pvp/pvp.ts eloChange` | none | missing | missing | missing | Thin wrapper over ratingChange (tested); its numbers are checked indirectly by finishMatch.test.ts (finishWrites), which doesn't import it. |
+| `pvp/pvp.ts flipSeries` | [unit/pvp/finishMatch.test.ts](unit/pvp/finishMatch.test.ts), [unit/recap/seriesRecap.test.ts](unit/recap/seriesRecap.test.ts) | missing | n/a: a pure transform with no refusal case | n/a: series always comes from simulateSeries | Tests-column files only use it to build cases. matchView.test.ts checks the flip through viewFor (not in the column). The X-Factor branch is untested. |
+| `pvp/pvp.ts isMyMove` | [unit/pvp/whoseMove.test.ts](unit/pvp/whoseMove.test.ts) | yes | yes | yes |  |
+| `pvp/pvp.ts makeJoinCode` | none | missing | n/a: no refusal case | n/a: rand is Math.random or injected by the caller | Untested; groupOps and matchServer. Six chars from the unambiguous alphabet unchecked. |
+| `pvp/pvp.ts matchMode` | none | missing | missing | n/a: takes only the stored match row | Untested; older match with no mode -> standard unchecked. |
+| `pvp/pvp.ts missesToTakeover` | none | missing | n/a: no refusal case | n/a: takes a typed MatchFormat | Untested; decides when the CPU takes a seat (live 3, async 2) in matchServer and groupOps. |
+| `pvp/pvp.ts personalizeRecap` | [unit/recap/personalizeRecap.test.ts](unit/recap/personalizeRecap.test.ts), [unit/recap/seriesRecap.test.ts](unit/recap/seriesRecap.test.ts) | yes | yes | missing | Invalid path is only todo tests: names containing CPU or $ are mangled (violations.md). |
+| `pvp/pvp.ts sealedPoolOf` | none | missing | missing | n/a: takes only the stored draft state | Untested directly (aliased as pvpEngine sealedPool); no current player -> queue only unchecked. |
+| `pvp/pvp.ts shotClockOf` | none | missing | n/a: no refusal case | missing | Untested; an unknown stored shot_clock falling back to the default is unchecked. |
+| `pvp/pvp.ts sideOf` | none | missing | missing | missing | Exercised indirectly (stranger -> null) by matchView, whoseMove, roundBid tests through viewFor/isMyMove/validateBid; none import it. |
+| `pvp/pvp.ts sidesOwing` | [unit/pvp/whoseMove.test.ts](unit/pvp/whoseMove.test.ts) | yes | yes | n/a: takes only the stored match row | Nomination phase (whoever nominates next owes) is untested. |
+| `pvp/pvp.ts viewFor` | [unit/pvp/matchView.test.ts](unit/pvp/matchView.test.ts) | yes | yes | yes |  |
+| `pvp/pvpEngine.ts afterBidPatch` | [unit/pvp/claimForfeit.test.ts](unit/pvp/claimForfeit.test.ts), [unit/pvp/cpuSeat.test.ts](unit/pvp/cpuSeat.test.ts), [unit/pvp/roundBid.test.ts](unit/pvp/roundBid.test.ts), [unit/pvp/whoseMove.test.ts](unit/pvp/whoseMove.test.ts) | yes | yes | yes |  |
+| `pvp/pvpEngine.ts afterListPatch` | [unit/pvp/sealedList.test.ts](unit/pvp/sealedList.test.ts) | yes | yes | yes |  |
+| `pvp/pvpEngine.ts autoNominatePatch` | none | missing | missing | n/a: takes only the stored match row | Untested; matchServer when the nominator's clock runs out. |
+| `pvp/pvpEngine.ts autoPlacePatch` | [unit/pvp/cpuSeat.test.ts](unit/pvp/cpuSeat.test.ts), [unit/pvp/placeSlot.test.ts](unit/pvp/placeSlot.test.ts) | yes | yes | n/a: takes only the stored match row |  |
+| `pvp/pvpEngine.ts cpuActionFor` | [unit/pvp/cpuSeat.test.ts](unit/pvp/cpuSeat.test.ts) | yes | yes | n/a: takes only the stored match row |  |
+| `pvp/pvpEngine.ts cpuListFor` | [unit/pvp/cpuSeat.test.ts](unit/pvp/cpuSeat.test.ts) | yes | yes | n/a: takes only the stored match row |  |
+| `pvp/pvpEngine.ts cpuNominationIdFor` | none | missing | missing | n/a: takes only the stored match row | Untested; matchServer (CPU/bot seats in Nomination). |
+| `pvp/pvpEngine.ts deficitHandicap` | none | missing | missing | n/a: takes only the stored match row | Untested; Deficit's rating handicap. finishMatch.test.ts only finishes Standard matches. |
+| `pvp/pvpEngine.ts finishWrites` | [unit/pvp/finishMatch.test.ts](unit/pvp/finishMatch.test.ts), [unit/pvp/sealedList.test.ts](unit/pvp/sealedList.test.ts) | yes | yes | yes | Deficit handicap path untested. |
+| `pvp/pvpEngine.ts joinPatch` | [unit/pvp/joinMatch.test.ts](unit/pvp/joinMatch.test.ts) | yes | yes | yes |  |
+| `pvp/pvpEngine.ts nominatePatch` | none | missing | missing | missing | Untested; a player's Nomination move on the server (wrong turn, wrong phase, player who can't be nominated). |
+| `pvp/pvpEngine.ts placePatch` | [unit/pvp/placeSlot.test.ts](unit/pvp/placeSlot.test.ts) | yes | yes | yes |  |
+| `pvp/pvpEngine.ts resolveSealed` | none | missing | missing | missing | Covered through afterListPatch in unit/pvp/sealedList.test.ts (named in its header, not imported, so the Tests column says none). Also used by sealed-list page and cpuArena. |
+| `pvp/pvpEngine.ts sealedPool` | [unit/pvp/cpuSeat.test.ts](unit/pvp/cpuSeat.test.ts), [unit/pvp/sealedList.test.ts](unit/pvp/sealedList.test.ts) | missing | n/a: no refusal case | n/a: takes only the stored draft state | Alias of sealedPoolOf; tests use it only to compute the expected order. |
+| `pvp/pvpEngine.ts validateBid` | [unit/pvp/roundBid.test.ts](unit/pvp/roundBid.test.ts) | yes | yes | yes |  |
+| `pvp/pvpEngine.ts validateList` | [unit/pvp/sealedList.test.ts](unit/pvp/sealedList.test.ts) | yes | yes | yes | todo test: null and "3" amounts are accepted (violations.md). |
+| `pvp/rating.ts expectedScore` | [unit/pvp/expectedScore.test.ts](unit/pvp/expectedScore.test.ts) | yes | n/a: a formula with no refusal case | missing |  |
+| `pvp/rating.ts kFor` | [unit/pvp/ratingChange.test.ts](unit/pvp/ratingChange.test.ts) | yes | yes | missing |  |
+| `pvp/rating.ts ratingChange` | [unit/pvp/ratingChange.test.ts](unit/pvp/ratingChange.test.ts) | yes | yes | missing |  |
+
+## Game rules: recap
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `recap/narrative.ts generateGameNarrative` | none | missing | missing | n/a: series always comes from simulateSeries | Only caller is generateSeriesNarrative (Blacktop single game); seriesRecap.test.ts uses 5-man rosters so this branch is never reached. Could stop being exported. |
+| `recap/narrative.ts generateSeriesNarrative` | [unit/recap/seriesRecap.test.ts](unit/recap/seriesRecap.test.ts) | yes | yes | n/a: "the series always comes from simulateSeries for the same two rosters" (seriesRecap.test.ts) |  |
+| `recap/recapShared.ts recapFormatOf` | [unit/recap/recapFormat.test.ts](unit/recap/recapFormat.test.ts) | yes | yes | yes |  |
+| `recap/recapShared.ts recapPlayers` | [unit/recap/recapPlayers.test.ts](unit/recap/recapPlayers.test.ts) | yes | yes | yes |  |
+| `recap/recapShared.ts rulesForRoster` | none | missing | n/a: no refusal case | n/a: called only with rosters | Helper of recapPlayers (tested); no callers outside recapShared.ts, could stop being exported. |
+| `recap/recapShared.ts splitRecap` | [unit/recap/recapHeadline.test.ts](unit/recap/recapHeadline.test.ts) | yes | yes | yes |  |
+
+## Game rules: simulation
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `simulation/boxScore.ts apportion` | [unit/simulation/apportion.test.ts](unit/simulation/apportion.test.ts) | yes | yes | yes | sad: zero total, all-zero weights; invalid: negative total, no weights |
+| `simulation/boxScore.ts seriesBoxScores` | [unit/simulation/boxScore.test.ts](unit/simulation/boxScore.test.ts) | yes | yes | yes | sad: out of position scores less; invalid: empty slots, empty team, zero score |
+| `simulation/boxScore.ts topScorer` | [unit/simulation/topScorer.test.ts](unit/simulation/topScorer.test.ts) | yes | yes | yes | sad: tie keeps the first; invalid: no lines -> null |
+| `simulation/draftBoxScores.ts draftBoxScores` | [unit/simulation/draftBoxScores.test.ts](unit/simulation/draftBoxScores.test.ts) | yes | yes | yes | sad: out of position; invalid: empty roster, no games |
+| `simulation/luck.ts cachedSpread` | none | missing | missing | missing | helper of blacktopSpread and gmSpread (themselves untested); no own test |
+| `simulation/luck.ts luckWinProbability` | [unit/modes/blacktopSeries.test.ts](unit/modes/blacktopSeries.test.ts), [unit/simulation/luckWinProbability.test.ts](unit/simulation/luckWinProbability.test.ts), [unit/simulation/luckySeriesOdds.test.ts](unit/simulation/luckySeriesOdds.test.ts) | yes | yes | yes | sad: weaker side, spread under 5 counts as 5; invalid: zero/negative spread |
+| `simulation/luck.ts playersOf` | none | missing | missing | missing | helper of standardSpread, blacktopSpread, gmSpread; no own test |
+| `simulation/luck.ts spreadOf` | none | missing | missing | missing | the core of every mode's luck curve (exact over splits up to 12, top-half shortcut above); no test at all; no callers outside luck.ts, could stop being exported |
+| `simulation/luck.ts standardSeatedStrength` | none | missing | missing | missing | helper of standardSpread; no callers outside luck.ts, could stop being exported |
+| `simulation/luck.ts standardSpread` | none | missing | missing | missing | no tests; decides the luck curve for every Standard-rules series (simulateSeries, xfactorSeries, cpu/cpuBrain) |
+| `simulation/simulation.ts luckySeriesOdds` | [unit/modes/fullGmSeries.test.ts](unit/modes/fullGmSeries.test.ts), [unit/simulation/luckySeriesOdds.test.ts](unit/simulation/luckySeriesOdds.test.ts) | yes | yes | n/a: file header: "An invalid spread (zero, negative, under 5) is covered in luckWinProbability.test.ts: this only passes it through." | sad: weaker user; two todo tests record a known bug (equal or near-equal strengths ignore the luck curve) |
+| `simulation/simulation.ts luckyStrengths` | none | missing | missing | missing | helper; effectively tested through luckySeriesOdds (= seriesWinProbability(luckyStrengths(...))), including the gap-0 todo bug; used by fullGm, xfactorSeries, simulateSeries |
+| `simulation/simulation.ts scoreNoise` | none | missing | missing | missing | helper of simulateGame and simulateGmGame; the +/-3.5 sigma cap is unchecked |
+| `simulation/simulation.ts seriesWinProbability` | none | missing | missing | missing | helper of luckyStrengths/luckySeriesOdds; no callers outside simulation.ts, could stop being exported |
+| `simulation/simulation.ts simulateGame` | none | missing | missing | missing | no own test; used by simulateSeries and xfactorSeries; home court 1/2/5/7 and tie-break for Standard are never checked |
+| `simulation/simulation.ts simulateSeries` | [unit/progression/challengeSeries.test.ts](unit/progression/challengeSeries.test.ts), [unit/recap/seriesRecap.test.ts](unit/recap/seriesRecap.test.ts), [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts), [unit/simulation/boxScore.test.ts](unit/simulation/boxScore.test.ts), [unit/simulation/draftBoxScores.test.ts](unit/simulation/draftBoxScores.test.ts), [unit/simulation/xfactorSeries.test.ts](unit/simulation/xfactorSeries.test.ts) | missing | n/a: a series sim refuses nothing | missing | every listed file uses it only as a fixture; challengeSeries.test.ts checks seeded replay only. No test checks the Standard series itself: best of 7, stops at 4, 2-2-1-1-1 home court, odds follow the luck curve, Gauntlet noise scale |
+| `simulation/simulation.ts teamStrength` | [unit/group/cpuSeats.test.ts](unit/group/cpuSeats.test.ts), [unit/modes/modeStrength.test.ts](unit/modes/modeStrength.test.ts) | missing | missing | missing | listed files only use it as a measure/expected value; behavior reached only through modeStrength.test.ts (out of position lowers, empty = 0). Missing slots count as 0 in the average (unlike Blacktop/Full GM) - unchecked |
+| `simulation/stats.ts categoryName` | [unit/progression/categoryName.test.ts](unit/progression/categoryName.test.ts) | yes | n/a: a name lookup; unknown ids are the invalid path | yes | invalid: an unknown pool id is title-cased |
+| `simulation/stats.ts computeProfileStats` | [unit/progression/profileStats.test.ts](unit/progression/profileStats.test.ts) | yes | yes | yes | sad: no games, oldest-first order; invalid: ratings stored as strings |
+| `simulation/stats.ts isHeadToHead` | none | missing | missing | missing | no tests; splits CPU vs PvP records on the profile page and ProfileView |
+
+## Game rules: site
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `site/activityFeed.ts isModeFilter` | [unit/site/activityModeFilter.test.ts](unit/site/activityModeFilter.test.ts) | yes | n/a: a type guard; every refusal is invalid input | yes | todo test: Object built-in names (toString, __proto__) pass (violations.md). |
+| `site/activityFeed.ts modesFor` | [unit/site/activityModeFilter.test.ts](unit/site/activityModeFilter.test.ts) | yes | n/a: every accepted filter maps to its modes | missing | An unknown filter returns null, which means every mode; only the route's isModeFilter check stops it. |
+| `site/activityFeed.ts opponentOf` | none | missing | missing | missing | Helper of toActivityGame, whose activityGame.test.ts covers every branch; no callers outside activityFeed.ts (could stop being exported). |
+| `site/activityFeed.ts savedModeName` | none | missing | n/a: a lookup with no refusal case | missing | Untested; UI only (ActivityGameRow). |
+| `site/activityFeed.ts scoreFor` | none | missing | missing | missing | Helper of toActivityGame, whose activityGame.test.ts covers won/lost/malformed scores; no callers outside activityFeed.ts (could stop being exported). |
+| `site/activityFeed.ts toActivityGame` | [unit/site/activityGame.test.ts](unit/site/activityGame.test.ts) | yes | yes | yes |  |
+| `site/analyticsReport.ts accountsFor` | [unit/site/analyticsAudienceTotals.test.ts](unit/site/analyticsAudienceTotals.test.ts) | yes | n/a: "Every audience is allowed and every day has both sets of totals; a quiet day is just the happy path with zeros." (analyticsAudienceTotals.test.ts) | n/a: "the audience is a closed type; /api/admin/activity and the analytics page only pass people, ai or all (the route refuses others)" (analyticsAudienceTotals.test.ts) |  |
+| `site/analyticsReport.ts buildAnalyticsReport` | [unit/site/analyticsReport.test.ts](unit/site/analyticsReport.test.ts) | yes | yes | yes |  |
+| `site/analyticsReport.ts dayRange` | [unit/site/analyticsDayRange.test.ts](unit/site/analyticsDayRange.test.ts) | yes | yes | yes |  |
+| `site/analyticsReport.ts easternDayHour` | [unit/site/easternDayHour.test.ts](unit/site/easternDayHour.test.ts) | yes | yes | yes |  |
+| `site/funnelReport.ts buildFunnelReport` | [unit/site/funnelReport.test.ts](unit/site/funnelReport.test.ts) | yes | yes | yes | todo test: a day is skipped after clocks spring forward (violations.md). |
+| `site/funnelReport.ts dayKey` | none | missing | n/a: date formatting with no refusal case | missing | Helper of buildFunnelReport (tested: 03:30 UTC lands on the previous Eastern day); no callers outside funnelReport.ts (could stop being exported). |
+
+## Game rules: top level
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `gameRecord.ts buildGameRecord` | [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts) | missing | missing | n/a: rosters, history and series come from the engine | rebuild.test only uses it to make a row for rebuildSavedGame; no test asserts the row's fields (final ratings, recap null, challenge_week left off). |
+| `gameRecord.ts formatSeriesResult` | none | missing | missing | n/a: SeriesResult is built by the simulation | Helper of buildGameRecord; no callers outside gameRecord.ts, could stop being exported. |
+| `gameRecord.ts serializeDraftHistory` | none | missing | n/a: field-by-field copy, nothing treated specially | n/a: takes the draft engine's own state, never player input | Actually tested by tests/unit/savedGame/saveDraftHistory.test.ts through modes/modeRecord historyOf (a one-line wrapper); the Tests column misses it. |
+| `gameRecord.ts serializeRoster` | none | missing | missing | n/a: takes the draft engine's own state, never player input | Helper of buildGameRecord; no callers outside gameRecord.ts, could stop being exported. |
+| `gameRecord.ts serializeSeriesLog` | none | missing | n/a: field-by-field copy, nothing treated specially | n/a: SeriesResult is built by the simulation | Helper of buildGameRecord; no callers outside gameRecord.ts, could stop being exported. |
+| `rng.ts currentSeed` | [unit/simulation/seedBrowserGame.test.ts](unit/simulation/seedBrowserGame.test.ts), [unit/simulation/withSeed.test.ts](unit/simulation/withSeed.test.ts) | yes | yes | n/a: takes no input |  |
+| `rng.ts random` | [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts), [unit/simulation/seedBrowserGame.test.ts](unit/simulation/seedBrowserGame.test.ts), [unit/simulation/withSeed.test.ts](unit/simulation/withSeed.test.ts) | yes | missing | n/a: stream is a name the code builds | The unseeded path (Math.random) is never asserted. |
+| `rng.ts restartStreams` | none | missing | missing | n/a: prefix comes from code constants | Used by simulation, blacktop, fullGm and xfactorSeries so the same lineups replay the same series. |
+| `rng.ts seedBrowserGame` | [unit/simulation/seedBrowserGame.test.ts](unit/simulation/seedBrowserGame.test.ts) | yes | yes | n/a: argument is a seed string or null, both tested |  |
+| `rng.ts withSeed` | [api/group/bid.test.ts](api/group/bid.test.ts), [api/group/list.test.ts](api/group/list.test.ts), [unit/cpu/groupSeatBid.test.ts](unit/cpu/groupSeatBid.test.ts), [unit/cpu/mysteryDraft.test.ts](unit/cpu/mysteryDraft.test.ts), [unit/cpu/mysteryHintChoice.test.ts](unit/cpu/mysteryHintChoice.test.ts), [unit/cpu/mysteryView.test.ts](unit/cpu/mysteryView.test.ts), [unit/cpu/sealedList.test.ts](unit/cpu/sealedList.test.ts), [unit/cpu/standardBid.test.ts](unit/cpu/standardBid.test.ts), [unit/cpu/standardBidLevels.test.ts](unit/cpu/standardBidLevels.test.ts), [unit/group/bracket.test.ts](unit/group/bracket.test.ts), [unit/group/cpuSeats.test.ts](unit/group/cpuSeats.test.ts), [unit/group/groupPlacement.test.ts](unit/group/groupPlacement.test.ts), [unit/group/legacyGroupRating.test.ts](unit/group/legacyGroupRating.test.ts), [unit/group/roundBids.test.ts](unit/group/roundBids.test.ts), [unit/group/sealedDraft.test.ts](unit/group/sealedDraft.test.ts), [unit/modes/blacktopGame.test.ts](unit/modes/blacktopGame.test.ts), [unit/modes/blacktopSeries.test.ts](unit/modes/blacktopSeries.test.ts), [unit/modes/createMatchDraft.test.ts](unit/modes/createMatchDraft.test.ts), [unit/modes/createPackageDraft.test.ts](unit/modes/createPackageDraft.test.ts), [unit/modes/createSoloModeDraft.test.ts](unit/modes/createSoloModeDraft.test.ts), [unit/modes/deficitBudget.test.ts](unit/modes/deficitBudget.test.ts), [unit/modes/downhill.test.ts](unit/modes/downhill.test.ts), [unit/modes/expandPackageRoster.test.ts](unit/modes/expandPackageRoster.test.ts), [unit/modes/fullGmSeries.test.ts](unit/modes/fullGmSeries.test.ts), [unit/modes/gauntletRound.test.ts](unit/modes/gauntletRound.test.ts), [unit/modes/mysteryBidAfterHints.test.ts](unit/modes/mysteryBidAfterHints.test.ts), [unit/modes/mysteryRedact.test.ts](unit/modes/mysteryRedact.test.ts), [unit/modes/nominationDraft.test.ts](unit/modes/nominationDraft.test.ts), [unit/modes/secondPrice.test.ts](unit/modes/secondPrice.test.ts), [unit/modes/simulateMatchSeries.test.ts](unit/modes/simulateMatchSeries.test.ts), [unit/modes/startingBudgets.test.ts](unit/modes/startingBudgets.test.ts), [unit/players/getPool.test.ts](unit/players/getPool.test.ts), [unit/players/pickRandomPool.test.ts](unit/players/pickRandomPool.test.ts), [unit/players/poolDraw.test.ts](unit/players/poolDraw.test.ts), [unit/progression/challengeSeries.test.ts](unit/progression/challengeSeries.test.ts), [unit/recap/seriesRecap.test.ts](unit/recap/seriesRecap.test.ts), [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts), [unit/savedGame/saveDraftHistory.test.ts](unit/savedGame/saveDraftHistory.test.ts), [unit/simulation/boxScore.test.ts](unit/simulation/boxScore.test.ts), [unit/simulation/draftBoxScores.test.ts](unit/simulation/draftBoxScores.test.ts), [unit/simulation/seedBrowserGame.test.ts](unit/simulation/seedBrowserGame.test.ts), [unit/simulation/withSeed.test.ts](unit/simulation/withSeed.test.ts), [unit/simulation/xfactorSeries.test.ts](unit/simulation/xfactorSeries.test.ts) | yes | yes | yes |  |
+| `types.ts poolEntryToPlayer` | none | missing | missing | n/a: entries come from generated pool data | Behavior (card team first, no duplicate teams) is checked via getPool in tests/unit/players/getPool.test.ts, which the Tests column doesn't credit. Used by pools, franchise, dailyThemes. |
+
+## Database: 00-setup.sql
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `table one_time_updates` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only a text key and a timestamp | sad = visitors/players can't read or write it: untested |
+
+## Database: 01-profiles.sql
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `table admins` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only a key referencing a user | sad = a player can't read the admin list or add themselves: untested |
+| `table profiles` | [db/profiles/searchProfiles.test.ts](db/profiles/searchProfiles.test.ts), [db/profiles/signUp.test.ts](db/profiles/signUp.test.ts) | yes | yes | missing | happy: visitors and players can read (db/profiles/searchProfiles), sign-up creates one; sad: only 'can't insert another's profile'; nothing checks a player can't update coins/purchases/unlocks (column grants) or another's row; username unique untested |
+| `function get_profile_by_username()` | none | missing | n/a: granted to visitors and players by design | missing | no test that it returns only public fields |
+| `function handle_new_user()` | [db/profiles/signUp.test.ts](db/profiles/signUp.test.ts) | yes | yes | yes |  |
+
+## Database: 02-games.sql
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `table games` | [db/games/savedModes.test.ts](db/games/savedModes.test.ts) | yes | missing | yes | happy/invalid from db/games/savedModes (own insert, games_mode_valid); a player inserting a game for someone else, or updating/deleting, is untested; series_result format check untested |
+| `function get_challenge_leaderboard()` | none | missing | n/a: granted to visitors and players by design | missing |  |
+| `function get_leaderboard()` | none | missing | n/a: granted to visitors and players by design | missing | limit/min-games clamping untested |
+| `function get_player_title_stats()` | none | missing | missing | missing | server-only grant; browsers being refused is untested |
+
+## Database: 03-ratings.sql
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `table cpu_ratings` | none | missing | missing | n/a: only keys and not-nulls | public read; players writing ratings untested |
+| `table ratings` | none | missing | missing | n/a: only keys and not-nulls | public read; a player writing their own rating untested (security) |
+| `function bump_cpu_rating()` | none | missing | missing | missing | server-only grant untested |
+| `function bump_rating()` | none | missing | missing | missing | server-only grant untested; not used by match resign (it upserts ratings directly) |
+
+## Database: 04-matches.sql
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `table match_bids` | none | missing | missing | n/a: only keys and not-nulls | 'Players read own bids' policy (opponent's sealed bids hidden) untested; api/match/bid.test reads it via the service role only |
+| `table match_hints` | none | missing | missing | n/a: only keys and not-nulls | 'read own hints' policy untested |
+| `table match_secret_states` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only keys and not-nulls | Mystery's real state; browsers being refused untested |
+| `table match_secrets` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only a key and the seed | the seed; browsers being refused untested |
+| `table matches` | none | missing | missing | missing | 'read own matches' policy and status/format/visibility/mode checks untested |
+| `function peek_match()` | none | missing | n/a: granted to visitors and players by design | missing | that it returns only waiting matches is untested |
+
+## Database: 05-groups.sql
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `table group_gauntlet_rounds` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only keys and not-nulls | browsers being refused untested |
+| `table group_gauntlet_runs` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only keys and not-nulls | browsers being refused untested |
+| `table group_lists` | none | missing | missing | n/a: only keys and not-nulls | 'read own list' (others' sealed lists hidden) untested |
+| `table group_matches` | none | missing | missing | missing | read policies (members, host, finished) and size/status/mode checks untested |
+| `table group_members` | none | missing | missing | n/a: only keys and not-nulls |  |
+| `table group_round_bids` | none | missing | missing | n/a: only keys and not-nulls | 'read own round bids' untested |
+| `table group_secrets` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only a key and the seed | browsers being refused untested |
+| `table guest_tokens` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only keys and not-nulls | guest tokens readable by browsers would let anyone impersonate a guest; untested |
+| `function find_by_code()` | none | missing | n/a: granted to visitors and players by design | missing |  |
+| `function is_group_member()` | none | missing | n/a: granted to visitors and players; answers only for the caller | missing |  |
+| `function peek_group()` | none | missing | n/a: granted to visitors and players by design | missing | that it returns only waiting groups and no lists/bids is untested |
+
+## Database: 06-social.sql
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `table challenges` | none | missing | missing | missing |  |
+| `table chat_messages` | none | missing | missing | missing | send-as-self policy and length/one-parent checks untested |
+| `table friendships` | none | missing | missing | missing | self-friendship and pair-unique checks untested |
+| `table global_chat` | none | missing | missing | missing |  |
+| `table in_app_notifications` | none | missing | missing | missing | 'read own' policy untested (api/notifications tests use the service role); type check untested |
+| `function accept_friend_request()` | none | missing | missing | missing |  |
+| `function decline_friend_request()` | none | missing | missing | missing |  |
+| `function get_friends()` | none | missing | missing | missing |  |
+| `function remove_friend()` | none | missing | missing | missing |  |
+| `function send_friend_request()` | none | missing | missing | missing |  |
+
+## Database: 07-economy.sql
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `table coin_awards` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | missing | once-only primary key (user, source, ref) and amount > 0 untested at the table; api/rewards tests read it via the service role |
+| `table email_sends` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | missing | once-a-day primary key untested |
+| `function award_coins_server()` | none | missing | missing | missing | its server-only grant and a negative amount are untested |
+| `function update_daily_streak()` | none | missing | missing | missing | server-only grant untested |
+
+## Database: 08-franchise.sql
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `table franchise_checkins` | none | missing | missing | n/a: only keys and not-nulls | 'own check-ins' read policy untested |
+| `table franchise_lots` | none | missing | missing | missing | public read; open-slot unique index untested; api/franchise tests use the service role |
+| `table franchise_results` | none | missing | missing | n/a: only a key and not-nulls |  |
+| `table franchise_teams` | none | missing | missing | n/a: only keys and not-nulls | players writing their own roster/spent untested |
+
+## Database: 09-site.sql
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `table daily_tournaments` | none | missing | missing | missing |  |
+| `table funnel_events` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only not-nulls | browsers being refused untested |
+| `table poll_votes` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | missing | one vote per (poll, voter) key and choice in (0,1) check untested |

@@ -25,7 +25,7 @@ All in `.claude/skills/write-tests/`. Read the one that fits the test before wri
 4. **Run it** (commands below) until it passes. Run it again in other time zones if it touches dates.
 5. **Prove each test can fail:** break the behavior it covers, watch it fail for that reason, restore the code (see "Mutation check").
 6. **Bug fix?** Write the failing test first, in the bug's own terms, then fix.
-7. **Update `tests/INVENTORY.md`** for the action (once the inventory exists).
+7. **Update `tests/INVENTORY.md`:** `npm run test:inventory -- --write` adds a new action's row and refreshes the Tests column; set its Happy / Sad / Invalid to `yes`, `missing` or `n/a: <reason>` honestly (a test that only uses the action as setup doesn't count). `npm run test:inventory` must pass.
 8. **Check** with the checklist at the end, then report honestly. **Never commit**: leave the work uncommitted for the user to review.
 
 ## Running tests
