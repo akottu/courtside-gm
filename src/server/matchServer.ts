@@ -513,7 +513,6 @@ export async function handleMatch(
   switch (body.op) {
     case "create": {
       const mode = modeOf(body.mode);
-      if (!isBot(userId)) await requireModeOpen(db, userId, mode.id);
       // No pool given: a random one big enough for the mode (Online always is).
       const randomPool = !body.category;
       const category = body.category ?? pickRandomPool(mode.poolSize);
@@ -524,6 +523,7 @@ export async function handleMatch(
         throw new HttpError(403, "You haven't unlocked that pool yet.");
       const format = body.format === "rounds" || body.format === "live" ? body.format : "sealed";
       if (format === "sealed" && !mode.sealed) throw new HttpError(400, `${mode.name} is played round by round.`);
+      if (!isBot(userId)) await requireModeOpen(db, userId, mode.id);
       const inviteeId = typeof body.inviteeId === "string" && body.inviteeId !== userId ? body.inviteeId : null;
       const { count } = await db
         .from("matches")

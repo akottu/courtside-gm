@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   CPU_TIER_IDS,
-  DIFFICULTY_COLORS,
+  cpuTierColor,
   DIFFICULTY_LABELS,
   SEALED_STYLES,
   cpuSeatTier,
@@ -554,7 +554,8 @@ test("every level and old id has a distinct label and a color", () => {
   assert.equal(new Set(labels).size, CPU_TIER_IDS.length);
   for (const id of ALL_DIFFICULTIES) {
     assert.ok(DIFFICULTY_LABELS[id], `label for ${id}`);
-    assert.ok(DIFFICULTY_COLORS[id], `color for ${id}`);
+    assert.match(cpuTierColor(id), /^#[0-9a-f]{6}$/, `color for ${id}`);
+    assert.notEqual(cpuTierColor(id), cpuTierColor("unknown"), `${id} has its own color`);
   }
 });
 

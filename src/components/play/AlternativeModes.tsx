@@ -11,11 +11,17 @@ import { supabase } from "@/data/supabase";
 import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "@/domain/modes/modes";
 import { CPU_TIER_IDS, type CpuTier } from "@/domain/cpu/cpu";
 import {
+  GAUNTLET_STREAK_BOARD,
+  gauntletStreakBoard,
+  PLAYOFF_RUNS_BOARD,
+  playoffRunBoard,
+  type BoardGame,
+} from "@/domain/progression/modeBoards";
+import {
   activeSince,
   hourlyCoins,
   hourlyPrizes,
   RATING_BOARD_RULE,
-  RATING_PAY_FORMATS,
   ratingBoard,
   type RatingStanding,
 } from "@/domain/progression/ratingPay";
@@ -271,8 +277,6 @@ const MODES: ModeInfo[] = [
   },
 ];
 
-const TOP_N = 5;
-
 interface ModeLeaderRow {
   user_id: string;
   display_name: string;
@@ -340,13 +344,15 @@ const STANDINGS_LABEL: Record<string, string> = {
 };
 
 /**
- * The paid rating a mode's board shows (The Cut is rated as "gauntlet"), or
- * null if the board ranks by something else or its rating isn't paid.
+ * The hourly-paid board a mode's standings are: its rating (The Cut is rated
+ * as "gauntlet"), or Gauntlet's streak and Playoff Run's titles boards
+ * (src/domain/progression/modeBoards). Null for a mode that isn't paid.
  */
 function ratingFormatOf(modeId: string): string | null {
-  if (modeId in STANDINGS_LABEL) return null;
+  if (modeId === "gauntlet") return GAUNTLET_STREAK_BOARD;
+  if (modeId === "playoff-run") return PLAYOFF_RUNS_BOARD;
   const format = modeId === "group-gauntlet" ? "gauntlet" : modeId;
-  return RATING_PAY_FORMATS.includes(format) ? format : null;
+  return hourlyPrizes(format).length > 0 ? format : null;
 }
 
 export default function AlternativeModes() {
@@ -588,14 +594,7 @@ export default function AlternativeModes() {
               className="mb-2"
             />
           ) : (
-            <PrizeLine
-              note={
-                mode.id in STANDINGS_LABEL
-                  ? "Its top 5 by rating earn coins every hour: see Top rated on the Online page."
-                  : undefined
-              }
-              className="mb-2"
-            />
+            <PrizeLine className="mb-2" />
           )}
           {loading ? (
             <div className="flex flex-col gap-1.5">
@@ -805,135 +804,42 @@ async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   return fetchRatingStandings(modeId === "group-gauntlet" ? "gauntlet" : modeId);
 }
 
-/** Gauntlet leaderboard: longest consecutive win streak per user. */
+/** Gauntlet's board: longest run of straight wins (the board that's paid hourly). */
 async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
-
-  // Fetch all gauntlet games ordered by time so we can compute streaks
   const { data: games, error } = await supabase
     .from("games")
-    .select("user_id, user_won, played_at")
+    .select("user_id, user_won, series_result, played_at")
     .eq("mode", "gauntlet")
-    .order("played_at", { ascending: true })
-    .limit(10000);
+    .limit(20000);
   if (error) console.error("Gauntlet standings:", error.message);
-  if (!games || games.length === 0) return [];
-
-  // Group games by user in chronological order, compute longest streak
-  const byUser = new Map<string, { wins: number; losses: number; bestStreak: number; currentStreak: number }>();
-  for (const g of games as { user_id: string; user_won: boolean }[]) {
-    const rec = byUser.get(g.user_id) ?? { wins: 0, losses: 0, bestStreak: 0, currentStreak: 0 };
-    if (g.user_won) {
-      rec.wins++;
-      rec.currentStreak++;
-      if (rec.currentStreak > rec.bestStreak) rec.bestStreak = rec.currentStreak;
-    } else {
-      rec.losses++;
-      rec.currentStreak = 0;
-    }
-    byUser.set(g.user_id, rec);
-  }
-
-  const top = Array.from(byUser.entries())
-    .map(([user_id, r]) => ({
-      user_id,
-      wins: r.wins,
-      losses: r.losses,
-      net_wins: r.wins - r.losses,
-      best_streak: r.bestStreak,
-    }))
-    .sort((a, b) => b.best_streak - a.best_streak || b.wins - a.wins)
-    .slice(0, TOP_N);
-
-  const { data: profiles } = await supabase
-    .from("profiles")
-    .select("id, display_name, avatar_url")
-    .in(
-      "id",
-      top.map((t) => t.user_id),
-    );
-  const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
-
-  return top.map((t) => ({
-    ...t,
-    display_name: (byId.get(t.user_id)?.display_name as string) ?? "GM",
-    avatar_url: (byId.get(t.user_id)?.avatar_url as string | null) ?? null,
+  const top = gauntletStreakBoard((games ?? []) as BoardGame[], new Date()).map((r) => ({
+    user_id: r.user_id,
+    wins: r.wins,
+    losses: r.losses,
+    net_wins: r.wins - r.losses,
+    best_streak: r.rank[0],
   }));
+  return withProfiles(top);
 }
 
-/**
- * How many rounds a saved Playoff run won (0 = out in the quarterfinals,
- * 3 = champion). Bracket saves store "roundsWon-lost" (e.g. "2-1" lost the
- * Finals, "3-0" won it); the very first version stored a 7-game series score
- * ("4-2"), which only tells us whether the run ended in a title.
- */
-function playoffRoundsWon(seriesResult: string | null, won: boolean): number {
-  if (won) return 3;
-  const [a, b] = (seriesResult ?? "").split("-").map(Number);
-  if (!Number.isFinite(a) || !Number.isFinite(b) || a + b > 3) return 0;
-  return Math.min(Math.max(a, 0), 2);
-}
-
-/** Playoff leaderboard: titles, then finals, semis and total runs as tiebreakers. */
+/** Playoff Run's board: titles, then finals, semis and runs (the board that's paid hourly). */
 async function fetchPlayoffStandings(): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
-
   const { data: games, error } = await supabase
     .from("games")
-    .select("user_id, user_won, series_result")
+    .select("user_id, user_won, series_result, played_at")
     .eq("mode", "playoff-run")
-    .limit(10000);
+    .limit(20000);
   if (error) console.error("Playoff standings:", error.message);
-  if (!games || games.length === 0) return [];
-
-  const byUser = new Map<
-    string,
-    { titles: number; finals: number; semis: number; runs: number; wins: number; losses: number }
-  >();
-  for (const g of games as { user_id: string; user_won: boolean; series_result: string | null }[]) {
-    const rec = byUser.get(g.user_id) ?? { titles: 0, finals: 0, semis: 0, runs: 0, wins: 0, losses: 0 };
-    const rounds = playoffRoundsWon(g.series_result, g.user_won);
-    rec.runs++;
-    if (rounds >= 1) rec.semis++;
-    if (rounds >= 2) rec.finals++;
-    if (rounds >= 3) rec.titles++;
-    if (g.user_won) rec.wins++;
-    else rec.losses++;
-    byUser.set(g.user_id, rec);
-  }
-
-  const top = Array.from(byUser.entries())
-    .map(([user_id, r]) => ({
-      user_id,
-      wins: r.wins,
-      losses: r.losses,
-      net_wins: r.wins - r.losses,
-      rank: [r.titles, r.finals, r.semis, r.runs],
-    }))
-    .sort((a, b) => compareRank(a.rank, b.rank))
-    .slice(0, TOP_N)
-    .map(({ rank, ...t }) => ({ ...t, stats: rank.map((n) => ({ text: String(n), empty: n === 0 })) }));
-
-  const { data: profiles } = await supabase
-    .from("profiles")
-    .select("id, display_name, avatar_url")
-    .in(
-      "id",
-      top.map((t) => t.user_id),
-    );
-  const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
-
-  return top.map((t) => ({
-    ...t,
-    display_name: (byId.get(t.user_id)?.display_name as string) ?? "GM",
-    avatar_url: (byId.get(t.user_id)?.avatar_url as string | null) ?? null,
+  const top = playoffRunBoard((games ?? []) as BoardGame[], new Date()).map((r) => ({
+    user_id: r.user_id,
+    wins: r.wins,
+    losses: r.losses,
+    net_wins: r.wins - r.losses,
+    stats: r.rank.map((n) => ({ text: String(n), empty: n === 0 })),
   }));
-}
-
-/** Higher wins in each column, left to right. */
-function compareRank(a: number[], b: number[]): number {
-  for (let i = 0; i < a.length; i++) if (b[i] !== a[i]) return b[i] - a[i];
-  return 0;
+  return withProfiles(top);
 }
 
 /** A mode's top GMs by rating (at least one rated game in it). */

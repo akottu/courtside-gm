@@ -124,7 +124,17 @@ export default function RatingLeaderboard() {
         ))}
       </div>
 
-      <PrizeLine prizes={hourlyPrizes(tab)} per="hr" when="every hour" note={RATING_BOARD_RULE} className="mt-3" />
+      <PrizeLine
+        prizes={hourlyPrizes(tab)}
+        per="hr"
+        when="every hour"
+        note={
+          hourlyPrizes(tab).length > 0
+            ? RATING_BOARD_RULE
+            : "This mode's hourly coins go by its titles board on the modes page, not by rating."
+        }
+        className="mt-3"
+      />
 
       {/* Leaderboard */}
       <div className="mt-3 space-y-1.5">
@@ -163,7 +173,11 @@ export default function RatingLeaderboard() {
                     </span>
                   </div>
                   <span className="w-16 text-right text-xs">
-                    <Coins amount={hourlyCoins(tab, i + 1)} per="hr" />
+                    {hourlyCoins(tab, i + 1) > 0 ? (
+                      <Coins amount={hourlyCoins(tab, i + 1)} per="hr" />
+                    ) : (
+                      <span className="text-neutral-600">–</span>
+                    )}
                   </span>
                   <span className="w-12 text-right font-mono text-sm font-bold text-teal-300">{r.rating}</span>
                 </Link>

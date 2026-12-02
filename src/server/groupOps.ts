@@ -306,7 +306,6 @@ export async function handleGroup(
 
     case "create": {
       const mode = body.mode === "gauntlet" ? "gauntlet" : "playoff-run";
-      if (!trusted) await requireModeOpen(db, userId, mode === "gauntlet" ? "group-gauntlet" : "playoff-run");
       const size = Number(body.size);
       // Gauntlet: one pool for every round, or (no category) a random pool each round.
       const category = mode === "gauntlet" && !body.category ? null : body.category;
@@ -350,6 +349,8 @@ export async function handleGroup(
       const format = formatOf(body);
       const pace = format === "live" ? "live" : "async";
       const hostPlays = body.hostPlays !== false; // default true
+      // Checked once the request itself is known to be good.
+      if (!trusted) await requireModeOpen(db, userId, mode === "gauntlet" ? "group-gauntlet" : "playoff-run");
       const customDeadline = hours ? new Date(Date.now() + hours * 3600_000).toISOString() : null;
       for (let attempt = 0; attempt < 4; attempt++) {
         const { data, error } = await db

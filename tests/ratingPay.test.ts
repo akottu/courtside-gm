@@ -68,7 +68,7 @@ test("payments: one per person, mode and hour", () => {
     ],
   );
   assert.equal(payHour(new Date("2026-12-01T06:59:59Z")), payHour(NOW));
-  assert.ok(RATING_PAY_FORMATS.includes("standard") && RATING_PAY_FORMATS.includes("playoff-run"));
+  assert.ok(RATING_PAY_FORMATS.includes("standard") && RATING_PAY_FORMATS.includes("gauntlet"));
 });
 
 test("Standard game coins are worth more", () => {
@@ -80,4 +80,59 @@ test("Standard game coins are worth more", () => {
     gameCoins({ won: false, isPvp: true, seriesResult: "4-3", standard: true }).total,
     COINS.CPU_LOSS * COINS.STANDARD_MULTIPLIER,
   );
+});
+
+test("Gauntlet and Playoff Run pay by their own boards", async () => {
+  const { gauntletStreakBoard, playoffRunBoard, GAUNTLET_STREAK_BOARD, PLAYOFF_RUNS_BOARD } =
+    await import("@/domain/progression/modeBoards");
+  const g = (user: string, won: boolean, minute: number, sr = "4-1") => ({
+    user_id: user,
+    user_won: won,
+    series_result: sr,
+    played_at: new Date(NOW.getTime() - 3600_000 + minute * 60_000).toISOString(),
+  });
+  // a: 6 straight wins; b: 3, a loss, then 2; c: too few games.
+  const games = [
+    ...[0, 1, 2, 3, 4, 5].map((m) => g("a", true, m)),
+    ...[10, 11, 12].map((m) => g("b", true, m)),
+    g("b", false, 13),
+    g("b", true, 14),
+    g("b", true, 15),
+    g("c", true, 20),
+  ];
+  const streaks = gauntletStreakBoard(games, NOW);
+  assert.deepEqual(
+    streaks.map((r) => [r.user_id, r.rank[0]]),
+    [
+      ["a", 6],
+      ["b", 3],
+    ],
+  );
+  // Playoff Run: a title ("won") beats any number of finals.
+  const runs = playoffRunBoard(
+    [
+      ...[0, 1, 2, 3, 4].map((m) => g("x", false, m, "2-1")),
+      ...[5, 6, 7, 8].map((m) => g("y", false, m, "0-1")),
+      g("y", true, 9),
+    ],
+    NOW,
+  );
+  assert.deepEqual(
+    runs.map((r) => r.user_id),
+    ["y", "x"],
+  );
+  const pay = ratingPayments([], NOW, [
+    { board: GAUNTLET_STREAK_BOARD, userIds: ["a", "b"] },
+    { board: PLAYOFF_RUNS_BOARD, userIds: ["y"] },
+    { board: "made-up", userIds: ["z"] },
+  ]);
+  assert.deepEqual(
+    pay.map((p) => [p.userId, p.ref, p.amount]),
+    [
+      ["a", "gauntlet-streak@2026-12-01T06", RATING_HOURLY.other[0]],
+      ["b", "gauntlet-streak@2026-12-01T06", RATING_HOURLY.other[1]],
+      ["y", "playoff-runs@2026-12-01T06", RATING_HOURLY.other[0]],
+    ],
+  );
+  assert.ok(!RATING_PAY_FORMATS.includes("playoff-run"), "Playoff Run's rating isn't paid twice");
 });
