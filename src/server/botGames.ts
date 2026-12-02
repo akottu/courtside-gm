@@ -23,6 +23,7 @@ import { isMysteryDraft, withHints } from "@/domain/cpu/mysteryBrain";
 import { modeStrength } from "@/domain/modes/modes";
 import { expandPackageRoster } from "@/domain/modes/packageDeal";
 import { xfactorSeries } from "@/domain/modes/xfactorSeries";
+import { runAgainstOneLevel } from "@/domain/cpu/cpuRating";
 import { rewardGame } from "./rewards";
 import type { Bot } from "@/domain/pvp/bots";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -92,6 +93,9 @@ const isArenaBotMode = (m: string): m is ArenaBotMode => (ARENA_BOT_MODES as rea
 export type BotMode = (typeof BOT_MODES)[number];
 
 /** Gauntlet ladder, as on app/gauntlet: five rounds per tier, Legend forever. */
+/** The CPU level an AI GM's Playoff Run plays every round against. */
+const BOT_RUN_TIER: CpuTier = "all-star";
+
 const GAUNTLET_TIERS: CpuDifficulty[] = ["rookie", "pro", "starter", "all-star", "superstar", "hall-of-fame", "legend"];
 const gauntletTier = (round: number): CpuDifficulty =>
   GAUNTLET_TIERS[Math.min(Math.floor((round - 1) / 5), GAUNTLET_TIERS.length - 1)];
@@ -324,7 +328,7 @@ function playSeededBotGame(
   const startBudget = mode === "deficit" ? (botShort ? deficitShort : 25) : sunk ? 50 : undefined;
   const cpuStart = mode === "deficit" ? (botShort ? 25 : deficitShort) : sunk ? 50 : 25;
   const cpuDifficulty: CpuDifficulty =
-    mode === "gauntlet" ? gauntletTier(gauntletRound) : mode === "playoff-run" ? "all-star" : (opponent ?? "starter");
+    mode === "gauntlet" ? gauntletTier(gauntletRound) : mode === "playoff-run" ? BOT_RUN_TIER : (opponent ?? "starter");
   const created = createModeDraft({
     category: poolId,
     pool: drawPool(poolId),
@@ -516,7 +520,8 @@ export async function playAndSaveBotGame(
     data.id as string,
     mode === "standard" ? "cpu" : "mode",
     opponent,
-    undefined,
+    // A Playoff Run is rated series by series, as a person's is; the bot's rounds are all against an All-Star CPU.
+    mode === "playoff-run" ? runAgainstOneLevel(game.series_result, game.user_won, BOT_RUN_TIER) : undefined,
     mode === "gauntlet" ? round : undefined,
     { moveCpu: false, aiGm: true },
   ).catch((e: Error) => e);

@@ -3,6 +3,7 @@
  * first, from real users, the site's AI GMs and the admins.
  */
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
+import { dailyTheme } from "@/domain/progression/dailyThemes";
 import type { Audience } from "./analyticsReport";
 
 export const ACTIVITY_PAGE_SIZE = 50;
@@ -69,6 +70,8 @@ export interface ActivityGame {
   oppRating: number;
   ratingChange: number | null;
   weekly: boolean;
+  /** That day's Daily Draft (not rated, like anyone's). */
+  daily: boolean;
 }
 
 export interface ActivityPage {
@@ -95,6 +98,9 @@ export interface ActivityRowIn {
   user_won: boolean;
   user_avg_rating: number | string;
   cpu_avg_rating: number | string;
+  /** The final team scores (chemistry in); older games saved only the averages. */
+  user_final_rating?: number | string | null;
+  cpu_final_rating?: number | string | null;
   rating_change: number | null;
   challenge_week: string | null;
 }
@@ -132,11 +138,17 @@ export function toActivityGame(
     opponent: opponentOf(row),
     won: row.user_won,
     score: scoreFor(row.series_result, row.user_won),
-    teamRating: Math.round(Number(row.user_avg_rating) * 10) / 10,
-    oppRating: Math.round(Number(row.cpu_avg_rating) * 10) / 10,
+    teamRating: Math.round(Number(row.user_final_rating ?? row.user_avg_rating) * 10) / 10,
+    oppRating: Math.round(Number(row.cpu_final_rating ?? row.cpu_avg_rating) * 10) / 10,
     ratingChange: row.rating_change,
     weekly: Boolean(row.challenge_week),
+    daily: isDailyDraft(row),
   };
+}
+
+/** A Standard game on its day's Daily Draft pool: the Daily Draft (src/data/homeLoaders loadDailyBoard). */
+export function isDailyDraft(row: Pick<ActivityRowIn, "mode" | "category" | "played_at" | "challenge_week">): boolean {
+  return row.mode === "cpu" && !row.challenge_week && row.category === dailyTheme(new Date(row.played_at)).theme.id;
 }
 
 /** Whether an audience filter shows a GM. Admins count with real users. */

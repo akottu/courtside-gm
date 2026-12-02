@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { luckWinProbability } from "@/domain/simulation/luck";
 import { luckySeriesOdds } from "@/domain/simulation/simulation";
+import { runAgainstOneLevel } from "@/domain/cpu/cpuRating";
 import { expectedScore, kFor, ratingChange, PROVISIONAL_GAMES } from "@/domain/pvp/rating";
 
 test("Luck: a 0.5 edge wins 55% and a perfect draft 99.9%, whatever the spread", () => {
@@ -40,4 +41,19 @@ test("Rating scale: 300 points is 64%, K doubles for a new player's first games"
   const lose = ratingChange(2100, 1000, false, 16);
   const win = ratingChange(2100, 1000, true, 16);
   assert.ok(lose <= -13 && win <= 2, `${lose} / ${win}`);
+});
+
+test("An AI GM's Playoff Run is rated series by series, like a person's", () => {
+  // Out in the semifinals: won one, lost one.
+  assert.deepEqual(runAgainstOneLevel("1-1", false, "all-star"), [
+    { tier: "all-star", won: true },
+    { tier: "all-star", won: false },
+  ]);
+  // Champion: three series won, none lost.
+  assert.deepEqual(
+    runAgainstOneLevel("3-0", true, "pro").map((r) => r.won),
+    [true, true, true],
+  );
+  // Out in the first round.
+  assert.deepEqual(runAgainstOneLevel("0-1", false, "rookie"), [{ tier: "rookie", won: false }]);
 });

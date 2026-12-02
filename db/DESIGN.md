@@ -150,7 +150,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `handle_new_user()` | Signup trigger: creates the profile | Trigger only |
 | `get_profile_by_username(uname)` | Public profile lookup | Everyone |
 | `get_leaderboard(min_games, limit)` | Net wins vs the CPU (capped at 100 rows) | Everyone |
-| `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200) | Everyone |
+| `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200), with the final team score (chemistry in) | Everyone |
 | `get_player_title_stats(user_id)` | Stats behind a GM title | Server |
 | `bump_rating(user, format, change, won)` | Change a player's rating in one statement | Server |
 | `bump_cpu_rating(mode, tier, change, won)` | Change a CPU level's rating in one statement | Server |

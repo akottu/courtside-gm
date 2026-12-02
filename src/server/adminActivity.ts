@@ -12,7 +12,7 @@ import {
 import { easternDayHour, type Audience } from "@/domain/site/analyticsReport";
 
 const COLUMNS =
-  "id, played_at, user_id, mode, category, opponent_name, cpu_tier, series_result, user_won, user_avg_rating, cpu_avg_rating, rating_change, challenge_week";
+  "id, played_at, user_id, mode, category, opponent_name, cpu_tier, series_result, user_won, user_avg_rating, cpu_avg_rating, user_final_rating, cpu_final_rating, rating_change, challenge_week";
 const BOT_LIST = `(${BOT_IDS.join(",")})`;
 
 /**

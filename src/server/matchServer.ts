@@ -284,6 +284,9 @@ async function finishMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatc
       host: w.hostRatingChange,
       guest: w.guestRatingChange,
     });
+    // Each side's game row carries its change too, as CPU games do (game history, the activity feed).
+    w.games[0].rating_change = w.hostRatingChange;
+    w.games[1].rating_change = w.guestRatingChange;
   }
   const { error } = await db.from("games").insert(w.games);
   if (error) console.warn("[match] couldn't save game rows:", error.message);

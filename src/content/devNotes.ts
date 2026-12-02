@@ -62,12 +62,20 @@ export const DEV_NOTES: DevNote[] = [
         "Player ratings now run Bronze, Silver, Gold, Platinum and Diamond, each a metal with a shine on the draft card, and celebrities have their own pink.",
       ],
       ["No tiers on your ratings", "Your mode ratings are just numbers now, without Bronze-to-Diamond labels."],
+      [
+        "Standings show the final team score",
+        "The Daily Draft and Weekly Challenge standings now show and rank each team by its final score, chemistry and out-of-position penalties in, the same number as the results screen. Only the Daily Draft itself counts on its board, not other games that drew the same pool.",
+      ],
     ],
     fixed: [
       ["The Cut against CPUs is instant", "Bids no longer wait on the server, and the game no longer points you to Custom Game."],
       [
         "Players mixed up in pools",
         "Some pool players carried another player's identity, so two different players could never come up in the same draft. Every player is himself again.",
+      ],
+      [
+        "Online games show your rating change",
+        "Your game history now shows how much each online game moved your rating, as it does for games against the CPU. AI GMs' Playoff Runs are rated like anyone's.",
       ],
     ],
   },

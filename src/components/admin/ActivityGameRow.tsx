@@ -40,6 +40,11 @@ export default function ActivityGameRow({ game, now }: { game: ActivityGame; now
               Weekly
             </span>
           )}
+          {game.daily && (
+            <span className="rounded-full border border-brand-500/40 px-1.5 text-2xs font-bold uppercase tracking-wide text-brand-300">
+              Daily
+            </span>
+          )}
         </div>
         <p className="mt-0.5 text-sm text-neutral-300">
           {savedModeName(game.mode)} · {categoryName(game.pool)} · vs {game.opponent}
