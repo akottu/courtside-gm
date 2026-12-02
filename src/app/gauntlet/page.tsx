@@ -10,7 +10,7 @@ import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
 import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
 import { chemistryBoost } from "@/domain/draft/chemistry";
-import { DIFFICULTY_LABELS, type CpuDifficulty } from "@/domain/cpu/cpu";
+import { cpuTierColor, DIFFICULTY_LABELS, type CpuDifficulty } from "@/domain/cpu/cpu";
 import { createModeDraft, rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool } from "@/domain/players/pools";
@@ -34,14 +34,14 @@ export default function GauntletPage() {
 // stored as "gauntlet" in group_matches, is shown as The Cut.)
 
 // ── 7 tiers, 5 rounds each; Legend runs until you lose ─────
-const GAUNTLET_TIERS: { name: string; difficulty: CpuDifficulty; color: string; emoji: string; rounds: number }[] = [
-  { name: "Rookie", difficulty: "rookie", color: "text-green-400", emoji: "🌱", rounds: 5 },
-  { name: "Pro", difficulty: "pro", color: "text-green-300", emoji: "⚡", rounds: 5 },
-  { name: "Starter", difficulty: "starter", color: "text-brand-400", emoji: "🏀", rounds: 5 },
-  { name: "All-Star", difficulty: "all-star", color: "text-brand-300", emoji: "⭐", rounds: 5 },
-  { name: "All-NBA", difficulty: "superstar", color: "text-red-400", emoji: "💫", rounds: 5 },
-  { name: "Hall of Fame", difficulty: "hall-of-fame", color: "text-red-500", emoji: "🏛️", rounds: 5 },
-  { name: "Legend", difficulty: "legend", color: "text-purple-400", emoji: "👑", rounds: Infinity },
+const GAUNTLET_TIERS: { name: string; difficulty: CpuDifficulty; emoji: string; rounds: number }[] = [
+  { name: "Rookie", difficulty: "rookie", emoji: "🌱", rounds: 5 },
+  { name: "Pro", difficulty: "pro", emoji: "⚡", rounds: 5 },
+  { name: "Starter", difficulty: "starter", emoji: "🏀", rounds: 5 },
+  { name: "All-Star", difficulty: "all-star", emoji: "⭐", rounds: 5 },
+  { name: "All-NBA", difficulty: "superstar", emoji: "💫", rounds: 5 },
+  { name: "Hall of Fame", difficulty: "hall-of-fame", emoji: "🏛️", rounds: 5 },
+  { name: "Legend", difficulty: "legend", emoji: "👑", rounds: Infinity },
 ];
 
 function tierIndexForRound(round: number): number {
@@ -104,16 +104,10 @@ function clearRun() {
 
 const wins = (n: number) => `${n} win${n === 1 ? "" : "s"}`;
 
-// Tier colours as hex, for the ladder bars (the tier table keeps text classes).
-const TIER_HEX: Record<string, string> = {
-  Rookie: "#4ade80",
-  Pro: "#86efac",
-  Starter: "#fbbf24",
-  "All-Star": "#fcd34d",
-  "All-NBA": "#f87171",
-  "Hall of Fame": "#ef4444",
-  Legend: "#c084fc",
-};
+// Tier colours as hex, by tier name (the CPU levels' yellow-to-red gradient).
+const TIER_HEX: Record<string, string> = Object.fromEntries(
+  GAUNTLET_TIERS.map((t) => [t.name, cpuTierColor(t.difficulty)]),
+);
 
 const BEST_KEY = "cgm-gauntlet-best";
 

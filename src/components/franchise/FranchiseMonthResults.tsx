@@ -60,7 +60,7 @@ function Loaded({ result }: { result: MonthResult }) {
   const selected = picked ?? final;
   const champ = result.standings.find((t) => t.userId === result.champion);
   const mine = meId ? result.standings.find((t) => t.userId === meId) : undefined;
-  const myPrize = mine && !mine.bot ? franchisePrize(mine.userId, result.bracket, result.champion) : 0;
+  const myPrize = mine ? franchisePrize(mine.userId, result.bracket, result.champion) : 0;
 
   return (
     <div className="flex flex-col gap-4">
@@ -74,7 +74,7 @@ function Loaded({ result }: { result: MonthResult }) {
         </p>
         <p className="text-sm text-neutral-300">
           {result.standings.length} teams
-          {champ && !champ.bot && (
+          {champ && (
             <>
               {" "}
               · the champion took <Coins amount={COINS.FRANCHISE_CHAMPION} />
@@ -106,7 +106,7 @@ function Loaded({ result }: { result: MonthResult }) {
           <SectionLabel id="fs-h">Final standings</SectionLabel>
           <p className="text-xs text-neutral-400">Team score when the month ended. Tap a team for its roster.</p>
         </div>
-        <PrizeLine prizes={FRANCHISE_PRIZES} when="paid" note="By playoff finish. AI GMs don't collect." />
+        <PrizeLine prizes={FRANCHISE_PRIZES} when="paid" note="By playoff finish." />
         <FranchiseStandings result={result} meId={meId} />
       </section>
     </div>

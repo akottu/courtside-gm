@@ -25,7 +25,7 @@ import PoolPlayersSheet from "@/components/draft/PoolPlayersSheet";
 import { POOL_GROUPS } from "@/domain/players/poolGroups";
 import { usePoolUnlockSync } from "@/hooks/usePoolUnlockSync";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
-import type { CpuDifficulty } from "@/domain/cpu/cpu";
+import { CPU_TIER_COLORS, type CpuDifficulty } from "@/domain/cpu/cpu";
 import { CPU_START_RATINGS } from "@/domain/pvp/rating";
 import { useCpuRatings } from "@/hooks/useCpuRatings";
 import { viablePools } from "@/domain/players/randomPool";
@@ -33,6 +33,7 @@ import { setupHref } from "@/data/lastSetup";
 import { GAME_MODES } from "@/domain/modes/modes";
 import { modeInfo } from "@/components/home/modeInfo";
 import { DEFAULT_POOL } from "@/domain/types";
+import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";
 const CPU_RANDOM_KEY = "cgm-cpu-random";
@@ -66,49 +67,49 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; color: str
     value: "rookie",
     label: "Rookie",
     full: "Rookie",
-    color: "#4ade80",
+    color: CPU_TIER_COLORS["rookie"],
     desc: "A beginner: misjudges players and spends too much on whoever comes up first.",
   },
   {
     value: "pro",
     label: "Pro",
     full: "Pro",
-    color: "#86efac",
+    color: CPU_TIER_COLORS["pro"],
     desc: "Knows the basics, but its reads are loose and its bids wander.",
   },
   {
     value: "starter",
     label: "Starter",
     full: "Starter",
-    color: "#fbbf24",
+    color: CPU_TIER_COLORS["starter"],
     desc: "A fair opponent: sensible prices, and it starts thinking ahead.",
   },
   {
     value: "all-star",
     label: "All-Star",
     full: "All-Star",
-    color: "#fcd34d",
+    color: CPU_TIER_COLORS["all-star"],
     desc: "Guesses what you'll bid and plays the rest of the draft out before it bids.",
   },
   {
     value: "superstar",
     label: "All-NBA",
     full: "All-NBA",
-    color: "#f87171",
+    color: CPU_TIER_COLORS["superstar"],
     desc: "Sharp reads on every player, and it rarely wastes money.",
   },
   {
     value: "hall-of-fame",
     label: "HOF",
     full: "Hall of Fame",
-    color: "#ef4444",
+    color: CPU_TIER_COLORS["hall-of-fame"],
     desc: "Plays the draft out many ways before every bid.",
   },
   {
     value: "legend",
     label: "Legend",
     full: "Legend",
-    color: "#c084fc",
+    color: CPU_TIER_COLORS["legend"],
     desc: "As sharp as the CPU gets: sees every player as he is and plans each bid to the end.",
   },
 ];
@@ -185,6 +186,7 @@ function PoolCardBody({
   hrefFor,
   fullWidth,
   onPurchase,
+  tooSmallFor,
 }: {
   poolId: string;
   wins: number;
@@ -195,6 +197,8 @@ function PoolCardBody({
   hrefFor: (poolId: string) => string;
   fullWidth?: boolean;
   onPurchase?: (poolId: string, cost: number) => void;
+  /** The chosen mode needs more players than this pool has: shown, not playable. */
+  tooSmallFor?: string | null;
 }) {
   const info = poolDisplayInfo(poolId);
   const cond = getPoolCondition(poolId);
@@ -243,6 +247,20 @@ function PoolCardBody({
           {canAfford ? `Unlock for ${cost.toLocaleString()}` : `${cost.toLocaleString()} to unlock`}
         </span>
       </button>
+    );
+  }
+
+  // Owned, but too few players for the chosen mode.
+  if (tooSmallFor) {
+    return (
+      <div
+        className={`flex min-h-[76px] flex-col gap-1.5 rounded-[18px] border border-neutral-900 bg-surface-sunken p-3.5 pr-10 ${fw}`}
+      >
+        <PoolLabel id={poolId} name={info.name} className="text-[15px] font-bold text-neutral-400" />
+        <span className="text-xs text-neutral-500">
+          {poolSize(poolId)} players · too few for {tooSmallFor}
+        </span>
+      </div>
     );
   }
 
@@ -318,6 +336,12 @@ export default function CpuPage() {
   const levelForGame = (): CpuDifficulty =>
     randomLevel ? CPU_TIERS[Math.floor(Math.random() * CPU_TIERS.length)].value : cpuDiff;
   const hrefFor = (poolId: string) => setupHref({ mode, category: poolId, difficulty: levelForGame() });
+  /** The chosen mode's name when this pool is too small for it (src/domain/modes/poolNeeds). */
+  //  Only the modes that need more than the usual ten are checked here.
+  const tooSmallFor = (poolId: string) =>
+    poolPlayersNeeded(mode) > 10 && poolSize(poolId) < poolPlayersNeeded(mode)
+      ? (modeInfo(mode)?.name ?? "this mode")
+      : null;
 
   // Load saved difficulty on mount
   useEffect(() => {
@@ -540,7 +564,7 @@ export default function CpuPage() {
                   <button
                     onClick={() => {
                       // Only pools you've unlocked (a locked one would bounce you straight back here).
-                      const open = viablePools(mode === "full-gm" ? 26 : 10).filter((id) =>
+                      const open = viablePools(poolPlayersNeeded(mode)).filter((id) =>
                         isPoolUnlocked(id, wins, purchasedPools, unlockedPools),
                       );
                       router.push(hrefFor(open[Math.floor(Math.random() * open.length)] ?? starterPool));
@@ -647,6 +671,7 @@ export default function CpuPage() {
                       purchasedPools={purchasedPools}
                       unlockedPools={unlockedPools}
                       hrefFor={hrefFor}
+                      tooSmallFor={tooSmallFor(poolId)}
                       onPurchase={handlePurchase}
                     />
                   ))}

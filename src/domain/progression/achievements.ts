@@ -1,3 +1,4 @@
+import { MODE_UNLOCK_GAMES, MODE_UNLOCKS } from "./modeUnlocks";
 import playersData from "@/content/players.json";
 import { FRANCHISES, franchiseOf } from "./cosmetics";
 import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
@@ -23,7 +24,8 @@ export type AchievementCategory =
   | "Upsets"
   | "Head-to-head"
   | "Groups"
-  | "Weekly challenge";
+  | "Weekly challenge"
+  | "Modes";
 
 export const CATEGORY_ORDER: AchievementCategory[] = [
   "Milestones",
@@ -34,6 +36,7 @@ export const CATEGORY_ORDER: AchievementCategory[] = [
   "Head-to-head",
   "Groups",
   "Weekly challenge",
+  "Modes",
   "Franchises",
   "Legends",
 ];
@@ -58,6 +61,8 @@ export interface Totals {
   groupsPlayed: number;
   groupsWon: number;
   challengeWeeks: Set<string>;
+  /** Games played in each mode (games.mode). */
+  playedByMode: Record<string, number>;
 }
 
 interface Achievement {
@@ -780,6 +785,20 @@ add(
   "Win a group draft as the lowest seed.",
   grp((e) => e.place === 1 && e.seed === e.size),
 );
+
+// Modes: one for each mode opened by playing the one before it (src/domain/progression/modeUnlocks).
+for (const m of MODE_UNLOCKS) {
+  const parent = MODE_UNLOCKS.find((p) => p.id === m.after);
+  if (!parent?.savedMode) continue;
+  const saved = parent.savedMode;
+  add(
+    "Modes",
+    `mode-${m.id}`,
+    `${m.name} Unlocked`,
+    `Play ${MODE_UNLOCK_GAMES} ${parent.name} games against the CPU to open ${m.name}.`,
+    (e, t) => isGame(e) && (t.playedByMode[saved] ?? 0) >= MODE_UNLOCK_GAMES,
+  );
+}
 
 // Weekly challenge (5)
 const ch = (x: GameRecord) => Boolean(x.challenge_week);
@@ -3729,12 +3748,15 @@ export function evaluateAchievements(events: AchievementEvent[]): Map<string, st
     groupsPlayed: 0,
     groupsWon: 0,
     challengeWeeks: new Set(),
+    playedByMode: {},
   };
   const unlocked = new Map<string, string>();
   for (const e of sorted) {
     if (isGame(e)) {
       const x = e.game;
       t.played++;
+      const m = e.game.mode ?? "cpu";
+      t.playedByMode[m] = (t.playedByMode[m] ?? 0) + 1;
       if (x.challenge_week) t.challengeWeeks.add(x.challenge_week);
       if (x.user_won) {
         t.won++;

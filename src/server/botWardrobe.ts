@@ -8,6 +8,7 @@ import { planBotErrand } from "@/domain/pvp/botWardrobe";
 import type { Bot } from "@/domain/pvp/bots";
 import { syncPoolUnlocks } from "./rewards";
 import { buyItem } from "./shop";
+import { modeStatusFor } from "./modeUnlocks";
 
 /**
  * One shopping errand for an AI GM (src/domain/pvp/botWardrobe): works out
@@ -43,6 +44,9 @@ export async function botShop(db: SupabaseClient, bot: Bot, visit: number): Prom
       pools: POOL_CONDITIONS.filter(
         (c) => c.cost > 0 && !bought.includes(c.poolId) && isPoolTierUnlocked(c.poolId, wins ?? 0, unlocked),
       ).map((c) => ({ id: c.poolId, name: poolDisplayInfo(c.poolId).name, cost: c.cost })),
+      modes: (await modeStatusFor(db, bot.id))
+        .filter((m) => !m.unlocked)
+        .map((m) => ({ id: m.id, name: m.name, cost: m.cost })),
     },
     visit,
   );

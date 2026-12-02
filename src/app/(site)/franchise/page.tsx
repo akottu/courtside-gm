@@ -290,7 +290,7 @@ export default function FranchisePage() {
             <PrizeLine
               prizes={FRANCHISE_PRIZES}
               when="when the month ends"
-              note={`Paid by how far you go in the playoffs; the top ${FRANCHISE_PLAYOFF_TEAMS} get in. AI GMs don't collect.`}
+              note={`Paid by how far you go in the playoffs; the top ${FRANCHISE_PLAYOFF_TEAMS} get in.`}
             />
             {data && data.league.length === 0 && (
               <p className="text-sm text-neutral-400">Nobody has signed anyone yet.</p>

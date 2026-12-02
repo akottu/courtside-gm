@@ -17,6 +17,7 @@ import FriendsList from "@/components/social/FriendsList";
 import GmLabel from "@/components/ui/GmLabel";
 import NotificationPrefs from "@/components/profile/NotificationPrefs";
 import DeleteAccount from "@/components/profile/DeleteAccount";
+import ModesTab from "@/components/modes/ModesTab";
 import PoolUnlockProgress from "@/components/progression/PoolUnlockProgress";
 import SavedGameCard from "@/components/results/SavedGameCard";
 import GmName from "@/components/play/GmName";
@@ -69,7 +70,9 @@ export default function ProfilePage() {
   const [showAllCategories, setShowAllCategories] = useState(false);
   const [showAllH2H, setShowAllH2H] = useState(false);
   const [showAllGames, setShowAllGames] = useState(false);
-  const [profileTab, setProfileTab] = useState<"stats" | "history" | "friends" | "customize" | "pools">("stats");
+  const [profileTab, setProfileTab] = useState<"stats" | "history" | "friends" | "customize" | "pools" | "modes">(
+    "stats",
+  );
 
   const headToHead = useMemo(() => {
     const byOpp = new Map<string, { name: string; wins: number; losses: number }>();
@@ -157,7 +160,7 @@ export default function ProfilePage() {
           </div>
           {/* Profile tabs */}
           <div role="tablist" aria-label="Profile" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-            {(["stats", "history", "friends", "customize", "pools"] as const).map((t) => (
+            {(["stats", "history", "friends", "customize", "pools", "modes"] as const).map((t) => (
               <button
                 key={t}
                 role="tab"
@@ -177,7 +180,9 @@ export default function ProfilePage() {
                       ? "Friends"
                       : t === "customize"
                         ? "Customize"
-                        : "Pools"}
+                        : t === "pools"
+                          ? "Pools"
+                          : "Modes"}
               </button>
             ))}
           </div>
@@ -202,6 +207,8 @@ export default function ProfilePage() {
               <CollectionBook />
             </>
           )}
+
+          {profileTab === "modes" && <ModesTab />}
 
           {error && (
             <div className="rounded-xl border border-red-500/40 bg-red-500/5 px-4 py-3 text-sm text-red-300">

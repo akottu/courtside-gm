@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COINS, gameCoins } from "@/domain/progression/coins";
+import { isBot } from "@/domain/pvp/bots";
 import { RATING_PAY_SOURCE } from "@/domain/progression/ratingPay";
 import {
   checkMissions,
@@ -166,6 +167,12 @@ export async function rewardGame(
   run?: RunSeries[],
   /** Gauntlet: the round this game was, as the browser counts it (checked in gauntletLevelCleared). */
   gauntletRound?: number,
+  /**
+   * moveCpu false: only the player's rating moves. aiGm: an AI GM's game the
+   * server itself just played (src/server/botGames); it may be stamped earlier
+   * in the day, so the browser's time limit doesn't apply.
+   */
+  { moveCpu = true, aiGm = false }: { moveCpu?: boolean; aiGm?: boolean } = {},
 ): Promise<{ total: number; breakdown: Breakdown; rating: CpuRatingResult | null }> {
   const { data: game } = await db
     .from("games")
@@ -173,14 +180,15 @@ export async function rewardGame(
     .eq("id", gameId)
     .maybeSingle();
   if (!game || game.user_id !== userId) throw new HttpError(404, "Game not found.");
-  if (Date.now() - new Date(game.played_at as string).getTime() > REWARD_WINDOW_MS) {
+  if (aiGm && !isBot(userId)) throw new HttpError(403, "Not an AI GM.");
+  if (!aiGm && Date.now() - new Date(game.played_at as string).getTime() > REWARD_WINDOW_MS) {
     throw new HttpError(409, "This game is too old to reward.");
   }
 
   // The game's rating result against this CPU level (rated once; null when not rated).
   // Started now and collected at the end, so it runs alongside the coins.
   const ratingPromise = (
-    run ? ratePlayoffRun(db, userId, gameId, run) : rateCpuGame(db, userId, gameId, difficulty)
+    run ? ratePlayoffRun(db, userId, gameId, run) : rateCpuGame(db, userId, gameId, difficulty, { moveCpu })
   ).catch((err) => {
     console.warn("[rewards] couldn't rate the game:", err);
     return null;

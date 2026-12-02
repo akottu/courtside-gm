@@ -11,9 +11,8 @@ import FranchiseRoster, { asFranchisePlayer } from "./FranchiseRoster";
 /** A finished month's final standings; tap a team to see the roster it ended the month with. */
 export default function FranchiseStandings({ result, meId }: { result: MonthResult; meId: string | null }) {
   const [open, setOpen] = useState<string | null>(null);
-  // What each team won (AI GMs don't collect).
-  const prizeOf = (t: MonthResult["standings"][number]) =>
-    t.bot ? 0 : franchisePrize(t.userId, result.bracket, result.champion);
+  // What each team won.
+  const prizeOf = (t: MonthResult["standings"][number]) => franchisePrize(t.userId, result.bracket, result.champion);
   return (
     <ol className="flex flex-col">
       {result.standings.map((t) => {

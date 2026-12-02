@@ -25,18 +25,26 @@ export const easternDay = (t = new Date()) => easternMidnight(t).toISOString().s
 
 // ── Drafts played today ─────────────────────────────────────────
 
+/**
+ * Drafts played since midnight Eastern, by anyone (people and AI GMs), no
+ * padding. A head-to-head game saves a row for each side, so those count once.
+ */
 export async function loadDraftsToday(db: SupabaseClient): Promise<number | null> {
-  const now = new Date();
-  const inEastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
-  const todayStart = easternMidnight(now);
-  const { count: total } = await db
-    .from("games")
-    .select("id", { count: "exact", head: true })
-    .gte("played_at", todayStart.toISOString());
-  if (total === null) return null;
-  // Baseline padding: starts at 35 at midnight ET, adds ~4 per hour.
-  const hourOfDay = inEastern.getHours() + inEastern.getMinutes() / 60;
-  return total + Math.round(35 + hourOfDay * 4);
+  const since = easternMidnight(new Date()).toISOString();
+  const [solo, h2h] = await Promise.all([
+    db
+      .from("games")
+      .select("id", { count: "exact", head: true })
+      .gte("played_at", since)
+      .not("mode", "in", "(pvp_async,pvp_live)"),
+    db
+      .from("games")
+      .select("id", { count: "exact", head: true })
+      .gte("played_at", since)
+      .in("mode", ["pvp_async", "pvp_live"]),
+  ]);
+  if (solo.count === null || h2h.count === null) return null;
+  return solo.count + Math.ceil(h2h.count / 2);
 }
 
 // ── Featured GM ─────────────────────────────────────────────────

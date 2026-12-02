@@ -1,4 +1,5 @@
 import "server-only";
+import { requireModeOpen } from "./modeUnlocks";
 import { randomUUID } from "crypto";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
 import { authedUser, bidAmountOf, displayName, HttpError } from "./apiServer";
@@ -268,6 +269,7 @@ export async function handleGroup(
   switch (body.op) {
     case "online_lobby": {
       const mode = body.mode === "gauntlet" ? "gauntlet" : "playoff-run";
+      if (!trusted) await requireModeOpen(db, userId, mode === "gauntlet" ? "group-gauntlet" : "playoff-run");
       const { data: open } = await db
         .from("group_matches")
         .select("id")
@@ -304,6 +306,7 @@ export async function handleGroup(
 
     case "create": {
       const mode = body.mode === "gauntlet" ? "gauntlet" : "playoff-run";
+      if (!trusted) await requireModeOpen(db, userId, mode === "gauntlet" ? "group-gauntlet" : "playoff-run");
       const size = Number(body.size);
       // Gauntlet: one pool for every round, or (no category) a random pool each round.
       const category = mode === "gauntlet" && !body.category ? null : body.category;

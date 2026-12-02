@@ -4,7 +4,6 @@ import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
 import Coins from "@/components/ui/Coins";
 import { CHALLENGE_PRIZES as CHALLENGE_REWARDS } from "@/domain/progression/coins";
-import { isBot } from "@/domain/pvp/bots";
 import type { ChallengeStandingRow } from "@/data/gameRecords";
 
 function formatResult(row: ChallengeStandingRow): string {
@@ -64,11 +63,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
         >
           <span className="font-mono text-sm font-bold text-brand-400">{Number(row.team_rating).toFixed(1)}</span>
           {rank <= CHALLENGE_REWARDS.length ? (
-            isBot(row.user_id) ? (
-              <span className="text-3xs text-neutral-500">no coins</span>
-            ) : (
-              <Coins amount={CHALLENGE_REWARDS[rank - 1]} className="text-3xs" />
-            )
+            <Coins amount={CHALLENGE_REWARDS[rank - 1]} className="text-3xs" />
           ) : row.cpu_rating != null ? (
             <span className="font-mono text-3xs text-neutral-500">vs {Number(row.cpu_rating).toFixed(1)}</span>
           ) : null}

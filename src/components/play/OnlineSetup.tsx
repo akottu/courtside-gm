@@ -12,6 +12,8 @@ import { hoursLabel, ONLINE_GAUNTLET_ROUND_HOURS, roundHoursLabel } from "@/doma
 import { matchAction } from "@/hooks/matchClient";
 import { GAME_MODES, gameMode, isGameMode, type GameModeId } from "@/domain/modes/modes";
 import { useOnlineLobby } from "@/hooks/useOnline";
+import { useModeStatuses } from "@/hooks/useModeStatuses";
+import ModeUnlockActions from "@/components/modes/ModeUnlockActions";
 
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
@@ -45,6 +47,7 @@ export default function OnlineSetup() {
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const unlocks = useModeStatuses();
 
   if (loading) return null;
   if (!user) {
@@ -84,6 +87,7 @@ export default function OnlineSetup() {
   }
 
   const def = gameMode(mode);
+  const locked = unlocks.modes?.find((x) => x.id === mode && !x.unlocked) ?? null;
   return (
     <section aria-labelledby="find-h" className={`${onlineCard} flex w-full flex-col gap-4 p-5 text-left sm:p-[22px]`}>
       <h2 id="find-h" className="text-xl font-extrabold text-white">
@@ -108,6 +112,7 @@ export default function OnlineSetup() {
             >
               <Icon name={info.icon} className="shrink-0" style={{ color: info.color }} />{" "}
               <span className="truncate">{m.name}</span>
+              {!unlocks.isOpen(m.id) && <Icon name="lock" className="ml-auto shrink-0 text-neutral-500" />}
             </button>
           );
         })}
@@ -118,10 +123,14 @@ export default function OnlineSetup() {
           <Icon name="casino" /> Random pool · a day a move · rated as {def.name}
         </p>
       </div>
-      <button onClick={() => void run("quick")} disabled={busy} className={`${btnTeal} min-h-[60px] text-xl`}>
-        <Icon name="bolt" /> {busy ? "Finding a game…" : `Find a ${def.name} game`}
-      </button>
-      <p className="-mt-1 text-center text-xs text-neutral-400">
+      {locked ? (
+        <ModeUnlockActions status={locked} buy={unlocks.buy} />
+      ) : (
+        <button onClick={() => void run("quick")} disabled={busy} className={`${btnTeal} min-h-[60px] text-xl`}>
+          <Icon name="bolt" /> {busy ? "Finding a game…" : `Find a ${def.name} game`}
+        </button>
+      )}
+      <p className={`-mt-1 text-center text-xs text-neutral-400 ${locked ? "hidden" : ""}`}>
         Joins the oldest open game that fits, or opens one others can join. Some GMs are AI GMs, so there&apos;s always
         a game.{" "}
         <button

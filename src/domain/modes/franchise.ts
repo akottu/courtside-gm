@@ -302,7 +302,7 @@ export interface MonthResult {
   champion: string | null;
 }
 
-/** What the playoffs pay, by how far a team got (people only; AI GMs don't collect). */
+/** What the playoffs pay, by how far a team got. */
 export const FRANCHISE_PRIZES = [
   { label: "Champion", coins: COINS.FRANCHISE_CHAMPION },
   { label: "Finalist", coins: COINS.FRANCHISE_FINALIST },

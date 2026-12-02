@@ -12,7 +12,6 @@ import { useAuth } from "@/hooks/AuthContext";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { supabase } from "@/data/supabase";
 import { DAILY_PRIZES } from "@/domain/progression/coins";
-import { isBot } from "@/domain/pvp/bots";
 import Coins from "@/components/ui/Coins";
 import PrizeLine from "./PrizeLine";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
@@ -202,7 +201,7 @@ export default function DailyThemeCard({
           <PrizeLine
             prizes={REWARDS}
             when={past ? "paid" : "at midnight ET"}
-            note="AI GMs only fill empty spots, and their places aren't paid."
+            note="AI GMs only take spots no one else has reached, and they're paid like anyone."
             className="md:self-start"
           />
 
@@ -267,11 +266,7 @@ export default function DailyThemeCard({
                     </span>
                     <span className="flex w-14 shrink-0 flex-col items-end leading-tight">
                       <span className="font-mono text-sm font-bold text-brand-400">{e.avgRating.toFixed(1)}</span>
-                      {isBot(e.userId) ? (
-                        <span className="text-3xs text-neutral-500">no coins</span>
-                      ) : (
-                        <Coins amount={REWARDS[i]} className="text-3xs" />
-                      )}
+                      <Coins amount={REWARDS[i]} className="text-3xs" />
                     </span>
                   </li>
                 );

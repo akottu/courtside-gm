@@ -25,6 +25,10 @@ export const DEV_NOTES: DevNote[] = [
     headline: "Coins every hour for the top rated, Standard pays double, and livelier AI GMs.",
     added: [
       [
+        "Unlock modes as you go",
+        "Standard is open from the start; every other mode opens after 5 games in the one before it, or unlock it with coins. Each one is an achievement, and your profile has a Modes tab. Modes you'd already played stay open.",
+      ],
+      [
         "Hourly coins for the top rated",
         "The top 5 in every mode's ratings earn coins every hour they hold their spot, most in Standard. You need 5 rated games in the mode and one in the last two weeks to make the board.",
       ],
@@ -34,7 +38,7 @@ export const DEV_NOTES: DevNote[] = [
       ],
       [
         "AI GMs dress up",
-        "The AI GMs now spend their coins on what they've earned: jerseys, name colors, rings, titles and pools. Each roots for a team.",
+        "The AI GMs now earn coins like anyone and spend them on what they've earned: jerseys, name colors, rings, titles, pools and modes. Each roots for a team.",
       ],
     ],
     changed: [
@@ -44,6 +48,7 @@ export const DEV_NOTES: DevNote[] = [
         "The AI GMs now range from Rookie to Hall of Fame level, and their ratings show it.",
       ],
       ["Superstar is now All-NBA", "The CPU level between All-Star and Hall of Fame is called All-NBA everywhere."],
+      ["New CPU colors", "The seven CPU levels now run from yellow (Rookie) to red (Legend)."],
     ],
     fixed: [],
   },

@@ -6,11 +6,7 @@ import { useCachedState } from "@/hooks/useCachedState";
 import { easternDay, loadDraftsToday } from "@/data/homeLoaders";
 import { useHomeSeed } from "@/components/home/HomeSeed";
 
-/**
- * Small "X drafts today" line. Counts total games played today
- * (since midnight ET) plus a baseline bump so the number looks
- * healthy even during quiet hours.
- */
+/** Small "X drafts today" line: every draft played since midnight Eastern, people's and AI GMs'. */
 export default function PlayersToday() {
   const seed = useHomeSeed();
   const [cached, setCount] = useCachedState<number>(

@@ -53,6 +53,7 @@ import {
 } from "@/domain/pvp/pvpEngine";
 import type { SealedBid } from "@/domain/pvp/pvp";
 import { bidAmountOf, displayName, HttpError } from "./apiServer";
+import { requireModeOpen } from "./modeUnlocks";
 import { buildPrompt as buildRecapPrompt, recapPlayers, SYSTEM_HEAD_TO_HEAD, writeRecap } from "./recapAI";
 import { RECAP_FORMATS, recapFormatOf } from "@/domain/recap/recapShared";
 import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
@@ -512,6 +513,7 @@ export async function handleMatch(
   switch (body.op) {
     case "create": {
       const mode = modeOf(body.mode);
+      if (!isBot(userId)) await requireModeOpen(db, userId, mode.id);
       // No pool given: a random one big enough for the mode (Online always is).
       const randomPool = !body.category;
       const category = body.category ?? pickRandomPool(mode.poolSize);
@@ -585,6 +587,7 @@ export async function handleMatch(
       // Online: join the oldest open public game of this mode and pace;
       // otherwise open one. The pool is always random.
       const mode = modeOf(body.mode);
+      if (!isBot(userId)) await requireModeOpen(db, userId, mode.id);
       const format = body.format === "live" ? "live" : "rounds";
       const since = new Date(Date.now() - (format === "live" ? LIVE_LOBBY_MS : ASYNC_LOBBY_MS)).toISOString();
       let q = db

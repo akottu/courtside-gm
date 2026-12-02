@@ -70,9 +70,9 @@ export const COINS = {
   FRANCHISE_QUARTERFINAL: 300,
 } as const;
 
-/** What the Daily Draft board pays, 1st to 5th (the day after; AI GMs' places aren't paid). */
+/** What the Daily Draft board pays, 1st to 5th (the day after). */
 export const DAILY_PRIZES = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD, COINS.DAILY_4TH, COINS.DAILY_5TH];
-/** What the Weekly Challenge board pays, 1st to 5th (when the week ends; AI GMs' places aren't paid). */
+/** What the Weekly Challenge board pays, 1st to 5th (when the week ends). */
 export const CHALLENGE_PRIZES = [
   COINS.CHALLENGE_1ST,
   COINS.CHALLENGE_2ND,

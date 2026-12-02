@@ -58,6 +58,8 @@ export interface Wardrobe {
   achievements: string[];
   /** Pools it could buy now (unlocked, not bought, not free). */
   pools: { id: string; name: string; cost: number }[];
+  /** Modes it hasn't opened yet and could buy (src/domain/progression/modeUnlocks). */
+  modes?: { id: string; name: string; cost: number }[];
 }
 
 export interface BotErrand {
@@ -146,7 +148,20 @@ export function planBotErrand(bot: Bot, w: Wardrobe, visit: number): BotErrand |
   // A bot with no picture yet goes for one first.
   const errand = w.style.avatar ? roll("errand") : 0;
 
-  // Pools: about one errand in seven.
+  // Pools and modes: about one errand in seven between them.
+  if (errand >= 0.86 && (w.modes ?? []).length > 0 && roll("buy-kind") < 0.5) {
+    const m = pick(
+      [...(w.modes ?? [])]
+        .sort((a, b) => a.cost - b.cost || a.id.localeCompare(b.id))
+        .map((x) => ({ ...x, weight: 1 })),
+      roll("mode"),
+    );
+    if (!m || !affordable(m.cost)) return null;
+    return {
+      note: `unlocked ${m.name} (${m.cost})`,
+      buy: { column: "purchased_cosmetics", item: `mode:${m.id}`, cost: m.cost },
+    };
+  }
   if (errand >= 0.86) {
     const pool = pick(
       [...w.pools].sort((a, b) => a.id.localeCompare(b.id)).map((p) => ({ ...p, weight: 1 })),

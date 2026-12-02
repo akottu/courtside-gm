@@ -192,7 +192,7 @@ export default function WeeklyChallenge({
           <PrizeLine
             prizes={REWARDS}
             when={past ? "paid" : "when the week ends"}
-            note="AI GMs only fill empty spots, and their places aren't paid."
+            note="AI GMs only take spots no one else has reached, and they're paid like anyone."
             className="md:self-start"
           />
 

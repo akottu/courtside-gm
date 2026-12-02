@@ -23,7 +23,7 @@ import { isMysteryDraft, withHints } from "@/domain/cpu/mysteryBrain";
 import { modeStrength } from "@/domain/modes/modes";
 import { expandPackageRoster } from "@/domain/modes/packageDeal";
 import { xfactorSeries } from "@/domain/modes/xfactorSeries";
-import { rateCpuGame } from "./cpuRating";
+import { rewardGame } from "./rewards";
 import type { Bot } from "@/domain/pvp/bots";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
@@ -508,8 +508,21 @@ export async function playAndSaveBotGame(
     .select("id")
     .single();
   if (error || !data) return `${bot.name} ${mode}: ${error?.message ?? "not saved"}`;
-  const rated = await rateCpuGame(db, bot.id, data.id as string, opponent, { moveCpu: false }).catch(() => null);
+  // Paid and rated like anyone's game: game coins, Gauntlet levels, streak and
+  // missions (src/server/rewards). Its rating moves; the CPU's doesn't.
+  const reward = await rewardGame(
+    db,
+    bot.id,
+    data.id as string,
+    mode === "standard" ? "cpu" : "mode",
+    opponent,
+    undefined,
+    mode === "gauntlet" ? round : undefined,
+    { moveCpu: false, aiGm: true },
+  ).catch((e: Error) => e);
+  if (reward instanceof Error) return `${bot.name} ${mode}: saved, not rewarded (${reward.message})`;
+  const rated = reward.rating;
   return `${bot.name} ${mode} vs ${opponent}: ${game.user_won ? "won" : "lost"} ${game.series_result}${
     rated ? ` (${rated.change >= 0 ? "+" : ""}${rated.change})` : ""
-  }`;
+  } +${reward.total}c`;
 }

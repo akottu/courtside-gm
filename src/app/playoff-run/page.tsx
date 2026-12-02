@@ -16,7 +16,7 @@ import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import RosterSlot from "@/components/draft/RosterSlot";
 import { chemistryBoost, chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
 import {
-  DIFFICULTY_COLORS,
+  cpuTierColor,
   DIFFICULTY_LABELS,
   normalizeDifficulty,
   type CpuDifficulty,
@@ -360,9 +360,7 @@ function FieldPanel({ state }: { state: GroupState }) {
           <div key={gm.name} className="rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2">
             <div className="flex items-center justify-between gap-2">
               <span className="truncate text-sm font-semibold text-white">{gm.name}</span>
-              <span
-                className={`shrink-0 text-3xs font-bold uppercase ${DIFFICULTY_COLORS[gm.difficulty] ?? "text-neutral-400"}`}
-              >
+              <span className="shrink-0 text-3xs font-bold uppercase" style={{ color: cpuTierColor(gm.difficulty) }}>
                 {DIFFICULTY_LABELS[gm.difficulty]}
               </span>
             </div>

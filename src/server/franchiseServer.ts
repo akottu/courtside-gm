@@ -401,10 +401,9 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
       .select("month");
     if (!wrote || wrote.length === 0) return; // someone else finished it
 
-    // Prizes for the people in the playoffs (bots don't collect).
+    // Prizes for everyone in the playoffs, AI GMs included.
     const prize = (id: string) => franchisePrize(id, bracket, champion);
     for (const s of seeds) {
-      if (s.bot) continue;
       // The ledger row makes the prize happen once.
       const { error } = await db
         .from("coin_awards")

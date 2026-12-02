@@ -4,6 +4,7 @@ import { createServiceClient } from "@/server/supabaseServer";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { currentChallenge } from "@/domain/progression/weeklyChallenge";
 import { BOT_MODES, playAndSaveBotGame, playBotBoardGame } from "@/server/botGames";
+import { rewardGame } from "@/server/rewards";
 import { BOTS, type Bot } from "@/domain/pvp/bots";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { runBotTick } from "@/server/botTick";
@@ -173,11 +174,16 @@ async function playBoard(
       const now = Date.now();
       const from = dayStart ? dayStart.getTime() : now - 6 * 3_600_000;
       game.played_at = new Date(from + Math.random() * (now - from)).toISOString();
-      const { error } = await sb.from("games").insert(game);
-      if (error) {
-        log.push(`${bot.name}: ${error.message}`);
+      const { data: saved, error } = await sb.from("games").insert(game).select("id").single();
+      if (error || !saved) {
+        log.push(`${bot.name}: ${error?.message ?? "not saved"}`);
         break;
       }
+      // Paid like anyone's Daily or Weekly game (no rating: those boards aren't rated).
+      await rewardGame(sb, bot.id, saved.id as string, "cpu", undefined, undefined, undefined, {
+        moveCpu: false,
+        aiGm: true,
+      }).catch((e: Error) => log.push(`${bot.name}: not rewarded (${e.message})`));
       log.push(`${bot.name}: ${game.user_won ? "won" : "lost"} ${game.series_result} (${game.user_avg_rating})`);
       if (game.user_won) {
         winners++;

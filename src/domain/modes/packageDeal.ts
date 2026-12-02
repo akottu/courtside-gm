@@ -63,9 +63,12 @@ export function drawPairs(poolId: string): PlayerPair[] {
   }));
 }
 
-/** A new Package Deal draft against the CPU. */
+/** A new Package Deal draft against the CPU. The pool needs PACKAGE_PAIRS × 2 players. */
 export function createPackageDraft(poolId: string, difficulty: CpuDifficulty): DraftState {
   const pairs = drawPairs(poolId);
+  if (pairs.length < PACKAGE_PAIRS) {
+    throw new Error(`${poolId} has too few players for Package Deal (${PACKAGE_PAIRS * 2} needed).`);
+  }
   const draft = createModeDraft({
     category: poolId,
     pool: pairs.map((p) => standIn(p.id, p.players)),

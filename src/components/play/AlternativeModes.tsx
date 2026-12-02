@@ -21,6 +21,8 @@ import {
 } from "@/domain/progression/ratingPay";
 import Coins from "@/components/ui/Coins";
 import PrizeLine from "@/components/progression/PrizeLine";
+import ModeUnlockActions from "@/components/modes/ModeUnlockActions";
+import { useModeStatuses } from "@/hooks/useModeStatuses";
 import { matchAction } from "@/hooks/matchClient";
 import { groupAction } from "@/hooks/groupClient";
 import { useCpuRatings } from "@/hooks/useCpuRatings";
@@ -349,6 +351,12 @@ function ratingFormatOf(modeId: string): string | null {
 
 export default function AlternativeModes() {
   const { user, signInWithGoogle } = useAuth();
+  const unlocks = useModeStatuses();
+  /** A signed-in player's status for a locked mode (null when it's open, or signed out). */
+  const lockOf = (id: string) => {
+    const st = unlocks.modes?.find((x) => x.id === id);
+    return st && !st.unlocked ? st : null;
+  };
   const modes = MODES;
   // Nothing open until the player taps a mode; tapping it again closes it.
   const [modeId, setModeId] = useState<string | null>(null);
@@ -453,6 +461,23 @@ export default function AlternativeModes() {
   const panelAfter = openIndex < 0 ? -1 : Math.min(modes.length - 1, Math.floor(openIndex / cols) * cols + cols - 1);
 
   const panel = (mode: ModeInfo) => {
+    const locked = lockOf(mode.id);
+    if (locked) {
+      return (
+        <div
+          className="rounded-[18px] border p-4 sm:p-5"
+          style={{ borderColor: `${mode.color}55`, background: "#121212" }}
+        >
+          <h3 className="flex items-center gap-2 text-lg font-extrabold text-white">
+            <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />
+            {mode.name}
+            <Icon name="lock" className="text-[18px] text-neutral-400" />
+          </h3>
+          <p className="mb-3 mt-0.5 text-sm text-neutral-400">{mode.tagline}</p>
+          <ModeUnlockActions status={locked} buy={unlocks.buy} compact />
+        </div>
+      );
+    }
     const versus = mode.kind === "1v1";
     const online = versus && mode.plays.includes("Online");
     // Playoff Run and The Cut: against all seven CPU levels at once (no level to pick), or online.
@@ -710,6 +735,9 @@ export default function AlternativeModes() {
                   >
                     {m.name}
                   </span>
+                  {!m.soon && lockOf(m.id) && (
+                    <Icon name="lock" className="shrink-0 text-[16px] text-neutral-500" aria-label="Locked" />
+                  )}
                 </span>
                 <span className="text-xs leading-snug text-neutral-400 sm:text-[13px]">{m.tagline}</span>
                 {m.soon && (
