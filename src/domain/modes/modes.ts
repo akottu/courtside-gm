@@ -96,7 +96,7 @@ export const GAME_MODES: GameModeDef[] = [
     name: "Deficit",
     emoji: "📉",
     color: ALT_MODE_COLOR,
-    tagline: "One GM starts $5–15 short",
+    tagline: "Either GM (you or the CPU) may start $5–15 short · ratings count the gap",
     rules: "standard",
     budget: STARTING_BUDGET,
     poolSize: 10,

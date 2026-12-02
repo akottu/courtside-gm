@@ -106,7 +106,7 @@ const MODES: ModeInfo[] = [
     emoji: "📉",
     color: ALT_MODE_COLOR,
     href: "/deficit",
-    tagline: "One GM starts $5–15 short",
+    tagline: "Either GM (you or the CPU) may start $5–15 short · ratings count the gap",
     kind: "1v1",
     plays: EVERYWHERE,
   },

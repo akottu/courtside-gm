@@ -98,6 +98,11 @@ function DeficitInner() {
       <span className={`font-bold ${userShort ? "text-red-400" : "text-emerald-400"}`}>
         {userShort ? `$${gap} short` : `$${gap} ahead`}
       </span>
+      <span className="mt-0.5 block text-violet-300/80">
+        {userShort
+          ? "Starting short: a win is worth more rating than usual, and a loss costs less."
+          : "Starting ahead: a win is worth less rating than usual, and a loss costs more."}
+      </span>
     </div>
   );
 
