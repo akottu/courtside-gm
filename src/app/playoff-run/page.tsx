@@ -41,6 +41,7 @@ import {
   type GroupResults,
   type GroupState,
 } from "@/domain/pvp/groupDraft";
+import { jerseyNumber } from "@/domain/types";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
@@ -211,7 +212,12 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
   return (
     <div className="flex w-full animate-pop flex-col items-center gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-5 text-center">
       <div className="flex items-center gap-2.5">
-        <PlayerSilhouette teams={h.player.teams} number={h.player.number} name={h.player.name} className="h-10 w-10" />
+        <PlayerSilhouette
+          teams={h.player.teams}
+          number={jerseyNumber(h.player)}
+          name={h.player.name}
+          className="h-10 w-10"
+        />
         <p className="text-sm text-neutral-400">{h.player.name}</p>
       </div>
       <div className="grid w-full grid-cols-2 gap-x-4 gap-y-1 text-sm">

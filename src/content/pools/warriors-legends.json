@@ -52,56 +52,6 @@
     "season": 1975
   },
   {
-    "entryId": "wilt-chamberlain-warriors-1964-warriors-legends",
-    "playerId": 4,
-    "name": "Wilt Chamberlain",
-    "number": 13,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "76ers",
-      "Lakers"
-    ],
-    "rating": 96,
-    "accolades": [
-      "MVP",
-      "5x Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1964
-  },
-  {
-    "entryId": "joe-fulks-warriors-1947-warriors-legends",
-    "playerId": 2406,
-    "name": "Joe Fulks",
-    "number": 10,
-    "positions": [
-      "PF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 95,
-    "accolades": [
-      "Champion",
-      "Scoring Champ",
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1947
-  },
-  {
     "entryId": "kevin-durant-warriors-2018-warriors-legends",
     "playerId": 16,
     "name": "Kevin Durant",
@@ -132,6 +82,32 @@
     "season": 2018
   },
   {
+    "entryId": "wilt-chamberlain-warriors-1964-warriors-legends",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Lakers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "5x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1964
+  },
+  {
     "entryId": "draymond-green-warriors-2016-warriors-legends",
     "playerId": 62,
     "name": "Draymond Green",
@@ -155,55 +131,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 2016
-  },
-  {
-    "entryId": "neil-johnston-warriors-1956-warriors-legends",
-    "playerId": 3150,
-    "name": "Neil Johnston",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Champion",
-      "3x Scoring Champ",
-      "4x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1956
-  },
-  {
-    "entryId": "paul-arizin-warriors-1956-warriors-legends",
-    "playerId": 255,
-    "name": "Paul Arizin",
-    "number": 11,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Champion",
-      "Scoring Champ",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1956
   },
   {
     "entryId": "andre-iguodala-warriors-2015-warriors-legends",
@@ -260,31 +187,6 @@
     "season": 2007
   },
   {
-    "entryId": "ed-sadowski-warriors-1949-warriors-legends",
-    "playerId": 4723,
-    "name": "Ed Sadowski",
-    "number": 14,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Rebels",
-      "Celtics",
-      "Bullets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1949
-  },
-  {
     "entryId": "klay-thompson-warriors-2016-warriors-legends",
     "playerId": 63,
     "name": "Klay Thompson",
@@ -337,32 +239,6 @@
     "season": 1991
   },
   {
-    "entryId": "andy-phillip-warriors-1951-warriors-legends",
-    "playerId": 353,
-    "name": "Andy Phillip",
-    "number": 7,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Stags",
-      "Pistons",
-      "Celtics"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
     "entryId": "bernard-king-warriors-1982-warriors-legends",
     "playerId": 99,
     "name": "Bernard King",
@@ -413,29 +289,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1992
-  },
-  {
-    "entryId": "howie-dallmar-warriors-1948-warriors-legends",
-    "playerId": 1924,
-    "name": "Howie Dallmar",
-    "number": 12,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Champion",
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1948
   },
   {
     "entryId": "jerry-lucas-warriors-1971-warriors-legends",
@@ -572,6 +425,30 @@
     "season": 2013
   },
   {
+    "entryId": "joe-fulks-warriors-1947-warriors-legends",
+    "playerId": 2406,
+    "name": "Joe Fulks",
+    "number": 10,
+    "positions": [
+      "PF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "Scoring Champ",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
     "entryId": "latrell-sprewell-warriors-1997-warriors-legends",
     "playerId": 129,
     "name": "Latrell Sprewell",
@@ -599,28 +476,6 @@
     "season": 1997
   },
   {
-    "entryId": "leo-mogus-warriors-1950-warriors-legends",
-    "playerId": 3946,
-    "name": "Leo Mogus",
-    "number": 18,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Huskies",
-      "Jets"
-    ],
-    "rating": 88,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
     "entryId": "nate-thurmond-warriors-1974-warriors-legends",
     "playerId": 95,
     "name": "Nate Thurmond",
@@ -644,6 +499,55 @@
     "rings": 0,
     "draftYear": null,
     "season": 1974
+  },
+  {
+    "entryId": "neil-johnston-warriors-1956-warriors-legends",
+    "playerId": 3150,
+    "name": "Neil Johnston",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "3x Scoring Champ",
+      "4x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1956
+  },
+  {
+    "entryId": "paul-arizin-warriors-1956-warriors-legends",
+    "playerId": 255,
+    "name": "Paul Arizin",
+    "number": 11,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1956
   },
   {
     "entryId": "jeff-mullins-warriors-1969-warriors-legends",
@@ -883,6 +787,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -920,77 +825,6 @@
     "rings": 0,
     "draftYear": 1976,
     "season": 1980
-  },
-  {
-    "entryId": "tom-gola-warriors-1960-warriors-legends",
-    "playerId": 658,
-    "name": "Tom Gola",
-    "number": 15,
-    "positions": [
-      "SG",
-      "PG",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Knicks"
-    ],
-    "rating": 85,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1960
-  },
-  {
-    "entryId": "tom-meschery-warriors-1964-warriors-legends",
-    "playerId": 3875,
-    "name": "Tom Meschery",
-    "number": 14,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1960s-1970s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "SuperSonics"
-    ],
-    "rating": 85,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1961,
-    "season": 1964
-  },
-  {
-    "entryId": "vern-gardner-warriors-1950-warriors-legends",
-    "playerId": 2442,
-    "name": "Vern Gardner",
-    "number": 12,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 85,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
   },
   {
     "entryId": "world-b-free-warriors-1981-warriors-legends",
@@ -1037,23 +871,104 @@
     ],
     "rating": 85,
     "accolades": [],
-    "country": "",
+    "country": "Lithuania",
     "rings": 0,
     "draftYear": 1987,
     "season": 1992
   },
   {
-    "entryId": "george-senesky-warriors-1951-warriors-legends",
-    "playerId": 4833,
-    "name": "George Senesky",
-    "number": 8,
+    "entryId": "andy-phillip-warriors-1951-warriors-legends",
+    "playerId": 353,
+    "name": "Andy Phillip",
+    "number": 7,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "1940s-1950s",
     "team": "Warriors",
     "teams": [
-      "Warriors"
+      "Warriors",
+      "Stags",
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "butch-beard-warriors-1975-warriors-legends",
+    "playerId": 1252,
+    "name": "Butch Beard",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Hawks",
+      "Cavaliers",
+      "SuperSonics",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1969,
+    "season": 1975
+  },
+  {
+    "entryId": "john-lucas-warriors-1979-warriors-legends",
+    "playerId": 3592,
+    "name": "John Lucas",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Rockets",
+      "Bullets",
+      "Spurs",
+      "Bucks",
+      "SuperSonics"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1979
+  },
+  {
+    "entryId": "jordan-poole-warriors-2022-warriors-legends",
+    "playerId": 511,
+    "name": "Jordan Poole",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Wizards",
+      "Pelicans"
     ],
     "rating": 84,
     "accolades": [
@@ -1062,7 +977,7 @@
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1951
+    "season": 2022
   },
   {
     "entryId": "kevon-looney-warriors-2023-warriors-legends",
@@ -1117,6 +1032,55 @@
     "season": 1984
   },
   {
+    "entryId": "mitch-richmond-warriors-1991-warriors-legends",
+    "playerId": 102,
+    "name": "Mitch Richmond",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Kings",
+      "Wizards",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "tom-meschery-warriors-1964-warriors-legends",
+    "playerId": 3875,
+    "name": "Tom Meschery",
+    "number": 14,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1961,
+    "season": 1964
+  },
+  {
     "entryId": "andris-biedri-warriors-2008-warriors-legends",
     "playerId": 1311,
     "name": "Andris Biedriņš",
@@ -1132,7 +1096,7 @@
     ],
     "rating": 83,
     "accolades": [],
-    "country": "",
+    "country": "Latvia",
     "rings": 0,
     "draftYear": 2004,
     "season": 2008
@@ -1235,6 +1199,58 @@
     "rings": 0,
     "draftYear": null,
     "season": 1982
+  },
+  {
+    "entryId": "tom-gola-warriors-1960-warriors-legends",
+    "playerId": 658,
+    "name": "Tom Gola",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1960
+  },
+  {
+    "entryId": "rod-higgins-warriors-1989-warriors-legends",
+    "playerId": 2851,
+    "name": "Rod Higgins",
+    "number": 22,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bulls",
+      "Spurs",
+      "Kings",
+      "Cavaliers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1989
   },
   {
     "entryId": "clyde-lee-warriors-1968-warriors-legends",

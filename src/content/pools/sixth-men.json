@@ -125,7 +125,7 @@
     "accolades": [
       "2x Sixth Man"
     ],
-    "country": "USA",
+    "country": "Germany",
     "rings": 0,
     "draftYear": null,
     "season": 1992
@@ -232,7 +232,7 @@
     "accolades": [
       "Sixth Man of the Year"
     ],
-    "country": "USA",
+    "country": "Germany",
     "rings": 0,
     "draftYear": null,
     "season": 1991
@@ -390,7 +390,7 @@
       "Champion",
       "Sixth Man of the Year"
     ],
-    "country": "USA",
+    "country": "Croatia",
     "rings": 1,
     "draftYear": null,
     "season": 1996
@@ -1054,6 +1054,7 @@
     "playerId": 159,
     "name": "Jordan Clarkson",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "SG",
       "PG"

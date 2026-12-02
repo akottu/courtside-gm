@@ -298,28 +298,6 @@
     "season": 2002
   },
   {
-    "entryId": "herm-schaefer-lakers-1949-jersey-24",
-    "playerId": 4774,
-    "name": "Herm Schaefer",
-    "number": 24,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1949
-  },
-  {
     "entryId": "paul-millsap-jazz-2012-jersey-24",
     "playerId": 3916,
     "name": "Paul Millsap",
@@ -575,7 +553,7 @@
     ],
     "rating": 85,
     "accolades": [],
-    "country": "USA",
+    "country": "Bahamas",
     "rings": 0,
     "draftYear": null,
     "season": 2019
@@ -772,5 +750,32 @@
     "rings": 0,
     "draftYear": 1992,
     "season": 1995
+  },
+  {
+    "entryId": "mason-plumlee-trail-blazers-2017-jersey-24",
+    "playerId": 457,
+    "name": "Mason Plumlee",
+    "number": 24,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nets",
+      "Nuggets",
+      "Pistons",
+      "Hornets",
+      "Clippers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
   }
 ]

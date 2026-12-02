@@ -64,7 +64,7 @@
       "76ers",
       "Lakers"
     ],
-    "rating": 96,
+    "rating": 95,
     "accolades": [
       "MVP",
       "5x Scoring Champ",
@@ -141,7 +141,7 @@
       "Royals",
       "Bucks"
     ],
-    "rating": 94,
+    "rating": 93,
     "accolades": [
       "MVP",
       "4x All-NBA",
@@ -151,55 +151,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1964
-  },
-  {
-    "entryId": "elgin-baylor-lakers-1961-1960s-stars",
-    "playerId": 31,
-    "name": "Elgin Baylor",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s-1970s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "3x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1961
-  },
-  {
-    "entryId": "bob-pettit-hawks-1961-1960s-stars",
-    "playerId": 39,
-    "name": "Bob Pettit",
-    "number": 9,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "2x Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1961
   },
   {
     "entryId": "sam-jones-celtics-1965-1960s-stars",
@@ -249,6 +200,55 @@
     "rings": 0,
     "draftYear": null,
     "season": 1969
+  },
+  {
+    "entryId": "bob-pettit-hawks-1963-1960s-stars",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "elgin-baylor-lakers-1961-1960s-stars",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1961
   },
   {
     "entryId": "rick-barry-warriors-1967-1960s-stars",
@@ -332,31 +332,6 @@
     "season": 1969
   },
   {
-    "entryId": "bob-cousy-celtics-1961-1960s-stars",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "10x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1961
-  },
-  {
     "entryId": "john-havlicek-celtics-1968-1960s-stars",
     "playerId": 261,
     "name": "John Havlicek",
@@ -380,31 +355,6 @@
     "rings": 5,
     "draftYear": null,
     "season": 1968
-  },
-  {
-    "entryId": "tom-heinsohn-celtics-1961-1960s-stars",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "4x Champion",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1961
   },
   {
     "entryId": "billy-cunningham-76ers-1969-1960s-stars",
@@ -589,6 +539,31 @@
     "season": 1968
   },
   {
+    "entryId": "tom-heinsohn-celtics-1962-1960s-stars",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x Champion",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
     "entryId": "walt-frazier-knicks-1969-1960s-stars",
     "playerId": 89,
     "name": "Walt Frazier",
@@ -610,33 +585,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1969
-  },
-  {
-    "entryId": "bailey-howell-pistons-1963-1960s-stars",
-    "playerId": 325,
-    "name": "Bailey Howell",
-    "number": 18,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1960s-1970s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Bullets",
-      "Celtics",
-      "76ers"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1963
   },
   {
     "entryId": "bailey-howell-bullets-1966-1960s-stars",
@@ -666,29 +614,31 @@
     "season": 1966
   },
   {
-    "entryId": "bill-sharman-celtics-1960-1960s-stars",
-    "playerId": 269,
-    "name": "Bill Sharman",
-    "number": 21,
+    "entryId": "bailey-howell-celtics-1967-1960s-stars",
+    "playerId": 325,
+    "name": "Bailey Howell",
+    "number": 18,
     "positions": [
-      "SG"
+      "PF",
+      "SF"
     ],
-    "era": "1950s-1960s",
+    "era": "1960s-1970s",
     "team": "Celtics",
     "teams": [
       "Celtics",
-      "Capitols"
+      "Pistons",
+      "Bullets",
+      "76ers"
     ],
     "rating": 88,
     "accolades": [
-      "3x Champion",
-      "7x All-NBA",
-      "8x All-Star"
+      "All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 3,
+    "rings": 0,
     "draftYear": null,
-    "season": 1960
+    "season": 1967
   },
   {
     "entryId": "bob-boozer-bulls-1968-1960s-stars",
@@ -719,56 +669,28 @@
     "season": 1968
   },
   {
-    "entryId": "cliff-hagan-hawks-1960-1960s-stars",
-    "playerId": 330,
-    "name": "Cliff Hagan",
-    "number": 16,
+    "entryId": "bob-cousy-celtics-1961-1960s-stars",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
     "positions": [
-      "SF",
-      "SG"
+      "PG"
     ],
     "era": "1950s-1970s",
-    "team": "Hawks",
+    "team": "Celtics",
     "teams": [
-      "Hawks",
-      "Chaparrals"
+      "Celtics",
+      "Royals"
     ],
     "rating": 88,
     "accolades": [
-      "Champion",
-      "2x All-NBA",
-      "3x All-Star"
+      "MVP",
+      "4x Champion",
+      "10x All-NBA"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 4,
     "draftYear": null,
-    "season": 1960
-  },
-  {
-    "entryId": "clyde-lovellette-hawks-1961-1960s-stars",
-    "playerId": 3585,
-    "name": "Clyde Lovellette",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Lakers",
-      "Royals",
-      "Celtics"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1952,
     "season": 1961
   },
   {
@@ -797,32 +719,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1968
-  },
-  {
-    "entryId": "dolph-schayes-nationals-1960-1960s-stars",
-    "playerId": 268,
-    "name": "Dolph Schayes",
-    "number": 4,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "76ers"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "11x All-NBA",
-      "10x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1960
   },
   {
     "entryId": "doug-moe-buccaneers-1968-1960s-stars",
@@ -1030,35 +926,6 @@
     "season": 1965
   },
   {
-    "entryId": "walt-bellamy-packers-1962-1960s-stars",
-    "playerId": 320,
-    "name": "Walt Bellamy",
-    "number": 8,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Packers",
-    "teams": [
-      "Packers",
-      "Zephyrs",
-      "Bullets",
-      "Knicks",
-      "Pistons",
-      "Hawks",
-      "Jazz"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1962
-  },
-  {
     "entryId": "zelmo-beaty-hawks-1966-1960s-stars",
     "playerId": 1258,
     "name": "Zelmo Beaty",
@@ -1133,49 +1000,79 @@
     "season": 1969
   },
   {
-    "entryId": "larry-costello-nationals-1961-1960s-stars",
-    "playerId": 1850,
-    "name": "Larry Costello",
-    "number": 21,
+    "entryId": "walt-bellamy-packers-1962-1960s-stars",
+    "playerId": 320,
+    "name": "Walt Bellamy",
+    "number": 8,
     "positions": [
-      "PG"
+      "C"
     ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
+    "era": "1960s-1970s",
+    "team": "Packers",
     "teams": [
-      "Nationals",
-      "Warriors",
-      "76ers"
+      "Packers",
+      "Zephyrs",
+      "Bullets",
+      "Knicks",
+      "Pistons",
+      "Hawks",
+      "Jazz"
     ],
     "rating": 87,
     "accolades": [
-      "All-NBA",
-      "4x All-Star"
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1954,
-    "season": 1961
+    "draftYear": null,
+    "season": 1962
   },
   {
-    "entryId": "paul-arizin-warriors-1960-1960s-stars",
-    "playerId": 255,
-    "name": "Paul Arizin",
-    "number": 11,
+    "entryId": "bill-sharman-celtics-1960-1960s-stars",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Capitols"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "7x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1960
+  },
+  {
+    "entryId": "cliff-hagan-hawks-1960-1960s-stars",
+    "playerId": 330,
+    "name": "Cliff Hagan",
+    "number": 16,
     "positions": [
       "SF",
       "SG"
     ],
-    "era": "1950s-1960s",
-    "team": "Warriors",
+    "era": "1950s-1970s",
+    "team": "Hawks",
     "teams": [
-      "Warriors"
+      "Hawks",
+      "Chaparrals"
     ],
-    "rating": 87,
+    "rating": 86,
     "accolades": [
       "Champion",
-      "2x Scoring Champ",
-      "4x All-NBA"
+      "2x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 1,
@@ -1183,55 +1080,57 @@
     "season": 1960
   },
   {
-    "entryId": "richie-guerin-knicks-1962-1960s-stars",
-    "playerId": 2641,
-    "name": "Richie Guerin",
-    "number": 9,
+    "entryId": "clyde-lovellette-hawks-1961-1960s-stars",
+    "playerId": 3585,
+    "name": "Clyde Lovellette",
+    "number": 34,
     "positions": [
-      "SG"
+      "C"
     ],
-    "era": "1950s-1970s",
-    "team": "Knicks",
+    "era": "1950s-1960s",
+    "team": "Hawks",
     "teams": [
-      "Knicks",
-      "Hawks"
+      "Hawks",
+      "Lakers",
+      "Royals",
+      "Celtics"
     ],
-    "rating": 87,
+    "rating": 86,
     "accolades": [
-      "3x All-NBA",
-      "5x All-Star"
+      "Champion",
+      "All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 1954,
-    "season": 1962
+    "rings": 1,
+    "draftYear": 1952,
+    "season": 1961
   },
   {
-    "entryId": "terry-dischinger-bullets-1964-1960s-stars",
-    "playerId": 2073,
-    "name": "Terry Dischinger",
-    "number": 43,
+    "entryId": "dolph-schayes-nationals-1960-1960s-stars",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
     "positions": [
-      "SF",
-      "SG"
+      "PF",
+      "C"
     ],
-    "era": "1960s-1970s",
-    "team": "Bullets",
+    "era": "1950s-1960s",
+    "team": "Nationals",
     "teams": [
-      "Bullets",
-      "Zephyrs",
-      "Pistons",
-      "Trail Blazers"
+      "Nationals",
+      "76ers"
     ],
-    "rating": 87,
+    "rating": 86,
     "accolades": [
-      "Rookie of the Year",
-      "2x All-Star"
+      "Champion",
+      "11x All-NBA",
+      "10x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 1962,
-    "season": 1964
+    "rings": 1,
+    "draftYear": null,
+    "season": 1960
   },
   {
     "entryId": "don-nelson-celtics-1969-1960s-stars",
@@ -1259,80 +1158,6 @@
     "season": 1969
   },
   {
-    "entryId": "george-yardley-nationals-1960-1960s-stars",
-    "playerId": 5776,
-    "name": "George Yardley",
-    "number": 12,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Pistons"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Scoring Champ",
-      "2x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1950,
-    "season": 1960
-  },
-  {
-    "entryId": "jack-twyman-royals-1962-1960s-stars",
-    "playerId": 328,
-    "name": "Jack Twyman",
-    "number": 27,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 86,
-    "accolades": [
-      "2x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1962
-  },
-  {
-    "entryId": "red-kerr-nationals-1963-1960s-stars",
-    "playerId": 3297,
-    "name": "Red Kerr",
-    "number": 10,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "76ers",
-      "Bullets"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Champion",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1954,
-    "season": 1963
-  },
-  {
     "entryId": "red-robbins-buccaneers-1968-1960s-stars",
     "playerId": 4605,
     "name": "Red Robbins",
@@ -1357,6 +1182,30 @@
     "rings": 0,
     "draftYear": 1966,
     "season": 1968
+  },
+  {
+    "entryId": "richie-guerin-knicks-1962-1960s-stars",
+    "playerId": 2641,
+    "name": "Richie Guerin",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1962
   },
   {
     "entryId": "rudy-larusso-lakers-1966-1960s-stars",
@@ -1405,6 +1254,33 @@
     "rings": 0,
     "draftYear": 1959,
     "season": 1969
+  },
+  {
+    "entryId": "terry-dischinger-bullets-1964-1960s-stars",
+    "playerId": 2073,
+    "name": "Terry Dischinger",
+    "number": 43,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Zephyrs",
+      "Pistons",
+      "Trail Blazers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1962,
+    "season": 1964
   },
   {
     "entryId": "tom-sanders-celtics-1965-1960s-stars",
@@ -1457,53 +1333,6 @@
     "season": 1969
   },
   {
-    "entryId": "frank-ramsey-celtics-1962-1960s-stars",
-    "playerId": 4496,
-    "name": "Frank Ramsey",
-    "number": 23,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 85,
-    "accolades": [
-      "5x Champion"
-    ],
-    "country": "USA",
-    "rings": 5,
-    "draftYear": 1953,
-    "season": 1962
-  },
-  {
-    "entryId": "gene-shue-pistons-1960-1960s-stars",
-    "playerId": 4877,
-    "name": "Gene Shue",
-    "number": 21,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Knicks",
-      "Bullets"
-    ],
-    "rating": 85,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1954,
-    "season": 1960
-  },
-  {
     "entryId": "jack-marin-bullets-1969-1960s-stars",
     "playerId": 3667,
     "name": "Jack Marin",
@@ -1525,6 +1354,55 @@
     "rings": 0,
     "draftYear": 1966,
     "season": 1969
+  },
+  {
+    "entryId": "jack-twyman-royals-1962-1960s-stars",
+    "playerId": 328,
+    "name": "Jack Twyman",
+    "number": 27,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
+    "entryId": "larry-costello-nationals-1961-1960s-stars",
+    "playerId": 1850,
+    "name": "Larry Costello",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1961
   },
   {
     "entryId": "larry-siegfried-celtics-1966-1960s-stars",
@@ -1550,26 +1428,24 @@
     "season": 1966
   },
   {
-    "entryId": "tom-gola-warriors-1960-1960s-stars",
-    "playerId": 658,
-    "name": "Tom Gola",
-    "number": 15,
+    "entryId": "paul-arizin-warriors-1960-1960s-stars",
+    "playerId": 255,
+    "name": "Paul Arizin",
+    "number": 11,
     "positions": [
-      "SG",
-      "PG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "1950s-1960s",
     "team": "Warriors",
     "teams": [
-      "Warriors",
-      "Knicks"
+      "Warriors"
     ],
     "rating": 85,
     "accolades": [
       "Champion",
-      "All-NBA",
-      "All-Star"
+      "2x Scoring Champ",
+      "4x All-NBA"
     ],
     "country": "USA",
     "rings": 1,
@@ -1577,28 +1453,29 @@
     "season": 1960
   },
   {
-    "entryId": "tom-meschery-warriors-1964-1960s-stars",
-    "playerId": 3875,
-    "name": "Tom Meschery",
-    "number": 14,
+    "entryId": "red-kerr-nationals-1963-1960s-stars",
+    "playerId": 3297,
+    "name": "Red Kerr",
+    "number": 10,
     "positions": [
-      "SF",
-      "PF"
+      "C"
     ],
-    "era": "1960s-1970s",
-    "team": "Warriors",
+    "era": "1950s-1960s",
+    "team": "Nationals",
     "teams": [
-      "Warriors",
-      "SuperSonics"
+      "Nationals",
+      "76ers",
+      "Bullets"
     ],
     "rating": 85,
     "accolades": [
-      "All-Star"
+      "Champion",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 1961,
-    "season": 1964
+    "rings": 1,
+    "draftYear": 1954,
+    "season": 1963
   },
   {
     "entryId": "walt-bellamy-knicks-1968-1960s-stars",

@@ -493,14 +493,16 @@ test("Pools: an unnamed id gets a title-cased name with abbreviations upper-case
   for (const id of allPoolIds()) assert.ok(poolName(id).trim(), id);
 });
 
-test("Pool groups: list only real pools, each once, and every pool appears in a group", () => {
+test("Pool groups: list only real pools, each once, every pool in a group, and a few full groups", () => {
   const listed = POOL_GROUPS.flatMap((g) => g.pools);
   assert.equal(new Set(listed).size, listed.length, "no pool listed twice");
   for (const id of listed) assert.ok(isValidPoolId(id), id);
   for (const id of allPoolIds()) assert.ok(listed.includes(id), `${id} is in no group`);
   const labels = POOL_GROUPS.map((g) => g.label);
   assert.equal(new Set(labels).size, labels.length);
-  for (const g of POOL_GROUPS) assert.ok(g.pools.length > 0, g.label);
+  for (const g of POOL_GROUPS)
+    assert.ok(g.pools.length > 0 && g.pools.length % 6 === 0, `${g.label}: rows come out full`);
+  assert.ok(POOL_GROUPS.length <= 8, "the group tabs fit in two rows of four");
 });
 
 test("Pool pages: real-NBA pools only, each once, players sorted best first, and a way to unlock each", () => {
@@ -508,9 +510,17 @@ test("Pool pages: real-NBA pools only, each once, players sorted best first, and
   const ids = pages.map((p) => p.id);
   assert.ok(pages.length > 0);
   assert.equal(new Set(ids).size, ids.length);
-  const skipped = new Set(
-    POOL_GROUPS.filter((g) => g.label === "Movies" || g.label === "Fictional").flatMap((g) => g.pools),
-  );
+  // Movie and fictional pools have no page: their characters aren't ours to list.
+  const skipped = new Set([
+    "space-jam",
+    "space-jam-2",
+    "uncle-drew",
+    "like-mike",
+    "hustle",
+    "blue-chips",
+    "fictional-legends",
+    "rappers",
+  ]);
   for (const p of pages) {
     assert.ok(isValidPoolId(p.id) && !skipped.has(p.id), p.id);
     assert.ok(POOL_GROUPS.find((g) => g.label === p.group)?.pools.includes(p.id), p.id);
@@ -525,8 +535,7 @@ test("Pool pages: real-NBA pools only, each once, players sorted best first, and
 test("Pool pages: look up one page by id, or null for unknown and skipped pools", () => {
   assert.equal(poolPage(DEFAULT_POOL)?.id, DEFAULT_POOL);
   assert.equal(poolPage("no-such-pool"), null);
-  const movie = POOL_GROUPS.find((g) => g.label === "Movies")!.pools[0];
-  assert.equal(poolPage(movie), null);
+  assert.equal(poolPage("space-jam"), null);
 });
 
 test("Random pool: viable pools all have enough players, and a pick is one of them", () => {

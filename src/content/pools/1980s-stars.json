@@ -894,6 +894,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -2176,7 +2177,7 @@
     ],
     "rating": 87,
     "accolades": [],
-    "country": "USA",
+    "country": "Bahamas",
     "rings": 0,
     "draftYear": 1978,
     "season": 1982
@@ -2497,6 +2498,7 @@
     "playerId": 3970,
     "name": "Johnny Moore",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "PG"
     ],
@@ -2648,7 +2650,7 @@
     ],
     "rating": 86,
     "accolades": [],
-    "country": "USA",
+    "country": "Panama",
     "rings": 0,
     "draftYear": null,
     "season": 1984

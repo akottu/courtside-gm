@@ -1,30 +1,28 @@
 [
   {
-    "entryId": "kevin-garnett-timberwolves-2004-blue-chips",
-    "playerId": 19,
-    "name": "Kevin Garnett",
-    "number": 21,
+    "entryId": "larry-bird-celtics-1986-blue-chips",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
     "positions": [
-      "PF",
-      "C"
+      "SF",
+      "PF"
     ],
-    "era": "1990s-2010s",
-    "team": "Timberwolves",
+    "era": "1980s-1990s",
+    "team": "Celtics",
     "teams": [
-      "Timberwolves",
-      "Celtics",
-      "Nets"
+      "Celtics"
     ],
-    "rating": 96,
+    "rating": 98,
     "accolades": [
-      "MVP",
-      "6x All-NBA",
-      "7x All-Star"
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 1995,
-    "season": 2004
+    "rings": 3,
+    "draftYear": null,
+    "season": 1986
   },
   {
     "entryId": "shaquille-o-neal-magic-1994-blue-chips",
@@ -56,29 +54,29 @@
     "season": 1994
   },
   {
-    "entryId": "larry-bird-celtics-1992-blue-chips",
-    "playerId": 7,
-    "name": "Larry Bird",
-    "number": 33,
+    "entryId": "bob-cousy-celtics-1961-blue-chips",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
     "positions": [
-      "SF",
-      "PF"
+      "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1950s-1970s",
     "team": "Celtics",
     "teams": [
-      "Celtics"
+      "Celtics",
+      "Royals"
     ],
-    "rating": 89,
+    "rating": 88,
     "accolades": [
-      "3x MVP",
-      "3x Champion",
-      "2x Finals MVP"
+      "MVP",
+      "4x Champion",
+      "10x All-NBA"
     ],
     "country": "USA",
-    "rings": 3,
+    "rings": 4,
     "draftYear": null,
-    "season": 1992
+    "season": 1961
   },
   {
     "entryId": "penny-hardaway-magic-1994-blue-chips",
@@ -105,29 +103,160 @@
     "season": 1994
   },
   {
-    "entryId": "bob-cousy-royals-1970-blue-chips",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 19,
+    "entryId": "neon-boudreaux-western-university-blue-chips",
+    "playerId": 90004,
+    "name": "Neon Boudreaux",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Western University",
+    "teams": [
+      "Western University"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Blue Chips",
+      "Blue-chip recruit"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "butch-mcrae-western-university-blue-chips",
+    "playerId": 90005,
+    "name": "Butch McRae",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Western University",
+    "teams": [
+      "Western University"
+    ],
+    "rating": 70,
+    "accolades": [
+      "Blue Chips",
+      "Blue-chip recruit"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "ricky-roe-western-university-blue-chips",
+    "playerId": 90024,
+    "name": "Ricky Roe",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Western University",
+    "teams": [
+      "Western University"
+    ],
+    "rating": 68,
+    "accolades": [
+      "Blue Chips",
+      "Blue-chip recruit"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "keith-smart-spurs-1989-blue-chips",
+    "playerId": 4947,
+    "name": "Keith Smart",
+    "number": 3,
     "positions": [
       "PG"
     ],
-    "era": "1950s-1970s",
-    "team": "Royals",
+    "era": "1980s",
+    "team": "Spurs",
     "teams": [
-      "Royals",
-      "Celtics"
+      "Spurs"
     ],
-    "rating": 66,
-    "accolades": [
-      "MVP",
-      "6x Champion",
-      "12x All-NBA"
-    ],
+    "rating": 65,
+    "accolades": [],
     "country": "USA",
-    "rings": 6,
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1989
+  },
+  {
+    "entryId": "eric-anderson-knicks-1994-blue-chips",
+    "playerId": 1087,
+    "name": "Eric Anderson",
+    "number": 42,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
     "draftYear": null,
-    "season": 1970
+    "season": 1994
+  },
+  {
+    "entryId": "calbert-cheaney-bullets-1994-blue-chips",
+    "playerId": 1713,
+    "name": "Calbert Cheaney",
+    "number": 40,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Wizards",
+      "Celtics",
+      "Nuggets",
+      "Jazz",
+      "Warriors"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
+    "season": 1994
+  },
+  {
+    "entryId": "greg-graham-76ers-1994-blue-chips",
+    "playerId": 2548,
+    "name": "Greg Graham",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets",
+      "SuperSonics",
+      "Cavaliers"
+    ],
+    "rating": 53,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
+    "season": 1994
   },
   {
     "entryId": "allan-houston-pistons-1994-blue-chips",
@@ -148,6 +277,26 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "bobby-hurley-kings-1994-blue-chips",
+    "playerId": 2977,
+    "name": "Bobby Hurley",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
     "season": 1994
   }
 ]

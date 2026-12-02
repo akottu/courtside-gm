@@ -78,30 +78,6 @@
     "season": 2000
   },
   {
-    "entryId": "george-mikan-lakers-1951-c-only",
-    "playerId": 40,
-    "name": "George Mikan",
-    "number": 99,
-    "positions": [
-      "C"
-    ],
-    "era": "1940s-1950s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "2x Champion",
-      "3x Scoring Champ",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
     "entryId": "hakeem-olajuwon-rockets-1994-c-only",
     "playerId": 13,
     "name": "Hakeem Olajuwon",
@@ -257,29 +233,6 @@
     "season": 1970
   },
   {
-    "entryId": "alex-groza-olympians-1950-c-only",
-    "playerId": 327,
-    "name": "Alex Groza",
-    "number": 15,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Olympians",
-    "teams": [
-      "Olympians"
-    ],
-    "rating": 95,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
     "entryId": "bill-walton-trail-blazers-1977-c-only",
     "playerId": 184,
     "name": "Bill Walton",
@@ -406,7 +359,7 @@
       "2x Scoring Champ",
       "5x All-NBA"
     ],
-    "country": "USA",
+    "country": "Cameroon",
     "rings": 0,
     "draftYear": null,
     "season": 2023
@@ -548,31 +501,6 @@
     "season": 1976
   },
   {
-    "entryId": "dolph-schayes-nationals-1954-c-only",
-    "playerId": 268,
-    "name": "Dolph Schayes",
-    "number": 4,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "76ers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "5x All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1954
-  },
-  {
     "entryId": "zelmo-beaty-stars-1971-c-only",
     "playerId": 1258,
     "name": "Zelmo Beaty",
@@ -650,55 +578,28 @@
     "season": 1974
   },
   {
-    "entryId": "bob-pettit-hawks-1957-c-only",
-    "playerId": 39,
-    "name": "Bob Pettit",
-    "number": 9,
+    "entryId": "george-mikan-lakers-1951-c-only",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
     "positions": [
-      "C",
-      "PF"
+      "C"
     ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
+    "era": "1940s-1950s",
+    "team": "Lakers",
     "teams": [
-      "Hawks"
+      "Lakers"
     ],
     "rating": 92,
     "accolades": [
-      "MVP",
-      "Scoring Champ",
+      "2x Champion",
+      "3x Scoring Champ",
       "3x All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null,
-    "season": 1957
-  },
-  {
-    "entryId": "ed-macauley-celtics-1952-c-only",
-    "playerId": 350,
-    "name": "Ed Macauley",
-    "number": 22,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Bombers",
-      "Hawks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1952
+    "season": 1951
   },
   {
     "entryId": "joakim-noah-bulls-2014-c-only",
@@ -726,30 +627,6 @@
     "rings": 0,
     "draftYear": 2007,
     "season": 2014
-  },
-  {
-    "entryId": "neil-johnston-warriors-1956-c-only",
-    "playerId": 3150,
-    "name": "Neil Johnston",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Champion",
-      "3x Scoring Champ",
-      "4x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1956
   },
   {
     "entryId": "anthony-davis-pelicans-2017-c-only",
@@ -804,7 +681,7 @@
       "2x All-NBA",
       "7x All-Star"
     ],
-    "country": "USA",
+    "country": "DR Congo",
     "rings": 0,
     "draftYear": null,
     "season": 2001
@@ -857,31 +734,6 @@
     "rings": 1,
     "draftYear": 2015,
     "season": 2026
-  },
-  {
-    "entryId": "larry-foust-pistons-1955-c-only",
-    "playerId": 352,
-    "name": "Larry Foust",
-    "number": 16,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Lakers",
-      "Hawks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1955
   },
   {
     "entryId": "marc-gasol-grizzlies-2015-c-only",
@@ -1037,7 +889,7 @@
       "5x All-Star",
       "All-Defense"
     ],
-    "country": "USA",
+    "country": "Dominican Republic",
     "rings": 0,
     "draftYear": null,
     "season": 2018
@@ -1092,29 +944,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2005
-  },
-  {
-    "entryId": "arnie-risen-royals-1949-c-only",
-    "playerId": 4597,
-    "name": "Arnie Risen",
-    "number": 14,
-    "positions": [
-      "C"
-    ],
-    "era": "1940s-1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals",
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1949
   },
   {
     "entryId": "deandre-jordan-clippers-2016-c-only",
@@ -1257,6 +1086,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -1333,6 +1163,30 @@
     "season": 2009
   },
   {
+    "entryId": "alex-groza-olympians-1951-c-only",
+    "playerId": 327,
+    "name": "Alex Groza",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Olympians",
+    "teams": [
+      "Olympians"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
     "entryId": "alperen-sengun-rockets-2025-c-only",
     "playerId": 275,
     "name": "Alperen Sengun",
@@ -1374,7 +1228,7 @@
       "All-NBA",
       "All-Star"
     ],
-    "country": "",
+    "country": "USA",
     "rings": 2,
     "draftYear": 2005,
     "season": 2012
@@ -1401,6 +1255,31 @@
     "rings": 0,
     "draftYear": null,
     "season": 2022
+  },
+  {
+    "entryId": "bob-pettit-hawks-1957-c-only",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "MVP",
+      "Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1957
   },
   {
     "entryId": "brad-daugherty-cavaliers-1993-c-only",
@@ -1504,26 +1383,29 @@
     "season": 2018
   },
   {
-    "entryId": "don-otten-blackhawks-1950-c-only",
-    "playerId": 4230,
-    "name": "Don Otten",
-    "number": 15,
+    "entryId": "dolph-schayes-nationals-1954-c-only",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1950s",
-    "team": "Blackhawks",
+    "era": "1950s-1960s",
+    "team": "Nationals",
     "teams": [
-      "Blackhawks",
-      "Pistons",
-      "Hawks"
+      "Nationals",
+      "76ers"
     ],
     "rating": 89,
-    "accolades": [],
+    "accolades": [
+      "5x All-NBA",
+      "4x All-Star"
+    ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1950
+    "season": 1954
   },
   {
     "entryId": "hassan-whiteside-heat-2016-c-only",
@@ -1817,6 +1699,53 @@
     "season": 2013
   },
   {
+    "entryId": "al-jefferson-bobcats-2014-c-only",
+    "playerId": 3073,
+    "name": "Al Jefferson",
+    "number": 25,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Celtics",
+      "Timberwolves",
+      "Jazz",
+      "Hornets",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2014
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-1998-c-only",
+    "playerId": 357,
+    "name": "Arvydas Sabonis",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
     "entryId": "bill-laimbeer-pistons-1987-c-only",
     "playerId": 356,
     "name": "Bill Laimbeer",
@@ -1840,6 +1769,63 @@
     "season": 1987
   },
   {
+    "entryId": "brad-miller-kings-2005-c-only",
+    "playerId": 504,
+    "name": "Brad Miller",
+    "number": 52,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Hornets",
+      "Bulls",
+      "Pacers",
+      "Rockets",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "chris-webber-wizards-1998-c-only",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Warriors",
+      "Bullets",
+      "Kings",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
     "entryId": "clifford-ray-bulls-1974-c-only",
     "playerId": 4514,
     "name": "Clifford Ray",
@@ -1859,33 +1845,6 @@
     "rings": 0,
     "draftYear": 1971,
     "season": 1974
-  },
-  {
-    "entryId": "clyde-lovellette-hawks-1961-c-only",
-    "playerId": 3585,
-    "name": "Clyde Lovellette",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Lakers",
-      "Royals",
-      "Celtics"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1952,
-    "season": 1961
   },
   {
     "entryId": "dan-issel-nuggets-1977-c-only",
@@ -1963,29 +1922,27 @@
     "season": 1984
   },
   {
-    "entryId": "maurice-stokes-royals-1956-c-only",
-    "playerId": 5096,
-    "name": "Maurice Stokes",
-    "number": 12,
+    "entryId": "mark-eaton-jazz-1985-c-only",
+    "playerId": 2164,
+    "name": "Mark Eaton",
+    "number": 53,
     "positions": [
-      "C",
-      "PF"
+      "C"
     ],
-    "era": "1950s",
-    "team": "Royals",
+    "era": "1980s-1990s",
+    "team": "Jazz",
     "teams": [
-      "Royals"
+      "Jazz"
     ],
     "rating": 88,
     "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "All-Star"
+      "DPOY",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1955,
-    "season": 1956
+    "draftYear": 1979,
+    "season": 1985
   },
   {
     "entryId": "nate-thurmond-warriors-1974-c-only",
@@ -2011,6 +1968,53 @@
     "rings": 0,
     "draftYear": null,
     "season": 1974
+  },
+  {
+    "entryId": "neil-johnston-warriors-1956-c-only",
+    "playerId": 3150,
+    "name": "Neil Johnston",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "3x Scoring Champ",
+      "4x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1956
+  },
+  {
+    "entryId": "nen-nuggets-2011-c-only",
+    "playerId": 2857,
+    "name": "Nenê",
+    "number": 31,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Wizards",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "Brazil",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2011
   },
   {
     "entryId": "tree-rollins-hawks-1983-c-only",
@@ -2039,32 +2043,27 @@
     "season": 1983
   },
   {
-    "entryId": "walt-bellamy-zephyrs-1963-c-only",
-    "playerId": 320,
-    "name": "Walt Bellamy",
-    "number": 8,
+    "entryId": "vlade-divac-kings-2002-c-only",
+    "playerId": 193,
+    "name": "Vlade Divac",
+    "number": 21,
     "positions": [
       "C"
     ],
-    "era": "1960s-1970s",
-    "team": "Zephyrs",
+    "era": "1990s-2000s",
+    "team": "Kings",
     "teams": [
-      "Zephyrs",
-      "Packers",
-      "Bullets",
-      "Knicks",
-      "Pistons",
-      "Hawks",
-      "Jazz"
+      "Kings",
+      "Lakers",
+      "Hornets"
     ],
     "rating": 88,
     "accolades": [
-      "Rookie of the Year",
-      "2x All-Star"
+      "All-Star"
     ],
-    "country": "USA",
+    "country": "Serbia",
     "rings": 0,
     "draftYear": null,
-    "season": 1963
+    "season": 2002
   }
 ]

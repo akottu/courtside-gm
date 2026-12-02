@@ -1,5 +1,272 @@
 [
   {
+    "entryId": "shaquille-o-neal-lakers-2000-uncle-drew",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "rick-barry-warriors-1975-uncle-drew",
+    "playerId": 94,
+    "name": "Rick Barry",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Oaks",
+      "Capitols",
+      "Nets",
+      "Rockets"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "bill-walton-trail-blazers-1977-uncle-drew",
+    "playerId": 184,
+    "name": "Bill Walton",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers",
+      "Celtics"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "david-robinson-spurs-1995-uncle-drew",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "DPOY",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "jerry-west-lakers-1970-uncle-drew",
+    "playerId": 15,
+    "name": "Jerry West",
+    "number": 44,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Finals MVP",
+      "Scoring Champ",
+      "9x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "steve-nash-suns-2005-uncle-drew",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "george-gervin-spurs-1979-uncle-drew",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Squires",
+      "Bulls"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Scoring Champ",
+      "3x All-NBA",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "chris-webber-kings-2001-uncle-drew",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Bullets",
+      "Wizards",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "dikembe-mutombo-hawks-2001-uncle-drew",
+    "playerId": 86,
+    "name": "Dikembe Mutombo",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Nuggets",
+      "76ers",
+      "Nets",
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x DPOY",
+      "2x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "DR Congo",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "reggie-miller-pacers-1995-uncle-drew",
+    "playerId": 58,
+    "name": "Reggie Miller",
+    "number": 31,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
     "entryId": "kyrie-irving-celtics-2018-uncle-drew",
     "playerId": 50,
     "name": "Kyrie Irving",
@@ -28,59 +295,87 @@
     "season": 2018
   },
   {
-    "entryId": "jerry-west-lakers-1974-uncle-drew",
-    "playerId": 15,
-    "name": "Jerry West",
-    "number": 44,
+    "entryId": "chris-mullin-warriors-1992-uncle-drew",
+    "playerId": 331,
+    "name": "Chris Mullin",
+    "number": 17,
     "positions": [
-      "PG",
+      "SF",
       "SG"
     ],
-    "era": "1960s-1970s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1974
-  },
-  {
-    "entryId": "reggie-miller-pacers-2005-uncle-drew",
-    "playerId": 58,
-    "name": "Reggie Miller",
-    "number": 31,
-    "positions": [
-      "SG",
-      "SF"
-    ],
     "era": "1980s-2000s",
-    "team": "Pacers",
+    "team": "Warriors",
     "teams": [
+      "Warriors",
       "Pacers"
     ],
-    "rating": 87,
+    "rating": 89,
     "accolades": [
-      "3x All-NBA",
-      "5x All-Star"
+      "4x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2005
+    "season": 1992
+  },
+  {
+    "entryId": "earl-monroe-bullets-1969-uncle-drew",
+    "playerId": 90,
+    "name": "Earl Monroe",
+    "number": 10,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "nate-robinson-knicks-2009-uncle-drew",
+    "playerId": 126,
+    "name": "Nate Robinson",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics",
+      "Warriors",
+      "Bulls",
+      "Nuggets",
+      "Pelicans"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
   },
   {
     "entryId": "aaron-gordon-magic-2018-uncle-drew",
     "playerId": 296,
     "name": "Aaron Gordon",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "PF",
       "SF"
@@ -99,169 +394,159 @@
     "season": 2018
   },
   {
-    "entryId": "shaquille-o-neal-celtics-2011-uncle-drew",
-    "playerId": 11,
-    "name": "Shaquille O'Neal",
-    "number": 36,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s-2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Magic",
-      "Lakers",
-      "Heat",
-      "Suns",
-      "Cavaliers"
-    ],
-    "rating": 76,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "3x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": 1992,
-    "season": 2011
-  },
-  {
-    "entryId": "chris-webber-warriors-2008-uncle-drew",
-    "playerId": 77,
-    "name": "Chris Webber",
-    "number": 4,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Bullets",
-      "Wizards",
-      "Kings",
-      "76ers",
-      "Pistons"
-    ],
-    "rating": 67,
-    "accolades": [
-      "5x All-NBA",
-      "Rookie of the Year",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2008
-  },
-  {
-    "entryId": "bill-walton-celtics-1987-uncle-drew",
-    "playerId": 184,
-    "name": "Bill Walton",
-    "number": 5,
-    "positions": [
-      "C"
-    ],
-    "era": "1970s-1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Trail Blazers",
-      "Clippers"
-    ],
-    "rating": 66,
-    "accolades": [
-      "MVP",
-      "2x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1987
-  },
-  {
-    "entryId": "dikembe-mutombo-rockets-2009-uncle-drew",
-    "playerId": 86,
-    "name": "Dikembe Mutombo",
-    "number": 55,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Nuggets",
-      "Hawks",
-      "76ers",
-      "Nets",
-      "Knicks"
-    ],
-    "rating": 65,
-    "accolades": [
-      "4x DPOY",
-      "3x All-NBA",
-      "8x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2009
-  },
-  {
-    "entryId": "nate-robinson-pelicans-2016-uncle-drew",
-    "playerId": 126,
-    "name": "Nate Robinson",
+    "entryId": "uncle-drew-harlem-uncle-drew",
+    "playerId": 90008,
+    "name": "Uncle Drew",
     "number": 2,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2010s",
-    "team": "Pelicans",
+    "era": "2010s",
+    "team": "Harlem",
     "teams": [
-      "Pelicans",
-      "Knicks",
-      "Celtics",
-      "Warriors",
-      "Bulls",
-      "Nuggets"
+      "Harlem"
     ],
-    "rating": 61,
-    "accolades": [],
+    "rating": 78,
+    "accolades": [
+      "Uncle Drew",
+      "Streetball legend"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "big-fella-harlem-uncle-drew",
+    "playerId": 90013,
+    "name": "Big Fella",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Uncle Drew",
+      "Streetball legend"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "lights-harlem-uncle-drew",
+    "playerId": 90015,
+    "name": "Lights",
+    "number": 31,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Uncle Drew",
+      "Streetball legend"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "betty-lou-harlem-uncle-drew",
+    "playerId": 90017,
+    "name": "Betty Lou",
+    "number": 9,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Uncle Drew",
+      "Streetball legend"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "preacher-harlem-uncle-drew",
+    "playerId": 90014,
+    "name": "Preacher",
+    "number": 4,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Uncle Drew",
+      "Streetball legend"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "casper-harlem-uncle-drew",
+    "playerId": 90018,
+    "name": "Casper",
+    "number": 0,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 70,
+    "accolades": [
+      "Uncle Drew",
+      "Streetball legend"
+    ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2016
+    "doubleZero": true
   },
   {
-    "entryId": "steve-nash-lakers-2014-uncle-drew",
-    "playerId": 34,
-    "name": "Steve Nash",
-    "number": 10,
+    "entryId": "boots-harlem-uncle-drew",
+    "playerId": 90016,
+    "name": "Boots",
+    "number": 2,
     "positions": [
-      "PG",
-      "SG"
+      "PG"
     ],
-    "era": "1990s-2010s",
-    "team": "Lakers",
+    "era": "2010s",
+    "team": "Harlem",
     "teams": [
-      "Lakers",
-      "Suns",
-      "Mavericks"
+      "Harlem"
     ],
-    "rating": 59,
+    "rating": 66,
     "accolades": [
-      "2x MVP",
-      "7x All-NBA",
-      "8x All-Star"
+      "Uncle Drew",
+      "Streetball legend"
     ],
-    "country": "Canada",
+    "country": "USA",
     "rings": 0,
-    "draftYear": 1996,
-    "season": 2014
+    "draftYear": null
   }
 ]

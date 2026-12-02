@@ -502,6 +502,7 @@
     "playerId": 3970,
     "name": "Johnny Moore",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "PG"
     ],
@@ -1086,7 +1087,7 @@
     ],
     "rating": 84,
     "accolades": [],
-    "country": "USA",
+    "country": "Austria",
     "rings": 0,
     "draftYear": null,
     "season": 2022

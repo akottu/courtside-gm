@@ -29,29 +29,6 @@
     "season": 2009
   },
   {
-    "entryId": "ed-sadowski-rebels-1947-jersey-7",
-    "playerId": 4723,
-    "name": "Ed Sadowski",
-    "number": 7,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Rebels",
-    "teams": [
-      "Rebels",
-      "Celtics",
-      "Warriors",
-      "Bullets"
-    ],
-    "rating": 91,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
-  },
-  {
     "entryId": "kevin-durant-nets-2022-jersey-7",
     "playerId": 16,
     "name": "Kevin Durant",
@@ -246,32 +223,6 @@
     "season": 1991
   },
   {
-    "entryId": "andy-phillip-warriors-1951-jersey-7",
-    "playerId": 353,
-    "name": "Andy Phillip",
-    "number": 7,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Stags",
-      "Pistons",
-      "Celtics"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
     "entryId": "chet-holmgren-thunder-2026-jersey-7",
     "playerId": 178,
     "name": "Chet Holmgren",
@@ -322,29 +273,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 2027
-  },
-  {
-    "entryId": "john-logan-bombers-1948-jersey-7",
-    "playerId": 3568,
-    "name": "John Logan",
-    "number": 7,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Bombers",
-    "teams": [
-      "Bombers",
-      "Blackhawks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1948
   },
   {
     "entryId": "lamar-odom-lakers-2010-jersey-7",
@@ -582,7 +510,7 @@
       "3x Champion",
       "Sixth Man of the Year"
     ],
-    "country": "USA",
+    "country": "Croatia",
     "rings": 3,
     "draftYear": null,
     "season": 2003
@@ -688,27 +616,6 @@
     "season": 1995
   },
   {
-    "entryId": "dick-mehen-hawks-1950-jersey-7",
-    "playerId": 3853,
-    "name": "Dick Mehen",
-    "number": 7,
-    "positions": [
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Pistons"
-    ],
-    "rating": 85,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
     "entryId": "goran-dragic-heat-2017-jersey-7",
     "playerId": 440,
     "name": "Goran Dragic",
@@ -780,5 +687,97 @@
     "rings": 0,
     "draftYear": null,
     "season": 2026
+  },
+  {
+    "entryId": "andy-phillip-warriors-1951-jersey-7",
+    "playerId": 353,
+    "name": "Andy Phillip",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Stags",
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "brandon-jennings-pistons-2015-jersey-7",
+    "playerId": 530,
+    "name": "Brandon Jennings",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bucks",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "dwight-powell-mavericks-2019-jersey-7",
+    "playerId": 437,
+    "name": "Dwight Powell",
+    "number": 7,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "ed-sadowski-rebels-1947-jersey-7",
+    "playerId": 4723,
+    "name": "Ed Sadowski",
+    "number": 7,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Rebels",
+    "teams": [
+      "Rebels",
+      "Celtics",
+      "Warriors",
+      "Bullets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
   }
 ]

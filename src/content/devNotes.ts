@@ -45,6 +45,14 @@ export const DEV_NOTES: DevNote[] = [
         "Every player in the pools is now one of his seasons, like 2009 Kobe Bryant or 2016 LeBron James, with that season's team, rating and position and the honors he had by then. The card shows the year. A draft never deals two seasons of one player, and Franchise of the Month can list several seasons of a player, but never the same one twice in a month.",
       ],
       [
+        "Pools you can check",
+        "Every hand-picked pool now comes from a real source. The ranking pools are the published lists (one id that had no findable source now holds Sports Illustrated's 50, another ESPN's 74, another the NBA's 50 Greatest). Movie pools hold every NBA player in the film and, separately, the characters they played, so Kyrie Irving and Uncle Drew can meet. Family, Team USA, retired numbers, 2K covers and dunk champions follow their records; Under 6 Feet, Sharpshooters and International follow the numbers. 1940s and '50s ratings come down a few points, the shallower early league no longer makes its stars the equals of today's, \"00\" shows as 00, and every player has the country he was born in or plays for.",
+      ],
+      [
+        "Fewer pool groups",
+        "The pools sit in eight groups now, so the group tabs fit on the screen without scrolling sideways, and every group fills its rows.",
+      ],
+      [
         "Every player, every pool rebuilt",
         "The pools now draw from every player who ever played. Team, decade, award, position, number and career pools are built from the record, so the Lakers pool is the Lakers' best 50, the MVP pool is every MVP season, and #1 Picks has every first pick. Hand-picked pools keep their players, now in their best few seasons.",
       ],

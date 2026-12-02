@@ -368,28 +368,6 @@
     "season": 1996
   },
   {
-    "entryId": "frank-ramsey-celtics-1958-jersey-23",
-    "playerId": 4496,
-    "name": "Frank Ramsey",
-    "number": 23,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1953,
-    "season": 1958
-  },
-  {
     "entryId": "jason-richardson-suns-2010-jersey-23",
     "playerId": 382,
     "name": "Jason Richardson",
@@ -440,31 +418,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2018
-  },
-  {
-    "entryId": "stan-miasek-stags-1948-jersey-23",
-    "playerId": 3880,
-    "name": "Stan Miasek",
-    "number": 23,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Stags",
-    "teams": [
-      "Stags",
-      "Falcons",
-      "Bullets"
-    ],
-    "rating": 86,
-    "accolades": [
-      "2x All-NBA"
-    ],
-    "country": "",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1948
   },
   {
     "entryId": "donovan-clingan-trail-blazers-2027-jersey-23",
@@ -555,6 +508,28 @@
     "rings": 0,
     "draftYear": null,
     "season": 2021
+  },
+  {
+    "entryId": "frank-ramsey-celtics-1962-jersey-23",
+    "playerId": 4496,
+    "name": "Frank Ramsey",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "5x Champion"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": 1953,
+    "season": 1962
   },
   {
     "entryId": "mark-aguirre-pistons-1991-jersey-23",
@@ -755,5 +730,36 @@
     "rings": 0,
     "draftYear": 1985,
     "season": 1991
+  },
+  {
+    "entryId": "maurice-lucas-knicks-1982-jersey-23",
+    "playerId": 610,
+    "name": "Maurice Lucas",
+    "number": 23,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Spirits",
+      "Colonels",
+      "Trail Blazers",
+      "Nets",
+      "Suns",
+      "Lakers",
+      "SuperSonics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1982
   }
 ]

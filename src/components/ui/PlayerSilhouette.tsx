@@ -2,7 +2,8 @@ import { JERSEY_PATH, jerseyColors } from "@/domain/players/jerseyColors";
 
 interface PlayerSilhouetteProps {
   teams: string[] | undefined;
-  number: number | undefined;
+  /** As worn: 23, or "00" (see jerseyNumber). */
+  number: number | string | undefined;
   name?: string;
   /** Tailwind sizing for the square frame, e.g. "h-24 w-24". */
   className?: string;

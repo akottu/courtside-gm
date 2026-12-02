@@ -549,31 +549,6 @@
     "season": 1989
   },
   {
-    "entryId": "max-zaslofsky-stags-1949-sg-only",
-    "playerId": 5793,
-    "name": "Max Zaslofsky",
-    "number": 10,
-    "positions": [
-      "SG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Stags",
-    "teams": [
-      "Stags",
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Scoring Champ",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1949
-  },
-  {
     "entryId": "paul-pierce-celtics-2002-sg-only",
     "playerId": 60,
     "name": "Paul Pierce",
@@ -680,56 +655,6 @@
     "rings": 0,
     "draftYear": 1984,
     "season": 1986
-  },
-  {
-    "entryId": "bill-sharman-celtics-1958-sg-only",
-    "playerId": 269,
-    "name": "Bill Sharman",
-    "number": 21,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Capitols"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1958
-  },
-  {
-    "entryId": "bobby-wanzer-royals-1952-sg-only",
-    "playerId": 354,
-    "name": "Bobby Wanzer",
-    "number": 9,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1952
   },
   {
     "entryId": "brandon-roy-trail-blazers-2009-sg-only",
@@ -861,30 +786,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1988
-  },
-  {
-    "entryId": "frankie-brian-packers-1950-sg-only",
-    "playerId": 1456,
-    "name": "Frankie Brian",
-    "number": 8,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Packers",
-    "teams": [
-      "Packers",
-      "Blackhawks",
-      "Pistons"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
   },
   {
     "entryId": "gail-goodrich-lakers-1972-sg-only",
@@ -1685,29 +1586,27 @@
     "season": 2000
   },
   {
-    "entryId": "carl-braun-knicks-1954-sg-only",
-    "playerId": 1441,
-    "name": "Carl Braun",
-    "number": 4,
+    "entryId": "allan-houston-knicks-2000-sg-only",
+    "playerId": 369,
+    "name": "Allan Houston",
+    "number": 20,
     "positions": [
-      "SG",
-      "PG"
+      "SG"
     ],
-    "era": "1940s-1960s",
+    "era": "1990s-2000s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Celtics"
+      "Pistons"
     ],
     "rating": 88,
     "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1954
+    "season": 2000
   },
   {
     "entryId": "dale-ellis-supersonics-1989-sg-only",
@@ -1812,6 +1711,61 @@
     "season": 1976
   },
   {
+    "entryId": "jason-terry-mavericks-2007-sg-only",
+    "playerId": 133,
+    "name": "Jason Terry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Hawks",
+      "Celtics",
+      "Nets",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "joe-johnson-hawks-2010-sg-only",
+    "playerId": 73,
+    "name": "Joe Johnson",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "Suns",
+      "Nets",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
     "entryId": "julius-erving-76ers-1986-sg-only",
     "playerId": 25,
     "name": "Julius Erving",
@@ -1837,6 +1791,35 @@
     "rings": 3,
     "draftYear": null,
     "season": 1986
+  },
+  {
+    "entryId": "larry-hughes-wizards-2005-sg-only",
+    "playerId": 2956,
+    "name": "Larry Hughes",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "76ers",
+      "Warriors",
+      "Cavaliers",
+      "Bulls",
+      "Knicks",
+      "Magic"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2005
   },
   {
     "entryId": "latrell-sprewell-warriors-1997-sg-only",
@@ -1866,29 +1849,31 @@
     "season": 1997
   },
   {
-    "entryId": "paul-seymour-nationals-1954-sg-only",
-    "playerId": 4840,
-    "name": "Paul Seymour",
-    "number": 5,
+    "entryId": "penny-hardaway-suns-2000-sg-only",
+    "playerId": 76,
+    "name": "Penny Hardaway",
+    "number": 1,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1940s-1960s",
-    "team": "Nationals",
+    "era": "1990s-2000s",
+    "team": "Suns",
     "teams": [
-      "Nationals",
-      "Bullets"
+      "Suns",
+      "Magic",
+      "Knicks",
+      "Heat"
     ],
     "rating": 88,
     "accolades": [
-      "Champion",
-      "All-NBA",
-      "2x All-Star"
+      "3x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null,
-    "season": 1954
+    "season": 2000
   },
   {
     "entryId": "randy-smith-braves-1976-sg-only",
@@ -1940,6 +1925,31 @@
     "rings": 0,
     "draftYear": 1977,
     "season": 1982
+  },
+  {
+    "entryId": "redd-bucks-2006-sg-only",
+    "playerId": 633,
+    "name": "Redd",
+    "number": 22,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Suns"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
   },
   {
     "entryId": "reggie-theus-bulls-1981-sg-only",

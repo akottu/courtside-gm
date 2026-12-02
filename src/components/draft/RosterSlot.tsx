@@ -3,7 +3,7 @@ import TraitChip from "@/components/ui/TraitChip";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import { teamAbbrev, countryCode } from "@/domain/draft/chemistry";
 import TierRating from "@/components/ui/TierRating";
-import { ROSTER_POSITIONS } from "@/domain/types";
+import { ROSTER_POSITIONS, jerseyNumber } from "@/domain/types";
 import type { RosterEntry } from "@/domain/types";
 
 interface RosterSlotProps {
@@ -78,7 +78,7 @@ export default function RosterSlot({
       >
         <PlayerSilhouette
           teams={entry.player.teams}
-          number={entry.player.number}
+          number={jerseyNumber(entry.player)}
           name={entry.player.name}
           className="h-9 w-9"
         />

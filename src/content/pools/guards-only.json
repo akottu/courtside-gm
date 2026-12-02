@@ -430,31 +430,6 @@
     "season": 1970
   },
   {
-    "entryId": "oscar-robertson-royals-1964-guards-only",
-    "playerId": 14,
-    "name": "Oscar Robertson",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1960s-1970s",
-    "team": "Royals",
-    "teams": [
-      "Royals",
-      "Bucks"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "4x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1964
-  },
-  {
     "entryId": "steve-nash-suns-2005-guards-only",
     "playerId": 34,
     "name": "Steve Nash",
@@ -536,6 +511,31 @@
     "rings": 0,
     "draftYear": null,
     "season": 2000
+  },
+  {
+    "entryId": "oscar-robertson-royals-1966-guards-only",
+    "playerId": 14,
+    "name": "Oscar Robertson",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Bucks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "6x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1966
   },
   {
     "entryId": "penny-hardaway-magic-1996-guards-only",
@@ -1210,31 +1210,6 @@
     "season": 1983
   },
   {
-    "entryId": "max-zaslofsky-stags-1949-guards-only",
-    "playerId": 5793,
-    "name": "Max Zaslofsky",
-    "number": 10,
-    "positions": [
-      "SG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Stags",
-    "teams": [
-      "Stags",
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Scoring Champ",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1949
-  },
-  {
     "entryId": "nate-archibald-kings-1973-guards-only",
     "playerId": 254,
     "name": "Nate Archibald",
@@ -1453,28 +1428,6 @@
     "season": 2006
   },
   {
-    "entryId": "al-cervi-nationals-1950-guards-only",
-    "playerId": 1697,
-    "name": "Al Cervi",
-    "number": 15,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
     "entryId": "alvin-robertson-spurs-1986-guards-only",
     "playerId": 4606,
     "name": "Alvin Robertson",
@@ -1551,103 +1504,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2021
-  },
-  {
-    "entryId": "bill-sharman-celtics-1958-guards-only",
-    "playerId": 269,
-    "name": "Bill Sharman",
-    "number": 21,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Capitols"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1958
-  },
-  {
-    "entryId": "bob-cousy-celtics-1961-guards-only",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "10x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1961
-  },
-  {
-    "entryId": "bob-davies-royals-1950-guards-only",
-    "playerId": 351,
-    "name": "Bob Davies",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
-    "entryId": "bobby-wanzer-royals-1952-guards-only",
-    "playerId": 354,
-    "name": "Bobby Wanzer",
-    "number": 9,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1952
   },
   {
     "entryId": "brandon-roy-trail-blazers-2009-guards-only",
@@ -1831,30 +1687,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1988
-  },
-  {
-    "entryId": "frankie-brian-packers-1950-guards-only",
-    "playerId": 1456,
-    "name": "Frankie Brian",
-    "number": 8,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Packers",
-    "teams": [
-      "Packers",
-      "Blackhawks",
-      "Pistons"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
   },
   {
     "entryId": "gail-goodrich-lakers-1972-guards-only",
@@ -2379,32 +2211,6 @@
     "season": 2013
   },
   {
-    "entryId": "andy-phillip-warriors-1951-guards-only",
-    "playerId": 353,
-    "name": "Andy Phillip",
-    "number": 7,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Stags",
-      "Pistons",
-      "Celtics"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
     "entryId": "archie-clark-bullets-1972-guards-only",
     "playerId": 1741,
     "name": "Archie Clark",
@@ -2690,31 +2496,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1969
-  },
-  {
-    "entryId": "fred-scolari-capitols-1947-guards-only",
-    "playerId": 4799,
-    "name": "Fred Scolari",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Capitols",
-    "teams": [
-      "Capitols",
-      "Bullets",
-      "Pistons",
-      "Celtics"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
   },
   {
     "entryId": "george-hill-pacers-2013-guards-only",
@@ -3478,6 +3259,57 @@
     "season": 2000
   },
   {
+    "entryId": "andre-miller-cavaliers-2002-guards-only",
+    "playerId": 135,
+    "name": "Andre Miller",
+    "number": 24,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Nuggets",
+      "76ers",
+      "Trail Blazers",
+      "Wizards",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "bob-cousy-celtics-1961-guards-only",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "10x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1961
+  },
+  {
     "entryId": "brevin-knight-cavaliers-1998-guards-only",
     "playerId": 3353,
     "name": "Brevin Knight",
@@ -3529,31 +3361,6 @@
     "rings": 2,
     "draftYear": 1972,
     "season": 1977
-  },
-  {
-    "entryId": "carl-braun-knicks-1954-guards-only",
-    "playerId": 1441,
-    "name": "Carl Braun",
-    "number": 4,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1940s-1960s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Celtics"
-    ],
-    "rating": 88,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1954
   },
   {
     "entryId": "charlie-ward-knicks-1998-guards-only",
@@ -3633,6 +3440,31 @@
     "season": 1988
   },
   {
+    "entryId": "devin-harris-nets-2009-guards-only",
+    "playerId": 2749,
+    "name": "Devin Harris",
+    "number": 34,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Jazz",
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2009
+  },
+  {
     "entryId": "don-buse-pacers-1977-guards-only",
     "playerId": 1590,
     "name": "Don Buse",
@@ -3706,6 +3538,86 @@
     "season": 1976
   },
   {
+    "entryId": "jr-smith-nuggets-2009-guards-only",
+    "playerId": 389,
+    "name": "JR Smith",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Hornets",
+      "Knicks",
+      "Cavaliers",
+      "Lakers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "jason-terry-mavericks-2007-guards-only",
+    "playerId": 133,
+    "name": "Jason Terry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Hawks",
+      "Celtics",
+      "Nets",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "joe-johnson-hawks-2010-guards-only",
+    "playerId": 73,
+    "name": "Joe Johnson",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "Suns",
+      "Nets",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
     "entryId": "julius-erving-76ers-1986-guards-only",
     "playerId": 25,
     "name": "Julius Erving",
@@ -3759,6 +3671,34 @@
     "rings": 0,
     "draftYear": null,
     "season": 1997
+  },
+  {
+    "entryId": "kyle-korver-hawks-2015-guards-only",
+    "playerId": 3380,
+    "name": "Kyle Korver",
+    "number": 26,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "76ers",
+      "Jazz",
+      "Bulls",
+      "Cavaliers",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2015
   },
   {
     "entryId": "larry-hughes-wizards-2005-guards-only",
@@ -3919,6 +3859,56 @@
     "season": 1992
   },
   {
+    "entryId": "mike-bibby-kings-2004-guards-only",
+    "playerId": 136,
+    "name": "Mike Bibby",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Grizzlies",
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "mo-williams-cavaliers-2009-guards-only",
+    "playerId": 5645,
+    "name": "Mo Williams",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Jazz",
+      "Bucks",
+      "Clippers",
+      "Trail Blazers",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2009
+  },
+  {
     "entryId": "norm-van-lier-bulls-1974-guards-only",
     "playerId": 5368,
     "name": "Norm Van Lier",
@@ -3943,31 +3933,6 @@
     "rings": 0,
     "draftYear": 1969,
     "season": 1974
-  },
-  {
-    "entryId": "paul-seymour-nationals-1954-guards-only",
-    "playerId": 4840,
-    "name": "Paul Seymour",
-    "number": 5,
-    "positions": [
-      "SG"
-    ],
-    "era": "1940s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Bullets"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1954
   },
   {
     "entryId": "randy-smith-braves-1976-guards-only",
@@ -4019,6 +3984,31 @@
     "rings": 0,
     "draftYear": 1977,
     "season": 1982
+  },
+  {
+    "entryId": "redd-bucks-2006-guards-only",
+    "playerId": 633,
+    "name": "Redd",
+    "number": 22,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Suns"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
   },
   {
     "entryId": "reggie-theus-bulls-1981-guards-only",
@@ -4131,6 +4121,31 @@
     "rings": 0,
     "draftYear": 1962,
     "season": 1965
+  },
+  {
+    "entryId": "tony-allen-grizzlies-2013-guards-only",
+    "playerId": 1061,
+    "name": "Tony Allen",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Celtics",
+      "Pelicans"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2013
   },
   {
     "entryId": "walter-davis-suns-1984-guards-only",

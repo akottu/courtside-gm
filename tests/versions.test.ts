@@ -6,7 +6,7 @@ import { rebuildSavedGame } from "@/domain/modes/savedGame";
 import { decodePool, encodePools } from "@/domain/players/poolCodec";
 import { drawPool, getPool, getPoolEntries } from "@/domain/players/pools";
 import { withSeed } from "@/domain/rng";
-import { eraLabel, type Player, type PoolEntry, type RosterEntry } from "@/domain/types";
+import { eraLabel, jerseyNumber, type Player, type PoolEntry, type RosterEntry } from "@/domain/types";
 
 const KOBE = 12;
 
@@ -138,4 +138,44 @@ test("Versions: a saved game keeps each player's season", () => {
     rebuilt.draft.userRoster.map((e) => e!.player.season),
     seasons,
   );
+});
+
+test('Versions: "00" is its own number, and a saved game keeps it', () => {
+  assert.equal(jerseyNumber({ number: 0, doubleZero: true }), "00");
+  assert.equal(jerseyNumber({ number: 0 }), "0");
+  const parish = getPool("celtics-legends").find((p) => p.name === "Robert Parish")!;
+  assert.equal(jerseyNumber(parish), "00");
+  const roster = [{ player: parish, paid: 3, userBid: 3, cpuBid: 1 }];
+  const record = buildGameRecord({
+    userId: "u",
+    category: "celtics-legends",
+    userRoster: roster,
+    cpuRoster: roster,
+    history: [],
+    series: { games: [], userWins: 4, cpuWins: 0, winner: "user" } as never,
+    recapText: "",
+    recapSource: "template",
+  });
+  const rebuilt = rebuildSavedGame({ ...record, id: "g", played_at: "2026-12-02T00:00:00Z", mode: "cpu" } as never);
+  assert.equal(jerseyNumber(rebuilt.draft.userRoster[0]!.player), "00");
+  // The #0 pool is #0, not 00.
+  assert.ok(getPoolEntries("jersey-0").every((e) => !e.doubleZero));
+});
+
+test("Versions: a film pool has the NBA players in it and, separately, the characters they played", () => {
+  const drew = getPoolEntries("uncle-drew");
+  const kyrie = drew.find((e) => e.name === "Kyrie Irving")!;
+  const character = drew.find((e) => e.name === "Uncle Drew")!;
+  assert.equal(kyrie.season, 2018, "Kyrie as he was the year the film came out");
+  assert.ok(character.playerId >= 90000 && character.season === undefined, "Uncle Drew is a character, not a season");
+  // Characters are fictional; the players are real.
+  assert.ok(getPoolEntries("fictional-legends").every((e) => e.playerId >= 90000));
+});
+
+test("Versions: a player's country is where he was born, unless he plays for another", () => {
+  const country = (pool: string, name: string) => getPoolEntries(pool).find((e) => e.name === name)?.country;
+  assert.equal(country("international", "Joel Embiid"), "Cameroon");
+  assert.equal(country("international", "Tony Parker"), "France", "born in Belgium, plays for France");
+  assert.equal(country("2k-covers", "Kyrie Irving"), "USA", "born in Australia, plays for the US");
+  assert.ok(getPoolEntries("international").every((e) => e.country && e.country !== "USA"));
 });

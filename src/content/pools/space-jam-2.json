@@ -1,35 +1,5 @@
 [
   {
-    "entryId": "chris-paul-suns-2021-space-jam-2",
-    "playerId": 27,
-    "name": "Chris Paul",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s-2020s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Hornets",
-      "Clippers",
-      "Rockets",
-      "Thunder",
-      "Warriors",
-      "Spurs"
-    ],
-    "rating": 91,
-    "accolades": [
-      "10x All-NBA",
-      "Rookie of the Year",
-      "11x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2005,
-    "season": 2021
-  },
-  {
     "entryId": "damian-lillard-trail-blazers-2021-space-jam-2",
     "playerId": 49,
     "name": "Damian Lillard",
@@ -84,6 +54,29 @@
     "season": 2021
   },
   {
+    "entryId": "the-brow-goon-squad-space-jam-2",
+    "playerId": 90019,
+    "name": "The Brow",
+    "number": 3,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Goon Squad",
+    "teams": [
+      "Goon Squad"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Space Jam: A New Legacy",
+      "Goon Squad"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
     "entryId": "anthony-davis-lakers-2021-space-jam-2",
     "playerId": 47,
     "name": "Anthony Davis",
@@ -113,6 +106,75 @@
     "season": 2021
   },
   {
+    "entryId": "chronos-goon-squad-space-jam-2",
+    "playerId": 90020,
+    "name": "Chronos",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Goon Squad",
+    "teams": [
+      "Goon Squad"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Space Jam: A New Legacy",
+      "Goon Squad"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "draymond-green-warriors-2021-space-jam-2",
+    "playerId": 62,
+    "name": "Draymond Green",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x Champion",
+      "DPOY",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "wet-fire-goon-squad-space-jam-2",
+    "playerId": 90021,
+    "name": "Wet-Fire",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Goon Squad",
+    "teams": [
+      "Goon Squad"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Space Jam: A New Legacy",
+      "Goon Squad"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
     "entryId": "klay-thompson-warriors-2019-space-jam-2",
     "playerId": 63,
     "name": "Klay Thompson",
@@ -140,28 +202,48 @@
     "season": 2019
   },
   {
-    "entryId": "kyle-kuzma-lakers-2021-space-jam-2",
-    "playerId": 513,
-    "name": "Kyle Kuzma",
-    "number": 0,
+    "entryId": "arachnneka-goon-squad-space-jam-2",
+    "playerId": 90023,
+    "name": "Arachnneka",
+    "number": 30,
     "positions": [
-      "SF",
       "PF"
     ],
-    "era": "2010s-2020s",
-    "team": "Lakers",
+    "era": "2020s",
+    "team": "Goon Squad",
     "teams": [
-      "Lakers",
-      "Wizards",
-      "Bucks"
+      "Goon Squad"
     ],
-    "rating": 67,
+    "rating": 84,
     "accolades": [
-      "Champion"
+      "Space Jam: A New Legacy",
+      "Goon Squad"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2021
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "white-mamba-goon-squad-space-jam-2",
+    "playerId": 90022,
+    "name": "White Mamba",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Goon Squad",
+    "teams": [
+      "Goon Squad"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Space Jam: A New Legacy",
+      "Goon Squad"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
   }
 ]

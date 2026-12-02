@@ -983,6 +983,60 @@
     "season": 1993
   },
   {
+    "entryId": "kyrie-irving-celtics-2018-highlight-reel",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cavaliers",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2018
+  },
+  {
+    "entryId": "shawn-kemp-supersonics-1996-highlight-reel",
+    "playerId": 358,
+    "name": "Shawn Kemp",
+    "number": 40,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Cavaliers",
+      "Trail Blazers",
+      "Magic"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
     "entryId": "ja-morant-grizzlies-2023-highlight-reel",
     "playerId": 164,
     "name": "Ja Morant",
@@ -1008,6 +1062,87 @@
     "season": 2023
   },
   {
+    "entryId": "kyrie-irving-nets-2021-highlight-reel",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Cavaliers",
+      "Celtics",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2021
+  },
+  {
+    "entryId": "pete-maravich-jazz-1977-highlight-reel",
+    "playerId": 93,
+    "name": "Pete Maravich",
+    "number": 7,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "shawn-kemp-supersonics-1995-highlight-reel",
+    "playerId": 358,
+    "name": "Shawn Kemp",
+    "number": 40,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Cavaliers",
+      "Trail Blazers",
+      "Magic"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
     "entryId": "zion-williamson-pelicans-2021-highlight-reel",
     "playerId": 169,
     "name": "Zion Williamson",
@@ -1028,6 +1163,32 @@
     "rings": 0,
     "draftYear": 2019,
     "season": 2021
+  },
+  {
+    "entryId": "pete-maravich-jazz-1976-highlight-reel",
+    "playerId": 93,
+    "name": "Pete Maravich",
+    "number": 7,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1976
   },
   {
     "entryId": "zion-williamson-pelicans-2023-highlight-reel",
@@ -1098,50 +1259,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 2023
-  },
-  {
-    "entryId": "desmond-bane-grizzlies-2023-highlight-reel",
-    "playerId": 277,
-    "name": "Desmond Bane",
-    "number": 22,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Grizzlies",
-    "teams": [
-      "Grizzlies",
-      "Magic"
-    ],
-    "rating": 87,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2023
-  },
-  {
-    "entryId": "desmond-bane-grizzlies-2022-highlight-reel",
-    "playerId": 277,
-    "name": "Desmond Bane",
-    "number": 22,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Grizzlies",
-    "teams": [
-      "Grizzlies",
-      "Magic"
-    ],
-    "rating": 87,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2022
   },
   {
     "entryId": "jason-richardson-suns-2010-highlight-reel",
@@ -1217,6 +1334,54 @@
     "rings": 0,
     "draftYear": null,
     "season": 2009
+  },
+  {
+    "entryId": "jason-williams-heat-2006-highlight-reel",
+    "playerId": 5631,
+    "name": "Jason Williams",
+    "number": 55,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Kings",
+      "Grizzlies",
+      "Magic"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1998,
+    "season": 2006
+  },
+  {
+    "entryId": "jason-williams-grizzlies-2005-highlight-reel",
+    "playerId": 5631,
+    "name": "Jason Williams",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Kings",
+      "Heat",
+      "Magic"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2005
   },
   {
     "entryId": "nate-robinson-bulls-2013-highlight-reel",

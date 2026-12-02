@@ -270,31 +270,6 @@
     "season": 1982
   },
   {
-    "entryId": "frankie-brian-blackhawks-1951-jersey-13",
-    "playerId": 1456,
-    "name": "Frankie Brian",
-    "number": 13,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Blackhawks",
-    "teams": [
-      "Blackhawks",
-      "Packers",
-      "Pistons"
-    ],
-    "rating": 87,
-    "accolades": [
-      "2x All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
     "entryId": "kendall-gill-nets-1997-jersey-13",
     "playerId": 491,
     "name": "Kendall Gill",
@@ -559,31 +534,10 @@
     ],
     "rating": 85,
     "accolades": [],
-    "country": "",
+    "country": "Lithuania",
     "rings": 0,
     "draftYear": 1987,
     "season": 1992
-  },
-  {
-    "entryId": "harry-boykoff-hawks-1950-jersey-13",
-    "playerId": 1412,
-    "name": "Harry Boykoff",
-    "number": 13,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Celtics"
-    ],
-    "rating": 84,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
   },
   {
     "entryId": "mike-james-raptors-2006-jersey-13",
@@ -635,7 +589,7 @@
     "accolades": [
       "Champion"
     ],
-    "country": "USA",
+    "country": "Canada",
     "rings": 1,
     "draftYear": 2011,
     "season": 2016
@@ -686,27 +640,6 @@
     "season": 1999
   },
   {
-    "entryId": "ed-peterson-nationals-1950-jersey-13",
-    "playerId": 4354,
-    "name": "Ed Peterson",
-    "number": 13,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Blackhawks"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
     "entryId": "marcus-morris-sr-knicks-2020-jersey-13",
     "playerId": 607,
     "name": "Marcus Morris Sr.",
@@ -734,24 +667,101 @@
     "season": 2020
   },
   {
-    "entryId": "george-ratkovicz-hawks-1953-jersey-13",
-    "playerId": 4508,
-    "name": "George Ratkovicz",
+    "entryId": "corey-brewer-timberwolves-2014-jersey-13",
+    "playerId": 1450,
+    "name": "Corey Brewer",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Nuggets",
+      "Rockets",
+      "Thunder",
+      "Kings"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "frankie-brian-blackhawks-1951-jersey-13",
+    "playerId": 1456,
+    "name": "Frankie Brian",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Blackhawks",
+    "teams": [
+      "Blackhawks",
+      "Packers",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "jerome-williams-raptors-2003-jersey-13",
+    "playerId": 5634,
+    "name": "Jerome Williams",
     "number": 13,
     "positions": [
       "PF"
     ],
-    "era": "1950s",
-    "team": "Hawks",
+    "era": "1990s-2000s",
+    "team": "Raptors",
     "teams": [
-      "Hawks",
-      "Nationals"
+      "Raptors",
+      "Pistons",
+      "Bulls",
+      "Knicks"
     ],
     "rating": 82,
     "accolades": [],
-    "country": "",
+    "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1953
+    "draftYear": 1996,
+    "season": 2003
+  },
+  {
+    "entryId": "marcin-gortat-wizards-2017-jersey-13",
+    "playerId": 2538,
+    "name": "Marcin Gortat",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Magic",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Poland",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2017
   }
 ]

@@ -175,30 +175,6 @@
     "season": 1966
   },
   {
-    "entryId": "elgin-baylor-lakers-1961-lakers-vs-celtics",
-    "playerId": 31,
-    "name": "Elgin Baylor",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s-1970s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "3x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1961
-  },
-  {
     "entryId": "paul-pierce-celtics-2008-lakers-vs-celtics",
     "playerId": 60,
     "name": "Paul Pierce",
@@ -249,6 +225,30 @@
     "rings": 7,
     "draftYear": null,
     "season": 1965
+  },
+  {
+    "entryId": "elgin-baylor-lakers-1961-lakers-vs-celtics",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1961
   },
   {
     "entryId": "james-worthy-lakers-1988-lakers-vs-celtics",
@@ -329,31 +329,6 @@
     "season": 2009
   },
   {
-    "entryId": "bob-cousy-celtics-1961-lakers-vs-celtics",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "10x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1961
-  },
-  {
     "entryId": "john-havlicek-celtics-1968-lakers-vs-celtics",
     "playerId": 261,
     "name": "John Havlicek",
@@ -413,6 +388,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -433,31 +409,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 1981
-  },
-  {
-    "entryId": "tom-heinsohn-celtics-1961-lakers-vs-celtics",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "4x Champion",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1961
   },
   {
     "entryId": "wilt-chamberlain-lakers-1969-lakers-vs-celtics",
@@ -484,31 +435,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 1969
-  },
-  {
-    "entryId": "bill-sharman-celtics-1959-lakers-vs-celtics",
-    "playerId": 269,
-    "name": "Bill Sharman",
-    "number": 21,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Capitols"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x Champion",
-      "6x All-NBA",
-      "7x All-Star"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1959
   },
   {
     "entryId": "byron-scott-lakers-1988-lakers-vs-celtics",
@@ -584,6 +510,83 @@
     "rings": 4,
     "draftYear": null,
     "season": 1987
+  },
+  {
+    "entryId": "ray-allen-celtics-2008-lakers-vs-celtics",
+    "playerId": 35,
+    "name": "Ray Allen",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bucks",
+      "SuperSonics",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1996,
+    "season": 2008
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-1962-lakers-vs-celtics",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x Champion",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
+    "entryId": "bob-cousy-celtics-1961-lakers-vs-celtics",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "10x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1961
   },
   {
     "entryId": "ron-artest-lakers-2010-lakers-vs-celtics",

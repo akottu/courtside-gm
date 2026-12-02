@@ -54,51 +54,6 @@
     "season": 2026
   },
   {
-    "entryId": "alex-groza-olympians-1950-no-rings",
-    "playerId": 327,
-    "name": "Alex Groza",
-    "number": 15,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Olympians",
-    "teams": [
-      "Olympians"
-    ],
-    "rating": 95,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
-    "entryId": "bob-feerick-capitols-1947-no-rings",
-    "playerId": 2282,
-    "name": "Bob Feerick",
-    "number": 10,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Capitols",
-    "teams": [
-      "Capitols"
-    ],
-    "rating": 95,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
-  },
-  {
     "entryId": "james-harden-rockets-2019-no-rings",
     "playerId": 26,
     "name": "James Harden",
@@ -214,30 +169,6 @@
     "rings": 0,
     "draftYear": 2008,
     "season": 2017
-  },
-  {
-    "entryId": "alex-groza-olympians-1951-no-rings",
-    "playerId": 327,
-    "name": "Alex Groza",
-    "number": 15,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Olympians",
-    "teams": [
-      "Olympians"
-    ],
-    "rating": 94,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
   },
   {
     "entryId": "allen-iverson-76ers-2001-no-rings",
@@ -372,7 +303,7 @@
       "2x Scoring Champ",
       "5x All-NBA"
     ],
-    "country": "USA",
+    "country": "Cameroon",
     "rings": 0,
     "draftYear": null,
     "season": 2023
@@ -593,7 +524,7 @@
       "4x All-NBA",
       "5x All-Star"
     ],
-    "country": "USA",
+    "country": "Cameroon",
     "rings": 0,
     "draftYear": null,
     "season": 2022
@@ -783,28 +714,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1984
-  },
-  {
-    "entryId": "bob-feerick-capitols-1948-no-rings",
-    "playerId": 2282,
-    "name": "Bob Feerick",
-    "number": 10,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Capitols",
-    "teams": [
-      "Capitols"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1948
   },
   {
     "entryId": "bob-lanier-pistons-1974-no-rings",
@@ -1485,7 +1394,7 @@
       "2x All-NBA",
       "7x All-Star"
     ],
-    "country": "USA",
+    "country": "DR Congo",
     "rings": 0,
     "draftYear": null,
     "season": 2001
@@ -1543,54 +1452,6 @@
     "season": 2025
   },
   {
-    "entryId": "ed-sadowski-celtics-1948-no-rings",
-    "playerId": 4723,
-    "name": "Ed Sadowski",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Rebels",
-      "Warriors",
-      "Bullets"
-    ],
-    "rating": 91,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1948
-  },
-  {
-    "entryId": "ed-sadowski-rebels-1947-no-rings",
-    "playerId": 4723,
-    "name": "Ed Sadowski",
-    "number": 7,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Rebels",
-    "teams": [
-      "Rebels",
-      "Celtics",
-      "Warriors",
-      "Bullets"
-    ],
-    "rating": 91,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
-  },
-  {
     "entryId": "elton-brand-clippers-2006-no-rings",
     "playerId": 79,
     "name": "Elton Brand",
@@ -1643,31 +1504,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2025
-  },
-  {
-    "entryId": "george-yardley-pistons-1958-no-rings",
-    "playerId": 5776,
-    "name": "George Yardley",
-    "number": 12,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Nationals"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Scoring Champ",
-      "2x All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1950,
-    "season": 1958
   },
   {
     "entryId": "grant-hill-pistons-1999-no-rings",
@@ -1779,31 +1615,6 @@
     "season": 2023
   },
   {
-    "entryId": "larry-foust-pistons-1955-no-rings",
-    "playerId": 352,
-    "name": "Larry Foust",
-    "number": 16,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Lakers",
-      "Hawks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1955
-  },
-  {
     "entryId": "marques-johnson-bucks-1979-no-rings",
     "playerId": 3146,
     "name": "Marques Johnson",
@@ -1827,56 +1638,6 @@
     "rings": 0,
     "draftYear": 1977,
     "season": 1979
-  },
-  {
-    "entryId": "max-zaslofsky-stags-1949-no-rings",
-    "playerId": 5793,
-    "name": "Max Zaslofsky",
-    "number": 10,
-    "positions": [
-      "SG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Stags",
-    "teams": [
-      "Stags",
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Scoring Champ",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1949
-  },
-  {
-    "entryId": "max-zaslofsky-stags-1948-no-rings",
-    "playerId": 5793,
-    "name": "Max Zaslofsky",
-    "number": 10,
-    "positions": [
-      "SG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Stags",
-    "teams": [
-      "Stags",
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Scoring Champ",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1948
   },
   {
     "entryId": "patrick-ewing-knicks-1993-no-rings",
@@ -2170,28 +1931,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1981
-  },
-  {
-    "entryId": "al-cervi-nationals-1950-no-rings",
-    "playerId": 1697,
-    "name": "Al Cervi",
-    "number": 15,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
   },
   {
     "entryId": "alex-english-nuggets-1983-no-rings",
@@ -2715,7 +2454,7 @@
       "All-NBA",
       "5x All-Star"
     ],
-    "country": "USA",
+    "country": "DR Congo",
     "rings": 0,
     "draftYear": null,
     "season": 1999
@@ -2909,30 +2648,6 @@
     "season": 1988
   },
   {
-    "entryId": "frankie-brian-packers-1950-no-rings",
-    "playerId": 1456,
-    "name": "Frankie Brian",
-    "number": 8,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Packers",
-    "teams": [
-      "Packers",
-      "Blackhawks",
-      "Pistons"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
     "entryId": "gilbert-arenas-wizards-2007-no-rings",
     "playerId": 104,
     "name": "Gilbert Arenas",
@@ -2983,55 +2698,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2006
-  },
-  {
-    "entryId": "harry-gallatin-knicks-1954-no-rings",
-    "playerId": 2426,
-    "name": "Harry Gallatin",
-    "number": 11,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1954
-  },
-  {
-    "entryId": "harry-gallatin-knicks-1953-no-rings",
-    "playerId": 2426,
-    "name": "Harry Gallatin",
-    "number": 11,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 90,
-    "accolades": [
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1953
   },
   {
     "entryId": "isaiah-thomas-celtics-2017-no-rings",
@@ -3423,31 +3089,6 @@
     "season": 1996
   },
   {
-    "entryId": "stan-miasek-falcons-1947-no-rings",
-    "playerId": 3880,
-    "name": "Stan Miasek",
-    "number": 14,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Falcons",
-    "teams": [
-      "Falcons",
-      "Stags",
-      "Bullets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
-  },
-  {
     "entryId": "terrell-brandon-cavaliers-1996-no-rings",
     "playerId": 370,
     "name": "Terrell Brandon",
@@ -3677,6 +3318,53 @@
     "season": 2009
   },
   {
+    "entryId": "alex-groza-olympians-1951-no-rings",
+    "playerId": 327,
+    "name": "Alex Groza",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Olympians",
+    "teams": [
+      "Olympians"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "alex-groza-olympians-1950-no-rings",
+    "playerId": 327,
+    "name": "Alex Groza",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Olympians",
+    "teams": [
+      "Olympians"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
     "entryId": "alperen-sengun-rockets-2025-no-rings",
     "playerId": 275,
     "name": "Alperen Sengun",
@@ -3902,29 +3590,6 @@
     "season": 1971
   },
   {
-    "entryId": "bones-mckinney-capitols-1947-no-rings",
-    "playerId": 3815,
-    "name": "Bones McKinney",
-    "number": 17,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Capitols",
-    "teams": [
-      "Capitols",
-      "Celtics"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
-  },
-  {
     "entryId": "brad-daugherty-cavaliers-1993-no-rings",
     "playerId": 1944,
     "name": "Brad Daugherty",
@@ -4130,27 +3795,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1991
-  },
-  {
-    "entryId": "coulby-gunther-ironmen-1947-no-rings",
-    "playerId": 2646,
-    "name": "Coulby Gunther",
-    "number": 6,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s",
-    "team": "Ironmen",
-    "teams": [
-      "Ironmen",
-      "Bombers"
-    ],
-    "rating": 89,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
   },
   {
     "entryId": "dan-majerle-suns-1993-no-rings",
@@ -4571,28 +4215,6 @@
     "season": 2024
   },
   {
-    "entryId": "don-otten-blackhawks-1950-no-rings",
-    "playerId": 4230,
-    "name": "Don Otten",
-    "number": 15,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Blackhawks",
-    "teams": [
-      "Blackhawks",
-      "Pistons",
-      "Hawks"
-    ],
-    "rating": 89,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
     "entryId": "doug-christie-kings-2003-no-rings",
     "playerId": 1730,
     "name": "Doug Christie",
@@ -4725,54 +4347,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1990
-  },
-  {
-    "entryId": "fred-schaus-pistons-1950-no-rings",
-    "playerId": 4779,
-    "name": "Fred Schaus",
-    "number": 8,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Knicks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
-    "entryId": "fred-scolari-capitols-1947-no-rings",
-    "playerId": 4799,
-    "name": "Fred Scolari",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Capitols",
-    "teams": [
-      "Capitols",
-      "Bullets",
-      "Pistons",
-      "Celtics"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
   },
   {
     "entryId": "george-hill-pacers-2013-no-rings",
@@ -4926,26 +4500,6 @@
     "rings": 0,
     "draftYear": 2019,
     "season": 2023
-  },
-  {
-    "entryId": "jake-pelkington-bullets-1949-no-rings",
-    "playerId": 4327,
-    "name": "Jake Pelkington",
-    "number": 10,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets"
-    ],
-    "rating": 89,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1949
   },
   {
     "entryId": "jalen-johnson-hawks-2026-no-rings",
@@ -5150,73 +4704,6 @@
     "season": 1976
   },
   {
-    "entryId": "john-hargis-packers-1950-no-rings",
-    "playerId": 2726,
-    "name": "John Hargis",
-    "number": 6,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Packers",
-    "teams": [
-      "Packers",
-      "Pistons"
-    ],
-    "rating": 89,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
-    "entryId": "john-logan-bombers-1948-no-rings",
-    "playerId": 3568,
-    "name": "John Logan",
-    "number": 7,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Bombers",
-    "teams": [
-      "Bombers",
-      "Blackhawks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1948
-  },
-  {
-    "entryId": "john-logan-bombers-1947-no-rings",
-    "playerId": 3568,
-    "name": "John Logan",
-    "number": 7,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Bombers",
-    "teams": [
-      "Bombers",
-      "Blackhawks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
-  },
-  {
     "entryId": "john-starks-knicks-1994-no-rings",
     "playerId": 467,
     "name": "John Starks",
@@ -5293,26 +4780,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2017
-  },
-  {
-    "entryId": "johnny-norlander-capitols-1947-no-rings",
-    "playerId": 4137,
-    "name": "Johnny Norlander",
-    "number": 16,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Capitols",
-    "teams": [
-      "Capitols"
-    ],
-    "rating": 89,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
   },
   {
     "entryId": "josh-smith-hawks-2010-no-rings",
@@ -5450,31 +4917,6 @@
     "season": 2015
   },
   {
-    "entryId": "larry-foust-pistons-1956-no-rings",
-    "playerId": 352,
-    "name": "Larry Foust",
-    "number": 16,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Lakers",
-      "Hawks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1956
-  },
-  {
     "entryId": "larry-nance-cavaliers-1993-no-rings",
     "playerId": 432,
     "name": "Larry Nance",
@@ -5569,7 +5011,7 @@
     ],
     "rating": 89,
     "accolades": [],
-    "country": "USA",
+    "country": "United Kingdom",
     "rings": 0,
     "draftYear": null,
     "season": 2011
@@ -6346,7 +5788,7 @@
     "accolades": [
       "All-NBA"
     ],
-    "country": "",
+    "country": "USA",
     "rings": 0,
     "draftYear": 2004,
     "season": 2014
@@ -6654,6 +6096,28 @@
     "season": 2000
   },
   {
+    "entryId": "bob-feerick-capitols-1947-no-rings",
+    "playerId": 2282,
+    "name": "Bob Feerick",
+    "number": 10,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Capitols",
+    "teams": [
+      "Capitols"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
     "entryId": "bob-love-bulls-1972-no-rings",
     "playerId": 424,
     "name": "Bob Love",
@@ -6862,46 +6326,6 @@
     "season": 1983
   },
   {
-    "entryId": "bud-palmer-knicks-1949-no-rings",
-    "playerId": 4260,
-    "name": "Bud Palmer",
-    "number": 16,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 88,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1949
-  },
-  {
-    "entryId": "bud-palmer-knicks-1948-no-rings",
-    "playerId": 4260,
-    "name": "Bud Palmer",
-    "number": 16,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 88,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1948
-  },
-  {
     "entryId": "calvin-natt-nuggets-1985-no-rings",
     "playerId": 4068,
     "name": "Calvin Natt",
@@ -6949,32 +6373,6 @@
     "season": 1998
   },
   {
-    "entryId": "chick-halbert-stags-1947-no-rings",
-    "playerId": 2668,
-    "name": "Chick Halbert",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Stags",
-    "teams": [
-      "Stags",
-      "Warriors",
-      "Celtics",
-      "Capitols",
-      "Bullets"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
-  },
-  {
     "entryId": "christian-laettner-hawks-1997-no-rings",
     "playerId": 3425,
     "name": "Christian Laettner",
@@ -7018,7 +6416,7 @@
     ],
     "rating": 88,
     "accolades": [],
-    "country": "",
+    "country": "Switzerland",
     "rings": 0,
     "draftYear": 2014,
     "season": 2021
@@ -7039,7 +6437,7 @@
     ],
     "rating": 88,
     "accolades": [],
-    "country": "",
+    "country": "Switzerland",
     "rings": 0,
     "draftYear": 2014,
     "season": 2018
@@ -7332,7 +6730,7 @@
       "2x Sixth Man",
       "3x All-Star"
     ],
-    "country": "USA",
+    "country": "Germany",
     "rings": 0,
     "draftYear": null,
     "season": 1998
@@ -7360,7 +6758,7 @@
       "2x Sixth Man",
       "3x All-Star"
     ],
-    "country": "USA",
+    "country": "Germany",
     "rings": 0,
     "draftYear": null,
     "season": 1997
@@ -7436,7 +6834,7 @@
       "Most Improved",
       "2x All-Defense"
     ],
-    "country": "USA",
+    "country": "Australia",
     "rings": 0,
     "draftYear": null,
     "season": 2026
@@ -7462,7 +6860,7 @@
       "Most Improved",
       "All-Defense"
     ],
-    "country": "USA",
+    "country": "Australia",
     "rings": 0,
     "draftYear": null,
     "season": 2025
@@ -7542,30 +6940,6 @@
     "season": 2018
   },
   {
-    "entryId": "fred-schaus-pistons-1951-no-rings",
-    "playerId": 4779,
-    "name": "Fred Schaus",
-    "number": 8,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Knicks"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
     "entryId": "george-hill-pacers-2015-no-rings",
     "playerId": 2861,
     "name": "George Hill",
@@ -7591,7 +6965,7 @@
     "season": 2015
   },
   {
-    "entryId": "george-yardley-pistons-1957-no-rings",
+    "entryId": "george-yardley-pistons-1958-no-rings",
     "playerId": 5776,
     "name": "George Yardley",
     "number": 12,
@@ -7606,13 +6980,14 @@
     ],
     "rating": 88,
     "accolades": [
-      "All-NBA",
-      "3x All-Star"
+      "Scoring Champ",
+      "2x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": 1950,
-    "season": 1957
+    "season": 1958
   },
   {
     "entryId": "gerald-wallace-bobcats-2011-no-rings",
@@ -8263,30 +7638,6 @@
     "season": 1994
   },
   {
-    "entryId": "kenny-sears-knicks-1959-no-rings",
-    "playerId": 4819,
-    "name": "Kenny Sears",
-    "number": 12,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Warriors"
-    ],
-    "rating": 88,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1953,
-    "season": 1959
-  },
-  {
     "entryId": "kenyon-martin-nets-2004-no-rings",
     "playerId": 484,
     "name": "Kenyon Martin",
@@ -8629,50 +7980,6 @@
     "season": 1968
   },
   {
-    "entryId": "leo-mogus-warriors-1950-no-rings",
-    "playerId": 3946,
-    "name": "Leo Mogus",
-    "number": 18,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Huskies",
-      "Jets"
-    ],
-    "rating": 88,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
-    "entryId": "leo-mogus-huskies-1947-no-rings",
-    "playerId": 3946,
-    "name": "Leo Mogus",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Huskies",
-    "teams": [
-      "Huskies",
-      "Jets",
-      "Warriors"
-    ],
-    "rating": 88,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
-  },
-  {
     "entryId": "lou-hudson-hawks-1974-no-rings",
     "playerId": 2947,
     "name": "Lou Hudson",
@@ -8741,7 +8048,7 @@
     ],
     "rating": 88,
     "accolades": [],
-    "country": "USA",
+    "country": "United Kingdom",
     "rings": 0,
     "draftYear": null,
     "season": 2007
@@ -8852,31 +8159,6 @@
     "rings": 0,
     "draftYear": 1987,
     "season": 1992
-  },
-  {
-    "entryId": "maurice-stokes-royals-1956-no-rings",
-    "playerId": 5096,
-    "name": "Maurice Stokes",
-    "number": 12,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1955,
-    "season": 1956
   },
   {
     "entryId": "michael-adams-nuggets-1991-no-rings",
@@ -9040,7 +8322,7 @@
     ],
     "rating": 88,
     "accolades": [],
-    "country": "",
+    "country": "Brazil",
     "rings": 0,
     "draftYear": 2002,
     "season": 2011
@@ -9063,7 +8345,7 @@
     ],
     "rating": 88,
     "accolades": [],
-    "country": "",
+    "country": "Brazil",
     "rings": 0,
     "draftYear": 2002,
     "season": 2010
@@ -9215,29 +8497,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1976
-  },
-  {
-    "entryId": "ralph-beard-olympians-1951-no-rings",
-    "playerId": 1253,
-    "name": "Ralph Beard",
-    "number": 12,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Olympians",
-    "teams": [
-      "Olympians"
-    ],
-    "rating": 88,
-    "accolades": [
-      "2x All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
   },
   {
     "entryId": "randy-smith-braves-1976-no-rings",
@@ -9684,68 +8943,10 @@
     "accolades": [
       "All-Star"
     ],
-    "country": "USA",
+    "country": "Serbia",
     "rings": 0,
     "draftYear": null,
     "season": 2002
-  },
-  {
-    "entryId": "walt-bellamy-zephyrs-1963-no-rings",
-    "playerId": 320,
-    "name": "Walt Bellamy",
-    "number": 8,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Zephyrs",
-    "teams": [
-      "Zephyrs",
-      "Packers",
-      "Bullets",
-      "Knicks",
-      "Pistons",
-      "Hawks",
-      "Jazz"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1963
-  },
-  {
-    "entryId": "walt-bellamy-packers-1962-no-rings",
-    "playerId": 320,
-    "name": "Walt Bellamy",
-    "number": 8,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Packers",
-    "teams": [
-      "Packers",
-      "Zephyrs",
-      "Bullets",
-      "Knicks",
-      "Pistons",
-      "Hawks",
-      "Jazz"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1962
   },
   {
     "entryId": "world-b-free-cavaliers-1985-no-rings",
@@ -9871,7 +9072,7 @@
     ],
     "rating": 87,
     "accolades": [],
-    "country": "",
+    "country": "USA",
     "rings": 0,
     "draftYear": 2004,
     "season": 2012
@@ -10156,56 +9357,6 @@
     "season": 1981
   },
   {
-    "entryId": "frankie-brian-blackhawks-1951-no-rings",
-    "playerId": 1456,
-    "name": "Frankie Brian",
-    "number": 13,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Blackhawks",
-    "teams": [
-      "Blackhawks",
-      "Packers",
-      "Pistons"
-    ],
-    "rating": 87,
-    "accolades": [
-      "2x All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
-    "entryId": "fred-scolari-capitols-1948-no-rings",
-    "playerId": 4799,
-    "name": "Fred Scolari",
-    "number": 20,
-    "positions": [
-      "PG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Capitols",
-    "teams": [
-      "Capitols",
-      "Bullets",
-      "Pistons",
-      "Celtics"
-    ],
-    "rating": 87,
-    "accolades": [
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1948
-  },
-  {
     "entryId": "hassan-whiteside-trail-blazers-2020-no-rings",
     "playerId": 341,
     "name": "Hassan Whiteside",
@@ -10306,31 +9457,6 @@
     "season": 1973
   },
   {
-    "entryId": "maurice-stokes-royals-1958-no-rings",
-    "playerId": 5096,
-    "name": "Maurice Stokes",
-    "number": 12,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 87,
-    "accolades": [
-      "3x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1955,
-    "season": 1958
-  },
-  {
     "entryId": "michael-adams-bullets-1992-no-rings",
     "playerId": 1020,
     "name": "Michael Adams",
@@ -10400,28 +9526,6 @@
     "rings": 0,
     "draftYear": 1989,
     "season": 1998
-  },
-  {
-    "entryId": "ralph-beard-olympians-1950-no-rings",
-    "playerId": 1253,
-    "name": "Ralph Beard",
-    "number": 12,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Olympians",
-    "teams": [
-      "Olympians"
-    ],
-    "rating": 87,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
   },
   {
     "entryId": "randy-smith-braves-1978-no-rings",
@@ -10499,33 +9603,6 @@
     "season": 1993
   },
   {
-    "entryId": "terry-dischinger-bullets-1964-no-rings",
-    "playerId": 2073,
-    "name": "Terry Dischinger",
-    "number": 43,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1960s-1970s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Zephyrs",
-      "Pistons",
-      "Trail Blazers"
-    ],
-    "rating": 87,
-    "accolades": [
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1962,
-    "season": 1964
-  },
-  {
     "entryId": "vlade-divac-kings-2003-no-rings",
     "playerId": 193,
     "name": "Vlade Divac",
@@ -10544,7 +9621,7 @@
     "accolades": [
       "All-Star"
     ],
-    "country": "USA",
+    "country": "Serbia",
     "rings": 0,
     "draftYear": null,
     "season": 2003
@@ -10682,18 +9759,17 @@
     "season": 1971
   },
   {
-    "entryId": "bones-mckinney-capitols-1949-no-rings",
-    "playerId": 3815,
-    "name": "Bones McKinney",
-    "number": 17,
+    "entryId": "bob-feerick-capitols-1948-no-rings",
+    "playerId": 2282,
+    "name": "Bob Feerick",
+    "number": 10,
     "positions": [
       "SF"
     ],
     "era": "1940s-1950s",
     "team": "Capitols",
     "teams": [
-      "Capitols",
-      "Celtics"
+      "Capitols"
     ],
     "rating": 86,
     "accolades": [
@@ -10702,7 +9778,7 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1949
+    "season": 1948
   },
   {
     "entryId": "bryon-russell-jazz-2000-no-rings",
@@ -10997,6 +10073,33 @@
     "season": 1986
   },
   {
+    "entryId": "terry-dischinger-bullets-1964-no-rings",
+    "playerId": 2073,
+    "name": "Terry Dischinger",
+    "number": 43,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Zephyrs",
+      "Pistons",
+      "Trail Blazers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1962,
+    "season": 1964
+  },
+  {
     "entryId": "tree-rollins-hawks-1980-no-rings",
     "playerId": 4667,
     "name": "Tree Rollins",
@@ -11019,6 +10122,31 @@
     "rings": 0,
     "draftYear": 1977,
     "season": 1980
+  },
+  {
+    "entryId": "george-yardley-pistons-1959-no-rings",
+    "playerId": 5776,
+    "name": "George Yardley",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Nationals"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1950,
+    "season": 1959
   },
   {
     "entryId": "goran-dragic-heat-2017-no-rings",

@@ -297,32 +297,6 @@
     "season": 2026
   },
   {
-    "entryId": "wilt-chamberlain-warriors-1964-athletic-freaks",
-    "playerId": 4,
-    "name": "Wilt Chamberlain",
-    "number": 13,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "76ers",
-      "Lakers"
-    ],
-    "rating": 96,
-    "accolades": [
-      "MVP",
-      "5x Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1964
-  },
-  {
     "entryId": "david-robinson-spurs-1995-athletic-freaks",
     "playerId": 29,
     "name": "David Robinson",
@@ -429,6 +403,32 @@
     "rings": 4,
     "draftYear": null,
     "season": 1996
+  },
+  {
+    "entryId": "wilt-chamberlain-lakers-1972-athletic-freaks",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1972
   },
   {
     "entryId": "allen-iverson-76ers-2001-athletic-freaks",

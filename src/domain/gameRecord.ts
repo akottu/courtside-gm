@@ -29,6 +29,8 @@ export interface SavedRosterSlot {
   season?: number;
   /** His positions that season (games saved before seasons have none: the rebuild uses today's). */
   positions?: string[];
+  /** He wore "00" (number is 0). */
+  double_zero?: boolean;
 }
 
 export interface SavedDraftRound {
@@ -106,6 +108,7 @@ export function serializeRoster(roster: Roster): SavedRosterSlot[] {
             team: entry.player.teams[0] ?? null,
             number: entry.player.number ?? null,
             ...(entry.player.season ? { season: entry.player.season, positions: entry.player.positions } : {}),
+            ...(entry.player.doubleZero ? { double_zero: true } : {}),
           },
         ]
       : [],

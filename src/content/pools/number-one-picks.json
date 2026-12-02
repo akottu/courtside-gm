@@ -347,7 +347,7 @@
     "season": 2011
   },
   {
-    "entryId": "oscar-robertson-royals-1964-number-one-picks",
+    "entryId": "oscar-robertson-royals-1966-number-one-picks",
     "playerId": 14,
     "name": "Oscar Robertson",
     "number": 14,
@@ -360,16 +360,16 @@
       "Royals",
       "Bucks"
     ],
-    "rating": 94,
+    "rating": 93,
     "accolades": [
       "MVP",
-      "4x All-NBA",
+      "6x All-NBA",
       "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1964
+    "season": 1966
   },
   {
     "entryId": "bob-lanier-pistons-1974-number-one-picks",
@@ -987,35 +987,6 @@
     "season": 1993
   },
   {
-    "entryId": "walt-bellamy-zephyrs-1963-number-one-picks",
-    "playerId": 320,
-    "name": "Walt Bellamy",
-    "number": 8,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Zephyrs",
-    "teams": [
-      "Zephyrs",
-      "Packers",
-      "Bullets",
-      "Knicks",
-      "Pistons",
-      "Hawks",
-      "Jazz"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1963
-  },
-  {
     "entryId": "doug-collins-76ers-1977-number-one-picks",
     "playerId": 1782,
     "name": "Doug Collins",
@@ -1055,7 +1026,7 @@
     ],
     "rating": 87,
     "accolades": [],
-    "country": "USA",
+    "country": "Bahamas",
     "rings": 0,
     "draftYear": 1978,
     "season": 1984
@@ -1089,6 +1060,35 @@
     "season": 1986
   },
   {
+    "entryId": "walt-bellamy-zephyrs-1963-number-one-picks",
+    "playerId": 320,
+    "name": "Walt Bellamy",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Zephyrs",
+    "teams": [
+      "Zephyrs",
+      "Packers",
+      "Bullets",
+      "Knicks",
+      "Pistons",
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
     "entryId": "andrew-wiggins-warriors-2022-number-one-picks",
     "playerId": 284,
     "name": "Andrew Wiggins",
@@ -1117,27 +1117,6 @@
     "season": 2022
   },
   {
-    "entryId": "chuck-share-hawks-1956-number-one-picks",
-    "playerId": 4852,
-    "name": "Chuck Share",
-    "number": 5,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Pistons"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1950,
-    "season": 1956
-  },
-  {
     "entryId": "deandre-ayton-suns-2022-number-one-picks",
     "playerId": 312,
     "name": "Deandre Ayton",
@@ -1155,7 +1134,7 @@
     ],
     "rating": 86,
     "accolades": [],
-    "country": "USA",
+    "country": "Bahamas",
     "rings": 0,
     "draftYear": null,
     "season": 2022
@@ -1330,31 +1309,6 @@
     "season": 1975
   },
   {
-    "entryId": "frank-selvy-hawks-1955-number-one-picks",
-    "playerId": 4830,
-    "name": "Frank Selvy",
-    "number": 28,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Lakers",
-      "Knicks"
-    ],
-    "rating": 83,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1954,
-    "season": 1955
-  },
-  {
     "entryId": "joe-barry-carroll-warriors-1987-number-one-picks",
     "playerId": 589,
     "name": "Joe Barry Carroll",
@@ -1378,6 +1332,27 @@
     "rings": 0,
     "draftYear": null,
     "season": 1987
+  },
+  {
+    "entryId": "chuck-share-hawks-1956-number-one-picks",
+    "playerId": 4852,
+    "name": "Chuck Share",
+    "number": 5,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1950,
+    "season": 1956
   },
   {
     "entryId": "fred-hetzel-warriors-1968-number-one-picks",
@@ -1472,6 +1447,31 @@
     "season": 1970
   },
   {
+    "entryId": "frank-selvy-lakers-1962-number-one-picks",
+    "playerId": 4830,
+    "name": "Frank Selvy",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1962
+  },
+  {
     "entryId": "joe-smith-bucks-2004-number-one-picks",
     "playerId": 4980,
     "name": "Joe Smith",
@@ -1520,7 +1520,7 @@
     "accolades": [],
     "country": "Italy",
     "rings": 0,
-    "draftYear": null,
+    "draftYear": 2006,
     "season": 2012
   },
   {
@@ -1551,30 +1551,6 @@
     "season": 1969
   },
   {
-    "entryId": "billy-mcgill-zephyrs-1963-number-one-picks",
-    "playerId": 3792,
-    "name": "Billy McGill",
-    "number": 12,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Zephyrs",
-    "teams": [
-      "Zephyrs",
-      "Knicks",
-      "Hawks",
-      "Rockets",
-      "Stars"
-    ],
-    "rating": 77,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1962,
-    "season": 1963
-  },
-  {
     "entryId": "markelle-fultz-magic-2023-number-one-picks",
     "playerId": 398,
     "name": "Markelle Fultz",
@@ -1599,27 +1575,28 @@
     "season": 2023
   },
   {
-    "entryId": "ernie-beck-warriors-1958-number-one-picks",
-    "playerId": 1265,
-    "name": "Ernie Beck",
-    "number": 7,
+    "entryId": "billy-mcgill-zephyrs-1963-number-one-picks",
+    "playerId": 3792,
+    "name": "Billy McGill",
+    "number": 12,
     "positions": [
-      "SG"
+      "C"
     ],
-    "era": "1950s-1960s",
-    "team": "Warriors",
+    "era": "1960s-1970s",
+    "team": "Zephyrs",
     "teams": [
-      "Warriors",
-      "Hawks"
+      "Zephyrs",
+      "Knicks",
+      "Hawks",
+      "Rockets",
+      "Stars"
     ],
     "rating": 76,
-    "accolades": [
-      "Champion"
-    ],
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": 1953,
-    "season": 1958
+    "rings": 0,
+    "draftYear": 1962,
+    "season": 1963
   },
   {
     "entryId": "kwame-brown-wizards-2004-number-one-picks",
@@ -1644,7 +1621,7 @@
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
+    "draftYear": 2001,
     "season": 2004
   },
   {
@@ -1674,6 +1651,29 @@
     "season": 1968
   },
   {
+    "entryId": "ernie-beck-warriors-1958-number-one-picks",
+    "playerId": 1265,
+    "name": "Ernie Beck",
+    "number": 7,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Hawks"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1953,
+    "season": 1958
+  },
+  {
     "entryId": "hot-rod-hundley-lakers-1960-number-one-picks",
     "playerId": 2966,
     "name": "Hot Rod Hundley",
@@ -1686,7 +1686,7 @@
     "teams": [
       "Lakers"
     ],
-    "rating": 74,
+    "rating": 72,
     "accolades": [
       "All-Star"
     ],
@@ -1694,6 +1694,29 @@
     "rings": 0,
     "draftYear": 1957,
     "season": 1960
+  },
+  {
+    "entryId": "howie-shannon-steamrollers-1949-number-one-picks",
+    "playerId": 4850,
+    "name": "Howie Shannon",
+    "number": 9,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Steamrollers",
+    "teams": [
+      "Steamrollers",
+      "Celtics"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
   },
   {
     "entryId": "si-green-hawks-1961-number-one-picks",
@@ -1714,33 +1737,12 @@
       "Bullets",
       "Celtics"
     ],
-    "rating": 72,
+    "rating": 70,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": 1956,
     "season": 1961
-  },
-  {
-    "entryId": "dick-ricketts-royals-1957-number-one-picks",
-    "playerId": 4580,
-    "name": "Dick Ricketts",
-    "number": 15,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 65,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1955,
-    "season": 1957
   },
   {
     "entryId": "anthony-bennett-nets-2017-number-one-picks",
@@ -1761,10 +1763,31 @@
     ],
     "rating": 64,
     "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2017
+  },
+  {
+    "entryId": "dick-ricketts-royals-1957-number-one-picks",
+    "playerId": 4580,
+    "name": "Dick Ricketts",
+    "number": 15,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 62,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 2017
+    "draftYear": 1955,
+    "season": 1957
   },
   {
     "entryId": "larue-martin-trail-blazers-1973-number-one-picks",
@@ -1787,27 +1810,6 @@
     "season": 1973
   },
   {
-    "entryId": "mark-workman-hawks-1953-number-one-picks",
-    "playerId": 5745,
-    "name": "Mark Workman",
-    "number": 0,
-    "positions": [
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Bullets"
-    ],
-    "rating": 57,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1952,
-    "season": 1953
-  },
-  {
     "entryId": "michael-olowokandi-clippers-2003-number-one-picks",
     "playerId": 209,
     "name": "Michael Olowokandi",
@@ -1824,9 +1826,9 @@
     ],
     "rating": 56,
     "accolades": [],
-    "country": "USA",
+    "country": "Nigeria",
     "rings": 0,
-    "draftYear": null,
+    "draftYear": 1998,
     "season": 2003
   },
   {
@@ -1849,8 +1851,29 @@
     "accolades": [],
     "country": "France",
     "rings": 0,
-    "draftYear": null,
+    "draftYear": 2024,
     "season": 2027
+  },
+  {
+    "entryId": "mark-workman-hawks-1953-number-one-picks",
+    "playerId": 5745,
+    "name": "Mark Workman",
+    "number": 0,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Bullets"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1952,
+    "season": 1953
   },
   {
     "entryId": "aj-dybantsa-wizards-2027-number-one-picks",
@@ -1870,7 +1893,27 @@
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
+    "draftYear": 2026,
     "season": 2027
+  },
+  {
+    "entryId": "andy-tonkovich-steamrollers-1949-number-one-picks",
+    "playerId": 5280,
+    "name": "Andy Tonkovich",
+    "number": 7,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Steamrollers",
+    "teams": [
+      "Steamrollers"
+    ],
+    "rating": 48,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1948,
+    "season": 1949
   }
 ]

@@ -894,6 +894,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],

@@ -1,5 +1,30 @@
 [
   {
+    "entryId": "kareem-abdul-jabbar-bucks-1971-2k-covers",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
     "entryId": "lebron-james-heat-2013-2k-covers",
     "playerId": 2,
     "name": "LeBron James",
@@ -82,6 +107,56 @@
     "season": 1991
   },
   {
+    "entryId": "larry-bird-celtics-1986-2k-covers",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "larry-bird-celtics-1984-2k-covers",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
     "entryId": "michael-jordan-bulls-1998-2k-covers",
     "playerId": 1,
     "name": "Michael Jordan",
@@ -105,6 +180,32 @@
     "rings": 6,
     "draftYear": 1984,
     "season": 1998
+  },
+  {
+    "entryId": "shai-gilgeous-alexander-thunder-2025-2k-covers",
+    "playerId": 44,
+    "name": "Shai Gilgeous-Alexander",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Clippers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": 2018,
+    "season": 2025
   },
   {
     "entryId": "shaquille-o-neal-lakers-2000-2k-covers",
@@ -187,6 +288,32 @@
     "season": 2009
   },
   {
+    "entryId": "magic-johnson-lakers-1987-2k-covers",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
     "entryId": "shaquille-o-neal-lakers-2002-2k-covers",
     "playerId": 11,
     "name": "Shaquille O'Neal",
@@ -216,6 +343,87 @@
     "season": 2002
   },
   {
+    "entryId": "stephen-curry-warriors-2015-2k-covers",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "chris-paul-hornets-2008-2k-covers",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2008
+  },
+  {
+    "entryId": "dwyane-wade-heat-2006-2k-covers",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2006
+  },
+  {
     "entryId": "giannis-antetokounmpo-bucks-2020-2k-covers",
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
@@ -241,6 +449,31 @@
     "rings": 0,
     "draftYear": null,
     "season": 2020
+  },
+  {
+    "entryId": "kareem-abdul-jabbar-lakers-1980-2k-covers",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Bucks"
+    ],
+    "rating": 96,
+    "accolades": [
+      "6x MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1980
   },
   {
     "entryId": "kevin-garnett-celtics-2008-2k-covers",
@@ -322,6 +555,80 @@
     "season": 2010
   },
   {
+    "entryId": "magic-johnson-lakers-1982-2k-covers",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "stephen-curry-warriors-2016-2k-covers",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "victor-wembanyama-spurs-2026-2k-covers",
+    "playerId": 162,
+    "name": "Victor Wembanyama",
+    "number": 1,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2026
+  },
+  {
     "entryId": "anthony-davis-lakers-2020-2k-covers",
     "playerId": 47,
     "name": "Anthony Davis",
@@ -349,6 +656,118 @@
     "rings": 1,
     "draftYear": 2012,
     "season": 2020
+  },
+  {
+    "entryId": "dirk-nowitzki-mavericks-2011-2k-covers",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Germany",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "dwyane-wade-heat-2009-2k-covers",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2009
+  },
+  {
+    "entryId": "james-harden-rockets-2019-2k-covers",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Thunder",
+      "Nets",
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2019
+  },
+  {
+    "entryId": "james-harden-rockets-2018-2k-covers",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Thunder",
+      "Nets",
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2018
   },
   {
     "entryId": "kevin-durant-warriors-2018-2k-covers",
@@ -437,6 +856,32 @@
     "season": 2024
   },
   {
+    "entryId": "shai-gilgeous-alexander-thunder-2026-2k-covers",
+    "playerId": 44,
+    "name": "Shai Gilgeous-Alexander",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": 2018,
+    "season": 2026
+  },
+  {
     "entryId": "allen-iverson-76ers-2001-2k-covers",
     "playerId": 33,
     "name": "Allen Iverson",
@@ -493,6 +938,36 @@
     "season": 2018
   },
   {
+    "entryId": "chris-paul-clippers-2015-2k-covers",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Hornets",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 94,
+    "accolades": [
+      "7x All-NBA",
+      "Rookie of the Year",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2015
+  },
+  {
     "entryId": "derrick-rose-bulls-2011-2k-covers",
     "playerId": 337,
     "name": "Derrick Rose",
@@ -520,6 +995,31 @@
     "rings": 0,
     "draftYear": 2008,
     "season": 2011
+  },
+  {
+    "entryId": "dirk-nowitzki-mavericks-2007-2k-covers",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
   },
   {
     "entryId": "paul-george-thunder-2019-2k-covers",
@@ -638,6 +1138,30 @@
     "season": 2026
   },
   {
+    "entryId": "victor-wembanyama-spurs-2027-2k-covers",
+    "playerId": 162,
+    "name": "Victor Wembanyama",
+    "number": 1,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2027
+  },
+  {
     "entryId": "jayson-tatum-celtics-2025-2k-covers",
     "playerId": 46,
     "name": "Jayson Tatum",
@@ -716,6 +1240,37 @@
     "rings": 0,
     "draftYear": null,
     "season": 2016
+  },
+  {
+    "entryId": "vince-carter-raptors-2001-2k-covers",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Nets",
+      "Magic",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
   },
   {
     "entryId": "allen-iverson-76ers-2005-2k-covers",
@@ -849,29 +1404,248 @@
     "season": 2020
   },
   {
-    "entryId": "ja-morant-grizzlies-2022-2k-covers",
-    "playerId": 164,
-    "name": "Ja Morant",
-    "number": 12,
+    "entryId": "marc-gasol-grizzlies-2015-2k-covers",
+    "playerId": 186,
+    "name": "Marc Gasol",
+    "number": 33,
     "positions": [
-      "PG"
+      "C"
     ],
-    "era": "2020s",
+    "era": "2000s-2020s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
-      "Trail Blazers"
+      "Raptors",
+      "Lakers"
     ],
     "rating": 91,
     "accolades": [
+      "DPOY",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "marc-gasol-grizzlies-2013-2k-covers",
+    "playerId": 186,
+    "name": "Marc Gasol",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
       "All-NBA",
+      "All-Star"
+    ],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "pau-gasol-lakers-2010-2k-covers",
+    "playerId": 185,
+    "name": "Pau Gasol",
+    "number": 16,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Grizzlies",
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Champion",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Spain",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "pau-gasol-lakers-2009-2k-covers",
+    "playerId": 185,
+    "name": "Pau Gasol",
+    "number": 16,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Grizzlies",
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Spain",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "tony-parker-spurs-2012-2k-covers",
+    "playerId": 52,
+    "name": "Tony Parker",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hornets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "France",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "tony-parker-spurs-2007-2k-covers",
+    "playerId": 52,
+    "name": "Tony Parker",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hornets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "2x All-Star"
+    ],
+    "country": "France",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "vince-carter-nets-2006-2k-covers",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Raptors",
+      "Magic",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
       "Rookie of the Year",
-      "Most Improved"
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2019,
-    "season": 2022
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "ben-simmons-76ers-2021-2k-covers",
+    "playerId": 397,
+    "name": "Ben Simmons",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "carmelo-anthony-knicks-2013-2k-covers",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2013
   },
   {
     "entryId": "devin-booker-suns-2023-2k-covers",
@@ -922,29 +1696,115 @@
     "season": 2022
   },
   {
-    "entryId": "ja-morant-grizzlies-2023-2k-covers",
-    "playerId": 164,
-    "name": "Ja Morant",
-    "number": 12,
+    "entryId": "kyrie-irving-celtics-2018-2k-covers",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cavaliers",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2018
+  },
+  {
+    "entryId": "ben-simmons-76ers-2020-2k-covers",
+    "playerId": 397,
+    "name": "Ben Simmons",
+    "number": 25,
     "positions": [
       "PG"
     ],
-    "era": "2020s",
-    "team": "Grizzlies",
+    "era": "2010s-2020s",
+    "team": "76ers",
     "teams": [
-      "Grizzlies",
-      "Trail Blazers"
+      "76ers",
+      "Nets"
     ],
     "rating": 89,
     "accolades": [
       "All-NBA",
       "Rookie of the Year",
-      "Most Improved"
+      "2x All-Star"
+    ],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "carmelo-anthony-knicks-2014-2k-covers",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2019,
-    "season": 2023
+    "draftYear": 2003,
+    "season": 2014
+  },
+  {
+    "entryId": "kyrie-irving-nets-2021-2k-covers",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Cavaliers",
+      "Celtics",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2021
   },
   {
     "entryId": "zion-williamson-pelicans-2021-2k-covers",
@@ -969,6 +1829,64 @@
     "season": 2021
   },
   {
+    "entryId": "demar-derozan-bulls-2022-2k-covers",
+    "playerId": 107,
+    "name": "DeMar DeRozan",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Raptors",
+      "Spurs",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "demar-derozan-raptors-2018-2k-covers",
+    "playerId": 107,
+    "name": "DeMar DeRozan",
+    "number": 10,
+    "positions": [
+      "SG",
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Spurs",
+      "Bulls",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
     "entryId": "zion-williamson-pelicans-2023-2k-covers",
     "playerId": 169,
     "name": "Zion Williamson",
@@ -989,5 +1907,132 @@
     "rings": 0,
     "draftYear": 2019,
     "season": 2023
+  },
+  {
+    "entryId": "danilo-gallinari-clippers-2019-2k-covers",
+    "playerId": 2427,
+    "name": "Danilo Gallinari",
+    "number": 8,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Hawks",
+      "Wizards"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "Italy",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2019
+  },
+  {
+    "entryId": "danilo-gallinari-thunder-2020-2k-covers",
+    "playerId": 2427,
+    "name": "Danilo Gallinari",
+    "number": 8,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Knicks",
+      "Nuggets",
+      "Clippers",
+      "Hawks",
+      "Wizards"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Italy",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2020
+  },
+  {
+    "entryId": "dennis-schroder-thunder-2020-2k-covers",
+    "playerId": 161,
+    "name": "Dennis Schroder",
+    "number": 17,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Hawks",
+      "Lakers",
+      "Celtics",
+      "Raptors",
+      "Nets",
+      "Cavaliers",
+      "Hornets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "rui-hachimura-lakers-2025-2k-covers",
+    "playerId": 643,
+    "name": "Rui Hachimura",
+    "number": 28,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "Japan",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "rui-hachimura-lakers-2024-2k-covers",
+    "playerId": 643,
+    "name": "Rui Hachimura",
+    "number": 28,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "Japan",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
   }
 ]

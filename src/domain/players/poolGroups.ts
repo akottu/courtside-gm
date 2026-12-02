@@ -2,26 +2,53 @@
  * Every pool, grouped by type, in display order. The one list behind both the
  * vs CPU pool browser and the profile's Pools tab, so a new pool shows up in
  * both. Add new pools here.
+ *
+ * Few groups, so the group tabs fit without scrolling; each holds a multiple of
+ * six pools, so its rows of three (or two) always come out full.
  */
 export const POOL_GROUPS: { label: string; pools: string[] }[] = [
   {
-    label: "Starter",
-    pools: ["modern-day", "fan-favorites", "highlight-reel", "clutch", "trash-talkers", "athletic-freaks"],
+    label: "Featured",
+    pools: [
+      "modern-day",
+      "fan-favorites",
+      "highlight-reel",
+      "clutch",
+      "trash-talkers",
+      "athletic-freaks",
+      "fifty-forty-ninety",
+      "two-way",
+      "floor-raisers",
+      "goat-debate",
+      "all-decades",
+      "legends",
+    ],
   },
   {
-    label: "Accolades",
-    pools: ["all-stars", "hall-of-fame", "nba-75", "team-usa", "international", "retired-jerseys"],
+    label: "Honors",
+    pools: [
+      "all-stars",
+      "hall-of-fame",
+      "nba-75",
+      "team-usa",
+      "international",
+      "retired-jerseys",
+      "mvps",
+      "all-nba",
+      "all-defense",
+      "roty",
+      "dpoy",
+      "scoring-champs",
+      "champions",
+      "no-rings",
+      "dynasty",
+      "three-peat",
+      "finals-mvps",
+      "six-plus-rings",
+    ],
   },
   {
-    label: "Awards",
-    pools: ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"],
-  },
-  {
-    label: "Rings",
-    pools: ["champions", "no-rings", "dynasty", "three-peat", "finals-mvps", "six-plus-rings"],
-  },
-  {
-    label: "By Era",
+    label: "Eras",
     pools: [
       "2020s-stars",
       "2010s-stars",
@@ -38,7 +65,7 @@ export const POOL_GROUPS: { label: string; pools: string[] }[] = [
     ],
   },
   {
-    label: "Team Legends",
+    label: "Teams",
     pools: [
       "lakers-legends",
       "celtics-legends",
@@ -52,10 +79,16 @@ export const POOL_GROUPS: { label: string; pools: string[] }[] = [
       "mavs-legends",
       "spurs-legends",
       "bucks-legends",
+      "lakers-vs-celtics",
+      "bulls-vs-pistons",
+      "heat-vs-knicks",
+      "warriors-vs-cavaliers",
+      "spurs-vs-lakers",
+      "celtics-vs-sixers",
     ],
   },
   {
-    label: "Positions",
+    label: "Roles",
     pools: [
       "pg-only",
       "sg-only",
@@ -69,14 +102,16 @@ export const POOL_GROUPS: { label: string; pools: string[] }[] = [
       "sharpshooters",
       "defenders",
       "versatile",
+      "journeymen",
+      "one-team",
+      "second-rounders",
+      "undrafted",
+      "number-one-picks",
+      "second-act",
     ],
   },
   {
-    label: "Career Paths",
-    pools: ["journeymen", "one-team", "second-rounders", "undrafted", "number-one-picks", "second-act"],
-  },
-  {
-    label: "Jersey Numbers",
+    label: "Numbers",
     pools: [
       "jersey-0",
       "jersey-1",
@@ -93,7 +128,7 @@ export const POOL_GROUPS: { label: string; pools: string[] }[] = [
     ],
   },
   {
-    label: "Analyst Lists",
+    label: "Rankings",
     pools: [
       "nick-wright-50",
       "simmons-pyramid",
@@ -110,42 +145,26 @@ export const POOL_GROUPS: { label: string; pools: string[] }[] = [
     ],
   },
   {
-    label: "Rivalries",
+    label: "Culture",
     pools: [
-      "lakers-vs-celtics",
-      "bulls-vs-pistons",
-      "heat-vs-knicks",
-      "warriors-vs-cavaliers",
-      "spurs-vs-lakers",
-      "celtics-vs-sixers",
+      "space-jam",
+      "space-jam-2",
+      "uncle-drew",
+      "like-mike",
+      "hustle",
+      "blue-chips",
+      "the-analysts",
+      "sneaker-icons",
+      "players-who-rap",
+      "dunk-contest",
+      "2k-covers",
+      "fictional-legends",
+      "nba-brothers",
+      "nba-dads-and-sons",
+      "left-handed",
+      "under-six-feet",
+      "one-and-done",
+      "rappers",
     ],
-  },
-  {
-    label: "Movies",
-    pools: ["space-jam", "space-jam-2", "uncle-drew", "like-mike", "hustle", "blue-chips"],
-  },
-  {
-    label: "Entertainment",
-    pools: ["the-analysts", "sneaker-icons", "players-who-rap"],
-  },
-  {
-    label: "Showcase",
-    pools: ["dunk-contest", "2k-covers"],
-  },
-  {
-    label: "Family",
-    pools: ["nba-brothers", "nba-dads-and-sons"],
-  },
-  {
-    label: "Fun",
-    pools: ["left-handed", "under-six-feet", "one-and-done"],
-  },
-  {
-    label: "Fictional",
-    pools: ["fictional-legends", "rappers"],
-  },
-  {
-    label: "Ultimate",
-    pools: ["fifty-forty-ninety", "two-way", "floor-raisers", "goat-debate", "all-decades", "legends"],
   },
 ];

@@ -3,7 +3,7 @@ import { IconText } from "@/components/ui/Icon";
 import TraitChip, { TraitNote } from "@/components/ui/TraitChip";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import { tierBorder, tierText } from "@/components/ui/tierStyle";
-import { eraLabel, ROSTER_POSITIONS } from "@/domain/types";
+import { eraLabel, ROSTER_POSITIONS, jerseyNumber } from "@/domain/types";
 import type { Player } from "@/domain/types";
 
 // The card backgrounds (neutral-900 to neutral-950), drawn inside the metal border.
@@ -72,7 +72,12 @@ export default function PlayerCard({
         )}
 
         {/* Jersey */}
-        <PlayerSilhouette teams={player.teams} number={player.number} name={player.name} className="h-8 w-8 shrink-0" />
+        <PlayerSilhouette
+          teams={player.teams}
+          number={jerseyNumber(player)}
+          name={player.name}
+          className="h-8 w-8 shrink-0"
+        />
 
         {/* Name + info */}
         <div className="min-w-0 flex-1">
@@ -145,7 +150,7 @@ export default function PlayerCard({
           {/* Jersey — full height left column */}
           <PlayerSilhouette
             teams={player.teams}
-            number={player.number}
+            number={jerseyNumber(player)}
             name={player.name}
             className="h-16 w-16 shrink-0"
           />
@@ -230,7 +235,7 @@ export default function PlayerCard({
       )}
 
       <div className="flex flex-col items-center gap-3 text-center">
-        <PlayerSilhouette teams={player.teams} number={player.number} name={player.name} className="h-24 w-24" />
+        <PlayerSilhouette teams={player.teams} number={jerseyNumber(player)} name={player.name} className="h-24 w-24" />
 
         <div className="min-w-0 max-w-full">
           <h3 className="text-xl font-bold text-white">{player.name}</h3>

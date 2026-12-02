@@ -3,6 +3,7 @@ import type { SeriesResult } from "@/domain/simulation/simulation";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import { eraLabel, ROSTER_POSITIONS } from "@/domain/types";
 import { getTier } from "@/domain/players/tiers";
+import { jerseyNumber } from "@/domain/types";
 
 /**
  * Generates a shareable PNG image of the user's draft result using Canvas.
@@ -112,7 +113,7 @@ export async function generateShareCard(opts: {
     ctx.font = "bold 24px system-ui, sans-serif";
     ctx.fillStyle = "#e8e8ec";
     ctx.textAlign = "center";
-    ctx.fillText(String(player.number), circleX, circleY + 8);
+    ctx.fillText(jerseyNumber(player), circleX, circleY + 8);
 
     // Player name
     ctx.textAlign = "left";

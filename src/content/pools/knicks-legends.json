@@ -183,31 +183,6 @@
     "season": 2013
   },
   {
-    "entryId": "harry-gallatin-knicks-1954-knicks-legends",
-    "playerId": 2426,
-    "name": "Harry Gallatin",
-    "number": 11,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1954
-  },
-  {
     "entryId": "og-anunoby-knicks-2026-knicks-legends",
     "playerId": 279,
     "name": "OG Anunoby",
@@ -227,7 +202,7 @@
       "2x Champion",
       "2x All-Defense"
     ],
-    "country": "USA",
+    "country": "United Kingdom",
     "rings": 2,
     "draftYear": null,
     "season": 2026
@@ -506,51 +481,6 @@
     "season": 2011
   },
   {
-    "entryId": "bud-palmer-knicks-1949-knicks-legends",
-    "playerId": 4260,
-    "name": "Bud Palmer",
-    "number": 16,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 88,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1949
-  },
-  {
-    "entryId": "carl-braun-knicks-1954-knicks-legends",
-    "playerId": 1441,
-    "name": "Carl Braun",
-    "number": 4,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1940s-1960s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Celtics"
-    ],
-    "rating": 88,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1954
-  },
-  {
     "entryId": "charlie-ward-knicks-1998-knicks-legends",
     "playerId": 5451,
     "name": "Charlie Ward",
@@ -596,30 +526,6 @@
     "rings": 2,
     "draftYear": null,
     "season": 1974
-  },
-  {
-    "entryId": "kenny-sears-knicks-1959-knicks-legends",
-    "playerId": 4819,
-    "name": "Kenny Sears",
-    "number": 12,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Warriors"
-    ],
-    "rating": 88,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1953,
-    "season": 1959
   },
   {
     "entryId": "mark-jackson-knicks-1992-knicks-legends",
@@ -703,30 +609,6 @@
     "rings": 0,
     "draftYear": 2005,
     "season": 2010
-  },
-  {
-    "entryId": "dick-mcguire-knicks-1952-knicks-legends",
-    "playerId": 3801,
-    "name": "Dick McGuire",
-    "number": 15,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 87,
-    "accolades": [
-      "All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1952
   },
   {
     "entryId": "earl-monroe-knicks-1977-knicks-legends",
@@ -830,30 +712,6 @@
     "season": 2001
   },
   {
-    "entryId": "richie-guerin-knicks-1962-knicks-legends",
-    "playerId": 2641,
-    "name": "Richie Guerin",
-    "number": 9,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Hawks"
-    ],
-    "rating": 87,
-    "accolades": [
-      "3x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1954,
-    "season": 1962
-  },
-  {
     "entryId": "bill-cartwright-knicks-1984-knicks-legends",
     "playerId": 1677,
     "name": "Bill Cartwright",
@@ -876,6 +734,80 @@
     "rings": 0,
     "draftYear": 1979,
     "season": 1984
+  },
+  {
+    "entryId": "doc-rivers-knicks-1993-knicks-legends",
+    "playerId": 4602,
+    "name": "Doc Rivers",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hawks",
+      "Clippers",
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1993
+  },
+  {
+    "entryId": "harry-gallatin-knicks-1954-knicks-legends",
+    "playerId": 2426,
+    "name": "Harry Gallatin",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "kenny-sears-knicks-1959-knicks-legends",
+    "playerId": 4819,
+    "name": "Kenny Sears",
+    "number": 12,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1953,
+    "season": 1959
   },
   {
     "entryId": "latrell-sprewell-knicks-2000-knicks-legends",
@@ -957,25 +889,50 @@
     "season": 1981
   },
   {
-    "entryId": "ernie-vandeweghe-knicks-1953-knicks-legends",
-    "playerId": 5364,
-    "name": "Ernie Vandeweghe",
+    "entryId": "richie-guerin-knicks-1962-knicks-legends",
+    "playerId": 2641,
+    "name": "Richie Guerin",
     "number": 9,
     "positions": [
-      "SG",
-      "SF"
+      "SG"
     ],
-    "era": "1950s",
+    "era": "1950s-1970s",
     "team": "Knicks",
     "teams": [
-      "Knicks"
+      "Knicks",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1962
+  },
+  {
+    "entryId": "immanuel-quickley-knicks-2023-knicks-legends",
+    "playerId": 289,
+    "name": "Immanuel Quickley",
+    "number": 5,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Raptors"
     ],
     "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1953
+    "season": 2023
   },
   {
     "entryId": "larry-johnson-knicks-1999-knicks-legends",
@@ -1050,31 +1007,6 @@
     "season": 2009
   },
   {
-    "entryId": "ray-felix-knicks-1955-knicks-legends",
-    "playerId": 2292,
-    "name": "Ray Felix",
-    "number": 19,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Bullets",
-      "Lakers"
-    ],
-    "rating": 85,
-    "accolades": [
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1953,
-    "season": 1955
-  },
-  {
     "entryId": "sly-williams-knicks-1982-knicks-legends",
     "playerId": 5672,
     "name": "Sly Williams",
@@ -1096,28 +1028,6 @@
     "rings": 0,
     "draftYear": 1979,
     "season": 1982
-  },
-  {
-    "entryId": "vince-boryla-knicks-1951-knicks-legends",
-    "playerId": 1388,
-    "name": "Vince Boryla",
-    "number": 12,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 85,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
   },
   {
     "entryId": "walt-bellamy-knicks-1968-knicks-legends",
@@ -1172,30 +1082,54 @@
     "season": 1973
   },
   {
-    "entryId": "connie-simmons-knicks-1953-knicks-legends",
-    "playerId": 4898,
-    "name": "Connie Simmons",
-    "number": 18,
+    "entryId": "carl-braun-knicks-1954-knicks-legends",
+    "playerId": 1441,
+    "name": "Carl Braun",
+    "number": 4,
     "positions": [
-      "C"
+      "SG",
+      "PG"
     ],
-    "era": "1940s-1950s",
+    "era": "1940s-1960s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Celtics",
-      "Bullets",
-      "Nationals",
-      "Royals"
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "cazzie-russell-knicks-1970-knicks-legends",
+    "playerId": 4713,
+    "name": "Cazzie Russell",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors",
+      "Lakers",
+      "Bulls"
     ],
     "rating": 84,
     "accolades": [
       "Champion"
     ],
-    "country": "",
+    "country": "USA",
     "rings": 1,
-    "draftYear": null,
-    "season": 1953
+    "draftYear": 1966,
+    "season": 1970
   },
   {
     "entryId": "dick-barnett-knicks-1970-knicks-legends",
@@ -1221,6 +1155,53 @@
     "rings": 1,
     "draftYear": null,
     "season": 1970
+  },
+  {
+    "entryId": "greg-anthony-knicks-1993-knicks-legends",
+    "playerId": 1110,
+    "name": "Greg Anthony",
+    "number": 50,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Grizzlies",
+      "SuperSonics",
+      "Trail Blazers",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1993
+  },
+  {
+    "entryId": "cazzie-russell-knicks-1968-knicks-legends",
+    "playerId": 4713,
+    "name": "Cazzie Russell",
+    "number": 14,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors",
+      "Lakers",
+      "Bulls"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1968
   },
   {
     "entryId": "kurt-thomas-knicks-2001-knicks-legends",
@@ -1271,6 +1252,53 @@
     "rings": 0,
     "draftYear": null,
     "season": 2019
+  },
+  {
+    "entryId": "dick-mcguire-knicks-1952-knicks-legends",
+    "playerId": 3801,
+    "name": "Dick McGuire",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "phil-jackson-knicks-1973-knicks-legends",
+    "playerId": 3033,
+    "name": "Phil Jackson",
+    "number": 18,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1967,
+    "season": 1973
   },
   {
     "entryId": "trent-tucker-knicks-1989-knicks-legends",

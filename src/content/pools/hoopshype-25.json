@@ -731,32 +731,6 @@
     "season": 2005
   },
   {
-    "entryId": "wilt-chamberlain-warriors-1964-hoopshype-25",
-    "playerId": 4,
-    "name": "Wilt Chamberlain",
-    "number": 13,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "76ers",
-      "Lakers"
-    ],
-    "rating": 96,
-    "accolades": [
-      "MVP",
-      "5x Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1964
-  },
-  {
     "entryId": "david-robinson-spurs-1995-hoopshype-25",
     "playerId": 29,
     "name": "David Robinson",
@@ -944,28 +918,30 @@
     "season": 2014
   },
   {
-    "entryId": "bill-russell-celtics-1964-hoopshype-25",
-    "playerId": 5,
-    "name": "Bill Russell",
-    "number": 6,
+    "entryId": "wilt-chamberlain-lakers-1972-hoopshype-25",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
     "positions": [
       "C"
     ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
+    "era": "1960s-1970s",
+    "team": "Lakers",
     "teams": [
-      "Celtics"
+      "Lakers",
+      "Warriors",
+      "76ers"
     ],
-    "rating": 94,
+    "rating": 95,
     "accolades": [
       "4x MVP",
-      "7x Champion",
-      "7x All-NBA"
+      "2x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 7,
+    "rings": 2,
     "draftYear": null,
-    "season": 1964
+    "season": 1972
   },
   {
     "entryId": "charles-barkley-suns-1993-hoopshype-25",
@@ -1148,29 +1124,28 @@
     "season": 1997
   },
   {
-    "entryId": "oscar-robertson-royals-1964-hoopshype-25",
-    "playerId": 14,
-    "name": "Oscar Robertson",
-    "number": 14,
+    "entryId": "bill-russell-celtics-1966-hoopshype-25",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
     "positions": [
-      "PG"
+      "C"
     ],
-    "era": "1960s-1970s",
-    "team": "Royals",
+    "era": "1950s-1960s",
+    "team": "Celtics",
     "teams": [
-      "Royals",
-      "Bucks"
+      "Celtics"
     ],
-    "rating": 94,
+    "rating": 93,
     "accolades": [
-      "MVP",
-      "4x All-NBA",
-      "Rookie of the Year"
+      "5x MVP",
+      "9x Champion",
+      "9x All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 9,
     "draftYear": null,
-    "season": 1964
+    "season": 1966
   },
   {
     "entryId": "charles-barkley-76ers-1991-hoopshype-25",
@@ -1225,50 +1200,76 @@
     "season": 1966
   },
   {
-    "entryId": "isiah-thomas-pistons-1990-hoopshype-25",
-    "playerId": 24,
-    "name": "Isiah Thomas",
-    "number": 11,
+    "entryId": "oscar-robertson-royals-1964-hoopshype-25",
+    "playerId": 14,
+    "name": "Oscar Robertson",
+    "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "1980s-1990s",
-    "team": "Pistons",
+    "era": "1960s-1970s",
+    "team": "Royals",
     "teams": [
-      "Pistons"
+      "Royals",
+      "Bucks"
     ],
-    "rating": 92,
+    "rating": 93,
     "accolades": [
-      "2x Champion",
-      "Finals MVP",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1990
-  },
-  {
-    "entryId": "isiah-thomas-pistons-1985-hoopshype-25",
-    "playerId": 24,
-    "name": "Isiah Thomas",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s-1990s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons"
-    ],
-    "rating": 92,
-    "accolades": [
-      "3x All-NBA",
-      "4x All-Star"
+      "MVP",
+      "4x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1985
+    "season": 1964
+  },
+  {
+    "entryId": "elgin-baylor-lakers-1968-hoopshype-25",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "9x All-NBA",
+      "Rookie of the Year",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "elgin-baylor-lakers-1963-hoopshype-25",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1963
   }
 ]

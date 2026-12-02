@@ -154,32 +154,6 @@
     "season": 2008
   },
   {
-    "entryId": "ed-macauley-celtics-1952-celtics-legends",
-    "playerId": 350,
-    "name": "Ed Macauley",
-    "number": 22,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Bombers",
-      "Hawks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1952
-  },
-  {
     "entryId": "jayson-tatum-celtics-2025-celtics-legends",
     "playerId": 46,
     "name": "Jayson Tatum",
@@ -227,31 +201,6 @@
     "rings": 8,
     "draftYear": null,
     "season": 1966
-  },
-  {
-    "entryId": "ed-sadowski-celtics-1948-celtics-legends",
-    "playerId": 4723,
-    "name": "Ed Sadowski",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Rebels",
-      "Warriors",
-      "Bullets"
-    ],
-    "rating": 91,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1948
   },
   {
     "entryId": "jo-jo-white-celtics-1976-celtics-legends",
@@ -359,60 +308,10 @@
       "5x All-Star",
       "All-Defense"
     ],
-    "country": "USA",
+    "country": "Dominican Republic",
     "rings": 0,
     "draftYear": null,
     "season": 2018
-  },
-  {
-    "entryId": "bill-sharman-celtics-1958-celtics-legends",
-    "playerId": 269,
-    "name": "Bill Sharman",
-    "number": 21,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Capitols"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1958
-  },
-  {
-    "entryId": "bob-cousy-celtics-1961-celtics-legends",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "10x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1961
   },
   {
     "entryId": "derrick-white-celtics-2024-celtics-legends",
@@ -555,6 +454,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -576,31 +476,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 1982
-  },
-  {
-    "entryId": "tom-heinsohn-celtics-1963-celtics-legends",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "6x Champion",
-      "3x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 6,
-    "draftYear": null,
-    "season": 1963
   },
   {
     "entryId": "marcus-smart-celtics-2020-celtics-legends",
@@ -703,6 +578,31 @@
     "season": 2022
   },
   {
+    "entryId": "tom-heinsohn-celtics-1963-celtics-legends",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "6x Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
     "entryId": "antoine-walker-celtics-2002-celtics-legends",
     "playerId": 128,
     "name": "Antoine Walker",
@@ -753,6 +653,31 @@
     "rings": 0,
     "draftYear": null,
     "season": 1967
+  },
+  {
+    "entryId": "bob-cousy-celtics-1961-celtics-legends",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "10x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1961
   },
   {
     "entryId": "danny-ainge-celtics-1988-celtics-legends",
@@ -865,6 +790,31 @@
     "season": 1975
   },
   {
+    "entryId": "bill-sharman-celtics-1959-celtics-legends",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Capitols"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1959
+  },
+  {
     "entryId": "cedric-maxwell-celtics-1981-celtics-legends",
     "playerId": 539,
     "name": "Cedric Maxwell",
@@ -914,6 +864,32 @@
     "rings": 2,
     "draftYear": 1968,
     "season": 1974
+  },
+  {
+    "entryId": "ed-macauley-celtics-1952-celtics-legends",
+    "playerId": 350,
+    "name": "Ed Macauley",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bombers",
+      "Hawks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
   },
   {
     "entryId": "jae-crowder-celtics-2017-celtics-legends",
@@ -1019,28 +995,6 @@
     "rings": 3,
     "draftYear": null,
     "season": 1972
-  },
-  {
-    "entryId": "frank-ramsey-celtics-1958-celtics-legends",
-    "playerId": 4496,
-    "name": "Frank Ramsey",
-    "number": 23,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1953,
-    "season": 1958
   },
   {
     "entryId": "kristaps-porzingis-celtics-2024-celtics-legends",
@@ -1258,6 +1212,51 @@
     "season": 2027
   },
   {
+    "entryId": "terry-rozier-celtics-2018-celtics-legends",
+    "playerId": 447,
+    "name": "Terry Rozier",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Hornets",
+      "Heat"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2018
+  },
+  {
+    "entryId": "frank-ramsey-celtics-1962-celtics-legends",
+    "playerId": 4496,
+    "name": "Frank Ramsey",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "5x Champion"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": 1953,
+    "season": 1962
+  },
+  {
     "entryId": "k-c-jones-celtics-1965-celtics-legends",
     "playerId": 326,
     "name": "K.C. Jones",
@@ -1296,7 +1295,7 @@
     ],
     "rating": 84,
     "accolades": [],
-    "country": "USA",
+    "country": "Canada",
     "rings": 0,
     "draftYear": 1991,
     "season": 1997

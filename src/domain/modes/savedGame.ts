@@ -54,6 +54,7 @@ function playerFor(
   fallbackPosition?: string,
   season?: number,
   positions?: string[],
+  doubleZero?: boolean,
 ): Player {
   const live = PLAYERS.get(id);
   const teams = live ? (team ? [team, ...live.teams.filter((t) => t !== team)] : live.teams) : team ? [team] : [];
@@ -61,6 +62,7 @@ function playerFor(
     id,
     name: name || live?.name || "Player",
     number: number ?? live?.number ?? 0,
+    ...(doubleZero ? { doubleZero: true } : {}),
     positions:
       positions ??
       live?.positions ??
@@ -126,7 +128,17 @@ export function rebuildSavedGame(game: GameRecord): RebuiltGame {
   const rules = rulesForMode(game.mode);
   const slotPlayers = new Map<number, Player>();
   const slotFor = (s: SavedRosterSlot) => {
-    const p = playerFor(s.player_id, s.name, s.rating, s.team, s.number, s.position_assigned, s.season, s.positions);
+    const p = playerFor(
+      s.player_id,
+      s.name,
+      s.rating,
+      s.team,
+      s.number,
+      s.position_assigned,
+      s.season,
+      s.positions,
+      s.double_zero,
+    );
     slotPlayers.set(p.id, p);
     return p;
   };

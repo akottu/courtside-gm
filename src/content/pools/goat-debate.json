@@ -107,30 +107,6 @@
     "season": 1991
   },
   {
-    "entryId": "nikola-jokic-nuggets-2023-goat-debate",
-    "playerId": 8,
-    "name": "Nikola Jokic",
-    "number": 15,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets"
-    ],
-    "rating": 99,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Serbia",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2023
-  },
-  {
     "entryId": "tim-duncan-spurs-2003-goat-debate",
     "playerId": 10,
     "name": "Tim Duncan",
@@ -335,17 +311,24 @@
     "season": 1987
   },
   {
-    "entryId": "nikola-jokic-nuggets-2025-goat-debate",
-    "playerId": 8,
-    "name": "Nikola Jokic",
-    "number": 15,
+    "entryId": "moses-malone-76ers-1983-goat-debate",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 2,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
-    "team": "Nuggets",
+    "era": "1970s-1990s",
+    "team": "76ers",
     "teams": [
-      "Nuggets"
+      "76ers",
+      "Stars",
+      "Spirits",
+      "Rockets",
+      "Bullets",
+      "Hawks",
+      "Bucks",
+      "Spurs"
     ],
     "rating": 97,
     "accolades": [
@@ -353,10 +336,10 @@
       "Champion",
       "Finals MVP"
     ],
-    "country": "Serbia",
+    "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 2025
+    "season": 1983
   },
   {
     "entryId": "shaquille-o-neal-lakers-2002-goat-debate",
@@ -386,30 +369,6 @@
     "rings": 3,
     "draftYear": 1992,
     "season": 2002
-  },
-  {
-    "entryId": "stephen-curry-warriors-2015-goat-debate",
-    "playerId": 17,
-    "name": "Stephen Curry",
-    "number": 30,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2015
   },
   {
     "entryId": "wilt-chamberlain-76ers-1967-goat-debate",
@@ -538,30 +497,6 @@
     "season": 1982
   },
   {
-    "entryId": "stephen-curry-warriors-2016-goat-debate",
-    "playerId": 17,
-    "name": "Stephen Curry",
-    "number": 30,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 96,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2016
-  },
-  {
     "entryId": "tim-duncan-spurs-2005-goat-debate",
     "playerId": 10,
     "name": "Tim Duncan",
@@ -585,32 +520,6 @@
     "rings": 3,
     "draftYear": null,
     "season": 2005
-  },
-  {
-    "entryId": "wilt-chamberlain-warriors-1964-goat-debate",
-    "playerId": 4,
-    "name": "Wilt Chamberlain",
-    "number": 13,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "76ers",
-      "Lakers"
-    ],
-    "rating": 96,
-    "accolades": [
-      "MVP",
-      "5x Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1964
   },
   {
     "entryId": "hakeem-olajuwon-rockets-1993-goat-debate",
@@ -698,7 +607,83 @@
     "season": 2014
   },
   {
-    "entryId": "bill-russell-celtics-1964-goat-debate",
+    "entryId": "wilt-chamberlain-lakers-1972-goat-debate",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1972
+  },
+  {
+    "entryId": "jerry-west-lakers-1970-goat-debate",
+    "playerId": 15,
+    "name": "Jerry West",
+    "number": 44,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Finals MVP",
+      "Scoring Champ",
+      "9x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "jerry-west-lakers-1969-goat-debate",
+    "playerId": 15,
+    "name": "Jerry West",
+    "number": 44,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Finals MVP",
+      "8x All-NBA",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "bill-russell-celtics-1966-goat-debate",
     "playerId": 5,
     "name": "Bill Russell",
     "number": 6,
@@ -710,41 +695,16 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 94,
+    "rating": 93,
     "accolades": [
-      "4x MVP",
-      "7x Champion",
-      "7x All-NBA"
+      "5x MVP",
+      "9x Champion",
+      "9x All-NBA"
     ],
     "country": "USA",
-    "rings": 7,
+    "rings": 9,
     "draftYear": null,
-    "season": 1964
-  },
-  {
-    "entryId": "oscar-robertson-royals-1964-goat-debate",
-    "playerId": 14,
-    "name": "Oscar Robertson",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1960s-1970s",
-    "team": "Royals",
-    "teams": [
-      "Royals",
-      "Bucks"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "4x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1964
+    "season": 1966
   },
   {
     "entryId": "oscar-robertson-royals-1966-goat-debate",
@@ -770,5 +730,30 @@
     "rings": 0,
     "draftYear": null,
     "season": 1966
+  },
+  {
+    "entryId": "oscar-robertson-royals-1964-goat-debate",
+    "playerId": 14,
+    "name": "Oscar Robertson",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Bucks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "4x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1964
   }
 ]

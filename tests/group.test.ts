@@ -267,10 +267,12 @@ test("a GM whose clock runs out passes, and the draft still finishes legally", (
 // take the season he wore that number (data only).
 // Re-recorded Dec 2 2026, fifth time: every pool rebuilt from its rule over every player's
 // seasons (data only).
+// Re-recorded Dec 2 2026, sixth time: hand-picked pools from their sources, early-era ratings
+// discounted, birth countries (data only).
 test("sealed group drafts are unchanged by the round-by-round refactor (golden digest)", () => {
   const { execSync } = require("node:child_process") as typeof import("node:child_process");
   const out = execSync("npx tsx tests/groupGolden.ts", { encoding: "utf8" }).trim();
-  assert.equal(out, "192 group drafts digest 85aafdaf75e7e18f92c5b3e387a795239df841fd9d1d3858c7c774f8a1b8efda");
+  assert.equal(out, "192 group drafts digest e19737a6e198e49cdec1a519e97e1ecbd5d7783d4870a381738d6fd1dd661449");
 });
 
 test("group CPU seats have the seven CPU tiers, and old easy/medium/hard seats still read", () => {

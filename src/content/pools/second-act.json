@@ -410,32 +410,6 @@
     "season": 1975
   },
   {
-    "entryId": "wilt-chamberlain-warriors-1964-second-act",
-    "playerId": 4,
-    "name": "Wilt Chamberlain",
-    "number": 13,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "76ers",
-      "Lakers"
-    ],
-    "rating": 96,
-    "accolades": [
-      "MVP",
-      "5x Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1964
-  },
-  {
     "entryId": "anthony-davis-lakers-2020-second-act",
     "playerId": 47,
     "name": "Anthony Davis",
@@ -748,6 +722,32 @@
     "season": 2017
   },
   {
+    "entryId": "wilt-chamberlain-lakers-1972-second-act",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1972
+  },
+  {
     "entryId": "anthony-davis-pelicans-2018-second-act",
     "playerId": 47,
     "name": "Anthony Davis",
@@ -1054,31 +1054,6 @@
     "season": 1997
   },
   {
-    "entryId": "oscar-robertson-royals-1964-second-act",
-    "playerId": 14,
-    "name": "Oscar Robertson",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1960s-1970s",
-    "team": "Royals",
-    "teams": [
-      "Royals",
-      "Bucks"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "4x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1964
-  },
-  {
     "entryId": "paul-george-thunder-2019-second-act",
     "playerId": 68,
     "name": "Paul George",
@@ -1328,6 +1303,31 @@
     "rings": 0,
     "draftYear": null,
     "season": 1966
+  },
+  {
+    "entryId": "oscar-robertson-royals-1964-second-act",
+    "playerId": 14,
+    "name": "Oscar Robertson",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Bucks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "4x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1964
   },
   {
     "entryId": "paul-pierce-celtics-2008-second-act",
@@ -2079,7 +2079,7 @@
       "2x All-NBA",
       "7x All-Star"
     ],
-    "country": "USA",
+    "country": "DR Congo",
     "rings": 0,
     "draftYear": null,
     "season": 2001
@@ -2737,7 +2737,7 @@
       "All-NBA",
       "5x All-Star"
     ],
-    "country": "USA",
+    "country": "DR Congo",
     "rings": 0,
     "draftYear": null,
     "season": 1999
@@ -2991,6 +2991,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -3018,6 +3019,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -4348,64 +4350,6 @@
     "season": 1976
   },
   {
-    "entryId": "walt-bellamy-zephyrs-1963-second-act",
-    "playerId": 320,
-    "name": "Walt Bellamy",
-    "number": 8,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Zephyrs",
-    "teams": [
-      "Zephyrs",
-      "Packers",
-      "Bullets",
-      "Knicks",
-      "Pistons",
-      "Hawks",
-      "Jazz"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1963
-  },
-  {
-    "entryId": "walt-bellamy-packers-1962-second-act",
-    "playerId": 320,
-    "name": "Walt Bellamy",
-    "number": 8,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Packers",
-    "teams": [
-      "Packers",
-      "Zephyrs",
-      "Bullets",
-      "Knicks",
-      "Pistons",
-      "Hawks",
-      "Jazz"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1962
-  },
-  {
     "entryId": "zach-lavine-bulls-2021-second-act",
     "playerId": 108,
     "name": "Zach LaVine",
@@ -4535,6 +4479,64 @@
     "rings": 0,
     "draftYear": null,
     "season": 2020
+  },
+  {
+    "entryId": "walt-bellamy-zephyrs-1963-second-act",
+    "playerId": 320,
+    "name": "Walt Bellamy",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Zephyrs",
+    "teams": [
+      "Zephyrs",
+      "Packers",
+      "Bullets",
+      "Knicks",
+      "Pistons",
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "walt-bellamy-packers-1962-second-act",
+    "playerId": 320,
+    "name": "Walt Bellamy",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Packers",
+    "teams": [
+      "Packers",
+      "Zephyrs",
+      "Bullets",
+      "Knicks",
+      "Pistons",
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1962
   },
   {
     "entryId": "zach-lavine-bulls-2022-second-act",

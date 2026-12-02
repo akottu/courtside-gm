@@ -107,33 +107,6 @@
     "season": 2007
   },
   {
-    "entryId": "robert-parish-celtics-1982-jersey-0",
-    "playerId": 267,
-    "name": "Robert Parish",
-    "number": 0,
-    "positions": [
-      "C"
-    ],
-    "era": "1970s-1990s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Warriors",
-      "Hornets",
-      "Bulls"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1982
-  },
-  {
     "entryId": "tyrese-haliburton-pacers-2025-jersey-0",
     "playerId": 167,
     "name": "Tyrese Haliburton",
@@ -314,26 +287,6 @@
     "season": 2015
   },
   {
-    "entryId": "johnny-moore-spurs-1985-jersey-0",
-    "playerId": 3970,
-    "name": "Johnny Moore",
-    "number": 0,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s-1990s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1979,
-    "season": 1985
-  },
-  {
     "entryId": "donte-divincenzo-knicks-2024-jersey-0",
     "playerId": 2075,
     "name": "Donte DiVincenzo",
@@ -457,56 +410,6 @@
     "season": 2020
   },
   {
-    "entryId": "benoit-benjamin-clippers-1990-jersey-0",
-    "playerId": 1282,
-    "name": "Benoit Benjamin",
-    "number": 0,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s-2000s",
-    "team": "Clippers",
-    "teams": [
-      "Clippers",
-      "SuperSonics",
-      "Nets",
-      "Bucks",
-      "Raptors",
-      "76ers",
-      "Cavaliers"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1985,
-    "season": 1990
-  },
-  {
-    "entryId": "enes-freedom-knicks-2018-jersey-0",
-    "playerId": 438,
-    "name": "Enes Freedom",
-    "number": 0,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Jazz",
-      "Thunder",
-      "Celtics",
-      "Trail Blazers"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "Turkey",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2018
-  },
-  {
     "entryId": "josh-richardson-heat-2018-jersey-0",
     "playerId": 4572,
     "name": "Josh Richardson",
@@ -529,28 +432,6 @@
     "country": "USA",
     "rings": 0,
     "draftYear": 2015,
-    "season": 2018
-  },
-  {
-    "entryId": "aaron-gordon-magic-2018-jersey-0",
-    "playerId": 296,
-    "name": "Aaron Gordon",
-    "number": 0,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Nuggets"
-    ],
-    "rating": 82,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
     "season": 2018
   },
   {
@@ -601,7 +482,7 @@
     ],
     "rating": 82,
     "accolades": [],
-    "country": "",
+    "country": "USA",
     "rings": 0,
     "draftYear": 2005,
     "season": 2015
@@ -634,49 +515,6 @@
     "season": 2022
   },
   {
-    "entryId": "greg-ostertag-jazz-1999-jersey-0",
-    "playerId": 4226,
-    "name": "Greg Ostertag",
-    "number": 0,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Kings"
-    ],
-    "rating": 82,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1995,
-    "season": 1999
-  },
-  {
-    "entryId": "willie-cauley-stein-kings-2019-jersey-0",
-    "playerId": 1688,
-    "name": "Willie Cauley-Stein",
-    "number": 0,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Kings",
-    "teams": [
-      "Kings",
-      "Warriors",
-      "Mavericks"
-    ],
-    "rating": 82,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2015,
-    "season": 2019
-  },
-  {
     "entryId": "de-anthony-melton-grizzlies-2021-jersey-0",
     "playerId": 3862,
     "name": "De'Anthony Melton",
@@ -701,30 +539,79 @@
     "season": 2021
   },
   {
-    "entryId": "jordan-clarkson-jazz-2021-jersey-0",
-    "playerId": 159,
-    "name": "Jordan Clarkson",
+    "entryId": "aaron-brooks-rockets-2010-jersey-0",
+    "playerId": 1477,
+    "name": "Aaron Brooks",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Suns",
+      "Kings",
+      "Bulls",
+      "Pacers",
+      "Timberwolves"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2010
+  },
+  {
+    "entryId": "andray-blatche-nets-2014-jersey-0",
+    "playerId": 1343,
+    "name": "Andray Blatche",
+    "number": 0,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Wizards"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2014
+  },
+  {
+    "entryId": "delon-wright-hawks-2022-jersey-0",
+    "playerId": 5755,
+    "name": "Delon Wright",
     "number": 0,
     "positions": [
       "SG",
       "PG"
     ],
     "era": "2010s-2020s",
-    "team": "Jazz",
+    "team": "Hawks",
     "teams": [
-      "Jazz",
-      "Lakers",
-      "Cavaliers",
+      "Hawks",
+      "Raptors",
+      "Mavericks",
+      "Pistons",
+      "Wizards",
       "Knicks"
     ],
-    "rating": 81,
-    "accolades": [
-      "Sixth Man of the Year"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 2021
+    "draftYear": 2015,
+    "season": 2022
   },
   {
     "entryId": "shawn-marion-mavericks-2013-jersey-0",
@@ -753,5 +640,124 @@
     "rings": 1,
     "draftYear": null,
     "season": 2013
+  },
+  {
+    "entryId": "al-farouq-aminu-hornets-2013-jersey-0",
+    "playerId": 1074,
+    "name": "Al-Farouq Aminu",
+    "number": 0,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers",
+      "Pelicans",
+      "Mavericks",
+      "Trail Blazers",
+      "Magic"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2013
+  },
+  {
+    "entryId": "malik-monk-kings-2024-jersey-0",
+    "playerId": 442,
+    "name": "Malik Monk",
+    "number": 0,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Hornets",
+      "Lakers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2024
+  },
+  {
+    "entryId": "nick-young-lakers-2014-jersey-0",
+    "playerId": 391,
+    "name": "Nick Young",
+    "number": 0,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Wizards",
+      "76ers",
+      "Warriors",
+      "Nuggets"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "terence-davis-raptors-2020-jersey-0",
+    "playerId": 1982,
+    "name": "Terence Davis",
+    "number": 0,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Kings"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "walter-mccarty-celtics-2003-jersey-0",
+    "playerId": 3751,
+    "name": "Walter McCarty",
+    "number": 0,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Knicks",
+      "Clippers"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2003
   }
 ]

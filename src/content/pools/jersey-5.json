@@ -252,7 +252,7 @@
       "Most Improved",
       "2x All-Defense"
     ],
-    "country": "USA",
+    "country": "Australia",
     "rings": 0,
     "draftYear": null,
     "season": 2026
@@ -282,31 +282,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2007
-  },
-  {
-    "entryId": "paul-seymour-nationals-1954-jersey-5",
-    "playerId": 4840,
-    "name": "Paul Seymour",
-    "number": 5,
-    "positions": [
-      "SG"
-    ],
-    "era": "1940s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Bullets"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1954
   },
   {
     "entryId": "dick-van-arsdale-suns-1971-jersey-5",
@@ -384,27 +359,6 @@
     "season": 1978
   },
   {
-    "entryId": "chuck-share-hawks-1956-jersey-5",
-    "playerId": 4852,
-    "name": "Chuck Share",
-    "number": 5,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Pistons"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1950,
-    "season": 1956
-  },
-  {
     "entryId": "eric-murdock-bucks-1994-jersey-5",
     "playerId": 4026,
     "name": "Eric Murdock",
@@ -429,28 +383,6 @@
     "rings": 0,
     "draftYear": 1991,
     "season": 1994
-  },
-  {
-    "entryId": "frankie-baumholtz-rebels-1947-jersey-5",
-    "playerId": 1242,
-    "name": "Frankie Baumholtz",
-    "number": 5,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s",
-    "team": "Rebels",
-    "teams": [
-      "Rebels"
-    ],
-    "rating": 86,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
   },
   {
     "entryId": "fred-vanvleet-rockets-2024-jersey-5",
@@ -654,30 +586,6 @@
     "season": 2026
   },
   {
-    "entryId": "paul-walther-olympians-1952-jersey-5",
-    "playerId": 5445,
-    "name": "Paul Walther",
-    "number": 5,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Olympians",
-    "teams": [
-      "Olympians",
-      "Warriors",
-      "Pistons"
-    ],
-    "rating": 85,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1952
-  },
-  {
     "entryId": "stephon-castle-spurs-2027-jersey-5",
     "playerId": 652,
     "name": "Stephon Castle",
@@ -702,26 +610,53 @@
     "season": 2027
   },
   {
-    "entryId": "dick-barnett-lakers-1963-jersey-5",
-    "playerId": 558,
-    "name": "Dick Barnett",
+    "entryId": "bill-walton-celtics-1986-jersey-5",
+    "playerId": 184,
+    "name": "Bill Walton",
     "number": 5,
     "positions": [
-      "SG"
+      "C"
     ],
-    "era": "1960s-1970s",
-    "team": "Lakers",
+    "era": "1970s-1980s",
+    "team": "Celtics",
     "teams": [
-      "Lakers",
-      "Nationals",
-      "Knicks"
+      "Celtics",
+      "Trail Blazers",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "cuttino-mobley-rockets-2002-jersey-5",
+    "playerId": 545,
+    "name": "Cuttino Mobley",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Clippers"
     ],
     "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1963
+    "season": 2002
   },
   {
     "entryId": "guy-rodgers-bulls-1967-jersey-5",
@@ -748,5 +683,83 @@
     "rings": 0,
     "draftYear": 1958,
     "season": 1967
+  },
+  {
+    "entryId": "jalen-rose-pacers-2000-jersey-5",
+    "playerId": 4671,
+    "name": "Jalen Rose",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Nuggets",
+      "Bulls",
+      "Raptors",
+      "Knicks",
+      "Suns"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 2000
+  },
+  {
+    "entryId": "jim-mcmillian-lakers-1973-jersey-5",
+    "playerId": 3825,
+    "name": "Jim McMillian",
+    "number": 5,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Braves",
+      "Knicks",
+      "Trail Blazers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1970,
+    "season": 1973
+  },
+  {
+    "entryId": "paul-seymour-nationals-1954-jersey-5",
+    "playerId": 4840,
+    "name": "Paul Seymour",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "1940s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Bullets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1954
   }
 ]

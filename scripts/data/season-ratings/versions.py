@@ -151,7 +151,8 @@ for r in s.itertuples():
 
 career = pd.read_csv(os.path.join(D, "Player Career Info.csv")).drop_duplicates("player_id").set_index("player_id")
 dr = pd.read_csv(os.path.join(D, "Draft Pick History.csv"))
-dr = dr[dr.lg == "NBA"].sort_values("season").drop_duplicates("player_id").set_index("player_id")
+# The BAA drafts (1947-49) count.
+dr = dr[dr.lg.isin(["NBA", "BAA"])].sort_values("season").drop_duplicates("player_id").set_index("player_id")
 draft = dr.season
 
 # 50-40-90 seasons: 50% from the field, 40% from three, 90% at the line, on the league's
@@ -191,10 +192,45 @@ def accolades(counts):
 # The season under way is only a few weeks old: its rating leans on last season's,
 # more of this one's as his minutes add up (all of it by 2,000).
 last = {(r.player_id, r.season): r.rating for r in s.itertuples()}
+# The early league was small (8 to 11 teams before 1960) and its talent pool shallow: a
+# season's ratings rank players against that season, so its best men would otherwise sit
+# level with the best of a 30-team league. Take off up to 7 points, fading out by 1966.
+def era_discount(season):
+    return max(0, round((1966 - season) * 0.35))
+
 def season_rating(r):
-    if r.season != CURRENT or (r.player_id, CURRENT - 1) not in last: return int(r.rating)
+    if r.season != CURRENT or (r.player_id, CURRENT - 1) not in last: return int(r.rating) - era_discount(r.season)
     w = min(1.0, (r.mp if pd.notna(r.mp) else 0) / 2000)
     return int(round(w * r.rating + (1 - w) * last[(r.player_id, CURRENT - 1)]))
+
+# Country: where Basketball-Reference says he was born (birth/foreign_born.json, from its
+# birthplace pages; everyone else was born in the US), except where he plays for or is known
+# as another country: American kids born on bases abroad, and nationals born elsewhere.
+born = json.load(open(os.path.join(H, "birth", "foreign_born.json")))
+born.pop("ewingpa02", None)  # Patrick Ewing Jr. was born in the US; his father in Jamaica
+born.pop("tayloje01", None)  # the 1980s Jeff Taylor; Jeffery Taylor (tayloje03) is the Swede
+NATIONALITY = {
+    # Born abroad, American.
+    **dict.fromkeys(["Kyrie Irving", "Dominique Wilkins", "Shawn Bradley", "Steve Kerr", "Ben Gordon", "Carlos Boozer",
+                     "Kiki Vandeweghe", "Ernie Vandeweghe", "Mike Flynn", "Wally Szczerbiak", "Reggie Jackson", "Cam Thomas",
+                     "Miles Simon", "Tom Meschery", "Xavier Henry", "Erik Murphy", "Cozell McQueen", "Jo Jo English",
+                     "Duane Washington", "Duane Washington Jr.", "Donté Greene", "T.J. Leaf", "Joe Alexander",
+                     "Ernie Grunfeld", "Rumeal Robinson", "Kenton Edelin", "Pete Cross", "John Brown", "Charlie Hoefer",
+                     "Michael Stewart", "Anthony Randolph", "Jeff Taylor"], "USA"),
+    # Born elsewhere, plays for (or is known as) this country.
+    "Steve Nash": "Canada", "Tony Parker": "France", "Bojan Bogdanović": "Croatia", "Ivica Zubac": "Croatia",
+    "Dragan Bender": "Croatia", "Damir Markota": "Croatia", "Zoran Planinić": "Croatia", "Karlo Matković": "Croatia",
+    "Peja Stojaković": "Serbia", "Vladimir Radmanović": "Serbia", "Sasha Danilović": "Serbia", "Mile Ilić": "Serbia",
+    "Nikola Jović": "Serbia", "Nikola Vučević": "Montenegro", "Enes Freedom": "Turkey", "Mirsad Türkcan": "Turkey",
+    "Omer Yurtseven": "Turkey", "Yves Missi": "Cameroon", "Zaccharie Risacher": "France", "Luol Deng": "United Kingdom",
+    "Ben Saraf": "Israel", "Domantas Sabonis": "Lithuania", "Sandro Mamukelashvili": "Georgia",
+}
+import unicodedata
+_key = lambda n: "".join(c for c in unicodedata.normalize("NFD", n).encode("ascii", "ignore").decode().lower() if c.isalnum())
+NATIONALITY = {_key(k): v for k, v in NATIONALITY.items()}
+def country_of(pid, name):
+    if pid == "tayloje03": return "Sweden"
+    return NATIONALITY.get(_key(name)) or born.get(pid, "USA")
 
 persons, versions = {}, []
 for pid, rows in s.sort_values("season").groupby("player_id", sort=False):
@@ -211,6 +247,9 @@ for pid, rows in s.sort_values("season").groupby("player_id", sort=False):
         # Went to an American college: almost always American (the game's own players keep their country).
         "usCollege": bool(c is not None and isinstance(c.colleges, str) and c.colleges.strip() != ""),
         "from": int(rows.season.min()), "to": int(rows.season.max()),
+        "firstLg": rows.lg.iloc[0],
+        "country": country_of(pid, rows.player.iloc[-1]),
+        "height": int(c.ht_in_in) if c is not None and pd.notna(c.ht_in_in) else None,
     }
     counts = defaultdict(int)
     for r in rows.itertuples():

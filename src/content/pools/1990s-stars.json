@@ -622,7 +622,7 @@
       "4x All-Star",
       "2x All-Defense"
     ],
-    "country": "USA",
+    "country": "DR Congo",
     "rings": 0,
     "draftYear": null,
     "season": 1997
@@ -1884,7 +1884,7 @@
     "accolades": [
       "2x Sixth Man"
     ],
-    "country": "USA",
+    "country": "Germany",
     "rings": 0,
     "draftYear": null,
     "season": 1992
@@ -1912,7 +1912,7 @@
       "2x Sixth Man",
       "2x All-Star"
     ],
-    "country": "USA",
+    "country": "Germany",
     "rings": 0,
     "draftYear": null,
     "season": 1995
@@ -1939,7 +1939,7 @@
     "accolades": [
       "All-Star"
     ],
-    "country": "USA",
+    "country": "DR Congo",
     "rings": 0,
     "draftYear": null,
     "season": 1994
@@ -2867,6 +2867,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -3044,7 +3045,7 @@
     ],
     "rating": 87,
     "accolades": [],
-    "country": "USA",
+    "country": "Serbia",
     "rings": 0,
     "draftYear": null,
     "season": 1999
@@ -3813,7 +3814,7 @@
     ],
     "rating": 86,
     "accolades": [],
-    "country": "USA",
+    "country": "Croatia",
     "rings": 0,
     "draftYear": null,
     "season": 1995
@@ -3835,7 +3836,7 @@
     ],
     "rating": 86,
     "accolades": [],
-    "country": "USA",
+    "country": "Serbia",
     "rings": 0,
     "draftYear": null,
     "season": 1994
@@ -4485,7 +4486,7 @@
     "accolades": [
       "All-Star"
     ],
-    "country": "USA",
+    "country": "Netherlands",
     "rings": 0,
     "draftYear": 1988,
     "season": 1998
@@ -4782,7 +4783,7 @@
     ],
     "rating": 85,
     "accolades": [],
-    "country": "",
+    "country": "Lithuania",
     "rings": 0,
     "draftYear": 1987,
     "season": 1992

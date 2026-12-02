@@ -20,6 +20,7 @@ import {
 import { AVATAR_PLAYERS, jerseyAvatarPlayer, jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
 import { COINS } from "@/domain/progression/coins";
 import { supabase } from "@/data/supabase";
+import { jerseyNumber } from "@/domain/types";
 
 type Tab = "picture" | "color" | "ring" | "title";
 
@@ -208,7 +209,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                     else if (canBuy) void buyAndWear(`jersey:${p.id}`, { avatar: jerseyAvatarValue(p) });
                   }}
                 >
-                  <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-12 w-12" />
+                  <PlayerSilhouette teams={p.teams} number={jerseyNumber(p)} name={p.name} className="h-12 w-12" />
                   <span className="w-full truncate text-center text-3xs text-neutral-400">
                     {!achievementEarned ? (
                       <>

@@ -236,54 +236,6 @@
     "season": 2000
   },
   {
-    "entryId": "george-mikan-lakers-1951-dynasty",
-    "playerId": 40,
-    "name": "George Mikan",
-    "number": 99,
-    "positions": [
-      "C"
-    ],
-    "era": "1940s-1950s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "2x Champion",
-      "3x Scoring Champ",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
-    "entryId": "george-mikan-lakers-1950-dynasty",
-    "playerId": 40,
-    "name": "George Mikan",
-    "number": 99,
-    "positions": [
-      "C"
-    ],
-    "era": "1940s-1950s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "2x Champion",
-      "2x Scoring Champ",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
     "entryId": "kobe-bryant-lakers-2009-dynasty",
     "playerId": 12,
     "name": "Kobe Bryant",
@@ -617,30 +569,6 @@
     "season": 1996
   },
   {
-    "entryId": "bill-russell-celtics-1964-dynasty",
-    "playerId": 5,
-    "name": "Bill Russell",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 94,
-    "accolades": [
-      "4x MVP",
-      "7x Champion",
-      "7x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 7,
-    "draftYear": null,
-    "season": 1964
-  },
-  {
     "entryId": "draymond-green-warriors-2016-dynasty",
     "playerId": 62,
     "name": "Draymond Green",
@@ -689,6 +617,30 @@
     "rings": 7,
     "draftYear": null,
     "season": 1974
+  },
+  {
+    "entryId": "bill-russell-celtics-1966-dynasty",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 93,
+    "accolades": [
+      "5x MVP",
+      "9x Champion",
+      "9x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 9,
+    "draftYear": null,
+    "season": 1966
   },
   {
     "entryId": "draymond-green-warriors-2017-dynasty",
@@ -742,6 +694,30 @@
     "rings": 3,
     "draftYear": null,
     "season": 1995
+  },
+  {
+    "entryId": "george-mikan-lakers-1951-dynasty",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "3x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1951
   },
   {
     "entryId": "john-havlicek-celtics-1973-dynasty",
@@ -839,6 +815,30 @@
     "rings": 7,
     "draftYear": null,
     "season": 1965
+  },
+  {
+    "entryId": "george-mikan-lakers-1954-dynasty",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x Champion",
+      "3x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1954
   },
   {
     "entryId": "james-worthy-lakers-1988-dynasty",
@@ -993,106 +993,6 @@
     "season": 2015
   },
   {
-    "entryId": "bill-sharman-celtics-1958-dynasty",
-    "playerId": 269,
-    "name": "Bill Sharman",
-    "number": 21,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Capitols"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1958
-  },
-  {
-    "entryId": "bill-sharman-celtics-1957-dynasty",
-    "playerId": 269,
-    "name": "Bill Sharman",
-    "number": 21,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Capitols"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "4x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1957
-  },
-  {
-    "entryId": "bob-cousy-celtics-1961-dynasty",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "10x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1961
-  },
-  {
-    "entryId": "bob-cousy-celtics-1957-dynasty",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "6x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1957
-  },
-  {
     "entryId": "horace-grant-bulls-1992-dynasty",
     "playerId": 361,
     "name": "Horace Grant",
@@ -1201,6 +1101,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -1228,6 +1129,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -1248,56 +1150,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 1981
-  },
-  {
-    "entryId": "tom-heinsohn-celtics-1963-dynasty",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "6x Champion",
-      "3x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 6,
-    "draftYear": null,
-    "season": 1963
-  },
-  {
-    "entryId": "tom-heinsohn-celtics-1962-dynasty",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "5x Champion",
-      "2x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 5,
-    "draftYear": null,
-    "season": 1962
   },
   {
     "entryId": "andre-iguodala-nuggets-2013-dynasty",
@@ -1538,6 +1390,81 @@
     "season": 1989
   },
   {
+    "entryId": "tom-heinsohn-celtics-1963-dynasty",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "6x Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-1962-dynasty",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x Champion",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
+    "entryId": "bob-cousy-celtics-1961-dynasty",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "10x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1961
+  },
+  {
     "entryId": "danny-green-raptors-2019-dynasty",
     "playerId": 113,
     "name": "Danny Green",
@@ -1588,6 +1515,81 @@
     "rings": 2,
     "draftYear": null,
     "season": 1984
+  },
+  {
+    "entryId": "bill-sharman-celtics-1959-dynasty",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Capitols"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1959
+  },
+  {
+    "entryId": "bill-sharman-celtics-1958-dynasty",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Capitols"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
+  },
+  {
+    "entryId": "bob-cousy-celtics-1962-dynasty",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 87,
+    "accolades": [
+      "MVP",
+      "5x Champion",
+      "11x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1962
   },
   {
     "entryId": "ron-harper-bulls-1998-dynasty",
@@ -1742,28 +1744,6 @@
     "season": 2009
   },
   {
-    "entryId": "k-c-jones-celtics-1964-dynasty",
-    "playerId": 326,
-    "name": "K.C. Jones",
-    "number": 25,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 83,
-    "accolades": [
-      "6x Champion"
-    ],
-    "country": "USA",
-    "rings": 6,
-    "draftYear": null,
-    "season": 1964
-  },
-  {
     "entryId": "b-j-armstrong-warriors-1996-dynasty",
     "playerId": 469,
     "name": "B.J. Armstrong",
@@ -1788,6 +1768,28 @@
     "rings": 3,
     "draftYear": null,
     "season": 1996
+  },
+  {
+    "entryId": "k-c-jones-celtics-1966-dynasty",
+    "playerId": 326,
+    "name": "K.C. Jones",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "8x Champion"
+    ],
+    "country": "USA",
+    "rings": 8,
+    "draftYear": null,
+    "season": 1966
   },
   {
     "entryId": "udonis-haslem-heat-2006-dynasty",

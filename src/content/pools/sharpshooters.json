@@ -1,81 +1,5 @@
 [
   {
-    "entryId": "michael-jordan-bulls-1991-sharpshooters",
-    "playerId": 1,
-    "name": "Michael Jordan",
-    "number": 23,
-    "positions": [
-      "SG"
-    ],
-    "era": "1980s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Wizards"
-    ],
-    "rating": 99,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1984,
-    "season": 1991
-  },
-  {
-    "entryId": "michael-jordan-bulls-1998-sharpshooters",
-    "playerId": 1,
-    "name": "Michael Jordan",
-    "number": 23,
-    "positions": [
-      "SG"
-    ],
-    "era": "1980s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Wizards"
-    ],
-    "rating": 98,
-    "accolades": [
-      "5x MVP",
-      "6x Champion",
-      "6x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 6,
-    "draftYear": 1984,
-    "season": 1998
-  },
-  {
-    "entryId": "shai-gilgeous-alexander-thunder-2025-sharpshooters",
-    "playerId": 44,
-    "name": "Shai Gilgeous-Alexander",
-    "number": 2,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder",
-      "Clippers"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Canada",
-    "rings": 1,
-    "draftYear": 2018,
-    "season": 2025
-  },
-  {
     "entryId": "stephen-curry-warriors-2015-sharpshooters",
     "playerId": 17,
     "name": "Stephen Curry",
@@ -124,438 +48,335 @@
     "season": 2016
   },
   {
-    "entryId": "james-harden-rockets-2019-sharpshooters",
-    "playerId": 26,
-    "name": "James Harden",
-    "number": 13,
+    "entryId": "dirk-nowitzki-mavericks-2011-sharpshooters",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
     "positions": [
-      "PG",
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Germany",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "kawhi-leonard-raptors-2019-sharpshooters",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
       "SG"
     ],
     "era": "2010s-2020s",
-    "team": "Rockets",
+    "team": "Raptors",
     "teams": [
-      "Rockets",
-      "Thunder",
-      "Nets",
-      "76ers",
-      "Clippers",
-      "Cavaliers"
+      "Raptors",
+      "Spurs",
+      "Clippers"
     ],
     "rating": 95,
     "accolades": [
-      "MVP",
-      "2x Scoring Champ",
-      "6x All-NBA"
+      "2x Champion",
+      "2x Finals MVP",
+      "2x DPOY"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 2009,
+    "rings": 2,
+    "draftYear": 2011,
     "season": 2019
   },
   {
-    "entryId": "james-harden-rockets-2018-sharpshooters",
-    "playerId": 26,
-    "name": "James Harden",
-    "number": 13,
+    "entryId": "kawhi-leonard-spurs-2017-sharpshooters",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
     "positions": [
-      "SG",
-      "PG"
+      "SF",
+      "SG"
     ],
     "era": "2010s-2020s",
-    "team": "Rockets",
+    "team": "Spurs",
     "teams": [
-      "Rockets",
+      "Spurs",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x DPOY"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2017
+  },
+  {
+    "entryId": "kevin-durant-warriors-2018-sharpshooters",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
       "Thunder",
       "Nets",
-      "76ers",
-      "Clippers",
-      "Cavaliers"
+      "Suns",
+      "Rockets"
     ],
     "rating": 95,
     "accolades": [
       "MVP",
-      "Scoring Champ",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2018
+  },
+  {
+    "entryId": "kevin-durant-thunder-2014-sharpshooters",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
       "5x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2009,
-    "season": 2018
+    "draftYear": 2007,
+    "season": 2014
   },
   {
-    "entryId": "luka-doncic-mavericks-2024-sharpshooters",
-    "playerId": 43,
-    "name": "Luka Doncic",
-    "number": 77,
+    "entryId": "dirk-nowitzki-mavericks-2007-sharpshooters",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
     "positions": [
-      "PG",
-      "SG"
+      "PF",
+      "C"
     ],
-    "era": "2010s-2020s",
+    "era": "1990s-2010s",
     "team": "Mavericks",
     "teams": [
-      "Mavericks",
-      "Lakers"
+      "Mavericks"
     ],
-    "rating": 95,
+    "rating": 94,
     "accolades": [
-      "Scoring Champ",
-      "5x All-NBA",
-      "Rookie of the Year"
+      "MVP",
+      "7x All-NBA",
+      "6x All-Star"
     ],
-    "country": "Slovenia",
+    "country": "Germany",
     "rings": 0,
-    "draftYear": 2018,
-    "season": 2024
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "shai-gilgeous-alexander-thunder-2026-sharpshooters",
-    "playerId": 44,
-    "name": "Shai Gilgeous-Alexander",
-    "number": 2,
+    "entryId": "paul-george-thunder-2019-sharpshooters",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 13,
     "positions": [
-      "PG",
-      "SG"
+      "SF",
+      "SG",
+      "PF"
     ],
     "era": "2010s-2020s",
     "team": "Thunder",
     "teams": [
       "Thunder",
-      "Clippers"
+      "Pacers",
+      "Clippers",
+      "76ers",
+      "Celtics"
     ],
-    "rating": 95,
+    "rating": 94,
     "accolades": [
-      "2x MVP",
-      "Champion",
-      "Finals MVP"
+      "5x All-NBA",
+      "Most Improved",
+      "6x All-Star"
     ],
-    "country": "Canada",
-    "rings": 1,
-    "draftYear": 2018,
-    "season": 2026
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
   },
   {
-    "entryId": "allen-iverson-76ers-2001-sharpshooters",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
+    "entryId": "steve-nash-suns-2005-sharpshooters",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
     "positions": [
-      "SG",
       "PG"
     ],
     "era": "1990s-2010s",
-    "team": "76ers",
+    "team": "Suns",
     "teams": [
-      "76ers",
-      "Nuggets",
-      "Pistons"
+      "Suns",
+      "Mavericks",
+      "Lakers"
     ],
     "rating": 94,
     "accolades": [
       "MVP",
-      "2x Scoring Champ",
-      "3x All-NBA"
+      "3x All-NBA",
+      "3x All-Star"
     ],
-    "country": "USA",
+    "country": "Canada",
     "rings": 0,
     "draftYear": 1996,
-    "season": 2001
+    "season": 2005
   },
   {
-    "entryId": "joel-embiid-76ers-2023-sharpshooters",
-    "playerId": 45,
-    "name": "Joel Embiid",
-    "number": 21,
+    "entryId": "steve-nash-suns-2007-sharpshooters",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
     "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "2x Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2023
-  },
-  {
-    "entryId": "tracy-mcgrady-magic-2003-sharpshooters",
-    "playerId": 56,
-    "name": "Tracy McGrady",
-    "number": 1,
-    "positions": [
-      "SG",
-      "SF"
+      "PG"
     ],
     "era": "1990s-2010s",
-    "team": "Magic",
+    "team": "Suns",
     "teams": [
-      "Magic",
-      "Raptors",
-      "Rockets",
-      "Knicks",
-      "Pistons",
-      "Hawks"
-    ],
-    "rating": 94,
-    "accolades": [
-      "Scoring Champ",
-      "3x All-NBA",
-      "Most Improved"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2003
-  },
-  {
-    "entryId": "bob-mcadoo-braves-1975-sharpshooters",
-    "playerId": 265,
-    "name": "Bob McAdoo",
-    "number": 11,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1970s-1980s",
-    "team": "Braves",
-    "teams": [
-      "Braves",
-      "Knicks",
-      "Pistons",
-      "Nets",
-      "Lakers",
-      "76ers"
+      "Suns",
+      "Mavericks",
+      "Lakers"
     ],
     "rating": 93,
     "accolades": [
-      "MVP",
-      "2x Scoring Champ",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1975
-  },
-  {
-    "entryId": "joel-embiid-76ers-2022-sharpshooters",
-    "playerId": 45,
-    "name": "Joel Embiid",
-    "number": 21,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "Scoring Champ",
-      "4x All-NBA",
+      "2x MVP",
+      "5x All-NBA",
       "5x All-Star"
     ],
-    "country": "USA",
+    "country": "Canada",
     "rings": 0,
-    "draftYear": null,
-    "season": 2022
+    "draftYear": 1996,
+    "season": 2007
   },
   {
-    "entryId": "luka-doncic-lakers-2026-sharpshooters",
-    "playerId": 43,
-    "name": "Luka Doncic",
-    "number": 77,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Mavericks"
-    ],
-    "rating": 93,
-    "accolades": [
-      "2x Scoring Champ",
-      "6x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "Slovenia",
-    "rings": 0,
-    "draftYear": 2018,
-    "season": 2026
-  },
-  {
-    "entryId": "tracy-mcgrady-magic-2002-sharpshooters",
-    "playerId": 56,
-    "name": "Tracy McGrady",
+    "entryId": "chauncey-billups-pistons-2006-sharpshooters",
+    "playerId": 53,
+    "name": "Chauncey Billups",
     "number": 1,
     "positions": [
-      "SG",
-      "SF"
+      "PG"
     ],
     "era": "1990s-2010s",
-    "team": "Magic",
+    "team": "Pistons",
     "teams": [
-      "Magic",
-      "Raptors",
-      "Rockets",
-      "Knicks",
       "Pistons",
-      "Hawks"
-    ],
-    "rating": 93,
-    "accolades": [
-      "2x All-NBA",
-      "Most Improved",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2002
-  },
-  {
-    "entryId": "bernard-king-knicks-1984-sharpshooters",
-    "playerId": 99,
-    "name": "Bernard King",
-    "number": 30,
-    "positions": [
-      "SF"
-    ],
-    "era": "1970s-1990s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Nets",
-      "Jazz",
-      "Warriors",
-      "Bullets"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1984
-  },
-  {
-    "entryId": "george-gervin-spurs-1979-sharpshooters",
-    "playerId": 36,
-    "name": "George Gervin",
-    "number": 44,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1970s-1980s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs",
-      "Squires",
-      "Bulls"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x Scoring Champ",
-      "3x All-NBA",
-      "2x All-ABA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1979
-  },
-  {
-    "entryId": "george-gervin-spurs-1978-sharpshooters",
-    "playerId": 36,
-    "name": "George Gervin",
-    "number": 44,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1970s-1980s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs",
-      "Squires",
-      "Bulls"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Scoring Champ",
-      "2x All-NBA",
-      "2x All-ABA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1978
-  },
-  {
-    "entryId": "paul-arizin-warriors-1956-sharpshooters",
-    "playerId": 255,
-    "name": "Paul Arizin",
-    "number": 11,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
+      "Celtics",
+      "Nuggets",
+      "Timberwolves",
+      "Clippers"
     ],
     "rating": 92,
     "accolades": [
       "Champion",
-      "Scoring Champ",
-      "2x All-NBA"
+      "Finals MVP",
+      "All-NBA"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1956
+    "season": 2006
   },
   {
-    "entryId": "paul-arizin-warriors-1952-sharpshooters",
-    "playerId": 255,
-    "name": "Paul Arizin",
-    "number": 11,
+    "entryId": "chauncey-billups-pistons-2004-sharpshooters",
+    "playerId": 53,
+    "name": "Chauncey Billups",
+    "number": 1,
     "positions": [
-      "SF",
-      "SG"
+      "PG"
     ],
-    "era": "1950s-1960s",
-    "team": "Warriors",
+    "era": "1990s-2010s",
+    "team": "Pistons",
     "teams": [
-      "Warriors"
+      "Pistons",
+      "Celtics",
+      "Nuggets",
+      "Timberwolves",
+      "Clippers"
     ],
     "rating": 92,
     "accolades": [
-      "Scoring Champ",
-      "All-NBA",
-      "Rookie of the Year"
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "paul-george-pacers-2016-sharpshooters",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 13,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Thunder",
+      "Clippers",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x All-NBA",
+      "Most Improved",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1952
+    "season": 2016
   },
   {
     "entryId": "ray-allen-bucks-2001-sharpshooters",
@@ -584,88 +405,29 @@
     "season": 2001
   },
   {
-    "entryId": "allen-iverson-76ers-2005-sharpshooters",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
+    "entryId": "karl-anthony-towns-knicks-2026-sharpshooters",
+    "playerId": 172,
+    "name": "Karl-Anthony Towns",
+    "number": 32,
     "positions": [
-      "PG",
-      "SG"
+      "C"
     ],
-    "era": "1990s-2010s",
-    "team": "76ers",
+    "era": "2010s-2020s",
+    "team": "Knicks",
     "teams": [
-      "76ers",
-      "Nuggets",
-      "Pistons"
-    ],
-    "rating": 91,
-    "accolades": [
-      "MVP",
-      "4x Scoring Champ",
-      "6x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1996,
-    "season": 2005
-  },
-  {
-    "entryId": "bob-mcadoo-braves-1974-sharpshooters",
-    "playerId": 265,
-    "name": "Bob McAdoo",
-    "number": 11,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1970s-1980s",
-    "team": "Braves",
-    "teams": [
-      "Braves",
       "Knicks",
-      "Pistons",
-      "Nets",
-      "Lakers",
-      "76ers"
+      "Timberwolves"
     ],
     "rating": 91,
     "accolades": [
-      "Scoring Champ",
-      "All-NBA",
+      "Champion",
+      "3x All-NBA",
       "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1974
-  },
-  {
-    "entryId": "dominique-wilkins-hawks-1986-sharpshooters",
-    "playerId": 38,
-    "name": "Dominique Wilkins",
-    "number": 21,
-    "positions": [
-      "SF"
-    ],
-    "era": "1980s-1990s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Celtics",
-      "Spurs",
-      "Magic"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Scoring Champ",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1986
+    "rings": 1,
+    "draftYear": 2015,
+    "season": 2026
   },
   {
     "entryId": "reggie-miller-pacers-1995-sharpshooters",
@@ -691,199 +453,136 @@
     "season": 1995
   },
   {
-    "entryId": "adrian-dantley-jazz-1984-sharpshooters",
-    "playerId": 98,
-    "name": "Adrian Dantley",
-    "number": 4,
+    "entryId": "klay-thompson-warriors-2016-sharpshooters",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
     "positions": [
+      "SG",
       "SF"
     ],
-    "era": "1970s-1990s",
-    "team": "Jazz",
+    "era": "2010s-2020s",
+    "team": "Warriors",
     "teams": [
-      "Jazz",
-      "Braves",
-      "Lakers",
-      "Pistons",
+      "Warriors",
       "Mavericks",
-      "Bucks"
+      "Heat"
     ],
     "rating": 90,
     "accolades": [
-      "2x Scoring Champ",
+      "Champion",
       "2x All-NBA",
-      "Rookie of the Year"
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 1984
+    "season": 2016
   },
   {
-    "entryId": "adrian-dantley-jazz-1981-sharpshooters",
-    "playerId": 98,
-    "name": "Adrian Dantley",
-    "number": 4,
+    "entryId": "klay-thompson-warriors-2015-sharpshooters",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
     "positions": [
+      "SG",
       "SF"
     ],
-    "era": "1970s-1990s",
-    "team": "Jazz",
+    "era": "2010s-2020s",
+    "team": "Warriors",
     "teams": [
-      "Jazz",
-      "Braves",
-      "Lakers",
-      "Pistons",
+      "Warriors",
       "Mavericks",
-      "Bucks"
+      "Heat"
     ],
     "rating": 90,
     "accolades": [
-      "Scoring Champ",
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "kyrie-irving-celtics-2018-sharpshooters",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cavaliers",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
       "All-NBA",
       "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1981
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2018
   },
   {
-    "entryId": "bernard-king-knicks-1985-sharpshooters",
-    "playerId": 99,
-    "name": "Bernard King",
-    "number": 30,
+    "entryId": "mike-conley-grizzlies-2017-sharpshooters",
+    "playerId": 66,
+    "name": "Mike Conley",
+    "number": 11,
     "positions": [
-      "SF"
-    ],
-    "era": "1970s-1990s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Nets",
-      "Jazz",
-      "Warriors",
-      "Bullets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Scoring Champ",
-      "3x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1985
-  },
-  {
-    "entryId": "carmelo-anthony-knicks-2013-sharpshooters",
-    "playerId": 253,
-    "name": "Carmelo Anthony",
-    "number": 7,
-    "positions": [
-      "PF",
-      "SF"
+      "PG"
     ],
     "era": "2000s-2020s",
-    "team": "Knicks",
+    "team": "Grizzlies",
     "teams": [
-      "Knicks",
-      "Nuggets",
-      "Thunder",
-      "Rockets",
-      "Trail Blazers",
-      "Lakers"
+      "Grizzlies",
+      "Jazz",
+      "Timberwolves",
+      "Celtics"
     ],
     "rating": 90,
     "accolades": [
-      "Scoring Champ",
-      "6x All-NBA",
-      "6x All-Star"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2003,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "mike-conley-grizzlies-2013-sharpshooters",
+    "playerId": 66,
+    "name": "Mike Conley",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
     "season": 2013
-  },
-  {
-    "entryId": "dominique-wilkins-hawks-1993-sharpshooters",
-    "playerId": 38,
-    "name": "Dominique Wilkins",
-    "number": 21,
-    "positions": [
-      "SF"
-    ],
-    "era": "1980s-1990s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Celtics",
-      "Spurs",
-      "Magic"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Scoring Champ",
-      "6x All-NBA",
-      "8x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1993
-  },
-  {
-    "entryId": "mark-price-cavaliers-1994-sharpshooters",
-    "playerId": 142,
-    "name": "Mark Price",
-    "number": 25,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s-1990s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers",
-      "Bullets",
-      "Warriors",
-      "Magic"
-    ],
-    "rating": 90,
-    "accolades": [
-      "4x All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1994
-  },
-  {
-    "entryId": "mark-price-cavaliers-1993-sharpshooters",
-    "playerId": 142,
-    "name": "Mark Price",
-    "number": 25,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s-1990s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers",
-      "Bullets",
-      "Warriors",
-      "Magic"
-    ],
-    "rating": 90,
-    "accolades": [
-      "3x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1993
   },
   {
     "entryId": "peja-stojakovic-kings-2004-sharpshooters",
@@ -911,6 +610,32 @@
     "rings": 0,
     "draftYear": null,
     "season": 2004
+  },
+  {
+    "entryId": "rashad-lewis-magic-2009-sharpshooters",
+    "playerId": 501,
+    "name": "Rashad Lewis",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "SuperSonics",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
   },
   {
     "entryId": "ray-allen-supersonics-2005-sharpshooters",
@@ -963,58 +688,241 @@
     "season": 2000
   },
   {
-    "entryId": "carmelo-anthony-knicks-2014-sharpshooters",
-    "playerId": 253,
-    "name": "Carmelo Anthony",
-    "number": 7,
+    "entryId": "terry-porter-trail-blazers-1991-sharpshooters",
+    "playerId": 137,
+    "name": "Terry Porter",
+    "number": 30,
     "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2000s-2020s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Nuggets",
-      "Thunder",
-      "Rockets",
-      "Trail Blazers",
-      "Lakers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Scoring Champ",
-      "6x All-NBA",
-      "7x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2003,
-    "season": 2014
-  },
-  {
-    "entryId": "jeff-hornacek-suns-1992-sharpshooters",
-    "playerId": 199,
-    "name": "Jeff Hornacek",
-    "number": 14,
-    "positions": [
-      "SG"
+      "PG"
     ],
     "era": "1980s-2000s",
-    "team": "Suns",
+    "team": "Trail Blazers",
     "teams": [
-      "Suns",
-      "76ers",
-      "Jazz"
+      "Trail Blazers",
+      "Timberwolves",
+      "Heat",
+      "Spurs"
     ],
-    "rating": 89,
+    "rating": 90,
     "accolades": [
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1992
+    "season": 1991
+  },
+  {
+    "entryId": "danny-green-spurs-2015-sharpshooters",
+    "playerId": 113,
+    "name": "Danny Green",
+    "number": 14,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Cavaliers",
+      "Raptors",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "glen-rice-hornets-1997-sharpshooters",
+    "playerId": 103,
+    "name": "Glen Rice",
+    "number": 41,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Heat",
+      "Lakers",
+      "Knicks",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "jamal-murray-nuggets-2026-sharpshooters",
+    "playerId": 304,
+    "name": "Jamal Murray",
+    "number": 27,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "karl-anthony-towns-knicks-2027-sharpshooters",
+    "playerId": 172,
+    "name": "Karl-Anthony Towns",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Timberwolves"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2015,
+    "season": 2027
+  },
+  {
+    "entryId": "khris-middleton-bucks-2020-sharpshooters",
+    "playerId": 110,
+    "name": "Khris Middleton",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons",
+      "Wizards"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "kyrie-irving-nets-2021-sharpshooters",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Cavaliers",
+      "Celtics",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2021
+  },
+  {
+    "entryId": "mitch-richmond-kings-1998-sharpshooters",
+    "playerId": 102,
+    "name": "Mitch Richmond",
+    "number": 2,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Wizards",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "mitch-richmond-kings-1997-sharpshooters",
+    "playerId": 102,
+    "name": "Mitch Richmond",
+    "number": 2,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Wizards",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
   },
   {
     "entryId": "peja-stojakovic-kings-2003-sharpshooters",
@@ -1043,42 +951,45 @@
     "season": 2003
   },
   {
-    "entryId": "trae-young-hawks-2022-sharpshooters",
-    "playerId": 170,
-    "name": "Trae Young",
-    "number": 11,
+    "entryId": "shane-battier-rockets-2009-sharpshooters",
+    "playerId": 114,
+    "name": "Shane Battier",
+    "number": 31,
     "positions": [
-      "PG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
-    "team": "Hawks",
+    "era": "2000s-2010s",
+    "team": "Rockets",
     "teams": [
-      "Hawks",
-      "Wizards"
+      "Rockets",
+      "Grizzlies",
+      "Heat"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA",
-      "2x All-Star"
+      "2x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2022
+    "season": 2009
   },
   {
-    "entryId": "trae-young-hawks-2021-sharpshooters",
-    "playerId": 170,
-    "name": "Trae Young",
-    "number": 11,
+    "entryId": "terry-porter-trail-blazers-1992-sharpshooters",
+    "playerId": 137,
+    "name": "Terry Porter",
+    "number": 30,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
-    "team": "Hawks",
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
     "teams": [
-      "Hawks",
-      "Wizards"
+      "Trail Blazers",
+      "Timberwolves",
+      "Heat",
+      "Spurs"
     ],
     "rating": 89,
     "accolades": [
@@ -1087,7 +998,30 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2021
+    "season": 1992
+  },
+  {
+    "entryId": "allan-houston-knicks-2000-sharpshooters",
+    "playerId": 369,
+    "name": "Allan Houston",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
   },
   {
     "entryId": "dale-ellis-supersonics-1989-sharpshooters",
@@ -1119,19 +1053,127 @@
     "season": 1989
   },
   {
-    "entryId": "jeff-hornacek-jazz-1998-sharpshooters",
-    "playerId": 199,
-    "name": "Jeff Hornacek",
+    "entryId": "danny-green-raptors-2019-sharpshooters",
+    "playerId": 113,
+    "name": "Danny Green",
     "number": 14,
     "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Cavaliers",
+      "Spurs",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "glen-rice-heat-1995-sharpshooters",
+    "playerId": 103,
+    "name": "Glen Rice",
+    "number": 41,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "Lakers",
+      "Knicks",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "jamal-murray-nuggets-2027-sharpshooters",
+    "playerId": 304,
+    "name": "Jamal Murray",
+    "number": 27,
+    "positions": [
+      "PG",
       "SG"
     ],
-    "era": "1980s-2000s",
-    "team": "Jazz",
+    "era": "2010s-2020s",
+    "team": "Nuggets",
     "teams": [
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "kyle-korver-hawks-2015-sharpshooters",
+    "playerId": 3380,
+    "name": "Kyle Korver",
+    "number": 26,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "76ers",
       "Jazz",
-      "Suns",
-      "76ers"
+      "Bulls",
+      "Cavaliers",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2015
+  },
+  {
+    "entryId": "rashad-lewis-supersonics-2005-sharpshooters",
+    "playerId": 501,
+    "name": "Rashad Lewis",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Magic",
+      "Wizards",
+      "Heat"
     ],
     "rating": 88,
     "accolades": [
@@ -1140,7 +1182,59 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1998
+    "season": 2005
+  },
+  {
+    "entryId": "shane-battier-rockets-2008-sharpshooters",
+    "playerId": 114,
+    "name": "Shane Battier",
+    "number": 31,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Grizzlies",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "zach-lavine-bulls-2021-sharpshooters",
+    "playerId": 108,
+    "name": "Zach LaVine",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
   },
   {
     "entryId": "dale-ellis-supersonics-1988-sharpshooters",
@@ -1170,48 +1264,258 @@
     "season": 1988
   },
   {
-    "entryId": "desmond-bane-grizzlies-2023-sharpshooters",
-    "playerId": 277,
-    "name": "Desmond Bane",
-    "number": 22,
+    "entryId": "danilo-gallinari-clippers-2019-sharpshooters",
+    "playerId": 2427,
+    "name": "Danilo Gallinari",
+    "number": 8,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "2020s",
-    "team": "Grizzlies",
+    "era": "2000s-2020s",
+    "team": "Clippers",
     "teams": [
-      "Grizzlies",
-      "Magic"
+      "Clippers",
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Hawks",
+      "Wizards"
     ],
     "rating": 87,
     "accolades": [],
-    "country": "USA",
+    "country": "Italy",
     "rings": 0,
-    "draftYear": null,
-    "season": 2023
+    "draftYear": 2008,
+    "season": 2019
   },
   {
-    "entryId": "desmond-bane-grizzlies-2022-sharpshooters",
-    "playerId": 277,
-    "name": "Desmond Bane",
+    "entryId": "hedo-t-rko-lu-magic-2009-sharpshooters",
+    "playerId": 5323,
+    "name": "Hedo Türkoğlu",
+    "number": 15,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Kings",
+      "Spurs",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "Turkey",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2009
+  },
+  {
+    "entryId": "khris-middleton-bucks-2022-sharpshooters",
+    "playerId": 110,
+    "name": "Khris Middleton",
     "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons",
+      "Wizards"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "zach-lavine-bulls-2022-sharpshooters",
+    "playerId": 108,
+    "name": "Zach LaVine",
+    "number": 8,
     "positions": [
       "SG",
       "SF"
     ],
-    "era": "2020s",
-    "team": "Grizzlies",
+    "era": "2010s-2020s",
+    "team": "Bulls",
     "teams": [
-      "Grizzlies",
-      "Magic"
+      "Bulls",
+      "Timberwolves",
+      "Kings"
     ],
     "rating": 87,
-    "accolades": [],
+    "accolades": [
+      "2x All-Star"
+    ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
     "season": 2022
+  },
+  {
+    "entryId": "brent-barry-supersonics-2002-sharpshooters",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Clippers",
+      "Bulls",
+      "Spurs",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "cj-mccollum-trail-blazers-2021-sharpshooters",
+    "playerId": 151,
+    "name": "CJ McCollum",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Pelicans",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "cj-mccollum-trail-blazers-2019-sharpshooters",
+    "playerId": 151,
+    "name": "CJ McCollum",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Pelicans",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "danilo-gallinari-thunder-2020-sharpshooters",
+    "playerId": 2427,
+    "name": "Danilo Gallinari",
+    "number": 8,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Knicks",
+      "Nuggets",
+      "Clippers",
+      "Hawks",
+      "Wizards"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Italy",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2020
+  },
+  {
+    "entryId": "hedo-t-rko-lu-magic-2008-sharpshooters",
+    "playerId": 5323,
+    "name": "Hedo Türkoğlu",
+    "number": 15,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Kings",
+      "Spurs",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "Turkey",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2008
+  },
+  {
+    "entryId": "jj-redick-clippers-2016-sharpshooters",
+    "playerId": 4529,
+    "name": "JJ Redick",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Magic",
+      "76ers",
+      "Pelicans"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2016
   },
   {
     "entryId": "bogdan-bogdanovic-hawks-2021-sharpshooters",
@@ -1238,6 +1542,32 @@
     "season": 2021
   },
   {
+    "entryId": "brent-barry-supersonics-2004-sharpshooters",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Clippers",
+      "Bulls",
+      "Spurs",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
     "entryId": "buddy-hield-kings-2019-sharpshooters",
     "playerId": 150,
     "name": "Buddy Hield",
@@ -1256,10 +1586,81 @@
     ],
     "rating": 85,
     "accolades": [],
-    "country": "USA",
+    "country": "Bahamas",
     "rings": 0,
     "draftYear": null,
     "season": 2019
+  },
+  {
+    "entryId": "duncan-robinson-heat-2020-sharpshooters",
+    "playerId": 562,
+    "name": "Duncan Robinson",
+    "number": 55,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "jj-redick-76ers-2018-sharpshooters",
+    "playerId": 4529,
+    "name": "JJ Redick",
+    "number": 17,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Magic",
+      "Clippers",
+      "Pelicans"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2018
+  },
+  {
+    "entryId": "kyle-korver-hawks-2014-sharpshooters",
+    "playerId": 3380,
+    "name": "Kyle Korver",
+    "number": 26,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "76ers",
+      "Jazz",
+      "Bulls",
+      "Cavaliers",
+      "Bucks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2014
   },
   {
     "entryId": "mike-miller-grizzlies-2006-sharpshooters",
@@ -1322,54 +1723,30 @@
     "season": 2005
   },
   {
-    "entryId": "wesley-person-cavaliers-2002-sharpshooters",
-    "playerId": 496,
-    "name": "Wesley Person",
-    "number": 1,
+    "entryId": "patty-mills-spurs-2014-sharpshooters",
+    "playerId": 627,
+    "name": "Patty Mills",
+    "number": 8,
     "positions": [
-      "SG",
-      "SF"
+      "PG"
     ],
-    "era": "1990s-2000s",
-    "team": "Cavaliers",
+    "era": "2010s-2020s",
+    "team": "Spurs",
     "teams": [
-      "Cavaliers",
-      "Suns",
-      "Grizzlies",
+      "Spurs",
       "Trail Blazers",
-      "Nuggets"
+      "Nets",
+      "Heat",
+      "Clippers"
     ],
     "rating": 85,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2002
-  },
-  {
-    "entryId": "wesley-person-cavaliers-1998-sharpshooters",
-    "playerId": 496,
-    "name": "Wesley Person",
-    "number": 1,
-    "positions": [
-      "SG",
-      "SF"
+    "accolades": [
+      "Champion"
     ],
-    "era": "1990s-2000s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers",
-      "Suns",
-      "Grizzlies",
-      "Trail Blazers",
-      "Nuggets"
-    ],
-    "rating": 85,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
+    "country": "Australia",
+    "rings": 1,
     "draftYear": null,
-    "season": 1998
+    "season": 2014
   },
   {
     "entryId": "bogdan-bogdanovic-hawks-2022-sharpshooters",
@@ -1396,101 +1773,6 @@
     "season": 2022
   },
   {
-    "entryId": "davis-bertans-wizards-2020-sharpshooters",
-    "playerId": 454,
-    "name": "Davis Bertans",
-    "number": 42,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Wizards",
-    "teams": [
-      "Wizards",
-      "Spurs",
-      "Mavericks",
-      "Hornets"
-    ],
-    "rating": 84,
-    "accolades": [],
-    "country": "Latvia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2020
-  },
-  {
-    "entryId": "drazen-petrovic-nets-1993-sharpshooters",
-    "playerId": 195,
-    "name": "Drazen Petrovic",
-    "number": 3,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Nets",
-    "teams": [
-      "Nets",
-      "Trail Blazers"
-    ],
-    "rating": 84,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1993
-  },
-  {
-    "entryId": "manute-bol-bullets-1986-sharpshooters",
-    "playerId": 463,
-    "name": "Manute Bol",
-    "number": 10,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s-1990s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Warriors",
-      "76ers"
-    ],
-    "rating": 84,
-    "accolades": [
-      "All-Defense"
-    ],
-    "country": "Sudan",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1986
-  },
-  {
-    "entryId": "raef-lafrentz-nuggets-2002-sharpshooters",
-    "playerId": 483,
-    "name": "Raef LaFrentz",
-    "number": 45,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets",
-      "Mavericks",
-      "Celtics",
-      "Trail Blazers"
-    ],
-    "rating": 84,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2002
-  },
-  {
     "entryId": "buddy-hield-pacers-2023-sharpshooters",
     "playerId": 150,
     "name": "Buddy Hield",
@@ -1509,35 +1791,10 @@
     ],
     "rating": 83,
     "accolades": [],
-    "country": "USA",
+    "country": "Bahamas",
     "rings": 0,
     "draftYear": null,
     "season": 2023
-  },
-  {
-    "entryId": "anthony-peeler-timberwolves-1998-sharpshooters",
-    "playerId": 489,
-    "name": "Anthony Peeler",
-    "number": 1,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Timberwolves",
-    "teams": [
-      "Timberwolves",
-      "Lakers",
-      "Grizzlies",
-      "Kings",
-      "Wizards"
-    ],
-    "rating": 82,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1998
   },
   {
     "entryId": "bojan-bogdanovic-jazz-2020-sharpshooters",
@@ -1564,120 +1821,131 @@
     "season": 2020
   },
   {
-    "entryId": "davis-bertans-spurs-2019-sharpshooters",
-    "playerId": 454,
-    "name": "Davis Bertans",
-    "number": 42,
+    "entryId": "duncan-robinson-pistons-2027-sharpshooters",
+    "playerId": 562,
+    "name": "Duncan Robinson",
+    "number": 55,
     "positions": [
-      "PF"
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Heat"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "patty-mills-spurs-2017-sharpshooters",
+    "playerId": 627,
+    "name": "Patty Mills",
+    "number": 8,
+    "positions": [
+      "PG"
     ],
     "era": "2010s-2020s",
     "team": "Spurs",
     "teams": [
       "Spurs",
-      "Wizards",
-      "Mavericks",
-      "Hornets"
+      "Trail Blazers",
+      "Nets",
+      "Heat",
+      "Clippers"
     ],
     "rating": 82,
-    "accolades": [],
-    "country": "Latvia",
-    "rings": 0,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Australia",
+    "rings": 1,
     "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "d-j-augustin-magic-2019-sharpshooters",
+    "playerId": 1142,
+    "name": "D.J. Augustin",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bobcats",
+      "Pacers",
+      "Bulls",
+      "Pistons",
+      "Nuggets",
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
     "season": 2019
   },
   {
-    "entryId": "raef-lafrentz-celtics-2005-sharpshooters",
-    "playerId": 483,
-    "name": "Raef LaFrentz",
-    "number": 45,
+    "entryId": "malik-beasley-pistons-2025-sharpshooters",
+    "playerId": 1257,
+    "name": "Malik Beasley",
+    "number": 5,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Nuggets",
+      "Timberwolves",
+      "Jazz",
+      "Bucks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2016,
+    "season": 2025
+  },
+  {
+    "entryId": "harrison-barnes-kings-2021-sharpshooters",
+    "playerId": 155,
+    "name": "Harrison Barnes",
+    "number": 40,
     "positions": [
       "PF",
-      "C"
+      "SF"
     ],
-    "era": "1990s-2000s",
-    "team": "Celtics",
+    "era": "2010s-2020s",
+    "team": "Kings",
     "teams": [
-      "Celtics",
-      "Nuggets",
+      "Kings",
+      "Warriors",
       "Mavericks",
-      "Trail Blazers"
-    ],
-    "rating": 82,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2005
-  },
-  {
-    "entryId": "drazen-petrovic-nets-1992-sharpshooters",
-    "playerId": 195,
-    "name": "Drazen Petrovic",
-    "number": 3,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Nets",
-    "teams": [
-      "Nets",
-      "Trail Blazers"
-    ],
-    "rating": 81,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1992
-  },
-  {
-    "entryId": "eric-piatkowski-clippers-2003-sharpshooters",
-    "playerId": 499,
-    "name": "Eric Piatkowski",
-    "number": 52,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Clippers",
-    "teams": [
-      "Clippers",
-      "Rockets",
-      "Bulls",
-      "Suns"
-    ],
-    "rating": 81,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2003
-  },
-  {
-    "entryId": "eric-piatkowski-clippers-2001-sharpshooters",
-    "playerId": 499,
-    "name": "Eric Piatkowski",
-    "number": 52,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Clippers",
-    "teams": [
-      "Clippers",
-      "Rockets",
-      "Bulls",
-      "Suns"
+      "Spurs"
     ],
     "rating": 80,
-    "accolades": [],
+    "accolades": [
+      "Champion"
+    ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 2001
+    "season": 2021
   },
   {
     "entryId": "bojan-bogdanovic-pistons-2023-sharpshooters",
@@ -1702,5 +1970,58 @@
     "rings": 0,
     "draftYear": null,
     "season": 2023
+  },
+  {
+    "entryId": "d-j-augustin-bulls-2014-sharpshooters",
+    "playerId": 1142,
+    "name": "D.J. Augustin",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Bobcats",
+      "Pacers",
+      "Pistons",
+      "Nuggets",
+      "Magic",
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2014
+  },
+  {
+    "entryId": "harrison-barnes-warriors-2015-sharpshooters",
+    "playerId": 155,
+    "name": "Harrison Barnes",
+    "number": 40,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Kings",
+      "Spurs"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
   }
 ]

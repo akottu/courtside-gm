@@ -3,6 +3,8 @@ export interface Player {
   name: string;
   // Most iconic jersey number, shown on the player silhouette.
   number: number;
+  /** He wore "00" (number is 0): show it with jerseyNumber(). */
+  doubleZero?: boolean;
   // 1-3 eligible positions, most natural first, e.g. ["PG", "SF", "PF"].
   positions: string[];
   /** The decade(s) he played in ("1990s-2000s"); a season version's decade ("2000s"). */
@@ -47,6 +49,8 @@ export interface PoolEntry {
   playerId: number;
   name: string;
   number: number;
+  /** "00" rather than 0. */
+  doubleZero?: boolean;
   positions: string[];
   era: string;
   team: string; // primary team for this pool
@@ -60,6 +64,10 @@ export interface PoolEntry {
   season?: number;
 }
 
+/** The number on his jersey as worn: "00" or "23". */
+export const jerseyNumber = (p: { number: number; doubleZero?: boolean }): string =>
+  p.doubleZero ? "00" : String(p.number);
+
 /** What a card shows for when he played: his season ("2009"), or his era for a player without one. */
 export const eraLabel = (p: Pick<Player, "era" | "season">): string => (p.season ? String(p.season) : p.era);
 
@@ -69,6 +77,7 @@ export function poolEntryToPlayer(entry: PoolEntry): Player {
     id: entry.playerId,
     name: entry.name,
     number: entry.number,
+    ...(entry.doubleZero ? { doubleZero: true } : {}),
     positions: entry.positions,
     era: entry.era,
     ...(entry.season ? { season: entry.season } : {}),

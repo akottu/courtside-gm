@@ -286,30 +286,6 @@
     "season": 2000
   },
   {
-    "entryId": "george-mikan-lakers-1951-all-stars",
-    "playerId": 40,
-    "name": "George Mikan",
-    "number": 99,
-    "positions": [
-      "C"
-    ],
-    "era": "1940s-1950s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "2x Champion",
-      "3x Scoring Champ",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
     "entryId": "giannis-antetokounmpo-bucks-2021-all-stars",
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
@@ -936,32 +912,6 @@
     "season": 1970
   },
   {
-    "entryId": "wilt-chamberlain-warriors-1964-all-stars",
-    "playerId": 4,
-    "name": "Wilt Chamberlain",
-    "number": 13,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "76ers",
-      "Lakers"
-    ],
-    "rating": 96,
-    "accolades": [
-      "MVP",
-      "5x Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1964
-  },
-  {
     "entryId": "anthony-davis-lakers-2020-all-stars",
     "playerId": 47,
     "name": "Anthony Davis",
@@ -1091,30 +1041,6 @@
     "rings": 1,
     "draftYear": 2003,
     "season": 2009
-  },
-  {
-    "entryId": "george-mikan-lakers-1952-all-stars",
-    "playerId": 40,
-    "name": "George Mikan",
-    "number": 99,
-    "positions": [
-      "C"
-    ],
-    "era": "1940s-1950s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "3x Champion",
-      "3x Scoring Champ",
-      "4x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null,
-    "season": 1952
   },
   {
     "entryId": "hakeem-olajuwon-rockets-1993-all-stars",
@@ -1451,28 +1377,30 @@
     "season": 2024
   },
   {
-    "entryId": "alex-groza-olympians-1951-all-stars",
-    "playerId": 327,
-    "name": "Alex Groza",
-    "number": 15,
+    "entryId": "wilt-chamberlain-warriors-1964-all-stars",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
     "positions": [
       "C"
     ],
-    "era": "1950s",
-    "team": "Olympians",
+    "era": "1960s-1970s",
+    "team": "Warriors",
     "teams": [
-      "Olympians"
+      "Warriors",
+      "76ers",
+      "Lakers"
     ],
-    "rating": 94,
+    "rating": 95,
     "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "All-Star"
+      "MVP",
+      "5x Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1951
+    "season": 1964
   },
   {
     "entryId": "allen-iverson-76ers-2001-all-stars",
@@ -1529,30 +1457,6 @@
     "rings": 0,
     "draftYear": 2012,
     "season": 2018
-  },
-  {
-    "entryId": "bill-russell-celtics-1962-all-stars",
-    "playerId": 5,
-    "name": "Bill Russell",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 94,
-    "accolades": [
-      "3x MVP",
-      "5x Champion",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 5,
-    "draftYear": null,
-    "season": 1962
   },
   {
     "entryId": "bill-walton-trail-blazers-1978-all-stars",
@@ -1947,7 +1851,7 @@
       "2x Scoring Champ",
       "5x All-NBA"
     ],
-    "country": "USA",
+    "country": "Cameroon",
     "rings": 0,
     "draftYear": null,
     "season": 2023
@@ -2029,31 +1933,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1998
-  },
-  {
-    "entryId": "oscar-robertson-royals-1964-all-stars",
-    "playerId": 14,
-    "name": "Oscar Robertson",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1960s-1970s",
-    "team": "Royals",
-    "teams": [
-      "Royals",
-      "Bucks"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "4x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1964
   },
   {
     "entryId": "paul-george-thunder-2019-all-stars",
@@ -2233,6 +2112,30 @@
     "season": 2004
   },
   {
+    "entryId": "bill-russell-celtics-1962-all-stars",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 93,
+    "accolades": [
+      "3x MVP",
+      "5x Champion",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
     "entryId": "bob-mcadoo-braves-1975-all-stars",
     "playerId": 265,
     "name": "Bob McAdoo",
@@ -2315,57 +2218,6 @@
     "season": 1976
   },
   {
-    "entryId": "dolph-schayes-nationals-1954-all-stars",
-    "playerId": 268,
-    "name": "Dolph Schayes",
-    "number": 4,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "76ers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "5x All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1954
-  },
-  {
-    "entryId": "dolph-schayes-nationals-1955-all-stars",
-    "playerId": 268,
-    "name": "Dolph Schayes",
-    "number": 4,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "76ers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "Champion",
-      "6x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1955
-  },
-  {
     "entryId": "draymond-green-warriors-2017-all-stars",
     "playerId": 62,
     "name": "Draymond Green",
@@ -2390,30 +2242,6 @@
     "rings": 2,
     "draftYear": null,
     "season": 2017
-  },
-  {
-    "entryId": "elgin-baylor-lakers-1961-all-stars",
-    "playerId": 31,
-    "name": "Elgin Baylor",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s-1970s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "3x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1961
   },
   {
     "entryId": "gary-payton-supersonics-1998-all-stars",
@@ -2488,7 +2316,7 @@
       "2x All-Star",
       "2x All-Defense"
     ],
-    "country": "USA",
+    "country": "Cameroon",
     "rings": 0,
     "draftYear": null,
     "season": 2019
@@ -2549,6 +2377,31 @@
     "rings": 0,
     "draftYear": null,
     "season": 1982
+  },
+  {
+    "entryId": "oscar-robertson-royals-1964-all-stars",
+    "playerId": 14,
+    "name": "Oscar Robertson",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Bucks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "4x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1964
   },
   {
     "entryId": "oscar-robertson-royals-1966-all-stars",
@@ -2895,56 +2748,6 @@
     "season": 1974
   },
   {
-    "entryId": "bob-pettit-hawks-1956-all-stars",
-    "playerId": 39,
-    "name": "Bob Pettit",
-    "number": 9,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "MVP",
-      "Scoring Champ",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1956
-  },
-  {
-    "entryId": "bob-pettit-hawks-1957-all-stars",
-    "playerId": 39,
-    "name": "Bob Pettit",
-    "number": 9,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "MVP",
-      "Scoring Champ",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1957
-  },
-  {
     "entryId": "chauncey-billups-pistons-2006-all-stars",
     "playerId": 53,
     "name": "Chauncey Billups",
@@ -3022,82 +2825,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 1979
-  },
-  {
-    "entryId": "ed-macauley-celtics-1951-all-stars",
-    "playerId": 350,
-    "name": "Ed Macauley",
-    "number": 22,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Bombers",
-      "Hawks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
-    "entryId": "ed-macauley-celtics-1952-all-stars",
-    "playerId": 350,
-    "name": "Ed Macauley",
-    "number": 22,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Bombers",
-      "Hawks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1952
-  },
-  {
-    "entryId": "elgin-baylor-lakers-1962-all-stars",
-    "playerId": 31,
-    "name": "Elgin Baylor",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s-1970s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 92,
-    "accolades": [
-      "4x All-NBA",
-      "Rookie of the Year",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1962
   },
   {
     "entryId": "elvin-hayes-bullets-1975-all-stars",
@@ -3204,6 +2931,30 @@
     "rings": 2,
     "draftYear": 1973,
     "season": 1975
+  },
+  {
+    "entryId": "george-mikan-lakers-1951-all-stars",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "3x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1951
   },
   {
     "entryId": "gus-williams-supersonics-1982-all-stars",
@@ -3559,104 +3310,6 @@
     "season": 1981
   },
   {
-    "entryId": "neil-johnston-warriors-1955-all-stars",
-    "playerId": 3150,
-    "name": "Neil Johnston",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 92,
-    "accolades": [
-      "3x Scoring Champ",
-      "3x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1955
-  },
-  {
-    "entryId": "neil-johnston-warriors-1956-all-stars",
-    "playerId": 3150,
-    "name": "Neil Johnston",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Champion",
-      "3x Scoring Champ",
-      "4x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1956
-  },
-  {
-    "entryId": "paul-arizin-warriors-1952-all-stars",
-    "playerId": 255,
-    "name": "Paul Arizin",
-    "number": 11,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Scoring Champ",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1952
-  },
-  {
-    "entryId": "paul-arizin-warriors-1956-all-stars",
-    "playerId": 255,
-    "name": "Paul Arizin",
-    "number": 11,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Champion",
-      "Scoring Champ",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1956
-  },
-  {
     "entryId": "paul-george-pacers-2016-all-stars",
     "playerId": 68,
     "name": "Paul George",
@@ -3785,30 +3438,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1984
-  },
-  {
-    "entryId": "vern-mikkelsen-lakers-1952-all-stars",
-    "playerId": 3889,
-    "name": "Vern Mikkelsen",
-    "number": 19,
-    "positions": [
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x Champion",
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1952
   },
   {
     "entryId": "victor-oladipo-pacers-2018-all-stars",
@@ -4181,6 +3810,31 @@
     "season": 1974
   },
   {
+    "entryId": "bob-pettit-hawks-1963-all-stars",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
     "entryId": "bobby-jones-nuggets-1977-all-stars",
     "playerId": 347,
     "name": "Bobby Jones",
@@ -4314,32 +3968,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2001
-  },
-  {
-    "entryId": "cliff-hagan-hawks-1958-all-stars",
-    "playerId": 330,
-    "name": "Cliff Hagan",
-    "number": 16,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Chaparrals"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1958
   },
   {
     "entryId": "connie-hawkins-pipers-1969-all-stars",
@@ -4520,7 +4148,7 @@
       "2x All-NBA",
       "7x All-Star"
     ],
-    "country": "USA",
+    "country": "DR Congo",
     "rings": 0,
     "draftYear": null,
     "season": 2001
@@ -4578,6 +4206,54 @@
     "season": 2025
   },
   {
+    "entryId": "elgin-baylor-lakers-1961-all-stars",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1961
+  },
+  {
+    "entryId": "elgin-baylor-lakers-1962-all-stars",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
     "entryId": "elton-brand-clippers-2006-all-stars",
     "playerId": 79,
     "name": "Elton Brand",
@@ -4632,29 +4308,28 @@
     "season": 2025
   },
   {
-    "entryId": "george-yardley-pistons-1958-all-stars",
-    "playerId": 5776,
-    "name": "George Yardley",
-    "number": 12,
+    "entryId": "george-mikan-lakers-1954-all-stars",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
     "positions": [
-      "SF"
+      "C"
     ],
-    "era": "1950s-1960s",
-    "team": "Pistons",
+    "era": "1940s-1950s",
+    "team": "Lakers",
     "teams": [
-      "Pistons",
-      "Nationals"
+      "Lakers"
     ],
     "rating": 91,
     "accolades": [
-      "Scoring Champ",
-      "2x All-NBA",
-      "4x All-Star"
+      "5x Champion",
+      "3x Scoring Champ",
+      "6x All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 1950,
-    "season": 1958
+    "rings": 5,
+    "draftYear": null,
+    "season": 1954
   },
   {
     "entryId": "grant-hill-pistons-1997-all-stars",
@@ -4918,31 +4593,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2016
-  },
-  {
-    "entryId": "larry-foust-pistons-1955-all-stars",
-    "playerId": 352,
-    "name": "Larry Foust",
-    "number": 16,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Lakers",
-      "Hawks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1955
   },
   {
     "entryId": "marc-gasol-grizzlies-2015-all-stars",
@@ -5479,30 +5129,6 @@
     "season": 2012
   },
   {
-    "entryId": "vern-mikkelsen-lakers-1953-all-stars",
-    "playerId": 3889,
-    "name": "Vern Mikkelsen",
-    "number": 19,
-    "positions": [
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 91,
-    "accolades": [
-      "3x Champion",
-      "3x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null,
-    "season": 1953
-  },
-  {
     "entryId": "vince-carter-raptors-2000-all-stars",
     "playerId": 55,
     "name": "Vince Carter",
@@ -5640,7 +5266,7 @@
       "5x All-Star",
       "All-Defense"
     ],
-    "country": "USA",
+    "country": "Dominican Republic",
     "rings": 0,
     "draftYear": null,
     "season": 2018
@@ -5906,56 +5532,6 @@
     "season": 1985
   },
   {
-    "entryId": "bill-sharman-celtics-1957-all-stars",
-    "playerId": 269,
-    "name": "Bill Sharman",
-    "number": 21,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Capitols"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "4x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1957
-  },
-  {
-    "entryId": "bill-sharman-celtics-1958-all-stars",
-    "playerId": 269,
-    "name": "Bill Sharman",
-    "number": 21,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Capitols"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1958
-  },
-  {
     "entryId": "billy-cunningham-76ers-1970-all-stars",
     "playerId": 258,
     "name": "Billy Cunningham",
@@ -6008,79 +5584,29 @@
     "season": 1971
   },
   {
-    "entryId": "bob-cousy-celtics-1957-all-stars",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "6x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1957
-  },
-  {
-    "entryId": "bob-cousy-celtics-1961-all-stars",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "10x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1961
-  },
-  {
-    "entryId": "bobby-wanzer-royals-1952-all-stars",
-    "playerId": 354,
-    "name": "Bobby Wanzer",
+    "entryId": "bob-pettit-hawks-1959-all-stars",
+    "playerId": 39,
+    "name": "Bob Pettit",
     "number": 9,
     "positions": [
-      "SG",
-      "PG"
+      "PF",
+      "C"
     ],
-    "era": "1940s-1950s",
-    "team": "Royals",
+    "era": "1950s-1960s",
+    "team": "Hawks",
     "teams": [
-      "Royals"
+      "Hawks"
     ],
     "rating": 90,
     "accolades": [
+      "2x MVP",
       "Champion",
-      "All-NBA",
-      "All-Star"
+      "2x Scoring Champ"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1952
+    "season": 1959
   },
   {
     "entryId": "brandon-roy-trail-blazers-2009-all-stars",
@@ -6296,7 +5822,7 @@
       "4x All-Star",
       "2x All-Defense"
     ],
-    "country": "USA",
+    "country": "DR Congo",
     "rings": 0,
     "draftYear": null,
     "season": 1997
@@ -6644,55 +6170,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1996
-  },
-  {
-    "entryId": "harry-gallatin-knicks-1953-all-stars",
-    "playerId": 2426,
-    "name": "Harry Gallatin",
-    "number": 11,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 90,
-    "accolades": [
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1953
-  },
-  {
-    "entryId": "harry-gallatin-knicks-1954-all-stars",
-    "playerId": 2426,
-    "name": "Harry Gallatin",
-    "number": 11,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1954
   },
   {
     "entryId": "isaiah-thomas-celtics-2017-all-stars",
@@ -7418,6 +6895,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -7444,6 +6922,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -7735,56 +7214,6 @@
     "season": 1991
   },
   {
-    "entryId": "tom-heinsohn-celtics-1961-all-stars",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "4x Champion",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1961
-  },
-  {
-    "entryId": "tom-heinsohn-celtics-1962-all-stars",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "5x Champion",
-      "2x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 5,
-    "draftYear": null,
-    "season": 1962
-  },
-  {
     "entryId": "tyrese-haliburton-pacers-2024-all-stars",
     "playerId": 167,
     "name": "Tyrese Haliburton",
@@ -7956,10 +7385,34 @@
       "All-NBA",
       "3x All-Star"
     ],
-    "country": "USA",
+    "country": "Dominican Republic",
     "rings": 0,
     "draftYear": null,
     "season": 2015
+  },
+  {
+    "entryId": "alex-groza-olympians-1951-all-stars",
+    "playerId": 327,
+    "name": "Alex Groza",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Olympians",
+    "teams": [
+      "Olympians"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
   },
   {
     "entryId": "alperen-sengun-rockets-2025-all-stars",
@@ -8084,36 +7537,10 @@
       "All-NBA",
       "All-Star"
     ],
-    "country": "",
+    "country": "USA",
     "rings": 2,
     "draftYear": 2005,
     "season": 2012
-  },
-  {
-    "entryId": "andy-phillip-warriors-1951-all-stars",
-    "playerId": 353,
-    "name": "Andy Phillip",
-    "number": 7,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Stags",
-      "Pistons",
-      "Celtics"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
   },
   {
     "entryId": "archie-clark-bullets-1972-all-stars",
@@ -8167,54 +7594,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2019
-  },
-  {
-    "entryId": "bob-davies-royals-1951-all-stars",
-    "playerId": 351,
-    "name": "Bob Davies",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Champion",
-      "3x All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
-    "entryId": "bob-davies-royals-1952-all-stars",
-    "playerId": 351,
-    "name": "Bob Davies",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Champion",
-      "4x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1952
   },
   {
     "entryId": "bob-love-bulls-1971-all-stars",
@@ -8623,32 +8002,6 @@
     "season": 1990
   },
   {
-    "entryId": "cliff-hagan-hawks-1959-all-stars",
-    "playerId": 330,
-    "name": "Cliff Hagan",
-    "number": 16,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Chaparrals"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Champion",
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1959
-  },
-  {
     "entryId": "dan-issel-colonels-1973-all-stars",
     "playerId": 97,
     "name": "Dan Issel",
@@ -9050,6 +8403,57 @@
     "rings": 0,
     "draftYear": 2008,
     "season": 2012
+  },
+  {
+    "entryId": "dolph-schayes-nationals-1954-all-stars",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "dolph-schayes-nationals-1955-all-stars",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "6x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1955
   },
   {
     "entryId": "earl-monroe-bullets-1969-all-stars",
@@ -9654,30 +9058,6 @@
     "season": 1983
   },
   {
-    "entryId": "jim-pollard-lakers-1952-all-stars",
-    "playerId": 4403,
-    "name": "Jim Pollard",
-    "number": 17,
-    "positions": [
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "3x Champion",
-      "3x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null,
-    "season": 1952
-  },
-  {
     "entryId": "jimmy-jones-buccaneers-1969-all-stars",
     "playerId": 3200,
     "name": "Jimmy Jones",
@@ -10090,31 +9470,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2014
-  },
-  {
-    "entryId": "larry-foust-pistons-1956-all-stars",
-    "playerId": 352,
-    "name": "Larry Foust",
-    "number": 16,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Lakers",
-      "Hawks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1956
   },
   {
     "entryId": "larry-nance-suns-1985-all-stars",
@@ -10894,6 +10249,56 @@
     "season": 1997
   },
   {
+    "entryId": "tom-heinsohn-celtics-1962-all-stars",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x Champion",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-1963-all-stars",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "6x Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
     "entryId": "trae-young-hawks-2020-all-stars",
     "playerId": 170,
     "name": "Trae Young",
@@ -11242,33 +10647,6 @@
     "season": 2002
   },
   {
-    "entryId": "bailey-howell-pistons-1963-all-stars",
-    "playerId": 325,
-    "name": "Bailey Howell",
-    "number": 18,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1960s-1970s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Bullets",
-      "Celtics",
-      "76ers"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1963
-  },
-  {
     "entryId": "bailey-howell-bullets-1966-all-stars",
     "playerId": 325,
     "name": "Bailey Howell",
@@ -11294,6 +10672,33 @@
     "rings": 0,
     "draftYear": null,
     "season": 1966
+  },
+  {
+    "entryId": "bailey-howell-celtics-1967-all-stars",
+    "playerId": 325,
+    "name": "Bailey Howell",
+    "number": 18,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Pistons",
+      "Bullets",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1967
   },
   {
     "entryId": "bam-adebayo-heat-2023-all-stars",
@@ -11420,6 +10825,31 @@
     "season": 1968
   },
   {
+    "entryId": "bob-cousy-celtics-1961-all-stars",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "10x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1961
+  },
+  {
     "entryId": "bob-love-bulls-1972-all-stars",
     "playerId": 424,
     "name": "Bob Love",
@@ -11445,31 +10875,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1972
-  },
-  {
-    "entryId": "bobby-wanzer-royals-1953-all-stars",
-    "playerId": 354,
-    "name": "Bobby Wanzer",
-    "number": 9,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1953
   },
   {
     "entryId": "brad-miller-pacers-2003-all-stars",
@@ -11627,31 +11032,6 @@
     "season": 1985
   },
   {
-    "entryId": "carl-braun-knicks-1954-all-stars",
-    "playerId": 1441,
-    "name": "Carl Braun",
-    "number": 4,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1940s-1960s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Celtics"
-    ],
-    "rating": 88,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1954
-  },
-  {
     "entryId": "caron-butler-wizards-2008-all-stars",
     "playerId": 377,
     "name": "Caron Butler",
@@ -11710,20 +11090,19 @@
     "season": 1997
   },
   {
-    "entryId": "clyde-lovellette-lakers-1956-all-stars",
-    "playerId": 3585,
-    "name": "Clyde Lovellette",
-    "number": 34,
+    "entryId": "cliff-hagan-hawks-1958-all-stars",
+    "playerId": 330,
+    "name": "Cliff Hagan",
+    "number": 16,
     "positions": [
-      "C"
+      "SF",
+      "SG"
     ],
-    "era": "1950s-1960s",
-    "team": "Lakers",
+    "era": "1950s-1970s",
+    "team": "Hawks",
     "teams": [
-      "Lakers",
-      "Royals",
       "Hawks",
-      "Celtics"
+      "Chaparrals"
     ],
     "rating": 88,
     "accolades": [
@@ -11733,35 +11112,8 @@
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": 1952,
-    "season": 1956
-  },
-  {
-    "entryId": "clyde-lovellette-hawks-1961-all-stars",
-    "playerId": 3585,
-    "name": "Clyde Lovellette",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Lakers",
-      "Royals",
-      "Celtics"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1952,
-    "season": 1961
+    "draftYear": null,
+    "season": 1958
   },
   {
     "entryId": "dale-ellis-supersonics-1989-all-stars",
@@ -12158,7 +11510,7 @@
       "2x Sixth Man",
       "All-Star"
     ],
-    "country": "USA",
+    "country": "Germany",
     "rings": 0,
     "draftYear": null,
     "season": 1993
@@ -12186,7 +11538,7 @@
       "2x Sixth Man",
       "2x All-Star"
     ],
-    "country": "USA",
+    "country": "Germany",
     "rings": 0,
     "draftYear": null,
     "season": 1995
@@ -12363,30 +11715,6 @@
     "season": 1976
   },
   {
-    "entryId": "fred-schaus-pistons-1951-all-stars",
-    "playerId": 4779,
-    "name": "Fred Schaus",
-    "number": 8,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Knicks"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
     "entryId": "fred-vanvleet-raptors-2022-all-stars",
     "playerId": 147,
     "name": "Fred VanVleet",
@@ -12438,7 +11766,7 @@
     "season": 1973
   },
   {
-    "entryId": "george-yardley-pistons-1957-all-stars",
+    "entryId": "george-yardley-pistons-1958-all-stars",
     "playerId": 5776,
     "name": "George Yardley",
     "number": 12,
@@ -12453,13 +11781,14 @@
     ],
     "rating": 88,
     "accolades": [
-      "All-NBA",
-      "3x All-Star"
+      "Scoring Champ",
+      "2x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": 1950,
-    "season": 1957
+    "season": 1958
   },
   {
     "entryId": "gordon-hayward-jazz-2017-all-stars",
@@ -12882,30 +12211,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1994
-  },
-  {
-    "entryId": "kenny-sears-knicks-1959-all-stars",
-    "playerId": 4819,
-    "name": "Kenny Sears",
-    "number": 12,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Warriors"
-    ],
-    "rating": 88,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1953,
-    "season": 1959
   },
   {
     "entryId": "kenyon-martin-nets-2004-all-stars",
@@ -13388,31 +12693,6 @@
     "season": 1978
   },
   {
-    "entryId": "maurice-stokes-royals-1956-all-stars",
-    "playerId": 5096,
-    "name": "Maurice Stokes",
-    "number": 12,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1955,
-    "season": 1956
-  },
-  {
     "entryId": "michael-finley-mavericks-2000-all-stars",
     "playerId": 502,
     "name": "Michael Finley",
@@ -13593,6 +12873,54 @@
     "season": 1973
   },
   {
+    "entryId": "neil-johnston-warriors-1955-all-stars",
+    "playerId": 3150,
+    "name": "Neil Johnston",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x Scoring Champ",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1955
+  },
+  {
+    "entryId": "neil-johnston-warriors-1956-all-stars",
+    "playerId": 3150,
+    "name": "Neil Johnston",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "3x Scoring Champ",
+      "4x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1956
+  },
+  {
     "entryId": "nikola-vucevic-magic-2021-all-stars",
     "playerId": 119,
     "name": "Nikola Vucevic",
@@ -13693,29 +13021,29 @@
     "season": 2020
   },
   {
-    "entryId": "paul-seymour-nationals-1954-all-stars",
-    "playerId": 4840,
-    "name": "Paul Seymour",
-    "number": 5,
+    "entryId": "paul-arizin-warriors-1956-all-stars",
+    "playerId": 255,
+    "name": "Paul Arizin",
+    "number": 11,
     "positions": [
+      "SF",
       "SG"
     ],
-    "era": "1940s-1960s",
-    "team": "Nationals",
+    "era": "1950s-1960s",
+    "team": "Warriors",
     "teams": [
-      "Nationals",
-      "Bullets"
+      "Warriors"
     ],
     "rating": 88,
     "accolades": [
       "Champion",
-      "All-NBA",
-      "2x All-Star"
+      "Scoring Champ",
+      "2x All-NBA"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1954
+    "season": 1956
   },
   {
     "entryId": "paul-silas-celtics-1975-all-stars",
@@ -13767,29 +13095,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1974
-  },
-  {
-    "entryId": "ralph-beard-olympians-1951-all-stars",
-    "playerId": 1253,
-    "name": "Ralph Beard",
-    "number": 12,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Olympians",
-    "teams": [
-      "Olympians"
-    ],
-    "rating": 88,
-    "accolades": [
-      "2x All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
   },
   {
     "entryId": "randy-smith-braves-1976-all-stars",
@@ -14209,64 +13514,6 @@
     "season": 2024
   },
   {
-    "entryId": "walt-bellamy-packers-1962-all-stars",
-    "playerId": 320,
-    "name": "Walt Bellamy",
-    "number": 8,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Packers",
-    "teams": [
-      "Packers",
-      "Zephyrs",
-      "Bullets",
-      "Knicks",
-      "Pistons",
-      "Hawks",
-      "Jazz"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1962
-  },
-  {
-    "entryId": "walt-bellamy-zephyrs-1963-all-stars",
-    "playerId": 320,
-    "name": "Walt Bellamy",
-    "number": 8,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Zephyrs",
-    "teams": [
-      "Zephyrs",
-      "Packers",
-      "Bullets",
-      "Knicks",
-      "Pistons",
-      "Hawks",
-      "Jazz"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1963
-  },
-  {
     "entryId": "world-b-free-clippers-1980-all-stars",
     "playerId": 143,
     "name": "World B. Free",
@@ -14395,54 +13642,54 @@
     "season": 2001
   },
   {
-    "entryId": "arnie-risen-royals-1952-all-stars",
-    "playerId": 4597,
-    "name": "Arnie Risen",
-    "number": 14,
+    "entryId": "bill-sharman-celtics-1957-all-stars",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
     "positions": [
-      "C"
+      "SG"
     ],
-    "era": "1940s-1950s",
-    "team": "Royals",
+    "era": "1950s-1960s",
+    "team": "Celtics",
     "teams": [
-      "Royals",
-      "Celtics"
+      "Celtics",
+      "Capitols"
     ],
     "rating": 87,
     "accolades": [
       "Champion",
-      "All-NBA",
-      "All-Star"
+      "4x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1952
+    "season": 1957
   },
   {
-    "entryId": "arnie-risen-royals-1953-all-stars",
-    "playerId": 4597,
-    "name": "Arnie Risen",
-    "number": 14,
+    "entryId": "bill-sharman-celtics-1958-all-stars",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
     "positions": [
-      "C"
+      "SG"
     ],
-    "era": "1940s-1950s",
-    "team": "Royals",
+    "era": "1950s-1960s",
+    "team": "Celtics",
     "teams": [
-      "Royals",
-      "Celtics"
+      "Celtics",
+      "Capitols"
     ],
     "rating": 87,
     "accolades": [
       "Champion",
-      "All-NBA",
-      "2x All-Star"
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1953
+    "season": 1958
   },
   {
     "entryId": "billy-knight-braves-1978-all-stars",
@@ -14470,6 +13717,31 @@
     "rings": 0,
     "draftYear": 1974,
     "season": 1978
+  },
+  {
+    "entryId": "bob-cousy-celtics-1957-all-stars",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 87,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1957
   },
   {
     "entryId": "bob-dandridge-bucks-1973-all-stars",
@@ -14548,31 +13820,6 @@
     "season": 1979
   },
   {
-    "entryId": "carl-braun-knicks-1953-all-stars",
-    "playerId": 1441,
-    "name": "Carl Braun",
-    "number": 4,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1940s-1960s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Celtics"
-    ],
-    "rating": 87,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1953
-  },
-  {
     "entryId": "carlos-boozer-jazz-2008-all-stars",
     "playerId": 1383,
     "name": "Carlos Boozer",
@@ -14598,6 +13845,32 @@
     "rings": 0,
     "draftYear": 2002,
     "season": 2008
+  },
+  {
+    "entryId": "cliff-hagan-hawks-1959-all-stars",
+    "playerId": 330,
+    "name": "Cliff Hagan",
+    "number": 16,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Chaparrals"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1959
   },
   {
     "entryId": "danny-manning-clippers-1993-all-stars",
@@ -14699,30 +13972,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2026
-  },
-  {
-    "entryId": "dick-mcguire-knicks-1952-all-stars",
-    "playerId": 3801,
-    "name": "Dick McGuire",
-    "number": 15,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 87,
-    "accolades": [
-      "All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1952
   },
   {
     "entryId": "dick-van-arsdale-suns-1971-all-stars",
@@ -14845,6 +14094,58 @@
     "season": 1975
   },
   {
+    "entryId": "ed-macauley-celtics-1951-all-stars",
+    "playerId": 350,
+    "name": "Ed Macauley",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bombers",
+      "Hawks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "ed-macauley-celtics-1952-all-stars",
+    "playerId": 350,
+    "name": "Ed Macauley",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bombers",
+      "Hawks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
     "entryId": "eddie-johnson-hawks-1981-all-stars",
     "playerId": 3122,
     "name": "Eddie Johnson",
@@ -14897,31 +14198,6 @@
     "season": 1970
   },
   {
-    "entryId": "frankie-brian-blackhawks-1951-all-stars",
-    "playerId": 1456,
-    "name": "Frankie Brian",
-    "number": 13,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Blackhawks",
-    "teams": [
-      "Blackhawks",
-      "Packers",
-      "Pistons"
-    ],
-    "rating": 87,
-    "accolades": [
-      "2x All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
     "entryId": "glen-rice-hornets-1996-all-stars",
     "playerId": 103,
     "name": "Glen Rice",
@@ -14949,7 +14225,7 @@
     "season": 1996
   },
   {
-    "entryId": "hal-greer-nationals-1963-all-stars",
+    "entryId": "hal-greer-76ers-1965-all-stars",
     "playerId": 260,
     "name": "Hal Greer",
     "number": 15,
@@ -14957,20 +14233,20 @@
       "SG"
     ],
     "era": "1950s-1970s",
-    "team": "Nationals",
+    "team": "76ers",
     "teams": [
-      "Nationals",
-      "76ers"
+      "76ers",
+      "Nationals"
     ],
     "rating": 87,
     "accolades": [
-      "All-NBA",
-      "3x All-Star"
+      "3x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1963
+    "season": 1965
   },
   {
     "entryId": "jamal-mashburn-hornets-2003-all-stars",
@@ -15128,29 +14404,29 @@
     "season": 2018
   },
   {
-    "entryId": "larry-costello-nationals-1961-all-stars",
-    "playerId": 1850,
-    "name": "Larry Costello",
-    "number": 21,
+    "entryId": "larry-foust-pistons-1955-all-stars",
+    "playerId": 352,
+    "name": "Larry Foust",
+    "number": 16,
     "positions": [
-      "PG"
+      "C"
     ],
     "era": "1950s-1960s",
-    "team": "Nationals",
+    "team": "Pistons",
     "teams": [
-      "Nationals",
-      "Warriors",
-      "76ers"
+      "Pistons",
+      "Lakers",
+      "Hawks"
     ],
     "rating": 87,
     "accolades": [
-      "All-NBA",
-      "4x All-Star"
+      "2x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1954,
-    "season": 1961
+    "draftYear": null,
+    "season": 1955
   },
   {
     "entryId": "larry-johnson-hornets-1995-all-stars",
@@ -15224,35 +14500,10 @@
       "All-Star",
       "All-Defense"
     ],
-    "country": "USA",
+    "country": "United Kingdom",
     "rings": 0,
     "draftYear": null,
     "season": 2012
-  },
-  {
-    "entryId": "maurice-stokes-royals-1957-all-stars",
-    "playerId": 5096,
-    "name": "Maurice Stokes",
-    "number": 12,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 87,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1955,
-    "season": 1957
   },
   {
     "entryId": "michael-adams-bullets-1992-all-stars",
@@ -15278,6 +14529,31 @@
     "rings": 0,
     "draftYear": 1985,
     "season": 1992
+  },
+  {
+    "entryId": "paul-arizin-warriors-1952-all-stars",
+    "playerId": 255,
+    "name": "Paul Arizin",
+    "number": 11,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
   },
   {
     "entryId": "ralph-sampson-rockets-1986-all-stars",
@@ -15334,31 +14610,6 @@
     "season": 1978
   },
   {
-    "entryId": "red-rocha-nationals-1952-all-stars",
-    "playerId": 4648,
-    "name": "Red Rocha",
-    "number": 16,
-    "positions": [
-      "C"
-    ],
-    "era": "1940s-1950s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Bombers",
-      "Bullets",
-      "Pistons"
-    ],
-    "rating": 87,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1952
-  },
-  {
     "entryId": "richard-hamilton-pistons-2007-all-stars",
     "playerId": 88,
     "name": "Richard Hamilton",
@@ -15409,30 +14660,6 @@
     "season": 2008
   },
   {
-    "entryId": "richie-guerin-knicks-1962-all-stars",
-    "playerId": 2641,
-    "name": "Richie Guerin",
-    "number": 9,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Hawks"
-    ],
-    "rating": 87,
-    "accolades": [
-      "3x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1954,
-    "season": 1962
-  },
-  {
     "entryId": "steve-mix-76ers-1975-all-stars",
     "playerId": 3939,
     "name": "Steve Mix",
@@ -15457,33 +14684,6 @@
     "rings": 0,
     "draftYear": 1969,
     "season": 1975
-  },
-  {
-    "entryId": "terry-dischinger-bullets-1964-all-stars",
-    "playerId": 2073,
-    "name": "Terry Dischinger",
-    "number": 43,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1960s-1970s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Zephyrs",
-      "Pistons",
-      "Trail Blazers"
-    ],
-    "rating": 87,
-    "accolades": [
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1962,
-    "season": 1964
   },
   {
     "entryId": "truck-robinson-jazz-1978-all-stars",
@@ -15536,6 +14736,30 @@
     "rings": 0,
     "draftYear": null,
     "season": 2025
+  },
+  {
+    "entryId": "vern-mikkelsen-lakers-1952-all-stars",
+    "playerId": 3889,
+    "name": "Vern Mikkelsen",
+    "number": 19,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1952
   },
   {
     "entryId": "victor-oladipo-pacers-2019-all-stars",
@@ -15640,10 +14864,68 @@
     "accolades": [
       "All-Star"
     ],
-    "country": "USA",
+    "country": "Serbia",
     "rings": 0,
     "draftYear": null,
     "season": 2001
+  },
+  {
+    "entryId": "walt-bellamy-packers-1962-all-stars",
+    "playerId": 320,
+    "name": "Walt Bellamy",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Packers",
+    "teams": [
+      "Packers",
+      "Zephyrs",
+      "Bullets",
+      "Knicks",
+      "Pistons",
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
+    "entryId": "walt-bellamy-zephyrs-1963-all-stars",
+    "playerId": 320,
+    "name": "Walt Bellamy",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Zephyrs",
+    "teams": [
+      "Zephyrs",
+      "Packers",
+      "Bullets",
+      "Knicks",
+      "Pistons",
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1963
   },
   {
     "entryId": "zach-lavine-bulls-2022-all-stars",
@@ -15724,33 +15006,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 2022
-  },
-  {
-    "entryId": "andy-phillip-pistons-1953-all-stars",
-    "playerId": 353,
-    "name": "Andy Phillip",
-    "number": 14,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Stags",
-      "Warriors",
-      "Celtics"
-    ],
-    "rating": 86,
-    "accolades": [
-      "2x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1953
   },
   {
     "entryId": "buck-williams-nets-1982-all-stars",
@@ -15864,6 +15119,33 @@
     "season": 1994
   },
   {
+    "entryId": "clyde-lovellette-hawks-1961-all-stars",
+    "playerId": 3585,
+    "name": "Clyde Lovellette",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Lakers",
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1952,
+    "season": 1961
+  },
+  {
     "entryId": "d-angelo-russell-nets-2019-all-stars",
     "playerId": 149,
     "name": "D'Angelo Russell",
@@ -15943,50 +15225,29 @@
     "season": 1994
   },
   {
-    "entryId": "jack-twyman-royals-1957-all-stars",
-    "playerId": 328,
-    "name": "Jack Twyman",
-    "number": 10,
+    "entryId": "harry-gallatin-knicks-1954-all-stars",
+    "playerId": 2426,
+    "name": "Harry Gallatin",
+    "number": 11,
     "positions": [
-      "SG",
+      "PF",
       "SF"
     ],
-    "era": "1950s-1960s",
-    "team": "Royals",
+    "era": "1940s-1950s",
+    "team": "Knicks",
     "teams": [
-      "Royals"
+      "Knicks",
+      "Pistons"
     ],
     "rating": 86,
     "accolades": [
-      "All-Star"
+      "All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1957
-  },
-  {
-    "entryId": "jack-twyman-royals-1958-all-stars",
-    "playerId": 328,
-    "name": "Jack Twyman",
-    "number": 27,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 86,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1958
+    "season": 1954
   },
   {
     "entryId": "jamaal-wilkes-warriors-1976-all-stars",
@@ -16062,52 +15323,28 @@
     "season": 1985
   },
   {
-    "entryId": "jim-pollard-lakers-1951-all-stars",
-    "playerId": 4403,
-    "name": "Jim Pollard",
-    "number": 17,
+    "entryId": "kenny-sears-knicks-1959-all-stars",
+    "playerId": 4819,
+    "name": "Kenny Sears",
+    "number": 12,
     "positions": [
+      "PF",
       "SF"
     ],
-    "era": "1940s-1950s",
-    "team": "Lakers",
+    "era": "1950s-1960s",
+    "team": "Knicks",
     "teams": [
-      "Lakers"
-    ],
-    "rating": 86,
-    "accolades": [
-      "2x Champion",
-      "2x All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
-    "entryId": "joe-fulks-warriors-1951-all-stars",
-    "playerId": 2406,
-    "name": "Joe Fulks",
-    "number": 10,
-    "positions": [
-      "PF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Warriors",
-    "teams": [
+      "Knicks",
       "Warriors"
     ],
     "rating": 86,
     "accolades": [
-      "Champion",
-      "Scoring Champ",
-      "4x All-NBA"
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1951
+    "rings": 0,
+    "draftYear": 1953,
+    "season": 1959
   },
   {
     "entryId": "mark-eaton-jazz-1989-all-stars",
@@ -16132,30 +15369,6 @@
     "rings": 0,
     "draftYear": 1979,
     "season": 1989
-  },
-  {
-    "entryId": "paul-seymour-nationals-1953-all-stars",
-    "playerId": 4840,
-    "name": "Paul Seymour",
-    "number": 5,
-    "positions": [
-      "SG"
-    ],
-    "era": "1940s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Bullets"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Champion",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1953
   },
   {
     "entryId": "pete-maravich-hawks-1973-all-stars",
@@ -16211,31 +15424,6 @@
     "season": 1984
   },
   {
-    "entryId": "red-kerr-nationals-1963-all-stars",
-    "playerId": 3297,
-    "name": "Red Kerr",
-    "number": 10,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "76ers",
-      "Bullets"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Champion",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1954,
-    "season": 1963
-  },
-  {
     "entryId": "red-robbins-buccaneers-1968-all-stars",
     "playerId": 4605,
     "name": "Red Robbins",
@@ -16262,7 +15450,7 @@
     "season": 1968
   },
   {
-    "entryId": "richie-guerin-knicks-1959-all-stars",
+    "entryId": "richie-guerin-knicks-1962-all-stars",
     "playerId": 2641,
     "name": "Richie Guerin",
     "number": 9,
@@ -16277,13 +15465,13 @@
     ],
     "rating": 86,
     "accolades": [
-      "All-NBA",
-      "2x All-Star"
+      "3x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": 1954,
-    "season": 1959
+    "season": 1962
   },
   {
     "entryId": "ricky-pierce-bucks-1991-all-stars",
@@ -16332,7 +15520,7 @@
     "accolades": [
       "2x All-Star"
     ],
-    "country": "USA",
+    "country": "Panama",
     "rings": 0,
     "draftYear": null,
     "season": 1986
@@ -16355,7 +15543,7 @@
     "accolades": [
       "3x All-Star"
     ],
-    "country": "USA",
+    "country": "Panama",
     "rings": 0,
     "draftYear": null,
     "season": 1987
@@ -16562,6 +15750,33 @@
     "season": 1989
   },
   {
+    "entryId": "terry-dischinger-bullets-1964-all-stars",
+    "playerId": 2073,
+    "name": "Terry Dischinger",
+    "number": 43,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Zephyrs",
+      "Pistons",
+      "Trail Blazers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1962,
+    "season": 1964
+  },
+  {
     "entryId": "theo-ratliff-76ers-2001-all-stars",
     "playerId": 130,
     "name": "Theo Ratliff",
@@ -16590,6 +15805,30 @@
     "rings": 0,
     "draftYear": null,
     "season": 2001
+  },
+  {
+    "entryId": "vern-mikkelsen-lakers-1953-all-stars",
+    "playerId": 3889,
+    "name": "Vern Mikkelsen",
+    "number": 19,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1953
   },
   {
     "entryId": "wally-szczerbiak-timberwolves-2002-all-stars",
@@ -16669,6 +15908,31 @@
     "season": 1980
   },
   {
+    "entryId": "bobby-wanzer-royals-1952-all-stars",
+    "playerId": 354,
+    "name": "Bobby Wanzer",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
     "entryId": "cazzie-russell-warriors-1972-all-stars",
     "playerId": 4713,
     "name": "Cazzie Russell",
@@ -16695,6 +15959,33 @@
     "season": 1972
   },
   {
+    "entryId": "clyde-lovellette-hawks-1960-all-stars",
+    "playerId": 3585,
+    "name": "Clyde Lovellette",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Lakers",
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1952,
+    "season": 1960
+  },
+  {
     "entryId": "david-west-hornets-2009-all-stars",
     "playerId": 121,
     "name": "David West",
@@ -16718,55 +16009,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2009
-  },
-  {
-    "entryId": "dick-garmaker-lakers-1957-all-stars",
-    "playerId": 2447,
-    "name": "Dick Garmaker",
-    "number": 16,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Knicks"
-    ],
-    "rating": 85,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1954,
-    "season": 1957
-  },
-  {
-    "entryId": "dick-mcguire-knicks-1951-all-stars",
-    "playerId": 3801,
-    "name": "Dick McGuire",
-    "number": 15,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 85,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
   },
   {
     "entryId": "don-kojis-rockets-1969-all-stars",
@@ -16825,19 +16067,18 @@
     "season": 1972
   },
   {
-    "entryId": "gene-shue-pistons-1960-all-stars",
-    "playerId": 4877,
-    "name": "Gene Shue",
-    "number": 21,
+    "entryId": "george-yardley-pistons-1957-all-stars",
+    "playerId": 5776,
+    "name": "George Yardley",
+    "number": 12,
     "positions": [
-      "PG"
+      "SF"
     ],
     "era": "1950s-1960s",
     "team": "Pistons",
     "teams": [
       "Pistons",
-      "Knicks",
-      "Bullets"
+      "Nationals"
     ],
     "rating": 85,
     "accolades": [
@@ -16846,8 +16087,8 @@
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1954,
-    "season": 1960
+    "draftYear": 1950,
+    "season": 1957
   },
   {
     "entryId": "glenn-robinson-bucks-2000-all-stars",
@@ -16902,6 +16143,30 @@
     "season": 2001
   },
   {
+    "entryId": "harry-gallatin-knicks-1953-all-stars",
+    "playerId": 2426,
+    "name": "Harry Gallatin",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
     "entryId": "jack-marin-bullets-1972-all-stars",
     "playerId": 3667,
     "name": "Jack Marin",
@@ -16927,26 +16192,28 @@
     "season": 1972
   },
   {
-    "entryId": "jack-molinas-pistons-1954-all-stars",
-    "playerId": 3950,
-    "name": "Jack Molinas",
-    "number": 6,
+    "entryId": "jack-twyman-royals-1962-all-stars",
+    "playerId": 328,
+    "name": "Jack Twyman",
+    "number": 27,
     "positions": [
-      "SF"
+      "SF",
+      "SG"
     ],
-    "era": "1950s",
-    "team": "Pistons",
+    "era": "1950s-1960s",
+    "team": "Royals",
     "teams": [
-      "Pistons"
+      "Royals"
     ],
     "rating": 85,
     "accolades": [
-      "All-Star"
+      "2x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1953,
-    "season": 1954
+    "draftYear": null,
+    "season": 1962
   },
   {
     "entryId": "jamaal-wilkes-lakers-1981-all-stars",
@@ -17023,6 +16290,56 @@
     "rings": 0,
     "draftYear": 1981,
     "season": 1982
+  },
+  {
+    "entryId": "larry-costello-nationals-1961-all-stars",
+    "playerId": 1850,
+    "name": "Larry Costello",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1961
+  },
+  {
+    "entryId": "larry-foust-pistons-1956-all-stars",
+    "playerId": 352,
+    "name": "Larry Foust",
+    "number": 16,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1956
   },
   {
     "entryId": "larry-kenon-spurs-1978-all-stars",
@@ -17106,32 +16423,6 @@
     "season": 2007
   },
   {
-    "entryId": "mel-hutchins-hawks-1953-all-stars",
-    "playerId": 2983,
-    "name": "Mel Hutchins",
-    "number": 9,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Pistons",
-      "Knicks"
-    ],
-    "rating": 85,
-    "accolades": [
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1951,
-    "season": 1953
-  },
-  {
     "entryId": "nick-van-exel-lakers-1998-all-stars",
     "playerId": 366,
     "name": "Nick Van Exel",
@@ -17183,31 +16474,7 @@
     "season": 2024
   },
   {
-    "entryId": "paul-walther-olympians-1952-all-stars",
-    "playerId": 5445,
-    "name": "Paul Walther",
-    "number": 5,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Olympians",
-    "teams": [
-      "Olympians",
-      "Warriors",
-      "Pistons"
-    ],
-    "rating": 85,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1952
-  },
-  {
-    "entryId": "red-kerr-nationals-1956-all-stars",
+    "entryId": "red-kerr-nationals-1963-all-stars",
     "playerId": 3297,
     "name": "Red Kerr",
     "number": 10,
@@ -17224,12 +16491,12 @@
     "rating": 85,
     "accolades": [
       "Champion",
-      "All-Star"
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": 1954,
-    "season": 1956
+    "season": 1963
   },
   {
     "entryId": "redd-bucks-2004-all-stars",
@@ -17299,61 +16566,10 @@
     "accolades": [
       "All-Star"
     ],
-    "country": "USA",
+    "country": "Netherlands",
     "rings": 0,
     "draftYear": 1988,
     "season": 1998
-  },
-  {
-    "entryId": "slater-martin-lakers-1953-all-stars",
-    "playerId": 3701,
-    "name": "Slater Martin",
-    "number": 22,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Hawks"
-    ],
-    "rating": 85,
-    "accolades": [
-      "3x Champion",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null,
-    "season": 1953
-  },
-  {
-    "entryId": "tom-gola-warriors-1960-all-stars",
-    "playerId": 658,
-    "name": "Tom Gola",
-    "number": 15,
-    "positions": [
-      "SG",
-      "PG",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Knicks"
-    ],
-    "rating": 85,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1960
   },
   {
     "entryId": "tom-gugliotta-timberwolves-1997-all-stars",
@@ -17382,28 +16598,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1997
-  },
-  {
-    "entryId": "vince-boryla-knicks-1951-all-stars",
-    "playerId": 1388,
-    "name": "Vince Boryla",
-    "number": 12,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 85,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
   },
   {
     "entryId": "warren-jabali-rockets-1973-all-stars",
@@ -17486,6 +16680,32 @@
     "rings": 0,
     "draftYear": null,
     "season": 2001
+  },
+  {
+    "entryId": "andy-phillip-warriors-1951-all-stars",
+    "playerId": 353,
+    "name": "Andy Phillip",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Stags",
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
   },
   {
     "entryId": "antawn-jamison-wizards-2005-all-stars",
@@ -17666,6 +16886,54 @@
     "season": 1968
   },
   {
+    "entryId": "bob-davies-royals-1951-all-stars",
+    "playerId": 351,
+    "name": "Bob Davies",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "bob-davies-royals-1952-all-stars",
+    "playerId": 351,
+    "name": "Bob Davies",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "4x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
     "entryId": "bob-kauffman-braves-1971-all-stars",
     "playerId": 3262,
     "name": "Bob Kauffman",
@@ -17691,6 +16959,31 @@
     "rings": 0,
     "draftYear": 1968,
     "season": 1971
+  },
+  {
+    "entryId": "bobby-wanzer-royals-1954-all-stars",
+    "playerId": 354,
+    "name": "Bobby Wanzer",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1954
   },
   {
     "entryId": "brian-taylor-nets-1975-all-stars",
@@ -17741,6 +17034,31 @@
     "rings": 0,
     "draftYear": null,
     "season": 1979
+  },
+  {
+    "entryId": "carl-braun-knicks-1954-all-stars",
+    "playerId": 1441,
+    "name": "Carl Braun",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1954
   },
   {
     "entryId": "charlie-scott-suns-1974-all-stars",
@@ -17880,6 +17198,30 @@
     "season": 1967
   },
   {
+    "entryId": "jim-pollard-lakers-1952-all-stars",
+    "playerId": 4403,
+    "name": "Jim Pollard",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x Champion",
+      "3x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
     "entryId": "jim-price-bucks-1975-all-stars",
     "playerId": 4448,
     "name": "Jim Price",
@@ -17985,52 +17327,54 @@
     "season": 2013
   },
   {
-    "entryId": "kenny-sears-knicks-1958-all-stars",
-    "playerId": 4819,
-    "name": "Kenny Sears",
+    "entryId": "maurice-stokes-royals-1956-all-stars",
+    "playerId": 5096,
+    "name": "Maurice Stokes",
+    "number": 12,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1955,
+    "season": 1956
+  },
+  {
+    "entryId": "maurice-stokes-royals-1957-all-stars",
+    "playerId": 5096,
+    "name": "Maurice Stokes",
     "number": 12,
     "positions": [
       "PF",
-      "SF"
+      "C"
     ],
-    "era": "1950s-1960s",
-    "team": "Knicks",
+    "era": "1950s",
+    "team": "Royals",
     "teams": [
-      "Knicks",
-      "Warriors"
+      "Royals"
     ],
     "rating": 84,
     "accolades": [
-      "All-Star"
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1953,
-    "season": 1958
-  },
-  {
-    "entryId": "larry-costello-nationals-1958-all-stars",
-    "playerId": 1850,
-    "name": "Larry Costello",
-    "number": 6,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Warriors",
-      "76ers"
-    ],
-    "rating": 84,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1954,
-    "season": 1958
+    "draftYear": 1955,
+    "season": 1957
   },
   {
     "entryId": "norm-nixon-lakers-1982-all-stars",
@@ -18087,6 +17431,31 @@
     "season": 1992
   },
   {
+    "entryId": "paul-seymour-nationals-1954-all-stars",
+    "playerId": 4840,
+    "name": "Paul Seymour",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "1940s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Bullets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
     "entryId": "phil-smith-warriors-1977-all-stars",
     "playerId": 4993,
     "name": "Phil Smith",
@@ -18113,29 +17482,28 @@
     "season": 1977
   },
   {
-    "entryId": "ray-felix-bullets-1954-all-stars",
-    "playerId": 2292,
-    "name": "Ray Felix",
-    "number": 25,
+    "entryId": "richie-guerin-knicks-1959-all-stars",
+    "playerId": 2641,
+    "name": "Richie Guerin",
+    "number": 9,
     "positions": [
-      "C"
+      "SG"
     ],
-    "era": "1950s-1960s",
-    "team": "Bullets",
+    "era": "1950s-1970s",
+    "team": "Knicks",
     "teams": [
-      "Bullets",
       "Knicks",
-      "Lakers"
+      "Hawks"
     ],
     "rating": 84,
     "accolades": [
-      "Rookie of the Year",
-      "All-Star"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1953,
-    "season": 1954
+    "draftYear": 1954,
+    "season": 1959
   },
   {
     "entryId": "roy-hibbert-pacers-2014-all-stars",
@@ -18186,31 +17554,6 @@
     "season": 1993
   },
   {
-    "entryId": "slater-martin-lakers-1955-all-stars",
-    "playerId": 3701,
-    "name": "Slater Martin",
-    "number": 22,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Hawks"
-    ],
-    "rating": 84,
-    "accolades": [
-      "4x Champion",
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1955
-  },
-  {
     "entryId": "willie-wise-stars-1974-all-stars",
     "playerId": 5718,
     "name": "Willie Wise",
@@ -18255,7 +17598,7 @@
     "accolades": [
       "2x All-Star"
     ],
-    "country": "",
+    "country": "Lithuania",
     "rings": 0,
     "draftYear": 1996,
     "season": 2005
@@ -18339,6 +17682,31 @@
     "rings": 0,
     "draftYear": 1966,
     "season": 1968
+  },
+  {
+    "entryId": "arnie-risen-royals-1954-all-stars",
+    "playerId": 4597,
+    "name": "Arnie Risen",
+    "number": 14,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1954
   },
   {
     "entryId": "charlie-scott-squires-1971-all-stars",
@@ -18441,32 +17809,31 @@
     "season": 1966
   },
   {
-    "entryId": "frank-selvy-hawks-1955-all-stars",
-    "playerId": 4830,
-    "name": "Frank Selvy",
-    "number": 28,
+    "entryId": "fred-schaus-pistons-1951-all-stars",
+    "playerId": 4779,
+    "name": "Fred Schaus",
+    "number": 8,
     "positions": [
-      "SF",
-      "SG"
+      "SF"
     ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
+    "era": "1950s",
+    "team": "Pistons",
     "teams": [
-      "Hawks",
-      "Lakers",
+      "Pistons",
       "Knicks"
     ],
     "rating": 83,
     "accolades": [
+      "All-NBA",
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1954,
-    "season": 1955
+    "draftYear": null,
+    "season": 1951
   },
   {
-    "entryId": "gene-shue-pistons-1961-all-stars",
+    "entryId": "gene-shue-pistons-1960-all-stars",
     "playerId": 4877,
     "name": "Gene Shue",
     "number": 21,
@@ -18482,62 +17849,36 @@
     ],
     "rating": 83,
     "accolades": [
-      "2x All-NBA",
-      "4x All-Star"
+      "All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": 1954,
-    "season": 1961
+    "season": 1960
   },
   {
-    "entryId": "jack-coleman-royals-1955-all-stars",
-    "playerId": 1776,
-    "name": "Jack Coleman",
+    "entryId": "jack-twyman-royals-1957-all-stars",
+    "playerId": 328,
+    "name": "Jack Twyman",
     "number": 10,
     "positions": [
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals",
-      "Hawks"
-    ],
-    "rating": 83,
-    "accolades": [
-      "Champion",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1955
-  },
-  {
-    "entryId": "jack-george-warriors-1956-all-stars",
-    "playerId": 2477,
-    "name": "Jack George",
-    "number": 17,
-    "positions": [
-      "PG"
+      "SG",
+      "SF"
     ],
     "era": "1950s-1960s",
-    "team": "Warriors",
+    "team": "Royals",
     "teams": [
-      "Warriors",
-      "Knicks"
+      "Royals"
     ],
     "rating": 83,
     "accolades": [
-      "Champion",
-      "All-NBA",
       "All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": 1953,
-    "season": 1956
+    "rings": 0,
+    "draftYear": null,
+    "season": 1957
   },
   {
     "entryId": "james-donaldson-mavericks-1988-all-stars",
@@ -18559,7 +17900,7 @@
     "accolades": [
       "All-Star"
     ],
-    "country": "USA",
+    "country": "United Kingdom",
     "rings": 0,
     "draftYear": 1979,
     "season": 1988
@@ -18746,28 +18087,29 @@
     "season": 1992
   },
   {
-    "entryId": "leo-barnhorst-olympians-1952-all-stars",
-    "playerId": 1208,
-    "name": "Leo Barnhorst",
-    "number": 20,
+    "entryId": "larry-costello-nationals-1962-all-stars",
+    "playerId": 1850,
+    "name": "Larry Costello",
+    "number": 21,
     "positions": [
-      "SF"
+      "PG"
     ],
-    "era": "1950s",
-    "team": "Olympians",
+    "era": "1950s-1960s",
+    "team": "Nationals",
     "teams": [
-      "Olympians",
-      "Stags",
-      "Bullets"
+      "Nationals",
+      "Warriors",
+      "76ers"
     ],
     "rating": 83,
     "accolades": [
-      "All-Star"
+      "All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1952
+    "draftYear": 1954,
+    "season": 1962
   },
   {
     "entryId": "louie-dampier-colonels-1975-all-stars",
@@ -18816,7 +18158,7 @@
       "2x All-Star",
       "All-Defense"
     ],
-    "country": "USA",
+    "country": "United Kingdom",
     "rings": 0,
     "draftYear": null,
     "season": 2013
@@ -18905,6 +18247,54 @@
     "season": 2026
   },
   {
+    "entryId": "ralph-beard-olympians-1951-all-stars",
+    "playerId": 1253,
+    "name": "Ralph Beard",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Olympians",
+    "teams": [
+      "Olympians"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "red-kerr-nationals-1959-all-stars",
+    "playerId": 3297,
+    "name": "Red Kerr",
+    "number": 10,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers",
+      "Bullets"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1954,
+    "season": 1959
+  },
+  {
     "entryId": "red-robbins-buccaneers-1970-all-stars",
     "playerId": 4605,
     "name": "Red Robbins",
@@ -18932,31 +18322,6 @@
     "season": 1970
   },
   {
-    "entryId": "red-rocha-bullets-1951-all-stars",
-    "playerId": 4648,
-    "name": "Red Rocha",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "1940s-1950s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Bombers",
-      "Nationals",
-      "Pistons"
-    ],
-    "rating": 83,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
     "entryId": "roger-brown-pacers-1971-all-stars",
     "playerId": 1527,
     "name": "Roger Brown",
@@ -18982,7 +18347,7 @@
     "season": 1971
   },
   {
-    "entryId": "tom-gola-warriors-1961-all-stars",
+    "entryId": "tom-gola-warriors-1960-all-stars",
     "playerId": 658,
     "name": "Tom Gola",
     "number": 15,
@@ -19001,36 +18366,12 @@
     "accolades": [
       "Champion",
       "All-NBA",
-      "2x All-Star"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1961
-  },
-  {
-    "entryId": "wayne-embry-royals-1963-all-stars",
-    "playerId": 2225,
-    "name": "Wayne Embry",
-    "number": 15,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Royals",
-    "teams": [
-      "Royals",
-      "Celtics",
-      "Bucks"
-    ],
-    "rating": 83,
-    "accolades": [
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1958,
-    "season": 1963
+    "season": 1960
   },
   {
     "entryId": "willie-wise-stars-1972-all-stars",
@@ -19085,6 +18426,31 @@
     "rings": 2,
     "draftYear": 1985,
     "season": 1990
+  },
+  {
+    "entryId": "arnie-risen-royals-1952-all-stars",
+    "playerId": 4597,
+    "name": "Arnie Risen",
+    "number": 14,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1952
   },
   {
     "entryId": "austin-carr-cavaliers-1974-all-stars",
@@ -19183,6 +18549,31 @@
     "season": 1978
   },
   {
+    "entryId": "carl-braun-knicks-1953-all-stars",
+    "playerId": 1441,
+    "name": "Carl Braun",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
     "entryId": "chris-gatling-mavericks-1997-all-stars",
     "playerId": 497,
     "name": "Chris Gatling",
@@ -19212,6 +18603,55 @@
     "season": 1997
   },
   {
+    "entryId": "dick-garmaker-lakers-1957-all-stars",
+    "playerId": 2447,
+    "name": "Dick Garmaker",
+    "number": 16,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Knicks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1957
+  },
+  {
+    "entryId": "dick-mcguire-knicks-1952-all-stars",
+    "playerId": 3801,
+    "name": "Dick McGuire",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
     "entryId": "don-ohl-bullets-1967-all-stars",
     "playerId": 4180,
     "name": "Don Ohl",
@@ -19235,6 +18675,31 @@
     "rings": 0,
     "draftYear": 1958,
     "season": 1967
+  },
+  {
+    "entryId": "frankie-brian-blackhawks-1951-all-stars",
+    "playerId": 1456,
+    "name": "Frankie Brian",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Blackhawks",
+    "teams": [
+      "Blackhawks",
+      "Packers",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
   },
   {
     "entryId": "geoff-petrie-trail-blazers-1971-all-stars",
@@ -19308,6 +18773,30 @@
     "rings": 0,
     "draftYear": 1963,
     "season": 1968
+  },
+  {
+    "entryId": "jim-pollard-lakers-1954-all-stars",
+    "playerId": 4403,
+    "name": "Jim Pollard",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "5x Champion",
+      "4x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1954
   },
   {
     "entryId": "joe-caldwell-hawks-1969-all-stars",
@@ -19466,6 +18955,56 @@
     "season": 1981
   },
   {
+    "entryId": "paul-seymour-nationals-1955-all-stars",
+    "playerId": 4840,
+    "name": "Paul Seymour",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "1940s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Bullets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x Champion",
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1955
+  },
+  {
+    "entryId": "red-rocha-nationals-1952-all-stars",
+    "playerId": 4648,
+    "name": "Red Rocha",
+    "number": 16,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Bombers",
+      "Bullets",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
     "entryId": "ron-boone-stars-1975-all-stars",
     "playerId": 1379,
     "name": "Ron Boone",
@@ -19522,7 +19061,7 @@
     "season": 1968
   },
   {
-    "entryId": "wayne-embry-royals-1964-all-stars",
+    "entryId": "wayne-embry-royals-1963-all-stars",
     "playerId": 2225,
     "name": "Wayne Embry",
     "number": 15,
@@ -19538,62 +19077,12 @@
     ],
     "rating": 82,
     "accolades": [
-      "4x All-Star"
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": 1958,
-    "season": 1964
-  },
-  {
-    "entryId": "willie-naulls-knicks-1960-all-stars",
-    "playerId": 4070,
-    "name": "Willie Naulls",
-    "number": 6,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Hawks",
-      "Warriors",
-      "Celtics"
-    ],
-    "rating": 82,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1956,
-    "season": 1960
-  },
-  {
-    "entryId": "willie-naulls-knicks-1962-all-stars",
-    "playerId": 4070,
-    "name": "Willie Naulls",
-    "number": 6,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Hawks",
-      "Warriors",
-      "Celtics"
-    ],
-    "rating": 82,
-    "accolades": [
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1956,
-    "season": 1962
+    "season": 1963
   },
   {
     "entryId": "zydrunas-ilgauskas-cavaliers-2003-all-stars",
@@ -19613,7 +19102,7 @@
     "accolades": [
       "All-Star"
     ],
-    "country": "",
+    "country": "Lithuania",
     "rings": 0,
     "draftYear": 1996,
     "season": 2003
@@ -19640,6 +19129,33 @@
     "rings": 1,
     "draftYear": 1980,
     "season": 1984
+  },
+  {
+    "entryId": "andy-phillip-pistons-1953-all-stars",
+    "playerId": 353,
+    "name": "Andy Phillip",
+    "number": 14,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Stags",
+      "Warriors",
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1953
   },
   {
     "entryId": "bob-verga-cougars-1970-all-stars",
@@ -19694,27 +19210,28 @@
     "season": 1968
   },
   {
-    "entryId": "dike-eddleman-blackhawks-1951-all-stars",
-    "playerId": 2173,
-    "name": "Dike Eddleman",
-    "number": 18,
+    "entryId": "dick-mcguire-pistons-1959-all-stars",
+    "playerId": 3801,
+    "name": "Dick McGuire",
+    "number": 15,
     "positions": [
-      "SF"
+      "PG"
     ],
-    "era": "1950s",
-    "team": "Blackhawks",
+    "era": "1950s-1960s",
+    "team": "Pistons",
     "teams": [
-      "Blackhawks",
-      "Pistons"
+      "Pistons",
+      "Knicks"
     ],
     "rating": 81,
     "accolades": [
-      "All-Star"
+      "All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1951
+    "season": 1959
   },
   {
     "entryId": "don-kojis-rockets-1968-all-stars",
@@ -19744,29 +19261,29 @@
     "season": 1968
   },
   {
-    "entryId": "frankie-brian-pistons-1952-all-stars",
-    "playerId": 1456,
-    "name": "Frankie Brian",
-    "number": 7,
+    "entryId": "gene-shue-pistons-1961-all-stars",
+    "playerId": 4877,
+    "name": "Gene Shue",
+    "number": 21,
     "positions": [
-      "SG"
+      "PG"
     ],
-    "era": "1950s",
+    "era": "1950s-1960s",
     "team": "Pistons",
     "teams": [
       "Pistons",
-      "Packers",
-      "Blackhawks"
+      "Knicks",
+      "Bullets"
     ],
     "rating": 81,
     "accolades": [
       "2x All-NBA",
-      "2x All-Star"
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1952
+    "draftYear": 1954,
+    "season": 1961
   },
   {
     "entryId": "jack-marin-rockets-1973-all-stars",
@@ -19794,6 +19311,28 @@
     "season": 1973
   },
   {
+    "entryId": "jack-molinas-pistons-1954-all-stars",
+    "playerId": 3950,
+    "name": "Jack Molinas",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1953,
+    "season": 1954
+  },
+  {
     "entryId": "jeff-malone-bullets-1987-all-stars",
     "playerId": 427,
     "name": "Jeff Malone",
@@ -19817,6 +19356,30 @@
     "rings": 0,
     "draftYear": null,
     "season": 1987
+  },
+  {
+    "entryId": "joe-fulks-warriors-1951-all-stars",
+    "playerId": 2406,
+    "name": "Joe Fulks",
+    "number": 10,
+    "positions": [
+      "PF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion",
+      "Scoring Champ",
+      "4x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1951
   },
   {
     "entryId": "john-drew-hawks-1980-all-stars",
@@ -19874,18 +19437,19 @@
     "season": 1996
   },
   {
-    "entryId": "lee-shaffer-nationals-1963-all-stars",
-    "playerId": 4845,
-    "name": "Lee Shaffer",
-    "number": 22,
+    "entryId": "kenny-sears-knicks-1958-all-stars",
+    "playerId": 4819,
+    "name": "Kenny Sears",
+    "number": 12,
     "positions": [
+      "PF",
       "SF"
     ],
-    "era": "1960s",
-    "team": "Nationals",
+    "era": "1950s-1960s",
+    "team": "Knicks",
     "teams": [
-      "Nationals",
-      "76ers"
+      "Knicks",
+      "Warriors"
     ],
     "rating": 81,
     "accolades": [
@@ -19893,8 +19457,8 @@
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1960,
-    "season": 1963
+    "draftYear": 1953,
+    "season": 1958
   },
   {
     "entryId": "les-hunter-muskies-1968-all-stars",
@@ -19922,32 +19486,6 @@
     "rings": 0,
     "draftYear": 1964,
     "season": 1968
-  },
-  {
-    "entryId": "mel-hutchins-pistons-1954-all-stars",
-    "playerId": 2983,
-    "name": "Mel Hutchins",
-    "number": 9,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Hawks",
-      "Knicks"
-    ],
-    "rating": 81,
-    "accolades": [
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1951,
-    "season": 1954
   },
   {
     "entryId": "norm-nixon-clippers-1985-all-stars",
@@ -19997,10 +19535,86 @@
       "Rookie of the Year",
       "All-Star"
     ],
-    "country": "USA",
+    "country": "Netherlands",
     "rings": 0,
     "draftYear": 1973,
     "season": 1974
+  },
+  {
+    "entryId": "tom-gola-warriors-1961-all-stars",
+    "playerId": 658,
+    "name": "Tom Gola",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1961
+  },
+  {
+    "entryId": "wayne-embry-royals-1964-all-stars",
+    "playerId": 2225,
+    "name": "Wayne Embry",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 81,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1958,
+    "season": 1964
+  },
+  {
+    "entryId": "willie-naulls-knicks-1962-all-stars",
+    "playerId": 4070,
+    "name": "Willie Naulls",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hawks",
+      "Warriors",
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1956,
+    "season": 1962
   },
   {
     "entryId": "billy-paultz-spurs-1976-all-stars",
@@ -20109,63 +19723,13 @@
     "season": 1972
   },
   {
-    "entryId": "dick-garmaker-lakers-1959-all-stars",
-    "playerId": 2447,
-    "name": "Dick Garmaker",
-    "number": 16,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Knicks"
-    ],
-    "rating": 80,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1954,
-    "season": 1959
-  },
-  {
-    "entryId": "frank-selvy-lakers-1962-all-stars",
-    "playerId": 4830,
-    "name": "Frank Selvy",
-    "number": 11,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Hawks",
-      "Knicks"
-    ],
-    "rating": 80,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1954,
-    "season": 1962
-  },
-  {
-    "entryId": "guy-rodgers-warriors-1964-all-stars",
+    "entryId": "guy-rodgers-warriors-1966-all-stars",
     "playerId": 4653,
     "name": "Guy Rodgers",
     "number": 5,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "PG"
     ],
     "era": "1950s-1970s",
     "team": "Warriors",
@@ -20177,12 +19741,12 @@
     ],
     "rating": 80,
     "accolades": [
-      "2x All-Star"
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": 1958,
-    "season": 1964
+    "season": 1966
   },
   {
     "entryId": "jimmy-walker-pistons-1970-all-stars",
@@ -20209,7 +19773,7 @@
     "season": 1970
   },
   {
-    "entryId": "johnny-green-knicks-1962-all-stars",
+    "entryId": "johnny-green-knicks-1965-all-stars",
     "playerId": 2596,
     "name": "Johnny Green",
     "number": 11,
@@ -20228,12 +19792,35 @@
     ],
     "rating": 80,
     "accolades": [
-      "All-Star"
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": 1959,
-    "season": 1962
+    "season": 1965
+  },
+  {
+    "entryId": "lee-shaffer-nationals-1963-all-stars",
+    "playerId": 4845,
+    "name": "Lee Shaffer",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1960,
+    "season": 1963
   },
   {
     "entryId": "louie-dampier-colonels-1969-all-stars",
@@ -20281,6 +19868,130 @@
     "rings": 0,
     "draftYear": 1964,
     "season": 1965
+  },
+  {
+    "entryId": "mel-hutchins-hawks-1953-all-stars",
+    "playerId": 2983,
+    "name": "Mel Hutchins",
+    "number": 9,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pistons",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1951,
+    "season": 1953
+  },
+  {
+    "entryId": "paul-walther-olympians-1952-all-stars",
+    "playerId": 5445,
+    "name": "Paul Walther",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Olympians",
+    "teams": [
+      "Olympians",
+      "Warriors",
+      "Pistons"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "ray-felix-bullets-1954-all-stars",
+    "playerId": 2292,
+    "name": "Ray Felix",
+    "number": 25,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Knicks",
+      "Lakers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1953,
+    "season": 1954
+  },
+  {
+    "entryId": "slater-martin-lakers-1953-all-stars",
+    "playerId": 3701,
+    "name": "Slater Martin",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "slater-martin-lakers-1955-all-stars",
+    "playerId": 3701,
+    "name": "Slater Martin",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "4x Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1955
   },
   {
     "entryId": "ted-mcclain-cougars-1974-all-stars",
@@ -20365,19 +20076,17 @@
     "season": 1981
   },
   {
-    "entryId": "walter-dukes-pistons-1960-all-stars",
-    "playerId": 2136,
-    "name": "Walter Dukes",
-    "number": 23,
+    "entryId": "vince-boryla-knicks-1951-all-stars",
+    "playerId": 1388,
+    "name": "Vince Boryla",
+    "number": 12,
     "positions": [
-      "C"
+      "SF"
     ],
-    "era": "1950s-1960s",
-    "team": "Pistons",
+    "era": "1950s",
+    "team": "Knicks",
     "teams": [
-      "Pistons",
-      "Knicks",
-      "Lakers"
+      "Knicks"
     ],
     "rating": 80,
     "accolades": [
@@ -20385,30 +20094,33 @@
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1953,
-    "season": 1960
+    "draftYear": null,
+    "season": 1951
   },
   {
-    "entryId": "bill-gabor-nationals-1953-all-stars",
-    "playerId": 2414,
-    "name": "Bill Gabor",
-    "number": 7,
+    "entryId": "willie-naulls-knicks-1960-all-stars",
+    "playerId": 4070,
+    "name": "Willie Naulls",
+    "number": 6,
     "positions": [
-      "SG"
+      "SF"
     ],
-    "era": "1950s",
-    "team": "Nationals",
+    "era": "1950s-1960s",
+    "team": "Knicks",
     "teams": [
-      "Nationals"
+      "Knicks",
+      "Hawks",
+      "Warriors",
+      "Celtics"
     ],
-    "rating": 79,
+    "rating": 80,
     "accolades": [
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1953
+    "draftYear": 1956,
+    "season": 1960
   },
   {
     "entryId": "bob-rule-supersonics-1970-all-stars",
@@ -20489,30 +20201,54 @@
     "season": 1966
   },
   {
-    "entryId": "fred-scolari-bullets-1952-all-stars",
-    "playerId": 4799,
-    "name": "Fred Scolari",
-    "number": 20,
+    "entryId": "frank-selvy-hawks-1955-all-stars",
+    "playerId": 4830,
+    "name": "Frank Selvy",
+    "number": 28,
     "positions": [
-      "PG"
+      "SF",
+      "SG"
     ],
-    "era": "1940s-1950s",
-    "team": "Bullets",
+    "era": "1950s-1960s",
+    "team": "Hawks",
     "teams": [
-      "Bullets",
-      "Capitols",
-      "Pistons",
-      "Celtics"
+      "Hawks",
+      "Lakers",
+      "Knicks"
     ],
     "rating": 79,
     "accolades": [
-      "2x All-NBA",
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1952
+    "draftYear": 1954,
+    "season": 1955
+  },
+  {
+    "entryId": "frank-selvy-lakers-1962-all-stars",
+    "playerId": 4830,
+    "name": "Frank Selvy",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1962
   },
   {
     "entryId": "geoff-petrie-trail-blazers-1974-all-stars",
@@ -20537,6 +20273,55 @@
     "rings": 0,
     "draftYear": 1970,
     "season": 1974
+  },
+  {
+    "entryId": "jack-coleman-royals-1955-all-stars",
+    "playerId": 1776,
+    "name": "Jack Coleman",
+    "number": 10,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Hawks"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1955
+  },
+  {
+    "entryId": "jack-george-warriors-1956-all-stars",
+    "playerId": 2477,
+    "name": "Jack George",
+    "number": 17,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1953,
+    "season": 1956
   },
   {
     "entryId": "james-silas-spurs-1975-all-stars",
@@ -20616,30 +20401,6 @@
     "season": 1973
   },
   {
-    "entryId": "leo-barnhorst-olympians-1953-all-stars",
-    "playerId": 1208,
-    "name": "Leo Barnhorst",
-    "number": 20,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Olympians",
-    "teams": [
-      "Olympians",
-      "Stags",
-      "Bullets"
-    ],
-    "rating": 79,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1953
-  },
-  {
     "entryId": "scott-wedman-kings-1976-all-stars",
     "playerId": 5513,
     "name": "Scott Wedman",
@@ -20713,6 +20474,31 @@
     "rings": 0,
     "draftYear": 1960,
     "season": 1967
+  },
+  {
+    "entryId": "dick-garmaker-lakers-1959-all-stars",
+    "playerId": 2447,
+    "name": "Dick Garmaker",
+    "number": 16,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Knicks"
+    ],
+    "rating": 78,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1959
   },
   {
     "entryId": "doug-moe-oaks-1969-all-stars",
@@ -20844,6 +20630,30 @@
     "season": 1971
   },
   {
+    "entryId": "leo-barnhorst-olympians-1952-all-stars",
+    "playerId": 1208,
+    "name": "Leo Barnhorst",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Olympians",
+    "teams": [
+      "Olympians",
+      "Stags",
+      "Bullets"
+    ],
+    "rating": 78,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
     "entryId": "ralph-simpson-rockets-1972-all-stars",
     "playerId": 4909,
     "name": "Ralph Simpson",
@@ -20871,19 +20681,20 @@
     "season": 1972
   },
   {
-    "entryId": "tom-meschery-warriors-1963-all-stars",
-    "playerId": 3875,
-    "name": "Tom Meschery",
-    "number": 14,
+    "entryId": "red-rocha-bullets-1951-all-stars",
+    "playerId": 4648,
+    "name": "Red Rocha",
+    "number": 6,
     "positions": [
-      "PF",
-      "SF"
+      "C"
     ],
-    "era": "1960s-1970s",
-    "team": "Warriors",
+    "era": "1940s-1950s",
+    "team": "Bullets",
     "teams": [
-      "Warriors",
-      "SuperSonics"
+      "Bullets",
+      "Bombers",
+      "Nationals",
+      "Pistons"
     ],
     "rating": 78,
     "accolades": [
@@ -20891,8 +20702,8 @@
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1961,
-    "season": 1963
+    "draftYear": null,
+    "season": 1951
   },
   {
     "entryId": "tom-van-arsdale-royals-1971-all-stars",
@@ -20921,6 +20732,30 @@
     "rings": 0,
     "draftYear": 1965,
     "season": 1971
+  },
+  {
+    "entryId": "walter-dukes-pistons-1960-all-stars",
+    "playerId": 2136,
+    "name": "Walter Dukes",
+    "number": 23,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Knicks",
+      "Lakers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1953,
+    "season": 1960
   },
   {
     "entryId": "jeff-malone-bullets-1986-all-stars",
@@ -21003,30 +20838,30 @@
     "season": 1972
   },
   {
-    "entryId": "max-zaslofsky-knicks-1952-all-stars",
-    "playerId": 5793,
-    "name": "Max Zaslofsky",
-    "number": 10,
+    "entryId": "mel-hutchins-pistons-1954-all-stars",
+    "playerId": 2983,
+    "name": "Mel Hutchins",
+    "number": 9,
     "positions": [
-      "SG"
+      "PF",
+      "C"
     ],
-    "era": "1940s-1950s",
-    "team": "Knicks",
+    "era": "1950s",
+    "team": "Pistons",
     "teams": [
-      "Knicks",
-      "Stags",
-      "Pistons"
+      "Pistons",
+      "Hawks",
+      "Knicks"
     ],
     "rating": 77,
     "accolades": [
-      "Scoring Champ",
-      "4x All-NBA",
-      "All-Star"
+      "Rookie of the Year",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1952
+    "draftYear": 1951,
+    "season": 1954
   },
   {
     "entryId": "ralph-simpson-nuggets-1976-all-stars",
@@ -21056,6 +20891,30 @@
     "season": 1976
   },
   {
+    "entryId": "tom-meschery-warriors-1963-all-stars",
+    "playerId": 3875,
+    "name": "Tom Meschery",
+    "number": 14,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics"
+    ],
+    "rating": 77,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1961,
+    "season": 1963
+  },
+  {
     "entryId": "billy-paultz-nets-1974-all-stars",
     "playerId": 4305,
     "name": "Billy Paultz",
@@ -21081,6 +20940,54 @@
     "rings": 1,
     "draftYear": 1970,
     "season": 1974
+  },
+  {
+    "entryId": "dike-eddleman-blackhawks-1951-all-stars",
+    "playerId": 2173,
+    "name": "Dike Eddleman",
+    "number": 18,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Blackhawks",
+    "teams": [
+      "Blackhawks",
+      "Pistons"
+    ],
+    "rating": 76,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "frankie-brian-pistons-1952-all-stars",
+    "playerId": 1456,
+    "name": "Frankie Brian",
+    "number": 7,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Packers",
+      "Blackhawks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
   },
   {
     "entryId": "levern-tart-nets-1970-all-stars",
@@ -21135,30 +21042,6 @@
     "season": 1974
   },
   {
-    "entryId": "walter-dukes-pistons-1961-all-stars",
-    "playerId": 2136,
-    "name": "Walter Dukes",
-    "number": 23,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Knicks",
-      "Lakers"
-    ],
-    "rating": 76,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1953,
-    "season": 1961
-  },
-  {
     "entryId": "art-becker-mavericks-1968-all-stars",
     "playerId": 1263,
     "name": "Art Becker",
@@ -21185,32 +21068,6 @@
     "season": 1968
   },
   {
-    "entryId": "fred-scolari-bullets-1953-all-stars",
-    "playerId": 4799,
-    "name": "Fred Scolari",
-    "number": 20,
-    "positions": [
-      "PG"
-    ],
-    "era": "1940s-1950s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Capitols",
-      "Pistons",
-      "Celtics"
-    ],
-    "rating": 75,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1953
-  },
-  {
     "entryId": "jamaal-magloire-hornets-2004-all-stars",
     "playerId": 3634,
     "name": "Jamaal Magloire",
@@ -21232,7 +21089,7 @@
     "accolades": [
       "All-Star"
     ],
-    "country": "USA",
+    "country": "Canada",
     "rings": 0,
     "draftYear": 2000,
     "season": 2004
@@ -21369,6 +21226,28 @@
     "season": 1966
   },
   {
+    "entryId": "bill-gabor-nationals-1953-all-stars",
+    "playerId": 2414,
+    "name": "Bill Gabor",
+    "number": 7,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals"
+    ],
+    "rating": 74,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
     "entryId": "chris-kaman-clippers-2010-all-stars",
     "playerId": 505,
     "name": "Chris Kaman",
@@ -21395,78 +21274,54 @@
     "season": 2010
   },
   {
-    "entryId": "don-sunderlage-hawks-1954-all-stars",
-    "playerId": 5125,
-    "name": "Don Sunderlage",
-    "number": 11,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Lakers"
-    ],
-    "rating": 74,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1951,
-    "season": 1954
-  },
-  {
-    "entryId": "hot-rod-hundley-lakers-1960-all-stars",
-    "playerId": 2966,
-    "name": "Hot Rod Hundley",
-    "number": 33,
+    "entryId": "fred-scolari-bullets-1952-all-stars",
+    "playerId": 4799,
+    "name": "Fred Scolari",
+    "number": 20,
     "positions": [
       "PG"
     ],
-    "era": "1950s-1960s",
-    "team": "Lakers",
+    "era": "1940s-1950s",
+    "team": "Bullets",
     "teams": [
-      "Lakers"
+      "Bullets",
+      "Capitols",
+      "Pistons",
+      "Celtics"
     ],
     "rating": 74,
     "accolades": [
+      "2x All-NBA",
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1957,
-    "season": 1960
+    "draftYear": null,
+    "season": 1952
   },
   {
-    "entryId": "len-chappell-knicks-1964-all-stars",
-    "playerId": 1709,
-    "name": "Len Chappell",
-    "number": 24,
+    "entryId": "leo-barnhorst-olympians-1953-all-stars",
+    "playerId": 1208,
+    "name": "Leo Barnhorst",
+    "number": 20,
     "positions": [
-      "PF",
-      "C"
+      "SF"
     ],
-    "era": "1960s-1970s",
-    "team": "Knicks",
+    "era": "1950s",
+    "team": "Olympians",
     "teams": [
-      "Knicks",
-      "Nationals",
-      "Bulls",
-      "Pistons",
-      "Bucks",
-      "Hawks",
-      "Chaparrals"
+      "Olympians",
+      "Stags",
+      "Bullets"
     ],
     "rating": 74,
     "accolades": [
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1962,
-    "season": 1964
+    "draftYear": null,
+    "season": 1953
   },
   {
     "entryId": "trooper-washington-pipers-1969-all-stars",
@@ -21494,6 +21349,30 @@
     "rings": 1,
     "draftYear": 1967,
     "season": 1969
+  },
+  {
+    "entryId": "walter-dukes-pistons-1961-all-stars",
+    "playerId": 2136,
+    "name": "Walter Dukes",
+    "number": 23,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Knicks",
+      "Lakers"
+    ],
+    "rating": 74,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1953,
+    "season": 1961
   },
   {
     "entryId": "bill-melchionni-nets-1972-all-stars",
@@ -21545,6 +21424,35 @@
     "season": 1969
   },
   {
+    "entryId": "len-chappell-knicks-1964-all-stars",
+    "playerId": 1709,
+    "name": "Len Chappell",
+    "number": 24,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nationals",
+      "Bulls",
+      "Pistons",
+      "Bucks",
+      "Hawks",
+      "Chaparrals"
+    ],
+    "rating": 73,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1962,
+    "season": 1964
+  },
+  {
     "entryId": "mike-lewis-pipers-1970-all-stars",
     "playerId": 3531,
     "name": "Mike Lewis",
@@ -21592,13 +21500,13 @@
       "Rookie of the Year",
       "2x All-Star"
     ],
-    "country": "USA",
+    "country": "Netherlands",
     "rings": 0,
     "draftYear": 1973,
     "season": 1975
   },
   {
-    "entryId": "hot-rod-hundley-lakers-1961-all-stars",
+    "entryId": "hot-rod-hundley-lakers-1960-all-stars",
     "playerId": 2966,
     "name": "Hot Rod Hundley",
     "number": 33,
@@ -21612,12 +21520,38 @@
     ],
     "rating": 72,
     "accolades": [
-      "2x All-Star"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": 1957,
-    "season": 1961
+    "season": 1960
+  },
+  {
+    "entryId": "max-zaslofsky-knicks-1952-all-stars",
+    "playerId": 5793,
+    "name": "Max Zaslofsky",
+    "number": 10,
+    "positions": [
+      "SG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Stags",
+      "Pistons"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Scoring Champ",
+      "4x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
   },
   {
     "entryId": "chuck-williams-conquistadors-1973-all-stars",
@@ -21670,30 +21604,6 @@
     "season": 1969
   },
   {
-    "entryId": "don-barksdale-bullets-1953-all-stars",
-    "playerId": 1198,
-    "name": "Don Barksdale",
-    "number": 17,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Celtics"
-    ],
-    "rating": 71,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1953
-  },
-  {
     "entryId": "darel-carrier-colonels-1968-all-stars",
     "playerId": 1659,
     "name": "Darel Carrier",
@@ -21715,6 +21625,77 @@
     "rings": 0,
     "draftYear": 1964,
     "season": 1968
+  },
+  {
+    "entryId": "don-sunderlage-hawks-1954-all-stars",
+    "playerId": 5125,
+    "name": "Don Sunderlage",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Lakers"
+    ],
+    "rating": 70,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1951,
+    "season": 1954
+  },
+  {
+    "entryId": "fred-scolari-bullets-1953-all-stars",
+    "playerId": 4799,
+    "name": "Fred Scolari",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Capitols",
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 70,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "hot-rod-hundley-lakers-1961-all-stars",
+    "playerId": 2966,
+    "name": "Hot Rod Hundley",
+    "number": 33,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 70,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1957,
+    "season": 1961
   },
   {
     "entryId": "caldwell-jones-conquistadors-1975-all-stars",
@@ -21845,7 +21826,7 @@
     "accolades": [
       "All-Star"
     ],
-    "country": "",
+    "country": "USA",
     "rings": 0,
     "draftYear": null,
     "season": 1969
@@ -21875,6 +21856,30 @@
     "rings": 0,
     "draftYear": 1965,
     "season": 1970
+  },
+  {
+    "entryId": "don-barksdale-bullets-1953-all-stars",
+    "playerId": 1198,
+    "name": "Don Barksdale",
+    "number": 17,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Celtics"
+    ],
+    "rating": 66,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1953
   },
   {
     "entryId": "larry-brown-buccaneers-1968-all-stars",
@@ -21930,29 +21935,6 @@
     "season": 1975
   },
   {
-    "entryId": "richie-regan-royals-1957-all-stars",
-    "playerId": 4543,
-    "name": "Richie Regan",
-    "number": 14,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 66,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1953,
-    "season": 1957
-  },
-  {
     "entryId": "roger-brown-pistons-1976-all-stars",
     "playerId": 1528,
     "name": "Roger Brown",
@@ -22005,32 +21987,6 @@
     "rings": 0,
     "draftYear": 1981,
     "season": 1988
-  },
-  {
-    "entryId": "jack-george-warriors-1957-all-stars",
-    "playerId": 2477,
-    "name": "Jack George",
-    "number": 17,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Knicks"
-    ],
-    "rating": 64,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1953,
-    "season": 1957
   },
   {
     "entryId": "john-johnson-cavaliers-1971-all-stars",
@@ -22162,29 +22118,6 @@
     "season": 1970
   },
   {
-    "entryId": "nat-clifton-knicks-1957-all-stars",
-    "playerId": 1763,
-    "name": "Nat Clifton",
-    "number": 8,
-    "positions": [
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 63,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1957
-  },
-  {
     "entryId": "neil-johnson-squires-1971-all-stars",
     "playerId": 3151,
     "name": "Neil Johnson",
@@ -22207,6 +22140,29 @@
     "rings": 0,
     "draftYear": 1966,
     "season": 1971
+  },
+  {
+    "entryId": "richie-regan-royals-1957-all-stars",
+    "playerId": 4543,
+    "name": "Richie Regan",
+    "number": 14,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 63,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1953,
+    "season": 1957
   },
   {
     "entryId": "steve-jones-buccaneers-1970-all-stars",
@@ -22262,55 +22218,6 @@
     "rings": 0,
     "draftYear": 1965,
     "season": 1970
-  },
-  {
-    "entryId": "woody-sauldsberry-warriors-1959-all-stars",
-    "playerId": 4762,
-    "name": "Woody Sauldsberry",
-    "number": 14,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Hawks",
-      "Celtics"
-    ],
-    "rating": 63,
-    "accolades": [
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1957,
-    "season": 1959
-  },
-  {
-    "entryId": "dike-eddleman-pistons-1952-all-stars",
-    "playerId": 2173,
-    "name": "Dike Eddleman",
-    "number": 18,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Blackhawks"
-    ],
-    "rating": 62,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1952
   },
   {
     "entryId": "glen-combs-stars-1971-all-stars",
@@ -22392,6 +22299,32 @@
     "season": 1970
   },
   {
+    "entryId": "jack-george-warriors-1957-all-stars",
+    "playerId": 2477,
+    "name": "Jack George",
+    "number": 17,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 61,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1953,
+    "season": 1957
+  },
+  {
     "entryId": "wil-jones-pros-1972-all-stars",
     "playerId": 3224,
     "name": "Wil Jones",
@@ -22420,58 +22353,37 @@
     "season": 1972
   },
   {
-    "entryId": "bob-harrison-hawks-1956-all-stars",
-    "playerId": 2746,
-    "name": "Bob Harrison",
-    "number": 7,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Lakers",
-      "Nationals"
-    ],
-    "rating": 60,
-    "accolades": [
-      "3x Champion",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null,
-    "season": 1956
-  },
-  {
-    "entryId": "chuck-noble-pistons-1960-all-stars",
-    "playerId": 4128,
-    "name": "Chuck Noble",
+    "entryId": "woody-sauldsberry-warriors-1959-all-stars",
+    "playerId": 4762,
+    "name": "Woody Sauldsberry",
     "number": 14,
     "positions": [
-      "SG"
+      "C",
+      "PF"
     ],
     "era": "1950s-1960s",
-    "team": "Pistons",
+    "team": "Warriors",
     "teams": [
-      "Pistons"
+      "Warriors",
+      "Hawks",
+      "Celtics"
     ],
-    "rating": 60,
+    "rating": 61,
     "accolades": [
+      "Rookie of the Year",
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1954,
-    "season": 1960
+    "draftYear": 1957,
+    "season": 1959
   },
   {
     "entryId": "kevin-duckworth-trail-blazers-1991-all-stars",
     "playerId": 2126,
     "name": "Kevin Duckworth",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -22516,6 +22428,29 @@
     "rings": 0,
     "draftYear": 1968,
     "season": 1971
+  },
+  {
+    "entryId": "nat-clifton-knicks-1957-all-stars",
+    "playerId": 1763,
+    "name": "Nat Clifton",
+    "number": 8,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 60,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1957
   },
   {
     "entryId": "ben-warley-amigos-1968-all-stars",
@@ -22570,30 +22505,6 @@
     "rings": 0,
     "draftYear": 1965,
     "season": 1971
-  },
-  {
-    "entryId": "joe-fulks-warriors-1952-all-stars",
-    "playerId": 2406,
-    "name": "Joe Fulks",
-    "number": 10,
-    "positions": [
-      "PF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 59,
-    "accolades": [
-      "Champion",
-      "Scoring Champ",
-      "4x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1952
   },
   {
     "entryId": "larry-brown-oaks-1969-all-stars",
@@ -22668,6 +22579,28 @@
     "rings": 0,
     "draftYear": 1965,
     "season": 1969
+  },
+  {
+    "entryId": "chuck-noble-pistons-1960-all-stars",
+    "playerId": 4128,
+    "name": "Chuck Noble",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 58,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1960
   },
   {
     "entryId": "george-carter-squires-1971-all-stars",
@@ -22881,6 +22814,29 @@
     "season": 1970
   },
   {
+    "entryId": "dike-eddleman-pistons-1952-all-stars",
+    "playerId": 2173,
+    "name": "Dike Eddleman",
+    "number": 18,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Blackhawks"
+    ],
+    "rating": 57,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
     "entryId": "gerald-govan-buccaneers-1970-all-stars",
     "playerId": 2542,
     "name": "Gerald Govan",
@@ -23033,6 +22989,32 @@
     "rings": 1,
     "draftYear": 1966,
     "season": 1971
+  },
+  {
+    "entryId": "bob-harrison-hawks-1956-all-stars",
+    "playerId": 2746,
+    "name": "Bob Harrison",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Lakers",
+      "Nationals"
+    ],
+    "rating": 56,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1956
   },
   {
     "entryId": "chico-vaughn-pipers-1968-all-stars",
@@ -23280,6 +23262,7 @@
     "playerId": 2126,
     "name": "Kevin Duckworth",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -23426,6 +23409,30 @@
     "rings": 0,
     "draftYear": 1974,
     "season": 1976
+  },
+  {
+    "entryId": "joe-fulks-warriors-1952-all-stars",
+    "playerId": 2406,
+    "name": "Joe Fulks",
+    "number": 10,
+    "positions": [
+      "PF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 54,
+    "accolades": [
+      "Champion",
+      "Scoring Champ",
+      "4x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1952
   },
   {
     "entryId": "monte-towe-nuggets-1976-all-stars",

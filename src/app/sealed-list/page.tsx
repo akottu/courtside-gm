@@ -24,6 +24,7 @@ import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
 import CenteredMessage from "@/components/ui/CenteredMessage";
+import { jerseyNumber } from "@/domain/types";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 /** How long each pick shows while the lists play out. */
@@ -226,7 +227,12 @@ function PickRow({ h, latest }: { h: HistoryEntry & { userDropped?: number; cpuD
         latest ? "animate-pop border-violet-400/40 bg-violet-400/5" : "border-neutral-800 bg-neutral-900/50"
       }`}
     >
-      <PlayerSilhouette teams={h.player.teams} number={h.player.number} name={h.player.name} className="h-9 w-9" />
+      <PlayerSilhouette
+        teams={h.player.teams}
+        number={jerseyNumber(h.player)}
+        name={h.player.name}
+        className="h-9 w-9"
+      />
       <span className="min-w-[8rem] flex-1">
         <span className="block truncate text-sm font-bold text-white">{h.player.name}</span>
         <span

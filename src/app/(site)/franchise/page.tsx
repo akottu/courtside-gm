@@ -27,6 +27,7 @@ import FranchiseRoster, { asFranchisePlayer } from "@/components/franchise/Franc
 import { postAsUser } from "@/data/getAccessToken";
 import type { Player } from "@/domain/types";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { jerseyNumber } from "@/domain/types";
 
 type FPlayer = FranchisePlayerView;
 interface Lot {
@@ -415,7 +416,7 @@ function LotCard({
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={lot.player.teams}
-          number={lot.player.number}
+          number={jerseyNumber(lot.player)}
           name={lot.player.name}
           className="h-11 w-11"
         />

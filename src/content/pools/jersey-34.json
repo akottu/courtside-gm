@@ -248,33 +248,6 @@
     "season": 1971
   },
   {
-    "entryId": "clyde-lovellette-hawks-1961-jersey-34",
-    "playerId": 3585,
-    "name": "Clyde Lovellette",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Lakers",
-      "Royals",
-      "Celtics"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1952,
-    "season": 1961
-  },
-  {
     "entryId": "devin-harris-nets-2009-jersey-34",
     "playerId": 2749,
     "name": "Devin Harris",
@@ -346,6 +319,33 @@
     "rings": 0,
     "draftYear": 1988,
     "season": 1993
+  },
+  {
+    "entryId": "clyde-lovellette-hawks-1961-jersey-34",
+    "playerId": 3585,
+    "name": "Clyde Lovellette",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Lakers",
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1952,
+    "season": 1961
   },
   {
     "entryId": "john-williams-bullets-1989-jersey-34",

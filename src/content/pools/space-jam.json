@@ -1,5 +1,30 @@
 [
   {
+    "entryId": "larry-bird-celtics-1986-space-jam",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
     "entryId": "michael-jordan-bulls-1996-space-jam",
     "playerId": 1,
     "name": "Michael Jordan",
@@ -53,6 +78,57 @@
     "season": 1996
   },
   {
+    "entryId": "paul-westphal-suns-1977-space-jam",
+    "playerId": 144,
+    "name": "Paul Westphal",
+    "number": 44,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Celtics",
+      "SuperSonics",
+      "Knicks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "the-monstars-moron-mountain-space-jam",
+    "playerId": 90001,
+    "name": "The Monstars",
+    "number": 0,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Moron Mountain",
+    "teams": [
+      "Moron Mountain"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Space Jam",
+      "Five NBA players' stolen talent"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
     "entryId": "horace-grant-magic-1996-space-jam",
     "playerId": 361,
     "name": "Horace Grant",
@@ -80,31 +156,6 @@
     "season": 1996
   },
   {
-    "entryId": "larry-bird-celtics-1992-space-jam",
-    "playerId": 7,
-    "name": "Larry Bird",
-    "number": 33,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1980s-1990s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 89,
-    "accolades": [
-      "3x MVP",
-      "3x Champion",
-      "2x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null,
-    "season": 1992
-  },
-  {
     "entryId": "alonzo-mourning-heat-1996-space-jam",
     "playerId": 85,
     "name": "Alonzo Mourning",
@@ -127,6 +178,33 @@
     "rings": 0,
     "draftYear": null,
     "season": 1996
+  },
+  {
+    "entryId": "danny-ainge-celtics-1988-space-jam",
+    "playerId": 547,
+    "name": "Danny Ainge",
+    "number": 44,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Trail Blazers",
+      "Suns"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1988
   },
   {
     "entryId": "larry-johnson-hornets-1996-space-jam",
@@ -181,6 +259,59 @@
     "season": 1996
   },
   {
+    "entryId": "cedric-ceballos-lakers-1996-space-jam",
+    "playerId": 365,
+    "name": "Cedric Ceballos",
+    "number": 23,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Suns",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "steve-kerr-bulls-1996-space-jam",
+    "playerId": 653,
+    "name": "Steve Kerr",
+    "number": 25,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Suns",
+      "Cavaliers",
+      "Magic",
+      "Spurs",
+      "Trail Blazers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
     "entryId": "vlade-divac-lakers-1996-space-jam",
     "playerId": 193,
     "name": "Vlade Divac",
@@ -197,6 +328,31 @@
     ],
     "rating": 84,
     "accolades": [],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "derek-harper-knicks-1996-space-jam",
+    "playerId": 554,
+    "name": "Derek Harper",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Mavericks",
+      "Magic",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x All-Defense"
+    ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
@@ -231,6 +387,34 @@
     "season": 1996
   },
   {
+    "entryId": "a-c-green-suns-1996-space-jam",
+    "playerId": 2586,
+    "name": "A.C. Green",
+    "number": 45,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Lakers",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 71,
+    "accolades": [
+      "2x Champion",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1985,
+    "season": 1996
+  },
+  {
     "entryId": "shawn-bradley-nets-1996-space-jam",
     "playerId": 230,
     "name": "Shawn Bradley",
@@ -249,6 +433,31 @@
     "accolades": [],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "luc-longley-bulls-1996-space-jam",
+    "playerId": 471,
+    "name": "Luc Longley",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 70,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Australia",
+    "rings": 1,
     "draftYear": null,
     "season": 1996
   },
@@ -273,6 +482,124 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "anthony-miller-lakers-1996-space-jam",
+    "playerId": 3897,
+    "name": "Anthony Miller",
+    "number": 2,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks",
+      "Rockets"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 1996
+  },
+  {
+    "entryId": "bill-wennington-bulls-1996-space-jam",
+    "playerId": 5526,
+    "name": "Bill Wennington",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Mavericks",
+      "Kings"
+    ],
+    "rating": 59,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": 1985,
+    "season": 1996
+  },
+  {
+    "entryId": "brian-shaw-magic-1996-space-jam",
+    "playerId": 4858,
+    "name": "Brian Shaw",
+    "number": 20,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Celtics",
+      "Heat",
+      "76ers",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1996
+  },
+  {
+    "entryId": "jeff-malone-heat-1996-space-jam",
+    "playerId": 427,
+    "name": "Jeff Malone",
+    "number": 25,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bullets",
+      "Jazz",
+      "76ers"
+    ],
+    "rating": 54,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "sharone-wright-76ers-1996-space-jam",
+    "playerId": 5769,
+    "name": "Sharone Wright",
+    "number": 4,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Raptors"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
     "season": 1996
   }
 ]

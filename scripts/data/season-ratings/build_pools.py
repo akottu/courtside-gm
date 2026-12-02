@@ -5,9 +5,10 @@ Each pool is a set of season versions; a draft deals one version per player. The
   * prime: a player's best seasons, within PRIME_GAP of his best, at most a few.
   * Rule pools pick players and seasons from the data (teams, decades, awards, positions,
     numbers, the draft, careers).
-  * Hand-picked pools keep their players (as in the pool files today) and take each one's
-    prime seasons; film pools take each player's season of the film's year.
-  * Pools of people who aren't NBA players (movie characters, rappers) are left as they are.
+  * Hand-picked pools take their members from hand_pools.py (each list with its source)
+    and each one's prime seasons; film pools take each player's season of the film's year,
+    plus the film's characters.
+  * The rappers pool (celebrities, not NBA players) is left as it is.
 
   python3 build_pools.py /path/to/courtside-gm      (then npx tsx scripts/data/build-pool-data.ts)
 """
@@ -26,6 +27,7 @@ VS = defaultdict(list)
 for v in V["versions"]:
     n = NUMS.get(f"{v['p']}@{v['s']}")
     v["num"] = None if n is None else int(n)
+    v["dz"] = str(n) == "00"  # "00" is its own number (shown as 00, not 0)
     v["fr"] = FR.get(v["abbr"], v["abbr"])
     v["frs"] = {FR.get(t, t) for t in [v["abbr"]]}
     VS[v["p"]].append(v)
@@ -69,13 +71,14 @@ def entry(pool, v, team=None):
         "playerId": p["id"],
         "name": k.get("name", p["name"]),
         "number": v["num"] if v["num"] is not None else 0,
+        **({"doubleZero": True} if v["dz"] else {}),
         "positions": v["pos"],
         "era": career_era(v["p"]),
         "team": team,
         "teams": [team] + [t for t in career_teams(v["p"]) if t != team],
         "rating": v["r"],
         "accolades": v["acc"],
-        "country": k.get("country") or ("USA" if p.get("usCollege") else ""),
+        "country": p["country"],
         "rings": v["titles"],
         "draftYear": k.get("draftYear", p["draftYear"]),
         "season": v["s"],
@@ -165,7 +168,14 @@ put("one-team", [v for bb in persons(lambda bb: len(franchises(bb)) == 1 and sum
                                       and len({v["fr"] for v in VS[bb] if real(v)}) == 1 and peak(bb) >= 82) for v in prime(bb, 2)])
 put("journeymen", [best(bb, lambda v, f=f: v["fr"] == f) for bb in persons(lambda bb: len(franchises(bb)) >= 4 and peak(bb) >= 84)
                    for f in sorted(franchises(bb), key=lambda f: -best(bb, lambda v, f=f: v["fr"] == f)["r"])[:2]])
-put("undrafted", [v for bb in persons(lambda bb: P[bb]["pick"] is None and P[bb]["from"] >= 1950 and peak(bb) >= 80) for v in prime(bb, 2)])
+# Undrafted: not picked in any round of an NBA or BAA draft. Players who started in the ABA are left out (its drafts aren't
+# in the data: most were ABA picks), but for Connie Hawkins, whom no league drafted; Phil
+# Chenier was a 1971 supplementary (hardship) pick.
+UNDRAFTED_ABA = {"hawkico01"}
+NOT_UNDRAFTED = {"cheniph01"}
+put("undrafted", [v for bb in persons(lambda bb: P[bb]["pick"] is None and P[bb]["round"] is None and P[bb]["from"] >= 1950 and peak(bb) >= 80
+                                      and (P[bb]["firstLg"] != "ABA" or bb in UNDRAFTED_ABA) and bb not in NOT_UNDRAFTED)
+                  for v in prime(bb, 2)])
 put("second-rounders", [v for bb in persons(lambda bb: (P[bb]["round"] or 0) >= 2 and peak(bb) >= 84) for v in prime(bb, 2)])
 put("number-one-picks", [best(bb) for bb in persons(lambda bb: P[bb]["pick"] == 1 and VS[bb])])
 
@@ -203,9 +213,9 @@ put("modern-day", seasons(lambda v: v["s"] == CURRENT and v["rot"]))
 for f in glob.glob(os.path.join(POOLS, "jersey-*.json")):
     pool = os.path.basename(f)[:-5]
     n = int(pool.split("-")[1])
-    bbs = top(persons(lambda bb: best(bb, lambda v: v["num"] == n and v["rot"])), 30,
-              key=lambda bb: best(bb, lambda v: v["num"] == n and v["rot"])["r"])
-    put(pool, [best(bb, lambda v: v["num"] == n and v["rot"]) for bb in bbs])
+    wore = lambda v: v["num"] == n and not v["dz"] and v["rot"]
+    bbs = top(persons(lambda bb: best(bb, wore)), 30, key=lambda bb: best(bb, wore)["r"])
+    put(pool, [best(bb, wore) for bb in bbs])
 
 # Teams: the franchise's best players there, his best season there (and his best in a second number).
 TEAM_POOLS = {"lakers-legends": "LAL", "celtics-legends": "BOS", "bulls-legends": "CHI", "warriors-legends": "GSW",
@@ -244,35 +254,93 @@ for pool, spans in RIVALS.items():
         out += sorted(d.values(), key=lambda v: -v["r"])[:12]
     put(pool, out)
 
-# ── Hand-picked pools: the same players, their prime seasons ─────────────────
+# ── More rules ───────────────────────────────────────────────────────────────
 
-NOT_NBA = {"fictional-legends", "rappers"}
-FILM_YEAR = {"space-jam": 1996, "space-jam-2": 2021, "uncle-drew": 2018, "like-mike": 2002, "hustle": 2022, "blue-chips": 1994}
-report = defaultdict(list)
-for f in sorted(glob.glob(os.path.join(POOLS, "*.json"))):
-    pool = os.path.basename(f)[:-5]
-    if pool in POOL or pool in NOT_NBA: continue
+# Under six feet: the best players listed under 6-0.
+put("under-six-feet", [v for bb in top(persons(lambda bb: (P[bb].get("height") or 99) < 72 and any(real(v) for v in VS[bb])), 40, key=peak)
+                       for v in prime(bb, 2)])
+# International: the best players from outside the USA (country of birth, or the one he plays for).
+put("international", [v for bb in top(persons(lambda bb: P[bb]["country"] != "USA"), 80, key=peak) for v in prime(bb, 2)])
+# Sharpshooters: the most threes made by career 38% shooters (1,500+ attempts), at their best.
+import pandas as pd
+tot = pd.read_csv(os.path.join(H, "repo/Data/Player Totals.csv"))
+tot = tot[~tot.team.str.match(r"^\dTM$|^TOT$", na=False)]
+threes = tot.groupby("player_id")[["x3p", "x3pa"]].sum()
+threes = threes[(threes.x3pa >= 1500) & (threes.x3p / threes.x3pa >= 0.38)].sort_values("x3p", ascending=False)
+put("sharpshooters", [v for bb in [b for b in threes.index if b in VS][:40] for v in prime(bb, 2)])
+
+# ── Hand-picked pools (hand_pools.py): who's in each, and where the list comes from ──
+
+import unicodedata
+from hand_pools import RANKINGS, RANKED, from_list, FILMS, FILM_CHARACTERS, CHARACTERS, POP, BROTHERS, DADS_AND_SONS, OLYMPICS, RETIRED, EDITORIAL
+key = lambda n: "".join(c for c in unicodedata.normalize("NFD", n).encode("ascii", "ignore").decode().lower() if c.isalnum())
+career_names = pd.read_csv(os.path.join(H, "repo/Data/Player Career Info.csv"))
+NAMES = defaultdict(set)
+for bb, p in P.items(): NAMES[key(p["name"])].add(bb)
+for r in career_names.itertuples(): NAMES[key(r.player)].add(r.player_id)
+missing = defaultdict(list)
+
+def who(name, pool, year=None, every=False):
+    """The person(s) a name means: in a year's window when given, else the better player."""
+    k = key(name)
+    c = [bb for bb in NAMES.get(k, ()) if VS.get(bb)]
+    if not c and k.endswith("jr"): c = [bb for bb in NAMES.get(k[:-2], ()) if VS.get(bb)]
+    if not c:
+        missing[pool].append(name); return []
+    if every: return c
+    if year is not None:
+        fit = [bb for bb in c if P[bb]["from"] - 8 <= year <= P[bb]["to"] + 30]
+        c = fit or c
+        # an Olympian before his NBA career, or a film cameo: the one closest in time
+        return [min(c, key=lambda bb: (0 if P[bb]["from"] - 8 <= year <= P[bb]["to"] + 30 else 1, abs(P[bb]["from"] - year)))]
+    return [max(c, key=peak)]
+
+def primes(pool, names, cap=2, every=False):
     out = []
-    for e in current_file(pool):
-        bb = by_game_id.get(e["playerId"])
-        if not bb or not VS.get(bb):
-            out.append((None, e)); continue  # not an NBA player: kept as he is
-        if pool in FILM_YEAR:
-            y = FILM_YEAR[pool]
-            # The season the film was made in (it ends in the film's year), or his last before it.
-            vs = [v for v in VS[bb] if v["s"] <= y] or VS[bb]
-            out.append((max(vs, key=lambda v: (v["s"] if v["s"] <= y else 0, v["r"])), None))
-        else:
-            for v in prime(bb, 2):
-                out.append((v, None))
-    # One entry per player season.
-    seen, dedup = set(), []
-    for v, e in out:
-        k = (v["p"], v["s"]) if v else ("kept", e["playerId"])
-        if k not in seen:
-            seen.add(k); dedup.append((v, e))
-    POOL[pool] = dedup
-    report["hand-picked"].append(pool)
+    for n in names:
+        for bb in who(n, pool, every=every):
+            out += prime(bb, cap)
+    put(pool, out)
+
+for pool, names in RANKINGS.items(): primes(pool, names)
+# GOAT debate: the consensus top 15 of the ranked lists.
+score, spelled = defaultdict(lambda: [0, 0.0]), {}
+for f in RANKED:
+    for i, n in enumerate(from_list(f)[:15]):
+        score[key(n)][0] += 1; score[key(n)][1] += i; spelled[key(n)] = n
+goat = sorted(score, key=lambda k: (-score[k][0], score[k][1] / score[k][0]))[:15]
+print("  GOAT debate:", ", ".join(spelled[k] for k in goat))
+primes("goat-debate", [spelled[k] for k in goat])
+for pool, names in POP.items(): primes(pool, names)
+primes("nba-brothers", [n for group in BROTHERS for n in group], every=True)
+primes("nba-dads-and-sons", list(dict.fromkeys(n for pair in DADS_AND_SONS for n in pair)), every=True)
+usa = []
+for year, names in OLYMPICS.items():
+    for n in names:
+        for bb in who(n, "team-usa", year=year):
+            # the US Olympic team: his best season, and the season of those Games when he was in the NBA
+            usa += prime(bb, 1) + [v for v in VS[bb] if v["s"] == year + 1 and real(v)][:1]
+put("team-usa", usa)
+primes("retired-jerseys", RETIRED)
+for pool, names in EDITORIAL.items(): primes(pool, names)
+
+# Films: each NBA player at the season the film came out (his prime if he had retired),
+# and the film's characters.
+CHAR = {c["playerId"]: c for c in CHARACTERS}
+for pool, (year, names) in FILMS.items():
+    out = []
+    for n in names:
+        for bb in who(n, pool, year=year):
+            then = [v for v in VS[bb] if v["s"] == year]
+            before = [v for v in VS[bb] if v["s"] < year]
+            if then: out.append(max(then, key=lambda v: v["r"]))
+            elif P[bb]["to"] < year: out += prime(bb, 1)  # retired: as he was at his best
+            elif before: out.append(before[-1])  # out that season (hurt, or abroad): his last before it
+            else: out.append(VS[bb][0])  # not in the league yet: his first season
+    POOL[pool] = [(v, None) for v in out] + [(None, dict(CHAR[i])) for i in FILM_CHARACTERS[pool]]
+POOL["fictional-legends"] = [(None, dict(c)) for c in CHARACTERS]
+for pool, names in missing.items():
+    print(f"  {pool}: not found: {', '.join(names)}")
 
 # ── Write ────────────────────────────────────────────────────────────────────
 
@@ -281,6 +349,7 @@ for pool, items in POOL.items():
     rows, seen = [], set()
     for v, e in items:
         if v is None and e is not None:
+            if not e.get("entryId"): e["entryId"] = f"{slug(e['name'])}-{slug(e['team'])}-{pool}"
             rows.append(e); continue
         if v is None: continue
         k = (v["p"], v["s"])

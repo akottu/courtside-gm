@@ -6,6 +6,7 @@ import playersData from "@/content/players.json";
 import { asInPool, CATEGORIES } from "@/domain/players/categories";
 import { JERSEY_PATH, jerseyColors } from "@/domain/players/jerseyColors";
 import type { Player } from "@/domain/types";
+import { jerseyNumber } from "@/domain/types";
 
 /**
  * Link-preview cards (1200x630) for iMessage, Slack, Discord and X. Every
@@ -131,7 +132,7 @@ function Lineup({ ids, size = 150, category = "" }: { ids: number[]; size?: numb
     <div style={{ display: "flex", gap: 4, marginLeft: -22 }}>
       {players.slice(0, 5).map((p) => (
         <div key={p.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", width: size + 16 }}>
-          <Jersey teams={p.teams} name={p.name} number={String(p.number)} size={size} />
+          <Jersey teams={p.teams} name={p.name} number={jerseyNumber(p)} size={size} />
           <div style={{ display: "flex", marginTop: -size * 0.06, fontSize: 30, fontWeight: 800, color: "#e5e5e5" }}>
             {lastName(p.name)}
           </div>
@@ -278,7 +279,7 @@ function Card(d: CardData) {
                       transform: `rotate(${f.rotate}deg)`,
                     }}
                   >
-                    <Jersey teams={p.teams} name={p.name} number={String(p.number)} size={f.size} shadow />
+                    <Jersey teams={p.teams} name={p.name} number={jerseyNumber(p)} size={f.size} shadow />
                     <div
                       style={{
                         display: "flex",

@@ -70,7 +70,7 @@
       "2x Scoring Champ",
       "5x All-NBA"
     ],
-    "country": "USA",
+    "country": "Cameroon",
     "rings": 0,
     "draftYear": null,
     "season": 2023
@@ -158,31 +158,6 @@
     "rings": 0,
     "draftYear": 1984,
     "season": 1986
-  },
-  {
-    "entryId": "bill-sharman-celtics-1958-jersey-21",
-    "playerId": 269,
-    "name": "Bill Sharman",
-    "number": 21,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Capitols"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1958
   },
   {
     "entryId": "dave-bing-pistons-1971-jersey-21",
@@ -434,7 +409,7 @@
     "accolades": [
       "All-Star"
     ],
-    "country": "USA",
+    "country": "Serbia",
     "rings": 0,
     "draftYear": null,
     "season": 2002
@@ -467,6 +442,31 @@
     "season": 1985
   },
   {
+    "entryId": "bill-sharman-celtics-1959-jersey-21",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Capitols"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1959
+  },
+  {
     "entryId": "flynn-robinson-bucks-1970-jersey-21",
     "playerId": 4628,
     "name": "Flynn Robinson",
@@ -493,31 +493,6 @@
     "rings": 0,
     "draftYear": 1965,
     "season": 1970
-  },
-  {
-    "entryId": "larry-costello-nationals-1961-jersey-21",
-    "playerId": 1850,
-    "name": "Larry Costello",
-    "number": 21,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Warriors",
-      "76ers"
-    ],
-    "rating": 87,
-    "accolades": [
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1954,
-    "season": 1961
   },
   {
     "entryId": "pat-beverley-clippers-2020-jersey-21",
@@ -652,29 +627,29 @@
     "season": 2024
   },
   {
-    "entryId": "gene-shue-pistons-1960-jersey-21",
-    "playerId": 4877,
-    "name": "Gene Shue",
+    "entryId": "larry-costello-nationals-1961-jersey-21",
+    "playerId": 1850,
+    "name": "Larry Costello",
     "number": 21,
     "positions": [
       "PG"
     ],
     "era": "1950s-1960s",
-    "team": "Pistons",
+    "team": "Nationals",
     "teams": [
-      "Pistons",
-      "Knicks",
-      "Bullets"
+      "Nationals",
+      "Warriors",
+      "76ers"
     ],
     "rating": 85,
     "accolades": [
       "All-NBA",
-      "3x All-Star"
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": 1954,
-    "season": 1960
+    "season": 1961
   },
   {
     "entryId": "quinn-buckner-bucks-1981-jersey-21",
@@ -773,5 +748,32 @@
     "rings": 0,
     "draftYear": 1994,
     "season": 1997
+  },
+  {
+    "entryId": "butch-beard-warriors-1975-jersey-21",
+    "playerId": 1252,
+    "name": "Butch Beard",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Hawks",
+      "Cavaliers",
+      "SuperSonics",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1969,
+    "season": 1975
   }
 ]

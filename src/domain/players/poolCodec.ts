@@ -47,6 +47,7 @@ const parseKey = (key: CompactKey): { playerId: number; season?: number } => {
 const DETAIL_KEYS = [
   "name",
   "number",
+  "doubleZero",
   "positions",
   "era",
   "teams",

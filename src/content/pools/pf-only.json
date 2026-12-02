@@ -186,30 +186,6 @@
     "season": 2011
   },
   {
-    "entryId": "joe-fulks-warriors-1947-pf-only",
-    "playerId": 2406,
-    "name": "Joe Fulks",
-    "number": 10,
-    "positions": [
-      "PF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 95,
-    "accolades": [
-      "Champion",
-      "Scoring Champ",
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1947
-  },
-  {
     "entryId": "charles-barkley-suns-1993-pf-only",
     "playerId": 21,
     "name": "Charles Barkley",
@@ -321,57 +297,6 @@
     "season": 2017
   },
   {
-    "entryId": "dolph-schayes-nationals-1955-pf-only",
-    "playerId": 268,
-    "name": "Dolph Schayes",
-    "number": 4,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "76ers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "Champion",
-      "6x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1955
-  },
-  {
-    "entryId": "bob-pettit-hawks-1963-pf-only",
-    "playerId": 39,
-    "name": "Bob Pettit",
-    "number": 9,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "2x Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1963
-  },
-  {
     "entryId": "elvin-hayes-bullets-1975-pf-only",
     "playerId": 262,
     "name": "Elvin Hayes",
@@ -449,30 +374,6 @@
     "season": 2025
   },
   {
-    "entryId": "vern-mikkelsen-lakers-1952-pf-only",
-    "playerId": 3889,
-    "name": "Vern Mikkelsen",
-    "number": 19,
-    "positions": [
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x Champion",
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1952
-  },
-  {
     "entryId": "andrei-kirilenko-jazz-2004-pf-only",
     "playerId": 506,
     "name": "Andrei Kirilenko",
@@ -524,6 +425,31 @@
     "rings": 0,
     "draftYear": 2009,
     "season": 2015
+  },
+  {
+    "entryId": "bob-pettit-hawks-1963-pf-only",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1963
   },
   {
     "entryId": "bobby-jones-nuggets-1978-pf-only",
@@ -773,31 +699,6 @@
     "season": 2013
   },
   {
-    "entryId": "harry-gallatin-knicks-1954-pf-only",
-    "playerId": 2426,
-    "name": "Harry Gallatin",
-    "number": 11,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1954
-  },
-  {
     "entryId": "horace-grant-bulls-1992-pf-only",
     "playerId": 361,
     "name": "Horace Grant",
@@ -873,7 +774,7 @@
       "2x Champion",
       "2x All-Defense"
     ],
-    "country": "USA",
+    "country": "United Kingdom",
     "rings": 2,
     "draftYear": null,
     "season": 2026
@@ -1010,31 +911,6 @@
     "season": 2006
   },
   {
-    "entryId": "stan-miasek-falcons-1947-pf-only",
-    "playerId": 3880,
-    "name": "Stan Miasek",
-    "number": 14,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Falcons",
-    "teams": [
-      "Falcons",
-      "Stags",
-      "Bullets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
-  },
-  {
     "entryId": "terry-cummings-bucks-1985-pf-only",
     "playerId": 426,
     "name": "Terry Cummings",
@@ -1063,31 +939,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1985
-  },
-  {
-    "entryId": "tom-heinsohn-celtics-1963-pf-only",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "6x Champion",
-      "3x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 6,
-    "draftYear": null,
-    "season": 1963
   },
   {
     "entryId": "billy-cunningham-cougars-1973-pf-only",
@@ -1380,6 +1231,32 @@
     "rings": 0,
     "draftYear": null,
     "season": 1994
+  },
+  {
+    "entryId": "dolph-schayes-nationals-1958-pf-only",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "9x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
   },
   {
     "entryId": "gus-johnson-bullets-1971-pf-only",
@@ -1726,7 +1603,7 @@
     "accolades": [
       "3x All-Defense"
     ],
-    "country": "Congo",
+    "country": "Republic of the Congo",
     "rings": 0,
     "draftYear": null,
     "season": 2014
@@ -1760,6 +1637,31 @@
     "rings": 0,
     "draftYear": null,
     "season": 1974
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-1963-pf-only",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "6x Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1963
   },
   {
     "entryId": "willis-reed-knicks-1968-pf-only",
@@ -1807,6 +1709,36 @@
     "rings": 0,
     "draftYear": 2019,
     "season": 2021
+  },
+  {
+    "entryId": "anthony-mason-hornets-1997-pf-only",
+    "playerId": 466,
+    "name": "Anthony Mason",
+    "number": 14,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Nuggets",
+      "Knicks",
+      "Heat",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Sixth Man of the Year",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
   },
   {
     "entryId": "bailey-howell-celtics-1967-pf-only",
@@ -1917,6 +1849,32 @@
     "season": 1985
   },
   {
+    "entryId": "danny-manning-clippers-1992-pf-only",
+    "playerId": 431,
+    "name": "Danny Manning",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Suns",
+      "Bucks",
+      "Jazz",
+      "Mavericks",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
     "entryId": "dave-debusschere-knicks-1974-pf-only",
     "playerId": 259,
     "name": "Dave DeBusschere",
@@ -1943,28 +1901,55 @@
     "season": 1974
   },
   {
-    "entryId": "kenny-sears-knicks-1959-pf-only",
-    "playerId": 4819,
-    "name": "Kenny Sears",
-    "number": 12,
+    "entryId": "detlef-schrempf-pacers-1993-pf-only",
+    "playerId": 200,
+    "name": "Detlef Schrempf",
+    "number": 11,
     "positions": [
       "PF",
       "SF"
     ],
-    "era": "1950s-1960s",
-    "team": "Knicks",
+    "era": "1980s-2000s",
+    "team": "Pacers",
     "teams": [
-      "Knicks",
+      "Pacers",
+      "Mavericks",
+      "SuperSonics",
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Sixth Man",
+      "All-Star"
+    ],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "joe-fulks-warriors-1947-pf-only",
+    "playerId": 2406,
+    "name": "Joe Fulks",
+    "number": 10,
+    "positions": [
+      "PF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Warriors",
+    "teams": [
       "Warriors"
     ],
     "rating": 88,
     "accolades": [
-      "2x All-Star"
+      "Champion",
+      "Scoring Champ",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 1953,
-    "season": 1959
+    "rings": 1,
+    "draftYear": null,
+    "season": 1947
   },
   {
     "entryId": "kiki-vandeweghe-nuggets-1984-pf-only",
@@ -2123,5 +2108,34 @@
     "rings": 0,
     "draftYear": 1971,
     "season": 1975
+  },
+  {
+    "entryId": "tom-chambers-suns-1990-pf-only",
+    "playerId": 359,
+    "name": "Tom Chambers",
+    "number": 24,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Clippers",
+      "SuperSonics",
+      "Jazz",
+      "Hornets",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1990
   }
 ]

@@ -151,30 +151,6 @@
     "season": 1996
   },
   {
-    "entryId": "bill-russell-celtics-1962-six-plus-rings",
-    "playerId": 5,
-    "name": "Bill Russell",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 94,
-    "accolades": [
-      "3x MVP",
-      "5x Champion",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 5,
-    "draftYear": null,
-    "season": 1962
-  },
-  {
     "entryId": "john-havlicek-celtics-1974-six-plus-rings",
     "playerId": 261,
     "name": "John Havlicek",
@@ -198,6 +174,30 @@
     "rings": 7,
     "draftYear": null,
     "season": 1974
+  },
+  {
+    "entryId": "bill-russell-celtics-1962-six-plus-rings",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 93,
+    "accolades": [
+      "3x MVP",
+      "5x Champion",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1962
   },
   {
     "entryId": "scottie-pippen-bulls-1992-six-plus-rings",
@@ -275,56 +275,6 @@
     "season": 1966
   },
   {
-    "entryId": "bob-cousy-celtics-1957-six-plus-rings",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "6x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1957
-  },
-  {
-    "entryId": "bob-cousy-celtics-1961-six-plus-rings",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "10x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1961
-  },
-  {
     "entryId": "john-havlicek-celtics-1968-six-plus-rings",
     "playerId": 261,
     "name": "John Havlicek",
@@ -350,31 +300,6 @@
     "season": 1968
   },
   {
-    "entryId": "tom-heinsohn-celtics-1961-six-plus-rings",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "4x Champion",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1961
-  },
-  {
     "entryId": "tom-heinsohn-celtics-1962-six-plus-rings",
     "playerId": 329,
     "name": "Tom Heinsohn",
@@ -388,7 +313,7 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
       "5x Champion",
       "2x All-NBA",
@@ -398,6 +323,81 @@
     "rings": 5,
     "draftYear": null,
     "season": 1962
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-1963-six-plus-rings",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "6x Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "bob-cousy-celtics-1961-six-plus-rings",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "10x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1961
+  },
+  {
+    "entryId": "bob-cousy-celtics-1957-six-plus-rings",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 87,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1957
   },
   {
     "entryId": "robert-horry-lakers-2002-six-plus-rings",
@@ -473,26 +473,27 @@
     "season": 1965
   },
   {
-    "entryId": "frank-ramsey-celtics-1959-six-plus-rings",
-    "playerId": 4496,
-    "name": "Frank Ramsey",
-    "number": 23,
+    "entryId": "tom-sanders-celtics-1966-six-plus-rings",
+    "playerId": 4746,
+    "name": "Tom Sanders",
+    "number": 16,
     "positions": [
-      "SG"
+      "PF",
+      "SF"
     ],
-    "era": "1950s-1960s",
+    "era": "1960s-1970s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
     "rating": 85,
     "accolades": [
-      "2x Champion"
+      "6x Champion"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": 1953,
-    "season": 1959
+    "rings": 6,
+    "draftYear": 1960,
+    "season": 1966
   },
   {
     "entryId": "frank-ramsey-celtics-1962-six-plus-rings",
@@ -507,36 +508,13 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 85,
+    "rating": 84,
     "accolades": [
       "5x Champion"
     ],
     "country": "USA",
     "rings": 5,
     "draftYear": 1953,
-    "season": 1962
-  },
-  {
-    "entryId": "tom-sanders-celtics-1962-six-plus-rings",
-    "playerId": 4746,
-    "name": "Tom Sanders",
-    "number": 16,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1960s-1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 85,
-    "accolades": [
-      "2x Champion"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": 1960,
     "season": 1962
   },
   {
@@ -562,6 +540,28 @@
     "season": 1965
   },
   {
+    "entryId": "frank-ramsey-celtics-1959-six-plus-rings",
+    "playerId": 4496,
+    "name": "Frank Ramsey",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1953,
+    "season": 1959
+  },
+  {
     "entryId": "k-c-jones-celtics-1964-six-plus-rings",
     "playerId": 326,
     "name": "K.C. Jones",
@@ -574,7 +574,7 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 83,
+    "rating": 82,
     "accolades": [
       "6x Champion"
     ],
@@ -596,7 +596,7 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 72,
+    "rating": 71,
     "accolades": [
       "7x Champion"
     ],
@@ -606,7 +606,7 @@
     "season": 1964
   },
   {
-    "entryId": "jim-loscutoff-celtics-1957-six-plus-rings",
+    "entryId": "jim-loscutoff-celtics-1963-six-plus-rings",
     "playerId": 3580,
     "name": "Jim Loscutoff",
     "number": 18,
@@ -618,13 +618,13 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 70,
+    "rating": 68,
     "accolades": [
-      "Champion"
+      "6x Champion"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 6,
     "draftYear": 1955,
-    "season": 1957
+    "season": 1963
   }
 ]

@@ -321,7 +321,7 @@ test("X-Factor: every player gets a trait, series are seeded, and traits only mo
   const { TRAITS } = await import("@/domain/modes/xfactor");
   const { resolveRound, settle, cpuActionFor, flipPerspective } = await import("@/domain/draft/draft");
   let decidedByTraits = 0;
-  const n = 60;
+  const n = 150;
   for (let k = 0; k < n; k++) {
     const s = seeded(`xf-test-${k}`, () => {
       let d = createSoloModeDraft("standard", "all-decades", "starter", true);

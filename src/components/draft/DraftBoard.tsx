@@ -21,6 +21,7 @@ import type { Player, Roster } from "@/domain/types";
 import { useScrollIntoView } from "@/hooks/useScrollIntoView";
 import GameNav from "@/components/play/GameNav";
 import type { GameOrigin } from "@/hooks/gameOrigin";
+import { jerseyNumber } from "@/domain/types";
 
 interface DraftBoardProps {
   draft: DraftState;
@@ -336,7 +337,7 @@ export function RevealPanel({
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={reveal.player.teams}
-          number={reveal.player.number}
+          number={jerseyNumber(reveal.player)}
           name={reveal.player.name}
           className="h-10 w-10"
         />

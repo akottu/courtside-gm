@@ -128,7 +128,7 @@
       "2x Scoring Champ",
       "5x All-NBA"
     ],
-    "country": "USA",
+    "country": "Cameroon",
     "rings": 0,
     "draftYear": null,
     "season": 2023
@@ -161,32 +161,6 @@
     "season": 1991
   },
   {
-    "entryId": "dolph-schayes-nationals-1955-sixers-legends",
-    "playerId": 268,
-    "name": "Dolph Schayes",
-    "number": 4,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "76ers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "Champion",
-      "6x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1955
-  },
-  {
     "entryId": "maurice-cheeks-76ers-1983-sixers-legends",
     "playerId": 348,
     "name": "Maurice Cheeks",
@@ -213,28 +187,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 1983
-  },
-  {
-    "entryId": "al-cervi-nationals-1950-sixers-legends",
-    "playerId": 1697,
-    "name": "Al Cervi",
-    "number": 15,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
   },
   {
     "entryId": "ben-simmons-76ers-2021-sixers-legends",
@@ -474,6 +426,32 @@
     "season": 1995
   },
   {
+    "entryId": "dolph-schayes-nationals-1958-sixers-legends",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "9x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
+  },
+  {
     "entryId": "hal-greer-76ers-1968-sixers-legends",
     "playerId": 260,
     "name": "Hal Greer",
@@ -577,7 +555,7 @@
       "3x All-NBA",
       "8x All-Star"
     ],
-    "country": "USA",
+    "country": "DR Congo",
     "rings": 0,
     "draftYear": null,
     "season": 2002
@@ -608,31 +586,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 2027
-  },
-  {
-    "entryId": "paul-seymour-nationals-1954-sixers-legends",
-    "playerId": 4840,
-    "name": "Paul Seymour",
-    "number": 5,
-    "positions": [
-      "SG"
-    ],
-    "era": "1940s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Bullets"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1954
   },
   {
     "entryId": "robert-covington-76ers-2018-sixers-legends",
@@ -710,27 +663,6 @@
     "season": 1977
   },
   {
-    "entryId": "george-ratkovicz-nationals-1950-sixers-legends",
-    "playerId": 4508,
-    "name": "George Ratkovicz",
-    "number": 6,
-    "positions": [
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Hawks"
-    ],
-    "rating": 87,
-    "accolades": [],
-    "country": "",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
     "entryId": "jeff-hornacek-76ers-1994-sixers-legends",
     "playerId": 199,
     "name": "Jeff Hornacek",
@@ -753,31 +685,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 1994
-  },
-  {
-    "entryId": "larry-costello-nationals-1961-sixers-legends",
-    "playerId": 1850,
-    "name": "Larry Costello",
-    "number": 21,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Warriors",
-      "76ers"
-    ],
-    "rating": 87,
-    "accolades": [
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1954,
-    "season": 1961
   },
   {
     "entryId": "lebron-james-76ers-2027-sixers-legends",
@@ -807,31 +714,6 @@
     "rings": 4,
     "draftYear": 2003,
     "season": 2027
-  },
-  {
-    "entryId": "red-rocha-nationals-1952-sixers-legends",
-    "playerId": 4648,
-    "name": "Red Rocha",
-    "number": 16,
-    "positions": [
-      "C"
-    ],
-    "era": "1940s-1950s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Bombers",
-      "Bullets",
-      "Pistons"
-    ],
-    "rating": 87,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1952
   },
   {
     "entryId": "steve-mix-76ers-1975-sixers-legends",
@@ -913,56 +795,6 @@
     "season": 1971
   },
   {
-    "entryId": "george-yardley-nationals-1960-sixers-legends",
-    "playerId": 5776,
-    "name": "George Yardley",
-    "number": 12,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Pistons"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Scoring Champ",
-      "2x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1950,
-    "season": 1960
-  },
-  {
-    "entryId": "red-kerr-nationals-1963-sixers-legends",
-    "playerId": 3297,
-    "name": "Red Kerr",
-    "number": 10,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "76ers",
-      "Bullets"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Champion",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1954,
-    "season": 1963
-  },
-  {
     "entryId": "theo-ratliff-76ers-2001-sixers-legends",
     "playerId": 130,
     "name": "Theo Ratliff",
@@ -1018,6 +850,35 @@
     "season": 2021
   },
   {
+    "entryId": "al-horford-76ers-2020-sixers-legends",
+    "playerId": 67,
+    "name": "Al Horford",
+    "number": 42,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Hawks",
+      "Celtics",
+      "Thunder",
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star",
+      "All-Defense"
+    ],
+    "country": "Dominican Republic",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
     "entryId": "jj-redick-76ers-2018-sixers-legends",
     "playerId": 4529,
     "name": "JJ Redick",
@@ -1039,6 +900,31 @@
     "rings": 0,
     "draftYear": 2006,
     "season": 2018
+  },
+  {
+    "entryId": "larry-costello-nationals-1961-sixers-legends",
+    "playerId": 1850,
+    "name": "Larry Costello",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1961
   },
   {
     "entryId": "lou-williams-76ers-2012-sixers-legends",
@@ -1064,6 +950,31 @@
     "rings": 0,
     "draftYear": null,
     "season": 2012
+  },
+  {
+    "entryId": "red-kerr-nationals-1963-sixers-legends",
+    "playerId": 3297,
+    "name": "Red Kerr",
+    "number": 10,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers",
+      "Bullets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1954,
+    "season": 1963
   },
   {
     "entryId": "thaddeus-young-76ers-2013-sixers-legends",
@@ -1112,10 +1023,59 @@
       "3x Champion",
       "Sixth Man of the Year"
     ],
-    "country": "USA",
+    "country": "Croatia",
     "rings": 3,
     "draftYear": null,
     "season": 2000
+  },
+  {
+    "entryId": "al-cervi-nationals-1950-sixers-legends",
+    "playerId": 1697,
+    "name": "Al Cervi",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "darrall-imhoff-76ers-1970-sixers-legends",
+    "playerId": 2993,
+    "name": "Darrall Imhoff",
+    "number": 18,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Knicks",
+      "Pistons",
+      "Lakers",
+      "Royals",
+      "Trail Blazers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1960,
+    "season": 1970
   },
   {
     "entryId": "elton-brand-76ers-2012-sixers-legends",
@@ -1147,25 +1107,28 @@
     "season": 2012
   },
   {
-    "entryId": "george-king-nationals-1953-sixers-legends",
-    "playerId": 3321,
-    "name": "George King",
-    "number": 3,
+    "entryId": "george-lynch-76ers-2000-sixers-legends",
+    "playerId": 3606,
+    "name": "George Lynch",
+    "number": 9,
     "positions": [
-      "PG"
+      "SF",
+      "PF"
     ],
-    "era": "1950s",
-    "team": "Nationals",
+    "era": "1990s-2000s",
+    "team": "76ers",
     "teams": [
-      "Nationals",
-      "Royals"
+      "76ers",
+      "Lakers",
+      "Grizzlies",
+      "Hornets"
     ],
     "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1950,
-    "season": 1953
+    "draftYear": 1993,
+    "season": 2000
   },
   {
     "entryId": "jrue-holiday-76ers-2013-sixers-legends",
@@ -1195,28 +1158,29 @@
     "season": 2013
   },
   {
-    "entryId": "larry-costello-nationals-1959-sixers-legends",
-    "playerId": 1850,
-    "name": "Larry Costello",
-    "number": 6,
+    "entryId": "paul-seymour-nationals-1954-sixers-legends",
+    "playerId": 4840,
+    "name": "Paul Seymour",
+    "number": 5,
     "positions": [
-      "PG"
+      "SG"
     ],
-    "era": "1950s-1960s",
+    "era": "1940s-1960s",
     "team": "Nationals",
     "teams": [
       "Nationals",
-      "Warriors",
-      "76ers"
+      "Bullets"
     ],
     "rating": 84,
     "accolades": [
+      "Champion",
+      "All-NBA",
       "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 1954,
-    "season": 1959
+    "rings": 1,
+    "draftYear": null,
+    "season": 1954
   },
   {
     "entryId": "andrew-toney-76ers-1983-sixers-legends",
@@ -1240,31 +1204,6 @@
     "rings": 1,
     "draftYear": 1980,
     "season": 1983
-  },
-  {
-    "entryId": "dave-gambee-nationals-1962-sixers-legends",
-    "playerId": 2429,
-    "name": "Dave Gambee",
-    "number": 20,
-    "positions": [
-      "SF"
-    ],
-    "era": "1950s-1970s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "Hawks",
-      "76ers",
-      "Rockets",
-      "Bucks",
-      "Warriors"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1958,
-    "season": 1962
   },
   {
     "entryId": "derrick-coleman-76ers-2003-sixers-legends",
@@ -1343,5 +1282,76 @@
     "rings": 0,
     "draftYear": 1969,
     "season": 1981
+  },
+  {
+    "entryId": "darryl-dawkins-76ers-1978-sixers-legends",
+    "playerId": 1989,
+    "name": "Darryl Dawkins",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1975,
+    "season": 1978
+  },
+  {
+    "entryId": "dave-gambee-nationals-1962-sixers-legends",
+    "playerId": 2429,
+    "name": "Dave Gambee",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Hawks",
+      "76ers",
+      "Rockets",
+      "Bucks",
+      "Warriors"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1958,
+    "season": 1962
+  },
+  {
+    "entryId": "larry-costello-nationals-1959-sixers-legends",
+    "playerId": 1850,
+    "name": "Larry Costello",
+    "number": 6,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1959
   }
 ]

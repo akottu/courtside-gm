@@ -640,14 +640,14 @@ export default function CpuPage() {
               </label>
             </div>
             {!isSearching && (
-              <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Pool groups">
+              <div className="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap" role="tablist" aria-label="Pool groups">
                 {POOL_CATEGORIES.map((g) => (
                   <button
                     key={g.label}
                     role="tab"
                     aria-selected={g.label === group}
                     onClick={() => pickGroup(g.label)}
-                    className={`min-h-10 shrink-0 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-semibold transition ${
+                    className={`min-h-10 whitespace-nowrap rounded-full border px-2 text-[13px] font-semibold transition sm:px-3.5 ${
                       g.label === group
                         ? "border-brand-500 bg-brand-selected text-brand-400"
                         : "border-neutral-800 text-neutral-300 hover:border-neutral-600"

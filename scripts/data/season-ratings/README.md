@@ -31,8 +31,14 @@ python3 season_numbers.py     # season_numbers.json: each version's number (seas
                               # jg_numbers.json, every number a player wore per franchise, when he wore one)
 python3 checkasks.py          # asked-for numbers that disagree with jg_numbers.json, to re-check
 python3 build_pools.py ../../..  # builds every pool from its rule (see the top of the file); hand-picked
-                                 # pools keep their players and take their prime seasons
+                                 # pools take their members from hand_pools.py and their prime seasons
 (map_pools.py, the first pass that kept every pool's entries and only picked seasons, is kept for reference.)
+
+hand_pools.py says who is in each hand-picked pool and where the list comes from: the rankings
+(lists/*.txt, each with its source on top), the films and their characters, family, Olympians,
+retired numbers, 2K covers, dunk champions. editorial.json holds the judgement pools (Clutch,
+Fan Favorites...) as chosen. birth/ is Basketball-Reference's birthplace pages (every player born
+outside the US); versions.py turns it into each player's country, with the exceptions it lists.
 
 new_ids.json keeps the ids given to players the game didn't have (from 1000 up): commit it, never renumber.
 npx tsx scripts/data/build-pool-data.ts   # then rebuild the compact pool data (from the repo root)

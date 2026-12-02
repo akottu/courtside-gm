@@ -156,30 +156,6 @@
     "season": 2000
   },
   {
-    "entryId": "george-mikan-lakers-1951-big-men",
-    "playerId": 40,
-    "name": "George Mikan",
-    "number": 99,
-    "positions": [
-      "C"
-    ],
-    "era": "1940s-1950s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "2x Champion",
-      "3x Scoring Champ",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
     "entryId": "giannis-antetokounmpo-bucks-2021-big-men",
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
@@ -389,29 +365,6 @@
     "season": 1970
   },
   {
-    "entryId": "alex-groza-olympians-1950-big-men",
-    "playerId": 327,
-    "name": "Alex Groza",
-    "number": 15,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Olympians",
-    "teams": [
-      "Olympians"
-    ],
-    "rating": 95,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1950
-  },
-  {
     "entryId": "anthony-davis-lakers-2020-big-men",
     "playerId": 47,
     "name": "Anthony Davis",
@@ -514,30 +467,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 2011
-  },
-  {
-    "entryId": "joe-fulks-warriors-1947-big-men",
-    "playerId": 2406,
-    "name": "Joe Fulks",
-    "number": 10,
-    "positions": [
-      "PF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 95,
-    "accolades": [
-      "Champion",
-      "Scoring Champ",
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1947
   },
   {
     "entryId": "charles-barkley-suns-1993-big-men",
@@ -669,7 +598,7 @@
       "2x Scoring Champ",
       "5x All-NBA"
     ],
-    "country": "USA",
+    "country": "Cameroon",
     "rings": 0,
     "draftYear": null,
     "season": 2023
@@ -844,32 +773,6 @@
     "season": 1976
   },
   {
-    "entryId": "dolph-schayes-nationals-1955-big-men",
-    "playerId": 268,
-    "name": "Dolph Schayes",
-    "number": 4,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals",
-      "76ers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "Champion",
-      "6x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1955
-  },
-  {
     "entryId": "zelmo-beaty-stars-1971-big-men",
     "playerId": 1258,
     "name": "Zelmo Beaty",
@@ -947,57 +850,6 @@
     "season": 1974
   },
   {
-    "entryId": "bob-pettit-hawks-1963-big-men",
-    "playerId": 39,
-    "name": "Bob Pettit",
-    "number": 9,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "2x Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1963
-  },
-  {
-    "entryId": "ed-macauley-celtics-1952-big-men",
-    "playerId": 350,
-    "name": "Ed Macauley",
-    "number": 22,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Bombers",
-      "Hawks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1952
-  },
-  {
     "entryId": "elvin-hayes-bullets-1975-big-men",
     "playerId": 262,
     "name": "Elvin Hayes",
@@ -1048,6 +900,30 @@
     "rings": 2,
     "draftYear": 1973,
     "season": 1975
+  },
+  {
+    "entryId": "george-mikan-lakers-1951-big-men",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "3x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1951
   },
   {
     "entryId": "jayson-tatum-celtics-2025-big-men",
@@ -1102,54 +978,6 @@
     "season": 2014
   },
   {
-    "entryId": "neil-johnston-warriors-1956-big-men",
-    "playerId": 3150,
-    "name": "Neil Johnston",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Champion",
-      "3x Scoring Champ",
-      "4x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1956
-  },
-  {
-    "entryId": "vern-mikkelsen-lakers-1952-big-men",
-    "playerId": 3889,
-    "name": "Vern Mikkelsen",
-    "number": 19,
-    "positions": [
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x Champion",
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1952
-  },
-  {
     "entryId": "andrei-kirilenko-jazz-2004-big-men",
     "playerId": 506,
     "name": "Andrei Kirilenko",
@@ -1201,6 +1029,31 @@
     "rings": 0,
     "draftYear": 2009,
     "season": 2015
+  },
+  {
+    "entryId": "bob-pettit-hawks-1963-big-men",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1963
   },
   {
     "entryId": "bobby-jones-nuggets-1978-big-men",
@@ -1282,7 +1135,7 @@
       "2x All-NBA",
       "7x All-Star"
     ],
-    "country": "USA",
+    "country": "DR Congo",
     "rings": 0,
     "draftYear": null,
     "season": 2001
@@ -1450,31 +1303,6 @@
     "season": 1987
   },
   {
-    "entryId": "larry-foust-pistons-1955-big-men",
-    "playerId": 352,
-    "name": "Larry Foust",
-    "number": 16,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Lakers",
-      "Hawks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1955
-  },
-  {
     "entryId": "marc-gasol-grizzlies-2015-big-men",
     "playerId": 186,
     "name": "Marc Gasol",
@@ -1628,7 +1456,7 @@
       "5x All-Star",
       "All-Defense"
     ],
-    "country": "USA",
+    "country": "Dominican Republic",
     "rings": 0,
     "draftYear": null,
     "season": 2018
@@ -1683,29 +1511,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2005
-  },
-  {
-    "entryId": "arnie-risen-royals-1949-big-men",
-    "playerId": 4597,
-    "name": "Arnie Risen",
-    "number": 14,
-    "positions": [
-      "C"
-    ],
-    "era": "1940s-1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals",
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1949
   },
   {
     "entryId": "bam-adebayo-heat-2020-big-men",
@@ -1816,31 +1621,6 @@
     "season": 2023
   },
   {
-    "entryId": "harry-gallatin-knicks-1954-big-men",
-    "playerId": 2426,
-    "name": "Harry Gallatin",
-    "number": 11,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1954
-  },
-  {
     "entryId": "horace-grant-bulls-1992-big-men",
     "playerId": 361,
     "name": "Horace Grant",
@@ -1942,7 +1722,7 @@
       "2x Champion",
       "2x All-Defense"
     ],
-    "country": "USA",
+    "country": "United Kingdom",
     "rings": 2,
     "draftYear": null,
     "season": 2026
@@ -2004,6 +1784,7 @@
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
+    "doubleZero": true,
     "positions": [
       "C"
     ],
@@ -2136,31 +1917,6 @@
     "season": 1970
   },
   {
-    "entryId": "stan-miasek-falcons-1947-big-men",
-    "playerId": 3880,
-    "name": "Stan Miasek",
-    "number": 14,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1940s-1950s",
-    "team": "Falcons",
-    "teams": [
-      "Falcons",
-      "Stags",
-      "Bullets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1947
-  },
-  {
     "entryId": "terry-cummings-bucks-1985-big-men",
     "playerId": 426,
     "name": "Terry Cummings",
@@ -2191,31 +1947,6 @@
     "season": 1985
   },
   {
-    "entryId": "tom-heinsohn-celtics-1963-big-men",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "6x Champion",
-      "3x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 6,
-    "draftYear": null,
-    "season": 1963
-  },
-  {
     "entryId": "yao-ming-rockets-2009-big-men",
     "playerId": 41,
     "name": "Yao Ming",
@@ -2237,6 +1968,30 @@
     "rings": 0,
     "draftYear": null,
     "season": 2009
+  },
+  {
+    "entryId": "alex-groza-olympians-1951-big-men",
+    "playerId": 327,
+    "name": "Alex Groza",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Olympians",
+    "teams": [
+      "Olympians"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
   },
   {
     "entryId": "alperen-sengun-rockets-2025-big-men",
@@ -2280,7 +2035,7 @@
       "All-NBA",
       "All-Star"
     ],
-    "country": "",
+    "country": "USA",
     "rings": 2,
     "draftYear": 2005,
     "season": 2012
@@ -2654,26 +2409,30 @@
     "season": 1994
   },
   {
-    "entryId": "don-otten-blackhawks-1950-big-men",
-    "playerId": 4230,
-    "name": "Don Otten",
-    "number": 15,
+    "entryId": "dolph-schayes-nationals-1958-big-men",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
     "positions": [
+      "PF",
       "C"
     ],
-    "era": "1950s",
-    "team": "Blackhawks",
+    "era": "1950s-1960s",
+    "team": "Nationals",
     "teams": [
-      "Blackhawks",
-      "Pistons",
-      "Hawks"
+      "Nationals",
+      "76ers"
     ],
     "rating": 89,
-    "accolades": [],
+    "accolades": [
+      "Champion",
+      "9x All-NBA",
+      "8x All-Star"
+    ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 1950
+    "season": 1958
   },
   {
     "entryId": "gus-johnson-bullets-1971-big-men",
@@ -3171,10 +2930,35 @@
     "accolades": [
       "3x All-Defense"
     ],
-    "country": "Congo",
+    "country": "Republic of the Congo",
     "rings": 0,
     "draftYear": null,
     "season": 2014
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-1963-big-men",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "6x Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1963
   },
   {
     "entryId": "tyson-chandler-knicks-2013-big-men",
@@ -3251,7 +3035,7 @@
     "accolades": [
       "All-NBA"
     ],
-    "country": "",
+    "country": "USA",
     "rings": 0,
     "draftYear": 2004,
     "season": 2014
@@ -3660,37 +3444,10 @@
     ],
     "rating": 88,
     "accolades": [],
-    "country": "",
+    "country": "Switzerland",
     "rings": 0,
     "draftYear": 2014,
     "season": 2021
-  },
-  {
-    "entryId": "clyde-lovellette-hawks-1961-big-men",
-    "playerId": 3585,
-    "name": "Clyde Lovellette",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Lakers",
-      "Royals",
-      "Celtics"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1952,
-    "season": 1961
   },
   {
     "entryId": "danny-manning-clippers-1992-big-men",
@@ -3847,7 +3604,7 @@
       "2x Sixth Man",
       "All-Star"
     ],
-    "country": "USA",
+    "country": "Germany",
     "rings": 0,
     "draftYear": null,
     "season": 1993
@@ -3971,28 +3728,28 @@
     "season": 1984
   },
   {
-    "entryId": "kenny-sears-knicks-1959-big-men",
-    "playerId": 4819,
-    "name": "Kenny Sears",
-    "number": 12,
+    "entryId": "joe-fulks-warriors-1947-big-men",
+    "playerId": 2406,
+    "name": "Joe Fulks",
+    "number": 10,
     "positions": [
-      "PF",
-      "SF"
+      "PF"
     ],
-    "era": "1950s-1960s",
-    "team": "Knicks",
+    "era": "1940s-1950s",
+    "team": "Warriors",
     "teams": [
-      "Knicks",
       "Warriors"
     ],
     "rating": 88,
     "accolades": [
-      "2x All-Star"
+      "Champion",
+      "Scoring Champ",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 1953,
-    "season": 1959
+    "rings": 1,
+    "draftYear": null,
+    "season": 1947
   },
   {
     "entryId": "kenyon-martin-nets-2004-big-men",
@@ -4207,31 +3964,6 @@
     "season": 1978
   },
   {
-    "entryId": "maurice-stokes-royals-1956-big-men",
-    "playerId": 5096,
-    "name": "Maurice Stokes",
-    "number": 12,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1955,
-    "season": 1956
-  },
-  {
     "entryId": "nate-thurmond-warriors-1974-big-men",
     "playerId": 95,
     "name": "Nate Thurmond",
@@ -4257,6 +3989,30 @@
     "season": 1974
   },
   {
+    "entryId": "neil-johnston-warriors-1956-big-men",
+    "playerId": 3150,
+    "name": "Neil Johnston",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "3x Scoring Champ",
+      "4x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1956
+  },
+  {
     "entryId": "nen-nuggets-2011-big-men",
     "playerId": 2857,
     "name": "Nenê",
@@ -4274,7 +4030,7 @@
     ],
     "rating": 88,
     "accolades": [],
-    "country": "",
+    "country": "Brazil",
     "rings": 0,
     "draftYear": 2002,
     "season": 2011
@@ -4431,39 +4187,10 @@
     "accolades": [
       "All-Star"
     ],
-    "country": "USA",
+    "country": "Serbia",
     "rings": 0,
     "draftYear": null,
     "season": 2002
-  },
-  {
-    "entryId": "walt-bellamy-zephyrs-1963-big-men",
-    "playerId": 320,
-    "name": "Walt Bellamy",
-    "number": 8,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Zephyrs",
-    "teams": [
-      "Zephyrs",
-      "Packers",
-      "Bullets",
-      "Knicks",
-      "Pistons",
-      "Hawks",
-      "Jazz"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1963
   },
   {
     "entryId": "zach-randolph-grizzlies-2011-big-men",
@@ -4495,48 +4222,108 @@
     "season": 2011
   },
   {
-    "entryId": "george-ratkovicz-nationals-1950-big-men",
-    "playerId": 4508,
-    "name": "George Ratkovicz",
-    "number": 6,
+    "entryId": "aaron-gordon-nuggets-2024-big-men",
+    "playerId": 296,
+    "name": "Aaron Gordon",
+    "number": 50,
     "positions": [
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1950s",
-    "team": "Nationals",
+    "era": "2010s-2020s",
+    "team": "Nuggets",
     "teams": [
-      "Nationals",
-      "Hawks"
+      "Nuggets",
+      "Magic"
     ],
     "rating": 87,
-    "accolades": [],
-    "country": "",
-    "rings": 0,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
     "draftYear": null,
-    "season": 1950
+    "season": 2024
   },
   {
-    "entryId": "jack-nichols-capitols-1949-big-men",
-    "playerId": 4116,
-    "name": "Jack Nichols",
-    "number": 15,
+    "entryId": "antonio-mcdyess-nuggets-2001-big-men",
+    "playerId": 373,
+    "name": "Antonio McDyess",
+    "number": 24,
     "positions": [
       "PF"
     ],
-    "era": "1940s-1950s",
-    "team": "Capitols",
+    "era": "1990s-2010s",
+    "team": "Nuggets",
     "teams": [
-      "Capitols",
-      "Blackhawks",
-      "Hawks",
-      "Celtics"
+      "Nuggets",
+      "Suns",
+      "Pistons",
+      "Spurs"
     ],
     "rating": 87,
-    "accolades": [],
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1949
+    "season": 2001
+  },
+  {
+    "entryId": "brandon-ingram-pelicans-2020-big-men",
+    "playerId": 291,
+    "name": "Brandon Ingram",
+    "number": 14,
+    "positions": [
+      "PF",
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Lakers",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "ed-macauley-celtics-1952-big-men",
+    "playerId": 350,
+    "name": "Ed Macauley",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bombers",
+      "Hawks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
   },
   {
     "entryId": "jim-brewer-cavaliers-1976-big-men",
@@ -4617,29 +4404,105 @@
     "season": 1980
   },
   {
-    "entryId": "red-rocha-nationals-1952-big-men",
-    "playerId": 4648,
-    "name": "Red Rocha",
+    "entryId": "larry-foust-pistons-1955-big-men",
+    "playerId": 352,
+    "name": "Larry Foust",
     "number": 16,
     "positions": [
       "C"
     ],
-    "era": "1940s-1950s",
-    "team": "Nationals",
+    "era": "1950s-1960s",
+    "team": "Pistons",
     "teams": [
-      "Nationals",
-      "Bombers",
-      "Bullets",
-      "Pistons"
+      "Pistons",
+      "Lakers",
+      "Hawks"
     ],
     "rating": 87,
     "accolades": [
-      "2x All-Star"
+      "2x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1952
+    "season": 1955
+  },
+  {
+    "entryId": "mychal-thompson-trail-blazers-1984-big-men",
+    "playerId": 5241,
+    "name": "Mychal Thompson",
+    "number": 43,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Spurs",
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "Bahamas",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1984
+  },
+  {
+    "entryId": "ralph-sampson-rockets-1986-big-men",
+    "playerId": 345,
+    "name": "Ralph Sampson",
+    "number": 50,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors",
+      "Kings",
+      "Bullets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "robert-horry-lakers-2002-big-men",
+    "playerId": 112,
+    "name": "Robert Horry",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Rockets",
+      "Spurs"
+    ],
+    "rating": 87,
+    "accolades": [
+      "5x Champion"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 2002
   },
   {
     "entryId": "steve-mix-76ers-1975-big-men",
@@ -4693,5 +4556,162 @@
     "rings": 0,
     "draftYear": 1974,
     "season": 1978
+  },
+  {
+    "entryId": "vern-mikkelsen-lakers-1952-big-men",
+    "playerId": 3889,
+    "name": "Vern Mikkelsen",
+    "number": 19,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "vin-baker-supersonics-1998-big-men",
+    "playerId": 362,
+    "name": "Vin Baker",
+    "number": 42,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Bucks",
+      "Celtics",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "walt-bellamy-zephyrs-1963-big-men",
+    "playerId": 320,
+    "name": "Walt Bellamy",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Zephyrs",
+    "teams": [
+      "Zephyrs",
+      "Packers",
+      "Bullets",
+      "Knicks",
+      "Pistons",
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "clyde-lovellette-hawks-1961-big-men",
+    "playerId": 3585,
+    "name": "Clyde Lovellette",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Lakers",
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1952,
+    "season": 1961
+  },
+  {
+    "entryId": "harry-gallatin-knicks-1954-big-men",
+    "playerId": 2426,
+    "name": "Harry Gallatin",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "kenny-sears-knicks-1959-big-men",
+    "playerId": 4819,
+    "name": "Kenny Sears",
+    "number": 12,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1953,
+    "season": 1959
   }
 ]

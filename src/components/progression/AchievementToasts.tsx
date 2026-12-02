@@ -8,13 +8,14 @@ import { ACHIEVEMENT_COUNT, type Reward } from "@/domain/progression/achievement
 import { RINGS, nameStyle } from "@/domain/progression/cosmetics";
 import type { Player } from "@/domain/types";
 import playersData from "@/content/players.json";
+import { jerseyNumber } from "@/domain/types";
 
 const PLAYERS = new Map((playersData as Player[]).map((p) => [p.id, p]));
 
 export function RewardPreview({ reward, size = 40 }: { reward: Reward; size?: number }) {
   if (reward.kind === "jersey") {
     const p = PLAYERS.get(reward.playerId);
-    return p ? <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-10 w-10" /> : null;
+    return p ? <PlayerSilhouette teams={p.teams} number={jerseyNumber(p)} name={p.name} className="h-10 w-10" /> : null;
   }
   if (reward.kind === "ring") {
     return (

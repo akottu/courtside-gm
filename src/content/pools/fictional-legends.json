@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "fictional-legends-90001",
+    "entryId": "the-monstars-moron-mountain-fictional-legends",
     "playerId": 90001,
     "name": "The Monstars",
     "number": 0,
@@ -13,210 +13,129 @@
     "teams": [
       "Moron Mountain"
     ],
-    "rating": 49,
+    "rating": 90,
     "accolades": [
-      "Stolen NBA Talent",
-      "Space Jam Villains"
+      "Space Jam",
+      "Five NBA players' stolen talent"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null
   },
   {
-    "entryId": "fictional-legends-90002",
-    "playerId": 90002,
-    "name": "Bo Cruz",
-    "number": 22,
+    "entryId": "the-brow-goon-squad-fictional-legends",
+    "playerId": 90019,
+    "name": "The Brow",
+    "number": 3,
     "positions": [
-      "SF",
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Goon Squad",
+    "teams": [
+      "Goon Squad"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Space Jam: A New Legacy",
+      "Goon Squad"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "chronos-goon-squad-fictional-legends",
+    "playerId": 90020,
+    "name": "Chronos",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Goon Squad",
+    "teams": [
+      "Goon Squad"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Space Jam: A New Legacy",
+      "Goon Squad"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "wet-fire-goon-squad-fictional-legends",
+    "playerId": 90021,
+    "name": "Wet-Fire",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Goon Squad",
+    "teams": [
+      "Goon Squad"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Space Jam: A New Legacy",
+      "Goon Squad"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "arachnneka-goon-squad-fictional-legends",
+    "playerId": 90023,
+    "name": "Arachnneka",
+    "number": 30,
+    "positions": [
       "PF"
     ],
     "era": "2020s",
-    "team": "76ers",
+    "team": "Goon Squad",
     "teams": [
-      "76ers"
+      "Goon Squad"
     ],
-    "rating": 47,
+    "rating": 84,
     "accolades": [
-      "Discovered in Spain",
-      "Hustle Star"
+      "Space Jam: A New Legacy",
+      "Goon Squad"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null
   },
   {
-    "entryId": "fictional-legends-90003",
-    "playerId": 90003,
-    "name": "Jesus Shuttlesworth",
-    "number": 34,
+    "entryId": "white-mamba-goon-squad-fictional-legends",
+    "playerId": 90022,
+    "name": "White Mamba",
+    "number": 3,
     "positions": [
       "SG",
       "SF"
     ],
-    "era": "1990s",
-    "team": "Big State",
+    "era": "2020s",
+    "team": "Goon Squad",
     "teams": [
-      "Big State"
+      "Goon Squad"
     ],
-    "rating": 45,
+    "rating": 84,
     "accolades": [
-      "He Got Game",
-      "Elite Scorer"
+      "Space Jam: A New Legacy",
+      "Goon Squad"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null
   },
   {
-    "entryId": "fictional-legends-90004",
-    "playerId": 90004,
-    "name": "Neon Boudreaux",
-    "number": 42,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Western University",
-    "teams": [
-      "Western University"
-    ],
-    "rating": 45,
-    "accolades": [
-      "Blue Chip Recruit",
-      "Dominant Big Man"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "fictional-legends-90005",
-    "playerId": 90005,
-    "name": "Butch McRae",
-    "number": 10,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Western University",
-    "teams": [
-      "Western University"
-    ],
-    "rating": 44,
-    "accolades": [
-      "Blue Chip Recruit",
-      "Floor General"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "fictional-legends-90006",
-    "playerId": 90006,
-    "name": "Calvin Cambridge",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Knights",
-    "teams": [
-      "Knights"
-    ],
-    "rating": 48,
-    "accolades": [
-      "Like Mike",
-      "MJ's Magic Shoes"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "fictional-legends-90007",
-    "playerId": 90007,
-    "name": "Jackie Moon",
-    "number": 33,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1970s",
-    "team": "Flint Tropics",
-    "teams": [
-      "Flint Tropics"
-    ],
-    "rating": 32,
-    "accolades": [
-      "Love Me Sexy",
-      "Semi-Pro Legend"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "fictional-legends-90008",
-    "playerId": 90008,
-    "name": "Uncle Drew",
-    "number": 2,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Harlem",
-    "teams": [
-      "Harlem"
-    ],
-    "rating": 44,
-    "accolades": [
-      "Get Buckets",
-      "Streetball Legend"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "fictional-legends-90009",
-    "playerId": 90009,
-    "name": "Sidney Deane",
-    "number": 21,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Venice Beach",
-    "teams": [
-      "Venice Beach"
-    ],
-    "rating": 41,
-    "accolades": [
-      "Hustler",
-      "White Men Can't Jump"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "fictional-legends-90010",
-    "playerId": 90010,
-    "name": "Billy Hoyle",
-    "number": 15,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Venice Beach",
-    "teams": [
-      "Venice Beach"
-    ],
-    "rating": 40,
-    "accolades": [
-      "Can't Jump",
-      "Sharpshooter"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "fictional-legends-90011",
+    "entryId": "kermit-wilts-celtics-fictional-legends",
     "playerId": 90011,
     "name": "Kermit Wilts",
     "number": 1,
@@ -229,16 +148,376 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 46,
+    "rating": 79,
     "accolades": [
-      "Hustle Villain",
-      "Physical Freak"
+      "Hustle",
+      "Top draft prospect"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null
   },
   {
-    "entryId": "fictional-legends-90012",
+    "entryId": "uncle-drew-harlem-fictional-legends",
+    "playerId": 90008,
+    "name": "Uncle Drew",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Uncle Drew",
+      "Streetball legend"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "bo-cruz-76ers-fictional-legends",
+    "playerId": 90002,
+    "name": "Bo Cruz",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Hustle",
+      "Discovered in Spain"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "big-fella-harlem-fictional-legends",
+    "playerId": 90013,
+    "name": "Big Fella",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Uncle Drew",
+      "Streetball legend"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "calvin-cambridge-knights-fictional-legends",
+    "playerId": 90006,
+    "name": "Calvin Cambridge",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Knights",
+    "teams": [
+      "Knights"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Like Mike",
+      "Youngest player in the NBA",
+      "Magic shoes"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jesus-shuttlesworth-big-state-fictional-legends",
+    "playerId": 90003,
+    "name": "Jesus Shuttlesworth",
+    "number": 34,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Big State",
+    "teams": [
+      "Big State"
+    ],
+    "rating": 74,
+    "accolades": [
+      "He Got Game",
+      "Top recruit in the country"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "neon-boudreaux-western-university-fictional-legends",
+    "playerId": 90004,
+    "name": "Neon Boudreaux",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Western University",
+    "teams": [
+      "Western University"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Blue Chips",
+      "Blue-chip recruit"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "lights-harlem-fictional-legends",
+    "playerId": 90015,
+    "name": "Lights",
+    "number": 31,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Uncle Drew",
+      "Streetball legend"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "betty-lou-harlem-fictional-legends",
+    "playerId": 90017,
+    "name": "Betty Lou",
+    "number": 9,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Uncle Drew",
+      "Streetball legend"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "preacher-harlem-fictional-legends",
+    "playerId": 90014,
+    "name": "Preacher",
+    "number": 4,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Uncle Drew",
+      "Streetball legend"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "butch-mcrae-western-university-fictional-legends",
+    "playerId": 90005,
+    "name": "Butch McRae",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Western University",
+    "teams": [
+      "Western University"
+    ],
+    "rating": 70,
+    "accolades": [
+      "Blue Chips",
+      "Blue-chip recruit"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "casper-harlem-fictional-legends",
+    "playerId": 90018,
+    "name": "Casper",
+    "number": 0,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 70,
+    "accolades": [
+      "Uncle Drew",
+      "Streetball legend"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "doubleZero": true
+  },
+  {
+    "entryId": "jimmy-chitwood-hickory-fictional-legends",
+    "playerId": 90025,
+    "name": "Jimmy Chitwood",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Hickory",
+    "teams": [
+      "Hickory"
+    ],
+    "rating": 70,
+    "accolades": [
+      "Hoosiers",
+      "State champion"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "ricky-roe-western-university-fictional-legends",
+    "playerId": 90024,
+    "name": "Ricky Roe",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Western University",
+    "teams": [
+      "Western University"
+    ],
+    "rating": 68,
+    "accolades": [
+      "Blue Chips",
+      "Blue-chip recruit"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "sidney-deane-venice-beach-fictional-legends",
+    "playerId": 90009,
+    "name": "Sidney Deane",
+    "number": 21,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Venice Beach",
+    "teams": [
+      "Venice Beach"
+    ],
+    "rating": 68,
+    "accolades": [
+      "White Men Can't Jump",
+      "Playground hustler"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "billy-hoyle-venice-beach-fictional-legends",
+    "playerId": 90010,
+    "name": "Billy Hoyle",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Venice Beach",
+    "teams": [
+      "Venice Beach"
+    ],
+    "rating": 66,
+    "accolades": [
+      "White Men Can't Jump",
+      "Playground hustler"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "boots-harlem-fictional-legends",
+    "playerId": 90016,
+    "name": "Boots",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 66,
+    "accolades": [
+      "Uncle Drew",
+      "Streetball legend"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "scott-howard-beavers-fictional-legends",
     "playerId": 90012,
     "name": "Scott Howard",
     "number": 42,
@@ -250,12 +529,36 @@
     "teams": [
       "Beavers"
     ],
-    "rating": 38,
+    "rating": 60,
     "accolades": [
       "Teen Wolf",
-      "Werewolf Dunker"
+      "Werewolf dunker"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "jackie-moon-flint-tropics-fictional-legends",
+    "playerId": 90007,
+    "name": "Jackie Moon",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s",
+    "team": "Flint Tropics",
+    "teams": [
+      "Flint Tropics"
+    ],
+    "rating": 48,
+    "accolades": [
+      "Semi-Pro",
+      "Owner, coach and power forward"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
   }
 ]

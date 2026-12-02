@@ -37,6 +37,8 @@ export interface ModeRosterSlot {
   number: number | null;
   season?: number;
   positions?: string[];
+  /** He wore "00" (number is 0). */
+  double_zero?: boolean;
 }
 
 /** Convert a generic (RosterEntry | null)[] into SavedRosterSlot[] for the DB. */
@@ -54,6 +56,7 @@ export function serializeModeRoster(roster: (RosterEntry | null)[], positionLabe
             team: entry.player.teams?.[0] ?? null,
             number: entry.player.number ?? null,
             ...(entry.player.season ? { season: entry.player.season, positions: entry.player.positions } : {}),
+            ...(entry.player.doubleZero ? { double_zero: true } : {}),
           },
         ]
       : [],
