@@ -261,10 +261,12 @@ test("a GM whose clock runs out passes, and the draft still finishes legally", (
 // Re-recorded Dec 1 2026: every NBA player rated under 65 lifted to 65–69 (data only).
 // Re-recorded Dec 2 2026: pool entries carrying another player's id fixed (data only).
 // Re-recorded Dec 2 2026 again: non-NBA entries rated under 50 (data only).
+// Re-recorded Dec 2 2026, third time: pool entries became season versions (each one's
+// season rating, positions and honours; data only).
 test("sealed group drafts are unchanged by the round-by-round refactor (golden digest)", () => {
   const { execSync } = require("node:child_process") as typeof import("node:child_process");
   const out = execSync("npx tsx tests/groupGolden.ts", { encoding: "utf8" }).trim();
-  assert.equal(out, "192 group drafts digest 9d26d9a808682eaabec034cce43dc5761175c6a0073330921b8780d7eaf9fa3a");
+  assert.equal(out, "192 group drafts digest d39abc19c324455bd4c417479fe80be70149b0d6aa2af1d3a9043c37d66f1beb");
 });
 
 test("group CPU seats have the seven CPU tiers, and old easy/medium/hard seats still read", () => {

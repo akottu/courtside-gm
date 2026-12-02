@@ -41,6 +41,10 @@ export const DEV_NOTES: DevNote[] = [
         "The AI GMs now earn coins like anyone and spend them on what they've earned: jerseys, name colors, rings, titles, pools and modes. Each roots for a team.",
       ],
       [
+        "Player seasons",
+        "Every player in the pools is now one of his seasons, like 2009 Kobe Bryant or 2016 LeBron James, with that season's team, rating and position and the honors he had by then. The card shows the year. A draft never deals two seasons of one player, and Franchise of the Month can list several seasons of a player, but never the same one twice in a month.",
+      ],
+      [
         "Live team score",
         "Every draft screen shows both teams' scores as players are won, so you can see where your team is heading before the draft ends.",
       ],
@@ -60,6 +64,10 @@ export const DEV_NOTES: DevNote[] = [
       [
         "New rating colors",
         "Player ratings now run Bronze, Silver, Gold, Platinum and Diamond, each a metal with a shine on the draft card, and celebrities have their own pink.",
+      ],
+      [
+        "New player ratings",
+        "Ratings now come from each season's real impact, measured against that season's league: 80 is a solid starter, the best seasons ever reach 99, and honors like MVP, Finals MVP and All-NBA count for a lot.",
       ],
       ["No tiers on your ratings", "Your mode ratings are just numbers now, without Bronze-to-Diamond labels."],
       [

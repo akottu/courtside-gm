@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "lebron-james-cavaliers-2020s-stars",
+    "entryId": "lebron-james-cavaliers-2009-2020s-stars",
     "playerId": 2,
     "name": "LeBron James",
     "number": 23,
@@ -9,48 +9,50 @@
       "PF",
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2000s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers",
       "Heat",
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 98,
     "accolades": [
-      "4x MVP",
-      "4x Champion",
-      "All-Time Leading Scorer"
+      "MVP",
+      "Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": 2003
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2009
   },
   {
-    "entryId": "nikola-jokic-nuggets-2020s-stars",
+    "entryId": "nikola-jokic-nuggets-2023-2020s-stars",
     "playerId": 8,
     "name": "Nikola Jokic",
     "number": 15,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Nuggets",
     "teams": [
       "Nuggets"
     ],
-    "rating": 97,
+    "rating": 99,
     "accolades": [
-      "3x MVP",
+      "2x MVP",
       "Champion",
       "Finals MVP"
     ],
     "country": "Serbia",
     "rings": 1,
-    "draftYear": 2014
+    "draftYear": 2014,
+    "season": 2023
   },
   {
-    "entryId": "giannis-antetokounmpo-bucks-2020s-stars",
+    "entryId": "giannis-antetokounmpo-bucks-2021-2020s-stars",
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 34,
@@ -59,12 +61,12 @@
       "SF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 96,
+    "rating": 97,
     "accolades": [
       "2x MVP",
       "Champion",
@@ -72,10 +74,11 @@
     ],
     "country": "Greece",
     "rings": 1,
-    "draftYear": 2013
+    "draftYear": 2013,
+    "season": 2021
   },
   {
-    "entryId": "kevin-durant-supersonics-thunder-2020s-stars",
+    "entryId": "kevin-durant-thunder-2014-2020s-stars",
     "playerId": 16,
     "name": "Kevin Durant",
     "number": 35,
@@ -83,48 +86,50 @@
       "SF",
       "PF"
     ],
-    "era": "2000s-2020s",
-    "team": "SuperSonics/Thunder",
+    "era": "2010s",
+    "team": "Thunder",
     "teams": [
-      "SuperSonics/Thunder",
+      "Thunder",
       "Warriors",
       "Suns"
     ],
-    "rating": 94,
+    "rating": 95,
     "accolades": [
-      "2x Champion",
       "MVP",
-      "2x Finals MVP"
+      "4x Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": 2007
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
   },
   {
-    "entryId": "stephen-curry-warriors-2020s-stars",
+    "entryId": "stephen-curry-warriors-2022-2020s-stars",
     "playerId": 17,
     "name": "Stephen Curry",
     "number": 30,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 95,
+    "rating": 94,
     "accolades": [
-      "4x Champion",
       "2x MVP",
-      "Greatest Shooter Ever"
+      "4x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
     "rings": 4,
-    "draftYear": 2009
+    "draftYear": 2009,
+    "season": 2022
   },
   {
-    "entryId": "james-harden-rockets-2020s-stars",
+    "entryId": "james-harden-rockets-2020-2020s-stars",
     "playerId": 26,
     "name": "James Harden",
     "number": 13,
@@ -132,7 +137,7 @@
       "SG",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Rockets",
     "teams": [
       "Rockets",
@@ -143,21 +148,23 @@
     "rating": 94,
     "accolades": [
       "MVP",
-      "3x Scoring Champ"
+      "3x Scoring Champ",
+      "7x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2009
+    "draftYear": 2009,
+    "season": 2020
   },
   {
-    "entryId": "chris-paul-hornets-2020s-stars",
+    "entryId": "chris-paul-hornets-2008-2020s-stars",
     "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2000s",
     "team": "Hornets",
     "teams": [
       "Hornets",
@@ -165,17 +172,19 @@
       "Rockets",
       "Suns"
     ],
-    "rating": 92,
+    "rating": 96,
     "accolades": [
-      "Assists Leader",
-      "Steals Leader"
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2005
+    "draftYear": 2005,
+    "season": 2008
   },
   {
-    "entryId": "kawhi-leonard-spurs-2020s-stars",
+    "entryId": "kawhi-leonard-spurs-2016-2020s-stars",
     "playerId": 42,
     "name": "Kawhi Leonard",
     "number": 2,
@@ -183,24 +192,26 @@
       "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Spurs",
     "teams": [
       "Spurs",
       "Raptors",
       "Clippers"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
-      "2x Champion",
-      "2x Finals MVP"
+      "Champion",
+      "Finals MVP",
+      "2x DPOY"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": 2011
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2016
   },
   {
-    "entryId": "luka-doncic-mavericks-2020s-stars",
+    "entryId": "luka-doncic-mavericks-2024-2020s-stars",
     "playerId": 43,
     "name": "Luka Doncic",
     "number": 77,
@@ -208,7 +219,7 @@
       "PG",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -217,58 +228,65 @@
     "rating": 95,
     "accolades": [
       "Scoring Champ",
-      "5x All-NBA First Team"
+      "5x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "Slovenia",
     "rings": 0,
-    "draftYear": 2018
+    "draftYear": 2018,
+    "season": 2024
   },
   {
-    "entryId": "shai-gilgeous-alexander-thunder-2020s-stars",
+    "entryId": "shai-gilgeous-alexander-thunder-2025-2020s-stars",
     "playerId": 44,
     "name": "Shai Gilgeous-Alexander",
     "number": 2,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Thunder",
     "teams": [
       "Thunder"
     ],
-    "rating": 96,
+    "rating": 98,
     "accolades": [
       "MVP",
-      "Scoring Champ"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "Canada",
-    "rings": 0,
-    "draftYear": 2018
+    "rings": 1,
+    "draftYear": 2018,
+    "season": 2025
   },
   {
-    "entryId": "joel-embiid-76ers-2020s-stars",
+    "entryId": "joel-embiid-76ers-2023-2020s-stars",
     "playerId": 45,
     "name": "Joel Embiid",
     "number": 21,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 92,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "Scoring Champ"
+      "2x Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2014
+    "draftYear": 2014,
+    "season": 2023
   },
   {
-    "entryId": "jayson-tatum-celtics-2020s-stars",
+    "entryId": "jayson-tatum-celtics-2022-2020s-stars",
     "playerId": 46,
     "name": "Jayson Tatum",
     "number": 0,
@@ -276,22 +294,23 @@
       "SF",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 93,
+    "rating": 92,
     "accolades": [
-      "Champion",
-      "Finals MVP"
+      "2x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": 2017
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2022
   },
   {
-    "entryId": "anthony-davis-lakers-2020s-stars",
+    "entryId": "anthony-davis-lakers-2020-2020s-stars",
     "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
@@ -299,23 +318,25 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Hornets/Pelicans"
     ],
-    "rating": 91,
+    "rating": 95,
     "accolades": [
       "Champion",
-      "Defensive POY"
+      "4x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": 2012
+    "draftYear": 2012,
+    "season": 2020
   },
   {
-    "entryId": "russell-westbrook-thunder-2020s-stars",
+    "entryId": "russell-westbrook-thunder-2017-2020s-stars",
     "playerId": 48,
     "name": "Russell Westbrook",
     "number": 0,
@@ -323,7 +344,7 @@
       "PG",
       "SG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Thunder",
     "teams": [
       "Thunder",
@@ -331,24 +352,26 @@
       "Lakers",
       "Clippers"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "Triple-Double Machine"
+      "2x Scoring Champ",
+      "6x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2008
+    "draftYear": 2008,
+    "season": 2017
   },
   {
-    "entryId": "damian-lillard-trail-blazers-2020s-stars",
+    "entryId": "damian-lillard-trail-blazers-2020-2020s-stars",
     "playerId": 49,
     "name": "Damian Lillard",
     "number": 0,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
@@ -356,22 +379,25 @@
     ],
     "rating": 91,
     "accolades": [
-      "7x All-Star",
-      "Logo Lillard"
+      "5x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2012
+    "draftYear": 2012,
+    "season": 2020
   },
   {
-    "entryId": "kyrie-irving-mavericks-2020s-stars",
+    "entryId": "kyrie-irving-mavericks-2025-2020s-stars",
     "playerId": 50,
     "name": "Kyrie Irving",
     "number": 11,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -379,17 +405,19 @@
       "Celtics",
       "Nets"
     ],
-    "rating": 87,
+    "rating": 88,
     "accolades": [
       "Champion",
-      "Iconic Handles"
+      "3x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": 2011
+    "draftYear": 2011,
+    "season": 2025
   },
   {
-    "entryId": "draymond-green-warriors-2020s-stars",
+    "entryId": "draymond-green-warriors-2021-2020s-stars",
     "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
@@ -397,75 +425,83 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 84,
+    "rating": 88,
     "accolades": [
-      "4x Champion",
-      "Defensive POY"
+      "3x Champion",
+      "DPOY",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": null
+    "rings": 3,
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "klay-thompson-warriors-2020s-stars",
+    "entryId": "klay-thompson-warriors-2022-2020s-stars",
     "playerId": 63,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Mavericks"
     ],
-    "rating": 88,
+    "rating": 81,
     "accolades": [
       "4x Champion",
-      "Splash Brother"
+      "2x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 4,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "kyle-lowry-raptors-2020s-stars",
+    "entryId": "kyle-lowry-raptors-2020-2020s-stars",
     "playerId": 64,
     "name": "Kyle Lowry",
     "number": 7,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2020s",
     "team": "Raptors",
     "teams": [
       "Raptors",
       "Heat"
     ],
-    "rating": 86,
+    "rating": 90,
     "accolades": [
       "Champion",
+      "All-NBA",
       "6x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "jrue-holiday-76ers-2020s-stars",
+    "entryId": "jrue-holiday-76ers-2011-2020s-stars",
     "playerId": 65,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -473,73 +509,73 @@
       "Bucks",
       "Celtics"
     ],
-    "rating": 82,
-    "accolades": [
-      "2x Champion",
-      "All-Defense"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
   },
   {
-    "entryId": "mike-conley-grizzlies-2020s-stars",
+    "entryId": "mike-conley-grizzlies-2013-2020s-stars",
     "playerId": 66,
     "name": "Mike Conley",
     "number": 11,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
       "Jazz",
       "Timberwolves"
     ],
-    "rating": 80,
+    "rating": 90,
     "accolades": [
-      "Iron Man",
-      "Sportsmanship Award"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2013
   },
   {
-    "entryId": "al-horford-hawks-2020s-stars",
+    "entryId": "al-horford-hawks-2015-2020s-stars",
     "playerId": 67,
     "name": "Al Horford",
     "number": 42,
     "positions": [
       "C"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Hawks",
     "teams": [
       "Hawks",
       "Celtics",
       "76ers"
     ],
-    "rating": 83,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "5x All-Star"
+      "All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "paul-george-pacers-2020s-stars",
+    "entryId": "paul-george-pacers-2016-2020s-stars",
     "playerId": 68,
     "name": "Paul George",
     "number": 13,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Pacers",
     "teams": [
       "Pacers",
@@ -547,94 +583,103 @@
       "Clippers",
       "76ers"
     ],
-    "rating": 83,
+    "rating": 92,
     "accolades": [
-      "All-NBA First Team",
-      "9x All-Star"
+      "3x All-NBA",
+      "Most Improved",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2016
   },
   {
-    "entryId": "blake-griffin-clippers-2020s-stars",
+    "entryId": "blake-griffin-clippers-2014-2020s-stars",
     "playerId": 69,
     "name": "Blake Griffin",
     "number": 32,
     "positions": [
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Clippers",
     "teams": [
       "Clippers",
       "Pistons"
     ],
-    "rating": 82,
+    "rating": 91,
     "accolades": [
-      "6x All-Star",
-      "Dunk Champion"
+      "3x All-NBA",
+      "Rookie of the Year",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2009
+    "draftYear": 2009,
+    "season": 2014
   },
   {
-    "entryId": "demarcus-cousins-kings-2020s-stars",
+    "entryId": "demarcus-cousins-kings-2015-2020s-stars",
     "playerId": 70,
     "name": "DeMarcus Cousins",
     "number": 0,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Kings",
     "teams": [
       "Kings",
       "Pelicans"
     ],
-    "rating": 81,
+    "rating": 89,
     "accolades": [
-      "4x All-Star"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2010
+    "draftYear": 2010,
+    "season": 2015
   },
   {
-    "entryId": "rajon-rondo-celtics-2020s-stars",
+    "entryId": "rajon-rondo-celtics-2012-2020s-stars",
     "playerId": 71,
     "name": "Rajon Rondo",
     "number": 9,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Mavericks",
       "Lakers"
     ],
-    "rating": 81,
+    "rating": 91,
     "accolades": [
       "Champion",
-      "Assists Leader"
+      "All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2012
   },
   {
-    "entryId": "demar-derozan-raptors-2020s-stars",
+    "entryId": "demar-derozan-raptors-2018-2020s-stars",
     "playerId": 107,
     "name": "DeMar DeRozan",
     "number": 10,
     "positions": [
       "SG",
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Raptors",
     "teams": [
       "Raptors",
@@ -642,39 +687,40 @@
       "Bulls",
       "Kings"
     ],
-    "rating": 83,
+    "rating": 88,
     "accolades": [
-      "6x All-Star"
+      "2x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "zach-lavine-timberwolves-2020s-stars",
+    "entryId": "zach-lavine-timberwolves-2017-2020s-stars",
     "playerId": 108,
     "name": "Zach LaVine",
     "number": 8,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Bulls"
     ],
-    "rating": 82,
-    "accolades": [
-      "2x All-Star",
-      "Dunk Champion"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "domantas-sabonis-pacers-2020s-stars",
+    "entryId": "domantas-sabonis-pacers-2020-2020s-stars",
     "playerId": 109,
     "name": "Domantas Sabonis",
     "number": 11,
@@ -682,75 +728,79 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Pacers",
     "teams": [
       "Pacers",
       "Kings"
     ],
-    "rating": 85,
+    "rating": 88,
     "accolades": [
-      "4x All-Star"
+      "All-Star"
     ],
     "country": "Lithuania",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "khris-middleton-bucks-2020s-stars",
+    "entryId": "khris-middleton-bucks-2020-2020s-stars",
     "playerId": 110,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 84,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "3x All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "danny-green-spurs-2020s-stars",
+    "entryId": "danny-green-spurs-2015-2020s-stars",
     "playerId": 113,
     "name": "Danny Green",
     "number": 14,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Spurs",
     "teams": [
       "Spurs",
       "Raptors",
       "Lakers"
     ],
-    "rating": 76,
+    "rating": 89,
     "accolades": [
-      "3x Champion",
-      "3-and-D Wing"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "p-j-tucker-suns-2020s-stars",
+    "entryId": "p-j-tucker-suns-2014-2020s-stars",
     "playerId": 115,
     "name": "P.J. Tucker",
     "number": 17,
     "positions": [
+      "SF",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
       "Suns",
@@ -758,69 +808,70 @@
       "Bucks",
       "Heat"
     ],
-    "rating": 74,
-    "accolades": [
-      "Champion",
-      "Corner 3 Specialist"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2014
   },
   {
-    "entryId": "marcus-smart-celtics-2020s-stars",
+    "entryId": "marcus-smart-celtics-2020-2020s-stars",
     "playerId": 116,
     "name": "Marcus Smart",
     "number": 36,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Grizzlies"
     ],
-    "rating": 77,
+    "rating": 89,
     "accolades": [
-      "Defensive POY",
-      "All-Defense"
+      "2x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "nikola-vucevic-magic-2020s-stars",
+    "entryId": "nikola-vucevic-magic-2021-2020s-stars",
     "playerId": 119,
     "name": "Nikola Vucevic",
     "number": 9,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Bulls"
     ],
-    "rating": 78,
+    "rating": 88,
     "accolades": [
       "2x All-Star"
     ],
     "country": "Montenegro",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "lou-williams-76ers-2020s-stars",
+    "entryId": "lou-williams-76ers-2012-2020s-stars",
     "playerId": 124,
     "name": "Lou Williams",
     "number": 23,
     "positions": [
+      "PG",
       "SG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -829,230 +880,234 @@
       "Lakers",
       "Clippers"
     ],
-    "rating": 76,
-    "accolades": [
-      "3x 6th Man of the Year"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2012
   },
   {
-    "entryId": "fred-vanvleet-raptors-2020s-stars",
+    "entryId": "fred-vanvleet-raptors-2022-2020s-stars",
     "playerId": 147,
     "name": "Fred VanVleet",
     "number": 23,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Raptors",
     "teams": [
       "Raptors",
       "Rockets"
     ],
-    "rating": 78,
+    "rating": 88,
     "accolades": [
       "Champion",
       "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "marcus-morris-suns-2020s-stars",
+    "entryId": "marcus-morris-suns-2014-2020s-stars",
     "playerId": 148,
     "name": "Marcus Morris",
     "number": 13,
     "positions": [
+      "SF",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Pistons",
       "Clippers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Solid Wing Scorer"
-    ],
+    "rating": 77,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2014
   },
   {
-    "entryId": "d-angelo-russell-lakers-2020s-stars",
+    "entryId": "d-angelo-russell-lakers-2024-2020s-stars",
     "playerId": 149,
     "name": "D'Angelo Russell",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Nets",
       "Timberwolves"
     ],
-    "rating": 78,
+    "rating": 83,
     "accolades": [
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "buddy-hield-kings-2020s-stars",
+    "entryId": "buddy-hield-kings-2020-2020s-stars",
     "playerId": 150,
     "name": "Buddy Hield",
     "number": 24,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Kings",
     "teams": [
       "Kings",
       "76ers",
       "Pacers"
     ],
-    "rating": 77,
-    "accolades": [
-      "3PT Specialist"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "cj-mccollum-trail-blazers-2020s-stars",
+    "entryId": "cj-mccollum-trail-blazers-2021-2020s-stars",
     "playerId": 151,
     "name": "CJ McCollum",
     "number": 3,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Pelicans"
     ],
-    "rating": 79,
+    "rating": 86,
     "accolades": [
-      "Most Improved Player"
+      "Most Improved"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "brook-lopez-nets-2020s-stars",
+    "entryId": "brook-lopez-nets-2013-2020s-stars",
     "playerId": 152,
     "name": "Brook Lopez",
     "number": 11,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Nets",
     "teams": [
       "Nets",
       "Bucks"
     ],
-    "rating": 78,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "All-Defense"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
   },
   {
-    "entryId": "jonas-valanciunas-raptors-2020s-stars",
+    "entryId": "jonas-valanciunas-raptors-2018-2020s-stars",
     "playerId": 153,
     "name": "Jonas Valanciunas",
     "number": 17,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Raptors",
     "teams": [
       "Raptors",
       "Grizzlies",
       "Pelicans"
     ],
-    "rating": 76,
-    "accolades": [
-      "Rebounding Big"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "Lithuania",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "otto-porter-jr-wizards-2020s-stars",
+    "entryId": "otto-porter-jr-wizards-2017-2020s-stars",
     "playerId": 154,
     "name": "Otto Porter Jr.",
     "number": 22,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Wizards",
     "teams": [
       "Wizards",
       "Bulls",
       "Warriors"
     ],
-    "rating": 74,
-    "accolades": [
-      "Champion",
-      "3-and-D"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "harrison-barnes-warriors-2020s-stars",
+    "entryId": "harrison-barnes-warriors-2015-2020s-stars",
     "playerId": 155,
     "name": "Harrison Barnes",
     "number": 40,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Mavericks",
       "Kings"
     ],
-    "rating": 77,
+    "rating": 79,
     "accolades": [
       "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "kentavious-caldwell-pope-pistons-2020s-stars",
+    "entryId": "kentavious-caldwell-pope-pistons-2016-2020s-stars",
     "playerId": 156,
     "name": "Kentavious Caldwell-Pope",
     "number": 1,
     "positions": [
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Pistons",
     "teams": [
       "Pistons",
@@ -1060,129 +1115,126 @@
       "Nuggets",
       "Magic"
     ],
-    "rating": 76,
-    "accolades": [
-      "2x Champion"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2016
   },
   {
-    "entryId": "kelly-olynyk-celtics-2020s-stars",
+    "entryId": "kelly-olynyk-celtics-2015-2020s-stars",
     "playerId": 157,
     "name": "Kelly Olynyk",
     "number": 41,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Heat",
       "Jazz"
     ],
-    "rating": 74,
-    "accolades": [
-      "Versatile Big"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "spencer-dinwiddie-nets-2020s-stars",
+    "entryId": "spencer-dinwiddie-nets-2020-2020s-stars",
     "playerId": 158,
     "name": "Spencer Dinwiddie",
     "number": 26,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Nets",
     "teams": [
       "Nets",
       "Mavericks",
       "Lakers"
     ],
-    "rating": 75,
-    "accolades": [
-      "Sixth Man Scorer"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "jordan-clarkson-lakers-2020s-stars",
+    "entryId": "jordan-clarkson-lakers-2015-2020s-stars",
     "playerId": 159,
     "name": "Jordan Clarkson",
     "number": 0,
     "positions": [
+      "PG",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Jazz"
     ],
-    "rating": 77,
-    "accolades": [
-      "6th Man of the Year"
-    ],
+    "rating": 75,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "tyus-jones-timberwolves-2020s-stars",
+    "entryId": "tyus-jones-timberwolves-2018-2020s-stars",
     "playerId": 160,
     "name": "Tyus Jones",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Wizards"
     ],
-    "rating": 75,
-    "accolades": [
-      "Assist-to-Turnover King"
-    ],
+    "rating": 77,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "dennis-schroder-hawks-2020s-stars",
+    "entryId": "dennis-schroder-hawks-2017-2020s-stars",
     "playerId": 161,
     "name": "Dennis Schroder",
     "number": 17,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Hawks",
     "teams": [
       "Hawks",
       "Lakers",
       "Nets"
     ],
-    "rating": 76,
-    "accolades": [
-      "Steady Starter"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "Germany",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "victor-wembanyama-spurs-2020s-stars",
+    "entryId": "victor-wembanyama-spurs-2026-2020s-stars",
     "playerId": 162,
     "name": "Victor Wembanyama",
     "number": 1,
@@ -1194,39 +1246,43 @@
     "teams": [
       "Spurs"
     ],
-    "rating": 94,
+    "rating": 96,
     "accolades": [
-      "Rookie of the Year",
-      "Unicorn Talent"
+      "DPOY",
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "France",
     "rings": 0,
-    "draftYear": 2023
+    "draftYear": 2023,
+    "season": 2026
   },
   {
-    "entryId": "anthony-edwards-timberwolves-2020s-stars",
+    "entryId": "anthony-edwards-timberwolves-2024-2020s-stars",
     "playerId": 163,
     "name": "Anthony Edwards",
     "number": 5,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves"
     ],
-    "rating": 94,
+    "rating": 91,
     "accolades": [
-      "All-Star",
-      "Explosive Scorer"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2020
+    "draftYear": 2020,
+    "season": 2024
   },
   {
-    "entryId": "ja-morant-grizzlies-2020s-stars",
+    "entryId": "ja-morant-grizzlies-2022-2020s-stars",
     "playerId": 164,
     "name": "Ja Morant",
     "number": 12,
@@ -1238,43 +1294,48 @@
     "teams": [
       "Grizzlies"
     ],
-    "rating": 87,
+    "rating": 91,
     "accolades": [
-      "2x All-Star",
-      "Highlight Machine"
+      "All-NBA",
+      "Rookie of the Year",
+      "Most Improved"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2019
+    "draftYear": 2019,
+    "season": 2022
   },
   {
-    "entryId": "devin-booker-suns-2020s-stars",
+    "entryId": "devin-booker-suns-2022-2020s-stars",
     "playerId": 165,
     "name": "Devin Booker",
     "number": 1,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Suns",
     "teams": [
       "Suns"
     ],
-    "rating": 91,
+    "rating": 90,
     "accolades": [
-      "3x All-Star",
-      "Elite Scorer"
+      "All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2015
+    "draftYear": 2015,
+    "season": 2022
   },
   {
-    "entryId": "jaylen-brown-celtics-2020s-stars",
+    "entryId": "jaylen-brown-celtics-2024-2020s-stars",
     "playerId": 166,
     "name": "Jaylen Brown",
     "number": 7,
     "positions": [
+      "SF",
       "SG"
     ],
     "era": "2020s",
@@ -1282,39 +1343,43 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 88,
+    "rating": 90,
     "accolades": [
       "Champion",
-      "Finals MVP"
+      "Finals MVP",
+      "All-NBA"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "tyrese-haliburton-pacers-2020s-stars",
+    "entryId": "tyrese-haliburton-pacers-2024-2020s-stars",
     "playerId": 167,
     "name": "Tyrese Haliburton",
     "number": 0,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Pacers",
     "teams": [
       "Pacers"
     ],
-    "rating": 87,
+    "rating": 90,
     "accolades": [
-      "All-Star",
-      "Elite Passer"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "paolo-banchero-magic-2020s-stars",
+    "entryId": "paolo-banchero-magic-2024-2020s-stars",
     "playerId": 168,
     "name": "Paolo Banchero",
     "number": 5,
@@ -1326,16 +1391,18 @@
     "teams": [
       "Magic"
     ],
-    "rating": 87,
+    "rating": 85,
     "accolades": [
-      "Rookie of the Year"
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2022
+    "draftYear": 2022,
+    "season": 2024
   },
   {
-    "entryId": "zion-williamson-pelicans-2020s-stars",
+    "entryId": "zion-williamson-pelicans-2021-2020s-stars",
     "playerId": 169,
     "name": "Zion Williamson",
     "number": 1,
@@ -1347,17 +1414,17 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 85,
+    "rating": 89,
     "accolades": [
-      "All-Star",
-      "Explosive Finisher"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2019
+    "draftYear": 2019,
+    "season": 2021
   },
   {
-    "entryId": "trae-young-hawks-2020s-stars",
+    "entryId": "trae-young-hawks-2020-2020s-stars",
     "playerId": 170,
     "name": "Trae Young",
     "number": 11,
@@ -1369,17 +1436,17 @@
     "teams": [
       "Hawks"
     ],
-    "rating": 87,
+    "rating": 89,
     "accolades": [
-      "2x All-Star",
-      "Deep Range Shooter"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2018
+    "draftYear": 2018,
+    "season": 2020
   },
   {
-    "entryId": "lamelo-ball-hornets-2020s-stars",
+    "entryId": "lamelo-ball-hornets-2022-2020s-stars",
     "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
@@ -1391,69 +1458,76 @@
     "teams": [
       "Hornets"
     ],
-    "rating": 86,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "Rookie of the Year"
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2020
+    "draftYear": 2020,
+    "season": 2022
   },
   {
-    "entryId": "karl-anthony-towns-timberwolves-2020s-stars",
+    "entryId": "karl-anthony-towns-timberwolves-2020-2020s-stars",
     "playerId": 172,
     "name": "Karl-Anthony Towns",
     "number": 32,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Knicks"
     ],
-    "rating": 91,
+    "rating": 89,
     "accolades": [
-      "4x All-Star",
-      "Stretch Big"
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2015
+    "draftYear": 2015,
+    "season": 2020
   },
   {
-    "entryId": "bam-adebayo-heat-2020s-stars",
+    "entryId": "bam-adebayo-heat-2020-2020s-stars",
     "playerId": 173,
     "name": "Bam Adebayo",
     "number": 13,
     "positions": [
+      "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Heat",
     "teams": [
       "Heat"
     ],
-    "rating": 87,
+    "rating": 90,
     "accolades": [
       "All-Star",
-      "Defensive Anchor"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "jimmy-butler-heat-2020s-stars",
+    "entryId": "jimmy-butler-heat-2022-2020s-stars",
     "playerId": 174,
     "name": "Jimmy Butler",
     "number": 22,
     "positions": [
-      "SF"
+      "SF",
+      "PF",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Heat",
     "teams": [
       "Heat",
@@ -1461,89 +1535,98 @@
       "Timberwolves",
       "76ers"
     ],
-    "rating": 89,
+    "rating": 92,
     "accolades": [
-      "6x All-Star",
-      "Playoff Riser"
+      "4x All-NBA",
+      "Most Improved",
+      "6x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "rudy-gobert-jazz-2020s-stars",
+    "entryId": "rudy-gobert-jazz-2021-2020s-stars",
     "playerId": 175,
     "name": "Rudy Gobert",
     "number": 27,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Jazz",
     "teams": [
       "Jazz",
       "Timberwolves"
     ],
-    "rating": 84,
+    "rating": 91,
     "accolades": [
-      "4x Defensive POY"
+      "3x DPOY",
+      "4x All-NBA",
+      "2x All-Star"
     ],
     "country": "France",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "de-aaron-fox-kings-2020s-stars",
+    "entryId": "de-aaron-fox-kings-2023-2020s-stars",
     "playerId": 176,
     "name": "De'Aaron Fox",
     "number": 5,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Kings",
     "teams": [
       "Kings",
       "Spurs"
     ],
-    "rating": 84,
+    "rating": 89,
     "accolades": [
-      "All-Star",
-      "Elite Speed"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2023
   },
   {
-    "entryId": "jalen-brunson-knicks-2020s-stars",
+    "entryId": "jalen-brunson-knicks-2026-2020s-stars",
     "playerId": 177,
     "name": "Jalen Brunson",
     "number": 11,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Mavericks"
     ],
-    "rating": 93,
+    "rating": 92,
     "accolades": [
-      "All-Star",
-      "Clutch Scorer"
+      "Champion",
+      "Finals MVP",
+      "3x All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "chet-holmgren-thunder-2020s-stars",
+    "entryId": "chet-holmgren-thunder-2026-2020s-stars",
     "playerId": 178,
     "name": "Chet Holmgren",
     "number": 7,
     "positions": [
+      "PF",
       "C"
     ],
     "era": "2020s",
@@ -1551,59 +1634,65 @@
     "teams": [
       "Thunder"
     ],
-    "rating": 83,
+    "rating": 89,
     "accolades": [
-      "All-Defense",
-      "Rim Protector"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 2022
+    "rings": 1,
+    "draftYear": 2022,
+    "season": 2026
   },
   {
-    "entryId": "franz-wagner-magic-2020s-stars",
+    "entryId": "franz-wagner-magic-2025-2020s-stars",
     "playerId": 179,
     "name": "Franz Wagner",
     "number": 22,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
     "era": "2020s",
     "team": "Magic",
     "teams": [
       "Magic"
     ],
-    "rating": 85,
-    "accolades": [
-      "Rising Star"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "evan-mobley-cavaliers-2020s-stars",
+    "entryId": "evan-mobley-cavaliers-2025-2020s-stars",
     "playerId": 180,
     "name": "Evan Mobley",
     "number": 4,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
     "era": "2020s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers"
     ],
-    "rating": 87,
+    "rating": 91,
     "accolades": [
-      "Defensive POY"
+      "DPOY",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "kristaps-porzingis-knicks-2020s-stars",
+    "entryId": "kristaps-porzingis-knicks-2018-2020s-stars",
     "playerId": 181,
     "name": "Kristaps Porzingis",
     "number": 6,
@@ -1611,7 +1700,7 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Knicks",
     "teams": [
       "Knicks",
@@ -1619,210 +1708,224 @@
       "Wizards",
       "Celtics"
     ],
-    "rating": 85,
+    "rating": 87,
     "accolades": [
-      "Champion",
-      "Unicorn"
+      "All-Star"
     ],
     "country": "Latvia",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "donovan-mitchell-jazz-2020s-stars",
+    "entryId": "donovan-mitchell-jazz-2020-2020s-stars",
     "playerId": 182,
     "name": "Donovan Mitchell",
     "number": 45,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Jazz",
     "teams": [
       "Jazz",
       "Cavaliers"
     ],
-    "rating": 92,
+    "rating": 89,
     "accolades": [
-      "4x All-Star",
-      "Spida"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2017
+    "draftYear": 2017,
+    "season": 2020
   },
   {
-    "entryId": "marc-gasol-grizzlies-2020s-stars",
+    "entryId": "marc-gasol-grizzlies-2013-2020s-stars",
     "playerId": 186,
     "name": "Marc Gasol",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
       "Raptors",
       "Lakers"
     ],
-    "rating": 82,
+    "rating": 91,
     "accolades": [
-      "Champion",
-      "Defensive POY"
+      "DPOY",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "Spain",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
   },
   {
-    "entryId": "kevin-love-cavaliers-2020s-stars",
+    "entryId": "kevin-love-cavaliers-2022-2020s-stars",
     "playerId": 187,
     "name": "Kevin Love",
     "number": 0,
     "positions": [
+      "C",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers",
       "Timberwolves",
       "Heat"
     ],
-    "rating": 83,
+    "rating": 85,
     "accolades": [
       "Champion",
-      "5x All-Star"
+      "2x All-NBA",
+      "Most Improved"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "john-wall-wizards-2020s-stars",
+    "entryId": "john-wall-wizards-2015-2020s-stars",
     "playerId": 188,
     "name": "John Wall",
     "number": 2,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Wizards",
     "teams": [
       "Wizards",
       "Rockets",
       "Clippers"
     ],
-    "rating": 87,
+    "rating": 89,
     "accolades": [
-      "5x All-Star"
+      "2x All-Star",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "bradley-beal-wizards-2020s-stars",
+    "entryId": "bradley-beal-wizards-2020-2020s-stars",
     "playerId": 189,
     "name": "Bradley Beal",
     "number": 3,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Wizards",
     "teams": [
       "Wizards",
       "Suns"
     ],
-    "rating": 83,
+    "rating": 88,
     "accolades": [
-      "3x All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "kemba-walker-bobcats-hornets-2020s-stars",
+    "entryId": "kemba-walker-hornets-2017-2020s-stars",
     "playerId": 190,
     "name": "Kemba Walker",
     "number": 15,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
-    "team": "Bobcats/Hornets",
+    "era": "2010s",
+    "team": "Hornets",
     "teams": [
-      "Bobcats/Hornets",
+      "Hornets",
       "Celtics"
     ],
-    "rating": 80,
+    "rating": 89,
     "accolades": [
-      "4x All-Star"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "deandre-jordan-clippers-2020s-stars",
+    "entryId": "deandre-jordan-clippers-2015-2020s-stars",
     "playerId": 191,
     "name": "DeAndre Jordan",
     "number": 6,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Clippers",
     "teams": [
       "Clippers",
       "Mavericks",
       "Nets"
     ],
-    "rating": 79,
+    "rating": 90,
     "accolades": [
-      "All-Star",
-      "Rebounding Leader"
+      "All-NBA",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "serge-ibaka-thunder-2020s-stars",
+    "entryId": "serge-ibaka-thunder-2014-2020s-stars",
     "playerId": 192,
     "name": "Serge Ibaka",
     "number": 9,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Thunder",
     "teams": [
       "Thunder",
       "Raptors",
       "Clippers"
     ],
-    "rating": 78,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "Shot Blocker"
+      "3x All-Defense"
     ],
     "country": "Congo",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2014
   },
   {
-    "entryId": "larry-nance-jr-lakers-2020s-stars",
+    "entryId": "larry-nance-jr-lakers-2018-2020s-stars",
     "playerId": 201,
     "name": "Larry Nance Jr.",
     "number": 22,
     "positions": [
+      "C",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -1830,63 +1933,63 @@
       "Pelicans",
       "Hawks"
     ],
-    "rating": 76,
-    "accolades": [
-      "Athletic Big"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "nikola-mirotic-bulls-2020s-stars",
+    "entryId": "nikola-mirotic-bulls-2018-2020s-stars",
     "playerId": 202,
     "name": "Nikola Mirotic",
     "number": 44,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Pelicans"
     ],
-    "rating": 74,
-    "accolades": [
-      "Stretch Four"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "scottie-barnes-raptors-2020s-stars",
+    "entryId": "scottie-barnes-raptors-2026-2020s-stars",
     "playerId": 273,
     "name": "Scottie Barnes",
     "number": 4,
     "positions": [
-      "SF",
       "PF",
-      "PG"
+      "C",
+      "SF"
     ],
     "era": "2020s",
     "team": "Raptors",
     "teams": [
       "Raptors"
     ],
-    "rating": 88,
+    "rating": 90,
     "accolades": [
-      "ROY",
-      "All-Star",
-      "MIP"
+      "Rookie of the Year",
+      "2x All-Star",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "tyrese-maxey-76ers-2020s-stars",
+    "entryId": "tyrese-maxey-76ers-2026-2020s-stars",
     "playerId": 274,
     "name": "Tyrese Maxey",
     "number": 0,
@@ -1899,17 +2002,19 @@
     "teams": [
       "76ers"
     ],
-    "rating": 91,
+    "rating": 90,
     "accolades": [
-      "All-Star",
-      "MIP"
+      "All-NBA",
+      "Most Improved",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "alperen-sengun-rockets-2020s-stars",
+    "entryId": "alperen-sengun-rockets-2025-2020s-stars",
     "playerId": 275,
     "name": "Alperen Sengun",
     "number": 28,
@@ -1921,16 +2026,17 @@
     "teams": [
       "Rockets"
     ],
-    "rating": 83,
+    "rating": 89,
     "accolades": [
       "All-Star"
     ],
     "country": "Turkey",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "darius-garland-cavaliers-2020s-stars",
+    "entryId": "darius-garland-cavaliers-2022-2020s-stars",
     "playerId": 276,
     "name": "Darius Garland",
     "number": 10,
@@ -1942,16 +2048,17 @@
     "teams": [
       "Cavaliers"
     ],
-    "rating": 84,
+    "rating": 88,
     "accolades": [
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "desmond-bane-grizzlies-2020s-stars",
+    "entryId": "desmond-bane-grizzlies-2022-2020s-stars",
     "playerId": 277,
     "name": "Desmond Bane",
     "number": 22,
@@ -1964,16 +2071,15 @@
     "teams": [
       "Grizzlies"
     ],
-    "rating": 82,
-    "accolades": [
-      "3-Point Champ"
-    ],
+    "rating": 87,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "mikal-bridges-suns-2020s-stars",
+    "entryId": "mikal-bridges-suns-2022-2020s-stars",
     "playerId": 278,
     "name": "Mikal Bridges",
     "number": 1,
@@ -1988,16 +2094,17 @@
       "Nets",
       "Knicks"
     ],
-    "rating": 84,
+    "rating": 89,
     "accolades": [
       "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "og-anunoby-raptors-2020s-stars",
+    "entryId": "og-anunoby-raptors-2021-2020s-stars",
     "playerId": 279,
     "name": "OG Anunoby",
     "number": 8,
@@ -2013,42 +2120,46 @@
     ],
     "rating": 83,
     "accolades": [
-      "All-Defense"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "jaren-jackson-jr-grizzlies-2020s-stars",
+    "entryId": "jaren-jackson-jr-grizzlies-2023-2020s-stars",
     "playerId": 280,
     "name": "Jaren Jackson Jr.",
     "number": 13,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
     "era": "2020s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies"
     ],
-    "rating": 86,
+    "rating": 89,
     "accolades": [
       "DPOY",
-      "All-Defense"
+      "All-Star",
+      "2x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2023
   },
   {
-    "entryId": "lauri-markkanen-bulls-2020s-stars",
+    "entryId": "lauri-markkanen-bulls-2020-2020s-stars",
     "playerId": 281,
     "name": "Lauri Markkanen",
     "number": 23,
     "positions": [
       "PF",
+      "C",
       "SF"
     ],
     "era": "2020s",
@@ -2058,17 +2169,15 @@
       "Cavaliers",
       "Jazz"
     ],
-    "rating": 85,
-    "accolades": [
-      "All-Star",
-      "MIP"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "Finland",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "tyler-herro-heat-2020s-stars",
+    "entryId": "tyler-herro-heat-2025-2020s-stars",
     "playerId": 282,
     "name": "Tyler Herro",
     "number": 14,
@@ -2081,16 +2190,18 @@
     "teams": [
       "Heat"
     ],
-    "rating": 85,
+    "rating": 87,
     "accolades": [
-      "6MOY"
+      "Sixth Man of the Year",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "derrick-white-spurs-2020s-stars",
+    "entryId": "derrick-white-spurs-2022-2020s-stars",
     "playerId": 283,
     "name": "Derrick White",
     "number": 9,
@@ -2104,17 +2215,15 @@
       "Spurs",
       "Celtics"
     ],
-    "rating": 83,
-    "accolades": [
-      "Champion",
-      "All-Defense"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "andrew-wiggins-timberwolves-2020s-stars",
+    "entryId": "andrew-wiggins-timberwolves-2020-2020s-stars",
     "playerId": 284,
     "name": "Andrew Wiggins",
     "number": 22,
@@ -2122,45 +2231,45 @@
       "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Warriors"
     ],
-    "rating": 79,
+    "rating": 76,
     "accolades": [
-      "Champion",
-      "All-Star"
+      "Rookie of the Year"
     ],
     "country": "Canada",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "austin-reaves-lakers-2020s-stars",
+    "entryId": "austin-reaves-lakers-2025-2020s-stars",
     "playerId": 285,
     "name": "Austin Reaves",
     "number": 15,
     "positions": [
       "SG",
-      "PG"
+      "PG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 86,
-    "accolades": [
-      "All-Star"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "dejounte-murray-spurs-2020s-stars",
+    "entryId": "dejounte-murray-spurs-2022-2020s-stars",
     "playerId": 286,
     "name": "Dejounte Murray",
     "number": 5,
@@ -2175,23 +2284,24 @@
       "Hawks",
       "Pelicans"
     ],
-    "rating": 81,
+    "rating": 89,
     "accolades": [
       "All-Star",
       "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "rj-barrett-knicks-2020s-stars",
+    "entryId": "rj-barrett-knicks-2021-2020s-stars",
     "playerId": 287,
     "name": "RJ Barrett",
     "number": 9,
     "positions": [
-      "SF",
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Knicks",
@@ -2199,14 +2309,15 @@
       "Knicks",
       "Raptors"
     ],
-    "rating": 79,
+    "rating": 67,
     "accolades": [],
     "country": "Canada",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "anfernee-simons-trail-blazers-2020s-stars",
+    "entryId": "anfernee-simons-trail-blazers-2022-2020s-stars",
     "playerId": 288,
     "name": "Anfernee Simons",
     "number": 1,
@@ -2219,20 +2330,21 @@
     "teams": [
       "Trail Blazers"
     ],
-    "rating": 80,
+    "rating": 78,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "immanuel-quickley-knicks-2020s-stars",
+    "entryId": "immanuel-quickley-knicks-2023-2020s-stars",
     "playerId": 289,
     "name": "Immanuel Quickley",
     "number": 5,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "PG"
     ],
     "era": "2020s",
     "team": "Knicks",
@@ -2240,14 +2352,15 @@
       "Knicks",
       "Raptors"
     ],
-    "rating": 79,
+    "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2023
   },
   {
-    "entryId": "coby-white-bulls-2020s-stars",
+    "entryId": "coby-white-bulls-2024-2020s-stars",
     "playerId": 290,
     "name": "Coby White",
     "number": 0,
@@ -2260,48 +2373,46 @@
     "teams": [
       "Bulls"
     ],
-    "rating": 79,
-    "accolades": [
-      "MIP candidate"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "brandon-ingram-lakers-2020s-stars",
+    "entryId": "brandon-ingram-lakers-2019-2020s-stars",
     "playerId": 291,
     "name": "Brandon Ingram",
     "number": 14,
     "positions": [
       "SF",
-      "SG"
+      "SG",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Pelicans"
     ],
-    "rating": 82,
-    "accolades": [
-      "All-Star",
-      "MIP"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2019
   },
   {
-    "entryId": "julius-randle-lakers-2020s-stars",
+    "entryId": "julius-randle-lakers-2018-2020s-stars",
     "playerId": 292,
     "name": "Julius Randle",
     "number": 30,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -2309,18 +2420,15 @@
       "Knicks",
       "Timberwolves"
     ],
-    "rating": 83,
-    "accolades": [
-      "All-Star",
-      "All-NBA",
-      "MIP"
-    ],
+    "rating": 79,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "pascal-siakam-raptors-2020s-stars",
+    "entryId": "pascal-siakam-raptors-2020-2020s-stars",
     "playerId": 293,
     "name": "Pascal Siakam",
     "number": 43,
@@ -2328,30 +2436,32 @@
       "PF",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Raptors",
     "teams": [
       "Raptors",
       "Pacers"
     ],
-    "rating": 87,
+    "rating": 88,
     "accolades": [
       "Champion",
-      "All-Star",
-      "MIP"
+      "All-NBA",
+      "Most Improved"
     ],
     "country": "Cameroon",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "josh-giddey-thunder-2020s-stars",
+    "entryId": "josh-giddey-thunder-2024-2020s-stars",
     "playerId": 294,
     "name": "Josh Giddey",
     "number": 3,
     "positions": [
-      "PG",
-      "SF"
+      "SG",
+      "SF",
+      "PG"
     ],
     "era": "2020s",
     "team": "Thunder",
@@ -2359,20 +2469,21 @@
       "Thunder",
       "Bulls"
     ],
-    "rating": 79,
+    "rating": 82,
     "accolades": [],
     "country": "Australia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "alex-caruso-lakers-2020s-stars",
+    "entryId": "alex-caruso-lakers-2020-2020s-stars",
     "playerId": 295,
     "name": "Alex Caruso",
     "number": 6,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Lakers",
@@ -2381,16 +2492,17 @@
       "Bulls",
       "Thunder"
     ],
-    "rating": 78,
+    "rating": 77,
     "accolades": [
-      "All-Defense"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "aaron-gordon-magic-2020s-stars",
+    "entryId": "aaron-gordon-magic-2020-2020s-stars",
     "playerId": 296,
     "name": "Aaron Gordon",
     "number": 50,
@@ -2398,22 +2510,21 @@
       "PF",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Nuggets"
     ],
-    "rating": 80,
-    "accolades": [
-      "Champion"
-    ],
+    "rating": 78,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "jarrett-allen-nets-2020s-stars",
+    "entryId": "jarrett-allen-nets-2020-2020s-stars",
     "playerId": 297,
     "name": "Jarrett Allen",
     "number": 31,
@@ -2426,16 +2537,15 @@
       "Nets",
       "Cavaliers"
     ],
-    "rating": 84,
-    "accolades": [
-      "All-Star"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "herbert-jones-pelicans-2020s-stars",
+    "entryId": "herbert-jones-pelicans-2024-2020s-stars",
     "playerId": 298,
     "name": "Herbert Jones",
     "number": 5,
@@ -2448,36 +2558,38 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 76,
+    "rating": 84,
     "accolades": [
       "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "ivica-zubac-lakers-2020s-stars",
+    "entryId": "ivica-zubac-lakers-2019-2020s-stars",
     "playerId": 299,
     "name": "Ivica Zubac",
     "number": 40,
     "positions": [
       "C"
     ],
-    "era": "2020s",
+    "era": "2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Clippers"
     ],
-    "rating": 77,
+    "rating": 74,
     "accolades": [],
     "country": "Croatia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2019
   },
   {
-    "entryId": "naz-reid-timberwolves-2020s-stars",
+    "entryId": "naz-reid-timberwolves-2025-2020s-stars",
     "playerId": 300,
     "name": "Naz Reid",
     "number": 11,
@@ -2490,16 +2602,17 @@
     "teams": [
       "Timberwolves"
     ],
-    "rating": 78,
+    "rating": 84,
     "accolades": [
-      "6MOY"
+      "Sixth Man of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "cade-cunningham-pistons-2020s-stars",
+    "entryId": "cade-cunningham-pistons-2026-2020s-stars",
     "playerId": 301,
     "name": "Cade Cunningham",
     "number": 2,
@@ -2514,37 +2627,42 @@
     ],
     "rating": 91,
     "accolades": [
-      "All-Star"
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "jalen-williams-thunder-2020s-stars",
+    "entryId": "jalen-williams-thunder-2025-2020s-stars",
     "playerId": 302,
     "name": "Jalen Williams",
     "number": 8,
     "positions": [
       "SG",
       "SF",
-      "PG"
+      "PF"
     ],
     "era": "2020s",
     "team": "Thunder",
     "teams": [
       "Thunder"
     ],
-    "rating": 84,
+    "rating": 90,
     "accolades": [
+      "Champion",
+      "All-NBA",
       "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "myles-turner-pacers-2020s-stars",
+    "entryId": "myles-turner-pacers-2023-2020s-stars",
     "playerId": 303,
     "name": "Myles Turner",
     "number": 33,
@@ -2552,21 +2670,20 @@
       "C",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Pacers",
     "teams": [
       "Pacers"
     ],
-    "rating": 79,
-    "accolades": [
-      "Blocks Leader"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2023
   },
   {
-    "entryId": "jamal-murray-nuggets-2020s-stars",
+    "entryId": "jamal-murray-nuggets-2026-2020s-stars",
     "playerId": 304,
     "name": "Jamal Murray",
     "number": 27,
@@ -2579,16 +2696,19 @@
     "teams": [
       "Nuggets"
     ],
-    "rating": 88,
+    "rating": 89,
     "accolades": [
-      "Champion"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "Canada",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "michael-porter-jr-nuggets-2020s-stars",
+    "entryId": "michael-porter-jr-nuggets-2021-2020s-stars",
     "playerId": 305,
     "name": "Michael Porter Jr.",
     "number": 1,
@@ -2601,16 +2721,15 @@
     "teams": [
       "Nuggets"
     ],
-    "rating": 84,
-    "accolades": [
-      "Champion"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "nic-claxton-nets-2020s-stars",
+    "entryId": "nic-claxton-nets-2023-2020s-stars",
     "playerId": 306,
     "name": "Nic Claxton",
     "number": 33,
@@ -2622,14 +2741,15 @@
     "teams": [
       "Nets"
     ],
-    "rating": 77,
+    "rating": 86,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2023
   },
   {
-    "entryId": "walker-kessler-jazz-2020s-stars",
+    "entryId": "walker-kessler-jazz-2023-2020s-stars",
     "playerId": 307,
     "name": "Walker Kessler",
     "number": 24,
@@ -2641,21 +2761,21 @@
     "teams": [
       "Jazz"
     ],
-    "rating": 80,
-    "accolades": [
-      "Blocks Leader"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2023
   },
   {
-    "entryId": "cam-thomas-nets-2020s-stars",
+    "entryId": "cam-thomas-nets-2025-2020s-stars",
     "playerId": 308,
     "name": "Cam Thomas",
     "number": 24,
     "positions": [
       "SG",
+      "SF",
       "PG"
     ],
     "era": "2020s",
@@ -2663,40 +2783,45 @@
     "teams": [
       "Nets"
     ],
-    "rating": 79,
+    "rating": 72,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "jalen-johnson-hawks-2020s-stars",
+    "entryId": "jalen-johnson-hawks-2026-2020s-stars",
     "playerId": 309,
     "name": "Jalen Johnson",
     "number": 1,
     "positions": [
-      "PF",
-      "SF"
+      "SF",
+      "PF"
     ],
     "era": "2020s",
     "team": "Hawks",
     "teams": [
       "Hawks"
     ],
-    "rating": 86,
-    "accolades": [],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "dyson-daniels-pelicans-2020s-stars",
+    "entryId": "dyson-daniels-pelicans-2024-2020s-stars",
     "playerId": 310,
     "name": "Dyson Daniels",
     "number": 0,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Pelicans",
@@ -2704,16 +2829,15 @@
       "Pelicans",
       "Hawks"
     ],
-    "rating": 77,
-    "accolades": [
-      "All-Defense"
-    ],
+    "rating": 75,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "mark-williams-hornets-2020s-stars",
+    "entryId": "mark-williams-hornets-2025-2020s-stars",
     "playerId": 311,
     "name": "Mark Williams",
     "number": 5,
@@ -2725,14 +2849,15 @@
     "teams": [
       "Hornets"
     ],
-    "rating": 76,
+    "rating": 82,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "deandre-ayton-suns-2020s-stars",
+    "entryId": "deandre-ayton-suns-2022-2020s-stars",
     "playerId": 312,
     "name": "Deandre Ayton",
     "number": 22,
@@ -2745,21 +2870,21 @@
       "Suns",
       "Trail Blazers"
     ],
-    "rating": 79,
-    "accolades": [
-      "Finals appearance"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "trey-murphy-iii-pelicans-2020s-stars",
+    "entryId": "trey-murphy-iii-pelicans-2024-2020s-stars",
     "playerId": 313,
     "name": "Trey Murphy III",
     "number": 25,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "2020s",
@@ -2767,14 +2892,15 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 84,
+    "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "keegan-murray-kings-2020s-stars",
+    "entryId": "keegan-murray-kings-2024-2020s-stars",
     "playerId": 314,
     "name": "Keegan Murray",
     "number": 13,
@@ -2787,14 +2913,15 @@
     "teams": [
       "Kings"
     ],
-    "rating": 78,
+    "rating": 74,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "jabari-smith-jr-rockets-2020s-stars",
+    "entryId": "jabari-smith-jr-rockets-2025-2020s-stars",
     "playerId": 315,
     "name": "Jabari Smith Jr.",
     "number": 1,
@@ -2807,14 +2934,15 @@
     "teams": [
       "Rockets"
     ],
-    "rating": 78,
+    "rating": 76,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "tre-jones-spurs-2020s-stars",
+    "entryId": "tre-jones-spurs-2024-2020s-stars",
     "playerId": 316,
     "name": "Tre Jones",
     "number": 33,
@@ -2826,34 +2954,36 @@
     "teams": [
       "Spurs"
     ],
-    "rating": 73,
+    "rating": 81,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "keyonte-george-jazz-2020s-stars",
+    "entryId": "keyonte-george-jazz-2026-2020s-stars",
     "playerId": 317,
     "name": "Keyonte George",
     "number": 3,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Jazz",
     "teams": [
       "Jazz"
     ],
-    "rating": 80,
+    "rating": 78,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "lamarcus-aldridge-trail-blazers-2020s-stars",
+    "entryId": "lamarcus-aldridge-trail-blazers-2012-2020s-stars",
     "playerId": 333,
     "name": "LaMarcus Aldridge",
     "number": 12,
@@ -2861,24 +2991,25 @@
       "PF",
       "C"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Spurs",
       "Nets"
     ],
-    "rating": 85,
+    "rating": 89,
     "accolades": [
-      "7x All-Star",
-      "All-NBA"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2012
   },
   {
-    "entryId": "gordon-hayward-jazz-2020s-stars",
+    "entryId": "gordon-hayward-jazz-2015-2020s-stars",
     "playerId": 334,
     "name": "Gordon Hayward",
     "number": 20,
@@ -2886,7 +3017,7 @@
       "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Jazz",
     "teams": [
       "Jazz",
@@ -2894,16 +3025,15 @@
       "Hornets",
       "Thunder"
     ],
-    "rating": 84,
-    "accolades": [
-      "All-Star"
-    ],
+    "rating": 88,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "tobias-harris-magic-2020s-stars",
+    "entryId": "tobias-harris-magic-2016-2020s-stars",
     "playerId": 335,
     "name": "Tobias Harris",
     "number": 12,
@@ -2911,7 +3041,7 @@
       "PF",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Magic",
     "teams": [
       "Magic",
@@ -2920,14 +3050,15 @@
       "76ers",
       "Pistons"
     ],
-    "rating": 79,
+    "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2016
   },
   {
-    "entryId": "victor-oladipo-magic-2020s-stars",
+    "entryId": "victor-oladipo-magic-2016-2020s-stars",
     "playerId": 336,
     "name": "Victor Oladipo",
     "number": 4,
@@ -2935,7 +3066,7 @@
       "SG",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Magic",
     "teams": [
       "Magic",
@@ -2944,26 +3075,23 @@
       "Rockets",
       "Heat"
     ],
-    "rating": 82,
-    "accolades": [
-      "All-Star",
-      "MIP",
-      "Steals Leader"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2016
   },
   {
-    "entryId": "montrezl-harrell-rockets-2020s-stars",
+    "entryId": "montrezl-harrell-rockets-2017-2020s-stars",
     "playerId": 342,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Rockets",
     "teams": [
       "Rockets",
@@ -2973,16 +3101,15 @@
       "Hornets",
       "76ers"
     ],
-    "rating": 77,
-    "accolades": [
-      "6MOY"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "jr-smith-hornets-2020s-stars",
+    "entryId": "jr-smith-hornets-2006-2020s-stars",
     "playerId": 389,
     "name": "JR Smith",
     "number": 5,
@@ -2990,7 +3117,7 @@
       "SG",
       "SF"
     ],
-    "era": "2000s-2020s",
+    "era": "2000s",
     "team": "Hornets",
     "teams": [
       "Hornets",
@@ -2999,26 +3126,24 @@
       "Cavaliers",
       "Lakers"
     ],
-    "rating": 77,
-    "accolades": [
-      "Sixth Man of the Year",
-      "2x Champion",
-      "Iconic moments"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "lance-stephenson-pacers-2020s-stars",
+    "entryId": "lance-stephenson-pacers-2022-2020s-stars",
     "playerId": 390,
     "name": "Lance Stephenson",
     "number": 1,
     "positions": [
       "SG",
-      "SF"
+      "SF",
+      "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Pacers",
     "teams": [
       "Pacers",
@@ -3029,25 +3154,22 @@
       "Lakers",
       "Hawks"
     ],
-    "rating": 73,
-    "accolades": [
-      "Born Ready",
-      "Ear blower",
-      "Triple-double machine"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "isaiah-thomas-kings-2020s-stars",
+    "entryId": "isaiah-thomas-kings-2014-2020s-stars",
     "playerId": 392,
     "name": "Isaiah Thomas",
     "number": 4,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Kings",
     "teams": [
       "Kings",
@@ -3060,19 +3182,15 @@
       "Hornets",
       "Mavericks"
     ],
-    "rating": 82,
-    "accolades": [
-      "2x All-Star",
-      "All-NBA",
-      "5'9\" legend",
-      "IT4"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2014
   },
   {
-    "entryId": "jerami-grant-76ers-2020s-stars",
+    "entryId": "jerami-grant-76ers-2016-2020s-stars",
     "playerId": 393,
     "name": "Jerami Grant",
     "number": 9,
@@ -3080,7 +3198,7 @@
       "PF",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -3090,25 +3208,24 @@
       "Trail Blazers",
       "Cavaliers"
     ],
-    "rating": 78,
-    "accolades": [
-      "MIP candidate",
-      "Two-way forward"
-    ],
+    "rating": 67,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2016
   },
   {
-    "entryId": "derrick-jones-jr-suns-2020s-stars",
+    "entryId": "derrick-jones-jr-suns-2017-2020s-stars",
     "playerId": 394,
     "name": "Derrick Jones Jr.",
     "number": 5,
     "positions": [
       "SF",
+      "SG",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
       "Suns",
@@ -3118,17 +3235,15 @@
       "Mavericks",
       "Clippers"
     ],
-    "rating": 72,
-    "accolades": [
-      "Dunk Champion",
-      "Athletic freak"
-    ],
+    "rating": 67,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "herb-jones-pelicans-2020s-stars",
+    "entryId": "herb-jones-pelicans-2024-2020s-stars",
     "playerId": 395,
     "name": "Herb Jones",
     "number": 4,
@@ -3141,125 +3256,118 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 76,
+    "rating": 84,
     "accolades": [
-      "All-Defensive Team",
-      "Not a basketball player (draft night)"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "lonzo-ball-lakers-2020s-stars",
+    "entryId": "lonzo-ball-lakers-2018-2020s-stars",
     "playerId": 396,
     "name": "Lonzo Ball",
     "number": 2,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Pelicans",
       "Bulls"
     ],
-    "rating": 77,
-    "accolades": [
-      "Big Baller Brand",
-      "Triple-double machine",
-      "BBB"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "ben-simmons-76ers-2020s-stars",
+    "entryId": "ben-simmons-76ers-2021-2020s-stars",
     "playerId": 397,
     "name": "Ben Simmons",
     "number": 25,
     "positions": [
-      "PG",
-      "PF"
+      "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Nets"
     ],
-    "rating": 84,
+    "rating": 90,
     "accolades": [
-      "ROY 2018",
-      "3x All-Star",
-      "DPOY candidate"
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "Australia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "markelle-fultz-76ers-2020s-stars",
+    "entryId": "markelle-fultz-76ers-2018-2020s-stars",
     "playerId": 398,
     "name": "Markelle Fultz",
     "number": 20,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "SF",
+      "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Magic"
     ],
-    "rating": 72,
-    "accolades": [
-      "#1 Pick 2017",
-      "Comeback story",
-      "Lost jumper"
-    ],
+    "rating": 61,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "udonis-haslem-heat-2020s-stars",
+    "entryId": "udonis-haslem-heat-2021-2020s-stars",
     "playerId": 404,
     "name": "Udonis Haslem",
     "number": 40,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2000s-2020s",
+    "era": "2020s",
     "team": "Heat",
     "teams": [
       "Heat"
     ],
-    "rating": 72,
+    "rating": 57,
     "accolades": [
-      "3x Champion",
-      "Heat lifer",
-      "Mr. 305",
-      "20 NBA seasons"
+      "3x Champion"
     ],
     "country": "USA",
     "rings": 3,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "pj-tucker-raptors-2020s-stars",
+    "entryId": "pj-tucker-raptors-2017-2020s-stars",
     "playerId": 405,
     "name": "PJ Tucker",
     "number": 17,
     "positions": [
-      "PF",
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Raptors",
     "teams": [
       "Raptors",
@@ -3269,25 +3377,22 @@
       "76ers",
       "Clippers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Champion",
-      "Corner specialist",
-      "Sneaker king"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "boban-marjanovic-spurs-2020s-stars",
+    "entryId": "boban-marjanovic-spurs-2016-2020s-stars",
     "playerId": 408,
     "name": "Boban Marjanovic",
     "number": 51,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Spurs",
     "teams": [
       "Spurs",
@@ -3297,42 +3402,36 @@
       "Mavericks",
       "Rockets"
     ],
-    "rating": 68,
-    "accolades": [
-      "7'4\" gentle giant",
-      "Fan favorite",
-      "John Wick actor"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "Serbia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2016
   },
   {
-    "entryId": "tacko-fall-celtics-2020s-stars",
+    "entryId": "tacko-fall-celtics-2021-2020s-stars",
     "playerId": 409,
     "name": "Tacko Fall",
     "number": 99,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Cavaliers"
     ],
-    "rating": 67,
-    "accolades": [
-      "7'5\" fan favorite",
-      "Tacko Tuesday",
-      "G League legend"
-    ],
+    "rating": 63,
+    "accolades": [],
     "country": "Senegal",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "bobby-portis-bulls-2020s-stars",
+    "entryId": "bobby-portis-bulls-2018-2020s-stars",
     "playerId": 410,
     "name": "Bobby Portis",
     "number": 9,
@@ -3340,7 +3439,7 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -3348,25 +3447,23 @@
       "Knicks",
       "Bucks"
     ],
-    "rating": 76,
-    "accolades": [
-      "Champion",
-      "Crazy Eyes",
-      "Fan favorite"
-    ],
+    "rating": 79,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "pat-beverley-rockets-2020s-stars",
+    "entryId": "pat-beverley-rockets-2017-2020s-stars",
     "playerId": 411,
     "name": "Pat Beverley",
     "number": 21,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Rockets",
     "teams": [
       "Rockets",
@@ -3376,25 +3473,24 @@
       "76ers",
       "Bucks"
     ],
-    "rating": 73,
+    "rating": 86,
     "accolades": [
-      "Pest",
-      "Next 5 years are mine",
-      "All-Defensive"
+      "2x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "steven-adams-thunder-2020s-stars",
+    "entryId": "steven-adams-thunder-2020-2020s-stars",
     "playerId": 412,
     "name": "Steven Adams",
     "number": 12,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Thunder",
     "teams": [
       "Thunder",
@@ -3402,23 +3498,21 @@
       "Grizzlies",
       "Rockets"
     ],
-    "rating": 77,
-    "accolades": [
-      "Mate",
-      "Kiwi big man",
-      "Iron screen setter"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "New Zealand",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "jaime-jaquez-jr-heat-2020s-stars",
+    "entryId": "jaime-jaquez-jr-heat-2026-2020s-stars",
     "playerId": 413,
     "name": "Jaime Jaquez Jr.",
     "number": 11,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "2020s",
@@ -3426,17 +3520,15 @@
     "teams": [
       "Heat"
     ],
-    "rating": 75,
-    "accolades": [
-      "ROY runner-up",
-      "Heat Culture"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "jalen-suggs-magic-2020s-stars",
+    "entryId": "jalen-suggs-magic-2026-2020s-stars",
     "playerId": 414,
     "name": "Jalen Suggs",
     "number": 4,
@@ -3449,64 +3541,65 @@
     "teams": [
       "Magic"
     ],
-    "rating": 74,
+    "rating": 83,
     "accolades": [
-      "Buzzer beater legend",
-      "Defensive PG"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "jonathan-kuminga-warriors-2020s-stars",
+    "entryId": "jonathan-kuminga-warriors-2024-2020s-stars",
     "playerId": 415,
     "name": "Jonathan Kuminga",
     "number": 0,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "C",
+      "SF"
     ],
     "era": "2020s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 75,
+    "rating": 74,
     "accolades": [
-      "Athletic freak",
-      "Raw talent"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "amen-thompson-rockets-2020s-stars",
+    "entryId": "amen-thompson-rockets-2025-2020s-stars",
     "playerId": 416,
     "name": "Amen Thompson",
     "number": 1,
     "positions": [
-      "PG",
-      "SF"
+      "SF",
+      "PF",
+      "SG"
     ],
     "era": "2020s",
     "team": "Rockets",
     "teams": [
       "Rockets"
     ],
-    "rating": 74,
+    "rating": 89,
     "accolades": [
-      "#4 Pick 2023",
-      "Twin power",
-      "Freak athlete"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "brandon-miller-hornets-2020s-stars",
+    "entryId": "brandon-miller-hornets-2026-2020s-stars",
     "playerId": 417,
     "name": "Brandon Miller",
     "number": 24,
@@ -3519,17 +3612,15 @@
     "teams": [
       "Hornets"
     ],
-    "rating": 75,
-    "accolades": [
-      "#2 Pick 2023",
-      "Smooth scorer"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "scoot-henderson-trail-blazers-2020s-stars",
+    "entryId": "scoot-henderson-trail-blazers-2026-2020s-stars",
     "playerId": 418,
     "name": "Scoot Henderson",
     "number": 0,
@@ -3541,17 +3632,15 @@
     "teams": [
       "Trail Blazers"
     ],
-    "rating": 73,
-    "accolades": [
-      "#3 Pick 2023",
-      "G League Ignite"
-    ],
+    "rating": 62,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "onyeka-okongwu-hawks-2020s-stars",
+    "entryId": "onyeka-okongwu-hawks-2025-2020s-stars",
     "playerId": 419,
     "name": "Onyeka Okongwu",
     "number": 21,
@@ -3564,22 +3653,21 @@
     "teams": [
       "Hawks"
     ],
-    "rating": 74,
-    "accolades": [
-      "Energy big",
-      "Shot-blocker"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "keldon-johnson-spurs-2020s-stars",
+    "entryId": "keldon-johnson-spurs-2022-2020s-stars",
     "playerId": 420,
     "name": "Keldon Johnson",
     "number": 3,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "2020s",
@@ -3587,23 +3675,22 @@
     "teams": [
       "Spurs"
     ],
-    "rating": 74,
-    "accolades": [
-      "Big Body",
-      "Energy guy"
-    ],
+    "rating": 75,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "aaron-nesmith-celtics-2020s-stars",
+    "entryId": "aaron-nesmith-celtics-2021-2020s-stars",
     "playerId": 421,
     "name": "Aaron Nesmith",
     "number": 26,
     "positions": [
       "SF",
-      "SG"
+      "SG",
+      "PF"
     ],
     "era": "2020s",
     "team": "Celtics",
@@ -3611,17 +3698,15 @@
       "Celtics",
       "Pacers"
     ],
-    "rating": 72,
-    "accolades": [
-      "3-and-D wing",
-      "Hustle player"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "obi-toppin-knicks-2020s-stars",
+    "entryId": "obi-toppin-knicks-2022-2020s-stars",
     "playerId": 422,
     "name": "Obi Toppin",
     "number": 1,
@@ -3634,17 +3719,15 @@
       "Knicks",
       "Pacers"
     ],
-    "rating": 73,
-    "accolades": [
-      "Dunk Champion",
-      "Dayton legend"
-    ],
+    "rating": 79,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "daniel-gafford-bulls-2020s-stars",
+    "entryId": "daniel-gafford-bulls-2020-2020s-stars",
     "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
@@ -3658,48 +3741,45 @@
       "Wizards",
       "Mavericks"
     ],
-    "rating": 74,
-    "accolades": [
-      "Lob threat",
-      "Shot-blocker"
-    ],
+    "rating": 67,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "dwight-powell-celtics-2020s-stars",
+    "entryId": "dwight-powell-celtics-2015-2020s-stars",
     "playerId": 437,
     "name": "Dwight Powell",
     "number": 7,
     "positions": [
-      "C",
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Mavericks"
     ],
-    "rating": 72,
-    "accolades": [
-      "Lob finisher",
-      "Mavs lifer"
-    ],
+    "rating": 63,
+    "accolades": [],
     "country": "Canada",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "enes-freedom-jazz-2020s-stars",
+    "entryId": "enes-freedom-jazz-2015-2020s-stars",
     "playerId": 438,
     "name": "Enes Freedom",
     "number": 11,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Jazz",
     "teams": [
       "Jazz",
@@ -3709,25 +3789,22 @@
       "Celtics",
       "Rockets"
     ],
-    "rating": 75,
-    "accolades": [
-      "Double-double machine",
-      "Name change",
-      "Controversial"
-    ],
+    "rating": 68,
+    "accolades": [],
     "country": "Turkey",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "ricky-rubio-timberwolves-2020s-stars",
+    "entryId": "ricky-rubio-timberwolves-2021-2020s-stars",
     "playerId": 439,
     "name": "Ricky Rubio",
     "number": 9,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
@@ -3736,26 +3813,23 @@
       "Cavaliers",
       "Pacers"
     ],
-    "rating": 78,
-    "accolades": [
-      "Flashy passer",
-      "Spanish flair",
-      "FIBA World Cup MVP"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "Spain",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "goran-dragic-suns-2020s-stars",
+    "entryId": "goran-dragic-suns-2014-2020s-stars",
     "playerId": 440,
     "name": "Goran Dragic",
     "number": 7,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
       "Suns",
@@ -3766,25 +3840,25 @@
       "Bucks",
       "Bulls"
     ],
-    "rating": 80,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "MIP",
-      "The Dragon"
+      "All-NBA",
+      "Most Improved"
     ],
     "country": "Slovenia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2014
   },
   {
-    "entryId": "dennis-smith-jr-mavericks-2020s-stars",
+    "entryId": "dennis-smith-jr-mavericks-2019-2020s-stars",
     "playerId": 441,
     "name": "Dennis Smith Jr.",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -3795,51 +3869,48 @@
       "Hornets",
       "Pelicans"
     ],
-    "rating": 70,
-    "accolades": [
-      "Dunk Contest star",
-      "Athletic PG",
-      "#9 Pick"
-    ],
+    "rating": 60,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2019
   },
   {
-    "entryId": "malik-monk-hornets-2020s-stars",
+    "entryId": "malik-monk-hornets-2021-2020s-stars",
     "playerId": 442,
     "name": "Malik Monk",
     "number": 5,
     "positions": [
       "SG",
+      "SF",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Hornets",
     "teams": [
       "Hornets",
       "Lakers",
       "Kings"
     ],
-    "rating": 76,
-    "accolades": [
-      "Sixth Man of the Year finalist",
-      "Microwave scorer"
-    ],
+    "rating": 67,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "kelly-oubre-jr-wizards-2020s-stars",
+    "entryId": "kelly-oubre-jr-wizards-2019-2020s-stars",
     "playerId": 443,
     "name": "Kelly Oubre Jr.",
     "number": 12,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Wizards",
     "teams": [
       "Wizards",
@@ -3848,18 +3919,15 @@
       "Hornets",
       "76ers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Tsunami Papi",
-      "Fashion icon",
-      "Athletic wing"
-    ],
+    "rating": 71,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2019
   },
   {
-    "entryId": "norman-powell-raptors-2020s-stars",
+    "entryId": "norman-powell-raptors-2020-2020s-stars",
     "playerId": 444,
     "name": "Norman Powell",
     "number": 24,
@@ -3867,29 +3935,29 @@
       "SG",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Raptors",
     "teams": [
       "Raptors",
       "Trail Blazers",
       "Clippers"
     ],
-    "rating": 79,
+    "rating": 80,
     "accolades": [
-      "Champion",
-      "Playoff performer",
-      "Microwave scorer"
+      "Champion"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "gary-trent-jr-trail-blazers-2020s-stars",
+    "entryId": "gary-trent-jr-trail-blazers-2020-2020s-stars",
     "playerId": 445,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
+      "SF",
       "SG"
     ],
     "era": "2020s",
@@ -3899,18 +3967,15 @@
       "Raptors",
       "Bucks"
     ],
-    "rating": 76,
-    "accolades": [
-      "20+ PPG scorer",
-      "Defensive pest",
-      "GTJ"
-    ],
+    "rating": 68,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "miles-bridges-hornets-2020s-stars",
+    "entryId": "miles-bridges-hornets-2022-2020s-stars",
     "playerId": 446,
     "name": "Miles Bridges",
     "number": 0,
@@ -3923,18 +3988,15 @@
     "teams": [
       "Hornets"
     ],
-    "rating": 76,
-    "accolades": [
-      "Dunk Contest finalist",
-      "Athletic forward",
-      "Controversial"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "terry-rozier-celtics-2020s-stars",
+    "entryId": "terry-rozier-celtics-2018-2020s-stars",
     "playerId": 447,
     "name": "Terry Rozier",
     "number": 3,
@@ -3942,25 +4004,22 @@
       "PG",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Hornets",
       "Heat"
     ],
-    "rating": 77,
-    "accolades": [
-      "Scary Terry",
-      "2018 Playoff hero",
-      "Clutch"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "kyle-anderson-spurs-2020s-stars",
+    "entryId": "kyle-anderson-spurs-2018-2020s-stars",
     "playerId": 448,
     "name": "Kyle Anderson",
     "number": 1,
@@ -3968,7 +4027,7 @@
       "SF",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Spurs",
     "teams": [
       "Spurs",
@@ -3976,18 +4035,15 @@
       "Timberwolves",
       "Warriors"
     ],
-    "rating": 73,
-    "accolades": [
-      "Slow-Mo",
-      "IQ player",
-      "Defensive versatility"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "reggie-jackson-thunder-2020s-stars",
+    "entryId": "reggie-jackson-thunder-2015-2020s-stars",
     "playerId": 449,
     "name": "Reggie Jackson",
     "number": 1,
@@ -3995,7 +4051,7 @@
       "PG",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Thunder",
     "teams": [
       "Thunder",
@@ -4004,25 +4060,23 @@
       "Nuggets",
       "76ers"
     ],
-    "rating": 76,
-    "accolades": [
-      "Mr. June",
-      "Playoff performer"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "derrick-favors-jazz-2020s-stars",
+    "entryId": "derrick-favors-jazz-2021-2020s-stars",
     "playerId": 450,
     "name": "Derrick Favors",
     "number": 15,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Jazz",
     "teams": [
       "Jazz",
@@ -4030,17 +4084,15 @@
       "Thunder",
       "Rockets"
     ],
-    "rating": 75,
-    "accolades": [
-      "20/10 potential",
-      "Underrated big"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "mitchell-robinson-knicks-2020s-stars",
+    "entryId": "mitchell-robinson-knicks-2020-2020s-stars",
     "playerId": 451,
     "name": "Mitchell Robinson",
     "number": 23,
@@ -4052,18 +4104,15 @@
     "teams": [
       "Knicks"
     ],
-    "rating": 75,
-    "accolades": [
-      "Shot-blocking machine",
-      "Undrafted gem",
-      "Lob threat"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "bogdan-bogdanovic-kings-2020s-stars",
+    "entryId": "bogdan-bogdanovic-kings-2020-2020s-stars",
     "playerId": 452,
     "name": "Bogdan Bogdanovic",
     "number": 13,
@@ -4071,23 +4120,21 @@
       "SG",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Kings",
     "teams": [
       "Kings",
       "Hawks"
     ],
-    "rating": 77,
-    "accolades": [
-      "Clutch shooter",
-      "Serbian sniper"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "Serbia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "bojan-bogdanovic-nets-2020s-stars",
+    "entryId": "bojan-bogdanovic-nets-2015-2020s-stars",
     "playerId": 453,
     "name": "Bojan Bogdanovic",
     "number": 44,
@@ -4095,7 +4142,7 @@
       "SF",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -4105,24 +4152,22 @@
       "Pistons",
       "Knicks"
     ],
-    "rating": 78,
-    "accolades": [
-      "20+ PPG scorer",
-      "Croatian sharpshooter"
-    ],
+    "rating": 61,
+    "accolades": [],
     "country": "Croatia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "davis-bertans-spurs-2020s-stars",
+    "entryId": "davis-bertans-spurs-2019-2020s-stars",
     "playerId": 454,
     "name": "Davis Bertans",
     "number": 42,
     "positions": [
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Spurs",
     "teams": [
       "Spurs",
@@ -4131,25 +4176,24 @@
       "Thunder",
       "Hornets"
     ],
-    "rating": 70,
-    "accolades": [
-      "3-point specialist",
-      "Latvian Laser"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "Latvia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2019
   },
   {
-    "entryId": "joe-ingles-jazz-2020s-stars",
+    "entryId": "joe-ingles-jazz-2021-2020s-stars",
     "playerId": 455,
     "name": "Joe Ingles",
     "number": 7,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Jazz",
     "teams": [
       "Jazz",
@@ -4157,18 +4201,15 @@
       "Magic",
       "Timberwolves"
     ],
-    "rating": 74,
-    "accolades": [
-      "Slow Mo Jingles",
-      "Trash talker",
-      "Aussie sniper"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "Australia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "richaun-holmes-76ers-2020s-stars",
+    "entryId": "richaun-holmes-76ers-2017-2020s-stars",
     "playerId": 456,
     "name": "Richaun Holmes",
     "number": 22,
@@ -4176,7 +4217,7 @@
       "C",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -4185,24 +4226,23 @@
       "Mavericks",
       "Cavaliers"
     ],
-    "rating": 73,
-    "accolades": [
-      "Energy center",
-      "Efficient scorer"
-    ],
+    "rating": 77,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "mason-plumlee-nets-2020s-stars",
+    "entryId": "mason-plumlee-nets-2015-2020s-stars",
     "playerId": 457,
     "name": "Mason Plumlee",
     "number": 24,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -4212,18 +4252,15 @@
       "Hornets",
       "Clippers"
     ],
-    "rating": 72,
-    "accolades": [
-      "Passing center",
-      "Plumlee brother",
-      "Surprisingly crafty"
-    ],
+    "rating": 75,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "thaddeus-young-76ers-2020s-stars",
+    "entryId": "thaddeus-young-76ers-2012-2020s-stars",
     "playerId": 458,
     "name": "Thaddeus Young",
     "number": 21,
@@ -4231,7 +4268,7 @@
       "PF",
       "SF"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -4243,52 +4280,46 @@
       "Raptors",
       "Suns"
     ],
-    "rating": 76,
-    "accolades": [
-      "20-year career",
-      "Ironman",
-      "Swiss army knife"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2012
   },
   {
-    "entryId": "t-j-mcconnell-76ers-2020s-stars",
+    "entryId": "t-j-mcconnell-76ers-2018-2020s-stars",
     "playerId": 459,
     "name": "T.J. McConnell",
     "number": 9,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Pacers"
     ],
-    "rating": 72,
-    "accolades": [
-      "Undrafted hustler",
-      "Triple-double off bench",
-      "Steals machine"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "ish-smith-rockets-2020s-stars",
+    "entryId": "ish-smith-nuggets-2023-2020s-stars",
     "playerId": 460,
     "name": "Ish Smith",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
-    "team": "Rockets",
+    "era": "2020s",
+    "team": "Nuggets",
     "teams": [
-      "Rockets",
+      "Nuggets",
       "Grizzlies",
       "Warriors",
       "Magic",
@@ -4298,28 +4329,26 @@
       "76ers",
       "Wizards",
       "Hornets",
-      "Pistons",
-      "Nuggets"
+      "Pistons"
     ],
-    "rating": 68,
+    "rating": 50,
     "accolades": [
-      "12 NBA teams",
-      "Ultimate journeyman",
-      "Fast"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2023
   },
   {
-    "entryId": "javale-mcgee-wizards-2020s-stars",
+    "entryId": "javale-mcgee-wizards-2011-2020s-stars",
     "playerId": 507,
     "name": "JaVale McGee",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Wizards",
     "teams": [
       "Wizards",
@@ -4331,25 +4360,22 @@
       "Suns",
       "Kings"
     ],
-    "rating": 73,
-    "accolades": [
-      "3x Champion",
-      "Shaqtin' MVP",
-      "From meme to ring collector"
-    ],
+    "rating": 79,
+    "accolades": [],
     "country": "USA",
-    "rings": 3,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
   },
   {
-    "entryId": "robin-lopez-suns-2020s-stars",
+    "entryId": "robin-lopez-suns-2010-2020s-stars",
     "playerId": 508,
     "name": "Robin Lopez",
     "number": 8,
     "positions": [
       "C"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
       "Suns",
@@ -4362,18 +4388,15 @@
       "Magic",
       "Cavaliers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Champion",
-      "Mascot fighter",
-      "Twin bro"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
   },
   {
-    "entryId": "nerlens-noel-76ers-2020s-stars",
+    "entryId": "nerlens-noel-76ers-2017-2020s-stars",
     "playerId": 509,
     "name": "Nerlens Noel",
     "number": 3,
@@ -4381,7 +4404,7 @@
       "C",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -4391,42 +4414,38 @@
       "Pistons",
       "Cavaliers"
     ],
-    "rating": 73,
-    "accolades": [
-      "Shot-blocking specialist",
-      "#6 pick",
-      "Injury-plagued career"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "kevon-looney-warriors-2020s-stars",
+    "entryId": "kevon-looney-warriors-2023-2020s-stars",
     "playerId": 510,
     "name": "Kevon Looney",
     "number": 5,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 74,
+    "rating": 84,
     "accolades": [
-      "4x Champion",
-      "Warriors lifer",
-      "22-rebound Finals game"
+      "3x Champion"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": null
+    "rings": 3,
+    "draftYear": null,
+    "season": 2023
   },
   {
-    "entryId": "jordan-poole-warriors-2020s-stars",
+    "entryId": "jordan-poole-warriors-2022-2020s-stars",
     "playerId": 511,
     "name": "Jordan Poole",
     "number": 3,
@@ -4440,18 +4459,17 @@
       "Warriors",
       "Wizards"
     ],
-    "rating": 76,
+    "rating": 84,
     "accolades": [
-      "Champion",
-      "Bubble breakout",
-      "$140M contract"
+      "Champion"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "dillon-brooks-grizzlies-2020s-stars",
+    "entryId": "dillon-brooks-grizzlies-2022-2020s-stars",
     "playerId": 512,
     "name": "Dillon Brooks",
     "number": 24,
@@ -4459,54 +4477,51 @@
       "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
       "Rockets"
     ],
-    "rating": 75,
-    "accolades": [
-      "Villain energy",
-      "Trash talker",
-      "Physical defender"
-    ],
+    "rating": 63,
+    "accolades": [],
     "country": "Canada",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "kyle-kuzma-lakers-2020s-stars",
+    "entryId": "kyle-kuzma-lakers-2021-2020s-stars",
     "playerId": 513,
     "name": "Kyle Kuzma",
     "number": 33,
     "positions": [
-      "PF",
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Wizards"
     ],
-    "rating": 77,
+    "rating": 67,
     "accolades": [
-      "Champion",
-      "Fashion icon",
-      "Kuz Control"
+      "Champion"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
     "playerId": 16,
     "name": "Kevin Durant",
     "number": 7,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "C",
+      "SF"
     ],
     "era": "2020s",
     "team": "Nets",
@@ -4514,24 +4529,25 @@
       "Nets"
     ],
     "accolades": [
+      "MVP",
       "2x Champion",
-      "2x Finals MVP",
-      "All-Star"
+      "2x Finals MVP"
     ],
     "country": "USA",
     "rings": 2,
     "draftYear": 2007,
-    "entryId": "kevin-durant-nets-2020s-stars",
-    "rating": 93
+    "entryId": "kevin-durant-nets-2021-2020s-stars",
+    "rating": 91,
+    "season": 2021
   },
   {
     "playerId": 2,
     "name": "LeBron James",
     "number": 23,
     "positions": [
-      "SF",
-      "PF",
-      "PG"
+      "PG",
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Lakers",
@@ -4539,15 +4555,15 @@
       "Lakers"
     ],
     "accolades": [
-      "Champion",
-      "Finals MVP",
       "4x MVP",
-      "All-Time Scoring Leader"
+      "4x Champion",
+      "4x Finals MVP"
     ],
     "country": "USA",
     "rings": 4,
     "draftYear": 2003,
-    "entryId": "lebron-james-lakers-2020s-stars",
-    "rating": 95
+    "entryId": "lebron-james-lakers-2020-2020s-stars",
+    "rating": 98,
+    "season": 2020
   }
 ]

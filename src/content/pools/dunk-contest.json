@@ -1,36 +1,39 @@
 [
   {
-    "entryId": "vince-carter-raptors-dunk-contest",
+    "entryId": "vince-carter-raptors-2001-dunk-contest",
     "playerId": 55,
     "name": "Vince Carter",
     "number": 15,
     "positions": [
+      "SF",
       "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Raptors",
     "teams": [
       "Raptors",
       "Nets",
       "Suns"
     ],
-    "rating": 83,
+    "rating": 92,
     "accolades": [
-      "8x All-Star",
-      "Dunk Legend"
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2001
   },
   {
-    "entryId": "michael-jordan-bulls-dunk-contest",
+    "entryId": "michael-jordan-bulls-1991-dunk-contest",
     "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -38,89 +41,92 @@
     ],
     "rating": 99,
     "accolades": [
-      "6x Champion",
-      "5x MVP",
-      "6x Finals MVP",
-      "10x Scoring Champ"
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 1,
+    "season": 1991
   },
   {
-    "entryId": "dominique-wilkins-hawks-dunk-contest",
+    "entryId": "dominique-wilkins-hawks-1986-dunk-contest",
     "playerId": 38,
     "name": "Dominique Wilkins",
     "number": 21,
     "positions": [
       "SF"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Hawks",
     "teams": [
       "Hawks"
     ],
-    "rating": 88,
+    "rating": 91,
     "accolades": [
       "Scoring Champ",
-      "Human Highlight Film"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1986
   },
   {
-    "entryId": "zach-lavine-timberwolves-dunk-contest",
+    "entryId": "zach-lavine-timberwolves-2017-dunk-contest",
     "playerId": 108,
     "name": "Zach LaVine",
     "number": 8,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Bulls"
     ],
-    "rating": 82,
-    "accolades": [
-      "2x All-Star",
-      "Dunk Champion"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2017
   },
   {
-    "entryId": "dwight-howard-magic-dunk-contest",
+    "entryId": "dwight-howard-magic-2009-dunk-contest",
     "playerId": 57,
     "name": "Dwight Howard",
     "number": 12,
     "positions": [
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Lakers",
       "Rockets"
     ],
-    "rating": 84,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "3x Defensive POY"
+      "DPOY",
+      "3x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2009
   },
   {
-    "entryId": "spud-webb-hawks-dunk-contest",
+    "entryId": "spud-webb-hawks-1986-dunk-contest",
     "playerId": 461,
     "name": "Spud Webb",
     "number": 4,
     "positions": [
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Hawks",
     "teams": [
       "Hawks",
@@ -128,16 +134,14 @@
       "Timberwolves",
       "Magic"
     ],
-    "rating": 74,
-    "accolades": [
-      "Slam Dunk Champion at 5'7\"",
-      "Tiny but mighty"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1986
   },
   {
-    "entryId": "jason-richardson-warriors-dunk-contest",
+    "entryId": "jason-richardson-warriors-2006-dunk-contest",
     "playerId": 382,
     "name": "Jason Richardson",
     "number": 23,
@@ -145,7 +149,7 @@
       "SG",
       "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Warriors",
     "teams": [
       "Warriors",
@@ -154,38 +158,38 @@
       "Magic",
       "76ers"
     ],
-    "rating": 79,
-    "accolades": [
-      "2x Dunk Champion",
-      "We Believe Warriors"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2006
   },
   {
-    "entryId": "blake-griffin-clippers-dunk-contest",
+    "entryId": "blake-griffin-clippers-2014-dunk-contest",
     "playerId": 69,
     "name": "Blake Griffin",
     "number": 32,
     "positions": [
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Clippers",
     "teams": [
       "Clippers",
       "Pistons"
     ],
-    "rating": 82,
+    "rating": 91,
     "accolades": [
-      "6x All-Star",
-      "Dunk Champion"
+      "3x All-NBA",
+      "Rookie of the Year",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2014
   },
   {
-    "entryId": "aaron-gordon-magic-dunk-contest",
+    "entryId": "aaron-gordon-magic-2018-dunk-contest",
     "playerId": 296,
     "name": "Aaron Gordon",
     "number": 50,
@@ -193,88 +197,88 @@
       "PF",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Nuggets"
     ],
-    "rating": 80,
-    "accolades": [
-      "Champion"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "nate-robinson-knicks-dunk-contest",
+    "entryId": "nate-robinson-knicks-2009-dunk-contest",
     "playerId": 126,
     "name": "Nate Robinson",
     "number": 4,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Celtics",
       "Bulls"
     ],
-    "rating": 73,
-    "accolades": [
-      "3x Dunk Champion"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2009
   },
   {
-    "entryId": "julius-erving-76ers-dunk-contest",
+    "entryId": "julius-erving-76ers-1981-dunk-contest",
     "playerId": 25,
     "name": "Julius Erving",
     "number": 6,
     "positions": [
       "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Nets"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "Champion",
-      "Dr. J"
+      "2x Champion",
+      "3x ABA MVP"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 2,
+    "season": 1981
   },
   {
-    "entryId": "clyde-drexler-trail blazers-dunk-contest",
+    "entryId": "clyde-drexler-trail-blazers-1992-dunk-contest",
     "playerId": 37,
     "name": "Clyde Drexler",
     "number": 22,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Rockets"
     ],
-    "rating": 88,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "10x All-Star"
+      "4x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1992
   },
   {
-    "entryId": "larry-nance-suns-dunk-contest",
+    "entryId": "larry-nance-suns-1984-dunk-contest",
     "playerId": 432,
     "name": "Larry Nance",
     "number": 22,
@@ -282,23 +286,20 @@
       "PF",
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Cavaliers"
     ],
-    "rating": 80,
-    "accolades": [
-      "3x All-Star",
-      "First Dunk Champion",
-      "All-Defensive"
-    ],
+    "rating": 89,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1984
   },
   {
-    "entryId": "scottie-pippen-bulls-dunk-contest",
+    "entryId": "scottie-pippen-bulls-1996-dunk-contest",
     "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
@@ -306,17 +307,19 @@
       "SF",
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
-      "6x Champion",
-      "Defensive POY"
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 4,
+    "season": 1996
   }
 ]

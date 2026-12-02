@@ -1,97 +1,101 @@
 [
   {
-    "entryId": "damian-lillard-trail blazers-players-who-rap",
+    "entryId": "damian-lillard-trail-blazers-2018-players-who-rap",
     "playerId": 49,
     "name": "Damian Lillard",
     "number": 0,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Bucks"
     ],
-    "rating": 89,
+    "rating": 91,
     "accolades": [
-      "7x All-Star",
-      "Logo Lillard"
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "shaquille-oneal-lakers-players-who-rap",
+    "entryId": "shaquille-o-neal-lakers-2000-players-who-rap",
     "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Magic",
       "Heat"
     ],
-    "rating": 95,
+    "rating": 98,
     "accolades": [
-      "4x Champion",
       "MVP",
-      "3x Finals MVP"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "season": 2000
   },
   {
-    "entryId": "allen-iverson-76ers-players-who-rap",
+    "entryId": "allen-iverson-76ers-2001-players-who-rap",
     "playerId": 33,
     "name": "Allen Iverson",
     "number": 3,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 89,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "4x Scoring Champ"
+      "2x Scoring Champ",
+      "3x All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2001
   },
   {
-    "entryId": "lonzo-ball-lakers-players-who-rap",
+    "entryId": "lonzo-ball-lakers-2018-players-who-rap",
     "playerId": 396,
     "name": "Lonzo Ball",
     "number": 2,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Pelicans",
       "Bulls"
     ],
-    "rating": 77,
-    "accolades": [
-      "Big Baller Brand",
-      "Triple-double machine",
-      "BBB"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "lamelo-ball-hornets-players-who-rap",
+    "entryId": "lamelo-ball-hornets-2022-players-who-rap",
     "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
@@ -103,90 +107,95 @@
     "teams": [
       "Hornets"
     ],
-    "rating": 85,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "Rookie of the Year"
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2022
   },
   {
-    "entryId": "kobe-bryant-lakers-players-who-rap",
+    "entryId": "kobe-bryant-lakers-2009-players-who-rap",
     "playerId": 12,
     "name": "Kobe Bryant",
     "number": 24,
     "positions": [
       "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "5x Champion",
       "MVP",
-      "2x Finals MVP"
+      "4x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 4,
+    "season": 2009
   },
   {
-    "entryId": "chris-webber-warriors-players-who-rap",
+    "entryId": "chris-webber-warriors-1994-players-who-rap",
     "playerId": 77,
     "name": "Chris Webber",
     "number": 4,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Bullets",
       "Kings"
     ],
-    "rating": 83,
+    "rating": 88,
     "accolades": [
-      "5x All-Star",
       "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1994
   },
   {
-    "entryId": "tony-parker-spurs-players-who-rap",
+    "entryId": "tony-parker-spurs-2007-players-who-rap",
     "playerId": 52,
     "name": "Tony Parker",
     "number": 9,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 82,
+    "rating": 91,
     "accolades": [
-      "4x Champion",
-      "Finals MVP"
+      "3x Champion",
+      "Finals MVP",
+      "2x All-Star"
     ],
     "country": "France",
-    "rings": 4
+    "rings": 3,
+    "season": 2007
   },
   {
-    "entryId": "lou-williams-76ers-players-who-rap",
+    "entryId": "lou-williams-76ers-2012-players-who-rap",
     "playerId": 124,
     "name": "Lou Williams",
     "number": 23,
     "positions": [
+      "PG",
       "SG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -195,15 +204,14 @@
       "Lakers",
       "Clippers"
     ],
-    "rating": 76,
-    "accolades": [
-      "3x 6th Man of the Year"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2012
   },
   {
-    "entryId": "lance-stephenson-pacers-players-who-rap",
+    "entryId": "lance-stephenson-pacers-2013-players-who-rap",
     "playerId": 390,
     "name": "Lance Stephenson",
     "number": 1,
@@ -211,7 +219,7 @@
       "SG",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Pacers",
     "teams": [
       "Pacers",
@@ -222,13 +230,10 @@
       "Lakers",
       "Hawks"
     ],
-    "rating": 73,
-    "accolades": [
-      "Born Ready",
-      "Ear blower",
-      "Triple-double machine"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2013
   }
 ]

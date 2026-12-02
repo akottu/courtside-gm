@@ -1,36 +1,37 @@
 [
   {
-    "entryId": "stephen-curry-warriors-nba-brothers",
+    "entryId": "stephen-curry-warriors-2015-nba-brothers",
     "playerId": 17,
     "name": "Stephen Curry",
     "number": 30,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 93,
+    "rating": 97,
     "accolades": [
-      "4x Champion",
-      "2x MVP",
-      "Greatest Shooter Ever"
+      "MVP",
+      "Champion",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "season": 2015
   },
   {
-    "entryId": "pau-gasol-lakers-nba-brothers",
+    "entryId": "pau-gasol-lakers-2009-nba-brothers",
     "playerId": 185,
     "name": "Pau Gasol",
     "number": 16,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -38,39 +39,43 @@
       "Bulls",
       "Spurs"
     ],
-    "rating": 85,
+    "rating": 91,
     "accolades": [
-      "2x Champion",
-      "6x All-Star"
+      "Champion",
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "Spain",
-    "rings": 2
+    "rings": 1,
+    "season": 2009
   },
   {
-    "entryId": "marc-gasol-grizzlies-nba-brothers",
+    "entryId": "marc-gasol-grizzlies-2013-nba-brothers",
     "playerId": 186,
     "name": "Marc Gasol",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
       "Raptors",
       "Lakers"
     ],
-    "rating": 82,
+    "rating": 91,
     "accolades": [
-      "Champion",
-      "Defensive POY"
+      "DPOY",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "Spain",
-    "rings": 1
+    "rings": 0,
+    "season": 2013
   },
   {
-    "entryId": "giannis-antetokounmpo-bucks-nba-brothers",
+    "entryId": "giannis-antetokounmpo-bucks-2021-nba-brothers",
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 34,
@@ -79,51 +84,52 @@
       "SF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
       "2x MVP",
       "Champion",
       "Finals MVP"
     ],
     "country": "Greece",
-    "rings": 1
+    "rings": 1,
+    "season": 2021
   },
   {
-    "entryId": "brook-lopez-nets-nba-brothers",
+    "entryId": "brook-lopez-nets-2013-nba-brothers",
     "playerId": 152,
     "name": "Brook Lopez",
     "number": 11,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Nets",
     "teams": [
       "Nets",
       "Bucks"
     ],
-    "rating": 78,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "All-Defense"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2013
   },
   {
-    "entryId": "robin-lopez-suns-nba-brothers",
+    "entryId": "robin-lopez-suns-2010-nba-brothers",
     "playerId": 508,
     "name": "Robin Lopez",
     "number": 8,
     "positions": [
       "C"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
       "Suns",
@@ -136,24 +142,22 @@
       "Magic",
       "Cavaliers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Champion",
-      "Mascot fighter",
-      "Twin bro"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2010
   },
   {
-    "entryId": "jrue-holiday-76ers-nba-brothers",
+    "entryId": "jrue-holiday-76ers-2011-nba-brothers",
     "playerId": 65,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -161,16 +165,14 @@
       "Bucks",
       "Celtics"
     ],
-    "rating": 83,
-    "accolades": [
-      "2x Champion",
-      "All-Defense"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2011
   },
   {
-    "entryId": "lamelo-ball-hornets-nba-brothers",
+    "entryId": "lamelo-ball-hornets-2022-nba-brothers",
     "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
@@ -182,58 +184,56 @@
     "teams": [
       "Hornets"
     ],
-    "rating": 85,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "Rookie of the Year"
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2022
   },
   {
-    "entryId": "lonzo-ball-lakers-nba-brothers",
+    "entryId": "lonzo-ball-lakers-2018-nba-brothers",
     "playerId": 396,
     "name": "Lonzo Ball",
     "number": 2,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Pelicans",
       "Bulls"
     ],
-    "rating": 77,
-    "accolades": [
-      "Big Baller Brand",
-      "Triple-double machine",
-      "BBB"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "marcus-morris-suns-nba-brothers",
+    "entryId": "marcus-morris-suns-2014-nba-brothers",
     "playerId": 148,
     "name": "Marcus Morris",
     "number": 13,
     "positions": [
+      "SF",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Pistons",
       "Clippers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Solid Wing Scorer"
-    ],
+    "rating": 77,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2014
   }
 ]

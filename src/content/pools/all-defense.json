@@ -1,28 +1,29 @@
 [
   {
-    "entryId": "hakeem-olajuwon-rockets-all-defense",
+    "entryId": "hakeem-olajuwon-rockets-1994-all-defense",
     "playerId": 13,
     "name": "Hakeem Olajuwon",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Rockets",
     "teams": [
       "Rockets"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "2x Champion",
       "MVP",
-      "2x Defensive POY"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "Nigeria",
-    "rings": 2
+    "rings": 1,
+    "season": 1994
   },
   {
-    "entryId": "kevin-garnett-timberwolves-all-defense",
+    "entryId": "kevin-garnett-timberwolves-2004-all-defense",
     "playerId": 19,
     "name": "Kevin Garnett",
     "number": 21,
@@ -30,23 +31,24 @@
       "PF",
       "C"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Celtics"
     ],
-    "rating": 92,
+    "rating": 96,
     "accolades": [
-      "Champion",
       "MVP",
-      "Defensive POY"
+      "6x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2004
   },
   {
-    "entryId": "scottie-pippen-bulls-all-defense",
+    "entryId": "scottie-pippen-bulls-1996-all-defense",
     "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
@@ -54,43 +56,46 @@
       "SF",
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls"
     ],
-    "rating": 89,
+    "rating": 95,
     "accolades": [
-      "6x Champion",
-      "Defensive POY"
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 4,
+    "season": 1996
   },
   {
-    "entryId": "david-robinson-spurs-all-defense",
+    "entryId": "david-robinson-spurs-1995-all-defense",
     "playerId": 29,
     "name": "David Robinson",
     "number": 50,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "2x Champion",
-      "Defensive POY"
+      "DPOY",
+      "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 1995
   },
   {
-    "entryId": "anthony-davis-lakers-all-defense",
+    "entryId": "anthony-davis-lakers-2020-all-defense",
     "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
@@ -98,50 +103,54 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Hornets/Pelicans"
     ],
-    "rating": 91,
+    "rating": 95,
     "accolades": [
       "Champion",
-      "Defensive POY"
+      "4x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "season": 2020
   },
   {
-    "entryId": "john-stockton-jazz-all-defense",
+    "entryId": "john-stockton-jazz-1989-all-defense",
     "playerId": 23,
     "name": "John Stockton",
     "number": 12,
     "positions": [
       "PG"
     ],
-    "era": "1980s-2000s",
+    "era": "1980s",
     "team": "Jazz",
     "teams": [
       "Jazz"
     ],
-    "rating": 88,
+    "rating": 92,
     "accolades": [
-      "All-Time Assists Leader",
-      "All-Time Steals Leader"
+      "2x All-NBA",
+      "All-Star",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1989
   },
   {
-    "entryId": "chris-paul-hornets-all-defense",
+    "entryId": "chris-paul-hornets-2008-all-defense",
     "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2000s",
     "team": "Hornets",
     "teams": [
       "Hornets",
@@ -149,126 +158,138 @@
       "Rockets",
       "Suns"
     ],
-    "rating": 92,
+    "rating": 96,
     "accolades": [
-      "Assists Leader",
-      "Steals Leader"
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2008
   },
   {
-    "entryId": "bam-adebayo-heat-all-defense",
+    "entryId": "bam-adebayo-heat-2020-all-defense",
     "playerId": 173,
     "name": "Bam Adebayo",
     "number": 13,
     "positions": [
+      "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Heat",
     "teams": [
       "Heat"
     ],
-    "rating": 87,
+    "rating": 90,
     "accolades": [
       "All-Star",
-      "Defensive Anchor"
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2020
   },
   {
-    "entryId": "rudy-gobert-jazz-all-defense",
+    "entryId": "rudy-gobert-jazz-2017-all-defense",
     "playerId": 175,
     "name": "Rudy Gobert",
     "number": 27,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Jazz",
     "teams": [
       "Jazz",
       "Timberwolves"
     ],
-    "rating": 84,
+    "rating": 91,
     "accolades": [
-      "4x Defensive POY"
+      "All-NBA",
+      "All-Defense"
     ],
     "country": "France",
-    "rings": 0
+    "rings": 0,
+    "season": 2017
   },
   {
-    "entryId": "dennis-rodman-bulls-all-defense",
+    "entryId": "dennis-rodman-bulls-1996-all-defense",
     "playerId": 183,
     "name": "Dennis Rodman",
     "number": 91,
     "positions": [
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Pistons",
       "Spurs"
     ],
-    "rating": 84,
+    "rating": 85,
     "accolades": [
-      "5x Champion",
-      "2x Defensive POY",
-      "7x Rebounding Champ"
+      "3x Champion",
+      "2x DPOY",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 3,
+    "season": 1996
   },
   {
-    "entryId": "gary-payton-supersonics-all-defense",
+    "entryId": "gary-payton-supersonics-1998-all-defense",
     "playerId": 59,
     "name": "Gary Payton",
     "number": 20,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics"
     ],
-    "rating": 90,
+    "rating": 93,
     "accolades": [
-      "Defensive POY",
-      "The Glove"
+      "DPOY",
+      "5x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1998
   },
   {
-    "entryId": "dwight-howard-magic-all-defense",
+    "entryId": "dwight-howard-magic-2009-all-defense",
     "playerId": 57,
     "name": "Dwight Howard",
     "number": 12,
     "positions": [
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Lakers",
       "Rockets"
     ],
-    "rating": 91,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "3x Defensive POY"
+      "DPOY",
+      "3x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2009
   },
   {
-    "entryId": "draymond-green-warriors-all-defense",
+    "entryId": "draymond-green-warriors-2016-all-defense",
     "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
@@ -276,70 +297,79 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 84,
+    "rating": 94,
     "accolades": [
-      "4x Champion",
-      "Defensive POY"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "season": 2016
   },
   {
-    "entryId": "evan-mobley-cavaliers-all-defense",
+    "entryId": "evan-mobley-cavaliers-2025-all-defense",
     "playerId": 180,
     "name": "Evan Mobley",
     "number": 4,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
     "era": "2020s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers"
     ],
-    "rating": 87,
+    "rating": 91,
     "accolades": [
-      "Defensive POY"
+      "DPOY",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2025
   },
   {
-    "entryId": "jaren-jackson-jr-grizzlies-all-defense",
+    "entryId": "jaren-jackson-jr-grizzlies-2023-all-defense",
     "playerId": 280,
     "name": "Jaren Jackson Jr.",
     "number": 13,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
     "era": "2020s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies"
     ],
-    "rating": 86,
+    "rating": 89,
     "accolades": [
       "DPOY",
-      "All-Defense"
+      "All-Star",
+      "2x All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2023
   },
   {
-    "entryId": "jrue-holiday-sixers-all-defense",
+    "entryId": "jrue-holiday-76ers-2011-all-defense",
     "playerId": 65,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -347,66 +377,66 @@
       "Bucks",
       "Celtics"
     ],
-    "rating": 82,
-    "accolades": [
-      "2x Champion",
-      "All-Defense"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 2011
   },
   {
-    "entryId": "alonzo-mourning-hornets-all-defense",
+    "entryId": "alonzo-mourning-hornets-1994-all-defense",
     "playerId": 85,
     "name": "Alonzo Mourning",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Hornets",
     "teams": [
       "Hornets",
       "Heat"
     ],
-    "rating": 83,
+    "rating": 86,
     "accolades": [
-      "Champion",
-      "2x Defensive POY"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1994
   },
   {
-    "entryId": "dikembe-mutombo-nuggets-all-defense",
+    "entryId": "dikembe-mutombo-nuggets-1995-all-defense",
     "playerId": 86,
     "name": "Dikembe Mutombo",
     "number": 55,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
       "Hawks",
-      "76ers",
-      "Rockets"
+      "76ers"
     ],
-    "rating": 83,
+    "rating": 88,
     "accolades": [
-      "4x Defensive POY",
-      "Finger Wag"
+      "DPOY",
+      "2x All-Star",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1995
   },
   {
-    "entryId": "chet-holmgren-thunder-all-defense",
+    "entryId": "chet-holmgren-thunder-2026-all-defense",
     "playerId": 178,
     "name": "Chet Holmgren",
     "number": 7,
     "positions": [
+      "PF",
       "C"
     ],
     "era": "2020s",
@@ -414,62 +444,67 @@
     "teams": [
       "Thunder"
     ],
-    "rating": 83,
+    "rating": 89,
     "accolades": [
-      "All-Defense",
-      "Rim Protector"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 2026
   },
   {
-    "entryId": "nate-thurmond-warriors-all-defense",
+    "entryId": "nate-thurmond-warriors-1972-all-defense",
     "playerId": 95,
     "name": "Nate Thurmond",
     "number": 42,
     "positions": [
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Bulls",
       "Cavaliers"
     ],
-    "rating": 82,
+    "rating": 88,
     "accolades": [
-      "7x All-Star",
-      "Shot Blocker"
+      "5x All-Star",
+      "3x All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1972
   },
   {
-    "entryId": "marc-gasol-grizzlies-all-defense",
+    "entryId": "marc-gasol-grizzlies-2013-all-defense",
     "playerId": 186,
     "name": "Marc Gasol",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
       "Raptors",
       "Lakers"
     ],
-    "rating": 82,
+    "rating": 91,
     "accolades": [
-      "Champion",
-      "Defensive POY"
+      "DPOY",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "Spain",
-    "rings": 1
+    "rings": 0,
+    "season": 2013
   },
   {
-    "entryId": "og-anunoby-raptors-all-defense",
+    "entryId": "og-anunoby-raptors-2023-all-defense",
     "playerId": 279,
     "name": "OG Anunoby",
     "number": 8,
@@ -485,36 +520,36 @@
     ],
     "rating": 83,
     "accolades": [
+      "Champion",
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 2023
   },
   {
-    "entryId": "derrick-white-spurs-all-defense",
+    "entryId": "derrick-white-spurs-2019-all-defense",
     "playerId": 283,
     "name": "Derrick White",
     "number": 9,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2020s",
+    "era": "2010s",
     "team": "Spurs",
     "teams": [
       "Spurs",
       "Celtics"
     ],
-    "rating": 83,
-    "accolades": [
-      "Champion",
-      "All-Defense"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2019
   },
   {
-    "entryId": "victor-oladipo-magic-all-defense",
+    "entryId": "victor-oladipo-magic-2016-all-defense",
     "playerId": 336,
     "name": "Victor Oladipo",
     "number": 4,
@@ -522,7 +557,7 @@
       "SG",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Magic",
     "teams": [
       "Magic",
@@ -531,17 +566,14 @@
       "Rockets",
       "Heat"
     ],
-    "rating": 82,
-    "accolades": [
-      "All-Star",
-      "MIP",
-      "Steals Leader"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2016
   },
   {
-    "entryId": "dave-debusschere-knicks-all-defense",
+    "entryId": "dave-debusschere-knicks-1970-all-defense",
     "playerId": 259,
     "name": "Dave DeBusschere",
     "number": 22,
@@ -549,22 +581,24 @@
       "PF",
       "SF"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Pistons"
     ],
-    "rating": 81,
+    "rating": 88,
     "accolades": [
-      "2x Champion",
-      "6x All-Defensive"
+      "Champion",
+      "All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 1,
+    "season": 1970
   },
   {
-    "entryId": "mikal-bridges-suns-all-defense",
+    "entryId": "mikal-bridges-suns-2022-all-defense",
     "playerId": 278,
     "name": "Mikal Bridges",
     "number": 1,
@@ -579,15 +613,16 @@
       "Nets",
       "Knicks"
     ],
-    "rating": 84,
+    "rating": 89,
     "accolades": [
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2022
   },
   {
-    "entryId": "dejounte-murray-spurs-all-defense",
+    "entryId": "dejounte-murray-spurs-2018-all-defense",
     "playerId": 286,
     "name": "Dejounte Murray",
     "number": 5,
@@ -595,7 +630,7 @@
       "PG",
       "SG"
     ],
-    "era": "2020s",
+    "era": "2010s",
     "team": "Spurs",
     "teams": [
       "Spurs",
@@ -604,14 +639,14 @@
     ],
     "rating": 81,
     "accolades": [
-      "All-Star",
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "ben-wallace-pistons-all-defense",
+    "entryId": "ben-wallace-pistons-2003-all-defense",
     "playerId": 54,
     "name": "Ben Wallace",
     "number": 3,
@@ -619,63 +654,68 @@
       "C",
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons"
     ],
-    "rating": 80,
+    "rating": 93,
     "accolades": [
-      "Champion",
-      "4x Defensive POY"
+      "2x DPOY",
+      "2x All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2003
   },
   {
-    "entryId": "jermaine-oneal-trail-blazers-all-defense",
+    "entryId": "jermaine-o-neal-trail-blazers-2000-all-defense",
     "playerId": 78,
     "name": "Jermaine O'Neal",
     "number": 7,
     "positions": [
+      "C",
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Pacers"
     ],
-    "rating": 80,
-    "accolades": [
-      "6x All-Star",
-      "Shot Blocker"
-    ],
+    "rating": 60,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2000
   },
   {
-    "entryId": "sidney-moncrief-bucks-all-defense",
+    "entryId": "sidney-moncrief-bucks-1983-all-defense",
     "playerId": 100,
     "name": "Sidney Moncrief",
     "number": 4,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
     "era": "1980s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 80,
+    "rating": 93,
     "accolades": [
-      "2x Defensive POY"
+      "DPOY",
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1983
   },
   {
-    "entryId": "eddie-jones-lakers-all-defense",
+    "entryId": "eddie-jones-lakers-1998-all-defense",
     "playerId": 367,
     "name": "Eddie Jones",
     "number": 6,
@@ -683,7 +723,7 @@
       "SG",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -691,40 +731,41 @@
       "Heat",
       "Mavericks"
     ],
-    "rating": 80,
+    "rating": 90,
     "accolades": [
-      "3x All-Star",
-      "All-Defensive Team"
+      "2x All-Star",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1998
   },
   {
-    "entryId": "ben-simmons-sixers-all-defense",
+    "entryId": "ben-simmons-76ers-2021-all-defense",
     "playerId": 397,
     "name": "Ben Simmons",
     "number": 25,
     "positions": [
-      "PG",
-      "PF"
+      "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Nets"
     ],
-    "rating": 84,
+    "rating": 90,
     "accolades": [
-      "ROY 2018",
-      "3x All-Star",
-      "DPOY candidate"
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "Australia",
-    "rings": 0
+    "rings": 0,
+    "season": 2021
   },
   {
-    "entryId": "larry-nance-suns-all-defense",
+    "entryId": "larry-nance-suns-1984-all-defense",
     "playerId": 432,
     "name": "Larry Nance",
     "number": 22,
@@ -732,49 +773,45 @@
       "PF",
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Cavaliers"
     ],
-    "rating": 80,
-    "accolades": [
-      "3x All-Star",
-      "First Dunk Champion",
-      "All-Defensive"
-    ],
+    "rating": 89,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1984
   },
   {
-    "entryId": "andrei-kirilenko-jazz-all-defense",
+    "entryId": "andrei-kirilenko-jazz-2004-all-defense",
     "playerId": 506,
     "name": "Andrei Kirilenko",
     "number": 47,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Jazz",
     "teams": [
       "Jazz",
       "Timberwolves",
       "Nets"
     ],
-    "rating": 80,
+    "rating": 91,
     "accolades": [
       "All-Star",
-      "All-Defensive",
-      "AK-47",
-      "5x5 games"
+      "All-Defense"
     ],
     "country": "Russia",
-    "rings": 0
+    "rings": 0,
+    "season": 2004
   },
   {
-    "entryId": "myles-turner-pacers-all-defense",
+    "entryId": "myles-turner-pacers-2017-all-defense",
     "playerId": 303,
     "name": "Myles Turner",
     "number": 33,
@@ -782,20 +819,19 @@
       "C",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Pacers",
     "teams": [
       "Pacers"
     ],
-    "rating": 79,
-    "accolades": [
-      "Blocks Leader"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2017
   },
   {
-    "entryId": "josh-smith-hawks-all-defense",
+    "entryId": "josh-smith-hawks-2010-all-defense",
     "playerId": 384,
     "name": "Josh Smith",
     "number": 5,
@@ -803,7 +839,7 @@
       "PF",
       "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Hawks",
     "teams": [
       "Hawks",
@@ -811,17 +847,16 @@
       "Rockets",
       "Clippers"
     ],
-    "rating": 79,
+    "rating": 89,
     "accolades": [
-      "All-Star",
-      "Shot-blocking wing",
-      "Shot-selection issues"
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2010
   },
   {
-    "entryId": "buck-williams-nets-all-defense",
+    "entryId": "buck-williams-nets-1988-all-defense",
     "playerId": 435,
     "name": "Buck Williams",
     "number": 52,
@@ -829,69 +864,71 @@
       "PF",
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Nets",
     "teams": [
       "Nets",
       "Trail Blazers",
       "Knicks"
     ],
-    "rating": 79,
+    "rating": 82,
     "accolades": [
-      "3x All-Star",
-      "ROY 1982",
-      "All-Defensive"
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1988
   },
   {
-    "entryId": "brook-lopez-nets-all-defense",
+    "entryId": "brook-lopez-nets-2013-all-defense",
     "playerId": 152,
     "name": "Brook Lopez",
     "number": 11,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Nets",
     "teams": [
       "Nets",
       "Bucks"
     ],
-    "rating": 78,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "All-Defense"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2013
   },
   {
-    "entryId": "serge-ibaka-thunder-all-defense",
+    "entryId": "serge-ibaka-thunder-2014-all-defense",
     "playerId": 192,
     "name": "Serge Ibaka",
     "number": 9,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Thunder",
     "teams": [
       "Thunder",
       "Raptors",
       "Clippers"
     ],
-    "rating": 78,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "Shot Blocker"
+      "3x All-Defense"
     ],
     "country": "Congo",
-    "rings": 0
+    "rings": 0,
+    "season": 2014
   },
   {
-    "entryId": "hassan-whiteside-heat-all-defense",
+    "entryId": "hassan-whiteside-heat-2016-all-defense",
     "playerId": 341,
     "name": "Hassan Whiteside",
     "number": 21,
@@ -904,45 +941,48 @@
       "Heat",
       "Trail Blazers"
     ],
-    "rating": 78,
+    "rating": 89,
     "accolades": [
-      "Blocks Leader"
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2016
   },
   {
-    "entryId": "horace-grant-bulls-all-defense",
+    "entryId": "horace-grant-bulls-1993-all-defense",
     "playerId": 361,
     "name": "Horace Grant",
     "number": 54,
     "positions": [
       "PF"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Magic",
       "Lakers"
     ],
-    "rating": 78,
+    "rating": 89,
     "accolades": [
-      "4x Champion",
-      "All-Defensive Team"
+      "3x Champion",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 3,
+    "season": 1993
   },
   {
-    "entryId": "tyson-chandler-bulls-all-defense",
+    "entryId": "tyson-chandler-bulls-2005-all-defense",
     "playerId": 380,
     "name": "Tyson Chandler",
     "number": 6,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -953,25 +993,23 @@
       "Lakers",
       "Rockets"
     ],
-    "rating": 78,
-    "accolades": [
-      "Champion",
-      "DPOY",
-      "All-Star"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2005
   },
   {
-    "entryId": "gerald-wallace-kings-all-defense",
+    "entryId": "gerald-wallace-kings-2002-all-defense",
     "playerId": 388,
     "name": "Gerald Wallace",
     "number": 3,
     "positions": [
       "SF",
+      "SG",
       "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Kings",
     "teams": [
       "Kings",
@@ -980,70 +1018,67 @@
       "Nets",
       "Celtics"
     ],
-    "rating": 78,
-    "accolades": [
-      "All-Star",
-      "All-Defensive Team",
-      "Crash"
-    ],
+    "rating": 61,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2002
   },
   {
-    "entryId": "tayshaun-prince-pistons-all-defense",
+    "entryId": "tayshaun-prince-pistons-2005-all-defense",
     "playerId": 479,
     "name": "Tayshaun Prince",
     "number": 22,
     "positions": [
       "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Grizzlies",
       "Timberwolves"
     ],
-    "rating": 78,
+    "rating": 89,
     "accolades": [
       "Champion",
-      "The Block",
-      "All-Defensive",
-      "Longest wingspan"
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "season": 2005
   },
   {
-    "entryId": "marcus-smart-celtics-all-defense",
+    "entryId": "marcus-smart-celtics-2020-all-defense",
     "playerId": 116,
     "name": "Marcus Smart",
     "number": 36,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Grizzlies"
     ],
-    "rating": 77,
+    "rating": 89,
     "accolades": [
-      "Defensive POY",
-      "All-Defense"
+      "2x All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2020
   },
   {
-    "entryId": "dyson-daniels-pelicans-all-defense",
+    "entryId": "dyson-daniels-pelicans-2024-all-defense",
     "playerId": 310,
     "name": "Dyson Daniels",
     "number": 0,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Pelicans",
@@ -1051,45 +1086,46 @@
       "Pelicans",
       "Hawks"
     ],
-    "rating": 77,
-    "accolades": [
-      "All-Defense"
-    ],
+    "rating": 75,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2024
   },
   {
-    "entryId": "luol-deng-bulls-all-defense",
+    "entryId": "luol-deng-bulls-2012-all-defense",
     "playerId": 117,
     "name": "Luol Deng",
     "number": 9,
     "positions": [
       "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Heat",
       "Lakers"
     ],
-    "rating": 76,
+    "rating": 87,
     "accolades": [
-      "2x All-Star",
+      "All-Star",
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2012
   },
   {
-    "entryId": "metta-world-peace-bulls-all-defense",
+    "entryId": "metta-world-peace-bulls-2002-all-defense",
     "playerId": 132,
     "name": "Metta World Peace",
     "number": 37,
     "positions": [
-      "SF"
+      "SF",
+      "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -1097,22 +1133,20 @@
       "Kings",
       "Lakers"
     ],
-    "rating": 76,
-    "accolades": [
-      "Champion",
-      "Defensive POY"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2002
   },
   {
-    "entryId": "alex-caruso-lakers-all-defense",
+    "entryId": "alex-caruso-lakers-2020-all-defense",
     "playerId": 295,
     "name": "Alex Caruso",
     "number": 6,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Lakers",
@@ -1121,15 +1155,16 @@
       "Bulls",
       "Thunder"
     ],
-    "rating": 78,
+    "rating": 77,
     "accolades": [
-      "All-Defense"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 2020
   },
   {
-    "entryId": "herbert-jones-pelicans-all-defense",
+    "entryId": "herbert-jones-pelicans-2024-all-defense",
     "playerId": 298,
     "name": "Herbert Jones",
     "number": 5,
@@ -1142,15 +1177,16 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 76,
+    "rating": 84,
     "accolades": [
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2024
   },
   {
-    "entryId": "walker-kessler-jazz-all-defense",
+    "entryId": "walker-kessler-jazz-2023-all-defense",
     "playerId": 307,
     "name": "Walker Kessler",
     "number": 24,
@@ -1162,15 +1198,14 @@
     "teams": [
       "Jazz"
     ],
-    "rating": 80,
-    "accolades": [
-      "Blocks Leader"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2023
   },
   {
-    "entryId": "herb-jones-pelicans-all-defense",
+    "entryId": "herb-jones-pelicans-2024-all-defense",
     "playerId": 395,
     "name": "Herb Jones",
     "number": 4,
@@ -1183,20 +1218,21 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 76,
+    "rating": 84,
     "accolades": [
-      "All-Defensive Team",
-      "Not a basketball player (draft night)"
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2024
   },
   {
-    "entryId": "gary-trent-jr-trail-blazers-all-defense",
+    "entryId": "gary-trent-jr-trail-blazers-2020-all-defense",
     "playerId": 445,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
+      "SF",
       "SG"
     ],
     "era": "2020s",
@@ -1206,25 +1242,22 @@
       "Raptors",
       "Bucks"
     ],
-    "rating": 76,
-    "accolades": [
-      "20+ PPG scorer",
-      "Defensive pest",
-      "GTJ"
-    ],
+    "rating": 68,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2020
   },
   {
-    "entryId": "dale-davis-pacers-all-defense",
+    "entryId": "dale-davis-pacers-2000-all-defense",
     "playerId": 482,
     "name": "Dale Davis",
     "number": 32,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Pacers",
     "teams": [
       "Pacers",
@@ -1232,24 +1265,24 @@
       "Warriors",
       "Pistons"
     ],
-    "rating": 76,
+    "rating": 86,
     "accolades": [
-      "All-Star",
-      "Defensive anchor",
-      "Ironman center"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2000
   },
   {
-    "entryId": "marcus-camby-raptors-all-defense",
+    "entryId": "marcus-camby-raptors-1997-all-defense",
     "playerId": 131,
     "name": "Marcus Camby",
     "number": 21,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1990s-2010s",
+    "era": "1990s",
     "team": "Raptors",
     "teams": [
       "Raptors",
@@ -1257,15 +1290,14 @@
       "Nuggets",
       "Clippers"
     ],
-    "rating": 75,
-    "accolades": [
-      "Defensive POY"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1997
   },
   {
-    "entryId": "mookie-blaylock-nets-all-defense",
+    "entryId": "mookie-blaylock-nets-1992-all-defense",
     "playerId": 141,
     "name": "Mookie Blaylock",
     "number": 10,
@@ -1278,15 +1310,14 @@
       "Nets",
       "Hawks"
     ],
-    "rating": 75,
-    "accolades": [
-      "Steals Leader"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1992
   },
   {
-    "entryId": "mitchell-robinson-knicks-all-defense",
+    "entryId": "mitchell-robinson-knicks-2020-all-defense",
     "playerId": 451,
     "name": "Mitchell Robinson",
     "number": 23,
@@ -1298,24 +1329,21 @@
     "teams": [
       "Knicks"
     ],
-    "rating": 75,
-    "accolades": [
-      "Shot-blocking machine",
-      "Undrafted gem",
-      "Lob threat"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2020
   },
   {
-    "entryId": "muggsy-bogues-bullets-all-defense",
+    "entryId": "muggsy-bogues-bullets-1988-all-defense",
     "playerId": 462,
     "name": "Muggsy Bogues",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1980s-2000s",
+    "era": "1980s",
     "team": "Bullets",
     "teams": [
       "Bullets",
@@ -1323,25 +1351,22 @@
       "Warriors",
       "Raptors"
     ],
-    "rating": 75,
-    "accolades": [
-      "5'3\" NBA player",
-      "Hornets legend",
-      "Blocked Ewing"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1988
   },
   {
-    "entryId": "pj-brown-nets-all-defense",
+    "entryId": "p-j-brown-nets-1996-all-defense",
     "playerId": 488,
     "name": "P.J. Brown",
     "number": 42,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -1350,17 +1375,14 @@
       "Bulls",
       "Celtics"
     ],
-    "rating": 75,
-    "accolades": [
-      "Ironman",
-      "Defensive big",
-      "Champion"
-    ],
+    "rating": 78,
+    "accolades": [],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1996
   },
   {
-    "entryId": "dillon-brooks-grizzlies-all-defense",
+    "entryId": "dillon-brooks-grizzlies-2023-all-defense",
     "playerId": 512,
     "name": "Dillon Brooks",
     "number": 24,
@@ -1368,66 +1390,64 @@
       "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
       "Rockets"
     ],
-    "rating": 75,
+    "rating": 50,
     "accolades": [
-      "Villain energy",
-      "Trash talker",
-      "Physical defender"
+      "All-Defense"
     ],
     "country": "Canada",
-    "rings": 0
+    "rings": 0,
+    "season": 2023
   },
   {
-    "entryId": "bruce-bowen-spurs-all-defense",
+    "entryId": "bruce-bowen-spurs-2005-all-defense",
     "playerId": 111,
     "name": "Bruce Bowen",
     "number": 12,
     "positions": [
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 74,
+    "rating": 87,
     "accolades": [
-      "3x Champion",
-      "8x All-Defense"
+      "2x Champion",
+      "5x All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2,
+    "season": 2005
   },
   {
-    "entryId": "kerry-kittles-nets-all-defense",
+    "entryId": "kerry-kittles-nets-2002-all-defense",
     "playerId": 372,
     "name": "Kerry Kittles",
     "number": 30,
     "positions": [
       "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Nets",
     "teams": [
       "Nets",
       "Clippers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Nets Finals starter",
-      "Defensive specialist"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2002
   },
   {
-    "entryId": "derrick-mckey-supersonics-all-defense",
+    "entryId": "derrick-mckey-supersonics-1993-all-defense",
     "playerId": 375,
     "name": "Derrick McKey",
     "number": 9,
@@ -1435,44 +1455,42 @@
       "SF",
       "PF"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
       "Pacers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Defensive specialist",
-      "Versatile forward"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1993
   },
   {
-    "entryId": "jalen-suggs-magic-all-defense",
+    "entryId": "jalen-suggs-magic-2024-all-defense",
     "playerId": 414,
     "name": "Jalen Suggs",
     "number": 4,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "PG"
     ],
     "era": "2020s",
     "team": "Magic",
     "teams": [
       "Magic"
     ],
-    "rating": 74,
+    "rating": 82,
     "accolades": [
-      "Buzzer beater legend",
-      "Defensive PG"
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2024
   },
   {
-    "entryId": "onyeka-okongwu-hawks-all-defense",
+    "entryId": "onyeka-okongwu-hawks-2025-all-defense",
     "playerId": 419,
     "name": "Onyeka Okongwu",
     "number": 21,
@@ -1485,16 +1503,14 @@
     "teams": [
       "Hawks"
     ],
-    "rating": 74,
-    "accolades": [
-      "Energy big",
-      "Shot-blocker"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2025
   },
   {
-    "entryId": "daniel-gafford-bulls-all-defense",
+    "entryId": "daniel-gafford-bulls-2020-all-defense",
     "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
@@ -1508,24 +1524,22 @@
       "Wizards",
       "Mavericks"
     ],
-    "rating": 74,
-    "accolades": [
-      "Lob threat",
-      "Shot-blocker"
-    ],
+    "rating": 67,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2020
   },
   {
-    "entryId": "stacey-augmon-hawks-all-defense",
+    "entryId": "stacey-augmon-hawks-1994-all-defense",
     "playerId": 470,
     "name": "Stacey Augmon",
     "number": 2,
     "positions": [
-      "SF",
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Hawks",
     "teams": [
       "Hawks",
@@ -1534,47 +1548,44 @@
       "Magic",
       "Hornets"
     ],
-    "rating": 74,
-    "accolades": [
-      "Plastic Man",
-      "UNLV legend",
-      "Defensive specialist"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1994
   },
   {
-    "entryId": "theo-ratliff-pistons-all-defense",
+    "entryId": "theo-ratliff-pistons-1996-all-defense",
     "playerId": 130,
     "name": "Theo Ratliff",
     "number": 42,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "76ers",
       "Trail Blazers"
     ],
-    "rating": 73,
-    "accolades": [
-      "All-Star",
-      "Shot Blocker"
-    ],
+    "rating": 77,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1996
   },
   {
-    "entryId": "pat-beverley-rockets-all-defense",
+    "entryId": "pat-beverley-rockets-2017-all-defense",
     "playerId": 411,
     "name": "Pat Beverley",
     "number": 21,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Rockets",
     "teams": [
       "Rockets",
@@ -1584,17 +1595,16 @@
       "76ers",
       "Bucks"
     ],
-    "rating": 73,
+    "rating": 86,
     "accolades": [
-      "Pest",
-      "Next 5 years are mine",
-      "All-Defensive"
+      "2x All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2017
   },
   {
-    "entryId": "kyle-anderson-spurs-all-defense",
+    "entryId": "kyle-anderson-spurs-2018-all-defense",
     "playerId": 448,
     "name": "Kyle Anderson",
     "number": 1,
@@ -1602,7 +1612,7 @@
       "SF",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Spurs",
     "teams": [
       "Spurs",
@@ -1610,17 +1620,14 @@
       "Timberwolves",
       "Warriors"
     ],
-    "rating": 73,
-    "accolades": [
-      "Slow-Mo",
-      "IQ player",
-      "Defensive versatility"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "lindsey-hunter-pistons-all-defense",
+    "entryId": "lindsey-hunter-pistons-1999-all-defense",
     "playerId": 477,
     "name": "Lindsey Hunter",
     "number": 10,
@@ -1628,7 +1635,7 @@
       "PG",
       "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "1990s",
     "team": "Pistons",
     "teams": [
       "Pistons",
@@ -1637,17 +1644,14 @@
       "Lakers",
       "Bulls"
     ],
-    "rating": 73,
-    "accolades": [
-      "Champion",
-      "Defensive pest",
-      "Long career"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1999
   },
   {
-    "entryId": "nerlens-noel-sixers-all-defense",
+    "entryId": "nerlens-noel-76ers-2017-all-defense",
     "playerId": 509,
     "name": "Nerlens Noel",
     "number": 3,
@@ -1655,7 +1659,7 @@
       "C",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -1665,47 +1669,41 @@
       "Pistons",
       "Cavaliers"
     ],
-    "rating": 73,
-    "accolades": [
-      "Shot-blocking specialist",
-      "#6 pick",
-      "Injury-plagued career"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2017
   },
   {
-    "entryId": "tj-mcconnell-sixers-all-defense",
+    "entryId": "t-j-mcconnell-76ers-2018-all-defense",
     "playerId": 459,
     "name": "T.J. McConnell",
     "number": 9,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Pacers"
     ],
-    "rating": 72,
-    "accolades": [
-      "Undrafted hustler",
-      "Triple-double off bench",
-      "Steals machine"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "bryon-russell-jazz-all-defense",
+    "entryId": "bryon-russell-jazz-1999-all-defense",
     "playerId": 475,
     "name": "Bryon Russell",
     "number": 7,
     "positions": [
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Jazz",
     "teams": [
       "Jazz",
@@ -1713,24 +1711,21 @@
       "Lakers",
       "Nuggets"
     ],
-    "rating": 72,
-    "accolades": [
-      "Jordan pushed off",
-      "Jazz starter",
-      "Tough defender"
-    ],
+    "rating": 88,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1999
   },
   {
-    "entryId": "manute-bol-bullets-all-defense",
+    "entryId": "manute-bol-bullets-1986-all-defense",
     "playerId": 463,
     "name": "Manute Bol",
     "number": 11,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Bullets",
     "teams": [
       "Bullets",
@@ -1738,13 +1733,12 @@
       "76ers",
       "Heat"
     ],
-    "rating": 65,
+    "rating": 84,
     "accolades": [
-      "7'7\" shot blocker",
-      "3-point shooting center",
-      "Humanitarian"
+      "All-Defense"
     ],
     "country": "Sudan",
-    "rings": 0
+    "rings": 0,
+    "season": 1986
   }
 ]

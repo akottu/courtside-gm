@@ -1,13 +1,13 @@
 [
   {
-    "entryId": "michael-jordan-bulls-two-way",
+    "entryId": "michael-jordan-bulls-1991-two-way",
     "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -15,15 +15,16 @@
     ],
     "rating": 99,
     "accolades": [
-      "6x Champion",
-      "5x MVP",
-      "6x Finals MVP"
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 1,
+    "season": 1991
   },
   {
-    "entryId": "lebron-james-cavaliers-two-way",
+    "entryId": "lebron-james-cavaliers-2009-two-way",
     "playerId": 2,
     "name": "LeBron James",
     "number": 23,
@@ -32,7 +33,7 @@
       "PF",
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2000s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers",
@@ -41,59 +42,63 @@
     ],
     "rating": 98,
     "accolades": [
-      "4x MVP",
-      "4x Champion",
-      "All-Time Leading Scorer"
+      "MVP",
+      "Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 0,
+    "season": 2009
   },
   {
-    "entryId": "hakeem-olajuwon-rockets-two-way",
+    "entryId": "hakeem-olajuwon-rockets-1994-two-way",
     "playerId": 13,
     "name": "Hakeem Olajuwon",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Rockets",
     "teams": [
       "Rockets"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "2x Champion",
       "MVP",
-      "2x Defensive POY"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "Nigeria",
-    "rings": 2
+    "rings": 1,
+    "season": 1994
   },
   {
-    "entryId": "tim-duncan-spurs-two-way",
+    "entryId": "tim-duncan-spurs-2003-two-way",
     "playerId": 10,
     "name": "Tim Duncan",
     "number": 21,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 95,
+    "rating": 99,
     "accolades": [
-      "5x Champion",
       "2x MVP",
-      "The Big Fundamental"
+      "2x Champion",
+      "2x Finals MVP"
     ],
     "country": "U.S. Virgin Islands",
-    "rings": 5
+    "rings": 2,
+    "season": 2003
   },
   {
-    "entryId": "giannis-antetokounmpo-bucks-two-way",
+    "entryId": "giannis-antetokounmpo-bucks-2021-two-way",
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 34,
@@ -102,44 +107,46 @@
       "SF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
       "2x MVP",
       "Champion",
       "Finals MVP"
     ],
     "country": "Greece",
-    "rings": 1
+    "rings": 1,
+    "season": 2021
   },
   {
-    "entryId": "kobe-bryant-lakers-two-way",
+    "entryId": "kobe-bryant-lakers-2009-two-way",
     "playerId": 12,
     "name": "Kobe Bryant",
     "number": 24,
     "positions": [
       "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "5x Champion",
       "MVP",
-      "2x Finals MVP"
+      "4x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 4,
+    "season": 2009
   },
   {
-    "entryId": "kevin-garnett-timberwolves-two-way",
+    "entryId": "kevin-garnett-timberwolves-2004-two-way",
     "playerId": 19,
     "name": "Kevin Garnett",
     "number": 21,
@@ -147,23 +154,24 @@
       "PF",
       "C"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Celtics"
     ],
-    "rating": 91,
+    "rating": 96,
     "accolades": [
-      "Champion",
       "MVP",
-      "Defensive POY"
+      "6x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2004
   },
   {
-    "entryId": "kawhi-leonard-spurs-two-way",
+    "entryId": "kawhi-leonard-spurs-2016-two-way",
     "playerId": 42,
     "name": "Kawhi Leonard",
     "number": 2,
@@ -171,23 +179,25 @@
       "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Spurs",
     "teams": [
       "Spurs",
       "Raptors",
       "Clippers"
     ],
-    "rating": 91,
+    "rating": 95,
     "accolades": [
-      "2x Champion",
-      "2x Finals MVP"
+      "Champion",
+      "Finals MVP",
+      "2x DPOY"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 1,
+    "season": 2016
   },
   {
-    "entryId": "dwyane-wade-heat-two-way",
+    "entryId": "dwyane-wade-heat-2006-two-way",
     "playerId": 20,
     "name": "Dwyane Wade",
     "number": 3,
@@ -195,21 +205,23 @@
       "SG",
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Heat",
     "teams": [
       "Heat"
     ],
-    "rating": 91,
+    "rating": 96,
     "accolades": [
-      "3x Champion",
-      "Finals MVP"
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 3
+    "rings": 1,
+    "season": 2006
   },
   {
-    "entryId": "scottie-pippen-bulls-two-way",
+    "entryId": "scottie-pippen-bulls-1996-two-way",
     "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
@@ -217,43 +229,46 @@
       "SF",
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
-      "6x Champion",
-      "Defensive POY"
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 4,
+    "season": 1996
   },
   {
-    "entryId": "david-robinson-spurs-two-way",
+    "entryId": "david-robinson-spurs-1995-two-way",
     "playerId": 29,
     "name": "David Robinson",
     "number": 50,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "2x Champion",
-      "Defensive POY"
+      "DPOY",
+      "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 1995
   },
   {
-    "entryId": "anthony-davis-lakers-two-way",
+    "entryId": "anthony-davis-lakers-2020-two-way",
     "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
@@ -261,22 +276,24 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Hornets/Pelicans"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
       "Champion",
-      "Defensive POY"
+      "4x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "season": 2020
   },
   {
-    "entryId": "victor-wembanyama-spurs-two-way",
+    "entryId": "victor-wembanyama-spurs-2026-two-way",
     "playerId": 162,
     "name": "Victor Wembanyama",
     "number": 1,
@@ -288,16 +305,18 @@
     "teams": [
       "Spurs"
     ],
-    "rating": 90,
+    "rating": 96,
     "accolades": [
-      "Rookie of the Year",
-      "Unicorn Talent"
+      "DPOY",
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "France",
-    "rings": 0
+    "rings": 0,
+    "season": 2026
   },
   {
-    "entryId": "jayson-tatum-celtics-two-way",
+    "entryId": "jayson-tatum-celtics-2022-two-way",
     "playerId": 46,
     "name": "Jayson Tatum",
     "number": 0,
@@ -305,28 +324,31 @@
       "SF",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 90,
+    "rating": 92,
     "accolades": [
-      "Champion",
-      "Finals MVP"
+      "2x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2022
   },
   {
-    "entryId": "jimmy-butler-heat-two-way",
+    "entryId": "jimmy-butler-heat-2022-two-way",
     "playerId": 174,
     "name": "Jimmy Butler",
     "number": 22,
     "positions": [
-      "SF"
+      "SF",
+      "PF",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Heat",
     "teams": [
       "Heat",
@@ -334,159 +356,168 @@
       "Timberwolves",
       "76ers"
     ],
-    "rating": 89,
+    "rating": 92,
     "accolades": [
-      "6x All-Star",
-      "Playoff Riser"
+      "4x All-NBA",
+      "Most Improved",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2022
   },
   {
-    "entryId": "bam-adebayo-heat-two-way",
+    "entryId": "bam-adebayo-heat-2020-two-way",
     "playerId": 173,
     "name": "Bam Adebayo",
     "number": 13,
     "positions": [
+      "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Heat",
     "teams": [
       "Heat"
     ],
-    "rating": 87,
+    "rating": 90,
     "accolades": [
       "All-Star",
-      "Defensive Anchor"
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2020
   },
   {
-    "entryId": "dennis-rodman-bulls-two-way",
+    "entryId": "dennis-rodman-bulls-1996-two-way",
     "playerId": 183,
     "name": "Dennis Rodman",
     "number": 91,
     "positions": [
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Pistons",
       "Spurs"
     ],
-    "rating": 86,
+    "rating": 85,
     "accolades": [
-      "5x Champion",
-      "2x Defensive POY",
-      "7x Rebounding Champ"
+      "3x Champion",
+      "2x DPOY",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 3,
+    "season": 1996
   },
   {
-    "entryId": "scottie-barnes-raptors-two-way",
+    "entryId": "scottie-barnes-raptors-2026-two-way",
     "playerId": 273,
     "name": "Scottie Barnes",
     "number": 4,
     "positions": [
-      "SF",
       "PF",
-      "PG"
+      "C",
+      "SF"
     ],
     "era": "2020s",
     "team": "Raptors",
     "teams": [
       "Raptors"
     ],
-    "rating": 86,
+    "rating": 90,
     "accolades": [
-      "ROY",
-      "All-Star",
-      "MIP"
+      "Rookie of the Year",
+      "2x All-Star",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2026
   },
   {
-    "entryId": "gary-payton-supersonics-two-way",
+    "entryId": "gary-payton-supersonics-1998-two-way",
     "playerId": 59,
     "name": "Gary Payton",
     "number": 20,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics"
     ],
-    "rating": 85,
+    "rating": 93,
     "accolades": [
-      "Defensive POY",
-      "The Glove"
+      "DPOY",
+      "5x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1998
   },
   {
-    "entryId": "dikembe-mutombo-nuggets-two-way",
+    "entryId": "dikembe-mutombo-nuggets-1994-two-way",
     "playerId": 86,
     "name": "Dikembe Mutombo",
     "number": 55,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
       "Hawks",
-      "76ers",
-      "Rockets"
+      "76ers"
     ],
-    "rating": 83,
+    "rating": 88,
     "accolades": [
-      "4x Defensive POY",
-      "Finger Wag"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1994
   },
   {
-    "entryId": "alonzo-mourning-hornets-two-way",
+    "entryId": "alonzo-mourning-hornets-1994-two-way",
     "playerId": 85,
     "name": "Alonzo Mourning",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Hornets",
     "teams": [
       "Hornets",
       "Heat"
     ],
-    "rating": 83,
+    "rating": 86,
     "accolades": [
-      "Champion",
-      "2x Defensive POY"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1994
   },
   {
-    "entryId": "jrue-holiday-76ers-two-way",
+    "entryId": "jrue-holiday-76ers-2011-two-way",
     "playerId": 65,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -494,39 +525,35 @@
       "Bucks",
       "Celtics"
     ],
-    "rating": 83,
-    "accolades": [
-      "2x Champion",
-      "All-Defense"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2011
   },
   {
-    "entryId": "derrick-white-spurs-two-way",
+    "entryId": "derrick-white-spurs-2019-two-way",
     "playerId": 283,
     "name": "Derrick White",
     "number": 9,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2020s",
+    "era": "2010s",
     "team": "Spurs",
     "teams": [
       "Spurs",
       "Celtics"
     ],
-    "rating": 82,
-    "accolades": [
-      "Champion",
-      "All-Defense"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2019
   },
   {
-    "entryId": "ben-wallace-pistons-two-way",
+    "entryId": "ben-wallace-pistons-2003-two-way",
     "playerId": 54,
     "name": "Ben Wallace",
     "number": 3,
@@ -534,59 +561,66 @@
       "C",
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons"
     ],
-    "rating": 80,
+    "rating": 93,
     "accolades": [
-      "Champion",
-      "4x Defensive POY"
+      "2x DPOY",
+      "2x All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2003
   },
   {
-    "entryId": "sidney-moncrief-bucks-two-way",
+    "entryId": "sidney-moncrief-bucks-1983-two-way",
     "playerId": 100,
     "name": "Sidney Moncrief",
     "number": 4,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
     "era": "1980s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 80,
+    "rating": 93,
     "accolades": [
-      "2x Defensive POY"
+      "DPOY",
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1983
   },
   {
-    "entryId": "marcus-smart-celtics-two-way",
+    "entryId": "marcus-smart-celtics-2020-two-way",
     "playerId": 116,
     "name": "Marcus Smart",
     "number": 36,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Grizzlies"
     ],
-    "rating": 77,
+    "rating": 89,
     "accolades": [
-      "Defensive POY",
-      "All-Defense"
+      "2x All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2020
   }
 ]

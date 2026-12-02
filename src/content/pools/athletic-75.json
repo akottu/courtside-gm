@@ -1,13 +1,13 @@
 [
   {
-    "entryId": "michael-jordan-bulls-athletic-75",
+    "entryId": "michael-jordan-bulls-1991-athletic-75",
     "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -15,15 +15,16 @@
     ],
     "rating": 99,
     "accolades": [
-      "6x Champion",
-      "5x MVP",
-      "6x Finals MVP"
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 1,
+    "season": 1991
   },
   {
-    "entryId": "lebron-james-cavaliers-athletic-75",
+    "entryId": "lebron-james-cavaliers-2009-athletic-75",
     "playerId": 2,
     "name": "LeBron James",
     "number": 23,
@@ -32,7 +33,7 @@
       "PF",
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2000s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers",
@@ -41,263 +42,279 @@
     ],
     "rating": 98,
     "accolades": [
-      "4x MVP",
-      "4x Champion",
-      "All-Time Leading Scorer"
+      "MVP",
+      "Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 0,
+    "season": 2009
   },
   {
-    "entryId": "kareem-abdul-jabbar-lakers-athletic-75",
+    "entryId": "kareem-abdul-jabbar-lakers-1977-athletic-75",
     "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Bucks"
     ],
-    "rating": 97,
+    "rating": 96,
     "accolades": [
-      "6x MVP",
-      "6x Champion",
-      "Former All-Time Scoring Leader"
+      "5x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 1,
+    "season": 1977
   },
   {
-    "entryId": "wilt-chamberlain-warriors-athletic-75",
+    "entryId": "wilt-chamberlain-warriors-1964-athletic-75",
     "playerId": 4,
     "name": "Wilt Chamberlain",
     "number": 13,
     "positions": [
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "76ers",
       "Lakers"
     ],
-    "rating": 97,
+    "rating": 96,
     "accolades": [
-      "4x MVP",
-      "100-Point Game",
-      "2x Champion"
+      "MVP",
+      "5x Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 1964
   },
   {
-    "entryId": "nikola-jokic-nuggets-athletic-75",
+    "entryId": "nikola-jokic-nuggets-2023-athletic-75",
     "playerId": 8,
     "name": "Nikola Jokic",
     "number": 15,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Nuggets",
     "teams": [
       "Nuggets"
     ],
-    "rating": 97,
+    "rating": 99,
     "accolades": [
-      "3x MVP",
+      "2x MVP",
       "Champion",
       "Finals MVP"
     ],
     "country": "Serbia",
-    "rings": 1
+    "rings": 1,
+    "season": 2023
   },
   {
-    "entryId": "bill-russell-celtics-athletic-75",
+    "entryId": "bill-russell-celtics-1965-athletic-75",
     "playerId": 5,
     "name": "Bill Russell",
     "number": 6,
     "positions": [
       "C"
     ],
-    "era": "1950s-1960s",
+    "era": "1960s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
     "rating": 96,
     "accolades": [
-      "11x Champion",
-      "5x MVP"
+      "5x MVP",
+      "8x Champion",
+      "8x All-NBA"
     ],
     "country": "USA",
-    "rings": 11
+    "rings": 8,
+    "season": 1965
   },
   {
-    "entryId": "magic-johnson-lakers-athletic-75",
+    "entryId": "magic-johnson-lakers-1987-athletic-75",
     "playerId": 6,
     "name": "Magic Johnson",
     "number": 32,
     "positions": [
       "PG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "1980s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 96,
+    "rating": 97,
     "accolades": [
-      "5x Champion",
-      "3x MVP",
-      "Rookie Finals MVP"
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 4,
+    "season": 1987
   },
   {
-    "entryId": "larry-bird-celtics-athletic-75",
+    "entryId": "larry-bird-celtics-1984-athletic-75",
     "playerId": 7,
     "name": "Larry Bird",
     "number": 33,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "1980s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 96,
+    "rating": 98,
     "accolades": [
-      "3x Champion",
-      "3x MVP"
+      "MVP",
+      "2x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 3
+    "rings": 2,
+    "season": 1984
   },
   {
-    "entryId": "tim-duncan-spurs-athletic-75",
+    "entryId": "tim-duncan-spurs-2003-athletic-75",
     "playerId": 10,
     "name": "Tim Duncan",
     "number": 21,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 95,
+    "rating": 99,
     "accolades": [
-      "5x Champion",
       "2x MVP",
-      "The Big Fundamental"
+      "2x Champion",
+      "2x Finals MVP"
     ],
     "country": "U.S. Virgin Islands",
-    "rings": 5
+    "rings": 2,
+    "season": 2003
   },
   {
-    "entryId": "shaquille-oneal-lakers-athletic-75",
+    "entryId": "shaquille-o-neal-lakers-2000-athletic-75",
     "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Magic",
       "Heat"
     ],
-    "rating": 95,
+    "rating": 98,
     "accolades": [
-      "4x Champion",
       "MVP",
-      "3x Finals MVP"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "season": 2000
   },
   {
-    "entryId": "kobe-bryant-lakers-athletic-75",
+    "entryId": "kobe-bryant-lakers-2009-athletic-75",
     "playerId": 12,
     "name": "Kobe Bryant",
     "number": 24,
     "positions": [
       "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "5x Champion",
       "MVP",
-      "2x Finals MVP"
+      "4x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 4,
+    "season": 2009
   },
   {
-    "entryId": "hakeem-olajuwon-rockets-athletic-75",
+    "entryId": "hakeem-olajuwon-rockets-1994-athletic-75",
     "playerId": 13,
     "name": "Hakeem Olajuwon",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Rockets",
     "teams": [
       "Rockets"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "2x Champion",
       "MVP",
-      "2x Defensive POY"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "Nigeria",
-    "rings": 2
+    "rings": 1,
+    "season": 1994
   },
   {
-    "entryId": "oscar-robertson-royals-athletic-75",
+    "entryId": "oscar-robertson-royals-1964-athletic-75",
     "playerId": 14,
     "name": "Oscar Robertson",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Royals",
     "teams": [
       "Royals",
       "Bucks"
     ],
-    "rating": 95,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "Champion",
-      "Triple-Double Season"
+      "4x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1964
   },
   {
-    "entryId": "giannis-antetokounmpo-bucks-athletic-75",
+    "entryId": "giannis-antetokounmpo-bucks-2021-athletic-75",
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 34,
@@ -306,44 +323,46 @@
       "SF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
       "2x MVP",
       "Champion",
       "Finals MVP"
     ],
     "country": "Greece",
-    "rings": 1
+    "rings": 1,
+    "season": 2021
   },
   {
-    "entryId": "jerry-west-lakers-athletic-75",
+    "entryId": "jerry-west-lakers-1966-athletic-75",
     "playerId": 15,
     "name": "Jerry West",
     "number": 44,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 94,
     "accolades": [
-      "The Logo",
-      "Finals MVP",
-      "14x All-Star"
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1966
   },
   {
-    "entryId": "kevin-durant-supersonics/thunder-athletic-75",
+    "entryId": "kevin-durant-thunder-2014-athletic-75",
     "playerId": 16,
     "name": "Kevin Durant",
     "number": 35,
@@ -351,91 +370,97 @@
       "SF",
       "PF"
     ],
-    "era": "2000s-2020s",
-    "team": "SuperSonics/Thunder",
+    "era": "2010s",
+    "team": "Thunder",
     "teams": [
-      "SuperSonics/Thunder",
+      "Thunder",
       "Warriors",
       "Suns"
     ],
-    "rating": 94,
+    "rating": 95,
     "accolades": [
-      "2x Champion",
       "MVP",
-      "2x Finals MVP"
+      "4x Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 2014
   },
   {
-    "entryId": "stephen-curry-warriors-athletic-75",
+    "entryId": "stephen-curry-warriors-2015-athletic-75",
     "playerId": 17,
     "name": "Stephen Curry",
     "number": 30,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 93,
+    "rating": 97,
     "accolades": [
-      "4x Champion",
-      "2x MVP",
-      "Greatest Shooter Ever"
+      "MVP",
+      "Champion",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "season": 2015
   },
   {
-    "entryId": "karl-malone-jazz-athletic-75",
+    "entryId": "karl-malone-jazz-1997-athletic-75",
     "playerId": 22,
     "name": "Karl Malone",
     "number": 32,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "Jazz",
     "teams": [
       "Jazz",
       "Lakers"
     ],
-    "rating": 92,
+    "rating": 94,
     "accolades": [
-      "2x MVP",
-      "The Mailman"
+      "MVP",
+      "10x All-NBA",
+      "10x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1997
   },
   {
-    "entryId": "julius-erving-76ers-athletic-75",
+    "entryId": "julius-erving-76ers-1981-athletic-75",
     "playerId": 25,
     "name": "Julius Erving",
     "number": 6,
     "positions": [
       "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Nets"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "Champion",
-      "Dr. J"
+      "2x Champion",
+      "3x ABA MVP"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 2,
+    "season": 1981
   },
   {
-    "entryId": "dirk-nowitzki-mavericks-athletic-75",
+    "entryId": "dirk-nowitzki-mavericks-2011-athletic-75",
     "playerId": 18,
     "name": "Dirk Nowitzki",
     "number": 41,
@@ -443,46 +468,49 @@
       "PF",
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Mavericks",
     "teams": [
       "Mavericks"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
-      "Champion",
       "MVP",
+      "Champion",
       "Finals MVP"
     ],
     "country": "Germany",
-    "rings": 1
+    "rings": 1,
+    "season": 2011
   },
   {
-    "entryId": "charles-barkley-76ers-athletic-75",
+    "entryId": "charles-barkley-76ers-1990-athletic-75",
     "playerId": 21,
     "name": "Charles Barkley",
     "number": 34,
     "positions": [
+      "SF",
       "PF",
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Suns",
       "Rockets"
     ],
-    "rating": 91,
+    "rating": 93,
     "accolades": [
-      "MVP",
-      "11x All-Star"
+      "5x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1990
   },
   {
-    "entryId": "kevin-garnett-timberwolves-athletic-75",
+    "entryId": "kevin-garnett-timberwolves-2004-athletic-75",
     "playerId": 19,
     "name": "Kevin Garnett",
     "number": 21,
@@ -490,23 +518,24 @@
       "PF",
       "C"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Celtics"
     ],
-    "rating": 91,
+    "rating": 96,
     "accolades": [
-      "Champion",
       "MVP",
-      "Defensive POY"
+      "6x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2004
   },
   {
-    "entryId": "dwyane-wade-heat-athletic-75",
+    "entryId": "dwyane-wade-heat-2006-athletic-75",
     "playerId": 20,
     "name": "Dwyane Wade",
     "number": 3,
@@ -514,21 +543,23 @@
       "SG",
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Heat",
     "teams": [
       "Heat"
     ],
-    "rating": 91,
+    "rating": 96,
     "accolades": [
-      "3x Champion",
-      "Finals MVP"
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 3
+    "rings": 1,
+    "season": 2006
   },
   {
-    "entryId": "kawhi-leonard-spurs-athletic-75",
+    "entryId": "kawhi-leonard-spurs-2016-athletic-75",
     "playerId": 42,
     "name": "Kawhi Leonard",
     "number": 2,
@@ -536,88 +567,94 @@
       "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Spurs",
     "teams": [
       "Spurs",
       "Raptors",
       "Clippers"
     ],
-    "rating": 91,
+    "rating": 95,
     "accolades": [
-      "2x Champion",
-      "2x Finals MVP"
+      "Champion",
+      "Finals MVP",
+      "2x DPOY"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 1,
+    "season": 2016
   },
   {
-    "entryId": "david-robinson-spurs-athletic-75",
+    "entryId": "david-robinson-spurs-1995-athletic-75",
     "playerId": 29,
     "name": "David Robinson",
     "number": 50,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "2x Champion",
-      "Defensive POY"
+      "DPOY",
+      "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 1995
   },
   {
-    "entryId": "isiah-thomas-pistons-athletic-75",
+    "entryId": "isiah-thomas-pistons-1985-athletic-75",
     "playerId": 24,
     "name": "Isiah Thomas",
     "number": 11,
     "positions": [
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Pistons",
     "teams": [
       "Pistons"
     ],
-    "rating": 90,
+    "rating": 92,
     "accolades": [
-      "2x Champion",
-      "Finals MVP"
+      "3x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 1985
   },
   {
-    "entryId": "moses-malone-76ers-athletic-75",
+    "entryId": "moses-malone-76ers-1983-athletic-75",
     "playerId": 32,
     "name": "Moses Malone",
     "number": 2,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Rockets"
     ],
-    "rating": 90,
+    "rating": 97,
     "accolades": [
       "3x MVP",
-      "Champion"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "season": 1983
   },
   {
-    "entryId": "scottie-pippen-bulls-athletic-75",
+    "entryId": "scottie-pippen-bulls-1996-athletic-75",
     "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
@@ -625,21 +662,23 @@
       "SF",
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
-      "6x Champion",
-      "Defensive POY"
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 4,
+    "season": 1996
   },
   {
-    "entryId": "james-harden-rockets-athletic-75",
+    "entryId": "james-harden-rockets-2018-athletic-75",
     "playerId": 26,
     "name": "James Harden",
     "number": 13,
@@ -647,7 +686,7 @@
       "SG",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Rockets",
     "teams": [
       "Rockets",
@@ -655,16 +694,18 @@
       "76ers",
       "Clippers"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "3x Scoring Champ"
+      "Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "anthony-davis-lakers-athletic-75",
+    "entryId": "anthony-davis-lakers-2020-athletic-75",
     "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
@@ -672,22 +713,24 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Hornets/Pelicans"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
       "Champion",
-      "Defensive POY"
+      "4x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "season": 2020
   },
   {
-    "entryId": "jayson-tatum-celtics-athletic-75",
+    "entryId": "jayson-tatum-celtics-2022-athletic-75",
     "playerId": 46,
     "name": "Jayson Tatum",
     "number": 0,
@@ -695,70 +738,73 @@
       "SF",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 90,
+    "rating": 92,
     "accolades": [
-      "Champion",
-      "Finals MVP"
+      "2x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2022
   },
   {
-    "entryId": "anthony-edwards-timberwolves-athletic-75",
+    "entryId": "anthony-edwards-timberwolves-2024-athletic-75",
     "playerId": 163,
     "name": "Anthony Edwards",
     "number": 5,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves"
     ],
-    "rating": 90,
+    "rating": 91,
     "accolades": [
-      "All-Star",
-      "Explosive Scorer"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2024
   },
   {
-    "entryId": "john-stockton-jazz-athletic-75",
+    "entryId": "john-stockton-jazz-1988-athletic-75",
     "playerId": 23,
     "name": "John Stockton",
     "number": 12,
     "positions": [
       "PG"
     ],
-    "era": "1980s-2000s",
+    "era": "1980s",
     "team": "Jazz",
     "teams": [
       "Jazz"
     ],
-    "rating": 89,
+    "rating": 92,
     "accolades": [
-      "All-Time Assists Leader",
-      "All-Time Steals Leader"
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1988
   },
   {
-    "entryId": "chris-paul-hornets-athletic-75",
+    "entryId": "chris-paul-hornets-2008-athletic-75",
     "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2000s",
     "team": "Hornets",
     "teams": [
       "Hornets",
@@ -766,80 +812,89 @@
       "Rockets",
       "Suns"
     ],
-    "rating": 89,
+    "rating": 96,
     "accolades": [
-      "Assists Leader",
-      "Steals Leader"
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2008
   },
   {
-    "entryId": "allen-iverson-76ers-athletic-75",
+    "entryId": "allen-iverson-76ers-2001-athletic-75",
     "playerId": 33,
     "name": "Allen Iverson",
     "number": 3,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 89,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "4x Scoring Champ"
+      "2x Scoring Champ",
+      "3x All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2001
   },
   {
-    "entryId": "elgin-baylor-lakers-athletic-75",
+    "entryId": "elgin-baylor-lakers-1961-athletic-75",
     "playerId": 31,
     "name": "Elgin Baylor",
     "number": 22,
     "positions": [
       "SF"
     ],
-    "era": "1950s-1960s",
+    "era": "1960s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 89,
+    "rating": 93,
     "accolades": [
-      "11x All-Star",
-      "Rookie of the Year"
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1961
   },
   {
-    "entryId": "steve-nash-suns-athletic-75",
+    "entryId": "steve-nash-suns-2005-athletic-75",
     "playerId": 34,
     "name": "Steve Nash",
     "number": 13,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Mavericks"
     ],
-    "rating": 89,
+    "rating": 94,
     "accolades": [
-      "2x MVP",
-      "Assists Leader"
+      "MVP",
+      "3x All-NBA",
+      "3x All-Star"
     ],
     "country": "Canada",
-    "rings": 0
+    "rings": 0,
+    "season": 2005
   },
   {
-    "entryId": "russell-westbrook-thunder-athletic-75",
+    "entryId": "russell-westbrook-thunder-2017-athletic-75",
     "playerId": 48,
     "name": "Russell Westbrook",
     "number": 0,
@@ -847,7 +902,7 @@
       "PG",
       "SG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Thunder",
     "teams": [
       "Thunder",
@@ -855,109 +910,120 @@
       "Lakers",
       "Clippers"
     ],
-    "rating": 89,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "Triple-Double Machine"
+      "2x Scoring Champ",
+      "6x All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2017
   },
   {
-    "entryId": "damian-lillard-trail-blazers-athletic-75",
+    "entryId": "damian-lillard-trail-blazers-2018-athletic-75",
     "playerId": 49,
     "name": "Damian Lillard",
     "number": 0,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Bucks"
     ],
-    "rating": 89,
+    "rating": 91,
     "accolades": [
-      "7x All-Star",
-      "Logo Lillard"
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "george-gervin-spurs-athletic-75",
+    "entryId": "george-gervin-spurs-1978-athletic-75",
     "playerId": 36,
     "name": "George Gervin",
     "number": 44,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 89,
+    "rating": 92,
     "accolades": [
-      "4x Scoring Champ",
-      "Iceman"
+      "Scoring Champ",
+      "2x All-NBA",
+      "2x All-ABA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1978
   },
   {
-    "entryId": "patrick-ewing-knicks-athletic-75",
+    "entryId": "patrick-ewing-knicks-1989-athletic-75",
     "playerId": 30,
     "name": "Patrick Ewing",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Knicks",
     "teams": [
       "Knicks"
     ],
-    "rating": 88,
+    "rating": 91,
     "accolades": [
-      "11x All-Star",
-      "Rookie of the Year"
+      "2x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "Jamaica",
-    "rings": 0
+    "rings": 0,
+    "season": 1989
   },
   {
-    "entryId": "clyde-drexler-trail-blazers-athletic-75",
+    "entryId": "clyde-drexler-trail-blazers-1992-athletic-75",
     "playerId": 37,
     "name": "Clyde Drexler",
     "number": 22,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Rockets"
     ],
-    "rating": 88,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "10x All-Star"
+      "4x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1992
   },
   {
-    "entryId": "ray-allen-bucks-athletic-75",
+    "entryId": "ray-allen-bucks-2001-athletic-75",
     "playerId": 35,
     "name": "Ray Allen",
     "number": 34,
     "positions": [
       "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Bucks",
     "teams": [
       "Bucks",
@@ -965,58 +1031,64 @@
       "Celtics",
       "Heat"
     ],
-    "rating": 88,
+    "rating": 92,
     "accolades": [
-      "2x Champion",
-      "All-Time 3PT Leader"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 2001
   },
   {
-    "entryId": "dominique-wilkins-hawks-athletic-75",
+    "entryId": "dominique-wilkins-hawks-1986-athletic-75",
     "playerId": 38,
     "name": "Dominique Wilkins",
     "number": 21,
     "positions": [
       "SF"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Hawks",
     "teams": [
       "Hawks"
     ],
-    "rating": 88,
+    "rating": 91,
     "accolades": [
       "Scoring Champ",
-      "Human Highlight Film"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1986
   },
   {
-    "entryId": "bob-pettit-hawks-athletic-75",
+    "entryId": "bob-pettit-hawks-1956-athletic-75",
     "playerId": 39,
     "name": "Bob Pettit",
     "number": 9,
     "positions": [
+      "C",
       "PF"
     ],
-    "era": "1950s-1960s",
+    "era": "1950s",
     "team": "Hawks",
     "teams": [
       "Hawks"
     ],
-    "rating": 88,
+    "rating": 92,
     "accolades": [
-      "2x MVP",
-      "Champion"
+      "MVP",
+      "Scoring Champ",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1956
   },
   {
-    "entryId": "john-havlicek-celtics-athletic-75",
+    "entryId": "john-havlicek-celtics-1974-athletic-75",
     "playerId": 261,
     "name": "John Havlicek",
     "number": 17,
@@ -1024,22 +1096,23 @@
       "SF",
       "SG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 88,
+    "rating": 94,
     "accolades": [
-      "8x Champion",
+      "7x Champion",
       "Finals MVP",
-      "13x All-Star"
+      "9x All-NBA"
     ],
     "country": "USA",
-    "rings": 8
+    "rings": 7,
+    "season": 1974
   },
   {
-    "entryId": "derrick-rose-bulls-athletic-75",
+    "entryId": "derrick-rose-bulls-2011-athletic-75",
     "playerId": 337,
     "name": "Derrick Rose",
     "number": 1,
@@ -1055,135 +1128,143 @@
       "Pistons",
       "Grizzlies"
     ],
-    "rating": 88,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "3x All-Star",
-      "ROY"
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2011
   },
   {
-    "entryId": "yao-ming-rockets-athletic-75",
+    "entryId": "yao-ming-rockets-2009-athletic-75",
     "playerId": 41,
     "name": "Yao Ming",
     "number": 11,
     "positions": [
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Rockets",
     "teams": [
       "Rockets"
     ],
-    "rating": 88,
+    "rating": 90,
     "accolades": [
-      "8x All-Star",
-      "Rookie of the Year"
+      "5x All-NBA",
+      "7x All-Star"
     ],
     "country": "China",
-    "rings": 0
+    "rings": 0,
+    "season": 2009
   },
   {
-    "entryId": "bob-cousy-celtics-athletic-75",
+    "entryId": "bob-cousy-celtics-1957-athletic-75",
     "playerId": 257,
     "name": "Bob Cousy",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "1950s-1960s",
+    "era": "1950s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 87,
+    "rating": 90,
     "accolades": [
-      "6x Champion",
       "MVP",
-      "8x Assists Leader"
+      "Champion",
+      "6x All-NBA"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 1,
+    "season": 1957
   },
   {
-    "entryId": "dennis-rodman-bulls-athletic-75",
+    "entryId": "dennis-rodman-bulls-1996-athletic-75",
     "playerId": 183,
     "name": "Dennis Rodman",
     "number": 91,
     "positions": [
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Pistons",
       "Spurs"
     ],
-    "rating": 86,
+    "rating": 85,
     "accolades": [
-      "5x Champion",
-      "2x Defensive POY",
-      "7x Rebounding Champ"
+      "3x Champion",
+      "2x DPOY",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 3,
+    "season": 1996
   },
   {
-    "entryId": "elvin-hayes-rockets-athletic-75",
+    "entryId": "elvin-hayes-rockets-1969-athletic-75",
     "playerId": 262,
     "name": "Elvin Hayes",
     "number": 11,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1960s-1980s",
+    "era": "1960s",
     "team": "Rockets",
     "teams": [
       "Rockets",
       "Bullets"
     ],
-    "rating": 86,
+    "rating": 88,
     "accolades": [
-      "Champion",
-      "12x All-Star"
+      "Scoring Champ",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1969
   },
   {
-    "entryId": "gary-payton-supersonics-athletic-75",
+    "entryId": "gary-payton-supersonics-1998-athletic-75",
     "playerId": 59,
     "name": "Gary Payton",
     "number": 20,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics"
     ],
-    "rating": 85,
+    "rating": 93,
     "accolades": [
-      "Defensive POY",
-      "The Glove"
+      "DPOY",
+      "5x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1998
   },
   {
-    "entryId": "jason-kidd-nets-athletic-75",
+    "entryId": "jason-kidd-nets-2002-athletic-75",
     "playerId": 74,
     "name": "Jason Kidd",
     "number": 5,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -1191,80 +1272,87 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 85,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "Assists Leader"
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2002
   },
   {
-    "entryId": "walt-frazier-knicks-athletic-75",
+    "entryId": "walt-frazier-knicks-1970-athletic-75",
     "playerId": 89,
     "name": "Walt Frazier",
     "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks"
     ],
-    "rating": 85,
+    "rating": 93,
     "accolades": [
-      "2x Champion",
-      "Clyde"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 1,
+    "season": 1970
   },
   {
-    "entryId": "reggie-miller-pacers-athletic-75",
+    "entryId": "reggie-miller-pacers-1995-athletic-75",
     "playerId": 58,
     "name": "Reggie Miller",
     "number": 31,
     "positions": [
       "SG"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "Pacers",
     "teams": [
       "Pacers"
     ],
-    "rating": 85,
+    "rating": 91,
     "accolades": [
-      "5x All-Star",
-      "Clutch Shooter"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1995
   },
   {
-    "entryId": "rick-barry-warriors-athletic-75",
+    "entryId": "rick-barry-warriors-1975-athletic-75",
     "playerId": 94,
     "name": "Rick Barry",
     "number": 24,
     "positions": [
       "SF"
     ],
-    "era": "1960s-1980s",
+    "era": "1970s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Nets"
     ],
-    "rating": 85,
+    "rating": 96,
     "accolades": [
-      "Champion",
-      "Finals MVP"
+      "2x Champion",
+      "Finals MVP",
+      "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 2,
+    "season": 1975
   },
   {
-    "entryId": "bob-mcadoo-braves-athletic-75",
+    "entryId": "bob-mcadoo-braves-1975-athletic-75",
     "playerId": 265,
     "name": "Bob McAdoo",
     "number": 11,
@@ -1272,73 +1360,81 @@
       "C",
       "PF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Braves",
     "teams": [
       "Braves",
       "Knicks",
       "Lakers"
     ],
-    "rating": 85,
+    "rating": 93,
     "accolades": [
       "MVP",
-      "3x Scoring Champ",
-      "2x Champion"
+      "2x Scoring Champ",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 1975
   },
   {
-    "entryId": "tracy-mcgrady-magic-athletic-75",
+    "entryId": "tracy-mcgrady-magic-2003-athletic-75",
     "playerId": 56,
     "name": "Tracy McGrady",
     "number": 1,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Rockets"
     ],
-    "rating": 85,
+    "rating": 94,
     "accolades": [
-      "7x All-Star",
-      "2x Scoring Champ"
+      "Scoring Champ",
+      "3x All-NBA",
+      "Most Improved"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2003
   },
   {
-    "entryId": "paul-pierce-celtics-athletic-75",
+    "entryId": "paul-pierce-celtics-2008-athletic-75",
     "playerId": 60,
     "name": "Paul Pierce",
     "number": 34,
     "positions": [
-      "SF"
+      "SF",
+      "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Nets",
       "Wizards"
     ],
-    "rating": 84,
+    "rating": 93,
     "accolades": [
       "Champion",
-      "Finals MVP"
+      "Finals MVP",
+      "3x All-NBA"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "season": 2008
   },
   {
-    "entryId": "pete-maravich-hawks-athletic-75",
+    "entryId": "pete-maravich-hawks-1973-athletic-75",
     "playerId": 93,
     "name": "Pete Maravich",
     "number": 44,
     "positions": [
+      "SG",
       "PG"
     ],
     "era": "1970s",
@@ -1348,59 +1444,63 @@
       "Jazz",
       "Celtics"
     ],
-    "rating": 84,
+    "rating": 86,
     "accolades": [
-      "4x All-Star",
-      "Pistol Pete"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1973
   },
   {
-    "entryId": "nate-archibald-royals-athletic-75",
+    "entryId": "nate-archibald-royals-1972-athletic-75",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Royals",
     "teams": [
       "Royals",
       "Celtics"
     ],
-    "rating": 84,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "Led NBA in Points & Assists"
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1972
   },
   {
-    "entryId": "willis-reed-knicks-athletic-75",
+    "entryId": "willis-reed-knicks-1970-athletic-75",
     "playerId": 91,
     "name": "Willis Reed",
     "number": 19,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks"
     ],
-    "rating": 84,
+    "rating": 96,
     "accolades": [
-      "2x Champion",
-      "MVP"
+      "MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 1,
+    "season": 1970
   },
   {
-    "entryId": "wes-unseld-bullets-athletic-75",
+    "entryId": "wes-unseld-bullets-1969-athletic-75",
     "playerId": 270,
     "name": "Wes Unseld",
     "number": 41,
@@ -1408,67 +1508,70 @@
       "C",
       "PF"
     ],
-    "era": "1960s-1980s",
+    "era": "1960s",
     "team": "Bullets",
     "teams": [
       "Bullets"
     ],
-    "rating": 84,
+    "rating": 91,
     "accolades": [
       "MVP",
-      "Champion",
-      "Finals MVP"
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1969
   },
   {
-    "entryId": "bill-walton-trail-blazers-athletic-75",
+    "entryId": "bill-walton-trail-blazers-1977-athletic-75",
     "playerId": 184,
     "name": "Bill Walton",
     "number": 32,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Celtics"
     ],
-    "rating": 84,
+    "rating": 95,
     "accolades": [
-      "MVP",
       "Champion",
-      "6th Man of the Year"
+      "Finals MVP",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 1,
+    "season": 1977
   },
   {
-    "entryId": "walt-bellamy-knicks-athletic-75",
+    "entryId": "walt-bellamy-knicks-1968-athletic-75",
     "playerId": 320,
     "name": "Walt Bellamy",
     "number": 8,
     "positions": [
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Bulls"
     ],
-    "rating": 84,
+    "rating": 85,
     "accolades": [
-      "4x All-Star",
-      "ROY"
+      "Rookie of the Year",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1968
   },
   {
-    "entryId": "spencer-haywood-supersonics-athletic-75",
+    "entryId": "spencer-haywood-supersonics-1972-athletic-75",
     "playerId": 343,
     "name": "Spencer Haywood",
     "number": 24,
@@ -1483,174 +1586,188 @@
       "Knicks",
       "Lakers"
     ],
-    "rating": 83,
+    "rating": 89,
     "accolades": [
-      "4x All-Star",
       "ABA MVP",
-      "All-NBA"
+      "All-NBA",
+      "All-ABA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1972
   },
   {
-    "entryId": "earl-monroe-knicks-athletic-75",
+    "entryId": "earl-monroe-knicks-1975-athletic-75",
     "playerId": 90,
     "name": "Earl Monroe",
     "number": 15,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Bullets"
     ],
-    "rating": 83,
+    "rating": 87,
     "accolades": [
       "Champion",
-      "Pearl"
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "season": 1975
   },
   {
-    "entryId": "vince-carter-raptors-athletic-75",
+    "entryId": "vince-carter-raptors-2001-athletic-75",
     "playerId": 55,
     "name": "Vince Carter",
     "number": 15,
     "positions": [
+      "SF",
       "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Raptors",
     "teams": [
       "Raptors",
       "Nets",
       "Suns"
     ],
-    "rating": 83,
+    "rating": 92,
     "accolades": [
-      "8x All-Star",
-      "Dunk Legend"
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2001
   },
   {
-    "entryId": "grant-hill-pistons-athletic-75",
+    "entryId": "grant-hill-pistons-1997-athletic-75",
     "playerId": 75,
     "name": "Grant Hill",
     "number": 33,
     "positions": [
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Magic",
       "Suns"
     ],
-    "rating": 83,
+    "rating": 91,
     "accolades": [
-      "7x All-Star",
-      "Rookie of the Year"
+      "2x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1997
   },
   {
-    "entryId": "chris-webber-warriors-athletic-75",
+    "entryId": "chris-webber-warriors-1994-athletic-75",
     "playerId": 77,
     "name": "Chris Webber",
     "number": 4,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Bullets",
       "Kings"
     ],
-    "rating": 83,
+    "rating": 88,
     "accolades": [
-      "5x All-Star",
       "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1994
   },
   {
-    "entryId": "lenny-wilkens-hawks-athletic-75",
+    "entryId": "lenny-wilkens-hawks-1968-athletic-75",
     "playerId": 271,
     "name": "Lenny Wilkens",
     "number": 19,
     "positions": [
       "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Hawks",
     "teams": [
       "Hawks",
       "SuperSonics"
     ],
-    "rating": 82,
+    "rating": 88,
     "accolades": [
-      "9x All-Star",
-      "Hall of Fame Coach"
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1968
   },
   {
-    "entryId": "artis-gilmore-bulls-athletic-75",
+    "entryId": "artis-gilmore-bulls-1978-athletic-75",
     "playerId": 96,
     "name": "Artis Gilmore",
     "number": 53,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Spurs"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "11x All-Star"
+      "Champion",
+      "ABA MVP",
+      "5x All-ABA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 1978
   },
   {
-    "entryId": "penny-hardaway-magic-athletic-75",
+    "entryId": "penny-hardaway-magic-1996-athletic-75",
     "playerId": 76,
     "name": "Penny Hardaway",
     "number": 1,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Suns"
     ],
-    "rating": 82,
+    "rating": 93,
     "accolades": [
-      "4x All-Star",
-      "All-NBA First Team"
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1996
   },
   {
-    "entryId": "dave-bing-pistons-athletic-75",
+    "entryId": "dave-bing-pistons-1971-athletic-75",
     "playerId": 256,
     "name": "Dave Bing",
     "number": 21,
@@ -1658,18 +1775,20 @@
       "PG",
       "SG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Bullets"
     ],
-    "rating": 81,
+    "rating": 90,
     "accolades": [
-      "7x All-Star",
+      "Scoring Champ",
+      "2x All-NBA",
       "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1971
   }
 ]

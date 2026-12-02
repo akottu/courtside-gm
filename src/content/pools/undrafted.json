@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "ben-wallace-pistons-undrafted",
+    "entryId": "ben-wallace-pistons-2003-undrafted",
     "playerId": 54,
     "name": "Ben Wallace",
     "number": 3,
@@ -8,23 +8,23 @@
       "C",
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons"
     ],
-    "rating": 80,
+    "rating": 93,
     "accolades": [
-      "4x DPOY",
-      "Champion",
-      "4x All-Star",
-      "Undrafted"
+      "2x DPOY",
+      "2x All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2003
   },
   {
-    "entryId": "brad-miller-hornets-undrafted",
+    "entryId": "brad-miller-hornets-1999-undrafted",
     "playerId": 504,
     "name": "Brad Miller",
     "number": 52,
@@ -32,7 +32,7 @@
       "C",
       "PF"
     ],
-    "era": "1990s-2010s",
+    "era": "1990s",
     "team": "Hornets",
     "teams": [
       "Hornets",
@@ -40,17 +40,14 @@
       "Pacers",
       "Kings"
     ],
-    "rating": 79,
-    "accolades": [
-      "2x All-Star",
-      "Passing center",
-      "Undrafted"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1999
   },
   {
-    "entryId": "john-starks-knicks-undrafted",
+    "entryId": "john-starks-knicks-1994-undrafted",
     "playerId": 467,
     "name": "John Starks",
     "number": 3,
@@ -58,73 +55,72 @@
       "SG",
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Knicks",
     "teams": [
-      "Warriors",
       "Knicks",
+      "Warriors",
       "Bulls",
       "Jazz"
     ],
-    "rating": 78,
+    "rating": 89,
     "accolades": [
       "All-Star",
-      "6th Man of the Year",
-      "Undrafted"
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1994
   },
   {
-    "entryId": "fred-vanvleet-raptors-undrafted",
+    "entryId": "fred-vanvleet-raptors-2022-undrafted",
     "playerId": 147,
     "name": "Fred VanVleet",
     "number": 5,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Raptors",
     "teams": [
       "Raptors",
       "Rockets"
     ],
-    "rating": 77,
+    "rating": 88,
     "accolades": [
       "Champion",
-      "All-Star",
-      "Undrafted"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "season": 2022
   },
   {
-    "entryId": "avery-johnson-spurs-undrafted",
+    "entryId": "avery-johnson-spurs-1995-undrafted",
     "playerId": 521,
     "name": "Avery Johnson",
     "number": 6,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Spurs",
     "teams": [
+      "Spurs",
       "SuperSonics",
       "Nuggets",
-      "Spurs",
       "Mavericks",
       "Warriors"
     ],
-    "rating": 76,
-    "accolades": [
-      "Champion",
-      "Undrafted floor general"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1995
   },
   {
-    "entryId": "mitchell-robinson-knicks-undrafted",
+    "entryId": "mitchell-robinson-knicks-2020-undrafted",
     "playerId": 451,
     "name": "Mitchell Robinson",
     "number": 23,
@@ -136,47 +132,45 @@
     "teams": [
       "Knicks"
     ],
-    "rating": 75,
-    "accolades": [
-      "Shot-blocking machine",
-      "Lob threat",
-      "Undrafted"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2020
   },
   {
-    "entryId": "bruce-bowen-spurs-undrafted",
+    "entryId": "bruce-bowen-spurs-2005-undrafted",
     "playerId": 111,
     "name": "Bruce Bowen",
     "number": 12,
     "positions": [
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 74,
+    "rating": 87,
     "accolades": [
-      "3x Champion",
-      "5x All-Defense",
-      "Undrafted"
+      "2x Champion",
+      "5x All-Defense"
     ],
     "country": "USA",
-    "rings": 3
+    "rings": 2,
+    "season": 2005
   },
   {
-    "entryId": "kent-bazemore-warriors-undrafted",
+    "entryId": "kent-bazemore-warriors-2021-undrafted",
     "playerId": 600,
     "name": "Kent Bazemore",
     "number": 24,
     "positions": [
+      "SF",
       "SG",
-      "SF"
+      "PF"
     ],
-    "era": "2010s",
+    "era": "2020s",
     "team": "Warriors",
     "teams": [
       "Warriors",
@@ -185,16 +179,14 @@
       "Kings",
       "Lakers"
     ],
-    "rating": 73,
-    "accolades": [
-      "Undrafted hustle player",
-      "Bench energy"
-    ],
+    "rating": 70,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2021
   },
   {
-    "entryId": "udonis-haslem-heat-undrafted",
+    "entryId": "udonis-haslem-heat-2005-undrafted",
     "playerId": 404,
     "name": "Udonis Haslem",
     "number": 40,
@@ -202,41 +194,35 @@
       "PF",
       "C"
     ],
-    "era": "2000s-2020s",
+    "era": "2000s",
     "team": "Heat",
     "teams": [
       "Heat"
     ],
-    "rating": 72,
-    "accolades": [
-      "3x Champion",
-      "Heat lifer",
-      "Undrafted"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
-    "rings": 3
+    "rings": 0,
+    "season": 2005
   },
   {
-    "entryId": "tj-mcconnell-sixers-undrafted",
+    "entryId": "t-j-mcconnell-76ers-2018-undrafted",
     "playerId": 459,
     "name": "T.J. McConnell",
     "number": 9,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Pacers"
     ],
-    "rating": 72,
-    "accolades": [
-      "Undrafted hustler",
-      "Triple-double off bench",
-      "Steals machine"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   }
 ]

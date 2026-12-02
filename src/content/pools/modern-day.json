@@ -1,45 +1,47 @@
 [
   {
-    "entryId": "lebron-james-76ers-modern-day",
+    "entryId": "lebron-james-76ers-2027-modern-day",
     "playerId": 2,
     "name": "LeBron James",
     "number": 23,
     "positions": [
-      "SF",
       "PF",
-      "PG"
+      "C",
+      "SF"
     ],
-    "era": "2000s-2020s",
+    "era": "2020s",
     "team": "76ers",
     "teams": [
+      "76ers",
       "Cavaliers",
       "Heat",
       "Lakers"
     ],
-    "rating": 91,
+    "rating": 87,
     "accolades": [
       "4x MVP",
       "4x Champion",
-      "All-Time Leading Scorer"
+      "4x Finals MVP"
     ],
     "country": "USA",
     "rings": 4,
-    "draftYear": 2003
+    "draftYear": 2003,
+    "season": 2027
   },
   {
-    "entryId": "nikola-jokic-nuggets-modern-day",
+    "entryId": "nikola-jokic-nuggets-2027-modern-day",
     "playerId": 8,
     "name": "Nikola Jokic",
     "number": 15,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Nuggets",
     "teams": [
       "Nuggets"
     ],
-    "rating": 97,
+    "rating": 92,
     "accolades": [
       "3x MVP",
       "Champion",
@@ -47,24 +49,26 @@
     ],
     "country": "Serbia",
     "rings": 1,
-    "draftYear": 2014
+    "draftYear": 2014,
+    "season": 2027
   },
   {
-    "entryId": "giannis-antetokounmpo-heat-modern-day",
+    "entryId": "giannis-antetokounmpo-heat-2027-modern-day",
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 7,
     "positions": [
       "PF",
-      "SF",
-      "C"
+      "C",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Heat",
     "teams": [
+      "Heat",
       "Bucks"
     ],
-    "rating": 92,
+    "rating": 89,
     "accolades": [
       "2x MVP",
       "Champion",
@@ -72,10 +76,11 @@
     ],
     "country": "Greece",
     "rings": 1,
-    "draftYear": 2013
+    "draftYear": 2013,
+    "season": 2027
   },
   {
-    "entryId": "kevin-durant-rockets-modern-day",
+    "entryId": "kevin-durant-rockets-2027-modern-day",
     "playerId": 16,
     "name": "Kevin Durant",
     "number": 7,
@@ -83,74 +88,80 @@
       "SF",
       "PF"
     ],
-    "era": "2000s-2020s",
+    "era": "2020s",
     "team": "Rockets",
     "teams": [
+      "Rockets",
       "SuperSonics/Thunder",
       "Warriors",
       "Suns"
     ],
-    "rating": 91,
+    "rating": 88,
     "accolades": [
-      "2x Champion",
       "MVP",
+      "2x Champion",
       "2x Finals MVP"
     ],
     "country": "USA",
     "rings": 2,
-    "draftYear": 2007
+    "draftYear": 2007,
+    "season": 2027
   },
   {
-    "entryId": "stephen-curry-warriors-modern-day",
+    "entryId": "stephen-curry-warriors-2027-modern-day",
     "playerId": 17,
     "name": "Stephen Curry",
     "number": 30,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 95,
+    "rating": 89,
     "accolades": [
-      "4x Champion",
       "2x MVP",
-      "Greatest Shooter Ever"
+      "4x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
     "rings": 4,
-    "draftYear": 2009
+    "draftYear": 2009,
+    "season": 2027
   },
   {
-    "entryId": "james-harden-cavaliers-modern-day",
+    "entryId": "james-harden-cavaliers-2027-modern-day",
     "playerId": 26,
     "name": "James Harden",
     "number": 1,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Cavaliers",
     "teams": [
+      "Cavaliers",
       "Rockets",
       "Thunder",
       "76ers",
       "Clippers"
     ],
-    "rating": 84,
+    "rating": 85,
     "accolades": [
       "MVP",
-      "3x Scoring Champ"
+      "3x Scoring Champ",
+      "8x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2009
+    "draftYear": 2009,
+    "season": 2027
   },
   {
-    "entryId": "kawhi-leonard-raptors-modern-day",
+    "entryId": "kawhi-leonard-raptors-2027-modern-day",
     "playerId": 42,
     "name": "Kawhi Leonard",
     "number": 2,
@@ -158,24 +169,26 @@
       "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Raptors",
     "teams": [
-      "Spurs",
       "Raptors",
+      "Spurs",
       "Clippers"
     ],
-    "rating": 92,
+    "rating": 91,
     "accolades": [
       "2x Champion",
-      "2x Finals MVP"
+      "2x Finals MVP",
+      "2x DPOY"
     ],
     "country": "USA",
     "rings": 2,
-    "draftYear": 2011
+    "draftYear": 2011,
+    "season": 2027
   },
   {
-    "entryId": "luka-doncic-lakers-modern-day",
+    "entryId": "luka-doncic-lakers-2027-modern-day",
     "playerId": 43,
     "name": "Luka Doncic",
     "number": 77,
@@ -183,87 +196,97 @@
       "PG",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Lakers",
     "teams": [
-      "Mavericks",
-      "Lakers"
+      "Lakers",
+      "Mavericks"
     ],
-    "rating": 93,
+    "rating": 91,
     "accolades": [
-      "Scoring Champ",
-      "5x All-NBA First Team"
+      "2x Scoring Champ",
+      "6x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "Slovenia",
     "rings": 0,
-    "draftYear": 2018
+    "draftYear": 2018,
+    "season": 2027
   },
   {
-    "entryId": "shai-gilgeous-alexander-thunder-modern-day",
+    "entryId": "shai-gilgeous-alexander-thunder-2027-modern-day",
     "playerId": 44,
     "name": "Shai Gilgeous-Alexander",
     "number": 2,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Thunder",
     "teams": [
       "Thunder"
     ],
-    "rating": 96,
+    "rating": 92,
     "accolades": [
-      "MVP",
-      "Scoring Champ"
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "Canada",
-    "rings": 0,
-    "draftYear": 2018
+    "rings": 1,
+    "draftYear": 2018,
+    "season": 2027
   },
   {
-    "entryId": "joel-embiid-76ers-modern-day",
+    "entryId": "joel-embiid-76ers-2027-modern-day",
     "playerId": 45,
     "name": "Joel Embiid",
     "number": 21,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 92,
+    "rating": 85,
     "accolades": [
       "MVP",
-      "Scoring Champ"
+      "2x Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2014
+    "draftYear": 2014,
+    "season": 2027
   },
   {
-    "entryId": "jayson-tatum-celtics-modern-day",
+    "entryId": "jayson-tatum-celtics-2027-modern-day",
     "playerId": 46,
     "name": "Jayson Tatum",
     "number": 0,
     "positions": [
       "SF",
+      "SG",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 93,
+    "rating": 85,
     "accolades": [
       "Champion",
-      "Finals MVP"
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": 2017
+    "draftYear": 2017,
+    "season": 2027
   },
   {
     "entryId": "damian-lillard-bucks-modern-day",
@@ -289,14 +312,15 @@
     "draftYear": 2012
   },
   {
-    "entryId": "kyrie-irving-mavericks-modern-day",
+    "entryId": "kyrie-irving-mavericks-2027-modern-day",
     "playerId": 50,
     "name": "Kyrie Irving",
     "number": 11,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -304,179 +328,200 @@
       "Celtics",
       "Nets"
     ],
-    "rating": 87,
+    "rating": 86,
     "accolades": [
       "Champion",
-      "Iconic Handles"
+      "3x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": 2011
+    "draftYear": 2011,
+    "season": 2027
   },
   {
-    "entryId": "paul-george-celtics-modern-day",
+    "entryId": "paul-george-celtics-2027-modern-day",
     "playerId": 68,
     "name": "Paul George",
     "number": 13,
     "positions": [
+      "PF",
       "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Celtics",
     "teams": [
+      "Celtics",
       "Pacers",
       "Thunder",
       "Clippers",
       "76ers"
     ],
-    "rating": 83,
+    "rating": 85,
     "accolades": [
-      "All-NBA First Team",
+      "6x All-NBA",
+      "Most Improved",
       "9x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "demar-derozan-nuggets-modern-day",
+    "entryId": "demar-derozan-nuggets-2027-modern-day",
     "playerId": 107,
     "name": "DeMar DeRozan",
     "number": 10,
     "positions": [
+      "SF",
       "SG",
-      "SF"
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Nuggets",
     "teams": [
+      "Nuggets",
       "Raptors",
       "Spurs",
       "Bulls",
       "Kings"
     ],
-    "rating": 83,
+    "rating": 67,
     "accolades": [
+      "3x All-NBA",
       "6x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "zach-lavine-kings-modern-day",
+    "entryId": "zach-lavine-kings-2027-modern-day",
     "playerId": 108,
     "name": "Zach LaVine",
     "number": 8,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Kings",
     "teams": [
+      "Kings",
       "Timberwolves",
       "Bulls"
     ],
-    "rating": 82,
+    "rating": 70,
     "accolades": [
-      "2x All-Star",
-      "Dunk Champion"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "domantas-sabonis-kings-modern-day",
+    "entryId": "domantas-sabonis-kings-2027-modern-day",
     "playerId": 109,
     "name": "Domantas Sabonis",
     "number": 10,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Kings",
     "teams": [
-      "Pacers",
-      "Kings"
+      "Kings",
+      "Pacers"
     ],
-    "rating": 85,
+    "rating": 79,
     "accolades": [
-      "4x All-Star"
+      "2x All-NBA",
+      "3x All-Star"
     ],
     "country": "Lithuania",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "marcus-smart-rockets-modern-day",
+    "entryId": "marcus-smart-rockets-2027-modern-day",
     "playerId": 116,
     "name": "Marcus Smart",
     "number": 36,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Rockets",
     "teams": [
+      "Rockets",
       "Celtics",
       "Grizzlies"
     ],
-    "rating": 74,
+    "rating": 73,
     "accolades": [
-      "Defensive POY",
-      "All-Defense"
+      "DPOY",
+      "3x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "nikola-vucevic-magic-modern-day",
+    "entryId": "nikola-vucevic-magic-2027-modern-day",
     "playerId": 119,
     "name": "Nikola Vucevic",
     "number": 9,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Bulls"
     ],
-    "rating": 76,
+    "rating": 80,
     "accolades": [
       "2x All-Star"
     ],
     "country": "Montenegro",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "fred-vanvleet-rockets-modern-day",
+    "entryId": "fred-vanvleet-rockets-2027-modern-day",
     "playerId": 147,
     "name": "Fred VanVleet",
     "number": 5,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Rockets",
     "teams": [
-      "Raptors",
-      "Rockets"
+      "Rockets",
+      "Raptors"
     ],
-    "rating": 77,
+    "rating": 85,
     "accolades": [
       "Champion",
       "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "d-angelo-russell-grizzlies-modern-day",
@@ -502,72 +547,79 @@
     "draftYear": null
   },
   {
-    "entryId": "buddy-hield-bulls-modern-day",
+    "entryId": "buddy-hield-bulls-2027-modern-day",
     "playerId": 150,
     "name": "Buddy Hield",
     "number": 24,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Bulls",
     "teams": [
+      "Bulls",
       "Kings",
       "76ers",
       "Pacers"
     ],
-    "rating": 75,
-    "accolades": [
-      "3PT Specialist"
-    ],
+    "rating": 66,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "cj-mccollum-hawks-modern-day",
+    "entryId": "cj-mccollum-hawks-2027-modern-day",
     "playerId": 151,
     "name": "CJ McCollum",
     "number": 3,
     "positions": [
+      "PG",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Hawks",
     "teams": [
+      "Hawks",
       "Trail Blazers",
       "Pelicans"
     ],
-    "rating": 83,
+    "rating": 78,
     "accolades": [
-      "Most Improved Player"
+      "Most Improved"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "brook-lopez-clippers-modern-day",
+    "entryId": "brook-lopez-clippers-2027-modern-day",
     "playerId": 152,
     "name": "Brook Lopez",
     "number": 11,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Clippers",
     "teams": [
+      "Clippers",
       "Nets",
       "Bucks"
     ],
-    "rating": 75,
+    "rating": 74,
     "accolades": [
       "Champion",
-      "All-Defense"
+      "All-Star",
+      "2x All-Defense"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "jonas-valanciunas-nuggets-modern-day",
@@ -593,121 +645,131 @@
     "draftYear": null
   },
   {
-    "entryId": "harrison-barnes-spurs-modern-day",
+    "entryId": "harrison-barnes-spurs-2027-modern-day",
     "playerId": 155,
     "name": "Harrison Barnes",
     "number": 40,
     "positions": [
+      "PF",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Spurs",
     "teams": [
+      "Spurs",
       "Warriors",
       "Mavericks",
       "Kings"
     ],
-    "rating": 74,
+    "rating": 71,
     "accolades": [
       "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "kentavious-caldwell-pope-76ers-modern-day",
+    "entryId": "kentavious-caldwell-pope-76ers-2027-modern-day",
     "playerId": 156,
     "name": "Kentavious Caldwell-Pope",
     "number": 1,
     "positions": [
+      "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "76ers",
     "teams": [
+      "76ers",
       "Pistons",
       "Lakers",
       "Nuggets",
       "Magic"
     ],
-    "rating": 75,
+    "rating": 64,
     "accolades": [
       "2x Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jordan-clarkson-knicks-modern-day",
+    "entryId": "jordan-clarkson-knicks-2027-modern-day",
     "playerId": 159,
     "name": "Jordan Clarkson",
     "number": 0,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Knicks",
     "teams": [
+      "Knicks",
       "Lakers",
       "Jazz"
     ],
-    "rating": 75,
+    "rating": 51,
     "accolades": [
-      "6th Man of the Year"
+      "Champion",
+      "Sixth Man of the Year"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "tyus-jones-nuggets-modern-day",
+    "entryId": "tyus-jones-nuggets-2027-modern-day",
     "playerId": 160,
     "name": "Tyus Jones",
     "number": 5,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Nuggets",
     "teams": [
+      "Nuggets",
       "Timberwolves",
       "Wizards"
     ],
-    "rating": 74,
-    "accolades": [
-      "Assist-to-Turnover King"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "dennis-schroder-hornets-modern-day",
+    "entryId": "dennis-schroder-hornets-2027-modern-day",
     "playerId": 161,
     "name": "Dennis Schroder",
     "number": 17,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Hornets",
     "teams": [
+      "Hornets",
       "Hawks",
       "Lakers",
       "Nets"
     ],
-    "rating": 74,
-    "accolades": [
-      "Steady Starter"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "Germany",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "victor-wembanyama-spurs-modern-day",
+    "entryId": "victor-wembanyama-spurs-2027-modern-day",
     "playerId": 162,
     "name": "Victor Wembanyama",
     "number": 1,
@@ -719,17 +781,19 @@
     "teams": [
       "Spurs"
     ],
-    "rating": 94,
+    "rating": 93,
     "accolades": [
-      "Rookie of the Year",
-      "Unicorn Talent"
+      "DPOY",
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "France",
     "rings": 0,
-    "draftYear": 2023
+    "draftYear": 2023,
+    "season": 2027
   },
   {
-    "entryId": "anthony-edwards-timberwolves-modern-day",
+    "entryId": "anthony-edwards-timberwolves-2027-modern-day",
     "playerId": 163,
     "name": "Anthony Edwards",
     "number": 5,
@@ -741,17 +805,18 @@
     "teams": [
       "Timberwolves"
     ],
-    "rating": 94,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "Explosive Scorer"
+      "2x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2020
+    "draftYear": 2020,
+    "season": 2027
   },
   {
-    "entryId": "ja-morant-trail-blazers-modern-day",
+    "entryId": "ja-morant-trail-blazers-2027-modern-day",
     "playerId": 164,
     "name": "Ja Morant",
     "number": 1,
@@ -761,85 +826,97 @@
     "era": "2020s",
     "team": "Trail Blazers",
     "teams": [
+      "Trail Blazers",
       "Grizzlies"
     ],
-    "rating": 84,
+    "rating": 71,
     "accolades": [
-      "2x All-Star",
-      "Highlight Machine"
+      "All-NBA",
+      "Rookie of the Year",
+      "Most Improved"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2019
+    "draftYear": 2019,
+    "season": 2027
   },
   {
-    "entryId": "devin-booker-suns-modern-day",
+    "entryId": "devin-booker-suns-2027-modern-day",
     "playerId": 165,
     "name": "Devin Booker",
     "number": 1,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Suns",
     "teams": [
       "Suns"
     ],
-    "rating": 91,
+    "rating": 84,
     "accolades": [
-      "3x All-Star",
-      "Elite Scorer"
+      "2x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2015
+    "draftYear": 2015,
+    "season": 2027
   },
   {
-    "entryId": "jaylen-brown-76ers-modern-day",
+    "entryId": "jaylen-brown-76ers-2027-modern-day",
     "playerId": 166,
     "name": "Jaylen Brown",
     "number": 7,
     "positions": [
+      "SF",
+      "PF",
       "SG"
     ],
     "era": "2020s",
     "team": "76ers",
     "teams": [
+      "76ers",
       "Celtics"
     ],
-    "rating": 91,
+    "rating": 88,
     "accolades": [
       "Champion",
-      "Finals MVP"
+      "Finals MVP",
+      "2x All-NBA"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "tyrese-haliburton-pacers-modern-day",
+    "entryId": "tyrese-haliburton-pacers-2027-modern-day",
     "playerId": 167,
     "name": "Tyrese Haliburton",
     "number": 0,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Pacers",
     "teams": [
       "Pacers"
     ],
-    "rating": 90,
+    "rating": 84,
     "accolades": [
-      "All-Star",
-      "Elite Passer"
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "paolo-banchero-magic-modern-day",
+    "entryId": "paolo-banchero-magic-2027-modern-day",
     "playerId": 168,
     "name": "Paolo Banchero",
     "number": 5,
@@ -851,16 +928,18 @@
     "teams": [
       "Magic"
     ],
-    "rating": 87,
+    "rating": 85,
     "accolades": [
-      "Rookie of the Year"
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2022
+    "draftYear": 2022,
+    "season": 2027
   },
   {
-    "entryId": "zion-williamson-pelicans-modern-day",
+    "entryId": "zion-williamson-pelicans-2027-modern-day",
     "playerId": 169,
     "name": "Zion Williamson",
     "number": 1,
@@ -872,17 +951,17 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 85,
+    "rating": 86,
     "accolades": [
-      "All-Star",
-      "Explosive Finisher"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2019
+    "draftYear": 2019,
+    "season": 2027
   },
   {
-    "entryId": "trae-young-wizards-modern-day",
+    "entryId": "trae-young-wizards-2027-modern-day",
     "playerId": 170,
     "name": "Trae Young",
     "number": 3,
@@ -892,19 +971,21 @@
     "era": "2020s",
     "team": "Wizards",
     "teams": [
+      "Wizards",
       "Hawks"
     ],
-    "rating": 87,
+    "rating": 76,
     "accolades": [
-      "2x All-Star",
-      "Deep Range Shooter"
+      "All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2018
+    "draftYear": 2018,
+    "season": 2027
   },
   {
-    "entryId": "lamelo-ball-timberwolves-modern-day",
+    "entryId": "lamelo-ball-timberwolves-2027-modern-day",
     "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
@@ -914,61 +995,66 @@
     "era": "2020s",
     "team": "Timberwolves",
     "teams": [
+      "Timberwolves",
       "Hornets"
     ],
-    "rating": 86,
+    "rating": 87,
     "accolades": [
-      "All-Star",
-      "Rookie of the Year"
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2020
+    "draftYear": 2020,
+    "season": 2027
   },
   {
-    "entryId": "karl-anthony-towns-knicks-modern-day",
+    "entryId": "karl-anthony-towns-knicks-2027-modern-day",
     "playerId": 172,
     "name": "Karl-Anthony Towns",
     "number": 32,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Knicks",
     "teams": [
-      "Timberwolves",
-      "Knicks"
+      "Knicks",
+      "Timberwolves"
     ],
-    "rating": 91,
+    "rating": 89,
     "accolades": [
-      "4x All-Star",
-      "Stretch Big"
+      "Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 2015
+    "rings": 1,
+    "draftYear": 2015,
+    "season": 2027
   },
   {
-    "entryId": "bam-adebayo-heat-modern-day",
+    "entryId": "bam-adebayo-heat-2027-modern-day",
     "playerId": 173,
     "name": "Bam Adebayo",
     "number": 13,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Heat",
     "teams": [
       "Heat"
     ],
     "rating": 87,
     "accolades": [
-      "All-Star",
-      "Defensive Anchor"
+      "3x All-Star",
+      "6x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "jimmy-butler-warriors-modern-day",
@@ -996,79 +1082,86 @@
     "draftYear": null
   },
   {
-    "entryId": "rudy-gobert-timberwolves-modern-day",
+    "entryId": "rudy-gobert-timberwolves-2027-modern-day",
     "playerId": 175,
     "name": "Rudy Gobert",
     "number": 27,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Timberwolves",
     "teams": [
-      "Jazz",
-      "Timberwolves"
+      "Timberwolves",
+      "Jazz"
     ],
     "rating": 84,
     "accolades": [
-      "4x Defensive POY"
+      "4x DPOY",
+      "4x All-NBA",
+      "3x All-Star"
     ],
     "country": "France",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "de-aaron-fox-spurs-modern-day",
+    "entryId": "de-aaron-fox-spurs-2027-modern-day",
     "playerId": 176,
     "name": "De'Aaron Fox",
     "number": 4,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Spurs",
     "teams": [
-      "Kings",
-      "Spurs"
+      "Spurs",
+      "Kings"
     ],
-    "rating": 84,
+    "rating": 86,
     "accolades": [
-      "All-Star",
-      "Elite Speed"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jalen-brunson-knicks-modern-day",
+    "entryId": "jalen-brunson-knicks-2027-modern-day",
     "playerId": 177,
     "name": "Jalen Brunson",
     "number": 11,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Mavericks"
     ],
-    "rating": 93,
+    "rating": 90,
     "accolades": [
-      "All-Star",
-      "Clutch Scorer"
+      "Champion",
+      "Finals MVP",
+      "3x All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "chet-holmgren-thunder-modern-day",
+    "entryId": "chet-holmgren-thunder-2027-modern-day",
     "playerId": 178,
     "name": "Chet Holmgren",
     "number": 7,
     "positions": [
+      "PF",
       "C"
     ],
     "era": "2020s",
@@ -1076,22 +1169,25 @@
     "teams": [
       "Thunder"
     ],
-    "rating": 86,
+    "rating": 89,
     "accolades": [
-      "All-Defense",
-      "Rim Protector"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 2022
+    "rings": 1,
+    "draftYear": 2022,
+    "season": 2027
   },
   {
-    "entryId": "franz-wagner-magic-modern-day",
+    "entryId": "franz-wagner-magic-2027-modern-day",
     "playerId": 179,
     "name": "Franz Wagner",
     "number": 22,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
     "era": "2020s",
     "team": "Magic",
@@ -1099,33 +1195,36 @@
       "Magic"
     ],
     "rating": 85,
-    "accolades": [
-      "Rising Star"
-    ],
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "evan-mobley-cavaliers-modern-day",
+    "entryId": "evan-mobley-cavaliers-2027-modern-day",
     "playerId": 180,
     "name": "Evan Mobley",
     "number": 4,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
     "era": "2020s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers"
     ],
-    "rating": 87,
+    "rating": 88,
     "accolades": [
-      "Defensive POY"
+      "DPOY",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "kristaps-porzingis-warriors-modern-day",
@@ -1154,79 +1253,85 @@
     "draftYear": null
   },
   {
-    "entryId": "donovan-mitchell-cavaliers-modern-day",
+    "entryId": "donovan-mitchell-cavaliers-2027-modern-day",
     "playerId": 182,
     "name": "Donovan Mitchell",
     "number": 45,
     "positions": [
-      "SG"
+      "SG",
+      "SF",
+      "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Cavaliers",
     "teams": [
-      "Jazz",
-      "Cavaliers"
+      "Cavaliers",
+      "Jazz"
     ],
-    "rating": 92,
+    "rating": 89,
     "accolades": [
-      "4x All-Star",
-      "Spida"
+      "3x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2017
+    "draftYear": 2017,
+    "season": 2027
   },
   {
-    "entryId": "larry-nance-jr-pacers-modern-day",
+    "entryId": "larry-nance-jr-pacers-2027-modern-day",
     "playerId": 201,
     "name": "Larry Nance Jr.",
     "number": 22,
     "positions": [
-      "PF"
+      "PF",
+      "SF",
+      "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Pacers",
     "teams": [
+      "Pacers",
       "Lakers",
       "Cavaliers",
       "Pelicans",
       "Hawks"
     ],
-    "rating": 73,
-    "accolades": [
-      "Athletic Big"
-    ],
+    "rating": 52,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "scottie-barnes-raptors-modern-day",
+    "entryId": "scottie-barnes-raptors-2027-modern-day",
     "playerId": 273,
     "name": "Scottie Barnes",
     "number": 4,
     "positions": [
-      "SF",
       "PF",
-      "PG"
+      "C",
+      "SF"
     ],
     "era": "2020s",
     "team": "Raptors",
     "teams": [
       "Raptors"
     ],
-    "rating": 88,
+    "rating": 89,
     "accolades": [
-      "ROY",
-      "All-Star",
-      "MIP"
+      "Rookie of the Year",
+      "2x All-Star",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "tyrese-maxey-76ers-modern-day",
+    "entryId": "tyrese-maxey-76ers-2027-modern-day",
     "playerId": 274,
     "name": "Tyrese Maxey",
     "number": 0,
@@ -1239,17 +1344,19 @@
     "teams": [
       "76ers"
     ],
-    "rating": 91,
+    "rating": 89,
     "accolades": [
-      "All-Star",
-      "MIP"
+      "All-NBA",
+      "Most Improved",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "alperen-sengun-rockets-modern-day",
+    "entryId": "alperen-sengun-rockets-2027-modern-day",
     "playerId": 275,
     "name": "Alperen Sengun",
     "number": 28,
@@ -1263,11 +1370,12 @@
     ],
     "rating": 87,
     "accolades": [
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "Turkey",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "darius-garland-cavaliers-modern-day",
@@ -1313,51 +1421,56 @@
     "draftYear": null
   },
   {
-    "entryId": "mikal-bridges-knicks-modern-day",
+    "entryId": "mikal-bridges-knicks-2027-modern-day",
     "playerId": 278,
     "name": "Mikal Bridges",
     "number": 1,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "2020s",
     "team": "Knicks",
     "teams": [
+      "Knicks",
       "Suns",
-      "Nets",
-      "Knicks"
+      "Nets"
     ],
-    "rating": 84,
+    "rating": 81,
     "accolades": [
+      "Champion",
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "og-anunoby-knicks-modern-day",
+    "entryId": "og-anunoby-knicks-2027-modern-day",
     "playerId": 279,
     "name": "OG Anunoby",
     "number": 8,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "2020s",
     "team": "Knicks",
     "teams": [
-      "Raptors",
-      "Knicks"
+      "Knicks",
+      "Raptors"
     ],
     "rating": 87,
     "accolades": [
-      "All-Defense"
+      "2x Champion",
+      "2x All-Defense"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "jaren-jackson-jr-grizzlies-modern-day",
@@ -1383,32 +1496,34 @@
     "draftYear": null
   },
   {
-    "entryId": "lauri-markkanen-jazz-modern-day",
+    "entryId": "lauri-markkanen-jazz-2027-modern-day",
     "playerId": 281,
     "name": "Lauri Markkanen",
     "number": 23,
     "positions": [
       "PF",
+      "C",
       "SF"
     ],
     "era": "2020s",
     "team": "Jazz",
     "teams": [
+      "Jazz",
       "Bulls",
-      "Cavaliers",
-      "Jazz"
+      "Cavaliers"
     ],
-    "rating": 86,
+    "rating": 84,
     "accolades": [
-      "All-Star",
-      "MIP"
+      "Most Improved",
+      "All-Star"
     ],
     "country": "Finland",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "tyler-herro-bucks-modern-day",
+    "entryId": "tyler-herro-bucks-2027-modern-day",
     "playerId": 282,
     "name": "Tyler Herro",
     "number": 14,
@@ -1419,68 +1534,74 @@
     "era": "2020s",
     "team": "Bucks",
     "teams": [
-      "Heat",
-      "Bucks"
+      "Bucks",
+      "Heat"
     ],
-    "rating": 85,
+    "rating": 82,
     "accolades": [
-      "6MOY"
+      "Sixth Man of the Year",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "derrick-white-celtics-modern-day",
+    "entryId": "derrick-white-celtics-2027-modern-day",
     "playerId": 283,
     "name": "Derrick White",
     "number": 9,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Celtics",
     "teams": [
-      "Spurs",
-      "Celtics"
+      "Celtics",
+      "Spurs"
     ],
-    "rating": 83,
+    "rating": 87,
     "accolades": [
       "Champion",
-      "All-Defense"
+      "3x All-Defense"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "andrew-wiggins-heat-modern-day",
+    "entryId": "andrew-wiggins-heat-2027-modern-day",
     "playerId": 284,
     "name": "Andrew Wiggins",
     "number": 22,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Heat",
     "teams": [
+      "Heat",
       "Timberwolves",
-      "Warriors",
-      "Heat"
+      "Warriors"
     ],
-    "rating": 79,
+    "rating": 71,
     "accolades": [
       "Champion",
+      "Rookie of the Year",
       "All-Star"
     ],
     "country": "Canada",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "austin-reaves-lakers-modern-day",
+    "entryId": "austin-reaves-lakers-2027-modern-day",
     "playerId": 285,
     "name": "Austin Reaves",
     "number": 15,
@@ -1493,16 +1614,15 @@
     "teams": [
       "Lakers"
     ],
-    "rating": 86,
-    "accolades": [
-      "All-Star"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "dejounte-murray-pelicans-modern-day",
+    "entryId": "dejounte-murray-pelicans-2027-modern-day",
     "playerId": 286,
     "name": "Dejounte Murray",
     "number": 5,
@@ -1513,21 +1633,22 @@
     "era": "2020s",
     "team": "Pelicans",
     "teams": [
+      "Pelicans",
       "Spurs",
-      "Hawks",
-      "Pelicans"
+      "Hawks"
     ],
-    "rating": 82,
+    "rating": 73,
     "accolades": [
       "All-Star",
       "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "rj-barrett-raptors-modern-day",
+    "entryId": "rj-barrett-raptors-2027-modern-day",
     "playerId": 287,
     "name": "RJ Barrett",
     "number": 9,
@@ -1538,14 +1659,15 @@
     "era": "2020s",
     "team": "Raptors",
     "teams": [
-      "Knicks",
-      "Raptors"
+      "Raptors",
+      "Knicks"
     ],
-    "rating": 82,
+    "rating": 78,
     "accolades": [],
     "country": "Canada",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "anfernee-simons-trail-blazers-modern-day",
@@ -1568,7 +1690,7 @@
     "draftYear": null
   },
   {
-    "entryId": "immanuel-quickley-raptors-modern-day",
+    "entryId": "immanuel-quickley-raptors-2027-modern-day",
     "playerId": 289,
     "name": "Immanuel Quickley",
     "number": 5,
@@ -1579,14 +1701,15 @@
     "era": "2020s",
     "team": "Raptors",
     "teams": [
-      "Knicks",
-      "Raptors"
+      "Raptors",
+      "Knicks"
     ],
-    "rating": 80,
+    "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "coby-white-bulls-modern-day",
@@ -1611,130 +1734,141 @@
     "draftYear": null
   },
   {
-    "entryId": "brandon-ingram-clippers-modern-day",
+    "entryId": "brandon-ingram-clippers-2027-modern-day",
     "playerId": 291,
     "name": "Brandon Ingram",
     "number": 14,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Clippers",
     "teams": [
+      "Clippers",
       "Lakers",
-      "Pelicans",
-      "Clippers"
+      "Pelicans"
     ],
-    "rating": 84,
+    "rating": 78,
     "accolades": [
-      "All-Star",
-      "MIP"
+      "Most Improved",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "julius-randle-nets-modern-day",
+    "entryId": "julius-randle-nets-2027-modern-day",
     "playerId": 292,
     "name": "Julius Randle",
     "number": 30,
     "positions": [
       "PF",
+      "SF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Nets",
     "teams": [
+      "Nets",
       "Lakers",
       "Pelicans",
       "Knicks",
-      "Timberwolves",
-      "Nets"
+      "Timberwolves"
     ],
-    "rating": 83,
+    "rating": 81,
     "accolades": [
-      "All-Star",
-      "All-NBA",
-      "MIP"
+      "2x All-NBA",
+      "Most Improved",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "pascal-siakam-pacers-modern-day",
+    "entryId": "pascal-siakam-pacers-2027-modern-day",
     "playerId": 293,
     "name": "Pascal Siakam",
     "number": 43,
     "positions": [
       "PF",
+      "C",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Pacers",
     "teams": [
-      "Raptors",
-      "Pacers"
+      "Pacers",
+      "Raptors"
     ],
-    "rating": 87,
+    "rating": 85,
     "accolades": [
       "Champion",
-      "All-Star",
-      "MIP"
+      "2x All-NBA",
+      "Most Improved"
     ],
     "country": "Cameroon",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "josh-giddey-bulls-modern-day",
+    "entryId": "josh-giddey-bulls-2027-modern-day",
     "playerId": 294,
     "name": "Josh Giddey",
     "number": 3,
     "positions": [
       "PG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "2020s",
     "team": "Bulls",
     "teams": [
-      "Thunder",
-      "Bulls"
+      "Bulls",
+      "Thunder"
     ],
-    "rating": 80,
+    "rating": 82,
     "accolades": [],
     "country": "Australia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "alex-caruso-thunder-modern-day",
+    "entryId": "alex-caruso-thunder-2027-modern-day",
     "playerId": 295,
     "name": "Alex Caruso",
     "number": 6,
     "positions": [
       "SG",
-      "PG"
+      "SF",
+      "PF"
     ],
     "era": "2020s",
     "team": "Thunder",
     "teams": [
+      "Thunder",
       "Lakers",
-      "Bulls",
-      "Thunder"
+      "Bulls"
     ],
-    "rating": 82,
+    "rating": 83,
     "accolades": [
-      "All-Defense"
+      "2x Champion",
+      "2x All-Defense"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "aaron-gordon-nuggets-modern-day",
+    "entryId": "aaron-gordon-nuggets-2027-modern-day",
     "playerId": 296,
     "name": "Aaron Gordon",
     "number": 50,
@@ -1742,22 +1876,23 @@
       "PF",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Nuggets",
     "teams": [
-      "Magic",
-      "Nuggets"
+      "Nuggets",
+      "Magic"
     ],
-    "rating": 83,
+    "rating": 80,
     "accolades": [
       "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jarrett-allen-cavaliers-modern-day",
+    "entryId": "jarrett-allen-cavaliers-2027-modern-day",
     "playerId": 297,
     "name": "Jarrett Allen",
     "number": 31,
@@ -1767,8 +1902,8 @@
     "era": "2020s",
     "team": "Cavaliers",
     "teams": [
-      "Nets",
-      "Cavaliers"
+      "Cavaliers",
+      "Nets"
     ],
     "rating": 84,
     "accolades": [
@@ -1776,15 +1911,17 @@
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "herbert-jones-pelicans-modern-day",
+    "entryId": "herbert-jones-pelicans-2027-modern-day",
     "playerId": 298,
     "name": "Herbert Jones",
     "number": 5,
     "positions": [
       "SF",
+      "SG",
       "PF"
     ],
     "era": "2020s",
@@ -1792,13 +1929,14 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 76,
+    "rating": 54,
     "accolades": [
       "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "ivica-zubac-clippers-modern-day",
@@ -1821,7 +1959,7 @@
     "draftYear": null
   },
   {
-    "entryId": "naz-reid-hornets-modern-day",
+    "entryId": "naz-reid-hornets-2027-modern-day",
     "playerId": 300,
     "name": "Naz Reid",
     "number": 11,
@@ -1832,19 +1970,20 @@
     "era": "2020s",
     "team": "Hornets",
     "teams": [
-      "Timberwolves",
-      "Hornets"
+      "Hornets",
+      "Timberwolves"
     ],
-    "rating": 82,
+    "rating": 74,
     "accolades": [
-      "6MOY"
+      "Sixth Man of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "cade-cunningham-pistons-modern-day",
+    "entryId": "cade-cunningham-pistons-2027-modern-day",
     "playerId": 301,
     "name": "Cade Cunningham",
     "number": 2,
@@ -1857,36 +1996,41 @@
     "teams": [
       "Pistons"
     ],
-    "rating": 91,
+    "rating": 90,
     "accolades": [
-      "All-Star"
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jalen-williams-thunder-modern-day",
+    "entryId": "jalen-williams-thunder-2027-modern-day",
     "playerId": 302,
     "name": "Jalen Williams",
     "number": 8,
     "positions": [
-      "SG",
       "SF",
-      "PG"
+      "PF",
+      "SG"
     ],
     "era": "2020s",
     "team": "Thunder",
     "teams": [
       "Thunder"
     ],
-    "rating": 85,
+    "rating": 81,
     "accolades": [
+      "Champion",
+      "All-NBA",
       "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "myles-turner-pacers-modern-day",
@@ -1911,7 +2055,7 @@
     "draftYear": null
   },
   {
-    "entryId": "jamal-murray-nuggets-modern-day",
+    "entryId": "jamal-murray-nuggets-2027-modern-day",
     "playerId": 304,
     "name": "Jamal Murray",
     "number": 27,
@@ -1926,11 +2070,14 @@
     ],
     "rating": 88,
     "accolades": [
-      "Champion"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "Canada",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "michael-porter-jr-nuggets-modern-day",
@@ -1955,7 +2102,7 @@
     "draftYear": null
   },
   {
-    "entryId": "nic-claxton-bulls-modern-day",
+    "entryId": "nic-claxton-bulls-2027-modern-day",
     "playerId": 306,
     "name": "Nic Claxton",
     "number": 33,
@@ -1965,17 +2112,18 @@
     "era": "2020s",
     "team": "Bulls",
     "teams": [
-      "Nets",
-      "Bulls"
+      "Bulls",
+      "Nets"
     ],
-    "rating": 77,
+    "rating": 75,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "walker-kessler-lakers-modern-day",
+    "entryId": "walker-kessler-lakers-2027-modern-day",
     "playerId": 307,
     "name": "Walker Kessler",
     "number": 24,
@@ -1985,16 +2133,15 @@
     "era": "2020s",
     "team": "Lakers",
     "teams": [
-      "Jazz",
-      "Lakers"
+      "Lakers",
+      "Jazz"
     ],
     "rating": 81,
-    "accolades": [
-      "Blocks Leader"
-    ],
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "cam-thomas-nets-modern-day",
@@ -2017,7 +2164,7 @@
     "draftYear": null
   },
   {
-    "entryId": "jalen-johnson-hawks-modern-day",
+    "entryId": "jalen-johnson-hawks-2027-modern-day",
     "playerId": 309,
     "name": "Jalen Johnson",
     "number": 1,
@@ -2030,34 +2177,41 @@
     "teams": [
       "Hawks"
     ],
-    "rating": 86,
-    "accolades": [],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "dyson-daniels-hawks-modern-day",
+    "entryId": "dyson-daniels-hawks-2027-modern-day",
     "playerId": 310,
     "name": "Dyson Daniels",
     "number": 0,
     "positions": [
+      "SF",
       "SG",
       "PG"
     ],
     "era": "2020s",
     "team": "Hawks",
     "teams": [
-      "Pelicans",
-      "Hawks"
+      "Hawks",
+      "Pelicans"
     ],
-    "rating": 81,
+    "rating": 87,
     "accolades": [
-      "All-Defense"
+      "Most Improved",
+      "2x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "mark-williams-hornets-modern-day",
@@ -2079,7 +2233,7 @@
     "draftYear": null
   },
   {
-    "entryId": "deandre-ayton-wizards-modern-day",
+    "entryId": "deandre-ayton-wizards-2027-modern-day",
     "playerId": 312,
     "name": "Deandre Ayton",
     "number": 2,
@@ -2089,21 +2243,20 @@
     "era": "2020s",
     "team": "Wizards",
     "teams": [
+      "Wizards",
       "Suns",
       "Trail Blazers",
-      "Lakers",
-      "Wizards"
+      "Lakers"
     ],
-    "rating": 79,
-    "accolades": [
-      "Finals appearance"
-    ],
+    "rating": 64,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "trey-murphy-iii-pelicans-modern-day",
+    "entryId": "trey-murphy-iii-pelicans-2027-modern-day",
     "playerId": 313,
     "name": "Trey Murphy III",
     "number": 25,
@@ -2120,30 +2273,32 @@
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "keegan-murray-kings-modern-day",
+    "entryId": "keegan-murray-kings-2027-modern-day",
     "playerId": 314,
     "name": "Keegan Murray",
     "number": 13,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "2020s",
     "team": "Kings",
     "teams": [
       "Kings"
     ],
-    "rating": 78,
+    "rating": 52,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jabari-smith-jr-rockets-modern-day",
+    "entryId": "jabari-smith-jr-rockets-2027-modern-day",
     "playerId": 315,
     "name": "Jabari Smith Jr.",
     "number": 1,
@@ -2156,11 +2311,12 @@
     "teams": [
       "Rockets"
     ],
-    "rating": 78,
+    "rating": 79,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "tre-jones-spurs-modern-day",
@@ -2182,13 +2338,13 @@
     "draftYear": null
   },
   {
-    "entryId": "keyonte-george-jazz-modern-day",
+    "entryId": "keyonte-george-jazz-2027-modern-day",
     "playerId": 317,
     "name": "Keyonte George",
     "number": 3,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Jazz",
@@ -2199,10 +2355,11 @@
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "anthony-davis-wizards-modern-day",
+    "entryId": "anthony-davis-wizards-2027-modern-day",
     "playerId": 47,
     "name": "Anthony Davis",
     "number": 23,
@@ -2210,24 +2367,26 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Wizards",
     "teams": [
+      "Wizards",
       "Pelicans",
-      "Lakers",
-      "Wizards"
+      "Lakers"
     ],
-    "rating": 91,
+    "rating": 84,
     "accolades": [
-      "8x All-Star",
-      "Champion"
+      "Champion",
+      "5x All-NBA",
+      "10x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "draymond-green-warriors-modern-day",
+    "entryId": "draymond-green-warriors-2027-modern-day",
     "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
@@ -2235,49 +2394,54 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 84,
+    "rating": 66,
     "accolades": [
       "4x Champion",
-      "DPOY"
+      "DPOY",
+      "2x All-NBA"
     ],
     "country": "USA",
     "rings": 4,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jrue-holiday-trail-blazers-modern-day",
+    "entryId": "jrue-holiday-trail-blazers-2027-modern-day",
     "playerId": 65,
     "name": "Jrue Holiday",
     "number": 5,
     "positions": [
       "PG",
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Trail Blazers",
     "teams": [
+      "Trail Blazers",
       "76ers",
       "Pelicans",
       "Bucks",
-      "Celtics",
-      "Trail Blazers"
+      "Celtics"
     ],
-    "rating": 83,
+    "rating": 85,
     "accolades": [
       "2x Champion",
-      "All-Star"
+      "2x All-Star",
+      "6x All-Defense"
     ],
     "country": "USA",
     "rings": 2,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "kyle-kuzma-bucks-modern-day",
+    "entryId": "kyle-kuzma-bucks-2027-modern-day",
     "playerId": 513,
     "name": "Kyle Kuzma",
     "number": 0,
@@ -2288,44 +2452,47 @@
     "era": "2020s",
     "team": "Bucks",
     "teams": [
+      "Bucks",
       "Lakers",
-      "Wizards",
-      "Bucks"
+      "Wizards"
     ],
-    "rating": 78,
+    "rating": 52,
     "accolades": [
       "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "dillon-brooks-suns-modern-day",
+    "entryId": "dillon-brooks-suns-2027-modern-day",
     "playerId": 512,
     "name": "Dillon Brooks",
     "number": 24,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "2020s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Grizzlies",
-      "Rockets",
-      "Suns"
+      "Rockets"
     ],
-    "rating": 82,
+    "rating": 50,
     "accolades": [
-      "Defensive Specialist"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "cooper-flagg-mavericks-modern-day",
+    "entryId": "cooper-flagg-mavericks-2027-modern-day",
     "playerId": 543,
     "name": "Cooper Flagg",
     "number": 1,
@@ -2338,16 +2505,17 @@
     "teams": [
       "Mavericks"
     ],
-    "rating": 87,
+    "rating": 84,
     "accolades": [
-      "#1 Pick 2025"
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "cameron-boozer-grizzlies-modern-day",
+    "entryId": "cameron-boozer-grizzlies-2027-modern-day",
     "playerId": 534,
     "name": "Cameron Boozer",
     "number": 2,
@@ -2360,22 +2528,65 @@
     "teams": [
       "Grizzlies"
     ],
-    "rating": 80,
-    "accolades": [
-      "Top Pick 2025"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "dylan-harper-spurs-modern-day",
+    "entryId": "dylan-harper-spurs-2027-modern-day",
     "playerId": 563,
     "name": "Dylan Harper",
     "number": 4,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "aj-dybantsa-wizards-2027-modern-day",
+    "playerId": 514,
+    "name": "AJ Dybantsa",
+    "number": 11,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "stephon-castle-spurs-2027-modern-day",
+    "playerId": 652,
+    "name": "Stephon Castle",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF",
+      "PF"
     ],
     "era": "2020s",
     "team": "Spurs",
@@ -2384,57 +2595,15 @@
     ],
     "rating": 85,
     "accolades": [
-      "Top Pick 2025"
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "aj-dybantsa-wizards-modern-day",
-    "playerId": 514,
-    "name": "AJ Dybantsa",
-    "number": 11,
-    "positions": [
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Wizards",
-    "teams": [
-      "Wizards"
-    ],
-    "rating": 80,
-    "accolades": [
-      "#2 Pick 2026"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "stephon-castle-spurs-modern-day",
-    "playerId": 652,
-    "name": "Stephon Castle",
-    "number": 5,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 87,
-    "accolades": [
-      "Versatile Guard"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "brandon-miller-hornets-modern-day",
+    "entryId": "brandon-miller-hornets-2027-modern-day",
     "playerId": 417,
     "name": "Brandon Miller",
     "number": 2,
@@ -2447,38 +2616,37 @@
     "teams": [
       "Hornets"
     ],
-    "rating": 85,
-    "accolades": [
-      "Rising Star"
-    ],
+    "rating": 79,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jalen-green-suns-modern-day",
+    "entryId": "jalen-green-suns-2027-modern-day",
     "playerId": 580,
     "name": "Jalen Green",
     "number": 4,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
     "era": "2020s",
     "team": "Suns",
     "teams": [
-      "Rockets",
-      "Suns"
+      "Suns",
+      "Rockets"
     ],
-    "rating": 82,
-    "accolades": [
-      "Explosive Scorer"
-    ],
+    "rating": 60,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "zach-edey-grizzlies-modern-day",
+    "entryId": "zach-edey-grizzlies-2027-modern-day",
     "playerId": 668,
     "name": "Zach Edey",
     "number": 15,
@@ -2490,16 +2658,15 @@
     "teams": [
       "Grizzlies"
     ],
-    "rating": 78,
-    "accolades": [
-      "7-foot-4 Center"
-    ],
+    "rating": 75,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "alex-sarr-wizards-modern-day",
+    "entryId": "alex-sarr-wizards-2027-modern-day",
     "playerId": 515,
     "name": "Alex Sarr",
     "number": 20,
@@ -2512,22 +2679,22 @@
     "teams": [
       "Wizards"
     ],
-    "rating": 83,
-    "accolades": [
-      "Rim Protector"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "amen-thompson-rockets-modern-day",
+    "entryId": "amen-thompson-rockets-2027-modern-day",
     "playerId": 416,
     "name": "Amen Thompson",
     "number": 1,
     "positions": [
-      "PG",
-      "SF"
+      "SF",
+      "SG",
+      "PG"
     ],
     "era": "2020s",
     "team": "Rockets",
@@ -2536,19 +2703,21 @@
     ],
     "rating": 86,
     "accolades": [
-      "Athletic Freak"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "ausar-thompson-pistons-modern-day",
+    "entryId": "ausar-thompson-pistons-2027-modern-day",
     "playerId": 520,
     "name": "Ausar Thompson",
     "number": 5,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "2020s",
@@ -2556,16 +2725,17 @@
     "teams": [
       "Pistons"
     ],
-    "rating": 85,
+    "rating": 88,
     "accolades": [
-      "Defensive Wing"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jalen-suggs-magic-modern-day",
+    "entryId": "jalen-suggs-magic-2027-modern-day",
     "playerId": 414,
     "name": "Jalen Suggs",
     "number": 4,
@@ -2578,21 +2748,23 @@
     "teams": [
       "Magic"
     ],
-    "rating": 78,
+    "rating": 80,
     "accolades": [
-      "Two-Way Guard"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "cason-wallace-thunder-modern-day",
+    "entryId": "cason-wallace-thunder-2027-modern-day",
     "playerId": 538,
     "name": "Cason Wallace",
     "number": 22,
     "positions": [
       "SG",
+      "SF",
       "PG"
     ],
     "era": "2020s",
@@ -2600,67 +2772,72 @@
     "teams": [
       "Thunder"
     ],
-    "rating": 81,
+    "rating": 86,
     "accolades": [
-      "Lockdown Defender"
+      "Champion",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "josh-hart-knicks-modern-day",
+    "entryId": "josh-hart-knicks-2027-modern-day",
     "playerId": 594,
     "name": "Josh Hart",
     "number": 3,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "PF",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Knicks",
     "teams": [
+      "Knicks",
       "Lakers",
       "Pelicans",
-      "Trail Blazers",
-      "Knicks"
+      "Trail Blazers"
     ],
-    "rating": 82,
+    "rating": 84,
     "accolades": [
-      "Hustle Player"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "pj-washington-mavericks-modern-day",
+    "entryId": "p-j-washington-mavericks-2027-modern-day",
     "playerId": 625,
     "name": "P.J. Washington",
     "number": 25,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
     "era": "2020s",
     "team": "Mavericks",
     "teams": [
-      "Hornets",
-      "Mavericks"
+      "Mavericks",
+      "Hornets"
     ],
-    "rating": 79,
-    "accolades": [
-      "Stretch Four"
-    ],
+    "rating": 64,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "andrew-nembhard-pacers-modern-day",
+    "entryId": "andrew-nembhard-pacers-2027-modern-day",
     "playerId": 519,
     "name": "Andrew Nembhard",
     "number": 2,
     "positions": [
+      "SG",
       "PG"
     ],
     "era": "2020s",
@@ -2668,16 +2845,15 @@
     "teams": [
       "Pacers"
     ],
-    "rating": 78,
-    "accolades": [
-      "Floor General"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "daniel-gafford-mavericks-modern-day",
+    "entryId": "daniel-gafford-mavericks-2027-modern-day",
     "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
@@ -2687,17 +2863,16 @@
     "era": "2020s",
     "team": "Mavericks",
     "teams": [
+      "Mavericks",
       "Bulls",
-      "Wizards",
-      "Mavericks"
+      "Wizards"
     ],
-    "rating": 77,
-    "accolades": [
-      "Rim Runner"
-    ],
+    "rating": 78,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "dereck-lively-ii-mavericks-modern-day",
@@ -2721,7 +2896,7 @@
     "draftYear": null
   },
   {
-    "entryId": "isaiah-hartenstein-thunder-modern-day",
+    "entryId": "isaiah-hartenstein-thunder-2027-modern-day",
     "playerId": 571,
     "name": "Isaiah Hartenstein",
     "number": 55,
@@ -2731,21 +2906,22 @@
     "era": "2020s",
     "team": "Thunder",
     "teams": [
+      "Thunder",
       "Rockets",
       "Cavaliers",
-      "Knicks",
-      "Thunder"
+      "Knicks"
     ],
-    "rating": 82,
+    "rating": 84,
     "accolades": [
-      "Two-Way Center"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "wendell-carter-jr-magic-modern-day",
+    "entryId": "wendell-carter-jr-magic-2027-modern-day",
     "playerId": 665,
     "name": "Wendell Carter Jr.",
     "number": 34,
@@ -2756,19 +2932,18 @@
     "era": "2020s",
     "team": "Magic",
     "teams": [
-      "Bulls",
-      "Magic"
+      "Magic",
+      "Bulls"
     ],
-    "rating": 78,
-    "accolades": [
-      "Skilled Big"
-    ],
+    "rating": 77,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jordan-poole-pelicans-modern-day",
+    "entryId": "jordan-poole-pelicans-2027-modern-day",
     "playerId": 511,
     "name": "Jordan Poole",
     "number": 13,
@@ -2779,42 +2954,44 @@
     "era": "2020s",
     "team": "Pelicans",
     "teams": [
+      "Pelicans",
       "Warriors",
-      "Wizards",
-      "Pelicans"
+      "Wizards"
     ],
-    "rating": 77,
+    "rating": 55,
     "accolades": [
-      "Spark Plug"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "bennedict-mathurin-pelicans-modern-day",
+    "entryId": "bennedict-mathurin-pelicans-2027-modern-day",
     "playerId": 525,
     "name": "Bennedict Mathurin",
     "number": 0,
     "positions": [
-      "SG"
+      "SF",
+      "SG",
+      "PG"
     ],
     "era": "2020s",
     "team": "Pelicans",
     "teams": [
-      "Pacers",
-      "Pelicans"
+      "Pelicans",
+      "Pacers"
     ],
-    "rating": 79,
-    "accolades": [
-      "Scoring Guard"
-    ],
+    "rating": 53,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jakob-poeltl-raptors-modern-day",
+    "entryId": "jakob-poeltl-raptors-2027-modern-day",
     "playerId": 578,
     "name": "Jakob Poeltl",
     "number": 25,
@@ -2825,41 +3002,40 @@
     "team": "Raptors",
     "teams": [
       "Raptors",
-      "Spurs",
-      "Raptors"
+      "Spurs"
     ],
     "rating": 78,
-    "accolades": [
-      "Solid Center"
-    ],
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jaden-mcdaniels-timberwolves-modern-day",
+    "entryId": "jaden-mcdaniels-timberwolves-2027-modern-day",
     "playerId": 576,
     "name": "Jaden McDaniels",
     "number": 3,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "2020s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves"
     ],
-    "rating": 85,
+    "rating": 81,
     "accolades": [
-      "Defensive Wing"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jonathan-kuminga-timberwolves-modern-day",
+    "entryId": "jonathan-kuminga-timberwolves-2027-modern-day",
     "playerId": 415,
     "name": "Jonathan Kuminga",
     "number": 0,
@@ -2870,19 +3046,20 @@
     "era": "2020s",
     "team": "Timberwolves",
     "teams": [
-      "Warriors",
-      "Timberwolves"
+      "Timberwolves",
+      "Warriors"
     ],
-    "rating": 79,
+    "rating": 70,
     "accolades": [
-      "Athletic Forward"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "christian-braun-nuggets-modern-day",
+    "entryId": "christian-braun-nuggets-2027-modern-day",
     "playerId": 540,
     "name": "Christian Braun",
     "number": 0,
@@ -2895,16 +3072,17 @@
     "teams": [
       "Nuggets"
     ],
-    "rating": 77,
+    "rating": 80,
     "accolades": [
       "Champion"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "payton-pritchard-celtics-modern-day",
+    "entryId": "payton-pritchard-celtics-2027-modern-day",
     "playerId": 628,
     "name": "Payton Pritchard",
     "number": 11,
@@ -2916,22 +3094,24 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 82,
+    "rating": 80,
     "accolades": [
-      "6MOY",
-      "3-Point Specialist"
+      "Champion",
+      "Sixth Man of the Year"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "devin-vassell-spurs-modern-day",
+    "entryId": "devin-vassell-spurs-2027-modern-day",
     "playerId": 557,
     "name": "Devin Vassell",
     "number": 24,
     "positions": [
       "SG",
+      "PG",
       "SF"
     ],
     "era": "2020s",
@@ -2939,16 +3119,15 @@
     "teams": [
       "Spurs"
     ],
-    "rating": 81,
-    "accolades": [
-      "3-and-D Wing"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "deni-avdija-trail-blazers-modern-day",
+    "entryId": "deni-avdija-trail-blazers-2027-modern-day",
     "playerId": 552,
     "name": "Deni Avdija",
     "number": 9,
@@ -2959,19 +3138,20 @@
     "era": "2020s",
     "team": "Trail Blazers",
     "teams": [
-      "Wizards",
-      "Trail Blazers"
+      "Trail Blazers",
+      "Wizards"
     ],
-    "rating": 84,
+    "rating": 87,
     "accolades": [
-      "Versatile Forward"
+      "All-Star"
     ],
     "country": "Israel",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "donovan-clingan-trail-blazers-modern-day",
+    "entryId": "donovan-clingan-trail-blazers-2027-modern-day",
     "playerId": 560,
     "name": "Donovan Clingan",
     "number": 32,
@@ -2983,86 +3163,86 @@
     "teams": [
       "Trail Blazers"
     ],
-    "rating": 82,
-    "accolades": [
-      "Shot Blocker"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "duncan-robinson-pistons-modern-day",
+    "entryId": "duncan-robinson-pistons-2027-modern-day",
     "playerId": 562,
     "name": "Duncan Robinson",
     "number": 55,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "PF",
+      "SG"
     ],
     "era": "2020s",
     "team": "Pistons",
     "teams": [
-      "Heat",
-      "Pistons"
+      "Pistons",
+      "Heat"
     ],
-    "rating": 75,
-    "accolades": [
-      "3-Point Specialist"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "cameron-johnson-nuggets-modern-day",
+    "entryId": "cameron-johnson-nuggets-2027-modern-day",
     "playerId": 535,
     "name": "Cameron Johnson",
     "number": 2,
     "positions": [
+      "PF",
       "SF"
     ],
     "era": "2020s",
     "team": "Nuggets",
     "teams": [
+      "Nuggets",
       "Suns",
-      "Nets",
-      "Nuggets"
+      "Nets"
     ],
-    "rating": 78,
-    "accolades": [
-      "3-and-D Wing"
-    ],
+    "rating": 79,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "al-horford-warriors-modern-day",
+    "entryId": "al-horford-warriors-2027-modern-day",
     "playerId": 67,
     "name": "Al Horford",
     "number": 42,
     "positions": [
-      "C",
-      "PF"
+      "C"
     ],
-    "era": "2000s-2020s",
+    "era": "2020s",
     "team": "Warriors",
     "teams": [
+      "Warriors",
       "Hawks",
       "Celtics",
       "76ers",
-      "Thunder",
-      "Warriors"
+      "Thunder"
     ],
-    "rating": 75,
+    "rating": 76,
     "accolades": [
       "Champion",
+      "All-NBA",
       "5x All-Star"
     ],
     "country": "Dominican Republic",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "tobias-harris-spurs-modern-day",
@@ -3093,12 +3273,13 @@
     "draftYear": null
   },
   {
-    "entryId": "brandin-podziemski-warriors-modern-day",
+    "entryId": "brandin-podziemski-warriors-2027-modern-day",
     "playerId": 529,
     "name": "Brandin Podziemski",
     "number": 2,
     "positions": [
       "SG",
+      "SF",
       "PG"
     ],
     "era": "2020s",
@@ -3106,20 +3287,20 @@
     "teams": [
       "Warriors"
     ],
-    "rating": 77,
-    "accolades": [
-      "Hustle Guard"
-    ],
+    "rating": 79,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "sam-hauser-celtics-modern-day",
+    "entryId": "sam-hauser-celtics-2027-modern-day",
     "playerId": 646,
     "name": "Sam Hauser",
     "number": 30,
     "positions": [
+      "PF",
       "SF"
     ],
     "era": "2020s",
@@ -3127,16 +3308,17 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 75,
+    "rating": 80,
     "accolades": [
-      "Sharpshooter"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "aaron-nesmith-pacers-modern-day",
+    "entryId": "aaron-nesmith-pacers-2027-modern-day",
     "playerId": 421,
     "name": "Aaron Nesmith",
     "number": 23,
@@ -3147,19 +3329,18 @@
     "era": "2020s",
     "team": "Pacers",
     "teams": [
-      "Celtics",
-      "Pacers"
+      "Pacers",
+      "Celtics"
     ],
-    "rating": 76,
-    "accolades": [
-      "3-and-D"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "kelly-oubre-jr-pacers-modern-day",
+    "entryId": "kelly-oubre-jr-pacers-2027-modern-day",
     "playerId": 443,
     "name": "Kelly Oubre Jr.",
     "number": 1,
@@ -3170,47 +3351,48 @@
     "era": "2020s",
     "team": "Pacers",
     "teams": [
+      "Pacers",
       "Wizards",
       "Suns",
       "Hornets",
-      "76ers",
-      "Pacers"
+      "76ers"
     ],
-    "rating": 76,
-    "accolades": [
-      "Athletic Wing"
-    ],
+    "rating": 67,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "nickeil-alexander-walker-hawks-modern-day",
+    "entryId": "nickeil-alexander-walker-hawks-2027-modern-day",
     "playerId": 621,
     "name": "Nickeil Alexander-Walker",
     "number": 0,
     "positions": [
       "SG",
+      "SF",
       "PG"
     ],
     "era": "2020s",
     "team": "Hawks",
     "teams": [
+      "Hawks",
       "Pelicans",
       "Jazz",
-      "Timberwolves",
-      "Hawks"
+      "Timberwolves"
     ],
-    "rating": 83,
+    "rating": 82,
     "accolades": [
-      "Scoring Guard"
+      "Most Improved"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "onyeka-okongwu-hawks-modern-day",
+    "entryId": "onyeka-okongwu-hawks-2027-modern-day",
     "playerId": 419,
     "name": "Onyeka Okongwu",
     "number": 21,
@@ -3223,58 +3405,60 @@
     "teams": [
       "Hawks"
     ],
-    "rating": 81,
-    "accolades": [
-      "Young Big"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "deandre-hunter-kings-modern-day",
+    "entryId": "de-andre-hunter-kings-2027-modern-day",
     "playerId": 551,
     "name": "De'Andre Hunter",
     "number": 12,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
     "era": "2020s",
     "team": "Kings",
     "teams": [
-      "Hawks",
-      "Kings"
+      "Kings",
+      "Hawks"
     ],
-    "rating": 76,
-    "accolades": [
-      "3-and-D Wing"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "luguentz-dort-hawks-modern-day",
+    "entryId": "luguentz-dort-hawks-2027-modern-day",
     "playerId": 606,
     "name": "Luguentz Dort",
     "number": 5,
     "positions": [
-      "SG",
-      "SF"
+      "PF",
+      "SF",
+      "SG"
     ],
     "era": "2020s",
     "team": "Hawks",
     "teams": [
-      "Thunder",
-      "Hawks"
+      "Hawks",
+      "Thunder"
     ],
-    "rating": 77,
+    "rating": 56,
     "accolades": [
-      "Lockdown Defender"
+      "Champion",
+      "All-Defense"
     ],
     "country": "Canada",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "max-christie-lakers-modern-day",
@@ -3298,7 +3482,7 @@
     "draftYear": null
   },
   {
-    "entryId": "jusuf-nurkic-jazz-modern-day",
+    "entryId": "jusuf-nurkic-jazz-2027-modern-day",
     "playerId": 597,
     "name": "Jusuf Nurkic",
     "number": 27,
@@ -3308,21 +3492,20 @@
     "era": "2020s",
     "team": "Jazz",
     "teams": [
+      "Jazz",
       "Nuggets",
       "Trail Blazers",
-      "Suns",
-      "Jazz"
+      "Suns"
     ],
-    "rating": 77,
-    "accolades": [
-      "Bruising Center"
-    ],
+    "rating": 78,
+    "accolades": [],
     "country": "Bosnia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "davion-mitchell-heat-modern-day",
+    "entryId": "davion-mitchell-heat-2027-modern-day",
     "playerId": 549,
     "name": "Davion Mitchell",
     "number": 15,
@@ -3332,44 +3515,46 @@
     "era": "2020s",
     "team": "Heat",
     "teams": [
+      "Heat",
       "Kings",
-      "Raptors",
-      "Heat"
+      "Raptors"
     ],
     "rating": 76,
-    "accolades": [
-      "Off Night"
-    ],
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "klay-thompson-heat-modern-day",
+    "entryId": "klay-thompson-heat-2027-modern-day",
     "playerId": 63,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
+      "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Heat",
     "teams": [
+      "Heat",
       "Warriors",
-      "Mavericks",
-      "Heat"
+      "Mavericks"
     ],
-    "rating": 76,
+    "rating": 69,
     "accolades": [
       "4x Champion",
-      "Splash Brother"
+      "2x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 4,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "derrick-jones-jr-clippers-modern-day",
+    "entryId": "derrick-jones-jr-clippers-2027-modern-day",
     "playerId": 394,
     "name": "Derrick Jones Jr.",
     "number": 5,
@@ -3380,22 +3565,21 @@
     "era": "2020s",
     "team": "Clippers",
     "teams": [
+      "Clippers",
       "Suns",
       "Heat",
       "Bulls",
-      "Mavericks",
-      "Clippers"
+      "Mavericks"
     ],
-    "rating": 75,
-    "accolades": [
-      "Athletic Wing"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "rui-hachimura-clippers-modern-day",
+    "entryId": "rui-hachimura-clippers-2027-modern-day",
     "playerId": 643,
     "name": "Rui Hachimura",
     "number": 8,
@@ -3406,45 +3590,44 @@
     "era": "2020s",
     "team": "Clippers",
     "teams": [
+      "Clippers",
       "Wizards",
-      "Lakers",
-      "Clippers"
+      "Lakers"
     ],
-    "rating": 77,
-    "accolades": [
-      "Versatile Forward"
-    ],
+    "rating": 70,
+    "accolades": [],
     "country": "Japan",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "ty-jerome-grizzlies-modern-day",
+    "entryId": "ty-jerome-grizzlies-2027-modern-day",
     "playerId": 663,
     "name": "Ty Jerome",
     "number": 16,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Grizzlies",
     "teams": [
+      "Grizzlies",
       "Suns",
       "Thunder",
       "Warriors",
-      "Cavaliers",
-      "Grizzlies"
+      "Cavaliers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Steady Hand"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "john-collins-pistons-modern-day",
+    "entryId": "john-collins-pistons-2027-modern-day",
     "playerId": 590,
     "name": "John Collins",
     "number": 20,
@@ -3455,20 +3638,19 @@
     "era": "2020s",
     "team": "Pistons",
     "teams": [
+      "Pistons",
       "Hawks",
-      "Jazz",
-      "Pistons"
+      "Jazz"
     ],
-    "rating": 77,
-    "accolades": [
-      "Lob Threat"
-    ],
+    "rating": 67,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jalen-duren-pistons-modern-day",
+    "entryId": "jalen-duren-pistons-2027-modern-day",
     "playerId": 579,
     "name": "Jalen Duren",
     "number": 0,
@@ -3480,16 +3662,18 @@
     "teams": [
       "Pistons"
     ],
-    "rating": 85,
+    "rating": 88,
     "accolades": [
-      "Young Athletic Big"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "matas-buzelis-bulls-modern-day",
+    "entryId": "matas-buzelis-bulls-2027-modern-day",
     "playerId": 609,
     "name": "Matas Buzelis",
     "number": 9,
@@ -3502,16 +3686,15 @@
     "teams": [
       "Bulls"
     ],
-    "rating": 81,
-    "accolades": [
-      "Versatile Wing"
-    ],
+    "rating": 63,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "norman-powell-bulls-modern-day",
+    "entryId": "norman-powell-bulls-2027-modern-day",
     "playerId": 444,
     "name": "Norman Powell",
     "number": 24,
@@ -3519,25 +3702,27 @@
       "SG",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Bulls",
     "teams": [
+      "Bulls",
       "Raptors",
       "Trail Blazers",
       "Clippers",
-      "Heat",
-      "Bulls"
+      "Heat"
     ],
-    "rating": 84,
+    "rating": 82,
     "accolades": [
-      "Microwave Scorer"
+      "Champion",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "yves-missi-pelicans-modern-day",
+    "entryId": "yves-missi-pelicans-2027-modern-day",
     "playerId": 666,
     "name": "Yves Missi",
     "number": 21,
@@ -3549,16 +3734,15 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 76,
-    "accolades": [
-      "Rim Running Big"
-    ],
+    "rating": 64,
+    "accolades": [],
     "country": "Cameroon",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jeremiah-fears-pelicans-modern-day",
+    "entryId": "jeremiah-fears-pelicans-2027-modern-day",
     "playerId": 587,
     "name": "Jeremiah Fears",
     "number": 3,
@@ -3570,61 +3754,58 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 76,
-    "accolades": [
-      "Young Point Guard"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "kon-knueppel-hornets-modern-day",
+    "entryId": "kon-knueppel-hornets-2027-modern-day",
     "playerId": 603,
     "name": "Kon Knueppel",
     "number": 5,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "2020s",
     "team": "Hornets",
     "teams": [
       "Hornets"
     ],
-    "rating": 84,
-    "accolades": [
-      "Sharpshooting Wing"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "moussa-diabate-hornets-modern-day",
+    "entryId": "moussa-diabate-hornets-2027-modern-day",
     "playerId": 616,
     "name": "Moussa Diabate",
     "number": 25,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
     "era": "2020s",
     "team": "Hornets",
     "teams": [
-      "Clippers",
-      "Hornets"
+      "Hornets",
+      "Clippers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Athletic Big"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "France",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "bobby-portis-heat-modern-day",
+    "entryId": "bobby-portis-heat-2027-modern-day",
     "playerId": 410,
     "name": "Bobby Portis",
     "number": 9,
@@ -3632,158 +3813,159 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Heat",
     "teams": [
+      "Heat",
       "Bulls",
       "Knicks",
-      "Bucks",
-      "Heat"
+      "Bucks"
     ],
-    "rating": 77,
+    "rating": 70,
     "accolades": [
-      "Champion",
-      "Fan Favorite"
+      "Champion"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jaime-jaquez-jr-bucks-modern-day",
+    "entryId": "jaime-jaquez-jr-bucks-2027-modern-day",
     "playerId": 413,
     "name": "Jaime Jaquez Jr.",
     "number": 11,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "2020s",
     "team": "Bucks",
     "teams": [
-      "Heat",
-      "Bucks"
+      "Bucks",
+      "Heat"
     ],
-    "rating": 78,
-    "accolades": [
-      "Tough Competitor"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "toumani-camara-trail-blazers-modern-day",
+    "entryId": "toumani-camara-trail-blazers-2027-modern-day",
     "playerId": 659,
     "name": "Toumani Camara",
     "number": 2,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "2020s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers"
     ],
-    "rating": 76,
+    "rating": 77,
     "accolades": [
-      "Defensive Wing"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "sandro-mamukelashvili-lakers-modern-day",
+    "entryId": "sandro-mamukelashvili-lakers-2027-modern-day",
     "playerId": 648,
     "name": "Sandro Mamukelashvili",
     "number": 54,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
     "era": "2020s",
     "team": "Lakers",
     "teams": [
+      "Lakers",
       "Bucks",
       "Spurs",
-      "Raptors",
-      "Lakers"
+      "Raptors"
     ],
-    "rating": 73,
-    "accolades": [
-      "Stretch Big"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "Georgia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "egor-demin-nets-modern-day",
+    "entryId": "egor-demin-nets-2027-modern-day",
     "playerId": 564,
     "name": "Egor Demin",
     "number": 3,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Nets",
     "teams": [
       "Nets"
     ],
-    "rating": 75,
-    "accolades": [
-      "Young Point Guard"
-    ],
+    "rating": 64,
+    "accolades": [],
     "country": "Russia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "julian-champagnie-spurs-modern-day",
+    "entryId": "julian-champagnie-spurs-2027-modern-day",
     "playerId": 595,
     "name": "Julian Champagnie",
     "number": 24,
     "positions": [
-      "SF"
+      "SF",
+      "PF",
+      "SG"
     ],
     "era": "2020s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 74,
-    "accolades": [
-      "3-Point Wing"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "max-strus-clippers-modern-day",
+    "entryId": "max-strus-clippers-2027-modern-day",
     "playerId": 612,
     "name": "Max Strus",
     "number": 31,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "PF",
+      "SG"
     ],
     "era": "2020s",
     "team": "Clippers",
     "teams": [
+      "Clippers",
       "Heat",
-      "Cavaliers",
-      "Clippers"
+      "Cavaliers"
     ],
-    "rating": 76,
-    "accolades": [
-      "3-Point Specialist"
-    ],
+    "rating": 70,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "jordan-hawkins-grizzlies-modern-day",
@@ -3808,30 +3990,29 @@
     "draftYear": null
   },
   {
-    "entryId": "ryan-rollins-bucks-modern-day",
+    "entryId": "ryan-rollins-bucks-2027-modern-day",
     "playerId": 645,
     "name": "Ryan Rollins",
     "number": 15,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Bucks",
     "teams": [
-      "Warriors",
-      "Bucks"
+      "Bucks",
+      "Warriors"
     ],
-    "rating": 73,
-    "accolades": [
-      "Young Guard"
-    ],
+    "rating": 79,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jaylen-wells-grizzlies-modern-day",
+    "entryId": "jaylen-wells-grizzlies-2027-modern-day",
     "playerId": 585,
     "name": "Jaylen Wells",
     "number": 6,
@@ -3844,16 +4025,15 @@
     "teams": [
       "Grizzlies"
     ],
-    "rating": 75,
-    "accolades": [
-      "Two-Way Wing"
-    ],
+    "rating": 65,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "neemias-queta-celtics-modern-day",
+    "entryId": "neemias-queta-celtics-2027-modern-day",
     "playerId": 619,
     "name": "Neemias Queta",
     "number": 88,
@@ -3865,16 +4045,17 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 74,
+    "rating": 85,
     "accolades": [
-      "Rim Protector"
+      "Champion"
     ],
     "country": "Portugal",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "baylor-scheierman-celtics-modern-day",
+    "entryId": "baylor-scheierman-celtics-2027-modern-day",
     "playerId": 523,
     "name": "Baylor Scheierman",
     "number": 55,
@@ -3887,16 +4068,15 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 74,
-    "accolades": [
-      "Stretch Wing"
-    ],
+    "rating": 73,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "mitchell-robinson-celtics-modern-day",
+    "entryId": "mitchell-robinson-celtics-2027-modern-day",
     "playerId": 451,
     "name": "Mitchell Robinson",
     "number": 23,
@@ -3906,19 +4086,20 @@
     "era": "2020s",
     "team": "Celtics",
     "teams": [
-      "Knicks",
-      "Celtics"
+      "Celtics",
+      "Knicks"
     ],
-    "rating": 76,
+    "rating": 79,
     "accolades": [
-      "Lob Target"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "tari-eason-rockets-modern-day",
+    "entryId": "tari-eason-rockets-2027-modern-day",
     "playerId": 654,
     "name": "Tari Eason",
     "number": 17,
@@ -3931,16 +4112,15 @@
     "teams": [
       "Rockets"
     ],
-    "rating": 77,
-    "accolades": [
-      "High-Energy Forward"
-    ],
+    "rating": 71,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "derik-queen-pelicans-modern-day",
+    "entryId": "derik-queen-pelicans-2027-modern-day",
     "playerId": 555,
     "name": "Derik Queen",
     "number": 14,
@@ -3953,13 +4133,12 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 75,
-    "accolades": [
-      "Young Big"
-    ],
+    "rating": 67,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "russell-westbrook-nuggets-modern-day",
@@ -4144,7 +4323,7 @@
     "draftYear": null
   },
   {
-    "entryId": "jaxson-hayes-jazz-modern-day",
+    "entryId": "jaxson-hayes-jazz-2027-modern-day",
     "playerId": 583,
     "name": "Jaxson Hayes",
     "number": 10,
@@ -4154,20 +4333,19 @@
     "era": "2020s",
     "team": "Jazz",
     "teams": [
+      "Jazz",
       "Pelicans",
-      "Lakers",
-      "Jazz"
+      "Lakers"
     ],
     "rating": 74,
-    "accolades": [
-      "Athletic Big"
-    ],
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "mo-bamba-jazz-modern-day",
+    "entryId": "mo-bamba-jazz-2027-modern-day",
     "playerId": 614,
     "name": "Mo Bamba",
     "number": 5,
@@ -4177,41 +4355,40 @@
     "era": "2020s",
     "team": "Jazz",
     "teams": [
+      "Jazz",
       "Magic",
-      "76ers",
-      "Jazz"
+      "76ers"
     ],
-    "rating": 73,
-    "accolades": [
-      "Shot Blocker"
-    ],
+    "rating": 61,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "dayron-sharpe-nets-modern-day",
+    "entryId": "day-ron-sharpe-nets-2027-modern-day",
     "playerId": 550,
     "name": "Day'Ron Sharpe",
     "number": 20,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
     "era": "2020s",
     "team": "Nets",
     "teams": [
       "Nets"
     ],
-    "rating": 74,
-    "accolades": [
-      "Rebounding Big"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "caris-levert-bucks-modern-day",
+    "entryId": "caris-levert-bucks-2027-modern-day",
     "playerId": 536,
     "name": "Caris LeVert",
     "number": 3,
@@ -4222,21 +4399,20 @@
     "era": "2020s",
     "team": "Bucks",
     "teams": [
+      "Bucks",
       "Nets",
       "Pacers",
-      "Cavaliers",
-      "Bucks"
+      "Cavaliers"
     ],
-    "rating": 76,
-    "accolades": [
-      "Scoring Wing"
-    ],
+    "rating": 64,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "bogdan-bogdanovic-rockets-modern-day",
+    "entryId": "bogdan-bogdanovic-rockets-2027-modern-day",
     "playerId": 452,
     "name": "Bogdan Bogdanovic",
     "number": 13,
@@ -4247,18 +4423,17 @@
     "era": "2020s",
     "team": "Rockets",
     "teams": [
+      "Rockets",
       "Kings",
       "Hawks",
-      "Clippers",
-      "Rockets"
+      "Clippers"
     ],
-    "rating": 76,
-    "accolades": [
-      "International Scorer"
-    ],
+    "rating": 52,
+    "accolades": [],
     "country": "Serbia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "kyle-lowry-sixers-modern-day",
@@ -4287,7 +4462,7 @@
     "draftYear": null
   },
   {
-    "entryId": "andre-drummond-knicks-modern-day",
+    "entryId": "andre-drummond-knicks-2027-modern-day",
     "playerId": 517,
     "name": "Andre Drummond",
     "number": 0,
@@ -4297,24 +4472,26 @@
     "era": "2020s",
     "team": "Knicks",
     "teams": [
+      "Knicks",
       "Pistons",
       "Cavaliers",
       "Lakers",
       "76ers",
       "Nets",
-      "Bulls",
-      "Knicks"
+      "Bulls"
     ],
-    "rating": 74,
+    "rating": 64,
     "accolades": [
-      "Rebounding Machine"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "kevon-looney-lakers-modern-day",
+    "entryId": "kevon-looney-lakers-2027-modern-day",
     "playerId": 510,
     "name": "Kevon Looney",
     "number": 5,
@@ -4322,108 +4499,108 @@
       "C",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Lakers",
     "teams": [
+      "Lakers",
       "Warriors",
-      "Pelicans",
-      "Lakers"
+      "Pelicans"
     ],
-    "rating": 74,
+    "rating": 61,
     "accolades": [
-      "3x Champion",
-      "Glue Guy"
+      "3x Champion"
     ],
     "country": "USA",
     "rings": 3,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "gradey-dick-clippers-modern-day",
+    "entryId": "gradey-dick-clippers-2027-modern-day",
     "playerId": 567,
     "name": "Gradey Dick",
     "number": 1,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Clippers",
     "teams": [
-      "Raptors",
-      "Clippers"
+      "Clippers",
+      "Raptors"
     ],
-    "rating": 76,
-    "accolades": [
-      "Sharpshooter"
-    ],
+    "rating": 52,
+    "accolades": [],
     "country": "Canada",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "scoot-henderson-trail-blazers-modern-day",
+    "entryId": "scoot-henderson-trail-blazers-2027-modern-day",
     "playerId": 418,
     "name": "Scoot Henderson",
     "number": 0,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers"
     ],
-    "rating": 76,
-    "accolades": [
-      "Explosive PG"
-    ],
+    "rating": 59,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "reed-sheppard-rockets-modern-day",
+    "entryId": "reed-sheppard-rockets-2027-modern-day",
     "playerId": 634,
     "name": "Reed Sheppard",
     "number": 15,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Rockets",
     "teams": [
       "Rockets"
     ],
-    "rating": 77,
-    "accolades": [
-      "Sharpshooter"
-    ],
+    "rating": 79,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "zaccharie-risacher-mavericks-modern-day",
+    "entryId": "zaccharie-risacher-mavericks-2027-modern-day",
     "playerId": 667,
     "name": "Zaccharie Risacher",
     "number": 12,
     "positions": [
-      "SF"
+      "SF",
+      "PF",
+      "SG"
     ],
     "era": "2020s",
     "team": "Mavericks",
     "teams": [
-      "Hawks",
-      "Mavericks"
+      "Mavericks",
+      "Hawks"
     ],
-    "rating": 76,
-    "accolades": [
-      "French Wing"
-    ],
+    "rating": 54,
+    "accolades": [],
     "country": "France",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "dalton-knecht-lakers-modern-day",
@@ -4470,7 +4647,7 @@
     "draftYear": null
   },
   {
-    "entryId": "carlton-carrington-wizards-modern-day",
+    "entryId": "carlton-carrington-wizards-2027-modern-day",
     "playerId": 537,
     "name": "Carlton Carrington",
     "number": 3,
@@ -4483,16 +4660,15 @@
     "teams": [
       "Wizards"
     ],
-    "rating": 75,
-    "accolades": [
-      "Young Guard"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "jakobe-walter-raptors-modern-day",
+    "entryId": "ja-kobe-walter-raptors-2027-modern-day",
     "playerId": 574,
     "name": "Ja'Kobe Walter",
     "number": 4,
@@ -4504,38 +4680,36 @@
     "teams": [
       "Raptors"
     ],
-    "rating": 74,
-    "accolades": [
-      "Two-Way Guard"
-    ],
+    "rating": 66,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "tidjane-salaun-hornets-modern-day",
+    "entryId": "tidjane-salaun-hornets-2027-modern-day",
     "playerId": 656,
     "name": "Tidjane Salaun",
     "number": 10,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "2020s",
     "team": "Hornets",
     "teams": [
       "Hornets"
     ],
-    "rating": 73,
-    "accolades": [
-      "Raw Talent"
-    ],
+    "rating": 61,
+    "accolades": [],
     "country": "France",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "tristan-da-silva-magic-modern-day",
+    "entryId": "tristan-da-silva-magic-2027-modern-day",
     "playerId": 662,
     "name": "Tristan da Silva",
     "number": 13,
@@ -4548,13 +4722,12 @@
     "teams": [
       "Magic"
     ],
-    "rating": 75,
-    "accolades": [
-      "Skilled Wing"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "Brazil",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "devin-carter-hawks-modern-day",
@@ -4607,53 +4780,53 @@
     "draftYear": null
   },
   {
-    "entryId": "gary-trent-jr-bucks-modern-day",
+    "entryId": "gary-trent-jr-bucks-2027-modern-day",
     "playerId": 445,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Bucks",
     "teams": [
+      "Bucks",
       "Trail Blazers",
-      "Raptors",
-      "Bucks"
+      "Raptors"
     ],
-    "rating": 76,
-    "accolades": [
-      "3-Point Scorer"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "Canada",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "miles-bridges-suns-modern-day",
+    "entryId": "miles-bridges-suns-2027-modern-day",
     "playerId": 446,
     "name": "Miles Bridges",
     "number": 0,
     "positions": [
       "PF",
+      "C",
       "SF"
     ],
     "era": "2020s",
     "team": "Suns",
     "teams": [
-      "Hornets",
-      "Suns"
+      "Suns",
+      "Hornets"
     ],
-    "rating": 78,
-    "accolades": [
-      "Athletic Forward"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "tre-mann-wizards-modern-day",
+    "entryId": "tre-mann-wizards-2027-modern-day",
     "playerId": 660,
     "name": "Tre Mann",
     "number": 1,
@@ -4664,64 +4837,63 @@
     "era": "2020s",
     "team": "Wizards",
     "teams": [
-      "Thunder",
-      "Wizards"
+      "Wizards",
+      "Thunder"
     ],
-    "rating": 74,
-    "accolades": [
-      "Scoring Guard"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "grayson-allen-hornets-modern-day",
+    "entryId": "grayson-allen-hornets-2027-modern-day",
     "playerId": 569,
     "name": "Grayson Allen",
     "number": 7,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
     "era": "2020s",
     "team": "Hornets",
     "teams": [
+      "Hornets",
       "Bucks",
-      "Suns",
-      "Hornets"
+      "Suns"
     ],
-    "rating": 76,
-    "accolades": [
-      "Sharpshooter"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "royce-oneale-hornets-modern-day",
+    "entryId": "royce-o-neale-hornets-2027-modern-day",
     "playerId": 642,
     "name": "Royce O'Neale",
     "number": 0,
     "positions": [
       "SF",
-      "PF"
+      "PF",
+      "SG"
     ],
     "era": "2020s",
     "team": "Hornets",
     "teams": [
+      "Hornets",
       "Jazz",
       "Nets",
-      "Suns",
-      "Hornets"
+      "Suns"
     ],
-    "rating": 73,
-    "accolades": [
-      "3-and-D"
-    ],
+    "rating": 68,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "john-wall-magic-modern-day",
@@ -4774,31 +4946,30 @@
     "draftYear": null
   },
   {
-    "entryId": "jalen-smith-bulls-modern-day",
+    "entryId": "jalen-smith-bulls-2027-modern-day",
     "playerId": 581,
     "name": "Jalen Smith",
     "number": 10,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
     "era": "2020s",
     "team": "Bulls",
     "teams": [
+      "Bulls",
       "Suns",
-      "Pacers",
-      "Bulls"
+      "Pacers"
     ],
-    "rating": 75,
-    "accolades": [
-      "Stretch Big"
-    ],
+    "rating": 77,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "isaiah-stewart-grizzlies-modern-day",
+    "entryId": "isaiah-stewart-grizzlies-2027-modern-day",
     "playerId": 573,
     "name": "Isaiah Stewart",
     "number": 28,
@@ -4809,16 +4980,15 @@
     "era": "2020s",
     "team": "Grizzlies",
     "teams": [
-      "Pistons",
-      "Grizzlies"
+      "Grizzlies",
+      "Pistons"
     ],
-    "rating": 75,
-    "accolades": [
-      "Tough Big"
-    ],
+    "rating": 68,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "trey-lyles-kings-modern-day",
@@ -4846,27 +5016,29 @@
     "draftYear": null
   },
   {
-    "entryId": "kenrich-williams-thunder-modern-day",
+    "entryId": "kenrich-williams-thunder-2027-modern-day",
     "playerId": 599,
     "name": "Kenrich Williams",
     "number": 34,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "C",
+      "SF"
     ],
     "era": "2020s",
     "team": "Thunder",
     "teams": [
-      "Pelicans",
-      "Thunder"
+      "Thunder",
+      "Pelicans"
     ],
-    "rating": 73,
+    "rating": 68,
     "accolades": [
-      "Versatile Defender"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "precious-achiuwa-knicks-modern-day",
@@ -4940,33 +5112,33 @@
     "draftYear": null
   },
   {
-    "entryId": "patrick-williams-bulls-modern-day",
+    "entryId": "patrick-williams-bulls-2027-modern-day",
     "playerId": 626,
     "name": "Patrick Williams",
     "number": 44,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "2020s",
     "team": "Bulls",
     "teams": [
       "Bulls"
     ],
-    "rating": 75,
-    "accolades": [
-      "Two-Way Forward"
-    ],
+    "rating": 52,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "keldon-johnson-spurs-modern-day",
+    "entryId": "keldon-johnson-spurs-2027-modern-day",
     "playerId": 420,
     "name": "Keldon Johnson",
     "number": 3,
     "positions": [
+      "PF",
       "SF",
       "SG"
     ],
@@ -4975,13 +5147,14 @@
     "teams": [
       "Spurs"
     ],
-    "rating": 75,
+    "rating": 71,
     "accolades": [
-      "Young Wing"
+      "Sixth Man of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "jeremy-sochan-spurs-modern-day",
@@ -5053,7 +5226,7 @@
     "draftYear": null
   },
   {
-    "entryId": "malik-monk-kings-modern-day",
+    "entryId": "malik-monk-kings-2027-modern-day",
     "playerId": 442,
     "name": "Malik Monk",
     "number": 0,
@@ -5064,17 +5237,16 @@
     "era": "2020s",
     "team": "Kings",
     "teams": [
+      "Kings",
       "Hornets",
-      "Lakers",
-      "Kings"
+      "Lakers"
     ],
-    "rating": 78,
-    "accolades": [
-      "6MOY"
-    ],
+    "rating": 67,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "kevin-huerter-kings-modern-day",
@@ -5126,30 +5298,30 @@
     "draftYear": null
   },
   {
-    "entryId": "tim-hardaway-jr-heat-modern-day",
+    "entryId": "tim-hardaway-jr-heat-2027-modern-day",
     "playerId": 657,
     "name": "Tim Hardaway Jr.",
     "number": 10,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Heat",
     "teams": [
+      "Heat",
       "Knicks",
       "Hawks",
       "Mavericks",
       "Pistons",
-      "Nuggets",
-      "Heat"
+      "Nuggets"
     ],
-    "rating": 74,
-    "accolades": [
-      "Shooting Guard"
-    ],
+    "rating": 64,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "spencer-dinwiddie-mavericks-modern-day",
@@ -5201,11 +5373,12 @@
     "draftYear": null
   },
   {
-    "entryId": "jordan-walsh-celtics-modern-day",
+    "entryId": "jordan-walsh-celtics-2027-modern-day",
     "playerId": 593,
     "name": "Jordan Walsh",
     "number": 27,
     "positions": [
+      "PF",
       "SF"
     ],
     "era": "2020s",
@@ -5213,85 +5386,84 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 73,
+    "rating": 67,
     "accolades": [
-      "Athletic Wing"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "ayo-dosunmu-timberwolves-modern-day",
+    "entryId": "ayo-dosunmu-timberwolves-2027-modern-day",
     "playerId": 522,
     "name": "Ayo Dosunmu",
     "number": 12,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "PG"
     ],
     "era": "2020s",
     "team": "Timberwolves",
     "teams": [
-      "Bulls",
-      "Timberwolves"
+      "Timberwolves",
+      "Bulls"
     ],
-    "rating": 81,
-    "accolades": [
-      "Two-Way Guard"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "dorian-finney-smith-hawks-modern-day",
+    "entryId": "dorian-finney-smith-hawks-2027-modern-day",
     "playerId": 561,
     "name": "Dorian Finney-Smith",
     "number": 28,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "2020s",
     "team": "Hawks",
     "teams": [
+      "Hawks",
       "Mavericks",
       "Nets",
       "Rockets",
-      "Hornets",
-      "Hawks"
+      "Hornets"
     ],
-    "rating": 75,
-    "accolades": [
-      "3-and-D Vet"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "naji-marshall-mavericks-modern-day",
+    "entryId": "naji-marshall-mavericks-2027-modern-day",
     "playerId": 617,
     "name": "Naji Marshall",
     "number": 8,
     "positions": [
       "SF",
+      "SG",
       "PF"
     ],
     "era": "2020s",
     "team": "Mavericks",
     "teams": [
-      "Pelicans",
-      "Mavericks"
+      "Mavericks",
+      "Pelicans"
     ],
-    "rating": 74,
-    "accolades": [
-      "Hustle Forward"
-    ],
+    "rating": 72,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "markelle-fultz-magic-modern-day",
@@ -5364,29 +5536,31 @@
     "draftYear": null
   },
   {
-    "entryId": "khris-middleton-wizards-modern-day",
+    "entryId": "khris-middleton-wizards-2027-modern-day",
     "playerId": 110,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Wizards",
     "teams": [
+      "Wizards",
       "Bucks",
-      "Mavericks",
-      "Wizards"
+      "Mavericks"
     ],
-    "rating": 76,
+    "rating": 50,
     "accolades": [
-      "3x All-Star",
-      "Champion"
+      "Champion",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "naz-long-pacers-modern-day",
@@ -5410,7 +5584,7 @@
     "draftYear": null
   },
   {
-    "entryId": "moritz-wagner-nets-modern-day",
+    "entryId": "moritz-wagner-nets-2027-modern-day",
     "playerId": 615,
     "name": "Moritz Wagner",
     "number": 21,
@@ -5421,68 +5595,69 @@
     "era": "2020s",
     "team": "Nets",
     "teams": [
+      "Nets",
       "Lakers",
       "Wizards",
       "Celtics",
-      "Magic",
-      "Nets"
+      "Magic"
     ],
-    "rating": 74,
-    "accolades": [
-      "Energy Big"
-    ],
+    "rating": 59,
+    "accolades": [],
     "country": "Germany",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "isaiah-joe-pistons-modern-day",
+    "entryId": "isaiah-joe-pistons-2027-modern-day",
     "playerId": 572,
     "name": "Isaiah Joe",
     "number": 11,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
     "era": "2020s",
     "team": "Pistons",
     "teams": [
+      "Pistons",
       "76ers",
-      "Thunder",
-      "Pistons"
+      "Thunder"
     ],
-    "rating": 74,
+    "rating": 81,
     "accolades": [
-      "3-Point Specialist"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "grant-williams-hornets-modern-day",
+    "entryId": "grant-williams-hornets-2027-modern-day",
     "playerId": 568,
     "name": "Grant Williams",
     "number": 12,
     "positions": [
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "2020s",
     "team": "Hornets",
     "teams": [
+      "Hornets",
       "Celtics",
-      "Mavericks",
-      "Hornets"
+      "Mavericks"
     ],
-    "rating": 74,
-    "accolades": [
-      "Versatile Defender"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "santi-aldama-mavericks-modern-day",
+    "entryId": "santi-aldama-mavericks-2027-modern-day",
     "playerId": 649,
     "name": "Santi Aldama",
     "number": 7,
@@ -5493,16 +5668,15 @@
     "era": "2020s",
     "team": "Mavericks",
     "teams": [
-      "Grizzlies",
-      "Mavericks"
+      "Mavericks",
+      "Grizzlies"
     ],
-    "rating": 75,
-    "accolades": [
-      "Stretch Big"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "Spain",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "pj-dozier-nuggets-modern-day",
@@ -5549,7 +5723,7 @@
     "draftYear": null
   },
   {
-    "entryId": "peyton-watson-cavaliers-modern-day",
+    "entryId": "peyton-watson-cavaliers-2027-modern-day",
     "playerId": 629,
     "name": "Peyton Watson",
     "number": 8,
@@ -5560,16 +5734,17 @@
     "era": "2020s",
     "team": "Cavaliers",
     "teams": [
-      "Nuggets",
-      "Cavaliers"
+      "Cavaliers",
+      "Nuggets"
     ],
-    "rating": 76,
+    "rating": 64,
     "accolades": [
-      "Athletic Wing"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "james-wiseman-pacers-modern-day",
@@ -5637,27 +5812,26 @@
     "draftYear": null
   },
   {
-    "entryId": "jake-laravia-lakers-modern-day",
+    "entryId": "jake-laravia-lakers-2027-modern-day",
     "playerId": 577,
     "name": "Jake LaRavia",
     "number": 3,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "2020s",
     "team": "Lakers",
     "teams": [
-      "Grizzlies",
-      "Lakers"
+      "Lakers",
+      "Grizzlies"
     ],
-    "rating": 73,
-    "accolades": [
-      "Versatile Forward"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
     "entryId": "corey-kispert-wizards-modern-day",
@@ -5682,13 +5856,13 @@
     "draftYear": null
   },
   {
-    "entryId": "kyshawn-george-wizards-modern-day",
+    "entryId": "kyshawn-george-wizards-2027-modern-day",
     "playerId": 604,
     "name": "Kyshawn George",
     "number": 7,
     "positions": [
-      "SF",
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Wizards",
@@ -5696,54 +5870,53 @@
       "Wizards"
     ],
     "rating": 73,
-    "accolades": [
-      "Young Wing"
-    ],
+    "accolades": [],
     "country": "Switzerland",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "bilal-coulibaly-wizards-modern-day",
+    "entryId": "bilal-coulibaly-wizards-2027-modern-day",
     "playerId": 526,
     "name": "Bilal Coulibaly",
     "number": 0,
     "positions": [
       "SF",
-      "SG"
+      "SG",
+      "PF"
     ],
     "era": "2020s",
     "team": "Wizards",
     "teams": [
       "Wizards"
     ],
-    "rating": 76,
-    "accolades": [
-      "Two-Way Wing"
-    ],
+    "rating": 52,
+    "accolades": [],
     "country": "France",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "ryan-dunn-suns-modern-day",
+    "entryId": "ryan-dunn-suns-2027-modern-day",
     "playerId": 644,
     "name": "Ryan Dunn",
     "number": 13,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
     "era": "2020s",
     "team": "Suns",
     "teams": [
       "Suns"
     ],
-    "rating": 73,
-    "accolades": [
-      "Defensive Wing"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
   }
 ]

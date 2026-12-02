@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "kevin-durant-supersonics/thunder-one-and-done",
+    "entryId": "kevin-durant-thunder-2014-one-and-done",
     "playerId": 16,
     "name": "Kevin Durant",
     "number": 35,
@@ -8,24 +8,25 @@
       "SF",
       "PF"
     ],
-    "era": "2000s-2020s",
-    "team": "SuperSonics/Thunder",
+    "era": "2010s",
+    "team": "Thunder",
     "teams": [
-      "SuperSonics/Thunder",
+      "Thunder",
       "Warriors",
       "Suns"
     ],
-    "rating": 94,
+    "rating": 95,
     "accolades": [
-      "2x Champion",
       "MVP",
-      "2x Finals MVP"
+      "4x Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 2014
   },
   {
-    "entryId": "anthony-davis-lakers-one-and-done",
+    "entryId": "anthony-davis-lakers-2020-one-and-done",
     "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
@@ -33,29 +34,32 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Hornets/Pelicans"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
       "Champion",
-      "Defensive POY"
+      "4x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "season": 2020
   },
   {
-    "entryId": "kyrie-irving-mavericks-one-and-done",
+    "entryId": "kyrie-irving-mavericks-2025-one-and-done",
     "playerId": 50,
     "name": "Kyrie Irving",
     "number": 11,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -63,16 +67,18 @@
       "Celtics",
       "Nets"
     ],
-    "rating": 89,
+    "rating": 88,
     "accolades": [
       "Champion",
-      "Iconic Handles"
+      "3x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "season": 2025
   },
   {
-    "entryId": "zion-williamson-pelicans-one-and-done",
+    "entryId": "zion-williamson-pelicans-2021-one-and-done",
     "playerId": 169,
     "name": "Zion Williamson",
     "number": 1,
@@ -84,16 +90,16 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 84,
+    "rating": 89,
     "accolades": [
-      "All-Star",
-      "Explosive Finisher"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2021
   },
   {
-    "entryId": "derrick-rose-bulls-one-and-done",
+    "entryId": "derrick-rose-bulls-2011-one-and-done",
     "playerId": 337,
     "name": "Derrick Rose",
     "number": 1,
@@ -109,85 +115,90 @@
       "Pistons",
       "Grizzlies"
     ],
-    "rating": 88,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "3x All-Star",
-      "ROY"
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2011
   },
   {
-    "entryId": "john-wall-wizards-one-and-done",
+    "entryId": "john-wall-wizards-2015-one-and-done",
     "playerId": 188,
     "name": "John Wall",
     "number": 2,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Wizards",
     "teams": [
       "Wizards",
       "Rockets",
       "Clippers"
     ],
-    "rating": 81,
+    "rating": 89,
     "accolades": [
-      "5x All-Star"
+      "2x All-Star",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2015
   },
   {
-    "entryId": "ben-simmons-76ers-one-and-done",
+    "entryId": "ben-simmons-76ers-2021-one-and-done",
     "playerId": 397,
     "name": "Ben Simmons",
     "number": 25,
     "positions": [
-      "PG",
-      "PF"
+      "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Nets"
     ],
-    "rating": 80,
+    "rating": 90,
     "accolades": [
-      "ROY 2018",
-      "3x All-Star",
-      "DPOY candidate"
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "Australia",
-    "rings": 0
+    "rings": 0,
+    "season": 2021
   },
   {
-    "entryId": "karl-anthony-towns-timberwolves-one-and-done",
+    "entryId": "karl-anthony-towns-timberwolves-2018-one-and-done",
     "playerId": 172,
     "name": "Karl-Anthony Towns",
     "number": 32,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Knicks"
     ],
-    "rating": 87,
+    "rating": 89,
     "accolades": [
-      "4x All-Star",
-      "Stretch Big"
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "ja-morant-grizzlies-one-and-done",
+    "entryId": "ja-morant-grizzlies-2022-one-and-done",
     "playerId": 164,
     "name": "Ja Morant",
     "number": 12,
@@ -199,16 +210,18 @@
     "teams": [
       "Grizzlies"
     ],
-    "rating": 87,
+    "rating": 91,
     "accolades": [
-      "2x All-Star",
-      "Highlight Machine"
+      "All-NBA",
+      "Rookie of the Year",
+      "Most Improved"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2022
   },
   {
-    "entryId": "lamelo-ball-hornets-one-and-done",
+    "entryId": "lamelo-ball-hornets-2022-one-and-done",
     "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
@@ -220,39 +233,39 @@
     "teams": [
       "Hornets"
     ],
-    "rating": 85,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "Rookie of the Year"
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2022
   },
   {
-    "entryId": "brandon-ingram-lakers-one-and-done",
+    "entryId": "brandon-ingram-lakers-2019-one-and-done",
     "playerId": 291,
     "name": "Brandon Ingram",
     "number": 14,
     "positions": [
       "SF",
-      "SG"
+      "SG",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Pelicans"
     ],
-    "rating": 82,
-    "accolades": [
-      "All-Star",
-      "MIP"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2019
   },
   {
-    "entryId": "deandre-ayton-suns-one-and-done",
+    "entryId": "deandre-ayton-suns-2022-one-and-done",
     "playerId": 312,
     "name": "Deandre Ayton",
     "number": 22,
@@ -265,15 +278,14 @@
       "Suns",
       "Trail Blazers"
     ],
-    "rating": 79,
-    "accolades": [
-      "Finals appearance"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2022
   },
   {
-    "entryId": "jayson-tatum-celtics-one-and-done",
+    "entryId": "jayson-tatum-celtics-2022-one-and-done",
     "playerId": 46,
     "name": "Jayson Tatum",
     "number": 0,
@@ -281,43 +293,45 @@
       "SF",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 90,
+    "rating": 92,
     "accolades": [
-      "Champion",
-      "Finals MVP"
+      "2x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2022
   },
   {
-    "entryId": "deaaron-fox-kings-one-and-done",
+    "entryId": "de-aaron-fox-kings-2023-one-and-done",
     "playerId": 176,
     "name": "De'Aaron Fox",
     "number": 5,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Kings",
     "teams": [
       "Kings",
       "Spurs"
     ],
-    "rating": 87,
+    "rating": 89,
     "accolades": [
-      "All-Star",
-      "Elite Speed"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2023
   },
   {
-    "entryId": "andrew-wiggins-timberwolves-one-and-done",
+    "entryId": "andrew-wiggins-timberwolves-2016-one-and-done",
     "playerId": 284,
     "name": "Andrew Wiggins",
     "number": 22,
@@ -325,18 +339,18 @@
       "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Warriors"
     ],
-    "rating": 79,
+    "rating": 77,
     "accolades": [
-      "Champion",
-      "All-Star"
+      "Rookie of the Year"
     ],
     "country": "Canada",
-    "rings": 0
+    "rings": 0,
+    "season": 2016
   }
 ]

@@ -1,7 +1,8 @@
 """Match every players.json player to a Basketball-Reference id: name, then teams and decades to break ties."""
 import json, re, unicodedata, pandas as pd
 norm=lambda n:"".join(c for c in unicodedata.normalize("NFD",str(n)).encode("ascii","ignore").decode().lower() if c.isalpha())
-P=json.load(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "../../../src/content/players.json")))
+import os
+P=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../../src/content/players.json")))
 adv=pd.read_csv("repo/Data/Advanced.csv"); adv=adv[~adv.team.str.match(r"^\dTM$",na=False)]
 ab=pd.read_csv("repo/Data/Team Abbrev.csv")
 nick={}  # team code by season -> nickname (last word(s) of the team name)
@@ -30,6 +31,10 @@ for p in P:
     best=max(c, key=lambda k: score(c[k]))
     out[p["id"]]=best
     problems.append(("tie",p["name"],best,[k for k in c]))
+# Ties the team check gets wrong (two players of the same name on a shared team).
+OVERRIDE={"Cliff Robinson":"robincl02"}
+for p in P:
+    if p["name"] in OVERRIDE: out[p["id"]]=OVERRIDE[p["name"]]
 json.dump(out,open("player_ids.json","w"))
 print(len(out),"matched of",len(P))
 for x in problems: print(x)

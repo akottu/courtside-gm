@@ -1,32 +1,34 @@
 [
   {
-    "entryId": "space-jam-2-2",
+    "entryId": "lebron-james-76ers-2027-space-jam-2",
     "playerId": 2,
     "name": "LeBron James",
     "number": 23,
     "positions": [
-      "SF",
       "PF",
-      "PG"
+      "C",
+      "SF"
     ],
-    "era": "2000s-2020s",
+    "era": "2020s",
     "team": "76ers",
     "teams": [
+      "76ers",
       "Cavaliers",
       "Heat",
       "Lakers"
     ],
-    "rating": 98,
+    "rating": 87,
     "accolades": [
       "4x MVP",
       "4x Champion",
-      "All-Time Leading Scorer"
+      "4x Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 4,
+    "season": 2027
   },
   {
-    "entryId": "space-jam-2-47",
+    "entryId": "anthony-davis-lakers-2020-space-jam-2",
     "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
@@ -34,73 +36,81 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Hornets/Pelicans"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
       "Champion",
-      "Defensive POY"
+      "4x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 2020
   },
   {
-    "entryId": "space-jam-2-63",
+    "entryId": "klay-thompson-warriors-2015-space-jam-2",
     "playerId": 63,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Mavericks"
     ],
-    "rating": 83,
+    "rating": 90,
     "accolades": [
-      "4x Champion",
-      "Splash Brother"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 2015
   },
   {
-    "entryId": "space-jam-2-49",
+    "entryId": "damian-lillard-trail-blazers-2018-space-jam-2",
     "playerId": 49,
     "name": "Damian Lillard",
     "number": 0,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Bucks"
     ],
-    "rating": 89,
+    "rating": 91,
     "accolades": [
-      "7x All-Star",
-      "Logo Lillard"
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "space-jam-2-27",
+    "entryId": "chris-paul-hornets-2008-space-jam-2",
     "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2000s",
     "team": "Hornets",
     "teams": [
       "Hornets",
@@ -108,16 +118,18 @@
       "Rockets",
       "Suns"
     ],
-    "rating": 89,
+    "rating": 96,
     "accolades": [
-      "Assists Leader",
-      "Steals Leader"
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2008
   },
   {
-    "entryId": "space-jam-2-513",
+    "entryId": "kyle-kuzma-wizards-2022-space-jam-2",
     "playerId": 513,
     "name": "Kyle Kuzma",
     "number": 33,
@@ -125,19 +137,18 @@
       "PF",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Wizards",
     "teams": [
-      "Lakers",
-      "Wizards"
+      "Wizards",
+      "Lakers"
     ],
-    "rating": 77,
+    "rating": 72,
     "accolades": [
-      "Champion",
-      "Fashion icon",
-      "Kuz Control"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 2022
   }
 ]

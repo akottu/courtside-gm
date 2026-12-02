@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "lebron-james-cavaliers-number-one-pick",
+    "entryId": "lebron-james-cavaliers-2009-number-one-picks",
     "playerId": 2,
     "name": "LeBron James",
     "number": 23,
@@ -9,7 +9,7 @@
       "PF",
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2000s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers",
@@ -18,174 +18,184 @@
     ],
     "rating": 98,
     "accolades": [
-      "4x MVP",
-      "4x Champion",
-      "All-Time Leading Scorer"
+      "MVP",
+      "Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 0,
+    "season": 2009
   },
   {
-    "entryId": "kareem-abdul-jabbar-lakers-number-one-pick",
+    "entryId": "kareem-abdul-jabbar-lakers-1977-number-one-picks",
     "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Bucks"
     ],
-    "rating": 97,
+    "rating": 96,
     "accolades": [
-      "6x MVP",
-      "6x Champion",
-      "Former All-Time Scoring Leader"
+      "5x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 1,
+    "season": 1977
   },
   {
-    "entryId": "magic-johnson-lakers-number-one-pick",
+    "entryId": "magic-johnson-lakers-1987-number-one-picks",
     "playerId": 6,
     "name": "Magic Johnson",
     "number": 32,
     "positions": [
       "PG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "1980s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 96,
+    "rating": 97,
     "accolades": [
-      "5x Champion",
-      "3x MVP",
-      "Rookie Finals MVP"
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 4,
+    "season": 1987
   },
   {
-    "entryId": "tim-duncan-spurs-number-one-pick",
+    "entryId": "tim-duncan-spurs-2003-number-one-picks",
     "playerId": 10,
     "name": "Tim Duncan",
     "number": 21,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 95,
+    "rating": 99,
     "accolades": [
-      "5x Champion",
       "2x MVP",
-      "The Big Fundamental"
+      "2x Champion",
+      "2x Finals MVP"
     ],
     "country": "U.S. Virgin Islands",
-    "rings": 5
+    "rings": 2,
+    "season": 2003
   },
   {
-    "entryId": "shaquille-oneal-lakers-number-one-pick",
+    "entryId": "shaquille-o-neal-lakers-2000-number-one-picks",
     "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Magic",
       "Heat"
     ],
-    "rating": 95,
+    "rating": 98,
     "accolades": [
-      "4x Champion",
       "MVP",
-      "3x Finals MVP"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "season": 2000
   },
   {
-    "entryId": "hakeem-olajuwon-rockets-number-one-pick",
+    "entryId": "hakeem-olajuwon-rockets-1994-number-one-picks",
     "playerId": 13,
     "name": "Hakeem Olajuwon",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Rockets",
     "teams": [
       "Rockets"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "2x Champion",
       "MVP",
-      "2x Defensive POY"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "Nigeria",
-    "rings": 2
+    "rings": 1,
+    "season": 1994
   },
   {
-    "entryId": "oscar-robertson-royals-number-one-pick",
+    "entryId": "oscar-robertson-royals-1964-number-one-picks",
     "playerId": 14,
     "name": "Oscar Robertson",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Royals",
     "teams": [
       "Royals",
       "Bucks"
     ],
-    "rating": 95,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "Champion",
-      "Triple-Double Season"
+      "4x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1964
   },
   {
-    "entryId": "david-robinson-spurs-number-one-pick",
+    "entryId": "david-robinson-spurs-1995-number-one-picks",
     "playerId": 29,
     "name": "David Robinson",
     "number": 50,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "2x Champion",
-      "Defensive POY"
+      "DPOY",
+      "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 1995
   },
   {
-    "entryId": "anthony-davis-lakers-number-one-pick",
+    "entryId": "anthony-davis-lakers-2020-number-one-picks",
     "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
@@ -193,43 +203,47 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Hornets/Pelicans"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
       "Champion",
-      "Defensive POY"
+      "4x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "season": 2020
   },
   {
-    "entryId": "anthony-edwards-timberwolves-number-one-pick",
+    "entryId": "anthony-edwards-timberwolves-2024-number-one-picks",
     "playerId": 163,
     "name": "Anthony Edwards",
     "number": 5,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves"
     ],
-    "rating": 90,
+    "rating": 91,
     "accolades": [
-      "All-Star",
-      "Explosive Scorer"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2024
   },
   {
-    "entryId": "victor-wembanyama-spurs-number-one-pick",
+    "entryId": "victor-wembanyama-spurs-2026-number-one-picks",
     "playerId": 162,
     "name": "Victor Wembanyama",
     "number": 1,
@@ -241,44 +255,50 @@
     "teams": [
       "Spurs"
     ],
-    "rating": 90,
+    "rating": 96,
     "accolades": [
-      "Rookie of the Year",
-      "Unicorn Talent"
+      "DPOY",
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "France",
-    "rings": 0
+    "rings": 0,
+    "season": 2026
   },
   {
-    "entryId": "allen-iverson-76ers-number-one-pick",
+    "entryId": "allen-iverson-76ers-2001-number-one-picks",
     "playerId": 33,
     "name": "Allen Iverson",
     "number": 3,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 89,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "4x Scoring Champ"
+      "2x Scoring Champ",
+      "3x All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2001
   },
   {
-    "entryId": "kyrie-irving-mavericks-number-one-pick",
+    "entryId": "kyrie-irving-mavericks-2025-number-one-picks",
     "playerId": 50,
     "name": "Kyrie Irving",
     "number": 11,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -286,37 +306,41 @@
       "Celtics",
       "Nets"
     ],
-    "rating": 89,
+    "rating": 88,
     "accolades": [
       "Champion",
-      "Iconic Handles"
+      "3x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "season": 2025
   },
   {
-    "entryId": "patrick-ewing-knicks-number-one-pick",
+    "entryId": "patrick-ewing-knicks-1989-number-one-picks",
     "playerId": 30,
     "name": "Patrick Ewing",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Knicks",
     "teams": [
       "Knicks"
     ],
-    "rating": 88,
+    "rating": 91,
     "accolades": [
-      "11x All-Star",
-      "Rookie of the Year"
+      "2x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "Jamaica",
-    "rings": 0
+    "rings": 0,
+    "season": 1989
   },
   {
-    "entryId": "derrick-rose-bulls-number-one-pick",
+    "entryId": "derrick-rose-bulls-2011-number-one-picks",
     "playerId": 337,
     "name": "Derrick Rose",
     "number": 1,
@@ -332,38 +356,40 @@
       "Pistons",
       "Grizzlies"
     ],
-    "rating": 88,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "3x All-Star",
-      "ROY"
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2011
   },
   {
-    "entryId": "yao-ming-rockets-number-one-pick",
+    "entryId": "yao-ming-rockets-2009-number-one-picks",
     "playerId": 41,
     "name": "Yao Ming",
     "number": 11,
     "positions": [
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Rockets",
     "teams": [
       "Rockets"
     ],
-    "rating": 88,
+    "rating": 90,
     "accolades": [
-      "8x All-Star",
-      "Rookie of the Year"
+      "5x All-NBA",
+      "7x All-Star"
     ],
     "country": "China",
-    "rings": 0
+    "rings": 0,
+    "season": 2009
   },
   {
-    "entryId": "john-havlicek-celtics-number-one-pick",
+    "entryId": "john-havlicek-celtics-1974-number-one-picks",
     "playerId": 261,
     "name": "John Havlicek",
     "number": 17,
@@ -371,89 +397,95 @@
       "SF",
       "SG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 88,
+    "rating": 94,
     "accolades": [
-      "8x Champion",
+      "7x Champion",
       "Finals MVP",
-      "13x All-Star"
+      "9x All-NBA"
     ],
     "country": "USA",
-    "rings": 8
+    "rings": 7,
+    "season": 1974
   },
   {
-    "entryId": "karl-anthony-towns-timberwolves-number-one-pick",
+    "entryId": "karl-anthony-towns-timberwolves-2018-number-one-picks",
     "playerId": 172,
     "name": "Karl-Anthony Towns",
     "number": 32,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Knicks"
     ],
-    "rating": 87,
+    "rating": 89,
     "accolades": [
-      "4x All-Star",
-      "Stretch Big"
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "bob-cousy-celtics-number-one-pick",
+    "entryId": "bob-cousy-celtics-1957-number-one-picks",
     "playerId": 257,
     "name": "Bob Cousy",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "1950s-1960s",
+    "era": "1950s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 87,
+    "rating": 90,
     "accolades": [
-      "6x Champion",
       "MVP",
-      "8x Assists Leader"
+      "Champion",
+      "6x All-NBA"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 1,
+    "season": 1957
   },
   {
-    "entryId": "dwight-howard-magic-number-one-pick",
+    "entryId": "dwight-howard-magic-2009-number-one-picks",
     "playerId": 57,
     "name": "Dwight Howard",
     "number": 12,
     "positions": [
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Lakers",
       "Rockets"
     ],
-    "rating": 84,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "3x Defensive POY"
+      "DPOY",
+      "3x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2009
   },
   {
-    "entryId": "zion-williamson-pelicans-number-one-pick",
+    "entryId": "zion-williamson-pelicans-2021-number-one-picks",
     "playerId": 169,
     "name": "Zion Williamson",
     "number": 1,
@@ -465,16 +497,16 @@
     "teams": [
       "Pelicans"
     ],
-    "rating": 84,
+    "rating": 89,
     "accolades": [
-      "All-Star",
-      "Explosive Finisher"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2021
   },
   {
-    "entryId": "cade-cunningham-pistons-number-one-pick",
+    "entryId": "cade-cunningham-pistons-2026-number-one-picks",
     "playerId": 301,
     "name": "Cade Cunningham",
     "number": 2,
@@ -487,15 +519,17 @@
     "teams": [
       "Pistons"
     ],
-    "rating": 84,
+    "rating": 91,
     "accolades": [
-      "All-Star"
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2026
   },
   {
-    "entryId": "paolo-banchero-magic-number-one-pick",
+    "entryId": "paolo-banchero-magic-2024-number-one-picks",
     "playerId": 168,
     "name": "Paolo Banchero",
     "number": 5,
@@ -507,134 +541,143 @@
     "teams": [
       "Magic"
     ],
-    "rating": 84,
+    "rating": 85,
     "accolades": [
-      "Rookie of the Year"
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2024
   },
   {
-    "entryId": "bill-walton-trail-blazers-number-one-pick",
+    "entryId": "bill-walton-trail-blazers-1977-number-one-picks",
     "playerId": 184,
     "name": "Bill Walton",
     "number": 32,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Celtics"
     ],
-    "rating": 84,
+    "rating": 95,
     "accolades": [
-      "MVP",
       "Champion",
-      "6th Man of the Year"
+      "Finals MVP",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 1,
+    "season": 1977
   },
   {
-    "entryId": "walt-bellamy-knicks-number-one-pick",
+    "entryId": "walt-bellamy-knicks-1968-number-one-picks",
     "playerId": 320,
     "name": "Walt Bellamy",
     "number": 8,
     "positions": [
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Bulls"
     ],
-    "rating": 84,
+    "rating": 85,
     "accolades": [
-      "4x All-Star",
-      "ROY"
+      "Rookie of the Year",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1968
   },
   {
-    "entryId": "blake-griffin-clippers-number-one-pick",
+    "entryId": "blake-griffin-clippers-2014-number-one-picks",
     "playerId": 69,
     "name": "Blake Griffin",
     "number": 32,
     "positions": [
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Clippers",
     "teams": [
       "Clippers",
       "Pistons"
     ],
-    "rating": 82,
+    "rating": 91,
     "accolades": [
-      "6x All-Star",
-      "Dunk Champion"
+      "3x All-NBA",
+      "Rookie of the Year",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2014
   },
   {
-    "entryId": "john-wall-wizards-number-one-pick",
+    "entryId": "john-wall-wizards-2015-number-one-picks",
     "playerId": 188,
     "name": "John Wall",
     "number": 2,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Wizards",
     "teams": [
       "Wizards",
       "Rockets",
       "Clippers"
     ],
-    "rating": 81,
+    "rating": 89,
     "accolades": [
-      "5x All-Star"
+      "2x All-Star",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2015
   },
   {
-    "entryId": "elton-brand-bulls-number-one-pick",
+    "entryId": "elton-brand-bulls-2001-number-one-picks",
     "playerId": 79,
     "name": "Elton Brand",
     "number": 42,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Clippers",
       "76ers"
     ],
-    "rating": 80,
+    "rating": 85,
     "accolades": [
-      "2x All-Star",
       "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2001
   },
   {
-    "entryId": "kenyon-martin-nets-number-one-pick",
+    "entryId": "kenyon-martin-nets-2004-number-one-picks",
     "playerId": 484,
     "name": "Kenyon Martin",
     "number": 6,
     "positions": [
       "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -643,41 +686,40 @@
       "Knicks",
       "Bucks"
     ],
-    "rating": 80,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "#1 Pick 2000",
-      "K-Mart"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2004
   },
   {
-    "entryId": "ben-simmons-76ers-number-one-pick",
+    "entryId": "ben-simmons-76ers-2021-number-one-picks",
     "playerId": 397,
     "name": "Ben Simmons",
     "number": 25,
     "positions": [
-      "PG",
-      "PF"
+      "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Nets"
     ],
-    "rating": 80,
+    "rating": 90,
     "accolades": [
-      "ROY 2018",
-      "3x All-Star",
-      "DPOY candidate"
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "Australia",
-    "rings": 0
+    "rings": 0,
+    "season": 2021
   },
   {
-    "entryId": "andrew-wiggins-timberwolves-number-one-pick",
+    "entryId": "andrew-wiggins-timberwolves-2016-number-one-picks",
     "playerId": 284,
     "name": "Andrew Wiggins",
     "number": 22,
@@ -685,22 +727,22 @@
       "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Warriors"
     ],
-    "rating": 79,
+    "rating": 77,
     "accolades": [
-      "Champion",
-      "All-Star"
+      "Rookie of the Year"
     ],
     "country": "Canada",
-    "rings": 0
+    "rings": 0,
+    "season": 2016
   },
   {
-    "entryId": "deandre-ayton-suns-number-one-pick",
+    "entryId": "deandre-ayton-suns-2022-number-one-picks",
     "playerId": 312,
     "name": "Deandre Ayton",
     "number": 22,
@@ -713,93 +755,86 @@
       "Suns",
       "Trail Blazers"
     ],
-    "rating": 79,
-    "accolades": [
-      "Finals appearance"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2022
   },
   {
-    "entryId": "markelle-fultz-76ers-number-one-pick",
+    "entryId": "markelle-fultz-76ers-2018-number-one-picks",
     "playerId": 398,
     "name": "Markelle Fultz",
     "number": 20,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "SF",
+      "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Magic"
     ],
-    "rating": 72,
-    "accolades": [
-      "#1 Pick 2017",
-      "Comeback story",
-      "Lost jumper"
-    ],
+    "rating": 61,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "andrea-bargnani-raptors-number-one-pick",
+    "entryId": "andrea-bargnani-raptors-2012-number-one-picks",
     "playerId": 399,
     "name": "Andrea Bargnani",
     "number": 7,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Raptors",
     "teams": [
       "Raptors",
       "Knicks",
       "Nets"
     ],
-    "rating": 68,
-    "accolades": [
-      "#1 Pick 2006",
-      "Primo Pasta",
-      "Never rebounded"
-    ],
+    "rating": 78,
+    "accolades": [],
     "country": "Italy",
-    "rings": 0
+    "rings": 0,
+    "season": 2012
   },
   {
-    "entryId": "greg-oden-trail-blazers-number-one-pick",
+    "entryId": "greg-oden-trail-blazers-2010-number-one-picks",
     "playerId": 210,
     "name": "Greg Oden",
     "number": 52,
     "positions": [
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Heat"
     ],
-    "rating": 67,
-    "accolades": [
-      "#1 Pick, 2007",
-      "Injury-Riddled Career"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2010
   },
   {
-    "entryId": "kwame-brown-wizards-number-one-pick",
+    "entryId": "kwame-brown-wizards-2004-number-one-picks",
     "playerId": 203,
     "name": "Kwame Brown",
     "number": 5,
     "positions": [
+      "PF",
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Wizards",
     "teams": [
       "Wizards",
@@ -809,12 +844,10 @@
       "Bobcats",
       "76ers"
     ],
-    "rating": 66,
-    "accolades": [
-      "#1 Pick, 2001",
-      "Draft Bust"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2004
   }
 ]

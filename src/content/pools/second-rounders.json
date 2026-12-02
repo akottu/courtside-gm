@@ -1,52 +1,55 @@
 [
   {
-    "entryId": "nikola-jokic-nuggets-2nd-rounder",
+    "entryId": "nikola-jokic-nuggets-2023-second-rounders",
     "playerId": 8,
     "name": "Nikola Jokic",
     "number": 15,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Nuggets",
     "teams": [
       "Nuggets"
     ],
-    "rating": 97,
+    "rating": 99,
     "accolades": [
-      "3x MVP",
+      "2x MVP",
       "Champion",
       "Finals MVP"
     ],
     "country": "Serbia",
-    "rings": 1
+    "rings": 1,
+    "season": 2023
   },
   {
-    "entryId": "dennis-rodman-bulls-2nd-rounder",
+    "entryId": "dennis-rodman-bulls-1996-second-rounders",
     "playerId": 183,
     "name": "Dennis Rodman",
     "number": 91,
     "positions": [
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Pistons",
       "Spurs"
     ],
-    "rating": 86,
+    "rating": 85,
     "accolades": [
-      "5x Champion",
-      "2x Defensive POY",
-      "7x Rebounding Champ"
+      "3x Champion",
+      "2x DPOY",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 3,
+    "season": 1996
   },
   {
-    "entryId": "draymond-green-warriors-2nd-rounder",
+    "entryId": "draymond-green-warriors-2016-second-rounders",
     "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
@@ -54,21 +57,23 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 84,
+    "rating": 94,
     "accolades": [
-      "4x Champion",
-      "Defensive POY"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "season": 2016
   },
   {
-    "entryId": "wes-unseld-bullets-2nd-rounder",
+    "entryId": "wes-unseld-bullets-1969-second-rounders",
     "playerId": 270,
     "name": "Wes Unseld",
     "number": 41,
@@ -76,50 +81,53 @@
       "C",
       "PF"
     ],
-    "era": "1960s-1980s",
+    "era": "1960s",
     "team": "Bullets",
     "teams": [
       "Bullets"
     ],
-    "rating": 84,
+    "rating": 91,
     "accolades": [
       "MVP",
-      "Champion",
-      "Finals MVP"
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1969
   },
   {
-    "entryId": "manu-ginobili-spurs-2nd-rounder",
+    "entryId": "manu-ginobili-spurs-2005-second-rounders",
     "playerId": 51,
     "name": "Manu Ginobili",
     "number": 20,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 83,
+    "rating": 92,
     "accolades": [
-      "4x Champion",
-      "Sixth Man of the Year"
+      "2x Champion",
+      "All-Star"
     ],
     "country": "Argentina",
-    "rings": 4
+    "rings": 2,
+    "season": 2005
   },
   {
-    "entryId": "isaiah-thomas-kings-2nd-rounder",
+    "entryId": "isaiah-thomas-kings-2014-second-rounders",
     "playerId": 392,
     "name": "Isaiah Thomas",
     "number": 4,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Kings",
     "teams": [
       "Kings",
@@ -132,40 +140,39 @@
       "Hornets",
       "Mavericks"
     ],
-    "rating": 82,
-    "accolades": [
-      "2x All-Star",
-      "All-NBA",
-      "5'9\" legend"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2014
   },
   {
-    "entryId": "marc-gasol-grizzlies-2nd-rounder",
+    "entryId": "marc-gasol-grizzlies-2013-second-rounders",
     "playerId": 186,
     "name": "Marc Gasol",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
       "Raptors",
       "Lakers"
     ],
-    "rating": 82,
+    "rating": 91,
     "accolades": [
-      "Champion",
-      "Defensive POY"
+      "DPOY",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "Spain",
-    "rings": 1
+    "rings": 0,
+    "season": 2013
   },
   {
-    "entryId": "gilbert-arenas-wizards-2nd-rounder",
+    "entryId": "gilbert-arenas-wizards-2006-second-rounders",
     "playerId": 104,
     "name": "Gilbert Arenas",
     "number": 0,
@@ -177,37 +184,40 @@
     "teams": [
       "Wizards"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "3x All-Star",
-      "Agent Zero"
+      "2x All-NBA",
+      "Most Improved",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2006
   },
   {
-    "entryId": "khris-middleton-bucks-2nd-rounder",
+    "entryId": "khris-middleton-bucks-2020-second-rounders",
     "playerId": 110,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 82,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "3x All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2020
   },
   {
-    "entryId": "alex-english-nuggets-2nd-rounder",
+    "entryId": "alex-english-nuggets-1982-second-rounders",
     "playerId": 101,
     "name": "Alex English",
     "number": 2,
@@ -219,38 +229,40 @@
     "teams": [
       "Nuggets"
     ],
-    "rating": 81,
+    "rating": 90,
     "accolades": [
-      "8x All-Star",
-      "Scoring Machine"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1982
   },
   {
-    "entryId": "michael-redd-bucks-2nd-rounder",
+    "entryId": "michael-redd-bucks-2006-second-rounders",
     "playerId": 383,
     "name": "Michael Redd",
     "number": 22,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2000s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 81,
+    "rating": 88,
     "accolades": [
-      "All-Star",
       "All-NBA",
-      "Olympic Gold 2008"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2006
   },
   {
-    "entryId": "dejounte-murray-spurs-2nd-rounder",
+    "entryId": "dejounte-murray-spurs-2022-second-rounders",
     "playerId": 286,
     "name": "Dejounte Murray",
     "number": 5,
@@ -265,70 +277,71 @@
       "Hawks",
       "Pelicans"
     ],
-    "rating": 81,
+    "rating": 89,
     "accolades": [
       "All-Star",
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2022
   },
   {
-    "entryId": "nikola-vucevic-magic-2nd-rounder",
+    "entryId": "nikola-vucevic-magic-2019-second-rounders",
     "playerId": 119,
     "name": "Nikola Vucevic",
     "number": 9,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Bulls"
     ],
-    "rating": 78,
+    "rating": 89,
     "accolades": [
-      "2x All-Star"
+      "All-Star"
     ],
     "country": "Montenegro",
-    "rings": 0
+    "rings": 0,
+    "season": 2019
   },
   {
-    "entryId": "mehmet-okur-pistons-2nd-rounder",
+    "entryId": "mehmet-okur-pistons-2004-second-rounders",
     "playerId": 387,
     "name": "Mehmet Okur",
     "number": 13,
     "positions": [
-      "C",
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Jazz"
     ],
-    "rating": 78,
+    "rating": 81,
     "accolades": [
-      "All-Star",
-      "Champion",
-      "Stretch-five pioneer"
+      "Champion"
     ],
     "country": "Turkey",
-    "rings": 1
+    "rings": 1,
+    "season": 2004
   },
   {
-    "entryId": "boris-diaw-hawks-2nd-rounder",
+    "entryId": "boris-diaw-hawks-2005-second-rounders",
     "playerId": 406,
     "name": "Boris Diaw",
     "number": 33,
     "positions": [
-      "PF",
+      "SG",
       "SF",
-      "C"
+      "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Hawks",
     "teams": [
       "Hawks",
@@ -337,46 +350,43 @@
       "Spurs",
       "Jazz"
     ],
-    "rating": 77,
-    "accolades": [
-      "Champion",
-      "MIP",
-      "Espresso connoisseur"
-    ],
+    "rating": 66,
+    "accolades": [],
     "country": "France",
-    "rings": 1
+    "rings": 0,
+    "season": 2005
   },
   {
-    "entryId": "jordan-clarkson-lakers-2nd-rounder",
+    "entryId": "jordan-clarkson-lakers-2015-second-rounders",
     "playerId": 159,
     "name": "Jordan Clarkson",
     "number": 0,
     "positions": [
+      "PG",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Jazz"
     ],
-    "rating": 77,
-    "accolades": [
-      "6th Man of the Year"
-    ],
+    "rating": 75,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2015
   },
   {
-    "entryId": "montrezl-harrell-rockets-2nd-rounder",
+    "entryId": "montrezl-harrell-rockets-2017-second-rounders",
     "playerId": 342,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Rockets",
     "teams": [
       "Rockets",
@@ -386,36 +396,36 @@
       "Hornets",
       "76ers"
     ],
-    "rating": 77,
-    "accolades": [
-      "6MOY"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2017
   },
   {
-    "entryId": "jeff-hornacek-suns-2nd-rounder",
+    "entryId": "jeff-hornacek-suns-1992-second-rounders",
     "playerId": 199,
     "name": "Jeff Hornacek",
     "number": 14,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Jazz"
     ],
-    "rating": 77,
+    "rating": 89,
     "accolades": [
-      "Sharpshooter"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1992
   },
   {
-    "entryId": "lance-stephenson-pacers-2nd-rounder",
+    "entryId": "lance-stephenson-pacers-2013-second-rounders",
     "playerId": 390,
     "name": "Lance Stephenson",
     "number": 1,
@@ -423,7 +433,7 @@
       "SG",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Pacers",
     "teams": [
       "Pacers",
@@ -434,13 +444,10 @@
       "Lakers",
       "Hawks"
     ],
-    "rating": 73,
-    "accolades": [
-      "Born Ready",
-      "Ear blower",
-      "Triple-double machine"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2013
   }
 ]

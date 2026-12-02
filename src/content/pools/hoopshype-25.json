@@ -1,13 +1,13 @@
 [
   {
-    "entryId": "michael-jordan-bulls-hoopshype-25",
+    "entryId": "michael-jordan-bulls-1991-hoopshype-25",
     "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -15,16 +15,16 @@
     ],
     "rating": 99,
     "accolades": [
-      "6x Champion",
-      "5x MVP",
-      "6x Finals MVP",
-      "10x Scoring Champ"
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 1,
+    "season": 1991
   },
   {
-    "entryId": "lebron-james-cavaliers-hoopshype-25",
+    "entryId": "lebron-james-cavaliers-2009-hoopshype-25",
     "playerId": 2,
     "name": "LeBron James",
     "number": 23,
@@ -40,240 +40,255 @@
     ],
     "rating": 98,
     "accolades": [
-      "2x MVP",
-      "All-Star",
-      "Scoring Champ"
+      "MVP",
+      "Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 0,
+    "season": 2009
   },
   {
-    "entryId": "kareem-abdul-jabbar-lakers-hoopshype-25",
+    "entryId": "kareem-abdul-jabbar-lakers-1977-hoopshype-25",
     "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Bucks"
     ],
-    "rating": 97,
+    "rating": 96,
     "accolades": [
-      "6x MVP",
-      "6x Champion",
-      "Former All-Time Scoring Leader"
+      "5x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 1,
+    "season": 1977
   },
   {
-    "entryId": "magic-johnson-lakers-hoopshype-25",
+    "entryId": "magic-johnson-lakers-1987-hoopshype-25",
     "playerId": 6,
     "name": "Magic Johnson",
     "number": 32,
     "positions": [
       "PG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "1980s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 96,
+    "rating": 97,
     "accolades": [
-      "5x Champion",
-      "3x MVP",
-      "Rookie Finals MVP"
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 4,
+    "season": 1987
   },
   {
-    "entryId": "larry-bird-celtics-hoopshype-25",
+    "entryId": "larry-bird-celtics-1984-hoopshype-25",
     "playerId": 7,
     "name": "Larry Bird",
     "number": 33,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "1980s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 96,
+    "rating": 98,
     "accolades": [
-      "3x Champion",
-      "3x MVP"
+      "MVP",
+      "2x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 3
+    "rings": 2,
+    "season": 1984
   },
   {
-    "entryId": "bill-russell-celtics-hoopshype-25",
+    "entryId": "bill-russell-celtics-1965-hoopshype-25",
     "playerId": 5,
     "name": "Bill Russell",
     "number": 6,
     "positions": [
       "C"
     ],
-    "era": "1950s-1960s",
+    "era": "1960s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
     "rating": 96,
     "accolades": [
-      "11x Champion",
-      "5x MVP"
+      "5x MVP",
+      "8x Champion",
+      "8x All-NBA"
     ],
     "country": "USA",
-    "rings": 11
+    "rings": 8,
+    "season": 1965
   },
   {
-    "entryId": "wilt-chamberlain-warriors-hoopshype-25",
+    "entryId": "wilt-chamberlain-warriors-1964-hoopshype-25",
     "playerId": 4,
     "name": "Wilt Chamberlain",
     "number": 13,
     "positions": [
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "76ers",
       "Lakers"
     ],
-    "rating": 97,
+    "rating": 96,
     "accolades": [
-      "4x MVP",
-      "100-Point Game",
-      "2x Champion"
+      "MVP",
+      "5x Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 1964
   },
   {
-    "entryId": "tim-duncan-spurs-hoopshype-25",
+    "entryId": "tim-duncan-spurs-2003-hoopshype-25",
     "playerId": 10,
     "name": "Tim Duncan",
     "number": 21,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 95,
+    "rating": 99,
     "accolades": [
-      "5x Champion",
       "2x MVP",
-      "The Big Fundamental"
+      "2x Champion",
+      "2x Finals MVP"
     ],
     "country": "U.S. Virgin Islands",
-    "rings": 5
+    "rings": 2,
+    "season": 2003
   },
   {
-    "entryId": "shaquille-oneal-lakers-hoopshype-25",
+    "entryId": "shaquille-o-neal-lakers-2000-hoopshype-25",
     "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Magic",
       "Heat"
     ],
-    "rating": 96,
+    "rating": 98,
     "accolades": [
-      "4x Champion",
       "MVP",
-      "3x Finals MVP"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "season": 2000
   },
   {
-    "entryId": "kobe-bryant-lakers-hoopshype-25",
+    "entryId": "kobe-bryant-lakers-2009-hoopshype-25",
     "playerId": 12,
     "name": "Kobe Bryant",
     "number": 24,
     "positions": [
       "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "5x Champion",
       "MVP",
-      "2x Finals MVP"
+      "4x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 4,
+    "season": 2009
   },
   {
-    "entryId": "hakeem-olajuwon-rockets-hoopshype-25",
+    "entryId": "hakeem-olajuwon-rockets-1994-hoopshype-25",
     "playerId": 13,
     "name": "Hakeem Olajuwon",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Rockets",
     "teams": [
       "Rockets"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "2x Champion",
       "MVP",
-      "2x Defensive POY"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "Nigeria",
-    "rings": 2
+    "rings": 1,
+    "season": 1994
   },
   {
-    "entryId": "stephen-curry-warriors-hoopshype-25",
+    "entryId": "stephen-curry-warriors-2015-hoopshype-25",
     "playerId": 17,
     "name": "Stephen Curry",
     "number": 30,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "4x Champion",
-      "2x MVP",
-      "Greatest Shooter Ever"
+      "MVP",
+      "Champion",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "season": 2015
   },
   {
-    "entryId": "kevin-durant-thunder-hoopshype-25",
+    "entryId": "kevin-durant-thunder-2014-hoopshype-25",
     "playerId": 16,
     "name": "Kevin Durant",
     "number": 35,
@@ -281,7 +296,7 @@
       "SF",
       "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Thunder",
     "teams": [
       "Thunder"
@@ -290,171 +305,183 @@
     "accolades": [
       "MVP",
       "4x Scoring Champ",
-      "All-Star"
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 2014
   },
   {
-    "entryId": "oscar-robertson-royals-hoopshype-25",
+    "entryId": "oscar-robertson-royals-1964-hoopshype-25",
     "playerId": 14,
     "name": "Oscar Robertson",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Royals",
     "teams": [
       "Royals",
       "Bucks"
     ],
-    "rating": 95,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "Champion",
-      "Triple-Double Season"
+      "4x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1964
   },
   {
-    "entryId": "jerry-west-lakers-hoopshype-25",
+    "entryId": "jerry-west-lakers-1966-hoopshype-25",
     "playerId": 15,
     "name": "Jerry West",
     "number": 44,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 94,
     "accolades": [
-      "The Logo",
-      "Finals MVP",
-      "14x All-Star"
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1966
   },
   {
-    "entryId": "julius-erving-sixers-hoopshype-25",
+    "entryId": "julius-erving-76ers-1981-hoopshype-25",
     "playerId": 25,
     "name": "Julius Erving",
     "number": 6,
     "positions": [
       "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Nets"
     ],
-    "rating": 93,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "Champion",
-      "Dr. J"
+      "2x Champion",
+      "3x ABA MVP"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 2,
+    "season": 1981
   },
   {
-    "entryId": "karl-malone-jazz-hoopshype-25",
+    "entryId": "karl-malone-jazz-1997-hoopshype-25",
     "playerId": 22,
     "name": "Karl Malone",
     "number": 32,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "Jazz",
     "teams": [
       "Jazz",
       "Lakers"
     ],
-    "rating": 92,
+    "rating": 94,
     "accolades": [
-      "2x MVP",
-      "The Mailman"
+      "MVP",
+      "10x All-NBA",
+      "10x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1997
   },
   {
-    "entryId": "moses-malone-sixers-hoopshype-25",
+    "entryId": "moses-malone-76ers-1983-hoopshype-25",
     "playerId": 32,
     "name": "Moses Malone",
     "number": 2,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Rockets"
     ],
-    "rating": 92,
+    "rating": 97,
     "accolades": [
       "3x MVP",
-      "Champion"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "season": 1983
   },
   {
-    "entryId": "charles-barkley-sixers-hoopshype-25",
+    "entryId": "charles-barkley-76ers-1990-hoopshype-25",
     "playerId": 21,
     "name": "Charles Barkley",
     "number": 34,
     "positions": [
+      "SF",
       "PF",
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Suns",
       "Rockets"
     ],
-    "rating": 92,
+    "rating": 93,
     "accolades": [
-      "MVP",
-      "11x All-Star"
+      "5x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1990
   },
   {
-    "entryId": "david-robinson-spurs-hoopshype-25",
+    "entryId": "david-robinson-spurs-1995-hoopshype-25",
     "playerId": 29,
     "name": "David Robinson",
     "number": 50,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "2x Champion",
-      "Defensive POY"
+      "DPOY",
+      "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 1995
   },
   {
-    "entryId": "giannis-antetokounmpo-bucks-hoopshype-25",
+    "entryId": "giannis-antetokounmpo-bucks-2021-hoopshype-25",
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 34,
@@ -463,22 +490,23 @@
       "SF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 96,
+    "rating": 97,
     "accolades": [
       "2x MVP",
       "Champion",
       "Finals MVP"
     ],
     "country": "Greece",
-    "rings": 1
+    "rings": 1,
+    "season": 2021
   },
   {
-    "entryId": "kevin-garnett-timberwolves-hoopshype-25",
+    "entryId": "kevin-garnett-timberwolves-2004-hoopshype-25",
     "playerId": 19,
     "name": "Kevin Garnett",
     "number": 21,
@@ -486,23 +514,24 @@
       "PF",
       "C"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Celtics"
     ],
-    "rating": 92,
+    "rating": 96,
     "accolades": [
-      "Champion",
       "MVP",
-      "Defensive POY"
+      "6x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2004
   },
   {
-    "entryId": "dirk-nowitzki-mavericks-hoopshype-25",
+    "entryId": "dirk-nowitzki-mavericks-2011-hoopshype-25",
     "playerId": 18,
     "name": "Dirk Nowitzki",
     "number": 41,
@@ -510,43 +539,45 @@
       "PF",
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Mavericks",
     "teams": [
       "Mavericks"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
-      "Champion",
       "MVP",
+      "Champion",
       "Finals MVP"
     ],
     "country": "Germany",
-    "rings": 1
+    "rings": 1,
+    "season": 2011
   },
   {
-    "entryId": "isiah-thomas-pistons-hoopshype-25",
+    "entryId": "isiah-thomas-pistons-1985-hoopshype-25",
     "playerId": 24,
     "name": "Isiah Thomas",
     "number": 11,
     "positions": [
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Pistons",
     "teams": [
       "Pistons"
     ],
     "rating": 92,
     "accolades": [
-      "2x Champion",
-      "Finals MVP"
+      "3x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 1985
   },
   {
-    "entryId": "dwyane-wade-heat-hoopshype-25",
+    "entryId": "dwyane-wade-heat-2006-hoopshype-25",
     "playerId": 20,
     "name": "Dwyane Wade",
     "number": 3,
@@ -554,17 +585,19 @@
       "SG",
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Heat",
     "teams": [
       "Heat"
     ],
-    "rating": 94,
+    "rating": 96,
     "accolades": [
-      "3x Champion",
-      "Finals MVP"
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 3
+    "rings": 1,
+    "season": 2006
   }
 ]

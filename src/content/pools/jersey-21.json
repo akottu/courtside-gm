@@ -1,49 +1,53 @@
 [
   {
-    "entryId": "tim-duncan-spurs-jersey-21",
+    "entryId": "tim-duncan-spurs-2003-jersey-21",
     "playerId": 10,
     "name": "Tim Duncan",
     "number": 21,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 95,
+    "rating": 99,
     "accolades": [
-      "5x Champion",
       "2x MVP",
-      "The Big Fundamental"
+      "2x Champion",
+      "2x Finals MVP"
     ],
     "country": "U.S. Virgin Islands",
-    "rings": 5
+    "rings": 2,
+    "season": 2003
   },
   {
-    "entryId": "joel-embiid-76ers-jersey-21",
+    "entryId": "joel-embiid-76ers-2023-jersey-21",
     "playerId": 45,
     "name": "Joel Embiid",
     "number": 21,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 92,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "Scoring Champ"
+      "2x Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2023
   },
   {
-    "entryId": "kevin-garnett-timberwolves-jersey-21",
+    "entryId": "kevin-garnett-timberwolves-2004-jersey-21",
     "playerId": 19,
     "name": "Kevin Garnett",
     "number": 21,
@@ -51,44 +55,47 @@
       "PF",
       "C"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Celtics"
     ],
-    "rating": 91,
+    "rating": 96,
     "accolades": [
-      "Champion",
       "MVP",
-      "Defensive POY"
+      "6x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 2004
   },
   {
-    "entryId": "dominique-wilkins-hawks-jersey-21",
+    "entryId": "dominique-wilkins-hawks-1986-jersey-21",
     "playerId": 38,
     "name": "Dominique Wilkins",
     "number": 21,
     "positions": [
       "SF"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Hawks",
     "teams": [
       "Hawks"
     ],
-    "rating": 88,
+    "rating": 91,
     "accolades": [
       "Scoring Champ",
-      "Human Highlight Film"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1986
   },
   {
-    "entryId": "dave-bing-pistons-jersey-21",
+    "entryId": "dave-bing-pistons-1971-jersey-21",
     "playerId": 256,
     "name": "Dave Bing",
     "number": 21,
@@ -96,65 +103,67 @@
       "PG",
       "SG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Bullets"
     ],
-    "rating": 81,
+    "rating": 90,
     "accolades": [
-      "7x All-Star",
+      "Scoring Champ",
+      "2x All-NBA",
       "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1971
   },
   {
-    "entryId": "bill-sharman-celtics-jersey-21",
+    "entryId": "bill-sharman-celtics-1957-jersey-21",
     "playerId": 269,
     "name": "Bill Sharman",
     "number": 21,
     "positions": [
       "SG"
     ],
-    "era": "1950s-1960s",
+    "era": "1950s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 81,
+    "rating": 90,
     "accolades": [
-      "4x Champion",
-      "7x Free-Throw Leader"
+      "Champion",
+      "4x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "season": 1957
   },
   {
-    "entryId": "vlade-divac-lakers-jersey-21",
+    "entryId": "vlade-divac-lakers-1994-jersey-21",
     "playerId": 193,
     "name": "Vlade Divac",
     "number": 21,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Kings"
     ],
-    "rating": 80,
-    "accolades": [
-      "All-Star",
-      "Passing Big"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1994
   },
   {
-    "entryId": "hassan-whiteside-heat-jersey-21",
+    "entryId": "hassan-whiteside-heat-2016-jersey-21",
     "playerId": 341,
     "name": "Hassan Whiteside",
     "number": 21,
@@ -167,15 +176,16 @@
       "Heat",
       "Trail Blazers"
     ],
-    "rating": 78,
+    "rating": 89,
     "accolades": [
-      "Blocks Leader"
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2016
   },
   {
-    "entryId": "thaddeus-young-76ers-jersey-21",
+    "entryId": "thaddeus-young-76ers-2012-jersey-21",
     "playerId": 458,
     "name": "Thaddeus Young",
     "number": 21,
@@ -183,7 +193,7 @@
       "PF",
       "SF"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -195,24 +205,22 @@
       "Raptors",
       "Suns"
     ],
-    "rating": 76,
-    "accolades": [
-      "20-year career",
-      "Ironman",
-      "Swiss army knife"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2012
   },
   {
-    "entryId": "marcus-camby-raptors-jersey-21",
+    "entryId": "marcus-camby-raptors-1997-jersey-21",
     "playerId": 131,
     "name": "Marcus Camby",
     "number": 21,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1990s-2010s",
+    "era": "1990s",
     "team": "Raptors",
     "teams": [
       "Raptors",
@@ -220,38 +228,35 @@
       "Nuggets",
       "Clippers"
     ],
-    "rating": 75,
-    "accolades": [
-      "Defensive POY"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1997
   },
   {
-    "entryId": "world-b-free-76ers-jersey-21",
+    "entryId": "world-b-free-76ers-1978-jersey-21",
     "playerId": 143,
     "name": "World B. Free",
     "number": 21,
     "positions": [
       "SG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Clippers",
       "Cavaliers"
     ],
-    "rating": 75,
-    "accolades": [
-      "All-Star",
-      "All-World"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1978
   },
   {
-    "entryId": "onyeka-okongwu-hawks-jersey-21",
+    "entryId": "onyeka-okongwu-hawks-2025-jersey-21",
     "playerId": 419,
     "name": "Onyeka Okongwu",
     "number": 21,
@@ -264,16 +269,14 @@
     "teams": [
       "Hawks"
     ],
-    "rating": 74,
-    "accolades": [
-      "Energy big",
-      "Shot-blocker"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2025
   },
   {
-    "entryId": "daniel-gafford-bulls-jersey-21",
+    "entryId": "daniel-gafford-bulls-2020-jersey-21",
     "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
@@ -287,23 +290,22 @@
       "Wizards",
       "Mavericks"
     ],
-    "rating": 74,
-    "accolades": [
-      "Lob threat",
-      "Shot-blocker"
-    ],
+    "rating": 67,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2020
   },
   {
-    "entryId": "pat-beverley-rockets-jersey-21",
+    "entryId": "pat-beverley-rockets-2017-jersey-21",
     "playerId": 411,
     "name": "Pat Beverley",
     "number": 21,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Rockets",
     "teams": [
       "Rockets",
@@ -313,13 +315,12 @@
       "76ers",
       "Bucks"
     ],
-    "rating": 73,
+    "rating": 86,
     "accolades": [
-      "Pest",
-      "Next 5 years are mine",
-      "All-Defensive"
+      "2x All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2017
   }
 ]

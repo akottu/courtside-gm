@@ -1,13 +1,13 @@
 [
   {
-    "entryId": "michael-jordan-bulls-bulls-vs-pistons",
+    "entryId": "michael-jordan-bulls-1991-bulls-vs-pistons",
     "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -15,16 +15,16 @@
     ],
     "rating": 99,
     "accolades": [
-      "6x Champion",
-      "5x MVP",
-      "6x Finals MVP",
-      "10x Scoring Champ"
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 1,
+    "season": 1991
   },
   {
-    "entryId": "scottie-pippen-bulls-bulls-vs-pistons",
+    "entryId": "scottie-pippen-bulls-1996-bulls-vs-pistons",
     "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
@@ -32,45 +32,49 @@
       "SF",
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
-      "6x Champion",
-      "Defensive POY"
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 4,
+    "season": 1996
   },
   {
-    "entryId": "dennis-rodman-bulls-bulls-vs-pistons",
+    "entryId": "dennis-rodman-bulls-1996-bulls-vs-pistons",
     "playerId": 183,
     "name": "Dennis Rodman",
     "number": 91,
     "positions": [
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Pistons",
       "Spurs"
     ],
-    "rating": 86,
+    "rating": 85,
     "accolades": [
-      "5x Champion",
-      "2x Defensive POY",
-      "7x Rebounding Champ"
+      "3x Champion",
+      "2x DPOY",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 3,
+    "season": 1996
   },
   {
-    "entryId": "derrick-rose-bulls-bulls-vs-pistons",
+    "entryId": "derrick-rose-bulls-2011-bulls-vs-pistons",
     "playerId": 337,
     "name": "Derrick Rose",
     "number": 1,
@@ -86,138 +90,141 @@
       "Pistons",
       "Grizzlies"
     ],
-    "rating": 88,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "3x All-Star",
-      "ROY"
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2011
   },
   {
-    "entryId": "horace-grant-bulls-bulls-vs-pistons",
+    "entryId": "horace-grant-bulls-1992-bulls-vs-pistons",
     "playerId": 361,
     "name": "Horace Grant",
     "number": 54,
     "positions": [
       "PF"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Magic",
       "Lakers"
     ],
-    "rating": 78,
+    "rating": 90,
     "accolades": [
-      "4x Champion",
-      "All-Defensive Team"
+      "2x Champion"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 2,
+    "season": 1992
   },
   {
-    "entryId": "artis-gilmore-bulls-bulls-vs-pistons",
+    "entryId": "artis-gilmore-bulls-1978-bulls-vs-pistons",
     "playerId": 96,
     "name": "Artis Gilmore",
     "number": 53,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Spurs"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "11x All-Star"
+      "Champion",
+      "ABA MVP",
+      "5x All-ABA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 1978
   },
   {
-    "entryId": "bob-love-bulls-bulls-vs-pistons",
+    "entryId": "bob-love-bulls-1971-bulls-vs-pistons",
     "playerId": 424,
     "name": "Bob Love",
     "number": 10,
     "positions": [
+      "PF",
       "SF"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Royals",
-      "Bulls",
       "SuperSonics",
       "Nets"
     ],
-    "rating": 80,
+    "rating": 89,
     "accolades": [
-      "3x All-Star",
-      "Bulls legend",
-      "3x All-NBA"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1971
   },
   {
-    "entryId": "toni-kukoc-bulls-bulls-vs-pistons",
+    "entryId": "toni-kukoc-bulls-1995-bulls-vs-pistons",
     "playerId": 194,
     "name": "Toni Kukoc",
     "number": 7,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls"
     ],
-    "rating": 80,
-    "accolades": [
-      "3x Champion",
-      "6th Man of the Year"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1995
   },
   {
-    "entryId": "luol-deng-bulls-bulls-vs-pistons",
+    "entryId": "luol-deng-bulls-2011-bulls-vs-pistons",
     "playerId": 117,
     "name": "Luol Deng",
     "number": 9,
     "positions": [
       "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Heat",
       "Lakers"
     ],
-    "rating": 76,
-    "accolades": [
-      "2x All-Star",
-      "All-Defense"
-    ],
+    "rating": 89,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2011
   },
   {
-    "entryId": "jimmy-butler-heat-bulls-vs-pistons",
+    "entryId": "jimmy-butler-heat-2022-bulls-vs-pistons",
     "playerId": 174,
     "name": "Jimmy Butler",
     "number": 22,
     "positions": [
-      "SF"
+      "SF",
+      "PF",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Heat",
     "teams": [
       "Heat",
@@ -225,81 +232,84 @@
       "Timberwolves",
       "76ers"
     ],
-    "rating": 89,
+    "rating": 92,
     "accolades": [
-      "6x All-Star",
-      "Playoff Riser"
+      "4x All-NBA",
+      "Most Improved",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2022
   },
   {
-    "entryId": "isiah-thomas-pistons-bulls-vs-pistons",
+    "entryId": "isiah-thomas-pistons-1985-bulls-vs-pistons",
     "playerId": 24,
     "name": "Isiah Thomas",
     "number": 11,
     "positions": [
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Pistons",
     "teams": [
       "Pistons"
     ],
-    "rating": 90,
+    "rating": 92,
     "accolades": [
-      "2x Champion",
-      "Finals MVP"
+      "3x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 1985
   },
   {
-    "entryId": "joe-dumars-pistons-bulls-vs-pistons",
+    "entryId": "joe-dumars-pistons-1989-bulls-vs-pistons",
     "playerId": 344,
     "name": "Joe Dumars",
     "number": 4,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Pistons",
     "teams": [
       "Pistons"
     ],
-    "rating": 83,
+    "rating": 91,
     "accolades": [
-      "6x All-Star",
-      "2x Champion",
-      "Finals MVP"
+      "Champion",
+      "Finals MVP",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 1989
   },
   {
-    "entryId": "bill-laimbeer-pistons-bulls-vs-pistons",
+    "entryId": "bill-laimbeer-pistons-1984-bulls-vs-pistons",
     "playerId": 356,
     "name": "Bill Laimbeer",
     "number": 40,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Pistons",
     "teams": [
       "Pistons"
     ],
-    "rating": 80,
+    "rating": 88,
     "accolades": [
-      "4x All-Star",
-      "2x Champion",
-      "Enforcer"
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1984
   },
   {
-    "entryId": "ben-wallace-pistons-bulls-vs-pistons",
+    "entryId": "ben-wallace-pistons-2003-bulls-vs-pistons",
     "playerId": 54,
     "name": "Ben Wallace",
     "number": 3,
@@ -307,109 +317,116 @@
       "C",
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons"
     ],
-    "rating": 80,
+    "rating": 93,
     "accolades": [
-      "Champion",
-      "4x Defensive POY"
+      "2x DPOY",
+      "2x All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2003
   },
   {
-    "entryId": "chauncey-billups-pistons-bulls-vs-pistons",
+    "entryId": "chauncey-billups-pistons-2004-bulls-vs-pistons",
     "playerId": 53,
     "name": "Chauncey Billups",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Nuggets"
     ],
-    "rating": 81,
+    "rating": 92,
     "accolades": [
       "Champion",
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 2004
   },
   {
-    "entryId": "richard-hamilton-pistons-bulls-vs-pistons",
+    "entryId": "richard-hamilton-pistons-2007-bulls-vs-pistons",
     "playerId": 88,
     "name": "Richard Hamilton",
     "number": 32,
     "positions": [
       "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Wizards"
     ],
-    "rating": 80,
+    "rating": 87,
     "accolades": [
       "Champion",
-      "3x All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 2007
   },
   {
-    "entryId": "grant-hill-pistons-bulls-vs-pistons",
+    "entryId": "grant-hill-pistons-1997-bulls-vs-pistons",
     "playerId": 75,
     "name": "Grant Hill",
     "number": 33,
     "positions": [
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Magic",
       "Suns"
     ],
-    "rating": 83,
+    "rating": 91,
     "accolades": [
-      "7x All-Star",
-      "Rookie of the Year"
+      "2x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1997
   },
   {
-    "entryId": "bob-lanier-pistons-bulls-vs-pistons",
+    "entryId": "bob-lanier-pistons-1974-bulls-vs-pistons",
     "playerId": 92,
     "name": "Bob Lanier",
     "number": 16,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Bucks"
     ],
-    "rating": 82,
+    "rating": 92,
     "accolades": [
-      "8x All-Star"
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1974
   },
   {
-    "entryId": "dave-bing-pistons-bulls-vs-pistons",
+    "entryId": "dave-bing-pistons-1971-bulls-vs-pistons",
     "playerId": 256,
     "name": "Dave Bing",
     "number": 21,
@@ -417,18 +434,20 @@
       "PG",
       "SG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Bullets"
     ],
-    "rating": 81,
+    "rating": 90,
     "accolades": [
-      "7x All-Star",
+      "Scoring Champ",
+      "2x All-NBA",
       "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1971
   }
 ]

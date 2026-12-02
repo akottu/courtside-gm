@@ -5,7 +5,10 @@ export interface Player {
   number: number;
   // 1-3 eligible positions, most natural first, e.g. ["PG", "SF", "PF"].
   positions: string[];
+  /** The decade(s) he played in ("1990s-2000s"); a season version's decade ("2000s"). */
   era: string;
+  /** A season version ("2009 Kobe Bryant"): the season's end year. Absent for players without one. */
+  season?: number;
   // The jersey team comes first (the player's iconic team, Shaq = Lakers);
   // the rest follow in career order.
   teams: string[];
@@ -53,7 +56,12 @@ export interface PoolEntry {
   country: string;
   rings: number;
   draftYear: number | null;
+  /** The season this entry is (its end year: 2009 is 2008-09), with that season's team, rating and honours so far. */
+  season?: number;
 }
+
+/** What a card shows for when he played: his season ("2009"), or his era for a player without one. */
+export const eraLabel = (p: Pick<Player, "era" | "season">): string => (p.season ? String(p.season) : p.era);
 
 /** Convert a PoolEntry to a Player (for draft, simulation, chemistry). */
 export function poolEntryToPlayer(entry: PoolEntry): Player {
@@ -63,6 +71,7 @@ export function poolEntryToPlayer(entry: PoolEntry): Player {
     number: entry.number,
     positions: entry.positions,
     era: entry.era,
+    ...(entry.season ? { season: entry.season } : {}),
     teams: [entry.team, ...entry.teams.filter((t) => t !== entry.team)],
     rating: entry.rating,
     accolades: entry.accolades,

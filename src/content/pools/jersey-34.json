@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "giannis-antetokounmpo-bucks-jersey-34",
+    "entryId": "giannis-antetokounmpo-bucks-2021-jersey-34",
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 34,
@@ -9,12 +9,12 @@
       "SF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 96,
+    "rating": 97,
     "accolades": [
       "2x MVP",
       "Champion",
@@ -22,90 +22,95 @@
     ],
     "country": "Greece",
     "rings": 1,
-    "draftYear": 2013
+    "draftYear": 2013,
+    "season": 2021
   },
   {
-    "entryId": "shaquille-oneal-lakers-jersey-34",
+    "entryId": "shaquille-o-neal-lakers-2000-jersey-34",
     "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Magic",
       "Heat"
     ],
-    "rating": 96,
+    "rating": 98,
     "accolades": [
-      "4x Champion",
       "MVP",
-      "3x Finals MVP"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": 1992
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
   },
   {
-    "entryId": "hakeem-olajuwon-rockets-jersey-34",
+    "entryId": "hakeem-olajuwon-rockets-1994-jersey-34",
     "playerId": 13,
     "name": "Hakeem Olajuwon",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Rockets",
     "teams": [
       "Rockets"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "2x Champion",
       "MVP",
-      "2x Defensive POY"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "Nigeria",
-    "rings": 2,
-    "draftYear": 1984
+    "rings": 1,
+    "draftYear": 1984,
+    "season": 1994
   },
   {
-    "entryId": "charles-barkley-sixers-jersey-34",
+    "entryId": "charles-barkley-76ers-1990-jersey-34",
     "playerId": 21,
     "name": "Charles Barkley",
     "number": 34,
     "positions": [
+      "SF",
       "PF",
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Suns",
       "Rockets"
     ],
-    "rating": 92,
+    "rating": 93,
     "accolades": [
-      "MVP",
-      "11x All-Star"
+      "5x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1984
+    "draftYear": 1984,
+    "season": 1990
   },
   {
-    "entryId": "ray-allen-bucks-jersey-34",
+    "entryId": "ray-allen-bucks-2001-jersey-34",
     "playerId": 35,
     "name": "Ray Allen",
     "number": 34,
     "positions": [
       "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Bucks",
     "teams": [
       "Bucks",
@@ -113,41 +118,45 @@
       "Celtics",
       "Heat"
     ],
-    "rating": 87,
+    "rating": 92,
     "accolades": [
-      "2x Champion",
-      "All-Time 3PT Leader"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": 1996
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2001
   },
   {
-    "entryId": "paul-pierce-celtics-jersey-34",
+    "entryId": "paul-pierce-celtics-2008-jersey-34",
     "playerId": 60,
     "name": "Paul Pierce",
     "number": 34,
     "positions": [
-      "SF"
+      "SF",
+      "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Nets",
       "Wizards"
     ],
-    "rating": 89,
+    "rating": 93,
     "accolades": [
       "Champion",
-      "Finals MVP"
+      "Finals MVP",
+      "3x All-NBA"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "terry-cummings-clippers-jersey-34",
+    "entryId": "terry-cummings-clippers-1983-jersey-34",
     "playerId": 426,
     "name": "Terry Cummings",
     "number": 34,
@@ -155,7 +164,7 @@
       "PF",
       "SF"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Clippers",
     "teams": [
       "Clippers",
@@ -166,18 +175,17 @@
       "Warriors",
       "Knicks"
     ],
-    "rating": 80,
+    "rating": 88,
     "accolades": [
-      "2x All-Star",
-      "ROY 1983",
-      "20/10 player"
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1983
   },
   {
-    "entryId": "xavier-mcdaniel-supersonics-jersey-34",
+    "entryId": "xavier-mcdaniel-supersonics-1988-jersey-34",
     "playerId": 436,
     "name": "Xavier McDaniel",
     "number": 34,
@@ -185,7 +193,7 @@
       "SF",
       "PF"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
@@ -193,18 +201,17 @@
       "Celtics",
       "Knicks"
     ],
-    "rating": 80,
+    "rating": 86,
     "accolades": [
-      "All-Star",
-      "X-Man",
-      "Physical enforcer"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1988
   },
   {
-    "entryId": "charles-oakley-bulls-jersey-34",
+    "entryId": "charles-oakley-bulls-1988-jersey-34",
     "playerId": 465,
     "name": "Charles Oakley",
     "number": 34,
@@ -212,7 +219,7 @@
       "PF",
       "C"
     ],
-    "era": "1980s-2000s",
+    "era": "1980s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -222,24 +229,21 @@
       "Rockets"
     ],
     "rating": 79,
-    "accolades": [
-      "All-Star",
-      "Enforcer",
-      "MJ's bodyguard"
-    ],
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1988
   },
   {
-    "entryId": "javale-mcgee-wizards-jersey-34",
+    "entryId": "javale-mcgee-wizards-2011-jersey-34",
     "playerId": 507,
     "name": "JaVale McGee",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Wizards",
     "teams": [
       "Wizards",
@@ -251,48 +255,44 @@
       "Suns",
       "Kings"
     ],
-    "rating": 73,
-    "accolades": [
-      "3x Champion",
-      "Shaqtin' MVP",
-      "From meme to ring collector"
-    ],
+    "rating": 79,
+    "accolades": [],
     "country": "USA",
-    "rings": 3,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
   },
   {
-    "entryId": "michael-olowokandi-clippers-jersey-34",
+    "entryId": "michael-olowokandi-clippers-2003-jersey-34",
     "playerId": 209,
     "name": "Michael Olowokandi",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Clippers",
     "teams": [
       "Clippers",
       "Timberwolves",
       "Celtics"
     ],
-    "rating": 66,
-    "accolades": [
-      "#1 Pick, 1998"
-    ],
+    "rating": 56,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2003
   },
   {
-    "entryId": "hasheem-thabeet-grizzlies-jersey-34",
+    "entryId": "hasheem-thabeet-grizzlies-2010-jersey-34",
     "playerId": 207,
     "name": "Hasheem Thabeet",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
@@ -300,13 +300,11 @@
       "Trail Blazers",
       "Thunder"
     ],
-    "rating": 65,
-    "accolades": [
-      "#2 Pick, 2009",
-      "Short-Lived Top Pick"
-    ],
+    "rating": 64,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2010
   }
 ]

@@ -3,7 +3,7 @@ import { IconText } from "@/components/ui/Icon";
 import TraitChip, { TraitNote } from "@/components/ui/TraitChip";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import { tierBorder, tierText } from "@/components/ui/tierStyle";
-import { ROSTER_POSITIONS } from "@/domain/types";
+import { eraLabel, ROSTER_POSITIONS } from "@/domain/types";
 import type { Player } from "@/domain/types";
 
 // The card backgrounds (neutral-900 to neutral-950), drawn inside the metal border.
@@ -95,7 +95,7 @@ export default function PlayerCard({
             )}
           </div>
           <p className="truncate text-3xs leading-tight text-neutral-500">
-            {player.positions.join("/")} &middot; {player.era}
+            {player.positions.join("/")} &middot; {eraLabel(player)}
           </p>
           <TraitChip playerId={player.id} />
         </div>
@@ -154,7 +154,7 @@ export default function PlayerCard({
           <div className="min-w-0 flex-1">
             <h3 className="truncate text-base font-bold leading-tight text-white">{player.name}</h3>
             <p className="text-xs leading-snug text-neutral-400">
-              {player.positions.join("/")} &middot; {player.era}
+              {player.positions.join("/")} &middot; {eraLabel(player)}
             </p>
             {player.accolades.length > 0 && (
               <div className="mt-1 flex flex-wrap gap-1">
@@ -235,7 +235,7 @@ export default function PlayerCard({
         <div className="min-w-0 max-w-full">
           <h3 className="text-xl font-bold text-white">{player.name}</h3>
           <p className="text-sm text-neutral-400">
-            {player.positions.join("/")} &middot; {player.era}
+            {player.positions.join("/")} &middot; {eraLabel(player)}
           </p>
         </div>
 

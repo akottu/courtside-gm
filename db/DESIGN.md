@@ -130,7 +130,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 |---|---|
 | `franchise_teams` | One team per GM per month: roster, spent, version |
 | `franchise_checkins` | Each day a GM opened the board (only the GM reads their own) |
-| `franchise_lots` | Every lot ever on a month's board; a unique index allows one open lot per slot, which stops two servers refilling the same slot |
+| `franchise_lots` | Every lot ever on a month's board, each a player's season version (`season`); a unique index allows one open lot per slot, which stops two servers refilling the same slot |
 | `franchise_results` | A finished month's standings and bracket |
 
 ### 09 Site

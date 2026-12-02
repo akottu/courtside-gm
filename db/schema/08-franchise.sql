@@ -30,6 +30,8 @@ create table if not exists public.franchise_lots (
   slot integer not null,
   tier text not null,
   player_id integer not null,
+  -- The player's season version ("2009" Kobe); null for lots listed before versions.
+  season integer,
   start_price integer not null,
   listed_at timestamptz not null default now(),
   claimed_by uuid references public.profiles (id) on delete set null,

@@ -1,302 +1,325 @@
 [
   {
-    "entryId": "kevin-durant-supersonics-thunder-suns-legends",
+    "entryId": "kevin-durant-suns-2024-suns-legends",
     "playerId": 16,
     "name": "Kevin Durant",
     "number": 35,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "2000s-2020s",
+    "era": "2020s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "SuperSonics/Thunder",
-      "Warriors",
-      "Suns"
+      "Warriors"
     ],
-    "rating": 92,
+    "rating": 90,
     "accolades": [
-      "2x Champion",
       "MVP",
+      "2x Champion",
       "2x Finals MVP"
     ],
     "country": "USA",
     "rings": 2,
-    "draftYear": 2007
+    "draftYear": 2007,
+    "season": 2024
   },
   {
-    "entryId": "charles-barkley-76ers-suns-legends",
+    "entryId": "charles-barkley-suns-1993-suns-legends",
     "playerId": 21,
     "name": "Charles Barkley",
     "number": 34,
     "positions": [
       "PF",
-      "C"
+      "C",
+      "SF"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
-      "76ers",
       "Suns",
+      "76ers",
       "Rockets"
     ],
-    "rating": 92,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "11x All-Star"
+      "8x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1984
+    "draftYear": 1984,
+    "season": 1993
   },
   {
-    "entryId": "chris-paul-hornets-suns-legends",
+    "entryId": "chris-paul-suns-2021-suns-legends",
     "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2020s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Hornets",
       "Clippers",
-      "Rockets",
-      "Suns"
+      "Rockets"
     ],
-    "rating": 87,
+    "rating": 91,
     "accolades": [
-      "Assists Leader",
-      "Steals Leader"
+      "10x All-NBA",
+      "Rookie of the Year",
+      "11x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2005
+    "draftYear": 2005,
+    "season": 2021
   },
   {
-    "entryId": "steve-nash-suns-suns-legends",
+    "entryId": "steve-nash-suns-2005-suns-legends",
     "playerId": 34,
     "name": "Steve Nash",
     "number": 13,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Mavericks"
     ],
-    "rating": 89,
+    "rating": 94,
     "accolades": [
-      "2x MVP",
-      "Assists Leader"
+      "MVP",
+      "3x All-NBA",
+      "3x All-Star"
     ],
     "country": "Canada",
     "rings": 0,
-    "draftYear": 1996
+    "draftYear": 1996,
+    "season": 2005
   },
   {
-    "entryId": "vince-carter-raptors-suns-legends",
+    "entryId": "vince-carter-suns-2011-suns-legends",
     "playerId": 55,
     "name": "Vince Carter",
     "number": 15,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "1990s-2010s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Raptors",
-      "Nets",
-      "Suns"
+      "Nets"
     ],
-    "rating": 76,
+    "rating": 81,
     "accolades": [
-      "8x All-Star",
-      "Dunk Legend"
+      "2x All-NBA",
+      "Rookie of the Year",
+      "8x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2011
   },
   {
-    "entryId": "joe-johnson-suns-suns-legends",
+    "entryId": "joe-johnson-suns-2005-suns-legends",
     "playerId": 73,
     "name": "Joe Johnson",
     "number": 2,
     "positions": [
+      "SF",
       "SG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Hawks",
       "Nets"
     ],
-    "rating": 81,
-    "accolades": [
-      "7x All-Star",
-      "Iso Joe"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "jason-kidd-nets-suns-legends",
+    "entryId": "jason-kidd-suns-1999-suns-legends",
     "playerId": 74,
     "name": "Jason Kidd",
     "number": 5,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2010s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Nets",
       "Mavericks",
-      "Suns",
       "Knicks"
     ],
-    "rating": 85,
+    "rating": 91,
     "accolades": [
-      "Champion",
-      "Assists Leader"
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
   },
   {
-    "entryId": "grant-hill-pistons-suns-legends",
+    "entryId": "grant-hill-suns-2008-suns-legends",
     "playerId": 75,
     "name": "Grant Hill",
     "number": 33,
     "positions": [
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Pistons",
-      "Magic",
-      "Suns"
+      "Magic"
     ],
-    "rating": 83,
+    "rating": 84,
     "accolades": [
-      "7x All-Star",
-      "Rookie of the Year"
+      "5x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "penny-hardaway-magic-suns-legends",
+    "entryId": "penny-hardaway-suns-2000-suns-legends",
     "playerId": 76,
     "name": "Penny Hardaway",
     "number": 1,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
-      "Magic",
-      "Suns"
+      "Suns",
+      "Magic"
     ],
-    "rating": 82,
+    "rating": 88,
     "accolades": [
-      "4x All-Star",
-      "All-NBA First Team"
+      "3x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "shawn-marion-suns-suns-legends",
+    "entryId": "shawn-marion-suns-2005-suns-legends",
     "playerId": 81,
     "name": "Shawn Marion",
     "number": 31,
     "positions": [
+      "PF",
       "SF"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Heat",
       "Mavericks"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "Champion",
-      "4x All-Star",
-      "The Matrix"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "amar-e-stoudemire-suns-suns-legends",
+    "entryId": "amar-e-stoudemire-suns-2005-suns-legends",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
     "positions": [
+      "C",
       "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Knicks"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "6x All-Star",
-      "Rookie of the Year"
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "kevin-johnson-suns-suns-legends",
+    "entryId": "kevin-johnson-suns-1990-suns-legends",
     "playerId": 84,
     "name": "Kevin Johnson",
     "number": 7,
     "positions": [
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
       "Suns"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "3x All-Star",
-      "Elite Scorer"
+      "2x All-NBA",
+      "Most Improved",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1990
   },
   {
-    "entryId": "p-j-tucker-suns-suns-legends",
+    "entryId": "p-j-tucker-suns-2014-suns-legends",
     "playerId": 115,
     "name": "P.J. Tucker",
     "number": 17,
     "positions": [
+      "SF",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
       "Suns",
@@ -304,202 +327,219 @@
       "Bucks",
       "Heat"
     ],
-    "rating": 74,
-    "accolades": [
-      "Champion",
-      "Corner 3 Specialist"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2014
   },
   {
-    "entryId": "stephon-marbury-timberwolves-suns-legends",
+    "entryId": "stephon-marbury-suns-2003-suns-legends",
     "playerId": 127,
     "name": "Stephon Marbury",
     "number": 3,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Timberwolves",
       "Nets",
-      "Suns",
       "Knicks"
     ],
-    "rating": 78,
+    "rating": 88,
     "accolades": [
+      "2x All-NBA",
       "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2003
   },
   {
-    "entryId": "dan-majerle-suns-suns-legends",
+    "entryId": "dan-majerle-suns-1992-suns-legends",
     "playerId": 140,
     "name": "Dan Majerle",
     "number": 9,
     "positions": [
+      "SF",
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Heat"
     ],
-    "rating": 76,
+    "rating": 89,
     "accolades": [
-      "3x All-Star"
+      "All-Star",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1992
   },
   {
-    "entryId": "paul-westphal-celtics-suns-legends",
+    "entryId": "paul-westphal-suns-1977-suns-legends",
     "playerId": 144,
     "name": "Paul Westphal",
     "number": 44,
     "positions": [
+      "PG",
       "SG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Suns",
     "teams": [
-      "Celtics",
-      "Suns"
+      "Suns",
+      "Celtics"
     ],
-    "rating": 76,
+    "rating": 91,
     "accolades": [
-      "4x All-Star"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
   },
   {
-    "entryId": "connie-hawkins-suns-suns-legends",
+    "entryId": "connie-hawkins-suns-1970-suns-legends",
     "playerId": 145,
     "name": "Connie Hawkins",
     "number": 42,
     "positions": [
-      "SF"
+      "SF",
+      "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Lakers"
     ],
-    "rating": 76,
+    "rating": 89,
     "accolades": [
-      "All-Star",
-      "Playground Legend"
+      "Champion",
+      "ABA MVP",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "marcus-morris-suns-suns-legends",
+    "entryId": "marcus-morris-suns-2014-suns-legends",
     "playerId": 148,
     "name": "Marcus Morris",
     "number": 13,
     "positions": [
+      "SF",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Pistons",
       "Clippers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Solid Wing Scorer"
-    ],
+    "rating": 77,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2014
   },
   {
-    "entryId": "devin-booker-suns-suns-legends",
+    "entryId": "devin-booker-suns-2022-suns-legends",
     "playerId": 165,
     "name": "Devin Booker",
     "number": 1,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Suns",
     "teams": [
       "Suns"
     ],
-    "rating": 91,
+    "rating": 90,
     "accolades": [
-      "3x All-Star",
-      "Elite Scorer"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2015
-  },
-  {
-    "entryId": "bradley-beal-wizards-suns-legends",
-    "playerId": 189,
-    "name": "Bradley Beal",
-    "number": 3,
-    "positions": [
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Suns",
-    "teams": [
-      "Wizards",
-      "Suns"
-    ],
-    "rating": 83,
-    "accolades": [
+      "All-NBA",
       "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": 2015,
+    "season": 2022
   },
   {
-    "entryId": "jeff-hornacek-suns-suns-legends",
+    "entryId": "bradley-beal-suns-2024-suns-legends",
+    "playerId": 189,
+    "name": "Bradley Beal",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Wizards"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "jeff-hornacek-suns-1992-suns-legends",
     "playerId": 199,
     "name": "Jeff Hornacek",
     "number": 14,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Jazz"
     ],
-    "rating": 77,
+    "rating": 89,
     "accolades": [
-      "Sharpshooter"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1992
   },
   {
-    "entryId": "dragan-bender-suns-suns-legends",
+    "entryId": "dragan-bender-suns-2017-suns-legends",
     "playerId": 226,
     "name": "Dragan Bender",
     "number": 35,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
     "era": "2010s",
     "team": "Suns",
@@ -507,90 +547,86 @@
       "Suns",
       "Bucks"
     ],
-    "rating": 66,
-    "accolades": [
-      "#4 Pick, 2016"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "wesley-johnson-timberwolves-suns-legends",
+    "entryId": "wesley-johnson-suns-2013-suns-legends",
     "playerId": 227,
     "name": "Wesley Johnson",
     "number": 4,
     "positions": [
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "2010s",
     "team": "Suns",
     "teams": [
-      "Timberwolves",
       "Suns",
+      "Timberwolves",
       "Lakers",
       "Clippers"
     ],
-    "rating": 69,
-    "accolades": [
-      "#4 Pick, 2010"
-    ],
+    "rating": 52,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2013
   },
   {
-    "entryId": "william-bedford-suns-suns-legends",
+    "entryId": "william-bedford-suns-1987-suns-legends",
     "playerId": 239,
     "name": "William Bedford",
     "number": 50,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Pistons",
       "Clippers"
     ],
-    "rating": 66,
-    "accolades": [
-      "#6 Pick, 1986"
-    ],
+    "rating": 51,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1987
   },
   {
-    "entryId": "sebastian-telfair-trail-blazers-suns-legends",
+    "entryId": "sebastian-telfair-suns-2013-suns-legends",
     "playerId": 245,
     "name": "Sebastian Telfair",
     "number": 31,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Trail Blazers",
       "Celtics",
       "Timberwolves",
       "Clippers",
-      "Suns",
       "Raptors"
     ],
-    "rating": 66,
-    "accolades": [
-      "Prep-to-Pro Hype",
-      "#13 Pick, 2004"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2013
   },
   {
-    "entryId": "marcus-banks-celtics-suns-legends",
+    "entryId": "marcus-banks-suns-2007-suns-legends",
     "playerId": 247,
     "name": "Marcus Banks",
     "number": 3,
@@ -600,21 +636,20 @@
     "era": "2000s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Celtics",
       "Timberwolves",
-      "Suns",
       "Heat"
     ],
-    "rating": 65,
-    "accolades": [
-      "#13 Pick, 2003"
-    ],
+    "rating": 52,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "mikal-bridges-suns-suns-legends",
+    "entryId": "mikal-bridges-suns-2022-suns-legends",
     "playerId": 278,
     "name": "Mikal Bridges",
     "number": 1,
@@ -629,16 +664,17 @@
       "Nets",
       "Knicks"
     ],
-    "rating": 84,
+    "rating": 89,
     "accolades": [
       "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "deandre-ayton-suns-suns-legends",
+    "entryId": "deandre-ayton-suns-2022-suns-legends",
     "playerId": 312,
     "name": "Deandre Ayton",
     "number": 22,
@@ -651,42 +687,42 @@
       "Suns",
       "Trail Blazers"
     ],
-    "rating": 79,
-    "accolades": [
-      "Finals appearance"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "dennis-johnson-supersonics-suns-legends",
+    "entryId": "dennis-johnson-suns-1981-suns-legends",
     "playerId": 321,
     "name": "Dennis Johnson",
     "number": 24,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "Suns",
     "teams": [
-      "SuperSonics",
       "Suns",
+      "SuperSonics",
       "Celtics"
     ],
-    "rating": 85,
+    "rating": 90,
     "accolades": [
-      "5x All-Star",
-      "3x Champion",
-      "Finals MVP"
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 3,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1981
   },
   {
-    "entryId": "eric-bledsoe-clippers-suns-legends",
+    "entryId": "eric-bledsoe-suns-2015-suns-legends",
     "playerId": 340,
     "name": "Eric Bledsoe",
     "number": 2,
@@ -697,19 +733,20 @@
     "era": "2010s",
     "team": "Suns",
     "teams": [
-      "Clippers",
       "Suns",
+      "Clippers",
       "Bucks",
       "Pelicans"
     ],
-    "rating": 78,
+    "rating": 87,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "tom-chambers-suns-suns-legends",
+    "entryId": "tom-chambers-suns-1989-suns-legends",
     "playerId": 359,
     "name": "Tom Chambers",
     "number": 24,
@@ -717,24 +754,25 @@
       "PF",
       "SF"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Suns",
     "teams": [
       "Suns",
       "SuperSonics",
       "Clippers"
     ],
-    "rating": 80,
+    "rating": 88,
     "accolades": [
-      "4x All-Star",
-      "All-Star MVP"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1989
   },
   {
-    "entryId": "cedric-ceballos-suns-suns-legends",
+    "entryId": "cedric-ceballos-suns-1994-suns-legends",
     "playerId": 365,
     "name": "Cedric Ceballos",
     "number": 23,
@@ -748,85 +786,83 @@
       "Lakers",
       "Mavericks"
     ],
-    "rating": 76,
-    "accolades": [
-      "All-Star",
-      "Slam Dunk Champion"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1994
   },
   {
-    "entryId": "antonio-mcdyess-nuggets-suns-legends",
+    "entryId": "antonio-mcdyess-suns-1998-suns-legends",
     "playerId": 373,
     "name": "Antonio McDyess",
     "number": 24,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
-      "Nuggets",
       "Suns",
+      "Nuggets",
       "Knicks",
       "Pistons",
       "Spurs"
     ],
-    "rating": 79,
-    "accolades": [
-      "2x All-Star",
-      "Athletic big man"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1998
   },
   {
-    "entryId": "tom-gugliotta-bullets-suns-legends",
+    "entryId": "tom-gugliotta-suns-1999-suns-legends",
     "playerId": 376,
     "name": "Tom Gugliotta",
     "number": 24,
     "positions": [
       "PF",
+      "C",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Bullets",
       "Timberwolves",
-      "Suns",
       "Jazz",
       "Celtics",
       "Hawks"
     ],
-    "rating": 77,
+    "rating": 85,
     "accolades": [
-      "All-Star",
-      "20/10 season"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1999
   },
   {
-    "entryId": "tyson-chandler-bulls-suns-legends",
+    "entryId": "tyson-chandler-suns-2017-suns-legends",
     "playerId": 380,
     "name": "Tyson Chandler",
     "number": 6,
     "positions": [
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Bulls",
       "Hornets",
       "Mavericks",
       "Knicks",
-      "Suns",
       "Lakers",
       "Rockets"
     ],
@@ -834,14 +870,15 @@
     "accolades": [
       "Champion",
       "DPOY",
-      "All-Star"
+      "All-NBA"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "jason-richardson-warriors-suns-legends",
+    "entryId": "jason-richardson-suns-2010-suns-legends",
     "playerId": 382,
     "name": "Jason Richardson",
     "number": 23,
@@ -849,23 +886,21 @@
       "SG",
       "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Warriors",
       "Bobcats",
-      "Suns",
       "Magic",
       "76ers"
     ],
-    "rating": 79,
-    "accolades": [
-      "2x Dunk Champion",
-      "We Believe Warriors"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2010
   },
   {
     "entryId": "danny-granger-pacers-suns-legends",
@@ -894,18 +929,18 @@
     "draftYear": null
   },
   {
-    "entryId": "isaiah-thomas-kings-suns-legends",
+    "entryId": "isaiah-thomas-suns-2015-suns-legends",
     "playerId": 392,
     "name": "Isaiah Thomas",
     "number": 4,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
-      "Kings",
       "Suns",
+      "Kings",
       "Celtics",
       "Cavaliers",
       "Lakers",
@@ -914,27 +949,24 @@
       "Hornets",
       "Mavericks"
     ],
-    "rating": 82,
-    "accolades": [
-      "2x All-Star",
-      "All-NBA",
-      "5'9\" legend",
-      "IT4"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "derrick-jones-jr-suns-suns-legends",
+    "entryId": "derrick-jones-jr-suns-2017-suns-legends",
     "playerId": 394,
     "name": "Derrick Jones Jr.",
     "number": 5,
     "positions": [
       "SF",
+      "SG",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
       "Suns",
@@ -944,164 +976,153 @@
       "Mavericks",
       "Clippers"
     ],
-    "rating": 72,
-    "accolades": [
-      "Dunk Champion",
-      "Athletic freak"
-    ],
+    "rating": 67,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "michael-beasley-heat-suns-legends",
+    "entryId": "michael-beasley-suns-2013-suns-legends",
     "playerId": 400,
     "name": "Michael Beasley",
     "number": 30,
     "positions": [
-      "PF",
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Heat",
       "Timberwolves",
-      "Suns",
       "Rockets",
       "Bucks",
       "Knicks",
       "Lakers"
     ],
-    "rating": 73,
-    "accolades": [
-      "#2 Pick 2008",
-      "50-point G League game",
-      "Pure talent"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2013
   },
   {
-    "entryId": "jimmer-fredette-kings-suns-legends",
+    "entryId": "jimmer-fredette-suns-2019-suns-legends",
     "playerId": 401,
     "name": "Jimmer Fredette",
     "number": 16,
     "positions": [
+      "SG",
       "PG",
-      "SG"
+      "SF"
     ],
     "era": "2010s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Kings",
       "Bulls",
       "Pelicans",
-      "Knicks",
-      "Suns"
+      "Knicks"
     ],
-    "rating": 67,
-    "accolades": [
-      "College legend",
-      "Jimmermania",
-      "Shanghai Sharks star"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2019
   },
   {
-    "entryId": "pj-tucker-raptors-suns-legends",
+    "entryId": "pj-tucker-suns-2014-suns-legends",
     "playerId": 405,
     "name": "PJ Tucker",
     "number": 17,
     "positions": [
-      "PF",
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
-      "Raptors",
       "Suns",
+      "Raptors",
       "Rockets",
       "Bucks",
       "76ers",
       "Clippers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Champion",
-      "Corner specialist",
-      "Sneaker king"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
   },
   {
-    "entryId": "boris-diaw-hawks-suns-legends",
+    "entryId": "boris-diaw-suns-2006-suns-legends",
     "playerId": 406,
     "name": "Boris Diaw",
     "number": 33,
     "positions": [
       "PF",
-      "SF",
-      "C"
+      "C",
+      "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
-      "Hawks",
       "Suns",
+      "Hawks",
       "Bobcats",
       "Spurs",
       "Jazz"
     ],
-    "rating": 77,
+    "rating": 88,
     "accolades": [
-      "Champion",
-      "MIP",
-      "Espresso connoisseur",
-      "Point-center"
+      "Most Improved"
     ],
     "country": "France",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "danny-manning-clippers-suns-legends",
+    "entryId": "danny-manning-suns-1998-suns-legends",
     "playerId": 431,
     "name": "Danny Manning",
     "number": 5,
     "positions": [
       "PF",
+      "C",
       "SF"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Clippers",
       "Hawks",
-      "Suns",
       "Bucks",
       "Jazz",
       "Mavericks",
       "Pistons"
     ],
-    "rating": 79,
+    "rating": 85,
     "accolades": [
-      "#1 Pick 1988",
-      "All-Star",
-      "NCAA champion"
+      "Sixth Man of the Year",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1998
   },
   {
-    "entryId": "larry-nance-suns-suns-legends",
+    "entryId": "larry-nance-suns-1984-suns-legends",
     "playerId": 432,
     "name": "Larry Nance",
     "number": 22,
@@ -1109,77 +1130,71 @@
       "PF",
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Cavaliers"
     ],
-    "rating": 80,
-    "accolades": [
-      "3x All-Star",
-      "First Dunk Champion",
-      "All-Defensive"
-    ],
+    "rating": 89,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1984
   },
   {
-    "entryId": "cliff-robinson-trail-blazers-suns-legends",
+    "entryId": "cliff-robinson-suns-1999-suns-legends",
     "playerId": 433,
     "name": "Cliff Robinson",
     "number": 3,
     "positions": [
-      "PF",
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
-      "Trail Blazers",
       "Suns",
+      "Trail Blazers",
       "Pistons",
       "Warriors",
       "Nets"
     ],
-    "rating": 78,
+    "rating": 87,
     "accolades": [
-      "All-Star",
       "Sixth Man of the Year",
-      "Uncle Cliffy"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1999
   },
   {
-    "entryId": "wayman-tisdale-pacers-suns-legends",
+    "entryId": "wayman-tisdale-suns-1996-suns-legends",
     "playerId": 434,
     "name": "Wayman Tisdale",
     "number": 23,
     "positions": [
       "PF"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Pacers",
-      "Kings",
-      "Suns"
+      "Kings"
     ],
-    "rating": 77,
-    "accolades": [
-      "All-Star",
-      "Smooth jazz musician",
-      "Olympic gold"
-    ],
+    "rating": 55,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "xavier-mcdaniel-supersonics-suns-legends",
+    "entryId": "xavier-mcdaniel-suns-1991-suns-legends",
     "playerId": 436,
     "name": "Xavier McDaniel",
     "number": 34,
@@ -1187,61 +1202,57 @@
       "SF",
       "PF"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
-      "SuperSonics",
       "Suns",
+      "SuperSonics",
       "Celtics",
       "Knicks"
     ],
-    "rating": 80,
+    "rating": 75,
     "accolades": [
-      "All-Star",
-      "X-Man",
-      "Physical enforcer"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1991
   },
   {
-    "entryId": "ricky-rubio-timberwolves-suns-legends",
+    "entryId": "ricky-rubio-suns-2020-suns-legends",
     "playerId": 439,
     "name": "Ricky Rubio",
     "number": 9,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Timberwolves",
       "Jazz",
-      "Suns",
       "Cavaliers",
       "Pacers"
     ],
-    "rating": 78,
-    "accolades": [
-      "Flashy passer",
-      "Spanish flair",
-      "FIBA World Cup MVP"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "Spain",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "goran-dragic-suns-suns-legends",
+    "entryId": "goran-dragic-suns-2014-suns-legends",
     "playerId": 440,
     "name": "Goran Dragic",
     "number": 7,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
       "Suns",
@@ -1252,46 +1263,44 @@
       "Bucks",
       "Bulls"
     ],
-    "rating": 80,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "MIP",
-      "The Dragon"
+      "All-NBA",
+      "Most Improved"
     ],
     "country": "Slovenia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2014
   },
   {
-    "entryId": "kelly-oubre-jr-wizards-suns-legends",
+    "entryId": "kelly-oubre-jr-suns-2020-suns-legends",
     "playerId": 443,
     "name": "Kelly Oubre Jr.",
     "number": 12,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Suns",
     "teams": [
-      "Wizards",
       "Suns",
+      "Wizards",
       "Warriors",
       "Hornets",
       "76ers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Tsunami Papi",
-      "Fashion icon",
-      "Athletic wing"
-    ],
+    "rating": 73,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "richaun-holmes-76ers-suns-legends",
+    "entryId": "richaun-holmes-suns-2019-suns-legends",
     "playerId": 456,
     "name": "Richaun Holmes",
     "number": 22,
@@ -1299,72 +1308,68 @@
       "C",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
-      "76ers",
       "Suns",
+      "76ers",
       "Kings",
       "Mavericks",
       "Cavaliers"
     ],
-    "rating": 73,
-    "accolades": [
-      "Energy center",
-      "Efficient scorer"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2019
   },
   {
-    "entryId": "thaddeus-young-76ers-suns-legends",
+    "entryId": "thaddeus-young-suns-2024-suns-legends",
     "playerId": 458,
     "name": "Thaddeus Young",
     "number": 21,
     "positions": [
       "PF",
+      "C",
       "SF"
     ],
-    "era": "2000s-2020s",
+    "era": "2020s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "76ers",
       "Nets",
       "Timberwolves",
       "Pacers",
       "Bulls",
       "Spurs",
-      "Raptors",
-      "Suns"
+      "Raptors"
     ],
-    "rating": 76,
-    "accolades": [
-      "20-year career",
-      "Ironman",
-      "Swiss army knife"
-    ],
+    "rating": 68,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "ish-smith-rockets-suns-legends",
+    "entryId": "ish-smith-suns-2014-suns-legends",
     "playerId": 460,
     "name": "Ish Smith",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Rockets",
       "Grizzlies",
       "Warriors",
       "Magic",
       "Bucks",
-      "Suns",
       "Thunder",
       "76ers",
       "Wizards",
@@ -1372,73 +1377,67 @@
       "Pistons",
       "Nuggets"
     ],
-    "rating": 68,
-    "accolades": [
-      "12 NBA teams",
-      "Ultimate journeyman",
-      "Fast"
-    ],
+    "rating": 64,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2014
   },
   {
-    "entryId": "luc-longley-timberwolves-suns-legends",
+    "entryId": "luc-longley-suns-1999-suns-legends",
     "playerId": 471,
     "name": "Luc Longley",
     "number": 13,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Timberwolves",
-      "Bulls",
-      "Suns"
+      "Bulls"
     ],
-    "rating": 72,
+    "rating": 64,
     "accolades": [
-      "3x Champion",
-      "First Australian in NBA",
-      "Jordan's center"
+      "3x Champion"
     ],
     "country": "Australia",
     "rings": 3,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1999
   },
   {
-    "entryId": "kurt-thomas-heat-suns-legends",
+    "entryId": "kurt-thomas-suns-2006-suns-legends",
     "playerId": 478,
     "name": "Kurt Thomas",
     "number": 40,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Heat",
       "Mavericks",
       "Knicks",
-      "Suns",
       "SuperSonics",
       "Bucks",
       "Bulls",
       "Trail Blazers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Physical big man",
-      "Tough competitor"
-    ],
+    "rating": 73,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "wesley-person-suns-suns-legends",
+    "entryId": "wesley-person-suns-1997-suns-legends",
     "playerId": 496,
     "name": "Wesley Person",
     "number": 11,
@@ -1446,7 +1445,7 @@
       "SG",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
       "Suns",
@@ -1456,17 +1455,15 @@
       "Nuggets",
       "Heat"
     ],
-    "rating": 74,
-    "accolades": [
-      "Chuck Person's brother",
-      "Sharpshooter"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1997
   },
   {
-    "entryId": "eric-piatkowski-clippers-suns-legends",
+    "entryId": "eric-piatkowski-suns-2007-suns-legends",
     "playerId": 499,
     "name": "Eric Piatkowski",
     "number": 52,
@@ -1474,33 +1471,31 @@
       "SG",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Clippers",
       "Rockets",
-      "Bulls",
-      "Suns"
+      "Bulls"
     ],
-    "rating": 72,
-    "accolades": [
-      "3-point specialist",
-      "Clips legend"
-    ],
+    "rating": 62,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "michael-finley-suns-suns-legends",
+    "entryId": "michael-finley-suns-1996-suns-legends",
     "playerId": 502,
     "name": "Michael Finley",
     "number": 4,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
       "Suns",
@@ -1508,55 +1503,51 @@
       "Spurs",
       "Celtics"
     ],
-    "rating": 81,
-    "accolades": [
-      "3x All-Star",
-      "Champion",
-      "Smooth scorer"
-    ],
+    "rating": 79,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "javale-mcgee-wizards-suns-legends",
+    "entryId": "javale-mcgee-suns-2022-suns-legends",
     "playerId": 507,
     "name": "JaVale McGee",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "2000s-2020s",
+    "era": "2020s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Wizards",
       "Nuggets",
       "Mavericks",
       "Warriors",
       "Lakers",
       "Cavaliers",
-      "Suns",
       "Kings"
     ],
-    "rating": 73,
+    "rating": 69,
     "accolades": [
-      "3x Champion",
-      "Shaqtin' MVP",
-      "From meme to ring collector"
+      "3x Champion"
     ],
     "country": "USA",
     "rings": 3,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "robin-lopez-suns-suns-legends",
+    "entryId": "robin-lopez-suns-2010-suns-legends",
     "playerId": 508,
     "name": "Robin Lopez",
     "number": 8,
     "positions": [
       "C"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Suns",
     "teams": [
       "Suns",
@@ -1569,95 +1560,94 @@
       "Magic",
       "Cavaliers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Champion",
-      "Mascot fighter",
-      "Twin bro"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
   },
   {
-    "entryId": "jalen-green-suns-suns-legends",
+    "entryId": "jalen-green-suns-2026-suns-legends",
     "playerId": 580,
     "name": "Jalen Green",
     "number": 4,
     "positions": [
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Suns",
-    "teams": [
-      "Rockets",
-      "Suns"
-    ],
-    "rating": 82,
-    "accolades": [
-      "Explosive Scorer"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "miles-bridges-suns-suns-legends",
-    "playerId": 446,
-    "name": "Miles Bridges",
-    "number": 0,
-    "positions": [
-      "PF",
+      "SG",
       "SF"
     ],
     "era": "2020s",
     "team": "Suns",
     "teams": [
-      "Hornets",
-      "Suns"
+      "Suns",
+      "Rockets"
     ],
-    "rating": 78,
-    "accolades": [
-      "Athletic Forward"
-    ],
+    "rating": 64,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "dillon-brooks-suns-suns-legends",
+    "entryId": "miles-bridges-suns-2027-suns-legends",
+    "playerId": 446,
+    "name": "Miles Bridges",
+    "number": 0,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Hornets"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "dillon-brooks-suns-2026-suns-legends",
     "playerId": 512,
     "name": "Dillon Brooks",
     "number": 24,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "2020s",
     "team": "Suns",
     "teams": [
+      "Suns",
       "Grizzlies",
-      "Rockets",
-      "Suns"
+      "Rockets"
     ],
-    "rating": 82,
+    "rating": 50,
     "accolades": [
-      "Defensive Specialist"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "leandro-barbosa-suns-suns-legends",
+    "entryId": "leandro-barbosa-suns-2007-suns-legends",
     "playerId": 605,
     "name": "Leandro Barbosa",
     "number": 10,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
       "Suns",
@@ -1666,13 +1656,13 @@
       "Celtics",
       "Warriors"
     ],
-    "rating": 77,
+    "rating": 85,
     "accolades": [
-      "6MOY",
-      "Champion"
+      "Sixth Man of the Year"
     ],
     "country": "Brazil",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
   }
 ]

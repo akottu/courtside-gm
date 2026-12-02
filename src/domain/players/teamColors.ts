@@ -59,6 +59,7 @@ export const TEAM_COLORS: Record<string, TeamColors> = {
   Floridians: { primary: "#F9423A", secondary: "#FF8200" },
   Tams: { primary: "#003DA5", secondary: "#FF8200" },
   Cougars: { primary: "#003DA5", secondary: "#007A33" },
+  Olympians: { primary: "#B22234", secondary: "#1D2D5C" },
 };
 
 // Used when a team isn't in the table, or a player has no teams listed —

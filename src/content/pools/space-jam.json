@@ -1,13 +1,13 @@
 [
   {
-    "entryId": "space-jam-1",
+    "entryId": "michael-jordan-bulls-1991-space-jam",
     "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -15,68 +15,72 @@
     ],
     "rating": 99,
     "accolades": [
-      "6x Champion",
-      "5x MVP",
-      "6x Finals MVP",
-      "10x Scoring Champ"
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 1991
   },
   {
-    "entryId": "space-jam-21",
+    "entryId": "charles-barkley-76ers-1990-space-jam",
     "playerId": 21,
     "name": "Charles Barkley",
     "number": 34,
     "positions": [
+      "SF",
       "PF",
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Suns",
       "Rockets"
     ],
-    "rating": 91,
+    "rating": 93,
     "accolades": [
-      "MVP",
-      "11x All-Star"
+      "5x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1990
   },
   {
-    "entryId": "space-jam-30",
+    "entryId": "patrick-ewing-knicks-1989-space-jam",
     "playerId": 30,
     "name": "Patrick Ewing",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Knicks",
     "teams": [
       "Knicks"
     ],
-    "rating": 88,
+    "rating": 91,
     "accolades": [
-      "11x All-Star",
-      "Rookie of the Year"
+      "2x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1989
   },
   {
-    "entryId": "space-jam-462",
+    "entryId": "muggsy-bogues-bullets-1988-space-jam",
     "playerId": 462,
     "name": "Muggsy Bogues",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1980s-2000s",
+    "era": "1980s",
     "team": "Bullets",
     "teams": [
       "Bullets",
@@ -84,22 +88,20 @@
       "Warriors",
       "Raptors"
     ],
-    "rating": 75,
-    "accolades": [
-      "5'3\" NBA player",
-      "Hornets legend",
-      "Blocked Ewing"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1988
   },
   {
-    "entryId": "space-jam-198",
+    "entryId": "larry-johnson-hornets-1993-space-jam",
     "playerId": 198,
     "name": "Larry Johnson",
     "number": 2,
     "positions": [
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "1990s",
     "team": "Hornets",
@@ -107,127 +109,128 @@
       "Hornets",
       "Knicks"
     ],
-    "rating": 80,
+    "rating": 88,
     "accolades": [
-      "2x All-Star",
-      "Rookie of the Year"
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1993
   },
   {
-    "entryId": "space-jam-230",
+    "entryId": "shawn-bradley-76ers-1995-space-jam",
     "playerId": 230,
     "name": "Shawn Bradley",
     "number": 76,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Nets",
       "Mavericks"
     ],
-    "rating": 66,
-    "accolades": [
-      "#2 Pick, 1993"
-    ],
+    "rating": 70,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1995
   },
   {
-    "entryId": "space-jam-7",
+    "entryId": "larry-bird-celtics-1984-space-jam",
     "playerId": 7,
     "name": "Larry Bird",
     "number": 33,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "1980s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 96,
+    "rating": 98,
     "accolades": [
-      "3x Champion",
-      "3x MVP"
+      "MVP",
+      "2x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2,
+    "season": 1984
   },
   {
-    "entryId": "space-jam-85",
+    "entryId": "alonzo-mourning-hornets-1994-space-jam",
     "playerId": 85,
     "name": "Alonzo Mourning",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Hornets",
     "teams": [
       "Hornets",
       "Heat"
     ],
-    "rating": 83,
+    "rating": 86,
     "accolades": [
-      "Champion",
-      "2x Defensive POY"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1994
   },
   {
-    "entryId": "space-jam-361",
+    "entryId": "horace-grant-bulls-1992-space-jam",
     "playerId": 361,
     "name": "Horace Grant",
     "number": 54,
     "positions": [
       "PF"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Magic",
       "Lakers"
     ],
-    "rating": 78,
+    "rating": 90,
     "accolades": [
-      "4x Champion",
-      "All-Defensive Team"
+      "2x Champion"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2,
+    "season": 1992
   },
   {
-    "entryId": "space-jam-193",
+    "entryId": "vlade-divac-lakers-1994-space-jam",
     "playerId": 193,
     "name": "Vlade Divac",
     "number": 21,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Kings"
     ],
-    "rating": 80,
-    "accolades": [
-      "All-Star",
-      "Passing Big"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1994
   },
   {
-    "entryId": "space-jam-465",
+    "entryId": "charles-oakley-bulls-1988-space-jam",
     "playerId": 465,
     "name": "Charles Oakley",
     "number": 34,
@@ -235,7 +238,7 @@
       "PF",
       "C"
     ],
-    "era": "1980s-2000s",
+    "era": "1980s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -245,12 +248,9 @@
       "Rockets"
     ],
     "rating": 79,
-    "accolades": [
-      "All-Star",
-      "Enforcer",
-      "MJ's bodyguard"
-    ],
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1988
   }
 ]

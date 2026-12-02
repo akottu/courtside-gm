@@ -5,7 +5,7 @@ import { useState } from "react";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import type { SealedBid } from "@/domain/pvp/pvp";
 import TierRating from "@/components/ui/TierRating";
-import { STARTING_BUDGET, type Player } from "@/domain/types";
+import { eraLabel, STARTING_BUDGET, type Player } from "@/domain/types";
 
 type Line = { passed: boolean; amount: number };
 
@@ -106,7 +106,7 @@ export default function SealedListForm({
               <span className="min-w-[9rem] flex-1">
                 <span className="block truncate text-sm font-bold text-white">{p.name}</span>
                 <span className="block truncate text-2xs text-neutral-500">
-                  {p.positions.join("/")} &middot; {p.era}
+                  {p.positions.join("/")} &middot; {eraLabel(p)}
                 </span>
               </span>
               <TierRating rating={p.rating} className="shrink-0 text-xs font-bold" />

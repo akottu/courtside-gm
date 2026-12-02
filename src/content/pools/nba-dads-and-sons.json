@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "lebron-james-cavaliers-nba-dads-and-sons",
+    "entryId": "lebron-james-cavaliers-2009-nba-dads-and-sons",
     "playerId": 2,
     "name": "LeBron James",
     "number": 23,
@@ -9,7 +9,7 @@
       "PF",
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2000s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers",
@@ -18,123 +18,132 @@
     ],
     "rating": 98,
     "accolades": [
-      "4x MVP",
-      "4x Champion",
-      "All-Time Leading Scorer"
+      "MVP",
+      "Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 0,
+    "season": 2009
   },
   {
-    "entryId": "stephen-curry-warriors-nba-dads-and-sons",
+    "entryId": "stephen-curry-warriors-2015-nba-dads-and-sons",
     "playerId": 17,
     "name": "Stephen Curry",
     "number": 30,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 93,
+    "rating": 97,
     "accolades": [
-      "4x Champion",
-      "2x MVP",
-      "Greatest Shooter Ever"
+      "MVP",
+      "Champion",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "season": 2015
   },
   {
-    "entryId": "klay-thompson-warriors-nba-dads-and-sons",
+    "entryId": "klay-thompson-warriors-2015-nba-dads-and-sons",
     "playerId": 63,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Mavericks"
     ],
-    "rating": 83,
+    "rating": 90,
     "accolades": [
-      "4x Champion",
-      "Splash Brother"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "season": 2015
   },
   {
-    "entryId": "tim-hardaway-warriors-nba-dads-and-sons",
+    "entryId": "tim-hardaway-warriors-1991-nba-dads-and-sons",
     "playerId": 83,
     "name": "Tim Hardaway",
     "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Heat"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "5x All-Star",
-      "Killer Crossover"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1991
   },
   {
-    "entryId": "gary-payton-supersonics-nba-dads-and-sons",
+    "entryId": "gary-payton-supersonics-1998-nba-dads-and-sons",
     "playerId": 59,
     "name": "Gary Payton",
     "number": 20,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics"
     ],
-    "rating": 85,
+    "rating": 93,
     "accolades": [
-      "Defensive POY",
-      "The Glove"
+      "DPOY",
+      "5x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "season": 1998
   },
   {
-    "entryId": "patrick-ewing-knicks-nba-dads-and-sons",
+    "entryId": "patrick-ewing-knicks-1989-nba-dads-and-sons",
     "playerId": 30,
     "name": "Patrick Ewing",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Knicks",
     "teams": [
       "Knicks"
     ],
-    "rating": 88,
+    "rating": 91,
     "accolades": [
-      "11x All-Star",
-      "Rookie of the Year"
+      "2x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "Jamaica",
-    "rings": 0
+    "rings": 0,
+    "season": 1989
   },
   {
-    "entryId": "larry-nance-suns-nba-dads-and-sons",
+    "entryId": "larry-nance-suns-1984-nba-dads-and-sons",
     "playerId": 432,
     "name": "Larry Nance",
     "number": 22,
@@ -142,30 +151,28 @@
       "PF",
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Cavaliers"
     ],
-    "rating": 80,
-    "accolades": [
-      "3x All-Star",
-      "First Dunk Champion",
-      "All-Defensive"
-    ],
+    "rating": 89,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1984
   },
   {
-    "entryId": "larry-nance-jr-lakers-nba-dads-and-sons",
+    "entryId": "larry-nance-jr-lakers-2018-nba-dads-and-sons",
     "playerId": 201,
     "name": "Larry Nance Jr.",
     "number": 22,
     "positions": [
+      "C",
       "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -173,37 +180,38 @@
       "Pelicans",
       "Hawks"
     ],
-    "rating": 76,
-    "accolades": [
-      "Athletic Big"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2018
   },
   {
-    "entryId": "rick-barry-warriors-nba-dads-and-sons",
+    "entryId": "rick-barry-warriors-1975-nba-dads-and-sons",
     "playerId": 94,
     "name": "Rick Barry",
     "number": 24,
     "positions": [
       "SF"
     ],
-    "era": "1960s-1980s",
+    "era": "1970s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Nets"
     ],
-    "rating": 85,
+    "rating": 96,
     "accolades": [
-      "Champion",
-      "Finals MVP"
+      "2x Champion",
+      "Finals MVP",
+      "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 2,
+    "season": 1975
   },
   {
-    "entryId": "brent-barry-clippers-nba-dads-and-sons",
+    "entryId": "brent-barry-clippers-1996-nba-dads-and-sons",
     "playerId": 492,
     "name": "Brent Barry",
     "number": 17,
@@ -211,7 +219,7 @@
       "SG",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Clippers",
     "teams": [
       "Clippers",
@@ -221,38 +229,33 @@
       "Spurs",
       "Rockets"
     ],
-    "rating": 76,
-    "accolades": [
-      "2x Champion",
-      "Dunk Champion (in sneakers)",
-      "Bones"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "season": 1996
   },
   {
-    "entryId": "arvydas-sabonis-trail blazers-nba-dads-and-sons",
+    "entryId": "arvydas-sabonis-trail-blazers-1998-nba-dads-and-sons",
     "playerId": 357,
     "name": "Arvydas Sabonis",
     "number": 11,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers"
     ],
-    "rating": 82,
-    "accolades": [
-      "Olympic Gold",
-      "Euroleague MVP"
-    ],
+    "rating": 88,
+    "accolades": [],
     "country": "Lithuania",
-    "rings": 0
+    "rings": 0,
+    "season": 1998
   },
   {
-    "entryId": "domantas-sabonis-pacers-nba-dads-and-sons",
+    "entryId": "domantas-sabonis-pacers-2020-nba-dads-and-sons",
     "playerId": 109,
     "name": "Domantas Sabonis",
     "number": 11,
@@ -260,40 +263,42 @@
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Pacers",
     "teams": [
       "Pacers",
       "Kings"
     ],
-    "rating": 84,
+    "rating": 88,
     "accolades": [
-      "4x All-Star"
+      "All-Star"
     ],
     "country": "Lithuania",
-    "rings": 0
+    "rings": 0,
+    "season": 2020
   },
   {
-    "entryId": "bill-walton-trail blazers-nba-dads-and-sons",
+    "entryId": "bill-walton-trail-blazers-1977-nba-dads-and-sons",
     "playerId": 184,
     "name": "Bill Walton",
     "number": 32,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Celtics"
     ],
-    "rating": 84,
+    "rating": 95,
     "accolades": [
-      "MVP",
       "Champion",
-      "6th Man of the Year"
+      "Finals MVP",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 1,
+    "season": 1977
   }
 ]

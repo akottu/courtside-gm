@@ -1,31 +1,32 @@
 [
   {
-    "entryId": "shaquille-o-neal-lakers-2000s-stars",
+    "entryId": "shaquille-o-neal-lakers-2000-2000s-stars",
     "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Magic",
       "Heat"
     ],
-    "rating": 96,
+    "rating": 98,
     "accolades": [
-      "4x Champion",
       "MVP",
-      "3x Finals MVP"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": 1992
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
   },
   {
-    "entryId": "dirk-nowitzki-mavericks-2000s-stars",
+    "entryId": "dirk-nowitzki-mavericks-2006-2000s-stars",
     "playerId": 18,
     "name": "Dirk Nowitzki",
     "number": 41,
@@ -33,23 +34,23 @@
       "PF",
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Mavericks",
     "teams": [
       "Mavericks"
     ],
-    "rating": 92,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "MVP",
-      "Finals MVP"
+      "6x All-NBA",
+      "5x All-Star"
     ],
     "country": "Germany",
-    "rings": 1,
-    "draftYear": 1998
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2006
   },
   {
-    "entryId": "dwyane-wade-heat-2000s-stars",
+    "entryId": "dwyane-wade-heat-2006-2000s-stars",
     "playerId": 20,
     "name": "Dwyane Wade",
     "number": 3,
@@ -57,29 +58,31 @@
       "SG",
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Heat",
     "teams": [
       "Heat"
     ],
-    "rating": 94,
+    "rating": 96,
     "accolades": [
-      "3x Champion",
-      "Finals MVP"
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 3,
-    "draftYear": 2003
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2006
   },
   {
-    "entryId": "karl-malone-jazz-2000s-stars",
+    "entryId": "karl-malone-jazz-2000-2000s-stars",
     "playerId": 22,
     "name": "Karl Malone",
     "number": 32,
     "positions": [
       "PF"
     ],
-    "era": "1980s-2000s",
+    "era": "2000s",
     "team": "Jazz",
     "teams": [
       "Jazz",
@@ -88,147 +91,160 @@
     "rating": 92,
     "accolades": [
       "2x MVP",
-      "The Mailman"
+      "13x All-NBA",
+      "12x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "john-stockton-jazz-2000s-stars",
+    "entryId": "john-stockton-jazz-2001-2000s-stars",
     "playerId": 23,
     "name": "John Stockton",
     "number": 12,
     "positions": [
       "PG"
     ],
-    "era": "1980s-2000s",
+    "era": "2000s",
     "team": "Jazz",
     "teams": [
       "Jazz"
     ],
-    "rating": 88,
+    "rating": 91,
     "accolades": [
-      "All-Time Assists Leader",
-      "All-Time Steals Leader"
+      "11x All-NBA",
+      "10x All-Star",
+      "5x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2001
   },
   {
-    "entryId": "allen-iverson-76ers-2000s-stars",
+    "entryId": "allen-iverson-76ers-2001-2000s-stars",
     "playerId": 33,
     "name": "Allen Iverson",
     "number": 3,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 92,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "4x Scoring Champ"
+      "2x Scoring Champ",
+      "3x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1996
+    "draftYear": 1996,
+    "season": 2001
   },
   {
-    "entryId": "yao-ming-rockets-2000s-stars",
+    "entryId": "yao-ming-rockets-2009-2000s-stars",
     "playerId": 41,
     "name": "Yao Ming",
     "number": 11,
     "positions": [
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Rockets",
     "teams": [
       "Rockets"
     ],
-    "rating": 88,
+    "rating": 90,
     "accolades": [
-      "8x All-Star",
-      "Rookie of the Year"
+      "5x All-NBA",
+      "7x All-Star"
     ],
     "country": "China",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "manu-ginobili-spurs-2000s-stars",
+    "entryId": "manu-ginobili-spurs-2005-2000s-stars",
     "playerId": 51,
     "name": "Manu Ginobili",
     "number": 20,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 87,
+    "rating": 92,
     "accolades": [
-      "4x Champion",
-      "Sixth Man of the Year"
+      "2x Champion",
+      "All-Star"
     ],
     "country": "Argentina",
-    "rings": 4,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "tony-parker-spurs-2000s-stars",
+    "entryId": "tony-parker-spurs-2007-2000s-stars",
     "playerId": 52,
     "name": "Tony Parker",
     "number": 9,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 88,
+    "rating": 91,
     "accolades": [
-      "4x Champion",
-      "Finals MVP"
+      "3x Champion",
+      "Finals MVP",
+      "2x All-Star"
     ],
     "country": "France",
-    "rings": 4,
-    "draftYear": null
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "chauncey-billups-pistons-2000s-stars",
+    "entryId": "chauncey-billups-pistons-2004-2000s-stars",
     "playerId": 53,
     "name": "Chauncey Billups",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Nuggets"
     ],
-    "rating": 81,
+    "rating": 92,
     "accolades": [
       "Champion",
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2004
   },
   {
-    "entryId": "ben-wallace-pistons-2000s-stars",
+    "entryId": "ben-wallace-pistons-2003-2000s-stars",
     "playerId": 54,
     "name": "Ben Wallace",
     "number": 3,
@@ -236,207 +252,219 @@
       "C",
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons"
     ],
-    "rating": 80,
+    "rating": 93,
     "accolades": [
-      "Champion",
-      "4x Defensive POY"
+      "2x DPOY",
+      "2x All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
   },
   {
-    "entryId": "dwight-howard-magic-2000s-stars",
+    "entryId": "dwight-howard-magic-2009-2000s-stars",
     "playerId": 57,
     "name": "Dwight Howard",
     "number": 12,
     "positions": [
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Lakers",
       "Rockets"
     ],
-    "rating": 91,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "3x Defensive POY"
+      "DPOY",
+      "3x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "reggie-miller-pacers-2000s-stars",
+    "entryId": "reggie-miller-pacers-2000-2000s-stars",
     "playerId": 58,
     "name": "Reggie Miller",
     "number": 31,
     "positions": [
       "SG"
     ],
-    "era": "1980s-2000s",
+    "era": "2000s",
     "team": "Pacers",
     "teams": [
       "Pacers"
     ],
-    "rating": 85,
+    "rating": 90,
     "accolades": [
-      "5x All-Star",
-      "Clutch Shooter"
+      "3x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "gary-payton-supersonics-2000s-stars",
+    "entryId": "gary-payton-supersonics-2000-2000s-stars",
     "playerId": 59,
     "name": "Gary Payton",
     "number": 20,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics"
     ],
-    "rating": 90,
+    "rating": 93,
     "accolades": [
-      "Defensive POY",
-      "The Glove"
+      "DPOY",
+      "7x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "chris-bosh-raptors-2000s-stars",
+    "entryId": "chris-bosh-raptors-2008-2000s-stars",
     "playerId": 61,
     "name": "Chris Bosh",
     "number": 1,
     "positions": [
+      "C",
       "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Raptors",
     "teams": [
       "Raptors",
       "Heat"
     ],
-    "rating": 87,
+    "rating": 89,
     "accolades": [
-      "2x Champion",
-      "11x All-Star"
+      "All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "deron-williams-jazz-2000s-stars",
+    "entryId": "deron-williams-jazz-2008-2000s-stars",
     "playerId": 72,
     "name": "Deron Williams",
     "number": 8,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Jazz",
     "teams": [
       "Jazz",
       "Nets"
     ],
-    "rating": 82,
+    "rating": 89,
     "accolades": [
-      "3x All-Star",
-      "Elite Point Guard"
+      "All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "joe-johnson-suns-2000s-stars",
+    "entryId": "joe-johnson-suns-2005-2000s-stars",
     "playerId": 73,
     "name": "Joe Johnson",
     "number": 2,
     "positions": [
+      "SF",
       "SG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Hawks",
       "Nets"
     ],
-    "rating": 81,
-    "accolades": [
-      "7x All-Star",
-      "Iso Joe"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "grant-hill-pistons-2000s-stars",
+    "entryId": "grant-hill-pistons-2000-2000s-stars",
     "playerId": 75,
     "name": "Grant Hill",
     "number": 33,
     "positions": [
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Magic",
       "Suns"
     ],
-    "rating": 83,
+    "rating": 90,
     "accolades": [
-      "7x All-Star",
-      "Rookie of the Year"
+      "5x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "penny-hardaway-magic-2000s-stars",
+    "entryId": "penny-hardaway-magic-1996-2000s-stars",
     "playerId": 76,
     "name": "Penny Hardaway",
     "number": 1,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Suns"
     ],
-    "rating": 82,
+    "rating": 93,
     "accolades": [
-      "4x All-Star",
-      "All-NBA First Team"
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "chris-webber-warriors-2000s-stars",
+    "entryId": "chris-webber-warriors-2008-2000s-stars",
     "playerId": 77,
     "name": "Chris Webber",
     "number": 4,
@@ -444,142 +472,145 @@
       "PF",
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Bullets",
       "Kings"
     ],
-    "rating": 83,
+    "rating": 67,
     "accolades": [
-      "5x All-Star",
-      "Rookie of the Year"
+      "5x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "jermaine-o-neal-trail-blazers-2000s-stars",
+    "entryId": "jermaine-o-neal-trail-blazers-2000-2000s-stars",
     "playerId": 78,
     "name": "Jermaine O'Neal",
     "number": 7,
     "positions": [
+      "C",
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Pacers"
     ],
-    "rating": 80,
-    "accolades": [
-      "6x All-Star",
-      "Shot Blocker"
-    ],
+    "rating": 60,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "amar-e-stoudemire-suns-2000s-stars",
+    "entryId": "amar-e-stoudemire-suns-2005-2000s-stars",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
     "positions": [
+      "C",
       "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Knicks"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "6x All-Star",
-      "Rookie of the Year"
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "alonzo-mourning-hornets-2000s-stars",
+    "entryId": "alonzo-mourning-hornets-1994-2000s-stars",
     "playerId": 85,
     "name": "Alonzo Mourning",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Hornets",
     "teams": [
       "Hornets",
       "Heat"
     ],
-    "rating": 83,
+    "rating": 86,
     "accolades": [
-      "Champion",
-      "2x Defensive POY"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
   },
   {
-    "entryId": "dikembe-mutombo-nuggets-2000s-stars",
+    "entryId": "dikembe-mutombo-rockets-2005-2000s-stars",
     "playerId": 86,
     "name": "Dikembe Mutombo",
     "number": 55,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
-    "team": "Nuggets",
+    "era": "2000s",
+    "team": "Rockets",
     "teams": [
-      "Nuggets",
+      "Rockets",
       "Hawks",
-      "76ers",
-      "Rockets"
+      "76ers"
     ],
-    "rating": 83,
+    "rating": 77,
     "accolades": [
-      "4x Defensive POY",
-      "Finger Wag"
+      "4x DPOY",
+      "3x All-NBA",
+      "8x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "glen-rice-heat-2000s-stars",
+    "entryId": "glen-rice-heat-1995-2000s-stars",
     "playerId": 103,
     "name": "Glen Rice",
     "number": 41,
     "positions": [
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Heat",
     "teams": [
       "Heat",
       "Hornets",
       "Lakers"
     ],
-    "rating": 80,
-    "accolades": [
-      "Champion",
-      "3x All-Star"
-    ],
+    "rating": 88,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1995
   },
   {
-    "entryId": "gilbert-arenas-wizards-2000s-stars",
+    "entryId": "gilbert-arenas-wizards-2006-2000s-stars",
     "playerId": 104,
     "name": "Gilbert Arenas",
     "number": 0,
@@ -591,17 +622,19 @@
     "teams": [
       "Wizards"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "3x All-Star",
-      "Agent Zero"
+      "2x All-NBA",
+      "Most Improved",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "baron-davis-hornets-2000s-stars",
+    "entryId": "baron-davis-hornets-2002-2000s-stars",
     "playerId": 105,
     "name": "Baron Davis",
     "number": 1,
@@ -615,21 +648,23 @@
       "Warriors",
       "Clippers"
     ],
-    "rating": 80,
+    "rating": 90,
     "accolades": [
-      "2x All-Star"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "steve-francis-rockets-2000s-stars",
+    "entryId": "steve-francis-rockets-2001-2000s-stars",
     "playerId": 106,
     "name": "Steve Francis",
     "number": 3,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2000s",
     "team": "Rockets",
@@ -637,118 +672,119 @@
       "Rockets",
       "Magic"
     ],
-    "rating": 80,
+    "rating": 89,
     "accolades": [
-      "3x All-Star",
       "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2001
   },
   {
-    "entryId": "bruce-bowen-spurs-2000s-stars",
+    "entryId": "bruce-bowen-spurs-2005-2000s-stars",
     "playerId": 111,
     "name": "Bruce Bowen",
     "number": 12,
     "positions": [
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 74,
+    "rating": 87,
     "accolades": [
-      "3x Champion",
-      "8x All-Defense"
+      "2x Champion",
+      "5x All-Defense"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "robert-horry-rockets-2000s-stars",
+    "entryId": "robert-horry-rockets-1996-2000s-stars",
     "playerId": 112,
     "name": "Robert Horry",
     "number": 5,
     "positions": [
+      "SF",
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Rockets",
     "teams": [
       "Rockets",
       "Lakers",
       "Spurs"
     ],
-    "rating": 75,
+    "rating": 87,
     "accolades": [
-      "7x Champion",
-      "Big Shot Bob"
+      "2x Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "shane-battier-grizzlies-2000s-stars",
+    "entryId": "shane-battier-grizzlies-2005-2000s-stars",
     "playerId": 114,
     "name": "Shane Battier",
     "number": 31,
     "positions": [
+      "SG",
       "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
       "Rockets",
       "Heat"
     ],
-    "rating": 75,
-    "accolades": [
-      "2x Champion",
-      "Charge Taker"
-    ],
+    "rating": 88,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "luol-deng-bulls-2000s-stars",
+    "entryId": "luol-deng-bulls-2007-2000s-stars",
     "playerId": 117,
     "name": "Luol Deng",
     "number": 9,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Heat",
       "Lakers"
     ],
-    "rating": 76,
-    "accolades": [
-      "2x All-Star",
-      "All-Defense"
-    ],
+    "rating": 88,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "andre-iguodala-76ers-2000s-stars",
+    "entryId": "andre-iguodala-76ers-2009-2000s-stars",
     "playerId": 118,
     "name": "Andre Iguodala",
     "number": 9,
     "positions": [
-      "SF"
+      "SF",
+      "SG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -756,47 +792,46 @@
       "Warriors",
       "Heat"
     ],
-    "rating": 78,
-    "accolades": [
-      "3x Champion",
-      "Finals MVP"
-    ],
+    "rating": 89,
+    "accolades": [],
     "country": "USA",
-    "rings": 4,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "zach-randolph-trail-blazers-2000s-stars",
+    "entryId": "zach-randolph-trail-blazers-2007-2000s-stars",
     "playerId": 120,
     "name": "Zach Randolph",
     "number": 50,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Grizzlies"
     ],
-    "rating": 77,
+    "rating": 83,
     "accolades": [
-      "2x All-Star",
-      "Grit and Grind"
+      "Most Improved"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "david-west-hornets-2000s-stars",
+    "entryId": "david-west-hornets-2008-2000s-stars",
     "playerId": 121,
     "name": "David West",
     "number": 30,
     "positions": [
       "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Hornets",
     "teams": [
       "Hornets",
@@ -804,71 +839,73 @@
       "Spurs",
       "Warriors"
     ],
-    "rating": 76,
+    "rating": 88,
     "accolades": [
-      "2x All-Star",
-      "2x Champion"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "monta-ellis-warriors-2000s-stars",
+    "entryId": "monta-ellis-warriors-2008-2000s-stars",
     "playerId": 122,
     "name": "Monta Ellis",
     "number": 8,
     "positions": [
       "SG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Bucks",
       "Mavericks"
     ],
-    "rating": 76,
+    "rating": 83,
     "accolades": [
-      "Prolific Scorer"
+      "Most Improved"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "j-r-smith-nuggets-2000s-stars",
+    "entryId": "j-r-smith-nuggets-2009-2000s-stars",
     "playerId": 123,
     "name": "J.R. Smith",
     "number": 5,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
       "Knicks",
       "Cavaliers"
     ],
-    "rating": 75,
-    "accolades": [
-      "2x Champion",
-      "6th Man of the Year"
-    ],
+    "rating": 88,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "jamal-crawford-bulls-2000s-stars",
+    "entryId": "jamal-crawford-bulls-2004-2000s-stars",
     "playerId": 125,
     "name": "Jamal Crawford",
     "number": 11,
     "positions": [
-      "SG"
+      "SG",
+      "SF",
+      "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -876,46 +913,44 @@
       "Hawks",
       "Clippers"
     ],
-    "rating": 76,
-    "accolades": [
-      "3x 6th Man of the Year"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2004
   },
   {
-    "entryId": "nate-robinson-knicks-2000s-stars",
+    "entryId": "nate-robinson-knicks-2009-2000s-stars",
     "playerId": 126,
     "name": "Nate Robinson",
     "number": 4,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Celtics",
       "Bulls"
     ],
-    "rating": 73,
-    "accolades": [
-      "3x Dunk Champion"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "stephon-marbury-timberwolves-2000s-stars",
+    "entryId": "stephon-marbury-timberwolves-1998-2000s-stars",
     "playerId": 127,
     "name": "Stephon Marbury",
     "number": 3,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
@@ -923,117 +958,123 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 78,
-    "accolades": [
-      "2x All-Star"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1998
   },
   {
-    "entryId": "antoine-walker-celtics-2000s-stars",
+    "entryId": "antoine-walker-celtics-2002-2000s-stars",
     "playerId": 128,
     "name": "Antoine Walker",
     "number": 8,
     "positions": [
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Mavericks",
       "Heat"
     ],
-    "rating": 77,
+    "rating": 88,
     "accolades": [
-      "Champion",
-      "3x All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "latrell-sprewell-warriors-2000s-stars",
+    "entryId": "latrell-sprewell-warriors-1994-2000s-stars",
     "playerId": 129,
     "name": "Latrell Sprewell",
     "number": 8,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Knicks",
       "Timberwolves"
     ],
-    "rating": 78,
+    "rating": 88,
     "accolades": [
-      "4x All-Star"
+      "All-NBA",
+      "All-Star",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1994
   },
   {
-    "entryId": "theo-ratliff-pistons-2000s-stars",
+    "entryId": "theo-ratliff-pistons-2008-2000s-stars",
     "playerId": 130,
     "name": "Theo Ratliff",
     "number": 42,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "76ers",
       "Trail Blazers"
     ],
-    "rating": 73,
+    "rating": 69,
     "accolades": [
       "All-Star",
-      "Shot Blocker"
+      "2x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "ben-gordon-bulls-2000s-stars",
+    "entryId": "ben-gordon-bulls-2007-2000s-stars",
     "playerId": 134,
     "name": "Ben Gordon",
     "number": 7,
     "positions": [
       "SG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Pistons"
     ],
-    "rating": 76,
+    "rating": 85,
     "accolades": [
-      "6th Man of the Year"
+      "Sixth Man of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "pau-gasol-lakers-2000s-stars",
+    "entryId": "pau-gasol-lakers-2009-2000s-stars",
     "playerId": 185,
     "name": "Pau Gasol",
     "number": 16,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -1041,69 +1082,73 @@
       "Bulls",
       "Spurs"
     ],
-    "rating": 89,
+    "rating": 91,
     "accolades": [
-      "2x Champion",
-      "6x All-Star"
+      "Champion",
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "Spain",
-    "rings": 2,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "vlade-divac-lakers-2000s-stars",
+    "entryId": "vlade-divac-lakers-2005-2000s-stars",
     "playerId": 193,
     "name": "Vlade Divac",
     "number": 21,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Kings"
     ],
-    "rating": 80,
+    "rating": 63,
     "accolades": [
-      "All-Star",
-      "Passing Big"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "toni-kukoc-bulls-2000s-stars",
+    "entryId": "toni-kukoc-bulls-2000-2000s-stars",
     "playerId": 194,
     "name": "Toni Kukoc",
     "number": 7,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Bulls",
     "teams": [
       "Bulls"
     ],
-    "rating": 80,
+    "rating": 85,
     "accolades": [
       "3x Champion",
-      "6th Man of the Year"
+      "Sixth Man of the Year"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 3,
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "sam-cassell-rockets-2000s-stars",
+    "entryId": "sam-cassell-rockets-1995-2000s-stars",
     "playerId": 196,
     "name": "Sam Cassell",
     "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Rockets",
     "teams": [
       "Rockets",
@@ -1111,47 +1156,51 @@
       "Timberwolves",
       "Clippers"
     ],
-    "rating": 78,
+    "rating": 80,
     "accolades": [
-      "3x Champion",
-      "All-Star"
+      "2x Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1995
   },
   {
-    "entryId": "steve-smith-heat-2000s-stars",
+    "entryId": "steve-smith-heat-2005-2000s-stars",
     "playerId": 197,
     "name": "Steve Smith",
     "number": 8,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Heat",
     "teams": [
       "Heat",
       "Hawks",
       "Trail Blazers"
     ],
-    "rating": 77,
+    "rating": 71,
     "accolades": [
+      "Champion",
       "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "kwame-brown-wizards-2000s-stars",
+    "entryId": "kwame-brown-wizards-2004-2000s-stars",
     "playerId": 203,
     "name": "Kwame Brown",
     "number": 5,
     "positions": [
+      "PF",
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Wizards",
     "teams": [
       "Wizards",
@@ -1161,24 +1210,23 @@
       "Bobcats",
       "76ers"
     ],
-    "rating": 66,
-    "accolades": [
-      "#1 Pick, 2001",
-      "Draft Bust"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2004
   },
   {
-    "entryId": "darko-milicic-pistons-2000s-stars",
+    "entryId": "darko-milicic-pistons-2006-2000s-stars",
     "playerId": 205,
     "name": "Darko Milicic",
     "number": 31,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
@@ -1187,24 +1235,24 @@
       "Timberwolves",
       "Celtics"
     ],
-    "rating": 66,
+    "rating": 70,
     "accolades": [
-      "#2 Pick, 2003",
-      "Passed on Wade, Melo & Bosh"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "hasheem-thabeet-grizzlies-2000s-stars",
+    "entryId": "hasheem-thabeet-grizzlies-2010-2000s-stars",
     "playerId": 207,
     "name": "Hasheem Thabeet",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
@@ -1212,22 +1260,21 @@
       "Trail Blazers",
       "Thunder"
     ],
-    "rating": 65,
-    "accolades": [
-      "#2 Pick, 2009",
-      "Short-Lived Top Pick"
-    ],
+    "rating": 64,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2010
   },
   {
-    "entryId": "adam-morrison-bobcats-2000s-stars",
+    "entryId": "adam-morrison-bobcats-2009-2000s-stars",
     "playerId": 208,
     "name": "Adam Morrison",
     "number": 6,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
     "era": "2000s",
     "team": "Bobcats",
@@ -1235,67 +1282,65 @@
       "Bobcats",
       "Lakers"
     ],
-    "rating": 65,
+    "rating": 52,
     "accolades": [
-      "#3 Pick, 2006",
-      "2x Champion (Bench)"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "michael-olowokandi-clippers-2000s-stars",
+    "entryId": "michael-olowokandi-clippers-2003-2000s-stars",
     "playerId": 209,
     "name": "Michael Olowokandi",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Clippers",
     "teams": [
       "Clippers",
       "Timberwolves",
       "Celtics"
     ],
-    "rating": 66,
-    "accolades": [
-      "#1 Pick, 1998"
-    ],
+    "rating": 56,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2003
   },
   {
-    "entryId": "greg-oden-trail-blazers-2000s-stars",
+    "entryId": "greg-oden-trail-blazers-2009-2000s-stars",
     "playerId": 210,
     "name": "Greg Oden",
     "number": 52,
     "positions": [
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Heat"
     ],
-    "rating": 67,
-    "accolades": [
-      "#1 Pick, 2007",
-      "Injury-Riddled Career"
-    ],
+    "rating": 73,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "nikoloz-tskitishvili-nuggets-2000s-stars",
+    "entryId": "nikoloz-tskitishvili-nuggets-2003-2000s-stars",
     "playerId": 212,
     "name": "Nikoloz Tskitishvili",
     "number": 5,
     "positions": [
+      "SF",
       "PF"
     ],
     "era": "2000s",
@@ -1305,16 +1350,15 @@
       "Warriors",
       "Bobcats"
     ],
-    "rating": 66,
-    "accolades": [
-      "#5 Pick, 2002"
-    ],
+    "rating": 51,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2003
   },
   {
-    "entryId": "robert-swift-supersonics-2000s-stars",
+    "entryId": "robert-swift-supersonics-2008-2000s-stars",
     "playerId": 213,
     "name": "Robert Swift",
     "number": 31,
@@ -1326,16 +1370,15 @@
     "teams": [
       "SuperSonics"
     ],
-    "rating": 66,
-    "accolades": [
-      "Lottery Pick, 2004"
-    ],
+    "rating": 59,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "yaroslav-korolev-clippers-2000s-stars",
+    "entryId": "yaroslav-korolev-clippers-2007-2000s-stars",
     "playerId": 214,
     "name": "Yaroslav Korolev",
     "number": 30,
@@ -1347,13 +1390,12 @@
     "teams": [
       "Clippers"
     ],
-    "rating": 66,
-    "accolades": [
-      "#12 Pick, 2005"
-    ],
+    "rating": 61,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2007
   },
   {
     "entryId": "frederic-weis-knicks-2000s-stars",
@@ -1378,12 +1420,13 @@
     "draftYear": null
   },
   {
-    "entryId": "marcus-fizer-bulls-2000s-stars",
+    "entryId": "marcus-fizer-bulls-2003-2000s-stars",
     "playerId": 216,
     "name": "Marcus Fizer",
     "number": 10,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
     "era": "2000s",
     "team": "Bulls",
@@ -1391,21 +1434,21 @@
       "Bulls",
       "Hawks"
     ],
-    "rating": 66,
-    "accolades": [
-      "#4 Pick, 2000"
-    ],
+    "rating": 70,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2003
   },
   {
-    "entryId": "dermarr-johnson-hawks-2000s-stars",
+    "entryId": "dermarr-johnson-hawks-2002-2000s-stars",
     "playerId": 217,
     "name": "DerMarr Johnson",
     "number": 4,
     "positions": [
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "2000s",
     "team": "Hawks",
@@ -1414,16 +1457,15 @@
       "Nuggets",
       "Bobcats"
     ],
-    "rating": 67,
-    "accolades": [
-      "#6 Pick, 2000"
-    ],
+    "rating": 73,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "rafael-araujo-raptors-2000s-stars",
+    "entryId": "rafael-araujo-raptors-2005-2000s-stars",
     "playerId": 218,
     "name": "Rafael Araujo",
     "number": 55,
@@ -1436,20 +1478,20 @@
       "Raptors",
       "Jazz"
     ],
-    "rating": 66,
-    "accolades": [
-      "#8 Pick, 2004"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "ndudi-ebi-timberwolves-2000s-stars",
+    "entryId": "ndudi-ebi-timberwolves-2005-2000s-stars",
     "playerId": 219,
     "name": "Ndudi Ebi",
     "number": 5,
     "positions": [
+      "SG",
       "SF"
     ],
     "era": "2000s",
@@ -1457,21 +1499,21 @@
     "teams": [
       "Timberwolves"
     ],
-    "rating": 65,
-    "accolades": [
-      "#26 Pick, 2003"
-    ],
+    "rating": 68,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "sean-may-bobcats-2000s-stars",
+    "entryId": "sean-may-bobcats-2007-2000s-stars",
     "playerId": 220,
     "name": "Sean May",
     "number": 42,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
     "era": "2000s",
     "team": "Bobcats",
@@ -1479,126 +1521,123 @@
       "Bobcats",
       "Kings"
     ],
-    "rating": 65,
-    "accolades": [
-      "#13 Pick, 2005"
-    ],
+    "rating": 78,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "joe-alexander-bucks-2000s-stars",
+    "entryId": "joe-alexander-bucks-2009-2000s-stars",
     "playerId": 221,
     "name": "Joe Alexander",
     "number": 11,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
     "era": "2000s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 66,
-    "accolades": [
-      "#8 Pick, 2008"
-    ],
+    "rating": 57,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "anthony-randolph-warriors-2000s-stars",
+    "entryId": "anthony-randolph-warriors-2009-2000s-stars",
     "playerId": 222,
     "name": "Anthony Randolph",
     "number": 4,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Timberwolves",
       "Knicks"
     ],
-    "rating": 69,
-    "accolades": [
-      "#14 Pick, 2008"
-    ],
+    "rating": 65,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "shawn-bradley-76ers-2000s-stars",
+    "entryId": "shawn-bradley-76ers-1995-2000s-stars",
     "playerId": 230,
     "name": "Shawn Bradley",
     "number": 76,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Nets",
       "Mavericks"
     ],
-    "rating": 66,
-    "accolades": [
-      "#2 Pick, 1993"
-    ],
+    "rating": 70,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1995
   },
   {
-    "entryId": "jonny-flynn-timberwolves-2000s-stars",
+    "entryId": "jonny-flynn-timberwolves-2010-2000s-stars",
     "playerId": 231,
     "name": "Jonny Flynn",
     "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves"
     ],
-    "rating": 65,
-    "accolades": [
-      "#6 Pick, 2009, Ahead of Steph Curry"
-    ],
+    "rating": 51,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2010
   },
   {
-    "entryId": "tyrus-thomas-bulls-2000s-stars",
+    "entryId": "tyrus-thomas-bulls-2008-2000s-stars",
     "playerId": 232,
     "name": "Tyrus Thomas",
     "number": 24,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Bobcats"
     ],
-    "rating": 69,
-    "accolades": [
-      "#4 Pick, 2006"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "patrick-o-bryant-warriors-2000s-stars",
+    "entryId": "patrick-o-bryant-warriors-2007-2000s-stars",
     "playerId": 233,
     "name": "Patrick O'Bryant",
     "number": 13,
@@ -1611,20 +1650,20 @@
       "Warriors",
       "Celtics"
     ],
-    "rating": 66,
-    "accolades": [
-      "#9 Pick, 2006"
-    ],
+    "rating": 62,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "jerome-moiso-celtics-2000s-stars",
+    "entryId": "jerome-moiso-celtics-2001-2000s-stars",
     "playerId": 234,
     "name": "Jerome Moiso",
     "number": 5,
     "positions": [
+      "C",
       "PF"
     ],
     "era": "2000s",
@@ -1635,16 +1674,15 @@
       "Knicks",
       "Nuggets"
     ],
-    "rating": 65,
-    "accolades": [
-      "#11 Pick, 2000"
-    ],
+    "rating": 55,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2001
   },
   {
-    "entryId": "jay-williams-bulls-2000s-stars",
+    "entryId": "jay-williams-bulls-2003-2000s-stars",
     "playerId": 235,
     "name": "Jay Williams",
     "number": 22,
@@ -1656,35 +1694,34 @@
     "teams": [
       "Bulls"
     ],
-    "rating": 66,
-    "accolades": [
-      "#2 Pick, 2002",
-      "Career Cut Short by Motorcycle Accident"
-    ],
+    "rating": 56,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2003
   },
   {
-    "entryId": "kirk-haston-bulls-2000s-stars",
+    "entryId": "kirk-haston-hornets-2002-2000s-stars",
     "playerId": 236,
     "name": "Kirk Haston",
     "number": 44,
     "positions": [
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "2000s",
-    "team": "Bulls",
+    "team": "Hornets",
     "teams": [
+      "Hornets",
       "Bulls"
     ],
-    "rating": 65,
-    "accolades": [
-      "#16 Pick, 2001"
-    ],
+    "rating": 57,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2002
   },
   {
     "entryId": "fran-vazquez-magic-2000s-stars",
@@ -1709,14 +1746,15 @@
     "draftYear": null
   },
   {
-    "entryId": "todd-fuller-warriors-2000s-stars",
+    "entryId": "todd-fuller-warriors-1998-2000s-stars",
     "playerId": 241,
     "name": "Todd Fuller",
     "number": 52,
     "positions": [
+      "C",
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Warriors",
     "teams": [
       "Warriors",
@@ -1724,44 +1762,43 @@
       "Nuggets",
       "Hawks"
     ],
-    "rating": 66,
-    "accolades": [
-      "#11 Pick, 1996, Ahead of Kobe & Nash"
-    ],
+    "rating": 52,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1998
   },
   {
-    "entryId": "jonathan-bender-pacers-2000s-stars",
+    "entryId": "jonathan-bender-pacers-2003-2000s-stars",
     "playerId": 242,
     "name": "Jonathan Bender",
     "number": 38,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Pacers",
     "teams": [
       "Pacers"
     ],
-    "rating": 68,
-    "accolades": [
-      "#5 Pick, 1999"
-    ],
+    "rating": 70,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2003
   },
   {
-    "entryId": "sebastian-telfair-trail-blazers-2000s-stars",
+    "entryId": "sebastian-telfair-trail-blazers-2006-2000s-stars",
     "playerId": 245,
     "name": "Sebastian Telfair",
     "number": 31,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
@@ -1771,21 +1808,20 @@
       "Suns",
       "Raptors"
     ],
-    "rating": 66,
-    "accolades": [
-      "Prep-to-Pro Hype",
-      "#13 Pick, 2004"
-    ],
+    "rating": 55,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "renaldo-balkman-knicks-2000s-stars",
+    "entryId": "renaldo-balkman-knicks-2007-2000s-stars",
     "playerId": 246,
     "name": "Renaldo Balkman",
     "number": 32,
     "positions": [
+      "SF",
       "PF"
     ],
     "era": "2000s",
@@ -1794,16 +1830,15 @@
       "Knicks",
       "Nuggets"
     ],
-    "rating": 65,
-    "accolades": [
-      "#20 Pick, 2006"
-    ],
+    "rating": 77,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "marcus-banks-celtics-2000s-stars",
+    "entryId": "marcus-banks-celtics-2005-2000s-stars",
     "playerId": 247,
     "name": "Marcus Banks",
     "number": 3,
@@ -1818,41 +1853,18 @@
       "Suns",
       "Heat"
     ],
-    "rating": 65,
-    "accolades": [
-      "#13 Pick, 2003"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "trajan-langdon-cavaliers-2000s-stars",
+    "entryId": "trajan-langdon-cavaliers-2001-2000s-stars",
     "playerId": 248,
     "name": "Trajan Langdon",
     "number": 3,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s-2000s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers"
-    ],
-    "rating": 66,
-    "accolades": [
-      "Late 1st Rounder",
-      "\"Alaskan Assassin\""
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "luke-jackson-cavaliers-2000s-stars",
-    "playerId": 249,
-    "name": "Luke Jackson",
-    "number": 32,
     "positions": [
       "SG"
     ],
@@ -1861,16 +1873,37 @@
     "teams": [
       "Cavaliers"
     ],
-    "rating": 66,
-    "accolades": [
-      "#10 Pick, 2004"
-    ],
+    "rating": 72,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2001
   },
   {
-    "entryId": "carmelo-anthony-nuggets-2000s-stars",
+    "entryId": "luke-jackson-cavaliers-2005-2000s-stars",
+    "playerId": 249,
+    "name": "Luke Jackson",
+    "number": 32,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "carmelo-anthony-nuggets-2009-2000s-stars",
     "playerId": 253,
     "name": "Carmelo Anthony",
     "number": 15,
@@ -1878,7 +1911,7 @@
       "SF",
       "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
@@ -1886,16 +1919,16 @@
     ],
     "rating": 89,
     "accolades": [
-      "10x All-Star",
-      "Scoring Champ",
-      "3x Olympic Gold"
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2003
+    "draftYear": 2003,
+    "season": 2009
   },
   {
-    "entryId": "rudy-gay-grizzlies-2000s-stars",
+    "entryId": "rudy-gay-grizzlies-2008-2000s-stars",
     "playerId": 338,
     "name": "Rudy Gay",
     "number": 22,
@@ -1903,7 +1936,7 @@
       "SF",
       "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
@@ -1911,83 +1944,83 @@
       "Kings",
       "Spurs"
     ],
-    "rating": 79,
+    "rating": 77,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "arvydas-sabonis-trail-blazers-2000s-stars",
+    "entryId": "arvydas-sabonis-trail-blazers-2000-2000s-stars",
     "playerId": 357,
     "name": "Arvydas Sabonis",
     "number": 11,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers"
     ],
-    "rating": 82,
-    "accolades": [
-      "Olympic Gold",
-      "Euroleague MVP"
-    ],
+    "rating": 87,
+    "accolades": [],
     "country": "Lithuania",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "shawn-kemp-supersonics-2000s-stars",
+    "entryId": "shawn-kemp-supersonics-1996-2000s-stars",
     "playerId": 358,
     "name": "Shawn Kemp",
     "number": 40,
     "positions": [
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
       "Cavaliers"
     ],
-    "rating": 83,
+    "rating": 90,
     "accolades": [
-      "6x All-Star",
-      "Reign Man"
+      "3x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "horace-grant-bulls-2000s-stars",
+    "entryId": "horace-grant-bulls-1992-2000s-stars",
     "playerId": 361,
     "name": "Horace Grant",
     "number": 54,
     "positions": [
       "PF"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Magic",
       "Lakers"
     ],
-    "rating": 78,
+    "rating": 90,
     "accolades": [
-      "4x Champion",
-      "All-Defensive Team"
+      "2x Champion"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1992
   },
   {
-    "entryId": "vin-baker-bucks-2000s-stars",
+    "entryId": "vin-baker-bucks-1997-2000s-stars",
     "playerId": 362,
     "name": "Vin Baker",
     "number": 42,
@@ -1995,48 +2028,50 @@
       "PF",
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Bucks",
     "teams": [
       "Bucks",
       "SuperSonics",
       "Celtics"
     ],
-    "rating": 80,
+    "rating": 87,
     "accolades": [
-      "4x All-Star",
-      "All-NBA Third Team"
+      "All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1997
   },
   {
-    "entryId": "derrick-coleman-nets-2000s-stars",
+    "entryId": "derrick-coleman-nets-1993-2000s-stars",
     "playerId": 363,
     "name": "Derrick Coleman",
     "number": 44,
     "positions": [
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Nets",
     "teams": [
       "Nets",
       "76ers",
       "Hornets"
     ],
-    "rating": 79,
+    "rating": 89,
     "accolades": [
-      "ROY 1991",
-      "All-Star"
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1993
   },
   {
-    "entryId": "jamal-mashburn-mavericks-2000s-stars",
+    "entryId": "jamal-mashburn-mavericks-1995-2000s-stars",
     "playerId": 364,
     "name": "Jamal Mashburn",
     "number": 24,
@@ -2044,31 +2079,30 @@
       "SF",
       "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
       "Heat",
       "Hornets"
     ],
-    "rating": 78,
-    "accolades": [
-      "All-Star",
-      "20+ PPG scorer"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1995
   },
   {
-    "entryId": "nick-van-exel-lakers-2000s-stars",
+    "entryId": "nick-van-exel-lakers-1998-2000s-stars",
     "playerId": 366,
     "name": "Nick Van Exel",
     "number": 31,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -2076,17 +2110,17 @@
       "Mavericks",
       "Warriors"
     ],
-    "rating": 79,
+    "rating": 85,
     "accolades": [
-      "All-Star",
-      "20+ PPG scorer"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1998
   },
   {
-    "entryId": "eddie-jones-lakers-2000s-stars",
+    "entryId": "eddie-jones-lakers-1998-2000s-stars",
     "playerId": 367,
     "name": "Eddie Jones",
     "number": 6,
@@ -2094,7 +2128,7 @@
       "SG",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -2102,25 +2136,26 @@
       "Heat",
       "Mavericks"
     ],
-    "rating": 80,
+    "rating": 90,
     "accolades": [
-      "3x All-Star",
-      "All-Defensive Team"
+      "2x All-Star",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1998
   },
   {
-    "entryId": "shareef-abdur-rahim-grizzlies-2000s-stars",
+    "entryId": "shareef-abdur-rahim-grizzlies-2000-2000s-stars",
     "playerId": 368,
     "name": "Shareef Abdur-Rahim",
     "number": 3,
     "positions": [
-      "PF",
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
@@ -2128,118 +2163,112 @@
       "Trail Blazers",
       "Kings"
     ],
-    "rating": 78,
-    "accolades": [
-      "All-Star",
-      "20+ PPG scorer"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "allan-houston-pistons-2000s-stars",
+    "entryId": "allan-houston-pistons-1996-2000s-stars",
     "playerId": 369,
     "name": "Allan Houston",
     "number": 20,
     "positions": [
       "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Knicks"
     ],
-    "rating": 80,
-    "accolades": [
-      "2x All-Star",
-      "2000 All-Star MVP runner-up"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "terrell-brandon-cavaliers-2000s-stars",
+    "entryId": "terrell-brandon-cavaliers-1996-2000s-stars",
     "playerId": 370,
     "name": "Terrell Brandon",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers",
       "Bucks",
       "Timberwolves"
     ],
-    "rating": 79,
+    "rating": 90,
     "accolades": [
-      "2x All-Star",
-      "Elite ball-handler"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "damon-stoudamire-raptors-2000s-stars",
+    "entryId": "damon-stoudamire-raptors-1997-2000s-stars",
     "playerId": 371,
     "name": "Damon Stoudamire",
     "number": 20,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Raptors",
     "teams": [
       "Raptors",
       "Trail Blazers",
       "Grizzlies"
     ],
-    "rating": 77,
+    "rating": 83,
     "accolades": [
-      "ROY 1996",
-      "First Raptor"
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1997
   },
   {
-    "entryId": "kerry-kittles-nets-2000s-stars",
+    "entryId": "kerry-kittles-nets-2002-2000s-stars",
     "playerId": 372,
     "name": "Kerry Kittles",
     "number": 30,
     "positions": [
       "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Nets",
     "teams": [
       "Nets",
       "Clippers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Nets Finals starter",
-      "Defensive specialist"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "antonio-mcdyess-nuggets-2000s-stars",
+    "entryId": "antonio-mcdyess-nuggets-2001-2000s-stars",
     "playerId": 373,
     "name": "Antonio McDyess",
     "number": 24,
     "positions": [
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
@@ -2248,45 +2277,47 @@
       "Pistons",
       "Spurs"
     ],
-    "rating": 79,
+    "rating": 87,
     "accolades": [
-      "2x All-Star",
-      "Athletic big man"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2001
   },
   {
-    "entryId": "juwan-howard-bullets-wizards-2000s-stars",
+    "entryId": "juwan-howard-wizards-2001-2000s-stars",
     "playerId": 374,
     "name": "Juwan Howard",
     "number": 5,
     "positions": [
       "PF",
+      "SF",
       "C"
     ],
-    "era": "1990s-2000s",
-    "team": "Bullets/Wizards",
+    "era": "2000s",
+    "team": "Wizards",
     "teams": [
-      "Bullets/Wizards",
+      "Wizards",
       "Mavericks",
       "Nuggets",
       "Rockets",
       "Heat"
     ],
-    "rating": 77,
+    "rating": 75,
     "accolades": [
-      "All-Star",
-      "Michigan Fab Five",
-      "Champion"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
   },
   {
-    "entryId": "derrick-mckey-supersonics-2000s-stars",
+    "entryId": "derrick-mckey-supersonics-1993-2000s-stars",
     "playerId": 375,
     "name": "Derrick McKey",
     "number": 9,
@@ -2294,23 +2325,21 @@
       "SF",
       "PF"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
       "Pacers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Defensive specialist",
-      "Versatile forward"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1993
   },
   {
-    "entryId": "tom-gugliotta-bullets-2000s-stars",
+    "entryId": "tom-gugliotta-bullets-1994-2000s-stars",
     "playerId": 376,
     "name": "Tom Gugliotta",
     "number": 24,
@@ -2318,7 +2347,7 @@
       "PF",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Bullets",
     "teams": [
       "Bullets",
@@ -2328,17 +2357,15 @@
       "Celtics",
       "Hawks"
     ],
-    "rating": 77,
-    "accolades": [
-      "All-Star",
-      "20/10 season"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1994
   },
   {
-    "entryId": "caron-butler-heat-2000s-stars",
+    "entryId": "caron-butler-heat-2003-2000s-stars",
     "playerId": 377,
     "name": "Caron Butler",
     "number": 3,
@@ -2346,7 +2373,7 @@
       "SF",
       "SG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Heat",
     "teams": [
       "Heat",
@@ -2359,18 +2386,15 @@
       "Pistons",
       "Kings"
     ],
-    "rating": 79,
-    "accolades": [
-      "2x All-Star",
-      "Champion",
-      "Tough Guy Award"
-    ],
+    "rating": 77,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
   },
   {
-    "entryId": "mike-miller-magic-2000s-stars",
+    "entryId": "mike-miller-magic-2002-2000s-stars",
     "playerId": 379,
     "name": "Mike Miller",
     "number": 33,
@@ -2378,7 +2402,7 @@
       "SF",
       "SG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Magic",
     "teams": [
       "Magic",
@@ -2389,25 +2413,25 @@
       "Cavaliers",
       "Nuggets"
     ],
-    "rating": 76,
+    "rating": 82,
     "accolades": [
-      "ROY 2001",
-      "2x Champion",
-      "Sharpshooter"
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "tyson-chandler-bulls-2000s-stars",
+    "entryId": "tyson-chandler-bulls-2005-2000s-stars",
     "playerId": 380,
     "name": "Tyson Chandler",
     "number": 6,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -2418,26 +2442,24 @@
       "Lakers",
       "Rockets"
     ],
-    "rating": 78,
-    "accolades": [
-      "Champion",
-      "DPOY",
-      "All-Star"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "corey-maggette-magic-2000s-stars",
+    "entryId": "corey-maggette-magic-2000-2000s-stars",
     "playerId": 381,
     "name": "Corey Maggette",
     "number": 50,
     "positions": [
       "SF",
-      "SG"
+      "SG",
+      "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Magic",
     "teams": [
       "Magic",
@@ -2447,18 +2469,15 @@
       "Pistons",
       "Hornets"
     ],
-    "rating": 76,
-    "accolades": [
-      "Bad Porn",
-      "20+ PPG scorer",
-      "Free throw machine"
-    ],
+    "rating": 64,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "jason-richardson-warriors-2000s-stars",
+    "entryId": "jason-richardson-warriors-2006-2000s-stars",
     "playerId": 382,
     "name": "Jason Richardson",
     "number": 23,
@@ -2466,7 +2485,7 @@
       "SG",
       "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Warriors",
     "teams": [
       "Warriors",
@@ -2475,41 +2494,39 @@
       "Magic",
       "76ers"
     ],
-    "rating": 79,
-    "accolades": [
-      "2x Dunk Champion",
-      "We Believe Warriors"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "michael-redd-bucks-2000s-stars",
+    "entryId": "michael-redd-bucks-2006-2000s-stars",
     "playerId": 383,
     "name": "Michael Redd",
     "number": 22,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2000s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 81,
+    "rating": 88,
     "accolades": [
-      "All-Star",
       "All-NBA",
-      "Olympic Gold 2008",
-      "57-point game"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "josh-smith-hawks-2000s-stars",
+    "entryId": "josh-smith-hawks-2008-2000s-stars",
     "playerId": 384,
     "name": "Josh Smith",
     "number": 5,
@@ -2517,7 +2534,7 @@
       "PF",
       "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Hawks",
     "teams": [
       "Hawks",
@@ -2525,25 +2542,23 @@
       "Rockets",
       "Clippers"
     ],
-    "rating": 79,
-    "accolades": [
-      "All-Star",
-      "Shot-blocking wing",
-      "Shot-selection issues"
-    ],
+    "rating": 88,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "danny-granger-pacers-2000s-stars",
+    "entryId": "danny-granger-pacers-2009-2000s-stars",
     "playerId": 385,
     "name": "Danny Granger",
     "number": 33,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Pacers",
     "teams": [
       "Pacers",
@@ -2551,18 +2566,18 @@
       "Heat",
       "Suns"
     ],
-    "rating": 80,
+    "rating": 89,
     "accolades": [
-      "All-Star",
-      "MIP",
-      "25+ PPG scorer"
+      "Most Improved",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "josh-howard-mavericks-2000s-stars",
+    "entryId": "josh-howard-mavericks-2007-2000s-stars",
     "playerId": 386,
     "name": "Josh Howard",
     "number": 5,
@@ -2570,7 +2585,7 @@
       "SF",
       "SG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -2578,50 +2593,50 @@
       "Jazz",
       "Timberwolves"
     ],
-    "rating": 77,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "2006 Finals contributor"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "mehmet-okur-pistons-2000s-stars",
+    "entryId": "mehmet-okur-pistons-2004-2000s-stars",
     "playerId": 387,
     "name": "Mehmet Okur",
     "number": 13,
     "positions": [
-      "C",
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Jazz"
     ],
-    "rating": 78,
+    "rating": 81,
     "accolades": [
-      "All-Star",
-      "Champion",
-      "Stretch-five pioneer"
+      "Champion"
     ],
     "country": "Turkey",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2004
   },
   {
-    "entryId": "gerald-wallace-kings-2000s-stars",
+    "entryId": "gerald-wallace-kings-2002-2000s-stars",
     "playerId": 388,
     "name": "Gerald Wallace",
     "number": 3,
     "positions": [
       "SF",
+      "SG",
       "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Kings",
     "teams": [
       "Kings",
@@ -2630,18 +2645,15 @@
       "Nets",
       "Celtics"
     ],
-    "rating": 78,
-    "accolades": [
-      "All-Star",
-      "All-Defensive Team",
-      "Crash"
-    ],
+    "rating": 61,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "nick-young-wizards-2000s-stars",
+    "entryId": "nick-young-wizards-2009-2000s-stars",
     "playerId": 391,
     "name": "Nick Young",
     "number": 0,
@@ -2649,7 +2661,7 @@
       "SG",
       "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Wizards",
     "teams": [
       "Wizards",
@@ -2658,18 +2670,15 @@
       "Warriors",
       "Nuggets"
     ],
-    "rating": 73,
-    "accolades": [
-      "Swaggy P",
-      "Champion",
-      "Living meme"
-    ],
+    "rating": 60,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "andrea-bargnani-raptors-2000s-stars",
+    "entryId": "andrea-bargnani-raptors-2007-2000s-stars",
     "playerId": 399,
     "name": "Andrea Bargnani",
     "number": 7,
@@ -2677,7 +2686,7 @@
       "PF",
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Raptors",
     "teams": [
       "Raptors",
@@ -2685,25 +2694,23 @@
       "Nets"
     ],
     "rating": 68,
-    "accolades": [
-      "#1 Pick 2006",
-      "Primo Pasta",
-      "Never rebounded"
-    ],
+    "accolades": [],
     "country": "Italy",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "michael-beasley-heat-2000s-stars",
+    "entryId": "michael-beasley-heat-2009-2000s-stars",
     "playerId": 400,
     "name": "Michael Beasley",
     "number": 30,
     "positions": [
       "PF",
+      "C",
       "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Heat",
     "teams": [
       "Heat",
@@ -2714,18 +2721,15 @@
       "Knicks",
       "Lakers"
     ],
-    "rating": 73,
-    "accolades": [
-      "#2 Pick 2008",
-      "50-point G League game",
-      "Pure talent"
-    ],
+    "rating": 66,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "brian-scalabrine-nets-2000s-stars",
+    "entryId": "brian-scalabrine-nets-2005-2000s-stars",
     "playerId": 402,
     "name": "Brian Scalabrine",
     "number": 24,
@@ -2733,34 +2737,31 @@
       "PF",
       "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Nets",
     "teams": [
       "Nets",
       "Celtics",
       "Bulls"
     ],
-    "rating": 67,
-    "accolades": [
-      "Champion",
-      "White Mamba",
-      "GOAT of memes"
-    ],
+    "rating": 66,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "boris-diaw-hawks-2000s-stars",
+    "entryId": "boris-diaw-hawks-2005-2000s-stars",
     "playerId": 406,
     "name": "Boris Diaw",
     "number": 33,
     "positions": [
-      "PF",
+      "SG",
       "SF",
-      "C"
+      "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Hawks",
     "teams": [
       "Hawks",
@@ -2769,44 +2770,38 @@
       "Spurs",
       "Jazz"
     ],
-    "rating": 77,
-    "accolades": [
-      "Champion",
-      "MIP",
-      "Espresso connoisseur",
-      "Point-center"
-    ],
+    "rating": 66,
+    "accolades": [],
     "country": "France",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "matt-bonner-raptors-2000s-stars",
+    "entryId": "matt-bonner-raptors-2006-2000s-stars",
     "playerId": 407,
     "name": "Matt Bonner",
     "number": 15,
     "positions": [
       "PF",
+      "SF",
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Raptors",
     "teams": [
       "Raptors",
       "Spurs"
     ],
-    "rating": 65,
-    "accolades": [
-      "2x Champion",
-      "Red Mamba",
-      "Sandwich Hunter"
-    ],
+    "rating": 77,
+    "accolades": [],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "otis-thorpe-kings-2000s-stars",
+    "entryId": "otis-thorpe-kings-1987-2000s-stars",
     "playerId": 428,
     "name": "Otis Thorpe",
     "number": 33,
@@ -2814,7 +2809,7 @@
       "PF",
       "C"
     ],
-    "era": "1980s-2000s",
+    "era": "1980s",
     "team": "Kings",
     "teams": [
       "Kings",
@@ -2825,25 +2820,22 @@
       "Heat",
       "Hornets"
     ],
-    "rating": 77,
-    "accolades": [
-      "All-Star",
-      "Champion",
-      "Ironman"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1987
   },
   {
-    "entryId": "rod-strickland-knicks-2000s-stars",
+    "entryId": "rod-strickland-knicks-1989-2000s-stars",
     "playerId": 429,
     "name": "Rod Strickland",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1980s-2000s",
+    "era": "1980s",
     "team": "Knicks",
     "teams": [
       "Knicks",
@@ -2856,18 +2848,15 @@
       "Raptors",
       "Rockets"
     ],
-    "rating": 79,
-    "accolades": [
-      "All-NBA Third Team",
-      "Crafty PG",
-      "Assist leader"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1989
   },
   {
-    "entryId": "dana-barros-supersonics-2000s-stars",
+    "entryId": "dana-barros-supersonics-1992-2000s-stars",
     "playerId": 430,
     "name": "Dana Barros",
     "number": 11,
@@ -2875,7 +2864,7 @@
       "PG",
       "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
@@ -2884,18 +2873,15 @@
       "Mavericks",
       "Pistons"
     ],
-    "rating": 75,
-    "accolades": [
-      "All-Star",
-      "MIP",
-      "50-40-90 season"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1992
   },
   {
-    "entryId": "danny-manning-clippers-2000s-stars",
+    "entryId": "danny-manning-clippers-1992-2000s-stars",
     "playerId": 431,
     "name": "Danny Manning",
     "number": 5,
@@ -2903,7 +2889,7 @@
       "PF",
       "SF"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "Clippers",
     "teams": [
       "Clippers",
@@ -2914,26 +2900,24 @@
       "Mavericks",
       "Pistons"
     ],
-    "rating": 79,
-    "accolades": [
-      "#1 Pick 1988",
-      "All-Star",
-      "NCAA champion"
-    ],
+    "rating": 88,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1992
   },
   {
-    "entryId": "cliff-robinson-trail-blazers-2000s-stars",
+    "entryId": "cliff-robinson-trail-blazers-1994-2000s-stars",
     "playerId": 433,
     "name": "Cliff Robinson",
     "number": 3,
     "positions": [
+      "C",
       "PF",
       "SF"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
@@ -2942,25 +2926,25 @@
       "Warriors",
       "Nets"
     ],
-    "rating": 78,
+    "rating": 86,
     "accolades": [
-      "All-Star",
       "Sixth Man of the Year",
-      "Uncle Cliffy"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1994
   },
   {
-    "entryId": "muggsy-bogues-bullets-2000s-stars",
+    "entryId": "muggsy-bogues-bullets-1988-2000s-stars",
     "playerId": 462,
     "name": "Muggsy Bogues",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1980s-2000s",
+    "era": "1980s",
     "team": "Bullets",
     "teams": [
       "Bullets",
@@ -2968,18 +2952,15 @@
       "Warriors",
       "Raptors"
     ],
-    "rating": 75,
-    "accolades": [
-      "5'3\" NBA player",
-      "Hornets legend",
-      "Blocked Ewing"
-    ],
+    "rating": 80,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1988
   },
   {
-    "entryId": "charles-oakley-bulls-2000s-stars",
+    "entryId": "charles-oakley-bulls-2002-2000s-stars",
     "playerId": 465,
     "name": "Charles Oakley",
     "number": 34,
@@ -2987,7 +2968,7 @@
       "PF",
       "C"
     ],
-    "era": "1980s-2000s",
+    "era": "2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -2996,18 +2977,18 @@
       "Wizards",
       "Rockets"
     ],
-    "rating": 79,
+    "rating": 50,
     "accolades": [
       "All-Star",
-      "Enforcer",
-      "MJ's bodyguard"
+      "2x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "anthony-mason-nets-2000s-stars",
+    "entryId": "anthony-mason-nets-1990-2000s-stars",
     "playerId": 466,
     "name": "Anthony Mason",
     "number": 14,
@@ -3015,7 +2996,7 @@
       "PF",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -3024,18 +3005,15 @@
       "Hornets",
       "Bucks"
     ],
-    "rating": 79,
-    "accolades": [
-      "All-Star",
-      "Sixth Man of the Year",
-      "Tough Knick"
-    ],
+    "rating": 62,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1990
   },
   {
-    "entryId": "john-starks-warriors-2000s-stars",
+    "entryId": "john-starks-warriors-2000-2000s-stars",
     "playerId": 467,
     "name": "John Starks",
     "number": 3,
@@ -3043,7 +3021,7 @@
       "SG",
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Warriors",
     "teams": [
       "Warriors",
@@ -3051,25 +3029,26 @@
       "Bulls",
       "Jazz"
     ],
-    "rating": 78,
+    "rating": 73,
     "accolades": [
+      "Sixth Man of the Year",
       "All-Star",
-      "The Dunk",
-      "93 Finals hero"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "kenny-anderson-nets-2000s-stars",
+    "entryId": "kenny-anderson-nets-1994-2000s-stars",
     "playerId": 468,
     "name": "Kenny Anderson",
     "number": 7,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -3081,18 +3060,17 @@
       "Pacers",
       "Hawks"
     ],
-    "rating": 78,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "NYC legend",
-      "Crafty handles"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1994
   },
   {
-    "entryId": "b-j-armstrong-bulls-2000s-stars",
+    "entryId": "b-j-armstrong-bulls-2000-2000s-stars",
     "playerId": 469,
     "name": "B.J. Armstrong",
     "number": 10,
@@ -3100,7 +3078,7 @@
       "PG",
       "SG"
     ],
-    "era": "1980s-2000s",
+    "era": "2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -3109,26 +3087,26 @@
       "Magic",
       "Heat"
     ],
-    "rating": 74,
+    "rating": 55,
     "accolades": [
       "3x Champion",
-      "All-Star",
-      "Jordan's PG"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 3,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "stacey-augmon-hawks-2000s-stars",
+    "entryId": "stacey-augmon-hawks-1994-2000s-stars",
     "playerId": 470,
     "name": "Stacey Augmon",
     "number": 2,
     "positions": [
-      "SF",
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Hawks",
     "teams": [
       "Hawks",
@@ -3137,50 +3115,44 @@
       "Magic",
       "Hornets"
     ],
-    "rating": 74,
-    "accolades": [
-      "Plastic Man",
-      "UNLV legend",
-      "Defensive specialist"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1994
   },
   {
-    "entryId": "luc-longley-timberwolves-2000s-stars",
+    "entryId": "luc-longley-timberwolves-1994-2000s-stars",
     "playerId": 471,
     "name": "Luc Longley",
     "number": 13,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Bulls",
       "Suns"
     ],
-    "rating": 72,
-    "accolades": [
-      "3x Champion",
-      "First Australian in NBA",
-      "Jordan's center"
-    ],
+    "rating": 66,
+    "accolades": [],
     "country": "Australia",
-    "rings": 3,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
   },
   {
-    "entryId": "bryon-russell-jazz-2000s-stars",
+    "entryId": "bryon-russell-jazz-2000-2000s-stars",
     "playerId": 475,
     "name": "Bryon Russell",
     "number": 7,
     "positions": [
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Jazz",
     "teams": [
       "Jazz",
@@ -3188,25 +3160,22 @@
       "Lakers",
       "Nuggets"
     ],
-    "rating": 72,
-    "accolades": [
-      "Jordan pushed off",
-      "Jazz starter",
-      "Tough defender"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "robert-pack-trail-blazers-2000s-stars",
+    "entryId": "robert-pack-trail-blazers-1992-2000s-stars",
     "playerId": 476,
     "name": "Robert Pack",
     "number": 6,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
@@ -3215,43 +3184,40 @@
       "Nets",
       "Mavericks"
     ],
-    "rating": 72,
-    "accolades": [
-      "Athletic PG",
-      "Highlight reel dunker"
-    ],
+    "rating": 63,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1992
   },
   {
-    "entryId": "tayshaun-prince-pistons-2000s-stars",
+    "entryId": "tayshaun-prince-pistons-2005-2000s-stars",
     "playerId": 479,
     "name": "Tayshaun Prince",
     "number": 22,
     "positions": [
       "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Grizzlies",
       "Timberwolves"
     ],
-    "rating": 78,
+    "rating": 89,
     "accolades": [
       "Champion",
-      "The Block",
-      "All-Defensive",
-      "Longest wingspan"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "antonio-davis-pacers-2000s-stars",
+    "entryId": "antonio-davis-pacers-1994-2000s-stars",
     "playerId": 480,
     "name": "Antonio Davis",
     "number": 33,
@@ -3259,7 +3225,7 @@
       "PF",
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Pacers",
     "teams": [
       "Pacers",
@@ -3267,24 +3233,22 @@
       "Bulls",
       "Knicks"
     ],
-    "rating": 75,
-    "accolades": [
-      "All-Star",
-      "Tough big man"
-    ],
+    "rating": 78,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1994
   },
   {
-    "entryId": "travis-best-pacers-2000s-stars",
+    "entryId": "travis-best-pacers-2001-2000s-stars",
     "playerId": 481,
     "name": "Travis Best",
     "number": 6,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Pacers",
     "teams": [
       "Pacers",
@@ -3293,25 +3257,23 @@
       "Mavericks",
       "Nets"
     ],
-    "rating": 72,
-    "accolades": [
-      "Speedy PG",
-      "Reggie's teammate"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2001
   },
   {
-    "entryId": "dale-davis-pacers-2000s-stars",
+    "entryId": "dale-davis-pacers-2000-2000s-stars",
     "playerId": 482,
     "name": "Dale Davis",
     "number": 32,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Pacers",
     "teams": [
       "Pacers",
@@ -3319,26 +3281,25 @@
       "Warriors",
       "Pistons"
     ],
-    "rating": 76,
+    "rating": 86,
     "accolades": [
-      "All-Star",
-      "Defensive anchor",
-      "Ironman center"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "raef-lafrentz-nuggets-2000s-stars",
+    "entryId": "raef-lafrentz-nuggets-2002-2000s-stars",
     "playerId": 483,
     "name": "Raef LaFrentz",
     "number": 45,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
@@ -3346,24 +3307,22 @@
       "Celtics",
       "Trail Blazers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Stretch-big",
-      "3-point shooting center"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "kenyon-martin-nets-2000s-stars",
+    "entryId": "kenyon-martin-nets-2004-2000s-stars",
     "playerId": 484,
     "name": "Kenyon Martin",
     "number": 6,
     "positions": [
       "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -3372,19 +3331,17 @@
       "Knicks",
       "Bucks"
     ],
-    "rating": 80,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "#1 Pick 2000",
-      "K-Mart",
-      "Alley-oop finisher"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2004
   },
   {
-    "entryId": "keith-van-horn-nets-2000s-stars",
+    "entryId": "keith-van-horn-nets-2002-2000s-stars",
     "playerId": 485,
     "name": "Keith Van Horn",
     "number": 44,
@@ -3392,7 +3349,7 @@
       "SF",
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -3400,26 +3357,23 @@
       "Bucks",
       "Mavericks"
     ],
-    "rating": 78,
-    "accolades": [
-      "20+ PPG scorer",
-      "All-Rookie",
-      "Vanilla Thunder"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "kevin-willis-hawks-2000s-stars",
+    "entryId": "kevin-willis-hawks-2005-2000s-stars",
     "playerId": 486,
     "name": "Kevin Willis",
     "number": 42,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1980s-2000s",
+    "era": "2000s",
     "team": "Hawks",
     "teams": [
       "Hawks",
@@ -3432,25 +3386,27 @@
       "Bucks",
       "Mavericks"
     ],
-    "rating": 77,
+    "rating": 51,
     "accolades": [
-      "All-Star",
       "Champion",
-      "23-year career"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "tyrone-hill-warriors-2000s-stars",
+    "entryId": "tyrone-hill-warriors-1993-2000s-stars",
     "playerId": 487,
     "name": "Tyrone Hill",
     "number": 11,
     "positions": [
+      "C",
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Warriors",
     "teams": [
       "Warriors",
@@ -3459,25 +3415,23 @@
       "76ers",
       "Heat"
     ],
-    "rating": 74,
-    "accolades": [
-      "All-Star",
-      "Blue-collar big"
-    ],
+    "rating": 63,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1993
   },
   {
-    "entryId": "p-j-brown-nets-2000s-stars",
+    "entryId": "p-j-brown-nets-1996-2000s-stars",
     "playerId": 488,
     "name": "P.J. Brown",
     "number": 42,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -3486,25 +3440,22 @@
       "Bulls",
       "Celtics"
     ],
-    "rating": 75,
-    "accolades": [
-      "Ironman",
-      "Defensive big",
-      "Champion"
-    ],
+    "rating": 78,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "anthony-peeler-lakers-2000s-stars",
+    "entryId": "anthony-peeler-lakers-1996-2000s-stars",
     "playerId": 489,
     "name": "Anthony Peeler",
     "number": 15,
     "positions": [
       "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -3513,17 +3464,15 @@
       "Kings",
       "Wizards"
     ],
-    "rating": 72,
-    "accolades": [
-      "3-point specialist",
-      "Solid veteran"
-    ],
+    "rating": 77,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "walt-williams-kings-2000s-stars",
+    "entryId": "walt-williams-kings-1996-2000s-stars",
     "playerId": 490,
     "name": "Walt Williams",
     "number": 42,
@@ -3531,7 +3480,7 @@
       "SF",
       "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Kings",
     "teams": [
       "Kings",
@@ -3541,17 +3490,15 @@
       "Rockets",
       "Mavericks"
     ],
-    "rating": 72,
-    "accolades": [
-      "The Wizard",
-      "Smooth scorer"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "kendall-gill-hornets-2000s-stars",
+    "entryId": "kendall-gill-hornets-1996-2000s-stars",
     "playerId": 491,
     "name": "Kendall Gill",
     "number": 13,
@@ -3559,7 +3506,7 @@
       "SG",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Hornets",
     "teams": [
       "Hornets",
@@ -3570,18 +3517,15 @@
       "Bulls",
       "Bucks"
     ],
-    "rating": 76,
-    "accolades": [
-      "All-Star",
-      "Slam Dunk contestant",
-      "Athletic guard"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "brent-barry-clippers-2000s-stars",
+    "entryId": "brent-barry-clippers-1996-2000s-stars",
     "playerId": 492,
     "name": "Brent Barry",
     "number": 17,
@@ -3589,7 +3533,7 @@
       "SG",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Clippers",
     "teams": [
       "Clippers",
@@ -3599,26 +3543,24 @@
       "Spurs",
       "Rockets"
     ],
-    "rating": 76,
-    "accolades": [
-      "2x Champion",
-      "Dunk Champion (in sneakers)",
-      "Bones"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "derek-anderson-cavaliers-2000s-stars",
+    "entryId": "derek-anderson-cavaliers-1998-2000s-stars",
     "playerId": 493,
     "name": "Derek Anderson",
     "number": 1,
     "positions": [
+      "SF",
       "SG",
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers",
@@ -3629,18 +3571,15 @@
       "Heat",
       "Hornets"
     ],
-    "rating": 76,
-    "accolades": [
-      "All-Star",
-      "Champion",
-      "Kentucky star"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
   },
   {
-    "entryId": "bobby-jackson-timberwolves-2000s-stars",
+    "entryId": "bobby-jackson-timberwolves-2000-2000s-stars",
     "playerId": 494,
     "name": "Bobby Jackson",
     "number": 24,
@@ -3648,7 +3587,7 @@
       "PG",
       "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
@@ -3656,25 +3595,23 @@
       "Rockets",
       "Bucks"
     ],
-    "rating": 76,
-    "accolades": [
-      "Sixth Man of the Year",
-      "Kings fan favorite"
-    ],
+    "rating": 72,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "donyell-marshall-timberwolves-2000s-stars",
+    "entryId": "donyell-marshall-timberwolves-1995-2000s-stars",
     "playerId": 495,
     "name": "Donyell Marshall",
     "number": 42,
     "positions": [
-      "PF",
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
@@ -3685,17 +3622,15 @@
       "Cavaliers",
       "Nets"
     ],
-    "rating": 75,
-    "accolades": [
-      "12 threes in a game",
-      "Stretch four"
-    ],
+    "rating": 53,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1995
   },
   {
-    "entryId": "wesley-person-suns-2000s-stars",
+    "entryId": "wesley-person-suns-1997-2000s-stars",
     "playerId": 496,
     "name": "Wesley Person",
     "number": 11,
@@ -3703,7 +3638,7 @@
       "SG",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Suns",
     "teams": [
       "Suns",
@@ -3713,17 +3648,15 @@
       "Nuggets",
       "Heat"
     ],
-    "rating": 74,
-    "accolades": [
-      "Chuck Person's brother",
-      "Sharpshooter"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1997
   },
   {
-    "entryId": "chris-gatling-warriors-2000s-stars",
+    "entryId": "chris-gatling-warriors-1995-2000s-stars",
     "playerId": 497,
     "name": "Chris Gatling",
     "number": 35,
@@ -3731,7 +3664,7 @@
       "PF",
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Warriors",
     "teams": [
       "Warriors",
@@ -3742,17 +3675,15 @@
       "Nuggets",
       "Cavaliers"
     ],
-    "rating": 73,
-    "accolades": [
-      "MIP",
-      "Lefty big man"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1995
   },
   {
-    "entryId": "chris-mills-cavaliers-2000s-stars",
+    "entryId": "chris-mills-cavaliers-1997-2000s-stars",
     "playerId": 498,
     "name": "Chris Mills",
     "number": 20,
@@ -3760,24 +3691,22 @@
       "SF",
       "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers",
       "Knicks",
       "Warriors"
     ],
-    "rating": 73,
-    "accolades": [
-      "Solid role player",
-      "Arizona star"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1997
   },
   {
-    "entryId": "eric-piatkowski-clippers-2000s-stars",
+    "entryId": "eric-piatkowski-clippers-2003-2000s-stars",
     "playerId": 499,
     "name": "Eric Piatkowski",
     "number": 52,
@@ -3785,7 +3714,7 @@
       "SG",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Clippers",
     "teams": [
       "Clippers",
@@ -3793,17 +3722,15 @@
       "Bulls",
       "Suns"
     ],
-    "rating": 72,
-    "accolades": [
-      "3-point specialist",
-      "Clips legend"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2003
   },
   {
-    "entryId": "jerry-stackhouse-76ers-2000s-stars",
+    "entryId": "jerry-stackhouse-76ers-1996-2000s-stars",
     "playerId": 500,
     "name": "Jerry Stackhouse",
     "number": 42,
@@ -3811,7 +3738,7 @@
       "SG",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -3824,18 +3751,15 @@
       "Nets",
       "Nets"
     ],
-    "rating": 81,
-    "accolades": [
-      "2x All-Star",
-      "29 PPG season",
-      "Stack"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "rashad-lewis-supersonics-2000s-stars",
+    "entryId": "rashad-lewis-supersonics-2005-2000s-stars",
     "playerId": 501,
     "name": "Rashad Lewis",
     "number": 7,
@@ -3843,7 +3767,7 @@
       "SF",
       "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
@@ -3851,25 +3775,24 @@
       "Wizards",
       "Heat"
     ],
-    "rating": 81,
+    "rating": 88,
     "accolades": [
-      "2x All-Star",
-      "Champion",
-      "Stretch four"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "chris-kaman-clippers-2000s-stars",
+    "entryId": "chris-kaman-clippers-2008-2000s-stars",
     "playerId": 505,
     "name": "Chris Kaman",
     "number": 35,
     "positions": [
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Clippers",
     "teams": [
       "Clippers",
@@ -3878,64 +3801,63 @@
       "Lakers",
       "Trail Blazers"
     ],
-    "rating": 78,
-    "accolades": [
-      "All-Star",
-      "German national team"
-    ],
+    "rating": 79,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "andrei-kirilenko-jazz-2000s-stars",
+    "entryId": "andrei-kirilenko-jazz-2004-2000s-stars",
     "playerId": 506,
     "name": "Andrei Kirilenko",
     "number": 47,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Jazz",
     "teams": [
       "Jazz",
       "Timberwolves",
       "Nets"
     ],
-    "rating": 80,
+    "rating": 91,
     "accolades": [
       "All-Star",
-      "All-Defensive",
-      "AK-47",
-      "5x5 games"
+      "All-Defense"
     ],
     "country": "Russia",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2004
   },
   {
     "playerId": 12,
     "name": "Kobe Bryant",
-    "number": 24,
+    "number": 8,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
     "accolades": [
-      "3x Champion",
-      "All-Star",
-      "Scoring Champ"
+      "2x Champion",
+      "3x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 5,
+    "rings": 2,
     "draftYear": 1996,
-    "entryId": "kobe-bryant-8-2000s-stars",
-    "rating": 95
+    "entryId": "kobe-bryant-lakers-2001-2000s-stars",
+    "rating": 93,
+    "season": 2001
   },
   {
     "playerId": 2,
@@ -3952,15 +3874,16 @@
       "Cavaliers"
     ],
     "accolades": [
-      "2x MVP",
-      "All-Star",
-      "Scoring Champ"
+      "MVP",
+      "Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 4,
+    "rings": 0,
     "draftYear": 2003,
-    "entryId": "lebron-james-cavs1-2000s-stars",
-    "rating": 95
+    "entryId": "lebron-james-cavaliers-2009-2000s-stars",
+    "rating": 98,
+    "season": 2009
   },
   {
     "playerId": 11,
@@ -3975,22 +3898,24 @@
       "Heat"
     ],
     "accolades": [
-      "Champion",
-      "All-Star"
+      "MVP",
+      "3x Champion",
+      "3x Finals MVP"
     ],
     "country": "USA",
-    "rings": 4,
+    "rings": 3,
     "draftYear": 1992,
-    "entryId": "shaquille-oneal-heat-2000s-stars",
-    "rating": 91
+    "entryId": "shaquille-o-neal-heat-2005-2000s-stars",
+    "rating": 92,
+    "season": 2005
   },
   {
     "playerId": 55,
     "name": "Vince Carter",
     "number": 15,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "2000s",
     "team": "Raptors",
@@ -3998,14 +3923,15 @@
       "Raptors"
     ],
     "accolades": [
-      "ROY",
-      "Dunk Contest Champion",
-      "All-Star"
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": 1998,
-    "entryId": "vince-carter-raptors-2000s-stars",
-    "rating": 89
+    "entryId": "vince-carter-raptors-2001-2000s-stars",
+    "rating": 92,
+    "season": 2001
   }
 ]

@@ -20,7 +20,9 @@
  * - Facilities, as in Full GM: the money you haven't spent builds them
  *   ($5 a Practice Gym, +1, up to $40 an Elite Campus, +5), added to your
  *   team score and played in the playoffs.
- * - The same player can be on many teams, just never twice on the board.
+ * - Players are season versions ("2009 Kobe Bryant"). Several versions of one
+ *   player can come up in a month, but a version listed once (claimed or
+ *   dropped) never comes back that month. A team has one version of a player at most.
  * - Power rankings are team score, straight up. When the month ends, the top
  *   8 play a bracket of simulated best-of-seven series.
  */
@@ -33,7 +35,7 @@ import {
   GM_ROSTER_SIZE,
   type Facility,
 } from "./fullGm";
-import { bestEntries } from "@/domain/players/poolData";
+import { bestEntries, versionEntries } from "@/domain/players/poolData";
 import { poolEntryToPlayer } from "@/domain/types";
 import type { Player } from "@/domain/types";
 
@@ -145,28 +147,44 @@ export function franchiseMoney(joinedDay: number, daysShown: number, spent: numb
 // ── Players ────────────────────────────────────────────────────────
 
 let everyone: Player[] | null = null;
-let byId: Map<number, Player> | null = null;
+let byKey: Map<string, Player> | null = null;
+let bestOf: Map<number, Player> | null = null;
 
 /** Real NBA players only: ids from 90000 up are movie characters and celebrities (the fun pools). */
 export const isRealPlayer = (p: Pick<Player, "id">) => p.id < 90000;
 
-/** Every real NBA player in the game, once each (at his best rating across pools). */
+/** A version's key on the board and on rosters: "id@season", or the id for a player without seasons. */
+export const versionKey = (p: { id: number; season?: number | null }) =>
+  p.season ? `${p.id}@${p.season}` : String(p.id);
+
+/**
+ * Every real NBA player version in the game, once each: "2003 Kobe Bryant" and
+ * "2009 Kobe Bryant" are two (the board may show both; a version once listed
+ * this month never comes back).
+ */
 export function franchisePlayers(): Player[] {
   if (!everyone) {
-    everyone = bestEntries().map(poolEntryToPlayer).filter(isRealPlayer);
-    byId = new Map(everyone.map((p) => [p.id, p]));
+    everyone = versionEntries().map(poolEntryToPlayer).filter(isRealPlayer);
+    byKey = new Map(everyone.map((p) => [versionKey(p), p]));
+    bestOf = new Map(bestEntries().map((e) => [e.playerId, poolEntryToPlayer(e)]));
   }
   return everyone;
 }
 
-export function franchisePlayer(id: number): Player | null {
+/**
+ * A board or roster line's player: that season's version, or (for a line from
+ * before seasons, or a version no pool has any more) the player at his best.
+ */
+export function franchisePlayer(id: number, season?: number | null): Player | null {
   franchisePlayers();
-  return byId?.get(id) ?? null;
+  return (season ? byKey?.get(`${id}@${season}`) : undefined) ?? byKey?.get(String(id)) ?? bestOf?.get(id) ?? null;
 }
 
-/** Someone new for a spot of this tier: not anyone already on the board. */
-export function pickLotPlayer(tier: LotTier, onBoard: Set<number>, rnd: () => number = Math.random): Player | null {
-  const options = franchisePlayers().filter((p) => tierOf(p.rating) === tier && p.rating >= 72 && !onBoard.has(p.id));
+/** Someone for a spot of this tier: no version already listed this month. */
+export function pickLotPlayer(tier: LotTier, listed: Set<string>, rnd: () => number = Math.random): Player | null {
+  const options = franchisePlayers().filter(
+    (p) => tierOf(p.rating) === tier && p.rating >= 72 && !listed.has(versionKey(p)),
+  );
   if (options.length === 0) return null;
   return options[Math.floor(rnd() * options.length)];
 }
@@ -259,6 +277,8 @@ export const FRANCHISE_PLAYOFF_TEAMS = 8;
 /** A player as the Franchise pages show him. */
 export interface FranchisePlayerView {
   id: number;
+  /** His season (a version); absent for a player without one. */
+  season?: number;
   name: string;
   rating: number;
   positions: string[];

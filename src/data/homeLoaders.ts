@@ -200,11 +200,18 @@ export async function loadFranchiseTable(db: SupabaseClient, month = franchiseMo
   if (error) return null;
   const shown = new Map<string, number>();
   for (const c of checkins ?? []) shown.set(c.user_id as string, (shown.get(c.user_id as string) ?? 0) + 1);
-  return ((data ?? []) as { user_id: string; roster: { player_id: number }[]; spent: number; joined_day: number }[])
+  return (
+    (data ?? []) as {
+      user_id: string;
+      roster: { player_id: number; season?: number }[];
+      spent: number;
+      joined_day: number;
+    }[]
+  )
     .map((t) => ({
       id: t.user_id,
       score: franchiseScore(
-        (t.roster ?? []).map((l) => franchisePlayer(l.player_id)).filter((p): p is Player => !!p),
+        (t.roster ?? []).map((l) => franchisePlayer(l.player_id, l.season)).filter((p): p is Player => !!p),
         franchiseMoney(t.joined_day, shown.get(t.user_id) ?? 1, t.spent),
       ),
     }))

@@ -1,74 +1,78 @@
 [
   {
-    "entryId": "blue-chips-11",
+    "entryId": "shaquille-o-neal-lakers-2000-blue-chips",
     "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Magic",
       "Heat"
     ],
-    "rating": 95,
+    "rating": 98,
     "accolades": [
-      "4x Champion",
       "MVP",
-      "3x Finals MVP"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 2000
   },
   {
-    "entryId": "blue-chips-76",
+    "entryId": "penny-hardaway-magic-1996-blue-chips",
     "playerId": 76,
     "name": "Penny Hardaway",
     "number": 1,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Suns"
     ],
-    "rating": 82,
+    "rating": 93,
     "accolades": [
-      "4x All-Star",
-      "All-NBA First Team"
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1996
   },
   {
-    "entryId": "blue-chips-257",
+    "entryId": "bob-cousy-celtics-1957-blue-chips",
     "playerId": 257,
     "name": "Bob Cousy",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "1950s-1960s",
+    "era": "1950s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 87,
+    "rating": 90,
     "accolades": [
-      "6x Champion",
       "MVP",
-      "8x Assists Leader"
+      "Champion",
+      "6x All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 1957
   },
   {
-    "entryId": "blue-chips-19",
+    "entryId": "kevin-garnett-timberwolves-2004-blue-chips",
     "playerId": 19,
     "name": "Kevin Garnett",
     "number": 21,
@@ -76,63 +80,64 @@
       "PF",
       "C"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
       "Celtics"
     ],
-    "rating": 91,
+    "rating": 96,
     "accolades": [
-      "Champion",
       "MVP",
-      "Defensive POY"
+      "6x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2004
   },
   {
-    "entryId": "blue-chips-7",
+    "entryId": "larry-bird-celtics-1984-blue-chips",
     "playerId": 7,
     "name": "Larry Bird",
     "number": 33,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "1980s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 96,
+    "rating": 98,
     "accolades": [
-      "3x Champion",
-      "3x MVP"
+      "MVP",
+      "2x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2,
+    "season": 1984
   },
   {
-    "entryId": "blue-chips-369",
+    "entryId": "allan-houston-pistons-1996-blue-chips",
     "playerId": 369,
     "name": "Allan Houston",
     "number": 20,
     "positions": [
       "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Knicks"
     ],
-    "rating": 80,
-    "accolades": [
-      "2x All-Star",
-      "2000 All-Star MVP runner-up"
-    ],
+    "rating": 81,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1996
   }
 ]

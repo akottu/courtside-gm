@@ -1,352 +1,380 @@
 [
   {
-    "entryId": "kareem-abdul-jabbar-lakers-pre-merger",
+    "entryId": "kareem-abdul-jabbar-lakers-1976-pre-merger",
     "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Bucks"
     ],
-    "rating": 97,
+    "rating": 94,
     "accolades": [
-      "6x MVP",
-      "6x Champion",
-      "Former All-Time Scoring Leader"
+      "4x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1976
   },
   {
-    "entryId": "wilt-chamberlain-warriors-pre-merger",
+    "entryId": "wilt-chamberlain-warriors-1964-pre-merger",
     "playerId": 4,
     "name": "Wilt Chamberlain",
     "number": 13,
     "positions": [
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "76ers",
       "Lakers"
     ],
-    "rating": 97,
+    "rating": 96,
     "accolades": [
-      "4x MVP",
-      "100-Point Game",
-      "2x Champion"
+      "MVP",
+      "5x Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1964
   },
   {
-    "entryId": "bill-russell-celtics-pre-merger",
+    "entryId": "bill-russell-celtics-1965-pre-merger",
     "playerId": 5,
     "name": "Bill Russell",
     "number": 6,
     "positions": [
       "C"
     ],
-    "era": "1950s-1960s",
+    "era": "1960s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
     "rating": 96,
     "accolades": [
-      "11x Champion",
-      "5x MVP"
+      "5x MVP",
+      "8x Champion",
+      "8x All-NBA"
     ],
     "country": "USA",
-    "rings": 11,
-    "draftYear": null
+    "rings": 8,
+    "draftYear": null,
+    "season": 1965
   },
   {
-    "entryId": "oscar-robertson-royals-pre-merger",
+    "entryId": "oscar-robertson-royals-1964-pre-merger",
     "playerId": 14,
     "name": "Oscar Robertson",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Royals",
     "teams": [
       "Royals",
       "Bucks"
     ],
-    "rating": 95,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "Champion",
-      "Triple-Double Season"
+      "4x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1964
   },
   {
-    "entryId": "jerry-west-lakers-pre-merger",
+    "entryId": "jerry-west-lakers-1966-pre-merger",
     "playerId": 15,
     "name": "Jerry West",
     "number": 44,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 94,
     "accolades": [
-      "The Logo",
-      "Finals MVP",
-      "14x All-Star"
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1966
   },
   {
-    "entryId": "julius-erving-76ers-pre-merger",
+    "entryId": "julius-erving-76ers-1981-pre-merger",
     "playerId": 25,
     "name": "Julius Erving",
     "number": 6,
     "positions": [
       "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Nets"
     ],
-    "rating": 93,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "Champion",
-      "Dr. J"
+      "2x Champion",
+      "3x ABA MVP"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1981
   },
   {
-    "entryId": "elgin-baylor-lakers-pre-merger",
+    "entryId": "elgin-baylor-lakers-1961-pre-merger",
     "playerId": 31,
     "name": "Elgin Baylor",
     "number": 22,
     "positions": [
       "SF"
     ],
-    "era": "1950s-1960s",
+    "era": "1960s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 89,
+    "rating": 93,
     "accolades": [
-      "11x All-Star",
-      "Rookie of the Year"
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1961
   },
   {
-    "entryId": "moses-malone-76ers-pre-merger",
+    "entryId": "moses-malone-76ers-1983-pre-merger",
     "playerId": 32,
     "name": "Moses Malone",
     "number": 2,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Rockets"
     ],
-    "rating": 92,
+    "rating": 97,
     "accolades": [
       "3x MVP",
-      "Champion"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1983
   },
   {
-    "entryId": "george-gervin-spurs-pre-merger",
+    "entryId": "george-gervin-spurs-1975-pre-merger",
     "playerId": 36,
     "name": "George Gervin",
     "number": 44,
     "positions": [
+      "SF",
       "SG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 89,
+    "rating": 85,
     "accolades": [
-      "4x Scoring Champ",
-      "Iceman"
+      "All-ABA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1975
   },
   {
-    "entryId": "bob-pettit-hawks-pre-merger",
+    "entryId": "bob-pettit-hawks-1956-pre-merger",
     "playerId": 39,
     "name": "Bob Pettit",
     "number": 9,
     "positions": [
+      "C",
       "PF"
     ],
-    "era": "1950s-1960s",
+    "era": "1950s",
     "team": "Hawks",
     "teams": [
       "Hawks"
     ],
-    "rating": 90,
+    "rating": 92,
     "accolades": [
-      "2x MVP",
-      "Champion"
+      "MVP",
+      "Scoring Champ",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1956
   },
   {
-    "entryId": "george-mikan-lakers-pre-merger",
+    "entryId": "george-mikan-lakers-1949-pre-merger",
     "playerId": 40,
     "name": "George Mikan",
     "number": 99,
     "positions": [
       "C"
     ],
-    "era": "1940s-1950s",
+    "era": "1940s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 88,
+    "rating": 97,
     "accolades": [
-      "5x Champion",
-      "Mr. Basketball"
+      "Champion",
+      "Scoring Champ",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 5,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1949
   },
   {
-    "entryId": "walt-frazier-knicks-pre-merger",
+    "entryId": "walt-frazier-knicks-1970-pre-merger",
     "playerId": 89,
     "name": "Walt Frazier",
     "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks"
     ],
-    "rating": 88,
+    "rating": 93,
     "accolades": [
-      "2x Champion",
-      "Clyde"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "earl-monroe-knicks-pre-merger",
+    "entryId": "earl-monroe-knicks-1975-pre-merger",
     "playerId": 90,
     "name": "Earl Monroe",
     "number": 15,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Bullets"
     ],
-    "rating": 83,
+    "rating": 87,
     "accolades": [
       "Champion",
-      "Pearl"
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1975
   },
   {
-    "entryId": "willis-reed-knicks-pre-merger",
+    "entryId": "willis-reed-knicks-1970-pre-merger",
     "playerId": 91,
     "name": "Willis Reed",
     "number": 19,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks"
     ],
-    "rating": 88,
+    "rating": 96,
     "accolades": [
-      "2x Champion",
-      "MVP"
+      "MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "bob-lanier-pistons-pre-merger",
+    "entryId": "bob-lanier-pistons-1974-pre-merger",
     "playerId": 92,
     "name": "Bob Lanier",
     "number": 16,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Bucks"
     ],
-    "rating": 82,
+    "rating": 92,
     "accolades": [
-      "8x All-Star"
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1974
   },
   {
-    "entryId": "pete-maravich-hawks-pre-merger",
+    "entryId": "pete-maravich-hawks-1973-pre-merger",
     "playerId": 93,
     "name": "Pete Maravich",
     "number": 44,
     "positions": [
+      "SG",
       "PG"
     ],
     "era": "1970s",
@@ -356,198 +384,214 @@
       "Jazz",
       "Celtics"
     ],
-    "rating": 87,
+    "rating": 86,
     "accolades": [
-      "4x All-Star",
-      "Pistol Pete"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1973
   },
   {
-    "entryId": "rick-barry-warriors-pre-merger",
+    "entryId": "rick-barry-warriors-1975-pre-merger",
     "playerId": 94,
     "name": "Rick Barry",
     "number": 24,
     "positions": [
       "SF"
     ],
-    "era": "1960s-1980s",
+    "era": "1970s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Nets"
     ],
-    "rating": 85,
+    "rating": 96,
     "accolades": [
-      "Champion",
-      "Finals MVP"
+      "2x Champion",
+      "Finals MVP",
+      "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1975
   },
   {
-    "entryId": "nate-thurmond-warriors-pre-merger",
+    "entryId": "nate-thurmond-warriors-1967-pre-merger",
     "playerId": 95,
     "name": "Nate Thurmond",
     "number": 42,
     "positions": [
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Bulls",
       "Cavaliers"
     ],
-    "rating": 82,
+    "rating": 88,
     "accolades": [
-      "7x All-Star",
-      "Shot Blocker"
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1967
   },
   {
-    "entryId": "artis-gilmore-bulls-pre-merger",
+    "entryId": "artis-gilmore-bulls-1978-pre-merger",
     "playerId": 96,
     "name": "Artis Gilmore",
     "number": 53,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Spurs"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "11x All-Star"
+      "Champion",
+      "ABA MVP",
+      "5x All-ABA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1978
   },
   {
-    "entryId": "dan-issel-nuggets-pre-merger",
+    "entryId": "dan-issel-nuggets-1976-pre-merger",
     "playerId": 97,
     "name": "Dan Issel",
     "number": 44,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Nuggets",
     "teams": [
       "Nuggets"
     ],
-    "rating": 80,
+    "rating": 83,
     "accolades": [
-      "6x All-Star"
+      "Champion",
+      "5x All-ABA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1976
   },
   {
-    "entryId": "adrian-dantley-jazz-pre-merger",
+    "entryId": "adrian-dantley-jazz-1981-pre-merger",
     "playerId": 98,
     "name": "Adrian Dantley",
     "number": 4,
     "positions": [
       "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "Jazz",
     "teams": [
       "Jazz",
       "Nuggets"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "2x Scoring Champ"
+      "Scoring Champ",
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1981
   },
   {
-    "entryId": "world-b-free-76ers-pre-merger",
+    "entryId": "world-b-free-76ers-1976-pre-merger",
     "playerId": 143,
     "name": "World B. Free",
     "number": 21,
     "positions": [
       "SG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Clippers",
       "Cavaliers"
     ],
-    "rating": 75,
-    "accolades": [
-      "All-Star",
-      "All-World"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1976
   },
   {
-    "entryId": "paul-westphal-celtics-pre-merger",
+    "entryId": "paul-westphal-celtics-1975-pre-merger",
     "playerId": 144,
     "name": "Paul Westphal",
     "number": 44,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Suns"
     ],
-    "rating": 76,
+    "rating": 83,
     "accolades": [
-      "4x All-Star"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1975
   },
   {
-    "entryId": "connie-hawkins-suns-pre-merger",
+    "entryId": "connie-hawkins-suns-1970-pre-merger",
     "playerId": 145,
     "name": "Connie Hawkins",
     "number": 42,
     "positions": [
-      "SF"
+      "SF",
+      "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Lakers"
     ],
-    "rating": 76,
+    "rating": 89,
     "accolades": [
-      "All-Star",
-      "Playground Legend"
+      "Champion",
+      "ABA MVP",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "dave-cowens-celtics-pre-merger",
+    "entryId": "dave-cowens-celtics-1976-pre-merger",
     "playerId": 146,
     "name": "Dave Cowens",
     "number": 18,
@@ -559,64 +603,63 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 87,
+    "rating": 93,
     "accolades": [
+      "MVP",
       "2x Champion",
-      "MVP"
+      "3x All-NBA"
     ],
     "country": "USA",
     "rings": 2,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1976
   },
   {
-    "entryId": "bill-walton-trail-blazers-pre-merger",
+    "entryId": "bill-walton-trail-blazers-1976-pre-merger",
     "playerId": 184,
     "name": "Bill Walton",
     "number": 32,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Celtics"
     ],
     "rating": 88,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "6th Man of the Year"
-    ],
+    "accolades": [],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1976
   },
   {
-    "entryId": "nate-archibald-royals-pre-merger",
+    "entryId": "nate-archibald-royals-1972-pre-merger",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Royals",
     "teams": [
       "Royals",
       "Celtics"
     ],
-    "rating": 86,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "Led NBA in Points & Assists"
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1972
   },
   {
-    "entryId": "paul-arizin-warriors-pre-merger",
+    "entryId": "paul-arizin-warriors-1952-pre-merger",
     "playerId": 255,
     "name": "Paul Arizin",
     "number": 11,
@@ -624,22 +667,24 @@
       "SF",
       "SG"
     ],
-    "era": "1950s-1960s",
+    "era": "1950s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 82,
+    "rating": 92,
     "accolades": [
-      "Champion",
-      "2x Scoring Champ"
+      "Scoring Champ",
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
   },
   {
-    "entryId": "dave-bing-pistons-pre-merger",
+    "entryId": "dave-bing-pistons-1971-pre-merger",
     "playerId": 256,
     "name": "Dave Bing",
     "number": 21,
@@ -647,46 +692,49 @@
       "PG",
       "SG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Bullets"
     ],
-    "rating": 81,
+    "rating": 90,
     "accolades": [
-      "7x All-Star",
+      "Scoring Champ",
+      "2x All-NBA",
       "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1971
   },
   {
-    "entryId": "bob-cousy-celtics-pre-merger",
+    "entryId": "bob-cousy-celtics-1957-pre-merger",
     "playerId": 257,
     "name": "Bob Cousy",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "1950s-1960s",
+    "era": "1950s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 87,
+    "rating": 90,
     "accolades": [
-      "6x Champion",
       "MVP",
-      "8x Assists Leader"
+      "Champion",
+      "6x All-NBA"
     ],
     "country": "USA",
-    "rings": 6,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1957
   },
   {
-    "entryId": "billy-cunningham-76ers-pre-merger",
+    "entryId": "billy-cunningham-76ers-1970-pre-merger",
     "playerId": 258,
     "name": "Billy Cunningham",
     "number": 32,
@@ -694,22 +742,24 @@
       "SF",
       "PF"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
       "Champion",
-      "4x All-Star"
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "dave-debusschere-knicks-pre-merger",
+    "entryId": "dave-debusschere-knicks-1970-pre-merger",
     "playerId": 259,
     "name": "Dave DeBusschere",
     "number": 22,
@@ -717,45 +767,49 @@
       "PF",
       "SF"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Pistons"
     ],
-    "rating": 81,
+    "rating": 88,
     "accolades": [
-      "2x Champion",
-      "6x All-Defensive"
+      "Champion",
+      "All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "hal-greer-76ers-pre-merger",
+    "entryId": "hal-greer-76ers-1968-pre-merger",
     "playerId": 260,
     "name": "Hal Greer",
     "number": 15,
     "positions": [
       "SG"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 82,
+    "rating": 89,
     "accolades": [
       "Champion",
-      "10x All-Star"
+      "6x All-NBA",
+      "8x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1968
   },
   {
-    "entryId": "john-havlicek-celtics-pre-merger",
+    "entryId": "john-havlicek-celtics-1974-pre-merger",
     "playerId": 261,
     "name": "John Havlicek",
     "number": 17,
@@ -763,31 +817,32 @@
       "SF",
       "SG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 88,
+    "rating": 94,
     "accolades": [
-      "8x Champion",
+      "7x Champion",
       "Finals MVP",
-      "13x All-Star"
+      "9x All-NBA"
     ],
     "country": "USA",
-    "rings": 8,
-    "draftYear": null
+    "rings": 7,
+    "draftYear": null,
+    "season": 1974
   },
   {
-    "entryId": "elvin-hayes-rockets-pre-merger",
+    "entryId": "elvin-hayes-rockets-1969-pre-merger",
     "playerId": 262,
     "name": "Elvin Hayes",
     "number": 11,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1960s-1980s",
+    "era": "1960s",
     "team": "Rockets",
     "teams": [
       "Rockets",
@@ -795,37 +850,40 @@
     ],
     "rating": 88,
     "accolades": [
-      "Champion",
-      "12x All-Star"
+      "Scoring Champ",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1969
   },
   {
-    "entryId": "sam-jones-celtics-pre-merger",
+    "entryId": "sam-jones-celtics-1965-pre-merger",
     "playerId": 263,
     "name": "Sam Jones",
     "number": 24,
     "positions": [
       "SG"
     ],
-    "era": "1950s-1960s",
+    "era": "1960s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 82,
+    "rating": 92,
     "accolades": [
-      "10x Champion",
-      "5x All-Star"
+      "7x Champion",
+      "All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 10,
-    "draftYear": null
+    "rings": 7,
+    "draftYear": null,
+    "season": 1965
   },
   {
-    "entryId": "jerry-lucas-royals-pre-merger",
+    "entryId": "jerry-lucas-royals-1965-pre-merger",
     "playerId": 264,
     "name": "Jerry Lucas",
     "number": 16,
@@ -833,24 +891,26 @@
       "PF",
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Royals",
     "teams": [
       "Royals",
       "Warriors",
       "Knicks"
     ],
-    "rating": 83,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "Rookie of the Year"
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1965
   },
   {
-    "entryId": "bob-mcadoo-braves-pre-merger",
+    "entryId": "bob-mcadoo-braves-1975-pre-merger",
     "playerId": 265,
     "name": "Bob McAdoo",
     "number": 11,
@@ -858,93 +918,98 @@
       "C",
       "PF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Braves",
     "teams": [
       "Braves",
       "Knicks",
       "Lakers"
     ],
-    "rating": 86,
+    "rating": 93,
     "accolades": [
       "MVP",
-      "3x Scoring Champ",
-      "2x Champion"
+      "2x Scoring Champ",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
   },
   {
-    "entryId": "robert-parish-celtics-pre-merger",
+    "entryId": "robert-parish-celtics-1981-pre-merger",
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
     "positions": [
       "C"
     ],
-    "era": "1970s-1990s",
+    "era": "1980s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Warriors"
     ],
-    "rating": 84,
+    "rating": 90,
     "accolades": [
-      "4x Champion",
-      "9x All-Star"
+      "Champion",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1981
   },
   {
-    "entryId": "dolph-schayes-nationals-pre-merger",
+    "entryId": "dolph-schayes-nationals-1954-pre-merger",
     "playerId": 268,
     "name": "Dolph Schayes",
     "number": 4,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1950s-1960s",
+    "era": "1950s",
     "team": "Nationals",
     "teams": [
       "Nationals"
     ],
-    "rating": 82,
+    "rating": 93,
     "accolades": [
-      "Champion",
-      "12x All-Star"
+      "5x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1954
   },
   {
-    "entryId": "bill-sharman-celtics-pre-merger",
+    "entryId": "bill-sharman-celtics-1957-pre-merger",
     "playerId": 269,
     "name": "Bill Sharman",
     "number": 21,
     "positions": [
       "SG"
     ],
-    "era": "1950s-1960s",
+    "era": "1950s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 81,
+    "rating": 90,
     "accolades": [
-      "4x Champion",
-      "7x Free-Throw Leader"
+      "Champion",
+      "4x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1957
   },
   {
-    "entryId": "wes-unseld-bullets-pre-merger",
+    "entryId": "wes-unseld-bullets-1969-pre-merger",
     "playerId": 270,
     "name": "Wes Unseld",
     "number": 41,
@@ -952,46 +1017,47 @@
       "C",
       "PF"
     ],
-    "era": "1960s-1980s",
+    "era": "1960s",
     "team": "Bullets",
     "teams": [
       "Bullets"
     ],
-    "rating": 86,
+    "rating": 91,
     "accolades": [
       "MVP",
-      "Champion",
-      "Finals MVP"
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1969
   },
   {
-    "entryId": "lenny-wilkens-hawks-pre-merger",
+    "entryId": "lenny-wilkens-hawks-1968-pre-merger",
     "playerId": 271,
     "name": "Lenny Wilkens",
     "number": 19,
     "positions": [
       "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Hawks",
     "teams": [
       "Hawks",
       "SuperSonics"
     ],
-    "rating": 82,
+    "rating": 88,
     "accolades": [
-      "9x All-Star",
-      "Hall of Fame Coach"
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1968
   },
   {
-    "entryId": "jack-sikma-supersonics-pre-merger",
+    "entryId": "jack-sikma-supersonics-1982-pre-merger",
     "playerId": 318,
     "name": "Jack Sikma",
     "number": 43,
@@ -999,23 +1065,25 @@
       "C",
       "PF"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
       "Bucks"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "7x All-Star",
-      "Champion"
+      "Champion",
+      "4x All-Star",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1982
   },
   {
-    "entryId": "jo-jo-white-celtics-pre-merger",
+    "entryId": "jo-jo-white-celtics-1976-pre-merger",
     "playerId": 319,
     "name": "Jo Jo White",
     "number": 10,
@@ -1028,40 +1096,43 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 82,
+    "rating": 91,
     "accolades": [
       "2x Champion",
-      "Finals MVP"
+      "Finals MVP",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
   },
   {
-    "entryId": "walt-bellamy-knicks-pre-merger",
+    "entryId": "walt-bellamy-knicks-1968-pre-merger",
     "playerId": 320,
     "name": "Walt Bellamy",
     "number": 8,
     "positions": [
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Bulls"
     ],
-    "rating": 84,
+    "rating": 85,
     "accolades": [
-      "4x All-Star",
-      "ROY"
+      "Rookie of the Year",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1968
   },
   {
-    "entryId": "dennis-johnson-supersonics-pre-merger",
+    "entryId": "dennis-johnson-supersonics-1979-pre-merger",
     "playerId": 321,
     "name": "Dennis Johnson",
     "number": 24,
@@ -1069,47 +1140,47 @@
       "SG",
       "PG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
       "Suns",
       "Celtics"
     ],
-    "rating": 85,
+    "rating": 92,
     "accolades": [
-      "5x All-Star",
-      "3x Champion",
-      "Finals MVP"
+      "Champion",
+      "Finals MVP",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 3,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1979
   },
   {
-    "entryId": "calvin-murphy-rockets-pre-merger",
+    "entryId": "calvin-murphy-rockets-1971-pre-merger",
     "playerId": 322,
     "name": "Calvin Murphy",
     "number": 23,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Rockets",
     "teams": [
       "Rockets"
     ],
-    "rating": 80,
-    "accolades": [
-      "All-Star",
-      "Free Throw King"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1971
   },
   {
-    "entryId": "bob-dandridge-bucks-pre-merger",
+    "entryId": "bob-dandridge-bucks-1973-pre-merger",
     "playerId": 323,
     "name": "Bob Dandridge",
     "number": 10,
@@ -1123,17 +1194,18 @@
       "Bucks",
       "Bullets"
     ],
-    "rating": 83,
+    "rating": 87,
     "accolades": [
-      "4x All-Star",
-      "2x Champion"
+      "Champion",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1973
   },
   {
-    "entryId": "gail-goodrich-lakers-pre-merger",
+    "entryId": "gail-goodrich-lakers-1972-pre-merger",
     "playerId": 324,
     "name": "Gail Goodrich",
     "number": 25,
@@ -1141,22 +1213,23 @@
       "SG",
       "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "5x All-Star",
-      "Champion"
+      "Champion",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1972
   },
   {
-    "entryId": "bailey-howell-pistons-pre-merger",
+    "entryId": "bailey-howell-pistons-1963-pre-merger",
     "playerId": 325,
     "name": "Bailey Howell",
     "number": 18,
@@ -1170,17 +1243,18 @@
       "Pistons",
       "Celtics"
     ],
-    "rating": 80,
+    "rating": 88,
     "accolades": [
-      "6x All-Star",
-      "2x Champion"
+      "All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1963
   },
   {
-    "entryId": "k-c-jones-celtics-pre-merger",
+    "entryId": "k-c-jones-celtics-1965-pre-merger",
     "playerId": 326,
     "name": "K.C. Jones",
     "number": 25,
@@ -1192,16 +1266,17 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 75,
+    "rating": 84,
     "accolades": [
-      "8x Champion"
+      "7x Champion"
     ],
     "country": "USA",
-    "rings": 8,
-    "draftYear": null
+    "rings": 7,
+    "draftYear": null,
+    "season": 1965
   },
   {
-    "entryId": "alex-groza-nationals-pre-merger",
+    "entryId": "alex-groza-olympians-1950-pre-merger",
     "playerId": 327,
     "name": "Alex Groza",
     "number": 15,
@@ -1209,42 +1284,46 @@
       "C"
     ],
     "era": "1950s",
-    "team": "Nationals",
+    "team": "Olympians",
     "teams": [
+      "Olympians",
       "Nationals"
     ],
-    "rating": 74,
+    "rating": 95,
     "accolades": [
-      "2x All-Star"
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1950
   },
   {
-    "entryId": "jack-twyman-royals-pre-merger",
+    "entryId": "jack-twyman-royals-1957-pre-merger",
     "playerId": 328,
     "name": "Jack Twyman",
     "number": 27,
     "positions": [
-      "SF",
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "1950s-1960s",
+    "era": "1950s",
     "team": "Royals",
     "teams": [
       "Royals"
     ],
-    "rating": 81,
+    "rating": 86,
     "accolades": [
-      "6x All-Star"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1957
   },
   {
-    "entryId": "tom-heinsohn-celtics-pre-merger",
+    "entryId": "tom-heinsohn-celtics-1961-pre-merger",
     "playerId": 329,
     "name": "Tom Heinsohn",
     "number": 15,
@@ -1252,23 +1331,24 @@
       "PF",
       "SF"
     ],
-    "era": "1950s-1960s",
+    "era": "1960s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "6x All-Star",
-      "8x Champion",
-      "ROY"
+      "4x Champion",
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 8,
-    "draftYear": null
+    "rings": 4,
+    "draftYear": null,
+    "season": 1961
   },
   {
-    "entryId": "cliff-hagan-hawks-pre-merger",
+    "entryId": "cliff-hagan-hawks-1958-pre-merger",
     "playerId": 330,
     "name": "Cliff Hagan",
     "number": 9,
@@ -1276,45 +1356,48 @@
       "SF",
       "SG"
     ],
-    "era": "1950s-1960s",
+    "era": "1950s",
     "team": "Hawks",
     "teams": [
       "Hawks"
     ],
-    "rating": 80,
+    "rating": 91,
     "accolades": [
-      "5x All-Star",
-      "Champion"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
   },
   {
-    "entryId": "chet-walker-76ers-pre-merger",
+    "entryId": "chet-walker-76ers-1967-pre-merger",
     "playerId": 332,
     "name": "Chet Walker",
     "number": 25,
     "positions": [
       "SF"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Bulls"
     ],
-    "rating": 80,
+    "rating": 89,
     "accolades": [
-      "7x All-Star",
-      "Champion"
+      "Champion",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1967
   },
   {
-    "entryId": "spencer-haywood-supersonics-pre-merger",
+    "entryId": "spencer-haywood-supersonics-1972-pre-merger",
     "playerId": 343,
     "name": "Spencer Haywood",
     "number": 24,
@@ -1329,110 +1412,117 @@
       "Knicks",
       "Lakers"
     ],
-    "rating": 83,
+    "rating": 89,
     "accolades": [
-      "4x All-Star",
       "ABA MVP",
-      "All-NBA"
+      "All-NBA",
+      "All-ABA"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1972
   },
   {
-    "entryId": "jamaal-wilkes-warriors-pre-merger",
+    "entryId": "jamaal-wilkes-warriors-1976-pre-merger",
     "playerId": 346,
     "name": "Jamaal Wilkes",
     "number": 52,
     "positions": [
       "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Lakers"
     ],
-    "rating": 81,
+    "rating": 86,
     "accolades": [
-      "3x Champion",
-      "2x All-Star"
+      "Champion",
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1976
   },
   {
-    "entryId": "bobby-jones-nuggets-pre-merger",
+    "entryId": "bobby-jones-nuggets-1976-pre-merger",
     "playerId": 347,
     "name": "Bobby Jones",
     "number": 24,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
       "76ers"
     ],
-    "rating": 80,
+    "rating": 89,
     "accolades": [
-      "5x All-Star",
-      "6th Man Award",
-      "1x Champion"
+      "All-ABA",
+      "All-Star",
+      "2x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1976
   },
   {
-    "entryId": "maurice-cheeks-76ers-pre-merger",
+    "entryId": "maurice-cheeks-76ers-1983-pre-merger",
     "playerId": 348,
     "name": "Maurice Cheeks",
     "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 80,
+    "rating": 91,
     "accolades": [
-      "4x All-Star",
-      "1x Champion"
+      "Champion",
+      "All-Star",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1983
   },
   {
-    "entryId": "bill-bradley-knicks-pre-merger",
+    "entryId": "bill-bradley-knicks-1973-pre-merger",
     "playerId": 349,
     "name": "Bill Bradley",
     "number": 24,
     "positions": [
       "SF"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks"
     ],
-    "rating": 78,
+    "rating": 84,
     "accolades": [
       "2x Champion",
-      "Olympic Gold"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1973
   },
   {
-    "entryId": "ed-macauley-celtics-pre-merger",
+    "entryId": "ed-macauley-celtics-1951-pre-merger",
     "playerId": 350,
     "name": "Ed Macauley",
     "number": 22,
@@ -1446,39 +1536,40 @@
       "Celtics",
       "Hawks"
     ],
-    "rating": 78,
+    "rating": 92,
     "accolades": [
-      "7x All-Star",
-      "1x Champion"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1951
   },
   {
-    "entryId": "bob-davies-royals-pre-merger",
+    "entryId": "bob-davies-royals-1949-pre-merger",
     "playerId": 351,
     "name": "Bob Davies",
     "number": 11,
     "positions": [
       "PG"
     ],
-    "era": "1940s-1950s",
+    "era": "1940s",
     "team": "Royals",
     "teams": [
       "Royals"
     ],
-    "rating": 76,
+    "rating": 90,
     "accolades": [
-      "1x Champion",
-      "4x All-Star"
+      "All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1949
   },
   {
-    "entryId": "larry-foust-pistons-pre-merger",
+    "entryId": "larry-foust-pistons-1955-pre-merger",
     "playerId": 352,
     "name": "Larry Foust",
     "number": 10,
@@ -1491,17 +1582,18 @@
       "Pistons",
       "Lakers"
     ],
-    "rating": 76,
+    "rating": 91,
     "accolades": [
-      "4x All-Star",
-      "All-NBA"
+      "2x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1955
   },
   {
-    "entryId": "andy-phillip-warriors-pre-merger",
+    "entryId": "andy-phillip-warriors-1951-pre-merger",
     "playerId": 353,
     "name": "Andy Phillip",
     "number": 7,
@@ -1509,23 +1601,23 @@
       "PG",
       "SG"
     ],
-    "era": "1940s-1950s",
+    "era": "1950s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Celtics"
     ],
-    "rating": 75,
+    "rating": 89,
     "accolades": [
-      "5x All-Star",
-      "1x Champion"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1951
   },
   {
-    "entryId": "bobby-wanzer-royals-pre-merger",
+    "entryId": "bobby-wanzer-royals-1952-pre-merger",
     "playerId": 354,
     "name": "Bobby Wanzer",
     "number": 6,
@@ -1533,27 +1625,30 @@
       "SG",
       "PG"
     ],
-    "era": "1940s-1950s",
+    "era": "1950s",
     "team": "Royals",
     "teams": [
       "Royals"
     ],
-    "rating": 75,
+    "rating": 90,
     "accolades": [
-      "5x All-Star",
-      "1x Champion"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1952
   },
   {
-    "entryId": "bob-houbregs-hawks-pre-merger",
+    "entryId": "bob-houbregs-hawks-1954-pre-merger",
     "playerId": 355,
     "name": "Bob Houbregs",
     "number": 25,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
     "era": "1950s",
     "team": "Hawks",
@@ -1561,40 +1656,38 @@
       "Hawks",
       "Pistons"
     ],
-    "rating": 75,
-    "accolades": [
-      "NCAA POY",
-      "Pioneer"
-    ],
+    "rating": 63,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1954
   },
   {
-    "entryId": "bob-love-bulls-pre-merger",
+    "entryId": "bob-love-bulls-1971-pre-merger",
     "playerId": 424,
     "name": "Bob Love",
     "number": 10,
     "positions": [
+      "PF",
       "SF"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Royals",
-      "Bulls",
       "SuperSonics",
       "Nets"
     ],
-    "rating": 80,
+    "rating": 89,
     "accolades": [
-      "3x All-Star",
-      "Bulls legend",
-      "3x All-NBA"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1971
   }
 ]

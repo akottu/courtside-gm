@@ -1,7 +1,8 @@
-# Season ratings (work in progress)
+# Season ratings and player versions
 
-Rates every NBA, ABA and BAA season from Basketball-Reference data, for player
-versions ("2016 LeBron, Cavaliers"). Not wired into the game yet.
+Rates every NBA, ABA and BAA season from Basketball-Reference data, and turns
+them into player versions ("2016 LeBron, Cavaliers"): the pools' entries are
+season versions, with that season's team, rating, positions and honours so far.
 
 ## Data (not committed; fetch into this folder)
 
@@ -10,7 +11,8 @@ versions ("2016 LeBron, Cavaliers"). Not wired into the game yet.
 - `538/`: `git clone --depth 1 https://github.com/fivethirtyeight/nba-player-advanced-metrics 538`
   (playoff RAPTOR, 1977-2020)
 
-Committed here: playoff tables for 1952-1976 and 2021-2026 (`po/`, from
+Committed here: NBA scoring champions (`scoring_champs.txt`, from Wikipedia's list of
+annual scoring leaders), playoff tables for 1952-1976 and 2021-2026 (`po/`, from
 Basketball-Reference's playoff advanced pages), Finals MVPs, champions, ABA
 Playoffs MVPs and the 2025-26 awards the dataset doesn't have yet.
 
@@ -21,6 +23,10 @@ python3 rate2.py      # season_ratings2.csv: every season's score and rating
 python3 lists.py x    # career.csv: peak, body of work, all-time (prints the lists)
 python3 mapids.py     # player_ids.json: players.json id -> Basketball-Reference id
 python3 awardcheck.py # players.json accolades that disagree with Basketball-Reference
+python3 versions.py   # versions.json: a version per season for every player who was ever
+                      # a rotation player (and everyone the game has)
+python3 map_pools.py ../../..   # puts every pool entry on its best-fitting season version
+npx tsx scripts/data/build-pool-data.ts   # then rebuild the compact pool data (from the repo root)
 ```
 
 Needs Python 3 with pandas and numpy.

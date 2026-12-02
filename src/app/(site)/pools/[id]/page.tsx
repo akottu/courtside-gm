@@ -5,6 +5,7 @@ import { poolPage, poolPages } from "@/domain/players/poolPages";
 import { pageMeta } from "@/app/_shared/seo";
 import { SITE_URL } from "@/content/site";
 import TierRating from "@/components/ui/TierRating";
+import { eraLabel } from "@/domain/types";
 
 export const dynamicParams = false;
 
@@ -101,7 +102,7 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
                     <TierRating rating={p.rating} />
                   </td>
                   <td className="px-3 py-2 text-neutral-400">{p.positions.join("/")}</td>
-                  <td className="px-3 py-2 text-neutral-400">{p.era}</td>
+                  <td className="px-3 py-2 text-neutral-400">{eraLabel(p)}</td>
                   <td className="px-3 py-2 text-neutral-400">{p.teams[0] ?? ""}</td>
                 </tr>
               ))}

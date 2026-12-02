@@ -1,264 +1,285 @@
 [
   {
-    "entryId": "kareem-abdul-jabbar-lakers-1970s-stars",
+    "entryId": "kareem-abdul-jabbar-lakers-1977-1970s-stars",
     "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Bucks"
     ],
-    "rating": 97,
+    "rating": 96,
     "accolades": [
-      "6x MVP",
-      "6x Champion",
-      "Former All-Time Scoring Leader"
+      "5x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
   },
   {
-    "entryId": "wilt-chamberlain-warriors-1970s-stars",
+    "entryId": "wilt-chamberlain-warriors-1964-1970s-stars",
     "playerId": 4,
     "name": "Wilt Chamberlain",
     "number": 13,
     "positions": [
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "76ers",
       "Lakers"
     ],
-    "rating": 97,
+    "rating": 96,
     "accolades": [
-      "4x MVP",
-      "100-Point Game",
-      "2x Champion"
+      "MVP",
+      "5x Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1964
   },
   {
-    "entryId": "oscar-robertson-royals-1970s-stars",
+    "entryId": "oscar-robertson-royals-1970-1970s-stars",
     "playerId": 14,
     "name": "Oscar Robertson",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Royals",
     "teams": [
       "Royals",
       "Bucks"
     ],
-    "rating": 95,
+    "rating": 90,
     "accolades": [
       "MVP",
-      "Champion",
-      "Triple-Double Season"
+      "10x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "jerry-west-lakers-1970s-stars",
+    "entryId": "jerry-west-lakers-1970-1970s-stars",
     "playerId": 15,
     "name": "Jerry West",
     "number": 44,
     "positions": [
+      "PG",
       "SG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 94,
     "accolades": [
-      "The Logo",
       "Finals MVP",
-      "14x All-Star"
+      "Scoring Champ",
+      "9x All-NBA"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "julius-erving-76ers-1970s-stars",
+    "entryId": "julius-erving-76ers-1977-1970s-stars",
     "playerId": 25,
     "name": "Julius Erving",
     "number": 6,
     "positions": [
       "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Nets"
     ],
-    "rating": 93,
+    "rating": 92,
     "accolades": [
-      "MVP",
-      "Champion",
-      "Dr. J"
+      "2x Champion",
+      "3x ABA MVP",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1977
   },
   {
-    "entryId": "moses-malone-76ers-1970s-stars",
+    "entryId": "moses-malone-76ers-1983-1970s-stars",
     "playerId": 32,
     "name": "Moses Malone",
     "number": 2,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Rockets"
     ],
-    "rating": 92,
+    "rating": 97,
     "accolades": [
       "3x MVP",
-      "Champion"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1983
   },
   {
-    "entryId": "george-gervin-spurs-1970s-stars",
+    "entryId": "george-gervin-spurs-1978-1970s-stars",
     "playerId": 36,
     "name": "George Gervin",
     "number": 44,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 89,
+    "rating": 92,
     "accolades": [
-      "4x Scoring Champ",
-      "Iceman"
+      "Scoring Champ",
+      "2x All-NBA",
+      "2x All-ABA"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1978
   },
   {
-    "entryId": "walt-frazier-knicks-1970s-stars",
+    "entryId": "walt-frazier-knicks-1970-1970s-stars",
     "playerId": 89,
     "name": "Walt Frazier",
     "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks"
     ],
-    "rating": 88,
+    "rating": 93,
     "accolades": [
-      "2x Champion",
-      "Clyde"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "earl-monroe-knicks-1970s-stars",
+    "entryId": "earl-monroe-knicks-1975-1970s-stars",
     "playerId": 90,
     "name": "Earl Monroe",
     "number": 15,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Bullets"
     ],
-    "rating": 83,
+    "rating": 87,
     "accolades": [
       "Champion",
-      "Pearl"
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1975
   },
   {
-    "entryId": "willis-reed-knicks-1970s-stars",
+    "entryId": "willis-reed-knicks-1970-1970s-stars",
     "playerId": 91,
     "name": "Willis Reed",
     "number": 19,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks"
     ],
-    "rating": 88,
+    "rating": 96,
     "accolades": [
-      "2x Champion",
-      "MVP"
+      "MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "bob-lanier-pistons-1970s-stars",
+    "entryId": "bob-lanier-pistons-1974-1970s-stars",
     "playerId": 92,
     "name": "Bob Lanier",
     "number": 16,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Bucks"
     ],
-    "rating": 82,
+    "rating": 92,
     "accolades": [
-      "8x All-Star"
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1974
   },
   {
-    "entryId": "pete-maravich-hawks-1970s-stars",
+    "entryId": "pete-maravich-hawks-1973-1970s-stars",
     "playerId": 93,
     "name": "Pete Maravich",
     "number": 44,
     "positions": [
+      "SG",
       "PG"
     ],
     "era": "1970s",
@@ -268,175 +289,190 @@
       "Jazz",
       "Celtics"
     ],
-    "rating": 87,
+    "rating": 86,
     "accolades": [
-      "4x All-Star",
-      "Pistol Pete"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1973
   },
   {
-    "entryId": "nate-thurmond-warriors-1970s-stars",
+    "entryId": "nate-thurmond-warriors-1972-1970s-stars",
     "playerId": 95,
     "name": "Nate Thurmond",
     "number": 42,
     "positions": [
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Bulls",
       "Cavaliers"
     ],
-    "rating": 82,
+    "rating": 88,
     "accolades": [
-      "7x All-Star",
-      "Shot Blocker"
+      "5x All-Star",
+      "3x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1972
   },
   {
-    "entryId": "artis-gilmore-bulls-1970s-stars",
+    "entryId": "artis-gilmore-bulls-1978-1970s-stars",
     "playerId": 96,
     "name": "Artis Gilmore",
     "number": 53,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Spurs"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "11x All-Star"
+      "Champion",
+      "ABA MVP",
+      "5x All-ABA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1978
   },
   {
-    "entryId": "dan-issel-nuggets-1970s-stars",
+    "entryId": "dan-issel-nuggets-1977-1970s-stars",
     "playerId": 97,
     "name": "Dan Issel",
     "number": 44,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Nuggets",
     "teams": [
       "Nuggets"
     ],
-    "rating": 80,
+    "rating": 88,
     "accolades": [
-      "6x All-Star"
+      "Champion",
+      "5x All-ABA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
   },
   {
-    "entryId": "adrian-dantley-jazz-1970s-stars",
+    "entryId": "adrian-dantley-jazz-1981-1970s-stars",
     "playerId": 98,
     "name": "Adrian Dantley",
     "number": 4,
     "positions": [
       "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "Jazz",
     "teams": [
       "Jazz",
       "Nuggets"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "2x Scoring Champ"
+      "Scoring Champ",
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1981
   },
   {
-    "entryId": "world-b-free-76ers-1970s-stars",
+    "entryId": "world-b-free-76ers-1978-1970s-stars",
     "playerId": 143,
     "name": "World B. Free",
     "number": 21,
     "positions": [
       "SG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Clippers",
       "Cavaliers"
     ],
-    "rating": 75,
-    "accolades": [
-      "All-Star",
-      "All-World"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1978
   },
   {
-    "entryId": "paul-westphal-celtics-1970s-stars",
+    "entryId": "paul-westphal-celtics-1975-1970s-stars",
     "playerId": 144,
     "name": "Paul Westphal",
     "number": 44,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Suns"
     ],
-    "rating": 76,
+    "rating": 83,
     "accolades": [
-      "4x All-Star"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1975
   },
   {
-    "entryId": "connie-hawkins-suns-1970s-stars",
+    "entryId": "connie-hawkins-suns-1970-1970s-stars",
     "playerId": 145,
     "name": "Connie Hawkins",
     "number": 42,
     "positions": [
-      "SF"
+      "SF",
+      "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Suns",
     "teams": [
       "Suns",
       "Lakers"
     ],
-    "rating": 76,
+    "rating": 89,
     "accolades": [
-      "All-Star",
-      "Playground Legend"
+      "Champion",
+      "ABA MVP",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "dave-cowens-celtics-1970s-stars",
+    "entryId": "dave-cowens-celtics-1976-1970s-stars",
     "playerId": 146,
     "name": "Dave Cowens",
     "number": 18,
@@ -448,64 +484,67 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 87,
+    "rating": 93,
     "accolades": [
+      "MVP",
       "2x Champion",
-      "MVP"
+      "3x All-NBA"
     ],
     "country": "USA",
     "rings": 2,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1976
   },
   {
-    "entryId": "bill-walton-trail-blazers-1970s-stars",
+    "entryId": "bill-walton-trail-blazers-1977-1970s-stars",
     "playerId": 184,
     "name": "Bill Walton",
     "number": 32,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Celtics"
     ],
-    "rating": 88,
+    "rating": 95,
     "accolades": [
-      "MVP",
       "Champion",
-      "6th Man of the Year"
+      "Finals MVP",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
   },
   {
-    "entryId": "nate-archibald-royals-1970s-stars",
+    "entryId": "nate-archibald-royals-1972-1970s-stars",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Royals",
     "teams": [
       "Royals",
       "Celtics"
     ],
-    "rating": 86,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "Led NBA in Points & Assists"
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1972
   },
   {
-    "entryId": "dave-bing-pistons-1970s-stars",
+    "entryId": "dave-bing-pistons-1971-1970s-stars",
     "playerId": 256,
     "name": "Dave Bing",
     "number": 21,
@@ -513,23 +552,25 @@
       "PG",
       "SG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Bullets"
     ],
-    "rating": 81,
+    "rating": 90,
     "accolades": [
-      "7x All-Star",
+      "Scoring Champ",
+      "2x All-NBA",
       "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1971
   },
   {
-    "entryId": "billy-cunningham-76ers-1970s-stars",
+    "entryId": "billy-cunningham-76ers-1970-1970s-stars",
     "playerId": 258,
     "name": "Billy Cunningham",
     "number": 32,
@@ -537,22 +578,24 @@
       "SF",
       "PF"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
       "Champion",
-      "4x All-Star"
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "dave-debusschere-knicks-1970s-stars",
+    "entryId": "dave-debusschere-knicks-1970-1970s-stars",
     "playerId": 259,
     "name": "Dave DeBusschere",
     "number": 22,
@@ -560,45 +603,49 @@
       "PF",
       "SF"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Pistons"
     ],
-    "rating": 81,
+    "rating": 88,
     "accolades": [
-      "2x Champion",
-      "6x All-Defensive"
+      "Champion",
+      "All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "hal-greer-76ers-1970s-stars",
+    "entryId": "hal-greer-76ers-1970-1970s-stars",
     "playerId": 260,
     "name": "Hal Greer",
     "number": 15,
     "positions": [
       "SG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 82,
+    "rating": 83,
     "accolades": [
       "Champion",
+      "7x All-NBA",
       "10x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "john-havlicek-celtics-1970s-stars",
+    "entryId": "john-havlicek-celtics-1974-1970s-stars",
     "playerId": 261,
     "name": "John Havlicek",
     "number": 17,
@@ -606,23 +653,24 @@
       "SF",
       "SG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 88,
+    "rating": 94,
     "accolades": [
-      "8x Champion",
+      "7x Champion",
       "Finals MVP",
-      "13x All-Star"
+      "9x All-NBA"
     ],
     "country": "USA",
-    "rings": 8,
-    "draftYear": null
+    "rings": 7,
+    "draftYear": null,
+    "season": 1974
   },
   {
-    "entryId": "jerry-lucas-royals-1970s-stars",
+    "entryId": "jerry-lucas-royals-1970-1970s-stars",
     "playerId": 264,
     "name": "Jerry Lucas",
     "number": 16,
@@ -630,24 +678,26 @@
       "PF",
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Royals",
     "teams": [
       "Royals",
       "Warriors",
       "Knicks"
     ],
-    "rating": 83,
+    "rating": 85,
     "accolades": [
-      "Champion",
-      "Rookie of the Year"
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "bob-mcadoo-braves-1970s-stars",
+    "entryId": "bob-mcadoo-braves-1975-1970s-stars",
     "playerId": 265,
     "name": "Bob McAdoo",
     "number": 11,
@@ -655,71 +705,73 @@
       "C",
       "PF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Braves",
     "teams": [
       "Braves",
       "Knicks",
       "Lakers"
     ],
-    "rating": 86,
+    "rating": 93,
     "accolades": [
       "MVP",
-      "3x Scoring Champ",
-      "2x Champion"
+      "2x Scoring Champ",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
   },
   {
-    "entryId": "robert-parish-celtics-1970s-stars",
+    "entryId": "robert-parish-celtics-1981-1970s-stars",
     "playerId": 267,
     "name": "Robert Parish",
     "number": 0,
     "positions": [
       "C"
     ],
-    "era": "1970s-1990s",
+    "era": "1980s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Warriors"
     ],
-    "rating": 84,
+    "rating": 90,
     "accolades": [
-      "4x Champion",
-      "9x All-Star"
+      "Champion",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1981
   },
   {
-    "entryId": "lenny-wilkens-hawks-1970s-stars",
+    "entryId": "lenny-wilkens-hawks-1968-1970s-stars",
     "playerId": 271,
     "name": "Lenny Wilkens",
     "number": 19,
     "positions": [
       "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Hawks",
     "teams": [
       "Hawks",
       "SuperSonics"
     ],
-    "rating": 82,
+    "rating": 88,
     "accolades": [
-      "9x All-Star",
-      "Hall of Fame Coach"
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1968
   },
   {
-    "entryId": "jack-sikma-supersonics-1970s-stars",
+    "entryId": "jack-sikma-supersonics-1979-1970s-stars",
     "playerId": 318,
     "name": "Jack Sikma",
     "number": 43,
@@ -727,23 +779,24 @@
       "C",
       "PF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
       "Bucks"
     ],
-    "rating": 82,
+    "rating": 89,
     "accolades": [
-      "7x All-Star",
-      "Champion"
+      "Champion",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1979
   },
   {
-    "entryId": "jo-jo-white-celtics-1970s-stars",
+    "entryId": "jo-jo-white-celtics-1976-1970s-stars",
     "playerId": 319,
     "name": "Jo Jo White",
     "number": 10,
@@ -756,40 +809,43 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 82,
+    "rating": 91,
     "accolades": [
       "2x Champion",
-      "Finals MVP"
+      "Finals MVP",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
   },
   {
-    "entryId": "walt-bellamy-knicks-1970s-stars",
+    "entryId": "walt-bellamy-knicks-1968-1970s-stars",
     "playerId": 320,
     "name": "Walt Bellamy",
     "number": 8,
     "positions": [
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Bulls"
     ],
-    "rating": 84,
+    "rating": 85,
     "accolades": [
-      "4x All-Star",
-      "ROY"
+      "Rookie of the Year",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1968
   },
   {
-    "entryId": "dennis-johnson-supersonics-1970s-stars",
+    "entryId": "dennis-johnson-supersonics-1979-1970s-stars",
     "playerId": 321,
     "name": "Dennis Johnson",
     "number": 24,
@@ -797,47 +853,47 @@
       "SG",
       "PG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
       "Suns",
       "Celtics"
     ],
-    "rating": 85,
+    "rating": 92,
     "accolades": [
-      "5x All-Star",
-      "3x Champion",
-      "Finals MVP"
+      "Champion",
+      "Finals MVP",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 3,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1979
   },
   {
-    "entryId": "calvin-murphy-rockets-1970s-stars",
+    "entryId": "calvin-murphy-rockets-1971-1970s-stars",
     "playerId": 322,
     "name": "Calvin Murphy",
     "number": 23,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Rockets",
     "teams": [
       "Rockets"
     ],
-    "rating": 80,
-    "accolades": [
-      "All-Star",
-      "Free Throw King"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1971
   },
   {
-    "entryId": "bob-dandridge-bucks-1970s-stars",
+    "entryId": "bob-dandridge-bucks-1973-1970s-stars",
     "playerId": 323,
     "name": "Bob Dandridge",
     "number": 10,
@@ -851,17 +907,18 @@
       "Bucks",
       "Bullets"
     ],
-    "rating": 83,
+    "rating": 87,
     "accolades": [
-      "4x All-Star",
-      "2x Champion"
+      "Champion",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1973
   },
   {
-    "entryId": "gail-goodrich-lakers-1970s-stars",
+    "entryId": "gail-goodrich-lakers-1972-1970s-stars",
     "playerId": 324,
     "name": "Gail Goodrich",
     "number": 25,
@@ -869,45 +926,47 @@
       "SG",
       "PG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "5x All-Star",
-      "Champion"
+      "Champion",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1972
   },
   {
-    "entryId": "chet-walker-76ers-1970s-stars",
+    "entryId": "chet-walker-76ers-1967-1970s-stars",
     "playerId": 332,
     "name": "Chet Walker",
     "number": 25,
     "positions": [
       "SF"
     ],
-    "era": "1960s-1970s",
+    "era": "1960s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Bulls"
     ],
-    "rating": 80,
+    "rating": 89,
     "accolades": [
-      "7x All-Star",
-      "Champion"
+      "Champion",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1967
   },
   {
-    "entryId": "spencer-haywood-supersonics-1970s-stars",
+    "entryId": "spencer-haywood-supersonics-1972-1970s-stars",
     "playerId": 343,
     "name": "Spencer Haywood",
     "number": 24,
@@ -922,144 +981,147 @@
       "Knicks",
       "Lakers"
     ],
-    "rating": 83,
+    "rating": 89,
     "accolades": [
-      "4x All-Star",
       "ABA MVP",
-      "All-NBA"
+      "All-NBA",
+      "All-ABA"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1972
   },
   {
-    "entryId": "jamaal-wilkes-warriors-1970s-stars",
+    "entryId": "jamaal-wilkes-warriors-1976-1970s-stars",
     "playerId": 346,
     "name": "Jamaal Wilkes",
     "number": 52,
     "positions": [
       "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Lakers"
     ],
-    "rating": 81,
+    "rating": 86,
     "accolades": [
-      "3x Champion",
-      "2x All-Star"
+      "Champion",
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1976
   },
   {
-    "entryId": "bobby-jones-nuggets-1970s-stars",
+    "entryId": "bobby-jones-nuggets-1977-1970s-stars",
     "playerId": 347,
     "name": "Bobby Jones",
     "number": 24,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
       "76ers"
     ],
-    "rating": 80,
+    "rating": 91,
     "accolades": [
-      "5x All-Star",
-      "6th Man Award",
-      "1x Champion"
+      "All-ABA",
+      "2x All-Star",
+      "3x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1977
   },
   {
-    "entryId": "maurice-cheeks-76ers-1970s-stars",
+    "entryId": "maurice-cheeks-76ers-1979-1970s-stars",
     "playerId": 348,
     "name": "Maurice Cheeks",
     "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 80,
-    "accolades": [
-      "4x All-Star",
-      "1x Champion"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1979
   },
   {
-    "entryId": "bill-bradley-knicks-1970s-stars",
+    "entryId": "bill-bradley-knicks-1973-1970s-stars",
     "playerId": 349,
     "name": "Bill Bradley",
     "number": 24,
     "positions": [
       "SF"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Knicks",
     "teams": [
       "Knicks"
     ],
-    "rating": 78,
+    "rating": 84,
     "accolades": [
       "2x Champion",
-      "Olympic Gold"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1973
   },
   {
-    "entryId": "bob-love-bulls-1970s-stars",
+    "entryId": "bob-love-bulls-1971-1970s-stars",
     "playerId": 424,
     "name": "Bob Love",
     "number": 10,
     "positions": [
+      "PF",
       "SF"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Royals",
-      "Bulls",
       "SuperSonics",
       "Nets"
     ],
-    "rating": 80,
+    "rating": 89,
     "accolades": [
-      "3x All-Star",
-      "Bulls legend",
-      "3x All-NBA"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1971
   },
   {
-    "entryId": "maurice-lucas-trail-blazers-1970s-stars",
+    "entryId": "maurice-lucas-trail-blazers-1977-1970s-stars",
     "playerId": 610,
     "name": "Maurice Lucas",
     "number": 20,
     "positions": [
       "PF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
@@ -1069,37 +1131,35 @@
       "SuperSonics",
       "Lakers"
     ],
-    "rating": 82,
+    "rating": 88,
     "accolades": [
       "Champion",
-      "3x All-Star",
-      "The Enforcer"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1977
   },
   {
-    "entryId": "norm-nixon-lakers-1970s-stars",
+    "entryId": "norm-nixon-lakers-1979-1970s-stars",
     "playerId": 623,
     "name": "Norm Nixon",
     "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Clippers"
     ],
-    "rating": 80,
-    "accolades": [
-      "2x Champion",
-      "2x All-Star"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
   }
 ]

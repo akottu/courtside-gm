@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "kevin-mchale-celtics-sixth-men",
+    "entryId": "kevin-mchale-celtics-1984-sixth-men",
     "playerId": 266,
     "name": "Kevin McHale",
     "number": 32,
@@ -8,68 +8,73 @@
       "PF",
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 86,
+    "rating": 89,
     "accolades": [
-      "3x Champion",
-      "2x Sixth Man of the Year"
+      "2x Champion",
+      "Sixth Man of the Year",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 3,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1984
   },
   {
-    "entryId": "bill-walton-trail-blazers-sixth-men",
+    "entryId": "bill-walton-trail-blazers-1977-sixth-men",
     "playerId": 184,
     "name": "Bill Walton",
     "number": 32,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Celtics"
     ],
-    "rating": 88,
+    "rating": 95,
     "accolades": [
-      "MVP",
       "Champion",
-      "6th Man of the Year"
+      "Finals MVP",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
   },
   {
-    "entryId": "manu-ginobili-spurs-sixth-men",
+    "entryId": "manu-ginobili-spurs-2008-sixth-men",
     "playerId": 51,
     "name": "Manu Ginobili",
     "number": 20,
     "positions": [
       "SG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 87,
+    "rating": 90,
     "accolades": [
-      "4x Champion",
+      "3x Champion",
+      "All-NBA",
       "Sixth Man of the Year"
     ],
     "country": "Argentina",
-    "rings": 4,
-    "draftYear": null
+    "rings": 3,
+    "draftYear": null,
+    "season": 2008
   },
   {
-    "entryId": "tyler-herro-heat-sixth-men",
+    "entryId": "tyler-herro-heat-2022-sixth-men",
     "playerId": 282,
     "name": "Tyler Herro",
     "number": 14,
@@ -82,24 +87,25 @@
     "teams": [
       "Heat"
     ],
-    "rating": 85,
+    "rating": 83,
     "accolades": [
-      "6MOY"
+      "Sixth Man of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "lamar-odom-clippers-sixth-men",
+    "entryId": "lamar-odom-clippers-2000-sixth-men",
     "playerId": 378,
     "name": "Lamar Odom",
     "number": 7,
     "positions": [
-      "PF",
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Clippers",
     "teams": [
       "Clippers",
@@ -107,89 +113,88 @@
       "Lakers",
       "Mavericks"
     ],
-    "rating": 80,
-    "accolades": [
-      "2x Champion",
-      "Sixth Man of the Year",
-      "Versatile forward"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "antawn-jamison-warriors-sixth-men",
+    "entryId": "antawn-jamison-warriors-2001-sixth-men",
     "playerId": 80,
     "name": "Antawn Jamison",
     "number": 33,
     "positions": [
+      "SF",
       "PF"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Warriors",
     "teams": [
       "Warriors",
       "Wizards",
       "Cavaliers"
     ],
-    "rating": 80,
-    "accolades": [
-      "2x All-Star",
-      "6th Man of the Year"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2001
   },
   {
-    "entryId": "toni-kukoc-bulls-sixth-men",
+    "entryId": "toni-kukoc-bulls-1996-sixth-men",
     "playerId": 194,
     "name": "Toni Kukoc",
     "number": 7,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls"
     ],
-    "rating": 80,
+    "rating": 86,
     "accolades": [
-      "3x Champion",
-      "6th Man of the Year"
+      "Champion",
+      "Sixth Man of the Year"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "bobby-jones-nuggets-sixth-men",
+    "entryId": "bobby-jones-nuggets-1977-sixth-men",
     "playerId": 347,
     "name": "Bobby Jones",
     "number": 24,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1970s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
       "76ers"
     ],
-    "rating": 80,
+    "rating": 91,
     "accolades": [
-      "5x All-Star",
-      "6th Man Award",
-      "1x Champion"
+      "All-ABA",
+      "2x All-Star",
+      "3x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1977
   },
   {
-    "entryId": "anthony-mason-nets-sixth-men",
+    "entryId": "anthony-mason-nets-1990-sixth-men",
     "playerId": 466,
     "name": "Anthony Mason",
     "number": 14,
@@ -197,7 +202,7 @@
       "PF",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -206,22 +211,20 @@
       "Hornets",
       "Bucks"
     ],
-    "rating": 79,
-    "accolades": [
-      "All-Star",
-      "Sixth Man of the Year",
-      "Tough Knick"
-    ],
+    "rating": 62,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1990
   },
   {
-    "entryId": "detlef-schrempf-pacers-sixth-men",
+    "entryId": "detlef-schrempf-pacers-1992-sixth-men",
     "playerId": 200,
     "name": "Detlef Schrempf",
     "number": 11,
     "positions": [
+      "PF",
       "SF"
     ],
     "era": "1990s",
@@ -231,38 +234,40 @@
       "SuperSonics",
       "Trail Blazers"
     ],
-    "rating": 78,
+    "rating": 88,
     "accolades": [
-      "3x 6th Man of the Year"
+      "2x Sixth Man"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1992
   },
   {
-    "entryId": "naz-reid-timberwolves-sixth-men",
+    "entryId": "naz-reid-timberwolves-2024-sixth-men",
     "playerId": 300,
     "name": "Naz Reid",
     "number": 11,
     "positions": [
-      "C",
-      "PF"
+      "PF",
+      "C"
     ],
     "era": "2020s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves"
     ],
-    "rating": 78,
+    "rating": 83,
     "accolades": [
-      "6MOY"
+      "Sixth Man of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "cliff-robinson-trail-blazers-sixth-men",
+    "entryId": "cliff-robinson-trail-blazers-1993-sixth-men",
     "playerId": 433,
     "name": "Cliff Robinson",
     "number": 3,
@@ -270,7 +275,7 @@
       "PF",
       "SF"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
@@ -279,72 +284,70 @@
       "Warriors",
       "Nets"
     ],
-    "rating": 78,
+    "rating": 85,
     "accolades": [
-      "All-Star",
-      "Sixth Man of the Year",
-      "Uncle Cliffy"
+      "Sixth Man of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1993
   },
   {
-    "entryId": "jason-terry-hawks-sixth-men",
+    "entryId": "jason-terry-hawks-2002-sixth-men",
     "playerId": 133,
     "name": "Jason Terry",
     "number": 31,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Hawks",
     "teams": [
       "Hawks",
       "Mavericks",
       "Celtics"
     ],
-    "rating": 77,
-    "accolades": [
-      "Champion",
-      "6th Man of the Year"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "jordan-clarkson-lakers-sixth-men",
+    "entryId": "jordan-clarkson-lakers-2015-sixth-men",
     "playerId": 159,
     "name": "Jordan Clarkson",
     "number": 0,
     "positions": [
+      "PG",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Jazz"
     ],
-    "rating": 77,
-    "accolades": [
-      "6th Man of the Year"
-    ],
+    "rating": 75,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "montrezl-harrell-rockets-sixth-men",
+    "entryId": "montrezl-harrell-rockets-2017-sixth-men",
     "playerId": 342,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Rockets",
     "teams": [
       "Rockets",
@@ -354,16 +357,15 @@
       "Hornets",
       "76ers"
     ],
-    "rating": 77,
-    "accolades": [
-      "6MOY"
-    ],
+    "rating": 76,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "jr-smith-hornets-sixth-men",
+    "entryId": "jr-smith-hornets-2006-sixth-men",
     "playerId": 389,
     "name": "JR Smith",
     "number": 5,
@@ -371,7 +373,7 @@
       "SG",
       "SF"
     ],
-    "era": "2000s-2020s",
+    "era": "2000s",
     "team": "Hornets",
     "teams": [
       "Hornets",
@@ -380,25 +382,23 @@
       "Cavaliers",
       "Lakers"
     ],
-    "rating": 77,
-    "accolades": [
-      "Sixth Man of the Year",
-      "2x Champion",
-      "Iconic moments"
-    ],
+    "rating": 69,
+    "accolades": [],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "lou-williams-sixers-sixth-men",
+    "entryId": "lou-williams-76ers-2012-sixth-men",
     "playerId": 124,
     "name": "Lou Williams",
     "number": 23,
     "positions": [
+      "PG",
       "SG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -407,23 +407,24 @@
       "Lakers",
       "Clippers"
     ],
-    "rating": 76,
-    "accolades": [
-      "3x 6th Man of the Year"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2012
   },
   {
-    "entryId": "jamal-crawford-bulls-sixth-men",
+    "entryId": "jamal-crawford-bulls-2004-sixth-men",
     "playerId": 125,
     "name": "Jamal Crawford",
     "number": 11,
     "positions": [
-      "SG"
+      "SG",
+      "SF",
+      "PG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -431,63 +432,62 @@
       "Hawks",
       "Clippers"
     ],
-    "rating": 76,
-    "accolades": [
-      "3x 6th Man of the Year"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2004
   },
   {
-    "entryId": "ben-gordon-bulls-sixth-men",
+    "entryId": "ben-gordon-bulls-2005-sixth-men",
     "playerId": 134,
     "name": "Ben Gordon",
     "number": 7,
     "positions": [
       "SG"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Pistons"
     ],
-    "rating": 76,
+    "rating": 82,
     "accolades": [
-      "6th Man of the Year"
+      "Sixth Man of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "malik-monk-hornets-sixth-men",
+    "entryId": "malik-monk-hornets-2021-sixth-men",
     "playerId": 442,
     "name": "Malik Monk",
     "number": 5,
     "positions": [
       "SG",
+      "SF",
       "PG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Hornets",
     "teams": [
       "Hornets",
       "Lakers",
       "Kings"
     ],
-    "rating": 76,
-    "accolades": [
-      "Sixth Man of the Year finalist",
-      "Microwave scorer"
-    ],
+    "rating": 67,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "bobby-jackson-timberwolves-sixth-men",
+    "entryId": "bobby-jackson-timberwolves-2000-sixth-men",
     "playerId": 494,
     "name": "Bobby Jackson",
     "number": 24,
@@ -495,7 +495,7 @@
       "PG",
       "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
@@ -503,60 +503,57 @@
       "Rockets",
       "Bucks"
     ],
-    "rating": 76,
-    "accolades": [
-      "Sixth Man of the Year",
-      "Kings fan favorite"
-    ],
+    "rating": 72,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "jr-smith-nuggets-sixth-men",
+    "entryId": "j-r-smith-nuggets-2009-sixth-men",
     "playerId": 123,
     "name": "J.R. Smith",
     "number": 5,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2000s-2010s",
+    "era": "2000s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
       "Knicks",
       "Cavaliers"
     ],
-    "rating": 75,
-    "accolades": [
-      "2x Champion",
-      "6th Man of the Year"
-    ],
+    "rating": 88,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "spencer-dinwiddie-nets-sixth-men",
+    "entryId": "spencer-dinwiddie-nets-2020-sixth-men",
     "playerId": 158,
     "name": "Spencer Dinwiddie",
     "number": 26,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Nets",
     "teams": [
       "Nets",
       "Mavericks",
       "Lakers"
     ],
-    "rating": 75,
-    "accolades": [
-      "Sixth Man Scorer"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2020
   }
 ]

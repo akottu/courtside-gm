@@ -1,27 +1,29 @@
 [
   {
-    "entryId": "hustle-163",
+    "entryId": "anthony-edwards-timberwolves-2024-hustle",
     "playerId": 163,
     "name": "Anthony Edwards",
     "number": 5,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves"
     ],
-    "rating": 90,
+    "rating": 91,
     "accolades": [
-      "All-Star",
-      "Explosive Scorer"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2024
   },
   {
-    "entryId": "hustle-170",
+    "entryId": "trae-young-wizards-2027-hustle",
     "playerId": 170,
     "name": "Trae Young",
     "number": 3,
@@ -31,18 +33,20 @@
     "era": "2020s",
     "team": "Wizards",
     "teams": [
+      "Wizards",
       "Hawks"
     ],
-    "rating": 85,
+    "rating": 76,
     "accolades": [
-      "2x All-Star",
-      "Deep Range Shooter"
+      "All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2027
   },
   {
-    "entryId": "hustle-296",
+    "entryId": "aaron-gordon-nuggets-2023-hustle",
     "playerId": 296,
     "name": "Aaron Gordon",
     "number": 50,
@@ -50,21 +54,22 @@
       "PF",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Nuggets",
     "teams": [
-      "Magic",
-      "Nuggets"
+      "Nuggets",
+      "Magic"
     ],
-    "rating": 80,
+    "rating": 87,
     "accolades": [
       "Champion"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 2023
   },
   {
-    "entryId": "hustle-335",
+    "entryId": "tobias-harris-magic-2016-hustle",
     "playerId": 335,
     "name": "Tobias Harris",
     "number": 12,
@@ -72,7 +77,7 @@
       "PF",
       "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Magic",
     "teams": [
       "Magic",
@@ -81,43 +86,45 @@
       "76ers",
       "Pistons"
     ],
-    "rating": 79,
+    "rating": 84,
     "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2016
   },
   {
-    "entryId": "hustle-25",
+    "entryId": "julius-erving-76ers-1981-hustle",
     "playerId": 25,
     "name": "Julius Erving",
     "number": 6,
     "positions": [
       "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Nets"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "Champion",
-      "Dr. J"
+      "2x Champion",
+      "3x ABA MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2,
+    "season": 1981
   },
   {
-    "entryId": "hustle-408",
+    "entryId": "boban-marjanovic-spurs-2016-hustle",
     "playerId": 408,
     "name": "Boban Marjanovic",
     "number": 51,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2010s",
     "team": "Spurs",
     "teams": [
       "Spurs",
@@ -127,17 +134,14 @@
       "Mavericks",
       "Rockets"
     ],
-    "rating": 68,
-    "accolades": [
-      "7'4\" gentle giant",
-      "Fan favorite",
-      "John Wick actor"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2016
   },
   {
-    "entryId": "hustle-18",
+    "entryId": "dirk-nowitzki-mavericks-2011-hustle",
     "playerId": 18,
     "name": "Dirk Nowitzki",
     "number": 41,
@@ -145,65 +149,70 @@
       "PF",
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "2010s",
     "team": "Mavericks",
     "teams": [
       "Mavericks"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
-      "Champion",
       "MVP",
+      "Champion",
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 2011
   },
   {
-    "entryId": "hustle-33",
+    "entryId": "allen-iverson-76ers-2001-hustle",
     "playerId": 33,
     "name": "Allen Iverson",
     "number": 3,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "76ers",
     "teams": [
       "76ers"
     ],
-    "rating": 89,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "4x Scoring Champ"
+      "2x Scoring Champ",
+      "3x All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2001
   },
   {
-    "entryId": "hustle-64",
+    "entryId": "kyle-lowry-raptors-2016-hustle",
     "playerId": 64,
     "name": "Kyle Lowry",
     "number": 7,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2020s",
+    "era": "2010s",
     "team": "Raptors",
     "teams": [
       "Raptors",
       "Heat"
     ],
-    "rating": 81,
+    "rating": 91,
     "accolades": [
-      "Champion",
-      "6x All-Star"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2016
   },
   {
-    "entryId": "hustle-274",
+    "entryId": "tyrese-maxey-76ers-2026-hustle",
     "playerId": 274,
     "name": "Tyrese Maxey",
     "number": 0,
@@ -216,64 +225,69 @@
     "teams": [
       "76ers"
     ],
-    "rating": 87,
+    "rating": 90,
     "accolades": [
-      "All-Star",
-      "MIP"
+      "All-NBA",
+      "Most Improved",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2026
   },
   {
-    "entryId": "hustle-11",
+    "entryId": "shaquille-o-neal-lakers-2000-hustle",
     "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Magic",
       "Heat"
     ],
-    "rating": 95,
+    "rating": 98,
     "accolades": [
-      "4x Champion",
       "MVP",
-      "3x Finals MVP"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 2000
   },
   {
-    "entryId": "hustle-21",
+    "entryId": "charles-barkley-76ers-1990-hustle",
     "playerId": 21,
     "name": "Charles Barkley",
     "number": 34,
     "positions": [
+      "SF",
       "PF",
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "76ers",
     "teams": [
       "76ers",
       "Suns",
       "Rockets"
     ],
-    "rating": 91,
+    "rating": 93,
     "accolades": [
-      "MVP",
-      "11x All-Star"
+      "5x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 1990
   },
   {
-    "entryId": "hustle-43",
+    "entryId": "luka-doncic-lakers-2026-hustle",
     "playerId": 43,
     "name": "Luka Doncic",
     "number": 77,
@@ -281,60 +295,67 @@
       "PG",
       "SG"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Lakers",
     "teams": [
-      "Mavericks",
-      "Lakers"
+      "Lakers",
+      "Mavericks"
     ],
-    "rating": 95,
+    "rating": 93,
     "accolades": [
-      "Scoring Champ",
-      "5x All-NBA First Team"
+      "2x Scoring Champ",
+      "6x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2026
   },
   {
-    "entryId": "hustle-110",
+    "entryId": "khris-middleton-bucks-2020-hustle",
     "playerId": 110,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Bucks",
     "teams": [
       "Bucks"
     ],
-    "rating": 82,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "3x All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "season": 2020
   },
   {
-    "entryId": "hustle-159",
+    "entryId": "jordan-clarkson-knicks-2026-hustle",
     "playerId": 159,
     "name": "Jordan Clarkson",
     "number": 0,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
+    "era": "2020s",
     "team": "Knicks",
     "teams": [
+      "Knicks",
       "Lakers",
       "Jazz"
     ],
-    "rating": 77,
+    "rating": 50,
     "accolades": [
-      "6th Man of the Year"
+      "Champion",
+      "Sixth Man of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "season": 2026
   }
 ]

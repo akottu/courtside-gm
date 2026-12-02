@@ -384,6 +384,7 @@ export async function GET() {
     positions: p.positions,
     teams: p.teams,
     era: p.era,
+    ...(p.season ? { season: p.season } : {}),
   }));
 
   // Last week

@@ -6,6 +6,7 @@ import { useEffect, useMemo } from "react";
 import { getPool } from "@/domain/players/pools";
 import { getPoolCondition, getPoolCost, poolDisplayInfo } from "@/domain/progression/poolUnlocks";
 import TierRating from "@/components/ui/TierRating";
+import { eraLabel } from "@/domain/types";
 
 /**
  * Who's in a pool: every player, best first, with position, team and rating.
@@ -101,7 +102,7 @@ export default function PoolPlayersSheet({
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-neutral-100">{p.name}</p>
                 <p className="truncate text-2xs text-neutral-500">
-                  {p.positions.join("/")} · {p.teams[0]} · {p.era}
+                  {p.positions.join("/")} · {p.teams[0]} · {eraLabel(p)}
                 </p>
               </div>
               <TierRating rating={p.rating} className="shrink-0 font-mono text-base font-bold" />

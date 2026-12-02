@@ -1,13 +1,13 @@
 [
   {
-    "entryId": "michael-jordan-bulls-five-plus-rings",
+    "entryId": "michael-jordan-bulls-1991-six-plus-rings",
     "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -15,127 +15,136 @@
     ],
     "rating": 99,
     "accolades": [
-      "6x Champion",
-      "5x MVP",
-      "6x Finals MVP",
-      "10x Scoring Champ"
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6,
-    "draftYear": 1984
+    "rings": 1,
+    "draftYear": 1984,
+    "season": 1991
   },
   {
-    "entryId": "kareem-abdul-jabbar-lakers-five-plus-rings",
+    "entryId": "kareem-abdul-jabbar-lakers-1980-six-plus-rings",
     "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1980s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Bucks"
     ],
-    "rating": 97,
+    "rating": 96,
     "accolades": [
       "6x MVP",
-      "6x Champion"
+      "2x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 2,
+    "season": 1980
   },
   {
-    "entryId": "bill-russell-celtics-five-plus-rings",
+    "entryId": "bill-russell-celtics-1965-six-plus-rings",
     "playerId": 5,
     "name": "Bill Russell",
     "number": 6,
     "positions": [
       "C"
     ],
-    "era": "1950s-1960s",
+    "era": "1960s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
     "rating": 96,
     "accolades": [
-      "11x Champion",
-      "5x MVP"
+      "5x MVP",
+      "8x Champion",
+      "8x All-NBA"
     ],
     "country": "USA",
-    "rings": 11
+    "rings": 8,
+    "season": 1965
   },
   {
-    "entryId": "magic-johnson-lakers-five-plus-rings",
+    "entryId": "magic-johnson-lakers-1987-six-plus-rings",
     "playerId": 6,
     "name": "Magic Johnson",
     "number": 32,
     "positions": [
       "PG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "1980s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 96,
+    "rating": 97,
     "accolades": [
-      "5x Champion",
-      "3x MVP",
+      "MVP",
+      "4x Champion",
       "3x Finals MVP"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 4,
+    "season": 1987
   },
   {
-    "entryId": "kobe-bryant-lakers-five-plus-rings",
+    "entryId": "kobe-bryant-lakers-2009-six-plus-rings",
     "playerId": 12,
     "name": "Kobe Bryant",
     "number": 24,
     "positions": [
       "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "5x Champion",
-      "2x Finals MVP",
-      "MVP"
+      "MVP",
+      "4x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 4,
+    "season": 2009
   },
   {
-    "entryId": "tim-duncan-spurs-five-plus-rings",
+    "entryId": "tim-duncan-spurs-2003-six-plus-rings",
     "playerId": 10,
     "name": "Tim Duncan",
     "number": 21,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 95,
+    "rating": 99,
     "accolades": [
-      "5x Champion",
       "2x MVP",
-      "3x Finals MVP"
+      "2x Champion",
+      "2x Finals MVP"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 2,
+    "season": 2003
   },
   {
-    "entryId": "scottie-pippen-bulls-five-plus-rings",
+    "entryId": "scottie-pippen-bulls-1996-six-plus-rings",
     "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
@@ -143,20 +152,23 @@
       "SF",
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls"
     ],
-    "rating": 89,
+    "rating": 95,
     "accolades": [
-      "6x Champion"
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 4,
+    "season": 1996
   },
   {
-    "entryId": "john-havlicek-celtics-five-plus-rings",
+    "entryId": "john-havlicek-celtics-1974-six-plus-rings",
     "playerId": 261,
     "name": "John Havlicek",
     "number": 17,
@@ -164,43 +176,46 @@
       "SF",
       "SG"
     ],
-    "era": "1960s-1970s",
+    "era": "1970s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 88,
+    "rating": 94,
     "accolades": [
-      "8x Champion",
-      "Finals MVP"
+      "7x Champion",
+      "Finals MVP",
+      "9x All-NBA"
     ],
     "country": "USA",
-    "rings": 8
+    "rings": 7,
+    "season": 1974
   },
   {
-    "entryId": "bob-cousy-celtics-five-plus-rings",
+    "entryId": "bob-cousy-celtics-1957-six-plus-rings",
     "playerId": 257,
     "name": "Bob Cousy",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "1950s-1960s",
+    "era": "1950s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 87,
+    "rating": 90,
     "accolades": [
-      "6x Champion",
       "MVP",
-      "8x Assists Leader"
+      "Champion",
+      "6x All-NBA"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 1,
+    "season": 1957
   },
   {
-    "entryId": "james-worthy-lakers-five-plus-rings",
+    "entryId": "james-worthy-lakers-1988-six-plus-rings",
     "playerId": 272,
     "name": "James Worthy",
     "number": 42,
@@ -208,66 +223,72 @@
       "SF",
       "PF"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 86,
+    "rating": 91,
     "accolades": [
       "3x Champion",
-      "Finals MVP"
+      "Finals MVP",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 3,
+    "season": 1988
   },
   {
-    "entryId": "dennis-rodman-bulls-five-plus-rings",
+    "entryId": "dennis-rodman-bulls-1996-six-plus-rings",
     "playerId": 183,
     "name": "Dennis Rodman",
     "number": 91,
     "positions": [
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Pistons",
       "Spurs"
     ],
-    "rating": 84,
+    "rating": 85,
     "accolades": [
-      "5x Champion",
+      "3x Champion",
       "2x DPOY",
-      "7x Rebounding Champ"
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 3,
+    "season": 1996
   },
   {
-    "entryId": "sam-jones-celtics-five-plus-rings",
+    "entryId": "sam-jones-celtics-1965-six-plus-rings",
     "playerId": 263,
     "name": "Sam Jones",
     "number": 24,
     "positions": [
       "SG"
     ],
-    "era": "1950s-1960s",
+    "era": "1960s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 82,
+    "rating": 92,
     "accolades": [
-      "10x Champion",
-      "5x All-Star"
+      "7x Champion",
+      "All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 10
+    "rings": 7,
+    "season": 1965
   },
   {
-    "entryId": "tom-heinsohn-celtics-five-plus-rings",
+    "entryId": "tom-heinsohn-celtics-1961-six-plus-rings",
     "playerId": 329,
     "name": "Tom Heinsohn",
     "number": 15,
@@ -275,21 +296,23 @@
       "PF",
       "SF"
     ],
-    "era": "1950s-1960s",
+    "era": "1960s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "8x Champion",
-      "ROY"
+      "4x Champion",
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 8
+    "rings": 4,
+    "season": 1961
   },
   {
-    "entryId": "michael-cooper-lakers-five-plus-rings",
+    "entryId": "michael-cooper-lakers-1987-six-plus-rings",
     "playerId": 613,
     "name": "Michael Cooper",
     "number": 21,
@@ -302,69 +325,75 @@
     "teams": [
       "Lakers"
     ],
-    "rating": 80,
+    "rating": 89,
     "accolades": [
-      "5x Champion",
-      "DPOY"
+      "4x Champion",
+      "DPOY",
+      "7x All-Defense"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 4,
+    "season": 1987
   },
   {
-    "entryId": "ron-harper-bulls-five-plus-rings",
+    "entryId": "ron-harper-bulls-1998-six-plus-rings",
     "playerId": 640,
     "name": "Ron Harper",
     "number": 9,
     "positions": [
+      "PG",
       "SG",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
+      "Bulls",
       "Cavaliers",
       "Clippers",
-      "Bulls",
       "Lakers"
     ],
-    "rating": 78,
+    "rating": 86,
     "accolades": [
-      "5x Champion"
+      "3x Champion"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 3,
+    "season": 1998
   },
   {
-    "entryId": "horace-grant-bulls-five-plus-rings",
+    "entryId": "horace-grant-bulls-1992-six-plus-rings",
     "playerId": 361,
     "name": "Horace Grant",
     "number": 54,
     "positions": [
       "PF"
     ],
-    "era": "1980s-2000s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Magic",
       "Lakers"
     ],
-    "rating": 78,
+    "rating": 90,
     "accolades": [
-      "4x Champion"
+      "2x Champion"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 2,
+    "season": 1992
   },
   {
-    "entryId": "derek-fisher-lakers-five-plus-rings",
+    "entryId": "derek-fisher-lakers-2002-six-plus-rings",
     "playerId": 403,
     "name": "Derek Fisher",
     "number": 2,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -372,15 +401,16 @@
       "Jazz",
       "Thunder"
     ],
-    "rating": 76,
+    "rating": 84,
     "accolades": [
-      "5x Champion"
+      "3x Champion"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 3,
+    "season": 2002
   },
   {
-    "entryId": "kc-jones-celtics-five-plus-rings",
+    "entryId": "k-c-jones-celtics-1965-six-plus-rings",
     "playerId": 326,
     "name": "K.C. Jones",
     "number": 25,
@@ -392,15 +422,16 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 75,
+    "rating": 84,
     "accolades": [
-      "8x Champion"
+      "7x Champion"
     ],
     "country": "USA",
-    "rings": 8
+    "rings": 7,
+    "season": 1965
   },
   {
-    "entryId": "steve-kerr-bulls-five-plus-rings",
+    "entryId": "steve-kerr-bulls-1996-six-plus-rings",
     "playerId": 653,
     "name": "Steve Kerr",
     "number": 25,
@@ -408,43 +439,45 @@
       "PG",
       "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "1990s",
     "team": "Bulls",
     "teams": [
+      "Bulls",
       "Cavaliers",
       "Magic",
-      "Bulls",
       "Spurs",
       "Trail Blazers"
     ],
-    "rating": 75,
+    "rating": 85,
     "accolades": [
-      "5x Champion"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 1,
+    "season": 1996
   },
   {
-    "entryId": "robert-horry-lakers-five-plus-rings",
+    "entryId": "robert-horry-lakers-2002-six-plus-rings",
     "playerId": 112,
     "name": "Robert Horry",
     "number": 5,
     "positions": [
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s",
     "team": "Lakers",
     "teams": [
-      "Rockets",
       "Lakers",
+      "Rockets",
       "Spurs"
     ],
-    "rating": 75,
+    "rating": 87,
     "accolades": [
-      "7x Champion",
-      "Big Shot Bob"
+      "5x Champion"
     ],
     "country": "USA",
-    "rings": 7
+    "rings": 5,
+    "season": 2002
   }
 ]

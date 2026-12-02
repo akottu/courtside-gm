@@ -17,6 +17,7 @@ interface TourneyPlayer {
   positions: string[];
   teams: string[];
   era: string;
+  season?: number;
   accolades: string[];
   categories: string[];
 }
@@ -91,6 +92,7 @@ export default function TournamentPage() {
         positions: p.positions,
         teams: p.teams,
         era: p.era,
+        season: p.season,
         accolades: p.accolades ?? [],
         categories: p.categories ?? [],
       })),

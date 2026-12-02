@@ -1,7 +1,7 @@
 import type { Roster } from "@/domain/types";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
-import { ROSTER_POSITIONS } from "@/domain/types";
+import { eraLabel, ROSTER_POSITIONS } from "@/domain/types";
 import { getTier } from "@/domain/players/tiers";
 
 /**
@@ -123,7 +123,7 @@ export async function generateShareCard(opts: {
     // Position + era
     ctx.font = "500 20px system-ui, sans-serif";
     ctx.fillStyle = "#6b6b78";
-    ctx.fillText(`${player.positions.join("/")}  ·  ${player.era}`, rowPadX + 170, y + 72);
+    ctx.fillText(`${player.positions.join("/")}  ·  ${eraLabel(player)}`, rowPadX + 170, y + 72);
 
     // Accolades (first 3)
     const accolades = player.accolades.slice(0, 3);
