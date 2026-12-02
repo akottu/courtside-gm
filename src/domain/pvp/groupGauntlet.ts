@@ -41,6 +41,7 @@ import {
   type DraftState,
 } from "@/domain/draft/draft";
 import { drawPool } from "@/domain/players/pools";
+import { withSeed } from "@/domain/rng";
 import { CPU_TIER_COLORS } from "@/domain/cpu/cpu";
 import { simulateSeries, teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
 import type { Roster } from "@/domain/types";
@@ -204,6 +205,18 @@ export function applyGauntletMove(state: DraftState, move: GauntletMove): DraftS
   }
   return [s, ...stepsToDecision(s)];
 }
+
+/**
+ * A move under its round's seed. The server runs exactly this, and so does the
+ * browser in The Cut against CPUs (it plays each move at once and the server
+ * checks it behind), so both get the same frames.
+ */
+export const gauntletMoveSeeded = (roundSeed: string, state: DraftState, move: GauntletMove): DraftState[] =>
+  withSeed(roundSeed, () => applyGauntletMove(state, move));
+
+/** Every other seat is a CPU: The Cut against CPUs, started from its own page. */
+export const soloVsCpus = (g: { players: { cpu: boolean }[] } | null | undefined): boolean =>
+  Boolean(g && g.players.length > 1 && g.players.filter((p) => !p.cpu).length === 1);
 
 export const isGauntletMove = (m: unknown): m is GauntletMove => {
   if (!m || typeof m !== "object") return false;

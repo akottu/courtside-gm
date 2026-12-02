@@ -7,9 +7,11 @@ import {
   applyGauntletMove,
   closeEntry,
   GAUNTLET_ROUNDS,
+  gauntletMoveSeeded,
   gauntletRoundDraft,
   gauntletStandings,
   scoreGauntletRound,
+  soloVsCpus,
   tierOf,
   withRound,
   type GauntletEntry,
@@ -80,6 +82,30 @@ test("every GM gets the same pool and the same CPU in a round", () => {
   // And the CPU answers the same first bid the same way.
   const first = (o: DraftState) => seeded(seed, () => applyGauntletMove(o, { bid: 3 }))[0].reveal;
   assert.deepEqual(first(a.opening), first(c.opening));
+});
+
+test("The Cut against CPUs: the browser's move gives the same frames the server gets from its saved copy", () => {
+  // The browser plays each move at once; the server plays it again from the draft it saved (JSON).
+  const seed = "local-cut";
+  let browser = seeded(seed, () => gauntletRoundDraft({ category: "all-decades", difficulty: "starter" }));
+  let server = JSON.parse(JSON.stringify(browser)) as DraftState;
+  for (let i = 0; i < 300 && browser.phase !== "done"; i++) {
+    const m = seeded(`${seed}:decide:${i}`, () => decide(browser, "all-star"));
+    const mine = gauntletMoveSeeded(seed, browser, m);
+    const theirs = gauntletMoveSeeded(seed, server, m);
+    assert.deepEqual(mine, theirs, `move ${i}`);
+    browser = mine[mine.length - 1];
+    server = JSON.parse(JSON.stringify(theirs[theirs.length - 1])) as DraftState;
+  }
+  assert.equal(browser.phase, "done");
+});
+
+test("only a group where everyone else is a CPU counts as The Cut against CPUs", () => {
+  const seat = (cpu: boolean) => ({ cpu });
+  assert.equal(soloVsCpus({ players: [seat(false), ...Array.from({ length: 7 }, () => seat(true))] }), true);
+  assert.equal(soloVsCpus({ players: [seat(false), seat(false), seat(true)] }), false);
+  assert.equal(soloVsCpus({ players: [seat(false)] }), false);
+  assert.equal(soloVsCpus(null), false);
 });
 
 test("moves that don't fit the draft are refused", () => {
