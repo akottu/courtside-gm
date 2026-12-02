@@ -89,6 +89,18 @@ export const GROUP_PRIZES = [
   { label: "Everyone else", coins: COINS.CPU_LOSS },
 ];
 
+/** The Cut pays by survival instead: this much for every round you're still in after... */
+export const CUT_ROUND_COINS = 25;
+/** ...and this on top for the last GM standing. */
+export const CUT_WIN_COINS = 100;
+export const cutCoins = (roundsSurvived: number, won: boolean) =>
+  CUT_ROUND_COINS * Math.max(0, roundsSurvived) + (won ? CUT_WIN_COINS : 0);
+/** The same, as a board's prize list. */
+export const CUT_PRIZES = [
+  { label: "Each round survived", coins: CUT_ROUND_COINS },
+  { label: "Last one standing, on top", coins: CUT_WIN_COINS },
+];
+
 // ── Pool costs by tier ─────────────────────────────────────────────
 
 export const POOL_COST: Record<string, number> = {

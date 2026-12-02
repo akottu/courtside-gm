@@ -18,6 +18,7 @@ import ChatPanel from "@/components/social/ChatPanel";
 import CopyScoreBlock from "@/components/results/CopyScoreBlock";
 import DraftHistory from "@/components/draft/DraftHistory";
 import Header from "@/components/draft/DraftBudgetBar";
+import { liveTeamScore } from "@/domain/modes/liveScore";
 import InviteByName from "@/components/social/InviteByName";
 import PlayerCard from "@/components/draft/PlayerCard";
 import RosterSlot from "@/components/draft/RosterSlot";
@@ -434,6 +435,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           cpuSlotsOpen={openSlots(s.cpuRoster)}
           categoryName={`vs ${opp} · ${cat}${match.format === "live" ? " · Live" : ""}`}
           opponent={opp}
+          userScore={liveTeamScore(s, "user")}
+          cpuScore={liveTeamScore(s, "cpu")}
         />
         <div className="flex flex-1 flex-col gap-6 px-4 py-6">
           {matchMode(match) === "full-gm" && <FullGmDraftPanel moneyLeft={s.userBudget} />}

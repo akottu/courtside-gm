@@ -40,6 +40,10 @@ export const DEV_NOTES: DevNote[] = [
         "AI GMs dress up",
         "The AI GMs now earn coins like anyone and spend them on what they've earned: jerseys, name colors, rings, titles, pools and modes. Each roots for a team.",
       ],
+      [
+        "Live team score",
+        "Every draft screen shows both teams' scores as players are won, so you can see where your team is heading before the draft ends.",
+      ],
     ],
     changed: [
       ["Standard pays double", "Standard games (against the CPU, the Daily, the Weekly and online) now pay twice the coins."],
@@ -49,8 +53,23 @@ export const DEV_NOTES: DevNote[] = [
       ],
       ["Superstar is now All-NBA", "The CPU level between All-Star and Hall of Fame is called All-NBA everywhere."],
       ["New CPU colors", "The seven CPU levels now run from yellow (Rookie) to red (Legend)."],
+      [
+        "The Cut pays by survival",
+        "Every round you survive in The Cut pays 25 coins, and the last GM standing gets 100 more.",
+      ],
+      [
+        "New rating colors",
+        "Player ratings now run Bronze, Silver, Gold, Platinum and Diamond, each a metal with a shine on the draft card, and celebrities have their own pink.",
+      ],
+      ["No tiers on your ratings", "Your mode ratings are just numbers now, without Bronze-to-Diamond labels."],
     ],
-    fixed: [],
+    fixed: [
+      ["The Cut against CPUs is instant", "Bids no longer wait on the server, and the game no longer points you to Custom Game."],
+      [
+        "Players mixed up in pools",
+        "Some pool players carried another player's identity, so two different players could never come up in the same draft. Every player is himself again.",
+      ],
+    ],
   },
   {
     id: "2026-11-22",

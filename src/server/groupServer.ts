@@ -116,6 +116,8 @@ export interface Finisher {
   shownPlace?: number;
   /** False for a GM who never actually played (a Gauntlet run that timed out unstarted): no coins. */
   played?: boolean;
+  /** Coins for this GM, when the mode pays its own way (The Cut: by rounds survived). Default: by place. */
+  coins?: number;
 }
 
 const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
@@ -194,8 +196,10 @@ export async function settleGroup(
     // The same as any game: 100 for winning it (1st), 25 otherwise. Where you
     // finish moves your rating; coins are the same whoever you played.
     const shown = f.shownPlace ?? f.place;
-    const coins = groupPlaceCoins(shown);
-    if (f.played !== false) void db.rpc("award_coins_server", { uid: f.userId, amount: coins }).then(null, () => {});
+    const coins = f.coins ?? groupPlaceCoins(shown);
+    // Best effort: a failed award only costs this GM the coins, and the settle itself must not fail over it.
+    if (f.played !== false && coins > 0)
+      void db.rpc("award_coins_server", { uid: f.userId, amount: coins }).then(null, () => {});
     const delta = change.get(f.userId);
     const rated = humans.length >= 2 && delta !== undefined ? ` · ${delta >= 0 ? "+" : ""}${delta} rating` : "";
     notify(

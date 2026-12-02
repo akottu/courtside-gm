@@ -6,6 +6,7 @@ import { createGroupDraft, bracketPlaces, playBracket, resolveGroupDraft, allPas
 import {
   applyGauntletMove,
   closeEntry,
+  cutRoundsSurvived,
   GAUNTLET_ROUNDS,
   gauntletMoveSeeded,
   gauntletRoundDraft,
@@ -20,6 +21,7 @@ import {
 } from "@/domain/pvp/groupGauntlet";
 import { isRatedId, placementRatingChanges } from "@/domain/pvp/groupRatings";
 import { withSeed } from "@/domain/rng";
+import { cutCoins, CUT_ROUND_COINS, CUT_WIN_COINS } from "@/domain/progression/coins";
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import type { Player } from "@/domain/types";
 
@@ -106,6 +108,30 @@ test("only a group where everyone else is a CPU counts as The Cut against CPUs",
   assert.equal(soloVsCpus({ players: [seat(false), seat(false), seat(true)] }), false);
   assert.equal(soloVsCpus({ players: [seat(false)] }), false);
   assert.equal(soloVsCpus(null), false);
+});
+
+test("The Cut pays 25 a round survived and 100 more to the last one standing", () => {
+  // Eight GMs, seven closed rounds (one a dead-even tie where nobody went out).
+  const results = Array.from({ length: 7 }, (_, i) => ({ round: i + 1, out: [], forfeit: false, tie: i === 2 }));
+  const g = { elimination: { round: 7, roundHours: 24, randomPools: true, field: 8, results } } as never;
+  const seat = (status: GauntletEntry["status"], outRound?: number): GauntletEntry => ({
+    userId: "u",
+    name: "u",
+    cpu: false,
+    status,
+    inRound: null,
+    log: [],
+    outRound,
+  });
+  const winner = seat("cleared");
+  const firstOut = seat("out", 1);
+  const outInFifth = seat("out", 5);
+  assert.equal(cutRoundsSurvived(g, winner), 7);
+  assert.equal(cutRoundsSurvived(g, firstOut), 0);
+  assert.equal(cutRoundsSurvived(g, outInFifth), 4);
+  assert.equal(cutCoins(cutRoundsSurvived(g, winner), true), 7 * CUT_ROUND_COINS + CUT_WIN_COINS);
+  assert.equal(cutCoins(cutRoundsSurvived(g, firstOut), false), 0);
+  assert.equal(cutCoins(cutRoundsSurvived(g, outInFifth), false), 4 * CUT_ROUND_COINS);
 });
 
 test("moves that don't fit the draft are refused", () => {

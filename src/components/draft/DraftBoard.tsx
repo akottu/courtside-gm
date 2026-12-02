@@ -16,6 +16,7 @@ import { canUserBid, downhillCap, openSlots, rulesOf, type DraftState } from "@/
 import { getDraftRules } from "@/domain/draft/draftRules";
 import type { RosterEntry } from "@/domain/types";
 import { expandPackageRoster } from "@/domain/modes/packageDeal";
+import { liveTeamScore } from "@/domain/modes/liveScore";
 import type { Player, Roster } from "@/domain/types";
 import { useScrollIntoView } from "@/hooks/useScrollIntoView";
 import GameNav from "@/components/play/GameNav";
@@ -121,6 +122,8 @@ export default function DraftBoard({
         cpuSlotsOpen={openSlots(draft.cpuRoster) * (pkg ? 2 : 1)}
         categoryName={categoryName}
         opponent={opponent}
+        userScore={liveTeamScore(draft, "user")}
+        cpuScore={liveTeamScore(draft, "cpu")}
       />
 
       <div className="flex flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-6">

@@ -20,6 +20,7 @@ import {
   gauntletMoveSeeded,
   soloVsCpus,
   closeEntry,
+  cutRoundsSurvived,
   DEFAULT_GAUNTLET_HOURS,
   eliminationStandings,
   eliminationTier,
@@ -56,6 +57,7 @@ import {
   type MemberRow,
 } from "./groupServer";
 import { withSeed } from "@/domain/rng";
+import { cutCoins } from "@/domain/progression/coins";
 import { viablePools } from "@/domain/players/randomPool";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -223,7 +225,12 @@ export async function advanceElimination(db: SupabaseClient, id: string): Promis
       await settleGroup(
         db,
         match,
-        standings.map((s) => ({ userId: s.userId, place: s.place, played: s.log.some((l) => !l.forfeit) })),
+        standings.map((s) => ({
+          userId: s.userId,
+          place: s.place,
+          played: s.log.some((l) => !l.forfeit),
+          coins: cutCoins(cutRoundsSurvived(resolved.gauntlet, s), s.status === "cleared"),
+        })),
         {
           ratingKey: GROUP_RATING_KEYS.gauntlet,
           label: "The Cut",

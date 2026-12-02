@@ -457,6 +457,16 @@ export function eliminationStandings(
   return out;
 }
 
+/**
+ * Rounds of The Cut a GM got through: every closed round for the last one
+ * standing (or anyone still in), every round before the one he went out in
+ * otherwise. A round that ended in a dead-even tie (nobody out) counts.
+ */
+export function cutRoundsSurvived(g: GauntletState, e: GauntletEntry): number {
+  const closed = g.elimination?.results.length ?? 0;
+  return e.status === "out" ? Math.max(0, (e.outRound ?? 1) - 1) : closed;
+}
+
 /** Standings for either format. */
 export const standingsOf = (g: GauntletState) =>
   isElimination(g) ? eliminationStandings(g.players, g.elimination.results.length) : gauntletStandings(g.players);
