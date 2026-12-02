@@ -23,6 +23,27 @@ export interface LocalStack {
 
 let stack: LocalStack | null = null;
 
+/** Settings that would let a route reach a real outside service. */
+const OUTSIDE_SERVICE_KEYS = [
+  "RESEND_API_KEY",
+  "RESEND_FROM",
+  "ANTHROPIC_API_KEY",
+  "CRON_SECRET",
+  "NEXT_PUBLIC_SITE_URL",
+];
+
+/** Every request from the test process must go to this machine; anything else throws. */
+function refuseRemoteRequests() {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = new URL(input instanceof Request ? input.url : String(input));
+    if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") {
+      throw new Error(`An API test tried to reach ${url.origin}; tests may only call the local stack.`);
+    }
+    return realFetch(input, init);
+  }) as typeof fetch;
+}
+
 /**
  * Points the app's Supabase settings at the local stack and returns it. Call it
  * before importing any route: the server's admin client is created once, from
@@ -32,7 +53,11 @@ export function useLocalStack(): LocalStack {
   if (stack) return stack;
   let status: Record<string, string>;
   try {
-    status = JSON.parse(execFileSync("supabase", ["status", "-o", "json"], { encoding: "utf8", stdio: "pipe" }));
+    // `npm run test:api` reads the status once for every file (saves ~1 s per file); a single file run asks the CLI.
+    status = JSON.parse(
+      process.env.LOCAL_SUPABASE_STATUS ||
+        execFileSync("supabase", ["status", "-o", "json"], { encoding: "utf8", stdio: "pipe" }),
+    );
   } catch {
     throw new Error("The local Supabase stack isn't running. Start Docker Desktop, then run `supabase start`.");
   }
@@ -44,6 +69,9 @@ export function useLocalStack(): LocalStack {
   process.env.NEXT_PUBLIC_SUPABASE_URL = apiUrl;
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = status.ANON_KEY;
   process.env.SUPABASE_SERVICE_ROLE_KEY = status.SERVICE_ROLE_KEY;
+  // No real email, AI or other outside service from a test, even if the shell has keys set.
+  for (const key of OUTSIDE_SERVICE_KEYS) delete process.env[key];
+  refuseRemoteRequests();
   const admin = createClient(apiUrl, status.SERVICE_ROLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });

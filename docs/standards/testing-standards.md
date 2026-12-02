@@ -100,7 +100,7 @@ tests/
 
 | Command | Runs |
 |---|---|
-| `npm test` | unit, configuration and database tests (no Docker needed), plus the not-yet-moved files at the top of `tests/` |
+| `npm test` | unit, configuration and database tests (no Docker needed) |
 | `npm run test:changed` | only the tests that reach a file changed since `main` (the quick loop while working; `npm test` before a commit) |
 | `npm run test:timing` | `npm test` with each file's and test's time, slow ones flagged |
 | `npm run test:api` | API tests against the local Supabase stack |

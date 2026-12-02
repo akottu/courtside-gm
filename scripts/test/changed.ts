@@ -41,12 +41,7 @@ function walk(dir: string): string[] {
 
 const isTest = (f: string) => /\.test\.ts$/.test(f);
 const kinds = ["unit", "config", "db", ...(withApi ? ["api"] : [])];
-const testFiles = [
-  ...readdirSync(join(ROOT, "tests"))
-    .filter(isTest)
-    .map((f) => `tests/${f}`),
-  ...kinds.flatMap((k) => walk(join(ROOT, "tests", k)).filter(isTest)),
-];
+const testFiles = kinds.flatMap((k) => walk(join(ROOT, "tests", k)).filter(isTest));
 
 const EXTENSIONS = ["", ".ts", ".tsx", ".mjs", ".js", ".json", "/index.ts", "/index.tsx"];
 function resolve(spec: string, from: string): string | null {

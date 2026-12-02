@@ -49,21 +49,17 @@ All in `.claude/skills/write-tests/`. Read the one that fits the test before wri
 
 ## Testing API routes
 
-Import the real handler and call it with a `Request`:
+API tests call the real route handler against the local Supabase stack (real sign-in, real database): `tests/api/<route>/<op>.test.ts`, run by `npm run test:api` (`supabase start` first). How to set one up: [database.md](database.md), "Local Supabase stack: using it"; model file `tests/api/purchase/buyPool.test.ts`.
 
-```ts
-const { POST } = await import("@/app/api/purchase/route");
-const res = await POST(new Request("http://localhost/api/purchase", {
-  method: "POST",
-  headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-  body: JSON.stringify({ kind: "pool", id: "fan-favorites" }),
-}));
-```
-
-- `getAdminClient()` (`src/server/supabaseAdmin.ts`) creates **one cached** Supabase client from `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Set those env vars, and whatever replaces `fetch`, **before the first route import** in the file.
-- Errors must be exactly `{ error: string }` with a 4xx/5xx status. Check `Object.keys(json)` equals `["error"]`.
+- `useLocalStack()` must run before the first route import (routes are imported in `before`): `getAdminClient()` (`src/server/supabaseAdmin.ts`) creates **one cached** client from the env it sets.
+- After `useLocalStack()`, any request that isn't to 127.0.0.1/localhost throws, and the email, AI, cron-secret and site-address settings are cleared (`tests/api/setup/localOnly.test.ts`). A test that needs one (e.g. `CRON_SECRET`) sets it and restores it.
+- Every test makes its own players and rows; API files run in parallel against one database. Never change rows a test didn't create; never `supabase db reset` while tests run.
+- Starting state through `admin` (or the route, when that's what a player does first); ending state read back from the database, not only the response.
+- Races ("someone else wrote first → 409"): wrap the current `fetch` and make a real competing `admin` write just before the route's conditional write goes out (see `withRace` in `tests/helpers/matchApi.ts`, `raceBefore` in `tests/helpers/economyApi.ts`, `withCompetingWrite` in `tests/helpers/groupApi.ts`). Never fake PostgREST responses.
+- Guards (`tests/api/guards/`): every route is found by reading `src/app/api`; refused calls run with the database offline (`watchStack().offline` in `tests/helpers/guardsApi.ts`) and must send no write. The approved public list is read from `docs/standards/architecture-standards.md`; `KNOWN_GAPS` in `tests/helpers/guardsApi.ts` lists the tracked exceptions.
+- Errors must be exactly `{ error: string }` with a 4xx/5xx status: `errorOf(res)`.
 - Routes that read `request.nextUrl` (e.g. `/api/unsubscribe`) need a `NextRequest`, not a plain `Request`.
-- **Today** API tests use a fake Supabase (a `fetch` replacement answering sign-in and PostgREST calls; see `tests/apiRoutes.test.ts`). The standard is a real database (local Supabase, see [database.md](database.md)); new API tests move there once it's set up. `tests/apiGuards.test.ts` (every route refuses callers without credentials; reads the public list from `docs/standards/architecture-standards.md`) only needs the sign-in service faked.
+- A supabase-js read that throws is retried 3 times (1 s, 2 s, 4 s): to make the database fail, answer with an error response, don't throw.
 
 ## Database tests
 

@@ -11,9 +11,6 @@ import { join, relative } from "node:path";
 const ROOT = join(process.cwd(), "tests");
 const KINDS = ["unit", "config", "db", "api", "e2e"];
 
-/** Still at the top of tests/, moved in Chunk 3 (API tests onto the local stack). Must shrink to nothing. */
-const NOT_YET_MOVED = new Set(["apiGuards.test.ts", "apiRoutes.test.ts"]);
-
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const p = join(dir, name);
@@ -22,8 +19,8 @@ function files(dir: string): string[] {
 }
 const isTestFile = (path: string) => /\.test\.(ts|mjs)$/.test(path) || path.startsWith("e2e/");
 
-test("no test file sits directly in tests/ (except the ones still being moved)", () => {
-  const atRoot = files(ROOT).filter((f) => !f.includes("/") && isTestFile(f) && !NOT_YET_MOVED.has(f));
+test("no test file sits directly in tests/", () => {
+  const atRoot = files(ROOT).filter((f) => !f.includes("/") && isTestFile(f));
   assert.deepEqual(atRoot, []);
 });
 
