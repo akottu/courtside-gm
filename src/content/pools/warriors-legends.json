@@ -75,7 +75,7 @@
   },
   {
     "entryId": "draymond-green-warriors-warriors-legends",
-    "playerId": 321,
+    "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -98,7 +98,7 @@
   },
   {
     "entryId": "klay-thompson-warriors-warriors-legends",
-    "playerId": 370,
+    "playerId": 63,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
@@ -892,7 +892,7 @@
   },
   {
     "entryId": "jonathan-kuminga-warriors-warriors-legends",
-    "playerId": 349,
+    "playerId": 415,
     "name": "Jonathan Kuminga",
     "number": 0,
     "positions": [
@@ -973,7 +973,7 @@
   },
   {
     "entryId": "kelly-oubre-jr-wizards-warriors-legends",
-    "playerId": 362,
+    "playerId": 443,
     "name": "Kelly Oubre Jr.",
     "number": 12,
     "positions": [
@@ -1367,7 +1367,7 @@
   },
   {
     "entryId": "kevon-looney-warriors-warriors-legends",
-    "playerId": 412,
+    "playerId": 510,
     "name": "Kevon Looney",
     "number": 5,
     "positions": [
@@ -1391,7 +1391,7 @@
   },
   {
     "entryId": "jordan-poole-warriors-warriors-legends",
-    "playerId": 345,
+    "playerId": 511,
     "name": "Jordan Poole",
     "number": 3,
     "positions": [
@@ -1492,7 +1492,7 @@
   },
   {
     "entryId": "brandin-podziemski-warriors-warriors-legends",
-    "playerId": 359,
+    "playerId": 529,
     "name": "Brandin Podziemski",
     "number": 2,
     "positions": [
@@ -1514,7 +1514,7 @@
   },
   {
     "entryId": "al-horford-warriors-warriors-legends",
-    "playerId": 357,
+    "playerId": 67,
     "name": "Al Horford",
     "number": 42,
     "positions": [
@@ -1541,7 +1541,7 @@
   },
   {
     "entryId": "purvis-short-warriors-warriors-legends",
-    "playerId": 600,
+    "playerId": 631,
     "name": "Purvis Short",
     "number": 23,
     "positions": [
@@ -1566,7 +1566,7 @@
   },
   {
     "entryId": "joe-barry-carroll-warriors-warriors-legends",
-    "playerId": 601,
+    "playerId": 589,
     "name": "Joe Barry Carroll",
     "number": 2,
     "positions": [
@@ -1591,7 +1591,7 @@
   },
   {
     "entryId": "sleepy-floyd-warriors-warriors-legends",
-    "playerId": 602,
+    "playerId": 650,
     "name": "Sleepy Floyd",
     "number": 21,
     "positions": [

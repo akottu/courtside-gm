@@ -263,7 +263,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-lakers-legends",
-    "playerId": 320,
+    "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -287,7 +287,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-lakers-legends",
-    "playerId": 398,
+    "playerId": 48,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -577,7 +577,7 @@
   },
   {
     "entryId": "spencer-dinwiddie-nets-lakers-legends",
-    "playerId": 449,
+    "playerId": 158,
     "name": "Spencer Dinwiddie",
     "number": 26,
     "positions": [
@@ -1029,7 +1029,7 @@
   },
   {
     "entryId": "montrezl-harrell-rockets-lakers-legends",
-    "playerId": 401,
+    "playerId": 342,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
@@ -1542,7 +1542,7 @@
   },
   {
     "entryId": "malik-monk-hornets-lakers-legends",
-    "playerId": 445,
+    "playerId": 442,
     "name": "Malik Monk",
     "number": 5,
     "positions": [
@@ -1703,7 +1703,7 @@
   },
   {
     "entryId": "kyle-kuzma-lakers-lakers-legends",
-    "playerId": 323,
+    "playerId": 513,
     "name": "Kyle Kuzma",
     "number": 33,
     "positions": [

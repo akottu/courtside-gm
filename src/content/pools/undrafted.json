@@ -4,12 +4,22 @@
     "playerId": 54,
     "name": "Ben Wallace",
     "number": 3,
-    "positions": ["C", "PF"],
+    "positions": [
+      "C",
+      "PF"
+    ],
     "era": "1990s-2000s",
     "team": "Pistons",
-    "teams": ["Pistons"],
+    "teams": [
+      "Pistons"
+    ],
     "rating": 80,
-    "accolades": ["4x DPOY", "Champion", "4x All-Star", "Undrafted"],
+    "accolades": [
+      "4x DPOY",
+      "Champion",
+      "4x All-Star",
+      "Undrafted"
+    ],
     "country": "USA",
     "rings": 1
   },
@@ -18,12 +28,24 @@
     "playerId": 504,
     "name": "Brad Miller",
     "number": 52,
-    "positions": ["C", "PF"],
+    "positions": [
+      "C",
+      "PF"
+    ],
     "era": "1990s-2010s",
     "team": "Hornets",
-    "teams": ["Hornets", "Bulls", "Pacers", "Kings"],
+    "teams": [
+      "Hornets",
+      "Bulls",
+      "Pacers",
+      "Kings"
+    ],
     "rating": 79,
-    "accolades": ["2x All-Star", "Passing center", "Undrafted"],
+    "accolades": [
+      "2x All-Star",
+      "Passing center",
+      "Undrafted"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -32,12 +54,24 @@
     "playerId": 467,
     "name": "John Starks",
     "number": 3,
-    "positions": ["SG", "PG"],
+    "positions": [
+      "SG",
+      "PG"
+    ],
     "era": "1990s-2000s",
     "team": "Knicks",
-    "teams": ["Warriors", "Knicks", "Bulls", "Jazz"],
+    "teams": [
+      "Warriors",
+      "Knicks",
+      "Bulls",
+      "Jazz"
+    ],
     "rating": 78,
-    "accolades": ["All-Star", "6th Man of the Year", "Undrafted"],
+    "accolades": [
+      "All-Star",
+      "6th Man of the Year",
+      "Undrafted"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -46,40 +80,68 @@
     "playerId": 147,
     "name": "Fred VanVleet",
     "number": 5,
-    "positions": ["PG"],
+    "positions": [
+      "PG"
+    ],
     "era": "2010s-2020s",
     "team": "Raptors",
-    "teams": ["Raptors", "Rockets"],
+    "teams": [
+      "Raptors",
+      "Rockets"
+    ],
     "rating": 77,
-    "accolades": ["Champion", "All-Star", "Undrafted"],
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "Undrafted"
+    ],
     "country": "USA",
     "rings": 1
   },
   {
     "entryId": "avery-johnson-spurs-undrafted",
-    "playerId": 567,
+    "playerId": 521,
     "name": "Avery Johnson",
     "number": 6,
-    "positions": ["PG"],
+    "positions": [
+      "PG"
+    ],
     "era": "1990s-2000s",
     "team": "Spurs",
-    "teams": ["SuperSonics", "Nuggets", "Spurs", "Mavericks", "Warriors"],
+    "teams": [
+      "SuperSonics",
+      "Nuggets",
+      "Spurs",
+      "Mavericks",
+      "Warriors"
+    ],
     "rating": 76,
-    "accolades": ["Champion", "Undrafted floor general"],
+    "accolades": [
+      "Champion",
+      "Undrafted floor general"
+    ],
     "country": "USA",
     "rings": 1
   },
   {
     "entryId": "mitchell-robinson-knicks-undrafted",
-    "playerId": 395,
+    "playerId": 451,
     "name": "Mitchell Robinson",
     "number": 23,
-    "positions": ["C"],
+    "positions": [
+      "C"
+    ],
     "era": "2020s",
     "team": "Knicks",
-    "teams": ["Knicks"],
+    "teams": [
+      "Knicks"
+    ],
     "rating": 75,
-    "accolades": ["Shot-blocking machine", "Lob threat", "Undrafted"],
+    "accolades": [
+      "Shot-blocking machine",
+      "Lob threat",
+      "Undrafted"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -88,26 +150,46 @@
     "playerId": 111,
     "name": "Bruce Bowen",
     "number": 12,
-    "positions": ["SF"],
+    "positions": [
+      "SF"
+    ],
     "era": "1990s-2000s",
     "team": "Spurs",
-    "teams": ["Spurs"],
+    "teams": [
+      "Spurs"
+    ],
     "rating": 74,
-    "accolades": ["3x Champion", "5x All-Defense", "Undrafted"],
+    "accolades": [
+      "3x Champion",
+      "5x All-Defense",
+      "Undrafted"
+    ],
     "country": "USA",
     "rings": 3
   },
   {
     "entryId": "kent-bazemore-warriors-undrafted",
-    "playerId": 539,
+    "playerId": 600,
     "name": "Kent Bazemore",
     "number": 24,
-    "positions": ["SG", "SF"],
+    "positions": [
+      "SG",
+      "SF"
+    ],
     "era": "2010s",
     "team": "Warriors",
-    "teams": ["Warriors", "Hawks", "Trail Blazers", "Kings", "Lakers"],
+    "teams": [
+      "Warriors",
+      "Hawks",
+      "Trail Blazers",
+      "Kings",
+      "Lakers"
+    ],
     "rating": 73,
-    "accolades": ["Undrafted hustle player", "Bench energy"],
+    "accolades": [
+      "Undrafted hustle player",
+      "Bench energy"
+    ],
     "country": "USA",
     "rings": 0
   },
@@ -116,12 +198,21 @@
     "playerId": 404,
     "name": "Udonis Haslem",
     "number": 40,
-    "positions": ["PF", "C"],
+    "positions": [
+      "PF",
+      "C"
+    ],
     "era": "2000s-2020s",
     "team": "Heat",
-    "teams": ["Heat"],
+    "teams": [
+      "Heat"
+    ],
     "rating": 72,
-    "accolades": ["3x Champion", "Heat lifer", "Undrafted"],
+    "accolades": [
+      "3x Champion",
+      "Heat lifer",
+      "Undrafted"
+    ],
     "country": "USA",
     "rings": 3
   },
@@ -130,12 +221,21 @@
     "playerId": 459,
     "name": "T.J. McConnell",
     "number": 9,
-    "positions": ["PG"],
+    "positions": [
+      "PG"
+    ],
     "era": "2010s-2020s",
     "team": "76ers",
-    "teams": ["76ers", "Pacers"],
+    "teams": [
+      "76ers",
+      "Pacers"
+    ],
     "rating": 72,
-    "accolades": ["Undrafted hustler", "Triple-double off bench", "Steals machine"],
+    "accolades": [
+      "Undrafted hustler",
+      "Triple-double off bench",
+      "Steals machine"
+    ],
     "country": "USA",
     "rings": 0
   }

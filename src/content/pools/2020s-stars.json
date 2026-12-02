@@ -151,7 +151,7 @@
   },
   {
     "entryId": "chris-paul-hornets-2020s-stars",
-    "playerId": 399,
+    "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -292,7 +292,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-2020s-stars",
-    "playerId": 320,
+    "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -316,7 +316,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-2020s-stars",
-    "playerId": 398,
+    "playerId": 48,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -390,7 +390,7 @@
   },
   {
     "entryId": "draymond-green-warriors-2020s-stars",
-    "playerId": 321,
+    "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -413,7 +413,7 @@
   },
   {
     "entryId": "klay-thompson-warriors-2020s-stars",
-    "playerId": 370,
+    "playerId": 63,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
@@ -436,7 +436,7 @@
   },
   {
     "entryId": "kyle-lowry-raptors-2020s-stars",
-    "playerId": 410,
+    "playerId": 64,
     "name": "Kyle Lowry",
     "number": 7,
     "positions": [
@@ -459,7 +459,7 @@
   },
   {
     "entryId": "jrue-holiday-76ers-2020s-stars",
-    "playerId": 322,
+    "playerId": 65,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
@@ -508,7 +508,7 @@
   },
   {
     "entryId": "al-horford-hawks-2020s-stars",
-    "playerId": 357,
+    "playerId": 67,
     "name": "Al Horford",
     "number": 42,
     "positions": [
@@ -698,7 +698,7 @@
   },
   {
     "entryId": "khris-middleton-bucks-2020s-stars",
-    "playerId": 458,
+    "playerId": 110,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
@@ -744,7 +744,7 @@
   },
   {
     "entryId": "p-j-tucker-suns-2020s-stars",
-    "playerId": 403,
+    "playerId": 115,
     "name": "P.J. Tucker",
     "number": 17,
     "positions": [
@@ -1093,7 +1093,7 @@
   },
   {
     "entryId": "spencer-dinwiddie-nets-2020s-stars",
-    "playerId": 449,
+    "playerId": 158,
     "name": "Spencer Dinwiddie",
     "number": 26,
     "positions": [
@@ -1701,7 +1701,7 @@
   },
   {
     "entryId": "john-wall-wizards-2020s-stars",
-    "playerId": 431,
+    "playerId": 188,
     "name": "John Wall",
     "number": 2,
     "positions": [
@@ -1724,7 +1724,7 @@
   },
   {
     "entryId": "bradley-beal-wizards-2020s-stars",
-    "playerId": 400,
+    "playerId": 189,
     "name": "Bradley Beal",
     "number": 3,
     "positions": [
@@ -2879,7 +2879,7 @@
   },
   {
     "entryId": "gordon-hayward-jazz-2020s-stars",
-    "playerId": 432,
+    "playerId": 334,
     "name": "Gordon Hayward",
     "number": 20,
     "positions": [
@@ -2904,7 +2904,7 @@
   },
   {
     "entryId": "tobias-harris-magic-2020s-stars",
-    "playerId": 358,
+    "playerId": 335,
     "name": "Tobias Harris",
     "number": 12,
     "positions": [
@@ -2956,7 +2956,7 @@
   },
   {
     "entryId": "montrezl-harrell-rockets-2020s-stars",
-    "playerId": 401,
+    "playerId": 342,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
@@ -3101,7 +3101,7 @@
   },
   {
     "entryId": "derrick-jones-jr-suns-2020s-stars",
-    "playerId": 371,
+    "playerId": 394,
     "name": "Derrick Jones Jr.",
     "number": 5,
     "positions": [
@@ -3202,7 +3202,7 @@
   },
   {
     "entryId": "markelle-fultz-76ers-2020s-stars",
-    "playerId": 455,
+    "playerId": 398,
     "name": "Markelle Fultz",
     "number": 20,
     "positions": [
@@ -3333,7 +3333,7 @@
   },
   {
     "entryId": "bobby-portis-bulls-2020s-stars",
-    "playerId": 383,
+    "playerId": 410,
     "name": "Bobby Portis",
     "number": 9,
     "positions": [
@@ -3414,7 +3414,7 @@
   },
   {
     "entryId": "jaime-jaquez-jr-heat-2020s-stars",
-    "playerId": 384,
+    "playerId": 413,
     "name": "Jaime Jaquez Jr.",
     "number": 11,
     "positions": [
@@ -3437,7 +3437,7 @@
   },
   {
     "entryId": "jalen-suggs-magic-2020s-stars",
-    "playerId": 336,
+    "playerId": 414,
     "name": "Jalen Suggs",
     "number": 4,
     "positions": [
@@ -3460,7 +3460,7 @@
   },
   {
     "entryId": "jonathan-kuminga-warriors-2020s-stars",
-    "playerId": 349,
+    "playerId": 415,
     "name": "Jonathan Kuminga",
     "number": 0,
     "positions": [
@@ -3483,7 +3483,7 @@
   },
   {
     "entryId": "amen-thompson-rockets-2020s-stars",
-    "playerId": 334,
+    "playerId": 416,
     "name": "Amen Thompson",
     "number": 1,
     "positions": [
@@ -3507,7 +3507,7 @@
   },
   {
     "entryId": "brandon-miller-hornets-2020s-stars",
-    "playerId": 330,
+    "playerId": 417,
     "name": "Brandon Miller",
     "number": 24,
     "positions": [
@@ -3530,7 +3530,7 @@
   },
   {
     "entryId": "scoot-henderson-trail-blazers-2020s-stars",
-    "playerId": 414,
+    "playerId": 418,
     "name": "Scoot Henderson",
     "number": 0,
     "positions": [
@@ -3552,7 +3552,7 @@
   },
   {
     "entryId": "onyeka-okongwu-hawks-2020s-stars",
-    "playerId": 364,
+    "playerId": 419,
     "name": "Onyeka Okongwu",
     "number": 21,
     "positions": [
@@ -3575,7 +3575,7 @@
   },
   {
     "entryId": "keldon-johnson-spurs-2020s-stars",
-    "playerId": 441,
+    "playerId": 420,
     "name": "Keldon Johnson",
     "number": 3,
     "positions": [
@@ -3598,7 +3598,7 @@
   },
   {
     "entryId": "aaron-nesmith-celtics-2020s-stars",
-    "playerId": 361,
+    "playerId": 421,
     "name": "Aaron Nesmith",
     "number": 26,
     "positions": [
@@ -3645,7 +3645,7 @@
   },
   {
     "entryId": "daniel-gafford-bulls-2020s-stars",
-    "playerId": 341,
+    "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
     "positions": [
@@ -3807,7 +3807,7 @@
   },
   {
     "entryId": "malik-monk-hornets-2020s-stars",
-    "playerId": 445,
+    "playerId": 442,
     "name": "Malik Monk",
     "number": 5,
     "positions": [
@@ -3832,7 +3832,7 @@
   },
   {
     "entryId": "kelly-oubre-jr-wizards-2020s-stars",
-    "playerId": 362,
+    "playerId": 443,
     "name": "Kelly Oubre Jr.",
     "number": 12,
     "positions": [
@@ -3860,7 +3860,7 @@
   },
   {
     "entryId": "norman-powell-raptors-2020s-stars",
-    "playerId": 377,
+    "playerId": 444,
     "name": "Norman Powell",
     "number": 24,
     "positions": [
@@ -3886,7 +3886,7 @@
   },
   {
     "entryId": "gary-trent-jr-trail-blazers-2020s-stars",
-    "playerId": 426,
+    "playerId": 445,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
@@ -3911,7 +3911,7 @@
   },
   {
     "entryId": "miles-bridges-hornets-2020s-stars",
-    "playerId": 427,
+    "playerId": 446,
     "name": "Miles Bridges",
     "number": 0,
     "positions": [
@@ -3935,7 +3935,7 @@
   },
   {
     "entryId": "terry-rozier-celtics-2020s-stars",
-    "playerId": 404,
+    "playerId": 447,
     "name": "Terry Rozier",
     "number": 3,
     "positions": [
@@ -3988,7 +3988,7 @@
   },
   {
     "entryId": "reggie-jackson-thunder-2020s-stars",
-    "playerId": 402,
+    "playerId": 449,
     "name": "Reggie Jackson",
     "number": 1,
     "positions": [
@@ -4041,7 +4041,7 @@
   },
   {
     "entryId": "mitchell-robinson-knicks-2020s-stars",
-    "playerId": 395,
+    "playerId": 451,
     "name": "Mitchell Robinson",
     "number": 23,
     "positions": [
@@ -4064,7 +4064,7 @@
   },
   {
     "entryId": "bogdan-bogdanovic-kings-2020s-stars",
-    "playerId": 409,
+    "playerId": 452,
     "name": "Bogdan Bogdanovic",
     "number": 13,
     "positions": [
@@ -4403,7 +4403,7 @@
   },
   {
     "entryId": "kevon-looney-warriors-2020s-stars",
-    "playerId": 412,
+    "playerId": 510,
     "name": "Kevon Looney",
     "number": 5,
     "positions": [
@@ -4427,7 +4427,7 @@
   },
   {
     "entryId": "jordan-poole-warriors-2020s-stars",
-    "playerId": 345,
+    "playerId": 511,
     "name": "Jordan Poole",
     "number": 3,
     "positions": [
@@ -4452,7 +4452,7 @@
   },
   {
     "entryId": "dillon-brooks-grizzlies-2020s-stars",
-    "playerId": 324,
+    "playerId": 512,
     "name": "Dillon Brooks",
     "number": 24,
     "positions": [
@@ -4477,7 +4477,7 @@
   },
   {
     "entryId": "kyle-kuzma-lakers-2020s-stars",
-    "playerId": 323,
+    "playerId": 513,
     "name": "Kyle Kuzma",
     "number": 33,
     "positions": [

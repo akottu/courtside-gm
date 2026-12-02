@@ -444,7 +444,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-big-men",
-    "playerId": 320,
+    "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -538,7 +538,7 @@
   },
   {
     "entryId": "draymond-green-warriors-big-men",
-    "playerId": 321,
+    "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -561,7 +561,7 @@
   },
   {
     "entryId": "al-horford-hawks-big-men",
-    "playerId": 357,
+    "playerId": 67,
     "name": "Al Horford",
     "number": 42,
     "positions": [
@@ -979,7 +979,7 @@
   },
   {
     "entryId": "p-j-tucker-suns-big-men",
-    "playerId": 403,
+    "playerId": 115,
     "name": "P.J. Tucker",
     "number": 17,
     "positions": [
@@ -3140,7 +3140,7 @@
   },
   {
     "entryId": "tobias-harris-magic-big-men",
-    "playerId": 358,
+    "playerId": 335,
     "name": "Tobias Harris",
     "number": 12,
     "positions": [
@@ -3186,7 +3186,7 @@
   },
   {
     "entryId": "montrezl-harrell-rockets-big-men",
-    "playerId": 401,
+    "playerId": 342,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
@@ -3984,7 +3984,7 @@
   },
   {
     "entryId": "bobby-portis-bulls-big-men",
-    "playerId": 383,
+    "playerId": 410,
     "name": "Bobby Portis",
     "number": 9,
     "positions": [
@@ -4037,7 +4037,7 @@
   },
   {
     "entryId": "onyeka-okongwu-hawks-big-men",
-    "playerId": 364,
+    "playerId": 419,
     "name": "Onyeka Okongwu",
     "number": 21,
     "positions": [
@@ -4083,7 +4083,7 @@
   },
   {
     "entryId": "daniel-gafford-bulls-big-men",
-    "playerId": 341,
+    "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
     "positions": [
@@ -4353,7 +4353,7 @@
   },
   {
     "entryId": "miles-bridges-hornets-big-men",
-    "playerId": 427,
+    "playerId": 446,
     "name": "Miles Bridges",
     "number": 0,
     "positions": [
@@ -4403,7 +4403,7 @@
   },
   {
     "entryId": "mitchell-robinson-knicks-big-men",
-    "playerId": 395,
+    "playerId": 451,
     "name": "Mitchell Robinson",
     "number": 23,
     "positions": [
@@ -5122,7 +5122,7 @@
   },
   {
     "entryId": "kevon-looney-warriors-big-men",
-    "playerId": 412,
+    "playerId": 510,
     "name": "Kevon Looney",
     "number": 5,
     "positions": [
@@ -5146,7 +5146,7 @@
   },
   {
     "entryId": "kyle-kuzma-lakers-big-men",
-    "playerId": 323,
+    "playerId": 513,
     "name": "Kyle Kuzma",
     "number": 33,
     "positions": [

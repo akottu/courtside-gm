@@ -2203,7 +2203,7 @@
   },
   {
     "entryId": "anthony-davis-wizards-modern-day",
-    "playerId": 320,
+    "playerId": 47,
     "name": "Anthony Davis",
     "number": 23,
     "positions": [
@@ -2228,7 +2228,7 @@
   },
   {
     "entryId": "draymond-green-warriors-modern-day",
-    "playerId": 321,
+    "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -2251,7 +2251,7 @@
   },
   {
     "entryId": "jrue-holiday-trail-blazers-modern-day",
-    "playerId": 322,
+    "playerId": 65,
     "name": "Jrue Holiday",
     "number": 5,
     "positions": [
@@ -2278,7 +2278,7 @@
   },
   {
     "entryId": "kyle-kuzma-bucks-modern-day",
-    "playerId": 323,
+    "playerId": 513,
     "name": "Kyle Kuzma",
     "number": 0,
     "positions": [
@@ -2302,7 +2302,7 @@
   },
   {
     "entryId": "dillon-brooks-suns-modern-day",
-    "playerId": 324,
+    "playerId": 512,
     "name": "Dillon Brooks",
     "number": 24,
     "positions": [
@@ -2326,7 +2326,7 @@
   },
   {
     "entryId": "cooper-flagg-mavericks-modern-day",
-    "playerId": 325,
+    "playerId": 543,
     "name": "Cooper Flagg",
     "number": 1,
     "positions": [
@@ -2348,7 +2348,7 @@
   },
   {
     "entryId": "cameron-boozer-grizzlies-modern-day",
-    "playerId": 326,
+    "playerId": 534,
     "name": "Cameron Boozer",
     "number": 2,
     "positions": [
@@ -2370,7 +2370,7 @@
   },
   {
     "entryId": "dylan-harper-spurs-modern-day",
-    "playerId": 327,
+    "playerId": 563,
     "name": "Dylan Harper",
     "number": 4,
     "positions": [
@@ -2392,7 +2392,7 @@
   },
   {
     "entryId": "aj-dybantsa-wizards-modern-day",
-    "playerId": 328,
+    "playerId": 514,
     "name": "AJ Dybantsa",
     "number": 11,
     "positions": [
@@ -2413,7 +2413,7 @@
   },
   {
     "entryId": "stephon-castle-spurs-modern-day",
-    "playerId": 329,
+    "playerId": 652,
     "name": "Stephon Castle",
     "number": 5,
     "positions": [
@@ -2435,7 +2435,7 @@
   },
   {
     "entryId": "brandon-miller-hornets-modern-day",
-    "playerId": 330,
+    "playerId": 417,
     "name": "Brandon Miller",
     "number": 2,
     "positions": [
@@ -2457,7 +2457,7 @@
   },
   {
     "entryId": "jalen-green-suns-modern-day",
-    "playerId": 331,
+    "playerId": 580,
     "name": "Jalen Green",
     "number": 4,
     "positions": [
@@ -2479,7 +2479,7 @@
   },
   {
     "entryId": "zach-edey-grizzlies-modern-day",
-    "playerId": 332,
+    "playerId": 668,
     "name": "Zach Edey",
     "number": 15,
     "positions": [
@@ -2500,7 +2500,7 @@
   },
   {
     "entryId": "alex-sarr-wizards-modern-day",
-    "playerId": 333,
+    "playerId": 515,
     "name": "Alex Sarr",
     "number": 20,
     "positions": [
@@ -2522,7 +2522,7 @@
   },
   {
     "entryId": "amen-thompson-rockets-modern-day",
-    "playerId": 334,
+    "playerId": 416,
     "name": "Amen Thompson",
     "number": 1,
     "positions": [
@@ -2544,7 +2544,7 @@
   },
   {
     "entryId": "ausar-thompson-pistons-modern-day",
-    "playerId": 335,
+    "playerId": 520,
     "name": "Ausar Thompson",
     "number": 5,
     "positions": [
@@ -2566,7 +2566,7 @@
   },
   {
     "entryId": "jalen-suggs-magic-modern-day",
-    "playerId": 336,
+    "playerId": 414,
     "name": "Jalen Suggs",
     "number": 4,
     "positions": [
@@ -2588,7 +2588,7 @@
   },
   {
     "entryId": "cason-wallace-thunder-modern-day",
-    "playerId": 337,
+    "playerId": 538,
     "name": "Cason Wallace",
     "number": 22,
     "positions": [
@@ -2610,7 +2610,7 @@
   },
   {
     "entryId": "josh-hart-knicks-modern-day",
-    "playerId": 338,
+    "playerId": 594,
     "name": "Josh Hart",
     "number": 3,
     "positions": [
@@ -2635,7 +2635,7 @@
   },
   {
     "entryId": "pj-washington-mavericks-modern-day",
-    "playerId": 339,
+    "playerId": 625,
     "name": "P.J. Washington",
     "number": 25,
     "positions": [
@@ -2657,7 +2657,7 @@
   },
   {
     "entryId": "andrew-nembhard-pacers-modern-day",
-    "playerId": 340,
+    "playerId": 519,
     "name": "Andrew Nembhard",
     "number": 2,
     "positions": [
@@ -2678,7 +2678,7 @@
   },
   {
     "entryId": "daniel-gafford-mavericks-modern-day",
-    "playerId": 341,
+    "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
     "positions": [
@@ -2701,7 +2701,7 @@
   },
   {
     "entryId": "dereck-lively-ii-mavericks-modern-day",
-    "playerId": 342,
+    "playerId": 553,
     "name": "Dereck Lively II",
     "number": 2,
     "positions": [
@@ -2722,7 +2722,7 @@
   },
   {
     "entryId": "isaiah-hartenstein-thunder-modern-day",
-    "playerId": 343,
+    "playerId": 571,
     "name": "Isaiah Hartenstein",
     "number": 55,
     "positions": [
@@ -2746,7 +2746,7 @@
   },
   {
     "entryId": "wendell-carter-jr-magic-modern-day",
-    "playerId": 344,
+    "playerId": 665,
     "name": "Wendell Carter Jr.",
     "number": 34,
     "positions": [
@@ -2769,7 +2769,7 @@
   },
   {
     "entryId": "jordan-poole-pelicans-modern-day",
-    "playerId": 345,
+    "playerId": 511,
     "name": "Jordan Poole",
     "number": 13,
     "positions": [
@@ -2793,7 +2793,7 @@
   },
   {
     "entryId": "bennedict-mathurin-pelicans-modern-day",
-    "playerId": 346,
+    "playerId": 525,
     "name": "Bennedict Mathurin",
     "number": 0,
     "positions": [
@@ -2815,7 +2815,7 @@
   },
   {
     "entryId": "jakob-poeltl-raptors-modern-day",
-    "playerId": 347,
+    "playerId": 578,
     "name": "Jakob Poeltl",
     "number": 25,
     "positions": [
@@ -2838,7 +2838,7 @@
   },
   {
     "entryId": "jaden-mcdaniels-timberwolves-modern-day",
-    "playerId": 348,
+    "playerId": 576,
     "name": "Jaden McDaniels",
     "number": 3,
     "positions": [
@@ -2860,7 +2860,7 @@
   },
   {
     "entryId": "jonathan-kuminga-timberwolves-modern-day",
-    "playerId": 349,
+    "playerId": 415,
     "name": "Jonathan Kuminga",
     "number": 0,
     "positions": [
@@ -2883,7 +2883,7 @@
   },
   {
     "entryId": "christian-braun-nuggets-modern-day",
-    "playerId": 350,
+    "playerId": 540,
     "name": "Christian Braun",
     "number": 0,
     "positions": [
@@ -2905,7 +2905,7 @@
   },
   {
     "entryId": "payton-pritchard-celtics-modern-day",
-    "playerId": 351,
+    "playerId": 628,
     "name": "Payton Pritchard",
     "number": 11,
     "positions": [
@@ -2927,7 +2927,7 @@
   },
   {
     "entryId": "devin-vassell-spurs-modern-day",
-    "playerId": 352,
+    "playerId": 557,
     "name": "Devin Vassell",
     "number": 24,
     "positions": [
@@ -2949,7 +2949,7 @@
   },
   {
     "entryId": "deni-avdija-trail-blazers-modern-day",
-    "playerId": 353,
+    "playerId": 552,
     "name": "Deni Avdija",
     "number": 9,
     "positions": [
@@ -2972,7 +2972,7 @@
   },
   {
     "entryId": "donovan-clingan-trail-blazers-modern-day",
-    "playerId": 354,
+    "playerId": 560,
     "name": "Donovan Clingan",
     "number": 32,
     "positions": [
@@ -2993,7 +2993,7 @@
   },
   {
     "entryId": "duncan-robinson-pistons-modern-day",
-    "playerId": 355,
+    "playerId": 562,
     "name": "Duncan Robinson",
     "number": 55,
     "positions": [
@@ -3016,7 +3016,7 @@
   },
   {
     "entryId": "cameron-johnson-nuggets-modern-day",
-    "playerId": 356,
+    "playerId": 535,
     "name": "Cameron Johnson",
     "number": 2,
     "positions": [
@@ -3039,7 +3039,7 @@
   },
   {
     "entryId": "al-horford-warriors-modern-day",
-    "playerId": 357,
+    "playerId": 67,
     "name": "Al Horford",
     "number": 42,
     "positions": [
@@ -3066,7 +3066,7 @@
   },
   {
     "entryId": "tobias-harris-spurs-modern-day",
-    "playerId": 358,
+    "playerId": 335,
     "name": "Tobias Harris",
     "number": 12,
     "positions": [
@@ -3094,7 +3094,7 @@
   },
   {
     "entryId": "brandin-podziemski-warriors-modern-day",
-    "playerId": 359,
+    "playerId": 529,
     "name": "Brandin Podziemski",
     "number": 2,
     "positions": [
@@ -3116,7 +3116,7 @@
   },
   {
     "entryId": "sam-hauser-celtics-modern-day",
-    "playerId": 360,
+    "playerId": 646,
     "name": "Sam Hauser",
     "number": 30,
     "positions": [
@@ -3137,7 +3137,7 @@
   },
   {
     "entryId": "aaron-nesmith-pacers-modern-day",
-    "playerId": 361,
+    "playerId": 421,
     "name": "Aaron Nesmith",
     "number": 23,
     "positions": [
@@ -3160,7 +3160,7 @@
   },
   {
     "entryId": "kelly-oubre-jr-pacers-modern-day",
-    "playerId": 362,
+    "playerId": 443,
     "name": "Kelly Oubre Jr.",
     "number": 1,
     "positions": [
@@ -3186,7 +3186,7 @@
   },
   {
     "entryId": "nickeil-alexander-walker-hawks-modern-day",
-    "playerId": 363,
+    "playerId": 621,
     "name": "Nickeil Alexander-Walker",
     "number": 0,
     "positions": [
@@ -3211,7 +3211,7 @@
   },
   {
     "entryId": "onyeka-okongwu-hawks-modern-day",
-    "playerId": 364,
+    "playerId": 419,
     "name": "Onyeka Okongwu",
     "number": 21,
     "positions": [
@@ -3233,7 +3233,7 @@
   },
   {
     "entryId": "deandre-hunter-kings-modern-day",
-    "playerId": 365,
+    "playerId": 551,
     "name": "De'Andre Hunter",
     "number": 12,
     "positions": [
@@ -3255,7 +3255,7 @@
   },
   {
     "entryId": "luguentz-dort-hawks-modern-day",
-    "playerId": 366,
+    "playerId": 606,
     "name": "Luguentz Dort",
     "number": 5,
     "positions": [
@@ -3278,7 +3278,7 @@
   },
   {
     "entryId": "max-christie-lakers-modern-day",
-    "playerId": 367,
+    "playerId": 611,
     "name": "Max Christie",
     "number": 10,
     "positions": [
@@ -3299,7 +3299,7 @@
   },
   {
     "entryId": "jusuf-nurkic-jazz-modern-day",
-    "playerId": 368,
+    "playerId": 597,
     "name": "Jusuf Nurkic",
     "number": 27,
     "positions": [
@@ -3323,7 +3323,7 @@
   },
   {
     "entryId": "davion-mitchell-heat-modern-day",
-    "playerId": 369,
+    "playerId": 549,
     "name": "Davion Mitchell",
     "number": 15,
     "positions": [
@@ -3346,7 +3346,7 @@
   },
   {
     "entryId": "klay-thompson-heat-modern-day",
-    "playerId": 370,
+    "playerId": 63,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
@@ -3370,7 +3370,7 @@
   },
   {
     "entryId": "derrick-jones-jr-clippers-modern-day",
-    "playerId": 371,
+    "playerId": 394,
     "name": "Derrick Jones Jr.",
     "number": 5,
     "positions": [
@@ -3396,7 +3396,7 @@
   },
   {
     "entryId": "rui-hachimura-clippers-modern-day",
-    "playerId": 372,
+    "playerId": 643,
     "name": "Rui Hachimura",
     "number": 8,
     "positions": [
@@ -3420,7 +3420,7 @@
   },
   {
     "entryId": "ty-jerome-grizzlies-modern-day",
-    "playerId": 373,
+    "playerId": 663,
     "name": "Ty Jerome",
     "number": 16,
     "positions": [
@@ -3445,7 +3445,7 @@
   },
   {
     "entryId": "john-collins-pistons-modern-day",
-    "playerId": 374,
+    "playerId": 590,
     "name": "John Collins",
     "number": 20,
     "positions": [
@@ -3469,7 +3469,7 @@
   },
   {
     "entryId": "jalen-duren-pistons-modern-day",
-    "playerId": 375,
+    "playerId": 579,
     "name": "Jalen Duren",
     "number": 0,
     "positions": [
@@ -3490,7 +3490,7 @@
   },
   {
     "entryId": "matas-buzelis-bulls-modern-day",
-    "playerId": 376,
+    "playerId": 609,
     "name": "Matas Buzelis",
     "number": 9,
     "positions": [
@@ -3512,7 +3512,7 @@
   },
   {
     "entryId": "norman-powell-bulls-modern-day",
-    "playerId": 377,
+    "playerId": 444,
     "name": "Norman Powell",
     "number": 24,
     "positions": [
@@ -3538,7 +3538,7 @@
   },
   {
     "entryId": "yves-missi-pelicans-modern-day",
-    "playerId": 378,
+    "playerId": 666,
     "name": "Yves Missi",
     "number": 21,
     "positions": [
@@ -3559,7 +3559,7 @@
   },
   {
     "entryId": "jeremiah-fears-pelicans-modern-day",
-    "playerId": 379,
+    "playerId": 587,
     "name": "Jeremiah Fears",
     "number": 3,
     "positions": [
@@ -3580,7 +3580,7 @@
   },
   {
     "entryId": "kon-knueppel-hornets-modern-day",
-    "playerId": 380,
+    "playerId": 603,
     "name": "Kon Knueppel",
     "number": 5,
     "positions": [
@@ -3602,7 +3602,7 @@
   },
   {
     "entryId": "moussa-diabate-hornets-modern-day",
-    "playerId": 381,
+    "playerId": 616,
     "name": "Moussa Diabate",
     "number": 25,
     "positions": [
@@ -3625,7 +3625,7 @@
   },
   {
     "entryId": "bobby-portis-heat-modern-day",
-    "playerId": 383,
+    "playerId": 410,
     "name": "Bobby Portis",
     "number": 9,
     "positions": [
@@ -3651,7 +3651,7 @@
   },
   {
     "entryId": "jaime-jaquez-jr-bucks-modern-day",
-    "playerId": 384,
+    "playerId": 413,
     "name": "Jaime Jaquez Jr.",
     "number": 11,
     "positions": [
@@ -3674,7 +3674,7 @@
   },
   {
     "entryId": "toumani-camara-trail-blazers-modern-day",
-    "playerId": 385,
+    "playerId": 659,
     "name": "Toumani Camara",
     "number": 2,
     "positions": [
@@ -3696,7 +3696,7 @@
   },
   {
     "entryId": "sandro-mamukelashvili-lakers-modern-day",
-    "playerId": 386,
+    "playerId": 648,
     "name": "Sandro Mamukelashvili",
     "number": 54,
     "positions": [
@@ -3721,7 +3721,7 @@
   },
   {
     "entryId": "egor-demin-nets-modern-day",
-    "playerId": 387,
+    "playerId": 564,
     "name": "Egor Demin",
     "number": 3,
     "positions": [
@@ -3742,7 +3742,7 @@
   },
   {
     "entryId": "julian-champagnie-spurs-modern-day",
-    "playerId": 388,
+    "playerId": 595,
     "name": "Julian Champagnie",
     "number": 24,
     "positions": [
@@ -3763,7 +3763,7 @@
   },
   {
     "entryId": "max-strus-clippers-modern-day",
-    "playerId": 389,
+    "playerId": 612,
     "name": "Max Strus",
     "number": 31,
     "positions": [
@@ -3787,7 +3787,7 @@
   },
   {
     "entryId": "jordan-hawkins-grizzlies-modern-day",
-    "playerId": 390,
+    "playerId": 592,
     "name": "Jordan Hawkins",
     "number": 24,
     "positions": [
@@ -3809,7 +3809,7 @@
   },
   {
     "entryId": "ryan-rollins-bucks-modern-day",
-    "playerId": 391,
+    "playerId": 645,
     "name": "Ryan Rollins",
     "number": 15,
     "positions": [
@@ -3832,7 +3832,7 @@
   },
   {
     "entryId": "jaylen-wells-grizzlies-modern-day",
-    "playerId": 392,
+    "playerId": 585,
     "name": "Jaylen Wells",
     "number": 6,
     "positions": [
@@ -3854,7 +3854,7 @@
   },
   {
     "entryId": "neemias-queta-celtics-modern-day",
-    "playerId": 393,
+    "playerId": 619,
     "name": "Neemias Queta",
     "number": 88,
     "positions": [
@@ -3875,7 +3875,7 @@
   },
   {
     "entryId": "baylor-scheierman-celtics-modern-day",
-    "playerId": 394,
+    "playerId": 523,
     "name": "Baylor Scheierman",
     "number": 55,
     "positions": [
@@ -3897,7 +3897,7 @@
   },
   {
     "entryId": "mitchell-robinson-celtics-modern-day",
-    "playerId": 395,
+    "playerId": 451,
     "name": "Mitchell Robinson",
     "number": 23,
     "positions": [
@@ -3919,7 +3919,7 @@
   },
   {
     "entryId": "tari-eason-rockets-modern-day",
-    "playerId": 396,
+    "playerId": 654,
     "name": "Tari Eason",
     "number": 17,
     "positions": [
@@ -3941,7 +3941,7 @@
   },
   {
     "entryId": "derik-queen-pelicans-modern-day",
-    "playerId": 397,
+    "playerId": 555,
     "name": "Derik Queen",
     "number": 14,
     "positions": [
@@ -3963,7 +3963,7 @@
   },
   {
     "entryId": "russell-westbrook-nuggets-modern-day",
-    "playerId": 398,
+    "playerId": 48,
     "name": "Russell Westbrook",
     "number": 4,
     "positions": [
@@ -3991,7 +3991,7 @@
   },
   {
     "entryId": "chris-paul-spurs-modern-day",
-    "playerId": 399,
+    "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -4019,7 +4019,7 @@
   },
   {
     "entryId": "bradley-beal-clippers-modern-day",
-    "playerId": 400,
+    "playerId": 189,
     "name": "Bradley Beal",
     "number": 3,
     "positions": [
@@ -4042,7 +4042,7 @@
   },
   {
     "entryId": "montrezl-harrell-various-modern-day",
-    "playerId": 401,
+    "playerId": 342,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
@@ -4069,7 +4069,7 @@
   },
   {
     "entryId": "reggie-jackson-sixers-modern-day",
-    "playerId": 402,
+    "playerId": 449,
     "name": "Reggie Jackson",
     "number": 1,
     "positions": [
@@ -4095,7 +4095,7 @@
   },
   {
     "entryId": "pj-tucker-clippers-modern-day",
-    "playerId": 403,
+    "playerId": 115,
     "name": "P.J. Tucker",
     "number": 17,
     "positions": [
@@ -4121,7 +4121,7 @@
   },
   {
     "entryId": "terry-rozier-heat-modern-day",
-    "playerId": 404,
+    "playerId": 447,
     "name": "Terry Rozier",
     "number": 3,
     "positions": [
@@ -4145,7 +4145,7 @@
   },
   {
     "entryId": "jaxson-hayes-jazz-modern-day",
-    "playerId": 405,
+    "playerId": 583,
     "name": "Jaxson Hayes",
     "number": 10,
     "positions": [
@@ -4168,7 +4168,7 @@
   },
   {
     "entryId": "mo-bamba-jazz-modern-day",
-    "playerId": 406,
+    "playerId": 614,
     "name": "Mo Bamba",
     "number": 5,
     "positions": [
@@ -4191,7 +4191,7 @@
   },
   {
     "entryId": "dayron-sharpe-nets-modern-day",
-    "playerId": 407,
+    "playerId": 550,
     "name": "Day'Ron Sharpe",
     "number": 20,
     "positions": [
@@ -4212,7 +4212,7 @@
   },
   {
     "entryId": "caris-levert-bucks-modern-day",
-    "playerId": 408,
+    "playerId": 536,
     "name": "Caris LeVert",
     "number": 3,
     "positions": [
@@ -4237,7 +4237,7 @@
   },
   {
     "entryId": "bogdan-bogdanovic-rockets-modern-day",
-    "playerId": 409,
+    "playerId": 452,
     "name": "Bogdan Bogdanovic",
     "number": 13,
     "positions": [
@@ -4262,7 +4262,7 @@
   },
   {
     "entryId": "kyle-lowry-sixers-modern-day",
-    "playerId": 410,
+    "playerId": 64,
     "name": "Kyle Lowry",
     "number": 7,
     "positions": [
@@ -4288,7 +4288,7 @@
   },
   {
     "entryId": "andre-drummond-knicks-modern-day",
-    "playerId": 411,
+    "playerId": 517,
     "name": "Andre Drummond",
     "number": 0,
     "positions": [
@@ -4315,7 +4315,7 @@
   },
   {
     "entryId": "kevon-looney-lakers-modern-day",
-    "playerId": 412,
+    "playerId": 510,
     "name": "Kevon Looney",
     "number": 5,
     "positions": [
@@ -4340,7 +4340,7 @@
   },
   {
     "entryId": "gradey-dick-clippers-modern-day",
-    "playerId": 413,
+    "playerId": 567,
     "name": "Gradey Dick",
     "number": 1,
     "positions": [
@@ -4362,7 +4362,7 @@
   },
   {
     "entryId": "scoot-henderson-trail-blazers-modern-day",
-    "playerId": 414,
+    "playerId": 418,
     "name": "Scoot Henderson",
     "number": 0,
     "positions": [
@@ -4383,7 +4383,7 @@
   },
   {
     "entryId": "reed-sheppard-rockets-modern-day",
-    "playerId": 415,
+    "playerId": 634,
     "name": "Reed Sheppard",
     "number": 15,
     "positions": [
@@ -4405,7 +4405,7 @@
   },
   {
     "entryId": "zaccharie-risacher-mavericks-modern-day",
-    "playerId": 416,
+    "playerId": 667,
     "name": "Zaccharie Risacher",
     "number": 12,
     "positions": [
@@ -4427,7 +4427,7 @@
   },
   {
     "entryId": "dalton-knecht-lakers-modern-day",
-    "playerId": 417,
+    "playerId": 546,
     "name": "Dalton Knecht",
     "number": 12,
     "positions": [
@@ -4449,7 +4449,7 @@
   },
   {
     "entryId": "rob-dillingham-hornets-modern-day",
-    "playerId": 418,
+    "playerId": 638,
     "name": "Rob Dillingham",
     "number": 6,
     "positions": [
@@ -4471,7 +4471,7 @@
   },
   {
     "entryId": "carlton-carrington-wizards-modern-day",
-    "playerId": 420,
+    "playerId": 537,
     "name": "Carlton Carrington",
     "number": 3,
     "positions": [
@@ -4493,7 +4493,7 @@
   },
   {
     "entryId": "jakobe-walter-raptors-modern-day",
-    "playerId": 421,
+    "playerId": 574,
     "name": "Ja'Kobe Walter",
     "number": 4,
     "positions": [
@@ -4514,7 +4514,7 @@
   },
   {
     "entryId": "tidjane-salaun-hornets-modern-day",
-    "playerId": 422,
+    "playerId": 656,
     "name": "Tidjane Salaun",
     "number": 10,
     "positions": [
@@ -4536,7 +4536,7 @@
   },
   {
     "entryId": "tristan-da-silva-magic-modern-day",
-    "playerId": 423,
+    "playerId": 662,
     "name": "Tristan da Silva",
     "number": 13,
     "positions": [
@@ -4558,7 +4558,7 @@
   },
   {
     "entryId": "devin-carter-hawks-modern-day",
-    "playerId": 424,
+    "playerId": 556,
     "name": "Devin Carter",
     "number": 4,
     "positions": [
@@ -4581,7 +4581,7 @@
   },
   {
     "entryId": "derrick-rose-grizzlies-modern-day",
-    "playerId": 425,
+    "playerId": 337,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -4608,7 +4608,7 @@
   },
   {
     "entryId": "gary-trent-jr-bucks-modern-day",
-    "playerId": 426,
+    "playerId": 445,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
@@ -4631,7 +4631,7 @@
   },
   {
     "entryId": "miles-bridges-suns-modern-day",
-    "playerId": 427,
+    "playerId": 446,
     "name": "Miles Bridges",
     "number": 0,
     "positions": [
@@ -4654,7 +4654,7 @@
   },
   {
     "entryId": "tre-mann-wizards-modern-day",
-    "playerId": 428,
+    "playerId": 660,
     "name": "Tre Mann",
     "number": 1,
     "positions": [
@@ -4677,7 +4677,7 @@
   },
   {
     "entryId": "grayson-allen-hornets-modern-day",
-    "playerId": 429,
+    "playerId": 569,
     "name": "Grayson Allen",
     "number": 7,
     "positions": [
@@ -4700,7 +4700,7 @@
   },
   {
     "entryId": "royce-oneale-hornets-modern-day",
-    "playerId": 430,
+    "playerId": 642,
     "name": "Royce O'Neale",
     "number": 0,
     "positions": [
@@ -4725,7 +4725,7 @@
   },
   {
     "entryId": "john-wall-magic-modern-day",
-    "playerId": 431,
+    "playerId": 188,
     "name": "John Wall",
     "number": 2,
     "positions": [
@@ -4750,7 +4750,7 @@
   },
   {
     "entryId": "gordon-hayward-thunder-modern-day",
-    "playerId": 432,
+    "playerId": 334,
     "name": "Gordon Hayward",
     "number": 20,
     "positions": [
@@ -4775,7 +4775,7 @@
   },
   {
     "entryId": "jalen-smith-bulls-modern-day",
-    "playerId": 433,
+    "playerId": 581,
     "name": "Jalen Smith",
     "number": 10,
     "positions": [
@@ -4799,7 +4799,7 @@
   },
   {
     "entryId": "isaiah-stewart-grizzlies-modern-day",
-    "playerId": 434,
+    "playerId": 573,
     "name": "Isaiah Stewart",
     "number": 28,
     "positions": [
@@ -4822,7 +4822,7 @@
   },
   {
     "entryId": "trey-lyles-kings-modern-day",
-    "playerId": 435,
+    "playerId": 661,
     "name": "Trey Lyles",
     "number": 41,
     "positions": [
@@ -4847,7 +4847,7 @@
   },
   {
     "entryId": "kenrich-williams-thunder-modern-day",
-    "playerId": 436,
+    "playerId": 599,
     "name": "Kenrich Williams",
     "number": 34,
     "positions": [
@@ -4870,7 +4870,7 @@
   },
   {
     "entryId": "precious-achiuwa-knicks-modern-day",
-    "playerId": 437,
+    "playerId": 630,
     "name": "Precious Achiuwa",
     "number": 5,
     "positions": [
@@ -4894,7 +4894,7 @@
   },
   {
     "entryId": "bol-bol-suns-modern-day",
-    "playerId": 438,
+    "playerId": 527,
     "name": "Bol Bol",
     "number": 10,
     "positions": [
@@ -4917,7 +4917,7 @@
   },
   {
     "entryId": "marvin-bagley-iii-wizards-modern-day",
-    "playerId": 439,
+    "playerId": 608,
     "name": "Marvin Bagley III",
     "number": 35,
     "positions": [
@@ -4941,7 +4941,7 @@
   },
   {
     "entryId": "patrick-williams-bulls-modern-day",
-    "playerId": 440,
+    "playerId": 626,
     "name": "Patrick Williams",
     "number": 44,
     "positions": [
@@ -4963,7 +4963,7 @@
   },
   {
     "entryId": "keldon-johnson-spurs-modern-day",
-    "playerId": 441,
+    "playerId": 420,
     "name": "Keldon Johnson",
     "number": 3,
     "positions": [
@@ -4985,7 +4985,7 @@
   },
   {
     "entryId": "jeremy-sochan-spurs-modern-day",
-    "playerId": 442,
+    "playerId": 588,
     "name": "Jeremy Sochan",
     "number": 10,
     "positions": [
@@ -5007,7 +5007,7 @@
   },
   {
     "entryId": "caleb-martin-sixers-modern-day",
-    "playerId": 443,
+    "playerId": 533,
     "name": "Caleb Martin",
     "number": 16,
     "positions": [
@@ -5030,7 +5030,7 @@
   },
   {
     "entryId": "nicolas-batum-clippers-modern-day",
-    "playerId": 444,
+    "playerId": 622,
     "name": "Nicolas Batum",
     "number": 33,
     "positions": [
@@ -5054,7 +5054,7 @@
   },
   {
     "entryId": "malik-monk-kings-modern-day",
-    "playerId": 445,
+    "playerId": 442,
     "name": "Malik Monk",
     "number": 0,
     "positions": [
@@ -5078,7 +5078,7 @@
   },
   {
     "entryId": "kevin-huerter-kings-modern-day",
-    "playerId": 446,
+    "playerId": 601,
     "name": "Kevin Huerter",
     "number": 9,
     "positions": [
@@ -5100,7 +5100,7 @@
   },
   {
     "entryId": "marcus-morris-sr-cavaliers-modern-day",
-    "playerId": 447,
+    "playerId": 607,
     "name": "Marcus Morris Sr.",
     "number": 8,
     "positions": [
@@ -5127,7 +5127,7 @@
   },
   {
     "entryId": "tim-hardaway-jr-heat-modern-day",
-    "playerId": 448,
+    "playerId": 657,
     "name": "Tim Hardaway Jr.",
     "number": 10,
     "positions": [
@@ -5153,7 +5153,7 @@
   },
   {
     "entryId": "spencer-dinwiddie-mavericks-modern-day",
-    "playerId": 449,
+    "playerId": 158,
     "name": "Spencer Dinwiddie",
     "number": 26,
     "positions": [
@@ -5179,7 +5179,7 @@
   },
   {
     "entryId": "collin-sexton-jazz-modern-day",
-    "playerId": 450,
+    "playerId": 542,
     "name": "Collin Sexton",
     "number": 2,
     "positions": [
@@ -5202,7 +5202,7 @@
   },
   {
     "entryId": "jordan-walsh-celtics-modern-day",
-    "playerId": 451,
+    "playerId": 593,
     "name": "Jordan Walsh",
     "number": 27,
     "positions": [
@@ -5223,7 +5223,7 @@
   },
   {
     "entryId": "ayo-dosunmu-timberwolves-modern-day",
-    "playerId": 452,
+    "playerId": 522,
     "name": "Ayo Dosunmu",
     "number": 12,
     "positions": [
@@ -5246,7 +5246,7 @@
   },
   {
     "entryId": "dorian-finney-smith-hawks-modern-day",
-    "playerId": 453,
+    "playerId": 561,
     "name": "Dorian Finney-Smith",
     "number": 28,
     "positions": [
@@ -5272,7 +5272,7 @@
   },
   {
     "entryId": "naji-marshall-mavericks-modern-day",
-    "playerId": 454,
+    "playerId": 617,
     "name": "Naji Marshall",
     "number": 8,
     "positions": [
@@ -5295,7 +5295,7 @@
   },
   {
     "entryId": "markelle-fultz-magic-modern-day",
-    "playerId": 455,
+    "playerId": 398,
     "name": "Markelle Fultz",
     "number": 20,
     "positions": [
@@ -5317,7 +5317,7 @@
   },
   {
     "entryId": "cole-anthony-magic-modern-day",
-    "playerId": 456,
+    "playerId": 541,
     "name": "Cole Anthony",
     "number": 50,
     "positions": [
@@ -5339,7 +5339,7 @@
   },
   {
     "entryId": "bruce-brown-pacers-modern-day",
-    "playerId": 457,
+    "playerId": 531,
     "name": "Bruce Brown",
     "number": 11,
     "positions": [
@@ -5365,7 +5365,7 @@
   },
   {
     "entryId": "khris-middleton-wizards-modern-day",
-    "playerId": 458,
+    "playerId": 110,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
@@ -5390,7 +5390,7 @@
   },
   {
     "entryId": "naz-long-pacers-modern-day",
-    "playerId": 459,
+    "playerId": 618,
     "name": "Naz Long",
     "number": 14,
     "positions": [
@@ -5411,7 +5411,7 @@
   },
   {
     "entryId": "moritz-wagner-nets-modern-day",
-    "playerId": 460,
+    "playerId": 615,
     "name": "Moritz Wagner",
     "number": 21,
     "positions": [
@@ -5437,7 +5437,7 @@
   },
   {
     "entryId": "isaiah-joe-pistons-modern-day",
-    "playerId": 461,
+    "playerId": 572,
     "name": "Isaiah Joe",
     "number": 11,
     "positions": [
@@ -5460,7 +5460,7 @@
   },
   {
     "entryId": "grant-williams-hornets-modern-day",
-    "playerId": 462,
+    "playerId": 568,
     "name": "Grant Williams",
     "number": 12,
     "positions": [
@@ -5483,7 +5483,7 @@
   },
   {
     "entryId": "santi-aldama-mavericks-modern-day",
-    "playerId": 463,
+    "playerId": 649,
     "name": "Santi Aldama",
     "number": 7,
     "positions": [
@@ -5506,7 +5506,7 @@
   },
   {
     "entryId": "pj-dozier-nuggets-modern-day",
-    "playerId": 464,
+    "playerId": 624,
     "name": "P.J. Dozier",
     "number": 35,
     "positions": [
@@ -5528,7 +5528,7 @@
   },
   {
     "entryId": "ziaire-williams-grizzlies-modern-day",
-    "playerId": 465,
+    "playerId": 669,
     "name": "Ziaire Williams",
     "number": 8,
     "positions": [
@@ -5550,7 +5550,7 @@
   },
   {
     "entryId": "peyton-watson-cavaliers-modern-day",
-    "playerId": 466,
+    "playerId": 629,
     "name": "Peyton Watson",
     "number": 8,
     "positions": [
@@ -5573,7 +5573,7 @@
   },
   {
     "entryId": "james-wiseman-pacers-modern-day",
-    "playerId": 467,
+    "playerId": 582,
     "name": "James Wiseman",
     "number": 33,
     "positions": [
@@ -5596,7 +5596,7 @@
   },
   {
     "entryId": "jabari-walker-trail-blazers-modern-day",
-    "playerId": 468,
+    "playerId": 575,
     "name": "Jabari Walker",
     "number": 34,
     "positions": [
@@ -5617,7 +5617,7 @@
   },
   {
     "entryId": "nick-richards-hornets-modern-day",
-    "playerId": 469,
+    "playerId": 620,
     "name": "Nick Richards",
     "number": 4,
     "positions": [
@@ -5638,7 +5638,7 @@
   },
   {
     "entryId": "jake-laravia-lakers-modern-day",
-    "playerId": 470,
+    "playerId": 577,
     "name": "Jake LaRavia",
     "number": 3,
     "positions": [
@@ -5661,7 +5661,7 @@
   },
   {
     "entryId": "corey-kispert-wizards-modern-day",
-    "playerId": 471,
+    "playerId": 544,
     "name": "Corey Kispert",
     "number": 24,
     "positions": [
@@ -5683,7 +5683,7 @@
   },
   {
     "entryId": "kyshawn-george-wizards-modern-day",
-    "playerId": 472,
+    "playerId": 604,
     "name": "Kyshawn George",
     "number": 7,
     "positions": [
@@ -5705,7 +5705,7 @@
   },
   {
     "entryId": "bilal-coulibaly-wizards-modern-day",
-    "playerId": 473,
+    "playerId": 526,
     "name": "Bilal Coulibaly",
     "number": 0,
     "positions": [
@@ -5727,7 +5727,7 @@
   },
   {
     "entryId": "ryan-dunn-suns-modern-day",
-    "playerId": 474,
+    "playerId": 644,
     "name": "Ryan Dunn",
     "number": 13,
     "positions": [

@@ -253,7 +253,7 @@
   },
   {
     "entryId": "kyle-lowry-raptors-all-stars",
-    "playerId": 410,
+    "playerId": 64,
     "name": "Kyle Lowry",
     "number": 7,
     "positions": [
@@ -276,7 +276,7 @@
   },
   {
     "entryId": "al-horford-hawks-all-stars",
-    "playerId": 357,
+    "playerId": 67,
     "name": "Al Horford",
     "number": 42,
     "positions": [
@@ -1023,7 +1023,7 @@
   },
   {
     "entryId": "khris-middleton-bucks-all-stars",
-    "playerId": 458,
+    "playerId": 110,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
@@ -1825,7 +1825,7 @@
   },
   {
     "entryId": "john-wall-wizards-all-stars",
-    "playerId": 431,
+    "playerId": 188,
     "name": "John Wall",
     "number": 2,
     "positions": [
@@ -1848,7 +1848,7 @@
   },
   {
     "entryId": "bradley-beal-wizards-all-stars",
-    "playerId": 400,
+    "playerId": 189,
     "name": "Bradley Beal",
     "number": 3,
     "positions": [
@@ -2923,7 +2923,7 @@
   },
   {
     "entryId": "gordon-hayward-jazz-all-stars",
-    "playerId": 432,
+    "playerId": 334,
     "name": "Gordon Hayward",
     "number": 20,
     "positions": [
@@ -2976,7 +2976,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-all-stars",
-    "playerId": 425,
+    "playerId": 337,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [

@@ -168,7 +168,7 @@
   },
   {
     "entryId": "jrue-holiday-76ers-celtics-legends",
-    "playerId": 322,
+    "playerId": 65,
     "name": "Jrue Holiday",
     "number": 4,
     "positions": [
@@ -193,7 +193,7 @@
   },
   {
     "entryId": "al-horford-hawks-celtics-legends",
-    "playerId": 357,
+    "playerId": 67,
     "name": "Al Horford",
     "number": 42,
     "positions": [
@@ -1014,7 +1014,7 @@
   },
   {
     "entryId": "gordon-hayward-jazz-celtics-legends",
-    "playerId": 432,
+    "playerId": 334,
     "name": "Gordon Hayward",
     "number": 20,
     "positions": [
@@ -1275,7 +1275,7 @@
   },
   {
     "entryId": "aaron-nesmith-celtics-celtics-legends",
-    "playerId": 361,
+    "playerId": 421,
     "name": "Aaron Nesmith",
     "number": 26,
     "positions": [
@@ -1406,7 +1406,7 @@
   },
   {
     "entryId": "terry-rozier-celtics-celtics-legends",
-    "playerId": 404,
+    "playerId": 447,
     "name": "Terry Rozier",
     "number": 3,
     "positions": [
@@ -1570,7 +1570,7 @@
   },
   {
     "entryId": "payton-pritchard-celtics-celtics-legends",
-    "playerId": 351,
+    "playerId": 628,
     "name": "Payton Pritchard",
     "number": 11,
     "positions": [
@@ -1592,7 +1592,7 @@
   },
   {
     "entryId": "mitchell-robinson-celtics-celtics-legends",
-    "playerId": 395,
+    "playerId": 451,
     "name": "Mitchell Robinson",
     "number": 23,
     "positions": [
@@ -1614,7 +1614,7 @@
   },
   {
     "entryId": "sam-hauser-celtics-celtics-legends",
-    "playerId": 360,
+    "playerId": 646,
     "name": "Sam Hauser",
     "number": 30,
     "positions": [
@@ -1636,7 +1636,7 @@
   },
   {
     "entryId": "cedric-maxwell-celtics-celtics-legends",
-    "playerId": 607,
+    "playerId": 539,
     "name": "Cedric Maxwell",
     "number": 31,
     "positions": [
@@ -1661,7 +1661,7 @@
   },
   {
     "entryId": "danny-ainge-celtics-celtics-legends",
-    "playerId": 608,
+    "playerId": 547,
     "name": "Danny Ainge",
     "number": 44,
     "positions": [
@@ -1686,7 +1686,7 @@
   },
   {
     "entryId": "reggie-lewis-celtics-celtics-legends",
-    "playerId": 609,
+    "playerId": 635,
     "name": "Reggie Lewis",
     "number": 35,
     "positions": [

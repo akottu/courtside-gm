@@ -162,7 +162,7 @@
   },
   {
     "entryId": "chris-paul-hornets-pg-only",
-    "playerId": 399,
+    "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -232,7 +232,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-pg-only",
-    "playerId": 398,
+    "playerId": 48,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -329,7 +329,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-pg-only",
-    "playerId": 425,
+    "playerId": 337,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -694,7 +694,7 @@
   },
   {
     "entryId": "jrue-holiday-sixers-pg-only",
-    "playerId": 322,
+    "playerId": 65,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
@@ -955,7 +955,7 @@
   },
   {
     "entryId": "kyle-lowry-raptors-pg-only",
-    "playerId": 410,
+    "playerId": 64,
     "name": "Kyle Lowry",
     "number": 7,
     "positions": [
@@ -1002,7 +1002,7 @@
   },
   {
     "entryId": "john-wall-wizards-pg-only",
-    "playerId": 431,
+    "playerId": 188,
     "name": "John Wall",
     "number": 2,
     "positions": [
@@ -1706,7 +1706,7 @@
   },
   {
     "entryId": "terry-rozier-celtics-pg-only",
-    "playerId": 404,
+    "playerId": 447,
     "name": "Terry Rozier",
     "number": 3,
     "positions": [
@@ -1872,7 +1872,7 @@
   },
   {
     "entryId": "reggie-jackson-thunder-pg-only",
-    "playerId": 402,
+    "playerId": 449,
     "name": "Reggie Jackson",
     "number": 1,
     "positions": [

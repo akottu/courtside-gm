@@ -418,7 +418,7 @@
   },
   {
     "entryId": "chris-paul-hornets-second-act",
-    "playerId": 399,
+    "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -443,7 +443,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-second-act",
-    "playerId": 398,
+    "playerId": 48,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -492,7 +492,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-second-act",
-    "playerId": 320,
+    "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -562,7 +562,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-second-act",
-    "playerId": 425,
+    "playerId": 337,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -854,7 +854,7 @@
   },
   {
     "entryId": "klay-thompson-warriors-second-act",
-    "playerId": 370,
+    "playerId": 63,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
@@ -1582,7 +1582,7 @@
   },
   {
     "entryId": "bradley-beal-wizards-second-act",
-    "playerId": 400,
+    "playerId": 189,
     "name": "Bradley Beal",
     "number": 3,
     "positions": [
@@ -1729,7 +1729,7 @@
   },
   {
     "entryId": "jrue-holiday-sixers-second-act",
-    "playerId": 322,
+    "playerId": 65,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
@@ -2217,7 +2217,7 @@
   },
   {
     "entryId": "jordan-poole-warriors-second-acts",
-    "playerId": 345,
+    "playerId": 511,
     "name": "Jordan Poole",
     "number": 3,
     "positions": [

@@ -4,12 +4,22 @@
     "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
-    "positions": ["SG"],
+    "positions": [
+      "SG"
+    ],
     "era": "1980s-1990s",
     "team": "Bulls",
-    "teams": ["Bulls", "Wizards"],
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
     "rating": 99,
-    "accolades": ["6x Champion", "5x MVP", "6x Finals MVP", "10x Scoring Champ"],
+    "accolades": [
+      "6x Champion",
+      "5x MVP",
+      "6x Finals MVP",
+      "10x Scoring Champ"
+    ],
     "country": "USA",
     "rings": 6,
     "draftYear": 1984
@@ -19,12 +29,20 @@
     "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
-    "positions": ["C"],
+    "positions": [
+      "C"
+    ],
     "era": "1970s-1980s",
     "team": "Lakers",
-    "teams": ["Lakers", "Bucks"],
+    "teams": [
+      "Lakers",
+      "Bucks"
+    ],
     "rating": 97,
-    "accolades": ["6x MVP", "6x Champion"],
+    "accolades": [
+      "6x MVP",
+      "6x Champion"
+    ],
     "country": "USA",
     "rings": 6
   },
@@ -33,12 +51,19 @@
     "playerId": 5,
     "name": "Bill Russell",
     "number": 6,
-    "positions": ["C"],
+    "positions": [
+      "C"
+    ],
     "era": "1950s-1960s",
     "team": "Celtics",
-    "teams": ["Celtics"],
+    "teams": [
+      "Celtics"
+    ],
     "rating": 96,
-    "accolades": ["11x Champion", "5x MVP"],
+    "accolades": [
+      "11x Champion",
+      "5x MVP"
+    ],
     "country": "USA",
     "rings": 11
   },
@@ -47,12 +72,21 @@
     "playerId": 6,
     "name": "Magic Johnson",
     "number": 32,
-    "positions": ["PG", "SF"],
+    "positions": [
+      "PG",
+      "SF"
+    ],
     "era": "1980s",
     "team": "Lakers",
-    "teams": ["Lakers"],
+    "teams": [
+      "Lakers"
+    ],
     "rating": 96,
-    "accolades": ["5x Champion", "3x MVP", "3x Finals MVP"],
+    "accolades": [
+      "5x Champion",
+      "3x MVP",
+      "3x Finals MVP"
+    ],
     "country": "USA",
     "rings": 5
   },
@@ -61,12 +95,20 @@
     "playerId": 12,
     "name": "Kobe Bryant",
     "number": 24,
-    "positions": ["SG"],
+    "positions": [
+      "SG"
+    ],
     "era": "1990s-2010s",
     "team": "Lakers",
-    "teams": ["Lakers"],
+    "teams": [
+      "Lakers"
+    ],
     "rating": 95,
-    "accolades": ["5x Champion", "2x Finals MVP", "MVP"],
+    "accolades": [
+      "5x Champion",
+      "2x Finals MVP",
+      "MVP"
+    ],
     "country": "USA",
     "rings": 5
   },
@@ -75,12 +117,20 @@
     "playerId": 10,
     "name": "Tim Duncan",
     "number": 21,
-    "positions": ["PF"],
+    "positions": [
+      "PF"
+    ],
     "era": "1990s-2010s",
     "team": "Spurs",
-    "teams": ["Spurs"],
+    "teams": [
+      "Spurs"
+    ],
     "rating": 95,
-    "accolades": ["5x Champion", "2x MVP", "3x Finals MVP"],
+    "accolades": [
+      "5x Champion",
+      "2x MVP",
+      "3x Finals MVP"
+    ],
     "country": "USA",
     "rings": 5
   },
@@ -89,12 +139,19 @@
     "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
-    "positions": ["SF", "PG"],
+    "positions": [
+      "SF",
+      "PG"
+    ],
     "era": "1980s-1990s",
     "team": "Bulls",
-    "teams": ["Bulls"],
+    "teams": [
+      "Bulls"
+    ],
     "rating": 89,
-    "accolades": ["6x Champion"],
+    "accolades": [
+      "6x Champion"
+    ],
     "country": "USA",
     "rings": 6
   },
@@ -103,12 +160,20 @@
     "playerId": 261,
     "name": "John Havlicek",
     "number": 17,
-    "positions": ["SF", "SG"],
+    "positions": [
+      "SF",
+      "SG"
+    ],
     "era": "1960s-1970s",
     "team": "Celtics",
-    "teams": ["Celtics"],
+    "teams": [
+      "Celtics"
+    ],
     "rating": 88,
-    "accolades": ["8x Champion", "Finals MVP"],
+    "accolades": [
+      "8x Champion",
+      "Finals MVP"
+    ],
     "country": "USA",
     "rings": 8
   },
@@ -117,12 +182,20 @@
     "playerId": 257,
     "name": "Bob Cousy",
     "number": 14,
-    "positions": ["PG"],
+    "positions": [
+      "PG"
+    ],
     "era": "1950s-1960s",
     "team": "Celtics",
-    "teams": ["Celtics"],
+    "teams": [
+      "Celtics"
+    ],
     "rating": 87,
-    "accolades": ["6x Champion", "MVP", "8x Assists Leader"],
+    "accolades": [
+      "6x Champion",
+      "MVP",
+      "8x Assists Leader"
+    ],
     "country": "USA",
     "rings": 6
   },
@@ -131,12 +204,20 @@
     "playerId": 272,
     "name": "James Worthy",
     "number": 42,
-    "positions": ["SF", "PF"],
+    "positions": [
+      "SF",
+      "PF"
+    ],
     "era": "1980s-1990s",
     "team": "Lakers",
-    "teams": ["Lakers"],
+    "teams": [
+      "Lakers"
+    ],
     "rating": 86,
-    "accolades": ["3x Champion", "Finals MVP"],
+    "accolades": [
+      "3x Champion",
+      "Finals MVP"
+    ],
     "country": "USA",
     "rings": 5
   },
@@ -145,12 +226,22 @@
     "playerId": 183,
     "name": "Dennis Rodman",
     "number": 91,
-    "positions": ["PF"],
+    "positions": [
+      "PF"
+    ],
     "era": "1980s-1990s",
     "team": "Bulls",
-    "teams": ["Bulls", "Pistons", "Spurs"],
+    "teams": [
+      "Bulls",
+      "Pistons",
+      "Spurs"
+    ],
     "rating": 84,
-    "accolades": ["5x Champion", "2x DPOY", "7x Rebounding Champ"],
+    "accolades": [
+      "5x Champion",
+      "2x DPOY",
+      "7x Rebounding Champ"
+    ],
     "country": "USA",
     "rings": 5
   },
@@ -159,12 +250,19 @@
     "playerId": 263,
     "name": "Sam Jones",
     "number": 24,
-    "positions": ["SG"],
+    "positions": [
+      "SG"
+    ],
     "era": "1950s-1960s",
     "team": "Celtics",
-    "teams": ["Celtics"],
+    "teams": [
+      "Celtics"
+    ],
     "rating": 82,
-    "accolades": ["10x Champion", "5x All-Star"],
+    "accolades": [
+      "10x Champion",
+      "5x All-Star"
+    ],
     "country": "USA",
     "rings": 10
   },
@@ -173,40 +271,66 @@
     "playerId": 329,
     "name": "Tom Heinsohn",
     "number": 15,
-    "positions": ["PF", "SF"],
+    "positions": [
+      "PF",
+      "SF"
+    ],
     "era": "1950s-1960s",
     "team": "Celtics",
-    "teams": ["Celtics"],
+    "teams": [
+      "Celtics"
+    ],
     "rating": 82,
-    "accolades": ["8x Champion", "ROY"],
+    "accolades": [
+      "8x Champion",
+      "ROY"
+    ],
     "country": "USA",
     "rings": 8
   },
   {
     "entryId": "michael-cooper-lakers-five-plus-rings",
-    "playerId": 551,
+    "playerId": 613,
     "name": "Michael Cooper",
     "number": 21,
-    "positions": ["SG", "SF"],
+    "positions": [
+      "SG",
+      "SF"
+    ],
     "era": "1980s",
     "team": "Lakers",
-    "teams": ["Lakers"],
+    "teams": [
+      "Lakers"
+    ],
     "rating": 80,
-    "accolades": ["5x Champion", "DPOY"],
+    "accolades": [
+      "5x Champion",
+      "DPOY"
+    ],
     "country": "USA",
     "rings": 5
   },
   {
     "entryId": "ron-harper-bulls-five-plus-rings",
-    "playerId": 550,
+    "playerId": 640,
     "name": "Ron Harper",
     "number": 9,
-    "positions": ["SG", "SF"],
+    "positions": [
+      "SG",
+      "SF"
+    ],
     "era": "1990s-2000s",
     "team": "Bulls",
-    "teams": ["Cavaliers", "Clippers", "Bulls", "Lakers"],
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Bulls",
+      "Lakers"
+    ],
     "rating": 78,
-    "accolades": ["5x Champion"],
+    "accolades": [
+      "5x Champion"
+    ],
     "country": "USA",
     "rings": 5
   },
@@ -215,12 +339,20 @@
     "playerId": 361,
     "name": "Horace Grant",
     "number": 54,
-    "positions": ["PF"],
+    "positions": [
+      "PF"
+    ],
     "era": "1980s-2000s",
     "team": "Bulls",
-    "teams": ["Bulls", "Magic", "Lakers"],
+    "teams": [
+      "Bulls",
+      "Magic",
+      "Lakers"
+    ],
     "rating": 78,
-    "accolades": ["4x Champion"],
+    "accolades": [
+      "4x Champion"
+    ],
     "country": "USA",
     "rings": 5
   },
@@ -229,12 +361,21 @@
     "playerId": 403,
     "name": "Derek Fisher",
     "number": 2,
-    "positions": ["PG"],
+    "positions": [
+      "PG"
+    ],
     "era": "1990s-2010s",
     "team": "Lakers",
-    "teams": ["Lakers", "Warriors", "Jazz", "Thunder"],
+    "teams": [
+      "Lakers",
+      "Warriors",
+      "Jazz",
+      "Thunder"
+    ],
     "rating": 76,
-    "accolades": ["5x Champion"],
+    "accolades": [
+      "5x Champion"
+    ],
     "country": "USA",
     "rings": 5
   },
@@ -243,26 +384,43 @@
     "playerId": 326,
     "name": "K.C. Jones",
     "number": 25,
-    "positions": ["PG"],
+    "positions": [
+      "PG"
+    ],
     "era": "1960s",
     "team": "Celtics",
-    "teams": ["Celtics"],
+    "teams": [
+      "Celtics"
+    ],
     "rating": 75,
-    "accolades": ["8x Champion"],
+    "accolades": [
+      "8x Champion"
+    ],
     "country": "USA",
     "rings": 8
   },
   {
     "entryId": "steve-kerr-bulls-five-plus-rings",
-    "playerId": 628,
+    "playerId": 653,
     "name": "Steve Kerr",
     "number": 25,
-    "positions": ["PG", "SG"],
+    "positions": [
+      "PG",
+      "SG"
+    ],
     "era": "1990s-2000s",
     "team": "Bulls",
-    "teams": ["Cavaliers", "Magic", "Bulls", "Spurs", "Trail Blazers"],
+    "teams": [
+      "Cavaliers",
+      "Magic",
+      "Bulls",
+      "Spurs",
+      "Trail Blazers"
+    ],
     "rating": 75,
-    "accolades": ["5x Champion"],
+    "accolades": [
+      "5x Champion"
+    ],
     "country": "USA",
     "rings": 5
   },
@@ -271,12 +429,21 @@
     "playerId": 112,
     "name": "Robert Horry",
     "number": 5,
-    "positions": ["PF"],
+    "positions": [
+      "PF"
+    ],
     "era": "1990s-2000s",
     "team": "Lakers",
-    "teams": ["Rockets", "Lakers", "Spurs"],
+    "teams": [
+      "Rockets",
+      "Lakers",
+      "Spurs"
+    ],
     "rating": 75,
-    "accolades": ["7x Champion", "Big Shot Bob"],
+    "accolades": [
+      "7x Champion",
+      "Big Shot Bob"
+    ],
     "country": "USA",
     "rings": 7
   }

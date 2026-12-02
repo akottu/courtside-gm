@@ -91,7 +91,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-all-defense",
-    "playerId": 320,
+    "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -135,7 +135,7 @@
   },
   {
     "entryId": "chris-paul-hornets-all-defense",
-    "playerId": 399,
+    "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -269,7 +269,7 @@
   },
   {
     "entryId": "draymond-green-warriors-all-defense",
-    "playerId": 321,
+    "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -333,7 +333,7 @@
   },
   {
     "entryId": "jrue-holiday-sixers-all-defense",
-    "playerId": 322,
+    "playerId": 65,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
@@ -1193,7 +1193,7 @@
   },
   {
     "entryId": "gary-trent-jr-trail-blazers-all-defense",
-    "playerId": 426,
+    "playerId": 445,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
@@ -1287,7 +1287,7 @@
   },
   {
     "entryId": "mitchell-robinson-knicks-all-defense",
-    "playerId": 395,
+    "playerId": 451,
     "name": "Mitchell Robinson",
     "number": 23,
     "positions": [
@@ -1361,7 +1361,7 @@
   },
   {
     "entryId": "dillon-brooks-grizzlies-all-defense",
-    "playerId": 324,
+    "playerId": 512,
     "name": "Dillon Brooks",
     "number": 24,
     "positions": [
@@ -1451,7 +1451,7 @@
   },
   {
     "entryId": "jalen-suggs-magic-all-defense",
-    "playerId": 336,
+    "playerId": 414,
     "name": "Jalen Suggs",
     "number": 4,
     "positions": [
@@ -1473,7 +1473,7 @@
   },
   {
     "entryId": "onyeka-okongwu-hawks-all-defense",
-    "playerId": 364,
+    "playerId": 419,
     "name": "Onyeka Okongwu",
     "number": 21,
     "positions": [
@@ -1495,7 +1495,7 @@
   },
   {
     "entryId": "daniel-gafford-bulls-all-defense",
-    "playerId": 341,
+    "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
     "positions": [

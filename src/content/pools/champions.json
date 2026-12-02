@@ -736,7 +736,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-champions",
-    "playerId": 320,
+    "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -899,7 +899,7 @@
   },
   {
     "entryId": "draymond-green-warriors-champions",
-    "playerId": 321,
+    "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -922,7 +922,7 @@
   },
   {
     "entryId": "klay-thompson-warriors-champions",
-    "playerId": 370,
+    "playerId": 63,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
@@ -945,7 +945,7 @@
   },
   {
     "entryId": "jrue-holiday-bucks-champions",
-    "playerId": 322,
+    "playerId": 65,
     "name": "Jrue Holiday",
     "number": 21,
     "positions": [
@@ -1085,7 +1085,7 @@
   },
   {
     "entryId": "khris-middleton-bucks-champions",
-    "playerId": 458,
+    "playerId": 110,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
@@ -2155,7 +2155,7 @@
   },
   {
     "entryId": "bobby-portis-bucks-champions",
-    "playerId": 383,
+    "playerId": 410,
     "name": "Bobby Portis",
     "number": 9,
     "positions": [
@@ -2238,7 +2238,7 @@
   },
   {
     "entryId": "norman-powell-raptors-champions",
-    "playerId": 377,
+    "playerId": 444,
     "name": "Norman Powell",
     "number": 24,
     "positions": [
@@ -2686,7 +2686,7 @@
   },
   {
     "entryId": "kevon-looney-warriors-champions",
-    "playerId": 412,
+    "playerId": 510,
     "name": "Kevon Looney",
     "number": 5,
     "positions": [
@@ -2710,7 +2710,7 @@
   },
   {
     "entryId": "jordan-poole-warriors-champions",
-    "playerId": 345,
+    "playerId": 511,
     "name": "Jordan Poole",
     "number": 3,
     "positions": [
@@ -2735,7 +2735,7 @@
   },
   {
     "entryId": "kyle-kuzma-lakers-champions",
-    "playerId": 323,
+    "playerId": 513,
     "name": "Kyle Kuzma",
     "number": 33,
     "positions": [

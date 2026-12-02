@@ -122,7 +122,7 @@
   },
   {
     "entryId": "jrue-holiday-bucks-bucks-legends",
-    "playerId": 322,
+    "playerId": 65,
     "name": "Jrue Holiday",
     "number": 21,
     "positions": [
@@ -190,7 +190,7 @@
   },
   {
     "entryId": "khris-middleton-bucks-bucks-legends",
-    "playerId": 458,
+    "playerId": 110,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
@@ -212,7 +212,7 @@
   },
   {
     "entryId": "pj-tucker-bucks-bucks-legends",
-    "playerId": 403,
+    "playerId": 115,
     "name": "P.J. Tucker",
     "number": 17,
     "positions": [
@@ -657,7 +657,7 @@
   },
   {
     "entryId": "bobby-portis-bucks-bucks-legends",
-    "playerId": 383,
+    "playerId": 410,
     "name": "Bobby Portis",
     "number": 9,
     "positions": [
@@ -802,7 +802,7 @@
   },
   {
     "entryId": "gary-trent-jr-bucks-bucks-legends",
-    "playerId": 426,
+    "playerId": 445,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
@@ -1235,7 +1235,7 @@
   },
   {
     "entryId": "jon-mcglocklin-bucks-bucks-legends",
-    "playerId": 578,
+    "playerId": 591,
     "name": "Jon McGlocklin",
     "number": 14,
     "positions": [
@@ -1258,7 +1258,7 @@
   },
   {
     "entryId": "junior-bridgeman-bucks-bucks-legends",
-    "playerId": 579,
+    "playerId": 596,
     "name": "Junior Bridgeman",
     "number": 2,
     "positions": [
@@ -1281,7 +1281,7 @@
   },
   {
     "entryId": "redd-bucks-bucks-legends",
-    "playerId": 580,
+    "playerId": 633,
     "name": "Redd",
     "number": 22,
     "positions": [
@@ -1303,7 +1303,7 @@
   },
   {
     "entryId": "andrew-bogut-bucks-bucks-legends",
-    "playerId": 581,
+    "playerId": 518,
     "name": "Andrew Bogut",
     "number": 6,
     "positions": [
@@ -1328,7 +1328,7 @@
   },
   {
     "entryId": "brandon-jennings-bucks-bucks-legends",
-    "playerId": 582,
+    "playerId": 530,
     "name": "Brandon Jennings",
     "number": 3,
     "positions": [

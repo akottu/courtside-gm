@@ -502,7 +502,7 @@
   },
   {
     "entryId": "khris-middleton-bucks-wings",
-    "playerId": 458,
+    "playerId": 110,
     "name": "Khris Middleton",
     "number": 22,
     "positions": [
@@ -1718,7 +1718,7 @@
   },
   {
     "entryId": "gordon-hayward-jazz-wings",
-    "playerId": 432,
+    "playerId": 334,
     "name": "Gordon Hayward",
     "number": 20,
     "positions": [
@@ -1743,7 +1743,7 @@
   },
   {
     "entryId": "tobias-harris-magic-wings",
-    "playerId": 358,
+    "playerId": 335,
     "name": "Tobias Harris",
     "number": 12,
     "positions": [
@@ -2404,7 +2404,7 @@
   },
   {
     "entryId": "derrick-jones-jr-suns-wings",
-    "playerId": 371,
+    "playerId": 394,
     "name": "Derrick Jones Jr.",
     "number": 5,
     "positions": [
@@ -2570,7 +2570,7 @@
   },
   {
     "entryId": "jaime-jaquez-jr-heat-wings",
-    "playerId": 384,
+    "playerId": 413,
     "name": "Jaime Jaquez Jr.",
     "number": 11,
     "positions": [
@@ -2593,7 +2593,7 @@
   },
   {
     "entryId": "jonathan-kuminga-warriors-wings",
-    "playerId": 349,
+    "playerId": 415,
     "name": "Jonathan Kuminga",
     "number": 0,
     "positions": [
@@ -2616,7 +2616,7 @@
   },
   {
     "entryId": "amen-thompson-rockets-wings",
-    "playerId": 334,
+    "playerId": 416,
     "name": "Amen Thompson",
     "number": 1,
     "positions": [
@@ -2640,7 +2640,7 @@
   },
   {
     "entryId": "brandon-miller-hornets-wings",
-    "playerId": 330,
+    "playerId": 417,
     "name": "Brandon Miller",
     "number": 24,
     "positions": [
@@ -2663,7 +2663,7 @@
   },
   {
     "entryId": "keldon-johnson-spurs-wings",
-    "playerId": 441,
+    "playerId": 420,
     "name": "Keldon Johnson",
     "number": 3,
     "positions": [
@@ -2686,7 +2686,7 @@
   },
   {
     "entryId": "aaron-nesmith-celtics-wings",
-    "playerId": 361,
+    "playerId": 421,
     "name": "Aaron Nesmith",
     "number": 26,
     "positions": [
@@ -2878,7 +2878,7 @@
   },
   {
     "entryId": "kelly-oubre-jr-wizards-wings",
-    "playerId": 362,
+    "playerId": 443,
     "name": "Kelly Oubre Jr.",
     "number": 12,
     "positions": [
@@ -2906,7 +2906,7 @@
   },
   {
     "entryId": "norman-powell-raptors-wings",
-    "playerId": 377,
+    "playerId": 444,
     "name": "Norman Powell",
     "number": 24,
     "positions": [
@@ -2932,7 +2932,7 @@
   },
   {
     "entryId": "miles-bridges-hornets-wings",
-    "playerId": 427,
+    "playerId": 446,
     "name": "Miles Bridges",
     "number": 0,
     "positions": [
@@ -2983,7 +2983,7 @@
   },
   {
     "entryId": "bogdan-bogdanovic-kings-wings",
-    "playerId": 409,
+    "playerId": 452,
     "name": "Bogdan Bogdanovic",
     "number": 13,
     "positions": [
@@ -3592,7 +3592,7 @@
   },
   {
     "entryId": "dillon-brooks-grizzlies-wings",
-    "playerId": 324,
+    "playerId": 512,
     "name": "Dillon Brooks",
     "number": 24,
     "positions": [
@@ -3617,7 +3617,7 @@
   },
   {
     "entryId": "kyle-kuzma-lakers-wings",
-    "playerId": 323,
+    "playerId": 513,
     "name": "Kyle Kuzma",
     "number": 33,
     "positions": [

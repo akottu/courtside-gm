@@ -27,7 +27,7 @@
   },
   {
     "entryId": "chris-paul-hornets-journeymen",
-    "playerId": 399,
+    "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -77,7 +77,7 @@
   },
   {
     "entryId": "russell-westbrook-thunder-journeymen",
-    "playerId": 398,
+    "playerId": 48,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -128,7 +128,7 @@
   },
   {
     "entryId": "jrue-holiday-76ers-journeymen",
-    "playerId": 322,
+    "playerId": 65,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
@@ -254,7 +254,7 @@
   },
   {
     "entryId": "p-j-tucker-suns-journeymen",
-    "playerId": 403,
+    "playerId": 115,
     "name": "P.J. Tucker",
     "number": 17,
     "positions": [
@@ -902,7 +902,7 @@
   },
   {
     "entryId": "gordon-hayward-jazz-journeymen",
-    "playerId": 432,
+    "playerId": 334,
     "name": "Gordon Hayward",
     "number": 20,
     "positions": [
@@ -927,7 +927,7 @@
   },
   {
     "entryId": "tobias-harris-magic-journeymen",
-    "playerId": 358,
+    "playerId": 335,
     "name": "Tobias Harris",
     "number": 12,
     "positions": [
@@ -979,7 +979,7 @@
   },
   {
     "entryId": "derrick-rose-bulls-journeymen",
-    "playerId": 425,
+    "playerId": 337,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
@@ -1077,7 +1077,7 @@
   },
   {
     "entryId": "montrezl-harrell-rockets-journeymen",
-    "playerId": 401,
+    "playerId": 342,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
@@ -1690,7 +1690,7 @@
   },
   {
     "entryId": "derrick-jones-jr-suns-journeymen",
-    "playerId": 371,
+    "playerId": 394,
     "name": "Derrick Jones Jr.",
     "number": 5,
     "positions": [
@@ -1889,7 +1889,7 @@
   },
   {
     "entryId": "bobby-portis-bulls-journeymen",
-    "playerId": 383,
+    "playerId": 410,
     "name": "Bobby Portis",
     "number": 9,
     "positions": [
@@ -2340,7 +2340,7 @@
   },
   {
     "entryId": "kelly-oubre-jr-wizards-journeymen",
-    "playerId": 362,
+    "playerId": 443,
     "name": "Kelly Oubre Jr.",
     "number": 12,
     "positions": [
@@ -2395,7 +2395,7 @@
   },
   {
     "entryId": "reggie-jackson-thunder-journeymen",
-    "playerId": 402,
+    "playerId": 449,
     "name": "Reggie Jackson",
     "number": 1,
     "positions": [

@@ -95,7 +95,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-defenders",
-    "playerId": 320,
+    "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -141,7 +141,7 @@
   },
   {
     "entryId": "chris-paul-hornets-defenders",
-    "playerId": 399,
+    "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
@@ -281,7 +281,7 @@
   },
   {
     "entryId": "draymond-green-warriors-defenders",
-    "playerId": 321,
+    "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -348,7 +348,7 @@
   },
   {
     "entryId": "jrue-holiday-sixers-defenders",
-    "playerId": 322,
+    "playerId": 65,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
@@ -1147,7 +1147,7 @@
   },
   {
     "entryId": "gary-trent-jr-trail-blazers-defenders",
-    "playerId": 426,
+    "playerId": 445,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
@@ -1273,7 +1273,7 @@
   },
   {
     "entryId": "dillon-brooks-grizzlies-defenders",
-    "playerId": 324,
+    "playerId": 512,
     "name": "Dillon Brooks",
     "number": 24,
     "positions": [
@@ -1367,7 +1367,7 @@
   },
   {
     "entryId": "jalen-suggs-magic-defenders",
-    "playerId": 336,
+    "playerId": 414,
     "name": "Jalen Suggs",
     "number": 4,
     "positions": [

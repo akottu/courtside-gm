@@ -352,7 +352,7 @@
   },
   {
     "entryId": "draymond-green-warriors-dynasty",
-    "playerId": 321,
+    "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -375,7 +375,7 @@
   },
   {
     "entryId": "klay-thompson-warriors-dynasty",
-    "playerId": 370,
+    "playerId": 63,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
@@ -742,7 +742,7 @@
   },
   {
     "entryId": "kevon-looney-warriors-dynasty",
-    "playerId": 412,
+    "playerId": 510,
     "name": "Kevon Looney",
     "number": 5,
     "positions": [
@@ -814,7 +814,7 @@
   },
   {
     "entryId": "byron-scott-lakers-dynasty",
-    "playerId": 545,
+    "playerId": 532,
     "name": "Byron Scott",
     "number": 4,
     "positions": [
@@ -933,7 +933,7 @@
   },
   {
     "entryId": "ron-harper-bulls-dynasty",
-    "playerId": 550,
+    "playerId": 640,
     "name": "Ron Harper",
     "number": 9,
     "positions": [
@@ -958,7 +958,7 @@
   },
   {
     "entryId": "michael-cooper-lakers-dynasty",
-    "playerId": 551,
+    "playerId": 613,
     "name": "Michael Cooper",
     "number": 21,
     "positions": [

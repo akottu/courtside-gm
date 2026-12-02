@@ -168,7 +168,7 @@
   },
   {
     "entryId": "jrue-holiday-76ers-sixers-legends",
-    "playerId": 322,
+    "playerId": 65,
     "name": "Jrue Holiday",
     "number": 11,
     "positions": [
@@ -193,7 +193,7 @@
   },
   {
     "entryId": "al-horford-hawks-sixers-legends",
-    "playerId": 357,
+    "playerId": 67,
     "name": "Al Horford",
     "number": 42,
     "positions": [
@@ -674,7 +674,7 @@
   },
   {
     "entryId": "tobias-harris-magic-sixers-legends",
-    "playerId": 358,
+    "playerId": 335,
     "name": "Tobias Harris",
     "number": 12,
     "positions": [
@@ -698,7 +698,7 @@
   },
   {
     "entryId": "montrezl-harrell-rockets-sixers-legends",
-    "playerId": 401,
+    "playerId": 342,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
@@ -876,7 +876,7 @@
   },
   {
     "entryId": "markelle-fultz-76ers-sixers-legends",
-    "playerId": 455,
+    "playerId": 398,
     "name": "Markelle Fultz",
     "number": 20,
     "positions": [
@@ -1069,7 +1069,7 @@
   },
   {
     "entryId": "kelly-oubre-jr-wizards-sixers-legends",
-    "playerId": 362,
+    "playerId": 443,
     "name": "Kelly Oubre Jr.",
     "number": 12,
     "positions": [
@@ -1097,7 +1097,7 @@
   },
   {
     "entryId": "reggie-jackson-thunder-sixers-legends",
-    "playerId": 402,
+    "playerId": 449,
     "name": "Reggie Jackson",
     "number": 1,
     "positions": [
@@ -1430,7 +1430,7 @@
   },
   {
     "entryId": "hersey-hawkins-sixers-sixers-legends",
-    "playerId": 612,
+    "playerId": 570,
     "name": "Hersey Hawkins",
     "number": 33,
     "positions": [

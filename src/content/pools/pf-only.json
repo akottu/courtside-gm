@@ -146,7 +146,7 @@
   },
   {
     "entryId": "anthony-davis-lakers-pf-only",
-    "playerId": 320,
+    "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -340,7 +340,7 @@
   },
   {
     "entryId": "draymond-green-warriors-pf-only",
-    "playerId": 321,
+    "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -1135,7 +1135,7 @@
   },
   {
     "entryId": "tobias-harris-magic-pf-only",
-    "playerId": 358,
+    "playerId": 335,
     "name": "Tobias Harris",
     "number": 12,
     "positions": [
@@ -1545,7 +1545,7 @@
   },
   {
     "entryId": "montrezl-harrell-rockets-pf-only",
-    "playerId": 401,
+    "playerId": 342,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
@@ -1745,7 +1745,7 @@
   },
   {
     "entryId": "kyle-kuzma-lakers-pf-only",
-    "playerId": 323,
+    "playerId": 513,
     "name": "Kyle Kuzma",
     "number": 33,
     "positions": [
@@ -1819,7 +1819,7 @@
   },
   {
     "entryId": "bobby-portis-bulls-pf-only",
-    "playerId": 383,
+    "playerId": 410,
     "name": "Bobby Portis",
     "number": 9,
     "positions": [
@@ -1846,7 +1846,7 @@
   },
   {
     "entryId": "miles-bridges-hornets-pf-only",
-    "playerId": 427,
+    "playerId": 446,
     "name": "Miles Bridges",
     "number": 0,
     "positions": [
