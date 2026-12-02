@@ -131,9 +131,10 @@ function playMatch(seed: string, category: string, hostP: Policy, guestP: Policy
 // the new rating colors don't change a game, checked by running both).
 // Re-recorded Dec 2 2026: 641 pool entries had another player's id (so draws deduplicated two
 // different players as one); every entry now has its own player's id (data only).
+// Re-recorded Dec 2 2026 again: celebrities, movie characters and never-played draft picks rated under 50.
 test("CPU games are unchanged by the two-sided engine (golden digest)", () => {
   const out = execSync("npx tsx tests/golden.ts", { encoding: "utf8" }).trim();
-  assert.equal(out, "480 games digest 02dd643ce7514c3bd70bae7c52292f2af938f76056f0cd3293fc38257e58fcae");
+  assert.equal(out, "480 games digest a68fa1547ce3d9119ff75edac87ca1d0f4b42f87d4c2ff3f4ae7cce6c7678caa");
 });
 
 test("full matches finish with legal rosters and budgets, in every game type", () => {
