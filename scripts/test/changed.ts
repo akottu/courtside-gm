@@ -100,8 +100,15 @@ console.log(`${selected.length} of ${testFiles.length} test files touch what cha
 for (const f of selected) console.log(`  ${f}`);
 if (listOnly) process.exit(0);
 
-const run = spawnSync(join(ROOT, "node_modules/.bin/tsx"), ["--conditions=react-server", "--test", ...selected], {
-  cwd: ROOT,
-  stdio: "inherit",
-});
-process.exit(run.status ?? 1);
+// Unit, config and database tests through the fast runner; API tests one process per file
+// (they replace the global fetch and share the stack's settings).
+const api = selected.filter((f) => f.startsWith("tests/api/"));
+const rest = selected.filter((f) => !f.startsWith("tests/api/"));
+const tsx = join(ROOT, "node_modules/.bin/tsx");
+let status = 0;
+if (rest.length > 0)
+  status ||= spawnSync(tsx, ["scripts/test/run.ts", ...rest], { cwd: ROOT, stdio: "inherit" }).status ?? 1;
+if (api.length > 0)
+  status ||=
+    spawnSync(tsx, ["--conditions=react-server", "--test", ...api], { cwd: ROOT, stdio: "inherit" }).status ?? 1;
+process.exit(status);

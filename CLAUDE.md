@@ -19,6 +19,7 @@ npm run format        # Prettier (CI fails on unformatted code)
 npm run build         # production build: run before a PR
 npm run test:changed  # only the tests that reach what changed since main (quick loop)
 npm run test:timing   # tests with per-file and per-test times, slow ones flagged
+npm run test:isolated # the same tests, one process per file (what CI runs)
 npm run test:inventory # tests/INVENTORY.md lists every action and how it's tested (--write to update)
 npm run test:coverage # tests with a coverage report for src/
 npm run test:api      # API tests against the local Supabase stack (supabase start first)

@@ -103,6 +103,7 @@ tests/
 | `npm test` | unit, configuration and database tests (no Docker needed) |
 | `npm run test:changed` | only the tests that reach a file changed since `main` (the quick loop while working; `npm test` before a commit) |
 | `npm run test:timing` | `npm test` with each file's and test's time, slow ones flagged |
+| `npm run test:isolated` | the same tests, one process per file (CI runs this, so a test can't pass on another file's leftovers) |
 | `npm run test:api` | API tests against the local Supabase stack |
 | `npm run test:e2e` | browser smoke tests against a running app (`BASE_URL`) |
 | `npm run test:journeys` | browser journeys against the app and the local Supabase stack |

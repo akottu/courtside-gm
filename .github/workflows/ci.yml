@@ -23,7 +23,8 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm run test:inventory
-      - run: npm test
+      # One process per test file, so a test can't pass on another file's leftovers.
+      - run: npm run test:isolated
       - run: npm run build
 
   # API tests run the real routes against a local Supabase stack built from

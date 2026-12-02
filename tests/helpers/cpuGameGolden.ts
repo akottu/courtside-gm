@@ -1,14 +1,14 @@
 // Plays many seeded CPU drafts with a fixed scripted user and prints a digest.
 // Run before and after an engine change: identical output = identical behavior.
-// The test plays it split across processes (./shardedDigest); the digest is the same.
-// Pinned by tests/unit/draft/cpuGameGolden.test.ts; run alone: npx tsx tests/helpers/cpuGameGolden.ts
+// The tests play it in parts (./goldenDigest), one test file per part.
+// Pinned by tests/unit/draft/cpuGameGolden.part<1-4>.test.ts; run alone: npx tsx tests/helpers/cpuGameGolden.ts
 import playersData from "@/content/players.json";
 import { withSeed } from "@/domain/rng";
 import * as D from "@/domain/draft/draft";
 import { simulateSeries } from "@/domain/simulation/simulation";
 import { CATEGORIES } from "@/domain/players/categories";
 import type { Player } from "@/domain/types";
-import { goldenMain, type Golden } from "./shardedDigest";
+import { goldenMain, type Golden } from "./goldenDigest";
 
 const P = playersData as Player[];
 export function playCpuGame(seed: string, cat: string, policy: number) {
@@ -50,5 +50,19 @@ export const cpuGames: Golden<{ seed: string; cat: string; policy: number }> = {
   jobs: CATEGORIES.flatMap((cat) => Array.from({ length: 60 }, (_, i) => ({ seed: `g${i}`, cat: cat.id, policy: i }))),
   play: ({ seed, cat, policy }) => playCpuGame(seed, cat, policy),
 };
+
+// Re-recorded for data-only changes: the NBA 75 pool, then jersey teams and numbers
+// (game outcomes verified identical both times). Re-recorded Nov 25 2026 after three
+// weeks of deliberate changes: new pools (more games per run), the ratings passes, CPU
+// bidding floors and tiers, and chemistry. Re-recorded Nov 27 2026: the CPU brain
+// (src/domain/cpu/cpuBrain) and luck that depends on the players dealt (src/domain/simulation/luck).
+// Dec 2 2026: split into four parts (same games; together they give the earlier
+// all-games digest a18e04da…f54ff2d8d, checked from one play-through).
+export const CPU_GAME_DIGESTS = [
+  "391a15c27f44a588279e04512223d45a1812bf5d55a723a34a9a40efe43539cf",
+  "2c20d79b1abc30b146b0fe97e34ff19ec345add73f579a3bcb3b0a3394947b19",
+  "5db19f6fc95ad8bf63ecc928abf0b67667d5ef7cb05c36ce4e99487199833b84",
+  "84d59153be367bd7fb3aa69215504901b61b8b5eccb1ad4dda8a8e64adf9f4d6",
+];
 
 if (require.main === module) goldenMain(cpuGames, "games");
