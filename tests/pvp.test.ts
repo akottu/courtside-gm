@@ -127,9 +127,11 @@ function playMatch(seed: string, category: string, hostP: Policy, guestP: Policy
 // per run), the ratings passes, CPU bidding floors and tiers, and chemistry.
 // Re-recorded Nov 27 2026: the CPU brain (src/domain/cpu/cpuBrain) and luck that depends on
 // the players dealt (src/domain/simulation/luck).
+// Re-recorded Dec 1 2026: every NBA player rated under 65 lifted to 65–69 (data only;
+// the new rating colors don't change a game, checked by running both).
 test("CPU games are unchanged by the two-sided engine (golden digest)", () => {
   const out = execSync("npx tsx tests/golden.ts", { encoding: "utf8" }).trim();
-  assert.equal(out, "480 games digest a18e04da858cd4176f14957a0bc6b21aaa7ba40d4e5313b8cded251f54ff2d8d");
+  assert.equal(out, "480 games digest d94e83c86d7e5798ea1f7c58b18d7ae1f4bd5f6db500572b68cde9ccdca26db9");
 });
 
 test("full matches finish with legal rosters and budgets, in every game type", () => {

@@ -2,7 +2,7 @@ import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import TraitChip from "@/components/ui/TraitChip";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import { teamAbbrev, countryCode } from "@/domain/draft/chemistry";
-import { getTier } from "@/domain/players/tiers";
+import TierRating from "@/components/ui/TierRating";
 import { ROSTER_POSITIONS } from "@/domain/types";
 import type { RosterEntry } from "@/domain/types";
 
@@ -107,14 +107,15 @@ export default function RosterSlot({
               {hasChemistry && chemistryBonus ? (
                 <span className="text-3xs font-bold text-emerald-400">+{chemistryBonus}</span>
               ) : null}
-              <span
+              <TierRating
+                rating={slotPenalty > 0 ? effectiveRating : entry.player.rating}
+                shown={
+                  slotPenalty > 0 || (hasChemistry && chemistryBonus)
+                    ? effectiveRating + (chemistryBonus ?? 0)
+                    : entry.player.rating
+                }
                 className="font-mono text-sm font-bold"
-                style={{ color: getTier(slotPenalty > 0 ? effectiveRating : entry.player.rating).color }}
-              >
-                {slotPenalty > 0 || (hasChemistry && chemistryBonus)
-                  ? effectiveRating + (chemistryBonus ?? 0)
-                  : entry.player.rating}
-              </span>
+              />
             </div>
           ) : null}
         </div>

@@ -5,7 +5,7 @@ import Icon from "@/components/ui/Icon";
 import { useEffect, useMemo } from "react";
 import { getPool } from "@/domain/players/pools";
 import { getPoolCondition, getPoolCost, poolDisplayInfo } from "@/domain/progression/poolUnlocks";
-import { getTier } from "@/domain/players/tiers";
+import TierRating from "@/components/ui/TierRating";
 
 /**
  * Who's in a pool: every player, best first, with position, team and rating.
@@ -104,9 +104,7 @@ export default function PoolPlayersSheet({
                   {p.positions.join("/")} · {p.teams[0]} · {p.era}
                 </p>
               </div>
-              <span className="shrink-0 font-mono text-base font-bold" style={{ color: getTier(p.rating).color }}>
-                {p.rating}
-              </span>
+              <TierRating rating={p.rating} className="shrink-0 font-mono text-base font-bold" />
             </li>
           ))}
         </ol>

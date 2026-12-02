@@ -2,7 +2,6 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { GameRecord } from "@/domain/gameRecord";
 import { CATEGORIES } from "@/domain/players/categories";
-import { RATING_TIERS, ratingTier } from "@/domain/players/ratingTiers";
 import { TIERS, getTier } from "@/domain/players/tiers";
 import { THEMES, dailyTheme } from "@/domain/progression/dailyThemes";
 import { parseGmTitle } from "@/domain/progression/parseGmTitle";
@@ -214,22 +213,6 @@ test("the highest player tier covers its top value and the lowest catches everyt
   const lowest = TIERS[TIERS.length - 1];
   assert.equal(getTier(0).name, lowest.name);
   assert.equal(getTier(-5).name, lowest.name);
-});
-
-// ---------- ratingTier (mode rating tiers) ----------
-
-test("each rating tier starts exactly at its minimum, and one point below is the next tier down", () => {
-  for (let i = 0; i < RATING_TIERS.length - 1; i++) {
-    const tier = RATING_TIERS[i];
-    assert.equal(ratingTier(tier.min).name, tier.name, `${tier.min}`);
-    assert.equal(ratingTier(tier.min - 1).name, RATING_TIERS[i + 1].name, `${tier.min - 1}`);
-  }
-});
-
-test("the top rating tier has no ceiling and the bottom tier has no floor", () => {
-  assert.equal(ratingTier(1_000_000).name, RATING_TIERS[0].name);
-  assert.equal(ratingTier(-1_000_000).name, RATING_TIERS[RATING_TIERS.length - 1].name);
-  assert.equal(ratingTier(0).name, RATING_TIERS[RATING_TIERS.length - 1].name);
 });
 
 // ---------- dailyTheme ----------

@@ -4,7 +4,7 @@ import { trackDraftStarted } from "@/data/track";
 import { useState } from "react";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import type { SealedBid } from "@/domain/pvp/pvp";
-import { getTier } from "@/domain/players/tiers";
+import TierRating from "@/components/ui/TierRating";
 import { STARTING_BUDGET, type Player } from "@/domain/types";
 
 type Line = { passed: boolean; amount: number };
@@ -109,9 +109,7 @@ export default function SealedListForm({
                   {p.positions.join("/")} &middot; {p.era}
                 </span>
               </span>
-              <span className="shrink-0 text-xs font-bold" style={{ color: getTier(p.rating).color }}>
-                {p.rating}
-              </span>
+              <TierRating rating={p.rating} className="shrink-0 text-xs font-bold" />
               {locked ? (
                 <span className="w-16 shrink-0 text-right font-mono text-sm font-bold text-brand-400">
                   {line.passed ? "Pass" : `$${line.amount}`}

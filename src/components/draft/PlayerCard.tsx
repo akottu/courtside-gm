@@ -2,9 +2,13 @@ import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { IconText } from "@/components/ui/Icon";
 import TraitChip, { TraitNote } from "@/components/ui/TraitChip";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
-import { getTier } from "@/domain/players/tiers";
+import { tierBorder, tierText } from "@/components/ui/tierStyle";
 import { ROSTER_POSITIONS } from "@/domain/types";
 import type { Player } from "@/domain/types";
+
+// The card backgrounds (neutral-900 to neutral-950), drawn inside the metal border.
+const ROW_FILL = "linear-gradient(to right, #171717, #0a0a0a)";
+const CARD_FILL = "linear-gradient(to bottom, #171717, #0a0a0a)";
 
 interface PlayerCardProps {
   player: Player;
@@ -45,7 +49,7 @@ export default function PlayerCard({
   size = "lg",
   className = "",
 }: PlayerCardProps) {
-  const tier = getTier(player.rating);
+  const ratingText = tierText(player.rating, size !== "row");
   const hasSlot = showRating && slotIndex !== undefined;
   const penalty = !hasSlot ? 0 : (penaltyOverride ?? penaltyForSlot(player.positions, slotIndex as number));
   const effectiveRating = Math.max(0, player.rating - penalty);
@@ -53,16 +57,14 @@ export default function PlayerCard({
 
   // ── Compact horizontal row (for results page) ──────────────────────
   if (size === "row") {
-    const borderStyle = showRating
-      ? { borderColor: tier.color, boxShadow: `0 0 12px -4px ${tier.color}60` }
-      : undefined;
+    const border = showRating ? tierBorder(player.rating, ROW_FILL) : null;
 
     return (
       <div
         className={`flex min-w-0 items-center gap-1.5 rounded-xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 px-1.5 py-1.5 ${
-          showRating ? "" : "border-neutral-800"
+          border ? border.className : "border-neutral-800"
         } ${className}`}
-        style={borderStyle}
+        style={border?.style}
       >
         {/* Position badge */}
         {assignedPosition && (
@@ -106,7 +108,10 @@ export default function PlayerCard({
                 ${yourBid}
               </span>
             )}
-            <span className="w-7 text-right text-[13px] font-extrabold sm:w-8 sm:text-sm" style={{ color: tier.color }}>
+            <span
+              className={`w-7 text-right text-[13px] font-extrabold sm:w-8 sm:text-sm ${ratingText.className}`}
+              style={ratingText.style}
+            >
               {player.rating}
             </span>
             <span
@@ -127,16 +132,14 @@ export default function PlayerCard({
 
   // ── Compact horizontal card (md) — jersey left, info middle, rating right ──
   if (size === "md") {
-    const borderStyle = showRating
-      ? { borderColor: tier.color, boxShadow: `0 0 16px -4px ${tier.color}60` }
-      : undefined;
+    const border = showRating ? tierBorder(player.rating, ROW_FILL, true) : null;
 
     return (
       <div
         className={`w-full max-w-md rounded-2xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 p-3 ${
-          showRating ? "" : "border-neutral-800"
+          border ? border.className : "border-neutral-800"
         } ${className}`}
-        style={borderStyle}
+        style={border?.style}
       >
         <div className="flex items-center gap-3">
           {/* Jersey — full height left column */}
@@ -170,7 +173,7 @@ export default function PlayerCard({
           {/* Rating */}
           {showRating && (
             <div className="flex shrink-0 flex-col items-center">
-              <span className="text-2xl font-extrabold" style={{ color: tier.color }}>
+              <span className={`text-2xl font-extrabold ${ratingText.className}`} style={ratingText.style}>
                 {player.rating}
               </span>
             </div>
@@ -183,7 +186,7 @@ export default function PlayerCard({
   }
 
   // ── Full card layout (lg) ─────────────────────────────────────────
-  const borderStyle = showRating ? { borderColor: tier.color, boxShadow: `0 0 20px -4px ${tier.color}80` } : undefined;
+  const border = showRating ? tierBorder(player.rating, CARD_FILL, true) : null;
 
   const chip = "rounded-full bg-black/70 px-2.5 py-1 text-xs font-bold border whitespace-nowrap";
   const hasTop = Boolean(assignedPosition) || showRating;
@@ -192,9 +195,9 @@ export default function PlayerCard({
   return (
     <div
       className={`relative flex w-full max-w-sm flex-col gap-2 rounded-2xl border-2 bg-gradient-to-b from-neutral-900 to-neutral-950 ${
-        showRating ? "" : "border-neutral-800"
+        border ? border.className : "border-neutral-800"
       } p-6 ${className}`}
-      style={borderStyle}
+      style={border?.style}
     >
       {hasTop && (
         <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -216,7 +219,9 @@ export default function PlayerCard({
                 {penalty > 0 ? (
                   <IconText text={`${player.rating} → ${effectiveRating} (-${penalty})`} />
                 ) : (
-                  player.rating
+                  <span className={ratingText.className} style={ratingText.style}>
+                    {player.rating}
+                  </span>
                 )}
               </span>
             )}

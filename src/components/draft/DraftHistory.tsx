@@ -3,7 +3,7 @@
 import Icon, { IconText } from "@/components/ui/Icon";
 import { useState } from "react";
 import type { HistoryEntry } from "@/domain/draft/draft";
-import { getTier } from "@/domain/players/tiers";
+import TierRating from "@/components/ui/TierRating";
 
 interface DraftHistoryProps {
   history: HistoryEntry[];
@@ -126,12 +126,7 @@ export default function DraftHistory({
                   <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-2xs font-bold text-neutral-300">
                     {entry.round}
                   </span>
-                  <span
-                    className="text-center font-mono text-sm font-bold"
-                    style={{ color: getTier(entry.player.rating).color }}
-                  >
-                    {entry.player.rating}
-                  </span>
+                  <TierRating rating={entry.player.rating} className="text-center font-mono text-sm font-bold" />
                   <span className="truncate text-sm font-medium text-neutral-100">{entry.player.name}</span>
                   <span className="flex justify-center">
                     {entry.autoAwarded ? (

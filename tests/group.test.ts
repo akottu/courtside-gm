@@ -258,10 +258,11 @@ test("a GM whose clock runs out passes, and the draft still finishes legally", (
 // Re-recorded Nov 28 2026: bracket seeds and series now count team chemistry.
 // Re-recorded Nov 30 2026: pool players keep their country, so International-pool drafts
 // count same-country chemistry (only that pool's results changed; checked per pool).
+// Re-recorded Dec 1 2026: every NBA player rated under 65 lifted to 65–69 (data only).
 test("sealed group drafts are unchanged by the round-by-round refactor (golden digest)", () => {
   const { execSync } = require("node:child_process") as typeof import("node:child_process");
   const out = execSync("npx tsx tests/groupGolden.ts", { encoding: "utf8" }).trim();
-  assert.equal(out, "192 group drafts digest f59af4fa1e1a903d8755556625279542f6fac802dfc140adb76c6e96ce9780be");
+  assert.equal(out, "192 group drafts digest 02adfa5adad4685287257478ad6e7dc01f04d6be2eb80e371033dece007a1ad0");
 });
 
 test("group CPU seats have the seven CPU tiers, and old easy/medium/hard seats still read", () => {

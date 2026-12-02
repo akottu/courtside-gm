@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { poolPage, poolPages } from "@/domain/players/poolPages";
 import { pageMeta } from "@/app/_shared/seo";
 import { SITE_URL } from "@/content/site";
-import { getTier } from "@/domain/players/tiers";
+import TierRating from "@/components/ui/TierRating";
 
 export const dynamicParams = false;
 
@@ -97,8 +97,8 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
               {shown.map((p) => (
                 <tr key={p.id} className="border-t border-neutral-800/70">
                   <td className="px-3 py-2 font-semibold text-white">{p.name}</td>
-                  <td className="px-3 py-2 text-right font-mono font-bold" style={{ color: getTier(p.rating).color }}>
-                    {p.rating}
+                  <td className="px-3 py-2 text-right font-mono font-bold">
+                    <TierRating rating={p.rating} />
                   </td>
                   <td className="px-3 py-2 text-neutral-400">{p.positions.join("/")}</td>
                   <td className="px-3 py-2 text-neutral-400">{p.era}</td>

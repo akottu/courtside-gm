@@ -3,7 +3,6 @@
 import { EmojiIcon } from "@/components/ui/Icon";
 import { RATING_BOARDS } from "@/domain/modes/modes";
 import { ELO_START } from "@/domain/pvp/pvp";
-import { ratingTier } from "@/domain/players/ratingTiers";
 
 import type { ModeRatingRow } from "@/hooks/useModeRatings";
 
@@ -21,8 +20,7 @@ function ratedGames(r: RatingRow): string {
 
 /**
  * A player's rating in each rated game mode, however they played it (async,
- * live, sealed, round by round), plus the two group modes, each with its
- * tier. Modes they haven't played show as unrated. Old per-format rows
+ * live, sealed, round by round), plus the two group modes. Modes they haven't played show as unrated. Old per-format rows
  * (sealed/rounds/live/group) are ignored.
  *
  * "grid": cards, for profiles. "list": compact rows, for the Online page's
@@ -44,12 +42,10 @@ export default function ModeRatings({
       <ul className="flex flex-col">
         {played.map((m) => {
           const r = ratings.find((x) => x.format === m.id)!;
-          const tier = ratingTier(r.rating);
           return (
             <li key={m.id} className="flex items-center gap-2.5 border-b border-neutral-900 py-2.5 last:border-0">
               <EmojiIcon emoji={m.emoji} style={{ color: m.color }} />
               <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{m.name}</span>
-              <span className={`text-xs font-bold ${tier.text}`}>{tier.name}</span>
               <span className="w-12 text-right font-mono text-sm font-bold text-white">{r.rating}</span>
             </li>
           );
@@ -62,7 +58,6 @@ export default function ModeRatings({
     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))]">
       {RATING_BOARDS.map((m) => {
         const r = ratings.find((x) => x.format === m.id);
-        const tier = r ? ratingTier(r.rating) : null;
         return (
           <div
             key={m.id}
@@ -77,9 +72,7 @@ export default function ModeRatings({
               <p className={`font-mono text-[17px] font-bold ${r ? "text-white" : "text-neutral-600"}`}>
                 {r ? r.rating : ELO_START}
               </p>
-              <p className={`text-2xs font-bold ${tier ? tier.text : "text-neutral-600"}`}>
-                {tier ? tier.name : "Unrated"}
-              </p>
+              {!r && <p className="text-2xs font-bold text-neutral-600">Unrated</p>}
             </div>
           </div>
         );

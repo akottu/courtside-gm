@@ -65,3 +65,78 @@ body {
 .animate-coin-spin {
   animation: coin-spin 0.5s linear infinite;
 }
+
+/*
+ * Player rating metals (src/domain/players/tiers.ts). The metal gradient is
+ * clipped to the number; a narrow highlight sweeps across it now and then.
+ * The highlight is the first background layer, the metal the second.
+ */
+.tier-text {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-repeat: no-repeat;
+  background-size:
+    250% 100%,
+    100% 100%;
+  background-position:
+    160% 0,
+    0 0;
+}
+
+.tier-border {
+  border-color: transparent;
+  background-repeat: no-repeat;
+  background-size:
+    100% 100%,
+    250% 100%,
+    100% 100%;
+  background-position:
+    0 0,
+    160% 0,
+    0 0;
+}
+
+@keyframes tier-shine-text {
+  0% {
+    background-position:
+      160% 0,
+      0 0;
+  }
+  45%,
+  100% {
+    background-position:
+      -60% 0,
+      0 0;
+  }
+}
+
+@keyframes tier-shine-border {
+  0% {
+    background-position:
+      0 0,
+      160% 0,
+      0 0;
+  }
+  45%,
+  100% {
+    background-position:
+      0 0,
+      -60% 0,
+      0 0;
+  }
+}
+
+.tier-text.tier-shine {
+  animation: tier-shine-text 4.5s ease-in-out infinite;
+}
+
+.tier-border.tier-shine {
+  animation: tier-shine-border 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tier-shine {
+    animation: none !important;
+  }
+}

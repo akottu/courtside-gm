@@ -92,7 +92,7 @@ export async function generateShareCard(opts: {
     ctx.fill();
 
     // Tier-colored left accent bar
-    ctx.fillStyle = tier.color;
+    ctx.fillStyle = metal(ctx, tier.stops, rowPadX, y, rowPadX + 6, y + rowH - 12);
     roundRect(ctx, rowPadX, y, 6, rowH - 12, 3);
     ctx.fill();
 
@@ -143,7 +143,7 @@ export async function generateShareCard(opts: {
     // Rating on the right
     ctx.textAlign = "right";
     ctx.font = "bold 44px system-ui, sans-serif";
-    ctx.fillStyle = tier.color;
+    ctx.fillStyle = metal(ctx, tier.stops, W - rowPadX - 110, y + 15, W - rowPadX - 24, y + 60);
     ctx.fillText(String(player.rating), W - rowPadX - 24, y + 55);
 
     if (penalty > 0) {
@@ -179,4 +179,11 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.lineTo(x, y + r);
   ctx.quadraticCurveTo(x, y, x + r, y);
   ctx.closePath();
+}
+
+/** A tier's metal as a canvas gradient across a box (src/domain/players/tiers.ts). */
+function metal(ctx: CanvasRenderingContext2D, stops: string[], x0: number, y0: number, x1: number, y1: number) {
+  const g = ctx.createLinearGradient(x0, y0, x1, y1);
+  stops.forEach((c, i) => g.addColorStop(i / (stops.length - 1), c));
+  return g;
 }

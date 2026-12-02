@@ -389,8 +389,9 @@ test("A sharp CPU skips the tier when every player who could be up is rated abou
 });
 
 test("A sharp CPU pays for the exact rating only on a player in the pool's top tier", () => {
-  // Knicks Legends tops out at Gold. Two spots open with $25: money for both hints.
-  const category = "knicks-legends";
+  // Sneaker Icons tops out with several Diamonds (95 to 99), spread enough that the
+  // exact rating is worth knowing. Two spots open with $25: money for both hints.
+  const category = "sneaker-icons";
   const pool = byRating(getPool(category));
   const s0 = mysteryDraft("m-top", "legend", category);
   const filled = pool.slice(0, 3).map((p) => entry(p));

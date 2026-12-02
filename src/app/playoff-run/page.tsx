@@ -46,7 +46,7 @@ import { getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { seedBrowserGame } from "@/domain/rng";
 import { teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
-import { getTier } from "@/domain/players/tiers";
+import TierRating from "@/components/ui/TierRating";
 import type { CategoryId } from "@/domain/types";
 import { useScrollIntoView } from "@/hooks/useScrollIntoView";
 import PageSkeleton from "@/components/ui/PageSkeleton";
@@ -304,12 +304,7 @@ function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaul
                   <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-2xs font-bold text-neutral-300">
                     {h.round}
                   </span>
-                  <span
-                    className="text-center font-mono text-sm font-bold"
-                    style={{ color: getTier(h.player.rating).color }}
-                  >
-                    {h.player.rating}
-                  </span>
+                  <TierRating rating={h.player.rating} className="text-center font-mono text-sm font-bold" />
                   <span className="truncate text-sm font-medium text-neutral-100">{h.player.name}</span>
                   <span className="flex justify-center">
                     {h.how === "free" || !mine ? (
@@ -372,8 +367,7 @@ function FieldPanel({ state }: { state: GroupState }) {
               <p className="mt-1 truncate text-2xs text-neutral-400">
                 {players.map((e, j) => (
                   <span key={j} className="mr-1.5">
-                    {e!.player.name.split(" ").pop()}{" "}
-                    <span style={{ color: getTier(e!.player.rating).color }}>{e!.player.rating}</span>
+                    {e!.player.name.split(" ").pop()} <TierRating rating={e!.player.rating} />
                   </span>
                 ))}
               </p>
