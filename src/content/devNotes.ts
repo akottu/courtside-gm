@@ -45,6 +45,18 @@ export const DEV_NOTES: DevNote[] = [
         "Every player in the pools is now one of his seasons, like 2009 Kobe Bryant or 2016 LeBron James, with that season's team, rating and position and the honors he had by then. The card shows the year. A draft never deals two seasons of one player, and Franchise of the Month can list several seasons of a player, but never the same one twice in a month.",
       ],
       [
+        "Families draft as families",
+        "NBA Brothers and Dads & Sons are now drafted as package deals of real relatives: Steph and Dell, Dell and Seth, the Gasols. One bid buys both, and you never get a stranger.",
+      ],
+      [
+        "Characters get their own pools",
+        "Movie pools now hold only the NBA players in each film. The Monstars are five players now, each with the talent, number and rating of the star he stole from; they join the Goon Squad and a toon squad in Space Jam Toons. Every other film's characters are in Fictional Legends, Uncle Drew's whole crew included. Rappers has thirty rappers with real basketball on their record, rated by it.",
+      ],
+      [
+        "Every pool has a reason",
+        "Clutch, Trash Talkers, Athletic Freaks, Highlight Reel and the Simmons Pyramid now follow published lists; Fan Favorites is every All-Star fan-vote leader; Two-Way, Dynasties, Second Act, Floor Raisers and Versatile are built from the record. Dynasties and Team USA can finally be unlocked.",
+      ],
+      [
         "Pools you can check",
         "Every hand-picked pool now comes from a real source. The ranking pools are the published lists (one id that had no findable source now holds Sports Illustrated's 50, another ESPN's 74, another the NBA's 50 Greatest). Movie pools hold every NBA player in the film and, separately, the characters they played, so Kyrie Irving and Uncle Drew can meet. Family, Team USA, retired numbers, 2K covers and dunk champions follow their records; Under 6 Feet, Sharpshooters and International follow the numbers. 1940s and '50s ratings come down a few points, the shallower early league no longer makes its stars the equals of today's, \"00\" shows as 00, and every player has the country he was born in or plays for.",
       ],

@@ -280,3 +280,12 @@ test("poolDisplayInfo prefers a category's name, then a theme's, then POOL_DISPL
   assert.equal(poolDisplayInfo("legends").name, POOL_DISPLAY.legends.name);
   assert.deepEqual(poolDisplayInfo("some-new-pool"), { name: "Some New Pool" });
 });
+
+test("Pool unlocks: Dynasties and Team USA unlock from their own pools' players (they never could)", () => {
+  const ids = (pool: string, n: number) => Array.from(new Set(poolEntries(pool).map((e) => e.playerId))).slice(0, n);
+  for (const pool of ["dynasty", "team-usa"]) {
+    const cond = getPoolCondition(pool)!;
+    assert.ok(cond.checkWin!(ids(pool, 3)), `${pool}: three of its players unlock it`);
+    assert.ok(!cond.checkWin!(ids("rappers", 5)), `${pool}: five rappers don't`);
+  }
+});

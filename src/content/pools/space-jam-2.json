@@ -1,57 +1,51 @@
 [
   {
-    "entryId": "damian-lillard-trail-blazers-2021-space-jam-2",
-    "playerId": 49,
-    "name": "Damian Lillard",
+    "entryId": "chronos-goon-squad-space-jam-2",
+    "playerId": 90020,
+    "name": "Chronos",
     "number": 0,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
-    "team": "Trail Blazers",
+    "era": "2020s",
+    "team": "Goon Squad",
     "teams": [
-      "Trail Blazers",
-      "Bucks"
+      "Goon Squad"
     ],
     "rating": 91,
     "accolades": [
-      "6x All-NBA",
-      "Rookie of the Year",
-      "6x All-Star"
+      "Space Jam: A New Legacy",
+      "Goon Squad",
+      "Damian Lillard's avatar"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 2012,
-    "season": 2021
+    "draftYear": null
   },
   {
-    "entryId": "lebron-james-lakers-2021-space-jam-2",
-    "playerId": 2,
-    "name": "LeBron James",
-    "number": 23,
+    "entryId": "pound-monstars-space-jam-2",
+    "playerId": 90001,
+    "name": "Pound",
+    "number": 34,
     "positions": [
-      "PG",
-      "SG",
+      "PF",
+      "C",
       "SF"
     ],
-    "era": "2000s-2020s",
-    "team": "Lakers",
+    "era": "1990s",
+    "team": "Monstars",
     "teams": [
-      "Lakers",
-      "Cavaliers",
-      "Heat",
-      "76ers"
+      "Monstars"
     ],
     "rating": 91,
     "accolades": [
-      "4x MVP",
-      "4x Champion",
-      "4x Finals MVP"
+      "Space Jam",
+      "Monstars captain",
+      "Charles Barkley's talent"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": 2003,
-    "season": 2021
+    "rings": 0,
+    "draftYear": null
   },
   {
     "entryId": "the-brow-goon-squad-space-jam-2",
@@ -67,90 +61,60 @@
     "teams": [
       "Goon Squad"
     ],
-    "rating": 89,
+    "rating": 88,
     "accolades": [
       "Space Jam: A New Legacy",
-      "Goon Squad"
+      "Goon Squad",
+      "Anthony Davis' avatar"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null
   },
   {
-    "entryId": "anthony-davis-lakers-2021-space-jam-2",
-    "playerId": 47,
-    "name": "Anthony Davis",
-    "number": 3,
+    "entryId": "bang-monstars-space-jam-2",
+    "playerId": 90026,
+    "name": "Bang",
+    "number": 33,
     "positions": [
-      "PF",
       "C"
     ],
-    "era": "2010s-2020s",
-    "team": "Lakers",
+    "era": "1990s",
+    "team": "Monstars",
     "teams": [
-      "Lakers",
-      "Hornets",
-      "Pelicans",
-      "Mavericks",
-      "Wizards"
+      "Monstars"
     ],
-    "rating": 88,
+    "rating": 87,
     "accolades": [
-      "Champion",
-      "4x All-NBA",
-      "8x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 2012,
-    "season": 2021
-  },
-  {
-    "entryId": "chronos-goon-squad-space-jam-2",
-    "playerId": 90020,
-    "name": "Chronos",
-    "number": 0,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Goon Squad",
-    "teams": [
-      "Goon Squad"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Space Jam: A New Legacy",
-      "Goon Squad"
+      "Space Jam",
+      "Patrick Ewing's talent"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null
   },
   {
-    "entryId": "draymond-green-warriors-2021-space-jam-2",
-    "playerId": 62,
-    "name": "Draymond Green",
-    "number": 23,
+    "entryId": "bupkus-monstars-space-jam-2",
+    "playerId": 90027,
+    "name": "Bupkus",
+    "number": 2,
     "positions": [
       "PF",
-      "C"
+      "SF"
     ],
-    "era": "2010s-2020s",
-    "team": "Warriors",
+    "era": "1990s",
+    "team": "Monstars",
     "teams": [
-      "Warriors"
+      "Monstars"
     ],
-    "rating": 88,
+    "rating": 87,
     "accolades": [
-      "3x Champion",
-      "DPOY",
-      "2x All-NBA"
+      "Space Jam",
+      "Larry Johnson's talent"
     ],
     "country": "USA",
-    "rings": 3,
-    "draftYear": null,
-    "season": 2021
+    "rings": 0,
+    "draftYear": null
   },
   {
     "entryId": "wet-fire-goon-squad-space-jam-2",
@@ -158,66 +122,19 @@
     "name": "Wet-Fire",
     "number": 11,
     "positions": [
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Goon Squad",
-    "teams": [
-      "Goon Squad"
-    ],
-    "rating": 87,
-    "accolades": [
-      "Space Jam: A New Legacy",
-      "Goon Squad"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "klay-thompson-warriors-2019-space-jam-2",
-    "playerId": 63,
-    "name": "Klay Thompson",
-    "number": 11,
-    "positions": [
       "SG",
       "SF"
     ],
-    "era": "2010s-2020s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Mavericks",
-      "Heat"
-    ],
-    "rating": 86,
-    "accolades": [
-      "3x Champion",
-      "2x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null,
-    "season": 2019
-  },
-  {
-    "entryId": "arachnneka-goon-squad-space-jam-2",
-    "playerId": 90023,
-    "name": "Arachnneka",
-    "number": 30,
-    "positions": [
-      "PF"
-    ],
     "era": "2020s",
     "team": "Goon Squad",
     "teams": [
       "Goon Squad"
     ],
-    "rating": 84,
+    "rating": 86,
     "accolades": [
       "Space Jam: A New Legacy",
-      "Goon Squad"
+      "Goon Squad",
+      "Klay Thompson's avatar"
     ],
     "country": "USA",
     "rings": 0,
@@ -237,10 +154,299 @@
     "teams": [
       "Goon Squad"
     ],
-    "rating": 84,
+    "rating": 86,
     "accolades": [
       "Space Jam: A New Legacy",
+      "Goon Squad",
+      "Diana Taurasi's avatar"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "arachnneka-goon-squad-space-jam-2",
+    "playerId": 90023,
+    "name": "Arachnneka",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Goon Squad",
+    "teams": [
       "Goon Squad"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Space Jam: A New Legacy",
+      "Goon Squad",
+      "Nneka Ogwumike's avatar"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "lulu-hareford-toon-squad-space-jam-2",
+    "playerId": 90031,
+    "name": "Lulu Hareford",
+    "number": 10,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Toon Squad",
+    "teams": [
+      "Toon Squad"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Toon Squad",
+      "Toon Squad's best shooter"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "zip-toon-squad-space-jam-2",
+    "playerId": 90038,
+    "name": "Zip",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Toon Squad",
+    "teams": [
+      "Toon Squad"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Toon Squad",
+      "Fastest thing on the court"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "hops-hareford-toon-squad-space-jam-2",
+    "playerId": 90030,
+    "name": "Hops Hareford",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Toon Squad",
+    "teams": [
+      "Toon Squad"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Toon Squad",
+      "Toon Squad captain",
+      "Wisecracking rabbit"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "the-whirlwind-toon-squad-space-jam-2",
+    "playerId": 90033,
+    "name": "The Whirlwind",
+    "number": 4,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Toon Squad",
+    "teams": [
+      "Toon Squad"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Toon Squad",
+      "Spins through any defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "blanko-monstars-space-jam-2",
+    "playerId": 90028,
+    "name": "Blanko",
+    "number": 45,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Monstars",
+    "teams": [
+      "Monstars"
+    ],
+    "rating": 71,
+    "accolades": [
+      "Space Jam",
+      "Shawn Bradley's talent"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "nawt-monstars-space-jam-2",
+    "playerId": 90029,
+    "name": "Nawt",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Monstars",
+    "teams": [
+      "Monstars"
+    ],
+    "rating": 69,
+    "accolades": [
+      "Space Jam",
+      "Muggsy Bogues' talent"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "big-red-rooster-toon-squad-space-jam-2",
+    "playerId": 90037,
+    "name": "Big Red Rooster",
+    "number": 8,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Toon Squad",
+    "teams": [
+      "Toon Squad"
+    ],
+    "rating": 64,
+    "accolades": [
+      "Toon Squad",
+      "Loud rooster"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "whiskers-toon-squad-space-jam-2",
+    "playerId": 90036,
+    "name": "Whiskers",
+    "number": 7,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Toon Squad",
+    "teams": [
+      "Toon Squad"
+    ],
+    "rating": 62,
+    "accolades": [
+      "Toon Squad",
+      "Always chasing Chirp"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "drake-mallard-toon-squad-space-jam-2",
+    "playerId": 90032,
+    "name": "Drake Mallard",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Toon Squad",
+    "teams": [
+      "Toon Squad"
+    ],
+    "rating": 60,
+    "accolades": [
+      "Toon Squad",
+      "Hothead duck"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "gadget-coyote-toon-squad-space-jam-2",
+    "playerId": 90039,
+    "name": "Gadget Coyote",
+    "number": 11,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Toon Squad",
+    "teams": [
+      "Toon Squad"
+    ],
+    "rating": 60,
+    "accolades": [
+      "Toon Squad",
+      "Mail-order schemes"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "chirp-toon-squad-space-jam-2",
+    "playerId": 90035,
+    "name": "Chirp",
+    "number": 6,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Toon Squad",
+    "teams": [
+      "Toon Squad"
+    ],
+    "rating": 58,
+    "accolades": [
+      "Toon Squad",
+      "Tiny canary"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "pinky-hamhock-toon-squad-space-jam-2",
+    "playerId": 90034,
+    "name": "Pinky Hamhock",
+    "number": 5,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Toon Squad",
+    "teams": [
+      "Toon Squad"
+    ],
+    "rating": 56,
+    "accolades": [
+      "Toon Squad",
+      "Stuttering pig"
     ],
     "country": "USA",
     "rings": 0,

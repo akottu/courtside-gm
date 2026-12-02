@@ -11,6 +11,7 @@
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, type DraftState } from "@/domain/draft/draft";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
+import { familyPairs, isFamilyPool } from "@/domain/players/families";
 import { getPool } from "@/domain/players/pools";
 import { random } from "@/domain/rng";
 import { teamStrength } from "@/domain/simulation/simulation";
@@ -49,8 +50,10 @@ function standIn(id: number, [a, b]: [Player, Player]): Player {
   };
 }
 
-/** Shuffles a pool (seeded) and pairs it up at random: stars with stars, or with role players. */
+/** Shuffles a pool (seeded) and pairs it up at random: stars with stars, or with role players. A
+ *  family pool pairs relatives only, no one twice. */
 export function drawPairs(poolId: string): PlayerPair[] {
+  if (isFamilyPool(poolId)) return drawFamilyPairs(poolId);
   const all = [...getPool(poolId)];
   for (let i = all.length - 1; i > 0; i--) {
     const j = Math.floor(random(`package-shuffle:${poolId}:${i}`) * (i + 1));
@@ -61,6 +64,25 @@ export function drawPairs(poolId: string): PlayerPair[] {
     id: PAIR_ID_BASE + i,
     players: [all[2 * i], all[2 * i + 1]] as [Player, Player],
   }));
+}
+
+function drawFamilyPairs(poolId: string): PlayerPair[] {
+  const byId = new Map(getPool(poolId).map((p) => [p.id, p]));
+  const pairs = familyPairs(poolId).filter(([a, b]) => byId.has(a) && byId.has(b));
+  for (let i = pairs.length - 1; i > 0; i--) {
+    const j = Math.floor(random(`package-family:${poolId}:${i}`) * (i + 1));
+    [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+  }
+  const used = new Set<number>();
+  const out: PlayerPair[] = [];
+  for (const [a, b] of pairs) {
+    if (out.length >= PACKAGE_PAIRS) break;
+    if (used.has(a) || used.has(b)) continue;
+    used.add(a);
+    used.add(b);
+    out.push({ id: PAIR_ID_BASE + out.length, players: [byId.get(a)!, byId.get(b)!] });
+  }
+  return out;
 }
 
 /** A new Package Deal draft against the CPU. The pool needs PACKAGE_PAIRS × 2 players. */

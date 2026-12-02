@@ -3,6 +3,8 @@ import { test } from "node:test";
 import { buildGameRecord } from "@/domain/gameRecord";
 import { franchisePlayer, franchisePlayers, pickLotPlayer, tierOf, versionKey } from "@/domain/modes/franchise";
 import { rebuildSavedGame } from "@/domain/modes/savedGame";
+import { drawPairs } from "@/domain/modes/packageDeal";
+import { familyPairs } from "@/domain/players/families";
 import { decodePool, encodePools } from "@/domain/players/poolCodec";
 import { drawPool, getPool, getPoolEntries } from "@/domain/players/pools";
 import { withSeed } from "@/domain/rng";
@@ -162,14 +164,19 @@ test('Versions: "00" is its own number, and a saved game keeps it', () => {
   assert.ok(getPoolEntries("jersey-0").every((e) => !e.doubleZero));
 });
 
-test("Versions: a film pool has the NBA players in it and, separately, the characters they played", () => {
+test("Versions: a film pool holds its NBA players; the characters they played are in their own pools", () => {
   const drew = getPoolEntries("uncle-drew");
-  const kyrie = drew.find((e) => e.name === "Kyrie Irving")!;
-  const character = drew.find((e) => e.name === "Uncle Drew")!;
-  assert.equal(kyrie.season, 2018, "Kyrie as he was the year the film came out");
-  assert.ok(character.playerId >= 90000 && character.season === undefined, "Uncle Drew is a character, not a season");
-  // Characters are fictional; the players are real.
-  assert.ok(getPoolEntries("fictional-legends").every((e) => e.playerId >= 90000));
+  assert.equal(drew.find((e) => e.name === "Kyrie Irving")!.season, 2018, "Kyrie as he was the year the film came out");
+  assert.ok(
+    drew.every((e) => e.playerId < 90000),
+    "only real players",
+  );
+  const characters = getPoolEntries("fictional-legends");
+  assert.ok(characters.some((e) => e.name === "Uncle Drew") && characters.every((e) => e.playerId >= 90000));
+  // A Monstar has the talent he stole: Pound plays as 1996 Charles Barkley.
+  const pound = getPoolEntries("space-jam-2").find((e) => e.name === "Pound")!;
+  const barkley = getPoolEntries("space-jam").find((e) => e.name === "Charles Barkley")!;
+  assert.deepEqual([pound.rating, pound.number, pound.positions], [barkley.rating, barkley.number, barkley.positions]);
 });
 
 test("Versions: a player's country is where he was born, unless he plays for another", () => {
@@ -178,4 +185,29 @@ test("Versions: a player's country is where he was born, unless he plays for ano
   assert.equal(country("international", "Tony Parker"), "France", "born in Belgium, plays for France");
   assert.equal(country("2k-covers", "Kyrie Irving"), "USA", "born in Australia, plays for the US");
   assert.ok(getPoolEntries("international").every((e) => e.country && e.country !== "USA"));
+});
+
+test("Families: a family pool is drafted in real family pairs, each person once", () => {
+  for (const pool of ["nba-brothers", "nba-dads-and-sons"]) {
+    const family = new Set(familyPairs(pool).map(([a, b]) => `${a}-${b}`));
+    for (let k = 0; k < 20; k++) {
+      const pairs = withSeed(`fam-${pool}-${k}`, () => drawPairs(pool));
+      assert.equal(pairs.length, 6);
+      const ids = pairs.flatMap((p) => p.players.map((x) => x.id));
+      assert.equal(new Set(ids).size, ids.length, "no one twice");
+      for (const {
+        players: [a, b],
+      } of pairs)
+        assert.ok(family.has(`${a.id}-${b.id}`), `${a.name} and ${b.name} are family`);
+    }
+  }
+  // Steph and Dell are a pair, and so are Dell and Seth; Steph and LeBron are not.
+  const id = (name: string) => getPoolEntries("nba-dads-and-sons").find((e) => e.name === name)!.playerId;
+  const pairs = new Set(familyPairs("nba-dads-and-sons").map((p) => p.join("-")));
+  assert.ok(pairs.has(`${id("Dell Curry")}-${id("Stephen Curry")}`));
+  assert.ok(pairs.has(`${id("Dell Curry")}-${id("Seth Curry")}`));
+  assert.ok(
+    !pairs.has(`${id("Stephen Curry")}-${id("LeBron James")}`) &&
+      !pairs.has(`${id("LeBron James")}-${id("Stephen Curry")}`),
+  );
 });

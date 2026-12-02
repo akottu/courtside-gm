@@ -1,5 +1,62 @@
 [
   {
+    "entryId": "lebron-james-heat-2013-trash-talkers",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "lebron-james-heat-2012-trash-talkers",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2012
+  },
+  {
     "entryId": "michael-jordan-bulls-1991-trash-talkers",
     "playerId": 1,
     "name": "Michael Jordan",
@@ -23,30 +80,6 @@
     "rings": 1,
     "draftYear": 1984,
     "season": 1991
-  },
-  {
-    "entryId": "nikola-jokic-nuggets-2023-trash-talkers",
-    "playerId": 8,
-    "name": "Nikola Jokic",
-    "number": 15,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets"
-    ],
-    "rating": 99,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Serbia",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2023
   },
   {
     "entryId": "larry-bird-celtics-1986-trash-talkers",
@@ -177,28 +210,30 @@
     "season": 2009
   },
   {
-    "entryId": "nikola-jokic-nuggets-2025-trash-talkers",
-    "playerId": 8,
-    "name": "Nikola Jokic",
-    "number": 15,
+    "entryId": "magic-johnson-lakers-1987-trash-talkers",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
     "positions": [
-      "C"
+      "PG",
+      "SF",
+      "SG"
     ],
-    "era": "2010s-2020s",
-    "team": "Nuggets",
+    "era": "1980s-1990s",
+    "team": "Lakers",
     "teams": [
-      "Nuggets"
+      "Lakers"
     ],
     "rating": 97,
     "accolades": [
-      "3x MVP",
-      "Champion",
-      "Finals MVP"
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
     ],
-    "country": "Serbia",
-    "rings": 1,
+    "country": "USA",
+    "rings": 4,
     "draftYear": null,
-    "season": 2025
+    "season": 1987
   },
   {
     "entryId": "shaquille-o-neal-lakers-2002-trash-talkers",
@@ -228,6 +263,36 @@
     "rings": 3,
     "draftYear": 1992,
     "season": 2002
+  },
+  {
+    "entryId": "chris-paul-hornets-2008-trash-talkers",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2008
   },
   {
     "entryId": "kevin-garnett-celtics-2008-trash-talkers",
@@ -309,6 +374,32 @@
     "season": 2010
   },
   {
+    "entryId": "magic-johnson-lakers-1982-trash-talkers",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
     "entryId": "rick-barry-warriors-1975-trash-talkers",
     "playerId": 94,
     "name": "Rick Barry",
@@ -335,6 +426,66 @@
     "rings": 2,
     "draftYear": null,
     "season": 1975
+  },
+  {
+    "entryId": "kevin-durant-warriors-2018-trash-talkers",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2018
+  },
+  {
+    "entryId": "kevin-durant-thunder-2014-trash-talkers",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
   },
   {
     "entryId": "luka-doncic-mavericks-2024-trash-talkers",
@@ -421,6 +572,33 @@
     "season": 1996
   },
   {
+    "entryId": "allen-iverson-76ers-2001-trash-talkers",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2001
+  },
+  {
     "entryId": "charles-barkley-suns-1993-trash-talkers",
     "playerId": 21,
     "name": "Charles Barkley",
@@ -447,6 +625,36 @@
     "rings": 0,
     "draftYear": 1984,
     "season": 1993
+  },
+  {
+    "entryId": "chris-paul-clippers-2015-trash-talkers",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Hornets",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 94,
+    "accolades": [
+      "7x All-NBA",
+      "Rookie of the Year",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2015
   },
   {
     "entryId": "draymond-green-warriors-2016-trash-talkers",
@@ -686,6 +894,34 @@
     "season": 2026
   },
   {
+    "entryId": "paul-pierce-celtics-2008-trash-talkers",
+    "playerId": 60,
+    "name": "Paul Pierce",
+    "number": 34,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
     "entryId": "scottie-pippen-bulls-1995-trash-talkers",
     "playerId": 28,
     "name": "Scottie Pippen",
@@ -790,6 +1026,60 @@
     "season": 2022
   },
   {
+    "entryId": "joakim-noah-bulls-2014-trash-talkers",
+    "playerId": 4127,
+    "name": "Joakim Noah",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Grizzlies",
+      "Clippers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "allen-iverson-76ers-2005-trash-talkers",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
     "entryId": "anthony-edwards-timberwolves-2025-trash-talkers",
     "playerId": 163,
     "name": "Anthony Edwards",
@@ -838,6 +1128,85 @@
     "season": 2024
   },
   {
+    "entryId": "damian-lillard-trail-blazers-2021-trash-talkers",
+    "playerId": 49,
+    "name": "Damian Lillard",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2021
+  },
+  {
+    "entryId": "damian-lillard-trail-blazers-2020-trash-talkers",
+    "playerId": 49,
+    "name": "Damian Lillard",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2020
+  },
+  {
+    "entryId": "dikembe-mutombo-hawks-2001-trash-talkers",
+    "playerId": 86,
+    "name": "Dikembe Mutombo",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Nuggets",
+      "76ers",
+      "Nets",
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x DPOY",
+      "2x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "DR Congo",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
     "entryId": "jimmy-butler-heat-2023-trash-talkers",
     "playerId": 174,
     "name": "Jimmy Butler",
@@ -868,6 +1237,88 @@
     "season": 2023
   },
   {
+    "entryId": "kevin-mchale-celtics-1987-trash-talkers",
+    "playerId": 266,
+    "name": "Kevin McHale",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "All-NBA",
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "paul-pierce-celtics-2002-trash-talkers",
+    "playerId": 60,
+    "name": "Paul Pierce",
+    "number": 34,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "rajon-rondo-celtics-2012-trash-talkers",
+    "playerId": 71,
+    "name": "Rajon Rondo",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Bulls",
+      "Pelicans",
+      "Lakers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
     "entryId": "reggie-miller-pacers-1995-trash-talkers",
     "playerId": 58,
     "name": "Reggie Miller",
@@ -891,6 +1342,171 @@
     "season": 1995
   },
   {
+    "entryId": "ron-artest-pacers-2004-trash-talkers",
+    "playerId": 639,
+    "name": "Ron Artest",
+    "number": 23,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bulls",
+      "Kings",
+      "Rockets",
+      "Lakers",
+      "Knicks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "dikembe-mutombo-hawks-1999-trash-talkers",
+    "playerId": 86,
+    "name": "Dikembe Mutombo",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Nuggets",
+      "76ers",
+      "Nets",
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x DPOY",
+      "All-NBA",
+      "5x All-Star"
+    ],
+    "country": "DR Congo",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "gilbert-arenas-wizards-2007-trash-talkers",
+    "playerId": 104,
+    "name": "Gilbert Arenas",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Warriors",
+      "Grizzlies"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "gilbert-arenas-wizards-2006-trash-talkers",
+    "playerId": 104,
+    "name": "Gilbert Arenas",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Warriors",
+      "Grizzlies"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "kevin-mchale-celtics-1988-trash-talkers",
+    "playerId": 266,
+    "name": "Kevin McHale",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x Champion",
+      "All-NBA",
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "rajon-rondo-celtics-2010-trash-talkers",
+    "playerId": 71,
+    "name": "Rajon Rondo",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Bulls",
+      "Pelicans",
+      "Lakers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
     "entryId": "reggie-miller-pacers-2000-trash-talkers",
     "playerId": 58,
     "name": "Reggie Miller",
@@ -912,6 +1528,117 @@
     "rings": 0,
     "draftYear": null,
     "season": 2000
+  },
+  {
+    "entryId": "sam-cassell-timberwolves-2004-trash-talkers",
+    "playerId": 196,
+    "name": "Sam Cassell",
+    "number": 19,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Rockets",
+      "Nets",
+      "Bucks",
+      "Clippers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "charles-oakley-knicks-1994-trash-talkers",
+    "playerId": 465,
+    "name": "Charles Oakley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bulls",
+      "Raptors",
+      "Wizards",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "demarcus-cousins-pelicans-2018-trash-talkers",
+    "playerId": 70,
+    "name": "DeMarcus Cousins",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Kings",
+      "Warriors",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "demarcus-cousins-kings-2017-trash-talkers",
+    "playerId": 70,
+    "name": "DeMarcus Cousins",
+    "number": 15,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pelicans",
+      "Warriors",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
   },
   {
     "entryId": "dennis-rodman-pistons-1992-trash-talkers",
@@ -972,6 +1699,58 @@
     "season": 1990
   },
   {
+    "entryId": "joakim-noah-bulls-2013-trash-talkers",
+    "playerId": 4127,
+    "name": "Joakim Noah",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Grizzlies",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2013
+  },
+  {
+    "entryId": "marcus-smart-celtics-2020-trash-talkers",
+    "playerId": 116,
+    "name": "Marcus Smart",
+    "number": 36,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Grizzlies",
+      "Lakers",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
     "entryId": "rasheed-wallace-pistons-2008-trash-talkers",
     "playerId": 87,
     "name": "Rasheed Wallace",
@@ -1026,5 +1805,805 @@
     "rings": 1,
     "draftYear": null,
     "season": 2005
+  },
+  {
+    "entryId": "ron-artest-pacers-2003-trash-talkers",
+    "playerId": 639,
+    "name": "Ron Artest",
+    "number": 23,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bulls",
+      "Kings",
+      "Rockets",
+      "Lakers",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "trae-young-hawks-2022-trash-talkers",
+    "playerId": 170,
+    "name": "Trae Young",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Wizards"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "trae-young-hawks-2021-trash-talkers",
+    "playerId": 170,
+    "name": "Trae Young",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Wizards"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "bill-laimbeer-pistons-1987-trash-talkers",
+    "playerId": 356,
+    "name": "Bill Laimbeer",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Cavaliers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "bill-laimbeer-pistons-1984-trash-talkers",
+    "playerId": 356,
+    "name": "Bill Laimbeer",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Cavaliers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "jason-terry-mavericks-2007-trash-talkers",
+    "playerId": 133,
+    "name": "Jason Terry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Hawks",
+      "Celtics",
+      "Nets",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "jason-terry-mavericks-2006-trash-talkers",
+    "playerId": 133,
+    "name": "Jason Terry",
+    "number": 31,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Hawks",
+      "Celtics",
+      "Nets",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "kenyon-martin-nets-2004-trash-talkers",
+    "playerId": 484,
+    "name": "Kenyon Martin",
+    "number": 6,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Nuggets",
+      "Clippers",
+      "Knicks",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "marcus-smart-celtics-2022-trash-talkers",
+    "playerId": 116,
+    "name": "Marcus Smart",
+    "number": 36,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Grizzlies",
+      "Lakers",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "DPOY",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "cedric-maxwell-celtics-1981-trash-talkers",
+    "playerId": 539,
+    "name": "Cedric Maxwell",
+    "number": 31,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Clippers",
+      "Rockets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "pat-beverley-clippers-2020-trash-talkers",
+    "playerId": 411,
+    "name": "Pat Beverley",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Rockets",
+      "Timberwolves",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "sam-cassell-bucks-2000-trash-talkers",
+    "playerId": 196,
+    "name": "Sam Cassell",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Rockets",
+      "Nets",
+      "Timberwolves",
+      "Clippers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "cedric-maxwell-celtics-1982-trash-talkers",
+    "playerId": 539,
+    "name": "Cedric Maxwell",
+    "number": 31,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Clippers",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "kenyon-martin-nets-2003-trash-talkers",
+    "playerId": 484,
+    "name": "Kenyon Martin",
+    "number": 6,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Nuggets",
+      "Clippers",
+      "Knicks",
+      "Bucks"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "pat-beverley-rockets-2017-trash-talkers",
+    "playerId": 411,
+    "name": "Pat Beverley",
+    "number": 2,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Clippers",
+      "Timberwolves",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "xavier-mcdaniel-supersonics-1988-trash-talkers",
+    "playerId": 436,
+    "name": "Xavier McDaniel",
+    "number": 34,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Suns",
+      "Knicks",
+      "Celtics",
+      "Nets"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "matt-barnes-clippers-2015-trash-talkers",
+    "playerId": 1204,
+    "name": "Matt Barnes",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Kings",
+      "76ers",
+      "Warriors",
+      "Suns",
+      "Magic",
+      "Lakers",
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2015
+  },
+  {
+    "entryId": "matt-barnes-magic-2010-trash-talkers",
+    "playerId": 1204,
+    "name": "Matt Barnes",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Clippers",
+      "Kings",
+      "76ers",
+      "Warriors",
+      "Suns",
+      "Lakers",
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2010
+  },
+  {
+    "entryId": "lance-stephenson-pacers-2013-trash-talkers",
+    "playerId": 390,
+    "name": "Lance Stephenson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Grizzlies",
+      "Pelicans",
+      "Lakers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2013
+  },
+  {
+    "entryId": "xavier-mcdaniel-supersonics-1987-trash-talkers",
+    "playerId": 436,
+    "name": "Xavier McDaniel",
+    "number": 34,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Suns",
+      "Knicks",
+      "Celtics",
+      "Nets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "chuck-person-spurs-1996-trash-talkers",
+    "playerId": 4349,
+    "name": "Chuck Person",
+    "number": 45,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Pacers",
+      "Timberwolves",
+      "Hornets",
+      "SuperSonics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1996
+  },
+  {
+    "entryId": "chuck-person-pacers-1987-trash-talkers",
+    "playerId": 4349,
+    "name": "Chuck Person",
+    "number": 45,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Timberwolves",
+      "Spurs",
+      "Hornets",
+      "SuperSonics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1987
+  },
+  {
+    "entryId": "lance-stephenson-pacers-2014-trash-talkers",
+    "playerId": 390,
+    "name": "Lance Stephenson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Grizzlies",
+      "Pelicans",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2014
+  },
+  {
+    "entryId": "stephen-jackson-warriors-2007-trash-talkers",
+    "playerId": 651,
+    "name": "Stephen Jackson",
+    "number": 1,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Nets",
+      "Spurs",
+      "Hawks",
+      "Pacers",
+      "Bobcats",
+      "Clippers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "stephen-jackson-pacers-2005-trash-talkers",
+    "playerId": 651,
+    "name": "Stephen Jackson",
+    "number": 1,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Nets",
+      "Spurs",
+      "Hawks",
+      "Warriors",
+      "Bobcats",
+      "Clippers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "rick-mahorn-pistons-1989-trash-talkers",
+    "playerId": 473,
+    "name": "Rick Mahorn",
+    "number": 44,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bullets",
+      "76ers",
+      "Nets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "rick-mahorn-bullets-1982-trash-talkers",
+    "playerId": 473,
+    "name": "Rick Mahorn",
+    "number": 44,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Pistons",
+      "76ers",
+      "Nets"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "vernon-maxwell-rockets-1994-trash-talkers",
+    "playerId": 664,
+    "name": "Vernon Maxwell",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Spurs",
+      "76ers",
+      "Hornets",
+      "Kings",
+      "SuperSonics"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "vernon-maxwell-rockets-1991-trash-talkers",
+    "playerId": 664,
+    "name": "Vernon Maxwell",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Spurs",
+      "76ers",
+      "Hornets",
+      "Kings",
+      "SuperSonics"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "dillon-brooks-rockets-2025-trash-talkers",
+    "playerId": 512,
+    "name": "Dillon Brooks",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Grizzlies",
+      "Suns"
+    ],
+    "rating": 65,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "dillon-brooks-grizzlies-2022-trash-talkers",
+    "playerId": 512,
+    "name": "Dillon Brooks",
+    "number": 24,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Rockets",
+      "Suns"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
   }
 ]

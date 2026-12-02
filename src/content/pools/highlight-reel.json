@@ -189,6 +189,30 @@
     "season": 1976
   },
   {
+    "entryId": "kobe-bryant-lakers-2009-highlight-reel",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
     "entryId": "shaquille-o-neal-lakers-2002-highlight-reel",
     "playerId": 11,
     "name": "Shaquille O'Neal",
@@ -272,28 +296,29 @@
     "season": 2020
   },
   {
-    "entryId": "victor-wembanyama-spurs-2026-highlight-reel",
-    "playerId": 162,
-    "name": "Victor Wembanyama",
-    "number": 1,
+    "entryId": "kobe-bryant-lakers-2010-highlight-reel",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
     "positions": [
-      "C"
+      "SG",
+      "SF"
     ],
-    "era": "2020s",
-    "team": "Spurs",
+    "era": "1990s-2010s",
+    "team": "Lakers",
     "teams": [
-      "Spurs"
+      "Lakers"
     ],
     "rating": 96,
     "accolades": [
-      "DPOY",
-      "All-NBA",
-      "Rookie of the Year"
+      "MVP",
+      "5x Champion",
+      "2x Finals MVP"
     ],
-    "country": "France",
-    "rings": 0,
-    "draftYear": 2023,
-    "season": 2026
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 2010
   },
   {
     "entryId": "dwyane-wade-heat-2009-highlight-reel",
@@ -380,31 +405,59 @@
     "season": 2017
   },
   {
-    "entryId": "allen-iverson-76ers-2001-highlight-reel",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
+    "entryId": "scottie-pippen-bulls-1996-highlight-reel",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
     "positions": [
-      "SG",
+      "SF",
       "PG"
     ],
-    "era": "1990s-2010s",
-    "team": "76ers",
+    "era": "1980s-2000s",
+    "team": "Bulls",
     "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "charles-barkley-suns-1993-highlight-reel",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
       "76ers",
-      "Nuggets",
-      "Pistons"
+      "Rockets"
     ],
     "rating": 94,
     "accolades": [
       "MVP",
-      "2x Scoring Champ",
-      "3x All-NBA"
+      "8x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1996,
-    "season": 2001
+    "draftYear": 1984,
+    "season": 1993
   },
   {
     "entryId": "clyde-drexler-trail-blazers-1992-highlight-reel",
@@ -429,6 +482,34 @@
     "rings": 0,
     "draftYear": null,
     "season": 1992
+  },
+  {
+    "entryId": "connie-hawkins-pipers-1968-highlight-reel",
+    "playerId": 145,
+    "name": "Connie Hawkins",
+    "number": 42,
+    "positions": [
+      "C",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pipers",
+    "teams": [
+      "Pipers",
+      "Suns",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1968
   },
   {
     "entryId": "derrick-rose-bulls-2011-highlight-reel",
@@ -520,6 +601,36 @@
     "season": 2010
   },
   {
+    "entryId": "paul-george-thunder-2019-highlight-reel",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Pacers",
+      "Clippers",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "5x All-NBA",
+      "Most Improved",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
     "entryId": "russell-westbrook-thunder-2016-highlight-reel",
     "playerId": 48,
     "name": "Russell Westbrook",
@@ -581,6 +692,60 @@
     "season": 2003
   },
   {
+    "entryId": "charles-barkley-76ers-1991-highlight-reel",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "SF",
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 93,
+    "accolades": [
+      "6x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1991
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1995-highlight-reel",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "3x Champion",
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
     "entryId": "tracy-mcgrady-magic-2002-highlight-reel",
     "playerId": 56,
     "name": "Tracy McGrady",
@@ -611,30 +776,6 @@
     "season": 2002
   },
   {
-    "entryId": "victor-wembanyama-spurs-2027-highlight-reel",
-    "playerId": 162,
-    "name": "Victor Wembanyama",
-    "number": 1,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 93,
-    "accolades": [
-      "DPOY",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "France",
-    "rings": 0,
-    "draftYear": 2023,
-    "season": 2027
-  },
-  {
     "entryId": "clyde-drexler-trail-blazers-1991-highlight-reel",
     "playerId": 37,
     "name": "Clyde Drexler",
@@ -657,6 +798,36 @@
     "rings": 0,
     "draftYear": null,
     "season": 1991
+  },
+  {
+    "entryId": "paul-george-pacers-2016-highlight-reel",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 13,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Thunder",
+      "Clippers",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
   },
   {
     "entryId": "vince-carter-raptors-2001-highlight-reel",
@@ -688,33 +859,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2001
-  },
-  {
-    "entryId": "allen-iverson-76ers-2005-highlight-reel",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1990s-2010s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nuggets",
-      "Pistons"
-    ],
-    "rating": 91,
-    "accolades": [
-      "MVP",
-      "4x Scoring Champ",
-      "6x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1996,
-    "season": 2005
   },
   {
     "entryId": "anthony-edwards-timberwolves-2025-highlight-reel",
@@ -819,6 +963,60 @@
     "season": 2014
   },
   {
+    "entryId": "connie-hawkins-pipers-1969-highlight-reel",
+    "playerId": 145,
+    "name": "Connie Hawkins",
+    "number": 42,
+    "positions": [
+      "C",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pipers",
+    "teams": [
+      "Pipers",
+      "Suns",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "david-thompson-nuggets-1978-highlight-reel",
+    "playerId": 548,
+    "name": "David Thompson",
+    "number": 33,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "SuperSonics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
     "entryId": "dominique-wilkins-hawks-1986-highlight-reel",
     "playerId": 38,
     "name": "Dominique Wilkins",
@@ -846,58 +1044,29 @@
     "season": 1986
   },
   {
-    "entryId": "grant-hill-pistons-1999-highlight-reel",
-    "playerId": 75,
-    "name": "Grant Hill",
-    "number": 33,
+    "entryId": "donovan-mitchell-cavaliers-2025-highlight-reel",
+    "playerId": 182,
+    "name": "Donovan Mitchell",
+    "number": 45,
     "positions": [
-      "SF"
+      "SG",
+      "PG"
     ],
-    "era": "1990s-2010s",
-    "team": "Pistons",
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
     "teams": [
-      "Pistons",
-      "Magic",
-      "Suns",
-      "Clippers"
-    ],
-    "rating": 91,
-    "accolades": [
-      "4x All-NBA",
-      "Rookie of the Year",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1999
-  },
-  {
-    "entryId": "grant-hill-pistons-1997-highlight-reel",
-    "playerId": 75,
-    "name": "Grant Hill",
-    "number": 33,
-    "positions": [
-      "SF"
-    ],
-    "era": "1990s-2010s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Magic",
-      "Suns",
-      "Clippers"
+      "Cavaliers",
+      "Jazz"
     ],
     "rating": 91,
     "accolades": [
       "2x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
+      "6x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1997
+    "draftYear": 2017,
+    "season": 2025
   },
   {
     "entryId": "ja-morant-grizzlies-2022-highlight-reel",
@@ -956,6 +1125,196 @@
     "season": 2006
   },
   {
+    "entryId": "amar-e-stoudemire-suns-2005-highlight-reel",
+    "playerId": 82,
+    "name": "Amar'e Stoudemire",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "andre-iguodala-warriors-2015-highlight-reel",
+    "playerId": 118,
+    "name": "Andre Iguodala",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Nuggets",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "baron-davis-warriors-2007-highlight-reel",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Hornets",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "baron-davis-hornets-2004-highlight-reel",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Warriors",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "david-thompson-nuggets-1977-highlight-reel",
+    "playerId": 548,
+    "name": "David Thompson",
+    "number": 33,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "SuperSonics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "deandre-jordan-clippers-2016-highlight-reel",
+    "playerId": 191,
+    "name": "DeAndre Jordan",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Mavericks",
+      "Nets",
+      "Lakers",
+      "Nuggets",
+      "Pelicans"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "deandre-jordan-clippers-2015-highlight-reel",
+    "playerId": 191,
+    "name": "DeAndre Jordan",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Mavericks",
+      "Nets",
+      "Lakers",
+      "Nuggets",
+      "Pelicans"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
     "entryId": "dominique-wilkins-hawks-1993-highlight-reel",
     "playerId": 38,
     "name": "Dominique Wilkins",
@@ -983,32 +1342,78 @@
     "season": 1993
   },
   {
-    "entryId": "kyrie-irving-celtics-2018-highlight-reel",
-    "playerId": 50,
-    "name": "Kyrie Irving",
-    "number": 11,
+    "entryId": "donovan-mitchell-cavaliers-2026-highlight-reel",
+    "playerId": 182,
+    "name": "Donovan Mitchell",
+    "number": 45,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "SF",
+      "PG"
     ],
     "era": "2010s-2020s",
-    "team": "Celtics",
+    "team": "Cavaliers",
     "teams": [
-      "Celtics",
       "Cavaliers",
-      "Nets",
-      "Mavericks"
+      "Jazz"
     ],
     "rating": 90,
     "accolades": [
-      "Champion",
-      "All-NBA",
-      "Rookie of the Year"
+      "3x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": 2011,
-    "season": 2018
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2026
+  },
+  {
+    "entryId": "kevin-johnson-suns-1991-highlight-reel",
+    "playerId": 84,
+    "name": "Kevin Johnson",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "Most Improved",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "kevin-johnson-suns-1990-highlight-reel",
+    "playerId": 84,
+    "name": "Kevin Johnson",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1990
   },
   {
     "entryId": "shawn-kemp-supersonics-1996-highlight-reel",
@@ -1037,6 +1442,60 @@
     "season": 1996
   },
   {
+    "entryId": "amar-e-stoudemire-suns-2008-highlight-reel",
+    "playerId": 82,
+    "name": "Amar'e Stoudemire",
+    "number": 1,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "andre-iguodala-nuggets-2013-highlight-reel",
+    "playerId": 118,
+    "name": "Andre Iguodala",
+    "number": 9,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "76ers",
+      "Warriors",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
     "entryId": "ja-morant-grizzlies-2023-highlight-reel",
     "playerId": 164,
     "name": "Ja Morant",
@@ -1062,59 +1521,133 @@
     "season": 2023
   },
   {
-    "entryId": "kyrie-irving-nets-2021-highlight-reel",
-    "playerId": 50,
-    "name": "Kyrie Irving",
-    "number": 11,
+    "entryId": "john-wall-wizards-2018-highlight-reel",
+    "playerId": 188,
+    "name": "John Wall",
+    "number": 2,
     "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Nets",
-    "teams": [
-      "Nets",
-      "Cavaliers",
-      "Celtics",
-      "Mavericks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Champion",
-      "3x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 2011,
-    "season": 2021
-  },
-  {
-    "entryId": "pete-maravich-jazz-1977-highlight-reel",
-    "playerId": 93,
-    "name": "Pete Maravich",
-    "number": 7,
-    "positions": [
-      "SG",
       "PG"
     ],
-    "era": "1970s-1980s",
-    "team": "Jazz",
+    "era": "2010s-2020s",
+    "team": "Wizards",
     "teams": [
-      "Jazz",
-      "Hawks",
-      "Celtics"
+      "Wizards",
+      "Rockets",
+      "Clippers"
     ],
     "rating": 89,
     "accolades": [
-      "Scoring Champ",
-      "3x All-NBA",
-      "3x All-Star"
+      "All-NBA",
+      "5x All-Star",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1977
+    "season": 2018
+  },
+  {
+    "entryId": "john-wall-wizards-2017-highlight-reel",
+    "playerId": 188,
+    "name": "John Wall",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "josh-smith-hawks-2010-highlight-reel",
+    "playerId": 384,
+    "name": "Josh Smith",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pistons",
+      "Rockets",
+      "Clippers",
+      "Pelicans"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "larry-nance-cavaliers-1993-highlight-reel",
+    "playerId": 432,
+    "name": "Larry Nance",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "larry-nance-cavaliers-1992-highlight-reel",
+    "playerId": 432,
+    "name": "Larry Nance",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
   },
   {
     "entryId": "shawn-kemp-supersonics-1995-highlight-reel",
@@ -1143,6 +1676,57 @@
     "season": 1995
   },
   {
+    "entryId": "steve-francis-rockets-2003-highlight-reel",
+    "playerId": 106,
+    "name": "Steve Francis",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Magic",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "steve-francis-rockets-2001-highlight-reel",
+    "playerId": 106,
+    "name": "Steve Francis",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Magic",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
     "entryId": "zion-williamson-pelicans-2021-highlight-reel",
     "playerId": 169,
     "name": "Zion Williamson",
@@ -1165,30 +1749,199 @@
     "season": 2021
   },
   {
-    "entryId": "pete-maravich-jazz-1976-highlight-reel",
-    "playerId": 93,
-    "name": "Pete Maravich",
-    "number": 7,
+    "entryId": "demar-derozan-bulls-2022-highlight-reel",
+    "playerId": 107,
+    "name": "DeMar DeRozan",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Raptors",
+      "Spurs",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "demar-derozan-raptors-2018-highlight-reel",
+    "playerId": 107,
+    "name": "DeMar DeRozan",
+    "number": 10,
     "positions": [
       "SG",
-      "PG"
+      "SF",
+      "PF"
     ],
-    "era": "1970s-1980s",
-    "team": "Jazz",
+    "era": "2010s-2020s",
+    "team": "Raptors",
     "teams": [
-      "Jazz",
-      "Hawks",
-      "Celtics"
+      "Raptors",
+      "Spurs",
+      "Bulls",
+      "Kings",
+      "Nuggets"
     ],
     "rating": 88,
     "accolades": [
       "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "jr-smith-nuggets-2009-highlight-reel",
+    "playerId": 389,
+    "name": "JR Smith",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Hornets",
+      "Knicks",
+      "Cavaliers",
+      "Lakers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "josh-smith-hawks-2012-highlight-reel",
+    "playerId": 384,
+    "name": "Josh Smith",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pistons",
+      "Rockets",
+      "Clippers",
+      "Pelicans"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "tom-chambers-suns-1990-highlight-reel",
+    "playerId": 359,
+    "name": "Tom Chambers",
+    "number": 24,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Clippers",
+      "SuperSonics",
+      "Jazz",
+      "Hornets",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1990
+  },
+  {
+    "entryId": "tom-chambers-suns-1989-highlight-reel",
+    "playerId": 359,
+    "name": "Tom Chambers",
+    "number": 24,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Clippers",
+      "SuperSonics",
+      "Jazz",
+      "Hornets",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
       "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1976
+    "season": 1989
+  },
+  {
+    "entryId": "zach-lavine-bulls-2021-highlight-reel",
+    "playerId": 108,
+    "name": "Zach LaVine",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
   },
   {
     "entryId": "zion-williamson-pelicans-2023-highlight-reel",
@@ -1259,6 +2012,31 @@
     "rings": 1,
     "draftYear": null,
     "season": 2023
+  },
+  {
+    "entryId": "zach-lavine-bulls-2022-highlight-reel",
+    "playerId": 108,
+    "name": "Zach LaVine",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
   },
   {
     "entryId": "jason-richardson-suns-2010-highlight-reel",
@@ -1336,52 +2114,48 @@
     "season": 2009
   },
   {
-    "entryId": "jason-williams-heat-2006-highlight-reel",
-    "playerId": 5631,
-    "name": "Jason Williams",
-    "number": 55,
+    "entryId": "darryl-dawkins-nets-1984-highlight-reel",
+    "playerId": 1989,
+    "name": "Darryl Dawkins",
+    "number": 53,
     "positions": [
-      "PG"
+      "C"
     ],
-    "era": "1990s-2010s",
-    "team": "Heat",
+    "era": "1970s-1980s",
+    "team": "Nets",
     "teams": [
-      "Heat",
-      "Kings",
-      "Grizzlies",
-      "Magic"
-    ],
-    "rating": 84,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1998,
-    "season": 2006
-  },
-  {
-    "entryId": "jason-williams-grizzlies-2005-highlight-reel",
-    "playerId": 5631,
-    "name": "Jason Williams",
-    "number": 2,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s-2010s",
-    "team": "Grizzlies",
-    "teams": [
-      "Grizzlies",
-      "Kings",
-      "Heat",
-      "Magic"
+      "Nets",
+      "76ers",
+      "Pistons"
     ],
     "rating": 82,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": 1998,
-    "season": 2005
+    "draftYear": 1975,
+    "season": 1984
+  },
+  {
+    "entryId": "darryl-dawkins-76ers-1978-highlight-reel",
+    "playerId": 1989,
+    "name": "Darryl Dawkins",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1975,
+    "season": 1978
   },
   {
     "entryId": "nate-robinson-bulls-2013-highlight-reel",
@@ -1451,5 +2225,320 @@
     "rings": 0,
     "draftYear": null,
     "season": 1986
+  },
+  {
+    "entryId": "gerald-green-suns-2014-highlight-reel",
+    "playerId": 2592,
+    "name": "Gerald Green",
+    "number": 14,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Celtics",
+      "Rockets",
+      "Mavericks",
+      "Nets",
+      "Pacers",
+      "Heat"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2014
+  },
+  {
+    "entryId": "isaiah-rider-trail-blazers-1998-highlight-reel",
+    "playerId": 4581,
+    "name": "Isaiah Rider",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Timberwolves",
+      "Hawks",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
+    "season": 1998
+  },
+  {
+    "entryId": "derrick-jones-jr-heat-2020-highlight-reel",
+    "playerId": 394,
+    "name": "Derrick Jones Jr.",
+    "number": 5,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Suns",
+      "Trail Blazers",
+      "Bulls",
+      "Mavericks",
+      "Clippers"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "gerald-green-nets-2012-highlight-reel",
+    "playerId": 2592,
+    "name": "Gerald Green",
+    "number": 14,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Celtics",
+      "Rockets",
+      "Mavericks",
+      "Pacers",
+      "Suns",
+      "Heat"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2012
+  },
+  {
+    "entryId": "isaiah-rider-hawks-2000-highlight-reel",
+    "playerId": 4581,
+    "name": "Isaiah Rider",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Timberwolves",
+      "Trail Blazers",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
+    "season": 2000
+  },
+  {
+    "entryId": "derrick-jones-jr-clippers-2025-highlight-reel",
+    "playerId": 394,
+    "name": "Derrick Jones Jr.",
+    "number": 55,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Suns",
+      "Heat",
+      "Trail Blazers",
+      "Bulls",
+      "Mavericks"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "shannon-brown-lakers-2010-highlight-reel",
+    "playerId": 1529,
+    "name": "Shannon Brown",
+    "number": 12,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Cavaliers",
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 70,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2006,
+    "season": 2010
+  },
+  {
+    "entryId": "shannon-brown-suns-2012-highlight-reel",
+    "playerId": 1529,
+    "name": "Shannon Brown",
+    "number": 26,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Cavaliers",
+      "Lakers",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 68,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2006,
+    "season": 2012
+  },
+  {
+    "entryId": "shaedon-sharpe-trail-blazers-2025-highlight-reel",
+    "playerId": 4854,
+    "name": "Shaedon Sharpe",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2025
+  },
+  {
+    "entryId": "harold-miner-heat-1994-highlight-reel",
+    "playerId": 3920,
+    "name": "Harold Miner",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers"
+    ],
+    "rating": 66,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1994
+  },
+  {
+    "entryId": "harold-miner-heat-1993-highlight-reel",
+    "playerId": 3920,
+    "name": "Harold Miner",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers"
+    ],
+    "rating": 66,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1993
+  },
+  {
+    "entryId": "mac-mcclung-76ers-2023-highlight-reel",
+    "playerId": 3761,
+    "name": "Mac McClung",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Lakers",
+      "Magic",
+      "Bulls"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "shaedon-sharpe-trail-blazers-2026-highlight-reel",
+    "playerId": 4854,
+    "name": "Shaedon Sharpe",
+    "number": 17,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2026
   }
 ]

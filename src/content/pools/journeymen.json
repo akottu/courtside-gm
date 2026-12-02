@@ -28,33 +28,33 @@
     "season": 2013
   },
   {
-    "entryId": "lebron-james-cavaliers-2016-journeymen",
+    "entryId": "lebron-james-lakers-2020-journeymen",
     "playerId": 2,
     "name": "LeBron James",
     "number": 23,
     "positions": [
-      "SF",
-      "PF",
-      "PG"
+      "PG",
+      "SG",
+      "SF"
     ],
     "era": "2000s-2020s",
-    "team": "Cavaliers",
+    "team": "Lakers",
     "teams": [
+      "Lakers",
       "Cavaliers",
       "Heat",
-      "Lakers",
       "76ers"
     ],
     "rating": 98,
     "accolades": [
       "4x MVP",
-      "3x Champion",
-      "3x Finals MVP"
+      "4x Champion",
+      "4x Finals MVP"
     ],
     "country": "USA",
-    "rings": 3,
+    "rings": 4,
     "draftYear": 2003,
-    "season": 2016
+    "season": 2020
   },
   {
     "entryId": "shaquille-o-neal-lakers-2000-journeymen",
@@ -234,36 +234,6 @@
     "season": 2019
   },
   {
-    "entryId": "kevin-durant-warriors-2018-journeymen",
-    "playerId": 16,
-    "name": "Kevin Durant",
-    "number": 35,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s-2020s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "SuperSonics",
-      "Thunder",
-      "Nets",
-      "Suns",
-      "Rockets"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "2x Champion",
-      "2x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": 2007,
-    "season": 2018
-  },
-  {
     "entryId": "kevin-durant-thunder-2014-journeymen",
     "playerId": 16,
     "name": "Kevin Durant",
@@ -292,6 +262,36 @@
     "rings": 0,
     "draftYear": 2007,
     "season": 2014
+  },
+  {
+    "entryId": "kevin-durant-warriors-2018-journeymen",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2018
   },
   {
     "entryId": "russell-westbrook-thunder-2017-journeymen",
@@ -1534,18 +1534,19 @@
     "season": 2015
   },
   {
-    "entryId": "baron-davis-warriors-2007-journeymen",
+    "entryId": "baron-davis-hornets-2004-journeymen",
     "playerId": 105,
     "name": "Baron Davis",
-    "number": 5,
+    "number": 1,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2000s-2010s",
-    "team": "Warriors",
+    "team": "Hornets",
     "teams": [
-      "Warriors",
       "Hornets",
+      "Warriors",
       "Clippers",
       "Knicks"
     ],
@@ -1557,7 +1558,7 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2007
+    "season": 2004
   },
   {
     "entryId": "baron-davis-hornets-2002-journeymen",
@@ -1640,6 +1641,34 @@
     "season": 1988
   },
   {
+    "entryId": "eddie-jones-lakers-1998-journeymen",
+    "playerId": 367,
+    "name": "Eddie Jones",
+    "number": 6,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hornets",
+      "Heat",
+      "Grizzlies",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
     "entryId": "eddie-jones-hornets-2000-journeymen",
     "playerId": 367,
     "name": "Eddie Jones",
@@ -1667,34 +1696,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2000
-  },
-  {
-    "entryId": "eddie-jones-lakers-1998-journeymen",
-    "playerId": 367,
-    "name": "Eddie Jones",
-    "number": 6,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Hornets",
-      "Heat",
-      "Grizzlies",
-      "Mavericks"
-    ],
-    "rating": 90,
-    "accolades": [
-      "2x All-Star",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1998
   },
   {
     "entryId": "horace-grant-bulls-1992-journeymen",
@@ -2111,19 +2112,19 @@
     "season": 1991
   },
   {
-    "entryId": "andre-iguodala-76ers-2012-journeymen",
+    "entryId": "andre-iguodala-nuggets-2013-journeymen",
     "playerId": 118,
     "name": "Andre Iguodala",
     "number": 9,
     "positions": [
-      "SF",
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2000s-2020s",
-    "team": "76ers",
+    "team": "Nuggets",
     "teams": [
-      "76ers",
       "Nuggets",
+      "76ers",
       "Warriors",
       "Heat"
     ],
@@ -2135,7 +2136,7 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2012
+    "season": 2013
   },
   {
     "entryId": "archie-clark-bullets-1972-journeymen",
@@ -2497,6 +2498,33 @@
     "season": 1999
   },
   {
+    "entryId": "demarcus-cousins-pelicans-2018-journeymen",
+    "playerId": 70,
+    "name": "DeMarcus Cousins",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Kings",
+      "Warriors",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
     "entryId": "demarcus-cousins-kings-2017-journeymen",
     "playerId": 70,
     "name": "DeMarcus Cousins",
@@ -2523,33 +2551,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2017
-  },
-  {
-    "entryId": "demarcus-cousins-pelicans-2018-journeymen",
-    "playerId": 70,
-    "name": "DeMarcus Cousins",
-    "number": 0,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Pelicans",
-    "teams": [
-      "Pelicans",
-      "Kings",
-      "Warriors",
-      "Rockets",
-      "Bucks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2018
   },
   {
     "entryId": "derek-harper-mavericks-1987-journeymen",
@@ -3180,33 +3181,6 @@
     "season": 1974
   },
   {
-    "entryId": "stephon-marbury-nets-2001-journeymen",
-    "playerId": 127,
-    "name": "Stephon Marbury",
-    "number": 33,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s-2000s",
-    "team": "Nets",
-    "teams": [
-      "Nets",
-      "Timberwolves",
-      "Suns",
-      "Knicks",
-      "Celtics"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2001
-  },
-  {
     "entryId": "stephon-marbury-knicks-2005-journeymen",
     "playerId": 127,
     "name": "Stephon Marbury",
@@ -3232,6 +3206,33 @@
     "rings": 0,
     "draftYear": null,
     "season": 2005
+  },
+  {
+    "entryId": "stephon-marbury-nets-2001-journeymen",
+    "playerId": 127,
+    "name": "Stephon Marbury",
+    "number": 33,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Timberwolves",
+      "Suns",
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
   },
   {
     "entryId": "steve-smith-trail-blazers-2000-journeymen",
@@ -3512,33 +3513,6 @@
     "season": 2002
   },
   {
-    "entryId": "bailey-howell-bullets-1966-journeymen",
-    "playerId": 325,
-    "name": "Bailey Howell",
-    "number": 15,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1960s-1970s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Pistons",
-      "Celtics",
-      "76ers"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1966
-  },
-  {
     "entryId": "bailey-howell-celtics-1967-journeymen",
     "playerId": 325,
     "name": "Bailey Howell",
@@ -3564,6 +3538,33 @@
     "rings": 0,
     "draftYear": null,
     "season": 1967
+  },
+  {
+    "entryId": "bailey-howell-bullets-1966-journeymen",
+    "playerId": 325,
+    "name": "Bailey Howell",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Pistons",
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1966
   },
   {
     "entryId": "ben-wallace-bulls-2007-journeymen",
@@ -3976,31 +3977,6 @@
     "season": 2013
   },
   {
-    "entryId": "david-west-hornets-2008-journeymen",
-    "playerId": 121,
-    "name": "David West",
-    "number": 30,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets",
-      "Pacers",
-      "Spurs",
-      "Warriors"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2008
-  },
-  {
     "entryId": "david-west-pacers-2014-journeymen",
     "playerId": 121,
     "name": "David West",
@@ -4024,6 +4000,31 @@
     "rings": 0,
     "draftYear": null,
     "season": 2014
+  },
+  {
+    "entryId": "david-west-hornets-2008-journeymen",
+    "playerId": 121,
+    "name": "David West",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Pacers",
+      "Spurs",
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
   },
   {
     "entryId": "demar-derozan-bulls-2022-journeymen",
@@ -4190,7 +4191,7 @@
     "season": 2009
   },
   {
-    "entryId": "dikembe-mutombo-nuggets-1996-journeymen",
+    "entryId": "dikembe-mutombo-76ers-2002-journeymen",
     "playerId": 86,
     "name": "Dikembe Mutombo",
     "number": 55,
@@ -4198,25 +4199,25 @@
       "C"
     ],
     "era": "1990s-2000s",
-    "team": "Nuggets",
+    "team": "76ers",
     "teams": [
+      "76ers",
       "Nuggets",
       "Hawks",
-      "76ers",
       "Nets",
       "Knicks",
       "Rockets"
     ],
     "rating": 88,
     "accolades": [
-      "DPOY",
-      "3x All-Star",
-      "All-Defense"
+      "4x DPOY",
+      "3x All-NBA",
+      "8x All-Star"
     ],
     "country": "DR Congo",
     "rings": 0,
     "draftYear": null,
-    "season": 1996
+    "season": 2002
   },
   {
     "entryId": "don-buse-pacers-1977-journeymen",
@@ -4923,6 +4924,34 @@
     "season": 2018
   },
   {
+    "entryId": "rod-strickland-trail-blazers-1996-journeymen",
+    "playerId": 429,
+    "name": "Rod Strickland",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Knicks",
+      "Spurs",
+      "Bullets",
+      "Wizards",
+      "Heat",
+      "Timberwolves",
+      "Magic",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
     "entryId": "rod-strickland-wizards-1998-journeymen",
     "playerId": 429,
     "name": "Rod Strickland",
@@ -4953,48 +4982,21 @@
     "season": 1998
   },
   {
-    "entryId": "rod-strickland-trail-blazers-1996-journeymen",
-    "playerId": 429,
-    "name": "Rod Strickland",
-    "number": 1,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s-2000s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Knicks",
-      "Spurs",
-      "Bullets",
-      "Wizards",
-      "Heat",
-      "Timberwolves",
-      "Magic",
-      "Rockets"
-    ],
-    "rating": 88,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1996
-  },
-  {
-    "entryId": "ron-artest-rockets-2009-journeymen",
+    "entryId": "ron-artest-kings-2007-journeymen",
     "playerId": 639,
     "name": "Ron Artest",
-    "number": 96,
+    "number": 93,
     "positions": [
-      "SF"
+      "SF",
+      "PF"
     ],
     "era": "2000s-2010s",
-    "team": "Rockets",
+    "team": "Kings",
     "teams": [
-      "Rockets",
+      "Kings",
       "Bulls",
       "Pacers",
-      "Kings",
+      "Rockets",
       "Lakers",
       "Knicks"
     ],
@@ -5007,7 +5009,7 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2009
+    "season": 2007
   },
   {
     "entryId": "russell-westbrook-rockets-2020-journeymen",
@@ -5096,35 +5098,6 @@
     "season": 1983
   },
   {
-    "entryId": "trevor-ariza-wizards-2014-journeymen",
-    "playerId": 1118,
-    "name": "Trevor Ariza",
-    "number": 1,
-    "positions": [
-      "SF"
-    ],
-    "era": "2000s-2020s",
-    "team": "Wizards",
-    "teams": [
-      "Wizards",
-      "Knicks",
-      "Magic",
-      "Lakers",
-      "Rockets",
-      "Hornets",
-      "Trail Blazers",
-      "Heat"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 2004,
-    "season": 2014
-  },
-  {
     "entryId": "trevor-ariza-rockets-2015-journeymen",
     "playerId": 1118,
     "name": "Trevor Ariza",
@@ -5152,6 +5125,35 @@
     "rings": 1,
     "draftYear": 2004,
     "season": 2015
+  },
+  {
+    "entryId": "trevor-ariza-wizards-2014-journeymen",
+    "playerId": 1118,
+    "name": "Trevor Ariza",
+    "number": 1,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Knicks",
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hornets",
+      "Trail Blazers",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2014
   },
   {
     "entryId": "world-b-free-cavaliers-1985-journeymen",
@@ -6393,31 +6395,6 @@
     "season": 2001
   },
   {
-    "entryId": "jason-richardson-warriors-2006-journeymen",
-    "playerId": 382,
-    "name": "Jason Richardson",
-    "number": 23,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Bobcats",
-      "Suns",
-      "Magic",
-      "76ers"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2006
-  },
-  {
     "entryId": "jason-richardson-suns-2010-journeymen",
     "playerId": 382,
     "name": "Jason Richardson",
@@ -6441,6 +6418,31 @@
     "rings": 0,
     "draftYear": null,
     "season": 2010
+  },
+  {
+    "entryId": "jason-richardson-warriors-2006-journeymen",
+    "playerId": 382,
+    "name": "Jason Richardson",
+    "number": 23,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bobcats",
+      "Suns",
+      "Magic",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
   },
   {
     "entryId": "jason-terry-hawks-2002-journeymen",
@@ -6469,30 +6471,33 @@
     "season": 2002
   },
   {
-    "entryId": "joe-johnson-suns-2005-journeymen",
+    "entryId": "joe-johnson-nets-2014-journeymen",
     "playerId": 73,
     "name": "Joe Johnson",
-    "number": 2,
+    "number": 7,
     "positions": [
-      "SF",
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2000s-2020s",
-    "team": "Suns",
+    "team": "Nets",
     "teams": [
-      "Suns",
-      "Celtics",
-      "Hawks",
       "Nets",
+      "Celtics",
+      "Suns",
+      "Hawks",
       "Heat",
       "Jazz"
     ],
     "rating": 86,
-    "accolades": [],
+    "accolades": [
+      "All-NBA",
+      "7x All-Star"
+    ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2005
+    "season": 2014
   },
   {
     "entryId": "john-lucas-bucks-1987-journeymen",
@@ -6859,31 +6864,29 @@
     "season": 2000
   },
   {
-    "entryId": "ron-harper-bulls-1998-journeymen",
+    "entryId": "ron-harper-clippers-1990-journeymen",
     "playerId": 640,
     "name": "Ron Harper",
-    "number": 9,
+    "number": 4,
     "positions": [
-      "PG",
       "SG",
-      "SF"
+      "SF",
+      "PG"
     ],
     "era": "1980s-2000s",
-    "team": "Bulls",
+    "team": "Clippers",
     "teams": [
-      "Bulls",
-      "Cavaliers",
       "Clippers",
+      "Cavaliers",
+      "Bulls",
       "Lakers"
     ],
     "rating": 86,
-    "accolades": [
-      "3x Champion"
-    ],
+    "accolades": [],
     "country": "USA",
-    "rings": 3,
+    "rings": 0,
     "draftYear": null,
-    "season": 1998
+    "season": 1990
   },
   {
     "entryId": "rudy-gay-kings-2015-journeymen",
@@ -7581,31 +7584,6 @@
     "season": 1990
   },
   {
-    "entryId": "darren-collison-pacers-2018-journeymen",
-    "playerId": 1781,
-    "name": "Darren Collison",
-    "number": 2,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers",
-      "Hornets",
-      "Mavericks",
-      "Clippers",
-      "Kings",
-      "Lakers"
-    ],
-    "rating": 85,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2009,
-    "season": 2018
-  },
-  {
     "entryId": "darren-collison-kings-2015-journeymen",
     "playerId": 1781,
     "name": "Darren Collison",
@@ -7629,6 +7607,31 @@
     "rings": 0,
     "draftYear": 2009,
     "season": 2015
+  },
+  {
+    "entryId": "darren-collison-pacers-2018-journeymen",
+    "playerId": 1781,
+    "name": "Darren Collison",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Mavericks",
+      "Clippers",
+      "Kings",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2018
   },
   {
     "entryId": "dave-robisch-cavaliers-1980-journeymen",
@@ -8666,34 +8669,6 @@
     "season": 2009
   },
   {
-    "entryId": "nick-van-exel-nuggets-2001-journeymen",
-    "playerId": 366,
-    "name": "Nick Van Exel",
-    "number": 31,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1990s-2000s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets",
-      "Lakers",
-      "Mavericks",
-      "Warriors",
-      "Trail Blazers",
-      "Spurs"
-    ],
-    "rating": 85,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2001
-  },
-  {
     "entryId": "nick-van-exel-lakers-1998-journeymen",
     "playerId": 366,
     "name": "Nick Van Exel",
@@ -8722,6 +8697,34 @@
     "season": 1998
   },
   {
+    "entryId": "nick-van-exel-nuggets-2001-journeymen",
+    "playerId": 366,
+    "name": "Nick Van Exel",
+    "number": 31,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Lakers",
+      "Mavericks",
+      "Warriors",
+      "Trail Blazers",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
     "entryId": "nicolas-batum-clippers-2021-journeymen",
     "playerId": 622,
     "name": "Nicolas Batum",
@@ -8744,31 +8747,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2021
-  },
-  {
-    "entryId": "orlando-woolridge-bulls-1986-journeymen",
-    "playerId": 5743,
-    "name": "Orlando Woolridge",
-    "number": 0,
-    "positions": [
-      "SF"
-    ],
-    "era": "1980s-1990s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Nets",
-      "Lakers",
-      "Nuggets",
-      "Pistons",
-      "76ers"
-    ],
-    "rating": 85,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1981,
-    "season": 1986
   },
   {
     "entryId": "orlando-woolridge-nets-1987-journeymen",
@@ -8794,6 +8772,31 @@
     "rings": 0,
     "draftYear": 1981,
     "season": 1987
+  },
+  {
+    "entryId": "orlando-woolridge-bulls-1986-journeymen",
+    "playerId": 5743,
+    "name": "Orlando Woolridge",
+    "number": 0,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Nets",
+      "Lakers",
+      "Nuggets",
+      "Pistons",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1986
   },
   {
     "entryId": "p-j-brown-heat-1999-journeymen",
@@ -8979,6 +8982,31 @@
     "season": 2000
   },
   {
+    "entryId": "thaddeus-young-76ers-2013-journeymen",
+    "playerId": 458,
+    "name": "Thaddeus Young",
+    "number": 21,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets",
+      "Pacers",
+      "Bulls",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
     "entryId": "thaddeus-young-bulls-2021-journeymen",
     "playerId": 458,
     "name": "Thaddeus Young",
@@ -9003,31 +9031,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2021
-  },
-  {
-    "entryId": "thaddeus-young-76ers-2013-journeymen",
-    "playerId": 458,
-    "name": "Thaddeus Young",
-    "number": 21,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2000s-2020s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nets",
-      "Pacers",
-      "Bulls",
-      "Raptors"
-    ],
-    "rating": 85,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2013
   },
   {
     "entryId": "tobias-harris-pistons-2017-journeymen",
@@ -9290,7 +9293,7 @@
     "season": 2021
   },
   {
-    "entryId": "clyde-lovellette-royals-1958-journeymen",
+    "entryId": "clyde-lovellette-lakers-1957-journeymen",
     "playerId": 3585,
     "name": "Clyde Lovellette",
     "number": 34,
@@ -9298,10 +9301,10 @@
       "C"
     ],
     "era": "1950s-1960s",
-    "team": "Royals",
+    "team": "Lakers",
     "teams": [
-      "Royals",
       "Lakers",
+      "Royals",
       "Hawks",
       "Celtics"
     ],
@@ -9314,7 +9317,7 @@
     "country": "USA",
     "rings": 1,
     "draftYear": 1952,
-    "season": 1958
+    "season": 1957
   },
   {
     "entryId": "d-angelo-russell-warriors-2020-journeymen",
@@ -9577,29 +9580,27 @@
     "season": 2026
   },
   {
-    "entryId": "ed-sadowski-warriors-1949-journeymen",
+    "entryId": "ed-sadowski-rebels-1947-journeymen",
     "playerId": 4723,
     "name": "Ed Sadowski",
-    "number": 14,
+    "number": 7,
     "positions": [
       "SF"
     ],
     "era": "1940s-1950s",
-    "team": "Warriors",
+    "team": "Rebels",
     "teams": [
-      "Warriors",
       "Rebels",
       "Celtics",
+      "Warriors",
       "Bullets"
     ],
     "rating": 84,
-    "accolades": [
-      "All-NBA"
-    ],
+    "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1949
+    "season": 1947
   },
   {
     "entryId": "eddie-johnson-suns-1989-journeymen",
@@ -9777,32 +9778,31 @@
     "season": 2004
   },
   {
-    "entryId": "jr-smith-cavaliers-2016-journeymen",
+    "entryId": "jr-smith-knicks-2013-journeymen",
     "playerId": 389,
     "name": "JR Smith",
-    "number": 5,
+    "number": 8,
     "positions": [
       "SG",
       "SF"
     ],
     "era": "2000s-2020s",
-    "team": "Cavaliers",
+    "team": "Knicks",
     "teams": [
-      "Cavaliers",
+      "Knicks",
       "Hornets",
       "Nuggets",
-      "Knicks",
+      "Cavaliers",
       "Lakers"
     ],
     "rating": 84,
     "accolades": [
-      "Champion",
       "Sixth Man of the Year"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null,
-    "season": 2016
+    "season": 2013
   },
   {
     "entryId": "jalen-rose-pacers-2000-journeymen",
@@ -10027,7 +10027,7 @@
     "season": 2000
   },
   {
-    "entryId": "jonas-valanciunas-raptors-2018-journeymen",
+    "entryId": "jonas-valanciunas-pelicans-2022-journeymen",
     "playerId": 153,
     "name": "Jonas Valanciunas",
     "number": 17,
@@ -10035,11 +10035,11 @@
       "C"
     ],
     "era": "2010s-2020s",
-    "team": "Raptors",
+    "team": "Pelicans",
     "teams": [
+      "Pelicans",
       "Raptors",
       "Grizzlies",
-      "Pelicans",
       "Wizards",
       "Nuggets"
     ],
@@ -10048,7 +10048,7 @@
     "country": "Lithuania",
     "rings": 0,
     "draftYear": null,
-    "season": 2018
+    "season": 2022
   },
   {
     "entryId": "julius-randle-timberwolves-2025-journeymen",
@@ -10156,33 +10156,6 @@
     "season": 2018
   },
   {
-    "entryId": "lester-conner-warriors-1984-journeymen",
-    "playerId": 1813,
-    "name": "Lester Conner",
-    "number": 15,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1980s-1990s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Rockets",
-      "Nets",
-      "Bucks",
-      "Clippers",
-      "Pacers",
-      "Lakers"
-    ],
-    "rating": 84,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1982,
-    "season": 1984
-  },
-  {
     "entryId": "lester-conner-nets-1989-journeymen",
     "playerId": 1813,
     "name": "Lester Conner",
@@ -10208,6 +10181,33 @@
     "rings": 0,
     "draftYear": 1982,
     "season": 1989
+  },
+  {
+    "entryId": "lester-conner-warriors-1984-journeymen",
+    "playerId": 1813,
+    "name": "Lester Conner",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Rockets",
+      "Nets",
+      "Bucks",
+      "Clippers",
+      "Pacers",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1984
   },
   {
     "entryId": "luol-deng-heat-2016-journeymen",
@@ -10742,32 +10742,30 @@
     "season": 2023
   },
   {
-    "entryId": "christian-laettner-wizards-2003-journeymen",
+    "entryId": "christian-laettner-timberwolves-1994-journeymen",
     "playerId": 3425,
     "name": "Christian Laettner",
-    "number": 44,
+    "number": 32,
     "positions": [
       "PF",
       "C"
     ],
     "era": "1990s-2000s",
-    "team": "Wizards",
+    "team": "Timberwolves",
     "teams": [
-      "Wizards",
       "Timberwolves",
       "Hawks",
       "Pistons",
       "Mavericks",
+      "Wizards",
       "Heat"
     ],
     "rating": 83,
-    "accolades": [
-      "All-Star"
-    ],
+    "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": 1992,
-    "season": 2003
+    "season": 1994
   },
   {
     "entryId": "dana-barros-celtics-1998-journeymen",
@@ -10822,21 +10820,21 @@
     "season": 1995
   },
   {
-    "entryId": "derrick-rose-pistons-2020-journeymen",
+    "entryId": "derrick-rose-knicks-2021-journeymen",
     "playerId": 337,
     "name": "Derrick Rose",
-    "number": 25,
+    "number": 4,
     "positions": [
       "PG"
     ],
     "era": "2000s-2020s",
-    "team": "Pistons",
+    "team": "Knicks",
     "teams": [
-      "Pistons",
-      "Bulls",
       "Knicks",
+      "Bulls",
       "Cavaliers",
       "Timberwolves",
+      "Pistons",
       "Grizzlies"
     ],
     "rating": 83,
@@ -10848,7 +10846,7 @@
     "country": "USA",
     "rings": 0,
     "draftYear": 2008,
-    "season": 2020
+    "season": 2021
   },
   {
     "entryId": "jae-crowder-suns-2021-journeymen",
@@ -11216,7 +11214,7 @@
     "season": 2022
   },
   {
-    "entryId": "walt-williams-raptors-1997-journeymen",
+    "entryId": "walt-williams-trail-blazers-1999-journeymen",
     "playerId": 490,
     "name": "Walt Williams",
     "number": 42,
@@ -11225,11 +11223,11 @@
       "SG"
     ],
     "era": "1990s-2000s",
-    "team": "Raptors",
+    "team": "Trail Blazers",
     "teams": [
-      "Raptors",
-      "Kings",
       "Trail Blazers",
+      "Kings",
+      "Raptors",
       "Rockets",
       "Mavericks"
     ],
@@ -11238,7 +11236,7 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1997
+    "season": 1999
   },
   {
     "entryId": "wesley-person-suns-1997-journeymen",
@@ -12426,29 +12424,29 @@
     "season": 1996
   },
   {
-    "entryId": "grayson-allen-bucks-2023-journeymen",
+    "entryId": "grayson-allen-hornets-2027-journeymen",
     "playerId": 569,
     "name": "Grayson Allen",
-    "number": 12,
+    "number": 8,
     "positions": [
       "SG",
-      "SF"
+      "PG"
     ],
     "era": "2010s-2020s",
-    "team": "Bucks",
+    "team": "Hornets",
     "teams": [
-      "Bucks",
+      "Hornets",
       "Jazz",
       "Grizzlies",
-      "Suns",
-      "Hornets"
+      "Bucks",
+      "Suns"
     ],
     "rating": 80,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2023
+    "season": 2027
   },
   {
     "entryId": "larry-hughes-76ers-1999-journeymen",

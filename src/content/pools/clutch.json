@@ -1,5 +1,30 @@
 [
   {
+    "entryId": "kareem-abdul-jabbar-bucks-1971-clutch",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
     "entryId": "lebron-james-heat-2013-clutch",
     "playerId": 2,
     "name": "LeBron James",
@@ -182,6 +207,35 @@
     "season": 1998
   },
   {
+    "entryId": "shaquille-o-neal-lakers-2000-clutch",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
     "entryId": "hakeem-olajuwon-rockets-1994-clutch",
     "playerId": 13,
     "name": "Hakeem Olajuwon",
@@ -257,6 +311,35 @@
     "season": 1987
   },
   {
+    "entryId": "shaquille-o-neal-lakers-2002-clutch",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1992,
+    "season": 2002
+  },
+  {
     "entryId": "stephen-curry-warriors-2015-clutch",
     "playerId": 17,
     "name": "Stephen Curry",
@@ -281,31 +364,53 @@
     "season": 2015
   },
   {
-    "entryId": "dwyane-wade-heat-2006-clutch",
-    "playerId": 20,
-    "name": "Dwyane Wade",
-    "number": 3,
+    "entryId": "bill-russell-celtics-1965-clutch",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
     "positions": [
-      "SG",
-      "PG"
+      "C"
     ],
-    "era": "2000s-2010s",
-    "team": "Heat",
+    "era": "1950s-1960s",
+    "team": "Celtics",
     "teams": [
-      "Heat",
-      "Bulls",
-      "Cavaliers"
+      "Celtics"
     ],
     "rating": 96,
     "accolades": [
-      "Champion",
-      "Finals MVP",
-      "2x All-NBA"
+      "5x MVP",
+      "8x Champion",
+      "8x All-NBA"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": 2003,
-    "season": 2006
+    "rings": 8,
+    "draftYear": null,
+    "season": 1965
+  },
+  {
+    "entryId": "kareem-abdul-jabbar-lakers-1980-clutch",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Bucks"
+    ],
+    "rating": 96,
+    "accolades": [
+      "6x MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1980
   },
   {
     "entryId": "kobe-bryant-lakers-2010-clutch",
@@ -431,33 +536,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 2011
-  },
-  {
-    "entryId": "dwyane-wade-heat-2009-clutch",
-    "playerId": 20,
-    "name": "Dwyane Wade",
-    "number": 3,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2000s-2010s",
-    "team": "Heat",
-    "teams": [
-      "Heat",
-      "Bulls",
-      "Cavaliers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 2003,
-    "season": 2009
   },
   {
     "entryId": "hakeem-olajuwon-rockets-1993-clutch",
@@ -599,59 +677,6 @@
     "season": 2014
   },
   {
-    "entryId": "luka-doncic-mavericks-2024-clutch",
-    "playerId": 43,
-    "name": "Luka Doncic",
-    "number": 77,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Lakers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "Scoring Champ",
-      "5x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "Slovenia",
-    "rings": 0,
-    "draftYear": 2018,
-    "season": 2024
-  },
-  {
-    "entryId": "allen-iverson-76ers-2001-clutch",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1990s-2010s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nuggets",
-      "Pistons"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "2x Scoring Champ",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1996,
-    "season": 2001
-  },
-  {
     "entryId": "dirk-nowitzki-mavericks-2007-clutch",
     "playerId": 18,
     "name": "Dirk Nowitzki",
@@ -727,55 +752,28 @@
     "season": 1969
   },
   {
-    "entryId": "john-havlicek-celtics-1974-clutch",
-    "playerId": 261,
-    "name": "John Havlicek",
-    "number": 17,
+    "entryId": "bill-russell-celtics-1966-clutch",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
     "positions": [
-      "SF",
-      "SG"
+      "C"
     ],
-    "era": "1960s-1970s",
+    "era": "1950s-1960s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 94,
+    "rating": 93,
     "accolades": [
-      "7x Champion",
-      "Finals MVP",
+      "5x MVP",
+      "9x Champion",
       "9x All-NBA"
     ],
     "country": "USA",
-    "rings": 7,
+    "rings": 9,
     "draftYear": null,
-    "season": 1974
-  },
-  {
-    "entryId": "luka-doncic-lakers-2026-clutch",
-    "playerId": 43,
-    "name": "Luka Doncic",
-    "number": 77,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Mavericks"
-    ],
-    "rating": 93,
-    "accolades": [
-      "2x Scoring Champ",
-      "6x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "Slovenia",
-    "rings": 0,
-    "draftYear": 2018,
-    "season": 2026
+    "season": 1966
   },
   {
     "entryId": "paul-pierce-celtics-2008-clutch",
@@ -804,6 +802,61 @@
     "rings": 1,
     "draftYear": null,
     "season": 2008
+  },
+  {
+    "entryId": "chauncey-billups-pistons-2006-clutch",
+    "playerId": 53,
+    "name": "Chauncey Billups",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Celtics",
+      "Nuggets",
+      "Timberwolves",
+      "Clippers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "chauncey-billups-pistons-2004-clutch",
+    "playerId": 53,
+    "name": "Chauncey Billups",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Celtics",
+      "Nuggets",
+      "Timberwolves",
+      "Clippers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2004
   },
   {
     "entryId": "isiah-thomas-pistons-1990-clutch",
@@ -853,81 +906,6 @@
     "season": 1985
   },
   {
-    "entryId": "jayson-tatum-celtics-2025-clutch",
-    "playerId": 46,
-    "name": "Jayson Tatum",
-    "number": 0,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Champion",
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 2017,
-    "season": 2025
-  },
-  {
-    "entryId": "jayson-tatum-celtics-2024-clutch",
-    "playerId": 46,
-    "name": "Jayson Tatum",
-    "number": 0,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Champion",
-      "4x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 2017,
-    "season": 2024
-  },
-  {
-    "entryId": "john-havlicek-celtics-1973-clutch",
-    "playerId": 261,
-    "name": "John Havlicek",
-    "number": 17,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1960s-1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 92,
-    "accolades": [
-      "6x Champion",
-      "8x All-NBA",
-      "8x All-Star"
-    ],
-    "country": "USA",
-    "rings": 6,
-    "draftYear": null,
-    "season": 1973
-  },
-  {
     "entryId": "ray-allen-bucks-2001-clutch",
     "playerId": 35,
     "name": "Ray Allen",
@@ -954,31 +932,52 @@
     "season": 2001
   },
   {
-    "entryId": "allen-iverson-76ers-2005-clutch",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
+    "entryId": "sam-jones-celtics-1966-clutch",
+    "playerId": 263,
+    "name": "Sam Jones",
+    "number": 24,
     "positions": [
-      "PG",
       "SG"
     ],
-    "era": "1990s-2010s",
-    "team": "76ers",
+    "era": "1950s-1960s",
+    "team": "Celtics",
     "teams": [
-      "76ers",
-      "Nuggets",
-      "Pistons"
+      "Celtics"
     ],
-    "rating": 91,
+    "rating": 92,
     "accolades": [
-      "MVP",
-      "4x Scoring Champ",
-      "6x All-NBA"
+      "8x Champion",
+      "2x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 1996,
-    "season": 2005
+    "rings": 8,
+    "draftYear": null,
+    "season": 1966
+  },
+  {
+    "entryId": "sam-jones-celtics-1965-clutch",
+    "playerId": 263,
+    "name": "Sam Jones",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "7x Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 7,
+    "draftYear": null,
+    "season": 1965
   },
   {
     "entryId": "damian-lillard-trail-blazers-2021-clutch",
@@ -1081,82 +1080,6 @@
     "season": 1995
   },
   {
-    "entryId": "devin-booker-suns-2023-clutch",
-    "playerId": 165,
-    "name": "Devin Booker",
-    "number": 1,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Suns",
-    "teams": [
-      "Suns"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2023
-  },
-  {
-    "entryId": "devin-booker-suns-2022-clutch",
-    "playerId": 165,
-    "name": "Devin Booker",
-    "number": 1,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Suns",
-    "teams": [
-      "Suns"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2022
-  },
-  {
-    "entryId": "kyrie-irving-celtics-2018-clutch",
-    "playerId": 50,
-    "name": "Kyrie Irving",
-    "number": 11,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Cavaliers",
-      "Nets",
-      "Mavericks"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 2011,
-    "season": 2018
-  },
-  {
     "entryId": "ray-allen-supersonics-2005-clutch",
     "playerId": 35,
     "name": "Ray Allen",
@@ -1207,32 +1130,61 @@
     "season": 2000
   },
   {
-    "entryId": "kyrie-irving-nets-2021-clutch",
-    "playerId": 50,
-    "name": "Kyrie Irving",
-    "number": 11,
+    "entryId": "joe-johnson-hawks-2010-clutch",
+    "playerId": 73,
+    "name": "Joe Johnson",
+    "number": 2,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
-    "team": "Nets",
+    "era": "2000s-2020s",
+    "team": "Hawks",
     "teams": [
-      "Nets",
-      "Cavaliers",
+      "Hawks",
       "Celtics",
-      "Mavericks"
+      "Suns",
+      "Nets",
+      "Heat",
+      "Jazz"
     ],
-    "rating": 89,
+    "rating": 88,
     "accolades": [
-      "Champion",
-      "3x All-NBA",
-      "Rookie of the Year"
+      "All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": 2011,
-    "season": 2021
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "joe-johnson-hawks-2009-clutch",
+    "playerId": 73,
+    "name": "Joe Johnson",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "Suns",
+      "Nets",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
   },
   {
     "entryId": "robert-horry-lakers-2002-clutch",
@@ -1283,5 +1235,51 @@
     "rings": 2,
     "draftYear": null,
     "season": 1996
+  },
+  {
+    "entryId": "vinnie-johnson-pistons-1983-clutch",
+    "playerId": 472,
+    "name": "Vinnie Johnson",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "SuperSonics",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "vinnie-johnson-pistons-1989-clutch",
+    "playerId": 472,
+    "name": "Vinnie Johnson",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "SuperSonics",
+      "Spurs"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1989
   }
 ]

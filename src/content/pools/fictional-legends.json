@@ -1,140 +1,5 @@
 [
   {
-    "entryId": "the-monstars-moron-mountain-fictional-legends",
-    "playerId": 90001,
-    "name": "The Monstars",
-    "number": 0,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Moron Mountain",
-    "teams": [
-      "Moron Mountain"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Space Jam",
-      "Five NBA players' stolen talent"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "the-brow-goon-squad-fictional-legends",
-    "playerId": 90019,
-    "name": "The Brow",
-    "number": 3,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Goon Squad",
-    "teams": [
-      "Goon Squad"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Space Jam: A New Legacy",
-      "Goon Squad"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "chronos-goon-squad-fictional-legends",
-    "playerId": 90020,
-    "name": "Chronos",
-    "number": 0,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Goon Squad",
-    "teams": [
-      "Goon Squad"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Space Jam: A New Legacy",
-      "Goon Squad"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "wet-fire-goon-squad-fictional-legends",
-    "playerId": 90021,
-    "name": "Wet-Fire",
-    "number": 11,
-    "positions": [
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Goon Squad",
-    "teams": [
-      "Goon Squad"
-    ],
-    "rating": 87,
-    "accolades": [
-      "Space Jam: A New Legacy",
-      "Goon Squad"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "arachnneka-goon-squad-fictional-legends",
-    "playerId": 90023,
-    "name": "Arachnneka",
-    "number": 30,
-    "positions": [
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Goon Squad",
-    "teams": [
-      "Goon Squad"
-    ],
-    "rating": 84,
-    "accolades": [
-      "Space Jam: A New Legacy",
-      "Goon Squad"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "white-mamba-goon-squad-fictional-legends",
-    "playerId": 90022,
-    "name": "White Mamba",
-    "number": 3,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Goon Squad",
-    "teams": [
-      "Goon Squad"
-    ],
-    "rating": 84,
-    "accolades": [
-      "Space Jam: A New Legacy",
-      "Goon Squad"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
     "entryId": "kermit-wilts-celtics-fictional-legends",
     "playerId": 90011,
     "name": "Kermit Wilts",
@@ -539,6 +404,28 @@
     "draftYear": null
   },
   {
+    "entryId": "dax-harlem-fictional-legends",
+    "playerId": 90040,
+    "name": "Dax",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 55,
+    "accolades": [
+      "Uncle Drew",
+      "Coach, once blocked into retirement"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
     "entryId": "jackie-moon-flint-tropics-fictional-legends",
     "playerId": 90007,
     "name": "Jackie Moon",
@@ -556,6 +443,28 @@
     "accolades": [
       "Semi-Pro",
       "Owner, coach and power forward"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null
+  },
+  {
+    "entryId": "mookie-bass-harlem-fictional-legends",
+    "playerId": 90041,
+    "name": "Mookie Bass",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Harlem",
+    "teams": [
+      "Harlem"
+    ],
+    "rating": 42,
+    "accolades": [
+      "Uncle Drew",
+      "Rival coach"
     ],
     "country": "USA",
     "rings": 0,

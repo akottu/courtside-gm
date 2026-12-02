@@ -41,7 +41,7 @@ RANKED = ["br-top-100-2025.txt", "hoopshype-75.txt", "cbs-50-2017.txt", "nick-wr
 
 # ── Pop culture ──────────────────────────────────────────────────────────────
 # Films: the NBA players who appear in them (as themselves or in a role), at the season the
-# film came out (or their prime, when they had retired), and the characters (CHARACTERS).
+# film came out (or their prime, when they had retired). Space Jam holds both films' players.
 FILMS = {
     "space-jam": (1996, [
         # The five whose talent the Monstars stole; Jordan and Bird; the cameos (Wikipedia).
@@ -49,9 +49,10 @@ FILMS = {
         "Larry Bird", "Danny Ainge", "Steve Kerr", "Alonzo Mourning", "Horace Grant", "A.C. Green", "Charles Oakley",
         "Luc Longley", "Cedric Ceballos", "Derek Harper", "Vlade Divac", "Brian Shaw", "Jeff Malone",
         "Bill Wennington", "Anthony Miller", "Sharone Wright", "Paul Westphal"]),
-    "space-jam-2": (2021, [
+    "space-jam-a-new-legacy": (2021, [
         # Wikipedia's cast: the Goon Squad's real players and Draymond Green's cameo. (Chris Paul,
-        # Kyle Kuzma and Kyrie Irving are only on a fan wiki.)
+        # Kyle Kuzma and Kyrie Irving are only on a fan wiki.) Too few for a pool of their own:
+        # they join the Space Jam pool.
         "LeBron James", "Anthony Davis", "Damian Lillard", "Klay Thompson", "Draymond Green"]),
     "uncle-drew": (2018, [
         "Kyrie Irving", "Shaquille O'Neal", "Chris Webber", "Reggie Miller", "Nate Robinson", "Aaron Gordon",
@@ -72,26 +73,50 @@ FILMS = {
         "Shaquille O'Neal", "Anfernee Hardaway", "Larry Bird", "Bob Cousy", "Allan Houston", "Bobby Hurley",
         "Calbert Cheaney", "Keith Smart", "Eric Anderson", "Greg Graham"]),
 }
-FILM_CHARACTERS = {
-    "space-jam": [90001],
-    "space-jam-2": [90019, 90020, 90021, 90022, 90023],
-    "uncle-drew": [90008, 90013, 90014, 90015, 90016, 90017, 90018],
-    "like-mike": [90006],
-    "hustle": [90002, 90011],
-    "blue-chips": [90004, 90005, 90024],
-}
+# Characters live in their own pools, apart from the players: Space Jam's toons (both films)
+# in "space-jam-2", every other film's in Fictional Legends.
+TOON_POOL = "space-jam-2"
 
-# Movie characters, rated as the films show them (a top recruit, an NBA rookie, five stolen
-# All-Stars), with the number the actor wore when he didn't wear one on screen.
-def character(pid, name, film, team, number, positions, rating, era, accolades, double_zero=False):
+# Movie characters, rated as the films show them. Where a character took a real player's
+# talent or is his avatar, he has that player's rating, positions and number from that
+# season ("as": name, season); the rest are rated by how they play on screen.
+def character(pid, name, film, team, number, positions, rating, era, accolades, double_zero=False, as_=None):
     e = {"entryId": "", "playerId": pid, "name": name, "number": number, "positions": positions, "era": era,
          "team": team, "teams": [team], "rating": rating, "accolades": [film] + accolades, "country": "USA",
          "rings": 0, "draftYear": None}
     if double_zero: e["doubleZero"] = True
+    if as_: e["as"] = as_
     return e
 
+SJ, SJ2 = "Space Jam", "Space Jam: A New Legacy"
 CHARACTERS = [
-    character(90001, "The Monstars", "Space Jam", "Moron Mountain", 0, ["PF", "C"], 90, "1990s", ["Five NBA players' stolen talent"]),
+    # The Monstars, each with the talent (and so the rating, positions and number) of the player
+    # he stole it from in 1996 (Space Jam fandom wikis: Pound-Barkley, Bang-Ewing, Bupkus-Larry
+    # Johnson, Blanko-Bradley, Nawt-Bogues).
+    character(90001, "Pound", SJ, "Monstars", 0, [], 0, "1990s", ["Monstars captain", "Charles Barkley's talent"], as_=("Charles Barkley", 1996)),
+    character(90026, "Bang", SJ, "Monstars", 0, [], 0, "1990s", ["Patrick Ewing's talent"], as_=("Patrick Ewing", 1996)),
+    character(90027, "Bupkus", SJ, "Monstars", 0, [], 0, "1990s", ["Larry Johnson's talent"], as_=("Larry Johnson", 1996)),
+    character(90028, "Blanko", SJ, "Monstars", 0, [], 0, "1990s", ["Shawn Bradley's talent"], as_=("Shawn Bradley", 1996)),
+    character(90029, "Nawt", SJ, "Monstars", 0, [], 0, "1990s", ["Muggsy Bogues' talent"], as_=("Muggsy Bogues", 1996)),
+    # The Goon Squad: avatars of the players who voice them (Wikipedia's cast list), as those
+    # players were that season. White Mamba and Arachnneka are WNBA stars' avatars.
+    character(90019, "The Brow", SJ2, "Goon Squad", 0, [], 0, "2020s", ["Goon Squad", "Anthony Davis' avatar"], as_=("Anthony Davis", 2021)),
+    character(90020, "Chronos", SJ2, "Goon Squad", 0, [], 0, "2020s", ["Goon Squad", "Damian Lillard's avatar"], as_=("Damian Lillard", 2021)),
+    character(90021, "Wet-Fire", SJ2, "Goon Squad", 0, [], 0, "2020s", ["Goon Squad", "Klay Thompson's avatar"], as_=("Klay Thompson", 2019)),
+    character(90022, "White Mamba", SJ2, "Goon Squad", 3, ["SG", "SF"], 86, "2020s", ["Goon Squad", "Diana Taurasi's avatar"]),
+    character(90023, "Arachnneka", SJ2, "Goon Squad", 30, ["PF"], 85, "2020s", ["Goon Squad", "Nneka Ogwumike's avatar"]),
+    # The Toon Squad: stand-ins for the cartoon team (not the studio's characters).
+    character(90030, "Hops Hareford", "Toon Squad", "Toon Squad", 1, ["PG"], 80, "1990s", ["Toon Squad captain", "Wisecracking rabbit"]),
+    character(90031, "Lulu Hareford", "Toon Squad", "Toon Squad", 10, ["SG"], 84, "1990s", ["Toon Squad's best shooter"]),
+    character(90032, "Drake Mallard", "Toon Squad", "Toon Squad", 3, ["SF"], 60, "1990s", ["Hothead duck"]),
+    character(90033, "The Whirlwind", "Toon Squad", "Toon Squad", 4, ["PF"], 79, "1990s", ["Spins through any defense"]),
+    character(90034, "Pinky Hamhock", "Toon Squad", "Toon Squad", 5, ["C"], 56, "1990s", ["Stuttering pig"]),
+    character(90035, "Chirp", "Toon Squad", "Toon Squad", 6, ["PG"], 58, "1990s", ["Tiny canary"]),
+    character(90036, "Whiskers", "Toon Squad", "Toon Squad", 7, ["SF"], 62, "1990s", ["Always chasing Chirp"]),
+    character(90037, "Big Red Rooster", "Toon Squad", "Toon Squad", 8, ["PF"], 64, "1990s", ["Loud rooster"]),
+    character(90038, "Zip", "Toon Squad", "Toon Squad", 9, ["SG"], 82, "1990s", ["Fastest thing on the court"]),
+    character(90039, "Gadget Coyote", "Toon Squad", "Toon Squad", 11, ["SF"], 60, "1990s", ["Mail-order schemes"]),
+    # Everyone else's characters (Fictional Legends).
     character(90002, "Bo Cruz", "Hustle", "76ers", 22, ["SF", "PF"], 76, "2020s", ["Discovered in Spain"]),
     character(90003, "Jesus Shuttlesworth", "He Got Game", "Big State", 34, ["SG", "SF"], 74, "1990s", ["Top recruit in the country"]),
     character(90004, "Neon Boudreaux", "Blue Chips", "Western University", 32, ["C"], 74, "1990s", ["Blue-chip recruit"]),
@@ -109,13 +134,51 @@ CHARACTERS = [
     character(90016, "Boots", "Uncle Drew", "Harlem", 2, ["PG"], 66, "2010s", ["Streetball legend"]),
     character(90017, "Betty Lou", "Uncle Drew", "Harlem", 9, ["C", "PF"], 72, "2010s", ["Streetball legend"]),
     character(90018, "Casper", "Uncle Drew", "Harlem", 0, ["SF"], 70, "2010s", ["Streetball legend"], double_zero=True),
-    character(90019, "The Brow", "Space Jam: A New Legacy", "Goon Squad", 3, ["PF", "C"], 89, "2020s", ["Goon Squad"]),
-    character(90020, "Chronos", "Space Jam: A New Legacy", "Goon Squad", 0, ["PG"], 88, "2020s", ["Goon Squad"]),
-    character(90021, "Wet-Fire", "Space Jam: A New Legacy", "Goon Squad", 11, ["SG"], 87, "2020s", ["Goon Squad"]),
-    character(90022, "White Mamba", "Space Jam: A New Legacy", "Goon Squad", 3, ["SG", "SF"], 84, "2020s", ["Goon Squad"]),
-    character(90023, "Arachnneka", "Space Jam: A New Legacy", "Goon Squad", 30, ["PF"], 84, "2020s", ["Goon Squad"]),
+    character(90040, "Dax", "Uncle Drew", "Harlem", 5, ["PG"], 55, "2010s", ["Coach, once blocked into retirement"]),
+    character(90041, "Mookie Bass", "Uncle Drew", "Harlem", 23, ["SG"], 42, "2010s", ["Rival coach"]),
     character(90024, "Ricky Roe", "Blue Chips", "Western University", 30, ["PF"], 68, "1990s", ["Blue-chip recruit"]),
     character(90025, "Jimmy Chitwood", "Hoosiers", "Hickory", 15, ["SG"], 70, "1950s", ["State champion"]),
+]
+
+# Rappers with real basketball on their record, rated by it: pro ball (J. Cole, Master P)
+# first, then college (2 Chainz, Romeo Miller), then Celebrity Game MVPs, then players in the
+# NBA All-Star Celebrity Game (Wikipedia, "NBA All-Star Celebrity Game": its rosters by year).
+# Numbers are nods to their names (no source has them).
+def rapper(pid, name, team, number, positions, rating, era, accolades, country="USA"):
+    return {"entryId": "", "playerId": pid, "name": name, "number": number, "positions": positions, "era": era,
+            "team": team, "teams": [team], "rating": rating, "accolades": accolades, "country": country, "rings": 0}
+
+RAPPERS = [
+    rapper(90101, "J. Cole", "Scarborough Shooting Stars", 15, ["SG", "SF"], 52, "2020s", ["Rwanda Patriots (BAL), 2021", "Scarborough Shooting Stars (CEBL), 2022", "Celebrity Game 2012"]),
+    rapper(90103, "Master P", "Hornets", 15, ["SF"], 54, "1990s", ["Hornets and Raptors preseason", "Celebrity Game 2008, 2017"]),
+    rapper(90102, "2 Chainz", "Alabama State", 2, ["PF"], 46, "2000s", ["Alabama State (D1)", "Celebrity Game 2025"]),
+    rapper(90111, "Romeo Miller", "USC", 1, ["PG"], 45, "2010s", ["USC Trojans"]),
+    rapper(90105, "Quavo", "Hawks", 11, ["SG"], 45, "2020s", ["Celebrity Game MVP 2018"]),
+    rapper(90112, "Nelly", "Celebrity", 1, ["SG"], 44, "2000s", ["Celebrity Game MVP 2006"]),
+    rapper(90113, "Common", "Celebrity", 23, ["SF"], 44, "2010s", ["Celebrity Game MVP 2020", "Eight Celebrity Games"]),
+    rapper(90107, "Bad Bunny", "Celebrity", 10, ["PG"], 40, "2020s", ["Celebrity Game 2019, 2020"], "Puerto Rico"),
+    rapper(90114, "Bow Wow", "Celebrity", 6, ["PG"], 38, "2000s", ["Celebrity Game 2006, 2007"]),
+    rapper(90109, "Offset", "Celebrity", 14, ["PF"], 38, "2020s", ["Celebrity Game 2018"]),
+    rapper(90110, "Chance the Rapper", "Chicago", 3, ["PG", "SG"], 38, "2020s", ["Celebrity Game 2020"]),
+    rapper(90106, "Jack Harlow", "Louisville", 5, ["SF"], 38, "2020s", ["Celebrity Game 2022"]),
+    rapper(90115, "Machine Gun Kelly", "Celebrity", 4, ["SF"], 37, "2020s", ["Celebrity Game 2022"]),
+    rapper(90116, "Cordae", "Celebrity", 7, ["SG"], 37, "2020s", ["Celebrity Game 2023"]),
+    rapper(90104, "Drake", "Raptors", 6, ["PG"], 36, "2010s", ["Celebrity Game 2010, 2016"], "Canada"),
+    rapper(90117, "Ice Cube", "Celebrity", 3, ["SF"], 36, "2000s", ["Celebrity Game 2003, 2005", "BIG3 founder"]),
+    rapper(90118, "Wale", "Celebrity", 8, ["SG"], 36, "2010s", ["Celebrity Game 2014"]),
+    rapper(90119, "Taylor Bennett", "Celebrity", 9, ["SG"], 36, "2020s", ["Celebrity Game 2020"]),
+    rapper(90120, "21 Savage", "Celebrity", 21, ["SG"], 36, "2020s", ["Celebrity Game 2023"]),
+    rapper(90121, "Anuel AA", "Celebrity", 12, ["SF"], 36, "2020s", ["Celebrity Game 2022, 2024"], "Puerto Rico"),
+    rapper(90122, "Jidenna", "Celebrity", 13, ["SF"], 35, "2020s", ["Celebrity Game 2020"]),
+    rapper(90123, "50 Cent", "Celebrity", 50, ["PF"], 35, "2020s", ["Celebrity Game 2024"]),
+    rapper(90124, "Nick Cannon", "Celebrity", 16, ["SF"], 34, "2000s", ["Celebrity Game 2006"]),
+    rapper(90125, "Snoop Dogg", "Celebrity", 20, ["SF"], 34, "2010s", ["Celebrity Game 2014"]),
+    rapper(90126, "GloRilla", "Celebrity", 17, ["PG"], 34, "2020s", ["Celebrity Game 2026"]),
+    rapper(90127, "Rapsody", "Celebrity", 18, ["PG"], 33, "2010s", ["Celebrity Game 2019"]),
+    rapper(90128, "Lil Wayne", "Celebrity", 24, ["PG"], 33, "2020s", ["Celebrity Game 2024"]),
+    rapper(90129, "Jermaine Dupri", "Celebrity", 19, ["PG"], 32, "2000s", ["Celebrity Game 2005"]),
+    rapper(90130, "Diddy", "Celebrity", 25, ["SG"], 32, "2000s", ["Celebrity Game 2004"]),
+    rapper(90131, "Fat Joe", "Celebrity", 26, ["C"], 30, "2010s", ["Celebrity Game 2017, 2023"]),
 ]
 
 POP = {
@@ -311,6 +374,26 @@ RETIRED = [
     "John Stockton", "Jeff Hornacek", "Karl Malone", "Darrell Griffith", "Mark Eaton", "Gus Johnson", "Wes Unseld",
     "Phil Chenier"]
 
-EDITORIAL = json.load(open(os.path.join(H, "editorial.json")))  # judgement pools, members as chosen
-EDITORIAL["highlight-reel"] = [n for n in EDITORIAL["highlight-reel"] if n != "Desmond Bane"] + [
-    "Shawn Kemp", "Jason Williams", "Pete Maravich", "Kyrie Irving"]
+# Pools that were judgement calls, now from published lists.
+SOURCED = {
+    "simmons-pyramid": from_list("simmons-pyramid-2010.txt"),
+    "clutch": from_list("clutch-25-2026.txt"),
+    "trash-talkers": from_list("br-trash-talkers-2026.txt"),
+    "athletic-freaks": from_list("br-athletic-50-2011.txt"),
+    "highlight-reel": from_list("br-dunkers-50-2026.txt"),
+}
+# Fan Favorites: every player who led the All-Star fan vote, at the seasons he led it
+# (Wikipedia, "List of NBA All-Star vote leaders"). Season = the All-Star Game's year.
+VOTE_LEADERS = {
+    1975: "Bob McAdoo", 1976: "Rick Barry", 1977: "David Thompson", 1978: "Julius Erving", 1979: "George Gervin",
+    1980: "George Gervin", 1981: "Julius Erving", 1982: "Julius Erving", 1983: "Julius Erving", 1984: "Moses Malone",
+    1985: "Magic Johnson", 1986: "Magic Johnson", 1987: "Michael Jordan", 1988: "Michael Jordan", 1989: "Michael Jordan",
+    1990: "Michael Jordan", 1991: "Michael Jordan", 1992: "Michael Jordan", 1993: "Michael Jordan", 1994: "Charles Barkley",
+    1995: "Grant Hill", 1996: "Grant Hill", 1997: "Michael Jordan", 1998: "Michael Jordan", 2000: "Vince Carter",
+    2001: "Vince Carter", 2002: "Vince Carter", 2003: "Kobe Bryant", 2004: "Vince Carter", 2005: "Yao Ming",
+    2006: "Yao Ming", 2007: "LeBron James", 2008: "Kevin Garnett", 2009: "Dwight Howard", 2010: "LeBron James",
+    2011: "Kobe Bryant", 2012: "Dwight Howard", 2013: "Kobe Bryant", 2014: "LeBron James", 2015: "Stephen Curry",
+    2016: "Kobe Bryant", 2017: "LeBron James", 2018: "LeBron James", 2019: "LeBron James", 2020: "LeBron James",
+    2021: "LeBron James", 2022: "LeBron James", 2023: "LeBron James", 2024: "Giannis Antetokounmpo",
+    2025: "Giannis Antetokounmpo", 2026: "Luka Dončić",
+}

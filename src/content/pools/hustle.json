@@ -560,52 +560,6 @@
     "season": 2022
   },
   {
-    "entryId": "kermit-wilts-celtics-hustle",
-    "playerId": 90011,
-    "name": "Kermit Wilts",
-    "number": 1,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 79,
-    "accolades": [
-      "Hustle",
-      "Top draft prospect"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "bo-cruz-76ers-hustle",
-    "playerId": 90002,
-    "name": "Bo Cruz",
-    "number": 22,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 76,
-    "accolades": [
-      "Hustle",
-      "Discovered in Spain"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
     "entryId": "jordan-clarkson-jazz-2022-hustle",
     "playerId": 159,
     "name": "Jordan Clarkson",

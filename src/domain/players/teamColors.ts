@@ -60,6 +60,16 @@ export const TEAM_COLORS: Record<string, TeamColors> = {
   Tams: { primary: "#003DA5", secondary: "#FF8200" },
   Cougars: { primary: "#003DA5", secondary: "#007A33" },
   Olympians: { primary: "#B22234", secondary: "#1D2D5C" },
+  // --- Movie teams (character cards) ----------------------------------------
+  Monstars: { primary: "#1C1C1C", secondary: "#8E44AD" },
+  "Goon Squad": { primary: "#2B2B2B", secondary: "#B8F135" },
+  "Toon Squad": { primary: "#F2F2F2", secondary: "#E8742C" },
+  Harlem: { primary: "#5B3A29", secondary: "#E2C38B" },
+  "Western University": { primary: "#1B4E9B", secondary: "#F2C200" },
+  Knights: { primary: "#2E1A47", secondary: "#C9A227" },
+  "Flint Tropics": { primary: "#2DB34A", secondary: "#F5A623" },
+  "Venice Beach": { primary: "#F6E7C1", secondary: "#D9532B" },
+  Hickory: { primary: "#7A1F2B", secondary: "#F0E6D2" },
   // Old BAA, NBA and ABA teams (season versions wear their own team).
   Buccaneers: { primary: "#002D62", secondary: "#C8102E" },
   Stars: { primary: "#0033A0", secondary: "#C8102E" },

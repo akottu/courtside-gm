@@ -374,11 +374,12 @@ test("A sharp CPU buys the tier when the player could be anyone, and keeps money
 });
 
 test("A sharp CPU skips the tier when every player who could be up is rated about the same", () => {
-  // Fan Favorites is mostly Gold and Platinum. Once its lowest-rated players are
+  // GOAT Debate is fifteen all-time greats at their peaks. Once its lowest-rated players are
   // seen (on the CPU's roster), everyone left is close enough that the tier tells it too little.
-  const pool = byRating(getPool("fan-favorites"));
+  // (Was Fan Favorites, until that pool became the All-Star vote leaders' seasons, 2026-12-02.)
+  const pool = byRating(withSeed("m-flat-pool", () => getPool("goat-debate")));
   const seen = pool.slice(0, 3).map((p) => entry(p));
-  const s = { ...mysteryDraft("m-flat", "legend", "fan-favorites"), cpuRoster: [...seen, null, null] };
+  const s = { ...mysteryDraft("m-flat", "legend", "goat-debate"), cpuRoster: [...seen, null, null] };
   for (const p of pool.slice(3)) {
     assert.deepEqual(
       chooseHints({ ...s, currentPlayer: p }, "cpu", 1, () => 0.5),

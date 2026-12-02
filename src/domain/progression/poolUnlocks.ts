@@ -75,12 +75,13 @@ function countFromTeam(playerIds: number[], teamName: string): number {
   }).length;
 }
 
-/** Helper: count how many roster players are in a category. */
+/**
+ * Helper: count how many roster players are in a pool (any of his seasons). This reads the
+ * pools themselves: the old per-player category tags were never set for some pools (Dynasties,
+ * Team USA), so their unlocks could not happen.
+ */
 function countInCategory(playerIds: number[], category: string): number {
-  return playerIds.filter((id) => {
-    const p = ALL_PLAYERS.get(id);
-    return p && p.categories.includes(category);
-  }).length;
+  return countInPools(playerIds, [category]);
 }
 
 /** Helper: count players whose accolades match a pattern. */
@@ -107,32 +108,12 @@ function hasJerseyNumber(playerIds: number[], numbers: number[]): boolean {
   });
 }
 
-/**
- * Player IDs in a themed pool.
- */
-const MEMBER_POOLS = [
-  "space-jam",
-  "space-jam-2",
-  "uncle-drew",
-  "like-mike",
-  "hustle",
-  "blue-chips",
-  "the-analysts",
-  "sneaker-icons",
-  "players-who-rap",
-  "dunk-contest",
-  "2k-covers",
-  "nba-brothers",
-  "nba-dads-and-sons",
-  "left-handed",
-  "under-six-feet",
-  "one-and-done",
-];
+/** Player ids in each pool, read on first use. */
 let poolMembers: Map<string, Set<number>> | null = null;
 /** Read on first use, from the compact pool data (src/domain/players/pools would be circular). */
 function members(pool: string): Set<number> | undefined {
-  if (!poolMembers)
-    poolMembers = new Map(MEMBER_POOLS.map((id) => [id, new Set(poolEntries(id).map((e) => e.playerId))]));
+  if (!poolMembers) poolMembers = new Map();
+  if (!poolMembers.has(pool)) poolMembers.set(pool, new Set(poolEntries(pool).map((e) => e.playerId)));
   return poolMembers.get(pool);
 }
 
@@ -151,12 +132,14 @@ const RIVALRY_POOL_MAP: Record<string, [string, string, string]> = {
   "celtics-vs-sixers": ["Celtics", "76ers", "a Celtic and a Sixer"],
 };
 
-const MOVIE_POOLS = ["space-jam", "space-jam-2", "uncle-drew", "like-mike", "hustle", "blue-chips"];
+// The movie pools of real NBA players (the characters are in Space Jam Toons and Fictional Legends).
+const MOVIE_POOLS = ["space-jam", "uncle-drew", "like-mike", "hustle", "blue-chips"];
 
 /** Themed pools: unlock by winning with enough players from that pool. */
-const MEMBER_POOL_RULES: [poolId: string, needed: number, description: string, cost: number][] = [
+// The players counted come from the pool itself, or from `from` (the toons unlock from Space Jam's players).
+const MEMBER_POOL_RULES: [poolId: string, needed: number, description: string, cost: number, from?: string][] = [
   ["space-jam", 1, "Win with a Space Jam cast member", 500],
-  ["space-jam-2", 1, "Win with a Space Jam 2 cast member", 500],
+  ["space-jam-2", 2, "Win with 2 Space Jam cast members", 500, "space-jam"],
   ["uncle-drew", 1, "Win with an Uncle Drew cast member", 500],
   ["like-mike", 1, "Win with a Like Mike cameo", 500],
   ["hustle", 1, "Win with a Hustle cast member", 500],
@@ -441,11 +424,11 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
   })),
 
   // ── Movies, entertainment, showcase, family, fun: players from the pool ──
-  ...MEMBER_POOL_RULES.map(([poolId, needed, description, cost]) => ({
+  ...MEMBER_POOL_RULES.map(([poolId, needed, description, cost, from]) => ({
     poolId,
     description,
     cost,
-    checkWin: (ids: number[]) => countInPools(ids, [poolId]) >= needed,
+    checkWin: (ids: number[]) => countInPools(ids, [from ?? poolId]) >= needed,
   })),
 
   // ── Fictional ──
@@ -475,18 +458,18 @@ const ALL_UNLOCK_POOL_IDS = new Set(POOL_CONDITIONS.map((c) => c.poolId));
 export const POOL_DISPLAY: Record<string, { name: string; description?: string }> = {
   legends: { name: "All Legends", description: "Every legends pool combined — the biggest talent pool" },
   "goat-debate": { name: "GOAT Debate", description: "The top 15 most often found in the all-time rankings' top 15s" },
-  "floor-raisers": { name: "Floor Raisers", description: "Solo carry artists who elevated teams" },
-  "two-way": { name: "Two-Way Monsters", description: "Elite on both ends of the floor" },
+  "floor-raisers": { name: "Floor Raisers", description: "The seasons a star stood furthest above his teammates" },
+  "two-way": { name: "Two-Way Monsters", description: "All-NBA and All-Defense in the same season" },
   "jordan-era": { name: "Jordan Era", description: "Late 80s to late 90s — the iconic era" },
   "spacing-era": { name: "Spacing Era", description: "The 3-point revolution — 2015 and beyond" },
   "showtime-era": { name: "Showtime Era", description: "Early-mid 80s — fast breaks and flash" },
   "physical-era": { name: "Physical Era", description: "Early-mid 2000s — iso ball and bruising defense" },
   "fifty-forty-ninety": { name: "50-40-90 Club", description: "Ultra-efficient scorers" },
-  "fan-favorites": { name: "Fan Favorites", description: "The most beloved players across eras" },
-  "highlight-reel": { name: "Highlight Reel", description: "Dunkers and showmen" },
-  clutch: { name: "Clutch", description: "Buzzer beaters and late-game killers" },
-  "trash-talkers": { name: "Trash Talkers", description: "The biggest personalities in NBA history" },
-  "athletic-freaks": { name: "Athletic Freaks", description: "Physical specimens and athletic marvels" },
+  "fan-favorites": { name: "Fan Favorites", description: "Every All-Star fan-vote leader, in the seasons he led" },
+  "highlight-reel": { name: "Highlight Reel", description: "Bleacher Report's 50 best dunkers (2026)" },
+  clutch: { name: "Clutch", description: "Basketball.com.au's 25 greatest clutch players (2026)" },
+  "trash-talkers": { name: "Trash Talkers", description: "Bleacher Report's 50 best trash-talkers (2026)" },
+  "athletic-freaks": { name: "Athletic Freaks", description: "Bleacher Report's 50 most athletic players (2011)" },
   mvps: { name: "MVPs", description: "League MVP winners — the best of the best" },
   "all-nba": { name: "All-NBA", description: "All-NBA team seasons" },
   "all-defense": { name: "All-Defense", description: "All-Defensive team seasons (and DPOYs)" },
@@ -498,7 +481,7 @@ export const POOL_DISPLAY: Record<string, { name: string; description?: string }
   "finals-mvps": { name: "Finals MVPs", description: "The greatest performers on the biggest stage" },
   "six-plus-rings": { name: "Hand of Rings", description: "The most decorated champions of all time" },
   "no-rings": { name: "No Rings", description: "All-time greats who never won a championship" },
-  dynasty: { name: "Dynasties", description: "Players from the greatest team runs in history" },
+  dynasty: { name: "Dynasties", description: "Title seasons from teams that won three in five years" },
   "big-men": { name: "Big Men Only", description: "Centers and power forwards — the paint is theirs" },
   "guards-only": { name: "Guards Only", description: "Point guards and shooting guards — backcourt battle" },
   wings: { name: "Wings Only", description: "Small forwards — the most versatile position" },
@@ -507,7 +490,7 @@ export const POOL_DISPLAY: Record<string, { name: string; description?: string }
   "sf-only": { name: "SF Only", description: "Small forwards only — do-it-all wings" },
   "pf-only": { name: "PF Only", description: "Power forwards only — stretch and bang" },
   "c-only": { name: "C Only", description: "Centers only — rim protectors and paint beasts" },
-  versatile: { name: "Versatile", description: "Players who could play anywhere on the floor" },
+  versatile: { name: "Versatile", description: "Seasons a player covered three positions" },
   sharpshooters: { name: "Sharpshooters", description: "The most threes made by career 38% shooters" },
   defenders: { name: "Defenders", description: "DPOY winners and All-Defense selections" },
   "sixth-men": { name: "Sixth Men", description: "The best bench players in NBA history" },
@@ -515,7 +498,7 @@ export const POOL_DISPLAY: Record<string, { name: string; description?: string }
   journeymen: { name: "Journeymen", description: "Stars who played for 4+ teams" },
   undrafted: { name: "Undrafted", description: "Undrafted players who defied the odds" },
   "second-rounders": { name: "2nd Rounders", description: "Drafted in the 2nd round — overlooked gems" },
-  "second-act": { name: "Second Act", description: "Stars who became iconic on a new team or bloomed late" },
+  "second-act": { name: "Second Act", description: "Stars whose best season came on their next team" },
   "number-one-picks": { name: "#1 Picks", description: "Every #1 overall pick — from generational to bust" },
   "jersey-5": { name: "Jersey #5", description: "Players who wore number 5" },
   "jersey-7": { name: "Jersey #7", description: "Players who wore number 7" },
@@ -532,7 +515,7 @@ export const POOL_DISPLAY: Record<string, { name: string; description?: string }
   "fox-50": { name: "SI Top 50", description: "Sports Illustrated's 50 greatest players (2016)" },
   "statmuse-40": { name: "ESPN Top 74", description: "ESPN's top 74 players of all time (2020)" },
   "nick-wright-50": { name: "Nick Wright 50", description: "Nick Wright's top 50 of the last 50 years (2022)" },
-  "simmons-pyramid": { name: "Simmons Pyramid", description: "Bill Simmons' Book of Basketball all-time ranking" },
+  "simmons-pyramid": { name: "Simmons Pyramid", description: "The 96 in Bill Simmons' Book of Basketball pyramid" },
   "espn-100": { name: "ESPN Top 100", description: "ESPN's all-time #NBArank top 100 (2016)" },
   "ringer-top-40": { name: "NBA 50 Greatest", description: "The NBA's 50 Greatest Players (1996)" },
   "backpicks-goat": { name: "Backpicks GOAT", description: "Ben Taylor's analytically rigorous all-time top 40" },
@@ -545,12 +528,12 @@ export const POOL_DISPLAY: Record<string, { name: string; description?: string }
   "spurs-vs-lakers": { name: "Spurs vs Lakers", description: "Duncan vs Kobe — a generation of battles" },
   "celtics-vs-sixers": { name: "Celtics vs Sixers", description: "East Coast rivalry since the 60s" },
   // Movie pools
-  "space-jam": { name: "Space Jam", description: "Every NBA player in the 1996 film, and the Monstars" },
-  "space-jam-2": { name: "Space Jam 2", description: "A New Legacy's NBA players, and their Goon Squad avatars" },
-  "uncle-drew": { name: "Uncle Drew", description: "The NBA legends in the 2018 film, and the characters they played" },
-  "like-mike": { name: "Like Mike", description: "Every NBA cameo in the 2002 film, and Calvin Cambridge" },
-  hustle: { name: "Hustle", description: "The NBA players in the 2022 film, and Bo Cruz and Kermit Wilts" },
-  "blue-chips": { name: "Blue Chips", description: "The NBA players in the 1994 film, and its recruits" },
+  "space-jam": { name: "Space Jam", description: "Every NBA player in both Space Jam films" },
+  "space-jam-2": { name: "Space Jam Toons", description: "The Monstars, the Goon Squad and a toon squad" },
+  "uncle-drew": { name: "Uncle Drew", description: "Every NBA player in the 2018 film" },
+  "like-mike": { name: "Like Mike", description: "Every NBA player in the 2002 film" },
+  hustle: { name: "Hustle", description: "Every NBA player in the 2022 film" },
+  "blue-chips": { name: "Blue Chips", description: "Every NBA player in the 1994 film" },
   // Entertainment
   "the-analysts": { name: "The Analysts", description: "NBA players who became TV commentators and analysts" },
   "sneaker-icons": { name: "Sneaker Icons", description: "Every player with their own signature shoe line" },
@@ -559,8 +542,8 @@ export const POOL_DISPLAY: Record<string, { name: string; description?: string }
   "dunk-contest": { name: "Dunk Contest", description: "Every Slam Dunk Contest champion" },
   "2k-covers": { name: "2K Covers", description: "Every NBA 2K cover athlete, special editions included" },
   // Family
-  "nba-brothers": { name: "NBA Brothers", description: "Brother duos who both made it to the league" },
-  "nba-dads-and-sons": { name: "Dads & Sons", description: "Father-son NBA dynasties across generations" },
+  "nba-brothers": { name: "NBA Brothers", description: "Drafted in brother pairs: one bid buys both" },
+  "nba-dads-and-sons": { name: "Dads & Sons", description: "Drafted in father-son pairs: one bid buys both" },
   // Fun
   "left-handed": { name: "Left-Handed", description: "The best southpaws in NBA history" },
   "under-six-feet": { name: "Under 6 Feet", description: "Small guards who proved size doesn't matter" },
@@ -568,9 +551,9 @@ export const POOL_DISPLAY: Record<string, { name: string; description?: string }
   // Fictional
   "fictional-legends": {
     name: "Fictional Legends",
-    description: "Movie characters — Monstars, Uncle Drew, Bo Cruz and more",
+    description: "Movie characters: Uncle Drew's crew, Bo Cruz, Neon Boudreaux and more",
   },
-  rappers: { name: "Rappers", description: "Musicians who ball — J. Cole, Drake, 2 Chainz and more" },
+  rappers: { name: "Rappers", description: "Rappers with real basketball on their record, rated by it" },
 };
 
 /** Get pool display info (name, emoji, description) from categories or themes. */

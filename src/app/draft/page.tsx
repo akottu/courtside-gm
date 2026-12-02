@@ -3,6 +3,7 @@
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { isFamilyPool } from "@/domain/players/families";
 import { canUserBid } from "@/domain/draft/draft";
 import { useGame } from "@/hooks/GameContext";
 import DraftBoard from "@/components/draft/DraftBoard";
@@ -138,6 +139,11 @@ function DraftPageInner() {
 
     if (!validCategory || !challengeValid) {
       router.replace("/");
+      return;
+    }
+    // Brothers and fathers-and-sons are drafted as family package deals.
+    if (!challenge && isFamilyPool(validCategory)) {
+      router.replace(`/package-deal?${searchParams.toString()}`);
       return;
     }
     if (challenge) {

@@ -1,33 +1,5 @@
 [
   {
-    "entryId": "lebron-james-heat-2013-versatile",
-    "playerId": 2,
-    "name": "LeBron James",
-    "number": 6,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2000s-2020s",
-    "team": "Heat",
-    "teams": [
-      "Heat",
-      "Cavaliers",
-      "Lakers",
-      "76ers"
-    ],
-    "rating": 99,
-    "accolades": [
-      "4x MVP",
-      "2x Champion",
-      "2x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": 2003,
-    "season": 2013
-  },
-  {
     "entryId": "lebron-james-heat-2012-versatile",
     "playerId": 2,
     "name": "LeBron James",
@@ -110,163 +82,90 @@
     "season": 1987
   },
   {
-    "entryId": "giannis-antetokounmpo-bucks-2020-versatile",
-    "playerId": 9,
-    "name": "Giannis Antetokounmpo",
+    "entryId": "charles-barkley-suns-1993-versatile",
+    "playerId": 21,
+    "name": "Charles Barkley",
     "number": 34,
     "positions": [
       "PF",
       "C",
       "SF"
     ],
-    "era": "2010s-2020s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks",
-      "Heat"
-    ],
-    "rating": 96,
-    "accolades": [
-      "2x MVP",
-      "DPOY",
-      "4x All-NBA"
-    ],
-    "country": "Greece",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2020
-  },
-  {
-    "entryId": "magic-johnson-lakers-1982-versatile",
-    "playerId": 6,
-    "name": "Magic Johnson",
-    "number": 32,
-    "positions": [
-      "SG",
-      "PG",
-      "SF"
-    ],
-    "era": "1980s-1990s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 96,
-    "accolades": [
-      "2x Champion",
-      "2x Finals MVP",
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1982
-  },
-  {
-    "entryId": "kawhi-leonard-raptors-2019-versatile",
-    "playerId": 42,
-    "name": "Kawhi Leonard",
-    "number": 2,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Spurs",
-      "Clippers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "2x Champion",
-      "2x Finals MVP",
-      "2x DPOY"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": 2011,
-    "season": 2019
-  },
-  {
-    "entryId": "kawhi-leonard-spurs-2017-versatile",
-    "playerId": 42,
-    "name": "Kawhi Leonard",
-    "number": 2,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs",
-      "Raptors",
-      "Clippers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "2x DPOY"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 2011,
-    "season": 2017
-  },
-  {
-    "entryId": "scottie-pippen-bulls-1996-versatile",
-    "playerId": 28,
-    "name": "Scottie Pippen",
-    "number": 33,
-    "positions": [
-      "SF",
-      "PG"
-    ],
     "era": "1980s-2000s",
-    "team": "Bulls",
+    "team": "Suns",
     "teams": [
-      "Bulls",
-      "Rockets",
-      "Trail Blazers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "4x Champion",
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1996
-  },
-  {
-    "entryId": "draymond-green-warriors-2016-versatile",
-    "playerId": 62,
-    "name": "Draymond Green",
-    "number": 23,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
+      "Suns",
+      "76ers",
+      "Rockets"
     ],
     "rating": 94,
     "accolades": [
+      "MVP",
+      "8x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1993
+  },
+  {
+    "entryId": "karl-malone-jazz-1998-versatile",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 32,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "11x All-NBA",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "kevin-durant-warriors-2017-versatile",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
       "Champion",
-      "All-NBA",
-      "All-Star"
+      "Finals MVP"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null,
-    "season": 2016
+    "draftYear": 2007,
+    "season": 2017
   },
   {
     "entryId": "paul-george-thunder-2019-versatile",
@@ -299,36 +198,6 @@
     "season": 2019
   },
   {
-    "entryId": "tracy-mcgrady-magic-2003-versatile",
-    "playerId": 56,
-    "name": "Tracy McGrady",
-    "number": 1,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1990s-2010s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Raptors",
-      "Rockets",
-      "Knicks",
-      "Pistons",
-      "Hawks"
-    ],
-    "rating": 94,
-    "accolades": [
-      "Scoring Champ",
-      "3x All-NBA",
-      "Most Improved"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2003
-  },
-  {
     "entryId": "draymond-green-warriors-2017-versatile",
     "playerId": 62,
     "name": "Draymond Green",
@@ -353,90 +222,6 @@
     "rings": 2,
     "draftYear": null,
     "season": 2017
-  },
-  {
-    "entryId": "penny-hardaway-magic-1996-versatile",
-    "playerId": 76,
-    "name": "Penny Hardaway",
-    "number": 1,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1990s-2000s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Suns",
-      "Knicks",
-      "Heat"
-    ],
-    "rating": 93,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1996
-  },
-  {
-    "entryId": "scottie-pippen-bulls-1995-versatile",
-    "playerId": 28,
-    "name": "Scottie Pippen",
-    "number": 33,
-    "positions": [
-      "SF",
-      "PG"
-    ],
-    "era": "1980s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Rockets",
-      "Trail Blazers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "3x Champion",
-      "4x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null,
-    "season": 1995
-  },
-  {
-    "entryId": "tracy-mcgrady-magic-2002-versatile",
-    "playerId": 56,
-    "name": "Tracy McGrady",
-    "number": 1,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1990s-2010s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Raptors",
-      "Rockets",
-      "Knicks",
-      "Pistons",
-      "Hawks"
-    ],
-    "rating": 93,
-    "accolades": [
-      "2x All-NBA",
-      "Most Improved",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2002
   },
   {
     "entryId": "jimmy-butler-heat-2022-versatile",
@@ -469,267 +254,145 @@
     "season": 2022
   },
   {
-    "entryId": "paul-george-pacers-2016-versatile",
-    "playerId": 68,
-    "name": "Paul George",
-    "number": 13,
+    "entryId": "kevin-garnett-timberwolves-2002-versatile",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 21,
     "positions": [
-      "SF",
       "PF",
-      "SG"
+      "SF",
+      "C"
     ],
-    "era": "2010s-2020s",
-    "team": "Pacers",
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
     "teams": [
-      "Pacers",
-      "Thunder",
-      "Clippers",
-      "76ers",
-      "Celtics"
+      "Timberwolves",
+      "Celtics",
+      "Nets"
     ],
     "rating": 92,
     "accolades": [
-      "3x All-NBA",
-      "Most Improved",
-      "3x All-Star"
+      "4x All-NBA",
+      "5x All-Star",
+      "3x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 2016
+    "draftYear": 1995,
+    "season": 2002
   },
   {
-    "entryId": "cade-cunningham-pistons-2026-versatile",
-    "playerId": 301,
-    "name": "Cade Cunningham",
-    "number": 2,
+    "entryId": "james-harden-nets-2021-versatile",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
     "positions": [
       "PG",
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2020s",
-    "team": "Pistons",
+    "era": "2010s-2020s",
+    "team": "Nets",
     "teams": [
-      "Pistons"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2026
-  },
-  {
-    "entryId": "evan-mobley-cavaliers-2025-versatile",
-    "playerId": 180,
-    "name": "Evan Mobley",
-    "number": 4,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Cavaliers",
-    "teams": [
+      "Nets",
+      "Thunder",
+      "Rockets",
+      "76ers",
+      "Clippers",
       "Cavaliers"
     ],
     "rating": 91,
     "accolades": [
-      "DPOY",
-      "All-NBA",
-      "All-Star"
+      "MVP",
+      "3x Scoring Champ",
+      "7x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 2025
-  },
-  {
-    "entryId": "grant-hill-pistons-1999-versatile",
-    "playerId": 75,
-    "name": "Grant Hill",
-    "number": 33,
-    "positions": [
-      "SF"
-    ],
-    "era": "1990s-2010s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Magic",
-      "Suns",
-      "Clippers"
-    ],
-    "rating": 91,
-    "accolades": [
-      "4x All-NBA",
-      "Rookie of the Year",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1999
-  },
-  {
-    "entryId": "grant-hill-pistons-1997-versatile",
-    "playerId": 75,
-    "name": "Grant Hill",
-    "number": 33,
-    "positions": [
-      "SF"
-    ],
-    "era": "1990s-2010s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Magic",
-      "Suns",
-      "Clippers"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1997
-  },
-  {
-    "entryId": "jimmy-butler-heat-2023-versatile",
-    "playerId": 174,
-    "name": "Jimmy Butler",
-    "number": 22,
-    "positions": [
-      "PF",
-      "SF",
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Heat",
-    "teams": [
-      "Heat",
-      "Bulls",
-      "Timberwolves",
-      "76ers",
-      "Warriors"
-    ],
-    "rating": 91,
-    "accolades": [
-      "5x All-NBA",
-      "Most Improved",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2023
-  },
-  {
-    "entryId": "penny-hardaway-magic-1995-versatile",
-    "playerId": 76,
-    "name": "Penny Hardaway",
-    "number": 1,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1990s-2000s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Suns",
-      "Knicks",
-      "Heat"
-    ],
-    "rating": 91,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1995
-  },
-  {
-    "entryId": "bam-adebayo-heat-2020-versatile",
-    "playerId": 173,
-    "name": "Bam Adebayo",
-    "number": 13,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Heat",
-    "teams": [
-      "Heat"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-Star",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2020
-  },
-  {
-    "entryId": "ben-simmons-76ers-2021-versatile",
-    "playerId": 397,
-    "name": "Ben Simmons",
-    "number": 25,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "Australia",
-    "rings": 0,
-    "draftYear": null,
+    "draftYear": 2009,
     "season": 2021
   },
   {
-    "entryId": "cade-cunningham-pistons-2027-versatile",
-    "playerId": 301,
-    "name": "Cade Cunningham",
+    "entryId": "kawhi-leonard-clippers-2026-versatile",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
     "number": 2,
     "positions": [
-      "PG",
+      "SF",
+      "PF",
       "SG"
     ],
-    "era": "2020s",
-    "team": "Pistons",
+    "era": "2010s-2020s",
+    "team": "Clippers",
     "teams": [
-      "Pistons"
+      "Clippers",
+      "Spurs",
+      "Raptors"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "2x DPOY"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2011,
+    "season": 2026
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1998-versatile",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x Champion",
+      "7x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "donovan-mitchell-cavaliers-2026-versatile",
+    "playerId": 182,
+    "name": "Donovan Mitchell",
+    "number": 45,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Jazz"
     ],
     "rating": 90,
     "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
+      "3x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 2027
+    "draftYear": 2017,
+    "season": 2026
   },
   {
     "entryId": "jalen-williams-thunder-2025-versatile",
@@ -784,123 +447,183 @@
     "season": 2026
   },
   {
-    "entryId": "bam-adebayo-heat-2022-versatile",
-    "playerId": 173,
-    "name": "Bam Adebayo",
-    "number": 13,
+    "entryId": "amen-thompson-rockets-2025-versatile",
+    "playerId": 416,
+    "name": "Amen Thompson",
+    "number": 1,
     "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Heat",
-    "teams": [
-      "Heat"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-Star",
-      "3x All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2022
-  },
-  {
-    "entryId": "ben-simmons-76ers-2020-versatile",
-    "playerId": 397,
-    "name": "Ben Simmons",
-    "number": 25,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nets"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "Australia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2020
-  },
-  {
-    "entryId": "evan-mobley-cavaliers-2026-versatile",
-    "playerId": 180,
-    "name": "Evan Mobley",
-    "number": 4,
-    "positions": [
+      "SF",
       "PF",
-      "C"
+      "SG"
     ],
     "era": "2020s",
-    "team": "Cavaliers",
+    "team": "Rockets",
     "teams": [
-      "Cavaliers"
+      "Rockets"
     ],
     "rating": 89,
     "accolades": [
-      "DPOY",
-      "All-NBA",
-      "All-Star"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "jaylen-brown-celtics-2026-versatile",
+    "playerId": 166,
+    "name": "Jaylen Brown",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
     "draftYear": null,
     "season": 2026
   },
   {
-    "entryId": "lamar-odom-lakers-2010-versatile",
-    "playerId": 378,
-    "name": "Lamar Odom",
-    "number": 7,
+    "entryId": "jrue-holiday-pelicans-2018-versatile",
+    "playerId": 65,
+    "name": "Jrue Holiday",
+    "number": 11,
     "positions": [
-      "PF",
-      "SF"
+      "SG",
+      "SF",
+      "PG"
     ],
-    "era": "2000s-2010s",
-    "team": "Lakers",
+    "era": "2010s-2020s",
+    "team": "Pelicans",
     "teams": [
-      "Lakers",
-      "Clippers",
-      "Heat",
-      "Mavericks"
+      "Pelicans",
+      "76ers",
+      "Bucks",
+      "Celtics",
+      "Trail Blazers"
     ],
     "rating": 89,
     "accolades": [
-      "2x Champion"
+      "All-Star",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 2,
+    "rings": 0,
     "draftYear": null,
-    "season": 2010
+    "season": 2018
   },
   {
-    "entryId": "scottie-barnes-raptors-2027-versatile",
-    "playerId": 273,
-    "name": "Scottie Barnes",
-    "number": 4,
+    "entryId": "lauri-markkanen-jazz-2023-versatile",
+    "playerId": 281,
+    "name": "Lauri Markkanen",
+    "number": 23,
     "positions": [
       "PF",
-      "C",
-      "SF"
+      "SF",
+      "C"
     ],
-    "era": "2020s",
-    "team": "Raptors",
+    "era": "2010s-2020s",
+    "team": "Jazz",
     "teams": [
-      "Raptors"
+      "Jazz",
+      "Bulls",
+      "Cavaliers"
     ],
     "rating": 89,
     "accolades": [
-      "Rookie of the Year",
-      "2x All-Star",
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "Finland",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "rasheed-wallace-trail-blazers-2004-versatile",
+    "playerId": 87,
+    "name": "Rasheed Wallace",
+    "number": 30,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bullets",
+      "Pistons",
+      "Celtics",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "ron-harper-cavaliers-1989-versatile",
+    "playerId": 640,
+    "name": "Ron Harper",
+    "number": 4,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "ausar-thompson-pistons-2027-versatile",
+    "playerId": 520,
+    "name": "Ausar Thompson",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
       "All-Defense"
     ],
     "country": "USA",
@@ -937,76 +660,434 @@
     "season": 2006
   },
   {
-    "entryId": "lamar-odom-lakers-2011-versatile",
-    "playerId": 378,
-    "name": "Lamar Odom",
-    "number": 7,
+    "entryId": "carmelo-anthony-nuggets-2007-versatile",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 15,
     "positions": [
-      "PF",
-      "SF"
+      "SF",
+      "SG",
+      "PF"
     ],
-    "era": "2000s-2010s",
-    "team": "Lakers",
+    "era": "2000s-2020s",
+    "team": "Nuggets",
     "teams": [
-      "Lakers",
-      "Clippers",
-      "Heat",
-      "Mavericks"
+      "Nuggets",
+      "Knicks",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
     ],
     "rating": 88,
     "accolades": [
-      "2x Champion",
-      "Sixth Man of the Year"
+      "2x All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 2011
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2007
   },
   {
-    "entryId": "josh-giddey-bulls-2025-versatile",
-    "playerId": 294,
-    "name": "Josh Giddey",
-    "number": 3,
+    "entryId": "demar-derozan-bulls-2022-versatile",
+    "playerId": 107,
+    "name": "DeMar DeRozan",
+    "number": 11,
     "positions": [
-      "PG",
+      "PF",
       "SG",
       "SF"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Bulls",
     "teams": [
       "Bulls",
-      "Thunder"
+      "Raptors",
+      "Spurs",
+      "Kings",
+      "Nuggets"
     ],
-    "rating": 85,
-    "accolades": [],
-    "country": "Australia",
+    "rating": 88,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2025
+    "season": 2022
   },
   {
-    "entryId": "josh-giddey-bulls-2026-versatile",
-    "playerId": 294,
-    "name": "Josh Giddey",
-    "number": 3,
+    "entryId": "deni-avdija-trail-blazers-2026-versatile",
+    "playerId": 552,
+    "name": "Deni Avdija",
+    "number": 8,
     "positions": [
-      "PG",
+      "SF",
       "SG",
-      "SF"
+      "PF"
     ],
     "era": "2020s",
-    "team": "Bulls",
+    "team": "Trail Blazers",
     "teams": [
-      "Bulls",
-      "Thunder"
+      "Trail Blazers",
+      "Wizards"
     ],
-    "rating": 84,
-    "accolades": [],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Israel",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "dyson-daniels-hawks-2026-versatile",
+    "playerId": 310,
+    "name": "Dyson Daniels",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pelicans"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Most Improved",
+      "2x All-Defense"
+    ],
     "country": "Australia",
     "rings": 0,
     "draftYear": null,
     "season": 2026
+  },
+  {
+    "entryId": "josh-smith-hawks-2012-versatile",
+    "playerId": 384,
+    "name": "Josh Smith",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pistons",
+      "Rockets",
+      "Clippers",
+      "Pelicans"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "luka-doncic-mavericks-2019-versatile",
+    "playerId": 43,
+    "name": "Luka Doncic",
+    "number": 77,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2019
+  },
+  {
+    "entryId": "michael-finley-mavericks-2000-versatile",
+    "playerId": 502,
+    "name": "Michael Finley",
+    "number": 4,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Spurs",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "pascal-siakam-raptors-2023-versatile",
+    "playerId": 293,
+    "name": "Pascal Siakam",
+    "number": 43,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "Most Improved"
+    ],
+    "country": "Cameroon",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "shane-battier-rockets-2008-versatile",
+    "playerId": 114,
+    "name": "Shane Battier",
+    "number": 31,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Grizzlies",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "tracy-mcgrady-raptors-2000-versatile",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Magic",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "zach-lavine-bulls-2021-versatile",
+    "playerId": 108,
+    "name": "Zach LaVine",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "brandon-ingram-pelicans-2020-versatile",
+    "playerId": 291,
+    "name": "Brandon Ingram",
+    "number": 14,
+    "positions": [
+      "PF",
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Lakers",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "dwyane-wade-heat-2015-versatile",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 2003,
+    "season": 2015
+  },
+  {
+    "entryId": "gerald-wallace-bobcats-2007-versatile",
+    "playerId": 388,
+    "name": "Gerald Wallace",
+    "number": 3,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Kings",
+      "Trail Blazers",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "jamal-mashburn-hornets-2003-versatile",
+    "playerId": 364,
+    "name": "Jamal Mashburn",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "redd-bucks-2007-versatile",
+    "playerId": 633,
+    "name": "Redd",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Suns"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
   }
 ]

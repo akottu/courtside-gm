@@ -269,10 +269,51 @@ threes = tot.groupby("player_id")[["x3p", "x3pa"]].sum()
 threes = threes[(threes.x3pa >= 1500) & (threes.x3p / threes.x3pa >= 0.38)].sort_values("x3p", ascending=False)
 put("sharpshooters", [v for bb in [b for b in threes.index if b in VS][:40] for v in prime(bb, 2)])
 
+# Two-way: seasons on an All-NBA team and an All-Defensive team (or DPOY) at once.
+put("two-way", cap_per_player(seasons(lambda v: (has(v, "ALLNBA") or has(v, "ALLABA")) and (has(v, "ALLDEF") or has(v, "DPOY"))), 2))
+# Dynasties: rotation players' title seasons with a franchise that won three titles in five years.
+# The champion each season (and league) is the franchise most of its title winners played for:
+# a player traded away midseason keeps the title on his record, under another team.
+from collections import Counter
+_c = defaultdict(Counter)
+for vs in VS.values():
+    for v in vs:
+        if has(v, "TITLE") and v["rot"]: _c[(v["s"], v["lg"])][v["fr"]] += 1
+CHAMP = {k: c.most_common(1)[0][0] for k, c in _c.items()}
+TITLES = defaultdict(set)
+for (y, lg), fr in CHAMP.items(): TITLES[fr].add(y)
+def dynasty(v):
+    if not (has(v, "TITLE") and v["rot"] and CHAMP.get((v["s"], v["lg"])) == v["fr"]): return False
+    won = TITLES[v["fr"]]
+    return any(sum(1 for y in won if a <= y <= a + 4) >= 3 and a <= v["s"] <= a + 4 for a in range(v["s"] - 4, v["s"] + 1))
+put("dynasty", cap_per_player(seasons(dynasty), 2))
+# Second act: stars whose best season came on a later team than their first (his best there).
+# (He had played three or more seasons for his first team, and peaked at 89 or better.)
+def second_act(bb):
+    first = next((v["fr"] for v in VS[bb] if real(v)), None)
+    b = best(bb)
+    return (b is not None and first is not None and b["fr"] != first and b["r"] >= 89
+            and sum(1 for v in VS[bb] if v["fr"] == first and real(v)) >= 3)
+put("second-act", [best(bb) for bb in persons(second_act)])
+# Floor raisers: the seasons a star stood furthest above his best teammate (rotation players).
+team_best = defaultdict(list)
+for vs in VS.values():
+    for v in vs:
+        if v["rot"]: team_best[(v["s"], v["abbr"])].append(v)
+gaps = []
+for k, vs in team_best.items():
+    vs = sorted(vs, key=lambda v: -v["r"])
+    if len(vs) >= 2 and vs[0]["r"] >= 88: gaps.append((vs[0]["r"] - vs[1]["r"], vs[0]))
+put("floor-raisers", cap_per_player([v for gap, v in sorted(gaps, key=lambda g: -g[0]) if gap >= 8], 2)[:60])
+# Versatile: seasons he played three positions (Basketball-Reference's play-by-play estimates).
+three = lambda v: len(v["pos"]) >= 3 and v["rot"]
+put("versatile", [best(bb, three) for bb in top(persons(lambda bb: best(bb, three)), 40, key=lambda bb: best(bb, three)["r"])])
+
 # ── Hand-picked pools (hand_pools.py): who's in each, and where the list comes from ──
 
 import unicodedata
-from hand_pools import RANKINGS, RANKED, from_list, FILMS, FILM_CHARACTERS, CHARACTERS, POP, BROTHERS, DADS_AND_SONS, OLYMPICS, RETIRED, EDITORIAL
+from hand_pools import (RANKINGS, RANKED, from_list, FILMS, TOON_POOL, CHARACTERS, RAPPERS, POP, BROTHERS, DADS_AND_SONS,
+                        OLYMPICS, RETIRED, SOURCED, VOTE_LEADERS)
 key = lambda n: "".join(c for c in unicodedata.normalize("NFD", n).encode("ascii", "ignore").decode().lower() if c.isalnum())
 career_names = pd.read_csv(os.path.join(H, "repo/Data/Player Career Info.csv"))
 NAMES = defaultdict(set)
@@ -322,11 +363,24 @@ for year, names in OLYMPICS.items():
             usa += prime(bb, 1) + [v for v in VS[bb] if v["s"] == year + 1 and real(v)][:1]
 put("team-usa", usa)
 primes("retired-jerseys", RETIRED)
-for pool, names in EDITORIAL.items(): primes(pool, names)
+for pool, names in SOURCED.items(): primes(pool, names)
+# Fan Favorites: the seasons each All-Star fan-vote leader led the vote.
+put("fan-favorites", [v for year, n in VOTE_LEADERS.items() for bb in who(n, "fan-favorites")
+                      for v in VS[bb] if v["s"] == year][:200])
 
-# Films: each NBA player at the season the film came out (his prime if he had retired),
-# and the film's characters.
-CHAR = {c["playerId"]: c for c in CHARACTERS}
+# Families: who goes with whom, for drafting them as package deals (src/content/families.json).
+def family_ids(group, pool):
+    ids = []
+    for n in group:
+        ids += [P[bb]["id"] for bb in who(n, pool, every=True)]
+    return list(dict.fromkeys(ids))
+FAMILIES = {
+    "nba-brothers": [g for g in (family_ids(grp, "nba-brothers") for grp in BROTHERS) if len(g) >= 2],
+    "nba-dads-and-sons": [g for g in (family_ids(pair, "nba-dads-and-sons") for pair in DADS_AND_SONS) if len(g) == 2],
+}
+
+# Films: each NBA player at the season the film came out (his prime if he had retired). The
+# second Space Jam's few players join the first's pool.
 for pool, (year, names) in FILMS.items():
     out = []
     for n in names:
@@ -337,13 +391,31 @@ for pool, (year, names) in FILMS.items():
             elif P[bb]["to"] < year: out += prime(bb, 1)  # retired: as he was at his best
             elif before: out.append(before[-1])  # out that season (hurt, or abroad): his last before it
             else: out.append(VS[bb][0])  # not in the league yet: his first season
-    POOL[pool] = [(v, None) for v in out] + [(None, dict(CHAR[i])) for i in FILM_CHARACTERS[pool]]
-POOL["fictional-legends"] = [(None, dict(c)) for c in CHARACTERS]
+    target = "space-jam" if pool == "space-jam-a-new-legacy" else pool
+    POOL[target] = POOL.get(target, []) + [(v, None) for v in out]
+
+# Characters: one who has a player's talent (a Monstar) or is his avatar (the Goon Squad) is
+# rated, placed and numbered as that player was that season.
+def resolve(c):
+    c = dict(c)
+    if "as" in c:
+        name, year = c.pop("as")
+        bb = who(name, "characters")[0]
+        v = max((w for w in VS[bb] if w["s"] == year), key=lambda w: w["r"])
+        c.update(rating=v["r"], positions=v["pos"], number=v["num"] or 0)
+        if v["dz"]: c["doubleZero"] = True
+    return c
+chars = [resolve(c) for c in CHARACTERS]
+toons = {"Monstars", "Goon Squad", "Toon Squad"}
+POOL[TOON_POOL] = [(None, c) for c in chars if c["team"] in toons]
+POOL["fictional-legends"] = [(None, c) for c in chars if c["team"] not in toons]
+POOL["rappers"] = [(None, dict(r)) for r in RAPPERS]
 for pool, names in missing.items():
     print(f"  {pool}: not found: {', '.join(names)}")
 
 # ── Write ────────────────────────────────────────────────────────────────────
 
+json.dump(FAMILIES, open(os.path.join(GAME, "src/content/families.json"), "w"), indent=1)
 sizes = {}
 for pool, items in POOL.items():
     rows, seen = [], set()

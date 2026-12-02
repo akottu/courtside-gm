@@ -404,29 +404,6 @@
     "season": 2002
   },
   {
-    "entryId": "calvin-cambridge-knights-like-mike",
-    "playerId": 90006,
-    "name": "Calvin Cambridge",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Knights",
-    "teams": [
-      "Knights"
-    ],
-    "rating": 74,
-    "accolades": [
-      "Like Mike",
-      "Youngest player in the NBA",
-      "Magic shoes"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
     "entryId": "desmond-mason-supersonics-2002-like-mike",
     "playerId": 3706,
     "name": "Desmond Mason",

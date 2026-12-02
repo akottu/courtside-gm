@@ -78,6 +78,60 @@
     "season": 1996
   },
   {
+    "entryId": "damian-lillard-trail-blazers-2021-space-jam",
+    "playerId": 49,
+    "name": "Damian Lillard",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2021
+  },
+  {
+    "entryId": "lebron-james-lakers-2021-space-jam",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 23,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Cavaliers",
+      "Heat",
+      "76ers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x MVP",
+      "4x Champion",
+      "4x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": 2003,
+    "season": 2021
+  },
+  {
     "entryId": "paul-westphal-suns-1977-space-jam",
     "playerId": 144,
     "name": "Paul Westphal",
@@ -104,29 +158,6 @@
     "rings": 1,
     "draftYear": null,
     "season": 1977
-  },
-  {
-    "entryId": "the-monstars-moron-mountain-space-jam",
-    "playerId": 90001,
-    "name": "The Monstars",
-    "number": 0,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Moron Mountain",
-    "teams": [
-      "Moron Mountain"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Space Jam",
-      "Five NBA players' stolen talent"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
   },
   {
     "entryId": "horace-grant-magic-1996-space-jam",
@@ -180,6 +211,35 @@
     "season": 1996
   },
   {
+    "entryId": "anthony-davis-lakers-2021-space-jam",
+    "playerId": 47,
+    "name": "Anthony Davis",
+    "number": 3,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hornets",
+      "Pelicans",
+      "Mavericks",
+      "Wizards"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "4x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2012,
+    "season": 2021
+  },
+  {
     "entryId": "danny-ainge-celtics-1988-space-jam",
     "playerId": 547,
     "name": "Danny Ainge",
@@ -205,6 +265,31 @@
     "rings": 2,
     "draftYear": null,
     "season": 1988
+  },
+  {
+    "entryId": "draymond-green-warriors-2021-space-jam",
+    "playerId": 62,
+    "name": "Draymond Green",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x Champion",
+      "DPOY",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2021
   },
   {
     "entryId": "larry-johnson-hornets-1996-space-jam",
@@ -282,6 +367,33 @@
     "rings": 0,
     "draftYear": null,
     "season": 1996
+  },
+  {
+    "entryId": "klay-thompson-warriors-2019-space-jam",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "2x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2019
   },
   {
     "entryId": "steve-kerr-bulls-1996-space-jam",
