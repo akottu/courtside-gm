@@ -1,0 +1,120 @@
+---
+name: write-tests
+description: How to write, run and check tests in Courtside GM - unit, config, database (PGlite), API route and browser (Playwright, headless or visible) tests - plus the local setup and known pitfalls. Use whenever writing, changing, running, debugging or reporting on tests, fixing a bug test-first, or briefing an agent to write tests.
+---
+
+# Writing and running tests in Courtside GM
+
+The rules are in `docs/standards/testing-standards.md`. Read it first; it wins over anything here. This skill is the how-to: commands, local setup, capabilities, and the problems this repo actually hits.
+
+## Files in this skill
+
+All in `.claude/skills/write-tests/`. Read the one that fits the test before writing it:
+
+| File | Read it when |
+|---|---|
+| [browser.md](browser.md) | Writing or running a browser test (Playwright), running the smoke test headless or in a visible window, or running the app without Supabase |
+| [database.md](database.md) | Writing a database test (PGlite), anything needing a real database, or setting up the local Supabase stack |
+| [scripts/headed.mjs](scripts/headed.mjs) | Watching the smoke test in a visible Chrome window: `BASE_URL=http://localhost:3130 node .claude/skills/write-tests/scripts/headed.mjs` |
+
+## The procedure
+
+1. **Name the one action** under test and where a player triggers it: a game rule (`src/domain`), a database rule, an API route operation, or a page flow.
+2. **Pick the directory** from the standards' layout (`tests/unit|config|db|api|e2e/...`). One action per file. Configuration checks only in `tests/config/`.
+3. **Write the three paths** (happy, sad, invalid input), each as starting state → action → ending state, using builders from `tests/helpers/` so every test owns its data.
+4. **Run it** (commands below) until it passes. Run it again in other time zones if it touches dates.
+5. **Prove each test can fail:** break the behavior it covers, watch it fail for that reason, restore the code (see "Mutation check").
+6. **Bug fix?** Write the failing test first, in the bug's own terms, then fix.
+7. **Update `tests/INVENTORY.md`** for the action (once the inventory exists).
+8. **Check** with the checklist at the end, then report honestly. **Never commit**: leave the work uncommitted for the user to review.
+
+## Running tests
+
+| What | Command |
+|---|---|
+| Everything (unit, config, db, API) | `npm test` |
+| One file | `npx tsx --conditions=react-server --test tests/<path>.test.ts` |
+| Coverage for `src/` | `npm run test:coverage`; one file: add `--experimental-test-coverage --test-coverage-include="src/**"` and grep the file name |
+| Lint, typecheck, tests | `npm run check` (run before reporting) |
+| Format | `npx prettier --write <files>`; CI runs `npm run format:check` |
+| Browser smoke test | see [browser.md](browser.md) |
+
+- **`--conditions=react-server` is required** for anything that imports `src/server/*` or `src/app/api/*`: those files start with `import "server-only"`, which throws without it. `npm test` already passes it.
+- **Time zones:** anything about days, weeks or months must pass under `TZ=UTC`, `TZ=America/Los_Angeles` and `TZ=Asia/Kolkata`: `TZ=UTC npx tsx --conditions=react-server --test tests/<file>`.
+- **Randomness:** only inside `withSeed(seed, () => ...)` from `@/domain/rng`. It's synchronous on purpose; an async callback is a type error and throws.
+- **Clock:** prefer functions that take `now` (`dayStartUtc(now)`, `weekStartUtc(now)`, `monthStartUtc(now)`, `dailyTheme(now)`). For ones that still read the clock (`currentDay`, `currentWeek`, `currentMonth`), freeze it: `mock.timers.enable({ apis: ["Date"], now: new Date(iso) })` then `mock.timers.reset()` in `finally` (Node prints an "experimental" warning; harmless).
+- **Fixtures:** real players come from `@/content/players.json`; real pool players from `getPool(id)` (`@/domain/players/pools`). A pool every new player has: `DEFAULT_POOL` (`modern-day`).
+
+## Testing API routes
+
+Import the real handler and call it with a `Request`:
+
+```ts
+const { POST } = await import("@/app/api/purchase/route");
+const res = await POST(new Request("http://localhost/api/purchase", {
+  method: "POST",
+  headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+  body: JSON.stringify({ kind: "pool", id: "fan-favorites" }),
+}));
+```
+
+- `getAdminClient()` (`src/server/supabaseAdmin.ts`) creates **one cached** Supabase client from `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Set those env vars, and whatever replaces `fetch`, **before the first route import** in the file.
+- Errors must be exactly `{ error: string }` with a 4xx/5xx status. Check `Object.keys(json)` equals `["error"]`.
+- Routes that read `request.nextUrl` (e.g. `/api/unsubscribe`) need a `NextRequest`, not a plain `Request`.
+- **Today** API tests use a fake Supabase (a `fetch` replacement answering sign-in and PostgREST calls; see `tests/apiRoutes.test.ts`). The standard is a real database (local Supabase, see [database.md](database.md)); new API tests move there once it's set up. `tests/apiGuards.test.ts` (every route refuses callers without credentials; reads the public list from `docs/standards/architecture-standards.md`) only needs the sign-in service faked.
+
+## Database tests
+
+Real Postgres in memory (PGlite) built from `db/schema/`, or the local Supabase stack for anything that goes through Supabase's API. Setup, stand-ins, what they get wrong, and per-test isolation: **[database.md](database.md)**.
+
+## Browser tests
+
+Playwright against a production build, headless by default or in a visible Chrome window to watch: **[browser.md](browser.md)**.
+
+## Mutation check (proving a test can fail)
+
+- Edit the code the test covers so the behavior is wrong (flip `<` to `<=`, drop the check, skip the write), run the test, confirm it fails **with a message about that behavior**, then undo the edit. Never leave the edit in.
+- To show new tests catch a fix: `git stash push -- src` (removes your source changes), run the tests (they should fail), `git stash pop` (puts them back). Check `git status` afterwards. Untracked test files stay in place during the stash.
+- A test that passes with the behavior broken is deleted or rewritten.
+
+## Golden tests
+
+`tests/group.test.ts` compares a digest of 192 seeded group drafts (`tests/groupGolden.ts`) with a recorded value. When a change is meant to alter results:
+
+1. Confirm what changed: run a per-pool variant of `groupGolden.ts` (one digest per category) before and after (`git stash push -- src`), and check only the expected pools differ. If the change only adds a field to player objects, also hash with that key removed (a `JSON.stringify` replacer) to separate "new field" from "different results".
+2. Re-record the value and add a dated note above it saying what changed and why.
+
+## Writing tests with the agents
+
+Two project agents (`.claude/agents/`) split the work; the main session runs them in this order and stays the only one that talks to the user:
+
+1. **`test-writer`**, one action per run (several actions can run in parallel). It writes the tests, proves each fails when broken, and reports.
+2. **`test-reviewer`** on the writer's files. It re-checks every test by mutation in a separate git worktree and gives keep / fix / delete verdicts.
+3. If anything is "fix" or "delete": back to `test-writer` with the reviewer's findings, then `test-reviewer` again. Stop after two rounds and bring what's left to the user.
+4. The main session verifies the bug claims, runs `npm run check`, and shows the user the diff and an honest summary. **Nothing is committed** until the user has seen that diff and says to commit it.
+
+## Briefing an agent to write tests
+
+Give it: this skill's name (it should read it and `docs/standards/testing-standards.md`), the one action or module, the target directory, the three paths, the run command, and these instructions: don't modify `src/`; don't commit or change git state; leave known bugs out of the tests (correct test marked `todo`) and report them with file:line, the input, what happens and what seems intended; report which of its tests are weak. Afterwards: check `git status` (agents sometimes leave probe files in `tests/`), run the file three times, verify its bug claims yourself before repeating them, and do the mutation check on a sample.
+
+## Pitfalls seen in this repo
+
+- **zsh:** `grep --include=*.ts` fails ("no matches found"). Quote it: `--include='*.ts'`, or drop it.
+- **macOS has no `timeout` command.** For a command that might hang, run it in the background and poll, or add a per-call `Promise.race` timeout inside the script.
+- **Heredocs with `$${...}`** (template literals for dollar amounts) can trip the shell safety check. Write the script to a file in the scratchpad and run that.
+- **Stale `.next/types`:** after deleting or moving a route file, `tsc` reports missing modules under `.next/types/`. `rm -rf .next/types` fixes it.
+- **Supabase isn't configured locally:** pages run, CPU games work, nothing saves, and `SiteHeader` renders nothing. See [browser.md](browser.md) for running with placeholder settings.
+- **Ports:** pick an unused port per server (3123, 3130, 3150 have been used) and stop what you start: `pkill -f "next start -p <port>"`.
+- **Docker:** Docker Desktop is the engine. Before anything that needs the local Supabase stack, check `docker info` answers; if not, Docker Desktop isn't running and the user has to start it.
+- **`server-only` errors** ("This module cannot be imported from a Client Component module") mean the run is missing `--conditions=react-server`.
+- **JSON can't carry `NaN`:** `JSON.stringify(NaN)` is `null`, so a request-body test with `NaN` actually sends `null`.
+
+## Checklist before reporting
+
+- [ ] Each test: one action, starting state → action → ending state, name says exactly what it checks.
+- [ ] Happy, sad and invalid-input paths for the action (or a written reason one doesn't apply).
+- [ ] Every new test failed when its behavior was broken (mutation check done).
+- [ ] Self-contained: own data, any order, repeatable; deterministic (seeded, clock fixed, time zones checked).
+- [ ] No constant-only tests outside `tests/config/`; no test expecting a known bug.
+- [ ] `npm run check` and `npx prettier --check .` pass; inventory updated.
+- [ ] Report says what's covered, what's thin, what's missing; bugs found are verified and listed. Nothing committed.

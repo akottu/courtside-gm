@@ -97,10 +97,7 @@ Names say what a thing is for the player or the game, not how it's built (`Draft
 
 ## 11. Tests
 
-- Tests live in `tests/*.test.ts` and are picked up automatically (`node:test` via `tsx`).
-- **Domain code gets tests.** A new rule, mode or reward comes with a test of its outcomes.
-- "Golden" tests pin exact simulation output. When a balance change is intended, update the golden values in the same commit and say so in the message.
-- A bug fix in domain code comes with a test that would have caught it.
+Follow [testing-standards.md](testing-standards.md): starting state → one action → ending state; happy, sad and invalid-input paths for every action; self-contained, deterministic tests against a real database; bugs fixed test-first.
 
 ## 12. Git
 

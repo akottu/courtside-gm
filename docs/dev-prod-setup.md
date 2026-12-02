@@ -96,6 +96,21 @@ cp .env.local.example .env.local
 Fill in the **dev** Supabase credentials. This keeps your local environment
 isolated from prod data.
 
+## Local Supabase for tests
+
+Tests don't use the dev or prod projects. The API and browser-journey tests run
+against a **local Supabase stack** on your own machine: real Postgres, the data
+API and sign-in, built from `db/schema/` and wiped between runs. It needs:
+
+- **Docker**: Docker Desktop or OrbStack (`brew install --cask orbstack`); one
+  running engine is enough.
+- **Supabase CLI**: `brew install supabase/tap/supabase`.
+
+`supabase start` starts it (the first run downloads a few GB of images) and
+prints a local URL and keys; tests use those, never the dev or prod keys.
+Database-only tests use PGlite in memory and need neither tool. How tests use
+each: [docs/standards/testing-standards.md](standards/testing-standards.md) §6.
+
 ## Notes
 
 - The game works without Supabase — CPU drafts play fine with no credentials.

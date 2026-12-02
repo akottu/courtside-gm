@@ -15,6 +15,13 @@ npm run dev        # http://localhost:3000
 
 With no configuration, the game against the CPU plays start to finish. Sign-in, saved history, online play, coins and emails need Supabase (below).
 
+For the API and browser-journey tests you also need, once:
+
+- **Docker**: [Docker Desktop](https://www.docker.com/products/docker-desktop/) or [OrbStack](https://orbstack.dev) (`brew install --cask orbstack`). Only one engine needs to be running.
+- **Supabase CLI**: `brew install supabase/tap/supabase`. It runs a private local Supabase (database, API, sign-in) in Docker for the tests; see [docs/standards/testing-standards.md](docs/standards/testing-standards.md).
+
+Neither is needed to run the game or `npm test`.
+
 ## Commands
 
 | Command | What it does |
@@ -23,7 +30,9 @@ With no configuration, the game against the CPU plays start to finish. Sign-in, 
 | `npm run check` | Lint, typecheck and tests (run before committing) |
 | `npm run format` | Format with Prettier |
 | `npm run build` | Production build |
-| `npm test` | Tests only (`tests/*.test.ts`) |
+| `npm test` | Unit, configuration and database tests (no Docker needed) |
+| `npm run test:coverage` | Tests with a coverage report for `src/` |
+| `npm run test:e2e` | Browser smoke test against a running app (`BASE_URL`) |
 
 CI runs lint, the Prettier check, typecheck, tests and the build on every pull request.
 
