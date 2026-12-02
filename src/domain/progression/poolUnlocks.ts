@@ -154,6 +154,11 @@ const MEMBER_POOL_RULES: [poolId: string, needed: number, description: string, c
   ["left-handed", 2, "Win with 2 lefties", 500],
   ["under-six-feet", 1, "Win with a player under 6 feet", 500],
   ["one-and-done", 2, "Win with 2 one-and-done players", 500],
+  ["two-sport", 1, "Win with a two-sport athlete", 500],
+  ["head-coaches", 2, "Win with 2 future head coaches", 500],
+  ["player-coaches", 1, "Win with a player-coach", 500],
+  ["big3", 2, "Win with 2 future BIG3 players", 500],
+  ["front-office", 2, "Win with 2 future GMs", 500],
 ];
 
 // ── All pool conditions ────────────────────────────────────────────
@@ -439,6 +444,12 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
     checkWin: (ids: number[]) => countInPools(ids, MOVIE_POOLS) >= 2,
   },
   {
+    poolId: "celebrity-mvps",
+    description: "Win with 2 future TV analysts",
+    cost: 1000,
+    checkWin: (ids: number[]) => countInPools(ids, ["the-analysts"]) >= 2,
+  },
+  {
     poolId: "rappers",
     description: "Win with 2 players who rap",
     cost: 1000,
@@ -535,9 +546,12 @@ export const POOL_DISPLAY: Record<string, { name: string; description?: string }
   hustle: { name: "Hustle", description: "Every NBA player in the 2022 film" },
   "blue-chips": { name: "Blue Chips", description: "Every NBA player in the 1994 film" },
   // Entertainment
-  "the-analysts": { name: "The Analysts", description: "NBA players who became TV commentators and analysts" },
-  "sneaker-icons": { name: "Sneaker Icons", description: "Every player with their own signature shoe line" },
-  "players-who-rap": { name: "Players Who Rap", description: "NBA players known for dropping bars" },
+  "the-analysts": {
+    name: "The Analysts",
+    description: "Former players on national TV: CBS, ABC, ESPN, TNT, NBC, Prime, NBA TV",
+  },
+  "sneaker-icons": { name: "Sneaker Icons", description: "Players with their own signature shoe" },
+  "players-who-rap": { name: "Players Who Rap", description: "NBA players with a rap release on record" },
   // Showcase
   "dunk-contest": { name: "Dunk Contest", description: "Every Slam Dunk Contest champion" },
   "2k-covers": { name: "2K Covers", description: "Every NBA 2K cover athlete, special editions included" },
@@ -547,13 +561,19 @@ export const POOL_DISPLAY: Record<string, { name: string; description?: string }
   // Fun
   "left-handed": { name: "Left-Handed", description: "The best southpaws in NBA history" },
   "under-six-feet": { name: "Under 6 Feet", description: "Small guards who proved size doesn't matter" },
-  "one-and-done": { name: "One-and-Done", description: "Players who left college after just one year" },
+  "one-and-done": { name: "One-and-Done", description: "Every freshman taken in the lottery since 2006" },
   // Fictional
   "fictional-legends": {
     name: "Fictional Legends",
     description: "Movie characters: Uncle Drew's crew, Bo Cruz, Neon Boudreaux and more",
   },
   rappers: { name: "Rappers", description: "Rappers with real basketball on their record, rated by it" },
+  "celebrity-mvps": { name: "Celebrity MVPs", description: "Every All-Star Celebrity Game MVP" },
+  "two-sport": { name: "Two-Sport Stars", description: "NBA players who also played pro baseball or football" },
+  "head-coaches": { name: "Head Coaches", description: "Players who became NBA head coaches" },
+  "player-coaches": { name: "Player-Coaches", description: "Coached their team while still playing" },
+  big3: { name: "BIG3", description: "NBA players who played in Ice Cube's 3-on-3 league" },
+  "front-office": { name: "Front Office", description: "Players who became general managers" },
 };
 
 /** Get pool display info (name, emoji, description) from categories or themes. */

@@ -124,6 +124,12 @@ height
 content_cut
 
 # Pool marks
+theater_comedy
+sports_baseball
+sports
+assignment_ind
+looks_3
+business_center
 hotel_class
 groups
 museum

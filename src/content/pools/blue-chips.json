@@ -25,6 +25,31 @@
     "season": 1986
   },
   {
+    "entryId": "marques-johnson-bucks-1981-blue-chips",
+    "playerId": 3146,
+    "name": "Marques Johnson",
+    "number": 8,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Clippers",
+      "Warriors"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1981
+  },
+  {
     "entryId": "shaquille-o-neal-magic-1994-blue-chips",
     "playerId": 11,
     "name": "Shaquille O'Neal",
@@ -100,6 +125,76 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "kevin-garnett-timberwolves-1996-blue-chips",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 21,
+    "positions": [
+      "SF",
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics",
+      "Nets"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 1996
+  },
+  {
+    "entryId": "rick-fox-celtics-1994-blue-chips",
+    "playerId": 2375,
+    "name": "Rick Fox",
+    "number": 44,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Lakers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1994
+  },
+  {
+    "entryId": "rodney-rogers-nuggets-1994-blue-chips",
+    "playerId": 4660,
+    "name": "Rodney Rogers",
+    "number": 54,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Clippers",
+      "Suns",
+      "Nets",
+      "76ers"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
     "season": 1994
   },
   {

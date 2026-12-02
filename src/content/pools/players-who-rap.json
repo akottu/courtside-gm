@@ -1,5 +1,62 @@
 [
   {
+    "entryId": "lebron-james-heat-2013-players-who-rap",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "lebron-james-heat-2012-players-who-rap",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2012
+  },
+  {
     "entryId": "shaquille-o-neal-lakers-2000-players-who-rap",
     "playerId": 11,
     "name": "Shaquille O'Neal",
@@ -488,6 +545,59 @@
     "season": 2007
   },
   {
+    "entryId": "baron-davis-warriors-2007-players-who-rap",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Hornets",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "baron-davis-hornets-2004-players-who-rap",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Warriors",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
     "entryId": "chris-webber-kings-2002-players-who-rap",
     "playerId": 77,
     "name": "Chris Webber",
@@ -518,6 +628,31 @@
     "season": 2002
   },
   {
+    "entryId": "carlos-boozer-jazz-2007-players-who-rap",
+    "playerId": 1383,
+    "name": "Carlos Boozer",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Cavaliers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2007
+  },
+  {
     "entryId": "dana-barros-76ers-1995-players-who-rap",
     "playerId": 430,
     "name": "Dana Barros",
@@ -543,6 +678,32 @@
     "rings": 0,
     "draftYear": null,
     "season": 1995
+  },
+  {
+    "entryId": "marcus-smart-celtics-2020-players-who-rap",
+    "playerId": 116,
+    "name": "Marcus Smart",
+    "number": 36,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Grizzlies",
+      "Lakers",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
   },
   {
     "entryId": "ron-artest-pacers-2003-players-who-rap",
@@ -651,6 +812,81 @@
     "season": 2016
   },
   {
+    "entryId": "marcus-smart-celtics-2022-players-who-rap",
+    "playerId": 116,
+    "name": "Marcus Smart",
+    "number": 36,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Grizzlies",
+      "Lakers",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "DPOY",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "aaron-gordon-nuggets-2024-players-who-rap",
+    "playerId": 296,
+    "name": "Aaron Gordon",
+    "number": 50,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Magic"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "aaron-gordon-nuggets-2023-players-who-rap",
+    "playerId": 296,
+    "name": "Aaron Gordon",
+    "number": 50,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Magic"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
     "entryId": "andre-drummond-pistons-2019-players-who-rap",
     "playerId": 517,
     "name": "Andre Drummond",
@@ -676,6 +912,33 @@
     "rings": 0,
     "draftYear": null,
     "season": 2019
+  },
+  {
+    "entryId": "carlos-boozer-jazz-2008-players-who-rap",
+    "playerId": 1383,
+    "name": "Carlos Boozer",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Cavaliers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2008
   },
   {
     "entryId": "cedric-ceballos-lakers-1996-players-who-rap",
@@ -803,6 +1066,29 @@
     "rings": 0,
     "draftYear": null,
     "season": 2017
+  },
+  {
+    "entryId": "chris-mills-cavaliers-1997-players-who-rap",
+    "playerId": 498,
+    "name": "Chris Mills",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks",
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
   },
   {
     "entryId": "delonte-west-cavaliers-2009-players-who-rap",
@@ -969,6 +1255,31 @@
     "season": 1991
   },
   {
+    "entryId": "lance-stephenson-pacers-2013-players-who-rap",
+    "playerId": 390,
+    "name": "Lance Stephenson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Grizzlies",
+      "Pelicans",
+      "Lakers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2013
+  },
+  {
     "entryId": "miles-bridges-hornets-2025-players-who-rap",
     "playerId": 446,
     "name": "Miles Bridges",
@@ -989,6 +1300,79 @@
     "rings": 0,
     "draftYear": null,
     "season": 2025
+  },
+  {
+    "entryId": "tyrone-nesby-clippers-1999-players-who-rap",
+    "playerId": 4094,
+    "name": "Tyrone Nesby",
+    "number": 8,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Wizards"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "c-j-miles-pacers-2015-players-who-rap",
+    "playerId": 3892,
+    "name": "C.J. Miles",
+    "number": 0,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Jazz",
+      "Cavaliers",
+      "Raptors",
+      "Wizards",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2015
+  },
+  {
+    "entryId": "lance-stephenson-pacers-2014-players-who-rap",
+    "playerId": 390,
+    "name": "Lance Stephenson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Grizzlies",
+      "Pelicans",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2014
   },
   {
     "entryId": "stephen-jackson-warriors-2007-players-who-rap",
@@ -1049,6 +1433,32 @@
     "season": 2005
   },
   {
+    "entryId": "c-j-miles-cavaliers-2014-players-who-rap",
+    "playerId": 3892,
+    "name": "C.J. Miles",
+    "number": 0,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Jazz",
+      "Pacers",
+      "Raptors",
+      "Wizards",
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2014
+  },
+  {
     "entryId": "malik-sealy-timberwolves-2000-players-who-rap",
     "playerId": 4817,
     "name": "Malik Sealy",
@@ -1094,6 +1504,33 @@
     "rings": 0,
     "draftYear": 2011,
     "season": 2015
+  },
+  {
+    "entryId": "javale-mcgee-wizards-2011-players-who-rap",
+    "playerId": 507,
+    "name": "JaVale McGee",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Nuggets",
+      "Mavericks",
+      "Warriors",
+      "Lakers",
+      "Cavaliers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
   },
   {
     "entryId": "joe-smith-bucks-2004-players-who-rap",
@@ -1154,6 +1591,30 @@
     "season": 2002
   },
   {
+    "entryId": "dermarr-johnson-nuggets-2005-players-who-rap",
+    "playerId": 217,
+    "name": "DerMarr Johnson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Hawks",
+      "Knicks",
+      "Spurs"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2005
+  },
+  {
     "entryId": "isaiah-rider-trail-blazers-1998-players-who-rap",
     "playerId": 4581,
     "name": "Isaiah Rider",
@@ -1178,6 +1639,60 @@
     "season": 1998
   },
   {
+    "entryId": "javale-mcgee-lakers-2019-players-who-rap",
+    "playerId": 507,
+    "name": "JaVale McGee",
+    "number": 7,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Wizards",
+      "Nuggets",
+      "Mavericks",
+      "Warriors",
+      "Cavaliers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 78,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "marquis-daniels-mavericks-2004-players-who-rap",
+    "playerId": 1930,
+    "name": "Marquis Daniels",
+    "number": 6,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Pacers",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
     "entryId": "iman-shumpert-knicks-2014-players-who-rap",
     "playerId": 4880,
     "name": "Iman Shumpert",
@@ -1200,6 +1715,52 @@
     "rings": 0,
     "draftYear": 2011,
     "season": 2014
+  },
+  {
+    "entryId": "marquis-daniels-mavericks-2006-players-who-rap",
+    "playerId": 1930,
+    "name": "Marquis Daniels",
+    "number": 6,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Pacers",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "rashad-mccants-timberwolves-2008-players-who-rap",
+    "playerId": 3745,
+    "name": "Rashad McCants",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Kings"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2008
   },
   {
     "entryId": "troy-hudson-timberwolves-2003-players-who-rap",
@@ -1296,5 +1857,72 @@
     "rings": 0,
     "draftYear": 2018,
     "season": 2024
+  },
+  {
+    "entryId": "dee-brown-jazz-2007-players-who-rap",
+    "playerId": 1499,
+    "name": "Dee Brown",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Wizards"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2007
+  },
+  {
+    "entryId": "maurice-ager-nets-2009-players-who-rap",
+    "playerId": 1027,
+    "name": "Maurice Ager",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Timberwolves"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2009
+  },
+  {
+    "entryId": "maurice-ager-nets-2008-players-who-rap",
+    "playerId": 1027,
+    "name": "Maurice Ager",
+    "number": 13,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Timberwolves"
+    ],
+    "rating": 53,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2008
   }
 ]

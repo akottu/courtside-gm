@@ -1,0 +1,1565 @@
+[
+  {
+    "entryId": "bill-russell-celtics-1965-player-coaches",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "5x MVP",
+      "8x Champion",
+      "8x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 8,
+    "draftYear": null,
+    "season": 1965
+  },
+  {
+    "entryId": "bill-russell-celtics-1966-player-coaches",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 93,
+    "accolades": [
+      "5x MVP",
+      "9x Champion",
+      "9x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 9,
+    "draftYear": null,
+    "season": 1966
+  },
+  {
+    "entryId": "dave-cowens-celtics-1976-player-coaches",
+    "playerId": 146,
+    "name": "Dave Cowens",
+    "number": 18,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "bob-pettit-hawks-1963-player-coaches",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "dave-cowens-celtics-1975-player-coaches",
+    "playerId": 146,
+    "name": "Dave Cowens",
+    "number": 18,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "bob-pettit-hawks-1965-player-coaches",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1965
+  },
+  {
+    "entryId": "dolph-schayes-nationals-1958-player-coaches",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "9x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
+  },
+  {
+    "entryId": "dolph-schayes-nationals-1955-player-coaches",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "6x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1955
+  },
+  {
+    "entryId": "bob-cousy-celtics-1961-player-coaches",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "10x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1961
+  },
+  {
+    "entryId": "bob-feerick-capitols-1947-player-coaches",
+    "playerId": 2282,
+    "name": "Bob Feerick",
+    "number": 10,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Capitols",
+    "teams": [
+      "Capitols"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "dave-debusschere-knicks-1974-player-coaches",
+    "playerId": 259,
+    "name": "Dave DeBusschere",
+    "number": 22,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "dave-debusschere-knicks-1973-player-coaches",
+    "playerId": 259,
+    "name": "Dave DeBusschere",
+    "number": 22,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "lenny-wilkens-hawks-1968-player-coaches",
+    "playerId": 271,
+    "name": "Lenny Wilkens",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "SuperSonics",
+      "Cavaliers",
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "terry-dischinger-pistons-1965-player-coaches",
+    "playerId": 2073,
+    "name": "Terry Dischinger",
+    "number": 18,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Zephyrs",
+      "Bullets",
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1962,
+    "season": 1965
+  },
+  {
+    "entryId": "bob-cousy-celtics-1962-player-coaches",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 87,
+    "accolades": [
+      "MVP",
+      "5x Champion",
+      "11x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
+    "entryId": "ed-macauley-celtics-1952-player-coaches",
+    "playerId": 350,
+    "name": "Ed Macauley",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bombers",
+      "Hawks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "ed-macauley-celtics-1951-player-coaches",
+    "playerId": 350,
+    "name": "Ed Macauley",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bombers",
+      "Hawks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "lenny-wilkens-cavaliers-1973-player-coaches",
+    "playerId": 271,
+    "name": "Lenny Wilkens",
+    "number": 19,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Hawks",
+      "SuperSonics",
+      "Trail Blazers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "bob-feerick-capitols-1948-player-coaches",
+    "playerId": 2282,
+    "name": "Bob Feerick",
+    "number": 10,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Capitols",
+    "teams": [
+      "Capitols"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "richie-guerin-knicks-1962-player-coaches",
+    "playerId": 2641,
+    "name": "Richie Guerin",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1962
+  },
+  {
+    "entryId": "terry-dischinger-bullets-1964-player-coaches",
+    "playerId": 2073,
+    "name": "Terry Dischinger",
+    "number": 43,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Zephyrs",
+      "Pistons",
+      "Trail Blazers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1962,
+    "season": 1964
+  },
+  {
+    "entryId": "bobby-wanzer-royals-1952-player-coaches",
+    "playerId": 354,
+    "name": "Bobby Wanzer",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "ed-sadowski-celtics-1948-player-coaches",
+    "playerId": 4723,
+    "name": "Ed Sadowski",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Rebels",
+      "Warriors",
+      "Bullets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "al-cervi-nationals-1950-player-coaches",
+    "playerId": 1697,
+    "name": "Al Cervi",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "bobby-wanzer-royals-1954-player-coaches",
+    "playerId": 354,
+    "name": "Bobby Wanzer",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "buddy-jeannette-bullets-1948-player-coaches",
+    "playerId": 3071,
+    "name": "Buddy Jeannette",
+    "number": 26,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "carl-braun-knicks-1954-player-coaches",
+    "playerId": 1441,
+    "name": "Carl Braun",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "ed-sadowski-warriors-1949-player-coaches",
+    "playerId": 4723,
+    "name": "Ed Sadowski",
+    "number": 14,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Rebels",
+      "Celtics",
+      "Bullets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "paul-seymour-nationals-1954-player-coaches",
+    "playerId": 4840,
+    "name": "Paul Seymour",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "1940s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Bullets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "richie-guerin-hawks-1966-player-coaches",
+    "playerId": 2641,
+    "name": "Richie Guerin",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1966
+  },
+  {
+    "entryId": "john-logan-bombers-1948-player-coaches",
+    "playerId": 3568,
+    "name": "John Logan",
+    "number": 7,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Bombers",
+    "teams": [
+      "Bombers",
+      "Blackhawks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "bones-mckinney-capitols-1947-player-coaches",
+    "playerId": 3815,
+    "name": "Bones McKinney",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Capitols",
+    "teams": [
+      "Capitols",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "carl-braun-knicks-1953-player-coaches",
+    "playerId": 1441,
+    "name": "Carl Braun",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "dick-mcguire-knicks-1952-player-coaches",
+    "playerId": 3801,
+    "name": "Dick McGuire",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "fred-scolari-capitols-1947-player-coaches",
+    "playerId": 4799,
+    "name": "Fred Scolari",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Capitols",
+    "teams": [
+      "Capitols",
+      "Bullets",
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "john-logan-bombers-1949-player-coaches",
+    "playerId": 3568,
+    "name": "John Logan",
+    "number": 7,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Bombers",
+    "teams": [
+      "Bombers",
+      "Blackhawks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "paul-seymour-nationals-1955-player-coaches",
+    "playerId": 4840,
+    "name": "Paul Seymour",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "1940s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Bullets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x Champion",
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1955
+  },
+  {
+    "entryId": "dick-mcguire-pistons-1959-player-coaches",
+    "playerId": 3801,
+    "name": "Dick McGuire",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Knicks"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1959
+  },
+  {
+    "entryId": "fred-scolari-capitols-1948-player-coaches",
+    "playerId": 4799,
+    "name": "Fred Scolari",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Capitols",
+    "teams": [
+      "Capitols",
+      "Bullets",
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "kevin-loughery-bullets-1969-player-coaches",
+    "playerId": 3582,
+    "name": "Kevin Loughery",
+    "number": 22,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Pistons",
+      "76ers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1961,
+    "season": 1969
+  },
+  {
+    "entryId": "bones-mckinney-capitols-1949-player-coaches",
+    "playerId": 3815,
+    "name": "Bones McKinney",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Capitols",
+    "teams": [
+      "Capitols",
+      "Celtics"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "kevin-loughery-bullets-1970-player-coaches",
+    "playerId": 3582,
+    "name": "Kevin Loughery",
+    "number": 22,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Pistons",
+      "76ers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1961,
+    "season": 1970
+  },
+  {
+    "entryId": "slater-martin-lakers-1955-player-coaches",
+    "playerId": 3701,
+    "name": "Slater Martin",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "4x Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1955
+  },
+  {
+    "entryId": "slater-martin-lakers-1953-player-coaches",
+    "playerId": 3701,
+    "name": "Slater Martin",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "al-attles-warriors-1964-player-coaches",
+    "playerId": 1140,
+    "name": "Al Attles",
+    "number": 16,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1960,
+    "season": 1964
+  },
+  {
+    "entryId": "al-attles-warriors-1969-player-coaches",
+    "playerId": 1140,
+    "name": "Al Attles",
+    "number": 16,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1960,
+    "season": 1969
+  },
+  {
+    "entryId": "walt-budko-bullets-1949-player-coaches",
+    "playerId": 1557,
+    "name": "Walt Budko",
+    "number": 12,
+    "positions": [
+      "PF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1948,
+    "season": 1949
+  },
+  {
+    "entryId": "alex-hannum-nationals-1950-player-coaches",
+    "playerId": 2707,
+    "name": "Alex Hannum",
+    "number": 10,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Royals",
+      "Hawks",
+      "Pistons"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1948,
+    "season": 1950
+  },
+  {
+    "entryId": "bruce-hale-pistons-1949-player-coaches",
+    "playerId": 2670,
+    "name": "Bruce Hale",
+    "number": 35,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Olympians"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "bruce-hale-olympians-1950-player-coaches",
+    "playerId": 2670,
+    "name": "Bruce Hale",
+    "number": 7,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Olympians",
+    "teams": [
+      "Olympians",
+      "Pistons"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "tom-marshall-royals-1955-player-coaches",
+    "playerId": 3677,
+    "name": "Tom Marshall",
+    "number": 16,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1955
+  },
+  {
+    "entryId": "howie-schultz-lakers-1952-player-coaches",
+    "playerId": 4796,
+    "name": "Howie Schultz",
+    "number": 12,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Packers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "curly-armstrong-pistons-1949-player-coaches",
+    "playerId": 1123,
+    "name": "Curly Armstrong",
+    "number": 31,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "grady-lewis-bullets-1948-player-coaches",
+    "playerId": 3527,
+    "name": "Grady Lewis",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Falcons",
+      "Bombers"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "curly-armstrong-pistons-1950-player-coaches",
+    "playerId": 1123,
+    "name": "Curly Armstrong",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "mike-todorovich-blackhawks-1951-player-coaches",
+    "playerId": 5270,
+    "name": "Mike Todorovich",
+    "number": 19,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Blackhawks",
+    "teams": [
+      "Blackhawks"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "mike-todorovich-blackhawks-1950-player-coaches",
+    "playerId": 5270,
+    "name": "Mike Todorovich",
+    "number": 21,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Blackhawks",
+    "teams": [
+      "Blackhawks"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "red-holzman-royals-1950-player-coaches",
+    "playerId": 2908,
+    "name": "Red Holzman",
+    "number": 16,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Hawks"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "slick-leonard-lakers-1961-player-coaches",
+    "playerId": 3514,
+    "name": "Slick Leonard",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Packers",
+      "Zephyrs"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1961
+  },
+  {
+    "entryId": "andrew-levane-nationals-1950-player-coaches",
+    "playerId": 3521,
+    "name": "Andrew Levane",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Royals",
+      "Hawks"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "nat-hickey-steamrollers-1948-player-coaches",
+    "playerId": 2843,
+    "name": "Nat Hickey",
+    "number": 11,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Steamrollers",
+    "teams": [
+      "Steamrollers"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "slick-leonard-lakers-1959-player-coaches",
+    "playerId": 3514,
+    "name": "Slick Leonard",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Packers",
+      "Zephyrs"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1959
+  },
+  {
+    "entryId": "jack-smiley-hawks-1950-player-coaches",
+    "playerId": 4949,
+    "name": "Jack Smiley",
+    "number": 10,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pistons"
+    ],
+    "rating": 53,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "jimmy-darden-nuggets-1950-player-coaches",
+    "playerId": 1936,
+    "name": "Jimmy Darden",
+    "number": 25,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1947,
+    "season": 1950
+  },
+  {
+    "entryId": "jack-smiley-pistons-1949-player-coaches",
+    "playerId": 4949,
+    "name": "Jack Smiley",
+    "number": 37,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 51,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "charley-shipp-hawks-1950-player-coaches",
+    "playerId": 4872,
+    "name": "Charley Shipp",
+    "number": 5,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "dick-fitzgerald-huskies-1947-player-coaches",
+    "playerId": 2323,
+    "name": "Dick Fitzgerald",
+    "number": 10,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Huskies",
+    "teams": [
+      "Huskies",
+      "Steamrollers"
+    ],
+    "rating": 46,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  }
+]

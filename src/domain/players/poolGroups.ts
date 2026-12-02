@@ -165,6 +165,12 @@ export const POOL_GROUPS: { label: string; pools: string[] }[] = [
       "under-six-feet",
       "one-and-done",
       "rappers",
+      "celebrity-mvps",
+      "two-sport",
+      "head-coaches",
+      "player-coaches",
+      "big3",
+      "front-office",
     ],
   },
 ];

@@ -45,6 +45,14 @@ export const DEV_NOTES: DevNote[] = [
         "Every player in the pools is now one of his seasons, like 2009 Kobe Bryant or 2016 LeBron James, with that season's team, rating and position and the honors he had by then. The card shows the year. A draft never deals two seasons of one player, and Franchise of the Month can list several seasons of a player, but never the same one twice in a month.",
       ],
       [
+        "Six new pools",
+        "Celebrity MVPs (every All-Star Celebrity Game MVP, Kevin Hart four times over), Two-Sport Stars (NBA players who played pro baseball or football), Head Coaches, Player-Coaches, BIG3 and Front Office (players who became general managers). Each comes from a published record: Basketball-Reference's coach and executive indexes, Wikipedia, MLB.com.",
+      ],
+      [
+        "Researched, not remembered",
+        "Players Who Rap, Sneaker Icons, The Analysts and One-and-Done were rebuilt from published sources: rap releases named by Complex, Revolt, ESPN and others; signature shoes from ESPN's guide and HoopsHype; every network's broadcast team; and every freshman lottery pick since 2006.",
+      ],
+      [
         "Families draft as families",
         "NBA Brothers and Dads & Sons are now drafted as package deals of real relatives: Steph and Dell, Dell and Seth, the Gasols. One bid buys both, and you never get a stranger.",
       ],

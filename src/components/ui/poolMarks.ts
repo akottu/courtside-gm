@@ -135,6 +135,12 @@ export const POOL_ICONS: Record<string, IconName> = {
   "sneaker-icons": "steps",
   "players-who-rap": "lyrics",
   rappers: "mic_external_on",
+  "celebrity-mvps": "theater_comedy",
+  "two-sport": "sports_baseball",
+  "head-coaches": "sports",
+  "player-coaches": "assignment_ind",
+  big3: "looks_3",
+  "front-office": "business_center",
   "dunk-contest": "keyboard_double_arrow_up",
   "2k-covers": "sports_esports",
   // Family and quirks

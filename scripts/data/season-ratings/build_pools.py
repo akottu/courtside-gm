@@ -313,7 +313,7 @@ put("versatile", [best(bb, three) for bb in top(persons(lambda bb: best(bb, thre
 
 import unicodedata
 from hand_pools import (RANKINGS, RANKED, from_list, FILMS, TOON_POOL, CHARACTERS, RAPPERS, POP, BROTHERS, DADS_AND_SONS,
-                        OLYMPICS, RETIRED, SOURCED, VOTE_LEADERS)
+                        OLYMPICS, RETIRED, SOURCED, VOTE_LEADERS, BIG3, CELEBRITY_MVPS)
 key = lambda n: "".join(c for c in unicodedata.normalize("NFD", n).encode("ascii", "ignore").decode().lower() if c.isalnum())
 career_names = pd.read_csv(os.path.join(H, "repo/Data/Player Career Info.csv"))
 NAMES = defaultdict(set)
@@ -337,11 +337,28 @@ def who(name, pool, year=None, every=False):
     return [max(c, key=peak)]
 
 def primes(pool, names, cap=2, every=False):
+    """Each name's prime seasons. "Name@2008" is the one of that name who played in 2008."""
     out = []
     for n in names:
-        for bb in who(n, pool, every=every):
+        name, _, year = n.partition("@")
+        for bb in who(name, pool, every=every, year=int(year) if year else None):
             out += prime(bb, cap)
     put(pool, out)
+
+def role_holders(pool, rows):
+    """Players who later held a job (coach, GM), from (name, first year in it): a player of that
+    name who was in the league before then. Printed for review: a namesake who never played
+    (a coach called Mike Brown) is a different man."""
+    out = []
+    for name, start in rows:
+        k = key(name)
+        cands = NAMES.get(k) or NAMES.get(k[:-2] if k.endswith("jr") else k, ())
+        c = [bb for bb in cands if VS.get(bb) and P[bb]["from"] <= start and start - P[bb]["from"] <= 45]
+        if k.endswith("jr"): c = sorted(c, key=lambda bb: -P[bb]["from"])[:1]  # the son
+        elif c: c = [max(c, key=peak)] if not any(P[bb]["from"] > start - 30 for bb in c) else [min(c, key=lambda bb: start - P[bb]["from"])]
+        out += c
+    print(f"  {pool} matches: " + ", ".join(f"{P[bb]['name']} ({P[bb]['from']}-{P[bb]['to']})" for bb in out))
+    return out
 
 for pool, names in RANKINGS.items(): primes(pool, names)
 # GOAT debate: the consensus top 15 of the ranked lists.
@@ -364,6 +381,22 @@ for year, names in OLYMPICS.items():
 put("team-usa", usa)
 primes("retired-jerseys", RETIRED)
 for pool, names in SOURCED.items(): primes(pool, names)
+primes("big3", BIG3)
+
+# Head coaches and front offices: Basketball-Reference's coach and executive indexes.
+def rows_of(f):
+    out = []
+    for l in open(os.path.join(H, "lists", f)):
+        if l.startswith("#") or not l.strip(): continue
+        parts = [x.strip() for x in l.split(",")]
+        if f.startswith("coaches"):  # "Last, First, From-To"
+            out.append((f"{parts[1]} {parts[0]}", int(parts[2].split("-")[0])))
+        else:  # "Name, first year"
+            out.append((parts[0], int(parts[1])))
+    return out
+NOT_THE_PLAYER = set(json.load(open(os.path.join(H, "lists", "namesakes.json")))) if os.path.exists(os.path.join(H, "lists", "namesakes.json")) else set()
+for pool, f in [("head-coaches", "coaches-bbref.txt"), ("front-office", "executives-bbref.txt")]:
+    put(pool, [v for bb in role_holders(pool, rows_of(f)) if bb not in NOT_THE_PLAYER for v in prime(bb, 2)])
 # Fan Favorites: the seasons each All-Star fan-vote leader led the vote.
 put("fan-favorites", [v for year, n in VOTE_LEADERS.items() for bb in who(n, "fan-favorites")
                       for v in VS[bb] if v["s"] == year][:200])
@@ -410,6 +443,7 @@ toons = {"Monstars", "Goon Squad", "Toon Squad"}
 POOL[TOON_POOL] = [(None, c) for c in chars if c["team"] in toons]
 POOL["fictional-legends"] = [(None, c) for c in chars if c["team"] not in toons]
 POOL["rappers"] = [(None, dict(r)) for r in RAPPERS]
+POOL["celebrity-mvps"] = [(None, dict(r)) for r in CELEBRITY_MVPS]
 for pool, names in missing.items():
     print(f"  {pool}: not found: {', '.join(names)}")
 

@@ -5256,6 +5256,26 @@
     "season": 1978
   },
   {
+    "entryId": "mark-davis-bucks-1989-nba-dads-and-sons",
+    "playerId": 1969,
+    "name": "Mark Davis",
+    "number": 23,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1989
+  },
+  {
     "entryId": "mark-davis-76ers-1997-nba-dads-and-sons",
     "playerId": 1970,
     "name": "Mark Davis",
@@ -5277,26 +5297,6 @@
     "rings": 0,
     "draftYear": 1995,
     "season": 1997
-  },
-  {
-    "entryId": "mark-davis-bucks-1989-nba-dads-and-sons",
-    "playerId": 1969,
-    "name": "Mark Davis",
-    "number": 23,
-    "positions": [
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks"
-    ],
-    "rating": 69,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1985,
-    "season": 1989
   },
   {
     "entryId": "rick-brunson-bulls-2004-nba-dads-and-sons",

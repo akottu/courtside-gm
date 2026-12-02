@@ -4659,29 +4659,6 @@
     "season": 2025
   },
   {
-    "entryId": "bill-bradley-knicks-1973-team-usa",
-    "playerId": 349,
-    "name": "Bill Bradley",
-    "number": 24,
-    "positions": [
-      "SF"
-    ],
-    "era": "1960s-1970s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 84,
-    "accolades": [
-      "2x Champion",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1973
-  },
-  {
     "entryId": "carlos-boozer-jazz-2005-team-usa",
     "playerId": 1383,
     "name": "Carlos Boozer",
@@ -7010,6 +6987,26 @@
     "rings": 0,
     "draftYear": null,
     "season": 1970
+  },
+  {
+    "entryId": "bill-bradley-colonels-1968-team-usa",
+    "playerId": 1421,
+    "name": "Bill Bradley",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s",
+    "team": "Colonels",
+    "teams": [
+      "Colonels"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1968
   },
   {
     "entryId": "ken-spain-condors-1971-team-usa",

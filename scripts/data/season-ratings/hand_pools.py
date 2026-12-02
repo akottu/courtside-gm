@@ -70,8 +70,10 @@ FILMS = {
         "Charles Barkley", "Mark Jackson", "José Calderón", "Leandro Barbosa", "Maurice Cheeks", "Aaron McKie",
         "Emeka Okafor", "Dell Demps"]),
     "blue-chips": (1994, [
+        # Wikipedia, Watchmode's credits and FanSided (the Indiana team: Cheaney, Smart, Anderson, Graham).
         "Shaquille O'Neal", "Anfernee Hardaway", "Larry Bird", "Bob Cousy", "Allan Houston", "Bobby Hurley",
-        "Calbert Cheaney", "Keith Smart", "Eric Anderson", "Greg Graham"]),
+        "Calbert Cheaney", "Keith Smart", "Eric Anderson", "Greg Graham", "Kevin Garnett", "Rick Fox",
+        "Rodney Rogers", "Marques Johnson"]),
 }
 # Characters live in their own pools, apart from the players: Space Jam's toons (both films)
 # in "space-jam-2", every other film's in Fictional Legends.
@@ -199,16 +201,38 @@ POP = {
         "Nate Robinson", "Gerald Green", "Dwight Howard", "Blake Griffin", "Jeremy Evans", "Terrence Ross",
         "John Wall", "Zach LaVine", "Glenn Robinson III", "Donovan Mitchell", "Hamidou Diallo",
         "Derrick Jones Jr.", "Anfernee Simons", "Obi Toppin", "Mac McClung", "Keshad Johnson"],
-    # Former players who became national or team TV analysts.
+    # Former players who worked as national TV analysts, from each network's page on Wikipedia:
+    # "NBA on CBS", "NBA on ABC", "NBA on ESPN", "NBA Countdown", "NBA on TNT", "Inside the NBA",
+    # "NBA on NBC", "NBA on Prime Video", "NBA TV". Names that never played in the NBA drop out.
     "the-analysts": [
-        "Charles Barkley", "Shaquille O'Neal", "Kenny Smith", "Chris Webber", "Grant Hill", "Reggie Miller",
-        "Steve Smith", "Kevin Garnett", "Paul Pierce", "Vince Carter", "Dwyane Wade", "Jamal Crawford",
-        "Robert Horry", "Gary Payton", "Jalen Rose", "Richard Jefferson", "JJ Redick", "Kendrick Perkins",
-        "Isiah Thomas", "Magic Johnson", "Doug Collins", "Bill Walton", "Mark Jackson", "Brent Barry",
-        "Greg Anthony", "Steve Kerr", "Chris Mullin", "Sean Elliott", "Antonio Davis", "Brian Scalabrine",
-        "Rick Barry", "Bill Russell", "Tom Heinsohn", "Kevin McHale", "Dennis Scott", "Austin Rivers"],
-    # Signature shoes: ESPN/Andscape's guide to every signature sneaker, and the classic ones.
+        # CBS (1973-90)
+        "Elgin Baylor", "Rick Barry", "Bill Russell", "Tom Heinsohn", "Doug Collins", "Steve Jones",
+        "Oscar Robertson", "John Havlicek",
+        # ABC (1965-73, 2002-) and ESPN
+        "Jack Twyman", "Bob Cousy", "Doc Rivers", "Bill Walton", "Tom Tolbert", "Jon Barry", "Richard Jefferson",
+        "Jay Williams", "Jalen Rose", "Paul Pierce", "Chauncey Billups", "JJ Redick", "Tim Legler",
+        "Magic Johnson", "Sean Elliott", "Dan Majerle", "Mark Jackson", "Greg Anthony", "Bill Laimbeer",
+        "Cory Alexander", "Chris Mullin", "Jamal Mashburn", "Kendrick Perkins",
+        # TNT / Inside the NBA
+        "Charles Barkley", "Shaquille O'Neal", "Kenny Smith", "Reggie Miller", "Chris Webber", "Dwyane Wade",
+        "Jamal Crawford", "Kevin Garnett", "Isiah Thomas", "Chris Bosh", "Baron Davis", "Kevin McHale",
+        "Vince Carter", "Grant Hill", "Jim Jackson", "Steve Kerr", "Danny Ainge", "Reggie Theus", "Rex Chapman",
+        # NBC (1990-2002, 2025-)
+        "Kevin Johnson", "Jayson Williams", "Carmelo Anthony", "Tracy McGrady", "Kelenna Azubuike",
+        "Derek Fisher", "Brian Scalabrine", "Austin Rivers", "Brad Daugherty",
+        # Prime Video
+        "Brent Barry", "Dell Curry", "Steve Nash", "Blake Griffin", "Dirk Nowitzki", "Udonis Haslem", "John Wall",
+        "Rudy Gay", "Kyle Lowry",
+        # NBA TV
+        "Vinny Del Negro", "Rick Fox", "Channing Frye", "Brendan Haywood", "Bernard King", "Brevin Knight",
+        "Kyle Korver", "Sam Mitchell", "Morris Peterson", "Dennis Scott", "Steve Smith", "Derrick Coleman",
+        "Antonio Davis", "LaPhonso Ellis", "Matt Harpring", "Lionel Hollins", "Gary Payton", "Scot Pollard",
+        "Byron Scott", "Eric Snow", "Jerry Stackhouse"],
+    # Signature shoes: ESPN/Andscape's guide to every signature sneaker, HoopsHype's ranking of
+    # players with the most signature shoes (3+), ESPN's top 74 sneakers in NBA history (the ones
+    # named for their player) and FOX Sports' "forgotten signature shoe lines".
     "sneaker-icons": [
+        # ESPN/Andscape guide
         "James Harden", "Scoot Henderson", "Austin Reaves", "De'Aaron Fox", "Nikola Jokić", "Aaron Gordon",
         "Andrew Wiggins", "LeBron James", "Jaylen Brown", "Jayson Tatum", "Ja Morant", "LaMelo Ball",
         "Jimmy Butler", "Damian Lillard", "Giannis Antetokounmpo", "Stephen Curry", "Michael Jordan",
@@ -217,16 +241,28 @@ POP = {
         "Dwyane Wade", "Kawhi Leonard", "Trae Young", "Derrick Rose", "Allen Iverson", "Langston Galloway",
         "Paul George", "Spencer Dinwiddie", "Kobe Bryant", "Lou Williams", "Chris Paul", "Joel Embiid",
         "Tony Parker", "Lonzo Ball", "Rajon Rondo", "Dwight Howard", "Carmelo Anthony", "Jimmer Fredette",
-        "Walt Frazier", "Kareem Abdul-Jabbar", "Shaquille O'Neal", "Anfernee Hardaway", "Charles Barkley",
-        "Scottie Pippen", "Patrick Ewing", "Gary Payton", "Grant Hill", "Tracy McGrady", "Kevin Garnett",
-        "Vince Carter", "Stephon Marbury", "Alonzo Mourning", "Shawn Kemp", "Larry Johnson", "John Wall"],
-    # Rap releases (Complex, "The complete history of NBA rappers"; Revolt).
+        # HoopsHype, most signature shoes
+        "Kevin Garnett", "Shaquille O'Neal", "Shane Battier", "Metta World Peace", "Charles Barkley",
+        "Scottie Pippen", "Vince Carter", "Tim Duncan", "Gary Payton", "Grant Hill", "Walt Frazier",
+        "Hakeem Olajuwon", "Bob Cousy", "John Wall", "Chris Webber", "Dennis Rodman", "Shawn Kemp",
+        "Patrick Ewing", "Julius Erving", "Kareem Abdul-Jabbar", "Xavier McDaniel", "Jamal Crawford",
+        "Baron Davis", "Jason Kidd", "Latrell Sprewell", "Jerry Stackhouse", "Karl Malone", "Magic Johnson",
+        # ESPN top 74 sneakers, and FOX Sports
+        "Stephon Marbury", "Gilbert Arenas", "Dikembe Mutombo", "Tracy McGrady", "Anfernee Hardaway",
+        # Uproxx
+        "Kevin Love"],
+    # Players who rap: a rap release (album, mixtape or song) named in at least one of Complex
+    # ("The complete history of NBA rappers"; "Best NBA rappers ranked"; "The 25 best rap songs by
+    # NBA players"), Revolt, Deadspin, ESPN Page 2, Okayplayer or ShamSports' guide to NBA player
+    # music. (Master P and LiAngelo Ball never played an NBA regular-season game.)
     "players-who-rap": [
         "Shaquille O'Neal", "Kobe Bryant", "Allen Iverson", "Chris Webber", "Damian Lillard", "Tony Parker",
         "Lou Williams", "Lonzo Ball", "Iman Shumpert", "Marvin Bagley III", "Metta World Peace", "Stephen Jackson",
-        "Troy Hudson", "Joe Smith", "Delonte West", "Steve Francis", "Kevin Durant", "Gary Payton",
+        "Troy Hudson", "Joe Smith", "Delonte West", "Steve Francis", "Kevin Durant", "LeBron James", "Gary Payton",
         "Dennis Scott", "Malik Sealy", "Isaiah Rider", "Brian Shaw", "Jason Kidd", "Dana Barros", "Cedric Ceballos",
-        "Andre Drummond", "Miles Bridges"],
+        "Chris Mills", "Andre Drummond", "Miles Bridges", "Aaron Gordon", "JaVale McGee", "Lance Stephenson",
+        "Marcus Smart", "Baron Davis", "Carlos Boozer", "Rashad McCants", "Tyrone Nesby", "Maurice Ager",
+        "DerMarr Johnson", "Marquis Daniels", "Dee Brown@2008", "C.J. Miles"],
     # Yahoo Sports' 25 best left-handed players and its honorable mentions, and Jalen Brunson.
     "left-handed": [
         "Tayshaun Prince", "Derrick Coleman", "Dick Barnett", "Julius Randle", "Sam Perkins", "Domantas Sabonis",
@@ -235,20 +271,92 @@ POP = {
         "Dave Cowens", "Nate Archibald", "Chris Bosh", "Willis Reed", "James Harden", "David Robinson",
         "Bill Russell", "Zion Williamson", "Anthony Mason", "Ben Simmons", "Jalen Rose", "David Lee",
         "Nick Van Exel", "Thaddeus Young", "De'Aaron Fox", "Jalen Brunson"],
-    # One college season, then the NBA (the rule's era, 2006 on).
+    # One-and-done lottery picks: a freshman taken in the top 14. Andscape's scorecard (2006-16),
+    # RealGM's draft pages (2017-24) and Wikipedia's (2025-26).
     "one-and-done": [
-        "Kevin Durant", "Greg Oden", "Mike Conley", "Kevin Love", "Derrick Rose", "Michael Beasley", "O.J. Mayo",
-        "Eric Gordon", "Jerryd Bayless", "DeMar DeRozan", "Tyreke Evans", "John Wall", "DeMarcus Cousins",
-        "Derrick Favors", "Kyrie Irving", "Tobias Harris", "Brandon Knight", "Anthony Davis", "Bradley Beal",
-        "Andre Drummond", "Austin Rivers", "Nerlens Noel", "Shabazz Muhammad", "Andrew Wiggins", "Jabari Parker",
-        "Julius Randle", "Aaron Gordon", "Zach LaVine", "Joel Embiid", "Karl-Anthony Towns", "D'Angelo Russell",
-        "Jahlil Okafor", "Myles Turner", "Kelly Oubre Jr.", "Devin Booker", "Ben Simmons", "Brandon Ingram",
-        "Jaylen Brown", "Jamal Murray", "Markelle Fultz", "Lonzo Ball", "Jayson Tatum", "De'Aaron Fox",
-        "Jonathan Isaac", "Bam Adebayo", "Malik Monk", "Deandre Ayton", "Marvin Bagley III", "Jaren Jackson Jr.",
-        "Trae Young", "Wendell Carter Jr.", "Shai Gilgeous-Alexander", "Michael Porter Jr.", "Zion Williamson",
-        "RJ Barrett", "Darius Garland", "Tyler Herro", "Anthony Edwards", "Tyrese Maxey", "Cade Cunningham",
-        "Evan Mobley", "Scottie Barnes", "Paolo Banchero", "Jabari Smith Jr.", "Cooper Flagg"],
+        # Andscape, 2006-16
+        "Ben Simmons", "Brandon Ingram", "Jaylen Brown", "Jamal Murray", "Marquese Chriss", "Karl-Anthony Towns",
+        "D'Angelo Russell", "Jahlil Okafor", "Stanley Johnson", "Justise Winslow", "Myles Turner", "Trey Lyles",
+        "Devin Booker", "Andrew Wiggins", "Jabari Parker", "Joel Embiid", "Aaron Gordon", "Julius Randle",
+        "Noah Vonleh", "Zach LaVine", "Anthony Bennett", "Nerlens Noel", "Ben McLemore", "Steven Adams",
+        "Shabazz Muhammad", "Anthony Davis", "Michael Kidd-Gilchrist", "Bradley Beal", "Andre Drummond",
+        "Austin Rivers", "Kyrie Irving", "Enes Freedom", "Tristan Thompson", "Brandon Knight", "John Wall",
+        "Derrick Favors", "DeMarcus Cousins", "Xavier Henry", "Tyreke Evans", "DeMar DeRozan", "Derrick Rose",
+        "Michael Beasley", "O.J. Mayo", "Kevin Love", "Eric Gordon", "Jerryd Bayless", "Anthony Randolph",
+        "Greg Oden", "Kevin Durant", "Mike Conley", "Brandan Wright", "Spencer Hawes", "Thaddeus Young",
+        "Tyrus Thomas",
+        # RealGM, 2017-24
+        "Markelle Fultz", "Lonzo Ball", "Jayson Tatum", "Josh Jackson", "De'Aaron Fox", "Jonathan Isaac",
+        "Lauri Markkanen", "Dennis Smith Jr.", "Zach Collins", "Malik Monk", "Bam Adebayo", "Deandre Ayton",
+        "Marvin Bagley III", "Jaren Jackson Jr.", "Trae Young", "Mo Bamba", "Wendell Carter Jr.", "Collin Sexton",
+        "Kevin Knox", "Shai Gilgeous-Alexander", "Michael Porter Jr.", "Zion Williamson", "RJ Barrett",
+        "Darius Garland", "Coby White", "Jaxson Hayes", "Cam Reddish", "Tyler Herro", "Romeo Langford",
+        "Anthony Edwards", "James Wiseman", "Patrick Williams", "Isaac Okoro", "Onyeka Okongwu",
+        "Cade Cunningham", "Evan Mobley", "Scottie Barnes", "Jalen Suggs", "Ziaire Williams", "Joshua Primo",
+        "Moses Moody", "Paolo Banchero", "Chet Holmgren", "Jabari Smith Jr.", "Shaedon Sharpe", "Jeremy Sochan",
+        "Jalen Duren", "Brandon Miller", "Anthony Black", "Jarace Walker", "Taylor Hendricks", "Cason Wallace",
+        "Jett Howard", "Dereck Lively II", "Gradey Dick", "Reed Sheppard", "Stephon Castle", "Rob Dillingham",
+        "Cody Williams", "Bub Carrington",
+        # Wikipedia, 2025-26
+        "Cooper Flagg", "Dylan Harper", "VJ Edgecombe", "Kon Knueppel", "Ace Bailey", "Tre Johnson",
+        "Jeremiah Fears", "Egor Dëmin", "Khaman Maluach", "Derik Queen", "Carter Bryant", "AJ Dybantsa",
+        "Darryn Peterson", "Cameron Boozer", "Caleb Wilson", "Keaton Wagler", "Mikel Brown Jr.",
+        "Darius Acuff Jr.", "Kingston Flemings", "Brayden Burries", "Nate Ament", "Hannes Steinbach"],
+    # Two-sport athletes: NBA (or BAA) players who also played pro baseball (MLB.com, "Which MLB
+    # players played in NFL or NBA?"; Michael Jordan in the minors) or pro football (Bud Grant,
+    # FOX Sports).
+    "two-sport": [
+        "Danny Ainge", "Frankie Baumholtz", "Gene Conley", "Chuck Connors", "Dave DeBusschere", "Dick Groat",
+        "Steve Hamilton", "Mark Hendrickson", "Cotton Nash", "Ron Reed", "Dick Ricketts", "Howie Schultz",
+        "Michael Jordan", "Bud Grant"],
+    # Player-coaches: coached their team while still playing (Wikipedia, "List of NBA player-coaches").
+    "player-coaches": [
+        "Richie Guerin", "Lenny Wilkens", "Paul Seymour", "Al Cervi", "Bill Russell", "Dave DeBusschere",
+        "Buddy Jeannette", "Bobby Wanzer", "Carl Braun", "Al Attles", "Bob Cousy", "Dolph Schayes",
+        "Andrew Levane", "Bob Feerick", "Dave Cowens", "Ed Macauley", "Jimmy Darden", "Grady Lewis",
+        "Curly Armstrong", "Tom Marshall", "Mike Todorovich", "Slick Leonard", "Dick McGuire", "Fred Scolari",
+        "Howie Schultz", "Bones McKinney", "Charley Shipp", "Alex Hannum", "Kevin Loughery", "Walt Budko",
+        "Nat Hickey", "Jack Smiley", "Red Holzman", "Bruce Hale", "Ed Sadowski", "Slater Martin", "Bob Pettit",
+        "John Logan", "Dick Fitzgerald", "Terry Dischinger"],
 }
+
+# Former NBA players in the BIG3 (Wikipedia, "BIG3": its rosters, champions and MVPs).
+BIG3 = [
+    "Mario Chalmers", "Michael Beasley", "Reggie Evans", "Sean Williams", "Jeff Teague", "Marquis Teague",
+    "Greg Monroe", "Brandon Moss", "Jeremy Tyler", "Paul Millsap", "Al Jefferson", "Devin Ebanks", "Leandro Barbosa",
+    "Jodie Meeks", "DaJuan Summers", "Larry Sanders", "Gerald Green", "Corey Brewer", "Kyle Wiltjer", "Jordan Crawford",
+    "Quincy Miller", "Chris Johnson", "Darnell Jackson", "Stefhon Hannah", "Donté Greene", "Josh Powell",
+    "Glen Rice Jr.", "Royce White", "Earl Clark", "Isaiah Briscoe", "Cady Lalanne", "James White", "Jason Richardson",
+    "Amir Johnson", "Henry Sims", "Joe Johnson", "Jannero Pargo", "Jeremy Pargo", "Jeff Ayres", "Jamario Moon",
+    "Montrezl Harrell", "Wesley Johnson", "Willie Reed", "James Johnson", "Jonathon Simmons", "Dwight Howard",
+    "Kosta Koufos", "Patrick McCaw", "Lance Stephenson", "Joey Dorsey", "Al Harrington", "Kenyon Martin",
+    "Dion Glover", "Rashad McCants", "Rashard Lewis", "Mahmoud Abdul-Rauf", "Kwame Brown", "Jason Williams",
+    "Glen Davis", "Quentin Richardson", "Cuttino Mobley", "Chris Andersen", "Jerome Williams", "Corey Maggette",
+    "Drew Gooden", "DerMarr Johnson", "Andre Emmett", "Baron Davis", "Dahntay Jones", "Jason Maxiell",
+    "Alan Anderson", "Jarrett Jack", "Mamadou N'Diaye", "Nikoloz Tskitishvili", "Nick Young", "Eddy Curry",
+    "C.J. Watson", "Stephen Jackson"]
+
+# Celebrity Game MVPs (Wikipedia, "NBA All-Star Celebrity Game"), rated by how much basketball
+# they have played: Arne Duncan played pro in Australia; Terrell Owens played college ball.
+CELEBRITY_MVPS = [
+    rapper(90140, "Arne Duncan", "Celebrity", 14, ["SF"], 56, "2010s", ["Celebrity Game MVP 2014", "Harvard; pro in Australia"]),
+    rapper(90141, "Terrell Owens", "Celebrity", 81, ["SF"], 50, "2000s", ["Celebrity Game MVP 2008, 2009", "UT Chattanooga basketball"]),
+    rapper(90142, "DK Metcalf", "Celebrity", 14, ["PF"], 47, "2020s", ["Celebrity Game MVP 2023"]),
+    rapper(90143, "Micah Parsons", "Celebrity", 11, ["PF"], 47, "2020s", ["Celebrity Game MVP 2024"]),
+    rapper(90144, "Rome Flynn", "Celebrity", 7, ["SG"], 46, "2020s", ["Celebrity Game MVP 2025, 2026"]),
+    rapper(90105, "Quavo", "Hawks", 11, ["SG"], 45, "2020s", ["Celebrity Game MVP 2018"]),
+    rapper(90145, "Brandon Armstrong", "Celebrity", 23, ["SG"], 44, "2010s", ["Celebrity Game MVP 2017"]),
+    rapper(90146, "Famous Los", "Celebrity", 32, ["PG"], 44, "2010s", ["Celebrity Game MVP 2019"]),
+    rapper(90112, "Nelly", "Celebrity", 1, ["SG"], 44, "2000s", ["Celebrity Game MVP 2006"]),
+    rapper(90113, "Common", "Celebrity", 23, ["SF"], 44, "2010s", ["Celebrity Game MVP 2020"]),
+    rapper(90147, "Kevin Hart", "Celebrity", 3, ["PG"], 42, "2010s", ["Celebrity Game MVP 2012, 2013, 2014, 2015"]),
+    rapper(90148, "Win Butler", "Celebrity", 10, ["SF"], 42, "2010s", ["Celebrity Game MVP 2016"], "USA"),
+    rapper(90149, "Alex Toussaint", "Celebrity", 8, ["SG"], 42, "2020s", ["Celebrity Game MVP 2022"]),
+    rapper(90150, "Brian McKnight", "Celebrity", 4, ["PG"], 40, "2000s", ["Celebrity Game MVP 2005"]),
+    rapper(90151, "Justin Bieber", "Celebrity", 6, ["PG"], 38, "2010s", ["Celebrity Game MVP 2011"], "Canada"),
+    rapper(90152, "Michael Rapaport", "Celebrity", 9, ["SG"], 36, "2010s", ["Celebrity Game MVP 2010"]),
+    rapper(90153, "Tony Potts", "Celebrity", 5, ["SG"], 36, "2000s", ["Celebrity Game MVP 2007"]),
+]
 
 # Brothers who both (or all) played in the NBA (FanSided's full list).
 BROTHERS = [
