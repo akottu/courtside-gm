@@ -32,6 +32,7 @@ Neither is needed to run the game or `npm test`.
 | `npm run build` | Production build |
 | `npm test` | Unit, configuration and database tests (no Docker needed) |
 | `npm run test:coverage` | Tests with a coverage report for `src/` |
+| `npm run test:api` | API tests against the local Supabase stack (`supabase start` first) |
 | `npm run test:e2e` | Browser smoke test against a running app (`BASE_URL`) |
 
 CI runs lint, the Prettier check, typecheck, tests and the build on every pull request.

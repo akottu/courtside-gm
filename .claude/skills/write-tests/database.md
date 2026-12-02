@@ -9,51 +9,34 @@ Part of the `write-tests` skill. Rules: `docs/standards/testing-standards.md` (�
 | What | Real Postgres 17 compiled to run inside the test process | Real Supabase: Postgres, the data API (PostgREST) and sign-in (GoTrue), in Docker |
 | For | `tests/db/`: constraints, triggers, row-level security, database functions, called with SQL | `tests/api/` and `tests/e2e/journeys/`: routes and pages, which talk to Supabase over HTTP |
 | Needs | `@electric-sql/pglite` (dev dependency) | Docker and the Supabase CLI |
-| Status | Proven on the `chat-assistant` branch (`tests/dbHarness.ts`); not on `main` yet | **Tools installed, stack not configured yet** (2026-12-01): see "This machine" below |
+| Status | **Built:** `tests/helpers/db.ts` (`schemaDb`, `supabaseShell`, `asCaller`, `newPlayer`); proven by `tests/db/supabase/standIns.test.ts` | **Built:** `supabase/config.jsonc` loads `db/schema/`; `tests/helpers/localSupabase.ts` (`useLocalStack`, `newSignedInPlayer`, `post`, `errorOf`) |
 
 **Never** point a test at the production project, and never use production keys.
 
-## PGlite: building a database from `db/schema/`
-
-The schema scripts are plain Postgres SQL (no extensions beyond the built-in `gen_random_uuid()`), but they rely on four things Supabase adds. Create stand-ins first, then run every file in `db/schema/` in name order, then `db/seed/bots.sql` if the test needs the bot accounts.
+## PGlite: using it (tests/db/)
 
 ```ts
-import { PGlite } from "@electric-sql/pglite";
-const db = new PGlite();
-await db.exec(SUPABASE_STAND_INS);
-for (const file of readdirSync("db/schema").sort()) await db.exec(readFileSync(join("db/schema", file), "utf8"));
+import { before, test } from "node:test";
+import type { PGlite } from "@electric-sql/pglite";
+import { asCaller, newPlayer, schemaDb } from "../../helpers/db";
+
+let db: PGlite;
+before(async () => { db = await schemaDb(); });          // one database per file
+
+test("…", async () => {
+  const id = await newPlayer(db, "Jordan Baker");         // starting state (auth.users row → profile)
+  const rows = await asCaller(db, { as: "player", userId: id }, (tx) =>   // action, as that player
+    tx.query("select display_name from public.profiles where id = $1", [id]));
+  // ending state …
+});
 ```
 
-What the stand-ins must provide, and where the `chat-assistant` version falls short:
-
-| Supabase piece | Used by our scripts | Stand-in | Must match Supabase on |
-|---|---|---|---|
-| `auth.users` | 12 references; a trigger creates `profiles` rows from it | A table with Supabase's columns (`id`, `email`, `raw_user_meta_data`, …) | Column names the trigger reads |
-| `auth.uid()` | 26, in row-level security policies | A function returning the current user's id | **How it reads the user.** Supabase reads the JWT claims (`request.jwt.claims` JSON, `sub`); the chat version reads `request.jwt.claim.sub`. Copy Supabase's definition. |
-| `anon`, `authenticated`, `service_role` | ~180 grants and policies | Roles with those names | **`service_role` must have `bypassrls`** (the chat version doesn't), and `anon` / `authenticated` are `nologin` |
-| Default privileges | Our scripts `revoke all … from anon, authenticated` because Supabase grants every new table to them | **Missing in the chat version.** Add `alter default privileges in schema public grant all on tables to anon, authenticated, service_role` (and sequences, functions), as Supabase does | Without it, a script that forgot a `revoke` passes in tests and is exposed in production |
-| Realtime publication | `10-realtime.sql` | None needed: the script catches the error on plain Postgres | n/a |
-
-Copy these definitions from Supabase's published setup SQL rather than writing them from memory, and keep a test in `tests/db/` that proves the stand-ins behave like Supabase (e.g. a table created without a `revoke` is readable by `anon`; `service_role` ignores policies; `auth.uid()` returns the id set in the claims).
-
-Postgres versions: PGlite is 17. Production's version should be confirmed in the Supabase dashboard; differences rarely matter for our SQL.
-
-## PGlite: acting as a user
-
-```sql
-select set_config('request.jwt.claims', '{"sub":"<user uuid>","role":"authenticated"}', true);
-set local role authenticated;   -- inside a transaction; row-level security now applies
--- … the action …
-reset role;
-```
-
-Use `anon` for signed-out visitors and `service_role` for what the server does (`getAdminClient()` uses the service role key).
-
-## PGlite: isolation
-
-- Build the schema **once per test file** (it takes a moment), then give each test its own data: generate user ids per test, insert into `auth.users`, and only read rows that test created.
-- For a clean slate per test, wrap the test in a transaction and roll it back, or snapshot after the schema load (`db.dumpDataDir()`) and start each test from the snapshot.
-- Don't share a PGlite instance across files.
+- `schemaDb()` builds the database from every `db/schema/` file in order. The built copy is saved in the OS temp folder, named by a hash of the schema files and stand-ins, so only the first file per change pays the ~2 s build; others restore in ~0.4 s. Edit a schema file and the next run rebuilds.
+- `supabaseShell()` is the stand-ins without our schema (for testing the stand-ins).
+- `asCaller(db, caller, fn)` runs `fn` in a transaction as `{ as: "player", userId }` (role `authenticated` + JWT claims), `{ as: "visitor" }` (`anon`) or `{ as: "server" }` (`service_role`, bypasses row-level security), then **rolls back**. Changes made directly with `db.query` (outside `asCaller`) stay for the rest of the file, so give every test its own ids (`randomUUID()`, `newPlayer`).
+- Stand-ins were read out of the real local Supabase (2026-12-01): roles (`service_role` has BYPASSRLS), `auth.uid()` / `auth.role()` / `auth.jwt()` (they read both `request.jwt.claim.sub` and the `request.jwt.claims` JSON), Supabase's default grants on `public` (every new table, sequence and function granted to anon, authenticated, service_role), and `auth.users`' columns. To refresh them: `docker exec -i supabase_db_courtside-gm psql -U postgres -At -c "select pg_get_functiondef('auth.uid'::regproc)"` and `select * from pg_default_acl`.
+- Extensions PGlite lacks: `pg_cron` and `pg_net` (`db/schema/09-site.sql`). `schemaDb()` skips their `create extension` lines and makes `cron.schedule` a no-op, so a test database never schedules the production bot-tick call.
+- A permission check that "calling X fails" can pass for the wrong reason (a trigger function can't be called by hand at all). Check the privilege itself: `has_function_privilege('anon', 'public.fn()', 'execute')`, `has_table_privilege(...)`.
 
 ## PGlite from another process
 
@@ -68,16 +51,32 @@ Running PostgREST on top of it (so API tests could avoid Docker) is **unproven**
 - OrbStack was installed and then removed (2026-12-01); Docker Desktop is the only engine. If another engine is ever added, run only one (`docker context ls` shows which `docker` uses).
 - Docker Desktop's own `welcome-to-docker` container may be running; it belongs to the user, leave it.
 - **Supabase CLI** 3.5.0 (`brew install supabase/tap/supabase`; Homebrew prints a "Tier 3" notice for Intel Macs, harmless).
-- `supabase init` has **not** been run; the repo has no `supabase/` folder yet, and `supabase start` has never pulled its images (a few GB on first run).
+- The local stack is configured (`supabase/config.jsonc`) and its images are downloaded. `supabase start` / `supabase stop`; `supabase status` shows it.
 
-## Local Supabase stack (tools installed, not configured yet)
+## Local Supabase stack: using it (tests/api/, tests/e2e/journeys/)
 
-To set it up:
+- `supabase start` (Docker Desktop must be running). It loads `db/schema/*.sql` in order, then `supabase/local-only.sql` (removes the production bot-tick cron job). `supabase db reset` rebuilds the database from scratch; `supabase stop` shuts it down.
+- `npm run test:api` runs `tests/api/**`. CI runs the same in its own `api` job (`.github/workflows/ci.yml`).
+- In a test file:
 
-1. `supabase init` (once) and point its database setup at `db/schema/` (the CLI expects its own `supabase/migrations` folder; map ours to it rather than renaming, per `fixes.md` "Deferred"). Never call these "migrations" in our docs: they're schema scripts.
-2. `supabase start` prints a local URL, anon key and service role key. Use those for `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` in tests only.
-3. `supabase db reset` rebuilds the database from the schema scripts (between runs).
-4. Test users: create them with the admin API (`auth.admin.createUser` with the local service role key) and sign them in with email and password, so no Google is involved. A browser journey signs in by giving the page that user's session.
-5. Each test creates its own users and rows; nothing depends on another test's data.
+  ```ts
+  import { before, test } from "node:test";
+  import { errorOf, newSignedInPlayer, post, useLocalStack } from "../../helpers/localSupabase";
 
-Update this file and the status table once it works.
+  const { admin } = useLocalStack();                     // points the app's Supabase settings at the local stack
+  let POST: (r: Request) => Promise<Response>;
+  before(async () => ({ POST } = await import("@/app/api/purchase/route")));   // import AFTER useLocalStack
+
+  test("…", async () => {
+    const player = await newSignedInPlayer();            // real account and real access token
+    await admin.from("profiles").update({ coins: 600 }).eq("id", player.id);   // starting state
+    const res = await POST(post("/api/purchase", { kind: "pool", id: "…" }, player));   // action
+    // ending state: res.status / await errorOf(res), and the rows via `admin`
+  });
+  ```
+
+- `useLocalStack()` reads the address and keys from `supabase status -o json` and **refuses any address that isn't 127.0.0.1 or localhost**. Never pass production settings to a test.
+- No top-level `await` in test files (they compile as CommonJS): import routes in `before`.
+- Every test makes its own players (`newSignedInPlayer`), so tests don't share data. The local database keeps them between runs; that's harmless, and `supabase db reset` clears it.
+- Local ports: API 54321, database 54322 (`postgresql://postgres:postgres@127.0.0.1:54322/postgres`), Studio 54323 (a web view of the local database).
+- The CLI's start output suggests an experimental "new local stack". Don't switch without asking the user (it changes `supabase/config.jsonc`).

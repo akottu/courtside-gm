@@ -98,7 +98,7 @@ tests/
 
 | Command | Runs |
 |---|---|
-| `npm test` | unit, configuration and database tests (no Docker needed) |
+| `npm test` | unit, configuration and database tests (no Docker needed), plus the not-yet-moved files at the top of `tests/` |
 | `npm run test:api` | API tests against the local Supabase stack |
 | `npm run test:e2e` | browser smoke tests against a running app (`BASE_URL`) |
 | `npm run test:journeys` | browser journeys against the app and the local Supabase stack |
@@ -122,4 +122,4 @@ CI (GitHub Actions) has Docker, so the API and journey tests can run there on ev
 
 ## Status
 
-Adopted 2026-12-01. The tools are available (Docker and the Supabase CLI are part of the local setup; see the README). Not built yet: the layout, the PGlite database setup, the local Supabase configuration (`supabase init` pointed at `db/schema/`), the inventory and its check, the per-directory coverage floors, and the commands other than `test`, `test:e2e` and `test:coverage`. Until then, new tests follow §1–§6 and go in the layout above.
+Adopted 2026-12-01. Built: the PGlite database setup (`tests/helpers/db.ts`, with Supabase's real role, `auth.uid()` and default-grant definitions, proven by `tests/db/supabase/`), the local Supabase stack (`supabase/config.jsonc` loads `db/schema/`; `tests/helpers/localSupabase.ts`), `npm run test:api` and its CI job. Being built: moving the existing tests into the layout, the inventory and its check, the per-directory coverage floors, `test:journeys` and `test:inventory`. Until then, new tests follow §1–§6 and go in the layout above.
