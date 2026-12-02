@@ -6,6 +6,9 @@ import { getPoolCost, isPoolTierUnlocked } from "@/domain/progression/poolUnlock
 import { modeItem, modeUnlock } from "@/domain/progression/modeUnlocks";
 import { modeStatusFor } from "@/server/modeUnlocks";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 

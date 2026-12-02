@@ -3,6 +3,9 @@ import { authedUser, HttpError } from "@/server/apiServer";
 import { modeStatusFor } from "@/server/modeUnlocks";
 import { getAdminClient } from "@/server/supabaseAdmin";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 export const dynamic = "force-dynamic";
 
 /** GET: which modes the caller has open, and how close they are to the rest. */

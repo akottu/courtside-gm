@@ -6,6 +6,9 @@ import { currentDay } from "@/domain/progression/missions";
 import { isModeFilter } from "@/domain/site/activityFeed";
 import type { Audience } from "@/domain/site/analyticsReport";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 export const dynamic = "force-dynamic";
 
 const AUDIENCES: Audience[] = ["people", "ai", "all"];

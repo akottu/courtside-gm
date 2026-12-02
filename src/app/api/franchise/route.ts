@@ -15,6 +15,9 @@ import {
 } from "@/server/franchiseServer";
 import { getAdminClient } from "@/server/supabaseAdmin";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 

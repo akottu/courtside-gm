@@ -4,6 +4,9 @@ import { handleMatch, type MatchBody } from "@/server/matchServer";
 import { MatchRuleError } from "@/domain/pvp/pvpEngine";
 import { getAdminClient } from "@/server/supabaseAdmin";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 // Head-to-head moves; the logic lives in src/server/matchServer.
 export const runtime = "nodejs";
 export const maxDuration = 30;

@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import { runBotTick } from "@/server/botTick";
 import { getAdminClient } from "@/server/supabaseAdmin";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 /**
  * Runs the bots (src/server/botTick). Anyone may call it: a pass only does what the
  * bots had planned for a moment that's already come, so calling it more

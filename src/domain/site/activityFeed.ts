@@ -75,8 +75,11 @@ export interface ActivityPage {
   games: ActivityGame[];
   /** Pass back as `before` for the next page; null at the end. */
   next: string | null;
-  /** Games in the filter today (Eastern), from real users and from AI GMs. */
-  today: { people: number; ai: number };
+  /**
+   * Today (Eastern) in the filter: game rows from real users and from AI GMs,
+   * and drafts (a head-to-head game saves a row for each side but is one draft).
+   */
+  today: { people: number; ai: number; drafts: number };
 }
 
 /** A games row as the server reads it. */

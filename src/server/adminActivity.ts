@@ -37,7 +37,7 @@ export async function adminActivity(
   // Today's games in the same modes, for the header (at most a day and a bit of rows).
   let recent = db
     .from("games")
-    .select("played_at, user_id")
+    .select("played_at, user_id, mode")
     .gte("played_at", new Date(now.getTime() - 30 * 3600_000).toISOString())
     .limit(10_000);
   if (modes) recent = recent.in("mode", modes);
@@ -65,12 +65,18 @@ export async function adminActivity(
     ]),
   );
 
-  const counts = { people: 0, ai: 0 };
+  // Game rows by whose they are; drafts count a head-to-head game (a row per side) once,
+  // as the home page's "drafts played today" does.
+  const counts = { people: 0, ai: 0, drafts: 0 };
+  let h2h = 0;
   for (const g of latest.data ?? []) {
     if (easternDayHour(g.played_at as string).day !== today) continue;
     if (isBot(g.user_id as string)) counts.ai++;
     else counts.people++;
+    if (g.mode === "pvp_async" || g.mode === "pvp_live") h2h++;
+    else counts.drafts++;
   }
+  counts.drafts += Math.ceil(h2h / 2);
 
   return {
     games: shown.map((r) =>

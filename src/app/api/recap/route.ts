@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import { buildPrompt as buildSeriesPrompt, SYSTEM_VS_CPU, writeRecap, type RecapPlayer } from "@/server/recapAI";
 import { RECAP_FORMATS, type RecapBoxLine } from "@/domain/recap/recapShared";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 // The Anthropic SDK needs Node APIs, and the key must never reach the browser,
 // so this stays a server-side Node route. It is the one piece of the game that
 // isn't client-side — the game logic itself is untouched.

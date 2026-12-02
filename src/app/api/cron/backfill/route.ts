@@ -10,6 +10,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { runBotTick } from "@/server/botTick";
 import { closeExpiredGroups } from "@/server/groupCron";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 export const runtime = "nodejs";
 
 // Bot account IDs — must match db/seed/bots.sql

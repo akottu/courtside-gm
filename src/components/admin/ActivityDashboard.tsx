@@ -70,8 +70,9 @@ export default function ActivityDashboard() {
       {!authLoading && !user && <p className="text-neutral-400">Sign in with the admin account to see this.</p>}
       {today && (
         <p className="text-sm text-neutral-400">
-          Today (Eastern), these modes: <span className="font-semibold text-white">{today.people}</span> by real users,{" "}
-          <span className="font-semibold text-white">{today.ai}</span> by AI GMs.
+          Today (Eastern), these modes: <span className="font-semibold text-white">{today.drafts}</span> drafts, saved
+          as <span className="font-semibold text-white">{today.people + today.ai}</span> games ({today.people} by real
+          users, {today.ai} by AI GMs). A head-to-head draft saves a game for each side.
         </p>
       )}
 

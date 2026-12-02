@@ -8,7 +8,7 @@ import type { Audience } from "@/domain/site/analyticsReport";
 
 export interface AdminActivityState {
   games: ActivityGame[];
-  today: { people: number; ai: number } | null;
+  today: { people: number; ai: number; drafts: number } | null;
   loading: boolean;
   error: string | null;
   /** More games older than these. */
