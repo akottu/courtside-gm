@@ -1,0 +1,27 @@
+Bird Averitt|KEN|358|13.4|.032|-1.2
+Tim Bassett|NYA|312|10.6|.091|-1.8
+Byron Beck|DNA|276|10.2|.063|-3.0
+Louie Dampier|KEN|393|15.8|.138|3.8
+Coby Dietrick|SAA|208|9.8|.049|-1.1
+Jim Eakins|NYA|281|11.9|.121|-1.3
+Julius Erving|NYA|551|32.0|.321|13.6
+Mike Gale|SAA|286|16.0|.098|4.7
+George Gervin|SAA|288|23.0|.231|6.4
+Artis Gilmore|KEN|390|24.2|.200|5.8
+Kim Hughes|NYA|266|10.8|.108|-0.9
+Dan Issel|DNA|470|19.3|.164|2.4
+Bobby Jones|DNA|431|17.9|.149|5.4
+Rich Jones|NYA|421|9.9|-.004|-2.8
+Wil Jones|KEN|324|11.4|.069|-1.0
+Larry Kenon|SAA|277|15.5|.066|-0.9
+Maurice Lucas|KEN|330|17.5|.140|1.6
+Billy Paultz|SAA|254|17.1|.156|2.4
+Ralph Simpson|DNA|542|13.2|.044|-0.4
+Al Skinner|NYA|287|14.6|.101|1.2
+Brian Taylor|NYA|475|11.0|.024|-1.6
+Claude Terry|DNA|159|7.1|-.030|-3.5
+David Thompson|DNA|508|19.3|.150|2.9
+Jan van Breda Kolff|KEN|186|12.8|.096|2.7
+Marvin Webster|DNA|155|13.5|.051|-1.6
+Chuck Williams|DNA|444|11.2|.070|-0.9
+John Williamson|NYA|360|15.2|.075|-0.3

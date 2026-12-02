@@ -1,0 +1,16 @@
+Zelmo Beaty|UTS|387|18.3|.181
+Ron Boone|UTS|360|17.5|.146
+Roger Brown|INA|584|15.3|.171
+Mack Calvin|CAR|370|18.8|.182
+Billy Cunningham|CAR|472|22.9|.177
+Louie Dampier|KEN|411|12.7|.148
+Mel Daniels|INA|636|20.4|.176
+Julius Erving|VIR|219|22.3|.123
+George Gervin|VIR|200|12.1|.008
+Artis Gilmore|KEN|780|22.8|.208
+Dan Issel|KEN|825|23.5|.207
+Jimmy Jones|UTS|316|19.1|.138
+Freddie Lewis|INA|637|14.3|.081
+George McGinnis|INA|731|21.6|.157
+Tom Owens|CAR|377|20.9|.173
+Willie Wise|UTS|414|22.2|.192

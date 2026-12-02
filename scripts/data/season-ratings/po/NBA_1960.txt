@@ -1,0 +1,27 @@
+Paul Arizin|PHW|371|20.8|.223
+Elgin Baylor|MNL|408|26.2|.265
+Wilt Chamberlain|PHW|415|27.0|.241
+Gene Conley|BOS|269|10.4|.114
+Bob Cousy|BOS|468|12.7|.023
+Larry Foust|STL|205|12.1|.052
+Tom Gola|PHW|340|14.6|.149
+Si Green|STL|565|15.0|.098
+Cliff Hagan|STL|544|19.5|.135
+Tom Heinsohn|BOS|423|19.9|.192
+Hot Rod Hundley|MNL|337|11.9|-0.004
+Andy Johnson|PHW|183|13.9|.125
+K.C. Jones|BOS|232|8.0|.056
+Sam Jones|BOS|197|15.1|.098
+Jim Krebs|MNL|157|9.6|.033
+Rudy LaRusso|MNL|321|13.7|.088
+Slick Leonard|MNL|207|9.3|-0.016
+Clyde Lovellette|STL|426|18.1|.065
+Johnny McCarthy|STL|566|9.9|.050
+Bob Pettit|STL|576|23.4|.172
+Dave Piontek|STL|220|8.2|-0.014
+Frank Ramsey|BOS|459|14.7|.169
+Guy Rodgers|PHW|370|10.7|.050
+Bill Russell|BOS|572|22.1|.249
+Woody Sauldsberry|PHW|298|6.5|-0.050
+Frank Selvy|MNL|330|11.6|.005
+Bill Sharman|BOS|364|16.0|.150

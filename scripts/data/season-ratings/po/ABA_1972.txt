@@ -1,0 +1,15 @@
+Rick Barry|NYA|749|24.8|.177
+Zelmo Beaty|UTS|443|22.4|.194
+Roger Brown|INA|845|19.1|.151
+Louie Dampier|KEN|254|12.7|.056
+Mel Daniels|INA|744|15.8|.140
+Julius Erving|VIR|504|31.2|.276
+Artis Gilmore|KEN|285|22.1|.175
+Dan Issel|KEN|269|9.1|.020
+Jimmy Jones|UTS|435|19.6|.142
+Freddie Lewis|INA|805|15.8|.104
+George McGinnis|INA|633|15.9|.079
+Billy Paultz|NYA|809|16.1|.095
+John Roche|NYA|763|17.6|.104
+Ralph Simpson|DNR|291|20.5|.113
+Willie Wise|UTS|458|23.1|.178
