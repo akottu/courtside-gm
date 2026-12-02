@@ -1,7 +1,7 @@
 /**
  * The color band a player's rating falls in. Six metals for NBA seasons (Iron
  * for the 50s and early 60s: bench seasons, cameos), and below 50, where the
- * celebrities, rappers and movie characters sit, three gems off the metal ladder.
+ * celebrities, rappers and movie characters sit, four gems off the metal ladder.
  */
 export interface Tier {
   name: string;
@@ -11,20 +11,20 @@ export interface Tier {
   color: string;
   /** Gradient stops, dark edge to bright highlight and back, so it reads as metal. */
   stops: string[];
-  /** Metals get a moving highlight on the draft card; the gems below 50 don't. */
+  /** A moving highlight on the draft card (every tier has one). */
   shine: boolean;
 }
 
 // Fewest players at the top, most in the middle. Each band is its own hue
-// family (indigo, teal, gold, silver, copper, dark steel; then green, red,
-// pink) so no two look alike.
+// family (prismatic violet, teal, gold, silver, copper, gunmetal; then blue, green,
+// red, pink) so no two look alike.
 export const TIERS: Tier[] = [
   {
     name: "Diamond",
     min: 95,
     max: 100,
-    color: "#A5B4FC",
-    stops: ["#818CF8", "#C7D2FE", "#FFFFFF", "#A5F3FC", "#C4B5FD", "#818CF8"],
+    color: "#D8B4FE",
+    stops: ["#A78BFA", "#F0ABFC", "#FFFFFF", "#67E8F9", "#C4B5FD", "#A78BFA"],
     shine: true,
   },
   {
@@ -63,33 +63,41 @@ export const TIERS: Tier[] = [
     name: "Iron",
     min: 50,
     max: 64,
-    color: "#7A8794",
-    stops: ["#3F4954", "#7A8794", "#C9D2DC", "#97A3B0", "#55606C", "#3F4954"],
+    color: "#8A96A3",
+    stops: ["#3A424B", "#5E6975", "#B4BEC9", "#6F7A86", "#444D57", "#3A424B"],
+    shine: true,
+  },
+  {
+    name: "Sapphire",
+    min: 45,
+    max: 49,
+    color: "#60A5FA",
+    stops: ["#1D4ED8", "#3B82F6", "#DBEAFE", "#93C5FD", "#1D4ED8"],
     shine: true,
   },
   {
     name: "Jade",
     min: 40,
-    max: 49,
+    max: 44,
     color: "#34D399",
     stops: ["#059669", "#34D399", "#D1FAE5", "#6EE7B7", "#059669"],
-    shine: false,
+    shine: true,
   },
   {
     name: "Ruby",
-    min: 30,
+    min: 35,
     max: 39,
     color: "#FB7185",
     stops: ["#E11D48", "#FB7185", "#FFE4E6", "#FDA4AF", "#E11D48"],
-    shine: false,
+    shine: true,
   },
   {
     name: "Quartz",
     min: -Infinity,
-    max: 29,
+    max: 34,
     color: "#F472B6",
     stops: ["#EC4899", "#F472B6", "#FBCFE8", "#F9A8D4", "#EC4899"],
-    shine: false,
+    shine: true,
   },
 ];
 

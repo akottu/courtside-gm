@@ -1,0 +1,762 @@
+[
+  {
+    "entryId": "julius-erving-nets-1976-jersey-32",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 32,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Squires",
+      "76ers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x Champion",
+      "3x ABA MVP",
+      "5x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "magic-johnson-lakers-1987-jersey-32",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "bill-walton-trail-blazers-1977-jersey-32",
+    "playerId": 184,
+    "name": "Bill Walton",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers",
+      "Celtics"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "karl-malone-jazz-1998-jersey-32",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 32,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "11x All-NBA",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "shaquille-o-neal-heat-2005-jersey-32",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Magic",
+      "Lakers",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1992,
+    "season": 2005
+  },
+  {
+    "entryId": "blake-griffin-clippers-2015-jersey-32",
+    "playerId": 69,
+    "name": "Blake Griffin",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Pistons",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2015
+  },
+  {
+    "entryId": "jason-kidd-suns-1999-jersey-32",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 32,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Nets",
+      "Knicks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "karl-anthony-towns-knicks-2026-jersey-32",
+    "playerId": 172,
+    "name": "Karl-Anthony Towns",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Timberwolves"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2015,
+    "season": 2026
+  },
+  {
+    "entryId": "kevin-mchale-celtics-1987-jersey-32",
+    "playerId": 266,
+    "name": "Kevin McHale",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "All-NBA",
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "amar-e-stoudemire-suns-2005-jersey-32",
+    "playerId": 82,
+    "name": "Amar'e Stoudemire",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "billy-cunningham-76ers-1971-jersey-32",
+    "playerId": 258,
+    "name": "Billy Cunningham",
+    "number": 32,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Cougars"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "dan-roundfield-hawks-1981-jersey-32",
+    "playerId": 4684,
+    "name": "Dan Roundfield",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pacers",
+      "Pistons",
+      "Bullets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1975,
+    "season": 1981
+  },
+  {
+    "entryId": "jerry-lucas-knicks-1972-jersey-32",
+    "playerId": 264,
+    "name": "Jerry Lucas",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Royals",
+      "Warriors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1972
+  },
+  {
+    "entryId": "christian-laettner-hawks-1997-jersey-32",
+    "playerId": 3425,
+    "name": "Christian Laettner",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Timberwolves",
+      "Pistons",
+      "Mavericks",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1997
+  },
+  {
+    "entryId": "fred-brown-supersonics-1976-jersey-32",
+    "playerId": 1502,
+    "name": "Fred Brown",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1976
+  },
+  {
+    "entryId": "larry-jones-rockets-1969-jersey-32",
+    "playerId": 3206,
+    "name": "Larry Jones",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "76ers",
+      "Floridians",
+      "Chaparrals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1963,
+    "season": 1969
+  },
+  {
+    "entryId": "richard-hamilton-pistons-2008-jersey-32",
+    "playerId": 88,
+    "name": "Richard Hamilton",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Wizards",
+      "Bulls"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "dale-davis-pacers-2000-jersey-32",
+    "playerId": 482,
+    "name": "Dale Davis",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Trail Blazers",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "sean-elliott-spurs-1996-jersey-32",
+    "playerId": 2211,
+    "name": "Sean Elliott",
+    "number": 32,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1996
+  },
+  {
+    "entryId": "aaron-gordon-nuggets-2025-jersey-32",
+    "playerId": 296,
+    "name": "Aaron Gordon",
+    "number": 32,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Magic"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "cazzie-russell-warriors-1972-jersey-32",
+    "playerId": 4713,
+    "name": "Cazzie Russell",
+    "number": 32,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Knicks",
+      "Lakers",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1966,
+    "season": 1972
+  },
+  {
+    "entryId": "bill-bridges-hawks-1968-jersey-32",
+    "playerId": 1458,
+    "name": "Bill Bridges",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "76ers",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1961,
+    "season": 1968
+  },
+  {
+    "entryId": "boris-diaw-bobcats-2009-jersey-32",
+    "playerId": 406,
+    "name": "Boris Diaw",
+    "number": 32,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Hawks",
+      "Suns",
+      "Spurs",
+      "Jazz"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "cooper-flagg-mavericks-2027-jersey-32",
+    "playerId": 543,
+    "name": "Cooper Flagg",
+    "number": 32,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "fred-hoiberg-timberwolves-2005-jersey-32",
+    "playerId": 2887,
+    "name": "Fred Hoiberg",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Pacers",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2005
+  },
+  {
+    "entryId": "hersey-hawkins-hornets-1994-jersey-32",
+    "playerId": 570,
+    "name": "Hersey Hawkins",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "76ers",
+      "SuperSonics",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "herb-williams-pacers-1986-jersey-32",
+    "playerId": 5628,
+    "name": "Herb Williams",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Mavericks",
+      "Knicks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1986
+  },
+  {
+    "entryId": "lewis-lloyd-rockets-1986-jersey-32",
+    "playerId": 3556,
+    "name": "Lewis Lloyd",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1986
+  },
+  {
+    "entryId": "otto-porter-jr-warriors-2022-jersey-32",
+    "playerId": 154,
+    "name": "Otto Porter Jr.",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Wizards",
+      "Bulls",
+      "Raptors"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "brian-winters-bucks-1978-jersey-32",
+    "playerId": 5714,
+    "name": "Brian Winters",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1978
+  }
+]

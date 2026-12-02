@@ -1,0 +1,747 @@
+[
+  {
+    "entryId": "dwight-howard-magic-2011-jersey-12",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "3x DPOY",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "john-stockton-jazz-1996-jersey-12",
+    "playerId": 23,
+    "name": "John Stockton",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 92,
+    "accolades": [
+      "9x All-NBA",
+      "8x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "ja-morant-grizzlies-2022-jersey-12",
+    "playerId": 164,
+    "name": "Ja Morant",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Trail Blazers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2022
+  },
+  {
+    "entryId": "fat-lever-nuggets-1988-jersey-12",
+    "playerId": 360,
+    "name": "Fat Lever",
+    "number": 12,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Trail Blazers",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "derek-harper-mavericks-1987-jersey-12",
+    "playerId": 554,
+    "name": "Derek Harper",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Knicks",
+      "Magic",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "lamarcus-aldridge-spurs-2018-jersey-12",
+    "playerId": 333,
+    "name": "LaMarcus Aldridge",
+    "number": 12,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Trail Blazers",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "brevin-knight-cavaliers-1998-jersey-12",
+    "playerId": 3353,
+    "name": "Brevin Knight",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Hawks",
+      "Grizzlies",
+      "Bucks",
+      "Bobcats",
+      "Clippers",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 1998
+  },
+  {
+    "entryId": "george-yardley-pistons-1958-jersey-12",
+    "playerId": 5776,
+    "name": "George Yardley",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Nationals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1950,
+    "season": 1958
+  },
+  {
+    "entryId": "bruce-bowen-spurs-2006-jersey-12",
+    "playerId": 111,
+    "name": "Bruce Bowen",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Heat",
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "6x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "don-chaney-celtics-1974-jersey-12",
+    "playerId": 1706,
+    "name": "Don Chaney",
+    "number": 12,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Spirits",
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1968,
+    "season": 1974
+  },
+  {
+    "entryId": "andrew-bogut-warriors-2015-jersey-12",
+    "playerId": 518,
+    "name": "Andrew Bogut",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bucks",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Defense"
+    ],
+    "country": "Australia",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "kenny-anderson-hornets-1996-jersey-12",
+    "playerId": 468,
+    "name": "Kenny Anderson",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Trail Blazers",
+      "Celtics",
+      "SuperSonics",
+      "Pacers",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "kenny-sears-knicks-1959-jersey-12",
+    "playerId": 4819,
+    "name": "Kenny Sears",
+    "number": 12,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1953,
+    "season": 1959
+  },
+  {
+    "entryId": "kevin-martin-rockets-2011-jersey-12",
+    "playerId": 3694,
+    "name": "Kevin Martin",
+    "number": 12,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Thunder",
+      "Timberwolves"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2011
+  },
+  {
+    "entryId": "kirk-hinrich-bulls-2007-jersey-12",
+    "playerId": 602,
+    "name": "Kirk Hinrich",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "steven-adams-thunder-2020-jersey-12",
+    "playerId": 412,
+    "name": "Steven Adams",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Pelicans",
+      "Grizzlies",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "New Zealand",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "tobias-harris-76ers-2021-jersey-12",
+    "playerId": 335,
+    "name": "Tobias Harris",
+    "number": 12,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Bucks",
+      "Magic",
+      "Pistons",
+      "Clippers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "tyreke-evans-grizzlies-2018-jersey-12",
+    "playerId": 2260,
+    "name": "Tyreke Evans",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Kings",
+      "Pelicans",
+      "Pacers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2018
+  },
+  {
+    "entryId": "vlade-divac-hornets-1998-jersey-12",
+    "playerId": 193,
+    "name": "Vlade Divac",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Lakers",
+      "Kings"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "collin-gillespie-suns-2026-jersey-12",
+    "playerId": 2498,
+    "name": "Collin Gillespie",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "terry-rozier-celtics-2018-jersey-12",
+    "playerId": 447,
+    "name": "Terry Rozier",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Hornets",
+      "Heat"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2018
+  },
+  {
+    "entryId": "warren-jabali-rockets-1973-jersey-12",
+    "playerId": 3009,
+    "name": "Warren Jabali",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Oaks",
+      "Capitols",
+      "Pacers",
+      "Floridians",
+      "Conquistadors"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1968,
+    "season": 1973
+  },
+  {
+    "entryId": "darwin-cook-nets-1983-jersey-12",
+    "playerId": 1821,
+    "name": "Darwin Cook",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bullets",
+      "Spurs"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1983
+  },
+  {
+    "entryId": "dick-barnett-knicks-1970-jersey-12",
+    "playerId": 558,
+    "name": "Dick Barnett",
+    "number": 12,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nationals",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "maurice-stokes-royals-1958-jersey-12",
+    "playerId": 5096,
+    "name": "Maurice Stokes",
+    "number": 12,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1955,
+    "season": 1958
+  },
+  {
+    "entryId": "rafer-alston-rockets-2008-jersey-12",
+    "playerId": 1068,
+    "name": "Rafer Alston",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bucks",
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2008
+  },
+  {
+    "entryId": "howie-dallmar-warriors-1948-jersey-12",
+    "playerId": 1924,
+    "name": "Howie Dallmar",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "ralph-beard-olympians-1951-jersey-12",
+    "playerId": 1253,
+    "name": "Ralph Beard",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Olympians",
+    "teams": [
+      "Olympians"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "willie-naulls-celtics-1964-jersey-12",
+    "playerId": 4070,
+    "name": "Willie Naulls",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Hawks",
+      "Knicks",
+      "Warriors"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1956,
+    "season": 1964
+  },
+  {
+    "entryId": "arnie-johnson-royals-1950-jersey-12",
+    "playerId": 3101,
+    "name": "Arnie Johnson",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  }
+]

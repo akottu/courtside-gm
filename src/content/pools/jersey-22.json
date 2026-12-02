@@ -1,0 +1,739 @@
+[
+  {
+    "entryId": "clyde-drexler-trail-blazers-1992-jersey-22",
+    "playerId": 37,
+    "name": "Clyde Drexler",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "4x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "jimmy-butler-heat-2022-jersey-22",
+    "playerId": 174,
+    "name": "Jimmy Butler",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Timberwolves",
+      "76ers",
+      "Warriors"
+    ],
+    "rating": 92,
+    "accolades": [
+      "4x All-NBA",
+      "Most Improved",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "elgin-baylor-lakers-1968-jersey-22",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "9x All-NBA",
+      "Rookie of the Year",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "john-drew-hawks-1976-jersey-22",
+    "playerId": 2116,
+    "name": "John Drew",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1976
+  },
+  {
+    "entryId": "khris-middleton-bucks-2020-jersey-22",
+    "playerId": 110,
+    "name": "Khris Middleton",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons",
+      "Wizards"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "larry-nance-cavaliers-1993-jersey-22",
+    "playerId": 432,
+    "name": "Larry Nance",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "tayshaun-prince-pistons-2005-jersey-22",
+    "playerId": 479,
+    "name": "Tayshaun Prince",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Grizzlies",
+      "Timberwolves"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "dave-debusschere-knicks-1974-jersey-22",
+    "playerId": 259,
+    "name": "Dave DeBusschere",
+    "number": 22,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "redd-bucks-2006-jersey-22",
+    "playerId": 633,
+    "name": "Redd",
+    "number": 22,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Suns"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "rodney-mccray-rockets-1987-jersey-22",
+    "playerId": 3769,
+    "name": "Rodney McCray",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Mavericks",
+      "Bulls"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1987
+  },
+  {
+    "entryId": "desmond-bane-grizzlies-2023-jersey-22",
+    "playerId": 277,
+    "name": "Desmond Bane",
+    "number": 22,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Magic"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "ed-macauley-celtics-1952-jersey-22",
+    "playerId": 350,
+    "name": "Ed Macauley",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bombers",
+      "Hawks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "ricky-pierce-bucks-1990-jersey-22",
+    "playerId": 4379,
+    "name": "Ricky Pierce",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons",
+      "Clippers",
+      "SuperSonics",
+      "Warriors",
+      "Pacers",
+      "Hornets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1990
+  },
+  {
+    "entryId": "andrew-wiggins-warriors-2022-jersey-22",
+    "playerId": 284,
+    "name": "Andrew Wiggins",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Timberwolves",
+      "Heat"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "cason-wallace-thunder-2026-jersey-22",
+    "playerId": 538,
+    "name": "Cason Wallace",
+    "number": 22,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "deandre-ayton-suns-2022-jersey-22",
+    "playerId": 312,
+    "name": "Deandre Ayton",
+    "number": 22,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Trail Blazers",
+      "Lakers",
+      "Wizards"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Bahamas",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "franz-wagner-magic-2025-jersey-22",
+    "playerId": 179,
+    "name": "Franz Wagner",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "isaiah-thomas-kings-2014-jersey-22",
+    "playerId": 392,
+    "name": "Isaiah Thomas",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Suns",
+      "Celtics",
+      "Lakers",
+      "Nuggets",
+      "Wizards",
+      "Pelicans",
+      "Hornets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "otto-porter-jr-wizards-2018-jersey-22",
+    "playerId": 154,
+    "name": "Otto Porter Jr.",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Bulls",
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "rolando-blackman-mavericks-1987-jersey-22",
+    "playerId": 138,
+    "name": "Rolando Blackman",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Knicks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "Panama",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "alex-english-pacers-1979-jersey-22",
+    "playerId": 101,
+    "name": "Alex English",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bucks",
+      "Nuggets",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "ed-sadowski-celtics-1948-jersey-22",
+    "playerId": 4723,
+    "name": "Ed Sadowski",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Rebels",
+      "Warriors",
+      "Bullets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "john-salley-pistons-1988-jersey-22",
+    "playerId": 4725,
+    "name": "John Salley",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Heat",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1988
+  },
+  {
+    "entryId": "larry-nance-jr-cavaliers-2019-jersey-22",
+    "playerId": 201,
+    "name": "Larry Nance Jr.",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Lakers",
+      "Trail Blazers",
+      "Pelicans",
+      "Hawks",
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "rudy-gay-grizzlies-2011-jersey-22",
+    "playerId": 338,
+    "name": "Rudy Gay",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Kings",
+      "Spurs",
+      "Jazz"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "sonny-parker-warriors-1980-jersey-22",
+    "playerId": 4275,
+    "name": "Sonny Parker",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1980
+  },
+  {
+    "entryId": "stu-lantz-rockets-1971-jersey-22",
+    "playerId": 3450,
+    "name": "Stu Lantz",
+    "number": 22,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Pistons",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1968,
+    "season": 1971
+  },
+  {
+    "entryId": "larry-drew-kings-1983-jersey-22",
+    "playerId": 2117,
+    "name": "Larry Drew",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pistons",
+      "Clippers",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1983
+  },
+  {
+    "entryId": "matt-barnes-clippers-2015-jersey-22",
+    "playerId": 1204,
+    "name": "Matt Barnes",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Kings",
+      "76ers",
+      "Warriors",
+      "Suns",
+      "Magic",
+      "Lakers",
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2015
+  },
+  {
+    "entryId": "tiago-splitter-spurs-2013-jersey-22",
+    "playerId": 655,
+    "name": "Tiago Splitter",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hawks",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Brazil",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  }
+]

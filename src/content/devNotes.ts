@@ -88,7 +88,11 @@ export const DEV_NOTES: DevNote[] = [
     changed: [
       [
         "More rating colors",
-        "Iron now covers ratings 50 to 64, where bench seasons and cameos sit. Below 50, celebrities, rappers and movie characters get their own colors: Jade in the 40s, Ruby in the 30s, Quartz below that.",
+        "Iron now covers ratings 50 to 64, where bench seasons and cameos sit. Below 50, celebrities, rappers and movie characters get their own colors: Sapphire for 45 to 49, Jade for 40 to 44, Ruby for 35 to 39 and Quartz below that, all with the moving shine. Diamond is now prismatic so it never looks like Silver.",
+      ],
+      [
+        "Twelve more number pools",
+        "Jerseys #2, 4, 6, 8, 9, 10, 12, 15, 20, 22, 30 and 32: the best 30 to wear each one, in their best season in it. Win with a player wearing the number to unlock it.",
       ],
       ["Standard pays double", "Standard games (against the CPU, the Daily, the Weekly and online) now pay twice the coins."],
       [
