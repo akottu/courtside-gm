@@ -32,6 +32,7 @@ test("…", async () => {
 ```
 
 - `schemaDb()` builds the database from every `db/schema/` file in order. The built copy is saved in the OS temp folder, named by a hash of the schema files and stand-ins, so only the first file per change pays the ~2 s build; others restore in ~0.4 s. Edit a schema file and the next run rebuilds.
+- **Close the database:** `after(() => db.close())` in every file. An open PGlite can keep the test process alive (seen when running a single test with `--test-name-pattern`).
 - `supabaseShell()` is the stand-ins without our schema (for testing the stand-ins).
 - `asCaller(db, caller, fn)` runs `fn` in a transaction as `{ as: "player", userId }` (role `authenticated` + JWT claims), `{ as: "visitor" }` (`anon`) or `{ as: "server" }` (`service_role`, bypasses row-level security), then **rolls back**. Changes made directly with `db.query` (outside `asCaller`) stay for the rest of the file, so give every test its own ids (`randomUUID()`, `newPlayer`).
 - Stand-ins were read out of the real local Supabase (2026-12-01): roles (`service_role` has BYPASSRLS), `auth.uid()` / `auth.role()` / `auth.jwt()` (they read both `request.jwt.claim.sub` and the `request.jwt.claims` JSON), Supabase's default grants on `public` (every new table, sequence and function granted to anon, authenticated, service_role), and `auth.users`' columns. To refresh them: `docker exec -i supabase_db_courtside-gm psql -U postgres -At -c "select pg_get_functiondef('auth.uid'::regproc)"` and `select * from pg_default_acl`.

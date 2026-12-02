@@ -2,7 +2,7 @@
  * Action: a new account is created (Supabase's sign-in service inserts into
  * auth.users), and db/schema/01-profiles.sql's trigger makes the player's profile.
  */
-import { test, before } from "node:test";
+import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import type { PGlite } from "@electric-sql/pglite";
@@ -12,6 +12,8 @@ let db: PGlite;
 before(async () => {
   db = await schemaDb();
 });
+// Close it, or a run filtered to some tests can stay open after they finish.
+after(() => db.close());
 
 /** The action: an account row, as the sign-in service writes it. Returns the new id. */
 async function signUp(meta: Record<string, string> | null, email: string | null): Promise<string> {

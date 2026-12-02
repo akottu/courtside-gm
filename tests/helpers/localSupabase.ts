@@ -99,3 +99,29 @@ export async function errorOf(res: Response): Promise<{ status: number; error: s
   }
   return { status: res.status, error: json.error };
 }
+
+/** A short tag, unique per call, to put in names so a search only sees this test's players. */
+export const uniqueTag = () => `t${randomUUID().replaceAll("-", "").slice(0, 10)}`;
+
+/**
+ * Starting state on the local Supabase stack: an account whose profile has this
+ * display name (and username). Returns its id. Not signed in.
+ */
+export async function localProfileNamed(display: string, username: string | null = null): Promise<string> {
+  const { admin } = useLocalStack();
+  const created = await admin.auth.admin.createUser({ email: `${randomUUID()}@example.test`, email_confirm: true });
+  if (created.error || !created.data.user) throw new Error(`createUser: ${created.error?.message}`);
+  const id = created.data.user.id;
+  const { error } = await admin.from("profiles").update({ display_name: display, username }).eq("id", id);
+  if (error) throw new Error(`profile: ${error.message}`);
+  return id;
+}
+
+/** A supabase-js client as the browser has it: the anon key plus the player's token. `fetch` may be replaced. */
+export function localPlayerClient(player: TestPlayer, fetchImpl: typeof fetch = fetch): SupabaseClient {
+  const { apiUrl, anonKey } = useLocalStack();
+  return createClient(apiUrl, anonKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { headers: { Authorization: `Bearer ${player.token}` }, fetch: fetchImpl },
+  });
+}

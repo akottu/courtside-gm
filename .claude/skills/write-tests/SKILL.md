@@ -34,6 +34,8 @@ All in `.claude/skills/write-tests/`. Read the one that fits the test before wri
 |---|---|
 | Everything (unit, config, db, API) | `npm test` |
 | One file | `npx tsx --conditions=react-server --test tests/<path>.test.ts` |
+| Only tests reaching what changed since `main` | `npm run test:changed` (`-- --list` to just list; `-- --api` adds API tests) |
+| Slowest files and tests | `npm run test:timing` (times are under full parallel load, so compare, don't quote) |
 | Coverage for `src/` | `npm run test:coverage`; one file: add `--experimental-test-coverage --test-coverage-include="src/**"` and grep the file name |
 | Lint, typecheck, tests | `npm run check` (run before reporting) |
 | Format | `npx prettier --write <files>`; CI runs `npm run format:check` |
@@ -79,9 +81,16 @@ Playwright against a production build, headless by default or in a visible Chrom
 
 ## Golden tests
 
-`tests/group.test.ts` compares a digest of 192 seeded group drafts (`tests/groupGolden.ts`) with a recorded value. When a change is meant to alter results:
+Two digests pin seeded results, each computed by a script in `tests/helpers/` that lists its games and plays one. The test plays them split across up to six processes (`tests/helpers/shardedDigest.ts`) and hashes the results in the original order, so the digest is exactly what `npx tsx tests/helpers/<script>.ts` prints playing them all in one process:
 
-1. Confirm what changed: run a per-pool variant of `groupGolden.ts` (one digest per category) before and after (`git stash push -- src`), and check only the expected pools differ. If the change only adds a field to player objects, also hash with that key removed (a `JSON.stringify` replacer) to separate "new field" from "different results".
+| Test | Script | Pins |
+|---|---|---|
+| `tests/unit/group/sealedDraftGolden.test.ts` | `tests/helpers/groupGolden.ts` | 192 sealed group drafts and their brackets |
+| `tests/unit/draft/cpuGameGolden.test.ts` | `tests/helpers/cpuGameGolden.ts` | 480 CPU games, draft through series |
+
+When a change is meant to alter results:
+
+1. Confirm what changed: run a per-pool variant of the script (one digest per category) before and after (`git stash push -- src`), and check only the expected pools differ. If the change only adds a field to player objects, also hash with that key removed (a `JSON.stringify` replacer) to separate "new field" from "different results".
 2. Re-record the value and add a dated note above it saying what changed and why.
 
 ## Writing tests with the agents

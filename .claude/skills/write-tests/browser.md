@@ -10,7 +10,7 @@ Part of the `write-tests` skill. Rules: `docs/standards/testing-standards.md`.
 
 ## Running the smoke test
 
-`tests/e2e/smoke.mjs` plays a standard draft and a Blacktop game through the real screens to their results, then loads `/`, `/play/cpu`, `/pools`, `/how-to-play` and a 404. About 45 s.
+`tests/e2e/smoke/drafts.mjs` plays a standard draft and a Blacktop game through the real screens to their results, then loads `/`, `/play/cpu`, `/pools`, `/how-to-play` and a 404. About 45 s.
 
 ```bash
 npm run build

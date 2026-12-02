@@ -3,7 +3,7 @@
  * on. If one of these fails, database tests can pass for code that is open
  * (or broken) on the real Supabase.
  */
-import { test, before } from "node:test";
+import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import type { PGlite } from "@electric-sql/pglite";
@@ -14,6 +14,8 @@ let db: PGlite;
 before(async () => {
   db = await supabaseShell();
 });
+// Close it, or a run filtered to some tests can stay open after they finish.
+after(() => db.close());
 const tableName = () => `t_${randomUUID().replace(/-/g, "")}`;
 
 test("a table created without a revoke is readable by signed-out visitors, as on Supabase", async () => {

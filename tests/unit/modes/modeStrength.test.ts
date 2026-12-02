@@ -1,0 +1,56 @@
+/** modeStrength: a roster's team strength as its mode's own sim sees it. */
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { blacktopTeamStrength } from "@/domain/modes/blacktop";
+import { gmTeamStrength } from "@/domain/modes/fullGm";
+import { GAME_MODES, modeStrength } from "@/domain/modes/modes";
+import { chemistryBoost } from "@/domain/draft/chemistry";
+import { teamStrength } from "@/domain/simulation/simulation";
+import { DEFAULT_POOL } from "@/domain/types";
+import { blacktopTeam, entry, gmTeam, madeUpPlayer, namedRoster, rosterOf } from "../../helpers/draft";
+
+// Two teammates: their chemistry counts in a mixed pool and is off in a single-franchise one,
+// so these tests also check the pool is passed through.
+const MIXED = "hall-of-fame";
+const SINGLE_FRANCHISE = "lakers-legends";
+
+test("Blacktop's strength is its own sim's strength for the game's pool", () => {
+  const team = blacktopTeam(85);
+  team[0] = entry(madeUpPlayer(85, ["PG"], "Same"));
+  team[1] = entry(madeUpPlayer(85, ["SF"], "Same"));
+  for (const pool of [MIXED, SINGLE_FRANCHISE]) {
+    assert.equal(modeStrength("blacktop", team, pool), blacktopTeamStrength(team, pool), pool);
+  }
+  assert.ok(modeStrength("blacktop", team, MIXED) > modeStrength("blacktop", team, SINGLE_FRANCHISE));
+});
+
+test("Full GM's strength is its own sim's strength for the game's pool", () => {
+  const team = gmTeam(85);
+  team[0] = entry(madeUpPlayer(85, ["PG"], "Same"));
+  team[1] = entry(madeUpPlayer(85, ["SG"], "Same"));
+  for (const pool of [MIXED, SINGLE_FRANCHISE]) {
+    assert.equal(modeStrength("full-gm", team, pool), gmTeamStrength(team, pool), pool);
+  }
+  assert.ok(modeStrength("full-gm", team, MIXED) > modeStrength("full-gm", team, SINGLE_FRANCHISE));
+});
+
+test("every five-man mode adds chemistry to the standard strength", () => {
+  const team = namedRoster("Magic Johnson", "Kobe Bryant", "Kevin Durant", "Kevin Garnett", "Hakeem Olajuwon");
+  const expected = teamStrength(team) + chemistryBoost(team, "hall-of-fame");
+  for (const m of GAME_MODES.filter((g) => g.rules === "standard")) {
+    assert.equal(modeStrength(m.id, team, "hall-of-fame"), expected, m.id);
+  }
+  assert.ok(chemistryBoost(team, "hall-of-fame") > 0, "the team has chemistry to add");
+});
+
+test("a player out of position lowers a five-man team's strength", () => {
+  const inPlace = rosterOf(["PG", "SG", "SF", "PF", "C"].map((p) => madeUpPlayer(80, [p])));
+  const flipped = [...inPlace].reverse();
+  assert.ok(modeStrength("standard", flipped, DEFAULT_POOL) < modeStrength("standard", inPlace, DEFAULT_POOL));
+});
+
+test("an empty roster has no strength in any mode", () => {
+  assert.equal(modeStrength("standard", Array(5).fill(null), DEFAULT_POOL), 0);
+  assert.equal(modeStrength("blacktop", Array(3).fill(null), DEFAULT_POOL), 0);
+  assert.equal(modeStrength("full-gm", Array(13).fill(null), DEFAULT_POOL), 0);
+});

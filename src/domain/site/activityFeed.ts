@@ -3,7 +3,6 @@
  * first, from real users, the site's AI GMs and the admins.
  */
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
-import type { Audience } from "./analyticsReport";
 
 export const ACTIVITY_PAGE_SIZE = 50;
 
@@ -135,7 +134,3 @@ export function toActivityGame(
     weekly: Boolean(row.challenge_week),
   };
 }
-
-/** Whether an audience filter shows a GM. Admins count with real users. */
-export const audienceShows = (who: Audience, w: ActivityWho) =>
-  who === "all" || (who === "ai" ? w === "ai" : w !== "ai");

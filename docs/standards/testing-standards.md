@@ -83,10 +83,12 @@ tests/
   INVENTORY.md                    every action and its tests
 ```
 
+- **Every test file is in a directory:** nothing directly in `tests/` (`tests/config/testLayout.test.ts` checks it, since `npm test` only runs the layout's directories).
 - **One action per file.** The file tests that action in every variety (happy, sad, invalid, edge values) so it's bulletproof. Related actions share a subdirectory.
 - **Files stay small.** Shared setup goes in `tests/helpers/`, not copied between files.
 - **Configuration tests are allowed, in `tests/config/` only.** They check that settings and data agree (every pool id in the unlock list is a real pool; the modes the code saves are the modes `db/schema` allows). They're labelled as configuration and never counted as behavior tests. A configuration test that only repeats a constant (`expect(SIZE).toBe(3)`) doesn't belong anywhere.
 - **Golden tests** (pinned simulation output) live in `tests/unit/` next to the rule they pin. An intended change re-records them in the same commit, with a dated note saying why and what changed.
+- **Tests are fast.** A test over 1 s or a file over 2 s (`npm run test:timing` flags them) needs a reason: fewer seeded runs that still fail under the mutation, results built once per file, or the work split across processes (as the golden tests are). The whole `npm test` should stay around half a minute.
 
 ## 9. Coverage
 
@@ -99,6 +101,8 @@ tests/
 | Command | Runs |
 |---|---|
 | `npm test` | unit, configuration and database tests (no Docker needed), plus the not-yet-moved files at the top of `tests/` |
+| `npm run test:changed` | only the tests that reach a file changed since `main` (the quick loop while working; `npm test` before a commit) |
+| `npm run test:timing` | `npm test` with each file's and test's time, slow ones flagged |
 | `npm run test:api` | API tests against the local Supabase stack |
 | `npm run test:e2e` | browser smoke tests against a running app (`BASE_URL`) |
 | `npm run test:journeys` | browser journeys against the app and the local Supabase stack |
