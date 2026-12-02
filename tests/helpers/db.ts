@@ -14,7 +14,7 @@
  * - `auth.users` with Supabase's columns.
  * tests/db/supabase/standIns.test.ts proves they behave like Supabase.
  */
-import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash, randomUUID } from "node:crypto";
@@ -109,6 +109,24 @@ async function buildSchemaDb(): Promise<PGlite> {
  * stand-ins (a file in the OS temp folder named by their hash) and each test file
  * starts from a copy: ~0.4 s instead of ~2 s. Each copy is independent.
  */
+/**
+ * Each schema version saves a ~40 MB snapshot; without this they pile up (one per
+ * schema edit or mutation run). Removes the others not used for 10 minutes; a
+ * removed one is simply rebuilt if it's needed again.
+ */
+function removeOldSnapshots(keep: string) {
+  const cutoff = Date.now() - 10 * 60_000;
+  for (const name of readdirSync(tmpdir())) {
+    const p = join(tmpdir(), name);
+    if (p === keep || !/^courtside-gm-schema-[0-9a-f]+\.tar$/.test(name)) continue;
+    try {
+      if (statSync(p).atimeMs < cutoff && statSync(p).mtimeMs < cutoff) unlinkSync(p);
+    } catch {
+      // Another test process removed it first, or it vanished: nothing to clean up.
+    }
+  }
+}
+
 export async function schemaDb(): Promise<PGlite> {
   const hash = createHash("sha256")
     .update(SUPABASE_STAND_INS + EXTENSION_STAND_INS)
@@ -124,6 +142,7 @@ export async function schemaDb(): Promise<PGlite> {
     const partial = `${snapshot}.${process.pid}.part`;
     writeFileSync(partial, Buffer.from(await dump.arrayBuffer()));
     renameSync(partial, snapshot);
+    removeOldSnapshots(snapshot);
   }
   return new PGlite({ loadDataDir: new Blob([readFileSync(snapshot)]) });
 }

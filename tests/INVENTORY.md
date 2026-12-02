@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**549 actions: 190 have all three paths, 359 are missing at least one, 0 are unreviewed.**
+**549 actions: 240 have all three paths, 309 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/delete
 
@@ -705,99 +705,99 @@ Every action a player or the server can take, read from the code, and the tests 
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
-| `table one_time_updates` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only a text key and a timestamp | sad = visitors/players can't read or write it: untested |
+| `table one_time_updates` | [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts), [db/setup/oneTimeUpdates.test.ts](db/setup/oneTimeUpdates.test.ts) | yes | yes | yes | server records an id (done_at stamped); the same id can't be recorded twice; visitors/players refused (privileges + real calls); null id refused |
 
 ## Database: 01-profiles.sql
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
-| `table admins` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only a key referencing a user | sad = a player can't read the admin list or add themselves: untested |
-| `table profiles` | [db/profiles/searchProfiles.test.ts](db/profiles/searchProfiles.test.ts), [db/profiles/signUp.test.ts](db/profiles/signUp.test.ts) | yes | yes | missing | happy: visitors and players can read (db/profiles/searchProfiles), sign-up creates one; sad: only 'can't insert another's profile'; nothing checks a player can't update coins/purchases/unlocks (column grants) or another's row; username unique untested |
-| `function get_profile_by_username()` | none | missing | n/a: granted to visitors and players by design | missing | no test that it returns only public fields |
-| `function handle_new_user()` | [db/profiles/signUp.test.ts](db/profiles/signUp.test.ts) | yes | yes | yes |  |
+| `table admins` | [db/profiles/admins.test.ts](db/profiles/admins.test.ts) | yes | yes | yes | db/profiles/admins: server reads the list; no anon/authenticated privilege (has_table_privilege), a player can't read it or add themselves, a visitor can't read it; unknown account (FK) and duplicate refused; account deletion cascades |
+| `table profiles` | [db/economy/awardCoinsServer.test.ts](db/economy/awardCoinsServer.test.ts), [db/profiles/profileWrites.test.ts](db/profiles/profileWrites.test.ts), [db/profiles/searchProfiles.test.ts](db/profiles/searchProfiles.test.ts), [db/profiles/signUp.test.ts](db/profiles/signUp.test.ts), [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts) | yes | yes | yes | db/profiles/profileWrites: a player edits own name/avatar/username/email setting; can't change coins, purchases, unlocks, streaks, titles, id or created_at (column grants); update to another's row changes nothing; visitor can't update; player can't delete; username unique and display_name not null enforced. todo (violations.md): name length and username format are only checked in the browser. Reads: db/profiles/searchProfiles; insert: db/profiles/signUp |
+| `function get_profile_by_username()` | [db/profiles/getProfileByUsername.test.ts](db/profiles/getProfileByUsername.test.ts), [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts) | yes | yes | yes | db/profiles/getProfileByUsername: returns exactly the public card (no coins, purchases, streak, email setting); case/space-insensitive; unknown username -> null (the sad path: open to visitors and players by design); a LIKE pattern, empty and null -> null |
+| `function handle_new_user()` | [db/profiles/signUp.test.ts](db/profiles/signUp.test.ts) | yes | yes | yes | db/profiles/signUp (unchanged) |
 
 ## Database: 02-games.sql
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
-| `table games` | [db/games/savedModes.test.ts](db/games/savedModes.test.ts) | yes | missing | yes | happy/invalid from db/games/savedModes (own insert, games_mode_valid); a player inserting a game for someone else, or updating/deleting, is untested; series_result format check untested |
-| `function get_challenge_leaderboard()` | none | missing | n/a: granted to visitors and players by design | missing |  |
-| `function get_leaderboard()` | none | missing | n/a: granted to visitors and players by design | missing | limit/min-games clamping untested |
-| `function get_player_title_stats()` | none | missing | missing | missing | server-only grant; browsers being refused is untested |
+| `table games` | [db/games/gameWrites.test.ts](db/games/gameWrites.test.ts), [db/games/savedModes.test.ts](db/games/savedModes.test.ts) | yes | yes | yes | db/games/gameWrites: own insert stored, public read; sad: insert for another player (RLS), visitor insert, update result/rating columns, delete; invalid: series_result format, recap_source, not-nulls (modes in db/games/savedModes). todo: a player can insert a game with the server's rating columns preset |
+| `function get_challenge_leaderboard()` | [db/games/getChallengeLeaderboard.test.ts](db/games/getChallengeLeaderboard.test.ts), [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts) | yes | yes | yes | db/games/getChallengeLeaderboard: best run per player, margin sign, tie-break, attempts/tries, public columns, visitor grant; sad: unweekly games never listed; invalid: null week, limit floor/default 50/cap 200 |
+| `function get_leaderboard()` | [db/games/getLeaderboard.test.ts](db/games/getLeaderboard.test.ts), [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts) | yes | yes | yes | db/games/getLeaderboard: ordering (net wins, win %), Standard CPU games only, public columns, visitor grant; sad: under the minimum games left off; invalid: limit floor/cap 100, null min/limit defaults (5, 10) |
+| `function get_player_title_stats()` | [db/games/getPlayerTitleStats.test.ts](db/games/getPlayerTitleStats.test.ts) | yes | yes | yes | db/games/getPlayerTitleStats: server gets record/sweeps/comebacks/heartbreakers/fav pool/best and worst winning team, zero-games row; sad: anon/authenticated have no execute and calls are refused; invalid: unknown/null id -> no rows, non-uuid refused |
 
 ## Database: 03-ratings.sql
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
-| `table cpu_ratings` | none | missing | missing | n/a: only keys and not-nulls | public read; players writing ratings untested |
-| `table ratings` | none | missing | missing | n/a: only keys and not-nulls | public read; a player writing their own rating untested (security) |
-| `function bump_cpu_rating()` | none | missing | missing | missing | server-only grant untested |
-| `function bump_rating()` | none | missing | missing | missing | server-only grant untested; not used by match resign (it upserts ratings directly) |
+| `table cpu_ratings` | [db/ratings/bumpCpuRating.test.ts](db/ratings/bumpCpuRating.test.ts), [db/ratings/cpuRatings.test.ts](db/ratings/cpuRatings.test.ts) | yes | yes | n/a: the browser writes nothing; the server writes only through bump_cpu_rating() (its bad arguments tested there) | db/ratings/cpuRatings: visitors and players read; players and visitors can't update, insert or delete a level |
+| `table ratings` | [db/ratings/bumpRating.test.ts](db/ratings/bumpRating.test.ts), [db/ratings/ratings.test.ts](db/ratings/ratings.test.ts) | yes | yes | n/a: the browser writes nothing; the server writes only through bump_rating() (its bad arguments tested there) | db/ratings/ratings: visitors and players read; a player can't raise, add or delete a rating; visitors can't write |
+| `function bump_cpu_rating()` | [db/ratings/bumpCpuRating.test.ts](db/ratings/bumpCpuRating.test.ts), [db/ratings/cpuRatings.test.ts](db/ratings/cpuRatings.test.ts) | yes | yes | yes | db/ratings/bumpCpuRating: win/loss move that level only and return the new rating; sad: no execute for anon/authenticated and calls refused, unknown level not created (null); invalid: null change refused, null mode changes nothing |
+| `function bump_rating()` | [db/ratings/bumpRating.test.ts](db/ratings/bumpRating.test.ts), [db/ratings/ratings.test.ts](db/ratings/ratings.test.ts) | yes | yes | yes | db/ratings/bumpRating: first game starts at 1000+change, loss adds negative change, consecutive bumps add up (sequential, not concurrent); sad: no execute for anon/authenticated and calls refused; invalid: unknown account (FK), null change/mode refused. Not used by match resign (upserts ratings directly) |
 
 ## Database: 04-matches.sql
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
-| `table match_bids` | none | missing | missing | n/a: only keys and not-nulls | 'Players read own bids' policy (opponent's sealed bids hidden) untested; api/match/bid.test reads it via the service role only |
-| `table match_hints` | none | missing | missing | n/a: only keys and not-nulls | 'read own hints' policy untested |
-| `table match_secret_states` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only keys and not-nulls | Mystery's real state; browsers being refused untested |
-| `table match_secrets` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only a key and the seed | the seed; browsers being refused untested |
-| `table matches` | none | missing | missing | missing | 'read own matches' policy and status/format/visibility/mode checks untested |
-| `function peek_match()` | none | missing | n/a: granted to visitors and players by design | missing | that it returns only waiting matches is untested |
+| `table match_bids` | [db/matches/matchBids.test.ts](db/matches/matchBids.test.ts) | yes | yes | n/a: only keys and not-nulls; the server validates bids before storing them | db/matches/matchBids: bidder reads own bid (list included); opponent can't read it with only one bid in, after both are in, or after the match is done; stranger and visitor read none; player insert/update refused; browsers hold select only |
+| `table match_hints` | [db/matches/matchHints.test.ts](db/matches/matchHints.test.ts) | yes | yes | n/a: only keys and not-nulls | db/matches/matchHints: buyer reads own hints; opponent, stranger and visitor read none; player insert refused; browsers hold select only |
+| `table match_secret_states` | [db/matches/matchSecretStates.test.ts](db/matches/matchSecretStates.test.ts), [db/matches/peekMatch.test.ts](db/matches/peekMatch.test.ts) | yes | yes | n/a: only keys and not-nulls | db/matches/matchSecretStates: server reads the real Mystery draft; a player in the match and a visitor are refused (permission denied); a player can't insert the next version (the lock); no browser privileges |
+| `table match_secrets` | [db/matches/matchSecrets.test.ts](db/matches/matchSecrets.test.ts), [db/matches/peekMatch.test.ts](db/matches/peekMatch.test.ts) | yes | yes | n/a: only a key and the seed | db/matches/matchSecrets: server reads the seed; a player in the match and a visitor are refused (permission denied); a player can't replace it; no browser privileges |
+| `table matches` | [db/matches/matches.test.ts](db/matches/matches.test.ts) | yes | yes | yes | db/matches/matches: host and guest read their match, invitee reads a cancelled challenge, any signed-in player reads a waiting one; stranger can't read active/done/forfeit/cancelled; visitor reads none; update/insert refused; browsers hold select only; invalid: status/format/visibility/mode checks and unique code. Any signed-in player can read every waiting match, private ones included (DESIGN.md says so) |
+| `function peek_match()` | [db/matches/peekMatch.test.ts](db/matches/peekMatch.test.ts), [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts) | yes | yes | yes | db/matches/peekMatch: visitor and stranger peek a waiting (private) match; no seed, hidden Mystery draft or bid in the result; active/done/forfeit/cancelled return nothing; unknown or null id returns nothing; a non-uuid is refused |
 
 ## Database: 05-groups.sql
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
-| `table group_gauntlet_rounds` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only keys and not-nulls | browsers being refused untested |
-| `table group_gauntlet_runs` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only keys and not-nulls | browsers being refused untested |
-| `table group_lists` | none | missing | missing | n/a: only keys and not-nulls | 'read own list' (others' sealed lists hidden) untested |
-| `table group_matches` | none | missing | missing | missing | read policies (members, host, finished) and size/status/mode checks untested |
-| `table group_members` | none | missing | missing | n/a: only keys and not-nulls |  |
-| `table group_round_bids` | none | missing | missing | n/a: only keys and not-nulls | 'read own round bids' untested |
-| `table group_secrets` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only a key and the seed | browsers being refused untested |
-| `table guest_tokens` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only keys and not-nulls | guest tokens readable by browsers would let anyone impersonate a guest; untested |
-| `function find_by_code()` | none | missing | n/a: granted to visitors and players by design | missing |  |
-| `function is_group_member()` | none | missing | n/a: granted to visitors and players; answers only for the caller | missing |  |
-| `function peek_group()` | none | missing | n/a: granted to visitors and players by design | missing | that it returns only waiting groups and no lists/bids is untested |
+| `table group_gauntlet_rounds` | [db/groups/groupGauntletRounds.test.ts](db/groups/groupGauntletRounds.test.ts) | yes | yes | n/a: only keys and not-nulls | db/groups/groupGauntletRounds: server reads finished rounds; player and visitor refused; player insert refused; no browser privileges |
+| `table group_gauntlet_runs` | [db/groups/groupGauntletRuns.test.ts](db/groups/groupGauntletRuns.test.ts) | yes | yes | n/a: only keys and not-nulls | db/groups/groupGauntletRuns: server reads a run; the player (own run), another member and a visitor are refused; update refused; no browser privileges |
+| `table group_lists` | [db/groups/groupLists.test.ts](db/groups/groupLists.test.ts), [db/groups/peekGroup.test.ts](db/groups/peekGroup.test.ts) | yes | yes | n/a: only keys and not-nulls | db/groups/groupLists: member reads own list; while live a member can't read the host's or a guest's list; after done still own only; seatless host reads none; stranger and visitor read none; update refused; browsers hold select only |
+| `table group_matches` | [db/groups/groupMatches.test.ts](db/groups/groupMatches.test.ts) | yes | yes | yes | db/groups/groupMatches: seated member, seatless host, any player (public waiting), visitor (done) read; stranger can't read private waiting or public active; visitor can't read waiting/active/cancelled; host update refused; browsers hold select only; invalid: size 1/9/null, status/mode/format/pace/visibility checks |
+| `table group_members` | [db/groups/groupMembers.test.ts](db/groups/groupMembers.test.ts) | yes | yes | n/a: only keys and not-nulls | db/groups/groupMembers: a member reads every seat (guests included); insert/update (submitted, place)/delete refused; browsers hold select only. Read-by-everyone (using (true)) is the tracked violations.md gap and isn't pinned as intent |
+| `table group_round_bids` | [db/groups/groupRoundBids.test.ts](db/groups/groupRoundBids.test.ts), [db/groups/peekGroup.test.ts](db/groups/peekGroup.test.ts) | yes | yes | n/a: only keys and not-nulls | db/groups/groupRoundBids: member reads own bid; can't read others' this turn or after the turn and match resolve; stranger and visitor read none; insert refused; browsers hold select only |
+| `table group_secrets` | [db/groups/groupSecrets.test.ts](db/groups/groupSecrets.test.ts), [db/groups/peekGroup.test.ts](db/groups/peekGroup.test.ts) | yes | yes | n/a: only a key and the seed | db/groups/groupSecrets: server reads the seed; seated member and visitor refused; update refused; no browser privileges |
+| `table guest_tokens` | [db/groups/guestTokens.test.ts](db/groups/guestTokens.test.ts), [db/groups/peekGroup.test.ts](db/groups/peekGroup.test.ts) | yes | yes | n/a: only keys and not-nulls | db/groups/guestTokens: server reads a token; a member of the guest's group and a visitor are refused; visitor insert refused; no browser privileges |
+| `function find_by_code()` | [db/groups/findByCode.test.ts](db/groups/findByCode.test.ts), [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts) | yes | yes | yes | db/groups/findByCode: lower-case group code (visitor) and match code (player) found with the right kind; codes of started/ended games find nothing; unknown, partial, empty, null and wildcard codes find nothing |
+| `function is_group_member()` | [db/groups/isGroupMember.test.ts](db/groups/isGroupMember.test.ts), [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts) | yes | yes | yes | db/groups/isGroupMember: seated player true; seated elsewhere, seatless host, visitor false; unknown or null id false; non-uuid refused |
+| `function peek_group()` | [db/groups/peekGroup.test.ts](db/groups/peekGroup.test.ts), [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts) | yes | yes | yes | db/groups/peekGroup: visitor peeks a waiting private group with seats in join order; empty group gives []; no seed, guest token, list or round bid in the result; active/done/cancelled return nothing; unknown or null id returns nothing; non-uuid refused |
 
 ## Database: 06-social.sql
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
-| `table challenges` | none | missing | missing | missing |  |
-| `table chat_messages` | none | missing | missing | missing | send-as-self policy and length/one-parent checks untested |
-| `table friendships` | none | missing | missing | missing | self-friendship and pair-unique checks untested |
-| `table global_chat` | none | missing | missing | missing |  |
-| `table in_app_notifications` | none | missing | missing | missing | 'read own' policy untested (api/notifications tests use the service role); type check untested |
-| `function accept_friend_request()` | none | missing | missing | missing |  |
-| `function decline_friend_request()` | none | missing | missing | missing |  |
-| `function get_friends()` | none | missing | missing | missing |  |
-| `function remove_friend()` | none | missing | missing | missing |  |
-| `function send_friend_request()` | none | missing | missing | missing |  |
+| `table challenges` | [db/social/challenges.test.ts](db/social/challenges.test.ts) | yes | yes | yes | visitor reads; player creates own; another claims (challenger columns). Refused: create in another's name, visitor create, creator self-claim, reclaim, claim as another, creator-side edit, delete. todo: insert can name its own challenger (violations.md). Creator/challenger names and ratings come from the browser (untested by design) |
+| `table chat_messages` | [db/social/chatMessages.test.ts](db/social/chatMessages.test.ts) | yes | yes | yes | send-as-self, visitor read, no edit/delete, 1-500 length, one-parent, match FK tested. todo: non-participants can post in any match/group chat (violations.md). display_name from browser is a known gap, untested |
+| `table friendships` | [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts), [db/social/friendships.test.ts](db/social/friendships.test.ts), [db/social/sendFriendRequest.test.ts](db/social/sendFriendRequest.test.ts) | yes | yes | yes | both players read; stranger/visitor can't; no direct insert/update/delete privilege; self-friendship, reversed-pair duplicate, bad status and unknown account refused |
+| `table global_chat` | [db/social/globalChat.test.ts](db/social/globalChat.test.ts) | yes | yes | yes | send-as-self, visitor read, no edit/delete, 1-500 length, unknown account. user_name from browser is a known gap, untested |
+| `table in_app_notifications` | [db/social/notifications.test.ts](db/social/notifications.test.ts) | yes | yes | yes | recipient reads own; server creates unread; others/visitors read nothing; players can't create, mark read or delete; type check, title not-null and FK tested. Production's 'not valid' constraint state isn't reproducible here |
+| `function accept_friend_request()` | [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts), [db/social/acceptFriendRequest.test.ts](db/social/acceptFriendRequest.test.ts) | yes | yes | yes | addressee accepts; sender/stranger refused; declined can't be accepted; visitor has no execute; unknown/null id -> Not found |
+| `function decline_friend_request()` | [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts), [db/social/declineFriendRequest.test.ts](db/social/declineFriendRequest.test.ts) | yes | yes | yes | addressee declines; sender/stranger refused; visitor has no execute; unknown/null id -> Not found. Declining an already-accepted friendship is allowed (no status check) and untested |
+| `function get_friends()` | [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts), [db/social/getFriends.test.ts](db/social/getFriends.test.ts) | yes | yes | n/a: the only argument is for_user, which the app never passes; passing another id is the known gap (todo test) | lists caller's friendships both ways with names; empty list not null; others' friendships left out; visitor has no execute. todo: for_user returns any player's list (violations.md) |
+| `function remove_friend()` | [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts), [db/social/removeFriend.test.ts](db/social/removeFriend.test.ts) | yes | yes | yes | either side removes; stranger refused; visitor has no execute; unknown/null id -> Not found |
+| `function send_friend_request()` | [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts), [db/social/sendFriendRequest.test.ts](db/social/sendFriendRequest.test.ts) | yes | yes | yes | new pending request; reverse pending accepts; declined can be resent; duplicate and already-friends change nothing; visitor has no execute; self, unknown account and null target refused |
 
 ## Database: 07-economy.sql
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
-| `table coin_awards` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | missing | once-only primary key (user, source, ref) and amount > 0 untested at the table; api/rewards tests read it via the service role |
-| `table email_sends` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | missing | once-a-day primary key untested |
-| `function award_coins_server()` | none | missing | missing | missing | its server-only grant and a negative amount are untested |
-| `function update_daily_streak()` | none | missing | missing | missing | server-only grant untested |
+| `table coin_awards` | [db/economy/coinAwards.test.ts](db/economy/coinAwards.test.ts) | yes | yes | yes | db/economy/coinAwards: server records and reads; same (user, source, ref) refused and the first kept, another ref allowed; no anon/authenticated privilege, player can't record or read own ledger, visitor can't either; amount 0/negative, null amount/day and unknown player refused |
+| `table email_sends` | [db/economy/emailSends.test.ts](db/economy/emailSends.test.ts) | yes | yes | yes | db/economy/emailSends: server logs and reads; same (user, kind, day) refused, next day / other kind allowed; no anon/authenticated privilege, player and visitor can't read or log; null kind/day and unknown player refused |
+| `function award_coins_server()` | [db/economy/awardCoinsServer.test.ts](db/economy/awardCoinsServer.test.ts) | yes | yes | yes | db/economy/awardCoinsServer: server adds to that player only; execute off for anon/authenticated (has_function_privilege) and calls as player/visitor refused; unknown id changes no one; null amount refused. todo (violations.md): a negative amount is accepted. Once-only is the ledger's job (db/economy/coinAwards) |
+| `function update_daily_streak()` | [db/economy/updateDailyStreak.test.ts](db/economy/updateDailyStreak.test.ts) | yes | yes | yes | db/economy/updateDailyStreak (clock frozen at an hour where Eastern and UTC dates differ): first visit, Eastern yesterday continues, best only rises; same day no change, missed day resets; execute off for anon/authenticated and calls refused; unknown id changes no one; a last date after today is left alone |
 
 ## Database: 08-franchise.sql
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
-| `table franchise_checkins` | none | missing | missing | n/a: only keys and not-nulls | 'own check-ins' read policy untested |
-| `table franchise_lots` | none | missing | missing | missing | public read; open-slot unique index untested; api/franchise tests use the service role |
-| `table franchise_results` | none | missing | missing | n/a: only a key and not-nulls |  |
-| `table franchise_teams` | none | missing | missing | n/a: only keys and not-nulls | players writing their own roster/spent untested |
+| `table franchise_checkins` | [db/franchise/checkins.test.ts](db/franchise/checkins.test.ts) | yes | yes | yes | db/franchise/checkins: GM reads own; sad: can't see another's, visitor sees none, can't insert/update/delete own days; invalid: same day twice refused (primary key) |
+| `table franchise_lots` | [db/franchise/lots.test.ts](db/franchise/lots.test.ts) | yes | yes | yes | db/franchise/lots: public read, server relists a slot after claim/drop; sad: second open lot per month+slot refused (franchise_lots_open_slot_idx), players/visitors can't claim, list or remove; invalid: missing player/price, claim by a non-profile (FK) |
+| `table franchise_results` | [db/franchise/results.test.ts](db/franchise/results.test.ts) | yes | yes | yes | db/franchise/results: public read; sad: players can't update champion, insert or delete results, visitors can't delete; invalid: second result for a month (primary key), missing standings/bracket |
+| `table franchise_teams` | [db/franchise/teams.test.ts](db/franchise/teams.test.ts) | yes | yes | yes | db/franchise/teams: public read; sad: a player can't change roster/spent, insert their own team, delete a rival's; visitors can't write; invalid: second team for a GM in a month (primary key) |
 
 ## Database: 09-site.sql
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
-| `table daily_tournaments` | none | missing | missing | missing |  |
-| `table funnel_events` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | n/a: only not-nulls | browsers being refused untested |
-| `table poll_votes` | none | n/a: server-only table (RLS, no policies); the service role bypasses RLS | missing | missing | one vote per (poll, voter) key and choice in (0,1) check untested |
+| `table daily_tournaments` | [db/site/dailyTournaments.test.ts](db/site/dailyTournaments.test.ts) | yes | yes | yes | visitor and player read; server creates; players can't create/change/delete; visitor has no write privilege; one per week; status check; pool_id not-null. todo: CPU winner id can't be saved (violations.md) |
+| `table funnel_events` | [db/site/funnelEvents.test.ts](db/site/funnelEvents.test.ts) | yes | yes | yes | server inserts (props default {}); visitors/players refused (privileges + real calls); vid and event not-null |
+| `table poll_votes` | [db/schema/securityRules.test.ts](db/schema/securityRules.test.ts), [db/site/pollVotes.test.ts](db/site/pollVotes.test.ts) | yes | yes | yes | server records vote; next day allowed; second vote same day ignored by the route's on-conflict write and refused by a plain insert; visitors/players refused; choice in (0,1); voter not-null |
