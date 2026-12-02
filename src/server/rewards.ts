@@ -13,6 +13,7 @@ import {
   getWeeklyMissions,
   monthStartUtc,
   weekStartUtc,
+  dayStartUtc,
 } from "@/domain/progression/missions";
 import { checkPoolUnlocks } from "@/domain/progression/poolUnlocks";
 import type { GameRecord } from "@/domain/gameRecord";
@@ -36,15 +37,6 @@ export const REWARD_WINDOW_MS = 30 * 60 * 1000;
 export const DAILY_COIN_CAP = 5000;
 
 export type Breakdown = { label: string; amount: number }[];
-
-/** Midnight Eastern today, as a UTC Date. */
-function dayStartUtc(): Date {
-  const now = new Date();
-  const inEastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
-  const diffMs = now.getTime() - inEastern.getTime();
-  inEastern.setHours(0, 0, 0, 0);
-  return new Date(inEastern.getTime() + diffMs);
-}
 
 /**
  * Record an award in the ledger and credit it. Returns the amount actually

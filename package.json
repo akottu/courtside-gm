@@ -11,7 +11,9 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test \"tests/**/*.test.ts\"",
+    "test": "tsx --conditions=react-server --test \"tests/**/*.test.ts\"",
+    "test:e2e": "node tests/e2e/smoke.mjs",
+    "test:coverage": "tsx --conditions=react-server --test --experimental-test-coverage --test-coverage-include=\"src/**\" \"tests/**/*.test.ts\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run lint && npm run typecheck && npm test"

@@ -363,15 +363,15 @@ These are the biggest changes. Do them one at a time.
 
 ## Phase 7: Test coverage
 
-- [ ] **7.1 Add tests for untested pure logic:**
+- [x] **7.1 Add tests for untested pure logic:** done. Chunk A: `coins`, `missions`, `poolUnlocks`, `stats`, `parseGmTitle`, `tiers`, `ratingTiers`, `dailyThemes`, `savedGame`, `modeRecord`. Chunk B: `cpu`, `mystery`, `mysteryBrain`, `groupBrain`, `chemistry`, `boxScore`, `draftBoxScores`, `xfactorSeries`, `blacktop`, `fullGm`, `modes`, pool and player helpers. 380 tests in all.
   - `cpu` (683 lines)
   - `chemistry`, `positionPenalty`, `coins`
   - `missions` (including the timezone logic)
   - `draftRules`, `fullGm`, `blacktop`, `boxScore`, `botGames`
   - `tiers`, `stats`, `parseGmTitle`, `poolUnlocks`, `dailyThemes`
-- [ ] **7.2 Add tests for the logic moved out of API routes** in 5.6.
-- [ ] **7.3 Add API route tests:** auth required, input validation, version conflicts.
-- [ ] **7.4 Consider a coverage tool.**
+- [ ] **7.2 Add tests for the logic moved out of API routes** in 5.6. Waits for 5.6.
+- [x] **7.3 Add API route tests:** done. `tests/apiGuards.test.ts` (every route refuses callers without credentials; the public list is read from architecture-standards; cron secret) and `tests/apiRoutes.test.ts` (input validation and version conflicts for purchase, match, group, franchise, notifications, rewards, against a fake Supabase). Browser smoke test rewritten (`npm run test:e2e`).
+- [x] **7.4 Consider a coverage tool.** Done: `npm run test:coverage` (Node's built-in coverage, limited to `src/`). No threshold in CI yet.
 
 ---
 

@@ -52,7 +52,7 @@ import {
   type MatchPatch,
 } from "@/domain/pvp/pvpEngine";
 import type { SealedBid } from "@/domain/pvp/pvp";
-import { displayName, HttpError } from "./apiServer";
+import { bidAmountOf, displayName, HttpError } from "./apiServer";
 import { buildPrompt as buildRecapPrompt, recapPlayers, SYSTEM_HEAD_TO_HEAD, writeRecap } from "./recapAI";
 import { RECAP_FORMATS, recapFormatOf } from "@/domain/recap/recapShared";
 import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
@@ -772,7 +772,7 @@ export async function handleMatch(
 
     case "nominate": {
       // Nomination: put a player up for bid and bid on them, in one move.
-      const action: BidAction = body.passed ? { passed: true } : { passed: false, amount: Number(body.amount) };
+      const action: BidAction = body.passed ? { passed: true } : { passed: false, amount: bidAmountOf(body.amount) };
       let turn = 0;
       let done = false;
       for (let i = 0; i < MAX_RETRIES && !done; i++) {
@@ -812,7 +812,7 @@ export async function handleMatch(
     }
 
     case "bid": {
-      const action: BidAction = body.passed ? { passed: true } : { passed: false, amount: Number(body.amount) };
+      const action: BidAction = body.passed ? { passed: true } : { passed: false, amount: bidAmountOf(body.amount) };
       const match = await loadMatch(db, body.id);
       validateBid(match, userId, action);
       const turn = match.turn;

@@ -16,6 +16,8 @@ export interface Player {
   poolJerseys?: Partial<Record<string, { team: string; number: number }>>;
   accolades: string[];
   categories: string[];
+  /** Home country ("USA", "France"…): same-country chemistry in the International pool. */
+  country?: string;
   /** Active players: this season's team and number, worn in the Modern Day pool. */
   current?: { team: string; number: number };
 }
@@ -65,6 +67,7 @@ export function poolEntryToPlayer(entry: PoolEntry): Player {
     rating: entry.rating,
     accolades: entry.accolades,
     categories: [], // not needed in per-pool system
+    country: entry.country,
   };
 }
 

@@ -40,8 +40,29 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 - [ ] **Eastern-time math repeated:** 9 files compute the Eastern day themselves (`America/New_York`) instead of using `currentDay()`: `weeklyChallenge`, `dailyPoll`, `rewards`, `useStreak`, `funnelReport`, `franchise`, `homeLoaders`, `dailyThemes`, `src/app/api/tournament/route.ts`. Phase 5.
 - [x] ~~Hardcoded rule text~~ in the UI: the tutorial, onboarding, home page and mode tagline read `STARTING_BUDGET`, `ROSTER_SIZE`, `SERIES_GAMES` (Phase 6.9). Still prose: the SEO and link-preview descriptions in `layout.tsx` / `opengraph-image.tsx` ("$25", "five legends").
 - [x] ~~Pool id lists repeated~~: the fallback is `DEFAULT_POOL` (`domain/types.ts`); onboarding starts a `random` pool the player has. The remaining lists each have one purpose and a name (career opponents, CPU arena, pool groups); the tournament's weekly list moves with Phase 5.6.
-- [ ] **The browser checks are stale:** `tests/e2e/verify-autodraft.mjs` and `verify-ux.mjs` (from 2026-08) look for buttons the draft screen no longer has ("Lock In Bid") and never reach the results, on `main` as well. Rewrite them, and run them in CI. Phase 7.
+- [x] ~~The browser checks are stale~~: `tests/e2e/smoke.mjs` (`npm run test:e2e`) plays a standard draft and a Blacktop game to their results and loads the main pages (about 45 s against a production build). Not in CI yet.
 - [ ] **Untested domain code:** `cpu`, `chemistry`, `positionPenalty`, `coins`, `missions`, `draftRules`, `fullGm`, `blacktop`, `boxScore`, `tiers`, `stats`, `cpuBrain`, `cpuArena`, `dailyPoll` and others. (New tests exist for franchise, luck/rating, new modes and pool data.) Phase 7.
+
+## Bugs found by the Phase 7 tests
+
+The tests leave these out rather than lock in the wrong behavior. Each needs a decision before it's fixed.
+
+- [x] ~~Mission draw is badly skewed~~: periods from `EVEN_DRAW_FROM` (day 2026-12-15, week 2026-W12-14, month 2027-01; moved from Dec 2 / Dec 7 so they're after the deploy) draw with the shared seeded `random`; earlier periods keep exactly their old missions (tested).
+- [x] ~~Week and month starts an hour off across a clock change~~: `dayStartUtc`, `weekStartUtc`, `monthStartUtc` (one copy, in `missions.ts`) read the offset at that midnight and take `now`.
+- [x] ~~Weekly "play on N days" missions count UTC days~~: they count Eastern days.
+- [ ] **Clock reads inside domain code** ("No hidden time"): `currentDay`, `currentWeek`, `currentMonth` (`missions.ts`) and `dailyTheme`'s default argument still read the clock; the period starts now take `now`.
+- [x] ~~GM title cut to one word~~: a long first line keeps everything before the comma, dash, colon or period; otherwise no title. Empty text gives `null`; wrapping quotes and periods are all removed.
+- [ ] **Pool unlock details** (`poolUnlocks.ts`): the five starter pools say "Free to unlock" but cost 100 coins; "wings" uses the same check as "sf-only" (SF only); tier thresholds retype `POOL_COST` values.
+- [ ] **Saved games lose two fields on rebuild** (`savedGame.ts`): Full GM money left (shown as $0, which would set the lowest facility tier if a screen read it) and each game's home court.
+- [x] ~~International pool has no country chemistry~~: `Player` has an optional `country` and `poolEntryToPlayer` keeps it, so pool players carry their country to chemistry, the CPU's valuation, the roster slot and the achievement that counts international players (tested).
+- [ ] **CPU levels in group drafts aren't in order** (`domain/cpu/cpu.ts` `getCpuBid`, used by `groupBrain` for non-look-ahead seats): over 400 seeded drafts Starter beats Pro only 39% of the time; All-NBA, Hall of Fame and Legend overspend because the per-player cap is applied before the level multipliers (lines ~384-601). One-on-one CPU games use `cpuBrain` and aren't affected.
+- [ ] **CPU comment vs code** (`cpu.ts`): Rookie and Pro can pass on their last slot despite "never pass on the last slot"; `parseDifficulty` doesn't map old ids (`diff=hard`) while `cpuSeatTier` does.
+- [ ] **Dead code:** `getCpuBidForEconomy` and `getBigRosterCpuBid` (`cpu.ts`) have no callers.
+- [ ] **Small mode and helper issues:** `fullGm.ts`'s series loop hard-codes 4 and 7 (use `WINS_TO_TAKE_SERIES` / `SERIES_GAMES`); its header's bench weights disagree with `GM_SLOT_WEIGHTS`; `seriesTitle`'s doc names the wrong strings; `shortName` leaves odd characters in the last initial and returns `""` for a non-Latin name; `pickRandomPool` uses `Math.random()` (unseeded, against the domain rule); the Mystery CPU's "buy the exact rating" branch almost never fires; `withHints` doesn't check budget or duplicates (callers do).
+- [x] ~~`admin/regen-titles` checks the API key before the caller~~: it checks the admin first. `tests/apiGuards.test.ts` now checks every route refuses callers without credentials (reading the approved public list from architecture-standards).
+- [x] ~~Route inputs not fully checked~~: group `customDeadlineHours` must be 1 hour to a week (400 otherwise, checked before any database read); `/api/notifications` `limit` must be a whole number from 1 (400 otherwise); bid amounts go through `bidAmountOf`, so only a real number is a bid (tested).
+- [x] ~~Group cancel ignores its version check~~: a lost race is a 409 (tested).
+- [ ] **`GET /api/tournament` is public and writes** (seeds the week's tournament on first visit) but isn't on the approved public list. It's the one `KNOWN_GAPS` entry in `tests/apiGuards.test.ts`. Decide in Phase 5.6.
 
 ## React
 

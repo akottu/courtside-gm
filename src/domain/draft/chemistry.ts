@@ -70,7 +70,7 @@ export function chemistryBonuses(roster: Roster, category?: string): number[] {
 
   // Country chemistry (active in international pool)
   if (category === "international") {
-    const countryBonuses = groupBonuses(roster, (p) => (p as Player & { country?: string }).country);
+    const countryBonuses = groupBonuses(roster, (p) => p.country);
     // Take the max of team and country per slot
     return teamBonuses.map((tb, i) => Math.max(tb, countryBonuses[i]));
   }
@@ -110,7 +110,7 @@ export function teammatePairs(
   if (category === "international") {
     roster.forEach((entry, i) => {
       if (!entry) return;
-      const country = (entry.player as Player & { country?: string }).country;
+      const country = entry.player.country;
       if (!country) return;
       const key = `country:${country}`;
       const existing = result.get(key) ?? { team: country, count: 0, slots: [] };
@@ -234,7 +234,7 @@ export function wouldCreateChemistry(
   let countryCount = 0;
   if (category === "international" && player.country) {
     for (const entry of roster) {
-      if (entry && (entry.player as Player & { country?: string }).country === player.country) countryCount++;
+      if (entry && entry.player.country === player.country) countryCount++;
     }
   }
 

@@ -11,9 +11,17 @@ export class HttpError extends Error {
   }
 }
 
+/**
+ * A bid amount from a request body. Only a real number counts: null, true, [] or
+ * "5" are invalid (NaN, which the bid checks reject), not read as $0 or $1.
+ */
+export function bidAmountOf(value: unknown): number {
+  return typeof value === "number" ? value : NaN;
+}
+
 export async function authedUser(db: SupabaseClient, request: Request) {
   const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (!token) throw new HttpError(401, "Sign in to play head-to-head.");
+  if (!token) throw new HttpError(401, "Sign in first.");
   const { data, error } = await db.auth.getUser(token);
   if (error || !data.user) throw new HttpError(401, "Your session expired. Sign in again.");
   return data.user;

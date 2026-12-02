@@ -17,14 +17,14 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(request: Request) {
   const db = getAdminClient();
-  if (!db) return NextResponse.json({ ok: false }, { status: 500 });
+  if (!db) return NextResponse.json({ error: "Not configured." }, { status: 503 });
 
   let userId: string;
   try {
     userId = (await authedUser(db, request)).id;
   } catch (e) {
-    const status = e instanceof HttpError ? e.status : 500;
-    return NextResponse.json({ ok: false }, { status });
+    if (e instanceof HttpError) return NextResponse.json({ error: e.message }, { status: e.status });
+    throw e;
   }
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com";

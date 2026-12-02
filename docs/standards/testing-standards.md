@@ -1,0 +1,125 @@
+# Testing standards
+
+How tests are written, organized and judged in Courtside GM. General code rules are in [coding-standards.md](coding-standards.md); layers and trust are in [architecture-standards.md](architecture-standards.md).
+
+A test proves that something a player or the server depends on works, and fails reliably when it doesn't. A test that can't fail doesn't belong here, and a count of tests is not a measure of how well the app is tested.
+
+---
+
+## 1. What a test is
+
+- **Starting state → one action → ending state.** Each test builds a starting state, performs one action (the thing under test), and checks the ending state that action produced.
+- **One action per test.** If a test needs two actions to say something, it's two tests (or one action whose starting state includes the first).
+- **The name states exactly what's tested,** nothing more and nothing less: `a bid over your budget is refused (400) and nothing is stored`.
+
+```ts
+test("a player who can afford a pool buys it and pays its price", async () => {
+  // Starting state
+  const player = await db.player({ coins: 600, wins: 3 });
+  // Action
+  const res = await api.as(player).post("/api/purchase", { kind: "pool", id: "fan-favorites" });
+  // Ending state
+  assert.equal(res.status, 200);
+  assert.deepEqual(await db.coinsAndPools(player), { coins: 500, pools: ["fan-favorites"] });
+});
+```
+
+## 2. Every action gets three kinds of test
+
+| Path | Meaning | Example (buying a pool) |
+|---|---|---|
+| **Happy** | Valid input, allowed: it works | Enough coins and wins: bought, coins taken once |
+| **Sad** | Valid input, but not allowed or can't happen | Too few coins (402), pool still locked (403), already owned, someone else changed the balance first (409) |
+| **Invalid input** | Malformed, missing, wrong type, out of range | No id, unknown pool, `"id": 5`, a `price` in the body (ignored) |
+
+Every action in the [inventory](#7-the-test-inventory) has all three, or a written reason why one doesn't apply.
+
+## 3. Test it the way a player uses it
+
+- **Same entry point.** An API rule is tested through the route the browser calls; a screen through the page in a browser; a database rule through SQL as the role the app uses (`anon`, `authenticated`, `service_role`). Test an inner helper directly only when it holds real logic that's hard to reach from outside.
+- **Same access.** If a player can't see or change something, the test checks that they can't, through row-level security and the routes, not by assuming it.
+- **Assert what's seen or stored:** the HTTP status and `{ error }`, the rows in the database, the text on screen. Not which internal function was called.
+- **Fake only what we can't run:** Google sign-in, email (Resend), the Anthropic API, Vercel. The database is real (see §6). Each fake lives in `tests/helpers/` and records what it was asked, so a test can check it.
+
+## 4. A test must fail when its action is wrong
+
+- **Before a test is accepted, break the behavior it covers and watch it fail.** Flip the check, remove the write, change the boundary. If it still passes, it isn't testing that behavior: fix it or delete it.
+- **Not brittle:** assert outcomes, not incidental details (exact wording of unrelated text, internal call order, object key order).
+- **Deterministic:** randomness only inside `withSeed`; the time is passed in (`now`) or frozen; nothing depends on the machine's time zone or on test order. A flaky test is fixed or deleted, never retried until it passes.
+
+## 5. Bugs are fixed test-first
+
+1. Write a test that fails **exactly the way the bug shows up** (same input, same wrong outcome).
+2. Run it: it must fail, for that reason.
+3. Fix the code until it passes, with every other test still passing.
+4. Commit the test and the fix together.
+
+A known bug we aren't fixing yet gets the **correct** test marked `{ todo: "violations.md: <entry>" }`, never a test that expects the wrong behavior.
+
+## 6. Self-contained and idempotent
+
+- **Each test builds its own starting state and owns its data:** its own users, matches and ids (generated per test). Nothing is shared between tests, and nothing is left behind that another test could see.
+- **Any order, any number of times,** alone or with the whole suite, gives the same result.
+- **The database is real and private to the test run,** built from `db/schema/` (the same scripts as production, run in number order):
+  - **Database tests** (`tests/db/`) use **PGlite**, real Postgres in memory. Each file gets a fresh database from `db/schema/`, plus stubs for what Supabase provides (`auth.users`, `auth.uid()`, the `anon` / `authenticated` / `service_role` roles).
+  - **API and browser tests** (`tests/api/`, `tests/e2e/journeys/`) use the **local Supabase stack** (Supabase CLI, `supabase start`): real Postgres, the data API and sign-in, loaded from `db/schema/`, wiped between runs. Tests create their own users through it and sign in as them; no Google.
+  - **Never production.** No test reads or writes the production database or uses production keys.
+
+## 7. The test inventory
+
+`tests/INVENTORY.md` lists every action a player or the server can take, one row each, with a **happy / sad / invalid** column linking to the test file (or `missing`). The action list comes from the code: every API route operation, every page flow, every exported game rule. A check (`npm run test:inventory`) fails when the code has an action the inventory doesn't list, so a new action shows up as missing automatically. **Every PR that adds or changes an action updates its row.**
+
+## 8. Organization
+
+```
+tests/
+  unit/<area>/<action>.test.ts    game rules (src/domain): draft/, cpu/, missions/, unlocks/, simulation/, modes/
+  config/<area>.test.ts           constants, data tables and content files agree with each other
+  db/<area>/<action>.test.ts      constraints, row-level security, database functions (PGlite)
+  api/<route>/<op>.test.ts        each route operation: happy / sad / invalid (local Supabase)
+  e2e/smoke/                      the app loads and a game can be played; fast
+  e2e/journeys/<journey>.mjs      full player flows: sign in, play and save, buy, head-to-head, group draft
+  helpers/                        starting-state builders, database setup, test sign-in, fakes
+  INVENTORY.md                    every action and its tests
+```
+
+- **One action per file.** The file tests that action in every variety (happy, sad, invalid, edge values) so it's bulletproof. Related actions share a subdirectory.
+- **Files stay small.** Shared setup goes in `tests/helpers/`, not copied between files.
+- **Configuration tests are allowed, in `tests/config/` only.** They check that settings and data agree (every pool id in the unlock list is a real pool; the modes the code saves are the modes `db/schema` allows). They're labelled as configuration and never counted as behavior tests. A configuration test that only repeats a constant (`expect(SIZE).toBe(3)`) doesn't belong anywhere.
+- **Golden tests** (pinned simulation output) live in `tests/unit/` next to the rule they pin. An intended change re-records them in the same commit, with a dated note saying why and what changed.
+
+## 9. Coverage
+
+- **The target is action completeness:** every inventory row has its three paths. That's what a PR is judged on.
+- **Line and branch coverage finds gaps; it isn't the goal.** `npm run test:coverage` reports it. Each directory has a floor that may only rise (CI fails if a PR lowers it). An uncovered branch left after that is a deliberate, written choice.
+- **Mutation testing** (Stryker) runs periodically, not on every PR: it changes the code on purpose and lists changes no test caught. Each surviving change is either a missing test or dead code.
+
+## 10. Commands
+
+| Command | Runs |
+|---|---|
+| `npm test` | unit, configuration and database tests (no Docker needed) |
+| `npm run test:api` | API tests against the local Supabase stack |
+| `npm run test:e2e` | browser smoke tests against a running app (`BASE_URL`) |
+| `npm run test:journeys` | browser journeys against the app and the local Supabase stack |
+| `npm run test:coverage` | `npm test` with a coverage report for `src/` |
+| `npm run test:inventory` | checks the inventory lists every action in the code |
+
+### What each kind of test needs
+
+| Tests | Needs |
+|---|---|
+| unit, configuration, database (`npm test`) | Node 22 only. Database tests use PGlite, in process |
+| API, browser journeys | Docker (Docker Desktop or OrbStack) and the Supabase CLI, for the local Supabase stack |
+| browser smoke test | A running build of the app and Playwright's Chromium (or the installed Google Chrome) |
+
+CI (GitHub Actions) has Docker, so the API and journey tests can run there on every pull request.
+
+## 11. Pull requests
+
+- A PR that adds or changes behavior adds or updates the tests for that action and its inventory row.
+- The PR description says what's tested, what's thin, and what's still missing. Honest, not a test count.
+
+## Status
+
+Adopted 2026-12-01. The tools are available (Docker and the Supabase CLI are part of the local setup; see the README). Not built yet: the layout, the PGlite database setup, the local Supabase configuration (`supabase init` pointed at `db/schema/`), the inventory and its check, the per-directory coverage floors, and the commands other than `test`, `test:e2e` and `test:coverage`. Until then, new tests follow §1–§6 and go in the layout above.

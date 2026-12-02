@@ -8,7 +8,7 @@ A browser game for NBA fans. You're a GM with a budget: bid on all-time players 
 - Supabase: Postgres, auth (Google), Realtime, row-level security
 - Vercel: hosting, cron jobs (`vercel.json`)
 - Resend (email), Anthropic SDK (AI recaps and GM titles)
-- Tests: `node:test` via `tsx`
+- Tests: `node:test` via `tsx`; PGlite for database tests; the local Supabase stack (Docker + Supabase CLI) for API and browser-journey tests; Playwright for browser tests
 
 ## Commands
 
@@ -17,6 +17,8 @@ npm run dev           # local dev server
 npm run check         # lint + typecheck + tests: run before every commit
 npm run format        # Prettier (CI fails on unformatted code)
 npm run build         # production build: run before a PR
+npm run test:coverage # tests with a coverage report for src/
+npm run test:e2e      # browser smoke test against a running app (BASE_URL, default :3000)
 ```
 
 CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck, tests and build on every PR.
@@ -71,6 +73,7 @@ Read [db/CLAUDE.md](db/CLAUDE.md) first. Edit the area file in `db/schema/`, add
 - [docs/standards/architecture-standards.md](docs/standards/architecture-standards.md): layers, trust, where code goes
 - [docs/standards/coding-standards.md](docs/standards/coding-standards.md): TypeScript, naming, errors, API routes, tests
 - [docs/standards/react-standards.md](docs/standards/react-standards.md): components, pages, state, data loading, accessibility, styling
+- [docs/standards/testing-standards.md](docs/standards/testing-standards.md): how tests are written, organized and judged; read before adding a test
 - [db/DESIGN.md](db/DESIGN.md): every table, who reads and writes it, run order
 - [docs/standards/violations.md](docs/standards/violations.md): known gaps and the phase that fixes each one; don't add new ones
 - [fixes.md](fixes.md): the phased improvement plan and its status

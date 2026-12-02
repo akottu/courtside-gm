@@ -12,6 +12,9 @@ type Body =
 
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 const INVITE_PATH = new RegExp(`^/(match|group)/(${UUID})$`, "i");
+/** How many notifications a list returns by default, and at most. */
+const DEFAULT_LIST = 20;
+const MAX_LIST = 50;
 
 export async function POST(request: Request) {
   const db = getAdminClient();
@@ -26,7 +29,13 @@ export async function POST(request: Request) {
 
     switch (body.op) {
       case "list": {
-        const limit = Math.min(body.limit ?? 20, 50);
+        if (
+          body.limit !== undefined &&
+          (typeof body.limit !== "number" || !Number.isInteger(body.limit) || body.limit < 1)
+        ) {
+          throw new HttpError(400, `limit must be a whole number from 1 to ${MAX_LIST}.`);
+        }
+        const limit = Math.min(body.limit ?? DEFAULT_LIST, MAX_LIST);
         const { data, error } = await db
           .from("in_app_notifications")
           .select("id, type, title, body, link, read, created_at")

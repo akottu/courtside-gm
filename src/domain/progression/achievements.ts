@@ -1922,15 +1922,7 @@ add(
   "all-international",
   "World Team",
   "Win with 5 international players.",
-  gw(
-    (x) =>
-      players(x).length === 5 &&
-      players(x).every(
-        (p) =>
-          (p as Player & { country?: string }).country !== "USA" &&
-          (p as Player & { country?: string }).country !== undefined,
-      ),
-  ),
+  gw((x) => players(x).length === 5 && players(x).every((p) => p.country !== "USA" && p.country !== undefined)),
 );
 add(
   "Roster building",
