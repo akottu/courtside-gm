@@ -37,22 +37,22 @@ for pid,d in t.groupby("player_id"):
     rows.append({"player_id":pid,"player":name[pid],"peak":peak,"run":run,"work":work,"titles":int((d.title>0).sum()),
                  "fmvp":int(d.is_fmvp.sum()),"mvp":int(d.is_mvp.sum()),"s85":int((d.r>=85).sum()),"s90":int((d.r>=90).sum())})
 df=pd.DataFrame(rows)
-# Consensus: the published all-time lists the game has as pools, in their own order. A list's #1 is
-# worth 1, its last place 1/N, absent 0; averaged over the lists.
-import json, unicodedata, os
+# Consensus: published all-time lists, checked against the articles (lists/*.txt, source on top).
+# A list's #1 is worth 1, its last place 1/N, absent 0; averaged over the lists.
+import unicodedata, os, glob
 norm=lambda n:"".join(c for c in unicodedata.normalize("NFD",str(n)).encode("ascii","ignore").decode().lower() if c.isalpha())
-LISTS=["espn-100","ringer-top-40","nick-wright-50","simmons-pyramid","hoopshype-25","slam-75","cbs-50","athletic-75","br-50","fox-50","statmuse-40","backpicks-goat"]
-ALIAS={"natearchibald":"tinyarchibald","pennyhardaway":"anferneehardaway","ronartest":"mettaworldpeace"}
-POOLS=os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../src/content/pools/")
+LDIR=os.path.join(os.path.dirname(os.path.abspath(__file__)),"lists")
+LISTS=sorted(glob.glob(os.path.join(LDIR,"*.txt")))
 cons={}
-for l in LISTS:
-    names=[norm(e["name"]) for e in json.load(open(POOLS+l+".json"))]
+for path in LISTS:
+    names=[norm(l) for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")]
     N=len(names)
-    for i,n in enumerate(names):
-        n=ALIAS.get(n,n); cons[n]=cons.get(n,0)+(N-i)/N/len(LISTS)
+    for i,n in enumerate(names): cons[n]=cons.get(n,0)+(N-i)/N/len(LISTS)
 df["consensus"]=[cons.get(norm(n),0.0) for n in df.player]
 # All-time: a third each for peak (scaled 90 to the best), body of work and the published lists.
-df["alltime"]=(((df.peak-90)/(df.peak.max()-90)).clip(lower=0)+df.work/df.work.max()+df.consensus/df.consensus.max())/3
+# Body of work enters as a square root: each extra great season still counts, but the longest careers
+# don't run away with it.
+df["alltime"]=(((df.peak-90)/(df.peak.max()-90)).clip(lower=0)+(df.work/df.work.max())**0.5+df.consensus/df.consensus.max())/3
 df.to_csv("career.csv",index=False)
 if len(sys.argv)>1:
     pk=df.sort_values("peak",ascending=False).reset_index(drop=True)
