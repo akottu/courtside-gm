@@ -1,5 +1,30 @@
 [
   {
+    "entryId": "larry-bird-celtics-1986-celtics-legends",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
     "entryId": "bill-russell-celtics-1965-celtics-legends",
     "playerId": 5,
     "name": "Bill Russell",
@@ -7,7 +32,7 @@
     "positions": [
       "C"
     ],
-    "era": "1960s",
+    "era": "1950s-1960s",
     "team": "Celtics",
     "teams": [
       "Celtics"
@@ -24,31 +49,6 @@
     "season": 1965
   },
   {
-    "entryId": "larry-bird-celtics-1984-celtics-legends",
-    "playerId": 7,
-    "name": "Larry Bird",
-    "number": 33,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "2x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": 1978,
-    "season": 1984
-  },
-  {
     "entryId": "kevin-garnett-celtics-2008-celtics-legends",
     "playerId": 19,
     "name": "Kevin Garnett",
@@ -57,11 +57,12 @@
       "PF",
       "C"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Celtics",
     "teams": [
       "Celtics",
-      "Timberwolves"
+      "Timberwolves",
+      "Nets"
     ],
     "rating": 96,
     "accolades": [
@@ -75,727 +76,6 @@
     "season": 2008
   },
   {
-    "entryId": "ray-allen-celtics-2008-celtics-legends",
-    "playerId": 35,
-    "name": "Ray Allen",
-    "number": 20,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Bucks",
-      "SuperSonics",
-      "Heat"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Champion",
-      "2x All-NBA",
-      "8x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1996,
-    "season": 2008
-  },
-  {
-    "entryId": "jayson-tatum-celtics-2022-celtics-legends",
-    "playerId": 46,
-    "name": "Jayson Tatum",
-    "number": 0,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2017,
-    "season": 2022
-  },
-  {
-    "entryId": "kyrie-irving-celtics-2018-celtics-legends",
-    "playerId": 50,
-    "name": "Kyrie Irving",
-    "number": 11,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Mavericks",
-      "Cavaliers",
-      "Nets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 2011,
-    "season": 2018
-  },
-  {
-    "entryId": "paul-pierce-celtics-2008-celtics-legends",
-    "playerId": 60,
-    "name": "Paul Pierce",
-    "number": 34,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Nets",
-      "Wizards"
-    ],
-    "rating": 93,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2008
-  },
-  {
-    "entryId": "jrue-holiday-celtics-2024-celtics-legends",
-    "playerId": 65,
-    "name": "Jrue Holiday",
-    "number": 4,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "76ers",
-      "Pelicans",
-      "Bucks"
-    ],
-    "rating": 87,
-    "accolades": [
-      "2x Champion",
-      "2x All-Star",
-      "6x All-Defense"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 2024
-  },
-  {
-    "entryId": "al-horford-celtics-2018-celtics-legends",
-    "playerId": 67,
-    "name": "Al Horford",
-    "number": 42,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Hawks",
-      "76ers"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "5x All-Star",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2018
-  },
-  {
-    "entryId": "rajon-rondo-celtics-2012-celtics-legends",
-    "playerId": 71,
-    "name": "Rajon Rondo",
-    "number": 9,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Mavericks",
-      "Lakers"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2012
-  },
-  {
-    "entryId": "rasheed-wallace-celtics-2010-celtics-legends",
-    "playerId": 87,
-    "name": "Rasheed Wallace",
-    "number": 30,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Trail Blazers",
-      "Pistons"
-    ],
-    "rating": 76,
-    "accolades": [
-      "Champion",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2010
-  },
-  {
-    "entryId": "pete-maravich-celtics-1980-celtics-legends",
-    "playerId": 93,
-    "name": "Pete Maravich",
-    "number": 7,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Hawks",
-      "Jazz"
-    ],
-    "rating": 56,
-    "accolades": [
-      "Scoring Champ",
-      "4x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1980
-  },
-  {
-    "entryId": "marcus-smart-celtics-2020-celtics-legends",
-    "playerId": 116,
-    "name": "Marcus Smart",
-    "number": 36,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Grizzlies"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2020
-  },
-  {
-    "entryId": "nate-robinson-celtics-2010-celtics-legends",
-    "playerId": 126,
-    "name": "Nate Robinson",
-    "number": 2,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Knicks",
-      "Bulls"
-    ],
-    "rating": 77,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2010
-  },
-  {
-    "entryId": "antoine-walker-celtics-2002-celtics-legends",
-    "playerId": 128,
-    "name": "Antoine Walker",
-    "number": 8,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Mavericks",
-      "Heat"
-    ],
-    "rating": 88,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2002
-  },
-  {
-    "entryId": "jason-terry-celtics-2013-celtics-legends",
-    "playerId": 133,
-    "name": "Jason Terry",
-    "number": 4,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Hawks",
-      "Mavericks"
-    ],
-    "rating": 77,
-    "accolades": [
-      "Champion",
-      "Sixth Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2013
-  },
-  {
-    "entryId": "paul-westphal-celtics-1975-celtics-legends",
-    "playerId": 144,
-    "name": "Paul Westphal",
-    "number": 44,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Suns"
-    ],
-    "rating": 83,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1975
-  },
-  {
-    "entryId": "dave-cowens-celtics-1976-celtics-legends",
-    "playerId": 146,
-    "name": "Dave Cowens",
-    "number": 18,
-    "positions": [
-      "C"
-    ],
-    "era": "1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 93,
-    "accolades": [
-      "MVP",
-      "2x Champion",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1976
-  },
-  {
-    "entryId": "kelly-olynyk-celtics-2015-celtics-legends",
-    "playerId": 157,
-    "name": "Kelly Olynyk",
-    "number": 41,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Heat",
-      "Jazz"
-    ],
-    "rating": 80,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2015
-  },
-  {
-    "entryId": "jaylen-brown-celtics-2024-celtics-legends",
-    "playerId": 166,
-    "name": "Jaylen Brown",
-    "number": 7,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2024
-  },
-  {
-    "entryId": "kristaps-porzingis-celtics-2024-celtics-legends",
-    "playerId": 181,
-    "name": "Kristaps Porzingis",
-    "number": 8,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Knicks",
-      "Mavericks",
-      "Wizards"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Champion",
-      "All-Star"
-    ],
-    "country": "Latvia",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2024
-  },
-  {
-    "entryId": "bill-walton-celtics-1986-celtics-legends",
-    "playerId": 184,
-    "name": "Bill Walton",
-    "number": 5,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Trail Blazers"
-    ],
-    "rating": 84,
-    "accolades": [
-      "MVP",
-      "2x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1986
-  },
-  {
-    "entryId": "kemba-walker-celtics-2020-celtics-legends",
-    "playerId": 190,
-    "name": "Kemba Walker",
-    "number": 8,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Bobcats/Hornets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2020
-  },
-  {
-    "entryId": "darko-milicic-celtics-2013-celtics-legends",
-    "playerId": 205,
-    "name": "Darko Milicic",
-    "number": 99,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Pistons",
-      "Magic",
-      "Grizzlies",
-      "Timberwolves"
-    ],
-    "rating": 59,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2013
-  },
-  {
-    "entryId": "michael-olowokandi-celtics-2006-celtics-legends",
-    "playerId": 209,
-    "name": "Michael Olowokandi",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Clippers",
-      "Timberwolves"
-    ],
-    "rating": 50,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2006
-  },
-  {
-    "entryId": "patrick-o-bryant-celtics-2009-celtics-legends",
-    "playerId": 233,
-    "name": "Patrick O'Bryant",
-    "number": 13,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Warriors"
-    ],
-    "rating": 59,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2009
-  },
-  {
-    "entryId": "jerome-moiso-celtics-2001-celtics-legends",
-    "playerId": 234,
-    "name": "Jerome Moiso",
-    "number": 5,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Mavericks",
-      "Knicks",
-      "Nuggets"
-    ],
-    "rating": 55,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2001
-  },
-  {
-    "entryId": "sebastian-telfair-celtics-2007-celtics-legends",
-    "playerId": 245,
-    "name": "Sebastian Telfair",
-    "number": 30,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Trail Blazers",
-      "Timberwolves",
-      "Clippers",
-      "Suns",
-      "Raptors"
-    ],
-    "rating": 52,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2007
-  },
-  {
-    "entryId": "marcus-banks-celtics-2005-celtics-legends",
-    "playerId": 247,
-    "name": "Marcus Banks",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Timberwolves",
-      "Suns",
-      "Heat"
-    ],
-    "rating": 69,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2005
-  },
-  {
-    "entryId": "perry-jones-iii-thunder-celtics-legends",
-    "playerId": 251,
-    "name": "Perry Jones III",
-    "number": 3,
-    "positions": [
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Celtics",
-    "teams": [
-      "Thunder",
-      "Celtics"
-    ],
-    "rating": 66,
-    "accolades": [
-      "#28 Pick, 2012"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "nate-archibald-celtics-1981-celtics-legends",
-    "playerId": 254,
-    "name": "Nate Archibald",
-    "number": 7,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Royals"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1981
-  },
-  {
-    "entryId": "bob-cousy-celtics-1957-celtics-legends",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "6x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1957
-  },
-  {
     "entryId": "john-havlicek-celtics-1974-celtics-legends",
     "playerId": 261,
     "name": "John Havlicek",
@@ -804,7 +84,7 @@
       "SF",
       "SG"
     ],
-    "era": "1970s",
+    "era": "1960s-1970s",
     "team": "Celtics",
     "teams": [
       "Celtics"
@@ -821,28 +101,184 @@
     "season": 1974
   },
   {
-    "entryId": "sam-jones-celtics-1965-celtics-legends",
-    "playerId": 263,
-    "name": "Sam Jones",
-    "number": 24,
+    "entryId": "dave-cowens-celtics-1976-celtics-legends",
+    "playerId": 146,
+    "name": "Dave Cowens",
+    "number": 18,
     "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "paul-pierce-celtics-2008-celtics-legends",
+    "playerId": 60,
+    "name": "Paul Pierce",
+    "number": 34,
+    "positions": [
+      "SF",
       "SG"
     ],
-    "era": "1960s",
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "ed-macauley-celtics-1952-celtics-legends",
+    "playerId": 350,
+    "name": "Ed Macauley",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bombers",
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "jayson-tatum-celtics-2025-celtics-legends",
+    "playerId": 46,
+    "name": "Jayson Tatum",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
     "rating": 92,
     "accolades": [
-      "7x Champion",
-      "All-NBA",
-      "3x All-Star"
+      "Champion",
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 7,
+    "rings": 1,
+    "draftYear": 2017,
+    "season": 2025
+  },
+  {
+    "entryId": "sam-jones-celtics-1966-celtics-legends",
+    "playerId": 263,
+    "name": "Sam Jones",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "8x Champion",
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 8,
     "draftYear": null,
-    "season": 1965
+    "season": 1966
+  },
+  {
+    "entryId": "ed-sadowski-celtics-1948-celtics-legends",
+    "playerId": 4723,
+    "name": "Ed Sadowski",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Rebels",
+      "Warriors",
+      "Bullets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "jo-jo-white-celtics-1976-celtics-legends",
+    "playerId": 319,
+    "name": "Jo Jo White",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Warriors",
+      "Kings"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
   },
   {
     "entryId": "kevin-mchale-celtics-1987-celtics-legends",
@@ -853,7 +289,7 @@
       "PF",
       "C"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Celtics",
     "teams": [
       "Celtics"
@@ -870,52 +306,113 @@
     "season": 1987
   },
   {
-    "entryId": "robert-parish-celtics-1981-celtics-legends",
-    "playerId": 267,
-    "name": "Robert Parish",
-    "number": 0,
+    "entryId": "rajon-rondo-celtics-2012-celtics-legends",
+    "playerId": 71,
+    "name": "Rajon Rondo",
+    "number": 9,
     "positions": [
-      "C"
+      "PG"
     ],
-    "era": "1980s",
+    "era": "2000s-2020s",
     "team": "Celtics",
     "teams": [
       "Celtics",
-      "Warriors"
+      "Kings",
+      "Bulls",
+      "Pelicans",
+      "Lakers",
+      "Clippers",
+      "Cavaliers"
     ],
-    "rating": 90,
+    "rating": 91,
     "accolades": [
       "Champion",
-      "All-Star"
+      "All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1981
+    "season": 2012
   },
   {
-    "entryId": "bill-sharman-celtics-1957-celtics-legends",
+    "entryId": "al-horford-celtics-2018-celtics-legends",
+    "playerId": 67,
+    "name": "Al Horford",
+    "number": 42,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Hawks",
+      "76ers",
+      "Thunder",
+      "Warriors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "bill-sharman-celtics-1958-celtics-legends",
     "playerId": 269,
     "name": "Bill Sharman",
     "number": 21,
     "positions": [
       "SG"
     ],
-    "era": "1950s",
+    "era": "1950s-1960s",
     "team": "Celtics",
     "teams": [
-      "Celtics"
+      "Celtics",
+      "Capitols"
     ],
     "rating": 90,
     "accolades": [
       "Champion",
-      "4x All-NBA",
-      "5x All-Star"
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1957
+    "season": 1958
+  },
+  {
+    "entryId": "bob-cousy-celtics-1961-celtics-legends",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 90,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "10x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1961
   },
   {
     "entryId": "derrick-white-celtics-2024-celtics-legends",
@@ -926,7 +423,7 @@
       "SG",
       "PG"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Celtics",
     "teams": [
       "Celtics",
@@ -943,29 +440,346 @@
     "season": 2024
   },
   {
-    "entryId": "jo-jo-white-celtics-1976-celtics-legends",
-    "playerId": 319,
-    "name": "Jo Jo White",
-    "number": 10,
+    "entryId": "isaiah-thomas-celtics-2017-celtics-legends",
+    "playerId": 392,
+    "name": "Isaiah Thomas",
+    "number": 4,
     "positions": [
-      "PG",
-      "SG"
+      "PG"
     ],
-    "era": "1970s",
+    "era": "2010s-2020s",
     "team": "Celtics",
     "teams": [
-      "Celtics"
+      "Celtics",
+      "Kings",
+      "Suns",
+      "Lakers",
+      "Nuggets",
+      "Wizards",
+      "Pelicans",
+      "Hornets"
     ],
-    "rating": 91,
+    "rating": 90,
     "accolades": [
-      "2x Champion",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "jaylen-brown-celtics-2024-celtics-legends",
+    "playerId": 166,
+    "name": "Jaylen Brown",
+    "number": 7,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
       "Finals MVP",
       "All-NBA"
     ],
     "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "kemba-walker-celtics-2020-celtics-legends",
+    "playerId": 190,
+    "name": "Kemba Walker",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bobcats",
+      "Hornets",
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "kyrie-irving-celtics-2018-celtics-legends",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cavaliers",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2018
+  },
+  {
+    "entryId": "robert-parish-celtics-1982-celtics-legends",
+    "playerId": 267,
+    "name": "Robert Parish",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Warriors",
+      "Hornets",
+      "Bulls"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-1963-celtics-legends",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "6x Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "marcus-smart-celtics-2020-celtics-legends",
+    "playerId": 116,
+    "name": "Marcus Smart",
+    "number": 36,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Grizzlies",
+      "Lakers",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "ray-allen-celtics-2011-celtics-legends",
+    "playerId": 35,
+    "name": "Ray Allen",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bucks",
+      "SuperSonics",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "10x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1996,
+    "season": 2011
+  },
+  {
+    "entryId": "reggie-lewis-celtics-1992-celtics-legends",
+    "playerId": 635,
+    "name": "Reggie Lewis",
+    "number": 35,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "robert-williams-celtics-2022-celtics-legends",
+    "playerId": 5664,
+    "name": "Robert Williams",
+    "number": 44,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2022
+  },
+  {
+    "entryId": "antoine-walker-celtics-2002-celtics-legends",
+    "playerId": 128,
+    "name": "Antoine Walker",
+    "number": 8,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Mavericks",
+      "Heat",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "bailey-howell-celtics-1967-celtics-legends",
+    "playerId": 325,
+    "name": "Bailey Howell",
+    "number": 18,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Pistons",
+      "Bullets",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1967
+  },
+  {
+    "entryId": "danny-ainge-celtics-1988-celtics-legends",
+    "playerId": 547,
+    "name": "Danny Ainge",
+    "number": 44,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Trail Blazers",
+      "Suns"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
     "rings": 2,
     "draftYear": null,
-    "season": 1976
+    "season": 1988
   },
   {
     "entryId": "dennis-johnson-celtics-1986-celtics-legends",
@@ -976,7 +790,7 @@
       "PG",
       "SG"
     ],
-    "era": "1980s",
+    "era": "1970s-1990s",
     "team": "Celtics",
     "teams": [
       "Celtics",
@@ -995,628 +809,266 @@
     "season": 1986
   },
   {
-    "entryId": "bailey-howell-celtics-1967-celtics-legends",
-    "playerId": 325,
-    "name": "Bailey Howell",
-    "number": 18,
+    "entryId": "nate-archibald-celtics-1981-celtics-legends",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 7,
     "positions": [
-      "PF",
-      "SF"
+      "PG"
     ],
-    "era": "1960s",
+    "era": "1970s-1980s",
     "team": "Celtics",
     "teams": [
       "Celtics",
-      "Pistons"
+      "Royals",
+      "Kings",
+      "Nets",
+      "Bucks"
     ],
     "rating": 88,
     "accolades": [
-      "All-NBA",
-      "6x All-Star"
+      "Champion",
+      "Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 1967
+    "season": 1981
   },
   {
-    "entryId": "k-c-jones-celtics-1965-celtics-legends",
-    "playerId": 326,
-    "name": "K.C. Jones",
-    "number": 25,
+    "entryId": "paul-silas-celtics-1975-celtics-legends",
+    "playerId": 4890,
+    "name": "Paul Silas",
+    "number": 35,
     "positions": [
-      "PG"
+      "PF"
     ],
-    "era": "1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 84,
-    "accolades": [
-      "7x Champion"
-    ],
-    "country": "USA",
-    "rings": 7,
-    "draftYear": null,
-    "season": 1965
-  },
-  {
-    "entryId": "tom-heinsohn-celtics-1961-celtics-legends",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "4x Champion",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1961
-  },
-  {
-    "entryId": "gordon-hayward-celtics-2020-celtics-legends",
-    "playerId": 334,
-    "name": "Gordon Hayward",
-    "number": 20,
-    "positions": [
-      "SF",
-      "PF",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Jazz",
-      "Hornets",
-      "Thunder"
-    ],
-    "rating": 85,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2020
-  },
-  {
-    "entryId": "jeff-teague-celtics-2021-celtics-legends",
-    "playerId": 339,
-    "name": "Jeff Teague",
-    "number": 55,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
+    "era": "1960s-1980s",
     "team": "Celtics",
     "teams": [
       "Celtics",
       "Hawks",
-      "Pacers",
-      "Timberwolves",
-      "Bucks"
+      "Suns",
+      "Nuggets",
+      "SuperSonics"
     ],
-    "rating": 61,
+    "rating": 88,
     "accolades": [
       "Champion",
-      "All-Star"
+      "2x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1964,
+    "season": 1975
+  },
+  {
+    "entryId": "cedric-maxwell-celtics-1981-celtics-legends",
+    "playerId": 539,
+    "name": "Cedric Maxwell",
+    "number": 31,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Clippers",
+      "Rockets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 2021
+    "season": 1981
   },
   {
-    "entryId": "ed-macauley-celtics-1951-celtics-legends",
-    "playerId": 350,
-    "name": "Ed Macauley",
-    "number": 22,
+    "entryId": "don-chaney-celtics-1974-celtics-legends",
+    "playerId": 1706,
+    "name": "Don Chaney",
+    "number": 12,
     "positions": [
-      "C",
-      "PF"
+      "SG"
     ],
-    "era": "1950s",
+    "era": "1960s-1980s",
     "team": "Celtics",
     "teams": [
       "Celtics",
-      "Hawks"
+      "Spirits",
+      "Lakers"
     ],
-    "rating": 92,
+    "rating": 87,
     "accolades": [
-      "All-NBA",
-      "All-Star"
+      "2x Champion",
+      "3x All-Defense"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
+    "rings": 2,
+    "draftYear": 1968,
+    "season": 1974
   },
   {
-    "entryId": "andy-phillip-celtics-1957-celtics-legends",
-    "playerId": 353,
-    "name": "Andy Phillip",
-    "number": 17,
+    "entryId": "jae-crowder-celtics-2017-celtics-legends",
+    "playerId": 1894,
+    "name": "Jae Crowder",
+    "number": 99,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Mavericks",
+      "Cavaliers",
+      "Jazz",
+      "Grizzlies",
+      "Suns",
+      "Bucks",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2017
+  },
+  {
+    "entryId": "jrue-holiday-celtics-2024-celtics-legends",
+    "playerId": 65,
+    "name": "Jrue Holiday",
+    "number": 4,
     "positions": [
       "PG",
       "SG"
     ],
-    "era": "1950s",
+    "era": "2010s-2020s",
     "team": "Celtics",
     "teams": [
       "Celtics",
-      "Warriors"
-    ],
-    "rating": 75,
-    "accolades": [
-      "Champion",
-      "2x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1957
-  },
-  {
-    "entryId": "vin-baker-celtics-2004-celtics-legends",
-    "playerId": 362,
-    "name": "Vin Baker",
-    "number": 42,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
+      "76ers",
+      "Pelicans",
       "Bucks",
-      "SuperSonics"
+      "Trail Blazers"
     ],
-    "rating": 62,
+    "rating": 87,
     "accolades": [
-      "2x All-NBA",
-      "4x All-Star"
+      "2x Champion",
+      "2x All-Star",
+      "6x All-Defense"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null,
-    "season": 2004
+    "season": 2024
   },
   {
-    "entryId": "tom-gugliotta-celtics-2005-celtics-legends",
-    "playerId": 376,
-    "name": "Tom Gugliotta",
-    "number": 7,
-    "positions": [
-      "PF",
-      "C",
-      "SF"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Bullets",
-      "Timberwolves",
-      "Suns",
-      "Jazz",
-      "Hawks"
-    ],
-    "rating": 54,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2005
-  },
-  {
-    "entryId": "gerald-wallace-celtics-2014-celtics-legends",
-    "playerId": 388,
-    "name": "Gerald Wallace",
-    "number": 45,
+    "entryId": "cedric-maxwell-celtics-1979-celtics-legends",
+    "playerId": 539,
+    "name": "Cedric Maxwell",
+    "number": 30,
     "positions": [
       "SF",
-      "SG",
       "PF"
     ],
-    "era": "2010s",
+    "era": "1970s-1980s",
     "team": "Celtics",
     "teams": [
       "Celtics",
-      "Kings",
-      "Bobcats",
-      "Trail Blazers",
-      "Nets"
+      "Clippers",
+      "Rockets"
     ],
-    "rating": 73,
-    "accolades": [
-      "All-Star",
-      "All-Defense"
-    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2014
+    "season": 1979
   },
   {
-    "entryId": "isaiah-thomas-celtics-2017-celtics-legends",
-    "playerId": 392,
-    "name": "Isaiah Thomas",
-    "number": 4,
+    "entryId": "don-nelson-celtics-1972-celtics-legends",
+    "playerId": 559,
+    "name": "Don Nelson",
+    "number": 19,
     "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Kings",
-      "Suns",
-      "Cavaliers",
-      "Lakers",
-      "Nuggets",
-      "Wizards",
-      "Hornets",
-      "Mavericks"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2017
-  },
-  {
-    "entryId": "brian-scalabrine-celtics-2009-celtics-legends",
-    "playerId": 402,
-    "name": "Brian Scalabrine",
-    "number": 44,
-    "positions": [
-      "C",
       "PF",
       "SF"
     ],
-    "era": "2000s",
+    "era": "1960s-1970s",
     "team": "Celtics",
     "teams": [
       "Celtics",
-      "Nets",
-      "Bulls"
+      "Zephyrs",
+      "Lakers"
     ],
-    "rating": 66,
+    "rating": 86,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1972
+  },
+  {
+    "entryId": "frank-ramsey-celtics-1958-celtics-legends",
+    "playerId": 4496,
+    "name": "Frank Ramsey",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 86,
     "accolades": [
       "Champion"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null,
-    "season": 2009
+    "draftYear": 1953,
+    "season": 1958
   },
   {
-    "entryId": "tacko-fall-celtics-2021-celtics-legends",
-    "playerId": 409,
-    "name": "Tacko Fall",
-    "number": 99,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Cavaliers"
-    ],
-    "rating": 63,
-    "accolades": [],
-    "country": "Senegal",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2021
-  },
-  {
-    "entryId": "aaron-nesmith-celtics-2021-celtics-legends",
-    "playerId": 421,
-    "name": "Aaron Nesmith",
-    "number": 26,
-    "positions": [
-      "SF",
-      "SG",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Pacers"
-    ],
-    "rating": 50,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2021
-  },
-  {
-    "entryId": "dana-barros-celtics-1996-celtics-legends",
-    "playerId": 430,
-    "name": "Dana Barros",
-    "number": 11,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "SuperSonics",
-      "76ers",
-      "Mavericks",
-      "Pistons"
-    ],
-    "rating": 83,
-    "accolades": [
-      "Most Improved",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1996
-  },
-  {
-    "entryId": "xavier-mcdaniel-celtics-1993-celtics-legends",
-    "playerId": 436,
-    "name": "Xavier McDaniel",
-    "number": 31,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1990s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "SuperSonics",
-      "Suns",
-      "Knicks"
-    ],
-    "rating": 75,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1993
-  },
-  {
-    "entryId": "dwight-powell-celtics-2015-celtics-legends",
-    "playerId": 437,
-    "name": "Dwight Powell",
+    "entryId": "kristaps-porzingis-celtics-2024-celtics-legends",
+    "playerId": 181,
+    "name": "Kristaps Porzingis",
     "number": 8,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Celtics",
     "teams": [
       "Celtics",
-      "Mavericks"
-    ],
-    "rating": 63,
-    "accolades": [],
-    "country": "Canada",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2015
-  },
-  {
-    "entryId": "enes-freedom-celtics-2020-celtics-legends",
-    "playerId": 438,
-    "name": "Enes Freedom",
-    "number": 11,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Jazz",
-      "Thunder",
       "Knicks",
-      "Trail Blazers",
-      "Rockets"
-    ],
-    "rating": 76,
-    "accolades": [],
-    "country": "Turkey",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2020
-  },
-  {
-    "entryId": "terry-rozier-celtics-2018-celtics-legends",
-    "playerId": 447,
-    "name": "Terry Rozier",
-    "number": 12,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Hornets",
-      "Heat"
-    ],
-    "rating": 85,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2018
-  },
-  {
-    "entryId": "kenny-anderson-celtics-2000-celtics-legends",
-    "playerId": 468,
-    "name": "Kenny Anderson",
-    "number": 7,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Nets",
-      "Hornets",
-      "Trail Blazers",
-      "SuperSonics",
-      "Clippers",
-      "Pacers",
+      "Mavericks",
+      "Wizards",
       "Hawks"
     ],
-    "rating": 85,
+    "rating": 86,
     "accolades": [
+      "Champion",
       "All-Star"
     ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2000
-  },
-  {
-    "entryId": "raef-lafrentz-celtics-2005-celtics-legends",
-    "playerId": 483,
-    "name": "Raef LaFrentz",
-    "number": 45,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Nuggets",
-      "Mavericks",
-      "Trail Blazers"
-    ],
-    "rating": 82,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2005
-  },
-  {
-    "entryId": "p-j-brown-celtics-2008-celtics-legends",
-    "playerId": 488,
-    "name": "P.J. Brown",
-    "number": 93,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Nets",
-      "Heat",
-      "Hornets",
-      "Bulls"
-    ],
-    "rating": 59,
-    "accolades": [
-      "Champion",
-      "3x All-Defense"
-    ],
-    "country": "USA",
+    "country": "Latvia",
     "rings": 1,
     "draftYear": null,
-    "season": 2008
-  },
-  {
-    "entryId": "michael-finley-celtics-2010-celtics-legends",
-    "playerId": 502,
-    "name": "Michael Finley",
-    "number": 40,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Suns",
-      "Mavericks",
-      "Spurs"
-    ],
-    "rating": 65,
-    "accolades": [
-      "Champion",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2010
-  },
-  {
-    "entryId": "paul-george-celtics-2027-celtics-legends",
-    "playerId": 68,
-    "name": "Paul George",
-    "number": 13,
-    "positions": [
-      "PF",
-      "SF",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Pacers",
-      "Thunder",
-      "Clippers",
-      "76ers"
-    ],
-    "rating": 85,
-    "accolades": [
-      "6x All-NBA",
-      "Most Improved",
-      "9x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2027
+    "season": 2024
   },
   {
     "entryId": "payton-pritchard-celtics-2025-celtics-legends",
@@ -1642,10 +1094,151 @@
     "season": 2025
   },
   {
-    "entryId": "mitchell-robinson-celtics-2027-celtics-legends",
-    "playerId": 451,
-    "name": "Mitchell Robinson",
-    "number": 4,
+    "entryId": "tom-sanders-celtics-1965-celtics-legends",
+    "playerId": 4746,
+    "name": "Tom Sanders",
+    "number": 16,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "5x Champion"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": 1960,
+    "season": 1965
+  },
+  {
+    "entryId": "chris-ford-celtics-1980-celtics-legends",
+    "playerId": 2348,
+    "name": "Chris Ford",
+    "number": 42,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1980
+  },
+  {
+    "entryId": "dee-brown-celtics-1995-celtics-legends",
+    "playerId": 1497,
+    "name": "Dee Brown",
+    "number": 7,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Raptors",
+      "Magic"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1995
+  },
+  {
+    "entryId": "delonte-west-celtics-2006-celtics-legends",
+    "playerId": 5534,
+    "name": "Delonte West",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cavaliers",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2006
+  },
+  {
+    "entryId": "kenny-anderson-celtics-2000-celtics-legends",
+    "playerId": 468,
+    "name": "Kenny Anderson",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Hornets",
+      "Trail Blazers",
+      "SuperSonics",
+      "Pacers",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "larry-siegfried-celtics-1967-celtics-legends",
+    "playerId": 4887,
+    "name": "Larry Siegfried",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1961,
+    "season": 1967
+  },
+  {
+    "entryId": "neemias-queta-celtics-2027-celtics-legends",
+    "playerId": 619,
+    "name": "Neemias Queta",
+    "number": 88,
     "positions": [
       "C"
     ],
@@ -1653,113 +1246,59 @@
     "team": "Celtics",
     "teams": [
       "Celtics",
-      "Knicks"
+      "Kings"
     ],
-    "rating": 79,
+    "rating": 85,
     "accolades": [
       "Champion"
     ],
-    "country": "USA",
+    "country": "Portugal",
     "rings": 1,
     "draftYear": null,
     "season": 2027
   },
   {
-    "entryId": "sam-hauser-celtics-2024-celtics-legends",
-    "playerId": 646,
-    "name": "Sam Hauser",
-    "number": 30,
+    "entryId": "k-c-jones-celtics-1965-celtics-legends",
+    "playerId": 326,
+    "name": "K.C. Jones",
+    "number": 25,
     "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 81,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2024
-  },
-  {
-    "entryId": "cedric-maxwell-celtics-1981-celtics-legends",
-    "playerId": 539,
-    "name": "Cedric Maxwell",
-    "number": 31,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Clippers"
-    ],
-    "rating": 87,
-    "accolades": [
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1981
-  },
-  {
-    "entryId": "danny-ainge-celtics-1988-celtics-legends",
-    "playerId": 547,
-    "name": "Danny Ainge",
-    "number": 44,
-    "positions": [
-      "SG",
       "PG"
     ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Kings",
-      "Trail Blazers",
-      "Suns"
-    ],
-    "rating": 88,
-    "accolades": [
-      "2x Champion",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1988
-  },
-  {
-    "entryId": "reggie-lewis-celtics-1992-celtics-legends",
-    "playerId": 635,
-    "name": "Reggie Lewis",
-    "number": 35,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1990s",
+    "era": "1950s-1960s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 89,
+    "rating": 84,
     "accolades": [
-      "All-Star"
+      "7x Champion"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 7,
     "draftYear": null,
-    "season": 1992
+    "season": 1965
+  },
+  {
+    "entryId": "rick-fox-celtics-1997-celtics-legends",
+    "playerId": 2375,
+    "name": "Rick Fox",
+    "number": 44,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1997
   }
 ]

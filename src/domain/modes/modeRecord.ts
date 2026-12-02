@@ -36,6 +36,7 @@ export interface ModeRosterSlot {
   team: string | null;
   number: number | null;
   season?: number;
+  positions?: string[];
 }
 
 /** Convert a generic (RosterEntry | null)[] into SavedRosterSlot[] for the DB. */
@@ -52,7 +53,7 @@ export function serializeModeRoster(roster: (RosterEntry | null)[], positionLabe
             effective_rating: entry.player.rating, // modes compute their own effective rating
             team: entry.player.teams?.[0] ?? null,
             number: entry.player.number ?? null,
-            ...(entry.player.season ? { season: entry.player.season } : {}),
+            ...(entry.player.season ? { season: entry.player.season, positions: entry.player.positions } : {}),
           },
         ]
       : [],

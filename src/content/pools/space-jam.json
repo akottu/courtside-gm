@@ -1,101 +1,135 @@
 [
   {
-    "entryId": "michael-jordan-bulls-1991-space-jam",
+    "entryId": "michael-jordan-bulls-1996-space-jam",
     "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
       "SG"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Wizards"
     ],
-    "rating": 99,
+    "rating": 98,
     "accolades": [
-      "2x MVP",
-      "Champion",
-      "Finals MVP"
+      "4x MVP",
+      "4x Champion",
+      "4x Finals MVP"
     ],
     "country": "USA",
-    "rings": 1,
-    "season": 1991
+    "rings": 4,
+    "draftYear": 1984,
+    "season": 1996
   },
   {
-    "entryId": "charles-barkley-76ers-1990-space-jam",
+    "entryId": "charles-barkley-suns-1996-space-jam",
     "playerId": 21,
     "name": "Charles Barkley",
     "number": 34,
     "positions": [
-      "SF",
       "PF",
-      "C"
+      "C",
+      "SF"
     ],
-    "era": "1990s",
-    "team": "76ers",
+    "era": "1980s-2000s",
+    "team": "Suns",
     "teams": [
-      "76ers",
       "Suns",
+      "76ers",
       "Rockets"
     ],
-    "rating": 93,
+    "rating": 91,
     "accolades": [
-      "5x All-NBA",
-      "4x All-Star"
+      "MVP",
+      "11x All-NBA",
+      "10x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1990
+    "draftYear": 1984,
+    "season": 1996
   },
   {
-    "entryId": "patrick-ewing-knicks-1989-space-jam",
-    "playerId": 30,
-    "name": "Patrick Ewing",
+    "entryId": "horace-grant-magic-1996-space-jam",
+    "playerId": 361,
+    "name": "Horace Grant",
+    "number": 54,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bulls",
+      "SuperSonics",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x Champion",
+      "All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "larry-bird-celtics-1992-space-jam",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "alonzo-mourning-heat-1996-space-jam",
+    "playerId": 85,
+    "name": "Alonzo Mourning",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1980s",
-    "team": "Knicks",
+    "era": "1990s-2000s",
+    "team": "Heat",
     "teams": [
-      "Knicks"
+      "Heat",
+      "Hornets",
+      "Nets"
     ],
-    "rating": 91,
+    "rating": 88,
     "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
       "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1989
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "muggsy-bogues-bullets-1988-space-jam",
-    "playerId": 462,
-    "name": "Muggsy Bogues",
-    "number": 1,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Hornets",
-      "Warriors",
-      "Raptors"
-    ],
-    "rating": 80,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 1988
-  },
-  {
-    "entryId": "larry-johnson-hornets-1993-space-jam",
+    "entryId": "larry-johnson-hornets-1996-space-jam",
     "playerId": 198,
     "name": "Larry Johnson",
     "number": 2,
@@ -103,134 +137,73 @@
       "PF",
       "SF"
     ],
-    "era": "1990s",
+    "era": "1990s-2000s",
     "team": "Hornets",
     "teams": [
       "Hornets",
       "Knicks"
     ],
-    "rating": 88,
+    "rating": 87,
     "accolades": [
       "All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1993
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "shawn-bradley-76ers-1995-space-jam",
-    "playerId": 230,
-    "name": "Shawn Bradley",
-    "number": 76,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nets",
-      "Mavericks"
-    ],
-    "rating": 70,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 1995
-  },
-  {
-    "entryId": "larry-bird-celtics-1984-space-jam",
-    "playerId": 7,
-    "name": "Larry Bird",
-    "number": 33,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "2x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "season": 1984
-  },
-  {
-    "entryId": "alonzo-mourning-hornets-1994-space-jam",
-    "playerId": 85,
-    "name": "Alonzo Mourning",
+    "entryId": "patrick-ewing-knicks-1996-space-jam",
+    "playerId": 30,
+    "name": "Patrick Ewing",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1990s",
-    "team": "Hornets",
+    "era": "1980s-2000s",
+    "team": "Knicks",
     "teams": [
-      "Hornets",
-      "Heat"
+      "Knicks",
+      "SuperSonics",
+      "Magic"
     ],
-    "rating": 86,
+    "rating": 87,
     "accolades": [
-      "All-Star"
+      "6x All-NBA",
+      "Rookie of the Year",
+      "10x All-Star"
     ],
-    "country": "USA",
+    "country": "Jamaica",
     "rings": 0,
-    "season": 1994
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "horace-grant-bulls-1992-space-jam",
-    "playerId": 361,
-    "name": "Horace Grant",
-    "number": 54,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Magic",
-      "Lakers"
-    ],
-    "rating": 90,
-    "accolades": [
-      "2x Champion"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "season": 1992
-  },
-  {
-    "entryId": "vlade-divac-lakers-1994-space-jam",
+    "entryId": "vlade-divac-lakers-1996-space-jam",
     "playerId": 193,
     "name": "Vlade Divac",
     "number": 12,
     "positions": [
       "C"
     ],
-    "era": "1990s",
+    "era": "1990s-2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
+      "Hornets",
       "Kings"
     ],
-    "rating": 86,
+    "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 1994
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "charles-oakley-bulls-1988-space-jam",
+    "entryId": "charles-oakley-knicks-1996-space-jam",
     "playerId": 465,
     "name": "Charles Oakley",
     "number": 34,
@@ -238,19 +211,68 @@
       "PF",
       "C"
     ],
-    "era": "1980s",
-    "team": "Bulls",
+    "era": "1980s-2000s",
+    "team": "Knicks",
     "teams": [
-      "Bulls",
       "Knicks",
+      "Bulls",
       "Raptors",
       "Wizards",
       "Rockets"
     ],
-    "rating": 79,
+    "rating": 81,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "shawn-bradley-nets-1996-space-jam",
+    "playerId": 230,
+    "name": "Shawn Bradley",
+    "number": 45,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Mavericks"
+    ],
+    "rating": 71,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 1988
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "muggsy-bogues-hornets-1996-space-jam",
+    "playerId": 462,
+    "name": "Muggsy Bogues",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bullets",
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
   }
 ]

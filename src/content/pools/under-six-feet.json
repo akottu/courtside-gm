@@ -1,95 +1,33 @@
 [
   {
-    "entryId": "muggsy-bogues-bullets-1988-under-six-feet",
-    "playerId": 462,
-    "name": "Muggsy Bogues",
-    "number": 1,
+    "entryId": "chris-paul-hornets-2008-under-six-feet",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
     "positions": [
       "PG"
     ],
-    "era": "1980s",
-    "team": "Bullets",
+    "era": "2000s-2020s",
+    "team": "Hornets",
     "teams": [
-      "Bullets",
       "Hornets",
-      "Warriors",
-      "Raptors"
-    ],
-    "rating": 80,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 1988
-  },
-  {
-    "entryId": "spud-webb-hawks-1986-under-six-feet",
-    "playerId": 461,
-    "name": "Spud Webb",
-    "number": 4,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Kings",
-      "Timberwolves",
-      "Magic"
-    ],
-    "rating": 82,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 1986
-  },
-  {
-    "entryId": "nate-robinson-knicks-2009-under-six-feet",
-    "playerId": 126,
-    "name": "Nate Robinson",
-    "number": 4,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Celtics",
-      "Bulls"
-    ],
-    "rating": 85,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2009
-  },
-  {
-    "entryId": "isaiah-thomas-kings-2014-under-six-feet",
-    "playerId": 392,
-    "name": "Isaiah Thomas",
-    "number": 22,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Kings",
-    "teams": [
-      "Kings",
+      "Clippers",
+      "Rockets",
+      "Thunder",
       "Suns",
-      "Celtics",
-      "Cavaliers",
-      "Lakers",
-      "Nuggets",
-      "Wizards",
-      "Hornets",
-      "Mavericks"
+      "Warriors",
+      "Spurs"
     ],
-    "rating": 86,
-    "accolades": [],
+    "rating": 96,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 2014
+    "draftYear": 2005,
+    "season": 2008
   },
   {
     "entryId": "allen-iverson-76ers-2001-under-six-feet",
@@ -100,10 +38,12 @@
       "SG",
       "PG"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "76ers",
     "teams": [
-      "76ers"
+      "76ers",
+      "Nuggets",
+      "Pistons"
     ],
     "rating": 94,
     "accolades": [
@@ -113,33 +53,62 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 1996,
     "season": 2001
   },
   {
-    "entryId": "chris-paul-hornets-2008-under-six-feet",
+    "entryId": "chris-paul-clippers-2015-under-six-feet",
     "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
       "PG"
     ],
-    "era": "2000s",
-    "team": "Hornets",
+    "era": "2000s-2020s",
+    "team": "Clippers",
     "teams": [
-      "Hornets",
       "Clippers",
+      "Hornets",
       "Rockets",
-      "Suns"
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
     ],
-    "rating": 96,
+    "rating": 94,
     "accolades": [
-      "All-NBA",
+      "7x All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "8x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2008
+    "draftYear": 2005,
+    "season": 2015
+  },
+  {
+    "entryId": "isiah-thomas-pistons-1990-under-six-feet",
+    "playerId": 24,
+    "name": "Isiah Thomas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1990
   },
   {
     "entryId": "isiah-thomas-pistons-1985-under-six-feet",
@@ -149,7 +118,7 @@
     "positions": [
       "PG"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Pistons",
     "teams": [
       "Pistons"
@@ -161,7 +130,204 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1985
+  },
+  {
+    "entryId": "allen-iverson-76ers-2005-under-six-feet",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "nate-archibald-kings-1973-under-six-feet",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Royals",
+      "Nets",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "isaiah-thomas-celtics-2017-under-six-feet",
+    "playerId": 392,
+    "name": "Isaiah Thomas",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Suns",
+      "Lakers",
+      "Nuggets",
+      "Wizards",
+      "Pelicans",
+      "Hornets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "kemba-walker-celtics-2020-under-six-feet",
+    "playerId": 190,
+    "name": "Kemba Walker",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bobcats",
+      "Hornets",
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "kemba-walker-hornets-2019-under-six-feet",
+    "playerId": 190,
+    "name": "Kemba Walker",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bobcats",
+      "Celtics",
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "nate-archibald-kings-1975-under-six-feet",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Royals",
+      "Nets",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "isaiah-thomas-celtics-2016-under-six-feet",
+    "playerId": 392,
+    "name": "Isaiah Thomas",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Suns",
+      "Lakers",
+      "Nuggets",
+      "Wizards",
+      "Pelicans",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
   },
   {
     "entryId": "calvin-murphy-rockets-1971-under-six-feet",
@@ -172,7 +338,7 @@
       "PG",
       "SG"
     ],
-    "era": "1970s",
+    "era": "1970s-1980s",
     "team": "Rockets",
     "teams": [
       "Rockets"
@@ -181,7 +347,124 @@
     "accolades": [],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1971
+  },
+  {
+    "entryId": "calvin-murphy-rockets-1977-under-six-feet",
+    "playerId": 322,
+    "name": "Calvin Murphy",
+    "number": 23,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "muggsy-bogues-hornets-1990-under-six-feet",
+    "playerId": 462,
+    "name": "Muggsy Bogues",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bullets",
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1990
+  },
+  {
+    "entryId": "nate-robinson-knicks-2009-under-six-feet",
+    "playerId": 126,
+    "name": "Nate Robinson",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics",
+      "Warriors",
+      "Bulls",
+      "Nuggets",
+      "Pelicans"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "muggsy-bogues-hornets-1993-under-six-feet",
+    "playerId": 462,
+    "name": "Muggsy Bogues",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bullets",
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "damon-stoudamire-trail-blazers-2001-under-six-feet",
+    "playerId": 371,
+    "name": "Damon Stoudamire",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Raptors",
+      "Grizzlies"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
   },
   {
     "entryId": "damon-stoudamire-raptors-1997-under-six-feet",
@@ -191,7 +474,7 @@
     "positions": [
       "PG"
     ],
-    "era": "1990s",
+    "era": "1990s-2000s",
     "team": "Raptors",
     "teams": [
       "Raptors",
@@ -204,52 +487,76 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1997
   },
   {
-    "entryId": "nate-archibald-kings-1975-under-six-feet",
-    "playerId": 254,
-    "name": "Nate Archibald",
-    "number": 1,
+    "entryId": "nate-robinson-bulls-2013-under-six-feet",
+    "playerId": 126,
+    "name": "Nate Robinson",
+    "number": 2,
     "positions": [
       "PG"
     ],
-    "era": "1970s",
-    "team": "Kings",
+    "era": "2000s-2010s",
+    "team": "Bulls",
     "teams": [
-      "Kings",
-      "Celtics"
+      "Bulls",
+      "Knicks",
+      "Celtics",
+      "Warriors",
+      "Nuggets",
+      "Pelicans"
     ],
-    "rating": 89,
-    "accolades": [
-      "Scoring Champ",
-      "3x All-NBA",
-      "2x All-Star"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 1975
+    "draftYear": null,
+    "season": 2013
   },
   {
-    "entryId": "kemba-walker-hornets-2017-under-six-feet",
-    "playerId": 190,
-    "name": "Kemba Walker",
-    "number": 15,
+    "entryId": "spud-webb-hawks-1991-under-six-feet",
+    "playerId": 461,
+    "name": "Spud Webb",
+    "number": 4,
     "positions": [
       "PG"
     ],
-    "era": "2010s",
-    "team": "Hornets",
+    "era": "1980s-1990s",
+    "team": "Hawks",
     "teams": [
-      "Hornets",
-      "Celtics"
+      "Hawks",
+      "Kings",
+      "Magic"
     ],
-    "rating": 89,
-    "accolades": [
-      "All-Star"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2017
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "spud-webb-hawks-1986-under-six-feet",
+    "playerId": 461,
+    "name": "Spud Webb",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Kings",
+      "Magic"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
   }
 ]

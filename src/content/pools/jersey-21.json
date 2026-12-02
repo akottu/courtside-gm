@@ -8,7 +8,7 @@
       "PF",
       "C"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Spurs",
     "teams": [
       "Spurs"
@@ -21,7 +21,35 @@
     ],
     "country": "U.S. Virgin Islands",
     "rings": 2,
+    "draftYear": null,
     "season": 2003
+  },
+  {
+    "entryId": "kevin-garnett-timberwolves-2004-jersey-21",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics",
+      "Nets"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2004
   },
   {
     "entryId": "joel-embiid-76ers-2023-jersey-21",
@@ -31,7 +59,7 @@
     "positions": [
       "C"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "76ers",
     "teams": [
       "76ers"
@@ -44,32 +72,8 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2023
-  },
-  {
-    "entryId": "kevin-garnett-timberwolves-2004-jersey-21",
-    "playerId": 19,
-    "name": "Kevin Garnett",
-    "number": 21,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Timberwolves",
-    "teams": [
-      "Timberwolves",
-      "Celtics"
-    ],
-    "rating": 96,
-    "accolades": [
-      "MVP",
-      "6x All-NBA",
-      "7x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2004
   },
   {
     "entryId": "dominique-wilkins-hawks-1986-jersey-21",
@@ -79,10 +83,13 @@
     "positions": [
       "SF"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Hawks",
     "teams": [
-      "Hawks"
+      "Hawks",
+      "Celtics",
+      "Spurs",
+      "Magic"
     ],
     "rating": 91,
     "accolades": [
@@ -92,7 +99,90 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1986
+  },
+  {
+    "entryId": "jimmy-butler-bulls-2015-jersey-21",
+    "playerId": 174,
+    "name": "Jimmy Butler",
+    "number": 21,
+    "positions": [
+      "SG",
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "76ers",
+      "Heat",
+      "Warriors"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Most Improved",
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "alvin-robertson-spurs-1986-jersey-21",
+    "playerId": 4606,
+    "name": "Alvin Robertson",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Bucks",
+      "Pistons",
+      "Raptors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1986
+  },
+  {
+    "entryId": "bill-sharman-celtics-1958-jersey-21",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Capitols"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
   },
   {
     "entryId": "dave-bing-pistons-1971-jersey-21",
@@ -103,11 +193,12 @@
       "PG",
       "SG"
     ],
-    "era": "1970s",
+    "era": "1960s-1970s",
     "team": "Pistons",
     "teams": [
       "Pistons",
-      "Bullets"
+      "Bullets",
+      "Celtics"
     ],
     "rating": 90,
     "accolades": [
@@ -117,52 +208,65 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1971
   },
   {
-    "entryId": "bill-sharman-celtics-1957-jersey-21",
-    "playerId": 269,
-    "name": "Bill Sharman",
+    "entryId": "jrue-holiday-bucks-2021-jersey-21",
+    "playerId": 65,
+    "name": "Jrue Holiday",
     "number": 21,
     "positions": [
+      "PG",
       "SG"
     ],
-    "era": "1950s",
-    "team": "Celtics",
+    "era": "2010s-2020s",
+    "team": "Bucks",
     "teams": [
-      "Celtics"
+      "Bucks",
+      "76ers",
+      "Pelicans",
+      "Celtics",
+      "Trail Blazers"
     ],
     "rating": 90,
     "accolades": [
       "Champion",
-      "4x All-NBA",
-      "5x All-Star"
+      "All-Star",
+      "3x All-Defense"
     ],
     "country": "USA",
     "rings": 1,
-    "season": 1957
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "vlade-divac-kings-2002-jersey-21",
-    "playerId": 193,
-    "name": "Vlade Divac",
+    "entryId": "archie-clark-bullets-1972-jersey-21",
+    "playerId": 1741,
+    "name": "Archie Clark",
     "number": 21,
     "positions": [
-      "C"
+      "PG",
+      "SG"
     ],
-    "era": "2000s",
-    "team": "Kings",
+    "era": "1960s-1970s",
+    "team": "Bullets",
     "teams": [
-      "Kings",
-      "Lakers"
+      "Bullets",
+      "Lakers",
+      "76ers",
+      "SuperSonics",
+      "Pistons"
     ],
-    "rating": 88,
+    "rating": 89,
     "accolades": [
-      "All-Star"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2002
+    "draftYear": 1966,
+    "season": 1972
   },
   {
     "entryId": "hassan-whiteside-heat-2016-jersey-21",
@@ -172,11 +276,13 @@
     "positions": [
       "C"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Heat",
     "teams": [
       "Heat",
-      "Trail Blazers"
+      "Kings",
+      "Trail Blazers",
+      "Jazz"
     ],
     "rating": 89,
     "accolades": [
@@ -184,119 +290,234 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2016
   },
   {
-    "entryId": "thaddeus-young-76ers-2012-jersey-21",
-    "playerId": 458,
-    "name": "Thaddeus Young",
+    "entryId": "michael-cooper-lakers-1987-jersey-21",
+    "playerId": 613,
+    "name": "Michael Cooper",
     "number": 21,
     "positions": [
-      "PF",
+      "SG",
       "SF"
     ],
-    "era": "2010s",
-    "team": "76ers",
+    "era": "1970s-1990s",
+    "team": "Lakers",
     "teams": [
-      "76ers",
-      "Nets",
-      "Timberwolves",
-      "Pacers",
-      "Bulls",
-      "Spurs",
-      "Raptors",
-      "Suns"
+      "Lakers"
     ],
-    "rating": 85,
-    "accolades": [],
+    "rating": 89,
+    "accolades": [
+      "4x Champion",
+      "DPOY",
+      "7x All-Defense"
+    ],
     "country": "USA",
-    "rings": 0,
-    "season": 2012
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
   },
   {
-    "entryId": "marcus-camby-raptors-1997-jersey-21",
-    "playerId": 131,
-    "name": "Marcus Camby",
+    "entryId": "sleepy-floyd-warriors-1987-jersey-21",
+    "playerId": 650,
+    "name": "Sleepy Floyd",
     "number": 21,
     "positions": [
-      "C",
-      "PF"
+      "PG",
+      "SG"
     ],
-    "era": "1990s",
-    "team": "Raptors",
+    "era": "1980s-1990s",
+    "team": "Warriors",
     "teams": [
-      "Raptors",
-      "Knicks",
-      "Nuggets",
-      "Clippers"
+      "Warriors",
+      "Rockets",
+      "Spurs",
+      "Nets"
     ],
-    "rating": 80,
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "charlie-ward-knicks-1998-jersey-21",
+    "playerId": 5451,
+    "name": "Charlie Ward",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 88,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 1997
+    "draftYear": 1994,
+    "season": 1998
   },
   {
-    "entryId": "world-b-free-76ers-1978-jersey-21",
+    "entryId": "david-west-pacers-2014-jersey-21",
+    "playerId": 121,
+    "name": "David West",
+    "number": 21,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Spurs",
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "sidney-wicks-trail-blazers-1975-jersey-21",
+    "playerId": 5572,
+    "name": "Sidney Wicks",
+    "number": 21,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Celtics",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1975
+  },
+  {
+    "entryId": "vlade-divac-kings-2002-jersey-21",
+    "playerId": 193,
+    "name": "Vlade Divac",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Lakers",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "world-b-free-cavaliers-1985-jersey-21",
     "playerId": 143,
     "name": "World B. Free",
     "number": 21,
     "positions": [
       "SG"
     ],
-    "era": "1970s",
-    "team": "76ers",
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
     "teams": [
+      "Cavaliers",
       "76ers",
       "Clippers",
-      "Cavaliers"
+      "Warriors",
+      "Rockets"
     ],
-    "rating": 83,
-    "accolades": [],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 1978
+    "draftYear": null,
+    "season": 1985
   },
   {
-    "entryId": "onyeka-okongwu-hawks-2025-jersey-21",
-    "playerId": 419,
-    "name": "Onyeka Okongwu",
-    "number": 17,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks"
-    ],
-    "rating": 81,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2025
-  },
-  {
-    "entryId": "daniel-gafford-bulls-2021-jersey-21",
-    "playerId": 423,
-    "name": "Daniel Gafford",
+    "entryId": "flynn-robinson-bucks-1970-jersey-21",
+    "playerId": 4628,
+    "name": "Flynn Robinson",
     "number": 21,
     "positions": [
-      "C"
+      "PG",
+      "SG"
     ],
-    "era": "2020s",
-    "team": "Bulls",
+    "era": "1960s-1970s",
+    "team": "Bucks",
     "teams": [
+      "Bucks",
+      "Royals",
       "Bulls",
-      "Wizards",
-      "Mavericks"
+      "Lakers",
+      "Bullets",
+      "Conquistadors"
     ],
-    "rating": 77,
-    "accolades": [],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 2021
+    "draftYear": 1965,
+    "season": 1970
+  },
+  {
+    "entryId": "larry-costello-nationals-1961-jersey-21",
+    "playerId": 1850,
+    "name": "Larry Costello",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1961
   },
   {
     "entryId": "pat-beverley-clippers-2020-jersey-21",
@@ -307,15 +528,14 @@
       "PG",
       "SG"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Clippers",
     "teams": [
       "Clippers",
       "Rockets",
       "Timberwolves",
       "Lakers",
-      "76ers",
-      "Bucks"
+      "76ers"
     ],
     "rating": 87,
     "accolades": [
@@ -323,6 +543,235 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2020
+  },
+  {
+    "entryId": "truck-robinson-jazz-1978-jersey-21",
+    "playerId": 4643,
+    "name": "Truck Robinson",
+    "number": 21,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bullets",
+      "Hawks",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1978
+  },
+  {
+    "entryId": "moses-malone-rockets-1977-jersey-21",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Stars",
+      "Spirits",
+      "76ers",
+      "Bullets",
+      "Hawks",
+      "Bucks",
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "red-robbins-buccaneers-1968-jersey-21",
+    "playerId": 4605,
+    "name": "Red Robbins",
+    "number": 21,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Buccaneers",
+    "teams": [
+      "Buccaneers",
+      "Stars",
+      "Conquistadors",
+      "Squires"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1968
+  },
+  {
+    "entryId": "daniel-gafford-wizards-2024-jersey-21",
+    "playerId": 423,
+    "name": "Daniel Gafford",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Bulls",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "gene-shue-pistons-1960-jersey-21",
+    "playerId": 4877,
+    "name": "Gene Shue",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Knicks",
+      "Bullets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1960
+  },
+  {
+    "entryId": "quinn-buckner-bucks-1981-jersey-21",
+    "playerId": 1553,
+    "name": "Quinn Buckner",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Celtics",
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1981
+  },
+  {
+    "entryId": "ruben-patterson-supersonics-2001-jersey-21",
+    "playerId": 4297,
+    "name": "Ruben Patterson",
+    "number": 21,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Trail Blazers",
+      "Nuggets",
+      "Bucks",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2001
+  },
+  {
+    "entryId": "thaddeus-young-bulls-2021-jersey-21",
+    "playerId": 458,
+    "name": "Thaddeus Young",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Nets",
+      "Pacers",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "voshon-lenard-heat-1997-jersey-21",
+    "playerId": 3509,
+    "name": "Voshon Lenard",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Nuggets",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 1997
   }
 ]

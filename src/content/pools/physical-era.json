@@ -1,55 +1,5 @@
 [
   {
-    "entryId": "lebron-james-cavaliers-2009-physical-era",
-    "playerId": 2,
-    "name": "LeBron James",
-    "number": 23,
-    "positions": [
-      "SF",
-      "PF",
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers",
-      "Heat",
-      "Lakers"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2009
-  },
-  {
-    "entryId": "kobe-bryant-lakers-2009-physical-era",
-    "playerId": 12,
-    "name": "Kobe Bryant",
-    "number": 24,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "season": 2009
-  },
-  {
     "entryId": "tim-duncan-spurs-2003-physical-era",
     "playerId": 10,
     "name": "Tim Duncan",
@@ -58,7 +8,7 @@
       "PF",
       "C"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Spurs",
     "teams": [
       "Spurs"
@@ -71,7 +21,37 @@
     ],
     "country": "U.S. Virgin Islands",
     "rings": 2,
+    "draftYear": null,
     "season": 2003
+  },
+  {
+    "entryId": "lebron-james-cavaliers-2009-physical-era",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 23,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Heat",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2009
   },
   {
     "entryId": "shaquille-o-neal-lakers-2000-physical-era",
@@ -81,12 +61,15 @@
     "positions": [
       "C"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Magic",
-      "Heat"
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
     ],
     "rating": 98,
     "accolades": [
@@ -96,29 +79,88 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": 1992,
     "season": 2000
   },
   {
-    "entryId": "dirk-nowitzki-mavericks-2006-physical-era",
-    "playerId": 18,
-    "name": "Dirk Nowitzki",
-    "number": 41,
+    "entryId": "kobe-bryant-lakers-2009-physical-era",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
     "positions": [
-      "PF",
-      "C"
+      "SG"
     ],
-    "era": "2000s",
-    "team": "Mavericks",
+    "era": "1990s-2010s",
+    "team": "Lakers",
     "teams": [
-      "Mavericks"
+      "Lakers"
     ],
-    "rating": 94,
+    "rating": 97,
     "accolades": [
-      "6x All-NBA",
-      "5x All-Star"
+      "MVP",
+      "4x Champion",
+      "Finals MVP"
     ],
-    "country": "Germany",
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "chris-paul-hornets-2008-physical-era",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
     "rings": 0,
+    "draftYear": 2005,
+    "season": 2008
+  },
+  {
+    "entryId": "dwyane-wade-heat-2006-physical-era",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
     "season": 2006
   },
   {
@@ -130,11 +172,12 @@
       "PF",
       "C"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
-      "Celtics"
+      "Celtics",
+      "Nets"
     ],
     "rating": 96,
     "accolades": [
@@ -144,31 +187,35 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 1995,
     "season": 2004
   },
   {
-    "entryId": "dwyane-wade-heat-2006-physical-era",
-    "playerId": 20,
-    "name": "Dwyane Wade",
-    "number": 3,
+    "entryId": "kevin-garnett-celtics-2008-physical-era",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 5,
     "positions": [
-      "SG",
-      "PG"
+      "PF",
+      "C"
     ],
-    "era": "2000s",
-    "team": "Heat",
+    "era": "1990s-2010s",
+    "team": "Celtics",
     "teams": [
-      "Heat"
+      "Celtics",
+      "Timberwolves",
+      "Nets"
     ],
     "rating": 96,
     "accolades": [
+      "MVP",
       "Champion",
-      "Finals MVP",
-      "2x All-NBA"
+      "DPOY"
     ],
     "country": "USA",
     "rings": 1,
-    "season": 2006
+    "draftYear": 1995,
+    "season": 2008
   },
   {
     "entryId": "allen-iverson-76ers-2001-physical-era",
@@ -179,10 +226,12 @@
       "SG",
       "PG"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "76ers",
     "teams": [
-      "76ers"
+      "76ers",
+      "Nuggets",
+      "Pistons"
     ],
     "rating": 94,
     "accolades": [
@@ -192,129 +241,62 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 1996,
     "season": 2001
   },
   {
-    "entryId": "steve-nash-suns-2005-physical-era",
-    "playerId": 34,
-    "name": "Steve Nash",
-    "number": 13,
+    "entryId": "dirk-nowitzki-mavericks-2006-physical-era",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
     "positions": [
-      "PG"
+      "PF",
+      "C"
     ],
-    "era": "2000s",
-    "team": "Suns",
+    "era": "1990s-2010s",
+    "team": "Mavericks",
     "teams": [
-      "Suns",
       "Mavericks"
     ],
     "rating": 94,
     "accolades": [
-      "MVP",
-      "3x All-NBA",
-      "3x All-Star"
+      "6x All-NBA",
+      "5x All-Star"
     ],
-    "country": "Canada",
+    "country": "Germany",
     "rings": 0,
-    "season": 2005
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "chris-paul-hornets-2008-physical-era",
-    "playerId": 27,
-    "name": "Chris Paul",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets",
-      "Clippers",
-      "Rockets",
-      "Suns"
-    ],
-    "rating": 96,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2008
-  },
-  {
-    "entryId": "ray-allen-bucks-2001-physical-era",
-    "playerId": 35,
-    "name": "Ray Allen",
-    "number": 34,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks",
-      "SuperSonics",
-      "Celtics",
-      "Heat"
-    ],
-    "rating": 92,
-    "accolades": [
-      "All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2001
-  },
-  {
-    "entryId": "yao-ming-rockets-2009-physical-era",
-    "playerId": 41,
-    "name": "Yao Ming",
-    "number": 11,
+    "entryId": "dwight-howard-magic-2009-physical-era",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
     "positions": [
       "C"
     ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "5x All-NBA",
-      "7x All-Star"
-    ],
-    "country": "China",
-    "rings": 0,
-    "season": 2009
-  },
-  {
-    "entryId": "tracy-mcgrady-magic-2003-physical-era",
-    "playerId": 56,
-    "name": "Tracy McGrady",
-    "number": 1,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2000s",
+    "era": "2000s-2020s",
     "team": "Magic",
     "teams": [
       "Magic",
-      "Rockets"
+      "Lakers",
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
     ],
     "rating": 94,
     "accolades": [
-      "Scoring Champ",
+      "DPOY",
       "3x All-NBA",
-      "Most Improved"
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2003
+    "draftYear": null,
+    "season": 2009
   },
   {
     "entryId": "jason-kidd-nets-2002-physical-era",
@@ -324,7 +306,7 @@
     "positions": [
       "PG"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -340,31 +322,582 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2002
   },
   {
-    "entryId": "carmelo-anthony-nuggets-2009-physical-era",
-    "playerId": 253,
-    "name": "Carmelo Anthony",
-    "number": 15,
+    "entryId": "steve-nash-suns-2005-physical-era",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
     "positions": [
-      "SF",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "tracy-mcgrady-magic-2003-physical-era",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Raptors",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "alonzo-mourning-heat-1999-physical-era",
+    "playerId": 85,
+    "name": "Alonzo Mourning",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "Nets"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "ben-wallace-pistons-2003-physical-era",
+    "playerId": 54,
+    "name": "Ben Wallace",
+    "number": 3,
+    "positions": [
+      "C",
       "PF"
     ],
-    "era": "2000s",
-    "team": "Nuggets",
+    "era": "1990s-2010s",
+    "team": "Pistons",
     "teams": [
-      "Nuggets",
-      "Knicks"
+      "Pistons",
+      "Bullets",
+      "Wizards",
+      "Magic",
+      "Bulls",
+      "Cavaliers"
     ],
-    "rating": 89,
+    "rating": 93,
     "accolades": [
-      "3x All-NBA",
+      "2x DPOY",
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "gary-payton-supersonics-2000-physical-era",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "karl-malone-jazz-1999-physical-era",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x MVP",
+      "12x All-NBA",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "paul-pierce-celtics-2008-physical-era",
+    "playerId": 60,
+    "name": "Paul Pierce",
+    "number": 34,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "chauncey-billups-pistons-2004-physical-era",
+    "playerId": 53,
+    "name": "Chauncey Billups",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Celtics",
+      "Nuggets",
+      "Timberwolves",
+      "Clippers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "david-robinson-spurs-1999-physical-era",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 92,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "DPOY"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "manu-ginobili-spurs-2005-physical-era",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "Argentina",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "ray-allen-bucks-2001-physical-era",
+    "playerId": 35,
+    "name": "Ray Allen",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "SuperSonics",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 92,
+    "accolades": [
+      "All-NBA",
       "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 1996,
+    "season": 2001
+  },
+  {
+    "entryId": "shaquille-o-neal-heat-2005-physical-era",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Magic",
+      "Lakers",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1992,
+    "season": 2005
+  },
+  {
+    "entryId": "vince-carter-raptors-2001-physical-era",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Nets",
+      "Magic",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "andrei-kirilenko-jazz-2004-physical-era",
+    "playerId": 506,
+    "name": "Andrei Kirilenko",
+    "number": 47,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Timberwolves",
+      "Nets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "Russia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "chauncey-billups-nuggets-2009-physical-era",
+    "playerId": 53,
+    "name": "Chauncey Billups",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Celtics",
+      "Timberwolves",
+      "Pistons",
+      "Clippers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
     "season": 2009
+  },
+  {
+    "entryId": "chris-webber-kings-2001-physical-era",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Bullets",
+      "Wizards",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "dikembe-mutombo-hawks-2001-physical-era",
+    "playerId": 86,
+    "name": "Dikembe Mutombo",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Nuggets",
+      "76ers",
+      "Nets",
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x DPOY",
+      "2x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "elton-brand-clippers-2006-physical-era",
+    "playerId": 79,
+    "name": "Elton Brand",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bulls",
+      "76ers",
+      "Mavericks",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "grant-hill-pistons-1999-physical-era",
+    "playerId": 75,
+    "name": "Grant Hill",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Magic",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "jason-kidd-suns-1999-physical-era",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 32,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Nets",
+      "Knicks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "john-stockton-jazz-2001-physical-era",
+    "playerId": 23,
+    "name": "John Stockton",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 91,
+    "accolades": [
+      "11x All-NBA",
+      "10x All-Star",
+      "5x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
   },
   {
     "entryId": "pau-gasol-lakers-2009-physical-era",
@@ -375,7 +908,7 @@
       "C",
       "PF"
     ],
-    "era": "2000s",
+    "era": "2000s-2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -391,131 +924,37 @@
     ],
     "country": "Spain",
     "rings": 1,
+    "draftYear": null,
     "season": 2009
   },
   {
-    "entryId": "paul-pierce-celtics-2008-physical-era",
-    "playerId": 60,
-    "name": "Paul Pierce",
-    "number": 34,
+    "entryId": "ron-artest-pacers-2004-physical-era",
+    "playerId": 639,
+    "name": "Ron Artest",
+    "number": 23,
     "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Nets",
-      "Wizards"
-    ],
-    "rating": 93,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2008
-  },
-  {
-    "entryId": "vince-carter-raptors-2001-physical-era",
-    "playerId": 55,
-    "name": "Vince Carter",
-    "number": 15,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Nets",
-      "Suns"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2001
-  },
-  {
-    "entryId": "chris-webber-warriors-2008-physical-era",
-    "playerId": 77,
-    "name": "Chris Webber",
-    "number": 4,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Bullets",
-      "Kings"
-    ],
-    "rating": 67,
-    "accolades": [
-      "5x All-NBA",
-      "Rookie of the Year",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2008
-  },
-  {
-    "entryId": "manu-ginobili-spurs-2005-physical-era",
-    "playerId": 51,
-    "name": "Manu Ginobili",
-    "number": 20,
-    "positions": [
-      "SG",
       "SF"
     ],
-    "era": "2000s",
-    "team": "Spurs",
+    "era": "2000s-2010s",
+    "team": "Pacers",
     "teams": [
-      "Spurs"
+      "Pacers",
+      "Bulls",
+      "Kings",
+      "Rockets",
+      "Lakers",
+      "Knicks"
     ],
-    "rating": 92,
+    "rating": 91,
     "accolades": [
-      "2x Champion",
+      "DPOY",
+      "All-NBA",
       "All-Star"
-    ],
-    "country": "Argentina",
-    "rings": 2,
-    "season": 2005
-  },
-  {
-    "entryId": "gilbert-arenas-wizards-2006-physical-era",
-    "playerId": 104,
-    "name": "Gilbert Arenas",
-    "number": 0,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Wizards",
-    "teams": [
-      "Wizards"
-    ],
-    "rating": 90,
-    "accolades": [
-      "2x All-NBA",
-      "Most Improved",
-      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2006
+    "draftYear": null,
+    "season": 2004
   },
   {
     "entryId": "tony-parker-spurs-2007-physical-era",
@@ -525,10 +964,11 @@
     "positions": [
       "PG"
     ],
-    "era": "2000s",
+    "era": "2000s-2010s",
     "team": "Spurs",
     "teams": [
-      "Spurs"
+      "Spurs",
+      "Hornets"
     ],
     "rating": 91,
     "accolades": [
@@ -538,30 +978,874 @@
     ],
     "country": "France",
     "rings": 3,
+    "draftYear": null,
     "season": 2007
   },
   {
-    "entryId": "chauncey-billups-pistons-2004-physical-era",
-    "playerId": 53,
-    "name": "Chauncey Billups",
+    "entryId": "tracy-mcgrady-rockets-2005-physical-era",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors",
+      "Magic",
+      "Knicks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Scoring Champ",
+      "5x All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "vince-carter-nets-2006-physical-era",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Raptors",
+      "Magic",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "amar-e-stoudemire-suns-2005-physical-era",
+    "playerId": 82,
+    "name": "Amar'e Stoudemire",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "baron-davis-hornets-2002-physical-era",
+    "playerId": 105,
+    "name": "Baron Davis",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "2000s",
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Warriors",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "baron-davis-hornets-2004-physical-era",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Warriors",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "brandon-roy-trail-blazers-2009-physical-era",
+    "playerId": 4694,
+    "name": "Brandon Roy",
+    "number": 7,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Timberwolves"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2009
+  },
+  {
+    "entryId": "eddie-jones-hornets-2000-physical-era",
+    "playerId": 367,
+    "name": "Eddie Jones",
+    "number": 6,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Lakers",
+      "Heat",
+      "Grizzlies",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "gilbert-arenas-wizards-2006-physical-era",
+    "playerId": 104,
+    "name": "Gilbert Arenas",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Warriors",
+      "Grizzlies"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "jermaine-o-neal-pacers-2004-physical-era",
+    "playerId": 78,
+    "name": "Jermaine O'Neal",
+    "number": 7,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Trail Blazers",
+      "Raptors",
+      "Heat",
+      "Celtics",
+      "Suns",
+      "Warriors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "peja-stojakovic-kings-2004-physical-era",
+    "playerId": 503,
+    "name": "Peja Stojakovic",
+    "number": 16,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pacers",
+      "Hornets",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "rashad-lewis-magic-2009-physical-era",
+    "playerId": 501,
+    "name": "Rashad Lewis",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "SuperSonics",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "ray-allen-supersonics-2005-physical-era",
+    "playerId": 35,
+    "name": "Ray Allen",
+    "number": 34,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Bucks",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "reggie-miller-pacers-2000-physical-era",
+    "playerId": 58,
+    "name": "Reggie Miller",
+    "number": 31,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "sam-cassell-timberwolves-2004-physical-era",
+    "playerId": 196,
+    "name": "Sam Cassell",
+    "number": 19,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Rockets",
+      "Nets",
+      "Bucks",
+      "Clippers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "shawn-marion-suns-2005-physical-era",
+    "playerId": 81,
+    "name": "Shawn Marion",
+    "number": 31,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Heat",
+      "Mavericks",
+      "Cavaliers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "yao-ming-rockets-2009-physical-era",
+    "playerId": 41,
+    "name": "Yao Ming",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "5x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "China",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "andre-iguodala-76ers-2009-physical-era",
+    "playerId": 118,
+    "name": "Andre Iguodala",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Warriors",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "brad-miller-kings-2004-physical-era",
+    "playerId": 504,
+    "name": "Brad Miller",
+    "number": 52,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Hornets",
+      "Bulls",
+      "Pacers",
+      "Rockets",
+      "Timberwolves"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "carlos-boozer-jazz-2007-physical-era",
+    "playerId": 1383,
+    "name": "Carlos Boozer",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Cavaliers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2007
+  },
+  {
+    "entryId": "carmelo-anthony-nuggets-2009-physical-era",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 15,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Knicks",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2009
+  },
+  {
+    "entryId": "charles-barkley-rockets-1999-physical-era",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "76ers",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "MVP",
+      "11x All-NBA",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1999
+  },
+  {
+    "entryId": "chris-bosh-raptors-2008-physical-era",
+    "playerId": 61,
+    "name": "Chris Bosh",
+    "number": 4,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "danny-granger-pacers-2009-physical-era",
+    "playerId": 385,
+    "name": "Danny Granger",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "darrell-armstrong-magic-1999-physical-era",
+    "playerId": 1124,
+    "name": "Darrell Armstrong",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Hornets",
+      "Mavericks",
+      "Pacers",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Sixth Man of the Year",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "deron-williams-jazz-2008-physical-era",
+    "playerId": 72,
+    "name": "Deron Williams",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "doug-christie-kings-2002-physical-era",
+    "playerId": 1730,
+    "name": "Doug Christie",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Lakers",
+      "Knicks",
+      "Raptors",
+      "Mavericks",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 2002
+  },
+  {
+    "entryId": "eddie-jones-heat-2002-physical-era",
+    "playerId": 367,
+    "name": "Eddie Jones",
+    "number": 6,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Lakers",
+      "Hornets",
+      "Grizzlies",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "jerry-stackhouse-pistons-2001-physical-era",
+    "playerId": 500,
+    "name": "Jerry Stackhouse",
+    "number": 42,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
     "team": "Pistons",
     "teams": [
       "Pistons",
-      "Nuggets"
+      "76ers",
+      "Wizards",
+      "Mavericks",
+      "Bucks",
+      "Heat",
+      "Hawks",
+      "Nets"
     ],
-    "rating": 92,
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "marcus-camby-nuggets-2007-physical-era",
+    "playerId": 131,
+    "name": "Marcus Camby",
+    "number": 23,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Raptors",
+      "Knicks",
+      "Clippers",
+      "Trail Blazers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "DPOY",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "mark-jackson-pacers-1999-physical-era",
+    "playerId": 3027,
+    "name": "Mark Jackson",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Knicks",
+      "Clippers",
+      "Nuggets",
+      "Raptors",
+      "Jazz",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1999
+  },
+  {
+    "entryId": "michael-finley-mavericks-2003-physical-era",
+    "playerId": 502,
+    "name": "Michael Finley",
+    "number": 4,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Spurs",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "rajon-rondo-celtics-2009-physical-era",
+    "playerId": 71,
+    "name": "Rajon Rondo",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Bulls",
+      "Pelicans",
+      "Lakers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 89,
     "accolades": [
       "Champion",
-      "Finals MVP"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 1,
-    "season": 2004
+    "draftYear": null,
+    "season": 2009
   },
   {
     "entryId": "rasheed-wallace-trail-blazers-2000-physical-era",
@@ -572,12 +1856,14 @@
       "PF",
       "C"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
+      "Bullets",
       "Pistons",
-      "Celtics"
+      "Celtics",
+      "Knicks"
     ],
     "rating": 89,
     "accolades": [
@@ -585,21 +1871,1179 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2000
   },
   {
-    "entryId": "michael-redd-bucks-2006-physical-era",
-    "playerId": 383,
-    "name": "Michael Redd",
+    "entryId": "rasheed-wallace-pistons-2005-physical-era",
+    "playerId": 87,
+    "name": "Rasheed Wallace",
+    "number": 36,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bullets",
+      "Trail Blazers",
+      "Celtics",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "scottie-pippen-trail-blazers-2000-physical-era",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bulls",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "6x Champion",
+      "7x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "shane-battier-rockets-2009-physical-era",
+    "playerId": 114,
+    "name": "Shane Battier",
+    "number": 31,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Grizzlies",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "stephon-marbury-nets-2001-physical-era",
+    "playerId": 127,
+    "name": "Stephon Marbury",
+    "number": 33,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Timberwolves",
+      "Suns",
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "stephon-marbury-knicks-2005-physical-era",
+    "playerId": 127,
+    "name": "Stephon Marbury",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Timberwolves",
+      "Nets",
+      "Suns",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "steve-francis-rockets-2001-physical-era",
+    "playerId": 106,
+    "name": "Steve Francis",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Magic",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "steve-nash-mavericks-2002-physical-era",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2002
+  },
+  {
+    "entryId": "steve-smith-trail-blazers-2000-physical-era",
+    "playerId": 197,
+    "name": "Steve Smith",
+    "number": 8,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Heat",
+      "Hawks",
+      "Spurs",
+      "Hornets",
+      "Bobcats"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "tayshaun-prince-pistons-2005-physical-era",
+    "playerId": 479,
+    "name": "Tayshaun Prince",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Grizzlies",
+      "Timberwolves"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "terrell-brandon-timberwolves-2000-physical-era",
+    "playerId": 370,
+    "name": "Terrell Brandon",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Cavaliers",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "allan-houston-knicks-2000-physical-era",
+    "playerId": 369,
+    "name": "Allan Houston",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "allen-iverson-nuggets-2008-physical-era",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "7x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2008
+  },
+  {
+    "entryId": "andre-miller-cavaliers-2001-physical-era",
+    "playerId": 135,
+    "name": "Andre Miller",
+    "number": 24,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Nuggets",
+      "76ers",
+      "Trail Blazers",
+      "Wizards",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "antawn-jamison-wizards-2008-physical-era",
+    "playerId": 80,
+    "name": "Antawn Jamison",
+    "number": 4,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Warriors",
+      "Mavericks",
+      "Cavaliers",
+      "Lakers",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Sixth Man of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "antoine-walker-celtics-2002-physical-era",
+    "playerId": 128,
+    "name": "Antoine Walker",
+    "number": 8,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Mavericks",
+      "Heat",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "ben-wallace-bulls-2007-physical-era",
+    "playerId": 54,
+    "name": "Ben Wallace",
+    "number": 3,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Bullets",
+      "Wizards",
+      "Magic",
+      "Pistons",
+      "Cavaliers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "4x DPOY",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "bo-outlaw-magic-2000-physical-era",
+    "playerId": 4233,
+    "name": "Bo Outlaw",
+    "number": 45,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Clippers",
+      "Suns",
+      "Grizzlies"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "boris-diaw-suns-2006-physical-era",
+    "playerId": 406,
+    "name": "Boris Diaw",
+    "number": 3,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Hawks",
+      "Bobcats",
+      "Spurs",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "brad-miller-pacers-2003-physical-era",
+    "playerId": 504,
+    "name": "Brad Miller",
+    "number": 52,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Bulls",
+      "Kings",
+      "Rockets",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "bryon-russell-jazz-1999-physical-era",
+    "playerId": 475,
+    "name": "Bryon Russell",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Wizards",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "caron-butler-wizards-2008-physical-era",
+    "playerId": 377,
+    "name": "Caron Butler",
+    "number": 3,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Heat",
+      "Lakers",
+      "Mavericks",
+      "Clippers",
+      "Thunder",
+      "Pistons",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "chris-paul-hornets-2006-physical-era",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2006
+  },
+  {
+    "entryId": "david-west-hornets-2008-physical-era",
+    "playerId": 121,
+    "name": "David West",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Pacers",
+      "Spurs",
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "devin-harris-nets-2009-physical-era",
+    "playerId": 2749,
+    "name": "Devin Harris",
+    "number": 34,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Jazz",
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2009
+  },
+  {
+    "entryId": "dikembe-mutombo-76ers-2002-physical-era",
+    "playerId": 86,
+    "name": "Dikembe Mutombo",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Hawks",
+      "Nets",
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "4x DPOY",
+      "3x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "gerald-wallace-bobcats-2006-physical-era",
+    "playerId": 388,
+    "name": "Gerald Wallace",
+    "number": 3,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Kings",
+      "Trail Blazers",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "grant-hill-magic-2005-physical-era",
+    "playerId": 75,
+    "name": "Grant Hill",
+    "number": 33,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Pistons",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "jr-smith-nuggets-2009-physical-era",
+    "playerId": 389,
+    "name": "JR Smith",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Hornets",
+      "Knicks",
+      "Cavaliers",
+      "Lakers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "jameer-nelson-magic-2009-physical-era",
+    "playerId": 4087,
+    "name": "Jameer Nelson",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Nuggets",
+      "Pelicans"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2009
+  },
+  {
+    "entryId": "jason-terry-mavericks-2006-physical-era",
+    "playerId": 133,
+    "name": "Jason Terry",
+    "number": 31,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Hawks",
+      "Celtics",
+      "Nets",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "joe-johnson-hawks-2009-physical-era",
+    "playerId": 73,
+    "name": "Joe Johnson",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "Suns",
+      "Nets",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "josh-howard-mavericks-2007-physical-era",
+    "playerId": 386,
+    "name": "Josh Howard",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Wizards",
+      "Jazz",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "josh-smith-hawks-2008-physical-era",
+    "playerId": 384,
+    "name": "Josh Smith",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pistons",
+      "Rockets",
+      "Clippers",
+      "Pelicans"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "kenyon-martin-nets-2004-physical-era",
+    "playerId": 484,
+    "name": "Kenyon Martin",
+    "number": 6,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Nuggets",
+      "Clippers",
+      "Knicks",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "larry-hughes-wizards-2005-physical-era",
+    "playerId": 2956,
+    "name": "Larry Hughes",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "76ers",
+      "Warriors",
+      "Cavaliers",
+      "Bulls",
+      "Knicks",
+      "Magic"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2005
+  },
+  {
+    "entryId": "luol-deng-bulls-2007-physical-era",
+    "playerId": 117,
+    "name": "Luol Deng",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Heat",
+      "Lakers",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "michael-jordan-wizards-2002-physical-era",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Bulls"
+    ],
+    "rating": 88,
+    "accolades": [
+      "5x MVP",
+      "6x Champion",
+      "6x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1984,
+    "season": 2002
+  },
+  {
+    "entryId": "mike-bibby-kings-2004-physical-era",
+    "playerId": 136,
+    "name": "Mike Bibby",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Grizzlies",
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "mo-williams-cavaliers-2009-physical-era",
+    "playerId": 5645,
+    "name": "Mo Williams",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Jazz",
+      "Bucks",
+      "Clippers",
+      "Trail Blazers",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2009
+  },
+  {
+    "entryId": "mookie-blaylock-hawks-1999-physical-era",
+    "playerId": 141,
+    "name": "Mookie Blaylock",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Nets",
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star",
+      "6x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "pau-gasol-grizzlies-2006-physical-era",
+    "playerId": 185,
+    "name": "Pau Gasol",
+    "number": 16,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Lakers",
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "penny-hardaway-magic-1999-physical-era",
+    "playerId": 76,
+    "name": "Penny Hardaway",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "penny-hardaway-suns-2000-physical-era",
+    "playerId": 76,
+    "name": "Penny Hardaway",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Magic",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "rashad-lewis-supersonics-2005-physical-era",
+    "playerId": 501,
+    "name": "Rashad Lewis",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Magic",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "redd-bucks-2006-physical-era",
+    "playerId": 633,
+    "name": "Redd",
     "number": 22,
     "positions": [
       "SG",
       "SF"
     ],
-    "era": "2000s",
+    "era": "2000s-2010s",
     "team": "Bucks",
     "teams": [
-      "Bucks"
+      "Bucks",
+      "Suns"
     ],
     "rating": 88,
     "accolades": [
@@ -608,98 +3052,191 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2006
   },
   {
-    "entryId": "ben-wallace-pistons-2003-physical-era",
-    "playerId": 54,
-    "name": "Ben Wallace",
-    "number": 3,
+    "entryId": "richard-jefferson-nets-2006-physical-era",
+    "playerId": 637,
+    "name": "Richard Jefferson",
+    "number": 24,
     "positions": [
-      "C",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bucks",
+      "Spurs",
+      "Warriors",
+      "Jazz",
+      "Mavericks",
+      "Cavaliers",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "ron-artest-kings-2007-physical-era",
+    "playerId": 639,
+    "name": "Ron Artest",
+    "number": 93,
+    "positions": [
+      "SF",
       "PF"
     ],
-    "era": "2000s",
-    "team": "Pistons",
+    "era": "2000s-2010s",
+    "team": "Kings",
     "teams": [
-      "Pistons"
+      "Kings",
+      "Bulls",
+      "Pacers",
+      "Rockets",
+      "Lakers",
+      "Knicks"
     ],
-    "rating": 93,
+    "rating": 88,
     "accolades": [
-      "2x DPOY",
-      "2x All-NBA",
+      "DPOY",
+      "All-NBA",
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2003
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "elton-brand-bulls-2001-physical-era",
-    "playerId": 79,
-    "name": "Elton Brand",
-    "number": 42,
+    "entryId": "shane-battier-grizzlies-2005-physical-era",
+    "playerId": 114,
+    "name": "Shane Battier",
+    "number": 31,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Rockets",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "shawn-kemp-cavaliers-1999-physical-era",
+    "playerId": 358,
+    "name": "Shawn Kemp",
+    "number": 4,
     "positions": [
       "PF",
       "C"
     ],
-    "era": "2000s",
-    "team": "Bulls",
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
     "teams": [
-      "Bulls",
-      "Clippers",
-      "76ers"
-    ],
-    "rating": 85,
-    "accolades": [
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2001
-  },
-  {
-    "entryId": "jermaine-o-neal-trail-blazers-2000-physical-era",
-    "playerId": 78,
-    "name": "Jermaine O'Neal",
-    "number": 5,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Trail Blazers",
-    "teams": [
+      "Cavaliers",
+      "SuperSonics",
       "Trail Blazers",
-      "Pacers"
+      "Magic"
     ],
-    "rating": 60,
-    "accolades": [],
+    "rating": 88,
+    "accolades": [
+      "3x All-NBA",
+      "6x All-Star"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 2000
+    "draftYear": null,
+    "season": 1999
   },
   {
-    "entryId": "richard-hamilton-pistons-2007-physical-era",
-    "playerId": 88,
-    "name": "Richard Hamilton",
-    "number": 32,
+    "entryId": "steve-smith-hawks-1999-physical-era",
+    "playerId": 197,
+    "name": "Steve Smith",
+    "number": 8,
     "positions": [
       "SG"
     ],
-    "era": "2000s",
-    "team": "Pistons",
+    "era": "1990s-2000s",
+    "team": "Hawks",
     "teams": [
-      "Pistons",
-      "Wizards"
+      "Hawks",
+      "Heat",
+      "Trail Blazers",
+      "Spurs",
+      "Hornets",
+      "Bobcats"
     ],
-    "rating": 87,
+    "rating": 88,
     "accolades": [
-      "Champion",
-      "2x All-Star"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "season": 2007
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "tim-hardaway-heat-1999-physical-era",
+    "playerId": 83,
+    "name": "Tim Hardaway",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Warriors",
+      "Mavericks",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "vlade-divac-kings-2002-physical-era",
+    "playerId": 193,
+    "name": "Vlade Divac",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Lakers",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
   }
 ]

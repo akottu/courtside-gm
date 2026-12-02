@@ -1,5 +1,87 @@
 [
   {
+    "entryId": "kareem-abdul-jabbar-bucks-1971-goat-debate",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "lebron-james-heat-2013-goat-debate",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "lebron-james-heat-2012-goat-debate",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2012
+  },
+  {
     "entryId": "michael-jordan-bulls-1991-goat-debate",
     "playerId": 1,
     "name": "Michael Jordan",
@@ -7,7 +89,7 @@
     "positions": [
       "SG"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -21,44 +103,373 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": 1984,
     "season": 1991
   },
   {
-    "entryId": "lebron-james-cavaliers-2009-goat-debate",
-    "playerId": 2,
-    "name": "LeBron James",
-    "number": 23,
+    "entryId": "nikola-jokic-nuggets-2023-goat-debate",
+    "playerId": 8,
+    "name": "Nikola Jokic",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 99,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Serbia",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "tim-duncan-spurs-2003-goat-debate",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 99,
+    "accolades": [
+      "2x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "larry-bird-celtics-1986-goat-debate",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
     "positions": [
       "SF",
-      "PF",
-      "PG"
+      "PF"
     ],
-    "era": "2000s",
-    "team": "Cavaliers",
+    "era": "1980s-1990s",
+    "team": "Celtics",
     "teams": [
-      "Cavaliers",
-      "Heat",
-      "Lakers"
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "larry-bird-celtics-1984-goat-debate",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
     ],
     "rating": 98,
     "accolades": [
       "MVP",
-      "Scoring Champ",
-      "5x All-NBA"
+      "2x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "michael-jordan-bulls-1998-goat-debate",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 98,
+    "accolades": [
+      "5x MVP",
+      "6x Champion",
+      "6x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1984,
+    "season": 1998
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-2000-goat-debate",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "hakeem-olajuwon-rockets-1994-goat-debate",
+    "playerId": 13,
+    "name": "Hakeem Olajuwon",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Nigeria",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2009-goat-debate",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
     "season": 2009
   },
   {
-    "entryId": "kareem-abdul-jabbar-lakers-1977-goat-debate",
+    "entryId": "magic-johnson-lakers-1987-goat-debate",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "nikola-jokic-nuggets-2025-goat-debate",
+    "playerId": 8,
+    "name": "Nikola Jokic",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Serbia",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-2002-goat-debate",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1992,
+    "season": 2002
+  },
+  {
+    "entryId": "stephen-curry-warriors-2015-goat-debate",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "wilt-chamberlain-76ers-1967-goat-debate",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Warriors",
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "7x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1967
+  },
+  {
+    "entryId": "bill-russell-celtics-1965-goat-debate",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "5x MVP",
+      "8x Champion",
+      "8x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 8,
+    "draftYear": null,
+    "season": 1965
+  },
+  {
+    "entryId": "kareem-abdul-jabbar-lakers-1980-goat-debate",
     "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1970s",
+    "era": "1970s-1980s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -66,13 +477,114 @@
     ],
     "rating": 96,
     "accolades": [
-      "5x MVP",
-      "Champion",
+      "6x MVP",
+      "2x Champion",
       "Finals MVP"
     ],
     "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1980
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2010-goat-debate",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "5x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "magic-johnson-lakers-1982-goat-debate",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "stephen-curry-warriors-2016-goat-debate",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Scoring Champ"
+    ],
+    "country": "USA",
     "rings": 1,
-    "season": 1977
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "tim-duncan-spurs-2005-goat-debate",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2005
   },
   {
     "entryId": "wilt-chamberlain-warriors-1964-goat-debate",
@@ -82,7 +594,7 @@
     "positions": [
       "C"
     ],
-    "era": "1960s",
+    "era": "1960s-1970s",
     "team": "Warriors",
     "teams": [
       "Warriors",
@@ -97,197 +609,117 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1964
   },
   {
-    "entryId": "nikola-jokic-nuggets-2023-goat-debate",
-    "playerId": 8,
-    "name": "Nikola Jokic",
-    "number": 15,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets"
-    ],
-    "rating": 99,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Serbia",
-    "rings": 1,
-    "season": 2023
-  },
-  {
-    "entryId": "magic-johnson-lakers-1987-goat-debate",
-    "playerId": 6,
-    "name": "Magic Johnson",
-    "number": 32,
-    "positions": [
-      "PG",
-      "SF",
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "3x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "season": 1987
-  },
-  {
-    "entryId": "larry-bird-celtics-1984-goat-debate",
-    "playerId": 7,
-    "name": "Larry Bird",
-    "number": 33,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "2x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "season": 1984
-  },
-  {
-    "entryId": "bill-russell-celtics-1965-goat-debate",
-    "playerId": 5,
-    "name": "Bill Russell",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 96,
-    "accolades": [
-      "5x MVP",
-      "8x Champion",
-      "8x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 8,
-    "season": 1965
-  },
-  {
-    "entryId": "tim-duncan-spurs-2003-goat-debate",
-    "playerId": 10,
-    "name": "Tim Duncan",
-    "number": 21,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 99,
-    "accolades": [
-      "2x MVP",
-      "2x Champion",
-      "2x Finals MVP"
-    ],
-    "country": "U.S. Virgin Islands",
-    "rings": 2,
-    "season": 2003
-  },
-  {
-    "entryId": "shaquille-o-neal-lakers-2000-goat-debate",
-    "playerId": 11,
-    "name": "Shaquille O'Neal",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Magic",
-      "Heat"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2000
-  },
-  {
-    "entryId": "kobe-bryant-lakers-2009-goat-debate",
-    "playerId": 12,
-    "name": "Kobe Bryant",
-    "number": 24,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "season": 2009
-  },
-  {
-    "entryId": "hakeem-olajuwon-rockets-1994-goat-debate",
+    "entryId": "hakeem-olajuwon-rockets-1993-goat-debate",
     "playerId": 13,
     "name": "Hakeem Olajuwon",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Rockets",
     "teams": [
-      "Rockets"
+      "Rockets",
+      "Raptors"
     ],
-    "rating": 97,
+    "rating": 95,
     "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
+      "DPOY",
+      "7x All-NBA",
+      "8x All-Star"
     ],
     "country": "Nigeria",
-    "rings": 1,
-    "season": 1994
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "kevin-durant-warriors-2018-goat-debate",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2018
+  },
+  {
+    "entryId": "kevin-durant-thunder-2014-goat-debate",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "bill-russell-celtics-1964-goat-debate",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "4x MVP",
+      "7x Champion",
+      "7x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 7,
+    "draftYear": null,
+    "season": 1964
   },
   {
     "entryId": "oscar-robertson-royals-1964-goat-debate",
@@ -297,7 +729,7 @@
     "positions": [
       "PG"
     ],
-    "era": "1960s",
+    "era": "1960s-1970s",
     "team": "Royals",
     "teams": [
       "Royals",
@@ -311,55 +743,32 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1964
   },
   {
-    "entryId": "kevin-durant-thunder-2014-goat-debate",
-    "playerId": 16,
-    "name": "Kevin Durant",
-    "number": 35,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder",
-      "Warriors",
-      "Suns"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "4x Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2014
-  },
-  {
-    "entryId": "stephen-curry-warriors-2015-goat-debate",
-    "playerId": 17,
-    "name": "Stephen Curry",
-    "number": 30,
+    "entryId": "oscar-robertson-royals-1966-goat-debate",
+    "playerId": 14,
+    "name": "Oscar Robertson",
+    "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "2010s",
-    "team": "Warriors",
+    "era": "1960s-1970s",
+    "team": "Royals",
     "teams": [
-      "Warriors"
+      "Royals",
+      "Bucks"
     ],
-    "rating": 97,
+    "rating": 93,
     "accolades": [
       "MVP",
-      "Champion",
-      "2x All-NBA"
+      "6x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 1,
-    "season": 2015
+    "rings": 0,
+    "draftYear": null,
+    "season": 1966
   }
 ]

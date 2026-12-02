@@ -7,10 +7,11 @@
     "positions": [
       "C"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Rockets",
     "teams": [
-      "Rockets"
+      "Rockets",
+      "Raptors"
     ],
     "rating": 97,
     "accolades": [
@@ -20,91 +21,38 @@
     ],
     "country": "Nigeria",
     "rings": 1,
-    "draftYear": 1984,
+    "draftYear": null,
     "season": 1994
   },
   {
-    "entryId": "charles-barkley-rockets-1997-rockets-legends",
-    "playerId": 21,
-    "name": "Charles Barkley",
-    "number": 4,
-    "positions": [
-      "PF",
-      "SF",
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "76ers",
-      "Suns"
-    ],
-    "rating": 89,
-    "accolades": [
-      "MVP",
-      "11x All-NBA",
-      "11x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1984,
-    "season": 1997
-  },
-  {
-    "entryId": "james-harden-rockets-2018-rockets-legends",
+    "entryId": "james-harden-rockets-2019-rockets-legends",
     "playerId": 26,
     "name": "James Harden",
     "number": 13,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Rockets",
     "teams": [
       "Rockets",
       "Thunder",
+      "Nets",
       "76ers",
-      "Clippers"
+      "Clippers",
+      "Cavaliers"
     ],
     "rating": 95,
     "accolades": [
       "MVP",
-      "Scoring Champ",
-      "5x All-NBA"
+      "2x Scoring Champ",
+      "6x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": 2009,
-    "season": 2018
-  },
-  {
-    "entryId": "chris-paul-rockets-2018-rockets-legends",
-    "playerId": 27,
-    "name": "Chris Paul",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Hornets",
-      "Clippers",
-      "Suns"
-    ],
-    "rating": 91,
-    "accolades": [
-      "8x All-NBA",
-      "Rookie of the Year",
-      "9x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2005,
-    "season": 2018
+    "season": 2019
   },
   {
     "entryId": "moses-malone-rockets-1982-rockets-legends",
@@ -114,11 +62,17 @@
     "positions": [
       "C"
     ],
-    "era": "1980s",
+    "era": "1970s-1990s",
     "team": "Rockets",
     "teams": [
       "Rockets",
-      "76ers"
+      "Stars",
+      "Spirits",
+      "76ers",
+      "Bullets",
+      "Hawks",
+      "Bucks",
+      "Spurs"
     ],
     "rating": 93,
     "accolades": [
@@ -132,52 +86,34 @@
     "season": 1982
   },
   {
-    "entryId": "clyde-drexler-rockets-1996-rockets-legends",
-    "playerId": 37,
-    "name": "Clyde Drexler",
-    "number": 22,
+    "entryId": "chris-paul-rockets-2018-rockets-legends",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
     "positions": [
-      "SG"
+      "PG"
     ],
-    "era": "1990s",
+    "era": "2000s-2020s",
     "team": "Rockets",
     "teams": [
       "Rockets",
-      "Trail Blazers"
+      "Hornets",
+      "Clippers",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
     ],
-    "rating": 89,
+    "rating": 91,
     "accolades": [
-      "Champion",
-      "5x All-NBA",
+      "8x All-NBA",
+      "Rookie of the Year",
       "9x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1996
-  },
-  {
-    "entryId": "yao-ming-rockets-2009-rockets-legends",
-    "playerId": 41,
-    "name": "Yao Ming",
-    "number": 11,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "5x All-NBA",
-      "7x All-Star"
-    ],
-    "country": "China",
     "rings": 0,
-    "draftYear": null,
-    "season": 2009
+    "draftYear": 2005,
+    "season": 2018
   },
   {
     "entryId": "tracy-mcgrady-rockets-2005-rockets-legends",
@@ -188,11 +124,15 @@
       "SF",
       "SG"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Rockets",
     "teams": [
       "Rockets",
-      "Magic"
+      "Raptors",
+      "Magic",
+      "Knicks",
+      "Pistons",
+      "Hawks"
     ],
     "rating": 91,
     "accolades": [
@@ -206,398 +146,27 @@
     "season": 2005
   },
   {
-    "entryId": "dwight-howard-rockets-2014-rockets-legends",
-    "playerId": 57,
-    "name": "Dwight Howard",
-    "number": 12,
+    "entryId": "yao-ming-rockets-2009-rockets-legends",
+    "playerId": 41,
+    "name": "Yao Ming",
+    "number": 11,
     "positions": [
       "C"
     ],
-    "era": "2010s",
+    "era": "2000s-2010s",
     "team": "Rockets",
     "teams": [
-      "Rockets",
-      "Magic",
-      "Lakers"
+      "Rockets"
     ],
-    "rating": 88,
+    "rating": 90,
     "accolades": [
-      "3x DPOY",
-      "8x All-NBA",
-      "8x All-Star"
+      "5x All-NBA",
+      "7x All-Star"
     ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2014
-  },
-  {
-    "entryId": "dikembe-mutombo-rockets-2005-rockets-legends",
-    "playerId": 86,
-    "name": "Dikembe Mutombo",
-    "number": 55,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Hawks",
-      "76ers"
-    ],
-    "rating": 77,
-    "accolades": [
-      "4x DPOY",
-      "3x All-NBA",
-      "8x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2005
-  },
-  {
-    "entryId": "steve-francis-rockets-2001-rockets-legends",
-    "playerId": 106,
-    "name": "Steve Francis",
-    "number": 3,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Magic"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2001
-  },
-  {
-    "entryId": "robert-horry-rockets-1996-rockets-legends",
-    "playerId": 112,
-    "name": "Robert Horry",
-    "number": 25,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1990s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Lakers",
-      "Spurs"
-    ],
-    "rating": 87,
-    "accolades": [
-      "2x Champion"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1996
-  },
-  {
-    "entryId": "shane-battier-rockets-2009-rockets-legends",
-    "playerId": 114,
-    "name": "Shane Battier",
-    "number": 31,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Grizzlies",
-      "Heat"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x All-Defense"
-    ],
-    "country": "USA",
+    "country": "China",
     "rings": 0,
     "draftYear": null,
     "season": 2009
-  },
-  {
-    "entryId": "p-j-tucker-rockets-2019-rockets-legends",
-    "playerId": 115,
-    "name": "P.J. Tucker",
-    "number": 17,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Suns",
-      "Bucks",
-      "Heat"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2019
-  },
-  {
-    "entryId": "lou-williams-rockets-2017-rockets-legends",
-    "playerId": 124,
-    "name": "Lou Williams",
-    "number": 23,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "76ers",
-      "Hawks",
-      "Lakers",
-      "Clippers"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Sixth Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2017
-  },
-  {
-    "entryId": "fred-vanvleet-rockets-2024-rockets-legends",
-    "playerId": 147,
-    "name": "Fred VanVleet",
-    "number": 5,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Raptors"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Champion",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2024
-  },
-  {
-    "entryId": "john-wall-rockets-2021-rockets-legends",
-    "playerId": 188,
-    "name": "John Wall",
-    "number": 1,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Wizards",
-      "Clippers"
-    ],
-    "rating": 76,
-    "accolades": [
-      "All-NBA",
-      "5x All-Star",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2021
-  },
-  {
-    "entryId": "sam-cassell-rockets-1995-rockets-legends",
-    "playerId": 196,
-    "name": "Sam Cassell",
-    "number": 10,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Bucks",
-      "Timberwolves",
-      "Clippers"
-    ],
-    "rating": 80,
-    "accolades": [
-      "2x Champion"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1995
-  },
-  {
-    "entryId": "hasheem-thabeet-rockets-2012-rockets-legends",
-    "playerId": 207,
-    "name": "Hasheem Thabeet",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Grizzlies",
-      "Trail Blazers",
-      "Thunder"
-    ],
-    "rating": 55,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2012
-  },
-  {
-    "entryId": "bruno-caboclo-rockets-2021-rockets-legends",
-    "playerId": 224,
-    "name": "Bruno Caboclo",
-    "number": 5,
-    "positions": [
-      "PF",
-      "C",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Raptors"
-    ],
-    "rating": 56,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2021
-  },
-  {
-    "entryId": "royce-white-rockets-rockets-legends",
-    "playerId": 225,
-    "name": "Royce White",
-    "number": 30,
-    "positions": [
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "76ers"
-    ],
-    "rating": 66,
-    "accolades": [
-      "#16 Pick, 2012",
-      "Never Played a Game for Houston"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "thomas-robinson-rockets-2013-rockets-legends",
-    "playerId": 229,
-    "name": "Thomas Robinson",
-    "number": 0,
-    "positions": [
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Kings",
-      "Trail Blazers",
-      "76ers"
-    ],
-    "rating": 50,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2013
-  },
-  {
-    "entryId": "todd-fuller-warriors-rockets-legends",
-    "playerId": 241,
-    "name": "Todd Fuller",
-    "number": 52,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Rockets",
-    "teams": [
-      "Warriors",
-      "Rockets",
-      "Nuggets",
-      "Hawks"
-    ],
-    "rating": 66,
-    "accolades": [
-      "#11 Pick, 1996, Ahead of Kobe & Nash"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "elvin-hayes-rockets-1969-rockets-legends",
-    "playerId": 262,
-    "name": "Elvin Hayes",
-    "number": 11,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1960s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Bullets"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Scoring Champ",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1969
   },
   {
     "entryId": "alperen-sengun-rockets-2025-rockets-legends",
@@ -620,341 +189,6 @@
     "rings": 0,
     "draftYear": null,
     "season": 2025
-  },
-  {
-    "entryId": "jabari-smith-jr-rockets-2025-rockets-legends",
-    "playerId": 315,
-    "name": "Jabari Smith Jr.",
-    "number": 10,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets"
-    ],
-    "rating": 76,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2025
-  },
-  {
-    "entryId": "calvin-murphy-rockets-1971-rockets-legends",
-    "playerId": 322,
-    "name": "Calvin Murphy",
-    "number": 23,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1970s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1971
-  },
-  {
-    "entryId": "victor-oladipo-rockets-2021-rockets-legends",
-    "playerId": 336,
-    "name": "Victor Oladipo",
-    "number": 4,
-    "positions": [
-      "SG",
-      "SF",
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Magic",
-      "Thunder",
-      "Pacers",
-      "Heat"
-    ],
-    "rating": 68,
-    "accolades": [
-      "All-NBA",
-      "Most Improved",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2021
-  },
-  {
-    "entryId": "montrezl-harrell-rockets-2017-rockets-legends",
-    "playerId": 342,
-    "name": "Montrezl Harrell",
-    "number": 5,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Clippers",
-      "Lakers",
-      "Wizards",
-      "Hornets",
-      "76ers"
-    ],
-    "rating": 76,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2017
-  },
-  {
-    "entryId": "ralph-sampson-rockets-1986-rockets-legends",
-    "playerId": 345,
-    "name": "Ralph Sampson",
-    "number": 50,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets"
-    ],
-    "rating": 87,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1986
-  },
-  {
-    "entryId": "juwan-howard-nuggets-2003-rockets-legends",
-    "playerId": 374,
-    "name": "Juwan Howard",
-    "number": 5,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets",
-      "Bullets/Wizards",
-      "Mavericks",
-      "Heat"
-    ],
-    "rating": 79,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2003
-  },
-  {
-    "entryId": "tyson-chandler-rockets-2020-rockets-legends",
-    "playerId": 380,
-    "name": "Tyson Chandler",
-    "number": 19,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Bulls",
-      "Hornets",
-      "Mavericks",
-      "Knicks",
-      "Suns",
-      "Lakers"
-    ],
-    "rating": 62,
-    "accolades": [
-      "Champion",
-      "DPOY",
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2020
-  },
-  {
-    "entryId": "josh-smith-rockets-2015-rockets-legends",
-    "playerId": 384,
-    "name": "Josh Smith",
-    "number": 5,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Hawks",
-      "Pistons",
-      "Clippers"
-    ],
-    "rating": 80,
-    "accolades": [
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2015
-  },
-  {
-    "entryId": "michael-beasley-rockets-2016-rockets-legends",
-    "playerId": 400,
-    "name": "Michael Beasley",
-    "number": 8,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Heat",
-      "Timberwolves",
-      "Suns",
-      "Bucks",
-      "Knicks",
-      "Lakers"
-    ],
-    "rating": 69,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2016
-  },
-  {
-    "entryId": "pj-tucker-rockets-2019-rockets-legends",
-    "playerId": 405,
-    "name": "PJ Tucker",
-    "number": 17,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Raptors",
-      "Suns",
-      "Bucks",
-      "76ers",
-      "Clippers"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2019
-  },
-  {
-    "entryId": "boban-marjanovic-rockets-2023-rockets-legends",
-    "playerId": 408,
-    "name": "Boban Marjanovic",
-    "number": 51,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Spurs",
-      "Pistons",
-      "Clippers",
-      "76ers",
-      "Mavericks"
-    ],
-    "rating": 65,
-    "accolades": [],
-    "country": "Serbia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2023
-  },
-  {
-    "entryId": "pat-beverley-rockets-2017-rockets-legends",
-    "playerId": 411,
-    "name": "Pat Beverley",
-    "number": 2,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Clippers",
-      "Timberwolves",
-      "Lakers",
-      "76ers",
-      "Bucks"
-    ],
-    "rating": 86,
-    "accolades": [
-      "2x All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2017
-  },
-  {
-    "entryId": "steven-adams-rockets-2026-rockets-legends",
-    "playerId": 412,
-    "name": "Steven Adams",
-    "number": 12,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Thunder",
-      "Pelicans",
-      "Grizzlies"
-    ],
-    "rating": 72,
-    "accolades": [],
-    "country": "New Zealand",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2026
   },
   {
     "entryId": "amen-thompson-rockets-2025-rockets-legends",
@@ -981,441 +215,57 @@
     "season": 2025
   },
   {
-    "entryId": "otis-thorpe-rockets-1991-rockets-legends",
-    "playerId": 428,
-    "name": "Otis Thorpe",
-    "number": 33,
+    "entryId": "charles-barkley-rockets-1999-rockets-legends",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 4,
     "positions": [
       "PF",
-      "C"
+      "C",
+      "SF"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Rockets",
     "teams": [
       "Rockets",
-      "Kings",
-      "Trail Blazers",
-      "Pistons",
-      "Wizards",
-      "Heat",
-      "Hornets"
-    ],
-    "rating": 84,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1991
-  },
-  {
-    "entryId": "rod-strickland-rockets-2005-rockets-legends",
-    "playerId": 429,
-    "name": "Rod Strickland",
-    "number": 31,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Knicks",
-      "Spurs",
-      "Trail Blazers",
-      "Wizards",
-      "Heat",
-      "Timberwolves",
-      "Magic",
-      "Raptors"
-    ],
-    "rating": 58,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2005
-  },
-  {
-    "entryId": "enes-freedom-jazz-rockets-legends",
-    "playerId": 438,
-    "name": "Enes Freedom",
-    "number": 11,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Rockets",
-    "teams": [
-      "Jazz",
-      "Thunder",
-      "Knicks",
-      "Trail Blazers",
-      "Celtics",
-      "Rockets"
-    ],
-    "rating": 75,
-    "accolades": [
-      "Double-double machine",
-      "Name change",
-      "Controversial"
-    ],
-    "country": "Turkey",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "goran-dragic-rockets-2012-rockets-legends",
-    "playerId": 440,
-    "name": "Goran Dragic",
-    "number": 3,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Suns",
-      "Heat",
-      "Raptors",
-      "Nets",
-      "Bucks",
-      "Bulls"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "Slovenia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2012
-  },
-  {
-    "entryId": "derrick-favors-jazz-rockets-legends",
-    "playerId": 450,
-    "name": "Derrick Favors",
-    "number": 15,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Rockets",
-    "teams": [
-      "Jazz",
-      "Pelicans",
-      "Thunder",
-      "Rockets"
-    ],
-    "rating": 75,
-    "accolades": [
-      "20/10 potential",
-      "Underrated big"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "ish-smith-nuggets-2023-rockets-legends",
-    "playerId": 460,
-    "name": "Ish Smith",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets",
-      "Grizzlies",
-      "Warriors",
-      "Magic",
-      "Bucks",
-      "Suns",
-      "Thunder",
       "76ers",
-      "Wizards",
-      "Hornets",
-      "Pistons"
-    ],
-    "rating": 50,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2023
-  },
-  {
-    "entryId": "charles-oakley-rockets-2004-rockets-legends",
-    "playerId": 465,
-    "name": "Charles Oakley",
-    "number": 33,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Bulls",
-      "Knicks",
-      "Raptors",
-      "Wizards"
-    ],
-    "rating": 61,
-    "accolades": [
-      "All-Star",
-      "2x All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2004
-  },
-  {
-    "entryId": "craig-ehlo-rockets-1986-rockets-legends",
-    "playerId": 474,
-    "name": "Craig Ehlo",
-    "number": 3,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Cavaliers",
-      "Hawks",
-      "SuperSonics"
-    ],
-    "rating": 70,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1986
-  },
-  {
-    "entryId": "kevin-willis-rockets-1998-rockets-legends",
-    "playerId": 486,
-    "name": "Kevin Willis",
-    "number": 42,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Hawks",
-      "Heat",
-      "Warriors",
-      "Raptors",
-      "Spurs",
-      "Bucks",
-      "Mavericks"
-    ],
-    "rating": 65,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1998
-  },
-  {
-    "entryId": "walt-williams-rockets-2000-rockets-legends",
-    "playerId": 490,
-    "name": "Walt Williams",
-    "number": 42,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Kings",
-      "Heat",
-      "Raptors",
-      "Trail Blazers",
-      "Mavericks"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2000
-  },
-  {
-    "entryId": "brent-barry-rockets-2009-rockets-legends",
-    "playerId": 492,
-    "name": "Brent Barry",
-    "number": 17,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Clippers",
-      "Heat",
-      "Bulls",
-      "SuperSonics",
-      "Spurs"
-    ],
-    "rating": 73,
-    "accolades": [
-      "2x Champion"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 2009
-  },
-  {
-    "entryId": "derek-anderson-rockets-2006-rockets-legends",
-    "playerId": 493,
-    "name": "Derek Anderson",
-    "number": 8,
-    "positions": [
-      "SG",
-      "SF",
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Cavaliers",
-      "Clippers",
-      "Spurs",
-      "Trail Blazers",
-      "Heat",
-      "Hornets"
-    ],
-    "rating": 72,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2006
-  },
-  {
-    "entryId": "bobby-jackson-nuggets-1998-rockets-legends",
-    "playerId": 494,
-    "name": "Bobby Jackson",
-    "number": 13,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets",
-      "Timberwolves",
-      "Kings",
-      "Bucks"
-    ],
-    "rating": 66,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1998
-  },
-  {
-    "entryId": "eric-piatkowski-rockets-2004-rockets-legends",
-    "playerId": 499,
-    "name": "Eric Piatkowski",
-    "number": 52,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Clippers",
-      "Bulls",
       "Suns"
     ],
-    "rating": 71,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2004
-  },
-  {
-    "entryId": "brad-miller-rockets-2011-rockets-legends",
-    "playerId": 504,
-    "name": "Brad Miller",
-    "number": 52,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Hornets",
-      "Bulls",
-      "Pacers",
-      "Kings",
-      "Timberwolves"
-    ],
-    "rating": 77,
+    "rating": 89,
     "accolades": [
-      "2x All-Star"
+      "MVP",
+      "11x All-NBA",
+      "11x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 2011
+    "draftYear": 1984,
+    "season": 1999
   },
   {
-    "entryId": "dillon-brooks-rockets-2025-rockets-legends",
-    "playerId": 512,
-    "name": "Dillon Brooks",
-    "number": 9,
+    "entryId": "clyde-drexler-rockets-1997-rockets-legends",
+    "playerId": 37,
+    "name": "Clyde Drexler",
+    "number": 22,
     "positions": [
-      "SF",
       "SG"
     ],
-    "era": "2020s",
+    "era": "1980s-1990s",
     "team": "Rockets",
     "teams": [
       "Rockets",
-      "Grizzlies"
+      "Trail Blazers"
     ],
-    "rating": 65,
+    "rating": 89,
     "accolades": [
-      "All-Defense"
+      "Champion",
+      "5x All-NBA",
+      "10x All-Star"
     ],
-    "country": "Canada",
-    "rings": 0,
+    "country": "USA",
+    "rings": 1,
     "draftYear": null,
-    "season": 2025
+    "season": 1997
   },
   {
     "entryId": "kevin-durant-rockets-2026-rockets-legends",
@@ -1427,12 +277,14 @@
       "SG",
       "PF"
     ],
-    "era": "2020s",
+    "era": "2000s-2020s",
     "team": "Rockets",
     "teams": [
       "Rockets",
-      "SuperSonics/Thunder",
+      "SuperSonics",
+      "Thunder",
       "Warriors",
+      "Nets",
       "Suns"
     ],
     "rating": 89,
@@ -1443,8 +295,1018 @@
     ],
     "country": "USA",
     "rings": 2,
-    "draftYear": null,
+    "draftYear": 2007,
     "season": 2026
+  },
+  {
+    "entryId": "shane-battier-rockets-2009-rockets-legends",
+    "playerId": 114,
+    "name": "Shane Battier",
+    "number": 31,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Grizzlies",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "steve-francis-rockets-2003-rockets-legends",
+    "playerId": 106,
+    "name": "Steve Francis",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Magic",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "clint-capela-rockets-2018-rockets-legends",
+    "playerId": 1636,
+    "name": "Clint Capela",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "",
+    "rings": 0,
+    "draftYear": 2014,
+    "season": 2018
+  },
+  {
+    "entryId": "dwight-howard-rockets-2014-rockets-legends",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Magic",
+      "Lakers",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x DPOY",
+      "8x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "elvin-hayes-rockets-1971-rockets-legends",
+    "playerId": 262,
+    "name": "Elvin Hayes",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bullets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "rodney-mccray-rockets-1987-rockets-legends",
+    "playerId": 3769,
+    "name": "Rodney McCray",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Mavericks",
+      "Bulls"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1987
+  },
+  {
+    "entryId": "ron-artest-rockets-2009-rockets-legends",
+    "playerId": 639,
+    "name": "Ron Artest",
+    "number": 96,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bulls",
+      "Pacers",
+      "Kings",
+      "Lakers",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "rudy-tomjanovich-rockets-1975-rockets-legends",
+    "playerId": 5275,
+    "name": "Rudy Tomjanovich",
+    "number": 45,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1975
+  },
+  {
+    "entryId": "russell-westbrook-rockets-2020-rockets-legends",
+    "playerId": 48,
+    "name": "Russell Westbrook",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Thunder",
+      "Wizards",
+      "Lakers",
+      "Clippers",
+      "Nuggets",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "9x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2020
+  },
+  {
+    "entryId": "trevor-ariza-rockets-2015-rockets-legends",
+    "playerId": 1118,
+    "name": "Trevor Ariza",
+    "number": 1,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Knicks",
+      "Magic",
+      "Lakers",
+      "Hornets",
+      "Wizards",
+      "Trail Blazers",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2015
+  },
+  {
+    "entryId": "elvin-hayes-rockets-1972-rockets-legends",
+    "playerId": 262,
+    "name": "Elvin Hayes",
+    "number": 44,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bullets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Scoring Champ",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1972
+  },
+  {
+    "entryId": "kenny-smith-rockets-1991-rockets-legends",
+    "playerId": 598,
+    "name": "Kenny Smith",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "kyle-lowry-rockets-2011-rockets-legends",
+    "playerId": 64,
+    "name": "Kyle Lowry",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Grizzlies",
+      "Raptors",
+      "Heat",
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "ralph-sampson-rockets-1986-rockets-legends",
+    "playerId": 345,
+    "name": "Ralph Sampson",
+    "number": 50,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors",
+      "Kings",
+      "Bullets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "robert-horry-rockets-1996-rockets-legends",
+    "playerId": 112,
+    "name": "Robert Horry",
+    "number": 25,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Lakers",
+      "Spurs"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "scottie-pippen-rockets-1999-rockets-legends",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bulls",
+      "Trail Blazers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "6x Champion",
+      "7x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "calvin-murphy-rockets-1971-rockets-legends",
+    "playerId": 322,
+    "name": "Calvin Murphy",
+    "number": 23,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "fred-vanvleet-rockets-2024-rockets-legends",
+    "playerId": 147,
+    "name": "Fred VanVleet",
+    "number": 5,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "kevin-martin-rockets-2011-rockets-legends",
+    "playerId": 3694,
+    "name": "Kevin Martin",
+    "number": 12,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Thunder",
+      "Timberwolves"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2011
+  },
+  {
+    "entryId": "pat-beverley-rockets-2017-rockets-legends",
+    "playerId": 411,
+    "name": "Pat Beverley",
+    "number": 2,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Clippers",
+      "Timberwolves",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "robert-reid-rockets-1981-rockets-legends",
+    "playerId": 4549,
+    "name": "Robert Reid",
+    "number": 50,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Hornets",
+      "Trail Blazers",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1981
+  },
+  {
+    "entryId": "allen-leavell-rockets-1982-rockets-legends",
+    "playerId": 3480,
+    "name": "Allen Leavell",
+    "number": 30,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1982
+  },
+  {
+    "entryId": "chuck-hayes-rockets-2011-rockets-legends",
+    "playerId": 2782,
+    "name": "Chuck Hayes",
+    "number": 44,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "don-kojis-rockets-1969-rockets-legends",
+    "playerId": 3366,
+    "name": "Don Kojis",
+    "number": 44,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bullets",
+      "Pistons",
+      "Bulls",
+      "SuperSonics",
+      "Kings"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1961,
+    "season": 1969
+  },
+  {
+    "entryId": "ed-ratleff-rockets-1975-rockets-legends",
+    "playerId": 4509,
+    "name": "Ed Ratleff",
+    "number": 42,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1975
+  },
+  {
+    "entryId": "john-lucas-rockets-1986-rockets-legends",
+    "playerId": 3592,
+    "name": "John Lucas",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors",
+      "Bullets",
+      "Spurs",
+      "Bucks",
+      "SuperSonics"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1986
+  },
+  {
+    "entryId": "john-lucas-rockets-1977-rockets-legends",
+    "playerId": 3592,
+    "name": "John Lucas",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors",
+      "Bullets",
+      "Spurs",
+      "Bucks",
+      "SuperSonics"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1977
+  },
+  {
+    "entryId": "mario-elie-rockets-1997-rockets-legends",
+    "playerId": 2205,
+    "name": "Mario Elie",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors",
+      "Trail Blazers",
+      "Spurs",
+      "Suns"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1985,
+    "season": 1997
+  },
+  {
+    "entryId": "sleepy-floyd-rockets-1989-rockets-legends",
+    "playerId": 650,
+    "name": "Sleepy Floyd",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors",
+      "Spurs",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "stu-lantz-rockets-1971-rockets-legends",
+    "playerId": 3450,
+    "name": "Stu Lantz",
+    "number": 22,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Pistons",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1968,
+    "season": 1971
+  },
+  {
+    "entryId": "chandler-parsons-rockets-2014-rockets-legends",
+    "playerId": 4285,
+    "name": "Chandler Parsons",
+    "number": 25,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Mavericks",
+      "Grizzlies",
+      "Hawks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2014
+  },
+  {
+    "entryId": "christian-wood-rockets-2021-rockets-legends",
+    "playerId": 5733,
+    "name": "Christian Wood",
+    "number": 35,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "76ers",
+      "Hornets",
+      "Pelicans",
+      "Pistons",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "cuttino-mobley-rockets-2002-rockets-legends",
+    "playerId": 545,
+    "name": "Cuttino Mobley",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "eric-gordon-rockets-2017-rockets-legends",
+    "playerId": 565,
+    "name": "Eric Gordon",
+    "number": 10,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Clippers",
+      "Hornets",
+      "Pelicans",
+      "Suns",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "otis-thorpe-rockets-1992-rockets-legends",
+    "playerId": 428,
+    "name": "Otis Thorpe",
+    "number": 33,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Trail Blazers",
+      "Pistons",
+      "Grizzlies",
+      "Wizards",
+      "Heat",
+      "Hornets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "pj-tucker-rockets-2018-rockets-legends",
+    "playerId": 405,
+    "name": "PJ Tucker",
+    "number": 4,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors",
+      "Suns",
+      "Bucks",
+      "Heat",
+      "76ers",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "rafer-alston-rockets-2008-rockets-legends",
+    "playerId": 1068,
+    "name": "Rafer Alston",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bucks",
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2008
+  },
+  {
+    "entryId": "sleepy-floyd-rockets-1988-rockets-legends",
+    "playerId": 650,
+    "name": "Sleepy Floyd",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors",
+      "Spurs",
+      "Nets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "lewis-lloyd-rockets-1986-rockets-legends",
+    "playerId": 3556,
+    "name": "Lewis Lloyd",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1986
+  },
+  {
+    "entryId": "pj-tucker-rockets-2019-rockets-legends",
+    "playerId": 405,
+    "name": "PJ Tucker",
+    "number": 17,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors",
+      "Suns",
+      "Bucks",
+      "Heat",
+      "76ers",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
   },
   {
     "entryId": "tari-eason-rockets-2025-rockets-legends",
@@ -1468,95 +1330,75 @@
     "season": 2025
   },
   {
-    "entryId": "reed-sheppard-rockets-2026-rockets-legends",
-    "playerId": 634,
-    "name": "Reed Sheppard",
-    "number": 15,
+    "entryId": "walt-williams-rockets-2000-rockets-legends",
+    "playerId": 490,
+    "name": "Walt Williams",
+    "number": 42,
     "positions": [
-      "SG",
-      "PG"
+      "SF",
+      "SG"
     ],
-    "era": "2020s",
+    "era": "1990s-2000s",
     "team": "Rockets",
     "teams": [
-      "Rockets"
+      "Rockets",
+      "Kings",
+      "Raptors",
+      "Trail Blazers",
+      "Mavericks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "mike-newlin-rockets-1976-rockets-legends",
+    "playerId": 4106,
+    "name": "Mike Newlin",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Nets",
+      "Knicks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1976
+  },
+  {
+    "entryId": "pat-beverley-rockets-2013-rockets-legends",
+    "playerId": 411,
+    "name": "Pat Beverley",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Clippers",
+      "Timberwolves",
+      "Lakers",
+      "76ers"
     ],
     "rating": 80,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2026
-  },
-  {
-    "entryId": "kenny-smith-rockets-1991-rockets-legends",
-    "playerId": 598,
-    "name": "Kenny Smith",
-    "number": 30,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Kings",
-      "Hawks",
-      "Pistons",
-      "Magic"
-    ],
-    "rating": 87,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1991
-  },
-  {
-    "entryId": "vernon-maxwell-rockets-1991-rockets-legends",
-    "playerId": 664,
-    "name": "Vernon Maxwell",
-    "number": 11,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Spurs",
-      "76ers",
-      "Magic"
-    ],
-    "rating": 81,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1991
-  },
-  {
-    "entryId": "cuttino-mobley-rockets-2001-rockets-legends",
-    "playerId": 545,
-    "name": "Cuttino Mobley",
-    "number": 5,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Magic",
-      "Kings",
-      "Clippers"
-    ],
-    "rating": 84,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2001
+    "season": 2013
   }
 ]

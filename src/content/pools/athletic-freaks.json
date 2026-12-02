@@ -1,55 +1,142 @@
 [
   {
-    "entryId": "lebron-james-cavaliers-2009-athletic-freaks",
+    "entryId": "lebron-james-heat-2013-athletic-freaks",
     "playerId": 2,
     "name": "LeBron James",
-    "number": 23,
+    "number": 6,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "lebron-james-heat-2012-athletic-freaks",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
     "positions": [
       "SF",
       "PF",
       "PG"
     ],
-    "era": "2000s",
-    "team": "Cavaliers",
+    "era": "2000s-2020s",
+    "team": "Heat",
     "teams": [
-      "Cavaliers",
       "Heat",
-      "Lakers"
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2012
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-2000-athletic-freaks",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
     ],
     "rating": 98,
     "accolades": [
       "MVP",
-      "Scoring Champ",
-      "5x All-NBA"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 2009
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
   },
   {
-    "entryId": "wilt-chamberlain-warriors-1964-athletic-freaks",
-    "playerId": 4,
-    "name": "Wilt Chamberlain",
-    "number": 13,
+    "entryId": "giannis-antetokounmpo-bucks-2021-athletic-freaks",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
     "positions": [
+      "PF",
+      "SF",
       "C"
     ],
-    "era": "1960s",
-    "team": "Warriors",
+    "era": "2010s-2020s",
+    "team": "Bucks",
     "teams": [
-      "Warriors",
-      "76ers",
-      "Lakers"
+      "Bucks",
+      "Heat"
     ],
-    "rating": 96,
+    "rating": 97,
     "accolades": [
-      "MVP",
-      "5x Scoring Champ",
-      "5x All-NBA"
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Greece",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "julius-erving-nets-1976-athletic-freaks",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 32,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Squires",
+      "76ers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x Champion",
+      "3x ABA MVP",
+      "5x All-ABA"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 1964
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
   },
   {
     "entryId": "magic-johnson-lakers-1987-athletic-freaks",
@@ -61,7 +148,7 @@
       "SF",
       "SG"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Lakers",
     "teams": [
       "Lakers"
@@ -74,106 +161,116 @@
     ],
     "country": "USA",
     "rings": 4,
+    "draftYear": null,
     "season": 1987
   },
   {
-    "entryId": "giannis-antetokounmpo-bucks-2021-athletic-freaks",
-    "playerId": 9,
-    "name": "Giannis Antetokounmpo",
-    "number": 34,
-    "positions": [
-      "PF",
-      "SF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks"
-    ],
-    "rating": 97,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Greece",
-    "rings": 1,
-    "season": 2021
-  },
-  {
-    "entryId": "shaquille-o-neal-lakers-2000-athletic-freaks",
+    "entryId": "shaquille-o-neal-lakers-2002-athletic-freaks",
     "playerId": 11,
     "name": "Shaquille O'Neal",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
       "Magic",
-      "Heat"
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
     ],
-    "rating": 98,
+    "rating": 97,
     "accolades": [
       "MVP",
-      "Champion",
-      "Finals MVP"
+      "3x Champion",
+      "3x Finals MVP"
     ],
     "country": "USA",
-    "rings": 1,
-    "season": 2000
+    "rings": 3,
+    "draftYear": 1992,
+    "season": 2002
   },
   {
-    "entryId": "karl-malone-jazz-1997-athletic-freaks",
-    "playerId": 22,
-    "name": "Karl Malone",
-    "number": 32,
+    "entryId": "wilt-chamberlain-76ers-1967-athletic-freaks",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
     "positions": [
-      "PF",
       "C"
     ],
-    "era": "1990s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Lakers"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "10x All-NBA",
-      "10x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1997
-  },
-  {
-    "entryId": "julius-erving-76ers-1981-athletic-freaks",
-    "playerId": 25,
-    "name": "Julius Erving",
-    "number": 6,
-    "positions": [
-      "SF"
-    ],
-    "era": "1980s",
+    "era": "1960s-1970s",
     "team": "76ers",
     "teams": [
       "76ers",
-      "Nets"
+      "Warriors",
+      "Lakers"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "MVP",
+      "3x MVP",
+      "Champion",
+      "7x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1967
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-2020-athletic-freaks",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "DPOY",
+      "4x All-NBA"
+    ],
+    "country": "Greece",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "magic-johnson-lakers-1982-athletic-freaks",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
       "2x Champion",
-      "3x ABA MVP"
+      "2x Finals MVP",
+      "All-NBA"
     ],
     "country": "USA",
     "rings": 2,
-    "season": 1981
+    "draftYear": null,
+    "season": 1982
   },
   {
     "entryId": "victor-wembanyama-spurs-2026-athletic-freaks",
@@ -196,7 +293,34 @@
     ],
     "country": "France",
     "rings": 0,
+    "draftYear": 2023,
     "season": 2026
+  },
+  {
+    "entryId": "wilt-chamberlain-warriors-1964-athletic-freaks",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "5x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1964
   },
   {
     "entryId": "david-robinson-spurs-1995-athletic-freaks",
@@ -206,7 +330,7 @@
     "positions": [
       "C"
     ],
-    "era": "1990s",
+    "era": "1990s-2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
@@ -219,7 +343,503 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1995
+  },
+  {
+    "entryId": "julius-erving-76ers-1981-athletic-freaks",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Squires",
+      "Nets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "3x ABA MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "russell-westbrook-thunder-2017-athletic-freaks",
+    "playerId": 48,
+    "name": "Russell Westbrook",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Rockets",
+      "Wizards",
+      "Lakers",
+      "Clippers",
+      "Nuggets",
+      "Kings"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2017
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1996-athletic-freaks",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "allen-iverson-76ers-2001-athletic-freaks",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2001
+  },
+  {
+    "entryId": "david-robinson-spurs-1996-athletic-freaks",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "DPOY",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "derrick-rose-bulls-2011-athletic-freaks",
+    "playerId": 337,
+    "name": "Derrick Rose",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Cavaliers",
+      "Timberwolves",
+      "Pistons",
+      "Grizzlies"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2011
+  },
+  {
+    "entryId": "dwight-howard-magic-2011-athletic-freaks",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "3x DPOY",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "dwight-howard-magic-2010-athletic-freaks",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "2x DPOY",
+      "4x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "jason-kidd-nets-2002-athletic-freaks",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "karl-malone-jazz-1998-athletic-freaks",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 32,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "11x All-NBA",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "karl-malone-jazz-1997-athletic-freaks",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "10x All-NBA",
+      "10x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "russell-westbrook-thunder-2016-athletic-freaks",
+    "playerId": 48,
+    "name": "Russell Westbrook",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Rockets",
+      "Wizards",
+      "Lakers",
+      "Clippers",
+      "Nuggets",
+      "Kings"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Scoring Champ",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2016
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1995-athletic-freaks",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "3x Champion",
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "victor-wembanyama-spurs-2027-athletic-freaks",
+    "playerId": 162,
+    "name": "Victor Wembanyama",
+    "number": 1,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2027
+  },
+  {
+    "entryId": "jason-kidd-nets-2003-athletic-freaks",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "vince-carter-raptors-2001-athletic-freaks",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Nets",
+      "Magic",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "allen-iverson-76ers-2005-athletic-freaks",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "anthony-edwards-timberwolves-2025-athletic-freaks",
+    "playerId": 163,
+    "name": "Anthony Edwards",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2025
   },
   {
     "entryId": "anthony-edwards-timberwolves-2024-athletic-freaks",
@@ -242,109 +862,62 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 2020,
     "season": 2024
   },
   {
-    "entryId": "scottie-pippen-bulls-1996-athletic-freaks",
-    "playerId": 28,
-    "name": "Scottie Pippen",
-    "number": 33,
+    "entryId": "blake-griffin-clippers-2015-athletic-freaks",
+    "playerId": 69,
+    "name": "Blake Griffin",
+    "number": 32,
     "positions": [
-      "SF",
-      "PG"
+      "PF"
     ],
-    "era": "1990s",
-    "team": "Bulls",
+    "era": "2010s-2020s",
+    "team": "Clippers",
     "teams": [
-      "Bulls"
-    ],
-    "rating": 95,
-    "accolades": [
-      "4x Champion",
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "season": 1996
-  },
-  {
-    "entryId": "russell-westbrook-thunder-2017-athletic-freaks",
-    "playerId": 48,
-    "name": "Russell Westbrook",
-    "number": 0,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder",
-      "Wizards",
-      "Lakers",
-      "Clippers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "2x Scoring Champ",
-      "6x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2017
-  },
-  {
-    "entryId": "allen-iverson-76ers-2001-athletic-freaks",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "2x Scoring Champ",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2001
-  },
-  {
-    "entryId": "derrick-rose-bulls-2011-athletic-freaks",
-    "playerId": 337,
-    "name": "Derrick Rose",
-    "number": 1,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Knicks",
-      "Timberwolves",
+      "Clippers",
       "Pistons",
-      "Grizzlies"
+      "Nets",
+      "Celtics"
     ],
-    "rating": 94,
+    "rating": 91,
     "accolades": [
-      "MVP",
-      "All-NBA",
-      "Rookie of the Year"
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2011
+    "draftYear": 2009,
+    "season": 2015
+  },
+  {
+    "entryId": "blake-griffin-clippers-2014-athletic-freaks",
+    "playerId": 69,
+    "name": "Blake Griffin",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Pistons",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2014
   },
   {
     "entryId": "dominique-wilkins-hawks-1986-athletic-freaks",
@@ -354,10 +927,13 @@
     "positions": [
       "SF"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Hawks",
     "teams": [
-      "Hawks"
+      "Hawks",
+      "Celtics",
+      "Spurs",
+      "Magic"
     ],
     "rating": 91,
     "accolades": [
@@ -367,6 +943,7 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1986
   },
   {
@@ -380,7 +957,8 @@
     "era": "2020s",
     "team": "Grizzlies",
     "teams": [
-      "Grizzlies"
+      "Grizzlies",
+      "Trail Blazers"
     ],
     "rating": 91,
     "accolades": [
@@ -390,33 +968,193 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 2019,
     "season": 2022
   },
   {
-    "entryId": "jason-kidd-nets-2002-athletic-freaks",
-    "playerId": 74,
-    "name": "Jason Kidd",
-    "number": 5,
+    "entryId": "vince-carter-nets-2006-athletic-freaks",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
     "positions": [
-      "PG"
+      "SG",
+      "SF"
     ],
-    "era": "2000s",
+    "era": "1990s-2020s",
     "team": "Nets",
     "teams": [
       "Nets",
+      "Raptors",
+      "Magic",
       "Mavericks",
-      "Suns",
-      "Knicks"
+      "Grizzlies",
+      "Kings",
+      "Hawks"
     ],
-    "rating": 94,
+    "rating": 91,
     "accolades": [
-      "4x All-NBA",
+      "2x All-NBA",
       "Rookie of the Year",
-      "5x All-Star"
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2002
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "ben-simmons-76ers-2021-athletic-freaks",
+    "playerId": 397,
+    "name": "Ben Simmons",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "dominique-wilkins-hawks-1993-athletic-freaks",
+    "playerId": 38,
+    "name": "Dominique Wilkins",
+    "number": 21,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "Spurs",
+      "Magic"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "ben-simmons-76ers-2020-athletic-freaks",
+    "playerId": 397,
+    "name": "Ben Simmons",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "ja-morant-grizzlies-2023-athletic-freaks",
+    "playerId": 164,
+    "name": "Ja Morant",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Trail Blazers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2023
+  },
+  {
+    "entryId": "john-wall-wizards-2018-athletic-freaks",
+    "playerId": 188,
+    "name": "John Wall",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "john-wall-wizards-2017-athletic-freaks",
+    "playerId": 188,
+    "name": "John Wall",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
   },
   {
     "entryId": "zion-williamson-pelicans-2021-athletic-freaks",
@@ -437,130 +1175,30 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 2019,
     "season": 2021
   },
   {
-    "entryId": "dwight-howard-magic-2009-athletic-freaks",
-    "playerId": 57,
-    "name": "Dwight Howard",
-    "number": 12,
+    "entryId": "zion-williamson-pelicans-2023-athletic-freaks",
+    "playerId": 169,
+    "name": "Zion Williamson",
+    "number": 1,
     "positions": [
-      "C"
+      "PF"
     ],
-    "era": "2000s",
-    "team": "Magic",
+    "era": "2020s",
+    "team": "Pelicans",
     "teams": [
-      "Magic",
-      "Lakers",
-      "Rockets"
+      "Pelicans"
     ],
-    "rating": 94,
+    "rating": 88,
     "accolades": [
-      "DPOY",
-      "3x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2009
-  },
-  {
-    "entryId": "vince-carter-raptors-2001-athletic-freaks",
-    "playerId": 55,
-    "name": "Vince Carter",
-    "number": 15,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Nets",
-      "Suns"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
       "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2001
-  },
-  {
-    "entryId": "blake-griffin-clippers-2014-athletic-freaks",
-    "playerId": 69,
-    "name": "Blake Griffin",
-    "number": 32,
-    "positions": [
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Clippers",
-    "teams": [
-      "Clippers",
-      "Pistons"
-    ],
-    "rating": 91,
-    "accolades": [
-      "3x All-NBA",
-      "Rookie of the Year",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2014
-  },
-  {
-    "entryId": "john-wall-wizards-2015-athletic-freaks",
-    "playerId": 188,
-    "name": "John Wall",
-    "number": 2,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Wizards",
-    "teams": [
-      "Wizards",
-      "Rockets",
-      "Clippers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x All-Star",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2015
-  },
-  {
-    "entryId": "ben-simmons-76ers-2021-athletic-freaks",
-    "playerId": 397,
-    "name": "Ben Simmons",
-    "number": 25,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "Australia",
-    "rings": 0,
-    "season": 2021
+    "draftYear": 2019,
+    "season": 2023
   },
   {
     "entryId": "nate-robinson-knicks-2009-athletic-freaks",
@@ -570,17 +1208,46 @@
     "positions": [
       "PG"
     ],
-    "era": "2000s",
+    "era": "2000s-2010s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Celtics",
-      "Bulls"
+      "Warriors",
+      "Bulls",
+      "Nuggets",
+      "Pelicans"
     ],
     "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2009
+  },
+  {
+    "entryId": "nate-robinson-bulls-2013-athletic-freaks",
+    "playerId": 126,
+    "name": "Nate Robinson",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Celtics",
+      "Warriors",
+      "Nuggets",
+      "Pelicans"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
   }
 ]

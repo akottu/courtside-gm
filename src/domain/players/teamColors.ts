@@ -60,6 +60,24 @@ export const TEAM_COLORS: Record<string, TeamColors> = {
   Tams: { primary: "#003DA5", secondary: "#FF8200" },
   Cougars: { primary: "#003DA5", secondary: "#007A33" },
   Olympians: { primary: "#B22234", secondary: "#1D2D5C" },
+  // Old BAA, NBA and ABA teams (season versions wear their own team).
+  Buccaneers: { primary: "#002D62", secondary: "#C8102E" },
+  Stars: { primary: "#0033A0", secondary: "#C8102E" },
+  Bombers: { primary: "#0C2340", secondary: "#C8102E" },
+  Blackhawks: { primary: "#C8102E", secondary: "#000000" },
+  Steamrollers: { primary: "#1F4E79", secondary: "#B0B7BC" },
+  Rebels: { primary: "#C8102E", secondary: "#0C2340" },
+  Muskies: { primary: "#00563F", secondary: "#B0B7BC" },
+  Falcons: { primary: "#6CACE4", secondary: "#0C2340" },
+  Ironmen: { primary: "#000000", secondary: "#FFB81C" },
+  Condors: { primary: "#00205B", secondary: "#FFB81C" },
+  Pros: { primary: "#00843D", secondary: "#FFC72C" },
+  Conquistadors: { primary: "#F1A40F", secondary: "#2E2D80" },
+  Huskies: { primary: "#002F6C", secondary: "#B0B7BC" },
+  Amigos: { primary: "#E35205", secondary: "#002F6C" },
+  Jets: { primary: "#00205B", secondary: "#C8102E" },
+  "Red Skins": { primary: "#C8102E", secondary: "#000000" },
+  Americans: { primary: "#C8102E", secondary: "#002F6C" },
 };
 
 // Used when a team isn't in the table, or a player has no teams listed —

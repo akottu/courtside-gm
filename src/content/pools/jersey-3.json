@@ -1,30 +1,5 @@
 [
   {
-    "entryId": "dwyane-wade-heat-2006-jersey-3",
-    "playerId": 20,
-    "name": "Dwyane Wade",
-    "number": 3,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Heat",
-    "teams": [
-      "Heat"
-    ],
-    "rating": 96,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 2003,
-    "season": 2006
-  },
-  {
     "entryId": "chris-paul-hornets-2008-jersey-3",
     "playerId": 27,
     "name": "Chris Paul",
@@ -32,13 +7,16 @@
     "positions": [
       "PG"
     ],
-    "era": "2000s",
+    "era": "2000s-2020s",
     "team": "Hornets",
     "teams": [
       "Hornets",
       "Clippers",
       "Rockets",
-      "Suns"
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
     ],
     "rating": 96,
     "accolades": [
@@ -52,29 +30,31 @@
     "season": 2008
   },
   {
-    "entryId": "allen-iverson-76ers-2001-jersey-3",
-    "playerId": 33,
-    "name": "Allen Iverson",
+    "entryId": "dwyane-wade-heat-2006-jersey-3",
+    "playerId": 20,
+    "name": "Dwyane Wade",
     "number": 3,
     "positions": [
       "SG",
       "PG"
     ],
-    "era": "2000s",
-    "team": "76ers",
+    "era": "2000s-2010s",
+    "team": "Heat",
     "teams": [
-      "76ers"
+      "Heat",
+      "Bulls",
+      "Cavaliers"
     ],
-    "rating": 94,
+    "rating": 96,
     "accolades": [
-      "MVP",
-      "2x Scoring Champ",
-      "3x All-NBA"
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 1996,
-    "season": 2001
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2006
   },
   {
     "entryId": "anthony-davis-lakers-2020-jersey-3",
@@ -85,11 +65,14 @@
       "PF",
       "C"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Lakers",
     "teams": [
       "Lakers",
-      "Hornets/Pelicans"
+      "Hornets",
+      "Pelicans",
+      "Mavericks",
+      "Wizards"
     ],
     "rating": 95,
     "accolades": [
@@ -103,7 +86,34 @@
     "season": 2020
   },
   {
-    "entryId": "ben-wallace-pistons-2003-jersey-3",
+    "entryId": "allen-iverson-76ers-2001-jersey-3",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2001
+  },
+  {
+    "entryId": "ben-wallace-pistons-2004-jersey-3",
     "playerId": 54,
     "name": "Ben Wallace",
     "number": 3,
@@ -111,24 +121,162 @@
       "C",
       "PF"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Pistons",
     "teams": [
-      "Pistons"
+      "Pistons",
+      "Bullets",
+      "Wizards",
+      "Magic",
+      "Bulls",
+      "Cavaliers"
     ],
     "rating": 93,
     "accolades": [
+      "Champion",
       "2x DPOY",
-      "2x All-NBA",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "dana-barros-76ers-1995-jersey-3",
+    "playerId": 430,
+    "name": "Dana Barros",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "SuperSonics",
+      "Celtics",
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Most Improved",
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2003
+    "season": 1995
   },
   {
-    "entryId": "steve-francis-rockets-2001-jersey-3",
+    "entryId": "george-hill-pacers-2013-jersey-3",
+    "playerId": 2861,
+    "name": "George Hill",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Spurs",
+      "Jazz",
+      "Kings",
+      "Bucks",
+      "Thunder"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2013
+  },
+  {
+    "entryId": "gerald-wallace-bobcats-2010-jersey-3",
+    "playerId": 388,
+    "name": "Gerald Wallace",
+    "number": 3,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Kings",
+      "Trail Blazers",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "john-starks-knicks-1994-jersey-3",
+    "playerId": 467,
+    "name": "John Starks",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "stephon-marbury-knicks-2005-jersey-3",
+    "playerId": 127,
+    "name": "Stephon Marbury",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Timberwolves",
+      "Nets",
+      "Suns",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "steve-francis-rockets-2003-jersey-3",
     "playerId": 106,
     "name": "Steve Francis",
     "number": 3,
@@ -140,39 +288,125 @@
     "team": "Rockets",
     "teams": [
       "Rockets",
-      "Magic"
+      "Magic",
+      "Knicks"
     ],
     "rating": 89,
     "accolades": [
-      "Rookie of the Year"
+      "Rookie of the Year",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2001
+    "season": 2003
   },
   {
-    "entryId": "stephon-marbury-timberwolves-1998-jersey-3",
-    "playerId": 127,
-    "name": "Stephon Marbury",
+    "entryId": "boris-diaw-suns-2006-jersey-3",
+    "playerId": 406,
+    "name": "Boris Diaw",
     "number": 3,
     "positions": [
-      "PG"
+      "PF",
+      "C",
+      "SF"
     ],
-    "era": "1990s",
-    "team": "Timberwolves",
+    "era": "2000s-2010s",
+    "team": "Suns",
     "teams": [
-      "Timberwolves",
-      "Nets",
       "Suns",
-      "Knicks"
+      "Hawks",
+      "Bobcats",
+      "Spurs",
+      "Jazz"
     ],
-    "rating": 80,
+    "rating": 88,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "bradley-beal-wizards-2021-jersey-3",
+    "playerId": 189,
+    "name": "Bradley Beal",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "bryon-russell-jazz-1999-jersey-3",
+    "playerId": 475,
+    "name": "Bryon Russell",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Wizards",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 88,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1998
+    "season": 1999
+  },
+  {
+    "entryId": "caron-butler-wizards-2008-jersey-3",
+    "playerId": 377,
+    "name": "Caron Butler",
+    "number": 3,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Heat",
+      "Lakers",
+      "Mavericks",
+      "Clippers",
+      "Thunder",
+      "Pistons",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
   },
   {
     "entryId": "dale-ellis-supersonics-1989-jersey-3",
@@ -183,11 +417,14 @@
       "SG",
       "SF"
     ],
-    "era": "1980s",
+    "era": "1980s-2000s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
-      "Bucks"
+      "Mavericks",
+      "Bucks",
+      "Spurs",
+      "Nuggets"
     ],
     "rating": 88,
     "accolades": [
@@ -201,187 +438,6 @@
     "season": 1989
   },
   {
-    "entryId": "cj-mccollum-trail-blazers-2019-jersey-3",
-    "playerId": 151,
-    "name": "CJ McCollum",
-    "number": 3,
-    "positions": [
-      "SG",
-      "SF",
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Pelicans"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Most Improved"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2019
-  },
-  {
-    "entryId": "bradley-beal-wizards-2018-jersey-3",
-    "playerId": 189,
-    "name": "Bradley Beal",
-    "number": 3,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Wizards",
-    "teams": [
-      "Wizards",
-      "Suns"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2018
-  },
-  {
-    "entryId": "drazen-petrovic-nets-1993-jersey-3",
-    "playerId": 195,
-    "name": "Drazen Petrovic",
-    "number": 3,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Nets",
-    "teams": [
-      "Nets"
-    ],
-    "rating": 84,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1993
-  },
-  {
-    "entryId": "marcus-banks-celtics-2006-jersey-3",
-    "playerId": 247,
-    "name": "Marcus Banks",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Timberwolves",
-      "Suns",
-      "Heat"
-    ],
-    "rating": 65,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2006
-  },
-  {
-    "entryId": "trajan-langdon-cavaliers-2001-jersey-3",
-    "playerId": 248,
-    "name": "Trajan Langdon",
-    "number": 21,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers"
-    ],
-    "rating": 72,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2001
-  },
-  {
-    "entryId": "perry-jones-iii-thunder-2014-jersey-3",
-    "playerId": 251,
-    "name": "Perry Jones III",
-    "number": 3,
-    "positions": [
-      "PF",
-      "C",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder",
-      "Celtics"
-    ],
-    "rating": 60,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2014
-  },
-  {
-    "entryId": "josh-giddey-thunder-2024-jersey-3",
-    "playerId": 294,
-    "name": "Josh Giddey",
-    "number": 3,
-    "positions": [
-      "SG",
-      "SF",
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder",
-      "Bulls"
-    ],
-    "rating": 82,
-    "accolades": [],
-    "country": "Australia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2024
-  },
-  {
-    "entryId": "keyonte-george-jazz-2026-jersey-3",
-    "playerId": 317,
-    "name": "Keyonte George",
-    "number": 3,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz"
-    ],
-    "rating": 78,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2026
-  },
-  {
     "entryId": "dennis-johnson-celtics-1986-jersey-3",
     "playerId": 321,
     "name": "Dennis Johnson",
@@ -390,7 +446,7 @@
       "PG",
       "SG"
     ],
-    "era": "1980s",
+    "era": "1970s-1990s",
     "team": "Celtics",
     "teams": [
       "Celtics",
@@ -409,107 +465,124 @@
     "season": 1986
   },
   {
-    "entryId": "shareef-abdur-rahim-grizzlies-2000-jersey-3",
-    "playerId": 368,
-    "name": "Shareef Abdur-Rahim",
+    "entryId": "eddie-johnson-hawks-1980-jersey-3",
+    "playerId": 3122,
+    "name": "Eddie Johnson",
     "number": 3,
     "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Grizzlies",
-    "teams": [
-      "Grizzlies",
-      "Hawks",
-      "Trail Blazers",
-      "Kings"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2000
-  },
-  {
-    "entryId": "caron-butler-wizards-2008-jersey-3",
-    "playerId": 377,
-    "name": "Caron Butler",
-    "number": 3,
-    "positions": [
-      "SF",
       "SG"
     ],
-    "era": "2000s",
-    "team": "Wizards",
+    "era": "1970s-1980s",
+    "team": "Hawks",
     "teams": [
-      "Wizards",
-      "Heat",
-      "Lakers",
-      "Mavericks",
-      "Clippers",
-      "Bucks",
-      "Thunder",
-      "Pistons",
-      "Kings"
+      "Hawks",
+      "SuperSonics"
     ],
     "rating": 88,
     "accolades": [
-      "2x All-Star"
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1980
+  },
+  {
+    "entryId": "ernie-calverley-steamrollers-1947-jersey-3",
+    "playerId": 1626,
+    "name": "Ernie Calverley",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Steamrollers",
+    "teams": [
+      "Steamrollers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2008
+    "season": 1947
   },
   {
-    "entryId": "gerald-wallace-kings-2002-jersey-3",
-    "playerId": 388,
-    "name": "Gerald Wallace",
+    "entryId": "josh-hart-knicks-2025-jersey-3",
+    "playerId": 594,
+    "name": "Josh Hart",
     "number": 3,
     "positions": [
-      "SF",
       "SG",
-      "PF"
+      "SF"
     ],
-    "era": "2000s",
-    "team": "Kings",
+    "era": "2010s-2020s",
+    "team": "Knicks",
     "teams": [
-      "Kings",
-      "Bobcats",
-      "Trail Blazers",
-      "Nets",
-      "Celtics"
+      "Knicks",
+      "Lakers",
+      "Pelicans",
+      "Trail Blazers"
     ],
-    "rating": 61,
+    "rating": 87,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2002
+    "season": 2025
   },
   {
-    "entryId": "keldon-johnson-spurs-2022-jersey-3",
-    "playerId": 420,
-    "name": "Keldon Johnson",
+    "entryId": "steve-smith-heat-1994-jersey-3",
+    "playerId": 197,
+    "name": "Steve Smith",
     "number": 3,
     "positions": [
-      "SF",
-      "PF",
       "SG"
     ],
-    "era": "2020s",
-    "team": "Spurs",
+    "era": "1990s-2000s",
+    "team": "Heat",
     "teams": [
-      "Spurs"
+      "Heat",
+      "Hawks",
+      "Trail Blazers",
+      "Spurs",
+      "Hornets",
+      "Bobcats"
     ],
-    "rating": 75,
+    "rating": 87,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2022
+    "season": 1994
+  },
+  {
+    "entryId": "cj-mccollum-trail-blazers-2021-jersey-3",
+    "playerId": 151,
+    "name": "CJ McCollum",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Pelicans",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
   },
   {
     "entryId": "cliff-robinson-trail-blazers-1994-jersey-3",
@@ -521,7 +594,7 @@
       "PF",
       "SF"
     ],
-    "era": "1990s",
+    "era": "1990s-2000s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
@@ -541,57 +614,133 @@
     "season": 1994
   },
   {
-    "entryId": "terry-rozier-hornets-2021-jersey-3",
-    "playerId": 447,
-    "name": "Terry Rozier",
+    "entryId": "dennis-scott-magic-1996-jersey-3",
+    "playerId": 4804,
+    "name": "Dennis Scott",
     "number": 3,
     "positions": [
-      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Mavericks",
+      "Timberwolves",
+      "Grizzlies"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1996
+  },
+  {
+    "entryId": "eric-murdock-bucks-1993-jersey-3",
+    "playerId": 4026,
+    "name": "Eric Murdock",
+    "number": 3,
+    "positions": [
       "PG"
     ],
-    "era": "2020s",
-    "team": "Hornets",
+    "era": "1990s-2000s",
+    "team": "Bucks",
     "teams": [
-      "Hornets",
-      "Celtics",
-      "Heat"
+      "Bucks",
+      "Jazz",
+      "Grizzlies",
+      "Nuggets",
+      "Heat",
+      "Nets",
+      "Clippers"
     ],
-    "rating": 83,
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1993
+  },
+  {
+    "entryId": "isaiah-thomas-suns-2015-jersey-3",
+    "playerId": 392,
+    "name": "Isaiah Thomas",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Kings",
+      "Celtics",
+      "Lakers",
+      "Nuggets",
+      "Wizards",
+      "Pelicans",
+      "Hornets"
+    ],
+    "rating": 86,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2021
+    "season": 2015
   },
   {
-    "entryId": "john-starks-knicks-1994-jersey-3",
-    "playerId": 467,
-    "name": "John Starks",
+    "entryId": "kyle-lowry-raptors-2013-jersey-3",
+    "playerId": 64,
+    "name": "Kyle Lowry",
     "number": 3,
     "positions": [
-      "SG",
       "PG"
     ],
-    "era": "1990s",
-    "team": "Knicks",
+    "era": "2000s-2020s",
+    "team": "Raptors",
     "teams": [
-      "Knicks",
-      "Warriors",
-      "Bulls",
-      "Jazz"
+      "Raptors",
+      "Grizzlies",
+      "Rockets",
+      "Heat",
+      "76ers"
     ],
-    "rating": 89,
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "shareef-abdur-rahim-hawks-2002-jersey-3",
+    "playerId": 368,
+    "name": "Shareef Abdur-Rahim",
+    "number": 3,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Grizzlies",
+      "Trail Blazers",
+      "Kings"
+    ],
+    "rating": 86,
     "accolades": [
-      "All-Star",
-      "All-Defense"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1994
+    "season": 2002
   },
   {
-    "entryId": "craig-ehlo-rockets-1986-jersey-3",
+    "entryId": "craig-ehlo-hawks-1994-jersey-3",
     "playerId": 474,
     "name": "Craig Ehlo",
     "number": 3,
@@ -599,165 +748,42 @@
       "SG",
       "SF"
     ],
-    "era": "1980s",
-    "team": "Rockets",
+    "era": "1980s-1990s",
+    "team": "Hawks",
     "teams": [
+      "Hawks",
       "Rockets",
       "Cavaliers",
-      "Hawks",
       "SuperSonics"
     ],
-    "rating": 70,
+    "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1986
+    "season": 1994
   },
   {
-    "entryId": "nerlens-noel-knicks-2021-jersey-3",
-    "playerId": 509,
-    "name": "Nerlens Noel",
+    "entryId": "elmore-smith-bucks-1976-jersey-3",
+    "playerId": 4971,
+    "name": "Elmore Smith",
     "number": 3,
     "positions": [
-      "C",
-      "PF"
+      "C"
     ],
-    "era": "2020s",
-    "team": "Knicks",
+    "era": "1970s",
+    "team": "Bucks",
     "teams": [
-      "Knicks",
-      "76ers",
-      "Mavericks",
-      "Thunder",
-      "Pistons",
+      "Bucks",
+      "Braves",
+      "Lakers",
       "Cavaliers"
     ],
-    "rating": 78,
+    "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 2021
-  },
-  {
-    "entryId": "jordan-poole-warriors-2022-jersey-3",
-    "playerId": 511,
-    "name": "Jordan Poole",
-    "number": 3,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Wizards"
-    ],
-    "rating": 84,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2022
-  },
-  {
-    "entryId": "trae-young-wizards-2027-jersey-3",
-    "playerId": 170,
-    "name": "Trae Young",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Wizards",
-    "teams": [
-      "Wizards",
-      "Hawks"
-    ],
-    "rating": 76,
-    "accolades": [
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2027
-  },
-  {
-    "entryId": "rex-chapman-hornets-1991-jersey-3",
-    "playerId": 636,
-    "name": "Rex Chapman",
-    "number": 3,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets",
-      "Wizards",
-      "Heat",
-      "Suns"
-    ],
-    "rating": 74,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1991
-  },
-  {
-    "entryId": "quentin-richardson-suns-2005-jersey-3",
-    "playerId": 632,
-    "name": "Quentin Richardson",
-    "number": 3,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2000s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Clippers",
-      "Knicks",
-      "Heat"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2005
-  },
-  {
-    "entryId": "og-anunoby-raptors-2021-jersey-3",
-    "playerId": 279,
-    "name": "OG Anunoby",
-    "number": 3,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Knicks"
-    ],
-    "rating": 83,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2021
+    "draftYear": 1971,
+    "season": 1976
   }
 ]

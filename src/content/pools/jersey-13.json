@@ -1,55 +1,89 @@
 [
   {
-    "entryId": "wilt-chamberlain-warriors-1964-jersey-13",
+    "entryId": "wilt-chamberlain-76ers-1967-jersey-13",
     "playerId": 4,
     "name": "Wilt Chamberlain",
     "number": 13,
     "positions": [
       "C"
     ],
-    "era": "1960s",
-    "team": "Warriors",
+    "era": "1960s-1970s",
+    "team": "76ers",
     "teams": [
-      "Warriors",
       "76ers",
+      "Warriors",
       "Lakers"
     ],
-    "rating": 96,
+    "rating": 97,
     "accolades": [
-      "MVP",
-      "5x Scoring Champ",
-      "5x All-NBA"
+      "3x MVP",
+      "Champion",
+      "7x Scoring Champ"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 1964
+    "rings": 1,
+    "draftYear": null,
+    "season": 1967
   },
   {
-    "entryId": "james-harden-rockets-2018-jersey-13",
+    "entryId": "james-harden-rockets-2019-jersey-13",
     "playerId": 26,
     "name": "James Harden",
     "number": 13,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Rockets",
     "teams": [
       "Rockets",
       "Thunder",
+      "Nets",
       "76ers",
-      "Clippers"
+      "Clippers",
+      "Cavaliers"
     ],
     "rating": 95,
     "accolades": [
       "MVP",
-      "Scoring Champ",
-      "5x All-NBA"
+      "2x Scoring Champ",
+      "6x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2018
+    "draftYear": 2009,
+    "season": 2019
+  },
+  {
+    "entryId": "paul-george-thunder-2019-jersey-13",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Pacers",
+      "Clippers",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "5x All-NBA",
+      "Most Improved",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
   },
   {
     "entryId": "steve-nash-suns-2005-jersey-13",
@@ -59,11 +93,12 @@
     "positions": [
       "PG"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Suns",
     "teams": [
       "Suns",
-      "Mavericks"
+      "Mavericks",
+      "Lakers"
     ],
     "rating": 94,
     "accolades": [
@@ -73,7 +108,35 @@
     ],
     "country": "Canada",
     "rings": 0,
+    "draftYear": 1996,
     "season": 2005
+  },
+  {
+    "entryId": "joakim-noah-bulls-2014-jersey-13",
+    "playerId": 4127,
+    "name": "Joakim Noah",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Grizzlies",
+      "Clippers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
   },
   {
     "entryId": "bam-adebayo-heat-2020-jersey-13",
@@ -84,7 +147,7 @@
       "PF",
       "C"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Heat",
     "teams": [
       "Heat"
@@ -96,35 +159,35 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2020
   },
   {
-    "entryId": "paul-george-pacers-2016-jersey-13",
-    "playerId": 68,
-    "name": "Paul George",
+    "entryId": "doug-christie-kings-2003-jersey-13",
+    "playerId": 1730,
+    "name": "Doug Christie",
     "number": 13,
     "positions": [
-      "SF",
-      "PF",
       "SG"
     ],
-    "era": "2010s",
-    "team": "Pacers",
+    "era": "1990s-2000s",
+    "team": "Kings",
     "teams": [
-      "Pacers",
-      "Thunder",
-      "Clippers",
-      "76ers"
+      "Kings",
+      "Lakers",
+      "Knicks",
+      "Raptors",
+      "Mavericks",
+      "Clippers"
     ],
-    "rating": 92,
+    "rating": 89,
     "accolades": [
-      "3x All-NBA",
-      "Most Improved",
-      "3x All-Star"
+      "3x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2016
+    "draftYear": 1992,
+    "season": 2003
   },
   {
     "entryId": "jaren-jackson-jr-grizzlies-2023-jersey-13",
@@ -135,10 +198,11 @@
       "C",
       "PF"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Grizzlies",
     "teams": [
-      "Grizzlies"
+      "Grizzlies",
+      "Jazz"
     ],
     "rating": 89,
     "accolades": [
@@ -148,50 +212,165 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2023
   },
   {
-    "entryId": "keegan-murray-kings-2024-jersey-13",
-    "playerId": 314,
-    "name": "Keegan Murray",
+    "entryId": "mark-jackson-pacers-1999-jersey-13",
+    "playerId": 3027,
+    "name": "Mark Jackson",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Knicks",
+      "Clippers",
+      "Nuggets",
+      "Raptors",
+      "Jazz",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1999
+  },
+  {
+    "entryId": "ray-williams-nets-1982-jersey-13",
+    "playerId": 5658,
+    "name": "Ray Williams",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Knicks",
+      "Kings",
+      "Celtics",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1982
+  },
+  {
+    "entryId": "frankie-brian-blackhawks-1951-jersey-13",
+    "playerId": 1456,
+    "name": "Frankie Brian",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Blackhawks",
+    "teams": [
+      "Blackhawks",
+      "Packers",
+      "Pistons"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "kendall-gill-nets-1997-jersey-13",
+    "playerId": 491,
+    "name": "Kendall Gill",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Hornets",
+      "SuperSonics",
+      "Heat",
+      "Timberwolves",
+      "Bulls",
+      "Bucks"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "glenn-robinson-bucks-1999-jersey-13",
+    "playerId": 4629,
+    "name": "Glenn Robinson",
     "number": 13,
     "positions": [
       "SF",
       "PF"
     ],
-    "era": "2020s",
-    "team": "Kings",
+    "era": "1990s-2000s",
+    "team": "Bucks",
     "teams": [
-      "Kings"
+      "Bucks",
+      "Hawks",
+      "76ers",
+      "Spurs"
     ],
-    "rating": 74,
+    "rating": 86,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2024
+    "draftYear": 1994,
+    "season": 1999
   },
   {
-    "entryId": "mehmet-okur-pistons-2004-jersey-13",
-    "playerId": 387,
-    "name": "Mehmet Okur",
+    "entryId": "malcolm-brogdon-bucks-2019-jersey-13",
+    "playerId": 1475,
+    "name": "Malcolm Brogdon",
     "number": 13,
     "positions": [
-      "PF",
-      "C"
+      "SG",
+      "PG"
     ],
-    "era": "2000s",
-    "team": "Pistons",
+    "era": "2010s-2020s",
+    "team": "Bucks",
     "teams": [
-      "Pistons",
-      "Jazz"
+      "Bucks",
+      "Pacers",
+      "Celtics",
+      "Trail Blazers",
+      "Wizards"
     ],
-    "rating": 81,
+    "rating": 86,
     "accolades": [
-      "Champion"
+      "Rookie of the Year"
     ],
-    "country": "Turkey",
-    "rings": 1,
-    "season": 2004
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2016,
+    "season": 2019
   },
   {
     "entryId": "bogdan-bogdanovic-hawks-2021-jersey-13",
@@ -202,107 +381,377 @@
       "SG",
       "SF"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Hawks",
     "teams": [
       "Hawks",
-      "Kings"
+      "Kings",
+      "Clippers",
+      "Rockets"
     ],
     "rating": 85,
     "accolades": [],
     "country": "Serbia",
     "rings": 0,
+    "draftYear": null,
     "season": 2021
   },
   {
-    "entryId": "kendall-gill-hornets-1996-jersey-13",
-    "playerId": 491,
-    "name": "Kendall Gill",
+    "entryId": "dave-twardzik-trail-blazers-1977-jersey-13",
+    "playerId": 5337,
+    "name": "Dave Twardzik",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Squires"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1972,
+    "season": 1977
+  },
+  {
+    "entryId": "delonte-west-cavaliers-2009-jersey-13",
+    "playerId": 5534,
+    "name": "Delonte West",
     "number": 13,
     "positions": [
       "SG",
-      "SF"
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Celtics",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2009
+  },
+  {
+    "entryId": "jalen-brunson-mavericks-2022-jersey-13",
+    "playerId": 177,
+    "name": "Jalen Brunson",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "james-silas-spurs-1976-jersey-13",
+    "playerId": 4889,
+    "name": "James Silas",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Chaparrals",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1976
+  },
+  {
+    "entryId": "mehmet-okur-jazz-2007-jersey-13",
+    "playerId": 387,
+    "name": "Mehmet Okur",
+    "number": 13,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Pistons",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "Turkey",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "slick-watts-supersonics-1976-jersey-13",
+    "playerId": 5496,
+    "name": "Slick Watts",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Jazz",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "ar-nas-mar-iulionis-warriors-1992-jersey-13",
+    "playerId": 3665,
+    "name": "Šarūnas Marčiulionis",
+    "number": 13,
+    "positions": [
+      "SG"
     ],
     "era": "1990s",
-    "team": "Hornets",
+    "team": "Warriors",
     "teams": [
-      "Hornets",
+      "Warriors",
       "SuperSonics",
-      "Nets",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1992
+  },
+  {
+    "entryId": "harry-boykoff-hawks-1950-jersey-13",
+    "playerId": 1412,
+    "name": "Harry Boykoff",
+    "number": 13,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "mike-james-raptors-2006-jersey-13",
+    "playerId": 3058,
+    "name": "Mike James",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
       "Heat",
+      "Celtics",
+      "Rockets",
       "Timberwolves",
+      "Hornets",
+      "Wizards",
       "Bulls",
-      "Bucks"
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "tristan-thompson-cavaliers-2016-jersey-13",
+    "playerId": 5245,
+    "name": "Tristan Thompson",
+    "number": 13,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Celtics",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2016
+  },
+  {
+    "entryId": "ayo-dosunmu-timberwolves-2027-jersey-13",
+    "playerId": 522,
+    "name": "Ayo Dosunmu",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Bulls"
     ],
     "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 1996
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "marcus-morris-knicks-2020-jersey-13",
-    "playerId": 148,
-    "name": "Marcus Morris",
+    "entryId": "bobby-phills-hornets-1999-jersey-13",
+    "playerId": 4370,
+    "name": "Bobby Phills",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Cavaliers"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1999
+  },
+  {
+    "entryId": "ed-peterson-nationals-1950-jersey-13",
+    "playerId": 4354,
+    "name": "Ed Peterson",
+    "number": 13,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Blackhawks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "marcus-morris-sr-knicks-2020-jersey-13",
+    "playerId": 607,
+    "name": "Marcus Morris Sr.",
     "number": 13,
     "positions": [
       "PF",
       "SF"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Knicks",
     "teams": [
       "Knicks",
+      "Rockets",
       "Suns",
       "Pistons",
-      "Clippers"
+      "Celtics",
+      "Clippers",
+      "76ers"
     ],
     "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2020
   },
   {
-    "entryId": "luc-longley-timberwolves-1994-jersey-13",
-    "playerId": 471,
-    "name": "Luc Longley",
+    "entryId": "george-ratkovicz-hawks-1953-jersey-13",
+    "playerId": 4508,
+    "name": "George Ratkovicz",
     "number": 13,
     "positions": [
-      "C"
+      "PF"
     ],
-    "era": "1990s",
-    "team": "Timberwolves",
+    "era": "1950s",
+    "team": "Hawks",
     "teams": [
-      "Timberwolves",
-      "Bulls",
-      "Suns"
+      "Hawks",
+      "Nationals"
     ],
-    "rating": 66,
+    "rating": 82,
     "accolades": [],
-    "country": "Australia",
+    "country": "",
     "rings": 0,
-    "season": 1994
-  },
-  {
-    "entryId": "patrick-o-bryant-raptors-2010-jersey-13",
-    "playerId": 233,
-    "name": "Patrick O'Bryant",
-    "number": 13,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Warriors",
-      "Celtics"
-    ],
-    "rating": 60,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2010
+    "draftYear": null,
+    "season": 1953
   }
 ]

@@ -1,5 +1,87 @@
 [
   {
+    "entryId": "kareem-abdul-jabbar-bucks-1971-backpicks-goat",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "lebron-james-heat-2013-backpicks-goat",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "lebron-james-heat-2012-backpicks-goat",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2012
+  },
+  {
     "entryId": "michael-jordan-bulls-1991-backpicks-goat",
     "playerId": 1,
     "name": "Michael Jordan",
@@ -7,7 +89,7 @@
     "positions": [
       "SG"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -21,153 +103,32 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": 1984,
     "season": 1991
   },
   {
-    "entryId": "lebron-james-cavaliers-2009-backpicks-goat",
-    "playerId": 2,
-    "name": "LeBron James",
-    "number": 23,
-    "positions": [
-      "SF",
-      "PF",
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2009
-  },
-  {
-    "entryId": "kareem-abdul-jabbar-lakers-1977-backpicks-goat",
-    "playerId": 3,
-    "name": "Kareem Abdul-Jabbar",
-    "number": 33,
+    "entryId": "nikola-jokic-nuggets-2023-backpicks-goat",
+    "playerId": 8,
+    "name": "Nikola Jokic",
+    "number": 15,
     "positions": [
       "C"
     ],
-    "era": "1970s",
-    "team": "Lakers",
+    "era": "2010s-2020s",
+    "team": "Nuggets",
     "teams": [
-      "Lakers",
-      "Bucks"
+      "Nuggets"
     ],
-    "rating": 96,
+    "rating": 99,
     "accolades": [
-      "5x MVP",
+      "2x MVP",
       "Champion",
       "Finals MVP"
     ],
-    "country": "USA",
+    "country": "Serbia",
     "rings": 1,
-    "season": 1977
-  },
-  {
-    "entryId": "magic-johnson-lakers-1987-backpicks-goat",
-    "playerId": 6,
-    "name": "Magic Johnson",
-    "number": 32,
-    "positions": [
-      "PG",
-      "SF",
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "3x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "season": 1987
-  },
-  {
-    "entryId": "bill-russell-celtics-1965-backpicks-goat",
-    "playerId": 5,
-    "name": "Bill Russell",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 96,
-    "accolades": [
-      "5x MVP",
-      "8x Champion",
-      "8x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 8,
-    "season": 1965
-  },
-  {
-    "entryId": "larry-bird-celtics-1984-backpicks-goat",
-    "playerId": 7,
-    "name": "Larry Bird",
-    "number": 33,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "2x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "season": 1984
-  },
-  {
-    "entryId": "shaquille-o-neal-lakers-2000-backpicks-goat",
-    "playerId": 11,
-    "name": "Shaquille O'Neal",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Magic",
-      "Heat"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2000
+    "draftYear": null,
+    "season": 2023
   },
   {
     "entryId": "tim-duncan-spurs-2003-backpicks-goat",
@@ -178,7 +139,7 @@
       "PF",
       "C"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Spurs",
     "teams": [
       "Spurs"
@@ -191,7 +152,139 @@
     ],
     "country": "U.S. Virgin Islands",
     "rings": 2,
+    "draftYear": null,
     "season": 2003
+  },
+  {
+    "entryId": "larry-bird-celtics-1986-backpicks-goat",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "larry-bird-celtics-1984-backpicks-goat",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "michael-jordan-bulls-1998-backpicks-goat",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 98,
+    "accolades": [
+      "5x MVP",
+      "6x Champion",
+      "6x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1984,
+    "season": 1998
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-2000-backpicks-goat",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-2021-backpicks-goat",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Greece",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2021
   },
   {
     "entryId": "hakeem-olajuwon-rockets-1994-backpicks-goat",
@@ -201,10 +294,11 @@
     "positions": [
       "C"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Rockets",
     "teams": [
-      "Rockets"
+      "Rockets",
+      "Raptors"
     ],
     "rating": 97,
     "accolades": [
@@ -214,7 +308,533 @@
     ],
     "country": "Nigeria",
     "rings": 1,
+    "draftYear": null,
     "season": 1994
+  },
+  {
+    "entryId": "julius-erving-nets-1976-backpicks-goat",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 32,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Squires",
+      "76ers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x Champion",
+      "3x ABA MVP",
+      "5x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2009-backpicks-goat",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "magic-johnson-lakers-1987-backpicks-goat",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "moses-malone-76ers-1983-backpicks-goat",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 2,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Stars",
+      "Spirits",
+      "Rockets",
+      "Bullets",
+      "Hawks",
+      "Bucks",
+      "Spurs"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "nikola-jokic-nuggets-2025-backpicks-goat",
+    "playerId": 8,
+    "name": "Nikola Jokic",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Serbia",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-2002-backpicks-goat",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1992,
+    "season": 2002
+  },
+  {
+    "entryId": "stephen-curry-warriors-2015-backpicks-goat",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "wilt-chamberlain-76ers-1967-backpicks-goat",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Warriors",
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "7x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1967
+  },
+  {
+    "entryId": "bill-russell-celtics-1965-backpicks-goat",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "5x MVP",
+      "8x Champion",
+      "8x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 8,
+    "draftYear": null,
+    "season": 1965
+  },
+  {
+    "entryId": "chris-paul-hornets-2008-backpicks-goat",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2008
+  },
+  {
+    "entryId": "dwyane-wade-heat-2006-backpicks-goat",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2006
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-2020-backpicks-goat",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "DPOY",
+      "4x All-NBA"
+    ],
+    "country": "Greece",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "kareem-abdul-jabbar-lakers-1980-backpicks-goat",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Bucks"
+    ],
+    "rating": 96,
+    "accolades": [
+      "6x MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1980
+  },
+  {
+    "entryId": "kevin-garnett-celtics-2008-backpicks-goat",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Timberwolves",
+      "Nets"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "DPOY"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1995,
+    "season": 2008
+  },
+  {
+    "entryId": "kevin-garnett-timberwolves-2004-backpicks-goat",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics",
+      "Nets"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2004
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2010-backpicks-goat",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "5x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "magic-johnson-lakers-1982-backpicks-goat",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "rick-barry-warriors-1975-backpicks-goat",
+    "playerId": 94,
+    "name": "Rick Barry",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Oaks",
+      "Capitols",
+      "Nets",
+      "Rockets"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "stephen-curry-warriors-2016-backpicks-goat",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "tim-duncan-spurs-2005-backpicks-goat",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2005
   },
   {
     "entryId": "wilt-chamberlain-warriors-1964-backpicks-goat",
@@ -224,7 +844,7 @@
     "positions": [
       "C"
     ],
-    "era": "1960s",
+    "era": "1960s-1970s",
     "team": "Warriors",
     "teams": [
       "Warriors",
@@ -239,126 +859,8 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1964
-  },
-  {
-    "entryId": "kevin-durant-thunder-2014-backpicks-goat",
-    "playerId": 16,
-    "name": "Kevin Durant",
-    "number": 35,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "4x Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2014
-  },
-  {
-    "entryId": "stephen-curry-warriors-2015-backpicks-goat",
-    "playerId": 17,
-    "name": "Stephen Curry",
-    "number": 30,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2015
-  },
-  {
-    "entryId": "karl-malone-jazz-1997-backpicks-goat",
-    "playerId": 22,
-    "name": "Karl Malone",
-    "number": 32,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Lakers"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "10x All-NBA",
-      "10x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1997
-  },
-  {
-    "entryId": "oscar-robertson-royals-1964-backpicks-goat",
-    "playerId": 14,
-    "name": "Oscar Robertson",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1960s",
-    "team": "Royals",
-    "teams": [
-      "Royals",
-      "Bucks"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "4x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1964
-  },
-  {
-    "entryId": "jerry-west-lakers-1966-backpicks-goat",
-    "playerId": 15,
-    "name": "Jerry West",
-    "number": 44,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1960s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 94,
-    "accolades": [
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1966
   },
   {
     "entryId": "david-robinson-spurs-1995-backpicks-goat",
@@ -368,7 +870,7 @@
     "positions": [
       "C"
     ],
-    "era": "1990s",
+    "era": "1990s-2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
@@ -381,129 +883,8 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1995
-  },
-  {
-    "entryId": "julius-erving-76ers-1981-backpicks-goat",
-    "playerId": 25,
-    "name": "Julius Erving",
-    "number": 6,
-    "positions": [
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nets"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "2x Champion",
-      "3x ABA MVP"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "season": 1981
-  },
-  {
-    "entryId": "moses-malone-76ers-1983-backpicks-goat",
-    "playerId": 32,
-    "name": "Moses Malone",
-    "number": 2,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Rockets"
-    ],
-    "rating": 97,
-    "accolades": [
-      "3x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 1983
-  },
-  {
-    "entryId": "kevin-garnett-timberwolves-2004-backpicks-goat",
-    "playerId": 19,
-    "name": "Kevin Garnett",
-    "number": 21,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Timberwolves",
-    "teams": [
-      "Timberwolves",
-      "Celtics"
-    ],
-    "rating": 96,
-    "accolades": [
-      "MVP",
-      "6x All-NBA",
-      "7x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2004
-  },
-  {
-    "entryId": "kobe-bryant-lakers-2009-backpicks-goat",
-    "playerId": 12,
-    "name": "Kobe Bryant",
-    "number": 24,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "season": 2009
-  },
-  {
-    "entryId": "charles-barkley-76ers-1990-backpicks-goat",
-    "playerId": 21,
-    "name": "Charles Barkley",
-    "number": 34,
-    "positions": [
-      "SF",
-      "PF",
-      "C"
-    ],
-    "era": "1990s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Suns",
-      "Rockets"
-    ],
-    "rating": 93,
-    "accolades": [
-      "5x All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1990
   },
   {
     "entryId": "dirk-nowitzki-mavericks-2011-backpicks-goat",
@@ -514,7 +895,7 @@
       "PF",
       "C"
     ],
-    "era": "2010s",
+    "era": "1990s-2010s",
     "team": "Mavericks",
     "teams": [
       "Mavericks"
@@ -527,10 +908,11 @@
     ],
     "country": "Germany",
     "rings": 1,
+    "draftYear": null,
     "season": 2011
   },
   {
-    "entryId": "dwyane-wade-heat-2006-backpicks-goat",
+    "entryId": "dwyane-wade-heat-2009-backpicks-goat",
     "playerId": 20,
     "name": "Dwyane Wade",
     "number": 3,
@@ -538,307 +920,77 @@
       "SG",
       "PG"
     ],
-    "era": "2000s",
+    "era": "2000s-2010s",
     "team": "Heat",
     "teams": [
-      "Heat"
-    ],
-    "rating": 96,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2006
-  },
-  {
-    "entryId": "giannis-antetokounmpo-bucks-2021-backpicks-goat",
-    "playerId": 9,
-    "name": "Giannis Antetokounmpo",
-    "number": 34,
-    "positions": [
-      "PF",
-      "SF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks"
-    ],
-    "rating": 97,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Greece",
-    "rings": 1,
-    "season": 2021
-  },
-  {
-    "entryId": "chris-paul-hornets-2008-backpicks-goat",
-    "playerId": 27,
-    "name": "Chris Paul",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets",
-      "Clippers",
-      "Rockets",
-      "Suns"
-    ],
-    "rating": 96,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2008
-  },
-  {
-    "entryId": "john-stockton-jazz-1988-backpicks-goat",
-    "playerId": 23,
-    "name": "John Stockton",
-    "number": 12,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz"
-    ],
-    "rating": 92,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1988
-  },
-  {
-    "entryId": "scottie-pippen-bulls-1996-backpicks-goat",
-    "playerId": 28,
-    "name": "Scottie Pippen",
-    "number": 33,
-    "positions": [
-      "SF",
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls"
+      "Heat",
+      "Bulls",
+      "Cavaliers"
     ],
     "rating": 95,
     "accolades": [
-      "4x Champion",
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "season": 1996
-  },
-  {
-    "entryId": "bob-pettit-hawks-1956-backpicks-goat",
-    "playerId": 39,
-    "name": "Bob Pettit",
-    "number": 9,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "MVP",
-      "Scoring Champ",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1956
-  },
-  {
-    "entryId": "isiah-thomas-pistons-1985-backpicks-goat",
-    "playerId": 24,
-    "name": "Isiah Thomas",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons"
-    ],
-    "rating": 92,
-    "accolades": [
-      "3x All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1985
-  },
-  {
-    "entryId": "elgin-baylor-lakers-1961-backpicks-goat",
-    "playerId": 31,
-    "name": "Elgin Baylor",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "1960s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "3x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1961
-  },
-  {
-    "entryId": "john-havlicek-celtics-1974-backpicks-goat",
-    "playerId": 261,
-    "name": "John Havlicek",
-    "number": 17,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 94,
-    "accolades": [
-      "7x Champion",
-      "Finals MVP",
-      "9x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 7,
-    "season": 1974
-  },
-  {
-    "entryId": "rick-barry-warriors-1975-backpicks-goat",
-    "playerId": 94,
-    "name": "Rick Barry",
-    "number": 24,
-    "positions": [
-      "SF"
-    ],
-    "era": "1970s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Nets"
-    ],
-    "rating": 96,
-    "accolades": [
-      "2x Champion",
+      "Champion",
       "Finals MVP",
       "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 2,
-    "season": 1975
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2009
   },
   {
-    "entryId": "steve-nash-suns-2005-backpicks-goat",
-    "playerId": 34,
-    "name": "Steve Nash",
-    "number": 13,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Mavericks"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "3x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "Canada",
-    "rings": 0,
-    "season": 2005
-  },
-  {
-    "entryId": "allen-iverson-76ers-2001-backpicks-goat",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "2x Scoring Champ",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2001
-  },
-  {
-    "entryId": "patrick-ewing-knicks-1989-backpicks-goat",
-    "playerId": 30,
-    "name": "Patrick Ewing",
-    "number": 33,
+    "entryId": "hakeem-olajuwon-rockets-1993-backpicks-goat",
+    "playerId": 13,
+    "name": "Hakeem Olajuwon",
+    "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1980s",
-    "team": "Knicks",
+    "era": "1980s-2000s",
+    "team": "Rockets",
     "teams": [
-      "Knicks"
+      "Rockets",
+      "Raptors"
     ],
-    "rating": 91,
+    "rating": 95,
     "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
+      "DPOY",
+      "7x All-NBA",
+      "8x All-Star"
     ],
-    "country": "Jamaica",
+    "country": "Nigeria",
     "rings": 0,
-    "season": 1989
+    "draftYear": null,
+    "season": 1993
   },
   {
-    "entryId": "kawhi-leonard-spurs-2016-backpicks-goat",
+    "entryId": "julius-erving-76ers-1981-backpicks-goat",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Squires",
+      "Nets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "3x ABA MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "kawhi-leonard-raptors-2019-backpicks-goat",
     "playerId": 42,
     "name": "Kawhi Leonard",
     "number": 2,
@@ -846,7 +998,34 @@
       "SF",
       "SG"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Spurs",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "2x DPOY"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2011,
+    "season": 2019
+  },
+  {
+    "entryId": "kawhi-leonard-spurs-2017-backpicks-goat",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
     "team": "Spurs",
     "teams": [
       "Spurs",
@@ -861,7 +1040,253 @@
     ],
     "country": "USA",
     "rings": 1,
-    "season": 2016
+    "draftYear": 2011,
+    "season": 2017
+  },
+  {
+    "entryId": "kevin-durant-warriors-2018-backpicks-goat",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2018
+  },
+  {
+    "entryId": "kevin-durant-thunder-2014-backpicks-goat",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1996-backpicks-goat",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "allen-iverson-76ers-2001-backpicks-goat",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2001
+  },
+  {
+    "entryId": "bill-russell-celtics-1964-backpicks-goat",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "4x MVP",
+      "7x Champion",
+      "7x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 7,
+    "draftYear": null,
+    "season": 1964
+  },
+  {
+    "entryId": "charles-barkley-suns-1993-backpicks-goat",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "76ers",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "8x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1993
+  },
+  {
+    "entryId": "chris-paul-clippers-2015-backpicks-goat",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Hornets",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 94,
+    "accolades": [
+      "7x All-NBA",
+      "Rookie of the Year",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2015
+  },
+  {
+    "entryId": "david-robinson-spurs-1996-backpicks-goat",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "DPOY",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "dirk-nowitzki-mavericks-2007-backpicks-goat",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
   },
   {
     "entryId": "jason-kidd-nets-2002-backpicks-goat",
@@ -871,7 +1296,7 @@
     "positions": [
       "PG"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -887,53 +1312,265 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2002
   },
   {
-    "entryId": "nikola-jokic-nuggets-2023-backpicks-goat",
-    "playerId": 8,
-    "name": "Nikola Jokic",
-    "number": 15,
+    "entryId": "jerry-west-lakers-1970-backpicks-goat",
+    "playerId": 15,
+    "name": "Jerry West",
+    "number": 44,
     "positions": [
-      "C"
+      "PG",
+      "SG"
     ],
-    "era": "2020s",
-    "team": "Nuggets",
+    "era": "1960s-1970s",
+    "team": "Lakers",
     "teams": [
-      "Nuggets"
+      "Lakers"
     ],
-    "rating": 99,
+    "rating": 94,
     "accolades": [
-      "2x MVP",
-      "Champion",
-      "Finals MVP"
+      "Finals MVP",
+      "Scoring Champ",
+      "9x All-NBA"
     ],
-    "country": "Serbia",
-    "rings": 1,
-    "season": 2023
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "walt-frazier-knicks-1970-backpicks-goat",
-    "playerId": 89,
-    "name": "Walt Frazier",
-    "number": 10,
+    "entryId": "jerry-west-lakers-1969-backpicks-goat",
+    "playerId": 15,
+    "name": "Jerry West",
+    "number": 44,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Finals MVP",
+      "8x All-NBA",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "john-havlicek-celtics-1974-backpicks-goat",
+    "playerId": 261,
+    "name": "John Havlicek",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "7x Champion",
+      "Finals MVP",
+      "9x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 7,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "karl-malone-jazz-1998-backpicks-goat",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 32,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "11x All-NBA",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "karl-malone-jazz-1997-backpicks-goat",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "10x All-NBA",
+      "10x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "oscar-robertson-royals-1964-backpicks-goat",
+    "playerId": 14,
+    "name": "Oscar Robertson",
+    "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "1970s",
-    "team": "Knicks",
+    "era": "1960s-1970s",
+    "team": "Royals",
     "teams": [
-      "Knicks"
+      "Royals",
+      "Bucks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "4x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1964
+  },
+  {
+    "entryId": "steve-nash-suns-2005-backpicks-goat",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "charles-barkley-76ers-1991-backpicks-goat",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "SF",
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Suns",
+      "Rockets"
     ],
     "rating": 93,
     "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
+      "6x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "season": 1970
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1991
+  },
+  {
+    "entryId": "elgin-baylor-lakers-1961-backpicks-goat",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1961
+  },
+  {
+    "entryId": "gary-payton-supersonics-2000-backpicks-goat",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
   },
   {
     "entryId": "gary-payton-supersonics-1998-backpicks-goat",
@@ -943,10 +1580,13 @@
     "positions": [
       "PG"
     ],
-    "era": "1990s",
+    "era": "1990s-2000s",
     "team": "SuperSonics",
     "teams": [
-      "SuperSonics"
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
     ],
     "rating": 93,
     "accolades": [
@@ -956,6 +1596,435 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1998
+  },
+  {
+    "entryId": "oscar-robertson-royals-1966-backpicks-goat",
+    "playerId": 14,
+    "name": "Oscar Robertson",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Bucks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "6x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1966
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1995-backpicks-goat",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "3x Champion",
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "steve-nash-suns-2007-backpicks-goat",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x MVP",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2007
+  },
+  {
+    "entryId": "walt-frazier-knicks-1970-backpicks-goat",
+    "playerId": 89,
+    "name": "Walt Frazier",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Cavaliers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "bob-pettit-hawks-1963-backpicks-goat",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "bob-pettit-hawks-1961-backpicks-goat",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1961
+  },
+  {
+    "entryId": "elgin-baylor-lakers-1963-backpicks-goat",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "isiah-thomas-pistons-1990-backpicks-goat",
+    "playerId": 24,
+    "name": "Isiah Thomas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1990
+  },
+  {
+    "entryId": "isiah-thomas-pistons-1985-backpicks-goat",
+    "playerId": 24,
+    "name": "Isiah Thomas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "jason-kidd-nets-2003-backpicks-goat",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "john-havlicek-celtics-1973-backpicks-goat",
+    "playerId": 261,
+    "name": "John Havlicek",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "6x Champion",
+      "8x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "john-stockton-jazz-1996-backpicks-goat",
+    "playerId": 23,
+    "name": "John Stockton",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 92,
+    "accolades": [
+      "9x All-NBA",
+      "8x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "john-stockton-jazz-1995-backpicks-goat",
+    "playerId": 23,
+    "name": "John Stockton",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 92,
+    "accolades": [
+      "8x All-NBA",
+      "7x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "walt-frazier-knicks-1974-backpicks-goat",
+    "playerId": 89,
+    "name": "Walt Frazier",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Cavaliers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "allen-iverson-76ers-2005-backpicks-goat",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1993-backpicks-goat",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1992-backpicks-goat",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
   }
 ]

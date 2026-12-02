@@ -1,5 +1,30 @@
 [
   {
+    "entryId": "kareem-abdul-jabbar-bucks-1971-hall-of-fame",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
     "entryId": "michael-jordan-bulls-1991-hall-of-fame",
     "playerId": 1,
     "name": "Michael Jordan",
@@ -7,7 +32,7 @@
     "positions": [
       "SG"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -25,42 +50,429 @@
     "season": 1991
   },
   {
-    "entryId": "lebron-james-cavaliers-2009-hall-of-fame",
-    "playerId": 2,
-    "name": "LeBron James",
-    "number": 23,
+    "entryId": "tim-duncan-spurs-2003-hall-of-fame",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 99,
+    "accolades": [
+      "2x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "larry-bird-celtics-1986-hall-of-fame",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
     "positions": [
       "SF",
-      "PF",
-      "PG"
+      "PF"
     ],
-    "era": "2000s",
-    "team": "Cavaliers",
+    "era": "1980s-1990s",
+    "team": "Celtics",
     "teams": [
-      "Cavaliers",
-      "Heat",
-      "Lakers"
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "larry-bird-celtics-1984-hall-of-fame",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
     ],
     "rating": 98,
     "accolades": [
       "MVP",
-      "Scoring Champ",
-      "5x All-NBA"
+      "2x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 2003,
+    "rings": 2,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "michael-jordan-bulls-1998-hall-of-fame",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 98,
+    "accolades": [
+      "5x MVP",
+      "6x Champion",
+      "6x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1984,
+    "season": 1998
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-2000-hall-of-fame",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "george-mikan-lakers-1951-hall-of-fame",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x Champion",
+      "3x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "george-mikan-lakers-1950-hall-of-fame",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x Champion",
+      "2x Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "hakeem-olajuwon-rockets-1994-hall-of-fame",
+    "playerId": 13,
+    "name": "Hakeem Olajuwon",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Nigeria",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "julius-erving-nets-1976-hall-of-fame",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 32,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Squires",
+      "76ers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x Champion",
+      "3x ABA MVP",
+      "5x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2009-hall-of-fame",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
     "season": 2009
   },
   {
-    "entryId": "kareem-abdul-jabbar-lakers-1977-hall-of-fame",
+    "entryId": "magic-johnson-lakers-1987-hall-of-fame",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "moses-malone-76ers-1983-hall-of-fame",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 2,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Stars",
+      "Spirits",
+      "Rockets",
+      "Bullets",
+      "Hawks",
+      "Bucks",
+      "Spurs"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-2002-hall-of-fame",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1992,
+    "season": 2002
+  },
+  {
+    "entryId": "wilt-chamberlain-76ers-1967-hall-of-fame",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Warriors",
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "7x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1967
+  },
+  {
+    "entryId": "bill-russell-celtics-1965-hall-of-fame",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 96,
+    "accolades": [
+      "5x MVP",
+      "8x Champion",
+      "8x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 8,
+    "draftYear": null,
+    "season": 1965
+  },
+  {
+    "entryId": "dwyane-wade-heat-2006-hall-of-fame",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2006
+  },
+  {
+    "entryId": "kareem-abdul-jabbar-lakers-1980-hall-of-fame",
     "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1970s",
+    "era": "1970s-1980s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -68,14 +480,197 @@
     ],
     "rating": 96,
     "accolades": [
-      "5x MVP",
+      "6x MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1980
+  },
+  {
+    "entryId": "kevin-garnett-celtics-2008-hall-of-fame",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Timberwolves",
+      "Nets"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "DPOY"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1995,
+    "season": 2008
+  },
+  {
+    "entryId": "kevin-garnett-timberwolves-2004-hall-of-fame",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics",
+      "Nets"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2004
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2010-hall-of-fame",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "5x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "magic-johnson-lakers-1982-hall-of-fame",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "rick-barry-warriors-1975-hall-of-fame",
+    "playerId": 94,
+    "name": "Rick Barry",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Oaks",
+      "Capitols",
+      "Nets",
+      "Rockets"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "tim-duncan-spurs-2005-hall-of-fame",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "willis-reed-knicks-1970-hall-of-fame",
+    "playerId": 91,
+    "name": "Willis Reed",
+    "number": 19,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
       "Champion",
       "Finals MVP"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1977
+    "season": 1970
   },
   {
     "entryId": "wilt-chamberlain-warriors-1964-hall-of-fame",
@@ -85,7 +680,7 @@
     "positions": [
       "C"
     ],
-    "era": "1960s",
+    "era": "1960s-1970s",
     "team": "Warriors",
     "teams": [
       "Warriors",
@@ -104,227 +699,54 @@
     "season": 1964
   },
   {
-    "entryId": "bill-russell-celtics-1965-hall-of-fame",
-    "playerId": 5,
-    "name": "Bill Russell",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 96,
-    "accolades": [
-      "5x MVP",
-      "8x Champion",
-      "8x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 8,
-    "draftYear": null,
-    "season": 1965
-  },
-  {
-    "entryId": "magic-johnson-lakers-1987-hall-of-fame",
-    "playerId": 6,
-    "name": "Magic Johnson",
+    "entryId": "bill-walton-trail-blazers-1977-hall-of-fame",
+    "playerId": 184,
+    "name": "Bill Walton",
     "number": 32,
     "positions": [
-      "PG",
-      "SF",
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "3x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": 1979,
-    "season": 1987
-  },
-  {
-    "entryId": "larry-bird-celtics-1984-hall-of-fame",
-    "playerId": 7,
-    "name": "Larry Bird",
-    "number": 33,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "2x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": 1978,
-    "season": 1984
-  },
-  {
-    "entryId": "tim-duncan-spurs-2003-hall-of-fame",
-    "playerId": 10,
-    "name": "Tim Duncan",
-    "number": 21,
-    "positions": [
-      "PF",
       "C"
     ],
-    "era": "2000s",
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers",
+      "Celtics"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "david-robinson-spurs-1995-hall-of-fame",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 99,
-    "accolades": [
-      "2x MVP",
-      "2x Champion",
-      "2x Finals MVP"
-    ],
-    "country": "U.S. Virgin Islands",
-    "rings": 2,
-    "draftYear": 1997,
-    "season": 2003
-  },
-  {
-    "entryId": "shaquille-o-neal-lakers-2000-hall-of-fame",
-    "playerId": 11,
-    "name": "Shaquille O'Neal",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Magic",
-      "Heat"
-    ],
-    "rating": 98,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 1992,
-    "season": 2000
-  },
-  {
-    "entryId": "kobe-bryant-lakers-2009-hall-of-fame",
-    "playerId": 12,
-    "name": "Kobe Bryant",
-    "number": 24,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": 1996,
-    "season": 2009
-  },
-  {
-    "entryId": "hakeem-olajuwon-rockets-1994-hall-of-fame",
-    "playerId": 13,
-    "name": "Hakeem Olajuwon",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Nigeria",
-    "rings": 1,
-    "draftYear": 1984,
-    "season": 1994
-  },
-  {
-    "entryId": "oscar-robertson-royals-1964-hall-of-fame",
-    "playerId": 14,
-    "name": "Oscar Robertson",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1960s",
-    "team": "Royals",
-    "teams": [
-      "Royals",
-      "Bucks"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "4x All-NBA",
-      "Rookie of the Year"
+      "DPOY",
+      "Scoring Champ"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1964
-  },
-  {
-    "entryId": "jerry-west-lakers-1966-hall-of-fame",
-    "playerId": 15,
-    "name": "Jerry West",
-    "number": 44,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1960s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 94,
-    "accolades": [
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1966
+    "season": 1995
   },
   {
     "entryId": "dirk-nowitzki-mavericks-2011-hall-of-fame",
@@ -335,7 +757,7 @@
       "PF",
       "C"
     ],
-    "era": "2010s",
+    "era": "1990s-2010s",
     "team": "Mavericks",
     "teams": [
       "Mavericks"
@@ -348,37 +770,11 @@
     ],
     "country": "Germany",
     "rings": 1,
-    "draftYear": 1998,
+    "draftYear": null,
     "season": 2011
   },
   {
-    "entryId": "kevin-garnett-timberwolves-2004-hall-of-fame",
-    "playerId": 19,
-    "name": "Kevin Garnett",
-    "number": 21,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Timberwolves",
-    "teams": [
-      "Timberwolves",
-      "Celtics"
-    ],
-    "rating": 96,
-    "accolades": [
-      "MVP",
-      "6x All-NBA",
-      "7x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1995,
-    "season": 2004
-  },
-  {
-    "entryId": "dwyane-wade-heat-2006-hall-of-fame",
+    "entryId": "dwyane-wade-heat-2009-hall-of-fame",
     "playerId": 20,
     "name": "Dwyane Wade",
     "number": 3,
@@ -386,119 +782,72 @@
       "SG",
       "PG"
     ],
-    "era": "2000s",
+    "era": "2000s-2010s",
     "team": "Heat",
     "teams": [
-      "Heat"
+      "Heat",
+      "Bulls",
+      "Cavaliers"
     ],
-    "rating": 96,
+    "rating": 95,
     "accolades": [
       "Champion",
       "Finals MVP",
-      "2x All-NBA"
+      "Scoring Champ"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": 2003,
-    "season": 2006
+    "season": 2009
   },
   {
-    "entryId": "charles-barkley-76ers-1990-hall-of-fame",
-    "playerId": 21,
-    "name": "Charles Barkley",
+    "entryId": "hakeem-olajuwon-rockets-1993-hall-of-fame",
+    "playerId": 13,
+    "name": "Hakeem Olajuwon",
     "number": 34,
     "positions": [
-      "SF",
-      "PF",
       "C"
     ],
-    "era": "1990s",
-    "team": "76ers",
+    "era": "1980s-2000s",
+    "team": "Rockets",
     "teams": [
-      "76ers",
-      "Suns",
-      "Rockets"
+      "Rockets",
+      "Raptors"
     ],
-    "rating": 93,
+    "rating": 95,
     "accolades": [
-      "5x All-NBA",
-      "4x All-Star"
+      "DPOY",
+      "7x All-NBA",
+      "8x All-Star"
     ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1984,
-    "season": 1990
-  },
-  {
-    "entryId": "karl-malone-jazz-1997-hall-of-fame",
-    "playerId": 22,
-    "name": "Karl Malone",
-    "number": 32,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Lakers"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "10x All-NBA",
-      "10x All-Star"
-    ],
-    "country": "USA",
+    "country": "Nigeria",
     "rings": 0,
     "draftYear": null,
-    "season": 1997
+    "season": 1993
   },
   {
-    "entryId": "john-stockton-jazz-1988-hall-of-fame",
-    "playerId": 23,
-    "name": "John Stockton",
-    "number": 12,
+    "entryId": "joe-fulks-warriors-1947-hall-of-fame",
+    "playerId": 2406,
+    "name": "Joe Fulks",
+    "number": 10,
     "positions": [
-      "PG"
+      "PF"
     ],
-    "era": "1980s",
-    "team": "Jazz",
+    "era": "1940s-1950s",
+    "team": "Warriors",
     "teams": [
-      "Jazz"
+      "Warriors"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
+      "Champion",
+      "Scoring Champ",
       "All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 1988
-  },
-  {
-    "entryId": "isiah-thomas-pistons-1985-hall-of-fame",
-    "playerId": 24,
-    "name": "Isiah Thomas",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons"
-    ],
-    "rating": 92,
-    "accolades": [
-      "3x All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1985
+    "season": 1947
   },
   {
     "entryId": "julius-erving-76ers-1981-hall-of-fame",
@@ -508,10 +857,11 @@
     "positions": [
       "SF"
     ],
-    "era": "1980s",
+    "era": "1970s-1980s",
     "team": "76ers",
     "teams": [
       "76ers",
+      "Squires",
       "Nets"
     ],
     "rating": 95,
@@ -534,10 +884,12 @@
       "SF",
       "PG"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
-      "Bulls"
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
     ],
     "rating": 95,
     "accolades": [
@@ -551,103 +903,6 @@
     "season": 1996
   },
   {
-    "entryId": "david-robinson-spurs-1995-hall-of-fame",
-    "playerId": 29,
-    "name": "David Robinson",
-    "number": 50,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "DPOY",
-      "Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1995
-  },
-  {
-    "entryId": "patrick-ewing-knicks-1989-hall-of-fame",
-    "playerId": 30,
-    "name": "Patrick Ewing",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "Jamaica",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "elgin-baylor-lakers-1961-hall-of-fame",
-    "playerId": 31,
-    "name": "Elgin Baylor",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "1960s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "3x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1961
-  },
-  {
-    "entryId": "moses-malone-76ers-1983-hall-of-fame",
-    "playerId": 32,
-    "name": "Moses Malone",
-    "number": 2,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Rockets"
-    ],
-    "rating": 97,
-    "accolades": [
-      "3x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1983
-  },
-  {
     "entryId": "allen-iverson-76ers-2001-hall-of-fame",
     "playerId": 33,
     "name": "Allen Iverson",
@@ -656,10 +911,12 @@
       "SG",
       "PG"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "76ers",
     "teams": [
-      "76ers"
+      "76ers",
+      "Nuggets",
+      "Pistons"
     ],
     "rating": 94,
     "accolades": [
@@ -673,80 +930,82 @@
     "season": 2001
   },
   {
-    "entryId": "steve-nash-suns-2005-hall-of-fame",
-    "playerId": 34,
-    "name": "Steve Nash",
-    "number": 13,
+    "entryId": "bill-russell-celtics-1964-hall-of-fame",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
     "positions": [
-      "PG"
+      "C"
     ],
-    "era": "2000s",
-    "team": "Suns",
+    "era": "1950s-1960s",
+    "team": "Celtics",
     "teams": [
-      "Suns",
-      "Mavericks"
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "4x MVP",
+      "7x Champion",
+      "7x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 7,
+    "draftYear": null,
+    "season": 1964
+  },
+  {
+    "entryId": "bill-walton-trail-blazers-1978-hall-of-fame",
+    "playerId": 184,
+    "name": "Bill Walton",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers",
+      "Celtics"
     ],
     "rating": 94,
     "accolades": [
       "MVP",
-      "3x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "Canada",
-    "rings": 0,
-    "draftYear": 1996,
-    "season": 2005
-  },
-  {
-    "entryId": "ray-allen-bucks-2001-hall-of-fame",
-    "playerId": 35,
-    "name": "Ray Allen",
-    "number": 34,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks",
-      "SuperSonics",
-      "Celtics",
-      "Heat"
-    ],
-    "rating": 92,
-    "accolades": [
-      "All-NBA",
-      "2x All-Star"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 1996,
-    "season": 2001
-  },
-  {
-    "entryId": "george-gervin-spurs-1978-hall-of-fame",
-    "playerId": 36,
-    "name": "George Gervin",
-    "number": 44,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1970s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Scoring Champ",
-      "2x All-NBA",
-      "2x All-ABA"
-    ],
-    "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
     "season": 1978
+  },
+  {
+    "entryId": "charles-barkley-suns-1993-hall-of-fame",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "76ers",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "8x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1993
   },
   {
     "entryId": "clyde-drexler-trail-blazers-1992-hall-of-fame",
@@ -756,7 +1015,7 @@
     "positions": [
       "SG"
     ],
-    "era": "1990s",
+    "era": "1980s-1990s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
@@ -773,375 +1032,141 @@
     "season": 1992
   },
   {
-    "entryId": "dominique-wilkins-hawks-1986-hall-of-fame",
-    "playerId": 38,
-    "name": "Dominique Wilkins",
-    "number": 21,
-    "positions": [
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Scoring Champ",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1986
-  },
-  {
-    "entryId": "bob-pettit-hawks-1956-hall-of-fame",
-    "playerId": 39,
-    "name": "Bob Pettit",
-    "number": 9,
+    "entryId": "connie-hawkins-pipers-1968-hall-of-fame",
+    "playerId": 145,
+    "name": "Connie Hawkins",
+    "number": 42,
     "positions": [
       "C",
-      "PF"
+      "SF"
     ],
-    "era": "1950s",
-    "team": "Hawks",
+    "era": "1960s-1970s",
+    "team": "Pipers",
     "teams": [
+      "Pipers",
+      "Suns",
+      "Lakers",
       "Hawks"
     ],
-    "rating": 92,
-    "accolades": [
-      "MVP",
-      "Scoring Champ",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1956
-  },
-  {
-    "entryId": "george-mikan-lakers-1949-hall-of-fame",
-    "playerId": 40,
-    "name": "George Mikan",
-    "number": 99,
-    "positions": [
-      "C"
-    ],
-    "era": "1940s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
+    "rating": 94,
     "accolades": [
       "Champion",
-      "Scoring Champ",
-      "All-NBA"
+      "ABA MVP",
+      "All-ABA"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1949
+    "season": 1968
   },
   {
-    "entryId": "yao-ming-rockets-2009-hall-of-fame",
-    "playerId": 41,
-    "name": "Yao Ming",
-    "number": 11,
+    "entryId": "david-robinson-spurs-1996-hall-of-fame",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
     "positions": [
       "C"
     ],
-    "era": "2000s",
-    "team": "Rockets",
+    "era": "1990s-2000s",
+    "team": "Spurs",
     "teams": [
-      "Rockets"
+      "Spurs"
     ],
-    "rating": 90,
+    "rating": 94,
     "accolades": [
-      "5x All-NBA",
-      "7x All-Star"
+      "MVP",
+      "DPOY",
+      "Scoring Champ"
     ],
-    "country": "China",
+    "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2009
+    "season": 1996
   },
   {
-    "entryId": "manu-ginobili-spurs-2005-hall-of-fame",
-    "playerId": 51,
-    "name": "Manu Ginobili",
-    "number": 20,
+    "entryId": "dirk-nowitzki-mavericks-2007-hall-of-fame",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
     "positions": [
-      "SG",
-      "SF"
+      "PF",
+      "C"
     ],
-    "era": "2000s",
-    "team": "Spurs",
+    "era": "1990s-2010s",
+    "team": "Mavericks",
     "teams": [
-      "Spurs"
+      "Mavericks"
     ],
-    "rating": 92,
+    "rating": 94,
     "accolades": [
-      "2x Champion",
-      "All-Star"
+      "MVP",
+      "7x All-NBA",
+      "6x All-Star"
     ],
-    "country": "Argentina",
-    "rings": 2,
-    "draftYear": null,
-    "season": 2005
-  },
-  {
-    "entryId": "tony-parker-spurs-2007-hall-of-fame",
-    "playerId": 52,
-    "name": "Tony Parker",
-    "number": 9,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 91,
-    "accolades": [
-      "3x Champion",
-      "Finals MVP",
-      "2x All-Star"
-    ],
-    "country": "France",
-    "rings": 3,
+    "country": "Germany",
+    "rings": 0,
     "draftYear": null,
     "season": 2007
   },
   {
-    "entryId": "chauncey-billups-pistons-2004-hall-of-fame",
-    "playerId": 53,
-    "name": "Chauncey Billups",
-    "number": 1,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Nuggets"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2004
-  },
-  {
-    "entryId": "ben-wallace-pistons-2003-hall-of-fame",
-    "playerId": 54,
-    "name": "Ben Wallace",
-    "number": 3,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons"
-    ],
-    "rating": 93,
-    "accolades": [
-      "2x DPOY",
-      "2x All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2003
-  },
-  {
-    "entryId": "vince-carter-raptors-2001-hall-of-fame",
-    "playerId": 55,
-    "name": "Vince Carter",
-    "number": 15,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Nets",
-      "Suns"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2001
-  },
-  {
-    "entryId": "tracy-mcgrady-magic-2003-hall-of-fame",
-    "playerId": 56,
-    "name": "Tracy McGrady",
-    "number": 1,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2000s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Rockets"
-    ],
-    "rating": 94,
-    "accolades": [
-      "Scoring Champ",
-      "3x All-NBA",
-      "Most Improved"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2003
-  },
-  {
-    "entryId": "dwight-howard-magic-2009-hall-of-fame",
+    "entryId": "dwight-howard-magic-2011-hall-of-fame",
     "playerId": 57,
     "name": "Dwight Howard",
     "number": 12,
     "positions": [
       "C"
     ],
-    "era": "2000s",
+    "era": "2000s-2020s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Lakers",
-      "Rockets"
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
     ],
     "rating": 94,
     "accolades": [
-      "DPOY",
-      "3x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2009
-  },
-  {
-    "entryId": "reggie-miller-pacers-1995-hall-of-fame",
-    "playerId": 58,
-    "name": "Reggie Miller",
-    "number": 31,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers"
-    ],
-    "rating": 91,
-    "accolades": [
-      "All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1995
-  },
-  {
-    "entryId": "gary-payton-supersonics-1998-hall-of-fame",
-    "playerId": 59,
-    "name": "Gary Payton",
-    "number": 20,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "SuperSonics",
-    "teams": [
-      "SuperSonics"
-    ],
-    "rating": 93,
-    "accolades": [
-      "DPOY",
+      "3x DPOY",
       "5x All-NBA",
       "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1998
+    "season": 2011
   },
   {
-    "entryId": "paul-pierce-celtics-2008-hall-of-fame",
-    "playerId": 60,
-    "name": "Paul Pierce",
-    "number": 34,
+    "entryId": "dwight-howard-magic-2010-hall-of-fame",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
     "positions": [
-      "SF",
-      "SG"
+      "C"
     ],
-    "era": "2000s",
-    "team": "Celtics",
+    "era": "2000s-2020s",
+    "team": "Magic",
     "teams": [
-      "Celtics",
-      "Nets",
-      "Wizards"
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
     ],
-    "rating": 93,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "Finals MVP",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2008
-  },
-  {
-    "entryId": "chris-bosh-raptors-2008-hall-of-fame",
-    "playerId": 61,
-    "name": "Chris Bosh",
-    "number": 4,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Heat"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star"
+      "2x DPOY",
+      "4x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2008
+    "season": 2010
   },
   {
     "entryId": "jason-kidd-nets-2002-hall-of-fame",
@@ -1151,7 +1176,7 @@
     "positions": [
       "PG"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -1171,25 +1196,127 @@
     "season": 2002
   },
   {
-    "entryId": "grant-hill-pistons-1997-hall-of-fame",
-    "playerId": 75,
-    "name": "Grant Hill",
-    "number": 33,
+    "entryId": "jerry-west-lakers-1970-hall-of-fame",
+    "playerId": 15,
+    "name": "Jerry West",
+    "number": 44,
     "positions": [
-      "SF"
+      "PG",
+      "SG"
     ],
-    "era": "1990s",
-    "team": "Pistons",
+    "era": "1960s-1970s",
+    "team": "Lakers",
     "teams": [
-      "Pistons",
-      "Magic",
-      "Suns"
+      "Lakers"
     ],
-    "rating": 91,
+    "rating": 94,
     "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
+      "Finals MVP",
+      "Scoring Champ",
+      "9x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "jerry-west-lakers-1969-hall-of-fame",
+    "playerId": 15,
+    "name": "Jerry West",
+    "number": 44,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Finals MVP",
+      "8x All-NBA",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "john-havlicek-celtics-1974-hall-of-fame",
+    "playerId": 261,
+    "name": "John Havlicek",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "7x Champion",
+      "Finals MVP",
+      "9x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 7,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "karl-malone-jazz-1998-hall-of-fame",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 32,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "11x All-NBA",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "karl-malone-jazz-1997-hall-of-fame",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "10x All-NBA",
+      "10x All-Star"
     ],
     "country": "USA",
     "rings": 0,
@@ -1197,51 +1324,544 @@
     "season": 1997
   },
   {
-    "entryId": "alonzo-mourning-hornets-1994-hall-of-fame",
+    "entryId": "oscar-robertson-royals-1964-hall-of-fame",
+    "playerId": 14,
+    "name": "Oscar Robertson",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Bucks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "4x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1964
+  },
+  {
+    "entryId": "steve-nash-suns-2005-hall-of-fame",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "tracy-mcgrady-magic-2003-hall-of-fame",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Raptors",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "alonzo-mourning-heat-1999-hall-of-fame",
     "playerId": 85,
     "name": "Alonzo Mourning",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1990s",
-    "team": "Hornets",
+    "era": "1990s-2000s",
+    "team": "Heat",
     "teams": [
+      "Heat",
       "Hornets",
-      "Heat"
+      "Nets"
     ],
-    "rating": 86,
+    "rating": 93,
     "accolades": [
+      "DPOY",
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "ben-wallace-pistons-2004-hall-of-fame",
+    "playerId": 54,
+    "name": "Ben Wallace",
+    "number": 3,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bullets",
+      "Wizards",
+      "Magic",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Champion",
+      "2x DPOY",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "ben-wallace-pistons-2003-hall-of-fame",
+    "playerId": 54,
+    "name": "Ben Wallace",
+    "number": 3,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bullets",
+      "Wizards",
+      "Magic",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x DPOY",
+      "2x All-NBA",
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1994
+    "season": 2003
   },
   {
-    "entryId": "dikembe-mutombo-nuggets-1994-hall-of-fame",
-    "playerId": 86,
-    "name": "Dikembe Mutombo",
-    "number": 55,
+    "entryId": "bob-mcadoo-braves-1975-hall-of-fame",
+    "playerId": 265,
+    "name": "Bob McAdoo",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Knicks",
+      "Pistons",
+      "Nets",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "charles-barkley-76ers-1991-hall-of-fame",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "SF",
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 93,
+    "accolades": [
+      "6x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1991
+  },
+  {
+    "entryId": "dave-cowens-celtics-1976-hall-of-fame",
+    "playerId": 146,
+    "name": "Dave Cowens",
+    "number": 18,
     "positions": [
       "C"
     ],
-    "era": "1990s",
-    "team": "Nuggets",
+    "era": "1970s-1980s",
+    "team": "Celtics",
     "teams": [
-      "Nuggets",
-      "Hawks",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "dolph-schayes-nationals-1955-hall-of-fame",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
       "76ers"
     ],
-    "rating": 88,
+    "rating": 93,
     "accolades": [
-      "All-Star"
+      "Champion",
+      "6x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1955
+  },
+  {
+    "entryId": "dolph-schayes-nationals-1954-hall-of-fame",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "5x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1994
+    "season": 1954
+  },
+  {
+    "entryId": "elgin-baylor-lakers-1961-hall-of-fame",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1961
+  },
+  {
+    "entryId": "gary-payton-supersonics-2000-hall-of-fame",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "gary-payton-supersonics-1998-hall-of-fame",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "oscar-robertson-royals-1966-hall-of-fame",
+    "playerId": 14,
+    "name": "Oscar Robertson",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Bucks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "6x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1966
+  },
+  {
+    "entryId": "paul-pierce-celtics-2008-hall-of-fame",
+    "playerId": 60,
+    "name": "Paul Pierce",
+    "number": 34,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1995-hall-of-fame",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "3x Champion",
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "sidney-moncrief-bucks-1983-hall-of-fame",
+    "playerId": 100,
+    "name": "Sidney Moncrief",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Hawks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "steve-nash-suns-2007-hall-of-fame",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x MVP",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2007
+  },
+  {
+    "entryId": "tracy-mcgrady-magic-2002-hall-of-fame",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Raptors",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
   },
   {
     "entryId": "walt-frazier-knicks-1970-hall-of-fame",
@@ -1251,10 +1871,11 @@
     "positions": [
       "PG"
     ],
-    "era": "1970s",
+    "era": "1960s-1980s",
     "team": "Knicks",
     "teams": [
-      "Knicks"
+      "Knicks",
+      "Cavaliers"
     ],
     "rating": 93,
     "accolades": [
@@ -1268,25 +1889,79 @@
     "season": 1970
   },
   {
-    "entryId": "earl-monroe-knicks-1975-hall-of-fame",
-    "playerId": 90,
-    "name": "Earl Monroe",
-    "number": 15,
+    "entryId": "zelmo-beaty-stars-1971-hall-of-fame",
+    "playerId": 1258,
+    "name": "Zelmo Beaty",
+    "number": 31,
     "positions": [
-      "SG",
-      "PG"
+      "C",
+      "PF"
     ],
-    "era": "1970s",
-    "team": "Knicks",
+    "era": "1960s-1970s",
+    "team": "Stars",
     "teams": [
-      "Knicks",
-      "Bullets"
+      "Stars",
+      "Hawks",
+      "Lakers"
     ],
-    "rating": 87,
+    "rating": 93,
     "accolades": [
       "Champion",
-      "All-NBA",
-      "Rookie of the Year"
+      "All-ABA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1962,
+    "season": 1971
+  },
+  {
+    "entryId": "alonzo-mourning-heat-2000-hall-of-fame",
+    "playerId": 85,
+    "name": "Alonzo Mourning",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "Nets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x DPOY",
+      "2x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "artis-gilmore-colonels-1975-hall-of-fame",
+    "playerId": 96,
+    "name": "Artis Gilmore",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Colonels",
+    "teams": [
+      "Colonels",
+      "Bulls",
+      "Spurs",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "4x All-ABA"
     ],
     "country": "USA",
     "rings": 1,
@@ -1294,29 +1969,31 @@
     "season": 1975
   },
   {
-    "entryId": "willis-reed-knicks-1970-hall-of-fame",
-    "playerId": 91,
-    "name": "Willis Reed",
-    "number": 19,
+    "entryId": "bernard-king-knicks-1984-hall-of-fame",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 30,
     "positions": [
-      "C",
-      "PF"
+      "SF"
     ],
-    "era": "1970s",
+    "era": "1970s-1990s",
     "team": "Knicks",
     "teams": [
-      "Knicks"
+      "Knicks",
+      "Nets",
+      "Jazz",
+      "Warriors",
+      "Bullets"
     ],
-    "rating": 96,
+    "rating": 92,
     "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null,
-    "season": 1970
+    "season": 1984
   },
   {
     "entryId": "bob-lanier-pistons-1974-hall-of-fame",
@@ -1326,7 +2003,7 @@
     "positions": [
       "C"
     ],
-    "era": "1970s",
+    "era": "1970s-1980s",
     "team": "Pistons",
     "teams": [
       "Pistons",
@@ -1342,142 +2019,176 @@
     "season": 1974
   },
   {
-    "entryId": "pete-maravich-hawks-1973-hall-of-fame",
-    "playerId": 93,
-    "name": "Pete Maravich",
-    "number": 44,
+    "entryId": "bob-pettit-hawks-1963-hall-of-fame",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
     "positions": [
-      "SG",
-      "PG"
+      "PF",
+      "C"
     ],
-    "era": "1970s",
+    "era": "1950s-1960s",
     "team": "Hawks",
     "teams": [
-      "Hawks",
-      "Jazz",
-      "Celtics"
+      "Hawks"
     ],
-    "rating": 86,
+    "rating": 92,
     "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1973
-  },
-  {
-    "entryId": "rick-barry-warriors-1975-hall-of-fame",
-    "playerId": 94,
-    "name": "Rick Barry",
-    "number": 24,
-    "positions": [
-      "SF"
-    ],
-    "era": "1970s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Nets"
-    ],
-    "rating": 96,
-    "accolades": [
-      "2x Champion",
-      "Finals MVP",
-      "Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1975
-  },
-  {
-    "entryId": "nate-thurmond-warriors-1967-hall-of-fame",
-    "playerId": 95,
-    "name": "Nate Thurmond",
-    "number": 42,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Bulls",
-      "Cavaliers"
-    ],
-    "rating": 88,
-    "accolades": [
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1967
-  },
-  {
-    "entryId": "artis-gilmore-bulls-1978-hall-of-fame",
-    "playerId": 96,
-    "name": "Artis Gilmore",
-    "number": 53,
-    "positions": [
-      "C"
-    ],
-    "era": "1970s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Spurs"
-    ],
-    "rating": 90,
-    "accolades": [
+      "2x MVP",
       "Champion",
-      "ABA MVP",
-      "5x All-ABA"
+      "2x Scoring Champ"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1978
+    "season": 1963
   },
   {
-    "entryId": "adrian-dantley-jazz-1981-hall-of-fame",
-    "playerId": 98,
-    "name": "Adrian Dantley",
-    "number": 4,
+    "entryId": "bob-pettit-hawks-1961-hall-of-fame",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
     "positions": [
-      "SF"
+      "PF",
+      "C"
     ],
-    "era": "1980s",
-    "team": "Jazz",
+    "era": "1950s-1960s",
+    "team": "Hawks",
     "teams": [
-      "Jazz",
-      "Nuggets"
+      "Hawks"
     ],
-    "rating": 90,
+    "rating": 92,
     "accolades": [
-      "Scoring Champ",
-      "All-NBA",
-      "Rookie of the Year"
+      "2x MVP",
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1961
+  },
+  {
+    "entryId": "chauncey-billups-pistons-2006-hall-of-fame",
+    "playerId": 53,
+    "name": "Chauncey Billups",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Celtics",
+      "Nuggets",
+      "Timberwolves",
+      "Clippers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "chauncey-billups-pistons-2004-hall-of-fame",
+    "playerId": 53,
+    "name": "Chauncey Billups",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Celtics",
+      "Nuggets",
+      "Timberwolves",
+      "Clippers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "clyde-drexler-trail-blazers-1991-hall-of-fame",
+    "playerId": 37,
+    "name": "Clyde Drexler",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Rockets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1981
+    "season": 1991
   },
   {
-    "entryId": "bernard-king-knicks-1984-hall-of-fame",
-    "playerId": 99,
-    "name": "Bernard King",
-    "number": 30,
+    "entryId": "dennis-johnson-supersonics-1979-hall-of-fame",
+    "playerId": 321,
+    "name": "Dennis Johnson",
+    "number": 24,
     "positions": [
-      "SF"
+      "SG",
+      "PG"
     ],
-    "era": "1980s",
-    "team": "Knicks",
+    "era": "1970s-1990s",
+    "team": "SuperSonics",
     "teams": [
-      "Knicks"
+      "SuperSonics",
+      "Suns",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "ed-macauley-celtics-1952-hall-of-fame",
+    "playerId": 350,
+    "name": "Ed Macauley",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bombers",
+      "Hawks"
     ],
     "rating": 92,
     "accolades": [
@@ -1487,47 +2198,25 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1984
+    "season": 1952
   },
   {
-    "entryId": "sidney-moncrief-bucks-1983-hall-of-fame",
-    "playerId": 100,
-    "name": "Sidney Moncrief",
-    "number": 4,
+    "entryId": "ed-macauley-celtics-1951-hall-of-fame",
+    "playerId": 350,
+    "name": "Ed Macauley",
+    "number": 22,
     "positions": [
-      "SG",
-      "PG"
+      "C",
+      "PF"
     ],
-    "era": "1980s",
-    "team": "Bucks",
+    "era": "1950s",
+    "team": "Celtics",
     "teams": [
-      "Bucks"
+      "Celtics",
+      "Bombers",
+      "Hawks"
     ],
-    "rating": 93,
-    "accolades": [
-      "DPOY",
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1983
-  },
-  {
-    "entryId": "alex-english-nuggets-1982-hall-of-fame",
-    "playerId": 101,
-    "name": "Alex English",
-    "number": 2,
-    "positions": [
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets"
-    ],
-    "rating": 90,
+    "rating": 92,
     "accolades": [
       "All-NBA",
       "All-Star"
@@ -1535,50 +2224,1088 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1982
+    "season": 1951
   },
   {
-    "entryId": "mitch-richmond-warriors-1991-hall-of-fame",
-    "playerId": 102,
-    "name": "Mitch Richmond",
-    "number": 23,
+    "entryId": "elgin-baylor-lakers-1963-hall-of-fame",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
     "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "elvin-hayes-bullets-1975-hall-of-fame",
+    "playerId": 262,
+    "name": "Elvin Hayes",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Rockets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "george-gervin-spurs-1979-hall-of-fame",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SF",
       "SG"
     ],
-    "era": "1990s",
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Squires",
+      "Bulls"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Scoring Champ",
+      "3x All-NBA",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "george-gervin-spurs-1978-hall-of-fame",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Squires",
+      "Bulls"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "george-mcginnis-pacers-1975-hall-of-fame",
+    "playerId": 3793,
+    "name": "George McGinnis",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers",
+      "Nuggets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "ABA MVP",
+      "3x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1973,
+    "season": 1975
+  },
+  {
+    "entryId": "isiah-thomas-pistons-1990-hall-of-fame",
+    "playerId": 24,
+    "name": "Isiah Thomas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1990
+  },
+  {
+    "entryId": "isiah-thomas-pistons-1985-hall-of-fame",
+    "playerId": 24,
+    "name": "Isiah Thomas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "jason-kidd-nets-2003-hall-of-fame",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "john-havlicek-celtics-1973-hall-of-fame",
+    "playerId": 261,
+    "name": "John Havlicek",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "6x Champion",
+      "8x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "john-stockton-jazz-1996-hall-of-fame",
+    "playerId": 23,
+    "name": "John Stockton",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 92,
+    "accolades": [
+      "9x All-NBA",
+      "8x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "john-stockton-jazz-1995-hall-of-fame",
+    "playerId": 23,
+    "name": "John Stockton",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 92,
+    "accolades": [
+      "8x All-NBA",
+      "7x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "manu-ginobili-spurs-2005-hall-of-fame",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "Argentina",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "neil-johnston-warriors-1956-hall-of-fame",
+    "playerId": 3150,
+    "name": "Neil Johnston",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
     "team": "Warriors",
     "teams": [
-      "Warriors",
-      "Kings",
-      "Wizards"
+      "Warriors"
     ],
-    "rating": 84,
+    "rating": 92,
     "accolades": [
+      "Champion",
+      "3x Scoring Champ",
+      "4x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1956
+  },
+  {
+    "entryId": "neil-johnston-warriors-1955-hall-of-fame",
+    "playerId": 3150,
+    "name": "Neil Johnston",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x Scoring Champ",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1955
+  },
+  {
+    "entryId": "paul-arizin-warriors-1956-hall-of-fame",
+    "playerId": 255,
+    "name": "Paul Arizin",
+    "number": 11,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1956
+  },
+  {
+    "entryId": "paul-arizin-warriors-1952-hall-of-fame",
+    "playerId": 255,
+    "name": "Paul Arizin",
+    "number": 11,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
       "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1991
+    "season": 1952
   },
   {
-    "entryId": "dave-cowens-celtics-1976-hall-of-fame",
+    "entryId": "ray-allen-bucks-2001-hall-of-fame",
+    "playerId": 35,
+    "name": "Ray Allen",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "SuperSonics",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 92,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2001
+  },
+  {
+    "entryId": "sam-jones-celtics-1966-hall-of-fame",
+    "playerId": 263,
+    "name": "Sam Jones",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "8x Champion",
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 8,
+    "draftYear": null,
+    "season": 1966
+  },
+  {
+    "entryId": "sam-jones-celtics-1965-hall-of-fame",
+    "playerId": 263,
+    "name": "Sam Jones",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "7x Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 7,
+    "draftYear": null,
+    "season": 1965
+  },
+  {
+    "entryId": "sidney-moncrief-bucks-1984-hall-of-fame",
+    "playerId": 100,
+    "name": "Sidney Moncrief",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x DPOY",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "vern-mikkelsen-lakers-1952-hall-of-fame",
+    "playerId": 3889,
+    "name": "Vern Mikkelsen",
+    "number": 19,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "vince-carter-raptors-2001-hall-of-fame",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Nets",
+      "Magic",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "walt-frazier-knicks-1974-hall-of-fame",
+    "playerId": 89,
+    "name": "Walt Frazier",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Cavaliers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "allen-iverson-76ers-2005-hall-of-fame",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "artis-gilmore-colonels-1973-hall-of-fame",
+    "playerId": 96,
+    "name": "Artis Gilmore",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Colonels",
+    "teams": [
+      "Colonels",
+      "Bulls",
+      "Spurs",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "ABA MVP",
+      "2x All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "bob-dandridge-bullets-1979-hall-of-fame",
+    "playerId": 323,
+    "name": "Bob Dandridge",
+    "number": 10,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "bob-lanier-pistons-1975-hall-of-fame",
+    "playerId": 92,
+    "name": "Bob Lanier",
+    "number": 16,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "bob-mcadoo-braves-1974-hall-of-fame",
+    "playerId": 265,
+    "name": "Bob McAdoo",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Knicks",
+      "Pistons",
+      "Nets",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "bobby-jones-nuggets-1978-hall-of-fame",
+    "playerId": 347,
+    "name": "Bobby Jones",
+    "number": 24,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "76ers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-ABA",
+      "3x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "bobby-jones-nuggets-1977-hall-of-fame",
+    "playerId": 347,
+    "name": "Bobby Jones",
+    "number": 24,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "76ers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-ABA",
+      "2x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "chris-webber-kings-2001-hall-of-fame",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Bullets",
+      "Wizards",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "cliff-hagan-hawks-1958-hall-of-fame",
+    "playerId": 330,
+    "name": "Cliff Hagan",
+    "number": 16,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Chaparrals"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
+  },
+  {
+    "entryId": "connie-hawkins-pipers-1969-hall-of-fame",
+    "playerId": 145,
+    "name": "Connie Hawkins",
+    "number": 42,
+    "positions": [
+      "C",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pipers",
+    "teams": [
+      "Pipers",
+      "Suns",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "dave-cowens-celtics-1975-hall-of-fame",
     "playerId": 146,
     "name": "Dave Cowens",
     "number": 18,
     "positions": [
       "C"
     ],
-    "era": "1970s",
+    "era": "1970s-1980s",
     "team": "Celtics",
     "teams": [
-      "Celtics"
+      "Celtics",
+      "Bucks"
     ],
-    "rating": 93,
+    "rating": 91,
     "accolades": [
       "MVP",
+      "Champion",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "david-thompson-nuggets-1978-hall-of-fame",
+    "playerId": 548,
+    "name": "David Thompson",
+    "number": 33,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "SuperSonics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "dikembe-mutombo-hawks-2001-hall-of-fame",
+    "playerId": 86,
+    "name": "Dikembe Mutombo",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Nuggets",
+      "76ers",
+      "Nets",
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x DPOY",
+      "2x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "dominique-wilkins-hawks-1986-hall-of-fame",
+    "playerId": 38,
+    "name": "Dominique Wilkins",
+    "number": 21,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "Spurs",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "george-yardley-pistons-1958-hall-of-fame",
+    "playerId": 5776,
+    "name": "George Yardley",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Nationals"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1950,
+    "season": 1958
+  },
+  {
+    "entryId": "grant-hill-pistons-1999-hall-of-fame",
+    "playerId": 75,
+    "name": "Grant Hill",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Magic",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "grant-hill-pistons-1997-hall-of-fame",
+    "playerId": 75,
+    "name": "Grant Hill",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Magic",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "james-worthy-lakers-1988-hall-of-fame",
+    "playerId": 272,
+    "name": "James Worthy",
+    "number": 42,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "jo-jo-white-celtics-1976-hall-of-fame",
+    "playerId": 319,
+    "name": "Jo Jo White",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Warriors",
+      "Kings"
+    ],
+    "rating": 91,
+    "accolades": [
       "2x Champion",
-      "3x All-NBA"
+      "Finals MVP",
+      "All-NBA"
     ],
     "country": "USA",
     "rings": 2,
@@ -1586,56 +3313,213 @@
     "season": 1976
   },
   {
-    "entryId": "dennis-rodman-bulls-1996-hall-of-fame",
-    "playerId": 183,
-    "name": "Dennis Rodman",
-    "number": 91,
+    "entryId": "joe-dumars-pistons-1989-hall-of-fame",
+    "playerId": 344,
+    "name": "Joe Dumars",
+    "number": 4,
     "positions": [
-      "PF",
-      "SF"
+      "SG"
     ],
-    "era": "1990s",
-    "team": "Bulls",
+    "era": "1980s-1990s",
+    "team": "Pistons",
     "teams": [
-      "Bulls",
-      "Pistons",
-      "Spurs"
+      "Pistons"
     ],
-    "rating": 85,
-    "accolades": [
-      "3x Champion",
-      "2x DPOY",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null,
-    "season": 1996
-  },
-  {
-    "entryId": "bill-walton-trail-blazers-1977-hall-of-fame",
-    "playerId": 184,
-    "name": "Bill Walton",
-    "number": 32,
-    "positions": [
-      "C"
-    ],
-    "era": "1970s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Celtics"
-    ],
-    "rating": 95,
+    "rating": 91,
     "accolades": [
       "Champion",
       "Finals MVP",
-      "All-NBA"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1977
+    "season": 1989
+  },
+  {
+    "entryId": "kevin-mchale-celtics-1987-hall-of-fame",
+    "playerId": 266,
+    "name": "Kevin McHale",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "All-NBA",
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "manu-ginobili-spurs-2007-hall-of-fame",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "country": "Argentina",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "maurice-cheeks-76ers-1983-hall-of-fame",
+    "playerId": 348,
+    "name": "Maurice Cheeks",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Spurs",
+      "Knicks",
+      "Hawks",
+      "Nets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "nate-archibald-kings-1973-hall-of-fame",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Royals",
+      "Nets",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1993-hall-of-fame",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1992-hall-of-fame",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "pau-gasol-lakers-2010-hall-of-fame",
+    "playerId": 185,
+    "name": "Pau Gasol",
+    "number": 16,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Grizzlies",
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Champion",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Spain",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2010
   },
   {
     "entryId": "pau-gasol-lakers-2009-hall-of-fame",
@@ -1646,7 +3530,7 @@
       "C",
       "PF"
     ],
-    "era": "2000s",
+    "era": "2000s-2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -1666,493 +3550,239 @@
     "season": 2009
   },
   {
-    "entryId": "vlade-divac-lakers-1994-hall-of-fame",
-    "playerId": 193,
-    "name": "Vlade Divac",
-    "number": 12,
+    "entryId": "paul-pierce-celtics-2002-hall-of-fame",
+    "playerId": 60,
+    "name": "Paul Pierce",
+    "number": 34,
     "positions": [
-      "C"
+      "SG",
+      "SF"
     ],
-    "era": "1990s",
-    "team": "Lakers",
+    "era": "1990s-2010s",
+    "team": "Celtics",
     "teams": [
-      "Lakers",
-      "Kings"
+      "Celtics",
+      "Nets",
+      "Wizards",
+      "Clippers"
     ],
-    "rating": 86,
-    "accolades": [],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1994
+    "season": 2002
   },
   {
-    "entryId": "toni-kukoc-bulls-1995-hall-of-fame",
-    "playerId": 194,
-    "name": "Toni Kukoc",
-    "number": 7,
+    "entryId": "paul-westphal-suns-1977-hall-of-fame",
+    "playerId": 144,
+    "name": "Paul Westphal",
+    "number": 44,
     "positions": [
-      "SF",
-      "PF"
+      "PG",
+      "SG"
     ],
-    "era": "1990s",
-    "team": "Bulls",
+    "era": "1970s-1980s",
+    "team": "Suns",
     "teams": [
-      "Bulls"
+      "Suns",
+      "Celtics",
+      "SuperSonics",
+      "Knicks"
     ],
-    "rating": 86,
-    "accolades": [],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "reggie-miller-pacers-1995-hall-of-fame",
+    "playerId": 58,
+    "name": "Reggie Miller",
+    "number": 31,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
     "season": 1995
   },
   {
-    "entryId": "drazen-petrovic-nets-1993-hall-of-fame",
-    "playerId": 195,
-    "name": "Drazen Petrovic",
-    "number": 3,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Nets",
-    "teams": [
-      "Nets"
-    ],
-    "rating": 84,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1993
-  },
-  {
-    "entryId": "carmelo-anthony-nuggets-2009-hall-of-fame",
-    "playerId": 253,
-    "name": "Carmelo Anthony",
-    "number": 15,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets",
-      "Knicks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "3x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2003,
-    "season": 2009
-  },
-  {
-    "entryId": "nate-archibald-kings-1975-hall-of-fame",
-    "playerId": 254,
-    "name": "Nate Archibald",
-    "number": 1,
+    "entryId": "tim-hardaway-heat-1998-hall-of-fame",
+    "playerId": 83,
+    "name": "Tim Hardaway",
+    "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "1970s",
-    "team": "Kings",
+    "era": "1990s-2000s",
+    "team": "Heat",
     "teams": [
-      "Kings",
-      "Celtics"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Scoring Champ",
-      "3x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1975
-  },
-  {
-    "entryId": "paul-arizin-warriors-1952-hall-of-fame",
-    "playerId": 255,
-    "name": "Paul Arizin",
-    "number": 11,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Scoring Champ",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1952
-  },
-  {
-    "entryId": "dave-bing-pistons-1971-hall-of-fame",
-    "playerId": 256,
-    "name": "Dave Bing",
-    "number": 21,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1970s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Bullets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Scoring Champ",
-      "2x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1971
-  },
-  {
-    "entryId": "bob-cousy-celtics-1957-hall-of-fame",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "6x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1957
-  },
-  {
-    "entryId": "billy-cunningham-76ers-1970-hall-of-fame",
-    "playerId": 258,
-    "name": "Billy Cunningham",
-    "number": 32,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1970s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1970
-  },
-  {
-    "entryId": "dave-debusschere-knicks-1970-hall-of-fame",
-    "playerId": 259,
-    "name": "Dave DeBusschere",
-    "number": 22,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1970s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1970
-  },
-  {
-    "entryId": "hal-greer-76ers-1968-hall-of-fame",
-    "playerId": 260,
-    "name": "Hal Greer",
-    "number": 15,
-    "positions": [
-      "SG"
-    ],
-    "era": "1960s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Champion",
-      "6x All-NBA",
-      "8x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1968
-  },
-  {
-    "entryId": "john-havlicek-celtics-1974-hall-of-fame",
-    "playerId": 261,
-    "name": "John Havlicek",
-    "number": 17,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 94,
-    "accolades": [
-      "7x Champion",
-      "Finals MVP",
-      "9x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 7,
-    "draftYear": null,
-    "season": 1974
-  },
-  {
-    "entryId": "elvin-hayes-rockets-1969-hall-of-fame",
-    "playerId": 262,
-    "name": "Elvin Hayes",
-    "number": 11,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1960s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Bullets"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Scoring Champ",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1969
-  },
-  {
-    "entryId": "sam-jones-celtics-1965-hall-of-fame",
-    "playerId": 263,
-    "name": "Sam Jones",
-    "number": 24,
-    "positions": [
-      "SG"
-    ],
-    "era": "1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 92,
-    "accolades": [
-      "7x Champion",
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 7,
-    "draftYear": null,
-    "season": 1965
-  },
-  {
-    "entryId": "jerry-lucas-royals-1965-hall-of-fame",
-    "playerId": 264,
-    "name": "Jerry Lucas",
-    "number": 16,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1960s",
-    "team": "Royals",
-    "teams": [
-      "Royals",
+      "Heat",
       "Warriors",
-      "Knicks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1965
-  },
-  {
-    "entryId": "bob-mcadoo-braves-1975-hall-of-fame",
-    "playerId": 265,
-    "name": "Bob McAdoo",
-    "number": 11,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1970s",
-    "team": "Braves",
-    "teams": [
-      "Braves",
-      "Knicks",
-      "Lakers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "MVP",
-      "2x Scoring Champ",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1975
-  },
-  {
-    "entryId": "kevin-mchale-celtics-1987-hall-of-fame",
-    "playerId": 266,
-    "name": "Kevin McHale",
-    "number": 32,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
+      "Mavericks",
+      "Pacers"
     ],
     "rating": 91,
     "accolades": [
-      "3x Champion",
-      "All-NBA",
-      "2x Sixth Man"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null,
-    "season": 1987
-  },
-  {
-    "entryId": "robert-parish-celtics-1981-hall-of-fame",
-    "playerId": 267,
-    "name": "Robert Parish",
-    "number": 0,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Warriors"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1981
-  },
-  {
-    "entryId": "dolph-schayes-nationals-1954-hall-of-fame",
-    "playerId": 268,
-    "name": "Dolph Schayes",
-    "number": 4,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals"
-    ],
-    "rating": 93,
-    "accolades": [
-      "5x All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1954
-  },
-  {
-    "entryId": "bill-sharman-celtics-1957-hall-of-fame",
-    "playerId": 269,
-    "name": "Bill Sharman",
-    "number": 21,
-    "positions": [
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
       "4x All-NBA",
       "5x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null,
-    "season": 1957
+    "season": 1998
+  },
+  {
+    "entryId": "tim-hardaway-heat-1997-hall-of-fame",
+    "playerId": 83,
+    "name": "Tim Hardaway",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Warriors",
+      "Mavericks",
+      "Pacers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "tony-parker-spurs-2012-hall-of-fame",
+    "playerId": 52,
+    "name": "Tony Parker",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hornets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "France",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "tony-parker-spurs-2007-hall-of-fame",
+    "playerId": 52,
+    "name": "Tony Parker",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hornets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "2x All-Star"
+    ],
+    "country": "France",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "vern-mikkelsen-lakers-1953-hall-of-fame",
+    "playerId": 3889,
+    "name": "Vern Mikkelsen",
+    "number": 19,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "vince-carter-nets-2006-hall-of-fame",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Raptors",
+      "Magic",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
   },
   {
     "entryId": "wes-unseld-bullets-1969-hall-of-fame",
@@ -2163,7 +3793,7 @@
       "C",
       "PF"
     ],
-    "era": "1960s",
+    "era": "1960s-1980s",
     "team": "Bullets",
     "teams": [
       "Bullets"
@@ -2180,52 +3810,807 @@
     "season": 1969
   },
   {
-    "entryId": "lenny-wilkens-hawks-1968-hall-of-fame",
-    "playerId": 271,
-    "name": "Lenny Wilkens",
+    "entryId": "adrian-dantley-jazz-1984-hall-of-fame",
+    "playerId": 98,
+    "name": "Adrian Dantley",
+    "number": 4,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Braves",
+      "Lakers",
+      "Pistons",
+      "Mavericks",
+      "Bucks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Scoring Champ",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "adrian-dantley-jazz-1981-hall-of-fame",
+    "playerId": 98,
+    "name": "Adrian Dantley",
+    "number": 4,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Braves",
+      "Lakers",
+      "Pistons",
+      "Mavericks",
+      "Bucks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "al-cervi-nationals-1950-hall-of-fame",
+    "playerId": 1697,
+    "name": "Al Cervi",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "alex-english-nuggets-1983-hall-of-fame",
+    "playerId": 101,
+    "name": "Alex English",
+    "number": 2,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Bucks",
+      "Pacers",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "alex-english-nuggets-1982-hall-of-fame",
+    "playerId": 101,
+    "name": "Alex English",
+    "number": 2,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Bucks",
+      "Pacers",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "amar-e-stoudemire-suns-2005-hall-of-fame",
+    "playerId": 82,
+    "name": "Amar'e Stoudemire",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "arnie-risen-royals-1949-hall-of-fame",
+    "playerId": 4597,
+    "name": "Arnie Risen",
+    "number": 14,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "bernard-king-knicks-1985-hall-of-fame",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Jazz",
+      "Warriors",
+      "Bullets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "bill-sharman-celtics-1958-hall-of-fame",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Capitols"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
+  },
+  {
+    "entryId": "bill-sharman-celtics-1957-hall-of-fame",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Capitols"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1957
+  },
+  {
+    "entryId": "billy-cunningham-76ers-1971-hall-of-fame",
+    "playerId": 258,
+    "name": "Billy Cunningham",
+    "number": 32,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Cougars"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "billy-cunningham-76ers-1970-hall-of-fame",
+    "playerId": 258,
+    "name": "Billy Cunningham",
+    "number": 32,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Cougars"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "bob-cousy-celtics-1961-hall-of-fame",
+    "playerId": 257,
+    "name": "Bob Cousy",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "1960s",
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 90,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "10x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1961
+  },
+  {
+    "entryId": "bob-cousy-celtics-1957-hall-of-fame",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 90,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1957
+  },
+  {
+    "entryId": "bob-davies-royals-1950-hall-of-fame",
+    "playerId": 351,
+    "name": "Bob Davies",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "bob-davies-royals-1949-hall-of-fame",
+    "playerId": 351,
+    "name": "Bob Davies",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "bobby-wanzer-royals-1952-hall-of-fame",
+    "playerId": 354,
+    "name": "Bobby Wanzer",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "buddy-jeannette-bullets-1948-hall-of-fame",
+    "playerId": 3071,
+    "name": "Buddy Jeannette",
+    "number": 26,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "carmelo-anthony-knicks-2013-hall-of-fame",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "chris-webber-kings-2002-hall-of-fame",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Bullets",
+      "Wizards",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 90,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "dave-bing-pistons-1971-hall-of-fame",
+    "playerId": 256,
+    "name": "Dave Bing",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bullets",
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "david-thompson-nuggets-1977-hall-of-fame",
+    "playerId": 548,
+    "name": "David Thompson",
+    "number": 33,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "SuperSonics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "dennis-johnson-suns-1981-hall-of-fame",
+    "playerId": 321,
+    "name": "Dennis Johnson",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "SuperSonics",
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "dikembe-mutombo-hawks-1999-hall-of-fame",
+    "playerId": 86,
+    "name": "Dikembe Mutombo",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
     "team": "Hawks",
     "teams": [
       "Hawks",
-      "SuperSonics"
+      "Nuggets",
+      "76ers",
+      "Nets",
+      "Knicks",
+      "Rockets"
     ],
-    "rating": 88,
+    "rating": 90,
     "accolades": [
+      "3x DPOY",
+      "All-NBA",
       "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1968
+    "season": 1999
   },
   {
-    "entryId": "james-worthy-lakers-1988-hall-of-fame",
-    "playerId": 272,
-    "name": "James Worthy",
-    "number": 42,
+    "entryId": "doc-rivers-hawks-1988-hall-of-fame",
+    "playerId": 4602,
+    "name": "Doc Rivers",
+    "number": 25,
     "positions": [
-      "SF",
-      "PF"
+      "PG"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Clippers",
+      "Knicks",
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1988
+  },
+  {
+    "entryId": "dominique-wilkins-hawks-1993-hall-of-fame",
+    "playerId": 38,
+    "name": "Dominique Wilkins",
+    "number": 21,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "Spurs",
+      "Magic"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "elvin-hayes-bullets-1979-hall-of-fame",
+    "playerId": 262,
+    "name": "Elvin Hayes",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Rockets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "gail-goodrich-lakers-1972-hall-of-fame",
+    "playerId": 324,
+    "name": "Gail Goodrich",
+    "number": 25,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
     "team": "Lakers",
     "teams": [
-      "Lakers"
+      "Lakers",
+      "Suns",
+      "Jazz"
     ],
-    "rating": 91,
+    "rating": 90,
     "accolades": [
-      "3x Champion",
-      "Finals MVP",
+      "Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1972
+  },
+  {
+    "entryId": "george-mcginnis-76ers-1976-hall-of-fame",
+    "playerId": 3793,
+    "name": "George McGinnis",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Pacers",
+      "Nuggets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "ABA MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1973,
+    "season": 1976
+  },
+  {
+    "entryId": "harry-gallatin-knicks-1954-hall-of-fame",
+    "playerId": 2426,
+    "name": "Harry Gallatin",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "harry-gallatin-knicks-1953-hall-of-fame",
+    "playerId": 2426,
+    "name": "Harry Gallatin",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 90,
+    "accolades": [
       "3x All-Star"
     ],
     "country": "USA",
-    "rings": 3,
+    "rings": 0,
     "draftYear": null,
-    "season": 1988
+    "season": 1953
   },
   {
     "entryId": "jack-sikma-supersonics-1982-hall-of-fame",
@@ -2236,7 +4621,7 @@
       "C",
       "PF"
     ],
-    "era": "1980s",
+    "era": "1970s-1990s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
@@ -2254,48 +4639,1529 @@
     "season": 1982
   },
   {
-    "entryId": "jo-jo-white-celtics-1976-hall-of-fame",
-    "playerId": 319,
-    "name": "Jo Jo White",
-    "number": 10,
+    "entryId": "jim-pollard-lakers-1949-hall-of-fame",
+    "playerId": 4403,
+    "name": "Jim Pollard",
+    "number": 17,
     "positions": [
-      "PG",
-      "SG"
+      "SF"
     ],
-    "era": "1970s",
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "kevin-mchale-celtics-1988-hall-of-fame",
+    "playerId": 266,
+    "name": "Kevin McHale",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 91,
+    "rating": 90,
+    "accolades": [
+      "3x Champion",
+      "All-NBA",
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "maurice-cheeks-76ers-1986-hall-of-fame",
+    "playerId": 348,
+    "name": "Maurice Cheeks",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Spurs",
+      "Knicks",
+      "Hawks",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "2x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "paul-westphal-suns-1980-hall-of-fame",
+    "playerId": 144,
+    "name": "Paul Westphal",
+    "number": 44,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Celtics",
+      "SuperSonics",
+      "Knicks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "4x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1980
+  },
+  {
+    "entryId": "ray-allen-supersonics-2005-hall-of-fame",
+    "playerId": 35,
+    "name": "Ray Allen",
+    "number": 34,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Bucks",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "reggie-miller-pacers-2000-hall-of-fame",
+    "playerId": 58,
+    "name": "Reggie Miller",
+    "number": 31,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "robert-parish-celtics-1982-hall-of-fame",
+    "playerId": 267,
+    "name": "Robert Parish",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Warriors",
+      "Hornets",
+      "Bulls"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "robert-parish-celtics-1981-hall-of-fame",
+    "playerId": 267,
+    "name": "Robert Parish",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Warriors",
+      "Hornets",
+      "Bulls"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "spencer-haywood-rockets-1970-hall-of-fame",
+    "playerId": 343,
+    "name": "Spencer Haywood",
+    "number": 24,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "SuperSonics",
+      "Knicks",
+      "Jazz",
+      "Lakers",
+      "Bullets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "ABA MVP",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-1963-hall-of-fame",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "6x Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-1962-hall-of-fame",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "5x Champion",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
+    "entryId": "walter-davis-suns-1979-hall-of-fame",
+    "playerId": 1986,
+    "name": "Walter Davis",
+    "number": 6,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Nuggets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1979
+  },
+  {
+    "entryId": "walter-davis-suns-1978-hall-of-fame",
+    "playerId": 1986,
+    "name": "Walter Davis",
+    "number": 6,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Nuggets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1978
+  },
+  {
+    "entryId": "wes-unseld-bullets-1975-hall-of-fame",
+    "playerId": 270,
+    "name": "Wes Unseld",
+    "number": 41,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "MVP",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "yao-ming-rockets-2009-hall-of-fame",
+    "playerId": 41,
+    "name": "Yao Ming",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "5x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "China",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "amar-e-stoudemire-suns-2008-hall-of-fame",
+    "playerId": 82,
+    "name": "Amar'e Stoudemire",
+    "number": 1,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "andy-phillip-warriors-1951-hall-of-fame",
+    "playerId": 353,
+    "name": "Andy Phillip",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Stags",
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "andy-phillip-stags-1950-hall-of-fame",
+    "playerId": 353,
+    "name": "Andy Phillip",
+    "number": 19,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Stags",
+    "teams": [
+      "Stags",
+      "Warriors",
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "bobby-wanzer-royals-1950-hall-of-fame",
+    "playerId": 354,
+    "name": "Bobby Wanzer",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "carmelo-anthony-knicks-2014-hall-of-fame",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2014
+  },
+  {
+    "entryId": "chet-walker-bulls-1974-hall-of-fame",
+    "playerId": 332,
+    "name": "Chet Walker",
+    "number": 25,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Nationals",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "chet-walker-76ers-1967-hall-of-fame",
+    "playerId": 332,
+    "name": "Chet Walker",
+    "number": 25,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nationals",
+      "Bulls"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1967
+  },
+  {
+    "entryId": "chris-bosh-heat-2013-hall-of-fame",
+    "playerId": 61,
+    "name": "Chris Bosh",
+    "number": 1,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Raptors"
+    ],
+    "rating": 89,
     "accolades": [
       "2x Champion",
-      "Finals MVP",
+      "All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "chris-bosh-heat-2011-hall-of-fame",
+    "playerId": 61,
+    "name": "Chris Bosh",
+    "number": 1,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Raptors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "chris-mullin-warriors-1992-hall-of-fame",
+    "playerId": 331,
+    "name": "Chris Mullin",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "chris-mullin-warriors-1991-hall-of-fame",
+    "playerId": 331,
+    "name": "Chris Mullin",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "cliff-hagan-hawks-1959-hall-of-fame",
+    "playerId": 330,
+    "name": "Cliff Hagan",
+    "number": 16,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Chaparrals"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1959
+  },
+  {
+    "entryId": "dan-issel-colonels-1973-hall-of-fame",
+    "playerId": 97,
+    "name": "Dan Issel",
+    "number": 44,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Colonels",
+    "teams": [
+      "Colonels",
+      "Nuggets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-ABA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "dennis-rodman-pistons-1992-hall-of-fame",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 10,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Spurs",
+      "Bulls",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion",
+      "2x DPOY",
       "All-NBA"
     ],
     "country": "USA",
     "rings": 2,
     "draftYear": null,
-    "season": 1976
+    "season": 1992
   },
   {
-    "entryId": "walt-bellamy-knicks-1968-hall-of-fame",
-    "playerId": 320,
-    "name": "Walt Bellamy",
-    "number": 8,
+    "entryId": "dennis-rodman-pistons-1990-hall-of-fame",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 10,
     "positions": [
-      "C"
+      "SF",
+      "PF"
     ],
-    "era": "1960s",
+    "era": "1980s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Spurs",
+      "Bulls",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion",
+      "DPOY",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1990
+  },
+  {
+    "entryId": "earl-monroe-bullets-1969-hall-of-fame",
+    "playerId": 90,
+    "name": "Earl Monroe",
+    "number": 10,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "gus-johnson-bullets-1971-hall-of-fame",
+    "playerId": 3130,
+    "name": "Gus Johnson",
+    "number": 25,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Suns",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x All-NBA",
+      "5x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1963,
+    "season": 1971
+  },
+  {
+    "entryId": "gus-johnson-bullets-1970-hall-of-fame",
+    "playerId": 3130,
+    "name": "Gus Johnson",
+    "number": 25,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Suns",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1963,
+    "season": 1970
+  },
+  {
+    "entryId": "hal-greer-76ers-1968-hall-of-fame",
+    "playerId": 260,
+    "name": "Hal Greer",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nationals"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "6x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "jack-sikma-supersonics-1985-hall-of-fame",
+    "playerId": 318,
+    "name": "Jack Sikma",
+    "number": 43,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "7x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "james-worthy-lakers-1989-hall-of-fame",
+    "playerId": 272,
+    "name": "James Worthy",
+    "number": 42,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "jerry-lucas-knicks-1972-hall-of-fame",
+    "playerId": 264,
+    "name": "Jerry Lucas",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1970s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Bulls"
+      "Royals",
+      "Warriors"
     ],
-    "rating": 85,
+    "rating": 89,
     "accolades": [
+      "5x All-NBA",
       "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1972
+  },
+  {
+    "entryId": "jerry-lucas-warriors-1971-hall-of-fame",
+    "playerId": 264,
+    "name": "Jerry Lucas",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Royals",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "jim-pollard-lakers-1952-hall-of-fame",
+    "playerId": 4403,
+    "name": "Jim Pollard",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x Champion",
+      "3x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "joe-dumars-pistons-1993-hall-of-fame",
+    "playerId": 344,
+    "name": "Joe Dumars",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "mel-daniels-pacers-1971-hall-of-fame",
+    "playerId": 1931,
+    "name": "Mel Daniels",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Muskies",
+      "Sounds",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x ABA MVP",
+      "4x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1967,
+    "season": 1971
+  },
+  {
+    "entryId": "mel-daniels-muskies-1968-hall-of-fame",
+    "playerId": 1931,
+    "name": "Mel Daniels",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Muskies",
+    "teams": [
+      "Muskies",
+      "Pacers",
+      "Sounds",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-ABA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1967,
+    "season": 1968
+  },
+  {
+    "entryId": "michael-cooper-lakers-1987-hall-of-fame",
+    "playerId": 613,
+    "name": "Michael Cooper",
+    "number": 21,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x Champion",
+      "DPOY",
+      "7x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "mitch-richmond-kings-1998-hall-of-fame",
+    "playerId": 102,
+    "name": "Mitch Richmond",
+    "number": 2,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Wizards",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "mitch-richmond-kings-1997-hall-of-fame",
+    "playerId": 102,
+    "name": "Mitch Richmond",
+    "number": 2,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Wizards",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "nate-archibald-kings-1975-hall-of-fame",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Royals",
+      "Nets",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "pete-maravich-jazz-1977-hall-of-fame",
+    "playerId": 93,
+    "name": "Pete Maravich",
+    "number": 7,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "roger-brown-pacers-1970-hall-of-fame",
+    "playerId": 1527,
+    "name": "Roger Brown",
+    "number": 35,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Stars"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "spencer-haywood-supersonics-1974-hall-of-fame",
+    "playerId": 343,
+    "name": "Spencer Haywood",
+    "number": 24,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Rockets",
+      "Knicks",
+      "Jazz",
+      "Lakers",
+      "Bullets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "ABA MVP",
+      "3x All-NBA",
+      "All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "yao-ming-rockets-2006-hall-of-fame",
+    "playerId": 41,
+    "name": "Yao Ming",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
       "4x All-Star"
+    ],
+    "country": "China",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-1998-hall-of-fame",
+    "playerId": 357,
+    "name": "Arvydas Sabonis",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "bailey-howell-celtics-1967-hall-of-fame",
+    "playerId": 325,
+    "name": "Bailey Howell",
+    "number": 18,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Pistons",
+      "Bullets",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1967
+  },
+  {
+    "entryId": "bailey-howell-bullets-1966-hall-of-fame",
+    "playerId": 325,
+    "name": "Bailey Howell",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Pistons",
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1966
+  },
+  {
+    "entryId": "carl-braun-knicks-1954-hall-of-fame",
+    "playerId": 1441,
+    "name": "Carl Braun",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "carl-braun-knicks-1950-hall-of-fame",
+    "playerId": 1441,
+    "name": "Carl Braun",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "clyde-lovellette-hawks-1961-hall-of-fame",
+    "playerId": 3585,
+    "name": "Clyde Lovellette",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Lakers",
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1952,
+    "season": 1961
+  },
+  {
+    "entryId": "clyde-lovellette-lakers-1956-hall-of-fame",
+    "playerId": 3585,
+    "name": "Clyde Lovellette",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Royals",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1952,
+    "season": 1956
+  },
+  {
+    "entryId": "dan-issel-nuggets-1977-hall-of-fame",
+    "playerId": 97,
+    "name": "Dan Issel",
+    "number": 44,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Colonels"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "5x All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "dave-bing-pistons-1968-hall-of-fame",
+    "playerId": 256,
+    "name": "Dave Bing",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bullets",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
@@ -2303,31 +6169,826 @@
     "season": 1968
   },
   {
-    "entryId": "dennis-johnson-supersonics-1979-hall-of-fame",
-    "playerId": 321,
-    "name": "Dennis Johnson",
-    "number": 24,
+    "entryId": "dave-debusschere-knicks-1974-hall-of-fame",
+    "playerId": 259,
+    "name": "Dave DeBusschere",
+    "number": 22,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "dave-debusschere-knicks-1973-hall-of-fame",
+    "playerId": 259,
+    "name": "Dave DeBusschere",
+    "number": 22,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "doc-rivers-hawks-1989-hall-of-fame",
+    "playerId": 4602,
+    "name": "Doc Rivers",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Clippers",
+      "Knicks",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1989
+  },
+  {
+    "entryId": "gail-goodrich-lakers-1974-hall-of-fame",
+    "playerId": 324,
+    "name": "Gail Goodrich",
+    "number": 25,
     "positions": [
       "SG",
       "PG"
     ],
-    "era": "1970s",
-    "team": "SuperSonics",
+    "era": "1960s-1970s",
+    "team": "Lakers",
     "teams": [
-      "SuperSonics",
+      "Lakers",
       "Suns",
-      "Celtics"
+      "Jazz"
     ],
-    "rating": 92,
+    "rating": 88,
     "accolades": [
       "Champion",
-      "Finals MVP",
-      "All-Star"
+      "All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1979
+    "season": 1974
+  },
+  {
+    "entryId": "george-yardley-pistons-1957-hall-of-fame",
+    "playerId": 5776,
+    "name": "George Yardley",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Nationals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1950,
+    "season": 1957
+  },
+  {
+    "entryId": "jo-jo-white-celtics-1977-hall-of-fame",
+    "playerId": 319,
+    "name": "Jo Jo White",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Warriors",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "lenny-wilkens-hawks-1968-hall-of-fame",
+    "playerId": 271,
+    "name": "Lenny Wilkens",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "SuperSonics",
+      "Cavaliers",
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "lou-hudson-hawks-1974-hall-of-fame",
+    "playerId": 2947,
+    "name": "Lou Hudson",
+    "number": 23,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Lakers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1974
+  },
+  {
+    "entryId": "lou-hudson-hawks-1970-hall-of-fame",
+    "playerId": 2947,
+    "name": "Lou Hudson",
+    "number": 23,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Lakers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1970
+  },
+  {
+    "entryId": "maurice-stokes-royals-1956-hall-of-fame",
+    "playerId": 5096,
+    "name": "Maurice Stokes",
+    "number": 12,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1955,
+    "season": 1956
+  },
+  {
+    "entryId": "michael-cooper-lakers-1984-hall-of-fame",
+    "playerId": 613,
+    "name": "Michael Cooper",
+    "number": 21,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "nate-thurmond-warriors-1974-hall-of-fame",
+    "playerId": 95,
+    "name": "Nate Thurmond",
+    "number": 42,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "7x All-Star",
+      "5x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "nate-thurmond-warriors-1973-hall-of-fame",
+    "playerId": 95,
+    "name": "Nate Thurmond",
+    "number": 42,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "6x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "pete-maravich-jazz-1976-hall-of-fame",
+    "playerId": 93,
+    "name": "Pete Maravich",
+    "number": 7,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "rudy-tomjanovich-rockets-1975-hall-of-fame",
+    "playerId": 5275,
+    "name": "Rudy Tomjanovich",
+    "number": 45,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1975
+  },
+  {
+    "entryId": "rudy-tomjanovich-rockets-1974-hall-of-fame",
+    "playerId": 5275,
+    "name": "Rudy Tomjanovich",
+    "number": 45,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1974
+  },
+  {
+    "entryId": "vlade-divac-kings-2002-hall-of-fame",
+    "playerId": 193,
+    "name": "Vlade Divac",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Lakers",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "walt-bellamy-zephyrs-1963-hall-of-fame",
+    "playerId": 320,
+    "name": "Walt Bellamy",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Zephyrs",
+    "teams": [
+      "Zephyrs",
+      "Packers",
+      "Bullets",
+      "Knicks",
+      "Pistons",
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "walt-bellamy-packers-1962-hall-of-fame",
+    "playerId": 320,
+    "name": "Walt Bellamy",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Packers",
+    "teams": [
+      "Packers",
+      "Zephyrs",
+      "Bullets",
+      "Knicks",
+      "Pistons",
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
+    "entryId": "arnie-risen-royals-1954-hall-of-fame",
+    "playerId": 4597,
+    "name": "Arnie Risen",
+    "number": 14,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-2000-hall-of-fame",
+    "playerId": 357,
+    "name": "Arvydas Sabonis",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "dick-mcguire-knicks-1952-hall-of-fame",
+    "playerId": 3801,
+    "name": "Dick McGuire",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "doug-collins-76ers-1977-hall-of-fame",
+    "playerId": 1782,
+    "name": "Doug Collins",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1977
+  },
+  {
+    "entryId": "doug-collins-76ers-1976-hall-of-fame",
+    "playerId": 1782,
+    "name": "Doug Collins",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1976
+  },
+  {
+    "entryId": "earl-monroe-knicks-1977-hall-of-fame",
+    "playerId": 90,
+    "name": "Earl Monroe",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bullets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "hal-greer-76ers-1969-hall-of-fame",
+    "playerId": 260,
+    "name": "Hal Greer",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nationals"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "7x All-NBA",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "jerry-sloan-bulls-1975-hall-of-fame",
+    "playerId": 4941,
+    "name": "Jerry Sloan",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Bullets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-Star",
+      "6x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1964,
+    "season": 1975
+  },
+  {
+    "entryId": "larry-costello-nationals-1961-hall-of-fame",
+    "playerId": 1850,
+    "name": "Larry Costello",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1961
+  },
+  {
+    "entryId": "lenny-wilkens-cavaliers-1973-hall-of-fame",
+    "playerId": 271,
+    "name": "Lenny Wilkens",
+    "number": 19,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Hawks",
+      "SuperSonics",
+      "Trail Blazers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "maurice-stokes-royals-1958-hall-of-fame",
+    "playerId": 5096,
+    "name": "Maurice Stokes",
+    "number": 12,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 87,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1955,
+    "season": 1958
+  },
+  {
+    "entryId": "ralph-sampson-rockets-1986-hall-of-fame",
+    "playerId": 345,
+    "name": "Ralph Sampson",
+    "number": 50,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors",
+      "Kings",
+      "Bullets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "richie-guerin-knicks-1962-hall-of-fame",
+    "playerId": 2641,
+    "name": "Richie Guerin",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hawks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1962
+  },
+  {
+    "entryId": "vlade-divac-kings-2003-hall-of-fame",
+    "playerId": 193,
+    "name": "Vlade Divac",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Lakers",
+      "Hornets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
   },
   {
     "entryId": "calvin-murphy-rockets-1971-hall-of-fame",
@@ -2338,7 +6999,7 @@
       "PG",
       "SG"
     ],
-    "era": "1970s",
+    "era": "1970s-1980s",
     "team": "Rockets",
     "teams": [
       "Rockets"
@@ -2351,124 +7012,100 @@
     "season": 1971
   },
   {
-    "entryId": "bob-dandridge-bucks-1973-hall-of-fame",
-    "playerId": 323,
-    "name": "Bob Dandridge",
-    "number": 10,
+    "entryId": "don-nelson-celtics-1972-hall-of-fame",
+    "playerId": 559,
+    "name": "Don Nelson",
+    "number": 19,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1970s",
-    "team": "Bucks",
+    "era": "1960s-1970s",
+    "team": "Celtics",
     "teams": [
-      "Bucks",
-      "Bullets"
-    ],
-    "rating": 87,
-    "accolades": [
-      "Champion",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1973
-  },
-  {
-    "entryId": "gail-goodrich-lakers-1972-hall-of-fame",
-    "playerId": 324,
-    "name": "Gail Goodrich",
-    "number": 25,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1970s",
-    "team": "Lakers",
-    "teams": [
+      "Celtics",
+      "Zephyrs",
       "Lakers"
     ],
-    "rating": 90,
+    "rating": 86,
     "accolades": [
-      "Champion",
-      "2x All-Star"
+      "3x Champion"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 3,
     "draftYear": null,
     "season": 1972
   },
   {
-    "entryId": "bailey-howell-pistons-1963-hall-of-fame",
-    "playerId": 325,
-    "name": "Bailey Howell",
-    "number": 18,
+    "entryId": "don-nelson-celtics-1970-hall-of-fame",
+    "playerId": 559,
+    "name": "Don Nelson",
+    "number": 19,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1960s",
-    "team": "Pistons",
+    "era": "1960s-1970s",
+    "team": "Celtics",
     "teams": [
-      "Pistons",
-      "Celtics"
+      "Celtics",
+      "Zephyrs",
+      "Lakers"
     ],
-    "rating": 88,
+    "rating": 86,
     "accolades": [
-      "All-NBA",
-      "3x All-Star"
+      "3x Champion"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 3,
     "draftYear": null,
-    "season": 1963
+    "season": 1970
   },
   {
-    "entryId": "k-c-jones-celtics-1965-hall-of-fame",
-    "playerId": 326,
-    "name": "K.C. Jones",
-    "number": 25,
+    "entryId": "frank-ramsey-celtics-1958-hall-of-fame",
+    "playerId": 4496,
+    "name": "Frank Ramsey",
+    "number": 23,
     "positions": [
-      "PG"
+      "SG"
     ],
-    "era": "1960s",
+    "era": "1950s-1960s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 84,
+    "rating": 86,
     "accolades": [
-      "7x Champion"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 7,
-    "draftYear": null,
-    "season": 1965
+    "rings": 1,
+    "draftYear": 1953,
+    "season": 1958
   },
   {
-    "entryId": "alex-groza-olympians-1950-hall-of-fame",
-    "playerId": 327,
-    "name": "Alex Groza",
-    "number": 15,
+    "entryId": "jack-twyman-royals-1962-hall-of-fame",
+    "playerId": 328,
+    "name": "Jack Twyman",
+    "number": 27,
     "positions": [
-      "C"
+      "SF",
+      "SG"
     ],
-    "era": "1950s",
-    "team": "Olympians",
+    "era": "1950s-1960s",
+    "team": "Royals",
     "teams": [
-      "Olympians",
-      "Nationals"
+      "Royals"
     ],
-    "rating": 95,
+    "rating": 86,
     "accolades": [
-      "All-NBA",
-      "Rookie of the Year"
+      "2x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1950
+    "season": 1962
   },
   {
     "entryId": "jack-twyman-royals-1958-hall-of-fame",
@@ -2479,7 +7116,7 @@
       "SF",
       "SG"
     ],
-    "era": "1950s",
+    "era": "1950s-1960s",
     "team": "Royals",
     "teams": [
       "Royals"
@@ -2494,181 +7131,6 @@
     "season": 1958
   },
   {
-    "entryId": "tom-heinsohn-celtics-1961-hall-of-fame",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 90,
-    "accolades": [
-      "4x Champion",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 1961
-  },
-  {
-    "entryId": "cliff-hagan-hawks-1958-hall-of-fame",
-    "playerId": 330,
-    "name": "Cliff Hagan",
-    "number": 16,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1950s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1958
-  },
-  {
-    "entryId": "chris-mullin-warriors-1989-hall-of-fame",
-    "playerId": 331,
-    "name": "Chris Mullin",
-    "number": 17,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Pacers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "chet-walker-76ers-1967-hall-of-fame",
-    "playerId": 332,
-    "name": "Chet Walker",
-    "number": 25,
-    "positions": [
-      "SF"
-    ],
-    "era": "1960s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Bulls"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Champion",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1967
-  },
-  {
-    "entryId": "spencer-haywood-supersonics-1972-hall-of-fame",
-    "playerId": 343,
-    "name": "Spencer Haywood",
-    "number": 24,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1970s",
-    "team": "SuperSonics",
-    "teams": [
-      "SuperSonics",
-      "Knicks",
-      "Lakers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "ABA MVP",
-      "All-NBA",
-      "All-ABA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1972
-  },
-  {
-    "entryId": "joe-dumars-pistons-1989-hall-of-fame",
-    "playerId": 344,
-    "name": "Joe Dumars",
-    "number": 4,
-    "positions": [
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "ralph-sampson-rockets-1986-hall-of-fame",
-    "playerId": 345,
-    "name": "Ralph Sampson",
-    "number": 50,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets"
-    ],
-    "rating": 87,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1986
-  },
-  {
     "entryId": "jamaal-wilkes-warriors-1976-hall-of-fame",
     "playerId": 346,
     "name": "Jamaal Wilkes",
@@ -2676,11 +7138,12 @@
     "positions": [
       "SF"
     ],
-    "era": "1970s",
+    "era": "1970s-1980s",
     "team": "Warriors",
     "teams": [
       "Warriors",
-      "Lakers"
+      "Lakers",
+      "Clippers"
     ],
     "rating": 86,
     "accolades": [
@@ -2694,54 +7157,371 @@
     "season": 1976
   },
   {
-    "entryId": "bobby-jones-nuggets-1977-hall-of-fame",
-    "playerId": 347,
-    "name": "Bobby Jones",
-    "number": 24,
+    "entryId": "ralph-sampson-rockets-1985-hall-of-fame",
+    "playerId": 345,
+    "name": "Ralph Sampson",
+    "number": 50,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors",
+      "Kings",
+      "Bullets"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "richie-guerin-knicks-1960-hall-of-fame",
+    "playerId": 2641,
+    "name": "Richie Guerin",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1960
+  },
+  {
+    "entryId": "tom-sanders-celtics-1965-hall-of-fame",
+    "playerId": 4746,
+    "name": "Tom Sanders",
+    "number": 16,
     "positions": [
       "PF",
       "SF"
     ],
-    "era": "1970s",
-    "team": "Nuggets",
+    "era": "1960s-1970s",
+    "team": "Celtics",
     "teams": [
-      "Nuggets",
-      "76ers"
+      "Celtics"
     ],
-    "rating": 91,
+    "rating": 86,
     "accolades": [
-      "All-ABA",
-      "2x All-Star",
-      "3x All-Defense"
+      "5x Champion"
     ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": 1960,
+    "season": 1965
+  },
+  {
+    "entryId": "toni-kukoc-bucks-2003-hall-of-fame",
+    "playerId": 194,
+    "name": "Toni Kukoc",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Bulls",
+      "76ers",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "toni-kukoc-bulls-1999-hall-of-fame",
+    "playerId": 194,
+    "name": "Toni Kukoc",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Hawks",
+      "Bucks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "bob-houbregs-pistons-1956-hall-of-fame",
+    "playerId": 355,
+    "name": "Bob Houbregs",
+    "number": 17,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bullets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1956
+  },
+  {
+    "entryId": "calvin-murphy-rockets-1977-hall-of-fame",
+    "playerId": 322,
+    "name": "Calvin Murphy",
+    "number": 23,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
     "season": 1977
   },
   {
-    "entryId": "maurice-cheeks-76ers-1983-hall-of-fame",
-    "playerId": 348,
-    "name": "Maurice Cheeks",
-    "number": 10,
+    "entryId": "dick-mcguire-knicks-1951-hall-of-fame",
+    "playerId": 3801,
+    "name": "Dick McGuire",
+    "number": 15,
     "positions": [
       "PG"
     ],
-    "era": "1980s",
-    "team": "76ers",
+    "era": "1950s-1960s",
+    "team": "Knicks",
     "teams": [
-      "76ers"
+      "Knicks",
+      "Pistons"
     ],
-    "rating": 91,
+    "rating": 85,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "frank-ramsey-celtics-1962-hall-of-fame",
+    "playerId": 4496,
+    "name": "Frank Ramsey",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "5x Champion"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": 1953,
+    "season": 1962
+  },
+  {
+    "entryId": "jamaal-wilkes-lakers-1981-hall-of-fame",
+    "playerId": 346,
+    "name": "Jamaal Wilkes",
+    "number": 52,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Warriors",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "slater-martin-lakers-1953-hall-of-fame",
+    "playerId": 3701,
+    "name": "Slater Martin",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "tom-gola-warriors-1960-hall-of-fame",
+    "playerId": 658,
+    "name": "Tom Gola",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 85,
     "accolades": [
       "Champion",
-      "All-Star",
-      "All-Defense"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 1983
+    "season": 1960
+  },
+  {
+    "entryId": "tom-gola-warriors-1958-hall-of-fame",
+    "playerId": 658,
+    "name": "Tom Gola",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
+  },
+  {
+    "entryId": "tom-sanders-celtics-1966-hall-of-fame",
+    "playerId": 4746,
+    "name": "Tom Sanders",
+    "number": 16,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "6x Champion"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1960,
+    "season": 1966
+  },
+  {
+    "entryId": "ar-nas-mar-iulionis-warriors-1992-hall-of-fame",
+    "playerId": 3665,
+    "name": "Šarūnas Marčiulionis",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1992
   },
   {
     "entryId": "bill-bradley-knicks-1973-hall-of-fame",
@@ -2751,7 +7531,7 @@
     "positions": [
       "SF"
     ],
-    "era": "1970s",
+    "era": "1960s-1970s",
     "team": "Knicks",
     "teams": [
       "Knicks"
@@ -2767,259 +7547,617 @@
     "season": 1973
   },
   {
-    "entryId": "ed-macauley-celtics-1951-hall-of-fame",
-    "playerId": 350,
-    "name": "Ed Macauley",
-    "number": 22,
+    "entryId": "charlie-scott-suns-1974-hall-of-fame",
+    "playerId": 4803,
+    "name": "Charlie Scott",
+    "number": 33,
     "positions": [
-      "C",
-      "PF"
+      "PG",
+      "SG"
     ],
-    "era": "1950s",
-    "team": "Celtics",
+    "era": "1970s-1980s",
+    "team": "Suns",
     "teams": [
+      "Suns",
+      "Squires",
       "Celtics",
-      "Hawks"
+      "Lakers",
+      "Nuggets"
     ],
-    "rating": 92,
+    "rating": 84,
     "accolades": [
-      "All-NBA",
+      "3x All-ABA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1974
+  },
+  {
+    "entryId": "dick-barnett-knicks-1970-hall-of-fame",
+    "playerId": 558,
+    "name": "Dick Barnett",
+    "number": 12,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nationals",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "dick-barnett-knicks-1968-hall-of-fame",
+    "playerId": 558,
+    "name": "Dick Barnett",
+    "number": 12,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nationals",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1951
+    "season": 1968
   },
   {
-    "entryId": "bob-davies-royals-1949-hall-of-fame",
-    "playerId": 351,
-    "name": "Bob Davies",
-    "number": 11,
+    "entryId": "drazen-petrovic-nets-1993-hall-of-fame",
+    "playerId": 195,
+    "name": "Drazen Petrovic",
+    "number": 3,
     "positions": [
-      "PG"
+      "SG"
     ],
-    "era": "1940s",
-    "team": "Royals",
+    "era": "1990s",
+    "team": "Nets",
     "teams": [
-      "Royals"
+      "Nets",
+      "Trail Blazers"
     ],
-    "rating": 90,
+    "rating": 84,
     "accolades": [
       "All-NBA"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1949
+    "season": 1993
   },
   {
-    "entryId": "larry-foust-pistons-1955-hall-of-fame",
-    "playerId": 352,
-    "name": "Larry Foust",
-    "number": 16,
-    "positions": [
-      "C"
-    ],
-    "era": "1950s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Lakers"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1955
-  },
-  {
-    "entryId": "andy-phillip-warriors-1951-hall-of-fame",
-    "playerId": 353,
-    "name": "Andy Phillip",
-    "number": 7,
+    "entryId": "guy-rodgers-bulls-1967-hall-of-fame",
+    "playerId": 4653,
+    "name": "Guy Rodgers",
+    "number": 5,
     "positions": [
       "PG",
       "SG"
     ],
-    "era": "1950s",
-    "team": "Warriors",
+    "era": "1950s-1970s",
+    "team": "Bulls",
     "teams": [
+      "Bulls",
       "Warriors",
-      "Celtics"
+      "Royals",
+      "Bucks"
     ],
-    "rating": 89,
+    "rating": 84,
     "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1951
-  },
-  {
-    "entryId": "bobby-wanzer-royals-1952-hall-of-fame",
-    "playerId": 354,
-    "name": "Bobby Wanzer",
-    "number": 9,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1950s",
-    "team": "Royals",
-    "teams": [
-      "Royals"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1952
-  },
-  {
-    "entryId": "bob-houbregs-hawks-1954-hall-of-fame",
-    "playerId": 355,
-    "name": "Bob Houbregs",
-    "number": 10,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1950s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Pistons"
-    ],
-    "rating": 63,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1954
-  },
-  {
-    "entryId": "bill-laimbeer-pistons-1984-hall-of-fame",
-    "playerId": 356,
-    "name": "Bill Laimbeer",
-    "number": 40,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons"
-    ],
-    "rating": 88,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1984
-  },
-  {
-    "entryId": "arvydas-sabonis-trail-blazers-1998-hall-of-fame",
-    "playerId": 357,
-    "name": "Arvydas Sabonis",
-    "number": 11,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers"
-    ],
-    "rating": 88,
-    "accolades": [],
-    "country": "Lithuania",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1998
-  },
-  {
-    "entryId": "shawn-kemp-supersonics-1996-hall-of-fame",
-    "playerId": 358,
-    "name": "Shawn Kemp",
-    "number": 40,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s",
-    "team": "SuperSonics",
-    "teams": [
-      "SuperSonics",
-      "Cavaliers"
-    ],
-    "rating": 90,
-    "accolades": [
-      "3x All-NBA",
       "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1996
+    "draftYear": 1958,
+    "season": 1967
   },
   {
-    "entryId": "tom-chambers-suns-1989-hall-of-fame",
-    "playerId": 359,
-    "name": "Tom Chambers",
-    "number": 24,
+    "entryId": "jerry-sloan-bulls-1974-hall-of-fame",
+    "playerId": 4941,
+    "name": "Jerry Sloan",
+    "number": 4,
     "positions": [
-      "PF",
-      "SF"
+      "SG"
     ],
-    "era": "1980s",
-    "team": "Suns",
+    "era": "1960s-1970s",
+    "team": "Bulls",
     "teams": [
-      "Suns",
-      "SuperSonics",
-      "Clippers"
+      "Bulls",
+      "Bullets"
     ],
-    "rating": 88,
+    "rating": 84,
     "accolades": [
-      "All-NBA",
-      "2x All-Star"
+      "2x All-Star",
+      "5x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1989
+    "draftYear": 1964,
+    "season": 1974
   },
   {
-    "entryId": "fat-lever-trail-blazers-1983-hall-of-fame",
-    "playerId": 360,
-    "name": "Fat Lever",
-    "number": 12,
+    "entryId": "k-c-jones-celtics-1965-hall-of-fame",
+    "playerId": 326,
+    "name": "K.C. Jones",
+    "number": 25,
     "positions": [
-      "PG",
-      "SG"
+      "PG"
     ],
-    "era": "1980s",
-    "team": "Trail Blazers",
+    "era": "1950s-1960s",
+    "team": "Celtics",
     "teams": [
-      "Trail Blazers",
-      "Nuggets"
+      "Celtics"
     ],
     "rating": 84,
+    "accolades": [
+      "7x Champion"
+    ],
+    "country": "USA",
+    "rings": 7,
+    "draftYear": null,
+    "season": 1965
+  },
+  {
+    "entryId": "larry-costello-nationals-1962-hall-of-fame",
+    "playerId": 1850,
+    "name": "Larry Costello",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1962
+  },
+  {
+    "entryId": "slater-martin-lakers-1955-hall-of-fame",
+    "playerId": 3701,
+    "name": "Slater Martin",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1955
+  },
+  {
+    "entryId": "alex-hannum-nationals-1950-hall-of-fame",
+    "playerId": 2707,
+    "name": "Alex Hannum",
+    "number": 10,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Royals",
+      "Hawks",
+      "Pistons"
+    ],
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1983
+    "season": 1950
+  },
+  {
+    "entryId": "bill-bradley-knicks-1970-hall-of-fame",
+    "playerId": 349,
+    "name": "Bill Bradley",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "charlie-scott-suns-1975-hall-of-fame",
+    "playerId": 4803,
+    "name": "Charlie Scott",
+    "number": 33,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Squires",
+      "Celtics",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 83,
+    "accolades": [
+      "3x All-ABA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1975
+  },
+  {
+    "entryId": "k-c-jones-celtics-1964-hall-of-fame",
+    "playerId": 326,
+    "name": "K.C. Jones",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [
+      "6x Champion"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1964
+  },
+  {
+    "entryId": "louie-dampier-colonels-1975-hall-of-fame",
+    "playerId": 1926,
+    "name": "Louie Dampier",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Colonels",
+    "teams": [
+      "Colonels",
+      "Spurs"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "4x All-ABA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1967,
+    "season": 1975
+  },
+  {
+    "entryId": "wayne-embry-royals-1963-hall-of-fame",
+    "playerId": 2225,
+    "name": "Wayne Embry",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1958,
+    "season": 1963
+  },
+  {
+    "entryId": "ar-nas-mar-iulionis-warriors-1993-hall-of-fame",
+    "playerId": 3665,
+    "name": "Šarūnas Marčiulionis",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1993
+  },
+  {
+    "entryId": "phil-jackson-knicks-1973-hall-of-fame",
+    "playerId": 3033,
+    "name": "Phil Jackson",
+    "number": 18,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1967,
+    "season": 1973
+  },
+  {
+    "entryId": "wayne-embry-royals-1964-hall-of-fame",
+    "playerId": 2225,
+    "name": "Wayne Embry",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1958,
+    "season": 1964
+  },
+  {
+    "entryId": "drazen-petrovic-nets-1992-hall-of-fame",
+    "playerId": 195,
+    "name": "Drazen Petrovic",
+    "number": 3,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Trail Blazers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "nat-clifton-knicks-1953-hall-of-fame",
+    "playerId": 1763,
+    "name": "Nat Clifton",
+    "number": 8,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "phil-jackson-knicks-1974-hall-of-fame",
+    "playerId": 3033,
+    "name": "Phil Jackson",
+    "number": 18,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1967,
+    "season": 1974
+  },
+  {
+    "entryId": "al-attles-warriors-1964-hall-of-fame",
+    "playerId": 1140,
+    "name": "Al Attles",
+    "number": 16,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1960,
+    "season": 1964
+  },
+  {
+    "entryId": "earl-lloyd-nationals-1954-hall-of-fame",
+    "playerId": 3555,
+    "name": "Earl Lloyd",
+    "number": 11,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Capitols",
+      "Pistons"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1950,
+    "season": 1954
+  },
+  {
+    "entryId": "louie-dampier-colonels-1969-hall-of-fame",
+    "playerId": 1926,
+    "name": "Louie Dampier",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Colonels",
+    "teams": [
+      "Colonels",
+      "Spurs"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1967,
+    "season": 1969
+  },
+  {
+    "entryId": "earl-lloyd-nationals-1955-hall-of-fame",
+    "playerId": 3555,
+    "name": "Earl Lloyd",
+    "number": 11,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Capitols",
+      "Pistons"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1950,
+    "season": 1955
+  },
+  {
+    "entryId": "al-attles-warriors-1969-hall-of-fame",
+    "playerId": 1140,
+    "name": "Al Attles",
+    "number": 16,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1960,
+    "season": 1969
   }
 ]

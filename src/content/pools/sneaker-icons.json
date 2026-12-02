@@ -1,5 +1,62 @@
 [
   {
+    "entryId": "lebron-james-heat-2013-sneaker-icons",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "lebron-james-heat-2012-sneaker-icons",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2012
+  },
+  {
     "entryId": "michael-jordan-bulls-1991-sneaker-icons",
     "playerId": 1,
     "name": "Michael Jordan",
@@ -7,7 +64,7 @@
     "positions": [
       "SG"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -21,34 +78,89 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": 1984,
     "season": 1991
   },
   {
-    "entryId": "lebron-james-cavaliers-2009-sneaker-icons",
-    "playerId": 2,
-    "name": "LeBron James",
+    "entryId": "michael-jordan-bulls-1998-sneaker-icons",
+    "playerId": 1,
+    "name": "Michael Jordan",
     "number": 23,
     "positions": [
-      "SF",
-      "PF",
-      "PG"
+      "SG"
     ],
-    "era": "2000s",
-    "team": "Cavaliers",
+    "era": "1980s-2000s",
+    "team": "Bulls",
     "teams": [
-      "Cavaliers",
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 98,
+    "accolades": [
+      "5x MVP",
+      "6x Champion",
+      "6x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1984,
+    "season": 1998
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-2000-sneaker-icons",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
       "Heat",
-      "Lakers"
+      "Suns",
+      "Cavaliers",
+      "Celtics"
     ],
     "rating": 98,
     "accolades": [
       "MVP",
-      "Scoring Champ",
-      "5x All-NBA"
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 2009
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-2021-sneaker-icons",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Greece",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2021
   },
   {
     "entryId": "kobe-bryant-lakers-2009-sneaker-icons",
@@ -58,7 +170,7 @@
     "positions": [
       "SG"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Lakers",
     "teams": [
       "Lakers"
@@ -71,33 +183,37 @@
     ],
     "country": "USA",
     "rings": 4,
+    "draftYear": null,
     "season": 2009
   },
   {
-    "entryId": "kevin-durant-thunder-2014-sneaker-icons",
-    "playerId": 16,
-    "name": "Kevin Durant",
-    "number": 35,
+    "entryId": "shaquille-o-neal-lakers-2002-sneaker-icons",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
     "positions": [
-      "SF",
-      "PF"
+      "C"
     ],
-    "era": "2010s",
-    "team": "Thunder",
+    "era": "1990s-2010s",
+    "team": "Lakers",
     "teams": [
-      "Thunder",
-      "Warriors",
-      "Suns"
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
       "MVP",
-      "4x Scoring Champ",
-      "5x All-NBA"
+      "3x Champion",
+      "3x Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 2014
+    "rings": 3,
+    "draftYear": 1992,
+    "season": 2002
   },
   {
     "entryId": "stephen-curry-warriors-2015-sneaker-icons",
@@ -107,7 +223,7 @@
     "positions": [
       "PG"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Warriors",
     "teams": [
       "Warriors"
@@ -120,34 +236,168 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": null,
     "season": 2015
   },
   {
-    "entryId": "kyrie-irving-mavericks-2025-sneaker-icons",
-    "playerId": 50,
-    "name": "Kyrie Irving",
-    "number": 11,
+    "entryId": "dwyane-wade-heat-2006-sneaker-icons",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
     "positions": [
       "SG",
       "PG"
     ],
-    "era": "2020s",
-    "team": "Mavericks",
+    "era": "2000s-2010s",
+    "team": "Heat",
     "teams": [
-      "Mavericks",
-      "Cavaliers",
-      "Celtics",
-      "Nets"
+      "Heat",
+      "Bulls",
+      "Cavaliers"
     ],
-    "rating": 88,
+    "rating": 96,
     "accolades": [
       "Champion",
-      "3x All-NBA",
-      "Rookie of the Year"
+      "Finals MVP",
+      "2x All-NBA"
     ],
     "country": "USA",
     "rings": 1,
-    "season": 2025
+    "draftYear": 2003,
+    "season": 2006
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-2020-sneaker-icons",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "DPOY",
+      "4x All-NBA"
+    ],
+    "country": "Greece",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2010-sneaker-icons",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "5x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "stephen-curry-warriors-2016-sneaker-icons",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "dwyane-wade-heat-2009-sneaker-icons",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2009
+  },
+  {
+    "entryId": "james-harden-rockets-2019-sneaker-icons",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Thunder",
+      "Nets",
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2019
   },
   {
     "entryId": "james-harden-rockets-2018-sneaker-icons",
@@ -158,13 +408,15 @@
       "SG",
       "PG"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Rockets",
     "teams": [
       "Rockets",
       "Thunder",
+      "Nets",
       "76ers",
-      "Clippers"
+      "Clippers",
+      "Cavaliers"
     ],
     "rating": 95,
     "accolades": [
@@ -174,211 +426,11 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 2009,
     "season": 2018
   },
   {
-    "entryId": "giannis-antetokounmpo-bucks-2021-sneaker-icons",
-    "playerId": 9,
-    "name": "Giannis Antetokounmpo",
-    "number": 34,
-    "positions": [
-      "PF",
-      "SF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks"
-    ],
-    "rating": 97,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Greece",
-    "rings": 1,
-    "season": 2021
-  },
-  {
-    "entryId": "allen-iverson-76ers-2001-sneaker-icons",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "2x Scoring Champ",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2001
-  },
-  {
-    "entryId": "penny-hardaway-magic-1996-sneaker-icons",
-    "playerId": 76,
-    "name": "Penny Hardaway",
-    "number": 1,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Suns"
-    ],
-    "rating": 93,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1996
-  },
-  {
-    "entryId": "shaquille-o-neal-lakers-2000-sneaker-icons",
-    "playerId": 11,
-    "name": "Shaquille O'Neal",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Magic",
-      "Heat"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2000
-  },
-  {
-    "entryId": "derrick-rose-bulls-2011-sneaker-icons",
-    "playerId": 337,
-    "name": "Derrick Rose",
-    "number": 1,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Knicks",
-      "Timberwolves",
-      "Pistons",
-      "Grizzlies"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2011
-  },
-  {
-    "entryId": "damian-lillard-trail-blazers-2018-sneaker-icons",
-    "playerId": 49,
-    "name": "Damian Lillard",
-    "number": 0,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Bucks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "3x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2018
-  },
-  {
-    "entryId": "paul-george-pacers-2016-sneaker-icons",
-    "playerId": 68,
-    "name": "Paul George",
-    "number": 13,
-    "positions": [
-      "SF",
-      "PF",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers",
-      "Thunder",
-      "Clippers",
-      "76ers"
-    ],
-    "rating": 92,
-    "accolades": [
-      "3x All-NBA",
-      "Most Improved",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2016
-  },
-  {
-    "entryId": "ja-morant-grizzlies-2022-sneaker-icons",
-    "playerId": 164,
-    "name": "Ja Morant",
-    "number": 12,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Grizzlies",
-    "teams": [
-      "Grizzlies"
-    ],
-    "rating": 91,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "Most Improved"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2022
-  },
-  {
-    "entryId": "kawhi-leonard-spurs-2016-sneaker-icons",
+    "entryId": "kawhi-leonard-raptors-2019-sneaker-icons",
     "playerId": 42,
     "name": "Kawhi Leonard",
     "number": 2,
@@ -386,7 +438,34 @@
       "SF",
       "SG"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Spurs",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "2x DPOY"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2011,
+    "season": 2019
+  },
+  {
+    "entryId": "kawhi-leonard-spurs-2017-sneaker-icons",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
     "team": "Spurs",
     "teams": [
       "Spurs",
@@ -401,33 +480,182 @@
     ],
     "country": "USA",
     "rings": 1,
-    "season": 2016
+    "draftYear": 2011,
+    "season": 2017
   },
   {
-    "entryId": "charles-barkley-76ers-1990-sneaker-icons",
+    "entryId": "kevin-durant-warriors-2018-sneaker-icons",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2018
+  },
+  {
+    "entryId": "kevin-durant-thunder-2014-sneaker-icons",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "allen-iverson-76ers-2001-sneaker-icons",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2001
+  },
+  {
+    "entryId": "charles-barkley-suns-1993-sneaker-icons",
     "playerId": 21,
     "name": "Charles Barkley",
     "number": 34,
     "positions": [
-      "SF",
       "PF",
-      "C"
+      "C",
+      "SF"
     ],
-    "era": "1990s",
-    "team": "76ers",
+    "era": "1980s-2000s",
+    "team": "Suns",
     "teams": [
-      "76ers",
       "Suns",
+      "76ers",
       "Rockets"
     ],
-    "rating": 93,
+    "rating": 94,
     "accolades": [
-      "5x All-NBA",
-      "4x All-Star"
+      "MVP",
+      "8x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1990
+    "draftYear": 1984,
+    "season": 1993
+  },
+  {
+    "entryId": "derrick-rose-bulls-2011-sneaker-icons",
+    "playerId": 337,
+    "name": "Derrick Rose",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Cavaliers",
+      "Timberwolves",
+      "Pistons",
+      "Grizzlies"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2011
+  },
+  {
+    "entryId": "paul-george-thunder-2019-sneaker-icons",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Pacers",
+      "Clippers",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "5x All-NBA",
+      "Most Improved",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
   },
   {
     "entryId": "tracy-mcgrady-magic-2003-sneaker-icons",
@@ -438,11 +666,15 @@
       "SG",
       "SF"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Magic",
     "teams": [
       "Magic",
-      "Rockets"
+      "Raptors",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
     ],
     "rating": 94,
     "accolades": [
@@ -452,54 +684,391 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2003
   },
   {
-    "entryId": "dwyane-wade-heat-2006-sneaker-icons",
-    "playerId": 20,
-    "name": "Dwyane Wade",
-    "number": 3,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Heat",
-    "teams": [
-      "Heat"
-    ],
-    "rating": 96,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2006
-  },
-  {
-    "entryId": "carmelo-anthony-nuggets-2009-sneaker-icons",
-    "playerId": 253,
-    "name": "Carmelo Anthony",
-    "number": 15,
+    "entryId": "charles-barkley-76ers-1991-sneaker-icons",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
     "positions": [
       "SF",
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "2000s",
-    "team": "Nuggets",
+    "era": "1980s-2000s",
+    "team": "76ers",
     "teams": [
-      "Nuggets",
-      "Knicks"
+      "76ers",
+      "Suns",
+      "Rockets"
     ],
-    "rating": 89,
+    "rating": 93,
     "accolades": [
-      "3x All-NBA",
+      "6x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1991
+  },
+  {
+    "entryId": "penny-hardaway-magic-1996-sneaker-icons",
+    "playerId": 76,
+    "name": "Penny Hardaway",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x All-NBA",
       "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2009
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "tracy-mcgrady-magic-2002-sneaker-icons",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Raptors",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "paul-george-pacers-2016-sneaker-icons",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 13,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Thunder",
+      "Clippers",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "allen-iverson-76ers-2005-sneaker-icons",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "damian-lillard-trail-blazers-2021-sneaker-icons",
+    "playerId": 49,
+    "name": "Damian Lillard",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2021
+  },
+  {
+    "entryId": "damian-lillard-trail-blazers-2020-sneaker-icons",
+    "playerId": 49,
+    "name": "Damian Lillard",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2020
+  },
+  {
+    "entryId": "ja-morant-grizzlies-2022-sneaker-icons",
+    "playerId": 164,
+    "name": "Ja Morant",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Trail Blazers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2022
+  },
+  {
+    "entryId": "penny-hardaway-magic-1995-sneaker-icons",
+    "playerId": 76,
+    "name": "Penny Hardaway",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "carmelo-anthony-knicks-2013-sneaker-icons",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "kyrie-irving-celtics-2018-sneaker-icons",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cavaliers",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2018
+  },
+  {
+    "entryId": "carmelo-anthony-knicks-2014-sneaker-icons",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2014
+  },
+  {
+    "entryId": "ja-morant-grizzlies-2023-sneaker-icons",
+    "playerId": 164,
+    "name": "Ja Morant",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Trail Blazers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2023
+  },
+  {
+    "entryId": "kyrie-irving-nets-2021-sneaker-icons",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Cavaliers",
+      "Celtics",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2021
   }
 ]

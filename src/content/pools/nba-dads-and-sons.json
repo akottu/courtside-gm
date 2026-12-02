@@ -1,30 +1,60 @@
 [
   {
-    "entryId": "lebron-james-cavaliers-2009-nba-dads-and-sons",
+    "entryId": "lebron-james-heat-2013-nba-dads-and-sons",
     "playerId": 2,
     "name": "LeBron James",
-    "number": 23,
+    "number": 6,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "lebron-james-heat-2012-nba-dads-and-sons",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
     "positions": [
       "SF",
       "PF",
       "PG"
     ],
-    "era": "2000s",
-    "team": "Cavaliers",
+    "era": "2000s-2020s",
+    "team": "Heat",
     "teams": [
-      "Cavaliers",
       "Heat",
-      "Lakers"
+      "Cavaliers",
+      "Lakers",
+      "76ers"
     ],
-    "rating": 98,
+    "rating": 99,
     "accolades": [
-      "MVP",
-      "Scoring Champ",
-      "5x All-NBA"
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 2009
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2012
   },
   {
     "entryId": "stephen-curry-warriors-2015-nba-dads-and-sons",
@@ -34,7 +64,7 @@
     "positions": [
       "PG"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Warriors",
     "teams": [
       "Warriors"
@@ -47,144 +77,8 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": null,
     "season": 2015
-  },
-  {
-    "entryId": "klay-thompson-warriors-2015-nba-dads-and-sons",
-    "playerId": 63,
-    "name": "Klay Thompson",
-    "number": 11,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Mavericks"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2015
-  },
-  {
-    "entryId": "tim-hardaway-warriors-1991-nba-dads-and-sons",
-    "playerId": 83,
-    "name": "Tim Hardaway",
-    "number": 10,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Heat"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1991
-  },
-  {
-    "entryId": "gary-payton-supersonics-1998-nba-dads-and-sons",
-    "playerId": 59,
-    "name": "Gary Payton",
-    "number": 20,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "SuperSonics",
-    "teams": [
-      "SuperSonics"
-    ],
-    "rating": 93,
-    "accolades": [
-      "DPOY",
-      "5x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1998
-  },
-  {
-    "entryId": "patrick-ewing-knicks-1989-nba-dads-and-sons",
-    "playerId": 30,
-    "name": "Patrick Ewing",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "Jamaica",
-    "rings": 0,
-    "season": 1989
-  },
-  {
-    "entryId": "larry-nance-suns-1984-nba-dads-and-sons",
-    "playerId": 432,
-    "name": "Larry Nance",
-    "number": 22,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Cavaliers"
-    ],
-    "rating": 89,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 1984
-  },
-  {
-    "entryId": "larry-nance-jr-lakers-2018-nba-dads-and-sons",
-    "playerId": 201,
-    "name": "Larry Nance Jr.",
-    "number": 7,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Cavaliers",
-      "Pelicans",
-      "Hawks"
-    ],
-    "rating": 84,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2018
   },
   {
     "entryId": "rick-barry-warriors-1975-nba-dads-and-sons",
@@ -194,11 +88,14 @@
     "positions": [
       "SF"
     ],
-    "era": "1970s",
+    "era": "1960s-1980s",
     "team": "Warriors",
     "teams": [
       "Warriors",
-      "Nets"
+      "Oaks",
+      "Capitols",
+      "Nets",
+      "Rockets"
     ],
     "rating": 96,
     "accolades": [
@@ -208,74 +105,32 @@
     ],
     "country": "USA",
     "rings": 2,
+    "draftYear": null,
     "season": 1975
   },
   {
-    "entryId": "brent-barry-clippers-1996-nba-dads-and-sons",
-    "playerId": 492,
-    "name": "Brent Barry",
-    "number": 31,
+    "entryId": "stephen-curry-warriors-2016-nba-dads-and-sons",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
     "positions": [
-      "SG",
-      "SF"
+      "PG"
     ],
-    "era": "1990s",
-    "team": "Clippers",
+    "era": "2010s-2020s",
+    "team": "Warriors",
     "teams": [
-      "Clippers",
-      "Heat",
-      "Bulls",
-      "SuperSonics",
-      "Spurs",
-      "Rockets"
+      "Warriors"
     ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 1996
-  },
-  {
-    "entryId": "arvydas-sabonis-trail-blazers-1998-nba-dads-and-sons",
-    "playerId": 357,
-    "name": "Arvydas Sabonis",
-    "number": 11,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers"
-    ],
-    "rating": 88,
-    "accolades": [],
-    "country": "Lithuania",
-    "rings": 0,
-    "season": 1998
-  },
-  {
-    "entryId": "domantas-sabonis-pacers-2020-nba-dads-and-sons",
-    "playerId": 109,
-    "name": "Domantas Sabonis",
-    "number": 11,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers",
-      "Kings"
-    ],
-    "rating": 88,
+    "rating": 96,
     "accolades": [
-      "All-Star"
+      "2x MVP",
+      "Champion",
+      "Scoring Champ"
     ],
-    "country": "Lithuania",
-    "rings": 0,
-    "season": 2020
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
   },
   {
     "entryId": "bill-walton-trail-blazers-1977-nba-dads-and-sons",
@@ -285,10 +140,11 @@
     "positions": [
       "C"
     ],
-    "era": "1970s",
+    "era": "1970s-1980s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
+      "Clippers",
       "Celtics"
     ],
     "rating": 95,
@@ -299,6 +155,490 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": null,
     "season": 1977
+  },
+  {
+    "entryId": "bill-walton-trail-blazers-1978-nba-dads-and-sons",
+    "playerId": 184,
+    "name": "Bill Walton",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers",
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "gary-payton-supersonics-2000-nba-dads-and-sons",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "gary-payton-supersonics-1998-nba-dads-and-sons",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1993-nba-dads-and-sons",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1992-nba-dads-and-sons",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "tim-hardaway-heat-1998-nba-dads-and-sons",
+    "playerId": 83,
+    "name": "Tim Hardaway",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Warriors",
+      "Mavericks",
+      "Pacers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "tim-hardaway-heat-1997-nba-dads-and-sons",
+    "playerId": 83,
+    "name": "Tim Hardaway",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Warriors",
+      "Mavericks",
+      "Pacers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "domantas-sabonis-kings-2023-nba-dads-and-sons",
+    "playerId": 109,
+    "name": "Domantas Sabonis",
+    "number": 10,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Thunder",
+      "Pacers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "klay-thompson-warriors-2016-nba-dads-and-sons",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "klay-thompson-warriors-2015-nba-dads-and-sons",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "domantas-sabonis-kings-2024-nba-dads-and-sons",
+    "playerId": 109,
+    "name": "Domantas Sabonis",
+    "number": 10,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Thunder",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "larry-nance-cavaliers-1993-nba-dads-and-sons",
+    "playerId": 432,
+    "name": "Larry Nance",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "larry-nance-cavaliers-1992-nba-dads-and-sons",
+    "playerId": 432,
+    "name": "Larry Nance",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-1998-nba-dads-and-sons",
+    "playerId": 357,
+    "name": "Arvydas Sabonis",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-2000-nba-dads-and-sons",
+    "playerId": 357,
+    "name": "Arvydas Sabonis",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "brent-barry-supersonics-2002-nba-dads-and-sons",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Clippers",
+      "Bulls",
+      "Spurs",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "brent-barry-supersonics-2004-nba-dads-and-sons",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Clippers",
+      "Bulls",
+      "Spurs",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "larry-nance-jr-cavaliers-2019-nba-dads-and-sons",
+    "playerId": 201,
+    "name": "Larry Nance Jr.",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Lakers",
+      "Trail Blazers",
+      "Pelicans",
+      "Hawks",
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "larry-nance-jr-lakers-2018-nba-dads-and-sons",
+    "playerId": 201,
+    "name": "Larry Nance Jr.",
+    "number": 7,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Cavaliers",
+      "Trail Blazers",
+      "Pelicans",
+      "Hawks",
+      "Pacers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
   }
 ]

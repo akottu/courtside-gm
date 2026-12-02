@@ -7,7 +7,7 @@
     "positions": [
       "C"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Nuggets",
     "teams": [
       "Nuggets"
@@ -20,81 +20,8 @@
     ],
     "country": "Serbia",
     "rings": 1,
+    "draftYear": null,
     "season": 2023
-  },
-  {
-    "entryId": "magic-johnson-lakers-1987-fan-favorites",
-    "playerId": 6,
-    "name": "Magic Johnson",
-    "number": 32,
-    "positions": [
-      "PG",
-      "SF",
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "3x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "season": 1987
-  },
-  {
-    "entryId": "larry-bird-celtics-1984-fan-favorites",
-    "playerId": 7,
-    "name": "Larry Bird",
-    "number": 33,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "2x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "season": 1984
-  },
-  {
-    "entryId": "giannis-antetokounmpo-bucks-2021-fan-favorites",
-    "playerId": 9,
-    "name": "Giannis Antetokounmpo",
-    "number": 34,
-    "positions": [
-      "PF",
-      "SF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks"
-    ],
-    "rating": 97,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Greece",
-    "rings": 1,
-    "season": 2021
   },
   {
     "entryId": "tim-duncan-spurs-2003-fan-favorites",
@@ -105,7 +32,7 @@
       "PF",
       "C"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Spurs",
     "teams": [
       "Spurs"
@@ -118,7 +45,85 @@
     ],
     "country": "U.S. Virgin Islands",
     "rings": 2,
+    "draftYear": null,
     "season": 2003
+  },
+  {
+    "entryId": "larry-bird-celtics-1986-fan-favorites",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "larry-bird-celtics-1984-fan-favorites",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-2021-fan-favorites",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Greece",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2021
   },
   {
     "entryId": "kobe-bryant-lakers-2009-fan-favorites",
@@ -128,7 +133,7 @@
     "positions": [
       "SG"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Lakers",
     "teams": [
       "Lakers"
@@ -141,32 +146,58 @@
     ],
     "country": "USA",
     "rings": 4,
+    "draftYear": null,
     "season": 2009
   },
   {
-    "entryId": "luka-doncic-mavericks-2024-fan-favorites",
-    "playerId": 43,
-    "name": "Luka Doncic",
-    "number": 77,
+    "entryId": "magic-johnson-lakers-1987-fan-favorites",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
     "positions": [
       "PG",
+      "SF",
       "SG"
     ],
-    "era": "2020s",
-    "team": "Mavericks",
+    "era": "1980s-1990s",
+    "team": "Lakers",
     "teams": [
-      "Mavericks",
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "Scoring Champ",
-      "5x All-NBA",
-      "Rookie of the Year"
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
     ],
-    "country": "Slovenia",
-    "rings": 0,
-    "season": 2024
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "nikola-jokic-nuggets-2025-fan-favorites",
+    "playerId": 8,
+    "name": "Nikola Jokic",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Serbia",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
   },
   {
     "entryId": "stephen-curry-warriors-2015-fan-favorites",
@@ -176,7 +207,7 @@
     "positions": [
       "PG"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Warriors",
     "teams": [
       "Warriors"
@@ -189,31 +220,38 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": null,
     "season": 2015
   },
   {
-    "entryId": "dirk-nowitzki-mavericks-2011-fan-favorites",
-    "playerId": 18,
-    "name": "Dirk Nowitzki",
-    "number": 41,
+    "entryId": "chris-paul-hornets-2008-fan-favorites",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
     "positions": [
-      "PF",
-      "C"
+      "PG"
     ],
-    "era": "2010s",
-    "team": "Mavericks",
+    "era": "2000s-2020s",
+    "team": "Hornets",
     "teams": [
-      "Mavericks"
+      "Hornets",
+      "Clippers",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
     ],
-    "rating": 95,
+    "rating": 96,
     "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
     ],
-    "country": "Germany",
-    "rings": 1,
-    "season": 2011
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2008
   },
   {
     "entryId": "dwyane-wade-heat-2006-fan-favorites",
@@ -224,10 +262,12 @@
       "SG",
       "PG"
     ],
-    "era": "2000s",
+    "era": "2000s-2010s",
     "team": "Heat",
     "teams": [
-      "Heat"
+      "Heat",
+      "Bulls",
+      "Cavaliers"
     ],
     "rating": 96,
     "accolades": [
@@ -237,59 +277,62 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": 2003,
     "season": 2006
   },
   {
-    "entryId": "kawhi-leonard-spurs-2016-fan-favorites",
-    "playerId": 42,
-    "name": "Kawhi Leonard",
-    "number": 2,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs",
-      "Raptors",
-      "Clippers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "2x DPOY"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2016
-  },
-  {
-    "entryId": "charles-barkley-76ers-1990-fan-favorites",
-    "playerId": 21,
-    "name": "Charles Barkley",
+    "entryId": "giannis-antetokounmpo-bucks-2020-fan-favorites",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
     "number": 34,
     "positions": [
-      "SF",
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "DPOY",
+      "4x All-NBA"
+    ],
+    "country": "Greece",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "kevin-garnett-celtics-2008-fan-favorites",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 5,
+    "positions": [
       "PF",
       "C"
     ],
-    "era": "1990s",
-    "team": "76ers",
+    "era": "1990s-2010s",
+    "team": "Celtics",
     "teams": [
-      "76ers",
-      "Suns",
-      "Rockets"
+      "Celtics",
+      "Timberwolves",
+      "Nets"
     ],
-    "rating": 93,
+    "rating": 96,
     "accolades": [
-      "5x All-NBA",
-      "4x All-Star"
+      "MVP",
+      "Champion",
+      "DPOY"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 1990
+    "rings": 1,
+    "draftYear": 1995,
+    "season": 2008
   },
   {
     "entryId": "kevin-garnett-timberwolves-2004-fan-favorites",
@@ -300,11 +343,12 @@
       "PF",
       "C"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
-      "Celtics"
+      "Celtics",
+      "Nets"
     ],
     "rating": 96,
     "accolades": [
@@ -314,30 +358,108 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 1995,
     "season": 2004
   },
   {
-    "entryId": "anthony-edwards-timberwolves-2024-fan-favorites",
-    "playerId": 163,
-    "name": "Anthony Edwards",
-    "number": 5,
+    "entryId": "kobe-bryant-lakers-2010-fan-favorites",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
     "positions": [
       "SG",
       "SF"
     ],
-    "era": "2020s",
-    "team": "Timberwolves",
+    "era": "1990s-2010s",
+    "team": "Lakers",
     "teams": [
-      "Timberwolves"
+      "Lakers"
     ],
-    "rating": 91,
+    "rating": 96,
     "accolades": [
-      "All-NBA",
-      "2x All-Star"
+      "MVP",
+      "5x Champion",
+      "2x Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 2024
+    "rings": 5,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "magic-johnson-lakers-1982-fan-favorites",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "stephen-curry-warriors-2016-fan-favorites",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "tim-duncan-spurs-2005-fan-favorites",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2005
   },
   {
     "entryId": "victor-wembanyama-spurs-2026-fan-favorites",
@@ -360,53 +482,140 @@
     ],
     "country": "France",
     "rings": 0,
+    "draftYear": 2023,
     "season": 2026
   },
   {
-    "entryId": "devin-booker-suns-2022-fan-favorites",
-    "playerId": 165,
-    "name": "Devin Booker",
-    "number": 1,
+    "entryId": "dirk-nowitzki-mavericks-2011-fan-favorites",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
     "positions": [
-      "SG",
-      "SF"
+      "PF",
+      "C"
     ],
-    "era": "2020s",
-    "team": "Suns",
+    "era": "1990s-2010s",
+    "team": "Mavericks",
     "teams": [
-      "Suns"
+      "Mavericks"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
-      "All-NBA",
-      "3x All-Star"
+      "MVP",
+      "Champion",
+      "Finals MVP"
     ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2022
+    "country": "Germany",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2011
   },
   {
-    "entryId": "jayson-tatum-celtics-2022-fan-favorites",
-    "playerId": 46,
-    "name": "Jayson Tatum",
-    "number": 0,
+    "entryId": "dwyane-wade-heat-2009-fan-favorites",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
     "positions": [
-      "SF",
-      "PF"
+      "SG",
+      "PG"
     ],
-    "era": "2020s",
-    "team": "Celtics",
+    "era": "2000s-2010s",
+    "team": "Heat",
     "teams": [
-      "Celtics"
+      "Heat",
+      "Bulls",
+      "Cavaliers"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
-      "2x All-NBA",
-      "3x All-Star"
+      "Champion",
+      "Finals MVP",
+      "Scoring Champ"
     ],
     "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2009
+  },
+  {
+    "entryId": "kawhi-leonard-raptors-2019-fan-favorites",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Spurs",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "2x DPOY"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2011,
+    "season": 2019
+  },
+  {
+    "entryId": "kawhi-leonard-spurs-2017-fan-favorites",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x DPOY"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2017
+  },
+  {
+    "entryId": "luka-doncic-mavericks-2024-fan-favorites",
+    "playerId": 43,
+    "name": "Luka Doncic",
+    "number": 77,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Scoring Champ",
+      "5x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Slovenia",
     "rings": 0,
-    "season": 2022
+    "draftYear": 2018,
+    "season": 2024
   },
   {
     "entryId": "allen-iverson-76ers-2001-fan-favorites",
@@ -417,10 +626,12 @@
       "SG",
       "PG"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "76ers",
     "teams": [
-      "76ers"
+      "76ers",
+      "Nuggets",
+      "Pistons"
     ],
     "rating": 94,
     "accolades": [
@@ -430,82 +641,66 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 1996,
     "season": 2001
   },
   {
-    "entryId": "steve-nash-suns-2005-fan-favorites",
-    "playerId": 34,
-    "name": "Steve Nash",
-    "number": 13,
+    "entryId": "charles-barkley-suns-1993-fan-favorites",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
     "positions": [
-      "PG"
+      "PF",
+      "C",
+      "SF"
     ],
-    "era": "2000s",
+    "era": "1980s-2000s",
     "team": "Suns",
     "teams": [
       "Suns",
-      "Mavericks"
+      "76ers",
+      "Rockets"
     ],
     "rating": 94,
     "accolades": [
       "MVP",
-      "3x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "Canada",
-    "rings": 0,
-    "season": 2005
-  },
-  {
-    "entryId": "damian-lillard-trail-blazers-2018-fan-favorites",
-    "playerId": 49,
-    "name": "Damian Lillard",
-    "number": 0,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Bucks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "3x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
+      "8x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2018
+    "draftYear": 1984,
+    "season": 1993
   },
   {
-    "entryId": "chris-paul-hornets-2008-fan-favorites",
+    "entryId": "chris-paul-clippers-2015-fan-favorites",
     "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
       "PG"
     ],
-    "era": "2000s",
-    "team": "Hornets",
+    "era": "2000s-2020s",
+    "team": "Clippers",
     "teams": [
-      "Hornets",
       "Clippers",
+      "Hornets",
       "Rockets",
-      "Suns"
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
     ],
-    "rating": 96,
+    "rating": 94,
     "accolades": [
-      "All-NBA",
+      "7x All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "8x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2008
+    "draftYear": 2005,
+    "season": 2015
   },
   {
     "entryId": "derrick-rose-bulls-2011-fan-favorites",
@@ -515,11 +710,12 @@
     "positions": [
       "PG"
     ],
-    "era": "2010s",
+    "era": "2000s-2020s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Knicks",
+      "Cavaliers",
       "Timberwolves",
       "Pistons",
       "Grizzlies"
@@ -532,7 +728,428 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 2008,
     "season": 2011
+  },
+  {
+    "entryId": "dirk-nowitzki-mavericks-2007-fan-favorites",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "steve-nash-suns-2005-fan-favorites",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "tracy-mcgrady-magic-2003-fan-favorites",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Raptors",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "charles-barkley-76ers-1991-fan-favorites",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "SF",
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 93,
+    "accolades": [
+      "6x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1991
+  },
+  {
+    "entryId": "luka-doncic-lakers-2026-fan-favorites",
+    "playerId": 43,
+    "name": "Luka Doncic",
+    "number": 77,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x Scoring Champ",
+      "6x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2026
+  },
+  {
+    "entryId": "steve-nash-suns-2007-fan-favorites",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x MVP",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2007
+  },
+  {
+    "entryId": "tracy-mcgrady-magic-2002-fan-favorites",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Raptors",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "victor-wembanyama-spurs-2027-fan-favorites",
+    "playerId": 162,
+    "name": "Victor Wembanyama",
+    "number": 1,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2027
+  },
+  {
+    "entryId": "jayson-tatum-celtics-2025-fan-favorites",
+    "playerId": 46,
+    "name": "Jayson Tatum",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2017,
+    "season": 2025
+  },
+  {
+    "entryId": "jayson-tatum-celtics-2024-fan-favorites",
+    "playerId": 46,
+    "name": "Jayson Tatum",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2017,
+    "season": 2024
+  },
+  {
+    "entryId": "vince-carter-raptors-2001-fan-favorites",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Nets",
+      "Magic",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "allen-iverson-76ers-2005-fan-favorites",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "anthony-edwards-timberwolves-2025-fan-favorites",
+    "playerId": 163,
+    "name": "Anthony Edwards",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2025
+  },
+  {
+    "entryId": "anthony-edwards-timberwolves-2024-fan-favorites",
+    "playerId": 163,
+    "name": "Anthony Edwards",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2024
+  },
+  {
+    "entryId": "damian-lillard-trail-blazers-2021-fan-favorites",
+    "playerId": 49,
+    "name": "Damian Lillard",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2021
+  },
+  {
+    "entryId": "damian-lillard-trail-blazers-2020-fan-favorites",
+    "playerId": 49,
+    "name": "Damian Lillard",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2020
   },
   {
     "entryId": "ja-morant-grizzlies-2022-fan-favorites",
@@ -545,7 +1162,8 @@
     "era": "2020s",
     "team": "Grizzlies",
     "teams": [
-      "Grizzlies"
+      "Grizzlies",
+      "Trail Blazers"
     ],
     "rating": 91,
     "accolades": [
@@ -555,81 +1173,171 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 2019,
     "season": 2022
   },
   {
-    "entryId": "tracy-mcgrady-magic-2003-fan-favorites",
-    "playerId": 56,
-    "name": "Tracy McGrady",
+    "entryId": "vince-carter-nets-2006-fan-favorites",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Raptors",
+      "Magic",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "carmelo-anthony-knicks-2013-fan-favorites",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "devin-booker-suns-2023-fan-favorites",
+    "playerId": 165,
+    "name": "Devin Booker",
     "number": 1,
     "positions": [
       "SG",
       "SF"
     ],
-    "era": "2000s",
-    "team": "Magic",
+    "era": "2010s-2020s",
+    "team": "Suns",
     "teams": [
-      "Magic",
-      "Rockets"
+      "Suns"
     ],
-    "rating": 94,
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "devin-booker-suns-2022-fan-favorites",
+    "playerId": 165,
+    "name": "Devin Booker",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "carmelo-anthony-knicks-2014-fan-favorites",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 89,
     "accolades": [
       "Scoring Champ",
-      "3x All-NBA",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2014
+  },
+  {
+    "entryId": "ja-morant-grizzlies-2023-fan-favorites",
+    "playerId": 164,
+    "name": "Ja Morant",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Trail Blazers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
       "Most Improved"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2003
-  },
-  {
-    "entryId": "carmelo-anthony-nuggets-2009-fan-favorites",
-    "playerId": 253,
-    "name": "Carmelo Anthony",
-    "number": 15,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets",
-      "Knicks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "3x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2009
-  },
-  {
-    "entryId": "vince-carter-raptors-2001-fan-favorites",
-    "playerId": 55,
-    "name": "Vince Carter",
-    "number": 15,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Nets",
-      "Suns"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2001
+    "draftYear": 2019,
+    "season": 2023
   }
 ]

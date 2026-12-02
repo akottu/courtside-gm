@@ -8,7 +8,7 @@
       "PF",
       "C"
     ],
-    "era": "2010s",
+    "era": "1990s-2010s",
     "team": "Mavericks",
     "teams": [
       "Mavericks"
@@ -21,33 +21,8 @@
     ],
     "country": "Germany",
     "rings": 1,
-    "draftYear": 1998,
+    "draftYear": null,
     "season": 2011
-  },
-  {
-    "entryId": "steve-nash-mavericks-2002-mavs-legends",
-    "playerId": 34,
-    "name": "Steve Nash",
-    "number": 13,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Suns"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "Canada",
-    "rings": 0,
-    "draftYear": 1996,
-    "season": 2002
   },
   {
     "entryId": "luka-doncic-mavericks-2024-mavs-legends",
@@ -58,7 +33,7 @@
       "PG",
       "SG"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -76,6 +51,213 @@
     "season": 2024
   },
   {
+    "entryId": "derek-harper-mavericks-1987-mavs-legends",
+    "playerId": 554,
+    "name": "Derek Harper",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Knicks",
+      "Magic",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "jason-kidd-mavericks-2011-mavs-legends",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Nets",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "6x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "mark-aguirre-mavericks-1988-mavs-legends",
+    "playerId": 425,
+    "name": "Mark Aguirre",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Pistons",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "michael-finley-mavericks-2003-mavs-legends",
+    "playerId": 502,
+    "name": "Michael Finley",
+    "number": 4,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Spurs",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "steve-nash-mavericks-2003-mavs-legends",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2003
+  },
+  {
+    "entryId": "jason-kidd-mavericks-1996-mavs-legends",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Nets",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "jason-terry-mavericks-2007-mavs-legends",
+    "playerId": 133,
+    "name": "Jason Terry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Hawks",
+      "Celtics",
+      "Nets",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "josh-howard-mavericks-2007-mavs-legends",
+    "playerId": 386,
+    "name": "Josh Howard",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Wizards",
+      "Jazz",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
     "entryId": "kyrie-irving-mavericks-2025-mavs-legends",
     "playerId": 50,
     "name": "Kyrie Irving",
@@ -84,7 +266,7 @@
       "SG",
       "PG"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -104,273 +286,6 @@
     "season": 2025
   },
   {
-    "entryId": "klay-thompson-mavericks-2025-mavs-legends",
-    "playerId": 63,
-    "name": "Klay Thompson",
-    "number": 31,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Warriors"
-    ],
-    "rating": 68,
-    "accolades": [
-      "4x Champion",
-      "2x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null,
-    "season": 2025
-  },
-  {
-    "entryId": "rajon-rondo-mavericks-2015-mavs-legends",
-    "playerId": 71,
-    "name": "Rajon Rondo",
-    "number": 9,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Celtics",
-      "Lakers"
-    ],
-    "rating": 67,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2015
-  },
-  {
-    "entryId": "jason-kidd-mavericks-1996-mavs-legends",
-    "playerId": 74,
-    "name": "Jason Kidd",
-    "number": 5,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Nets",
-      "Suns",
-      "Knicks"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1996
-  },
-  {
-    "entryId": "shawn-marion-mavericks-2013-mavs-legends",
-    "playerId": 81,
-    "name": "Shawn Marion",
-    "number": 0,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Suns",
-      "Heat"
-    ],
-    "rating": 80,
-    "accolades": [
-      "Champion",
-      "2x All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2013
-  },
-  {
-    "entryId": "monta-ellis-mavericks-2015-mavs-legends",
-    "playerId": 122,
-    "name": "Monta Ellis",
-    "number": 11,
-    "positions": [
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Warriors",
-      "Bucks"
-    ],
-    "rating": 80,
-    "accolades": [
-      "Most Improved"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2015
-  },
-  {
-    "entryId": "antoine-walker-mavericks-2004-mavs-legends",
-    "playerId": 128,
-    "name": "Antoine Walker",
-    "number": 8,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Celtics",
-      "Heat"
-    ],
-    "rating": 76,
-    "accolades": [
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2004
-  },
-  {
-    "entryId": "jason-terry-mavericks-2006-mavs-legends",
-    "playerId": 133,
-    "name": "Jason Terry",
-    "number": 31,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Hawks",
-      "Celtics"
-    ],
-    "rating": 88,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2006
-  },
-  {
-    "entryId": "rolando-blackman-mavericks-1984-mavs-legends",
-    "playerId": 138,
-    "name": "Rolando Blackman",
-    "number": 22,
-    "positions": [
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1984
-  },
-  {
-    "entryId": "harrison-barnes-mavericks-2017-mavs-legends",
-    "playerId": 155,
-    "name": "Harrison Barnes",
-    "number": 40,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Warriors",
-      "Kings"
-    ],
-    "rating": 75,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2017
-  },
-  {
-    "entryId": "spencer-dinwiddie-mavericks-2022-mavs-legends",
-    "playerId": 158,
-    "name": "Spencer Dinwiddie",
-    "number": 26,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Nets",
-      "Lakers"
-    ],
-    "rating": 80,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2022
-  },
-  {
-    "entryId": "jalen-brunson-mavericks-2022-mavs-legends",
-    "playerId": 177,
-    "name": "Jalen Brunson",
-    "number": 13,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Knicks"
-    ],
-    "rating": 85,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2022
-  },
-  {
     "entryId": "kristaps-porzingis-mavericks-2020-mavs-legends",
     "playerId": 181,
     "name": "Kristaps Porzingis",
@@ -379,13 +294,14 @@
       "C",
       "PF"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
       "Knicks",
       "Wizards",
-      "Celtics"
+      "Celtics",
+      "Hawks"
     ],
     "rating": 87,
     "accolades": [
@@ -397,310 +313,6 @@
     "season": 2020
   },
   {
-    "entryId": "deandre-jordan-mavericks-2019-mavs-legends",
-    "playerId": 191,
-    "name": "DeAndre Jordan",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Clippers",
-      "Nets"
-    ],
-    "rating": 83,
-    "accolades": [
-      "3x All-NBA",
-      "All-Star",
-      "2x All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2019
-  },
-  {
-    "entryId": "shawn-bradley-mavericks-1999-mavs-legends",
-    "playerId": 230,
-    "name": "Shawn Bradley",
-    "number": 44,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "76ers",
-      "Nets"
-    ],
-    "rating": 85,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1999
-  },
-  {
-    "entryId": "jerome-moiso-celtics-mavs-legends",
-    "playerId": 234,
-    "name": "Jerome Moiso",
-    "number": 5,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Celtics",
-      "Mavericks",
-      "Knicks",
-      "Nuggets"
-    ],
-    "rating": 65,
-    "accolades": [
-      "#11 Pick, 2000"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "randy-white-mavericks-1994-mavs-legends",
-    "playerId": 240,
-    "name": "Randy White",
-    "number": 52,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks"
-    ],
-    "rating": 55,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1994
-  },
-  {
-    "entryId": "leon-smith-mavericks-mavs-legends",
-    "playerId": 244,
-    "name": "Leon Smith",
-    "number": 22,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Spurs"
-    ],
-    "rating": 65,
-    "accolades": [
-      "1st Round Pick, 1999"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "jamal-mashburn-mavericks-1997-mavs-legends",
-    "playerId": 364,
-    "name": "Jamal Mashburn",
-    "number": 24,
-    "positions": [
-      "SF",
-      "PF",
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Heat",
-      "Hornets"
-    ],
-    "rating": 79,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1997
-  },
-  {
-    "entryId": "cedric-ceballos-mavericks-2000-mavs-legends",
-    "playerId": 365,
-    "name": "Cedric Ceballos",
-    "number": 23,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Suns",
-      "Lakers"
-    ],
-    "rating": 70,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2000
-  },
-  {
-    "entryId": "nick-van-exel-mavericks-2003-mavs-legends",
-    "playerId": 366,
-    "name": "Nick Van Exel",
-    "number": 31,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Lakers",
-      "Nuggets",
-      "Warriors"
-    ],
-    "rating": 79,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2003
-  },
-  {
-    "entryId": "eddie-jones-mavericks-2008-mavs-legends",
-    "playerId": 367,
-    "name": "Eddie Jones",
-    "number": 6,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Lakers",
-      "Hornets",
-      "Heat"
-    ],
-    "rating": 73,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star",
-      "3x All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2008
-  },
-  {
-    "entryId": "juwan-howard-mavericks-2002-mavs-legends",
-    "playerId": 374,
-    "name": "Juwan Howard",
-    "number": 5,
-    "positions": [
-      "PF",
-      "C",
-      "SF"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Bullets/Wizards",
-      "Nuggets",
-      "Rockets",
-      "Heat"
-    ],
-    "rating": 70,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2002
-  },
-  {
-    "entryId": "caron-butler-mavericks-2010-mavs-legends",
-    "playerId": 377,
-    "name": "Caron Butler",
-    "number": 3,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Heat",
-      "Lakers",
-      "Wizards",
-      "Clippers",
-      "Bucks",
-      "Thunder",
-      "Pistons",
-      "Kings"
-    ],
-    "rating": 77,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2010
-  },
-  {
-    "entryId": "lamar-odom-mavericks-2012-mavs-legends",
-    "playerId": 378,
-    "name": "Lamar Odom",
-    "number": 7,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Clippers",
-      "Heat",
-      "Lakers"
-    ],
-    "rating": 59,
-    "accolades": [
-      "2x Champion",
-      "Sixth Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 2012
-  },
-  {
     "entryId": "tyson-chandler-mavericks-2011-mavs-legends",
     "playerId": 380,
     "name": "Tyson Chandler",
@@ -708,12 +320,13 @@
     "positions": [
       "C"
     ],
-    "era": "2010s",
+    "era": "2000s-2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
       "Bulls",
       "Hornets",
+      "Bobcats",
       "Knicks",
       "Suns",
       "Lakers",
@@ -730,67 +343,136 @@
     "season": 2011
   },
   {
-    "entryId": "josh-howard-mavericks-2007-mavs-legends",
-    "playerId": 386,
-    "name": "Josh Howard",
-    "number": 5,
+    "entryId": "rolando-blackman-mavericks-1987-mavs-legends",
+    "playerId": 138,
+    "name": "Rolando Blackman",
+    "number": 22,
     "positions": [
-      "SF",
       "SG"
     ],
-    "era": "2000s",
+    "era": "1980s-1990s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
-      "Wizards",
-      "Jazz",
-      "Timberwolves"
+      "Knicks"
     ],
-    "rating": 88,
+    "rating": 86,
     "accolades": [
-      "All-Star"
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2007
+    "season": 1987
   },
   {
-    "entryId": "isaiah-thomas-mavericks-2022-mavs-legends",
-    "playerId": 392,
-    "name": "Isaiah Thomas",
-    "number": 4,
+    "entryId": "vince-carter-mavericks-2013-mavs-legends",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 25,
     "positions": [
-      "PG"
+      "SF",
+      "SG"
     ],
-    "era": "2020s",
+    "era": "1990s-2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
+      "Raptors",
+      "Nets",
+      "Magic",
+      "Grizzlies",
       "Kings",
-      "Suns",
-      "Celtics",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "antawn-jamison-mavericks-2004-mavs-legends",
+    "playerId": 80,
+    "name": "Antawn Jamison",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Warriors",
+      "Wizards",
       "Cavaliers",
       "Lakers",
-      "Nuggets",
-      "Wizards",
-      "Hornets"
+      "Clippers"
     ],
-    "rating": 50,
+    "rating": 85,
     "accolades": [
-      "All-NBA",
-      "2x All-Star"
+      "Sixth Man of the Year"
     ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "jalen-brunson-mavericks-2022-mavs-legends",
+    "playerId": 177,
+    "name": "Jalen Brunson",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
     "season": 2022
   },
   {
-    "entryId": "derrick-jones-jr-mavericks-2024-mavs-legends",
-    "playerId": 394,
-    "name": "Derrick Jones Jr.",
-    "number": 55,
+    "entryId": "shawn-bradley-mavericks-1999-mavs-legends",
+    "playerId": 230,
+    "name": "Shawn Bradley",
+    "number": 44,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "76ers",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "cooper-flagg-mavericks-2027-mavs-legends",
+    "playerId": 543,
+    "name": "Cooper Flagg",
+    "number": 32,
     "positions": [
       "SF",
       "PF"
@@ -798,44 +480,330 @@
     "era": "2020s",
     "team": "Mavericks",
     "teams": [
-      "Mavericks",
-      "Suns",
-      "Heat",
-      "Trail Blazers",
-      "Bulls",
-      "Clippers"
+      "Mavericks"
     ],
-    "rating": 73,
+    "rating": 84,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "devin-harris-mavericks-2008-mavs-legends",
+    "playerId": 2749,
+    "name": "Devin Harris",
+    "number": 34,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Nets",
+      "Jazz",
+      "Hawks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2008
+  },
+  {
+    "entryId": "dorian-finney-smith-mavericks-2022-mavs-legends",
+    "playerId": 561,
+    "name": "Dorian Finney-Smith",
+    "number": 10,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Nets",
+      "Lakers",
+      "Rockets",
+      "Hawks"
+    ],
+    "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2024
+    "season": 2022
   },
   {
-    "entryId": "boban-marjanovic-mavericks-2020-mavs-legends",
-    "playerId": 408,
-    "name": "Boban Marjanovic",
-    "number": 51,
+    "entryId": "dwight-powell-mavericks-2019-mavs-legends",
+    "playerId": 437,
+    "name": "Dwight Powell",
+    "number": 7,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "george-mccloud-mavericks-1996-mavs-legends",
+    "playerId": 3759,
+    "name": "George McCloud",
+    "number": 21,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
-      "Spurs",
-      "Pistons",
-      "Clippers",
-      "76ers",
-      "Rockets"
+      "Pacers",
+      "Suns",
+      "Nuggets"
     ],
-    "rating": 70,
+    "rating": 84,
     "accolades": [],
-    "country": "Serbia",
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1996
+  },
+  {
+    "entryId": "james-donaldson-mavericks-1987-mavs-legends",
+    "playerId": 2083,
+    "name": "James Donaldson",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "SuperSonics",
+      "Clippers",
+      "Jazz"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1987
+  },
+  {
+    "entryId": "jim-jackson-mavericks-1995-mavs-legends",
+    "playerId": 3023,
+    "name": "Jim Jackson",
+    "number": 24,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "76ers",
+      "Trail Blazers",
+      "Hawks",
+      "Heat",
+      "Kings",
+      "Rockets",
+      "Suns",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1995
+  },
+  {
+    "entryId": "jim-spanarkel-mavericks-1982-mavs-legends",
+    "playerId": 5032,
+    "name": "Jim Spanarkel",
+    "number": 34,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1982
+  },
+  {
+    "entryId": "roy-tarpley-mavericks-1988-mavs-legends",
+    "playerId": 5157,
+    "name": "Roy Tarpley",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1988
+  },
+  {
+    "entryId": "sam-perkins-mavericks-1990-mavs-legends",
+    "playerId": 647,
+    "name": "Sam Perkins",
+    "number": 44,
+    "positions": [
+      "SF",
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Lakers",
+      "SuperSonics",
+      "Pacers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2020
+    "season": 1990
+  },
+  {
+    "entryId": "anthony-davis-mavericks-2026-mavs-legends",
+    "playerId": 47,
+    "name": "Anthony Davis",
+    "number": 3,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Hornets",
+      "Pelicans",
+      "Lakers",
+      "Wizards"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "5x All-NBA",
+      "10x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2012,
+    "season": 2026
+  },
+  {
+    "entryId": "brad-davis-mavericks-1985-mavs-legends",
+    "playerId": 528,
+    "name": "Brad Davis",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Lakers",
+      "Pacers",
+      "Jazz"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "brandan-wright-mavericks-2014-mavs-legends",
+    "playerId": 5752,
+    "name": "Brandan Wright",
+    "number": 34,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Warriors",
+      "Suns",
+      "Grizzlies"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "chandler-parsons-mavericks-2016-mavs-legends",
+    "playerId": 4285,
+    "name": "Chandler Parsons",
+    "number": 25,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Rockets",
+      "Grizzlies",
+      "Hawks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2016
   },
   {
     "entryId": "daniel-gafford-mavericks-2025-mavs-legends",
@@ -860,660 +828,59 @@
     "season": 2025
   },
   {
-    "entryId": "mark-aguirre-mavericks-1988-mavs-legends",
-    "playerId": 425,
-    "name": "Mark Aguirre",
-    "number": 24,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1980s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Pistons",
-      "Clippers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1988
-  },
-  {
-    "entryId": "dana-barros-supersonics-mavs-legends",
-    "playerId": 430,
-    "name": "Dana Barros",
-    "number": 11,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1990s-2000s",
-    "team": "Mavericks",
-    "teams": [
-      "SuperSonics",
-      "76ers",
-      "Celtics",
-      "Mavericks",
-      "Pistons"
-    ],
-    "rating": 75,
-    "accolades": [
-      "All-Star",
-      "MIP",
-      "50-40-90 season"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "danny-manning-mavericks-2002-mavs-legends",
-    "playerId": 431,
-    "name": "Danny Manning",
+    "entryId": "deandre-jordan-mavericks-2019-mavs-legends",
+    "playerId": 191,
+    "name": "DeAndre Jordan",
     "number": 6,
     "positions": [
-      "PF",
-      "C",
-      "SF"
+      "C"
     ],
-    "era": "2000s",
+    "era": "2000s-2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
       "Clippers",
-      "Hawks",
-      "Suns",
-      "Bucks",
-      "Jazz",
-      "Pistons"
-    ],
-    "rating": 66,
-    "accolades": [
-      "Sixth Man of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2002
-  },
-  {
-    "entryId": "dwight-powell-mavericks-2019-mavs-legends",
-    "playerId": 437,
-    "name": "Dwight Powell",
-    "number": 7,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Celtics"
-    ],
-    "rating": 84,
-    "accolades": [],
-    "country": "Canada",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2019
-  },
-  {
-    "entryId": "dennis-smith-jr-mavericks-2019-mavs-legends",
-    "playerId": 441,
-    "name": "Dennis Smith Jr.",
-    "number": 1,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Knicks",
-      "Pistons",
-      "Trail Blazers",
       "Nets",
-      "Hornets",
+      "Lakers",
+      "Nuggets",
       "Pelicans"
     ],
-    "rating": 60,
-    "accolades": [],
+    "rating": 83,
+    "accolades": [
+      "3x All-NBA",
+      "All-Star",
+      "2x All-Defense"
+    ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
     "season": 2019
   },
   {
-    "entryId": "davis-bertans-mavericks-2023-mavs-legends",
-    "playerId": 454,
-    "name": "Davis Bertans",
-    "number": 44,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Spurs",
-      "Wizards",
-      "Thunder",
-      "Hornets"
-    ],
-    "rating": 62,
-    "accolades": [],
-    "country": "Latvia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2023
-  },
-  {
-    "entryId": "richaun-holmes-mavericks-2024-mavs-legends",
-    "playerId": 456,
-    "name": "Richaun Holmes",
-    "number": 22,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "76ers",
-      "Suns",
-      "Kings",
-      "Cavaliers"
-    ],
-    "rating": 52,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2024
-  },
-  {
-    "entryId": "robert-pack-mavericks-1999-mavs-legends",
-    "playerId": 476,
-    "name": "Robert Pack",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Trail Blazers",
-      "Nuggets",
-      "Wizards",
-      "Nets"
-    ],
-    "rating": 69,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1999
-  },
-  {
-    "entryId": "kurt-thomas-mavericks-1998-mavs-legends",
-    "playerId": 478,
-    "name": "Kurt Thomas",
-    "number": 40,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Heat",
-      "Knicks",
-      "Suns",
-      "SuperSonics",
-      "Bucks",
-      "Bulls",
-      "Trail Blazers"
-    ],
-    "rating": 53,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1998
-  },
-  {
-    "entryId": "travis-best-mavericks-2004-mavs-legends",
-    "playerId": 481,
-    "name": "Travis Best",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Pacers",
-      "Bulls",
-      "Heat",
-      "Nets"
-    ],
-    "rating": 63,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2004
-  },
-  {
-    "entryId": "raef-lafrentz-mavericks-2003-mavs-legends",
-    "playerId": 483,
-    "name": "Raef LaFrentz",
-    "number": 45,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Nuggets",
-      "Celtics",
-      "Trail Blazers"
-    ],
-    "rating": 78,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2003
-  },
-  {
-    "entryId": "keith-van-horn-mavericks-2005-mavs-legends",
-    "playerId": 485,
-    "name": "Keith Van Horn",
-    "number": 2,
+    "entryId": "rodney-mccray-mavericks-1991-mavs-legends",
+    "playerId": 3769,
+    "name": "Rodney McCray",
+    "number": 1,
     "positions": [
       "PF",
       "SF"
     ],
-    "era": "2000s",
+    "era": "1980s-1990s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
-      "Nets",
-      "76ers",
-      "Bucks"
-    ],
-    "rating": 79,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2005
-  },
-  {
-    "entryId": "kevin-willis-mavericks-2007-mavs-legends",
-    "playerId": 486,
-    "name": "Kevin Willis",
-    "number": 45,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Hawks",
-      "Heat",
-      "Warriors",
       "Rockets",
-      "Raptors",
-      "Nuggets",
-      "Spurs",
-      "Bucks"
-    ],
-    "rating": 61,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2007
-  },
-  {
-    "entryId": "walt-williams-mavericks-2003-mavs-legends",
-    "playerId": 490,
-    "name": "Walt Williams",
-    "number": 43,
-    "positions": [
-      "SF",
-      "PF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
       "Kings",
-      "Heat",
-      "Raptors",
-      "Trail Blazers",
-      "Rockets"
-    ],
-    "rating": 72,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2003
-  },
-  {
-    "entryId": "chris-gatling-mavericks-1997-mavs-legends",
-    "playerId": 497,
-    "name": "Chris Gatling",
-    "number": 25,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Warriors",
-      "Heat",
-      "Nets",
-      "Bucks",
-      "Nuggets",
-      "Cavaliers"
-    ],
-    "rating": 82,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1997
-  },
-  {
-    "entryId": "jerry-stackhouse-mavericks-2007-mavs-legends",
-    "playerId": 500,
-    "name": "Jerry Stackhouse",
-    "number": 42,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "76ers",
-      "Pistons",
-      "Wizards",
-      "Bucks",
-      "Hawks",
-      "Heat",
-      "Nets",
-      "Nets"
-    ],
-    "rating": 77,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2007
-  },
-  {
-    "entryId": "michael-finley-mavericks-2003-mavs-legends",
-    "playerId": 502,
-    "name": "Michael Finley",
-    "number": 4,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Suns",
-      "Spurs",
-      "Celtics"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2003
-  },
-  {
-    "entryId": "peja-stojakovic-mavericks-2011-mavs-legends",
-    "playerId": 503,
-    "name": "Peja Stojakovic",
-    "number": 16,
-    "positions": [
-      "SF",
-      "PF",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Kings",
-      "Pacers",
-      "Hornets",
-      "Raptors"
-    ],
-    "rating": 79,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "Serbia",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2011
-  },
-  {
-    "entryId": "chris-kaman-mavericks-2013-mavs-legends",
-    "playerId": 505,
-    "name": "Chris Kaman",
-    "number": 35,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Clippers",
-      "Hornets",
-      "Lakers",
-      "Trail Blazers"
-    ],
-    "rating": 57,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2013
-  },
-  {
-    "entryId": "javale-mcgee-mavericks-2016-mavs-legends",
-    "playerId": 507,
-    "name": "JaVale McGee",
-    "number": 11,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Wizards",
-      "Nuggets",
-      "Warriors",
-      "Lakers",
-      "Cavaliers",
-      "Suns",
-      "Kings"
-    ],
-    "rating": 65,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2016
-  },
-  {
-    "entryId": "nerlens-noel-mavericks-2018-mavs-legends",
-    "playerId": 509,
-    "name": "Nerlens Noel",
-    "number": 3,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "76ers",
-      "Thunder",
-      "Knicks",
-      "Pistons",
-      "Cavaliers"
-    ],
-    "rating": 69,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2018
-  },
-  {
-    "entryId": "cooper-flagg-mavericks-2026-mavs-legends",
-    "playerId": 543,
-    "name": "Cooper Flagg",
-    "number": 32,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks"
+      "Bulls"
     ],
     "rating": 83,
     "accolades": [
-      "Rookie of the Year"
+      "2x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 2026
-  },
-  {
-    "entryId": "derek-harper-mavericks-1987-mavs-legends",
-    "playerId": 554,
-    "name": "Derek Harper",
-    "number": 12,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Knicks",
-      "Magic",
-      "Lakers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1987
-  },
-  {
-    "entryId": "brad-davis-mavericks-1983-mavs-legends",
-    "playerId": 528,
-    "name": "Brad Davis",
-    "number": 15,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Lakers",
-      "Pacers"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1983
-  },
-  {
-    "entryId": "jay-vincent-mavericks-1982-mavs-legends",
-    "playerId": 584,
-    "name": "Jay Vincent",
-    "number": 31,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Wizards",
-      "Nuggets",
-      "76ers",
-      "Spurs"
-    ],
-    "rating": 82,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1982
+    "draftYear": 1983,
+    "season": 1991
   },
   {
     "entryId": "sam-perkins-mavericks-1986-mavs-legends",
@@ -1524,7 +891,7 @@
       "PF",
       "C"
     ],
-    "era": "1980s",
+    "era": "1980s-2000s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -1540,28 +907,89 @@
     "season": 1986
   },
   {
-    "entryId": "p-j-washington-mavericks-2025-mavs-legends",
-    "playerId": 625,
-    "name": "P.J. Washington",
-    "number": 25,
+    "entryId": "seth-curry-mavericks-2017-mavs-legends",
+    "playerId": 1917,
+    "name": "Seth Curry",
+    "number": 30,
     "positions": [
-      "PF"
+      "PG",
+      "SG"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
-      "Hornets"
+      "Cavaliers",
+      "Suns",
+      "Kings",
+      "Trail Blazers",
+      "76ers",
+      "Nets",
+      "Hornets",
+      "Warriors"
     ],
-    "rating": 75,
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2025
+    "season": 2017
   },
   {
-    "entryId": "dereck-lively-ii-mavericks-2024-mavs-legends",
+    "entryId": "adrian-griffin-mavericks-2006-mavs-legends",
+    "playerId": 2620,
+    "name": "Adrian Griffin",
+    "number": 44,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Celtics",
+      "Rockets",
+      "Bulls"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "chris-gatling-mavericks-1997-mavs-legends",
+    "playerId": 497,
+    "name": "Chris Gatling",
+    "number": 25,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Warriors",
+      "Heat",
+      "Nets",
+      "Bucks",
+      "Magic",
+      "Cavaliers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "dereck-lively-ii-mavericks-2025-mavs-legends",
     "playerId": 553,
     "name": "Dereck Lively II",
     "number": 2,
@@ -1578,6 +1006,365 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2024
+    "season": 2025
+  },
+  {
+    "entryId": "erick-strickland-mavericks-2000-mavs-legends",
+    "playerId": 5109,
+    "name": "Erick Strickland",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Grizzlies",
+      "Celtics",
+      "Pacers",
+      "Bucks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "jay-vincent-mavericks-1982-mavs-legends",
+    "playerId": 584,
+    "name": "Jay Vincent",
+    "number": 31,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Bullets",
+      "Nuggets",
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "eduardo-n-jera-mavericks-2003-mavs-legends",
+    "playerId": 4060,
+    "name": "Eduardo Nájera",
+    "number": 14,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Nuggets",
+      "Nets",
+      "Bobcats"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2003
+  },
+  {
+    "entryId": "gary-trent-mavericks-1999-mavs-legends",
+    "playerId": 5303,
+    "name": "Gary Trent",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Trail Blazers",
+      "Timberwolves"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 1999
+  },
+  {
+    "entryId": "j-j-barea-mavericks-2018-mavs-legends",
+    "playerId": 1194,
+    "name": "J.J. Barea",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Timberwolves"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "jamal-mashburn-mavericks-1995-mavs-legends",
+    "playerId": 364,
+    "name": "Jamal Mashburn",
+    "number": 32,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Heat",
+      "Hornets"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "desagana-diop-mavericks-2006-mavs-legends",
+    "playerId": 2072,
+    "name": "DeSagana Diop",
+    "number": 7,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Cavaliers",
+      "Bobcats"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "",
+    "rings": 0,
+    "draftYear": 2001,
+    "season": 2006
+  },
+  {
+    "entryId": "monta-ellis-mavericks-2015-mavs-legends",
+    "playerId": 122,
+    "name": "Monta Ellis",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Warriors",
+      "Bucks",
+      "Pacers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "shawn-marion-mavericks-2013-mavs-legends",
+    "playerId": 81,
+    "name": "Shawn Marion",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Heat",
+      "Cavaliers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "spencer-dinwiddie-mavericks-2023-mavs-legends",
+    "playerId": 158,
+    "name": "Spencer Dinwiddie",
+    "number": 26,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Pistons",
+      "Nets"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "erick-dampier-mavericks-2008-mavs-legends",
+    "playerId": 1925,
+    "name": "Erick Dampier",
+    "number": 25,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Pacers",
+      "Warriors",
+      "Heat",
+      "Hawks"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2008
+  },
+  {
+    "entryId": "maxi-kleber-mavericks-2019-mavs-legends",
+    "playerId": 3343,
+    "name": "Maxi Kleber",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "adrian-griffin-mavericks-2002-mavs-legends",
+    "playerId": 2620,
+    "name": "Adrian Griffin",
+    "number": 7,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Celtics",
+      "Rockets",
+      "Bulls"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "devin-harris-mavericks-2015-mavs-legends",
+    "playerId": 2749,
+    "name": "Devin Harris",
+    "number": 20,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Nets",
+      "Jazz",
+      "Hawks"
+    ],
+    "rating": 78,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2015
+  },
+  {
+    "entryId": "j-j-barea-mavericks-2011-mavs-legends",
+    "playerId": 1194,
+    "name": "J.J. Barea",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Timberwolves"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2011
   }
 ]

@@ -1,28 +1,85 @@
 [
   {
-    "entryId": "michael-jordan-bulls-1988-1980s-stars",
-    "playerId": 1,
-    "name": "Michael Jordan",
-    "number": 23,
+    "entryId": "larry-bird-celtics-1984-1980s-stars",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
     "positions": [
-      "SG"
+      "PF",
+      "SF"
     ],
-    "era": "1980s",
-    "team": "Bulls",
+    "era": "1980s-1990s",
+    "team": "Celtics",
     "teams": [
-      "Bulls",
-      "Wizards"
+      "Celtics"
     ],
-    "rating": 96,
+    "rating": 98,
     "accolades": [
       "MVP",
-      "DPOY",
-      "2x Scoring Champ"
+      "2x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": 1984,
-    "season": 1988
+    "rings": 2,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "magic-johnson-lakers-1987-1980s-stars",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "moses-malone-76ers-1983-1980s-stars",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 2,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Stars",
+      "Spirits",
+      "Rockets",
+      "Bullets",
+      "Hawks",
+      "Bucks",
+      "Spurs"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1983
   },
   {
     "entryId": "kareem-abdul-jabbar-lakers-1980-1980s-stars",
@@ -32,7 +89,7 @@
     "positions": [
       "C"
     ],
-    "era": "1980s",
+    "era": "1970s-1980s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -50,79 +107,139 @@
     "season": 1980
   },
   {
-    "entryId": "magic-johnson-lakers-1987-1980s-stars",
-    "playerId": 6,
-    "name": "Magic Johnson",
-    "number": 32,
+    "entryId": "michael-jordan-bulls-1988-1980s-stars",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
     "positions": [
-      "PG",
-      "SF",
       "SG"
     ],
-    "era": "1980s",
-    "team": "Lakers",
+    "era": "1980s-2000s",
+    "team": "Bulls",
     "teams": [
-      "Lakers"
+      "Bulls",
+      "Wizards"
     ],
-    "rating": 97,
+    "rating": 96,
     "accolades": [
       "MVP",
-      "4x Champion",
-      "3x Finals MVP"
+      "DPOY",
+      "2x Scoring Champ"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": 1979,
-    "season": 1987
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1988
   },
   {
-    "entryId": "larry-bird-celtics-1984-1980s-stars",
-    "playerId": 7,
-    "name": "Larry Bird",
-    "number": 33,
+    "entryId": "julius-erving-76ers-1981-1980s-stars",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 6,
     "positions": [
-      "PF",
       "SF"
     ],
-    "era": "1980s",
-    "team": "Celtics",
+    "era": "1970s-1980s",
+    "team": "76ers",
     "teams": [
-      "Celtics"
+      "76ers",
+      "Squires",
+      "Nets"
     ],
-    "rating": 98,
+    "rating": 95,
     "accolades": [
       "MVP",
       "2x Champion",
-      "Finals MVP"
+      "3x ABA MVP"
     ],
     "country": "USA",
     "rings": 2,
-    "draftYear": 1978,
-    "season": 1984
+    "draftYear": null,
+    "season": 1981
   },
   {
-    "entryId": "hakeem-olajuwon-rockets-1986-1980s-stars",
-    "playerId": 13,
-    "name": "Hakeem Olajuwon",
-    "number": 34,
+    "entryId": "moses-malone-rockets-1982-1980s-stars",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 24,
     "positions": [
       "C"
     ],
-    "era": "1980s",
+    "era": "1970s-1990s",
     "team": "Rockets",
     "teams": [
-      "Rockets"
+      "Rockets",
+      "Stars",
+      "Spirits",
+      "76ers",
+      "Bullets",
+      "Hawks",
+      "Bucks",
+      "Spurs"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x MVP",
+      "4x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "sidney-moncrief-bucks-1983-1980s-stars",
+    "playerId": 100,
+    "name": "Sidney Moncrief",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Hawks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "bernard-king-knicks-1984-1980s-stars",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Jazz",
+      "Warriors",
+      "Bullets"
     ],
     "rating": 92,
     "accolades": [
-      "All-NBA",
-      "2x All-Star",
-      "All-Defense"
+      "2x All-NBA",
+      "2x All-Star"
     ],
-    "country": "Nigeria",
+    "country": "USA",
     "rings": 0,
-    "draftYear": 1984,
-    "season": 1986
+    "draftYear": null,
+    "season": 1984
   },
   {
     "entryId": "charles-barkley-76ers-1988-1980s-stars",
@@ -134,7 +251,7 @@
       "C",
       "SF"
     ],
-    "era": "1980s",
+    "era": "1980s-2000s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -152,51 +269,56 @@
     "season": 1988
   },
   {
-    "entryId": "karl-malone-jazz-1989-1980s-stars",
-    "playerId": 22,
-    "name": "Karl Malone",
-    "number": 32,
-    "positions": [
-      "PF"
-    ],
-    "era": "1980s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Lakers"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "john-stockton-jazz-1988-1980s-stars",
-    "playerId": 23,
-    "name": "John Stockton",
-    "number": 12,
+    "entryId": "gus-williams-supersonics-1982-1980s-stars",
+    "playerId": 5625,
+    "name": "Gus Williams",
+    "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1980s",
-    "team": "Jazz",
+    "era": "1970s-1980s",
+    "team": "SuperSonics",
     "teams": [
-      "Jazz"
+      "SuperSonics",
+      "Warriors",
+      "Bullets",
+      "Hawks"
     ],
     "rating": 92,
     "accolades": [
-      "All-NBA"
+      "Champion",
+      "2x All-NBA",
+      "All-Star"
     ],
     "country": "USA",
+    "rings": 1,
+    "draftYear": 1975,
+    "season": 1982
+  },
+  {
+    "entryId": "hakeem-olajuwon-rockets-1986-1980s-stars",
+    "playerId": 13,
+    "name": "Hakeem Olajuwon",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors"
+    ],
+    "rating": 92,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "Nigeria",
     "rings": 0,
     "draftYear": null,
-    "season": 1988
+    "season": 1986
   },
   {
     "entryId": "isiah-thomas-pistons-1985-1980s-stars",
@@ -206,7 +328,7 @@
     "positions": [
       "PG"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Pistons",
     "teams": [
       "Pistons"
@@ -222,148 +344,51 @@
     "season": 1985
   },
   {
-    "entryId": "julius-erving-76ers-1981-1980s-stars",
-    "playerId": 25,
-    "name": "Julius Erving",
-    "number": 6,
+    "entryId": "john-stockton-jazz-1988-1980s-stars",
+    "playerId": 23,
+    "name": "John Stockton",
+    "number": 12,
     "positions": [
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nets"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "2x Champion",
-      "3x ABA MVP"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1981
-  },
-  {
-    "entryId": "scottie-pippen-bulls-1989-1980s-stars",
-    "playerId": 28,
-    "name": "Scottie Pippen",
-    "number": 33,
-    "positions": [
-      "SF",
       "PG"
     ],
-    "era": "1980s",
-    "team": "Bulls",
+    "era": "1980s-2000s",
+    "team": "Jazz",
     "teams": [
-      "Bulls"
+      "Jazz"
     ],
-    "rating": 84,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "david-robinson-spurs-1995-1980s-stars",
-    "playerId": 29,
-    "name": "David Robinson",
-    "number": 50,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 95,
+    "rating": 92,
     "accolades": [
-      "MVP",
-      "DPOY",
-      "Scoring Champ"
+      "All-NBA"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1995
+    "season": 1988
   },
   {
-    "entryId": "patrick-ewing-knicks-1989-1980s-stars",
-    "playerId": 30,
-    "name": "Patrick Ewing",
-    "number": 33,
+    "entryId": "marques-johnson-bucks-1981-1980s-stars",
+    "playerId": 3146,
+    "name": "Marques Johnson",
+    "number": 8,
     "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "Jamaica",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "moses-malone-76ers-1983-1980s-stars",
-    "playerId": 32,
-    "name": "Moses Malone",
-    "number": 2,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Rockets"
-    ],
-    "rating": 97,
-    "accolades": [
-      "3x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1983
-  },
-  {
-    "entryId": "george-gervin-spurs-1980-1980s-stars",
-    "playerId": 36,
-    "name": "George Gervin",
-    "number": 44,
-    "positions": [
-      "SG",
       "SF"
     ],
-    "era": "1980s",
-    "team": "Spurs",
+    "era": "1970s-1990s",
+    "team": "Bucks",
     "teams": [
-      "Spurs"
+      "Bucks",
+      "Clippers",
+      "Warriors"
     ],
-    "rating": 91,
+    "rating": 92,
     "accolades": [
-      "3x Scoring Champ",
-      "4x All-NBA",
-      "2x All-ABA"
+      "3x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1980
+    "draftYear": 1977,
+    "season": 1981
   },
   {
     "entryId": "clyde-drexler-trail-blazers-1988-1980s-stars",
@@ -373,7 +398,7 @@
     "positions": [
       "SG"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
@@ -397,705 +422,49 @@
     "positions": [
       "SF"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Hawks",
     "teams": [
-      "Hawks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Scoring Champ",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1986
-  },
-  {
-    "entryId": "reggie-miller-pacers-1989-1980s-stars",
-    "playerId": 58,
-    "name": "Reggie Miller",
-    "number": 31,
-    "positions": [
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers"
-    ],
-    "rating": 85,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "tim-hardaway-warriors-1991-1980s-stars",
-    "playerId": 83,
-    "name": "Tim Hardaway",
-    "number": 10,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Heat"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1991
-  },
-  {
-    "entryId": "kevin-johnson-suns-1989-1980s-stars",
-    "playerId": 84,
-    "name": "Kevin Johnson",
-    "number": 7,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s",
-    "team": "Suns",
-    "teams": [
-      "Suns"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA",
-      "Most Improved"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "bob-lanier-pistons-1980-1980s-stars",
-    "playerId": 92,
-    "name": "Bob Lanier",
-    "number": 16,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Bucks"
-    ],
-    "rating": 86,
-    "accolades": [
-      "7x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1980
-  },
-  {
-    "entryId": "rick-barry-warriors-1975-1980s-stars",
-    "playerId": 94,
-    "name": "Rick Barry",
-    "number": 24,
-    "positions": [
-      "SF"
-    ],
-    "era": "1970s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Nets"
-    ],
-    "rating": 96,
-    "accolades": [
-      "2x Champion",
-      "Finals MVP",
-      "Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1975
-  },
-  {
-    "entryId": "artis-gilmore-bulls-1981-1980s-stars",
-    "playerId": 96,
-    "name": "Artis Gilmore",
-    "number": 53,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Spurs"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Champion",
-      "ABA MVP",
-      "5x All-ABA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1981
-  },
-  {
-    "entryId": "dan-issel-nuggets-1982-1980s-stars",
-    "playerId": 97,
-    "name": "Dan Issel",
-    "number": 44,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1980s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets"
-    ],
-    "rating": 87,
-    "accolades": [
-      "Champion",
-      "5x All-ABA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1982
-  },
-  {
-    "entryId": "adrian-dantley-jazz-1981-1980s-stars",
-    "playerId": 98,
-    "name": "Adrian Dantley",
-    "number": 4,
-    "positions": [
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Nuggets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Scoring Champ",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1981
-  },
-  {
-    "entryId": "bernard-king-knicks-1984-1980s-stars",
-    "playerId": 99,
-    "name": "Bernard King",
-    "number": 30,
-    "positions": [
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1984
-  },
-  {
-    "entryId": "sidney-moncrief-bucks-1983-1980s-stars",
-    "playerId": 100,
-    "name": "Sidney Moncrief",
-    "number": 4,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1980s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks"
-    ],
-    "rating": 93,
-    "accolades": [
-      "DPOY",
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1983
-  },
-  {
-    "entryId": "alex-english-nuggets-1982-1980s-stars",
-    "playerId": 101,
-    "name": "Alex English",
-    "number": 2,
-    "positions": [
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1982
-  },
-  {
-    "entryId": "terry-porter-trail-blazers-1988-1980s-stars",
-    "playerId": 137,
-    "name": "Terry Porter",
-    "number": 30,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Timberwolves"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1988
-  },
-  {
-    "entryId": "rolando-blackman-mavericks-1984-1980s-stars",
-    "playerId": 138,
-    "name": "Rolando Blackman",
-    "number": 22,
-    "positions": [
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1984
-  },
-  {
-    "entryId": "dale-ellis-supersonics-1989-1980s-stars",
-    "playerId": 139,
-    "name": "Dale Ellis",
-    "number": 3,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "SuperSonics",
-    "teams": [
-      "SuperSonics",
-      "Bucks"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-NBA",
-      "Most Improved",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "dan-majerle-suns-1989-1980s-stars",
-    "playerId": 140,
-    "name": "Dan Majerle",
-    "number": 9,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Heat"
-    ],
-    "rating": 80,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "mark-price-cavaliers-1989-1980s-stars",
-    "playerId": 142,
-    "name": "Mark Price",
-    "number": 25,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "world-b-free-76ers-1987-1980s-stars",
-    "playerId": 143,
-    "name": "World B. Free",
-    "number": 12,
-    "positions": [
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Clippers",
-      "Cavaliers"
-    ],
-    "rating": 53,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1987
-  },
-  {
-    "entryId": "paul-westphal-celtics-1975-1980s-stars",
-    "playerId": 144,
-    "name": "Paul Westphal",
-    "number": 44,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1970s",
-    "team": "Celtics",
-    "teams": [
+      "Hawks",
       "Celtics",
-      "Suns"
+      "Spurs",
+      "Magic"
     ],
-    "rating": 83,
+    "rating": 91,
     "accolades": [
-      "Champion"
+      "Scoring Champ",
+      "All-NBA",
+      "All-Star"
     ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1975
-  },
-  {
-    "entryId": "dennis-rodman-bulls-1996-1980s-stars",
-    "playerId": 183,
-    "name": "Dennis Rodman",
-    "number": 91,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1990s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Pistons",
-      "Spurs"
-    ],
-    "rating": 85,
-    "accolades": [
-      "3x Champion",
-      "2x DPOY",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null,
-    "season": 1996
-  },
-  {
-    "entryId": "bill-walton-trail-blazers-1977-1980s-stars",
-    "playerId": 184,
-    "name": "Bill Walton",
-    "number": 32,
-    "positions": [
-      "C"
-    ],
-    "era": "1970s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Celtics"
-    ],
-    "rating": 95,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1977
-  },
-  {
-    "entryId": "jeff-hornacek-suns-1989-1980s-stars",
-    "playerId": 199,
-    "name": "Jeff Hornacek",
-    "number": 14,
-    "positions": [
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Jazz"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "sam-bowie-trail-blazers-1986-1980s-stars",
-    "playerId": 211,
-    "name": "Sam Bowie",
-    "number": 31,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Nets",
-      "Lakers"
-    ],
-    "rating": 80,
-    "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
     "season": 1986
   },
   {
-    "entryId": "chris-washburn-warriors-1987-1980s-stars",
-    "playerId": 238,
-    "name": "Chris Washburn",
-    "number": 8,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 51,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1987
-  },
-  {
-    "entryId": "william-bedford-suns-1987-1980s-stars",
-    "playerId": 239,
-    "name": "William Bedford",
-    "number": 50,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Pistons",
-      "Clippers"
-    ],
-    "rating": 51,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1987
-  },
-  {
-    "entryId": "nate-archibald-kings-1975-1980s-stars",
-    "playerId": 254,
-    "name": "Nate Archibald",
-    "number": 1,
-    "positions": [
-      "PG"
-    ],
-    "era": "1970s",
-    "team": "Kings",
-    "teams": [
-      "Kings",
-      "Celtics"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Scoring Champ",
-      "3x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1975
-  },
-  {
-    "entryId": "elvin-hayes-rockets-1982-1980s-stars",
-    "playerId": 262,
-    "name": "Elvin Hayes",
+    "entryId": "george-gervin-spurs-1980-1980s-stars",
+    "playerId": 36,
+    "name": "George Gervin",
     "number": 44,
     "positions": [
-      "PF",
-      "C"
+      "SG",
+      "SF"
     ],
-    "era": "1980s",
-    "team": "Rockets",
+    "era": "1970s-1980s",
+    "team": "Spurs",
     "teams": [
-      "Rockets",
-      "Bullets"
-    ],
-    "rating": 69,
-    "accolades": [
-      "Champion",
-      "Scoring Champ",
-      "6x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1982
-  },
-  {
-    "entryId": "bob-mcadoo-braves-1975-1980s-stars",
-    "playerId": 265,
-    "name": "Bob McAdoo",
-    "number": 11,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1970s",
-    "team": "Braves",
-    "teams": [
-      "Braves",
-      "Knicks",
-      "Lakers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "MVP",
-      "2x Scoring Champ",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1975
-  },
-  {
-    "entryId": "kevin-mchale-celtics-1987-1980s-stars",
-    "playerId": 266,
-    "name": "Kevin McHale",
-    "number": 32,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
+      "Spurs",
+      "Squires",
+      "Bulls"
     ],
     "rating": 91,
     "accolades": [
-      "3x Champion",
-      "All-NBA",
-      "2x Sixth Man"
+      "3x Scoring Champ",
+      "4x All-NBA",
+      "2x All-ABA"
     ],
     "country": "USA",
-    "rings": 3,
-    "draftYear": null,
-    "season": 1987
-  },
-  {
-    "entryId": "wes-unseld-bullets-1980-1980s-stars",
-    "playerId": 270,
-    "name": "Wes Unseld",
-    "number": 41,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1980s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets"
-    ],
-    "rating": 85,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null,
     "season": 1980
   },
@@ -1108,7 +477,7 @@
       "SF",
       "PF"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Lakers",
     "teams": [
       "Lakers"
@@ -1125,6 +494,348 @@
     "season": 1988
   },
   {
+    "entryId": "joe-dumars-pistons-1989-1980s-stars",
+    "playerId": 344,
+    "name": "Joe Dumars",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "karl-malone-jazz-1989-1980s-stars",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "kevin-mchale-celtics-1987-1980s-stars",
+    "playerId": 266,
+    "name": "Kevin McHale",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "All-NBA",
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "maurice-cheeks-76ers-1983-1980s-stars",
+    "playerId": 348,
+    "name": "Maurice Cheeks",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Spurs",
+      "Knicks",
+      "Hawks",
+      "Nets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1989-1980s-stars",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "adrian-dantley-jazz-1981-1980s-stars",
+    "playerId": 98,
+    "name": "Adrian Dantley",
+    "number": 4,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Braves",
+      "Lakers",
+      "Pistons",
+      "Mavericks",
+      "Bucks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "alex-english-nuggets-1982-1980s-stars",
+    "playerId": 101,
+    "name": "Alex English",
+    "number": 2,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Bucks",
+      "Pacers",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "alvin-robertson-spurs-1986-1980s-stars",
+    "playerId": 4606,
+    "name": "Alvin Robertson",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Bucks",
+      "Pistons",
+      "Raptors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1986
+  },
+  {
+    "entryId": "bobby-jones-76ers-1981-1980s-stars",
+    "playerId": 347,
+    "name": "Bobby Jones",
+    "number": 24,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-ABA",
+      "4x All-Star",
+      "7x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "dennis-johnson-supersonics-1980-1980s-stars",
+    "playerId": 321,
+    "name": "Dennis Johnson",
+    "number": 24,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Suns",
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1980
+  },
+  {
+    "entryId": "dennis-johnson-suns-1981-1980s-stars",
+    "playerId": 321,
+    "name": "Dennis Johnson",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "SuperSonics",
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "doc-rivers-hawks-1988-1980s-stars",
+    "playerId": 4602,
+    "name": "Doc Rivers",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Clippers",
+      "Knicks",
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1988
+  },
+  {
+    "entryId": "fat-lever-nuggets-1988-1980s-stars",
+    "playerId": 360,
+    "name": "Fat Lever",
+    "number": 12,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Trail Blazers",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
     "entryId": "jack-sikma-supersonics-1982-1980s-stars",
     "playerId": 318,
     "name": "Jack Sikma",
@@ -1133,7 +844,7 @@
       "C",
       "PF"
     ],
-    "era": "1980s",
+    "era": "1970s-1990s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
@@ -1151,26 +862,27 @@
     "season": 1982
   },
   {
-    "entryId": "dennis-johnson-supersonics-1980-1980s-stars",
-    "playerId": 321,
-    "name": "Dennis Johnson",
-    "number": 24,
+    "entryId": "paul-westphal-suns-1980-1980s-stars",
+    "playerId": 144,
+    "name": "Paul Westphal",
+    "number": 44,
     "positions": [
       "SG",
       "PG"
     ],
-    "era": "1980s",
-    "team": "SuperSonics",
+    "era": "1970s-1980s",
+    "team": "Suns",
     "teams": [
-      "SuperSonics",
       "Suns",
-      "Celtics"
+      "Celtics",
+      "SuperSonics",
+      "Knicks"
     ],
     "rating": 90,
     "accolades": [
       "Champion",
-      "Finals MVP",
-      "All-NBA"
+      "4x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 1,
@@ -1178,27 +890,165 @@
     "season": 1980
   },
   {
-    "entryId": "calvin-murphy-rockets-1980-1980s-stars",
-    "playerId": 322,
-    "name": "Calvin Murphy",
-    "number": 23,
+    "entryId": "robert-parish-celtics-1981-1980s-stars",
+    "playerId": 267,
+    "name": "Robert Parish",
+    "number": 0,
     "positions": [
-      "SG",
-      "PG"
+      "C"
     ],
-    "era": "1980s",
-    "team": "Rockets",
+    "era": "1970s-1990s",
+    "team": "Celtics",
     "teams": [
-      "Rockets"
+      "Celtics",
+      "Warriors",
+      "Hornets",
+      "Bulls"
     ],
-    "rating": 83,
+    "rating": 90,
     "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "terry-cummings-bucks-1985-1980s-stars",
+    "playerId": 426,
+    "name": "Terry Cummings",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Clippers",
+      "Spurs",
+      "SuperSonics",
+      "76ers",
+      "Warriors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1980
+    "season": 1985
+  },
+  {
+    "entryId": "artis-gilmore-bulls-1981-1980s-stars",
+    "playerId": 96,
+    "name": "Artis Gilmore",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Colonels",
+      "Spurs",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "5x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "artis-gilmore-spurs-1983-1980s-stars",
+    "playerId": 96,
+    "name": "Artis Gilmore",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Colonels",
+      "Bulls",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "5x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "bernard-king-warriors-1982-1980s-stars",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Nets",
+      "Jazz",
+      "Knicks",
+      "Bullets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "byron-scott-lakers-1988-1980s-stars",
+    "playerId": 532,
+    "name": "Byron Scott",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Pacers",
+      "Grizzlies"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1988
   },
   {
     "entryId": "chris-mullin-warriors-1989-1980s-stars",
@@ -1209,7 +1059,7 @@
       "SF",
       "SG"
     ],
-    "era": "1980s",
+    "era": "1980s-2000s",
     "team": "Warriors",
     "teams": [
       "Warriors",
@@ -1226,22 +1076,53 @@
     "season": 1989
   },
   {
-    "entryId": "joe-dumars-pistons-1989-1980s-stars",
-    "playerId": 344,
-    "name": "Joe Dumars",
-    "number": 4,
+    "entryId": "dan-roundfield-hawks-1980-1980s-stars",
+    "playerId": 4684,
+    "name": "Dan Roundfield",
+    "number": 32,
     "positions": [
-      "SG"
+      "PF"
     ],
-    "era": "1980s",
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pacers",
+      "Pistons",
+      "Bullets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1975,
+    "season": 1980
+  },
+  {
+    "entryId": "dennis-rodman-pistons-1989-1980s-stars",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 10,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-2000s",
     "team": "Pistons",
     "teams": [
-      "Pistons"
+      "Pistons",
+      "Spurs",
+      "Bulls",
+      "Lakers",
+      "Mavericks"
     ],
-    "rating": 91,
+    "rating": 89,
     "accolades": [
       "Champion",
-      "Finals MVP",
       "All-Defense"
     ],
     "country": "USA",
@@ -1250,214 +1131,118 @@
     "season": 1989
   },
   {
-    "entryId": "ralph-sampson-rockets-1986-1980s-stars",
-    "playerId": 345,
-    "name": "Ralph Sampson",
-    "number": 50,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets"
-    ],
-    "rating": 87,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1986
-  },
-  {
-    "entryId": "jamaal-wilkes-warriors-1976-1980s-stars",
-    "playerId": 346,
-    "name": "Jamaal Wilkes",
-    "number": 41,
-    "positions": [
-      "SF"
-    ],
-    "era": "1970s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Lakers"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Champion",
-      "Rookie of the Year",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1976
-  },
-  {
-    "entryId": "bobby-jones-nuggets-1977-1980s-stars",
-    "playerId": 347,
-    "name": "Bobby Jones",
-    "number": 24,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1970s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets",
-      "76ers"
-    ],
-    "rating": 91,
-    "accolades": [
-      "All-ABA",
-      "2x All-Star",
-      "3x All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1977
-  },
-  {
-    "entryId": "maurice-cheeks-76ers-1983-1980s-stars",
-    "playerId": 348,
-    "name": "Maurice Cheeks",
-    "number": 10,
+    "entryId": "derek-harper-mavericks-1987-1980s-stars",
+    "playerId": 554,
+    "name": "Derek Harper",
+    "number": 12,
     "positions": [
       "PG"
     ],
-    "era": "1980s",
-    "team": "76ers",
+    "era": "1980s-1990s",
+    "team": "Mavericks",
     "teams": [
-      "76ers"
+      "Mavericks",
+      "Knicks",
+      "Magic",
+      "Lakers"
     ],
-    "rating": 91,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "All-Star",
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "jim-paxson-trail-blazers-1983-1980s-stars",
+    "playerId": 4308,
+    "name": "Jim Paxson",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
     "season": 1983
   },
   {
-    "entryId": "bill-laimbeer-pistons-1984-1980s-stars",
-    "playerId": 356,
-    "name": "Bill Laimbeer",
-    "number": 40,
+    "entryId": "kevin-johnson-suns-1989-1980s-stars",
+    "playerId": 84,
+    "name": "Kevin Johnson",
+    "number": 7,
     "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "larry-nance-suns-1984-1980s-stars",
+    "playerId": 432,
+    "name": "Larry Nance",
+    "number": 22,
+    "positions": [
+      "PF",
       "C"
     ],
-    "era": "1980s",
-    "team": "Pistons",
+    "era": "1980s-1990s",
+    "team": "Suns",
     "teams": [
-      "Pistons"
+      "Suns",
+      "Cavaliers"
     ],
-    "rating": 88,
-    "accolades": [
-      "2x All-Star"
-    ],
+    "rating": 89,
+    "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
     "season": 1984
   },
   {
-    "entryId": "tom-chambers-suns-1989-1980s-stars",
-    "playerId": 359,
-    "name": "Tom Chambers",
-    "number": 24,
+    "entryId": "larry-nance-cavaliers-1989-1980s-stars",
+    "playerId": 432,
+    "name": "Larry Nance",
+    "number": 22,
     "positions": [
       "PF",
-      "SF"
+      "C"
     ],
-    "era": "1980s",
-    "team": "Suns",
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
     "teams": [
-      "Suns",
-      "SuperSonics",
-      "Clippers"
+      "Cavaliers",
+      "Suns"
     ],
-    "rating": 88,
+    "rating": 89,
     "accolades": [
-      "All-NBA",
-      "2x All-Star"
+      "2x All-Star",
+      "All-Defense"
     ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "fat-lever-trail-blazers-1983-1980s-stars",
-    "playerId": 360,
-    "name": "Fat Lever",
-    "number": 12,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Nuggets"
-    ],
-    "rating": 84,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1983
-  },
-  {
-    "entryId": "horace-grant-bulls-1989-1980s-stars",
-    "playerId": 361,
-    "name": "Horace Grant",
-    "number": 54,
-    "positions": [
-      "PF"
-    ],
-    "era": "1980s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Magic",
-      "Lakers"
-    ],
-    "rating": 80,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "derrick-mckey-supersonics-1989-1980s-stars",
-    "playerId": 375,
-    "name": "Derrick McKey",
-    "number": 31,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1980s",
-    "team": "SuperSonics",
-    "teams": [
-      "SuperSonics",
-      "Pacers"
-    ],
-    "rating": 82,
-    "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
@@ -1472,7 +1257,7 @@
       "SF",
       "PF"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -1489,213 +1274,230 @@
     "season": 1988
   },
   {
-    "entryId": "terry-cummings-clippers-1983-1980s-stars",
-    "playerId": 426,
-    "name": "Terry Cummings",
-    "number": 34,
+    "entryId": "michael-cooper-lakers-1987-1980s-stars",
+    "playerId": 613,
+    "name": "Michael Cooper",
+    "number": 21,
     "positions": [
-      "PF",
+      "SG",
       "SF"
     ],
-    "era": "1980s",
-    "team": "Clippers",
+    "era": "1970s-1990s",
+    "team": "Lakers",
     "teams": [
-      "Clippers",
-      "Bucks",
-      "Spurs",
-      "SuperSonics",
-      "76ers",
-      "Warriors",
-      "Knicks"
+      "Lakers"
     ],
-    "rating": 88,
+    "rating": 89,
     "accolades": [
-      "Rookie of the Year"
+      "4x Champion",
+      "DPOY",
+      "7x All-Defense"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1983
-  },
-  {
-    "entryId": "jeff-malone-bullets-1987-1980s-stars",
-    "playerId": 427,
-    "name": "Jeff Malone",
-    "number": 24,
-    "positions": [
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Jazz",
-      "76ers",
-      "Heat"
-    ],
-    "rating": 81,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
+    "rings": 4,
     "draftYear": null,
     "season": 1987
   },
   {
-    "entryId": "otis-thorpe-kings-1987-1980s-stars",
-    "playerId": 428,
-    "name": "Otis Thorpe",
-    "number": 33,
+    "entryId": "michael-ray-richardson-knicks-1981-1980s-stars",
+    "playerId": 4574,
+    "name": "Michael Ray Richardson",
+    "number": 20,
     "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Kings",
-    "teams": [
-      "Kings",
-      "Rockets",
-      "Trail Blazers",
-      "Pistons",
-      "Wizards",
-      "Heat",
-      "Hornets"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1987
-  },
-  {
-    "entryId": "rod-strickland-knicks-1989-1980s-stars",
-    "playerId": 429,
-    "name": "Rod Strickland",
-    "number": 11,
-    "positions": [
+      "SG",
       "PG"
     ],
-    "era": "1980s",
+    "era": "1970s-1980s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Spurs",
-      "Trail Blazers",
-      "Wizards",
-      "Heat",
-      "Timberwolves",
-      "Magic",
-      "Raptors",
-      "Rockets"
+      "Nets"
     ],
-    "rating": 80,
-    "accolades": [],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star",
+      "2x All-Defense"
+    ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1989
+    "draftYear": 1978,
+    "season": 1981
   },
   {
-    "entryId": "danny-manning-clippers-1989-1980s-stars",
-    "playerId": 431,
-    "name": "Danny Manning",
+    "entryId": "otis-birdsong-kings-1981-1980s-stars",
+    "playerId": 1319,
+    "name": "Otis Birdsong",
+    "number": 10,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1981
+  },
+  {
+    "entryId": "paul-pressey-bucks-1985-1980s-stars",
+    "playerId": 4442,
+    "name": "Paul Pressey",
     "number": 25,
     "positions": [
-      "PF",
-      "SF"
+      "SF",
+      "SG"
     ],
-    "era": "1980s",
-    "team": "Clippers",
+    "era": "1980s-1990s",
+    "team": "Bucks",
     "teams": [
-      "Clippers",
-      "Hawks",
-      "Suns",
       "Bucks",
-      "Jazz",
-      "Mavericks",
-      "Pistons"
+      "Spurs",
+      "Warriors"
     ],
-    "rating": 74,
-    "accolades": [],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1989
+    "draftYear": 1982,
+    "season": 1985
   },
   {
-    "entryId": "larry-nance-suns-1984-1980s-stars",
-    "playerId": 432,
-    "name": "Larry Nance",
-    "number": 22,
+    "entryId": "ron-harper-cavaliers-1989-1980s-stars",
+    "playerId": 640,
+    "name": "Ron Harper",
+    "number": 4,
     "positions": [
-      "PF",
-      "C"
+      "SG",
+      "SF",
+      "PG"
     ],
-    "era": "1980s",
-    "team": "Suns",
+    "era": "1980s-2000s",
+    "team": "Cavaliers",
     "teams": [
-      "Suns",
-      "Cavaliers"
+      "Cavaliers",
+      "Clippers",
+      "Bulls",
+      "Lakers"
     ],
     "rating": 89,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1984
+    "season": 1989
   },
   {
-    "entryId": "cliff-robinson-trail-blazers-1994-1980s-stars",
-    "playerId": 433,
-    "name": "Cliff Robinson",
-    "number": 3,
+    "entryId": "sleepy-floyd-warriors-1987-1980s-stars",
+    "playerId": 650,
+    "name": "Sleepy Floyd",
+    "number": 21,
     "positions": [
-      "C",
-      "PF",
-      "SF"
+      "PG",
+      "SG"
     ],
-    "era": "1990s",
-    "team": "Trail Blazers",
+    "era": "1980s-1990s",
+    "team": "Warriors",
     "teams": [
-      "Trail Blazers",
-      "Suns",
-      "Pistons",
       "Warriors",
+      "Rockets",
+      "Spurs",
       "Nets"
     ],
-    "rating": 86,
+    "rating": 89,
     "accolades": [
-      "Sixth Man of the Year",
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1994
+    "season": 1987
   },
   {
-    "entryId": "wayman-tisdale-pacers-1989-1980s-stars",
-    "playerId": 434,
-    "name": "Wayman Tisdale",
-    "number": 23,
+    "entryId": "adrian-dantley-pistons-1988-1980s-stars",
+    "playerId": 98,
+    "name": "Adrian Dantley",
+    "number": 45,
     "positions": [
-      "PF"
+      "SF"
     ],
-    "era": "1980s",
-    "team": "Pacers",
+    "era": "1970s-1990s",
+    "team": "Pistons",
     "teams": [
-      "Pacers",
-      "Kings",
-      "Suns"
+      "Pistons",
+      "Braves",
+      "Lakers",
+      "Jazz",
+      "Mavericks",
+      "Bucks"
     ],
-    "rating": 79,
-    "accolades": [],
+    "rating": 88,
+    "accolades": [
+      "2x Scoring Champ",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1989
+    "season": 1988
+  },
+  {
+    "entryId": "bill-laimbeer-pistons-1984-1980s-stars",
+    "playerId": 356,
+    "name": "Bill Laimbeer",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Cavaliers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "bob-lanier-bucks-1981-1980s-stars",
+    "playerId": 92,
+    "name": "Bob Lanier",
+    "number": 16,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1981
   },
   {
     "entryId": "buck-williams-nets-1983-1980s-stars",
@@ -1706,7 +1508,7 @@
       "PF",
       "C"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Nets",
     "teams": [
       "Nets",
@@ -1725,6 +1527,1206 @@
     "season": 1983
   },
   {
+    "entryId": "calvin-natt-nuggets-1985-1980s-stars",
+    "playerId": 4068,
+    "name": "Calvin Natt",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Nets",
+      "Trail Blazers",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1985
+  },
+  {
+    "entryId": "dale-ellis-supersonics-1989-1980s-stars",
+    "playerId": 139,
+    "name": "Dale Ellis",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Mavericks",
+      "Bucks",
+      "Spurs",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "danny-ainge-celtics-1988-1980s-stars",
+    "playerId": 547,
+    "name": "Danny Ainge",
+    "number": 44,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Trail Blazers",
+      "Suns"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "eddie-johnson-hawks-1980-1980s-stars",
+    "playerId": 3122,
+    "name": "Eddie Johnson",
+    "number": 3,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "SuperSonics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1980
+  },
+  {
+    "entryId": "jeff-ruland-bullets-1983-1980s-stars",
+    "playerId": 4706,
+    "name": "Jeff Ruland",
+    "number": 43,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1983
+  },
+  {
+    "entryId": "kiki-vandeweghe-nuggets-1983-1980s-stars",
+    "playerId": 5366,
+    "name": "Kiki Vandeweghe",
+    "number": 55,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Trail Blazers",
+      "Knicks",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1983
+  },
+  {
+    "entryId": "mark-eaton-jazz-1985-1980s-stars",
+    "playerId": 2164,
+    "name": "Mark Eaton",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "DPOY",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1985
+  },
+  {
+    "entryId": "mark-jackson-knicks-1989-1980s-stars",
+    "playerId": 3027,
+    "name": "Mark Jackson",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Clippers",
+      "Pacers",
+      "Nuggets",
+      "Raptors",
+      "Jazz",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1989
+  },
+  {
+    "entryId": "mark-price-cavaliers-1989-1980s-stars",
+    "playerId": 142,
+    "name": "Mark Price",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bullets",
+      "Warriors",
+      "Magic"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "michael-ray-richardson-nets-1985-1980s-stars",
+    "playerId": 4574,
+    "name": "Michael Ray Richardson",
+    "number": 20,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "4x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1985
+  },
+  {
+    "entryId": "nate-archibald-celtics-1981-1980s-stars",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals",
+      "Kings",
+      "Nets",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "ray-williams-nets-1982-1980s-stars",
+    "playerId": 5658,
+    "name": "Ray Williams",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Knicks",
+      "Kings",
+      "Celtics",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1982
+  },
+  {
+    "entryId": "reggie-theus-bulls-1981-1980s-stars",
+    "playerId": 5200,
+    "name": "Reggie Theus",
+    "number": 24,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Kings",
+      "Hawks",
+      "Magic",
+      "Nets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1981
+  },
+  {
+    "entryId": "rickey-green-jazz-1984-1980s-stars",
+    "playerId": 2605,
+    "name": "Rickey Green",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Warriors",
+      "Pistons",
+      "Bucks",
+      "Pacers",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1984
+  },
+  {
+    "entryId": "rodney-mccray-rockets-1987-1980s-stars",
+    "playerId": 3769,
+    "name": "Rodney McCray",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Mavericks",
+      "Bulls"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1987
+  },
+  {
+    "entryId": "terry-cummings-clippers-1983-1980s-stars",
+    "playerId": 426,
+    "name": "Terry Cummings",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bucks",
+      "Spurs",
+      "SuperSonics",
+      "76ers",
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "tom-chambers-suns-1989-1980s-stars",
+    "playerId": 359,
+    "name": "Tom Chambers",
+    "number": 24,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Clippers",
+      "SuperSonics",
+      "Jazz",
+      "Hornets",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "tree-rollins-hawks-1983-1980s-stars",
+    "playerId": 4667,
+    "name": "Tree Rollins",
+    "number": 30,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Cavaliers",
+      "Pistons",
+      "Rockets",
+      "Magic"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1983
+  },
+  {
+    "entryId": "walter-davis-suns-1980-1980s-stars",
+    "playerId": 1986,
+    "name": "Walter Davis",
+    "number": 6,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1980
+  },
+  {
+    "entryId": "world-b-free-clippers-1980-1980s-stars",
+    "playerId": 143,
+    "name": "World B. Free",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "76ers",
+      "Warriors",
+      "Cavaliers",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1980
+  },
+  {
+    "entryId": "world-b-free-cavaliers-1985-1980s-stars",
+    "playerId": 143,
+    "name": "World B. Free",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "76ers",
+      "Clippers",
+      "Warriors",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "cedric-maxwell-celtics-1981-1980s-stars",
+    "playerId": 539,
+    "name": "Cedric Maxwell",
+    "number": 31,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Clippers",
+      "Rockets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "dan-issel-nuggets-1982-1980s-stars",
+    "playerId": 97,
+    "name": "Dan Issel",
+    "number": 44,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Colonels"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "5x All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "kermit-washington-trail-blazers-1980-1980s-stars",
+    "playerId": 5475,
+    "name": "Kermit Washington",
+    "number": 42,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Lakers",
+      "Celtics",
+      "Clippers",
+      "Warriors"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1980
+  },
+  {
+    "entryId": "mychal-thompson-trail-blazers-1982-1980s-stars",
+    "playerId": 5241,
+    "name": "Mychal Thompson",
+    "number": 43,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Spurs",
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1982
+  },
+  {
+    "entryId": "nate-mcmillan-supersonics-1988-1980s-stars",
+    "playerId": 3826,
+    "name": "Nate McMillan",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1988
+  },
+  {
+    "entryId": "ralph-sampson-rockets-1986-1980s-stars",
+    "playerId": 345,
+    "name": "Ralph Sampson",
+    "number": 50,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors",
+      "Kings",
+      "Bullets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "alvan-adams-suns-1980-1980s-stars",
+    "playerId": 516,
+    "name": "Alvan Adams",
+    "number": 33,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1980
+  },
+  {
+    "entryId": "bill-cartwright-knicks-1984-1980s-stars",
+    "playerId": 1677,
+    "name": "Bill Cartwright",
+    "number": 25,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bulls",
+      "SuperSonics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1984
+  },
+  {
+    "entryId": "bob-lanier-pistons-1980-1980s-stars",
+    "playerId": 92,
+    "name": "Bob Lanier",
+    "number": 16,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bucks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1980
+  },
+  {
+    "entryId": "brad-daugherty-cavaliers-1989-1980s-stars",
+    "playerId": 1944,
+    "name": "Brad Daugherty",
+    "number": 43,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1989
+  },
+  {
+    "entryId": "calvin-natt-trail-blazers-1982-1980s-stars",
+    "playerId": 4068,
+    "name": "Calvin Natt",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nets",
+      "Nuggets",
+      "Pacers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1982
+  },
+  {
+    "entryId": "dave-cowens-celtics-1980-1980s-stars",
+    "playerId": 146,
+    "name": "Dave Cowens",
+    "number": 18,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1980
+  },
+  {
+    "entryId": "don-buse-pacers-1982-1980s-stars",
+    "playerId": 1590,
+    "name": "Don Buse",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Suns",
+      "Trail Blazers",
+      "Kings"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1972,
+    "season": 1982
+  },
+  {
+    "entryId": "greg-ballard-bullets-1981-1980s-stars",
+    "playerId": 1183,
+    "name": "Greg Ballard",
+    "number": 42,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "SuperSonics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1977,
+    "season": 1981
+  },
+  {
+    "entryId": "jeff-hornacek-suns-1989-1980s-stars",
+    "playerId": 199,
+    "name": "Jeff Hornacek",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "76ers",
+      "Jazz"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "john-lucas-bucks-1987-1980s-stars",
+    "playerId": 3592,
+    "name": "John Lucas",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Rockets",
+      "Warriors",
+      "Bullets",
+      "Spurs",
+      "SuperSonics"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1987
+  },
+  {
+    "entryId": "john-williams-bullets-1989-1980s-stars",
+    "playerId": 5637,
+    "name": "John Williams",
+    "number": 34,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Clippers",
+      "Pacers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1989
+  },
+  {
+    "entryId": "johnny-moore-spurs-1982-1980s-stars",
+    "playerId": 3970,
+    "name": "Johnny Moore",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1982
+  },
+  {
+    "entryId": "marques-johnson-clippers-1986-1980s-stars",
+    "playerId": 3146,
+    "name": "Marques Johnson",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bucks",
+      "Warriors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1986
+  },
+  {
+    "entryId": "michael-adams-nuggets-1988-1980s-stars",
+    "playerId": 1020,
+    "name": "Michael Adams",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Kings",
+      "Bullets",
+      "Hornets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1988
+  },
+  {
+    "entryId": "mike-woodson-kings-1983-1980s-stars",
+    "playerId": 5738,
+    "name": "Mike Woodson",
+    "number": 42,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Knicks",
+      "Clippers",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1983
+  },
+  {
+    "entryId": "ray-williams-knicks-1980-1980s-stars",
+    "playerId": 5658,
+    "name": "Ray Williams",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Kings",
+      "Celtics",
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1980
+  },
+  {
+    "entryId": "robert-reid-rockets-1981-1980s-stars",
+    "playerId": 4549,
+    "name": "Robert Reid",
+    "number": 50,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Hornets",
+      "Trail Blazers",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1981
+  },
+  {
+    "entryId": "rolando-blackman-mavericks-1984-1980s-stars",
+    "playerId": 138,
+    "name": "Rolando Blackman",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Knicks"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "sam-lacey-kings-1980-1980s-stars",
+    "playerId": 3421,
+    "name": "Sam Lacey",
+    "number": 44,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Royals",
+      "Nets",
+      "Cavaliers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1980
+  },
+  {
+    "entryId": "scott-wedman-kings-1980-1980s-stars",
+    "playerId": 5513,
+    "name": "Scott Wedman",
+    "number": 15,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1980
+  },
+  {
+    "entryId": "terry-porter-trail-blazers-1988-1980s-stars",
+    "playerId": 137,
+    "name": "Terry Porter",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Timberwolves",
+      "Heat",
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
     "entryId": "xavier-mcdaniel-supersonics-1988-1980s-stars",
     "playerId": 436,
     "name": "Xavier McDaniel",
@@ -1733,13 +2735,14 @@
       "SF",
       "PF"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
       "Suns",
+      "Knicks",
       "Celtics",
-      "Knicks"
+      "Nets"
     ],
     "rating": 86,
     "accolades": [
@@ -1751,227 +2754,782 @@
     "season": 1988
   },
   {
-    "entryId": "spud-webb-hawks-1986-1980s-stars",
-    "playerId": 461,
-    "name": "Spud Webb",
+    "entryId": "allen-leavell-rockets-1982-1980s-stars",
+    "playerId": 3480,
+    "name": "Allen Leavell",
+    "number": 30,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1982
+  },
+  {
+    "entryId": "bill-walton-clippers-1983-1980s-stars",
+    "playerId": 184,
+    "name": "Bill Walton",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Trail Blazers",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "billy-knight-pacers-1981-1980s-stars",
+    "playerId": 3351,
+    "name": "Billy Knight",
+    "number": 25,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Braves",
+      "Kings",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-ABA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1981
+  },
+  {
+    "entryId": "brian-taylor-clippers-1981-1980s-stars",
+    "playerId": 5163,
+    "name": "Brian Taylor",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Nets",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1972,
+    "season": 1981
+  },
+  {
+    "entryId": "chris-ford-celtics-1980-1980s-stars",
+    "playerId": 2348,
+    "name": "Chris Ford",
+    "number": 42,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1980
+  },
+  {
+    "entryId": "clark-kellogg-pacers-1984-1980s-stars",
+    "playerId": 3277,
+    "name": "Clark Kellogg",
+    "number": 33,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1984
+  },
+  {
+    "entryId": "dave-greenwood-bulls-1981-1980s-stars",
+    "playerId": 2588,
+    "name": "Dave Greenwood",
+    "number": 34,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1981
+  },
+  {
+    "entryId": "dave-robisch-cavaliers-1980-1980s-stars",
+    "playerId": 4646,
+    "name": "Dave Robisch",
+    "number": 25,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Rockets",
+      "Nuggets",
+      "Pacers",
+      "Lakers",
+      "Kings"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1980
+  },
+  {
+    "entryId": "foots-walker-cavaliers-1980-1980s-stars",
+    "playerId": 5424,
+    "name": "Foots Walker",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1980
+  },
+  {
+    "entryId": "gus-williams-bullets-1985-1980s-stars",
+    "playerId": 5625,
+    "name": "Gus Williams",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "SuperSonics",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1975,
+    "season": 1985
+  },
+  {
+    "entryId": "jack-sikma-bucks-1988-1980s-stars",
+    "playerId": 318,
+    "name": "Jack Sikma",
+    "number": 43,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "SuperSonics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "7x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "jamaal-wilkes-lakers-1980-1980s-stars",
+    "playerId": 346,
+    "name": "Jamaal Wilkes",
+    "number": 52,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Warriors",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1980
+  },
+  {
+    "entryId": "jerome-kersey-trail-blazers-1988-1980s-stars",
+    "playerId": 3298,
+    "name": "Jerome Kersey",
+    "number": 25,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Warriors",
+      "Lakers",
+      "SuperSonics",
+      "Spurs",
+      "Bucks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1988
+  },
+  {
+    "entryId": "john-lucas-spurs-1984-1980s-stars",
+    "playerId": 3592,
+    "name": "John Lucas",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Rockets",
+      "Warriors",
+      "Bullets",
+      "Bucks",
+      "SuperSonics"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1984
+  },
+  {
+    "entryId": "john-salley-pistons-1988-1980s-stars",
+    "playerId": 4725,
+    "name": "John Salley",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Heat",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1988
+  },
+  {
+    "entryId": "kelly-tripucka-pistons-1982-1980s-stars",
+    "playerId": 5308,
+    "name": "Kelly Tripucka",
+    "number": 7,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Jazz",
+      "Hornets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1982
+  },
+  {
+    "entryId": "kevin-porter-bullets-1981-1980s-stars",
+    "playerId": 4419,
+    "name": "Kevin Porter",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Pistons",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1981
+  },
+  {
+    "entryId": "kyle-macy-suns-1982-1980s-stars",
+    "playerId": 3626,
+    "name": "Kyle Macy",
     "number": 4,
     "positions": [
       "PG"
     ],
     "era": "1980s",
-    "team": "Hawks",
+    "team": "Suns",
     "teams": [
-      "Hawks",
-      "Kings",
-      "Timberwolves",
-      "Magic"
+      "Suns",
+      "Bulls",
+      "Pacers"
     ],
-    "rating": 82,
+    "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1986
+    "draftYear": 1979,
+    "season": 1982
   },
   {
-    "entryId": "muggsy-bogues-bullets-1988-1980s-stars",
-    "playerId": 462,
-    "name": "Muggsy Bogues",
-    "number": 1,
+    "entryId": "mickey-johnson-pacers-1980-1980s-stars",
+    "playerId": 3147,
+    "name": "Mickey Johnson",
+    "number": 8,
     "positions": [
-      "PG"
+      "PF"
     ],
-    "era": "1980s",
-    "team": "Bullets",
+    "era": "1970s-1980s",
+    "team": "Pacers",
     "teams": [
-      "Bullets",
-      "Hornets",
-      "Warriors",
-      "Raptors"
+      "Pacers",
+      "Bulls",
+      "Bucks",
+      "Nets",
+      "Warriors"
     ],
-    "rating": 80,
+    "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1988
+    "draftYear": 1974,
+    "season": 1980
   },
   {
-    "entryId": "manute-bol-bullets-1986-1980s-stars",
-    "playerId": 463,
-    "name": "Manute Bol",
-    "number": 10,
+    "entryId": "mike-gminski-nets-1986-1980s-stars",
+    "playerId": 2520,
+    "name": "Mike Gminski",
+    "number": 42,
     "positions": [
       "C"
     ],
-    "era": "1980s",
-    "team": "Bullets",
+    "era": "1980s-1990s",
+    "team": "Nets",
     "teams": [
-      "Bullets",
-      "Warriors",
+      "Nets",
       "76ers",
-      "Heat"
+      "Hornets"
     ],
-    "rating": 84,
-    "accolades": [
-      "All-Defense"
-    ],
-    "country": "Sudan",
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
     "rings": 0,
-    "draftYear": null,
+    "draftYear": 1980,
     "season": 1986
   },
   {
-    "entryId": "charles-oakley-bulls-1988-1980s-stars",
-    "playerId": 465,
-    "name": "Charles Oakley",
-    "number": 34,
+    "entryId": "orlando-woolridge-bulls-1986-1980s-stars",
+    "playerId": 5743,
+    "name": "Orlando Woolridge",
+    "number": 0,
     "positions": [
-      "PF",
-      "C"
+      "SF"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Bulls",
     "teams": [
       "Bulls",
-      "Knicks",
-      "Raptors",
-      "Wizards",
-      "Rockets"
+      "Nets",
+      "Lakers",
+      "Nuggets",
+      "Pistons",
+      "76ers"
     ],
-    "rating": 79,
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1986
+  },
+  {
+    "entryId": "orlando-woolridge-nets-1987-1980s-stars",
+    "playerId": 5743,
+    "name": "Orlando Woolridge",
+    "number": 0,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bulls",
+      "Lakers",
+      "Nuggets",
+      "Pistons",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1987
+  },
+  {
+    "entryId": "quinn-buckner-bucks-1981-1980s-stars",
+    "playerId": 1553,
+    "name": "Quinn Buckner",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Celtics",
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1981
+  },
+  {
+    "entryId": "reggie-miller-pacers-1989-1980s-stars",
+    "playerId": 58,
+    "name": "Reggie Miller",
+    "number": 31,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1988
+    "season": 1989
   },
   {
-    "entryId": "b-j-armstrong-bulls-1994-1980s-stars",
-    "playerId": 469,
-    "name": "B.J. Armstrong",
-    "number": 10,
+    "entryId": "ricky-pierce-bucks-1987-1980s-stars",
+    "playerId": 4379,
+    "name": "Ricky Pierce",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons",
+      "Clippers",
+      "SuperSonics",
+      "Warriors",
+      "Pacers",
+      "Hornets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1987
+  },
+  {
+    "entryId": "sleepy-floyd-rockets-1989-1980s-stars",
+    "playerId": 650,
+    "name": "Sleepy Floyd",
+    "number": 21,
     "positions": [
       "PG",
       "SG"
     ],
-    "era": "1990s",
-    "team": "Bulls",
+    "era": "1980s-1990s",
+    "team": "Rockets",
     "teams": [
-      "Bulls",
+      "Rockets",
       "Warriors",
-      "Hornets",
-      "Magic",
-      "Heat"
+      "Spurs",
+      "Nets"
     ],
-    "rating": 84,
+    "rating": 85,
     "accolades": [
-      "3x Champion",
       "All-Star"
     ],
     "country": "USA",
-    "rings": 3,
+    "rings": 0,
     "draftYear": null,
-    "season": 1994
+    "season": 1989
   },
   {
-    "entryId": "vinnie-johnson-supersonics-1981-1980s-stars",
+    "entryId": "sly-williams-knicks-1982-1980s-stars",
+    "playerId": 5672,
+    "name": "Sly Williams",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1982
+  },
+  {
+    "entryId": "sonny-parker-warriors-1980-1980s-stars",
+    "playerId": 4275,
+    "name": "Sonny Parker",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1980
+  },
+  {
+    "entryId": "steve-stipanovich-pacers-1987-1980s-stars",
+    "playerId": 5086,
+    "name": "Steve Stipanovich",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1987
+  },
+  {
+    "entryId": "terry-tyler-pistons-1981-1980s-stars",
+    "playerId": 5340,
+    "name": "Terry Tyler",
+    "number": 41,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Kings",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1981
+  },
+  {
+    "entryId": "vern-fleming-pacers-1987-1980s-stars",
+    "playerId": 2330,
+    "name": "Vern Fleming",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1987
+  },
+  {
+    "entryId": "vinnie-johnson-pistons-1983-1980s-stars",
     "playerId": 472,
     "name": "Vinnie Johnson",
     "number": 15,
     "positions": [
-      "PG",
       "SG"
     ],
-    "era": "1980s",
-    "team": "SuperSonics",
+    "era": "1980s-1990s",
+    "team": "Pistons",
     "teams": [
-      "SuperSonics",
       "Pistons",
+      "SuperSonics",
       "Spurs"
     ],
-    "rating": 84,
+    "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1981
+    "season": 1983
   },
   {
-    "entryId": "rick-mahorn-bullets-1982-1980s-stars",
-    "playerId": 473,
-    "name": "Rick Mahorn",
-    "number": 44,
+    "entryId": "wes-unseld-bullets-1980-1980s-stars",
+    "playerId": 270,
+    "name": "Wes Unseld",
+    "number": 41,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "1980s",
+    "era": "1960s-1980s",
     "team": "Bullets",
     "teams": [
-      "Bullets",
-      "Pistons",
-      "76ers",
-      "Nets"
+      "Bullets"
     ],
-    "rating": 81,
-    "accolades": [],
+    "rating": 85,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 1982
-  },
-  {
-    "entryId": "craig-ehlo-rockets-1986-1980s-stars",
-    "playerId": 474,
-    "name": "Craig Ehlo",
-    "number": 3,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Cavaliers",
-      "Hawks",
-      "SuperSonics"
-    ],
-    "rating": 70,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1986
-  },
-  {
-    "entryId": "kevin-willis-hawks-1987-1980s-stars",
-    "playerId": 486,
-    "name": "Kevin Willis",
-    "number": 42,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Heat",
-      "Warriors",
-      "Rockets",
-      "Raptors",
-      "Nuggets",
-      "Spurs",
-      "Bucks",
-      "Mavericks"
-    ],
-    "rating": 81,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1987
+    "season": 1980
   }
 ]

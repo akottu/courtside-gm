@@ -7,7 +7,7 @@
     "positions": [
       "C"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Nuggets",
     "teams": [
       "Nuggets"
@@ -20,227 +20,8 @@
     ],
     "country": "Serbia",
     "rings": 1,
+    "draftYear": null,
     "season": 2023
-  },
-  {
-    "entryId": "larry-bird-celtics-1984-fifty-forty-ninety",
-    "playerId": 7,
-    "name": "Larry Bird",
-    "number": 33,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "2x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "season": 1984
-  },
-  {
-    "entryId": "kevin-durant-thunder-2014-fifty-forty-ninety",
-    "playerId": 16,
-    "name": "Kevin Durant",
-    "number": 35,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder",
-      "Warriors",
-      "Suns"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "4x Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2014
-  },
-  {
-    "entryId": "stephen-curry-warriors-2015-fifty-forty-ninety",
-    "playerId": 17,
-    "name": "Stephen Curry",
-    "number": 30,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2015
-  },
-  {
-    "entryId": "dirk-nowitzki-mavericks-2011-fifty-forty-ninety",
-    "playerId": 18,
-    "name": "Dirk Nowitzki",
-    "number": 41,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Germany",
-    "rings": 1,
-    "season": 2011
-  },
-  {
-    "entryId": "kawhi-leonard-spurs-2016-fifty-forty-ninety",
-    "playerId": 42,
-    "name": "Kawhi Leonard",
-    "number": 2,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs",
-      "Raptors",
-      "Clippers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "2x DPOY"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2016
-  },
-  {
-    "entryId": "devin-booker-suns-2022-fifty-forty-ninety",
-    "playerId": 165,
-    "name": "Devin Booker",
-    "number": 1,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Suns",
-    "teams": [
-      "Suns"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2022
-  },
-  {
-    "entryId": "jayson-tatum-celtics-2022-fifty-forty-ninety",
-    "playerId": 46,
-    "name": "Jayson Tatum",
-    "number": 0,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2022
-  },
-  {
-    "entryId": "steve-nash-suns-2005-fifty-forty-ninety",
-    "playerId": 34,
-    "name": "Steve Nash",
-    "number": 13,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Mavericks"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "3x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "Canada",
-    "rings": 0,
-    "season": 2005
-  },
-  {
-    "entryId": "kyrie-irving-mavericks-2025-fifty-forty-ninety",
-    "playerId": 50,
-    "name": "Kyrie Irving",
-    "number": 11,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Cavaliers",
-      "Celtics",
-      "Nets"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "3x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2025
   },
   {
     "entryId": "chris-paul-hornets-2008-fifty-forty-ninety",
@@ -250,13 +31,16 @@
     "positions": [
       "PG"
     ],
-    "era": "2000s",
+    "era": "2000s-2020s",
     "team": "Hornets",
     "teams": [
       "Hornets",
       "Clippers",
       "Rockets",
-      "Suns"
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
     ],
     "rating": 96,
     "accolades": [
@@ -266,28 +50,267 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 2005,
     "season": 2008
   },
   {
-    "entryId": "john-stockton-jazz-1988-fifty-forty-ninety",
+    "entryId": "stephen-curry-warriors-2016-fifty-forty-ninety",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "kawhi-leonard-raptors-2019-fifty-forty-ninety",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Spurs",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "2x DPOY"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2011,
+    "season": 2019
+  },
+  {
+    "entryId": "dirk-nowitzki-mavericks-2007-fifty-forty-ninety",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "kevin-durant-thunder-2013-fifty-forty-ninety",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "3x Scoring Champ",
+      "4x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2013
+  },
+  {
+    "entryId": "larry-bird-celtics-1988-fifty-forty-ninety",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "larry-bird-celtics-1987-fifty-forty-ninety",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 93,
+    "accolades": [
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "steve-nash-suns-2006-fifty-forty-ninety",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x MVP",
+      "4x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2006
+  },
+  {
+    "entryId": "chauncey-billups-pistons-2006-fifty-forty-ninety",
+    "playerId": 53,
+    "name": "Chauncey Billups",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Celtics",
+      "Nuggets",
+      "Timberwolves",
+      "Clippers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "jayson-tatum-celtics-2025-fifty-forty-ninety",
+    "playerId": 46,
+    "name": "Jayson Tatum",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2017,
+    "season": 2025
+  },
+  {
+    "entryId": "john-stockton-jazz-1996-fifty-forty-ninety",
     "playerId": 23,
     "name": "John Stockton",
     "number": 12,
     "positions": [
       "PG"
     ],
-    "era": "1980s",
+    "era": "1980s-2000s",
     "team": "Jazz",
     "teams": [
       "Jazz"
     ],
     "rating": 92,
     "accolades": [
-      "All-NBA"
+      "9x All-NBA",
+      "8x All-Star",
+      "4x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1988
+    "draftYear": null,
+    "season": 1996
   },
   {
     "entryId": "ray-allen-bucks-2001-fifty-forty-ninety",
@@ -297,7 +320,7 @@
     "positions": [
       "SG"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Bucks",
     "teams": [
       "Bucks",
@@ -312,6 +335,7 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 1996,
     "season": 2001
   },
   {
@@ -323,7 +347,7 @@
       "PF",
       "C"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Celtics",
     "teams": [
       "Celtics"
@@ -336,32 +360,93 @@
     ],
     "country": "USA",
     "rings": 3,
+    "draftYear": null,
     "season": 1987
   },
   {
-    "entryId": "reggie-miller-pacers-1995-fifty-forty-ninety",
-    "playerId": 58,
-    "name": "Reggie Miller",
-    "number": 31,
+    "entryId": "steve-nash-suns-2010-fifty-forty-ninety",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
     "positions": [
+      "PG",
       "SG"
     ],
-    "era": "1990s",
-    "team": "Pacers",
+    "era": "1990s-2010s",
+    "team": "Suns",
     "teams": [
-      "Pacers"
+      "Suns",
+      "Mavericks",
+      "Lakers"
     ],
     "rating": 91,
     "accolades": [
+      "2x MVP",
+      "7x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2010
+  },
+  {
+    "entryId": "devin-booker-suns-2023-fifty-forty-ninety",
+    "playerId": 165,
+    "name": "Devin Booker",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 90,
+    "accolades": [
       "All-NBA",
-      "2x All-Star"
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1995
+    "draftYear": null,
+    "season": 2023
   },
   {
-    "entryId": "klay-thompson-warriors-2015-fifty-forty-ninety",
+    "entryId": "kevin-durant-nets-2023-fifty-forty-ninety",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 7,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "SuperSonics",
+      "Thunder",
+      "Warriors",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2023
+  },
+  {
+    "entryId": "klay-thompson-warriors-2016-fifty-forty-ninety",
     "playerId": 63,
     "name": "Klay Thompson",
     "number": 11,
@@ -369,21 +454,71 @@
       "SG",
       "SF"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Warriors",
     "teams": [
       "Warriors",
-      "Mavericks"
+      "Mavericks",
+      "Heat"
     ],
     "rating": 90,
     "accolades": [
       "Champion",
-      "All-NBA",
-      "All-Star"
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "season": 2015
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "reggie-miller-pacers-1994-fifty-forty-ninety",
+    "playerId": 58,
+    "name": "Reggie Miller",
+    "number": 31,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "steve-nash-suns-2008-fifty-forty-ninety",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x MVP",
+      "6x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2008
   },
   {
     "entryId": "khris-middleton-bucks-2020-fifty-forty-ninety",
@@ -394,10 +529,12 @@
       "SF",
       "PF"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Bucks",
     "teams": [
-      "Bucks"
+      "Bucks",
+      "Pistons",
+      "Wizards"
     ],
     "rating": 89,
     "accolades": [
@@ -405,51 +542,114 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2020
   },
   {
-    "entryId": "chauncey-billups-pistons-2004-fifty-forty-ninety",
-    "playerId": 53,
-    "name": "Chauncey Billups",
-    "number": 1,
+    "entryId": "kyrie-irving-nets-2021-fifty-forty-ninety",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2000s",
-    "team": "Pistons",
+    "era": "2010s-2020s",
+    "team": "Nets",
     "teams": [
-      "Pistons",
-      "Nuggets"
+      "Nets",
+      "Cavaliers",
+      "Celtics",
+      "Mavericks"
     ],
-    "rating": 92,
+    "rating": 89,
     "accolades": [
       "Champion",
-      "Finals MVP"
+      "3x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 1,
-    "season": 2004
+    "draftYear": 2011,
+    "season": 2021
   },
   {
-    "entryId": "mark-price-cavaliers-1992-fifty-forty-ninety",
+    "entryId": "mark-price-cavaliers-1989-fifty-forty-ninety",
     "playerId": 142,
     "name": "Mark Price",
     "number": 25,
     "positions": [
       "PG"
     ],
-    "era": "1990s",
+    "era": "1980s-1990s",
     "team": "Cavaliers",
     "teams": [
-      "Cavaliers"
+      "Cavaliers",
+      "Bullets",
+      "Warriors",
+      "Magic"
     ],
-    "rating": 90,
+    "rating": 88,
     "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1992
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "steve-nash-suns-2009-fifty-forty-ninety",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x MVP",
+      "6x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2009
+  },
+  {
+    "entryId": "malcolm-brogdon-bucks-2019-fifty-forty-ninety",
+    "playerId": 1475,
+    "name": "Malcolm Brogdon",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pacers",
+      "Celtics",
+      "Trail Blazers",
+      "Wizards"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2016,
+    "season": 2019
   }
 ]

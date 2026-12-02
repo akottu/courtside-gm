@@ -1,5 +1,332 @@
 [
   {
+    "entryId": "kareem-abdul-jabbar-bucks-1971-scoring-champs",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "michael-jordan-bulls-1991-scoring-champs",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 99,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1984,
+    "season": 1991
+  },
+  {
+    "entryId": "michael-jordan-bulls-1992-scoring-champs",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 98,
+    "accolades": [
+      "3x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1984,
+    "season": 1992
+  },
+  {
+    "entryId": "michael-jordan-bulls-1993-scoring-champs",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 98,
+    "accolades": [
+      "3x MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1984,
+    "season": 1993
+  },
+  {
+    "entryId": "michael-jordan-bulls-1996-scoring-champs",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 98,
+    "accolades": [
+      "4x MVP",
+      "4x Champion",
+      "4x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": 1984,
+    "season": 1996
+  },
+  {
+    "entryId": "michael-jordan-bulls-1997-scoring-champs",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 98,
+    "accolades": [
+      "4x MVP",
+      "5x Champion",
+      "5x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": 1984,
+    "season": 1997
+  },
+  {
+    "entryId": "michael-jordan-bulls-1998-scoring-champs",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 98,
+    "accolades": [
+      "5x MVP",
+      "6x Champion",
+      "6x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1984,
+    "season": 1998
+  },
+  {
+    "entryId": "shai-gilgeous-alexander-thunder-2025-scoring-champs",
+    "playerId": 44,
+    "name": "Shai Gilgeous-Alexander",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Clippers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": 2018,
+    "season": 2025
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-2000-scoring-champs",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "george-mikan-lakers-1949-scoring-champs",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "Champion",
+      "Scoring Champ",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "george-mikan-lakers-1950-scoring-champs",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x Champion",
+      "2x Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "george-mikan-lakers-1951-scoring-champs",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x Champion",
+      "3x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "kareem-abdul-jabbar-bucks-1972-scoring-champs",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1972
+  },
+  {
     "entryId": "michael-jordan-bulls-1988-scoring-champs",
     "playerId": 1,
     "name": "Michael Jordan",
@@ -7,7 +334,7 @@
     "positions": [
       "SG"
     ],
-    "era": "1980s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -21,58 +348,249 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 1984,
     "season": 1988
   },
   {
-    "entryId": "lebron-james-cavaliers-2008-scoring-champs",
-    "playerId": 2,
-    "name": "LeBron James",
+    "entryId": "michael-jordan-bulls-1989-scoring-champs",
+    "playerId": 1,
+    "name": "Michael Jordan",
     "number": 23,
     "positions": [
-      "SF",
-      "PF",
-      "PG"
+      "SG"
     ],
-    "era": "2000s",
-    "team": "Cavaliers",
+    "era": "1980s-2000s",
+    "team": "Bulls",
     "teams": [
-      "Cavaliers",
-      "Heat",
-      "Lakers"
-    ],
-    "rating": 94,
-    "accolades": [
-      "Scoring Champ",
-      "4x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2008
-  },
-  {
-    "entryId": "kareem-abdul-jabbar-lakers-1977-scoring-champs",
-    "playerId": 3,
-    "name": "Kareem Abdul-Jabbar",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "1970s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Bucks"
+      "Bulls",
+      "Wizards"
     ],
     "rating": 96,
     "accolades": [
-      "5x MVP",
+      "MVP",
+      "DPOY",
+      "3x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1989
+  },
+  {
+    "entryId": "michael-jordan-bulls-1990-scoring-champs",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "DPOY",
+      "4x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1990
+  },
+  {
+    "entryId": "stephen-curry-warriors-2016-scoring-champs",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
       "Champion",
-      "Finals MVP"
+      "Scoring Champ"
     ],
     "country": "USA",
     "rings": 1,
-    "season": 1977
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "wilt-chamberlain-warriors-1964-scoring-champs",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "5x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1964
+  },
+  {
+    "entryId": "dwyane-wade-heat-2009-scoring-champs",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2009
+  },
+  {
+    "entryId": "james-harden-rockets-2018-scoring-champs",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Thunder",
+      "Nets",
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2018
+  },
+  {
+    "entryId": "james-harden-rockets-2019-scoring-champs",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Thunder",
+      "Nets",
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2019
+  },
+  {
+    "entryId": "joe-fulks-warriors-1947-scoring-champs",
+    "playerId": 2406,
+    "name": "Joe Fulks",
+    "number": 10,
+    "positions": [
+      "PF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Scoring Champ",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "kevin-durant-thunder-2014-scoring-champs",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
   },
   {
     "entryId": "luka-doncic-mavericks-2024-scoring-champs",
@@ -83,7 +601,7 @@
       "PG",
       "SG"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -97,127 +615,65 @@
     ],
     "country": "Slovenia",
     "rings": 0,
+    "draftYear": 2018,
     "season": 2024
   },
   {
-    "entryId": "shai-gilgeous-alexander-thunder-2025-scoring-champs",
-    "playerId": 44,
-    "name": "Shai Gilgeous-Alexander",
-    "number": 2,
+    "entryId": "russell-westbrook-thunder-2017-scoring-champs",
+    "playerId": 48,
+    "name": "Russell Westbrook",
+    "number": 0,
     "positions": [
       "PG",
       "SG"
     ],
-    "era": "2020s",
+    "era": "2000s-2020s",
     "team": "Thunder",
     "teams": [
-      "Thunder"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Canada",
-    "rings": 1,
-    "season": 2025
-  },
-  {
-    "entryId": "joel-embiid-76ers-2023-scoring-champs",
-    "playerId": 45,
-    "name": "Joel Embiid",
-    "number": 21,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "2x Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2023
-  },
-  {
-    "entryId": "james-harden-rockets-2018-scoring-champs",
-    "playerId": 26,
-    "name": "James Harden",
-    "number": 13,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
       "Thunder",
-      "76ers",
-      "Clippers"
+      "Rockets",
+      "Wizards",
+      "Lakers",
+      "Clippers",
+      "Nuggets",
+      "Kings"
     ],
     "rating": 95,
     "accolades": [
       "MVP",
-      "Scoring Champ",
-      "5x All-NBA"
+      "2x Scoring Champ",
+      "6x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2018
+    "draftYear": 2008,
+    "season": 2017
   },
   {
-    "entryId": "anthony-edwards-timberwolves-2024-scoring-champs",
-    "playerId": 163,
-    "name": "Anthony Edwards",
-    "number": 5,
+    "entryId": "wilt-chamberlain-76ers-1966-scoring-champs",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
     "positions": [
-      "SG",
-      "SF"
+      "C"
     ],
-    "era": "2020s",
-    "team": "Timberwolves",
+    "era": "1960s-1970s",
+    "team": "76ers",
     "teams": [
-      "Timberwolves"
+      "76ers",
+      "Warriors",
+      "Lakers"
     ],
-    "rating": 91,
+    "rating": 95,
     "accolades": [
-      "All-NBA",
-      "2x All-Star"
+      "2x MVP",
+      "7x Scoring Champ",
+      "7x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2024
-  },
-  {
-    "entryId": "devin-booker-suns-2022-scoring-champs",
-    "playerId": 165,
-    "name": "Devin Booker",
-    "number": 1,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Suns",
-    "teams": [
-      "Suns"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2022
+    "draftYear": null,
+    "season": 1966
   },
   {
     "entryId": "allen-iverson-76ers-2001-scoring-champs",
@@ -228,10 +684,12 @@
       "SG",
       "PG"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "76ers",
     "teams": [
-      "76ers"
+      "76ers",
+      "Nuggets",
+      "Pistons"
     ],
     "rating": 94,
     "accolades": [
@@ -241,102 +699,195 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 1996,
     "season": 2001
   },
   {
-    "entryId": "george-gervin-spurs-1978-scoring-champs",
-    "playerId": 36,
-    "name": "George Gervin",
-    "number": 44,
+    "entryId": "david-robinson-spurs-1994-scoring-champs",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
     "positions": [
-      "SG",
-      "SF"
+      "C"
     ],
-    "era": "1970s",
+    "era": "1990s-2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 92,
+    "rating": 94,
+    "accolades": [
+      "DPOY",
+      "Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "james-harden-rockets-2020-scoring-champs",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Thunder",
+      "Nets",
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ",
+      "7x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2020
+  },
+  {
+    "entryId": "jerry-west-lakers-1970-scoring-champs",
+    "playerId": 15,
+    "name": "Jerry West",
+    "number": 44,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Finals MVP",
+      "Scoring Champ",
+      "9x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "joel-embiid-76ers-2023-scoring-champs",
+    "playerId": 45,
+    "name": "Joel Embiid",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "kevin-durant-thunder-2012-scoring-champs",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "3x Scoring Champ",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2012
+  },
+  {
+    "entryId": "lebron-james-cavaliers-2008-scoring-champs",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 23,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Heat",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Scoring Champ",
+      "4x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2008
+  },
+  {
+    "entryId": "michael-jordan-bulls-1987-scoring-champs",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 94,
     "accolades": [
       "Scoring Champ",
       "2x All-NBA",
-      "2x All-ABA"
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1978
-  },
-  {
-    "entryId": "dominique-wilkins-hawks-1986-scoring-champs",
-    "playerId": 38,
-    "name": "Dominique Wilkins",
-    "number": 21,
-    "positions": [
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Scoring Champ",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1986
-  },
-  {
-    "entryId": "jalen-brunson-knicks-2026-scoring-champs",
-    "playerId": 177,
-    "name": "Jalen Brunson",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Mavericks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "3x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2026
-  },
-  {
-    "entryId": "chris-mullin-warriors-1989-scoring-champs",
-    "playerId": 331,
-    "name": "Chris Mullin",
-    "number": 17,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Pacers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1989
+    "draftYear": 1984,
+    "season": 1987
   },
   {
     "entryId": "tracy-mcgrady-magic-2003-scoring-champs",
@@ -347,11 +898,15 @@
       "SG",
       "SF"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Magic",
     "teams": [
       "Magic",
-      "Rockets"
+      "Raptors",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
     ],
     "rating": 94,
     "accolades": [
@@ -361,31 +916,60 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2003
   },
   {
-    "entryId": "carmelo-anthony-nuggets-2009-scoring-champs",
-    "playerId": 253,
-    "name": "Carmelo Anthony",
-    "number": 15,
+    "entryId": "wilt-chamberlain-warriors-1960-scoring-champs",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
     "positions": [
-      "SF",
-      "PF"
+      "C"
     ],
-    "era": "2000s",
-    "team": "Nuggets",
+    "era": "1960s-1970s",
+    "team": "Warriors",
     "teams": [
-      "Nuggets",
-      "Knicks"
+      "Warriors",
+      "76ers",
+      "Lakers"
     ],
-    "rating": 89,
+    "rating": 94,
     "accolades": [
-      "3x All-NBA",
-      "2x All-Star"
+      "MVP",
+      "Scoring Champ",
+      "All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2009
+    "draftYear": null,
+    "season": 1960
+  },
+  {
+    "entryId": "wilt-chamberlain-warriors-1962-scoring-champs",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1962
   },
   {
     "entryId": "bob-mcadoo-braves-1975-scoring-champs",
@@ -396,11 +980,114 @@
       "C",
       "PF"
     ],
-    "era": "1970s",
+    "era": "1970s-1980s",
     "team": "Braves",
     "teams": [
       "Braves",
       "Knicks",
+      "Pistons",
+      "Nets",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "joel-embiid-76ers-2022-scoring-champs",
+    "playerId": 45,
+    "name": "Joel Embiid",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Scoring Champ",
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "luka-doncic-lakers-2026-scoring-champs",
+    "playerId": 43,
+    "name": "Luka Doncic",
+    "number": 77,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x Scoring Champ",
+      "6x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2026
+  },
+  {
+    "entryId": "stephen-curry-warriors-2021-scoring-champs",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x MVP",
+      "3x Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "wilt-chamberlain-warriors-1961-scoring-champs",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
       "Lakers"
     ],
     "rating": 93,
@@ -411,46 +1098,185 @@
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1975
+    "draftYear": null,
+    "season": 1961
   },
   {
-    "entryId": "kevin-johnson-suns-1990-scoring-champs",
-    "playerId": 84,
-    "name": "Kevin Johnson",
-    "number": 7,
+    "entryId": "wilt-chamberlain-warriors-1963-scoring-champs",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
     "positions": [
-      "PG"
+      "C"
     ],
-    "era": "1990s",
-    "team": "Suns",
+    "era": "1960s-1970s",
+    "team": "Warriors",
     "teams": [
-      "Suns"
+      "Warriors",
+      "76ers",
+      "Lakers"
     ],
-    "rating": 90,
+    "rating": 93,
     "accolades": [
-      "2x All-NBA",
-      "Most Improved",
-      "All-Star"
+      "MVP",
+      "4x Scoring Champ",
+      "4x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1990
+    "draftYear": null,
+    "season": 1963
   },
   {
-    "entryId": "adrian-dantley-jazz-1981-scoring-champs",
-    "playerId": 98,
-    "name": "Adrian Dantley",
-    "number": 4,
+    "entryId": "wilt-chamberlain-76ers-1965-scoring-champs",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
     "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Warriors",
+      "Lakers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "6x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1965
+  },
+  {
+    "entryId": "bob-pettit-hawks-1956-scoring-champs",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "MVP",
+      "Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1956
+  },
+  {
+    "entryId": "bob-pettit-hawks-1959-scoring-champs",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1959
+  },
+  {
+    "entryId": "george-gervin-spurs-1978-scoring-champs",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SG",
       "SF"
     ],
-    "era": "1980s",
-    "team": "Jazz",
+    "era": "1970s-1980s",
+    "team": "Spurs",
     "teams": [
-      "Jazz",
-      "Nuggets"
+      "Spurs",
+      "Squires",
+      "Bulls"
     ],
-    "rating": 90,
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "george-gervin-spurs-1979-scoring-champs",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Squires",
+      "Bulls"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Scoring Champ",
+      "3x All-NBA",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "kevin-durant-thunder-2010-scoring-champs",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 92,
     "accolades": [
       "Scoring Champ",
       "All-NBA",
@@ -458,51 +1284,111 @@
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1981
+    "draftYear": 2007,
+    "season": 2010
   },
   {
-    "entryId": "bernard-king-knicks-1985-scoring-champs",
-    "playerId": 99,
-    "name": "Bernard King",
-    "number": 30,
+    "entryId": "kevin-durant-thunder-2011-scoring-champs",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
     "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Scoring Champ",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2011
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2006-scoring-champs",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 8,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x Champion",
+      "Scoring Champ",
+      "8x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2007-scoring-champs",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG",
       "SF"
     ],
-    "era": "1980s",
-    "team": "Knicks",
+    "era": "1990s-2010s",
+    "team": "Lakers",
     "teams": [
-      "Knicks"
+      "Lakers"
     ],
-    "rating": 90,
+    "rating": 92,
     "accolades": [
-      "Scoring Champ",
+      "3x Champion",
+      "2x Scoring Champ",
+      "9x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "neil-johnston-warriors-1955-scoring-champs",
+    "playerId": 3150,
+    "name": "Neil Johnston",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x Scoring Champ",
       "3x All-NBA",
       "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1985
-  },
-  {
-    "entryId": "drazen-petrovic-nets-1993-scoring-champs",
-    "playerId": 195,
-    "name": "Drazen Petrovic",
-    "number": 3,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Nets",
-    "teams": [
-      "Nets"
-    ],
-    "rating": 84,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1993
+    "draftYear": null,
+    "season": 1955
   },
   {
     "entryId": "paul-arizin-warriors-1952-scoring-champs",
@@ -513,7 +1399,7 @@
       "SF",
       "SG"
     ],
-    "era": "1950s",
+    "era": "1950s-1960s",
     "team": "Warriors",
     "teams": [
       "Warriors"
@@ -526,7 +1412,451 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1952
+  },
+  {
+    "entryId": "russell-westbrook-thunder-2015-scoring-champs",
+    "playerId": 48,
+    "name": "Russell Westbrook",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Rockets",
+      "Wizards",
+      "Lakers",
+      "Clippers",
+      "Nuggets",
+      "Kings"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "4x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2015
+  },
+  {
+    "entryId": "shaquille-o-neal-magic-1995-scoring-champs",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1995
+  },
+  {
+    "entryId": "allen-iverson-76ers-1999-scoring-champs",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 1999
+  },
+  {
+    "entryId": "allen-iverson-76ers-2005-scoring-champs",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "bob-mcadoo-braves-1974-scoring-champs",
+    "playerId": 265,
+    "name": "Bob McAdoo",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Knicks",
+      "Pistons",
+      "Nets",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "dominique-wilkins-hawks-1986-scoring-champs",
+    "playerId": 38,
+    "name": "Dominique Wilkins",
+    "number": 21,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "Spurs",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "george-gervin-spurs-1980-scoring-champs",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Squires",
+      "Bulls"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Scoring Champ",
+      "4x All-NBA",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1980
+  },
+  {
+    "entryId": "george-gervin-spurs-1982-scoring-champs",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Squires",
+      "Bulls"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x Scoring Champ",
+      "6x All-NBA",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "george-yardley-pistons-1958-scoring-champs",
+    "playerId": 5776,
+    "name": "George Yardley",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Nationals"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1950,
+    "season": 1958
+  },
+  {
+    "entryId": "max-zaslofsky-stags-1948-scoring-champs",
+    "playerId": 5793,
+    "name": "Max Zaslofsky",
+    "number": 10,
+    "positions": [
+      "SG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Stags",
+    "teams": [
+      "Stags",
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "nate-archibald-kings-1973-scoring-champs",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Royals",
+      "Nets",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "neil-johnston-warriors-1954-scoring-champs",
+    "playerId": 3150,
+    "name": "Neil Johnston",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Scoring Champ",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "rick-barry-warriors-1967-scoring-champs",
+    "playerId": 94,
+    "name": "Rick Barry",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Oaks",
+      "Capitols",
+      "Nets",
+      "Rockets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1967
+  },
+  {
+    "entryId": "tracy-mcgrady-magic-2004-scoring-champs",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Raptors",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Scoring Champ",
+      "4x All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "adrian-dantley-jazz-1981-scoring-champs",
+    "playerId": 98,
+    "name": "Adrian Dantley",
+    "number": 4,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Braves",
+      "Lakers",
+      "Pistons",
+      "Mavericks",
+      "Bucks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "adrian-dantley-jazz-1984-scoring-champs",
+    "playerId": 98,
+    "name": "Adrian Dantley",
+    "number": 4,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Braves",
+      "Lakers",
+      "Pistons",
+      "Mavericks",
+      "Bucks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Scoring Champ",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1984
   },
   {
     "entryId": "alex-english-nuggets-1983-scoring-champs",
@@ -536,10 +1866,13 @@
     "positions": [
       "SF"
     ],
-    "era": "1980s",
+    "era": "1970s-1990s",
     "team": "Nuggets",
     "teams": [
-      "Nuggets"
+      "Nuggets",
+      "Bucks",
+      "Pacers",
+      "Mavericks"
     ],
     "rating": 90,
     "accolades": [
@@ -549,557 +1882,250 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1983
   },
   {
-    "entryId": "jerry-stackhouse-76ers-1996-scoring-champs",
-    "playerId": 500,
-    "name": "Jerry Stackhouse",
-    "number": 42,
+    "entryId": "allen-iverson-76ers-2002-scoring-champs",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
     "positions": [
       "SG",
-      "SF"
+      "PG"
     ],
-    "era": "1990s",
+    "era": "1990s-2010s",
     "team": "76ers",
     "teams": [
       "76ers",
-      "Pistons",
-      "Wizards",
-      "Bucks",
-      "Mavericks",
-      "Hawks",
-      "Heat",
-      "Nets",
-      "Nets"
-    ],
-    "rating": 74,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 1996
-  },
-  {
-    "entryId": "michael-finley-suns-1996-scoring-champs",
-    "playerId": 502,
-    "name": "Michael Finley",
-    "number": 4,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Mavericks",
-      "Spurs",
-      "Celtics"
-    ],
-    "rating": 79,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 1996
-  },
-  {
-    "entryId": "danny-granger-pacers-2009-scoring-champs",
-    "playerId": 385,
-    "name": "Danny Granger",
-    "number": 33,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers",
-      "Clippers",
-      "Heat",
-      "Suns"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Most Improved",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2009
-  },
-  {
-    "entryId": "nick-van-exel-lakers-1998-scoring-champs",
-    "playerId": 366,
-    "name": "Nick Van Exel",
-    "number": 9,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
       "Nuggets",
-      "Mavericks",
-      "Warriors"
+      "Pistons"
     ],
-    "rating": 85,
+    "rating": 90,
     "accolades": [
-      "All-Star"
+      "MVP",
+      "3x Scoring Champ",
+      "4x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1998
-  },
-  {
-    "entryId": "jamal-mashburn-mavericks-1997-scoring-champs",
-    "playerId": 364,
-    "name": "Jamal Mashburn",
-    "number": 24,
-    "positions": [
-      "SF",
-      "PF",
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Heat",
-      "Hornets"
-    ],
-    "rating": 79,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 1997
-  },
-  {
-    "entryId": "shareef-abdur-rahim-grizzlies-2000-scoring-champs",
-    "playerId": 368,
-    "name": "Shareef Abdur-Rahim",
-    "number": 3,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Grizzlies",
-    "teams": [
-      "Grizzlies",
-      "Hawks",
-      "Trail Blazers",
-      "Kings"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2000
-  },
-  {
-    "entryId": "jeff-malone-bullets-1987-scoring-champs",
-    "playerId": 427,
-    "name": "Jeff Malone",
-    "number": 24,
-    "positions": [
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Jazz",
-      "76ers",
-      "Heat"
-    ],
-    "rating": 81,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1987
-  },
-  {
-    "entryId": "bojan-bogdanovic-nets-2015-scoring-champs",
-    "playerId": 453,
-    "name": "Bojan Bogdanovic",
-    "number": 44,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Nets",
-    "teams": [
-      "Nets",
-      "Wizards",
-      "Pacers",
-      "Jazz",
-      "Pistons",
-      "Knicks"
-    ],
-    "rating": 61,
-    "accolades": [],
-    "country": "Croatia",
-    "rings": 0,
-    "season": 2015
-  },
-  {
-    "entryId": "keith-van-horn-nets-2002-scoring-champs",
-    "playerId": 485,
-    "name": "Keith Van Horn",
-    "number": 44,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Nets",
-    "teams": [
-      "Nets",
-      "76ers",
-      "Bucks",
-      "Mavericks"
-    ],
-    "rating": 82,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
+    "draftYear": 1996,
     "season": 2002
   },
   {
-    "entryId": "jeff-hornacek-suns-1992-scoring-champs",
-    "playerId": 199,
-    "name": "Jeff Hornacek",
-    "number": 14,
+    "entryId": "bernard-king-knicks-1985-scoring-champs",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 30,
     "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Jazz"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1992
-  },
-  {
-    "entryId": "norman-powell-raptors-2020-scoring-champs",
-    "playerId": 444,
-    "name": "Norman Powell",
-    "number": 24,
-    "positions": [
-      "SG",
       "SF"
     ],
-    "era": "2020s",
-    "team": "Raptors",
+    "era": "1970s-1990s",
+    "team": "Knicks",
     "teams": [
-      "Raptors",
-      "Trail Blazers",
-      "Clippers"
-    ],
-    "rating": 80,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2020
-  },
-  {
-    "entryId": "monta-ellis-warriors-2008-scoring-champs",
-    "playerId": 122,
-    "name": "Monta Ellis",
-    "number": 8,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Bucks",
-      "Mavericks"
-    ],
-    "rating": 83,
-    "accolades": [
-      "Most Improved"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2008
-  },
-  {
-    "entryId": "dale-ellis-supersonics-1989-scoring-champs",
-    "playerId": 139,
-    "name": "Dale Ellis",
-    "number": 3,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "SuperSonics",
-    "teams": [
-      "SuperSonics",
-      "Bucks"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-NBA",
-      "Most Improved",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1989
-  },
-  {
-    "entryId": "mike-miller-magic-2002-scoring-champs",
-    "playerId": 379,
-    "name": "Mike Miller",
-    "number": 50,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Grizzlies",
-      "Timberwolves",
-      "Wizards",
-      "Heat",
-      "Cavaliers",
-      "Nuggets"
-    ],
-    "rating": 82,
-    "accolades": [
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2002
-  },
-  {
-    "entryId": "corey-maggette-magic-2000-scoring-champs",
-    "playerId": 381,
-    "name": "Corey Maggette",
-    "number": 50,
-    "positions": [
-      "SF",
-      "SG",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Clippers",
-      "Warriors",
-      "Bucks",
-      "Pistons",
-      "Hornets"
-    ],
-    "rating": 64,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2000
-  },
-  {
-    "entryId": "malik-monk-hornets-2021-scoring-champs",
-    "playerId": 442,
-    "name": "Malik Monk",
-    "number": 1,
-    "positions": [
-      "SG",
-      "SF",
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets",
-      "Lakers",
-      "Kings"
-    ],
-    "rating": 67,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2021
-  },
-  {
-    "entryId": "gary-trent-jr-trail-blazers-2020-scoring-champs",
-    "playerId": 445,
-    "name": "Gary Trent Jr.",
-    "number": 2,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Raptors",
-      "Bucks"
-    ],
-    "rating": 68,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2020
-  },
-  {
-    "entryId": "spencer-dinwiddie-nets-2020-scoring-champs",
-    "playerId": 158,
-    "name": "Spencer Dinwiddie",
-    "number": 26,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Nets",
-    "teams": [
+      "Knicks",
       "Nets",
-      "Mavericks",
-      "Lakers"
+      "Jazz",
+      "Warriors",
+      "Bullets"
     ],
-    "rating": 84,
-    "accolades": [],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 2020
+    "draftYear": null,
+    "season": 1985
   },
   {
-    "entryId": "brandon-miller-hornets-2026-scoring-champs",
-    "playerId": 417,
-    "name": "Brandon Miller",
-    "number": 24,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2026
-  },
-  {
-    "entryId": "marcus-morris-suns-2014-scoring-champs",
-    "playerId": 148,
-    "name": "Marcus Morris",
-    "number": 15,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Pistons",
-      "Clippers"
-    ],
-    "rating": 77,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2014
-  },
-  {
-    "entryId": "wesley-person-suns-1997-scoring-champs",
-    "playerId": 496,
-    "name": "Wesley Person",
+    "entryId": "bob-mcadoo-braves-1976-scoring-champs",
+    "playerId": 265,
+    "name": "Bob McAdoo",
     "number": 11,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1990s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Cavaliers",
-      "Grizzlies",
-      "Trail Blazers",
-      "Nuggets",
-      "Heat"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 1997
-  },
-  {
-    "entryId": "richaun-holmes-76ers-2017-scoring-champs",
-    "playerId": 456,
-    "name": "Richaun Holmes",
-    "number": 22,
     "positions": [
       "C",
       "PF"
     ],
-    "era": "2010s",
-    "team": "76ers",
+    "era": "1970s-1980s",
+    "team": "Braves",
     "teams": [
-      "76ers",
-      "Suns",
-      "Kings",
-      "Mavericks",
-      "Cavaliers"
+      "Braves",
+      "Knicks",
+      "Pistons",
+      "Nets",
+      "Lakers",
+      "76ers"
     ],
-    "rating": 77,
-    "accolades": [],
+    "rating": 90,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ",
+      "2x All-NBA"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 2017
+    "draftYear": null,
+    "season": 1976
   },
   {
-    "entryId": "walt-williams-kings-1996-scoring-champs",
-    "playerId": 490,
-    "name": "Walt Williams",
-    "number": 42,
+    "entryId": "carmelo-anthony-knicks-2013-scoring-champs",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "neil-johnston-warriors-1953-scoring-champs",
+    "playerId": 3150,
+    "name": "Neil Johnston",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "paul-arizin-warriors-1957-scoring-champs",
+    "playerId": 255,
+    "name": "Paul Arizin",
+    "number": 11,
     "positions": [
       "SF",
       "SG"
     ],
-    "era": "1990s",
-    "team": "Kings",
+    "era": "1950s-1960s",
+    "team": "Warriors",
     "teams": [
-      "Kings",
-      "Heat",
-      "Raptors",
-      "Trail Blazers",
-      "Rockets",
-      "Mavericks"
+      "Warriors"
     ],
-    "rating": 84,
-    "accolades": [],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1957
+  },
+  {
+    "entryId": "pete-maravich-jazz-1977-scoring-champs",
+    "playerId": 93,
+    "name": "Pete Maravich",
+    "number": 7,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 1996
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "dave-bing-pistons-1968-scoring-champs",
+    "playerId": 256,
+    "name": "Dave Bing",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bullets",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "elvin-hayes-rockets-1969-scoring-champs",
+    "playerId": 262,
+    "name": "Elvin Hayes",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bullets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Scoring Champ",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1969
   }
 ]

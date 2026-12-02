@@ -50,8 +50,13 @@ test("Franchise: the board is 2 stars, 3 starters, 3 role players, 2 bench", () 
 
 test("Franchise: claims add to open spots, then replace whoever the team misses least, and never make it worse", () => {
   const all = [...franchisePlayers()].sort((a, b) => b.rating - a.rating);
-  const roster = all.slice(40, 53); // 13 good players
   const star = all[0];
+  // 13 good players, one season each and none of them the star (a team holds one version of a player).
+  const seen = new Set<number>([star.id]);
+  const roster = all
+    .slice(40)
+    .filter((p) => !seen.has(p.id) && seen.add(p.id))
+    .slice(0, 13);
   const plan = planClaim(roster, star)!;
   assert.ok(plan.after > plan.before);
   assert.equal(plan.roster.length, 13);

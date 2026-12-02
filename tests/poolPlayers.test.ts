@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chemistryBonuses, wouldCreateChemistry } from "@/domain/draft/chemistry";
 import { allPoolIds, getPool } from "@/domain/players/pools";
+import playersData from "@/content/players.json";
 import type { Player, Roster } from "@/domain/types";
 
 const entry = (player: Player) => ({ player, paid: 1, userBid: 1, cpuBid: 0 });
@@ -16,8 +17,10 @@ function countrymen(pool: Player[]): [Player, Player] {
 }
 
 test("players drawn from a pool keep their country", () => {
+  // Players new with season versions have one when known (an American college); the rest are blank.
+  const had = new Set((playersData as { id: number }[]).map((p) => p.id));
   for (const id of allPoolIds()) {
-    for (const p of getPool(id)) assert.ok(p.country, `${p.name} in ${id}`);
+    for (const p of getPool(id)) if (had.has(p.id)) assert.ok(p.country, `${p.name} in ${id}`);
   }
 });
 

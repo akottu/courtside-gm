@@ -1,74 +1,83 @@
 [
   {
-    "entryId": "isiah-thomas-pistons-1985-jersey-11",
+    "entryId": "bob-mcadoo-braves-1975-jersey-11",
+    "playerId": 265,
+    "name": "Bob McAdoo",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Knicks",
+      "Pistons",
+      "Nets",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "elvin-hayes-bullets-1975-jersey-11",
+    "playerId": 262,
+    "name": "Elvin Hayes",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Rockets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "isiah-thomas-pistons-1990-jersey-11",
     "playerId": 24,
     "name": "Isiah Thomas",
     "number": 11,
     "positions": [
       "PG"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Pistons",
     "teams": [
       "Pistons"
     ],
     "rating": 92,
     "accolades": [
-      "3x All-NBA",
-      "4x All-Star"
+      "2x Champion",
+      "Finals MVP",
+      "5x All-NBA"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 1985
-  },
-  {
-    "entryId": "kyrie-irving-mavericks-2025-jersey-11",
-    "playerId": 50,
-    "name": "Kyrie Irving",
-    "number": 11,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Cavaliers",
-      "Celtics",
-      "Nets"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "3x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2025
-  },
-  {
-    "entryId": "yao-ming-rockets-2009-jersey-11",
-    "playerId": 41,
-    "name": "Yao Ming",
-    "number": 11,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "5x All-NBA",
-      "7x All-Star"
-    ],
-    "country": "China",
-    "rings": 0,
-    "season": 2009
+    "rings": 2,
+    "draftYear": null,
+    "season": 1990
   },
   {
     "entryId": "jalen-brunson-knicks-2026-jersey-11",
@@ -78,7 +87,7 @@
     "positions": [
       "PG"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Knicks",
     "teams": [
       "Knicks",
@@ -92,152 +101,11 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": null,
     "season": 2026
   },
   {
-    "entryId": "elvin-hayes-rockets-1969-jersey-11",
-    "playerId": 262,
-    "name": "Elvin Hayes",
-    "number": 11,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1960s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Bullets"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Scoring Champ",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1969
-  },
-  {
-    "entryId": "trae-young-hawks-2020-jersey-11",
-    "playerId": 170,
-    "name": "Trae Young",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2020
-  },
-  {
-    "entryId": "bob-mcadoo-braves-1975-jersey-11",
-    "playerId": 265,
-    "name": "Bob McAdoo",
-    "number": 11,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1970s",
-    "team": "Braves",
-    "teams": [
-      "Braves",
-      "Knicks",
-      "Lakers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "MVP",
-      "2x Scoring Champ",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1975
-  },
-  {
-    "entryId": "domantas-sabonis-pacers-2020-jersey-11",
-    "playerId": 109,
-    "name": "Domantas Sabonis",
-    "number": 11,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers",
-      "Kings"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "Lithuania",
-    "rings": 0,
-    "season": 2020
-  },
-  {
-    "entryId": "klay-thompson-warriors-2015-jersey-11",
-    "playerId": 63,
-    "name": "Klay Thompson",
-    "number": 11,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Mavericks"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2015
-  },
-  {
-    "entryId": "jrue-holiday-76ers-2011-jersey-11",
-    "playerId": 65,
-    "name": "Jrue Holiday",
-    "number": 11,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Pelicans",
-      "Bucks",
-      "Celtics"
-    ],
-    "rating": 84,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2011
-  },
-  {
-    "entryId": "paul-arizin-warriors-1952-jersey-11",
+    "entryId": "paul-arizin-warriors-1956-jersey-11",
     "playerId": 255,
     "name": "Paul Arizin",
     "number": 11,
@@ -245,54 +113,139 @@
       "SF",
       "SG"
     ],
-    "era": "1950s",
+    "era": "1950s-1960s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
     "rating": 92,
     "accolades": [
+      "Champion",
       "Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1956
+  },
+  {
+    "entryId": "bob-davies-royals-1950-jersey-11",
+    "playerId": 351,
+    "name": "Bob Davies",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "harry-gallatin-knicks-1954-jersey-11",
+    "playerId": 2426,
+    "name": "Harry Gallatin",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "klay-thompson-warriors-2016-jersey-11",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "kyrie-irving-celtics-2018-jersey-11",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cavaliers",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
       "All-NBA",
       "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 1952
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2018
   },
   {
-    "entryId": "arvydas-sabonis-trail-blazers-1998-jersey-11",
-    "playerId": 357,
-    "name": "Arvydas Sabonis",
-    "number": 11,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers"
-    ],
-    "rating": 88,
-    "accolades": [],
-    "country": "Lithuania",
-    "rings": 0,
-    "season": 1998
-  },
-  {
-    "entryId": "mike-conley-grizzlies-2013-jersey-11",
+    "entryId": "mike-conley-grizzlies-2017-jersey-11",
     "playerId": 66,
     "name": "Mike Conley",
     "number": 11,
     "positions": [
       "PG"
     ],
-    "era": "2010s",
+    "era": "2000s-2020s",
     "team": "Grizzlies",
     "teams": [
       "Grizzlies",
       "Jazz",
-      "Timberwolves"
+      "Timberwolves",
+      "Celtics"
     ],
     "rating": 90,
     "accolades": [
@@ -300,7 +253,31 @@
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2013
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "yao-ming-rockets-2009-jersey-11",
+    "playerId": 41,
+    "name": "Yao Ming",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "5x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "China",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
   },
   {
     "entryId": "brook-lopez-nets-2013-jersey-11",
@@ -310,11 +287,13 @@
     "positions": [
       "C"
     ],
-    "era": "2010s",
+    "era": "2000s-2020s",
     "team": "Nets",
     "teams": [
       "Nets",
-      "Bucks"
+      "Lakers",
+      "Bucks",
+      "Clippers"
     ],
     "rating": 89,
     "accolades": [
@@ -322,53 +301,304 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2013
   },
   {
-    "entryId": "detlef-schrempf-pacers-1992-jersey-11",
+    "entryId": "jrue-holiday-pelicans-2018-jersey-11",
+    "playerId": 65,
+    "name": "Jrue Holiday",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "76ers",
+      "Bucks",
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "trae-young-hawks-2022-jersey-11",
+    "playerId": 170,
+    "name": "Trae Young",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Wizards"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-1998-jersey-11",
+    "playerId": 357,
+    "name": "Arvydas Sabonis",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "demar-derozan-bulls-2022-jersey-11",
+    "playerId": 107,
+    "name": "DeMar DeRozan",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Raptors",
+      "Spurs",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "detlef-schrempf-supersonics-1998-jersey-11",
     "playerId": 200,
     "name": "Detlef Schrempf",
     "number": 11,
     "positions": [
-      "PF",
-      "SF"
+      "SF",
+      "PF"
     ],
-    "era": "1990s",
-    "team": "Pacers",
+    "era": "1980s-2000s",
+    "team": "SuperSonics",
     "teams": [
-      "Pacers",
       "SuperSonics",
+      "Mavericks",
+      "Pacers",
       "Trail Blazers"
     ],
     "rating": 88,
     "accolades": [
-      "2x Sixth Man"
+      "All-NBA",
+      "2x Sixth Man",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1992
+    "draftYear": null,
+    "season": 1998
   },
   {
-    "entryId": "naz-reid-timberwolves-2025-jersey-11",
-    "playerId": 300,
-    "name": "Naz Reid",
+    "entryId": "domantas-sabonis-kings-2025-jersey-11",
+    "playerId": 109,
+    "name": "Domantas Sabonis",
     "number": 11,
     "positions": [
       "C",
       "PF"
     ],
-    "era": "2020s",
-    "team": "Timberwolves",
+    "era": "2010s-2020s",
+    "team": "Kings",
     "teams": [
+      "Kings",
+      "Thunder",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "terrell-brandon-cavaliers-1995-jersey-11",
+    "playerId": 370,
+    "name": "Terrell Brandon",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bucks",
       "Timberwolves"
     ],
-    "rating": 84,
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "jamaal-tinsley-pacers-2004-jersey-11",
+    "playerId": 5267,
+    "name": "Jamaal Tinsley",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Grizzlies",
+      "Jazz"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2001,
+    "season": 2004
+  },
+  {
+    "entryId": "payton-pritchard-celtics-2025-jersey-11",
+    "playerId": 628,
+    "name": "Payton Pritchard",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 86,
     "accolades": [
+      "Champion",
       "Sixth Man of the Year"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
+    "draftYear": null,
     "season": 2025
+  },
+  {
+    "entryId": "josh-hart-trail-blazers-2023-jersey-11",
+    "playerId": 594,
+    "name": "Josh Hart",
+    "number": 11,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Lakers",
+      "Pelicans",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "karl-malone-lakers-2004-jersey-11",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 11,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Jazz"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x MVP",
+      "14x All-NBA",
+      "14x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "sherman-douglas-heat-1991-jersey-11",
+    "playerId": 2100,
+    "name": "Sherman Douglas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Celtics",
+      "Bucks",
+      "Nets",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1991
   },
   {
     "entryId": "jamal-crawford-hawks-2010-jersey-11",
@@ -379,13 +609,18 @@
       "SG",
       "PG"
     ],
-    "era": "2010s",
+    "era": "2000s-2020s",
     "team": "Hawks",
     "teams": [
       "Hawks",
       "Bulls",
       "Knicks",
-      "Clippers"
+      "Warriors",
+      "Trail Blazers",
+      "Clippers",
+      "Timberwolves",
+      "Suns",
+      "Nets"
     ],
     "rating": 84,
     "accolades": [
@@ -393,190 +628,132 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2010
   },
   {
-    "entryId": "bob-davies-royals-1949-jersey-11",
-    "playerId": 351,
-    "name": "Bob Davies",
+    "entryId": "josh-mcroberts-bobcats-2014-jersey-11",
+    "playerId": 3844,
+    "name": "Josh McRoberts",
     "number": 11,
     "positions": [
-      "PG"
+      "PF"
     ],
-    "era": "1940s",
-    "team": "Royals",
+    "era": "2000s-2010s",
+    "team": "Bobcats",
     "teams": [
-      "Royals"
+      "Bobcats",
+      "Trail Blazers",
+      "Pacers",
+      "Lakers",
+      "Heat",
+      "Mavericks"
     ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1949
-  },
-  {
-    "entryId": "jaime-jaquez-jr-heat-2026-jersey-11",
-    "playerId": 413,
-    "name": "Jaime Jaquez Jr.",
-    "number": 11,
-    "positions": [
-      "SF",
-      "PF",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Heat",
-    "teams": [
-      "Heat"
-    ],
-    "rating": 76,
+    "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2026
+    "draftYear": 2007,
+    "season": 2014
   },
   {
-    "entryId": "dana-barros-supersonics-1992-jersey-11",
-    "playerId": 430,
-    "name": "Dana Barros",
+    "entryId": "mel-counts-celtics-1966-jersey-11",
+    "playerId": 1857,
+    "name": "Mel Counts",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Lakers",
+      "Suns",
+      "Jazz"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1964,
+    "season": 1966
+  },
+  {
+    "entryId": "sleepy-floyd-rockets-1988-jersey-11",
+    "playerId": 650,
+    "name": "Sleepy Floyd",
     "number": 11,
     "positions": [
       "PG",
       "SG"
     ],
-    "era": "1990s",
-    "team": "SuperSonics",
+    "era": "1980s-1990s",
+    "team": "Rockets",
     "teams": [
-      "SuperSonics",
-      "76ers",
-      "Celtics",
-      "Mavericks",
-      "Pistons"
-    ],
-    "rating": 80,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 1992
-  },
-  {
-    "entryId": "enes-freedom-thunder-2017-jersey-11",
-    "playerId": 438,
-    "name": "Enes Freedom",
-    "number": 11,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder",
-      "Jazz",
-      "Knicks",
-      "Trail Blazers",
-      "Celtics",
-      "Rockets"
-    ],
-    "rating": 80,
-    "accolades": [],
-    "country": "Turkey",
-    "rings": 0,
-    "season": 2017
-  },
-  {
-    "entryId": "tyrone-hill-warriors-1993-jersey-11",
-    "playerId": 487,
-    "name": "Tyrone Hill",
-    "number": 32,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1990s",
-    "team": "Warriors",
-    "teams": [
+      "Rockets",
       "Warriors",
-      "Cavaliers",
-      "Bucks",
-      "76ers",
-      "Heat"
+      "Spurs",
+      "Nets"
     ],
-    "rating": 63,
-    "accolades": [],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 1993
+    "draftYear": null,
+    "season": 1988
   },
   {
-    "entryId": "wesley-person-suns-1997-jersey-11",
-    "playerId": 496,
-    "name": "Wesley Person",
+    "entryId": "walt-frazier-cavaliers-1978-jersey-11",
+    "playerId": 89,
+    "name": "Walt Frazier",
     "number": 11,
     "positions": [
-      "SG",
-      "SF"
+      "PG"
     ],
-    "era": "1990s",
-    "team": "Suns",
+    "era": "1960s-1980s",
+    "team": "Cavaliers",
     "teams": [
-      "Suns",
       "Cavaliers",
-      "Grizzlies",
-      "Trail Blazers",
-      "Nuggets",
-      "Heat"
+      "Knicks"
     ],
-    "rating": 83,
-    "accolades": [],
+    "rating": 84,
+    "accolades": [
+      "2x Champion",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
     "country": "USA",
-    "rings": 0,
-    "season": 1997
+    "rings": 2,
+    "draftYear": null,
+    "season": 1978
   },
   {
-    "entryId": "manute-bol-bullets-1994-jersey-11",
-    "playerId": 463,
-    "name": "Manute Bol",
+    "entryId": "zydrunas-ilgauskas-cavaliers-2005-jersey-11",
+    "playerId": 2990,
+    "name": "Zydrunas Ilgauskas",
     "number": 11,
     "positions": [
       "C"
     ],
-    "era": "1990s",
-    "team": "Bullets",
+    "era": "1990s-2010s",
+    "team": "Cavaliers",
     "teams": [
-      "Bullets",
-      "Warriors",
-      "76ers",
+      "Cavaliers",
       "Heat"
     ],
-    "rating": 59,
+    "rating": 84,
     "accolades": [
-      "All-Defense"
+      "2x All-Star"
     ],
-    "country": "Sudan",
+    "country": "",
     "rings": 0,
-    "season": 1994
-  },
-  {
-    "entryId": "joe-alexander-bucks-2009-jersey-11",
-    "playerId": 221,
-    "name": "Joe Alexander",
-    "number": 11,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks"
-    ],
-    "rating": 57,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2009
+    "draftYear": 1996,
+    "season": 2005
   }
 ]

@@ -7,7 +7,7 @@
     "positions": [
       "C"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Nuggets",
     "teams": [
       "Nuggets"
@@ -20,34 +20,8 @@
     ],
     "country": "Serbia",
     "rings": 1,
-    "draftYear": 2014,
+    "draftYear": null,
     "season": 2023
-  },
-  {
-    "entryId": "giannis-antetokounmpo-bucks-2021-international",
-    "playerId": 9,
-    "name": "Giannis Antetokounmpo",
-    "number": 34,
-    "positions": [
-      "PF",
-      "SF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks"
-    ],
-    "rating": 97,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Greece",
-    "rings": 1,
-    "draftYear": 2013,
-    "season": 2021
   },
   {
     "entryId": "tim-duncan-spurs-2003-international",
@@ -58,7 +32,7 @@
       "PF",
       "C"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Spurs",
     "teams": [
       "Spurs"
@@ -71,155 +45,8 @@
     ],
     "country": "U.S. Virgin Islands",
     "rings": 2,
-    "draftYear": 1997,
+    "draftYear": null,
     "season": 2003
-  },
-  {
-    "entryId": "hakeem-olajuwon-rockets-1994-international",
-    "playerId": 13,
-    "name": "Hakeem Olajuwon",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Nigeria",
-    "rings": 1,
-    "draftYear": 1984,
-    "season": 1994
-  },
-  {
-    "entryId": "dirk-nowitzki-mavericks-2011-international",
-    "playerId": 18,
-    "name": "Dirk Nowitzki",
-    "number": 41,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Germany",
-    "rings": 1,
-    "draftYear": 1998,
-    "season": 2011
-  },
-  {
-    "entryId": "patrick-ewing-knicks-1989-international",
-    "playerId": 30,
-    "name": "Patrick Ewing",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "Jamaica",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "steve-nash-suns-2005-international",
-    "playerId": 34,
-    "name": "Steve Nash",
-    "number": 13,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Mavericks"
-    ],
-    "rating": 94,
-    "accolades": [
-      "MVP",
-      "3x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "Canada",
-    "rings": 0,
-    "draftYear": 1996,
-    "season": 2005
-  },
-  {
-    "entryId": "yao-ming-rockets-2009-international",
-    "playerId": 41,
-    "name": "Yao Ming",
-    "number": 11,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "5x All-NBA",
-      "7x All-Star"
-    ],
-    "country": "China",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2009
-  },
-  {
-    "entryId": "luka-doncic-mavericks-2024-international",
-    "playerId": 43,
-    "name": "Luka Doncic",
-    "number": 77,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Lakers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "Scoring Champ",
-      "5x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "Slovenia",
-    "rings": 0,
-    "draftYear": 2018,
-    "season": 2024
   },
   {
     "entryId": "shai-gilgeous-alexander-thunder-2025-international",
@@ -230,10 +57,11 @@
       "PG",
       "SG"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Thunder",
     "teams": [
-      "Thunder"
+      "Thunder",
+      "Clippers"
     ],
     "rating": 98,
     "accolades": [
@@ -247,143 +75,132 @@
     "season": 2025
   },
   {
-    "entryId": "manu-ginobili-spurs-2005-international",
-    "playerId": 51,
-    "name": "Manu Ginobili",
-    "number": 20,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2000s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x Champion",
-      "All-Star"
-    ],
-    "country": "Argentina",
-    "rings": 2,
-    "draftYear": null,
-    "season": 2005
-  },
-  {
-    "entryId": "tony-parker-spurs-2007-international",
-    "playerId": 52,
-    "name": "Tony Parker",
-    "number": 9,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 91,
-    "accolades": [
-      "3x Champion",
-      "Finals MVP",
-      "2x All-Star"
-    ],
-    "country": "France",
-    "rings": 3,
-    "draftYear": null,
-    "season": 2007
-  },
-  {
-    "entryId": "domantas-sabonis-pacers-2020-international",
-    "playerId": 109,
-    "name": "Domantas Sabonis",
-    "number": 11,
+    "entryId": "giannis-antetokounmpo-bucks-2021-international",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
     "positions": [
       "PF",
+      "SF",
       "C"
     ],
-    "era": "2020s",
-    "team": "Pacers",
+    "era": "2010s-2020s",
+    "team": "Bucks",
     "teams": [
-      "Pacers",
-      "Kings"
+      "Bucks",
+      "Heat"
     ],
-    "rating": 88,
+    "rating": 97,
     "accolades": [
-      "All-Star"
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
     ],
-    "country": "Lithuania",
+    "country": "Greece",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "hakeem-olajuwon-rockets-1994-international",
+    "playerId": 13,
+    "name": "Hakeem Olajuwon",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Nigeria",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "nikola-jokic-nuggets-2025-international",
+    "playerId": 8,
+    "name": "Nikola Jokic",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Serbia",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-2020-international",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "DPOY",
+      "4x All-NBA"
+    ],
+    "country": "Greece",
     "rings": 0,
     "draftYear": null,
     "season": 2020
   },
   {
-    "entryId": "nikola-vucevic-magic-2019-international",
-    "playerId": 119,
-    "name": "Nikola Vucevic",
-    "number": 9,
+    "entryId": "tim-duncan-spurs-2005-international",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
     "positions": [
+      "PF",
       "C"
     ],
-    "era": "2010s",
-    "team": "Magic",
+    "era": "1990s-2010s",
+    "team": "Spurs",
     "teams": [
-      "Magic",
-      "Bulls"
+      "Spurs"
     ],
-    "rating": 89,
+    "rating": 96,
     "accolades": [
-      "All-Star"
+      "2x MVP",
+      "3x Champion",
+      "3x Finals MVP"
     ],
-    "country": "Montenegro",
-    "rings": 0,
+    "country": "U.S. Virgin Islands",
+    "rings": 3,
     "draftYear": null,
-    "season": 2019
-  },
-  {
-    "entryId": "jonas-valanciunas-raptors-2018-international",
-    "playerId": 153,
-    "name": "Jonas Valanciunas",
-    "number": 17,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Grizzlies",
-      "Pelicans"
-    ],
-    "rating": 84,
-    "accolades": [],
-    "country": "Lithuania",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2018
-  },
-  {
-    "entryId": "dennis-schroder-hawks-2017-international",
-    "playerId": 161,
-    "name": "Dennis Schroder",
-    "number": 17,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Lakers",
-      "Nets"
-    ],
-    "rating": 80,
-    "accolades": [],
-    "country": "Germany",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2017
+    "season": 2005
   },
   {
     "entryId": "victor-wembanyama-spurs-2026-international",
@@ -410,54 +227,439 @@
     "season": 2026
   },
   {
-    "entryId": "rudy-gobert-jazz-2017-international",
-    "playerId": 175,
-    "name": "Rudy Gobert",
-    "number": 27,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Timberwolves"
-    ],
-    "rating": 91,
-    "accolades": [
-      "All-NBA",
-      "All-Defense"
-    ],
-    "country": "France",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2017
-  },
-  {
-    "entryId": "kristaps-porzingis-knicks-2018-international",
-    "playerId": 181,
-    "name": "Kristaps Porzingis",
-    "number": 6,
+    "entryId": "dirk-nowitzki-mavericks-2011-international",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
     "positions": [
       "PF",
       "C"
     ],
-    "era": "2010s",
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Germany",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "hakeem-olajuwon-rockets-1993-international",
+    "playerId": 13,
+    "name": "Hakeem Olajuwon",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors"
+    ],
+    "rating": 95,
+    "accolades": [
+      "DPOY",
+      "7x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "Nigeria",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "luka-doncic-mavericks-2024-international",
+    "playerId": 43,
+    "name": "Luka Doncic",
+    "number": 77,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Scoring Champ",
+      "5x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2024
+  },
+  {
+    "entryId": "shai-gilgeous-alexander-thunder-2026-international",
+    "playerId": 44,
+    "name": "Shai Gilgeous-Alexander",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": 2018,
+    "season": 2026
+  },
+  {
+    "entryId": "dirk-nowitzki-mavericks-2007-international",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "steve-nash-suns-2005-international",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "luka-doncic-lakers-2026-international",
+    "playerId": 43,
+    "name": "Luka Doncic",
+    "number": 77,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x Scoring Champ",
+      "6x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2026
+  },
+  {
+    "entryId": "steve-nash-suns-2007-international",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x MVP",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2007
+  },
+  {
+    "entryId": "victor-wembanyama-spurs-2027-international",
+    "playerId": 162,
+    "name": "Victor Wembanyama",
+    "number": 1,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2027
+  },
+  {
+    "entryId": "manu-ginobili-spurs-2005-international",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "Argentina",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "andrei-kirilenko-jazz-2004-international",
+    "playerId": 506,
+    "name": "Andrei Kirilenko",
+    "number": 47,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Timberwolves",
+      "Nets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "Russia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "manu-ginobili-spurs-2007-international",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "country": "Argentina",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "marc-gasol-grizzlies-2015-international",
+    "playerId": 186,
+    "name": "Marc Gasol",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "marc-gasol-grizzlies-2013-international",
+    "playerId": 186,
+    "name": "Marc Gasol",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1993-international",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Mavericks",
-      "Wizards",
-      "Celtics"
+      "SuperSonics",
+      "Magic"
     ],
-    "rating": 87,
+    "rating": 91,
     "accolades": [
-      "All-Star"
+      "6x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
     ],
-    "country": "Latvia",
+    "country": "Jamaica",
     "rings": 0,
     "draftYear": null,
-    "season": 2018
+    "season": 1993
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1992-international",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "pau-gasol-lakers-2010-international",
+    "playerId": 185,
+    "name": "Pau Gasol",
+    "number": 16,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Grizzlies",
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Champion",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Spain",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2010
   },
   {
     "entryId": "pau-gasol-lakers-2009-international",
@@ -468,7 +670,7 @@
       "C",
       "PF"
     ],
-    "era": "2000s",
+    "era": "2000s-2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -488,55 +690,231 @@
     "season": 2009
   },
   {
-    "entryId": "marc-gasol-grizzlies-2013-international",
-    "playerId": 186,
-    "name": "Marc Gasol",
-    "number": 33,
+    "entryId": "rudy-gobert-jazz-2021-international",
+    "playerId": 175,
+    "name": "Rudy Gobert",
+    "number": 27,
     "positions": [
       "C"
     ],
-    "era": "2010s",
-    "team": "Grizzlies",
+    "era": "2010s-2020s",
+    "team": "Jazz",
     "teams": [
-      "Grizzlies",
-      "Raptors",
-      "Lakers"
+      "Jazz",
+      "Timberwolves"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x DPOY",
+      "4x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "rudy-gobert-jazz-2018-international",
+    "playerId": 175,
+    "name": "Rudy Gobert",
+    "number": 27,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Timberwolves"
     ],
     "rating": 91,
     "accolades": [
       "DPOY",
       "All-NBA",
-      "All-Star"
+      "2x All-Defense"
     ],
-    "country": "Spain",
+    "country": "France",
     "rings": 0,
     "draftYear": null,
-    "season": 2013
+    "season": 2018
   },
   {
-    "entryId": "serge-ibaka-thunder-2014-international",
-    "playerId": 192,
-    "name": "Serge Ibaka",
+    "entryId": "tony-parker-spurs-2012-international",
+    "playerId": 52,
+    "name": "Tony Parker",
     "number": 9,
     "positions": [
-      "PF",
-      "C"
+      "PG"
     ],
-    "era": "2010s",
-    "team": "Thunder",
+    "era": "2000s-2010s",
+    "team": "Spurs",
     "teams": [
-      "Thunder",
-      "Raptors",
-      "Clippers"
+      "Spurs",
+      "Hornets"
     ],
-    "rating": 89,
+    "rating": 91,
     "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "France",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "tony-parker-spurs-2007-international",
+    "playerId": 52,
+    "name": "Tony Parker",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hornets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "2x All-Star"
+    ],
+    "country": "France",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "andrei-kirilenko-jazz-2006-international",
+    "playerId": 506,
+    "name": "Andrei Kirilenko",
+    "number": 47,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Timberwolves",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star",
       "3x All-Defense"
     ],
-    "country": "Congo",
+    "country": "Russia",
     "rings": 0,
     "draftYear": null,
-    "season": 2014
+    "season": 2006
+  },
+  {
+    "entryId": "ben-simmons-76ers-2021-international",
+    "playerId": 397,
+    "name": "Ben Simmons",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "domantas-sabonis-kings-2023-international",
+    "playerId": 109,
+    "name": "Domantas Sabonis",
+    "number": 10,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Thunder",
+      "Pacers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "peja-stojakovic-kings-2004-international",
+    "playerId": 503,
+    "name": "Peja Stojakovic",
+    "number": 16,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pacers",
+      "Hornets",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "yao-ming-rockets-2009-international",
+    "playerId": 41,
+    "name": "Yao Ming",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "5x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "China",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
   },
   {
     "entryId": "alperen-sengun-rockets-2025-international",
@@ -561,143 +939,55 @@
     "season": 2025
   },
   {
-    "entryId": "lauri-markkanen-bulls-2019-international",
-    "playerId": 281,
-    "name": "Lauri Markkanen",
-    "number": 24,
+    "entryId": "ben-simmons-76ers-2020-international",
+    "playerId": 397,
+    "name": "Ben Simmons",
+    "number": 25,
     "positions": [
-      "PF",
-      "C",
-      "SF"
+      "PG"
     ],
-    "era": "2010s",
-    "team": "Bulls",
+    "era": "2010s-2020s",
+    "team": "76ers",
     "teams": [
-      "Bulls",
-      "Cavaliers",
-      "Jazz"
+      "76ers",
+      "Nets"
     ],
-    "rating": 79,
-    "accolades": [],
-    "country": "Finland",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2019
-  },
-  {
-    "entryId": "andrew-wiggins-timberwolves-2016-international",
-    "playerId": 284,
-    "name": "Andrew Wiggins",
-    "number": 22,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Timberwolves",
-    "teams": [
-      "Timberwolves",
-      "Warriors"
-    ],
-    "rating": 77,
+    "rating": 89,
     "accolades": [
-      "Rookie of the Year"
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
     ],
-    "country": "Canada",
+    "country": "Australia",
     "rings": 0,
     "draftYear": null,
-    "season": 2016
+    "season": 2020
   },
   {
-    "entryId": "rj-barrett-knicks-2021-international",
-    "playerId": 287,
-    "name": "RJ Barrett",
-    "number": 9,
+    "entryId": "domantas-sabonis-kings-2024-international",
+    "playerId": 109,
+    "name": "Domantas Sabonis",
+    "number": 10,
     "positions": [
-      "SG",
-      "SF"
+      "C",
+      "PF"
     ],
-    "era": "2020s",
-    "team": "Knicks",
+    "era": "2010s-2020s",
+    "team": "Kings",
     "teams": [
-      "Knicks",
-      "Raptors"
-    ],
-    "rating": 67,
-    "accolades": [],
-    "country": "Canada",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2021
-  },
-  {
-    "entryId": "pascal-siakam-raptors-2019-international",
-    "playerId": 293,
-    "name": "Pascal Siakam",
-    "number": 43,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
+      "Kings",
+      "Thunder",
       "Pacers"
     ],
     "rating": 89,
     "accolades": [
-      "Champion",
-      "Most Improved"
+      "2x All-NBA",
+      "3x All-Star"
     ],
-    "country": "Cameroon",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2019
-  },
-  {
-    "entryId": "josh-giddey-thunder-2024-international",
-    "playerId": 294,
-    "name": "Josh Giddey",
-    "number": 3,
-    "positions": [
-      "SG",
-      "SF",
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder",
-      "Bulls"
-    ],
-    "rating": 82,
-    "accolades": [],
-    "country": "Australia",
+    "country": "Lithuania",
     "rings": 0,
     "draftYear": null,
     "season": 2024
-  },
-  {
-    "entryId": "ivica-zubac-lakers-2019-international",
-    "playerId": 299,
-    "name": "Ivica Zubac",
-    "number": 40,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Clippers"
-    ],
-    "rating": 74,
-    "accolades": [],
-    "country": "Croatia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2019
   },
   {
     "entryId": "jamal-murray-nuggets-2026-international",
@@ -708,7 +998,7 @@
       "PG",
       "SG"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Nuggets",
     "teams": [
       "Nuggets"
@@ -725,6 +1015,206 @@
     "season": 2026
   },
   {
+    "entryId": "lauri-markkanen-jazz-2023-international",
+    "playerId": 281,
+    "name": "Lauri Markkanen",
+    "number": 23,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "Finland",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "nikola-vucevic-magic-2019-international",
+    "playerId": 119,
+    "name": "Nikola Vucevic",
+    "number": 9,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "76ers",
+      "Bulls"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Montenegro",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "pascal-siakam-pacers-2025-international",
+    "playerId": 293,
+    "name": "Pascal Siakam",
+    "number": 43,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Raptors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "Most Improved"
+    ],
+    "country": "Cameroon",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "pascal-siakam-raptors-2019-international",
+    "playerId": 293,
+    "name": "Pascal Siakam",
+    "number": 43,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "Most Improved"
+    ],
+    "country": "Cameroon",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "peja-stojakovic-kings-2003-international",
+    "playerId": 503,
+    "name": "Peja Stojakovic",
+    "number": 16,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pacers",
+      "Hornets",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "serge-ibaka-thunder-2014-international",
+    "playerId": 192,
+    "name": "Serge Ibaka",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Magic",
+      "Raptors",
+      "Clippers",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "Congo",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "yao-ming-rockets-2006-international",
+    "playerId": 41,
+    "name": "Yao Ming",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "China",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "alperen-sengun-rockets-2026-international",
+    "playerId": 275,
+    "name": "Alperen Sengun",
+    "number": 28,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "Turkey",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
     "entryId": "arvydas-sabonis-trail-blazers-1998-international",
     "playerId": 357,
     "name": "Arvydas Sabonis",
@@ -732,7 +1222,7 @@
     "positions": [
       "C"
     ],
-    "era": "1990s",
+    "era": "1990s-2000s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers"
@@ -745,540 +1235,32 @@
     "season": 1998
   },
   {
-    "entryId": "mehmet-okur-pistons-2004-international",
-    "playerId": 387,
-    "name": "Mehmet Okur",
-    "number": 13,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Jazz"
-    ],
-    "rating": 81,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "Turkey",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2004
-  },
-  {
-    "entryId": "ben-simmons-76ers-2021-international",
-    "playerId": 397,
-    "name": "Ben Simmons",
-    "number": 25,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "Australia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2021
-  },
-  {
-    "entryId": "andrea-bargnani-raptors-2012-international",
-    "playerId": 399,
-    "name": "Andrea Bargnani",
-    "number": 7,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Knicks",
-      "Nets"
-    ],
-    "rating": 78,
-    "accolades": [],
-    "country": "Italy",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2012
-  },
-  {
-    "entryId": "boris-diaw-hawks-2005-international",
+    "entryId": "boris-diaw-suns-2006-international",
     "playerId": 406,
     "name": "Boris Diaw",
-    "number": 13,
+    "number": 3,
     "positions": [
-      "SG",
-      "SF",
-      "PF"
+      "PF",
+      "C",
+      "SF"
     ],
-    "era": "2000s",
-    "team": "Hawks",
+    "era": "2000s-2010s",
+    "team": "Suns",
     "teams": [
-      "Hawks",
       "Suns",
+      "Hawks",
       "Bobcats",
       "Spurs",
       "Jazz"
     ],
-    "rating": 66,
-    "accolades": [],
+    "rating": 88,
+    "accolades": [
+      "Most Improved"
+    ],
     "country": "France",
     "rings": 0,
     "draftYear": null,
-    "season": 2005
-  },
-  {
-    "entryId": "boban-marjanovic-spurs-2016-international",
-    "playerId": 408,
-    "name": "Boban Marjanovic",
-    "number": 40,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs",
-      "Pistons",
-      "Clippers",
-      "76ers",
-      "Mavericks",
-      "Rockets"
-    ],
-    "rating": 74,
-    "accolades": [],
-    "country": "Serbia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2016
-  },
-  {
-    "entryId": "tacko-fall-celtics-2021-international",
-    "playerId": 409,
-    "name": "Tacko Fall",
-    "number": 99,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Cavaliers"
-    ],
-    "rating": 63,
-    "accolades": [],
-    "country": "Senegal",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2021
-  },
-  {
-    "entryId": "steven-adams-thunder-2018-international",
-    "playerId": 412,
-    "name": "Steven Adams",
-    "number": 12,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder",
-      "Pelicans",
-      "Grizzlies",
-      "Rockets"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "New Zealand",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2018
-  },
-  {
-    "entryId": "dwight-powell-celtics-2015-international",
-    "playerId": 437,
-    "name": "Dwight Powell",
-    "number": 8,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Mavericks"
-    ],
-    "rating": 63,
-    "accolades": [],
-    "country": "Canada",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2015
-  },
-  {
-    "entryId": "enes-freedom-jazz-2015-international",
-    "playerId": 438,
-    "name": "Enes Freedom",
-    "number": 34,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Thunder",
-      "Knicks",
-      "Trail Blazers",
-      "Celtics",
-      "Rockets"
-    ],
-    "rating": 68,
-    "accolades": [],
-    "country": "Turkey",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2015
-  },
-  {
-    "entryId": "ricky-rubio-timberwolves-2014-international",
-    "playerId": 439,
-    "name": "Ricky Rubio",
-    "number": 9,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Timberwolves",
-    "teams": [
-      "Timberwolves",
-      "Jazz",
-      "Suns",
-      "Cavaliers",
-      "Pacers"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "Spain",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2014
-  },
-  {
-    "entryId": "goran-dragic-suns-2014-international",
-    "playerId": 440,
-    "name": "Goran Dragic",
-    "number": 1,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Rockets",
-      "Heat",
-      "Raptors",
-      "Nets",
-      "Bucks",
-      "Bulls"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-NBA",
-      "Most Improved"
-    ],
-    "country": "Slovenia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2014
-  },
-  {
-    "entryId": "bogdan-bogdanovic-kings-2020-international",
-    "playerId": 452,
-    "name": "Bogdan Bogdanovic",
-    "number": 8,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Kings",
-    "teams": [
-      "Kings",
-      "Hawks"
-    ],
-    "rating": 80,
-    "accolades": [],
-    "country": "Serbia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2020
-  },
-  {
-    "entryId": "bojan-bogdanovic-nets-2015-international",
-    "playerId": 453,
-    "name": "Bojan Bogdanovic",
-    "number": 44,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Nets",
-    "teams": [
-      "Nets",
-      "Wizards",
-      "Pacers",
-      "Jazz",
-      "Pistons",
-      "Knicks"
-    ],
-    "rating": 61,
-    "accolades": [],
-    "country": "Croatia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2015
-  },
-  {
-    "entryId": "davis-bertans-spurs-2019-international",
-    "playerId": 454,
-    "name": "Davis Bertans",
-    "number": 42,
-    "positions": [
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs",
-      "Wizards",
-      "Mavericks",
-      "Thunder",
-      "Hornets"
-    ],
-    "rating": 82,
-    "accolades": [],
-    "country": "Latvia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2019
-  },
-  {
-    "entryId": "joe-ingles-jazz-2018-international",
-    "playerId": 455,
-    "name": "Joe Ingles",
-    "number": 2,
-    "positions": [
-      "SF",
-      "PF",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Bucks",
-      "Magic",
-      "Timberwolves"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "Australia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2018
-  },
-  {
-    "entryId": "manute-bol-bullets-1986-international",
-    "playerId": 463,
-    "name": "Manute Bol",
-    "number": 10,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Warriors",
-      "76ers",
-      "Heat"
-    ],
-    "rating": 84,
-    "accolades": [
-      "All-Defense"
-    ],
-    "country": "Sudan",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1986
-  },
-  {
-    "entryId": "gheorghe-muresan-bullets-1996-international",
-    "playerId": 464,
-    "name": "Gheorghe Muresan",
-    "number": 77,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Nets"
-    ],
-    "rating": 82,
-    "accolades": [
-      "Most Improved"
-    ],
-    "country": "Romania",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1996
-  },
-  {
-    "entryId": "luc-longley-timberwolves-1994-international",
-    "playerId": 471,
-    "name": "Luc Longley",
-    "number": 13,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Timberwolves",
-    "teams": [
-      "Timberwolves",
-      "Bulls",
-      "Suns"
-    ],
-    "rating": 66,
-    "accolades": [],
-    "country": "Australia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1994
-  },
-  {
-    "entryId": "peja-stojakovic-kings-2004-international",
-    "playerId": 503,
-    "name": "Peja Stojakovic",
-    "number": 16,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Kings",
-    "teams": [
-      "Kings",
-      "Pacers",
-      "Hornets",
-      "Raptors",
-      "Mavericks"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "Serbia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2004
-  },
-  {
-    "entryId": "andrei-kirilenko-jazz-2004-international",
-    "playerId": 506,
-    "name": "Andrei Kirilenko",
-    "number": 47,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2000s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Timberwolves",
-      "Nets"
-    ],
-    "rating": 91,
-    "accolades": [
-      "All-Star",
-      "All-Defense"
-    ],
-    "country": "Russia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2004
-  },
-  {
-    "entryId": "dillon-brooks-grizzlies-2022-international",
-    "playerId": 512,
-    "name": "Dillon Brooks",
-    "number": 24,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Grizzlies",
-    "teams": [
-      "Grizzlies",
-      "Rockets"
-    ],
-    "rating": 63,
-    "accolades": [],
-    "country": "Canada",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2022
-  },
-  {
-    "entryId": "rui-hachimura-lakers-2025-international",
-    "playerId": 643,
-    "name": "Rui Hachimura",
-    "number": 28,
-    "positions": [
-      "PF",
-      "C",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Wizards",
-      "Clippers"
-    ],
-    "rating": 77,
-    "accolades": [],
-    "country": "Japan",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2025
+    "season": 2006
   },
   {
     "entryId": "deni-avdija-trail-blazers-2026-international",
@@ -1306,22 +1288,25 @@
     "season": 2026
   },
   {
-    "entryId": "cooper-flagg-mavericks-2026-international",
-    "playerId": 543,
-    "name": "Cooper Flagg",
-    "number": 32,
+    "entryId": "dyson-daniels-hawks-2026-international",
+    "playerId": 310,
+    "name": "Dyson Daniels",
+    "number": 5,
     "positions": [
+      "SG",
       "SF",
-      "PF"
+      "PG"
     ],
     "era": "2020s",
-    "team": "Mavericks",
+    "team": "Hawks",
     "teams": [
-      "Mavericks"
+      "Hawks",
+      "Pelicans"
     ],
-    "rating": 83,
+    "rating": 88,
     "accolades": [
-      "Rookie of the Year"
+      "Most Improved",
+      "2x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
@@ -1349,56 +1334,981 @@
       "Most Improved",
       "All-Defense"
     ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "goran-dragic-suns-2014-international",
+    "playerId": 440,
+    "name": "Goran Dragic",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Rockets",
+      "Heat",
+      "Raptors",
+      "Bulls"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Most Improved"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "ivica-zubac-clippers-2025-international",
+    "playerId": 299,
+    "name": "Ivica Zubac",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Lakers",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "Croatia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "jamal-murray-nuggets-2027-international",
+    "playerId": 304,
+    "name": "Jamal Murray",
+    "number": 27,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "kristaps-porzingis-wizards-2023-international",
+    "playerId": 181,
+    "name": "Kristaps Porzingis",
+    "number": 6,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Knicks",
+      "Mavericks",
+      "Celtics",
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Latvia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "nicolas-batum-trail-blazers-2014-international",
+    "playerId": 622,
+    "name": "Nicolas Batum",
+    "number": 88,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Hornets",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "nicolas-batum-trail-blazers-2013-international",
+    "playerId": 622,
+    "name": "Nicolas Batum",
+    "number": 88,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Hornets",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "nikola-vucevic-magic-2021-international",
+    "playerId": 119,
+    "name": "Nikola Vucevic",
+    "number": 9,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "76ers",
+      "Bulls"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "Montenegro",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "serge-ibaka-thunder-2013-international",
+    "playerId": 192,
+    "name": "Serge Ibaka",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Magic",
+      "Raptors",
+      "Clippers",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "Congo",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-2000-international",
+    "playerId": 357,
+    "name": "Arvydas Sabonis",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "deni-avdija-trail-blazers-2027-international",
+    "playerId": 552,
+    "name": "Deni Avdija",
+    "number": 8,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Wizards"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Israel",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "kristaps-porzingis-mavericks-2020-international",
+    "playerId": 181,
+    "name": "Kristaps Porzingis",
+    "number": 6,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Knicks",
+      "Wizards",
+      "Celtics",
+      "Hawks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Latvia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "andrew-wiggins-warriors-2022-international",
+    "playerId": 284,
+    "name": "Andrew Wiggins",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Timberwolves",
+      "Heat"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "joe-ingles-jazz-2021-international",
+    "playerId": 455,
+    "name": "Joe Ingles",
+    "number": 2,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bucks",
+      "Magic",
+      "Timberwolves"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "joe-ingles-jazz-2018-international",
+    "playerId": 455,
+    "name": "Joe Ingles",
+    "number": 2,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bucks",
+      "Magic",
+      "Timberwolves"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "lauri-markkanen-jazz-2024-international",
+    "playerId": 281,
+    "name": "Lauri Markkanen",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "Finland",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "ricky-rubio-timberwolves-2016-international",
+    "playerId": 439,
+    "name": "Ricky Rubio",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Jazz",
+      "Suns",
+      "Cavaliers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "ricky-rubio-timberwolves-2014-international",
+    "playerId": 439,
+    "name": "Ricky Rubio",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Jazz",
+      "Suns",
+      "Cavaliers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "steven-adams-thunder-2020-international",
+    "playerId": 412,
+    "name": "Steven Adams",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Pelicans",
+      "Grizzlies",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "New Zealand",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "steven-adams-thunder-2018-international",
+    "playerId": 412,
+    "name": "Steven Adams",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Pelicans",
+      "Grizzlies",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "New Zealand",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "bogdan-bogdanovic-hawks-2021-international",
+    "playerId": 452,
+    "name": "Bogdan Bogdanovic",
+    "number": 13,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Kings",
+      "Clippers",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "goran-dragic-heat-2017-international",
+    "playerId": 440,
+    "name": "Goran Dragic",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Suns",
+      "Rockets",
+      "Raptors",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA",
+      "Most Improved"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "jonas-valanciunas-grizzlies-2021-international",
+    "playerId": 153,
+    "name": "Jonas Valanciunas",
+    "number": 17,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Pelicans",
+      "Wizards",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "jonas-valanciunas-grizzlies-2020-international",
+    "playerId": 153,
+    "name": "Jonas Valanciunas",
+    "number": 17,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Pelicans",
+      "Wizards",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "josh-giddey-bulls-2025-international",
+    "playerId": 294,
+    "name": "Josh Giddey",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Thunder"
+    ],
+    "rating": 85,
+    "accolades": [],
     "country": "Australia",
     "rings": 0,
     "draftYear": null,
     "season": 2025
   },
   {
-    "entryId": "sandro-mamukelashvili-lakers-2027-international",
-    "playerId": 648,
-    "name": "Sandro Mamukelashvili",
-    "number": 54,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Bucks",
-      "Spurs",
-      "Raptors"
-    ],
-    "rating": 81,
-    "accolades": [],
-    "country": "Georgia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2027
-  },
-  {
-    "entryId": "moritz-wagner-nets-2027-international",
-    "playerId": 615,
-    "name": "Moritz Wagner",
+    "entryId": "mehmet-okur-jazz-2007-international",
+    "playerId": 387,
+    "name": "Mehmet Okur",
     "number": 13,
     "positions": [
       "C",
       "PF"
     ],
-    "era": "2020s",
-    "team": "Nets",
+    "era": "2000s-2010s",
+    "team": "Jazz",
     "teams": [
-      "Nets",
-      "Lakers",
-      "Wizards",
-      "Celtics",
-      "Magic"
+      "Jazz",
+      "Pistons",
+      "Nets"
     ],
-    "rating": 59,
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "Turkey",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "mehmet-okur-jazz-2006-international",
+    "playerId": 387,
+    "name": "Mehmet Okur",
+    "number": 13,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Pistons",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Turkey",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "neemias-queta-celtics-2027-international",
+    "playerId": 619,
+    "name": "Neemias Queta",
+    "number": 88,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Portugal",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "neemias-queta-celtics-2026-international",
+    "playerId": 619,
+    "name": "Neemias Queta",
+    "number": 88,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Portugal",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "bogdan-bogdanovic-hawks-2022-international",
+    "playerId": 452,
+    "name": "Bogdan Bogdanovic",
+    "number": 13,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Kings",
+      "Clippers",
+      "Rockets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "cooper-flagg-mavericks-2027-international",
+    "playerId": 543,
+    "name": "Cooper Flagg",
+    "number": 32,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "davis-bertans-wizards-2020-international",
+    "playerId": 454,
+    "name": "Davis Bertans",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Spurs",
+      "Mavericks",
+      "Hornets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Latvia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "dennis-schroder-thunder-2020-international",
+    "playerId": 161,
+    "name": "Dennis Schroder",
+    "number": 17,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Hawks",
+      "Lakers",
+      "Celtics",
+      "Raptors",
+      "Nets",
+      "Cavaliers",
+      "Hornets"
+    ],
+    "rating": 84,
     "accolades": [],
     "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "dwight-powell-mavericks-2019-international",
+    "playerId": 437,
+    "name": "Dwight Powell",
+    "number": 7,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "josh-giddey-bulls-2026-international",
+    "playerId": 294,
+    "name": "Josh Giddey",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Thunder"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "luguentz-dort-thunder-2025-international",
+    "playerId": 606,
+    "name": "Luguentz Dort",
+    "number": 5,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Hawks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "manute-bol-bullets-1986-international",
+    "playerId": 463,
+    "name": "Manute Bol",
+    "number": 10,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "Sudan",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "cooper-flagg-mavericks-2026-international",
+    "playerId": 543,
+    "name": "Cooper Flagg",
+    "number": 32,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "dwight-powell-mavericks-2018-international",
+    "playerId": 437,
+    "name": "Dwight Powell",
+    "number": 7,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "enes-freedom-knicks-2018-international",
+    "playerId": 438,
+    "name": "Enes Freedom",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Jazz",
+      "Thunder",
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "Turkey",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "moussa-diabate-hornets-2027-international",
+    "playerId": 616,
+    "name": "Moussa Diabate",
+    "number": 14,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "France",
     "rings": 0,
     "draftYear": null,
     "season": 2027
@@ -1426,6 +2336,685 @@
     "season": 2026
   },
   {
+    "entryId": "nickeil-alexander-walker-hawks-2026-international",
+    "playerId": 621,
+    "name": "Nickeil Alexander-Walker",
+    "number": 7,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pelicans",
+      "Jazz",
+      "Timberwolves"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "santi-aldama-grizzlies-2025-international",
+    "playerId": 649,
+    "name": "Santi Aldama",
+    "number": 7,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Mavericks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "bojan-bogdanovic-jazz-2020-international",
+    "playerId": 453,
+    "name": "Bojan Bogdanovic",
+    "number": 44,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Nets",
+      "Pacers",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Croatia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "davis-bertans-spurs-2019-international",
+    "playerId": 454,
+    "name": "Davis Bertans",
+    "number": 42,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Wizards",
+      "Mavericks",
+      "Hornets"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Latvia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "enes-freedom-knicks-2019-international",
+    "playerId": 438,
+    "name": "Enes Freedom",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Jazz",
+      "Thunder",
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Turkey",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "gheorghe-muresan-bullets-1996-international",
+    "playerId": 464,
+    "name": "Gheorghe Muresan",
+    "number": 77,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Nets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "Romania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "nickeil-alexander-walker-hawks-2027-international",
+    "playerId": 621,
+    "name": "Nickeil Alexander-Walker",
+    "number": 7,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pelicans",
+      "Jazz",
+      "Timberwolves"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "sandro-mamukelashvili-raptors-2026-international",
+    "playerId": 648,
+    "name": "Sandro Mamukelashvili",
+    "number": 54,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Bucks",
+      "Spurs",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Georgia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "sandro-mamukelashvili-lakers-2027-international",
+    "playerId": 648,
+    "name": "Sandro Mamukelashvili",
+    "number": 54,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Bucks",
+      "Spurs",
+      "Raptors"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "Georgia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "santi-aldama-grizzlies-2026-international",
+    "playerId": 649,
+    "name": "Santi Aldama",
+    "number": 7,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Mavericks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "bojan-bogdanovic-pistons-2023-international",
+    "playerId": 453,
+    "name": "Bojan Bogdanovic",
+    "number": 44,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Nets",
+      "Pacers",
+      "Jazz"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "Croatia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "gheorghe-muresan-bullets-1997-international",
+    "playerId": 464,
+    "name": "Gheorghe Muresan",
+    "number": 77,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Nets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "Romania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "moritz-wagner-magic-2024-international",
+    "playerId": 615,
+    "name": "Moritz Wagner",
+    "number": 21,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Wizards",
+      "Nets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "rj-barrett-raptors-2026-international",
+    "playerId": 287,
+    "name": "RJ Barrett",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Knicks"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "rj-barrett-raptors-2025-international",
+    "playerId": 287,
+    "name": "RJ Barrett",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Knicks"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "andrea-bargnani-raptors-2012-international",
+    "playerId": 399,
+    "name": "Andrea Bargnani",
+    "number": 7,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Knicks",
+      "Nets"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "Italy",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "moritz-wagner-magic-2025-international",
+    "playerId": 615,
+    "name": "Moritz Wagner",
+    "number": 21,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Wizards",
+      "Nets"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "rui-hachimura-lakers-2025-international",
+    "playerId": 643,
+    "name": "Rui Hachimura",
+    "number": 28,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "Japan",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "luc-longley-bulls-1998-international",
+    "playerId": 471,
+    "name": "Luc Longley",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "Australia",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "boban-marjanovic-clippers-2019-international",
+    "playerId": 408,
+    "name": "Boban Marjanovic",
+    "number": 51,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Spurs",
+      "Pistons",
+      "Mavericks",
+      "Rockets"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "boban-marjanovic-pistons-2017-international",
+    "playerId": 408,
+    "name": "Boban Marjanovic",
+    "number": 51,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Spurs",
+      "Clippers",
+      "Mavericks",
+      "Rockets"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "rui-hachimura-lakers-2024-international",
+    "playerId": 643,
+    "name": "Rui Hachimura",
+    "number": 28,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "Japan",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "luc-longley-bulls-1997-international",
+    "playerId": 471,
+    "name": "Luc Longley",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 73,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "Australia",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "dillon-brooks-rockets-2025-international",
+    "playerId": 512,
+    "name": "Dillon Brooks",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Grizzlies",
+      "Suns"
+    ],
+    "rating": 65,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "yves-missi-pelicans-2027-international",
+    "playerId": 666,
+    "name": "Yves Missi",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "Cameroon",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "yves-missi-pelicans-2026-international",
+    "playerId": 666,
+    "name": "Yves Missi",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "Cameroon",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "dillon-brooks-grizzlies-2022-international",
+    "playerId": 512,
+    "name": "Dillon Brooks",
+    "number": 24,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Rockets",
+      "Suns"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "tacko-fall-celtics-2021-international",
+    "playerId": 409,
+    "name": "Tacko Fall",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cavaliers",
+      "76ers"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "Senegal",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "tacko-fall-celtics-2020-international",
+    "playerId": 409,
+    "name": "Tacko Fall",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cavaliers",
+      "76ers"
+    ],
+    "rating": 62,
+    "accolades": [],
+    "country": "Senegal",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
     "entryId": "zaccharie-risacher-mavericks-2027-international",
     "playerId": 667,
     "name": "Zaccharie Risacher",
@@ -1444,26 +3033,6 @@
     "rating": 54,
     "accolades": [],
     "country": "France",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2027
-  },
-  {
-    "entryId": "yves-missi-pelicans-2027-international",
-    "playerId": 666,
-    "name": "Yves Missi",
-    "number": 21,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Pelicans",
-    "teams": [
-      "Pelicans"
-    ],
-    "rating": 64,
-    "accolades": [],
-    "country": "Cameroon",
     "rings": 0,
     "draftYear": null,
     "season": 2027
@@ -1491,122 +3060,25 @@
     "season": 2027
   },
   {
-    "entryId": "luguentz-dort-hawks-2027-international",
-    "playerId": 606,
-    "name": "Luguentz Dort",
-    "number": 0,
-    "positions": [
-      "PF",
-      "SF",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Thunder"
-    ],
-    "rating": 56,
-    "accolades": [
-      "Champion",
-      "All-Defense"
-    ],
-    "country": "Canada",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2027
-  },
-  {
-    "entryId": "nickeil-alexander-walker-hawks-2026-international",
-    "playerId": 621,
-    "name": "Nickeil Alexander-Walker",
-    "number": 7,
+    "entryId": "gradey-dick-raptors-2026-international",
+    "playerId": 567,
+    "name": "Gradey Dick",
+    "number": 1,
     "positions": [
       "SG",
-      "PG"
+      "SF"
     ],
     "era": "2020s",
-    "team": "Hawks",
+    "team": "Raptors",
     "teams": [
-      "Hawks",
-      "Pelicans",
-      "Jazz",
-      "Timberwolves"
+      "Raptors",
+      "Clippers"
     ],
-    "rating": 83,
-    "accolades": [
-      "Most Improved"
-    ],
+    "rating": 50,
+    "accolades": [],
     "country": "Canada",
     "rings": 0,
     "draftYear": null,
     "season": 2026
-  },
-  {
-    "entryId": "nicolas-batum-clippers-2021-international",
-    "playerId": 622,
-    "name": "Nicolas Batum",
-    "number": 33,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Clippers",
-    "teams": [
-      "Clippers",
-      "Trail Blazers",
-      "Hornets"
-    ],
-    "rating": 85,
-    "accolades": [],
-    "country": "France",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2021
-  },
-  {
-    "entryId": "neemias-queta-celtics-2026-international",
-    "playerId": 619,
-    "name": "Neemias Queta",
-    "number": 88,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 85,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "Portugal",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2026
-  },
-  {
-    "entryId": "santi-aldama-mavericks-2027-international",
-    "playerId": 649,
-    "name": "Santi Aldama",
-    "number": 34,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Grizzlies"
-    ],
-    "rating": 80,
-    "accolades": [],
-    "country": "Spain",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2027
   }
 ]

@@ -8,7 +8,7 @@
       "PF",
       "C"
     ],
-    "era": "2000s",
+    "era": "1990s-2010s",
     "team": "Spurs",
     "teams": [
       "Spurs"
@@ -21,53 +21,85 @@
     ],
     "country": "U.S. Virgin Islands",
     "rings": 2,
+    "draftYear": null,
     "season": 2003
   },
   {
-    "entryId": "david-robinson-spurs-1995-spurs-vs-lakers",
+    "entryId": "shaquille-o-neal-lakers-2000-spurs-vs-lakers",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2009-spurs-vs-lakers",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "david-robinson-spurs-1999-spurs-vs-lakers",
     "playerId": 29,
     "name": "David Robinson",
     "number": 50,
     "positions": [
       "C"
     ],
-    "era": "1990s",
+    "era": "1990s-2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 95,
+    "rating": 92,
     "accolades": [
       "MVP",
-      "DPOY",
-      "Scoring Champ"
+      "Champion",
+      "DPOY"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 1995
-  },
-  {
-    "entryId": "tony-parker-spurs-2007-spurs-vs-lakers",
-    "playerId": 52,
-    "name": "Tony Parker",
-    "number": 9,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 91,
-    "accolades": [
-      "3x Champion",
-      "Finals MVP",
-      "2x All-Star"
-    ],
-    "country": "France",
-    "rings": 3,
-    "season": 2007
+    "rings": 1,
+    "draftYear": null,
+    "season": 1999
   },
   {
     "entryId": "manu-ginobili-spurs-2005-spurs-vs-lakers",
@@ -78,7 +110,7 @@
       "SG",
       "SF"
     ],
-    "era": "2000s",
+    "era": "2000s-2010s",
     "team": "Spurs",
     "teams": [
       "Spurs"
@@ -90,275 +122,8 @@
     ],
     "country": "Argentina",
     "rings": 2,
+    "draftYear": null,
     "season": 2005
-  },
-  {
-    "entryId": "kawhi-leonard-spurs-2016-spurs-vs-lakers",
-    "playerId": 42,
-    "name": "Kawhi Leonard",
-    "number": 2,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs",
-      "Raptors",
-      "Clippers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "Champion",
-      "Finals MVP",
-      "2x DPOY"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2016
-  },
-  {
-    "entryId": "george-gervin-spurs-1978-spurs-vs-lakers",
-    "playerId": 36,
-    "name": "George Gervin",
-    "number": 44,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1970s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Scoring Champ",
-      "2x All-NBA",
-      "2x All-ABA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1978
-  },
-  {
-    "entryId": "victor-wembanyama-spurs-2026-spurs-vs-lakers",
-    "playerId": 162,
-    "name": "Victor Wembanyama",
-    "number": 1,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 96,
-    "accolades": [
-      "DPOY",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "France",
-    "rings": 0,
-    "season": 2026
-  },
-  {
-    "entryId": "demar-derozan-raptors-2018-spurs-vs-lakers",
-    "playerId": 107,
-    "name": "DeMar DeRozan",
-    "number": 10,
-    "positions": [
-      "SG",
-      "SF",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Spurs",
-      "Bulls",
-      "Kings"
-    ],
-    "rating": 88,
-    "accolades": [
-      "2x All-NBA",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2018
-  },
-  {
-    "entryId": "kobe-bryant-lakers-2009-spurs-vs-lakers",
-    "playerId": 12,
-    "name": "Kobe Bryant",
-    "number": 24,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "season": 2009
-  },
-  {
-    "entryId": "magic-johnson-lakers-1987-spurs-vs-lakers",
-    "playerId": 6,
-    "name": "Magic Johnson",
-    "number": 32,
-    "positions": [
-      "PG",
-      "SF",
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 97,
-    "accolades": [
-      "MVP",
-      "4x Champion",
-      "3x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "season": 1987
-  },
-  {
-    "entryId": "kareem-abdul-jabbar-lakers-1977-spurs-vs-lakers",
-    "playerId": 3,
-    "name": "Kareem Abdul-Jabbar",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "1970s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Bucks"
-    ],
-    "rating": 96,
-    "accolades": [
-      "5x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 1977
-  },
-  {
-    "entryId": "shaquille-o-neal-lakers-2000-spurs-vs-lakers",
-    "playerId": 11,
-    "name": "Shaquille O'Neal",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Magic",
-      "Heat"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2000
-  },
-  {
-    "entryId": "jerry-west-lakers-1966-spurs-vs-lakers",
-    "playerId": 15,
-    "name": "Jerry West",
-    "number": 44,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1960s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 94,
-    "accolades": [
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1966
-  },
-  {
-    "entryId": "elgin-baylor-lakers-1961-spurs-vs-lakers",
-    "playerId": 31,
-    "name": "Elgin Baylor",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "1960s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 93,
-    "accolades": [
-      "3x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1961
-  },
-  {
-    "entryId": "wilt-chamberlain-warriors-1964-spurs-vs-lakers",
-    "playerId": 4,
-    "name": "Wilt Chamberlain",
-    "number": 13,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "76ers",
-      "Lakers"
-    ],
-    "rating": 96,
-    "accolades": [
-      "MVP",
-      "5x Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1964
   },
   {
     "entryId": "pau-gasol-lakers-2009-spurs-vs-lakers",
@@ -369,7 +134,7 @@
       "C",
       "PF"
     ],
-    "era": "2000s",
+    "era": "2000s-2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -385,6 +150,473 @@
     ],
     "country": "Spain",
     "rings": 1,
+    "draftYear": null,
     "season": 2009
+  },
+  {
+    "entryId": "tony-parker-spurs-2007-spurs-vs-lakers",
+    "playerId": 52,
+    "name": "Tony Parker",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hornets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "2x All-Star"
+    ],
+    "country": "France",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "kawhi-leonard-spurs-2013-spurs-vs-lakers",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 90,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2013
+  },
+  {
+    "entryId": "andrew-bynum-lakers-2012-spurs-vs-lakers",
+    "playerId": 1603,
+    "name": "Andrew Bynum",
+    "number": 17,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "",
+    "rings": 2,
+    "draftYear": 2005,
+    "season": 2012
+  },
+  {
+    "entryId": "lamar-odom-lakers-2010-spurs-vs-lakers",
+    "playerId": 378,
+    "name": "Lamar Odom",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Clippers",
+      "Heat",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "dwight-howard-lakers-2013-spurs-vs-lakers",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x DPOY",
+      "7x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "bruce-bowen-spurs-2005-spurs-vs-lakers",
+    "playerId": 111,
+    "name": "Bruce Bowen",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Heat",
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "5x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "gary-payton-lakers-2004-spurs-vs-lakers",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "SuperSonics",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 87,
+    "accolades": [
+      "DPOY",
+      "9x All-NBA",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "robert-horry-lakers-2002-spurs-vs-lakers",
+    "playerId": 112,
+    "name": "Robert Horry",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Rockets",
+      "Spurs"
+    ],
+    "rating": 87,
+    "accolades": [
+      "5x Champion"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "ron-artest-lakers-2010-spurs-vs-lakers",
+    "playerId": 639,
+    "name": "Ron Artest",
+    "number": 37,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Bulls",
+      "Pacers",
+      "Kings",
+      "Rockets",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "DPOY",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "danny-green-spurs-2013-spurs-vs-lakers",
+    "playerId": 113,
+    "name": "Danny Green",
+    "number": 4,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Cavaliers",
+      "Raptors",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "derek-anderson-spurs-2001-spurs-vs-lakers",
+    "playerId": 493,
+    "name": "Derek Anderson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Cavaliers",
+      "Clippers",
+      "Trail Blazers",
+      "Rockets",
+      "Bobcats"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "karl-malone-lakers-2004-spurs-vs-lakers",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 11,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Jazz"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x MVP",
+      "14x All-NBA",
+      "14x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "mario-elie-spurs-1999-spurs-vs-lakers",
+    "playerId": 2205,
+    "name": "Mario Elie",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Warriors",
+      "Trail Blazers",
+      "Rockets",
+      "Suns"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1985,
+    "season": 1999
+  },
+  {
+    "entryId": "robert-horry-spurs-2005-spurs-vs-lakers",
+    "playerId": 112,
+    "name": "Robert Horry",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Rockets",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "6x Champion"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "terry-porter-spurs-2000-spurs-vs-lakers",
+    "playerId": 137,
+    "name": "Terry Porter",
+    "number": 30,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Trail Blazers",
+      "Timberwolves",
+      "Heat"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "trevor-ariza-lakers-2009-spurs-vs-lakers",
+    "playerId": 1118,
+    "name": "Trevor Ariza",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Knicks",
+      "Magic",
+      "Rockets",
+      "Hornets",
+      "Wizards",
+      "Trail Blazers",
+      "Heat"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2009
+  },
+  {
+    "entryId": "hedo-t-rko-lu-spurs-2004-spurs-vs-lakers",
+    "playerId": 5323,
+    "name": "Hedo Türkoğlu",
+    "number": 14,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Kings",
+      "Magic",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2004
+  },
+  {
+    "entryId": "rick-fox-lakers-2001-spurs-vs-lakers",
+    "playerId": 2375,
+    "name": "Rick Fox",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1991,
+    "season": 2001
   }
 ]

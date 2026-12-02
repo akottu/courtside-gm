@@ -19,7 +19,7 @@ import pandas as pd
 
 H = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(H, "repo", "Data")
-GAME = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, "../../..")
+GAME = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/courtside-gm"
 CURRENT = 2027  # the season under way
 
 s = pd.read_csv(os.path.join(H, "season_ratings2.csv"))
@@ -27,10 +27,8 @@ ids = json.load(open(os.path.join(H, "player_ids.json")))  # game id -> bbref id
 game_of = {v: int(k) for k, v in ids.items()}
 players = {p["id"]: p for p in json.load(open(os.path.join(GAME, "src/content/players.json")))}
 
-# Who gets versions.
-rot = s[(s.q <= 8) & ((s.g >= 20) | ((s.season == CURRENT) & (s.g >= 10)))]
-keep = set(rot.player_id) | set(game_of)
-s = s[s.player_id.isin(keep)].copy()
+# Everyone who ever played gets versions; "rot" marks a rotation season (a top-8-per-team
+# score with 20+ games; this season, 10+), which the pools' rules lean on.
 s["rot"] = [(q <= 8) and (g >= 20 or (y == CURRENT and g >= 10)) for q, g, y in zip(s.q, s.g, s.season)]
 
 # Team by impact for split seasons.
@@ -48,6 +46,7 @@ abbr = pd.read_csv(os.path.join(D, "Team Abbrev.csv"))
 full_name = {(r.season, r.lg, r.abbreviation): r.team for r in abbr.itertuples()}
 TWO_WORD = ("Trail Blazers", "Red Skins")
 def nickname(full):
+    if full == "Spirits of St. Louis": return "Spirits"
     for t in TWO_WORD:
         if full.endswith(t): return t
     return full.split()[-1]
@@ -151,8 +150,29 @@ for r in s.itertuples():
         hon[(r.season, r.player_id)].append("TITLE")
 
 career = pd.read_csv(os.path.join(D, "Player Career Info.csv")).drop_duplicates("player_id").set_index("player_id")
-draft = pd.read_csv(os.path.join(D, "Draft Pick History.csv"))
-draft = draft[draft.lg == "NBA"].sort_values("season").drop_duplicates("player_id").set_index("player_id").season
+dr = pd.read_csv(os.path.join(D, "Draft Pick History.csv"))
+dr = dr[dr.lg == "NBA"].sort_values("season").drop_duplicates("player_id").set_index("player_id")
+draft = dr.season
+
+# 50-40-90 seasons: 50% from the field, 40% from three, 90% at the line, on the league's
+# minimums for those leaders (300 field goals, 55 threes, 125 free throws made).
+tot = pd.read_csv(os.path.join(D, "Player Totals.csv"))
+tot = tot[tot.team.str.match(r"^\dTM$|^TOT$", na=False) | ~tot.duplicated(["season", "lg", "player_id"], keep=False)]
+club = set()
+for r in tot.itertuples():
+    try:
+        if (r.fg_percent >= 0.5 and r.x3p_percent >= 0.4 and r.ft_percent >= 0.9
+                and r.fg >= 300 and r.x3p >= 55 and r.ft >= 125):
+            club.add((r.season, r.player_id))
+    except TypeError:
+        pass
+
+# Players the game didn't have get ids from 1000 up, kept in new_ids.json so they never change.
+NEW = os.path.join(H, "new_ids.json")
+new_ids = json.load(open(NEW)) if os.path.exists(NEW) else {}
+for pid in sorted(set(s.player_id) - set(game_of) - set(new_ids)):
+    new_ids[pid] = 1000 + len(new_ids)
+json.dump(new_ids, open(NEW, "w"))
 
 # Accolades as of a season: the most notable counts so far.
 LABEL = [("MVP", "MVP", "MVP"), ("TITLE", "Champion", "Champion"), ("FMVP", "Finals MVP", "Finals MVP"),
@@ -181,10 +201,15 @@ for pid, rows in s.sort_values("season").groupby("player_id", sort=False):
     gp = players.get(game_of.get(pid, -1))
     c = career.loc[pid] if pid in career.index else None
     persons[pid] = {
-        "id": game_of.get(pid),
+        "id": game_of.get(pid) or new_ids[pid],
+        "new": pid not in game_of,
+        "pick": int(dr.loc[pid].overall_pick) if pid in dr.index and pd.notna(dr.loc[pid].overall_pick) else None,
+        "round": int(dr.loc[pid]["round"]) if pid in dr.index and pd.notna(dr.loc[pid]["round"]) else None,
         "name": gp["name"] if gp else rows.player.iloc[-1],
         "draftYear": int(draft[pid]) if pid in draft.index else None,
         "hof": bool(c is not None and c.hof == True),
+        # Went to an American college: almost always American (the game's own players keep their country).
+        "usCollege": bool(c is not None and isinstance(c.colleges, str) and c.colleges.strip() != ""),
         "from": int(rows.season.min()), "to": int(rows.season.max()),
     }
     counts = defaultdict(int)
@@ -201,6 +226,8 @@ for pid, rows in s.sort_values("season").groupby("player_id", sort=False):
             "r": season_rating(r), "partial": r.season == CURRENT, "g": int(r.g), "mp": int(r.mp) if pd.notna(r.mp) else 0, "rot": bool(r.rot),
             "acc": accolades(counts), "titles": counts.get("TITLE", 0),
             "labels": [l for l in (r.labels.split(", ") if isinstance(r.labels, str) else [])],
+            # That season's honours: MVP, ABA MVP, DPOY, ROY, SMOY, MIP, ALLNBA, ALLABA, ALLDEF, ALLSTAR, FMVP, SCORING, TITLE; C504090.
+            "hon": list(dict.fromkeys(hon.get((r.season, pid), []))) + (["C504090"] if (r.season, pid) in club else []),
         })
 
 json.dump({"persons": persons, "versions": versions}, open(os.path.join(H, "versions.json"), "w"), ensure_ascii=False)

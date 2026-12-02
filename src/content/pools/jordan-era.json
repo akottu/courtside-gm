@@ -7,7 +7,7 @@
     "positions": [
       "SG"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -21,7 +21,33 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": 1984,
     "season": 1991
+  },
+  {
+    "entryId": "larry-bird-celtics-1986-jordan-era",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1986
   },
   {
     "entryId": "hakeem-olajuwon-rockets-1994-jordan-era",
@@ -31,10 +57,11 @@
     "positions": [
       "C"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Rockets",
     "teams": [
-      "Rockets"
+      "Rockets",
+      "Raptors"
     ],
     "rating": 97,
     "accolades": [
@@ -44,32 +71,162 @@
     ],
     "country": "Nigeria",
     "rings": 1,
+    "draftYear": null,
     "season": 1994
   },
   {
-    "entryId": "shaquille-o-neal-lakers-1998-jordan-era",
-    "playerId": 11,
-    "name": "Shaquille O'Neal",
-    "number": 34,
+    "entryId": "magic-johnson-lakers-1987-jordan-era",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "david-robinson-spurs-1995-jordan-era",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
     "positions": [
       "C"
     ],
-    "era": "1990s",
-    "team": "Lakers",
+    "era": "1990s-2000s",
+    "team": "Spurs",
     "teams": [
-      "Lakers",
-      "Magic",
-      "Heat"
+      "Spurs"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
-      "Scoring Champ",
-      "5x All-NBA",
-      "Rookie of the Year"
+      "MVP",
+      "DPOY",
+      "Scoring Champ"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1998
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1996-jordan-era",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "charles-barkley-suns-1993-jordan-era",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "76ers",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "8x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1993
+  },
+  {
+    "entryId": "clyde-drexler-trail-blazers-1992-jordan-era",
+    "playerId": 37,
+    "name": "Clyde Drexler",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "4x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "kareem-abdul-jabbar-lakers-1985-jordan-era",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Bucks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "6x MVP",
+      "4x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1985
   },
   {
     "entryId": "karl-malone-jazz-1997-jordan-era",
@@ -80,7 +237,7 @@
       "PF",
       "C"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Jazz",
     "teams": [
       "Jazz",
@@ -94,6 +251,7 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1997
   },
   {
@@ -106,7 +264,7 @@
       "PF",
       "C"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "76ers",
     "teams": [
       "76ers",
@@ -120,54 +278,62 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 1984,
     "season": 1990
   },
   {
-    "entryId": "scottie-pippen-bulls-1996-jordan-era",
-    "playerId": 28,
-    "name": "Scottie Pippen",
-    "number": 33,
+    "entryId": "gary-payton-supersonics-1998-jordan-era",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
     "positions": [
-      "SF",
       "PG"
     ],
-    "era": "1990s",
-    "team": "Bulls",
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
     "teams": [
-      "Bulls"
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
     ],
-    "rating": 95,
+    "rating": 93,
     "accolades": [
-      "4x Champion",
-      "5x All-NBA",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "season": 1996
-  },
-  {
-    "entryId": "david-robinson-spurs-1995-jordan-era",
-    "playerId": 29,
-    "name": "David Robinson",
-    "number": 50,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
       "DPOY",
-      "Scoring Champ"
+      "5x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1995
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "penny-hardaway-magic-1996-jordan-era",
+    "playerId": 76,
+    "name": "Penny Hardaway",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
   },
   {
     "entryId": "isiah-thomas-pistons-1985-jordan-era",
@@ -177,7 +343,7 @@
     "positions": [
       "PG"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Pistons",
     "teams": [
       "Pistons"
@@ -189,6 +355,7 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1985
   },
   {
@@ -199,7 +366,7 @@
     "positions": [
       "PG"
     ],
-    "era": "1980s",
+    "era": "1980s-2000s",
     "team": "Jazz",
     "teams": [
       "Jazz"
@@ -210,53 +377,66 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1988
   },
   {
-    "entryId": "patrick-ewing-knicks-1989-jordan-era",
-    "playerId": 30,
-    "name": "Patrick Ewing",
-    "number": 33,
+    "entryId": "shaquille-o-neal-magic-1995-jordan-era",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 32,
     "positions": [
       "C"
     ],
-    "era": "1980s",
-    "team": "Knicks",
+    "era": "1990s-2010s",
+    "team": "Magic",
     "teams": [
-      "Knicks"
+      "Magic",
+      "Lakers",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
     ],
-    "rating": 91,
+    "rating": 92,
     "accolades": [
+      "Scoring Champ",
       "2x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "Jamaica",
-    "rings": 0,
-    "season": 1989
-  },
-  {
-    "entryId": "clyde-drexler-trail-blazers-1992-jordan-era",
-    "playerId": 37,
-    "name": "Clyde Drexler",
-    "number": 22,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Rockets"
-    ],
-    "rating": 94,
-    "accolades": [
-      "4x All-NBA",
-      "6x All-Star"
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1992
+    "draftYear": 1992,
+    "season": 1995
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-1998-jordan-era",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "5x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1998
   },
   {
     "entryId": "dominique-wilkins-hawks-1986-jordan-era",
@@ -266,10 +446,13 @@
     "positions": [
       "SF"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Hawks",
     "teams": [
-      "Hawks"
+      "Hawks",
+      "Celtics",
+      "Spurs",
+      "Magic"
     ],
     "rating": 91,
     "accolades": [
@@ -279,102 +462,8 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1986
-  },
-  {
-    "entryId": "dennis-rodman-bulls-1996-jordan-era",
-    "playerId": 183,
-    "name": "Dennis Rodman",
-    "number": 91,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1990s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Pistons",
-      "Spurs"
-    ],
-    "rating": 85,
-    "accolades": [
-      "3x Champion",
-      "2x DPOY",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "season": 1996
-  },
-  {
-    "entryId": "chris-mullin-warriors-1989-jordan-era",
-    "playerId": 331,
-    "name": "Chris Mullin",
-    "number": 17,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1980s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Pacers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1989
-  },
-  {
-    "entryId": "gary-payton-supersonics-1998-jordan-era",
-    "playerId": 59,
-    "name": "Gary Payton",
-    "number": 20,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "SuperSonics",
-    "teams": [
-      "SuperSonics"
-    ],
-    "rating": 93,
-    "accolades": [
-      "DPOY",
-      "5x All-NBA",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1998
-  },
-  {
-    "entryId": "reggie-miller-pacers-1995-jordan-era",
-    "playerId": 58,
-    "name": "Reggie Miller",
-    "number": 31,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers"
-    ],
-    "rating": 91,
-    "accolades": [
-      "All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1995
   },
   {
     "entryId": "grant-hill-pistons-1997-jordan-era",
@@ -384,12 +473,13 @@
     "positions": [
       "SF"
     ],
-    "era": "1990s",
+    "era": "1990s-2010s",
     "team": "Pistons",
     "teams": [
       "Pistons",
       "Magic",
-      "Suns"
+      "Suns",
+      "Clippers"
     ],
     "rating": 91,
     "accolades": [
@@ -399,75 +489,33 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1997
   },
   {
-    "entryId": "alonzo-mourning-hornets-1994-jordan-era",
-    "playerId": 85,
-    "name": "Alonzo Mourning",
-    "number": 33,
+    "entryId": "james-worthy-lakers-1988-jordan-era",
+    "playerId": 272,
+    "name": "James Worthy",
+    "number": 42,
     "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets",
-      "Heat"
-    ],
-    "rating": 86,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1994
-  },
-  {
-    "entryId": "dikembe-mutombo-nuggets-1994-jordan-era",
-    "playerId": 86,
-    "name": "Dikembe Mutombo",
-    "number": 55,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets",
-      "Hawks",
-      "76ers"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1994
-  },
-  {
-    "entryId": "shawn-kemp-supersonics-1996-jordan-era",
-    "playerId": 358,
-    "name": "Shawn Kemp",
-    "number": 40,
-    "positions": [
+      "SF",
       "PF"
     ],
-    "era": "1990s",
-    "team": "SuperSonics",
+    "era": "1980s-1990s",
+    "team": "Lakers",
     "teams": [
-      "SuperSonics",
-      "Cavaliers"
+      "Lakers"
     ],
-    "rating": 90,
+    "rating": 91,
     "accolades": [
-      "3x All-NBA",
-      "4x All-Star"
+      "3x Champion",
+      "Finals MVP",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 1996
+    "rings": 3,
+    "draftYear": null,
+    "season": 1988
   },
   {
     "entryId": "joe-dumars-pistons-1989-jordan-era",
@@ -477,7 +525,7 @@
     "positions": [
       "SG"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Pistons",
     "teams": [
       "Pistons"
@@ -490,45 +538,259 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": null,
     "season": 1989
   },
   {
-    "entryId": "penny-hardaway-magic-1996-jordan-era",
-    "playerId": 76,
-    "name": "Penny Hardaway",
-    "number": 1,
+    "entryId": "kevin-mchale-celtics-1987-jordan-era",
+    "playerId": 266,
+    "name": "Kevin McHale",
+    "number": 32,
     "positions": [
-      "PG",
-      "SG"
+      "PF",
+      "C"
     ],
-    "era": "1990s",
-    "team": "Magic",
+    "era": "1980s-1990s",
+    "team": "Celtics",
     "teams": [
-      "Magic",
-      "Suns"
+      "Celtics"
     ],
-    "rating": 93,
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "All-NBA",
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1989-jordan-era",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
     "accolades": [
       "2x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "reggie-miller-pacers-1995-jordan-era",
+    "playerId": 58,
+    "name": "Reggie Miller",
+    "number": 31,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
       "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1996
+    "draftYear": null,
+    "season": 1995
   },
   {
-    "entryId": "tim-hardaway-warriors-1991-jordan-era",
+    "entryId": "sidney-moncrief-bucks-1985-jordan-era",
+    "playerId": 100,
+    "name": "Sidney Moncrief",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x DPOY",
+      "4x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "tim-duncan-spurs-1998-jordan-era",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "tim-hardaway-heat-1997-jordan-era",
     "playerId": 83,
     "name": "Tim Hardaway",
     "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "1990s",
-    "team": "Warriors",
+    "era": "1990s-2000s",
+    "team": "Heat",
     "teams": [
+      "Heat",
       "Warriors",
-      "Heat"
+      "Mavericks",
+      "Pacers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "alvin-robertson-spurs-1986-jordan-era",
+    "playerId": 4606,
+    "name": "Alvin Robertson",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Bucks",
+      "Pistons",
+      "Raptors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1986
+  },
+  {
+    "entryId": "bernard-king-knicks-1985-jordan-era",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Jazz",
+      "Warriors",
+      "Bullets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "dikembe-mutombo-hawks-1997-jordan-era",
+    "playerId": 86,
+    "name": "Dikembe Mutombo",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Nuggets",
+      "76ers",
+      "Nets",
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x DPOY",
+      "4x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "doc-rivers-hawks-1988-jordan-era",
+    "playerId": 4602,
+    "name": "Doc Rivers",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Clippers",
+      "Knicks",
+      "Spurs"
     ],
     "rating": 90,
     "accolades": [
@@ -536,7 +798,88 @@
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1991
+    "draftYear": 1983,
+    "season": 1988
+  },
+  {
+    "entryId": "eddie-jones-lakers-1998-jordan-era",
+    "playerId": 367,
+    "name": "Eddie Jones",
+    "number": 6,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hornets",
+      "Heat",
+      "Grizzlies",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "fat-lever-nuggets-1988-jordan-era",
+    "playerId": 360,
+    "name": "Fat Lever",
+    "number": 12,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Trail Blazers",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "horace-grant-bulls-1992-jordan-era",
+    "playerId": 361,
+    "name": "Horace Grant",
+    "number": 54,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Magic",
+      "SuperSonics",
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1992
   },
   {
     "entryId": "kevin-johnson-suns-1990-jordan-era",
@@ -546,7 +889,7 @@
     "positions": [
       "PG"
     ],
-    "era": "1990s",
+    "era": "1980s-2000s",
     "team": "Suns",
     "teams": [
       "Suns"
@@ -559,52 +902,1566 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1990
   },
   {
-    "entryId": "mitch-richmond-warriors-1991-jordan-era",
-    "playerId": 102,
-    "name": "Mitch Richmond",
-    "number": 23,
+    "entryId": "mark-price-cavaliers-1992-jordan-era",
+    "playerId": 142,
+    "name": "Mark Price",
+    "number": 25,
     "positions": [
-      "SG"
+      "PG"
     ],
-    "era": "1990s",
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bullets",
+      "Warriors",
+      "Magic"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "maurice-cheeks-76ers-1986-jordan-era",
+    "playerId": 348,
+    "name": "Maurice Cheeks",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Spurs",
+      "Knicks",
+      "Hawks",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "2x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "mookie-blaylock-hawks-1994-jordan-era",
+    "playerId": 141,
+    "name": "Mookie Blaylock",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Nets",
+      "Warriors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "moses-malone-76ers-1985-jordan-era",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 2,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Stars",
+      "Spirits",
+      "Rockets",
+      "Bullets",
+      "Hawks",
+      "Bucks",
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "shawn-kemp-supersonics-1996-jordan-era",
+    "playerId": 358,
+    "name": "Shawn Kemp",
+    "number": 40,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Cavaliers",
+      "Trail Blazers",
+      "Magic"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "terrell-brandon-cavaliers-1996-jordan-era",
+    "playerId": 370,
+    "name": "Terrell Brandon",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bucks",
+      "Timberwolves"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "terry-cummings-bucks-1985-jordan-era",
+    "playerId": 426,
+    "name": "Terry Cummings",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Clippers",
+      "Spurs",
+      "SuperSonics",
+      "76ers",
+      "Warriors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "terry-porter-trail-blazers-1991-jordan-era",
+    "playerId": 137,
+    "name": "Terry Porter",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Timberwolves",
+      "Heat",
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "tim-hardaway-warriors-1991-jordan-era",
+    "playerId": 83,
+    "name": "Tim Hardaway",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
     "team": "Warriors",
     "teams": [
       "Warriors",
-      "Kings",
-      "Wizards"
+      "Heat",
+      "Mavericks",
+      "Pacers"
     ],
-    "rating": 84,
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "adrian-dantley-jazz-1985-jordan-era",
+    "playerId": 98,
+    "name": "Adrian Dantley",
+    "number": 4,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Braves",
+      "Lakers",
+      "Pistons",
+      "Mavericks",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Scoring Champ",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "alex-english-nuggets-1985-jordan-era",
+    "playerId": 101,
+    "name": "Alex English",
+    "number": 2,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Bucks",
+      "Pacers",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "alvin-robertson-bucks-1991-jordan-era",
+    "playerId": 4606,
+    "name": "Alvin Robertson",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Spurs",
+      "Pistons",
+      "Raptors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1991
+  },
+  {
+    "entryId": "brad-daugherty-cavaliers-1992-jordan-era",
+    "playerId": 1944,
+    "name": "Brad Daugherty",
+    "number": 43,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1992
+  },
+  {
+    "entryId": "byron-scott-lakers-1988-jordan-era",
+    "playerId": 532,
+    "name": "Byron Scott",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Pacers",
+      "Grizzlies"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "charles-oakley-knicks-1994-jordan-era",
+    "playerId": 465,
+    "name": "Charles Oakley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bulls",
+      "Raptors",
+      "Wizards",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "chris-mullin-warriors-1989-jordan-era",
+    "playerId": 331,
+    "name": "Chris Mullin",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "chris-webber-bullets-1997-jordan-era",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "Wizards",
+      "Kings",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "clyde-drexler-rockets-1996-jordan-era",
+    "playerId": 37,
+    "name": "Clyde Drexler",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "5x All-NBA",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "dan-majerle-suns-1992-jordan-era",
+    "playerId": 140,
+    "name": "Dan Majerle",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Cavaliers",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "dana-barros-76ers-1995-jordan-era",
+    "playerId": 430,
+    "name": "Dana Barros",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "SuperSonics",
+      "Celtics",
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "dennis-rodman-pistons-1989-jordan-era",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 10,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Spurs",
+      "Bulls",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "derek-harper-mavericks-1987-jordan-era",
+    "playerId": 554,
+    "name": "Derek Harper",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Knicks",
+      "Magic",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "derrick-coleman-nets-1993-jordan-era",
+    "playerId": 363,
+    "name": "Derrick Coleman",
+    "number": 44,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Hornets",
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "glen-rice-hornets-1997-jordan-era",
+    "playerId": 103,
+    "name": "Glen Rice",
+    "number": 41,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Heat",
+      "Lakers",
+      "Knicks",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "hersey-hawkins-76ers-1991-jordan-era",
+    "playerId": 570,
+    "name": "Hersey Hawkins",
+    "number": 33,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Hornets",
+      "SuperSonics",
+      "Bulls"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "hersey-hawkins-supersonics-1998-jordan-era",
+    "playerId": 570,
+    "name": "Hersey Hawkins",
+    "number": 33,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "76ers",
+      "Hornets",
+      "Bulls"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "horace-grant-magic-1996-jordan-era",
+    "playerId": 361,
+    "name": "Horace Grant",
+    "number": 54,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bulls",
+      "SuperSonics",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x Champion",
+      "All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "jack-sikma-supersonics-1985-jordan-era",
+    "playerId": 318,
+    "name": "Jack Sikma",
+    "number": 43,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "7x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "jeff-hornacek-suns-1992-jordan-era",
+    "playerId": 199,
+    "name": "Jeff Hornacek",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "76ers",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "john-starks-knicks-1994-jordan-era",
+    "playerId": 467,
+    "name": "John Starks",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "julius-erving-76ers-1985-jordan-era",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Squires",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "MVP",
+      "3x Champion",
+      "3x ABA MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "larry-nance-suns-1985-jordan-era",
+    "playerId": 432,
+    "name": "Larry Nance",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "larry-nance-cavaliers-1989-jordan-era",
+    "playerId": 432,
+    "name": "Larry Nance",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "mark-aguirre-mavericks-1988-jordan-era",
+    "playerId": 425,
+    "name": "Mark Aguirre",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Pistons",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "michael-cooper-lakers-1987-jordan-era",
+    "playerId": 613,
+    "name": "Michael Cooper",
+    "number": 21,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x Champion",
+      "DPOY",
+      "7x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "mitch-richmond-kings-1995-jordan-era",
+    "playerId": 102,
+    "name": "Mitch Richmond",
+    "number": 2,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Wizards",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "nate-mcmillan-supersonics-1993-jordan-era",
+    "playerId": 3826,
+    "name": "Nate McMillan",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1993
+  },
+  {
+    "entryId": "nick-anderson-magic-1995-jordan-era",
+    "playerId": 1095,
+    "name": "Nick Anderson",
+    "number": 25,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Kings",
+      "Grizzlies"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1995
+  },
+  {
+    "entryId": "paul-pressey-bucks-1985-jordan-era",
+    "playerId": 4442,
+    "name": "Paul Pressey",
+    "number": 25,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Spurs",
+      "Warriors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1985
+  },
+  {
+    "entryId": "reggie-lewis-celtics-1992-jordan-era",
+    "playerId": 635,
+    "name": "Reggie Lewis",
+    "number": 35,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "ron-harper-cavaliers-1989-jordan-era",
+    "playerId": 640,
+    "name": "Ron Harper",
+    "number": 4,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "sleepy-floyd-warriors-1987-jordan-era",
+    "playerId": 650,
+    "name": "Sleepy Floyd",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Rockets",
+      "Spurs",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "adrian-dantley-pistons-1988-jordan-era",
+    "playerId": 98,
+    "name": "Adrian Dantley",
+    "number": 45,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Braves",
+      "Lakers",
+      "Jazz",
+      "Mavericks",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Scoring Champ",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "alonzo-mourning-heat-1996-jordan-era",
+    "playerId": 85,
+    "name": "Alonzo Mourning",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "Nets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "anthony-mason-hornets-1997-jordan-era",
+    "playerId": 466,
+    "name": "Anthony Mason",
+    "number": 14,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Nuggets",
+      "Knicks",
+      "Heat",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Sixth Man of the Year",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-1998-jordan-era",
+    "playerId": 357,
+    "name": "Arvydas Sabonis",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "bill-laimbeer-pistons-1987-jordan-era",
+    "playerId": 356,
+    "name": "Bill Laimbeer",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Cavaliers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "brevin-knight-cavaliers-1998-jordan-era",
+    "playerId": 3353,
+    "name": "Brevin Knight",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Hawks",
+      "Grizzlies",
+      "Bucks",
+      "Bobcats",
+      "Clippers",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 1998
+  },
+  {
+    "entryId": "calvin-natt-nuggets-1985-jordan-era",
+    "playerId": 4068,
+    "name": "Calvin Natt",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Nets",
+      "Trail Blazers",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1985
+  },
+  {
+    "entryId": "charlie-ward-knicks-1998-jordan-era",
+    "playerId": 5451,
+    "name": "Charlie Ward",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 1998
+  },
+  {
+    "entryId": "chris-webber-warriors-1994-jordan-era",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bullets",
+      "Wizards",
+      "Kings",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 88,
     "accolades": [
       "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1991
+    "draftYear": null,
+    "season": 1994
   },
   {
-    "entryId": "rasheed-wallace-trail-blazers-1998-jordan-era",
-    "playerId": 87,
-    "name": "Rasheed Wallace",
-    "number": 30,
+    "entryId": "christian-laettner-hawks-1997-jordan-era",
+    "playerId": 3425,
+    "name": "Christian Laettner",
+    "number": 32,
     "positions": [
       "PF",
       "C"
     ],
-    "era": "1990s",
-    "team": "Trail Blazers",
+    "era": "1990s-2000s",
+    "team": "Hawks",
     "teams": [
-      "Trail Blazers",
+      "Hawks",
+      "Timberwolves",
       "Pistons",
-      "Celtics"
+      "Mavericks",
+      "Wizards",
+      "Heat"
     ],
-    "rating": 85,
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1997
+  },
+  {
+    "entryId": "dale-ellis-supersonics-1989-jordan-era",
+    "playerId": 139,
+    "name": "Dale Ellis",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Mavericks",
+      "Bucks",
+      "Spurs",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "danny-ainge-celtics-1988-jordan-era",
+    "playerId": 547,
+    "name": "Danny Ainge",
+    "number": 44,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Trail Blazers",
+      "Suns"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "danny-manning-clippers-1992-jordan-era",
+    "playerId": 431,
+    "name": "Danny Manning",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Suns",
+      "Bucks",
+      "Jazz",
+      "Mavericks",
+      "Pistons"
+    ],
+    "rating": 88,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 1998
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "dennis-johnson-celtics-1986-jordan-era",
+    "playerId": 321,
+    "name": "Dennis Johnson",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "SuperSonics",
+      "Suns"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "dennis-rodman-spurs-1995-jordan-era",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 10,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Pistons",
+      "Bulls",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "2x DPOY",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "detlef-schrempf-pacers-1992-jordan-era",
+    "playerId": 200,
+    "name": "Detlef Schrempf",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Mavericks",
+      "SuperSonics",
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "detlef-schrempf-supersonics-1995-jordan-era",
+    "playerId": 200,
+    "name": "Detlef Schrempf",
+    "number": 11,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Mavericks",
+      "Pacers",
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "2x Sixth Man",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "dikembe-mutombo-nuggets-1994-jordan-era",
+    "playerId": 86,
+    "name": "Dikembe Mutombo",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Hawks",
+      "76ers",
+      "Nets",
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
   },
   {
     "entryId": "glen-rice-heat-1995-jordan-era",
@@ -614,18 +2471,181 @@
     "positions": [
       "SF"
     ],
-    "era": "1990s",
+    "era": "1990s-2000s",
     "team": "Heat",
     "teams": [
       "Heat",
       "Hornets",
-      "Lakers"
+      "Lakers",
+      "Knicks",
+      "Rockets",
+      "Clippers"
     ],
     "rating": 88,
     "accolades": [],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1995
+  },
+  {
+    "entryId": "jason-kidd-mavericks-1996-jordan-era",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Nets",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "jason-kidd-suns-1998-jordan-era",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Nets",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "jeff-hornacek-jazz-1995-jordan-era",
+    "playerId": 199,
+    "name": "Jeff Hornacek",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Suns",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "kenny-anderson-nets-1994-jordan-era",
+    "playerId": 468,
+    "name": "Kenny Anderson",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Hornets",
+      "Trail Blazers",
+      "Celtics",
+      "SuperSonics",
+      "Pacers",
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "kenny-anderson-trail-blazers-1997-jordan-era",
+    "playerId": 468,
+    "name": "Kenny Anderson",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nets",
+      "Hornets",
+      "Celtics",
+      "SuperSonics",
+      "Pacers",
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "kevin-garnett-timberwolves-1997-jordan-era",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 21,
+    "positions": [
+      "SF",
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics",
+      "Nets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 1997
   },
   {
     "entryId": "larry-johnson-hornets-1993-jordan-era",
@@ -636,7 +2656,7 @@
       "PF",
       "SF"
     ],
-    "era": "1990s",
+    "era": "1990s-2000s",
     "team": "Hornets",
     "teams": [
       "Hornets",
@@ -650,30 +2670,7 @@
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1993
-  },
-  {
-    "entryId": "derrick-coleman-nets-1993-jordan-era",
-    "playerId": 363,
-    "name": "Derrick Coleman",
-    "number": 44,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s",
-    "team": "Nets",
-    "teams": [
-      "Nets",
-      "76ers",
-      "Hornets"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
+    "draftYear": null,
     "season": 1993
   },
   {
@@ -685,7 +2682,7 @@
       "SG",
       "SF"
     ],
-    "era": "1990s",
+    "era": "1990s-2000s",
     "team": "Warriors",
     "teams": [
       "Warriors",
@@ -700,52 +2697,359 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1994
   },
   {
-    "entryId": "mark-price-cavaliers-1992-jordan-era",
-    "playerId": 142,
-    "name": "Mark Price",
-    "number": 25,
+    "entryId": "mark-eaton-jazz-1985-jordan-era",
+    "playerId": 2164,
+    "name": "Mark Eaton",
+    "number": 53,
     "positions": [
-      "PG"
+      "C"
     ],
-    "era": "1990s",
-    "team": "Cavaliers",
+    "era": "1980s-1990s",
+    "team": "Jazz",
     "teams": [
-      "Cavaliers"
+      "Jazz"
     ],
-    "rating": 90,
+    "rating": 88,
     "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
+      "DPOY",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1992
+    "draftYear": 1979,
+    "season": 1985
   },
   {
-    "entryId": "dana-barros-supersonics-1992-jordan-era",
-    "playerId": 430,
-    "name": "Dana Barros",
-    "number": 11,
+    "entryId": "mark-jackson-knicks-1989-jordan-era",
+    "playerId": 3027,
+    "name": "Mark Jackson",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Clippers",
+      "Pacers",
+      "Nuggets",
+      "Raptors",
+      "Jazz",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1989
+  },
+  {
+    "entryId": "michael-adams-nuggets-1991-jordan-era",
+    "playerId": 1020,
+    "name": "Michael Adams",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Kings",
+      "Bullets",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1991
+  },
+  {
+    "entryId": "michael-ray-richardson-nets-1985-jordan-era",
+    "playerId": 4574,
+    "name": "Michael Ray Richardson",
+    "number": 20,
     "positions": [
       "PG",
       "SG"
     ],
-    "era": "1990s",
-    "team": "SuperSonics",
+    "era": "1970s-1980s",
+    "team": "Nets",
     "teams": [
-      "SuperSonics",
-      "76ers",
-      "Celtics",
-      "Mavericks",
-      "Pistons"
+      "Nets",
+      "Knicks"
     ],
-    "rating": 80,
+    "rating": 88,
+    "accolades": [
+      "4x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1985
+  },
+  {
+    "entryId": "micheal-williams-pacers-1992-jordan-era",
+    "playerId": 5652,
+    "name": "Micheal Williams",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Pistons",
+      "Hornets",
+      "Timberwolves",
+      "Raptors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1988,
+    "season": 1992
+  },
+  {
+    "entryId": "moses-malone-bullets-1987-jordan-era",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 4,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Stars",
+      "Spirits",
+      "Rockets",
+      "76ers",
+      "Hawks",
+      "Bucks",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "robert-parish-celtics-1986-jordan-era",
+    "playerId": 267,
+    "name": "Robert Parish",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Warriors",
+      "Hornets",
+      "Bulls"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x Champion",
+      "All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "rod-strickland-trail-blazers-1993-jordan-era",
+    "playerId": 429,
+    "name": "Rod Strickland",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Knicks",
+      "Spurs",
+      "Bullets",
+      "Wizards",
+      "Heat",
+      "Timberwolves",
+      "Magic",
+      "Rockets"
+    ],
+    "rating": 88,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 1992
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "rod-strickland-wizards-1998-jordan-era",
+    "playerId": 429,
+    "name": "Rod Strickland",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Knicks",
+      "Spurs",
+      "Trail Blazers",
+      "Bullets",
+      "Heat",
+      "Timberwolves",
+      "Magic",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "rodney-mccray-rockets-1987-jordan-era",
+    "playerId": 3769,
+    "name": "Rodney McCray",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Mavericks",
+      "Bulls"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1987
+  },
+  {
+    "entryId": "steve-smith-hawks-1998-jordan-era",
+    "playerId": 197,
+    "name": "Steve Smith",
+    "number": 8,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Heat",
+      "Trail Blazers",
+      "Spurs",
+      "Hornets",
+      "Bobcats"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "tom-chambers-suns-1989-jordan-era",
+    "playerId": 359,
+    "name": "Tom Chambers",
+    "number": 24,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Clippers",
+      "SuperSonics",
+      "Jazz",
+      "Hornets",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "world-b-free-cavaliers-1985-jordan-era",
+    "playerId": 143,
+    "name": "World B. Free",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "76ers",
+      "Clippers",
+      "Warriors",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
   }
 ]

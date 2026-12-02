@@ -389,19 +389,20 @@ test("A sharp CPU skips the tier when every player who could be up is rated abou
 });
 
 test("A sharp CPU pays for the exact rating only on a player in the pool's top tier", () => {
-  // The Jordan Era runs from Silver role players to several Diamonds (95 to 99), spread
-  // enough that the tier and then the exact rating are worth knowing. Two spots open
-  // with $25: money for both hints. (Re-picked 2026-12-02: season versions bunched
-  // Sneaker Icons' ratings too close for the tier to be worth buying.)
-  const category = "jordan-era";
-  const pool = byRating(getPool(category));
+  // #1 Picks runs from busts to ten Diamonds spread enough (95 to 99) that the tier and
+  // then the exact rating are worth knowing. Two spots open with $25: money for both
+  // hints. (Re-picked 2026-12-02: season versions bunched most pools' top tiers too close
+  // together for the exact rating to be worth $3; this one has one season per player.)
+  const category = "number-one-picks";
+  // Seeded all the same: in other pools which season of a player is dealt is a draw.
+  const pool = byRating(withSeed("m-top-pool", () => getPool(category)));
   const s0 = mysteryDraft("m-top", "legend", category);
   const filled = pool.slice(0, 3).map((p) => entry(p));
   const s = { ...s0, cpuRoster: [...filled, null, null] };
   const best = getTier(pool[pool.length - 1].rating).name;
   let ratingBought = 0;
   for (const p of pool.slice(3)) {
-    const hints = chooseHints({ ...s, currentPlayer: p }, "cpu", 1, () => 0.5);
+    const hints = withSeed(`m-top-${p.id}`, () => chooseHints({ ...s, currentPlayer: p }, "cpu", 1, () => 0.5));
     if (hints.includes("rating")) {
       ratingBought++;
       assert.ok(hints.includes("tier"), "the rating comes after the tier");

@@ -27,6 +27,8 @@ export interface SavedRosterSlot {
   number: number | null;
   /** His season version ("2009"); absent for players without one and on games saved before seasons. */
   season?: number;
+  /** His positions that season (games saved before seasons have none: the rebuild uses today's). */
+  positions?: string[];
 }
 
 export interface SavedDraftRound {
@@ -103,7 +105,7 @@ export function serializeRoster(roster: Roster): SavedRosterSlot[] {
             effective_rating: effectiveRating(entry.player.rating, entry.player.positions, slotIndex),
             team: entry.player.teams[0] ?? null,
             number: entry.player.number ?? null,
-            ...(entry.player.season ? { season: entry.player.season } : {}),
+            ...(entry.player.season ? { season: entry.player.season, positions: entry.player.positions } : {}),
           },
         ]
       : [],

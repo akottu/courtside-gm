@@ -1,33 +1,61 @@
 [
   {
-    "entryId": "lebron-james-cavaliers-2009-heat-vs-knicks",
+    "entryId": "lebron-james-heat-2012-heat-vs-knicks",
     "playerId": 2,
     "name": "LeBron James",
-    "number": 23,
+    "number": 6,
     "positions": [
       "SF",
       "PF",
       "PG"
     ],
-    "era": "2000s",
-    "team": "Cavaliers",
+    "era": "2000s-2020s",
+    "team": "Heat",
     "teams": [
-      "Cavaliers",
       "Heat",
-      "Lakers"
+      "Cavaliers",
+      "Lakers",
+      "76ers"
     ],
-    "rating": 98,
+    "rating": 99,
     "accolades": [
-      "MVP",
-      "Scoring Champ",
-      "5x All-NBA"
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2012
+  },
+  {
+    "entryId": "alonzo-mourning-heat-1999-heat-vs-knicks",
+    "playerId": 85,
+    "name": "Alonzo Mourning",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "Nets"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2009
+    "draftYear": null,
+    "season": 1999
   },
   {
-    "entryId": "dwyane-wade-heat-2006-heat-vs-knicks",
+    "entryId": "dwyane-wade-heat-2012-heat-vs-knicks",
     "playerId": 20,
     "name": "Dwyane Wade",
     "number": 3,
@@ -35,367 +63,277 @@
       "SG",
       "PG"
     ],
-    "era": "2000s",
+    "era": "2000s-2010s",
     "team": "Heat",
     "teams": [
-      "Heat"
+      "Heat",
+      "Bulls",
+      "Cavaliers"
     ],
-    "rating": 96,
+    "rating": 92,
     "accolades": [
-      "Champion",
+      "2x Champion",
       "Finals MVP",
-      "2x All-NBA"
+      "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 1,
-    "season": 2006
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2012
   },
   {
-    "entryId": "alonzo-mourning-hornets-1994-heat-vs-knicks",
-    "playerId": 85,
-    "name": "Alonzo Mourning",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets",
-      "Heat"
-    ],
-    "rating": 86,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1994
-  },
-  {
-    "entryId": "tim-hardaway-warriors-1991-heat-vs-knicks",
+    "entryId": "tim-hardaway-heat-1997-heat-vs-knicks",
     "playerId": 83,
     "name": "Tim Hardaway",
     "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "1990s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Heat"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1991
-  },
-  {
-    "entryId": "bam-adebayo-heat-2020-heat-vs-knicks",
-    "playerId": 173,
-    "name": "Bam Adebayo",
-    "number": 13,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Heat",
-    "teams": [
-      "Heat"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-Star",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2020
-  },
-  {
-    "entryId": "chris-bosh-raptors-2008-heat-vs-knicks",
-    "playerId": 61,
-    "name": "Chris Bosh",
-    "number": 4,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Heat"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2008
-  },
-  {
-    "entryId": "jimmy-butler-heat-2022-heat-vs-knicks",
-    "playerId": 174,
-    "name": "Jimmy Butler",
-    "number": 22,
-    "positions": [
-      "SF",
-      "PF",
-      "SG"
-    ],
-    "era": "2020s",
+    "era": "1990s-2000s",
     "team": "Heat",
     "teams": [
       "Heat",
-      "Bulls",
-      "Timberwolves",
-      "76ers"
+      "Warriors",
+      "Mavericks",
+      "Pacers"
     ],
-    "rating": 92,
+    "rating": 91,
     "accolades": [
-      "4x All-NBA",
-      "Most Improved",
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "carmelo-anthony-knicks-2013-heat-vs-knicks",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
       "6x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2022
+    "draftYear": 2003,
+    "season": 2013
   },
   {
-    "entryId": "shaquille-o-neal-lakers-2000-heat-vs-knicks",
-    "playerId": 11,
-    "name": "Shaquille O'Neal",
-    "number": 34,
+    "entryId": "chris-bosh-heat-2013-heat-vs-knicks",
+    "playerId": 61,
+    "name": "Chris Bosh",
+    "number": 1,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Magic",
-      "Heat"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2000
-  },
-  {
-    "entryId": "glen-rice-heat-1995-heat-vs-knicks",
-    "playerId": 103,
-    "name": "Glen Rice",
-    "number": 41,
-    "positions": [
-      "SF"
-    ],
-    "era": "1990s",
+    "era": "2000s-2010s",
     "team": "Heat",
     "teams": [
       "Heat",
-      "Hornets",
-      "Lakers"
+      "Raptors"
     ],
-    "rating": 88,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 1995
-  },
-  {
-    "entryId": "gary-payton-supersonics-1998-heat-vs-knicks",
-    "playerId": 59,
-    "name": "Gary Payton",
-    "number": 20,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "SuperSonics",
-    "teams": [
-      "SuperSonics"
-    ],
-    "rating": 93,
+    "rating": 89,
     "accolades": [
-      "DPOY",
-      "5x All-NBA",
-      "5x All-Star"
+      "2x Champion",
+      "All-NBA",
+      "8x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 1998
+    "rings": 2,
+    "draftYear": null,
+    "season": 2013
   },
   {
-    "entryId": "patrick-ewing-knicks-1989-heat-vs-knicks",
+    "entryId": "patrick-ewing-knicks-1997-heat-vs-knicks",
     "playerId": 30,
     "name": "Patrick Ewing",
     "number": 33,
     "positions": [
       "C"
     ],
-    "era": "1980s",
+    "era": "1980s-2000s",
     "team": "Knicks",
     "teams": [
-      "Knicks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "Jamaica",
-    "rings": 0,
-    "season": 1989
-  },
-  {
-    "entryId": "walt-frazier-knicks-1970-heat-vs-knicks",
-    "playerId": 89,
-    "name": "Walt Frazier",
-    "number": 10,
-    "positions": [
-      "PG"
-    ],
-    "era": "1970s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 93,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 1970
-  },
-  {
-    "entryId": "willis-reed-knicks-1970-heat-vs-knicks",
-    "playerId": 91,
-    "name": "Willis Reed",
-    "number": 19,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1970s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 96,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 1970
-  },
-  {
-    "entryId": "carmelo-anthony-nuggets-2009-heat-vs-knicks",
-    "playerId": 253,
-    "name": "Carmelo Anthony",
-    "number": 15,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets",
-      "Knicks"
+      "Knicks",
+      "SuperSonics",
+      "Magic"
     ],
     "rating": 89,
     "accolades": [
-      "3x All-NBA",
-      "2x All-Star"
+      "7x All-NBA",
+      "Rookie of the Year",
+      "11x All-Star"
     ],
-    "country": "USA",
+    "country": "Jamaica",
     "rings": 0,
-    "season": 2009
+    "draftYear": null,
+    "season": 1997
   },
   {
-    "entryId": "bernard-king-knicks-1984-heat-vs-knicks",
-    "playerId": 99,
-    "name": "Bernard King",
-    "number": 30,
+    "entryId": "tyson-chandler-knicks-2013-heat-vs-knicks",
+    "playerId": 380,
+    "name": "Tyson Chandler",
+    "number": 6,
     "positions": [
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1984
-  },
-  {
-    "entryId": "charles-oakley-bulls-1988-heat-vs-knicks",
-    "playerId": 465,
-    "name": "Charles Oakley",
-    "number": 34,
-    "positions": [
-      "PF",
       "C"
     ],
-    "era": "1980s",
-    "team": "Bulls",
+    "era": "2000s-2020s",
+    "team": "Knicks",
     "teams": [
-      "Bulls",
       "Knicks",
-      "Raptors",
-      "Wizards",
+      "Bulls",
+      "Hornets",
+      "Bobcats",
+      "Mavericks",
+      "Suns",
+      "Lakers",
       "Rockets"
     ],
-    "rating": 79,
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "DPOY",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "allan-houston-knicks-2000-heat-vs-knicks",
+    "playerId": 369,
+    "name": "Allan Houston",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "charlie-ward-knicks-1998-heat-vs-knicks",
+    "playerId": 5451,
+    "name": "Charlie Ward",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 88,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 1988
+    "draftYear": 1994,
+    "season": 1998
   },
   {
-    "entryId": "john-starks-warriors-1999-heat-vs-knicks",
+    "entryId": "dan-majerle-heat-2000-heat-vs-knicks",
+    "playerId": 140,
+    "name": "Dan Majerle",
+    "number": 9,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Suns",
+      "Cavaliers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "3x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "latrell-sprewell-knicks-2000-heat-vs-knicks",
+    "playerId": 129,
+    "name": "Latrell Sprewell",
+    "number": 8,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors",
+      "Timberwolves"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "john-starks-knicks-1997-heat-vs-knicks",
     "playerId": 467,
     "name": "John Starks",
-    "number": 9,
+    "number": 3,
     "positions": [
       "SG",
       "PG"
     ],
-    "era": "1990s",
-    "team": "Warriors",
+    "era": "1980s-2000s",
+    "team": "Knicks",
     "teams": [
-      "Warriors",
       "Knicks",
-      "Bulls",
+      "Warriors",
       "Jazz"
     ],
-    "rating": 81,
+    "rating": 85,
     "accolades": [
       "Sixth Man of the Year",
       "All-Star",
@@ -403,30 +341,11 @@
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1999
+    "draftYear": null,
+    "season": 1997
   },
   {
-    "entryId": "allan-houston-pistons-1996-heat-vs-knicks",
-    "playerId": 369,
-    "name": "Allan Houston",
-    "number": 20,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Knicks"
-    ],
-    "rating": 81,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 1996
-  },
-  {
-    "entryId": "larry-johnson-hornets-1993-heat-vs-knicks",
+    "entryId": "larry-johnson-knicks-1999-heat-vs-knicks",
     "playerId": 198,
     "name": "Larry Johnson",
     "number": 2,
@@ -434,43 +353,276 @@
       "PF",
       "SF"
     ],
-    "era": "1990s",
-    "team": "Hornets",
+    "era": "1990s-2000s",
+    "team": "Knicks",
     "teams": [
-      "Hornets",
-      "Knicks"
+      "Knicks",
+      "Hornets"
     ],
-    "rating": 88,
+    "rating": 85,
     "accolades": [
       "All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1993
+    "draftYear": null,
+    "season": 1999
   },
   {
-    "entryId": "marcus-camby-raptors-1997-heat-vs-knicks",
+    "entryId": "marcus-camby-knicks-2000-heat-vs-knicks",
     "playerId": 131,
     "name": "Marcus Camby",
-    "number": 21,
+    "number": 23,
     "positions": [
       "C",
       "PF"
     ],
-    "era": "1990s",
-    "team": "Raptors",
+    "era": "1990s-2010s",
+    "team": "Knicks",
     "teams": [
-      "Raptors",
       "Knicks",
+      "Raptors",
       "Nuggets",
-      "Clippers"
+      "Clippers",
+      "Trail Blazers"
     ],
-    "rating": 80,
+    "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "mario-chalmers-heat-2012-heat-vs-knicks",
+    "playerId": 1699,
+    "name": "Mario Chalmers",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Grizzlies"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2008,
+    "season": 2012
+  },
+  {
+    "entryId": "p-j-brown-heat-1999-heat-vs-knicks",
+    "playerId": 488,
+    "name": "P.J. Brown",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Nets",
+      "Hornets",
+      "Bulls",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "voshon-lenard-heat-1997-heat-vs-knicks",
+    "playerId": 3509,
+    "name": "Voshon Lenard",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Nuggets",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
     "season": 1997
+  },
+  {
+    "entryId": "charles-oakley-knicks-1997-heat-vs-knicks",
+    "playerId": 465,
+    "name": "Charles Oakley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bulls",
+      "Raptors",
+      "Wizards",
+      "Rockets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "jr-smith-knicks-2013-heat-vs-knicks",
+    "playerId": 389,
+    "name": "JR Smith",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hornets",
+      "Nuggets",
+      "Cavaliers",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "jamal-mashburn-heat-2000-heat-vs-knicks",
+    "playerId": 364,
+    "name": "Jamal Mashburn",
+    "number": 24,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Mavericks",
+      "Hornets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "jason-kidd-knicks-2013-heat-vs-knicks",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Mavericks",
+      "Suns",
+      "Nets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "6x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "terry-porter-heat-1999-heat-vs-knicks",
+    "playerId": 137,
+    "name": "Terry Porter",
+    "number": 30,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Trail Blazers",
+      "Timberwolves",
+      "Spurs"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "shane-battier-heat-2012-heat-vs-knicks",
+    "playerId": 114,
+    "name": "Shane Battier",
+    "number": 31,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Grizzlies",
+      "Rockets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2012
   }
 ]

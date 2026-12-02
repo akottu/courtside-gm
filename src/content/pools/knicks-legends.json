@@ -1,133 +1,5 @@
 [
   {
-    "entryId": "patrick-ewing-knicks-1989-knicks-legends",
-    "playerId": 30,
-    "name": "Patrick Ewing",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 91,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "Jamaica",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1989
-  },
-  {
-    "entryId": "jason-kidd-knicks-2013-knicks-legends",
-    "playerId": 74,
-    "name": "Jason Kidd",
-    "number": 5,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Nets",
-      "Mavericks",
-      "Suns"
-    ],
-    "rating": 84,
-    "accolades": [
-      "Champion",
-      "6x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2013
-  },
-  {
-    "entryId": "amar-e-stoudemire-knicks-2011-knicks-legends",
-    "playerId": 82,
-    "name": "Amar'e Stoudemire",
-    "number": 1,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Suns"
-    ],
-    "rating": 88,
-    "accolades": [
-      "5x All-NBA",
-      "Rookie of the Year",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2011
-  },
-  {
-    "entryId": "walt-frazier-knicks-1970-knicks-legends",
-    "playerId": 89,
-    "name": "Walt Frazier",
-    "number": 10,
-    "positions": [
-      "PG"
-    ],
-    "era": "1970s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 93,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1970
-  },
-  {
-    "entryId": "earl-monroe-knicks-1975-knicks-legends",
-    "playerId": 90,
-    "name": "Earl Monroe",
-    "number": 15,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1970s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Bullets"
-    ],
-    "rating": 87,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 1975
-  },
-  {
     "entryId": "willis-reed-knicks-1970-knicks-legends",
     "playerId": 91,
     "name": "Willis Reed",
@@ -136,7 +8,7 @@
       "C",
       "PF"
     ],
-    "era": "1970s",
+    "era": "1960s-1970s",
     "team": "Knicks",
     "teams": [
       "Knicks"
@@ -153,6 +25,31 @@
     "season": 1970
   },
   {
+    "entryId": "walt-frazier-knicks-1970-knicks-legends",
+    "playerId": 89,
+    "name": "Walt Frazier",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Cavaliers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
     "entryId": "bernard-king-knicks-1984-knicks-legends",
     "playerId": 99,
     "name": "Bernard King",
@@ -160,10 +57,14 @@
     "positions": [
       "SF"
     ],
-    "era": "1980s",
+    "era": "1970s-1990s",
     "team": "Knicks",
     "teams": [
-      "Knicks"
+      "Knicks",
+      "Nets",
+      "Jazz",
+      "Warriors",
+      "Bullets"
     ],
     "rating": 92,
     "accolades": [
@@ -176,179 +77,6 @@
     "season": 1984
   },
   {
-    "entryId": "j-r-smith-knicks-2015-knicks-legends",
-    "playerId": 123,
-    "name": "J.R. Smith",
-    "number": 5,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Nuggets",
-      "Cavaliers"
-    ],
-    "rating": 83,
-    "accolades": [
-      "Sixth Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2015
-  },
-  {
-    "entryId": "jamal-crawford-knicks-2008-knicks-legends",
-    "playerId": 125,
-    "name": "Jamal Crawford",
-    "number": 11,
-    "positions": [
-      "SG",
-      "PG",
-      "SF"
-    ],
-    "era": "2000s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Bulls",
-      "Hawks",
-      "Clippers"
-    ],
-    "rating": 82,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2008
-  },
-  {
-    "entryId": "nate-robinson-knicks-2009-knicks-legends",
-    "playerId": 126,
-    "name": "Nate Robinson",
-    "number": 4,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Celtics",
-      "Bulls"
-    ],
-    "rating": 85,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2009
-  },
-  {
-    "entryId": "stephon-marbury-knicks-2005-knicks-legends",
-    "playerId": 127,
-    "name": "Stephon Marbury",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Timberwolves",
-      "Nets",
-      "Suns"
-    ],
-    "rating": 89,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2005
-  },
-  {
-    "entryId": "latrell-sprewell-knicks-2000-knicks-legends",
-    "playerId": 129,
-    "name": "Latrell Sprewell",
-    "number": 8,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Warriors",
-      "Timberwolves"
-    ],
-    "rating": 86,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2000
-  },
-  {
-    "entryId": "marcus-camby-knicks-2001-knicks-legends",
-    "playerId": 131,
-    "name": "Marcus Camby",
-    "number": 23,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Raptors",
-      "Nuggets",
-      "Clippers"
-    ],
-    "rating": 87,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2001
-  },
-  {
-    "entryId": "karl-anthony-towns-knicks-2026-knicks-legends",
-    "playerId": 172,
-    "name": "Karl-Anthony Towns",
-    "number": 32,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Timberwolves"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Champion",
-      "3x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": 2015,
-    "season": 2026
-  },
-  {
     "entryId": "jalen-brunson-knicks-2026-knicks-legends",
     "playerId": 177,
     "name": "Jalen Brunson",
@@ -356,7 +84,7 @@
     "positions": [
       "PG"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Knicks",
     "teams": [
       "Knicks",
@@ -374,221 +102,193 @@
     "season": 2026
   },
   {
-    "entryId": "kristaps-porzingis-knicks-2018-knicks-legends",
-    "playerId": 181,
-    "name": "Kristaps Porzingis",
-    "number": 6,
+    "entryId": "karl-anthony-towns-knicks-2026-knicks-legends",
+    "playerId": 172,
+    "name": "Karl-Anthony Towns",
+    "number": 32,
     "positions": [
-      "PF",
       "C"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Mavericks",
-      "Wizards",
-      "Celtics"
+      "Timberwolves"
     ],
-    "rating": 87,
+    "rating": 91,
     "accolades": [
-      "All-Star"
+      "Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
     ],
-    "country": "Latvia",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2018
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2015,
+    "season": 2026
   },
   {
-    "entryId": "larry-johnson-knicks-1999-knicks-legends",
-    "playerId": 198,
-    "name": "Larry Johnson",
-    "number": 2,
+    "entryId": "patrick-ewing-knicks-1993-knicks-legends",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "carmelo-anthony-knicks-2013-knicks-legends",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
     "positions": [
       "PF",
       "SF"
     ],
-    "era": "1990s",
+    "era": "2000s-2020s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Hornets"
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
     ],
-    "rating": 85,
+    "rating": 90,
     "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1999
-  },
-  {
-    "entryId": "frederic-weis-knicks-knicks-legends",
-    "playerId": 215,
-    "name": "Frederic Weis",
-    "number": 0,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 45,
-    "accolades": [
-      "#15 Pick, 1999",
-      "Never Played in the NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "anthony-randolph-knicks-2011-knicks-legends",
-    "playerId": 222,
-    "name": "Anthony Randolph",
-    "number": 15,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Warriors",
-      "Timberwolves"
-    ],
-    "rating": 63,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2011
-  },
-  {
-    "entryId": "derrick-williams-knicks-2016-knicks-legends",
-    "playerId": 228,
-    "name": "Derrick Williams",
-    "number": 23,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Timberwolves",
-      "Kings"
-    ],
-    "rating": 68,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2016
-  },
-  {
-    "entryId": "jerome-moiso-celtics-knicks-legends",
-    "playerId": 234,
-    "name": "Jerome Moiso",
-    "number": 5,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Knicks",
-    "teams": [
-      "Celtics",
-      "Mavericks",
-      "Knicks",
-      "Nuggets"
-    ],
-    "rating": 65,
-    "accolades": [
-      "#11 Pick, 2000"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "renaldo-balkman-knicks-2007-knicks-legends",
-    "playerId": 246,
-    "name": "Renaldo Balkman",
-    "number": 32,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Nuggets"
-    ],
-    "rating": 77,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2007
-  },
-  {
-    "entryId": "carmelo-anthony-knicks-2011-knicks-legends",
-    "playerId": 253,
-    "name": "Carmelo Anthony",
-    "number": 15,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Nuggets"
-    ],
-    "rating": 88,
-    "accolades": [
-      "4x All-NBA",
-      "4x All-Star"
+      "Scoring Champ",
+      "6x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": 2003,
-    "season": 2011
+    "season": 2013
   },
   {
-    "entryId": "dave-debusschere-knicks-1970-knicks-legends",
-    "playerId": 259,
-    "name": "Dave DeBusschere",
-    "number": 22,
+    "entryId": "harry-gallatin-knicks-1954-knicks-legends",
+    "playerId": 2426,
+    "name": "Harry Gallatin",
+    "number": 11,
     "positions": [
       "PF",
       "SF"
     ],
-    "era": "1970s",
+    "era": "1940s-1950s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Pistons"
     ],
-    "rating": 88,
+    "rating": 90,
     "accolades": [
-      "Champion",
       "All-NBA",
       "4x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null,
-    "season": 1970
+    "season": 1954
+  },
+  {
+    "entryId": "og-anunoby-knicks-2026-knicks-legends",
+    "playerId": 279,
+    "name": "OG Anunoby",
+    "number": 8,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Raptors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "bob-mcadoo-knicks-1977-knicks-legends",
+    "playerId": 265,
+    "name": "Bob McAdoo",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Braves",
+      "Pistons",
+      "Nets",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "charles-oakley-knicks-1994-knicks-legends",
+    "playerId": 465,
+    "name": "Charles Oakley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bulls",
+      "Raptors",
+      "Wizards",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
   },
   {
     "entryId": "jerry-lucas-knicks-1972-knicks-legends",
@@ -599,7 +299,7 @@
       "C",
       "PF"
     ],
-    "era": "1970s",
+    "era": "1960s-1970s",
     "team": "Knicks",
     "teams": [
       "Knicks",
@@ -618,127 +318,30 @@
     "season": 1972
   },
   {
-    "entryId": "bob-mcadoo-knicks-1977-knicks-legends",
-    "playerId": 265,
-    "name": "Bob McAdoo",
-    "number": 11,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "1970s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Braves",
-      "Lakers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "MVP",
-      "3x Scoring Champ",
-      "2x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1977
-  },
-  {
-    "entryId": "mikal-bridges-knicks-2026-knicks-legends",
-    "playerId": 278,
-    "name": "Mikal Bridges",
-    "number": 25,
-    "positions": [
-      "SF",
-      "PF",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Suns",
-      "Nets"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Champion",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null,
-    "season": 2026
-  },
-  {
-    "entryId": "og-anunoby-knicks-2026-knicks-legends",
-    "playerId": 279,
-    "name": "OG Anunoby",
-    "number": 8,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Raptors"
-    ],
-    "rating": 90,
-    "accolades": [
-      "2x Champion",
-      "2x All-Defense"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 2026
-  },
-  {
-    "entryId": "rj-barrett-knicks-2021-knicks-legends",
-    "playerId": 287,
-    "name": "RJ Barrett",
-    "number": 9,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Raptors"
-    ],
-    "rating": 67,
-    "accolades": [],
-    "country": "Canada",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2021
-  },
-  {
-    "entryId": "immanuel-quickley-knicks-2023-knicks-legends",
-    "playerId": 289,
-    "name": "Immanuel Quickley",
-    "number": 5,
+    "entryId": "john-starks-knicks-1994-knicks-legends",
+    "playerId": 467,
+    "name": "John Starks",
+    "number": 3,
     "positions": [
       "SG",
       "PG"
     ],
-    "era": "2020s",
+    "era": "1980s-2000s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Raptors"
+      "Warriors",
+      "Jazz"
     ],
-    "rating": 85,
-    "accolades": [],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2023
+    "season": 1994
   },
   {
     "entryId": "julius-randle-knicks-2021-knicks-legends",
@@ -749,13 +352,14 @@
       "PF",
       "C"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Lakers",
       "Pelicans",
-      "Timberwolves"
+      "Timberwolves",
+      "Nets"
     ],
     "rating": 89,
     "accolades": [
@@ -769,156 +373,56 @@
     "season": 2021
   },
   {
-    "entryId": "walt-bellamy-knicks-1968-knicks-legends",
-    "playerId": 320,
-    "name": "Walt Bellamy",
-    "number": 8,
+    "entryId": "michael-ray-richardson-knicks-1981-knicks-legends",
+    "playerId": 4574,
+    "name": "Michael Ray Richardson",
+    "number": 20,
     "positions": [
-      "C"
+      "SG",
+      "PG"
     ],
-    "era": "1960s",
+    "era": "1970s-1980s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Bulls"
+      "Nets"
     ],
-    "rating": 85,
+    "rating": 89,
     "accolades": [
-      "Rookie of the Year",
-      "4x All-Star"
+      "2x All-Star",
+      "2x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1968
+    "draftYear": 1978,
+    "season": 1981
   },
   {
-    "entryId": "derrick-rose-knicks-2021-knicks-legends",
-    "playerId": 337,
-    "name": "Derrick Rose",
-    "number": 4,
+    "entryId": "stephon-marbury-knicks-2005-knicks-legends",
+    "playerId": 127,
+    "name": "Stephon Marbury",
+    "number": 3,
     "positions": [
       "PG"
     ],
-    "era": "2020s",
+    "era": "1990s-2000s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Bulls",
       "Timberwolves",
-      "Pistons",
-      "Grizzlies"
-    ],
-    "rating": 83,
-    "accolades": [
-      "MVP",
-      "All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2008,
-    "season": 2021
-  },
-  {
-    "entryId": "spencer-haywood-knicks-1979-knicks-legends",
-    "playerId": 343,
-    "name": "Spencer Haywood",
-    "number": 24,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1970s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "SuperSonics",
-      "Lakers"
-    ],
-    "rating": 73,
-    "accolades": [
-      "ABA MVP",
-      "4x All-NBA",
-      "All-ABA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1979
-  },
-  {
-    "entryId": "bill-bradley-knicks-1973-knicks-legends",
-    "playerId": 349,
-    "name": "Bill Bradley",
-    "number": 24,
-    "positions": [
-      "SF"
-    ],
-    "era": "1970s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 84,
-    "accolades": [
-      "2x Champion",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null,
-    "season": 1973
-  },
-  {
-    "entryId": "allan-houston-knicks-2000-knicks-legends",
-    "playerId": 369,
-    "name": "Allan Houston",
-    "number": 20,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pistons"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2000
-  },
-  {
-    "entryId": "antonio-mcdyess-knicks-2004-knicks-legends",
-    "playerId": 373,
-    "name": "Antonio McDyess",
-    "number": 14,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Nuggets",
+      "Nets",
       "Suns",
-      "Pistons",
-      "Spurs"
+      "Celtics"
     ],
-    "rating": 69,
+    "rating": 89,
     "accolades": [
-      "All-NBA",
-      "All-Star"
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2004
+    "season": 2005
   },
   {
     "entryId": "tyson-chandler-knicks-2013-knicks-legends",
@@ -928,12 +432,13 @@
     "positions": [
       "C"
     ],
-    "era": "2010s",
+    "era": "2000s-2020s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Bulls",
       "Hornets",
+      "Bobcats",
       "Mavericks",
       "Suns",
       "Lakers",
@@ -951,390 +456,199 @@
     "season": 2013
   },
   {
-    "entryId": "jr-smith-knicks-2015-knicks-legends",
-    "playerId": 389,
-    "name": "JR Smith",
-    "number": 5,
+    "entryId": "allan-houston-knicks-2000-knicks-legends",
+    "playerId": 369,
+    "name": "Allan Houston",
+    "number": 20,
     "positions": [
-      "SG",
-      "SF"
+      "SG"
     ],
-    "era": "2010s",
+    "era": "1990s-2000s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Hornets",
-      "Nuggets",
-      "Cavaliers",
-      "Lakers"
+      "Pistons"
     ],
-    "rating": 83,
-    "accolades": [
-      "Sixth Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2015
-  },
-  {
-    "entryId": "andrea-bargnani-knicks-2015-knicks-legends",
-    "playerId": 399,
-    "name": "Andrea Bargnani",
-    "number": 77,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Raptors",
-      "Nets"
-    ],
-    "rating": 59,
-    "accolades": [],
-    "country": "Italy",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2015
-  },
-  {
-    "entryId": "michael-beasley-knicks-2018-knicks-legends",
-    "playerId": 400,
-    "name": "Michael Beasley",
-    "number": 8,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Heat",
-      "Timberwolves",
-      "Suns",
-      "Rockets",
-      "Bucks",
-      "Lakers"
-    ],
-    "rating": 72,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2018
-  },
-  {
-    "entryId": "jimmer-fredette-knicks-2016-knicks-legends",
-    "playerId": 401,
-    "name": "Jimmer Fredette",
-    "number": 32,
-    "positions": [
-      "SG",
-      "SF",
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Kings",
-      "Bulls",
-      "Pelicans",
-      "Suns"
-    ],
-    "rating": 58,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2016
-  },
-  {
-    "entryId": "bobby-portis-knicks-2020-knicks-legends",
-    "playerId": 410,
-    "name": "Bobby Portis",
-    "number": 1,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Bulls",
-      "Wizards",
-      "Bucks"
-    ],
-    "rating": 68,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2020
-  },
-  {
-    "entryId": "obi-toppin-knicks-2022-knicks-legends",
-    "playerId": 422,
-    "name": "Obi Toppin",
-    "number": 1,
-    "positions": [
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pacers"
-    ],
-    "rating": 79,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2022
-  },
-  {
-    "entryId": "terry-cummings-knicks-1998-knicks-legends",
-    "playerId": 426,
-    "name": "Terry Cummings",
-    "number": 34,
-    "positions": [
-      "PF",
-      "C",
-      "SF"
-    ],
-    "era": "1990s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Clippers",
-      "Bucks",
-      "Spurs",
-      "SuperSonics",
-      "76ers",
-      "Warriors"
-    ],
-    "rating": 65,
-    "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1998
-  },
-  {
-    "entryId": "rod-strickland-knicks-1990-knicks-legends",
-    "playerId": 429,
-    "name": "Rod Strickland",
-    "number": 1,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Spurs",
-      "Trail Blazers",
-      "Wizards",
-      "Heat",
-      "Timberwolves",
-      "Magic",
-      "Raptors",
-      "Rockets"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1990
-  },
-  {
-    "entryId": "buck-williams-knicks-1997-knicks-legends",
-    "playerId": 435,
-    "name": "Buck Williams",
-    "number": 52,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Nets",
-      "Trail Blazers"
-    ],
-    "rating": 76,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1997
-  },
-  {
-    "entryId": "xavier-mcdaniel-knicks-1992-knicks-legends",
-    "playerId": 436,
-    "name": "Xavier McDaniel",
-    "number": 32,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1990s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "SuperSonics",
-      "Suns",
-      "Celtics"
-    ],
-    "rating": 77,
+    "rating": 88,
     "accolades": [
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1992
+    "season": 2000
   },
   {
-    "entryId": "enes-freedom-knicks-2018-knicks-legends",
-    "playerId": 438,
-    "name": "Enes Freedom",
-    "number": 0,
+    "entryId": "amar-e-stoudemire-knicks-2011-knicks-legends",
+    "playerId": 82,
+    "name": "Amar'e Stoudemire",
+    "number": 1,
     "positions": [
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2010s",
+    "era": "2000s-2010s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Jazz",
-      "Thunder",
-      "Trail Blazers",
-      "Celtics",
-      "Rockets"
+      "Suns",
+      "Heat"
     ],
-    "rating": 83,
-    "accolades": [],
-    "country": "Turkey",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2018
-  },
-  {
-    "entryId": "dennis-smith-jr-knicks-2021-knicks-legends",
-    "playerId": 441,
-    "name": "Dennis Smith Jr.",
-    "number": 0,
-    "positions": [
-      "PG"
+    "rating": 88,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
     ],
-    "era": "2020s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Mavericks",
-      "Pistons",
-      "Trail Blazers",
-      "Nets",
-      "Hornets",
-      "Pelicans"
-    ],
-    "rating": 68,
-    "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2021
+    "season": 2011
   },
   {
-    "entryId": "mitchell-robinson-knicks-2020-knicks-legends",
-    "playerId": 451,
-    "name": "Mitchell Robinson",
-    "number": 23,
+    "entryId": "bud-palmer-knicks-1949-knicks-legends",
+    "playerId": 4260,
+    "name": "Bud Palmer",
+    "number": 16,
     "positions": [
-      "C"
+      "SF"
     ],
-    "era": "2020s",
+    "era": "1940s",
     "team": "Knicks",
     "teams": [
       "Knicks"
     ],
-    "rating": 85,
+    "rating": 88,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2020
+    "season": 1949
   },
   {
-    "entryId": "bojan-bogdanovic-knicks-2024-knicks-legends",
-    "playerId": 453,
-    "name": "Bojan Bogdanovic",
-    "number": 44,
+    "entryId": "carl-braun-knicks-1954-knicks-legends",
+    "playerId": 1441,
+    "name": "Carl Braun",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "charlie-ward-knicks-1998-knicks-legends",
+    "playerId": 5451,
+    "name": "Charlie Ward",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 1998
+  },
+  {
+    "entryId": "dave-debusschere-knicks-1974-knicks-legends",
+    "playerId": 259,
+    "name": "Dave DeBusschere",
+    "number": 22,
     "positions": [
       "PF",
       "SF"
     ],
-    "era": "2020s",
+    "era": "1960s-1970s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Nets",
-      "Wizards",
-      "Pacers",
-      "Jazz",
       "Pistons"
     ],
-    "rating": 50,
-    "accolades": [],
-    "country": "Croatia",
-    "rings": 0,
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
     "draftYear": null,
-    "season": 2024
+    "season": 1974
   },
   {
-    "entryId": "charles-oakley-knicks-1994-knicks-legends",
-    "playerId": 465,
-    "name": "Charles Oakley",
-    "number": 34,
+    "entryId": "kenny-sears-knicks-1959-knicks-legends",
+    "playerId": 4819,
+    "name": "Kenny Sears",
+    "number": 12,
     "positions": [
       "PF",
-      "C"
+      "SF"
     ],
-    "era": "1990s",
+    "era": "1950s-1960s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Bulls",
-      "Raptors",
-      "Wizards",
-      "Rockets"
+      "Warriors"
     ],
-    "rating": 89,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "All-Defense"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null,
-    "season": 1994
+    "draftYear": 1953,
+    "season": 1959
+  },
+  {
+    "entryId": "mark-jackson-knicks-1992-knicks-legends",
+    "playerId": 3027,
+    "name": "Mark Jackson",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Clippers",
+      "Pacers",
+      "Nuggets",
+      "Raptors",
+      "Jazz",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1992
   },
   {
     "entryId": "anthony-mason-knicks-1996-knicks-legends",
@@ -1345,13 +659,14 @@
       "SF",
       "PF"
     ],
-    "era": "1990s",
+    "era": "1990s-2000s",
     "team": "Knicks",
     "teams": [
       "Knicks",
       "Nets",
       "Nuggets",
       "Hornets",
+      "Heat",
       "Bucks"
     ],
     "rating": 87,
@@ -1364,189 +679,80 @@
     "season": 1996
   },
   {
-    "entryId": "john-starks-knicks-1994-knicks-legends",
-    "playerId": 467,
-    "name": "John Starks",
-    "number": 3,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Warriors",
-      "Bulls",
-      "Jazz"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-Star",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1994
-  },
-  {
-    "entryId": "kurt-thomas-knicks-2001-knicks-legends",
-    "playerId": 478,
-    "name": "Kurt Thomas",
-    "number": 40,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Heat",
-      "Mavericks",
-      "Suns",
-      "SuperSonics",
-      "Bucks",
-      "Bulls",
-      "Trail Blazers"
-    ],
-    "rating": 83,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2001
-  },
-  {
-    "entryId": "antonio-davis-knicks-2006-knicks-legends",
-    "playerId": 480,
-    "name": "Antonio Davis",
-    "number": 32,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Pacers",
-      "Raptors",
-      "Bulls"
-    ],
-    "rating": 52,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2006
-  },
-  {
-    "entryId": "kenyon-martin-knicks-2014-knicks-legends",
-    "playerId": 484,
-    "name": "Kenyon Martin",
-    "number": 3,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Nets",
-      "Nuggets",
-      "Clippers",
-      "Bucks"
-    ],
-    "rating": 75,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2014
-  },
-  {
-    "entryId": "chris-mills-knicks-1998-knicks-legends",
-    "playerId": 498,
-    "name": "Chris Mills",
+    "entryId": "david-lee-knicks-2010-knicks-legends",
+    "playerId": 3489,
+    "name": "David Lee",
     "number": 42,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1990s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Cavaliers",
-      "Warriors"
-    ],
-    "rating": 80,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 1998
-  },
-  {
-    "entryId": "robin-lopez-knicks-2016-knicks-legends",
-    "playerId": 508,
-    "name": "Robin Lopez",
-    "number": 8,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Suns",
-      "Hornets",
-      "Trail Blazers",
-      "Bulls",
-      "Bucks",
-      "Wizards",
-      "Magic",
-      "Cavaliers"
-    ],
-    "rating": 77,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null,
-    "season": 2016
-  },
-  {
-    "entryId": "nerlens-noel-knicks-2021-knicks-legends",
-    "playerId": 509,
-    "name": "Nerlens Noel",
-    "number": 3,
     "positions": [
       "C",
       "PF"
     ],
-    "era": "2020s",
+    "era": "2000s-2010s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "76ers",
+      "Warriors",
       "Mavericks",
-      "Thunder",
-      "Pistons",
-      "Cavaliers"
+      "Spurs"
     ],
-    "rating": 78,
-    "accolades": [],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2010
+  },
+  {
+    "entryId": "dick-mcguire-knicks-1952-knicks-legends",
+    "playerId": 3801,
+    "name": "Dick McGuire",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2021
+    "season": 1952
+  },
+  {
+    "entryId": "earl-monroe-knicks-1977-knicks-legends",
+    "playerId": 90,
+    "name": "Earl Monroe",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bullets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
   },
   {
     "entryId": "josh-hart-knicks-2025-knicks-legends",
@@ -1557,7 +763,7 @@
       "SG",
       "SF"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Knicks",
     "teams": [
       "Knicks",
@@ -1573,32 +779,519 @@
     "season": 2025
   },
   {
-    "entryId": "andre-drummond-knicks-2027-knicks-legends",
-    "playerId": 517,
-    "name": "Andre Drummond",
-    "number": 0,
+    "entryId": "kristaps-porzingis-knicks-2018-knicks-legends",
+    "playerId": 181,
+    "name": "Kristaps Porzingis",
+    "number": 6,
     "positions": [
+      "PF",
       "C"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Knicks",
     "teams": [
       "Knicks",
-      "Pistons",
-      "Cavaliers",
-      "Lakers",
-      "76ers",
-      "Nets",
-      "Bulls"
+      "Mavericks",
+      "Wizards",
+      "Celtics",
+      "Hawks"
     ],
-    "rating": 64,
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Latvia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "marcus-camby-knicks-2001-knicks-legends",
+    "playerId": 131,
+    "name": "Marcus Camby",
+    "number": 23,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Raptors",
+      "Nuggets",
+      "Clippers",
+      "Trail Blazers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "richie-guerin-knicks-1962-knicks-legends",
+    "playerId": 2641,
+    "name": "Richie Guerin",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hawks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1962
+  },
+  {
+    "entryId": "bill-cartwright-knicks-1984-knicks-legends",
+    "playerId": 1677,
+    "name": "Bill Cartwright",
+    "number": 25,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bulls",
+      "SuperSonics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1984
+  },
+  {
+    "entryId": "latrell-sprewell-knicks-2000-knicks-legends",
+    "playerId": 129,
+    "name": "Latrell Sprewell",
+    "number": 8,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors",
+      "Timberwolves"
+    ],
+    "rating": 86,
     "accolades": [
       "All-NBA",
+      "3x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "mikal-bridges-knicks-2026-knicks-legends",
+    "playerId": 278,
+    "name": "Mikal Bridges",
+    "number": 25,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Suns",
+      "Nets"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "ray-williams-knicks-1981-knicks-legends",
+    "playerId": 5658,
+    "name": "Ray Williams",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Kings",
+      "Celtics",
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1981
+  },
+  {
+    "entryId": "ernie-vandeweghe-knicks-1953-knicks-legends",
+    "playerId": 5364,
+    "name": "Ernie Vandeweghe",
+    "number": 9,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "larry-johnson-knicks-1999-knicks-legends",
+    "playerId": 198,
+    "name": "Larry Johnson",
+    "number": 2,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hornets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
       "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2027
+    "season": 1999
+  },
+  {
+    "entryId": "mitchell-robinson-knicks-2020-knicks-legends",
+    "playerId": 451,
+    "name": "Mitchell Robinson",
+    "number": 23,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "nate-robinson-knicks-2009-knicks-legends",
+    "playerId": 126,
+    "name": "Nate Robinson",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics",
+      "Warriors",
+      "Bulls",
+      "Nuggets",
+      "Pelicans"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "ray-felix-knicks-1955-knicks-legends",
+    "playerId": 2292,
+    "name": "Ray Felix",
+    "number": 19,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bullets",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1953,
+    "season": 1955
+  },
+  {
+    "entryId": "sly-williams-knicks-1982-knicks-legends",
+    "playerId": 5672,
+    "name": "Sly Williams",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1982
+  },
+  {
+    "entryId": "vince-boryla-knicks-1951-knicks-legends",
+    "playerId": 1388,
+    "name": "Vince Boryla",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "walt-bellamy-knicks-1968-knicks-legends",
+    "playerId": 320,
+    "name": "Walt Bellamy",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Packers",
+      "Zephyrs",
+      "Bullets",
+      "Pistons",
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "bill-bradley-knicks-1973-knicks-legends",
+    "playerId": 349,
+    "name": "Bill Bradley",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "connie-simmons-knicks-1953-knicks-legends",
+    "playerId": 4898,
+    "name": "Connie Simmons",
+    "number": 18,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics",
+      "Bullets",
+      "Nationals",
+      "Royals"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "dick-barnett-knicks-1970-knicks-legends",
+    "playerId": 558,
+    "name": "Dick Barnett",
+    "number": 12,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nationals",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "kurt-thomas-knicks-2001-knicks-legends",
+    "playerId": 478,
+    "name": "Kurt Thomas",
+    "number": 40,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Heat",
+      "Mavericks",
+      "Suns",
+      "SuperSonics",
+      "Spurs",
+      "Bucks",
+      "Bulls",
+      "Trail Blazers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "mitchell-robinson-knicks-2019-knicks-legends",
+    "playerId": 451,
+    "name": "Mitchell Robinson",
+    "number": 26,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "trent-tucker-knicks-1989-knicks-legends",
+    "playerId": 5320,
+    "name": "Trent Tucker",
+    "number": 6,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Spurs",
+      "Bulls"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1989
   }
 ]

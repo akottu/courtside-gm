@@ -1,28 +1,5 @@
 [
   {
-    "entryId": "jayson-tatum-celtics-2022-jersey-0",
-    "playerId": 46,
-    "name": "Jayson Tatum",
-    "number": 0,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2022
-  },
-  {
     "entryId": "russell-westbrook-thunder-2017-jersey-0",
     "playerId": 48,
     "name": "Russell Westbrook",
@@ -31,13 +8,16 @@
       "PG",
       "SG"
     ],
-    "era": "2010s",
+    "era": "2000s-2020s",
     "team": "Thunder",
     "teams": [
       "Thunder",
+      "Rockets",
       "Wizards",
       "Lakers",
-      "Clippers"
+      "Clippers",
+      "Nuggets",
+      "Kings"
     ],
     "rating": 95,
     "accolades": [
@@ -47,18 +27,43 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": 2008,
     "season": 2017
   },
   {
-    "entryId": "damian-lillard-trail-blazers-2018-jersey-0",
+    "entryId": "jayson-tatum-celtics-2025-jersey-0",
+    "playerId": 46,
+    "name": "Jayson Tatum",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2017,
+    "season": 2025
+  },
+  {
+    "entryId": "damian-lillard-trail-blazers-2021-jersey-0",
     "playerId": 49,
     "name": "Damian Lillard",
     "number": 0,
     "positions": [
-      "PG",
-      "SG"
+      "PG"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
@@ -66,16 +71,70 @@
     ],
     "rating": 91,
     "accolades": [
-      "3x All-NBA",
+      "6x All-NBA",
       "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2021
+  },
+  {
+    "entryId": "gilbert-arenas-wizards-2007-jersey-0",
+    "playerId": 104,
+    "name": "Gilbert Arenas",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Warriors",
+      "Grizzlies"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "Most Improved",
       "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2018
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "tyrese-haliburton-pacers-2024-jersey-0",
+    "entryId": "robert-parish-celtics-1982-jersey-0",
+    "playerId": 267,
+    "name": "Robert Parish",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Warriors",
+      "Hornets",
+      "Bulls"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "tyrese-haliburton-pacers-2025-jersey-0",
     "playerId": 167,
     "name": "Tyrese Haliburton",
     "number": 0,
@@ -86,16 +145,18 @@
     "era": "2020s",
     "team": "Pacers",
     "teams": [
-      "Pacers"
+      "Pacers",
+      "Kings"
     ],
     "rating": 90,
     "accolades": [
-      "All-NBA",
+      "2x All-NBA",
       "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2024
+    "draftYear": null,
+    "season": 2025
   },
   {
     "entryId": "tyrese-maxey-76ers-2026-jersey-0",
@@ -119,30 +180,35 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2026
   },
   {
-    "entryId": "robert-parish-celtics-1981-jersey-0",
-    "playerId": 267,
-    "name": "Robert Parish",
+    "entryId": "demarcus-cousins-pelicans-2018-jersey-0",
+    "playerId": 70,
+    "name": "DeMarcus Cousins",
     "number": 0,
     "positions": [
       "C"
     ],
-    "era": "1980s",
-    "team": "Celtics",
+    "era": "2010s-2020s",
+    "team": "Pelicans",
     "teams": [
-      "Celtics",
-      "Warriors"
+      "Pelicans",
+      "Kings",
+      "Warriors",
+      "Rockets",
+      "Bucks"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
-      "Champion",
-      "All-Star"
+      "2x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "season": 1981
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
   },
   {
     "entryId": "kevin-love-cavaliers-2017-jersey-0",
@@ -153,12 +219,13 @@
       "PF",
       "C"
     ],
-    "era": "2010s",
+    "era": "2000s-2020s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers",
       "Timberwolves",
-      "Heat"
+      "Heat",
+      "Jazz"
     ],
     "rating": 89,
     "accolades": [
@@ -168,73 +235,58 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": null,
     "season": 2017
   },
   {
-    "entryId": "gilbert-arenas-wizards-2006-jersey-0",
-    "playerId": 104,
-    "name": "Gilbert Arenas",
-    "number": 0,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Wizards",
-    "teams": [
-      "Wizards"
-    ],
-    "rating": 90,
-    "accolades": [
-      "2x All-NBA",
-      "Most Improved",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2006
-  },
-  {
-    "entryId": "demarcus-cousins-pelicans-2018-jersey-0",
-    "playerId": 70,
-    "name": "DeMarcus Cousins",
+    "entryId": "andre-drummond-pistons-2016-jersey-0",
+    "playerId": 517,
+    "name": "Andre Drummond",
     "number": 0,
     "positions": [
       "C"
     ],
-    "era": "2010s",
-    "team": "Pelicans",
+    "era": "2010s-2020s",
+    "team": "Pistons",
     "teams": [
-      "Pelicans",
-      "Kings"
+      "Pistons",
+      "Lakers",
+      "76ers",
+      "Bulls",
+      "Knicks"
     ],
-    "rating": 89,
+    "rating": 88,
     "accolades": [
-      "2x All-NBA",
-      "4x All-Star"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2018
+    "draftYear": null,
+    "season": 2016
   },
   {
-    "entryId": "coby-white-bulls-2024-jersey-0",
-    "playerId": 290,
-    "name": "Coby White",
+    "entryId": "jalen-duren-pistons-2026-jersey-0",
+    "playerId": 579,
+    "name": "Jalen Duren",
     "number": 0,
     "positions": [
-      "PG",
-      "SG"
+      "C"
     ],
     "era": "2020s",
-    "team": "Bulls",
+    "team": "Pistons",
     "teams": [
-      "Bulls"
+      "Pistons"
     ],
-    "rating": 76,
-    "accolades": [],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 2024
+    "draftYear": null,
+    "season": 2026
   },
   {
     "entryId": "jeff-teague-hawks-2015-jersey-0",
@@ -244,14 +296,13 @@
     "positions": [
       "PG"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Hawks",
     "teams": [
       "Hawks",
       "Pacers",
       "Timberwolves",
-      "Celtics",
-      "Bucks"
+      "Celtics"
     ],
     "rating": 88,
     "accolades": [
@@ -259,50 +310,54 @@
     ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2015
   },
   {
-    "entryId": "jordan-clarkson-jazz-2021-jersey-0",
-    "playerId": 159,
-    "name": "Jordan Clarkson",
+    "entryId": "johnny-moore-spurs-1985-jersey-0",
+    "playerId": 3970,
+    "name": "Johnny Moore",
     "number": 0,
     "positions": [
-      "SG",
       "PG"
     ],
-    "era": "2020s",
-    "team": "Jazz",
+    "era": "1980s-1990s",
+    "team": "Spurs",
     "teams": [
-      "Jazz",
-      "Lakers"
+      "Spurs"
     ],
-    "rating": 81,
-    "accolades": [
-      "Sixth Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2021
-  },
-  {
-    "entryId": "dyson-daniels-pelicans-2024-jersey-0",
-    "playerId": 310,
-    "name": "Dyson Daniels",
-    "number": 11,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Pelicans",
-    "teams": [
-      "Pelicans",
-      "Hawks"
-    ],
-    "rating": 75,
+    "rating": 86,
     "accolades": [],
     "country": "USA",
     "rings": 0,
+    "draftYear": 1979,
+    "season": 1985
+  },
+  {
+    "entryId": "donte-divincenzo-knicks-2024-jersey-0",
+    "playerId": 2075,
+    "name": "Donte DiVincenzo",
+    "number": 0,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bucks",
+      "Kings",
+      "Warriors",
+      "Timberwolves"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2018,
     "season": 2024
   },
   {
@@ -314,124 +369,389 @@
       "PF",
       "SF"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Hornets",
     "teams": [
-      "Hornets"
+      "Hornets",
+      "Suns"
     ],
     "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 2022
   },
   {
-    "entryId": "jonathan-kuminga-warriors-2024-jersey-0",
-    "playerId": 415,
-    "name": "Jonathan Kuminga",
+    "entryId": "orlando-woolridge-nets-1987-jersey-0",
+    "playerId": 5743,
+    "name": "Orlando Woolridge",
     "number": 0,
     "positions": [
-      "PF",
-      "C",
       "SF"
     ],
-    "era": "2020s",
-    "team": "Warriors",
+    "era": "1980s-1990s",
+    "team": "Nets",
     "teams": [
-      "Warriors"
+      "Nets",
+      "Bulls",
+      "Lakers",
+      "Nuggets",
+      "Pistons",
+      "76ers"
     ],
-    "rating": 74,
-    "accolades": [
-      "Champion"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "season": 2024
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1987
   },
   {
-    "entryId": "nick-young-lakers-2014-jersey-0",
-    "playerId": 391,
-    "name": "Nick Young",
+    "entryId": "christian-braun-nuggets-2025-jersey-0",
+    "playerId": 540,
+    "name": "Christian Braun",
     "number": 0,
     "positions": [
       "SG",
       "SF"
     ],
-    "era": "2010s",
-    "team": "Lakers",
+    "era": "2020s",
+    "team": "Nuggets",
     "teams": [
-      "Lakers",
-      "Wizards",
-      "Clippers",
-      "Warriors",
       "Nuggets"
     ],
-    "rating": 78,
-    "accolades": [],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
     "country": "USA",
-    "rings": 0,
-    "season": 2014
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "scoot-henderson-trail-blazers-2026-jersey-0",
-    "playerId": 418,
-    "name": "Scoot Henderson",
+    "entryId": "d-angelo-russell-warriors-2020-jersey-0",
+    "playerId": 149,
+    "name": "D'Angelo Russell",
     "number": 0,
     "positions": [
       "PG"
     ],
-    "era": "2020s",
-    "team": "Trail Blazers",
+    "era": "2010s-2020s",
+    "team": "Warriors",
     "teams": [
-      "Trail Blazers"
+      "Warriors",
+      "Lakers",
+      "Nets",
+      "Timberwolves",
+      "Mavericks"
     ],
-    "rating": 62,
-    "accolades": [],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 2026
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "thomas-robinson-kings-2013-jersey-0",
-    "playerId": 229,
-    "name": "Thomas Robinson",
+    "entryId": "benoit-benjamin-clippers-1990-jersey-0",
+    "playerId": 1282,
+    "name": "Benoit Benjamin",
     "number": 0,
     "positions": [
-      "PF"
+      "C"
     ],
-    "era": "2010s",
-    "team": "Kings",
+    "era": "1980s-2000s",
+    "team": "Clippers",
     "teams": [
-      "Kings",
-      "Rockets",
-      "Trail Blazers",
-      "76ers"
+      "Clippers",
+      "SuperSonics",
+      "Nets",
+      "Bucks",
+      "Raptors",
+      "76ers",
+      "Cavaliers"
     ],
-    "rating": 50,
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2013
+    "draftYear": 1985,
+    "season": 1990
   },
   {
-    "entryId": "frederic-weis-knicks-jersey-0",
-    "playerId": 215,
-    "name": "Frederic Weis",
+    "entryId": "enes-freedom-knicks-2018-jersey-0",
+    "playerId": 438,
+    "name": "Enes Freedom",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Jazz",
+      "Thunder",
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "Turkey",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "josh-richardson-heat-2018-jersey-0",
+    "playerId": 4572,
+    "name": "Josh Richardson",
+    "number": 0,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "76ers",
+      "Mavericks",
+      "Celtics",
+      "Spurs"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2018
+  },
+  {
+    "entryId": "aaron-gordon-magic-2018-jersey-0",
+    "playerId": 296,
+    "name": "Aaron Gordon",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Nuggets"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "avery-bradley-celtics-2016-jersey-0",
+    "playerId": 1420,
+    "name": "Avery Bradley",
+    "number": 0,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Clippers",
+      "Grizzlies",
+      "Lakers",
+      "Heat"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2016
+  },
+  {
+    "entryId": "c-j-miles-pacers-2015-jersey-0",
+    "playerId": 3892,
+    "name": "C.J. Miles",
+    "number": 0,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Jazz",
+      "Cavaliers",
+      "Raptors",
+      "Wizards",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2015
+  },
+  {
+    "entryId": "gary-payton-ii-warriors-2022-jersey-0",
+    "playerId": 566,
+    "name": "Gary Payton II",
+    "number": 0,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bucks",
+      "Lakers",
+      "Wizards",
+      "Trail Blazers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "greg-ostertag-jazz-1999-jersey-0",
+    "playerId": 4226,
+    "name": "Greg Ostertag",
     "number": 0,
     "positions": [
       "C"
     ],
     "era": "1990s-2000s",
-    "team": "Knicks",
+    "team": "Jazz",
     "teams": [
+      "Jazz",
+      "Kings"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 1999
+  },
+  {
+    "entryId": "willie-cauley-stein-kings-2019-jersey-0",
+    "playerId": 1688,
+    "name": "Willie Cauley-Stein",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Mavericks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2019
+  },
+  {
+    "entryId": "de-anthony-melton-grizzlies-2021-jersey-0",
+    "playerId": 3862,
+    "name": "De'Anthony Melton",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Suns",
+      "76ers",
+      "Warriors"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2021
+  },
+  {
+    "entryId": "jordan-clarkson-jazz-2021-jersey-0",
+    "playerId": 159,
+    "name": "Jordan Clarkson",
+    "number": 0,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers",
+      "Cavaliers",
       "Knicks"
     ],
-    "rating": 45,
+    "rating": 81,
     "accolades": [
-      "#15 Pick, 1999",
-      "Never Played in the NBA"
+      "Sixth Man of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "shawn-marion-mavericks-2013-jersey-0",
+    "playerId": 81,
+    "name": "Shawn Marion",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Heat",
+      "Cavaliers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2013
   }
 ]

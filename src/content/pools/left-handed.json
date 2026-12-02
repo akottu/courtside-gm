@@ -1,32 +1,5 @@
 [
   {
-    "entryId": "james-harden-rockets-2018-left-handed",
-    "playerId": 26,
-    "name": "James Harden",
-    "number": 13,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Thunder",
-      "76ers",
-      "Clippers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2018
-  },
-  {
     "entryId": "giannis-antetokounmpo-bucks-2021-left-handed",
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
@@ -36,10 +9,11 @@
       "SF",
       "C"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Bucks",
     "teams": [
-      "Bucks"
+      "Bucks",
+      "Heat"
     ],
     "rating": 97,
     "accolades": [
@@ -49,101 +23,8 @@
     ],
     "country": "Greece",
     "rings": 1,
+    "draftYear": null,
     "season": 2021
-  },
-  {
-    "entryId": "ben-simmons-76ers-2021-left-handed",
-    "playerId": 397,
-    "name": "Ben Simmons",
-    "number": 25,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nets"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
-    ],
-    "country": "Australia",
-    "rings": 0,
-    "season": 2021
-  },
-  {
-    "entryId": "manu-ginobili-spurs-2005-left-handed",
-    "playerId": 51,
-    "name": "Manu Ginobili",
-    "number": 20,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2000s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x Champion",
-      "All-Star"
-    ],
-    "country": "Argentina",
-    "rings": 2,
-    "season": 2005
-  },
-  {
-    "entryId": "chris-bosh-raptors-2008-left-handed",
-    "playerId": 61,
-    "name": "Chris Bosh",
-    "number": 4,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Heat"
-    ],
-    "rating": 89,
-    "accolades": [
-      "All-NBA",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2008
-  },
-  {
-    "entryId": "david-robinson-spurs-1995-left-handed",
-    "playerId": 29,
-    "name": "David Robinson",
-    "number": 50,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "DPOY",
-      "Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1995
   },
   {
     "entryId": "bill-russell-celtics-1965-left-handed",
@@ -153,7 +34,7 @@
     "positions": [
       "C"
     ],
-    "era": "1960s",
+    "era": "1950s-1960s",
     "team": "Celtics",
     "teams": [
       "Celtics"
@@ -166,96 +47,144 @@
     ],
     "country": "USA",
     "rings": 8,
+    "draftYear": null,
     "season": 1965
   },
   {
-    "entryId": "toni-kukoc-bulls-1995-left-handed",
-    "playerId": 194,
-    "name": "Toni Kukoc",
-    "number": 7,
+    "entryId": "giannis-antetokounmpo-bucks-2020-left-handed",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
     "positions": [
-      "SF",
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "DPOY",
+      "4x All-NBA"
+    ],
+    "country": "Greece",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "willis-reed-knicks-1970-left-handed",
+    "playerId": 91,
+    "name": "Willis Reed",
+    "number": 19,
+    "positions": [
+      "C",
       "PF"
     ],
-    "era": "1990s",
-    "team": "Bulls",
+    "era": "1960s-1970s",
+    "team": "Knicks",
     "teams": [
-      "Bulls"
+      "Knicks"
     ],
-    "rating": 86,
-    "accolades": [],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "david-robinson-spurs-1995-left-handed",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "DPOY",
+      "Scoring Champ"
+    ],
     "country": "USA",
     "rings": 0,
+    "draftYear": null,
     "season": 1995
   },
   {
-    "entryId": "lamar-odom-clippers-2000-left-handed",
-    "playerId": 378,
-    "name": "Lamar Odom",
-    "number": 7,
+    "entryId": "james-harden-rockets-2019-left-handed",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
     "positions": [
-      "SF",
-      "PF"
+      "PG",
+      "SG"
     ],
-    "era": "2000s",
-    "team": "Clippers",
+    "era": "2010s-2020s",
+    "team": "Rockets",
     "teams": [
+      "Rockets",
+      "Thunder",
+      "Nets",
+      "76ers",
       "Clippers",
-      "Heat",
-      "Lakers",
-      "Mavericks"
+      "Cavaliers"
     ],
-    "rating": 86,
-    "accolades": [],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "6x All-NBA"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 2000
+    "draftYear": 2009,
+    "season": 2019
   },
   {
-    "entryId": "mike-conley-grizzlies-2013-left-handed",
-    "playerId": 66,
-    "name": "Mike Conley",
-    "number": 11,
+    "entryId": "james-harden-rockets-2018-left-handed",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "2010s",
-    "team": "Grizzlies",
+    "era": "2010s-2020s",
+    "team": "Rockets",
     "teams": [
-      "Grizzlies",
-      "Jazz",
-      "Timberwolves"
+      "Rockets",
+      "Thunder",
+      "Nets",
+      "76ers",
+      "Clippers",
+      "Cavaliers"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
-      "All-Defense"
+      "MVP",
+      "Scoring Champ",
+      "5x All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2013
-  },
-  {
-    "entryId": "zach-randolph-trail-blazers-2007-left-handed",
-    "playerId": 120,
-    "name": "Zach Randolph",
-    "number": 50,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Grizzlies"
-    ],
-    "rating": 83,
-    "accolades": [
-      "Most Improved"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2007
+    "draftYear": 2009,
+    "season": 2018
   },
   {
     "entryId": "luka-doncic-mavericks-2024-left-handed",
@@ -266,7 +195,7 @@
       "PG",
       "SG"
     ],
-    "era": "2020s",
+    "era": "2010s-2020s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -280,7 +209,56 @@
     ],
     "country": "Slovenia",
     "rings": 0,
+    "draftYear": 2018,
     "season": 2024
+  },
+  {
+    "entryId": "bill-russell-celtics-1964-left-handed",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "4x MVP",
+      "7x Champion",
+      "7x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 7,
+    "draftYear": null,
+    "season": 1964
+  },
+  {
+    "entryId": "david-robinson-spurs-1996-left-handed",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "DPOY",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
   },
   {
     "entryId": "dave-cowens-celtics-1976-left-handed",
@@ -290,10 +268,11 @@
     "positions": [
       "C"
     ],
-    "era": "1970s",
+    "era": "1970s-1980s",
     "team": "Celtics",
     "teams": [
-      "Celtics"
+      "Celtics",
+      "Bucks"
     ],
     "rating": 93,
     "accolades": [
@@ -303,30 +282,420 @@
     ],
     "country": "USA",
     "rings": 2,
+    "draftYear": null,
     "season": 1976
   },
   {
-    "entryId": "willis-reed-knicks-1970-left-handed",
-    "playerId": 91,
-    "name": "Willis Reed",
-    "number": 19,
+    "entryId": "luka-doncic-lakers-2026-left-handed",
+    "playerId": 43,
+    "name": "Luka Doncic",
+    "number": 77,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x Scoring Champ",
+      "6x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2026
+  },
+  {
+    "entryId": "manu-ginobili-spurs-2005-left-handed",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "Argentina",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "dave-cowens-celtics-1975-left-handed",
+    "playerId": 146,
+    "name": "Dave Cowens",
+    "number": 18,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "manu-ginobili-spurs-2007-left-handed",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "country": "Argentina",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "ben-simmons-76ers-2021-left-handed",
+    "playerId": 397,
+    "name": "Ben Simmons",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "mike-conley-grizzlies-2017-left-handed",
+    "playerId": 66,
+    "name": "Mike Conley",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "mike-conley-grizzlies-2013-left-handed",
+    "playerId": 66,
+    "name": "Mike Conley",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "ben-simmons-76ers-2020-left-handed",
+    "playerId": 397,
+    "name": "Ben Simmons",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "chris-bosh-heat-2013-left-handed",
+    "playerId": 61,
+    "name": "Chris Bosh",
+    "number": 1,
     "positions": [
       "C",
       "PF"
     ],
-    "era": "1970s",
-    "team": "Knicks",
+    "era": "2000s-2010s",
+    "team": "Heat",
     "teams": [
-      "Knicks"
+      "Heat",
+      "Raptors"
     ],
-    "rating": 96,
+    "rating": 89,
     "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
+      "2x Champion",
+      "All-NBA",
+      "8x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
-    "season": 1970
+    "rings": 2,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "chris-bosh-heat-2011-left-handed",
+    "playerId": 61,
+    "name": "Chris Bosh",
+    "number": 1,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Raptors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "lamar-odom-lakers-2010-left-handed",
+    "playerId": 378,
+    "name": "Lamar Odom",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Clippers",
+      "Heat",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "lamar-odom-lakers-2011-left-handed",
+    "playerId": 378,
+    "name": "Lamar Odom",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Clippers",
+      "Heat",
+      "Mavericks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "zach-randolph-grizzlies-2011-left-handed",
+    "playerId": 120,
+    "name": "Zach Randolph",
+    "number": 50,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Trail Blazers",
+      "Knicks",
+      "Clippers",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "zach-randolph-grizzlies-2010-left-handed",
+    "playerId": 120,
+    "name": "Zach Randolph",
+    "number": 50,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Trail Blazers",
+      "Knicks",
+      "Clippers",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "toni-kukoc-bucks-2003-left-handed",
+    "playerId": 194,
+    "name": "Toni Kukoc",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Bulls",
+      "76ers",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "toni-kukoc-bulls-1999-left-handed",
+    "playerId": 194,
+    "name": "Toni Kukoc",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Hawks",
+      "Bucks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1999
   }
 ]

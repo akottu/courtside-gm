@@ -1,5 +1,34 @@
 [
   {
+    "entryId": "lebron-james-cavaliers-2016-warriors-vs-cavaliers",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 23,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Heat",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "4x MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 2003,
+    "season": 2016
+  },
+  {
     "entryId": "stephen-curry-warriors-2015-warriors-vs-cavaliers",
     "playerId": 17,
     "name": "Stephen Curry",
@@ -7,7 +36,7 @@
     "positions": [
       "PG"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Warriors",
     "teams": [
       "Warriors"
@@ -20,10 +49,11 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": null,
     "season": 2015
   },
   {
-    "entryId": "kevin-durant-thunder-2014-warriors-vs-cavaliers",
+    "entryId": "kevin-durant-warriors-2018-warriors-vs-cavaliers",
     "playerId": 16,
     "name": "Kevin Durant",
     "number": 35,
@@ -31,47 +61,26 @@
       "SF",
       "PF"
     ],
-    "era": "2010s",
-    "team": "Thunder",
+    "era": "2000s-2020s",
+    "team": "Warriors",
     "teams": [
-      "Thunder",
       "Warriors",
-      "Suns"
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
     ],
     "rating": 95,
     "accolades": [
       "MVP",
-      "4x Scoring Champ",
-      "5x All-NBA"
+      "2x Champion",
+      "2x Finals MVP"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 2014
-  },
-  {
-    "entryId": "klay-thompson-warriors-2015-warriors-vs-cavaliers",
-    "playerId": 63,
-    "name": "Klay Thompson",
-    "number": 11,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2010s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Mavericks"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "All-NBA",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "season": 2015
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2018
   },
   {
     "entryId": "draymond-green-warriors-2016-warriors-vs-cavaliers",
@@ -82,7 +91,7 @@
       "PF",
       "C"
     ],
-    "era": "2010s",
+    "era": "2010s-2020s",
     "team": "Warriors",
     "teams": [
       "Warriors"
@@ -95,10 +104,11 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": null,
     "season": 2016
   },
   {
-    "entryId": "andre-iguodala-76ers-2009-warriors-vs-cavaliers",
+    "entryId": "andre-iguodala-warriors-2015-warriors-vs-cavaliers",
     "playerId": 118,
     "name": "Andre Iguodala",
     "number": 9,
@@ -106,188 +116,51 @@
       "SF",
       "SG"
     ],
-    "era": "2000s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nuggets",
-      "Warriors",
-      "Heat"
-    ],
-    "rating": 89,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2009
-  },
-  {
-    "entryId": "chris-mullin-warriors-1989-warriors-vs-cavaliers",
-    "playerId": 331,
-    "name": "Chris Mullin",
-    "number": 17,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1980s",
+    "era": "2000s-2020s",
     "team": "Warriors",
     "teams": [
       "Warriors",
-      "Pacers"
+      "76ers",
+      "Nuggets",
+      "Heat"
     ],
-    "rating": 89,
+    "rating": 90,
     "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "klay-thompson-warriors-2015-warriors-vs-cavaliers",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
       "All-NBA",
       "All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "season": 1989
-  },
-  {
-    "entryId": "rick-barry-warriors-1975-warriors-vs-cavaliers",
-    "playerId": 94,
-    "name": "Rick Barry",
-    "number": 24,
-    "positions": [
-      "SF"
-    ],
-    "era": "1970s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Nets"
-    ],
-    "rating": 96,
-    "accolades": [
-      "2x Champion",
-      "Finals MVP",
-      "Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "season": 1975
-  },
-  {
-    "entryId": "tim-hardaway-warriors-1991-warriors-vs-cavaliers",
-    "playerId": 83,
-    "name": "Tim Hardaway",
-    "number": 10,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Heat"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1991
-  },
-  {
-    "entryId": "mitch-richmond-warriors-1991-warriors-vs-cavaliers",
-    "playerId": 102,
-    "name": "Mitch Richmond",
-    "number": 23,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Kings",
-      "Wizards"
-    ],
-    "rating": 84,
-    "accolades": [
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1991
-  },
-  {
-    "entryId": "lebron-james-cavaliers-2009-warriors-vs-cavaliers",
-    "playerId": 2,
-    "name": "LeBron James",
-    "number": 23,
-    "positions": [
-      "SF",
-      "PF",
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers",
-      "Heat",
-      "Lakers"
-    ],
-    "rating": 98,
-    "accolades": [
-      "MVP",
-      "Scoring Champ",
-      "5x All-NBA"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 2009
-  },
-  {
-    "entryId": "kyrie-irving-mavericks-2025-warriors-vs-cavaliers",
-    "playerId": 50,
-    "name": "Kyrie Irving",
-    "number": 11,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Cavaliers",
-      "Celtics",
-      "Nets"
-    ],
-    "rating": 88,
-    "accolades": [
-      "Champion",
-      "3x All-NBA",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
     "rings": 1,
-    "season": 2025
-  },
-  {
-    "entryId": "mark-price-cavaliers-1992-warriors-vs-cavaliers",
-    "playerId": 142,
-    "name": "Mark Price",
-    "number": 25,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers"
-    ],
-    "rating": 90,
-    "accolades": [
-      "2x All-NBA",
-      "2x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "season": 1992
+    "draftYear": null,
+    "season": 2015
   },
   {
     "entryId": "kevin-love-cavaliers-2017-warriors-vs-cavaliers",
@@ -298,12 +171,13 @@
       "PF",
       "C"
     ],
-    "era": "2010s",
+    "era": "2000s-2020s",
     "team": "Cavaliers",
     "teams": [
       "Cavaliers",
       "Timberwolves",
-      "Heat"
+      "Heat",
+      "Jazz"
     ],
     "rating": 89,
     "accolades": [
@@ -313,52 +187,461 @@
     ],
     "country": "USA",
     "rings": 1,
+    "draftYear": null,
     "season": 2017
   },
   {
-    "entryId": "larry-nance-jr-lakers-2018-warriors-vs-cavaliers",
-    "playerId": 201,
-    "name": "Larry Nance Jr.",
-    "number": 7,
+    "entryId": "kyrie-irving-cavaliers-2015-warriors-vs-cavaliers",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 2,
     "positions": [
-      "C",
-      "PF"
+      "PG",
+      "SG"
     ],
-    "era": "2010s",
-    "team": "Lakers",
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
     "teams": [
-      "Lakers",
       "Cavaliers",
-      "Pelicans",
-      "Hawks"
-    ],
-    "rating": 84,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "season": 2018
-  },
-  {
-    "entryId": "donovan-mitchell-jazz-2020-warriors-vs-cavaliers",
-    "playerId": 182,
-    "name": "Donovan Mitchell",
-    "number": 45,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Cavaliers"
+      "Celtics",
+      "Nets",
+      "Mavericks"
     ],
     "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2015
+  },
+  {
+    "entryId": "andrew-bogut-warriors-2015-warriors-vs-cavaliers",
+    "playerId": 518,
+    "name": "Andrew Bogut",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bucks",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Defense"
+    ],
+    "country": "Australia",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "jr-smith-cavaliers-2016-warriors-vs-cavaliers",
+    "playerId": 389,
+    "name": "JR Smith",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Hornets",
+      "Nuggets",
+      "Knicks",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "tristan-thompson-cavaliers-2016-warriors-vs-cavaliers",
+    "playerId": 5245,
+    "name": "Tristan Thompson",
+    "number": 13,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Celtics",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2016
+  },
+  {
+    "entryId": "timofey-mozgov-cavaliers-2015-warriors-vs-cavaliers",
+    "playerId": 4012,
+    "name": "Timofey Mozgov",
+    "number": 20,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks",
+      "Nuggets",
+      "Lakers",
+      "Nets"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "kyle-korver-cavaliers-2018-warriors-vs-cavaliers",
+    "playerId": 3380,
+    "name": "Kyle Korver",
+    "number": 26,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "76ers",
+      "Jazz",
+      "Bulls",
+      "Hawks",
+      "Bucks"
+    ],
+    "rating": 81,
     "accolades": [
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2020
+    "draftYear": 2003,
+    "season": 2018
+  },
+  {
+    "entryId": "iman-shumpert-cavaliers-2015-warriors-vs-cavaliers",
+    "playerId": 4880,
+    "name": "Iman Shumpert",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks",
+      "Kings",
+      "Nets"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2015
+  },
+  {
+    "entryId": "harrison-barnes-warriors-2015-warriors-vs-cavaliers",
+    "playerId": 155,
+    "name": "Harrison Barnes",
+    "number": 40,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Kings",
+      "Spurs"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "jordan-bell-warriors-2018-warriors-vs-cavaliers",
+    "playerId": 1274,
+    "name": "Jordan Bell",
+    "number": 2,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Timberwolves",
+      "Wizards",
+      "Bulls"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2017,
+    "season": 2018
+  },
+  {
+    "entryId": "zaza-pachulia-warriors-2017-warriors-vs-cavaliers",
+    "playerId": 4250,
+    "name": "Zaza Pachulia",
+    "number": 27,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Magic",
+      "Bucks",
+      "Hawks",
+      "Mavericks",
+      "Pistons"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2017
+  },
+  {
+    "entryId": "david-west-warriors-2017-warriors-vs-cavaliers",
+    "playerId": 121,
+    "name": "David West",
+    "number": 3,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Hornets",
+      "Pacers",
+      "Spurs"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "channing-frye-cavaliers-2017-warriors-vs-cavaliers",
+    "playerId": 2401,
+    "name": "Channing Frye",
+    "number": 8,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks",
+      "Trail Blazers",
+      "Suns",
+      "Magic"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2005,
+    "season": 2017
+  },
+  {
+    "entryId": "anderson-varej-o-cavaliers-2015-warriors-vs-cavaliers",
+    "playerId": 5373,
+    "name": "Anderson Varejão",
+    "number": 17,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Warriors"
+    ],
+    "rating": 75,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2015
+  },
+  {
+    "entryId": "david-lee-warriors-2015-warriors-vs-cavaliers",
+    "playerId": 3489,
+    "name": "David Lee",
+    "number": 10,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Knicks",
+      "Mavericks",
+      "Spurs"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2005,
+    "season": 2015
+  },
+  {
+    "entryId": "javale-mcgee-warriors-2017-warriors-vs-cavaliers",
+    "playerId": 507,
+    "name": "JaVale McGee",
+    "number": 1,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Wizards",
+      "Nuggets",
+      "Mavericks",
+      "Lakers",
+      "Cavaliers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "dwyane-wade-cavaliers-2018-warriors-vs-cavaliers",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Heat",
+      "Bulls"
+    ],
+    "rating": 74,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 2003,
+    "season": 2018
+  },
+  {
+    "entryId": "jeff-green-cavaliers-2018-warriors-vs-cavaliers",
+    "playerId": 586,
+    "name": "Jeff Green",
+    "number": 32,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "SuperSonics",
+      "Thunder",
+      "Celtics",
+      "Grizzlies",
+      "Magic",
+      "Wizards",
+      "Rockets",
+      "Nets",
+      "Nuggets"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
   }
 ]

@@ -30,7 +30,11 @@ python3 franchise_numbers.py  # numbers_fr/: franchise uniform-number pages, for
 python3 season_numbers.py     # season_numbers.json: each version's number (season pages first, then
                               # jg_numbers.json, every number a player wore per franchise, when he wore one)
 python3 checkasks.py          # asked-for numbers that disagree with jg_numbers.json, to re-check
-python3 map_pools.py ../../..   # puts every pool entry on its best-fitting season version, with its number
+python3 build_pools.py ../../..  # builds every pool from its rule (see the top of the file); hand-picked
+                                 # pools keep their players and take their prime seasons
+(map_pools.py, the first pass that kept every pool's entries and only picked seasons, is kept for reference.)
+
+new_ids.json keeps the ids given to players the game didn't have (from 1000 up): commit it, never renumber.
 npx tsx scripts/data/build-pool-data.ts   # then rebuild the compact pool data (from the repo root)
 ```
 
